@@ -37,6 +37,6 @@ export function grove(s){
       '<button type="button" data-grove-dir="'+id+'" aria-label="Di chuyển '+label+'">'+mark+'</button>').join('')+'</div>'+
     '<div class="grove-result panel" data-grove-result hidden><h2 data-grove-outcome></h2><p data-grove-result-body></p><button type="button" class="primary" data-grove-back>Về Thôn Khởi Nguyên</button></div>'+
     '</div><div class="grove-controls"><div class="grove-skills" aria-label="Kỹ năng chiến đấu">'+actions+'</div>'+
-    '<p class="grove-hint">WASD hoặc phím mũi tên để di chuyển. Bấm vào đối thủ để chọn. Rời vùng đỏ hoặc dùng Bộ Pháp trước khi đòn đánh chạm tới.</p>'+
+    '<p class="grove-hint">WASD hoặc phím mũi tên để di chuyển. Bấm vào đối thủ để chọn. Rời vùng đỏ hoặc dùng Thanh Vân Bộ trước khi đòn đánh chạm tới.</p>'+
     '<p class="grove-status" data-grove-status role="status"></p></div></section>';
 }

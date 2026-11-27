@@ -43,5 +43,12 @@ export const groveSkills={
   strike:{name:'Kiếm kích',key:'1',icon:'slot-weapon',range:92,windup:.16,cooldown:.68},
   gale:{name:'Thanh Phong Kiếm Khí',key:'2',icon:'slot-weapon',range:460,windup:.20,cooldown:2.25,cost:2,bonus:6,speed:610},
   ward:{name:'Linh Khí Hộ Thể',key:'3',icon:'slot-charm',cooldown:5.1,duration:1.35,multiplier:.42},
-  dash:{name:'Bộ Pháp',key:'Space / 4',icon:'zoom-in',cooldown:2.1,duration:.23,speed:590}
+  dash:{name:'Thanh Vân Bộ',key:'Space / 4',icon:'zoom-in',cooldown:2.1,duration:.23,speed:590}
 };
+
+export const groveCombo=[
+  {label:'Chém nhanh',range:92,arc:.35,windup:.16,recover:.29,bonus:0},
+  {label:'Chém ngang',range:103,arc:.18,windup:.21,recover:.27,bonus:2},
+  {label:'Chém kết thúc',range:112,arc:.28,windup:.29,recover:.33,bonus:5}
+];
+export const groveComboWindow=1.02;

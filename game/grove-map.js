@@ -44,3 +44,12 @@ export function stepGrove(point,heading,distance,r=13,solid=[]){
   }
   return next;
 }
+
+// Ground-space sampling shares the collision scale used by walking and dashing.
+export function clearGroveLine(from,to,r=3){
+  const count=Math.max(1,Math.ceil(metric(from,to)/5));
+  for(let i=1;i<=count;i++){
+    if(!walkableGrove({x:from.x+(to.x-from.x)*i/count,y:from.y+(to.y-from.y)*i/count},r))return false;
+  }
+  return true;
+}

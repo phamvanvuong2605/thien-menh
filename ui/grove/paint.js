@@ -8,12 +8,12 @@ import {combatEffects,groundMarks} from './vfx.js';
 const heroNames=['teal','ink','amber'];
 const asset=name=>picture('/assets/grove/'+name+'.webp');
 const cell={hero:[280,364,106],wolf:[320,303,98],wraith:[320,303,134]};
-const heroAtlas=(style,outfit,defenses=false)=>asset(heroNames[style]+(defenses?'-defense':'')+(outfit==='cultivator'?'-cultivator':''));
+const heroAtlas=(style,outfit,set='')=>asset(heroNames[style]+set+(outfit==='cultivator'?'-cultivator':''));
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 
 export function warmGrove(style,outfit){
   asset('forest');asset('wolf');asset('wraith');
-  heroAtlas(style,outfit);heroAtlas(style,outfit,true);
+  heroAtlas(style,outfit);heroAtlas(style,outfit,'-defense');heroAtlas(style,outfit,'-combo');
   loadActors(style,outfit);
   for(const prop of groveTrees)scenery(prop.art);
 }
@@ -41,9 +41,11 @@ function actor(ctx,entity,f,appearance,clock,animated){
     const {style,outfit}=appearance;
     const a=entity.action;
     const defense=f.outcome==='defeat'?3:entity.dash?0:entity.hit>f.time?2:entity.ward>f.time&&!a&&!entity.move?1:null;
-    const attack=a?(a.resolved?(a.id==='gale'?3:2):1):!entity.move&&f.target?0:null;
+    const combo=a?.id==='strike'&&a.index>0&&defense===null;
+    const base=a?(a.resolved?(a.id==='gale'?3:2):1):!entity.move&&f.target?0:null;
+    const attack=combo?(a.index-1)*2+Number(a.resolved):base;
     const frame=defense??attack;
-    const img=heroAtlas(style,outfit,defense!==null);
+    const img=heroAtlas(style,outfit,defense!==null?'-defense':combo?'-combo':'');
     if(frame!==null&&f.outcome!=='victory'&&ready(img)){
       shadow(ctx,27,7,.82);
       pose(ctx,img,'hero',frame,entity.face.x<0);
@@ -89,6 +91,14 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
     pool(ctx,298+(detail.animated?Math.sin(clock*.47)*26:0),314,286,57,'#b0d5c6',.17);
   }
   groundMarks(ctx,f);
+  if(detail.full&&detail.animated){
+    for(const ghost of vfx.filter(v=>v.kind==='afterimage')){
+      ctx.save();ctx.translate(ghost.x,ghost.y);
+      ctx.globalAlpha=.24*Math.max(0,1-(clock-ghost.stamp)/.24);
+      pose(ctx,heroAtlas(appearance.style,appearance.outfit,'-defense'),'hero',0,ghost.face.x<0);
+      ctx.restore();
+    }
+  }
   const units=[...groveTrees,...f.foes.filter(foe=>foe.hp||vfx.some(v=>v.kind==='defeat'&&v.id===foe.id)),f.hero];
   for(const entity of units.sort((a,b)=>a.y-b.y)){
     ctx.save();ctx.translate(entity.x,entity.y);

@@ -1,5 +1,5 @@
 import {groveEnemies,groveSkills} from '../../game/content.js';
-import {canUseGrove,createGroveFight,stepGroveFight,takeGroveEvents,targetGrove,useGrove} from '../../game/grove.js';
+import {canUseGrove,createGroveFight,queueGroveStrike,stepGroveFight,takeGroveEvents,targetGrove,useGrove} from '../../game/grove.js';
 import {drawGrove,groveCamera,warmGrove} from './paint.js';
 import {effectDuration} from './vfx.js';
 
@@ -25,7 +25,7 @@ export function mountGrove(root,options){
   const result=display('result'),outcome=display('outcome'),resultBody=display('result-body'),status=display('status');
   const keys=new Set(),pointers=new Map(),fx=[];
   const unrecorded=new Set(),awards=new Map();
-  let last=null,raf=0,clock=0,camera,action=null,leaving=false,destroyed=false;
+  let last=null,raf=0,clock=0,freeze=0,camera,action=null,leaving=false,destroyed=false;
   const say=message=>setText(status,message);
   const paused=()=>document.hidden||blocked();
   const movement=()=>{
@@ -50,7 +50,7 @@ export function mountGrove(root,options){
     if(paused()||leaving||action||f.outcome)return;
     const heading=movement();
     onGesture();
-    if(id!=='gale'){useGrove(f,id,heading);return;}
+    if(id!=='gale'){if(!useGrove(f,id,heading)&&id==='strike')queueGroveStrike(f);return;}
     if(!canUseGrove(f,id)){
       if(f.hero.spirit<groveSkills.gale.cost)say('Cần '+groveSkills.gale.cost+' linh lực để thi triển kiếm khí.');
       return;
@@ -132,7 +132,7 @@ export function mountGrove(root,options){
       const id=button.dataset.groveSkill;
       const cooldown=Math.max(0,f.hero.cooldown[id]-f.time);
       const label=button.querySelector('[data-grove-cooldown]');
-      setText(label,cooldown>0?cooldown.toFixed(1)+' s':id==='gale'&&f.hero.spirit<groveSkills.gale.cost?'Thiếu linh lực':'');
+      setText(label,id==='ward'&&f.hero.ward>f.time?'Còn '+(f.hero.ward-f.time).toFixed(1)+' s':cooldown>0?cooldown.toFixed(1)+' s':id==='gale'&&f.hero.spirit<groveSkills.gale.cost?'Thiếu linh lực':'');
       if(id==='ward')setPressed(button,f.hero.ward>f.time);
       button.setAttribute('aria-disabled',String(!canUseGrove(f,id)||!!action));
     }
@@ -140,7 +140,10 @@ export function mountGrove(root,options){
   function readEvents(){
     for(const event of takeGroveEvents(f)){
       fx.push({...event,stamp:clock});
-      if(['slash','cast','hurt'].includes(event.kind))onCue('strike');
+      const cue={slash:'swing',cast:'gale',hit:'impact',hurt:'hurt',ward:'ward','ward-hit':'ward',victory:'victory'}[event.kind];
+      if(cue)onCue(cue);
+      const {moving,detail}=document.documentElement.dataset;
+      if(event.kind==='hit'&&event.heavy&&moving!=='false'&&detail!=='light')freeze=.036;
       if(event.kind==='defeat')void saveDefeat(event.id);
       if(!['victory','fallen'].includes(event.kind))continue;
       outcome.textContent=f.outcome==='victory'?'Bãi trúc đã yên':'Cần dưỡng sức';
@@ -154,7 +157,9 @@ export function mountGrove(root,options){
     last=now;
     if(!paused()){
       clock+=dt;
-      if(!action&&!leaving)stepGroveFight(f,dt,movement());
+      const held=Math.min(dt,freeze);
+      freeze-=held;
+      if(!action&&!leaving)stepGroveFight(f,dt-held,movement());
       readEvents();
       updateHud();
       for(let i=fx.length-1;i>=0;i--)if(clock-fx[i].stamp>=effectDuration(fx[i].kind))fx.splice(i,1);
@@ -167,7 +172,7 @@ export function mountGrove(root,options){
         if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
         if(canvas.width&&canvas.height){
           ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
-          const impact=full&&animated&&fx.find(event=>event.kind==='hurt'&&event.heavy&&clock-event.stamp<.20);
+          const impact=full&&animated&&fx.find(event=>['hit','hurt'].includes(event.kind)&&event.heavy&&clock-event.stamp<.20);
           const kick=impact?Math.sin((clock-impact.stamp)*85)*3*(1-(clock-impact.stamp)/.20):0;
           camera=groveCamera(width,height,f.hero,kick);
           drawGrove(ctx,width,height,camera,f,{style,outfit},fx,clock,{full,animated});

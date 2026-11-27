@@ -1,5 +1,9 @@
 # Lịch sử cập nhật
 
+## 0.3.1 · Võ học và pháp thuật
+
+- Kiếm kích có ba nhịp chém. Thanh Phong Kiếm Khí có vệt và tán khí. Hộ Thể hiển thị thời gian còn lại và phản hồi đỡ đòn. Thanh Vân Bộ có tàn ảnh.
+
 ## 0.3.0 · Nền tảng chiến đấu
 
 - Mở Thanh Trúc Lâm từ cổng làng. Có chiến đấu thời gian thực, chọn mục tiêu, điều khiển cảm ứng, tự chiến hỗ trợ và lối về Thôn Khởi Nguyên.

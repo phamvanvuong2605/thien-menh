@@ -117,3 +117,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Hoàn tất bộ ảnh môi trường, quái, tư thế công và thủ cho 3 ngoại hình × 2 trang phục. Tư thế giao chiến dùng góc nhìn chéo trước và hình kiếm chung. Hướng đi giữ từ phiên trước.
 - 52 kiểm thử Node đạt. Mô phỏng cấp 1 hoàn thành mục tiêu, trang bị Mộc Kiếm, hạ Thanh Lang và Trúc Lâm Yêu, đạt cấp 2 và đọc lại bản lưu với đủ thưởng. Có kiểm tra hồi chiêu, va chạm khi né, đường bay bị chặn, giảm sát thương, chống thưởng trùng, bản sao trước trận và phần thưởng Bế quan 120 phút.
 - Kiểm tra kết hợp DOM và Canvas xác nhận vào từ cổng, chặn phím trong ô nhập và modal, chọn mục tiêu, nút chạm, ghi chi phí, tự chiến và trở về làng. Kết xuất Canvas riêng ở 1366 px và 390 px để kiểm tra cảnh, đòn đánh, kiếm khí và tư thế khuỵu gối. Dịch vụ preview hết thời gian chờ cổng chuyển tiếp 4173. Bố cục và thao tác trên trình duyệt hoặc điện thoại thật vẫn cần kiểm tra trực tiếp.
+
+## Phiên 3.1 · Nhóm 1
+
+- Tag `pre-v0.3.1` trỏ tới `f13bb86`. Bộ 52 bài kiểm thử của 0.3.0 đã chạy qua trước khi sửa.
+- Đã bổ sung liên kích ba đòn với nhịp trúng khác nhau, đệm phím và ngắt khi né. Kiếm khí dò va chạm theo từng đoạn ngắn. Hộ thể có thời gian hiệu lực, phản hồi đỡ đòn và khi tắt. Tàn ảnh né dùng lại khung hình Thanh Vân Bộ.
+- 53 kiểm thử Node. Cổng xem trước Sites hết thời gian chờ relay 4173, nên chưa thử trực tiếp trên trình duyệt.

@@ -161,3 +161,30 @@ test('cấp 1 từ mục tiêu thực tế, dùng né và kiếm khí để hạ
   const replay=p.get();
   assert.equal(p.save('groveDefeat',{id:replay.groveBattle.id,enemy:'wraith'}).state,replay);
 });
+
+test('liên kích đổi thời điểm trúng, giữ nhịp đệm và bị hủy khi né',async()=>{
+  const {nextGroveStrike,queueGroveStrike}=await import('../game/grove.js');
+  const f=createGroveFight(stats),wolf=f.foes[0];
+  f.foes[1].hp=0;
+  wolf.x=f.hero.x+83;wolf.y=f.hero.y;wolf.ready=100;
+  targetGrove(f,'wolf');
+  assert.ok(useGrove(f,'strike'));
+  ticks(f,.12);
+  assert.equal(wolf.hp,37);
+  assert.equal(queueGroveStrike(f),false);
+  ticks(f,.20);
+  assert.equal(wolf.hp,28);
+  assert.ok(queueGroveStrike(f));
+  ticks(f,.16);
+  assert.equal(f.hero.action.index,1);
+  assert.equal(wolf.hp,28);
+  ticks(f,.22);
+  assert.equal(wolf.hp,17);
+  ticks(f,.28);
+  assert.ok(useGrove(f,'strike'));
+  assert.equal(f.hero.action.index,2);
+  assert.ok(useGrove(f,'dash',{x:1,y:0}));
+  ticks(f,.40);
+  assert.equal(wolf.hp,17);
+  assert.equal(nextGroveStrike(f),0);
+});

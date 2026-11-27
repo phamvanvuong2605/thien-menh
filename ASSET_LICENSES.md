@@ -46,3 +46,7 @@
 - `assets/grove/forest.webp` là tranh môi trường ImageGen nguyên bản dành cho Thiên Mệnh. `wolf.webp` và `wraith.webp` là atlas quái tạo bằng ImageGen và được tách nền, căn điểm chân, nén WebP trong dự án.
 - Các atlas lữ khách `teal`, `ink` và `amber` trong `assets/grove/` dùng tranh ImageGen dựa trên chính ngoại hình Thiên Mệnh. Hậu tố `-defense` là bộ né, hộ thể, trúng đòn và khuỵu gối. Hậu tố `-cultivator` là biến thể màu trang phục dựng từ cùng hình gốc.
 - Vùng chiến đấu dùng lại cây, đá, biểu tượng và âm báo của dự án. Vệt kiếm, kiếm khí, vòng báo đòn và khiên được vẽ bằng Canvas. Tài sản tạo mới dùng theo điều khoản công cụ tạo ảnh, cùng quy ước tài sản của dự án.
+
+## Võ học 0.3.1
+
+- Các atlas `*-combo*.webp` dùng ImageGen từ bộ nhân vật Thiên Mệnh, với hai cặp tư thế chém ngang và chém kết thúc riêng. Bản Lam Ngọc Pháp Y đổi màu trên cùng khung ảnh. Tài sản mới dùng theo điều khoản công cụ tạo ảnh.

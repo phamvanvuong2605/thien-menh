@@ -25,7 +25,29 @@ function ribbon(ctx,x,y,a,wide,alpha){
   ctx.quadraticCurveTo(wide*.10,-wide*.24,-wide,-wide*.34);
   ctx.fillStyle='#b5ffec';ctx.fill();ctx.restore();
 }
+function swordArc(ctx,event,p,alpha,animated){
+  const {x,y,face,range,index}=event;
+  const width=range*.62,heading=angle(face);
+  const angles=[[-1.16,.83],[-1.64,1.55],[-.77,1.35]][index??0];
+  const phase=animated?p*.58:0;
+  ctx.save();ctx.translate(x+face.x*24,y-25+face.y*15);
+  ctx.rotate(heading+(index===2?-.54:index===1?.07:.24));
+  ctx.scale(1,index===2?.86:.61);
+  ctx.globalAlpha=alpha;
+  ctx.beginPath();
+  ctx.arc(0,0,width,angles[0]+phase,angles[1]+phase);
+  ctx.arc(0,0,width*(index===2?.72:.83),angles[1]+phase,angles[0]+phase,true);
+  ctx.closePath();
+  const light=ctx.createLinearGradient(width*.3,-width,width*.7,width);
+  light.addColorStop(0,'#5de3b116');light.addColorStop(.52,index===2?'#ffe8b7':'#d2fff0');light.addColorStop(1,'#4fcfa077');
+  ctx.fillStyle=light;ctx.fill();ctx.restore();
+}
+function ring(ctx,x,y,r,alpha,color){
+  ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=2;
+  ctx.beginPath();ctx.ellipse(x,y,r,r*.55,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+}
 export function effectDuration(kind){
+  if(kind==='afterimage')return .24;
   return ['hit','hurt','defeat'].includes(kind)?.64:.32;
 }
 export function combatEffects(ctx,f,events,clock,{animated,full}){
@@ -36,14 +58,19 @@ export function combatEffects(ctx,f,events,clock,{animated,full}){
     ctx.beginPath();ctx.ellipse(h.x,h.y-34,35,48,0,-Math.PI*.9,Math.PI*.87);ctx.stroke();
   }
   for(const shot of f.projectiles){
-    if(full)pool(ctx,shot.x,shot.y-30,57,29,'#7bffe7',.53);
+    if(full)pool(ctx,shot.x,shot.y-30,57,29,'#7bffe7',.46);
+    if(animated&&full)shot.tail?.forEach((old,i)=>ribbon(ctx,old.x,old.y-30,angle(shot.face),34-i*3,.21-i*.024));
     ribbon(ctx,shot.x,shot.y-30,angle(shot.face),51,.95);
   }
   for(const event of events){
     const {kind,x,y,amount,stamp,face}=event;
     const p=(clock-stamp)/effectDuration(kind);
     const alpha=Math.max(0,1-p);
-    if(kind==='slash')ribbon(ctx,x+face.x*38,y-29+face.y*26,angle(face)+(animated?p*.79:0),57,alpha);
+    if(kind==='slash')swordArc(ctx,event,p,alpha,animated);
+    if(kind==='gale-end')ring(ctx,x,y-24,animated?10+29*p:19,.66*alpha,'#afffff');
+    if(kind==='ward-hit')ring(ctx,x,y-34,animated?27+22*p:37,.85*alpha,'#defad5');
+    if(kind==='ward-end')ring(ctx,x,y-17,animated?44+25*p:48,.6*alpha,'#83d8bd');
+    if(kind==='defeat'&&full)ring(ctx,x,y,animated?12+44*p:28,.55*alpha,'#ffe7ae');
     if(kind==='cast'&&full)pool(ctx,x,y-43,65,48,'#a4fce3',.50*alpha);
     if(kind==='dash'&&animated&&full)pool(ctx,x,y-4,53+34*p,10+8*p,'#e2c99a',.35*alpha);
     if(kind==='enemy-swipe'&&full)pool(ctx,x,y,event.heavy?80:53,event.heavy?57:33,'#f18b64',.52*alpha);
