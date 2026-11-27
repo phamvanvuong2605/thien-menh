@@ -46,3 +46,21 @@ Một mục tiêu khó 1 cho 25 EXP. Hạ lần đầu cả hai đối thủ nâ
 - Lạc Diệp Trảm tầm 126, +4 công kích mỗi mục tiêu, chi phí 2, hồi 3,8 giây. Thiên Lôi tầm 386 và bán kính 82, +5 công kích, choáng 0,94 giây, chi phí 3, hồi 7,6 giây. Hàn Băng tầm 380 và bán kính 98, +1 công kích, giảm 46% tốc độ trong 3,1 giây, chi phí 2, hồi 6,2 giây.
 - Trạng thái cùng tên giữ hạn xa hơn. Choáng dừng hành động và kéo dài nhịp nghỉ ít nhất 0,18 giây sau khi tỉnh. Chậm chỉ tác động dịch chuyển và vẫn đếm thời gian khi bị choáng.
 - Thưởng quái giữ giới hạn lần đầu. Người chơi cấp 1 có thể giữ linh lực và dùng liên kích với né. Tự chiến tiết kiệm giữ tối thiểu 4 linh lực, mỗi lần bật kéo dài tối đa 24 giây.
+
+## Cảnh giới 0.3.3
+
+- Tu vi = EXP từ khoản thưởng mục tiêu và cột mốc đủ ghi nhận + 2 × số phút tròn tập trung đã xác nhận + min(18, 3 × số điểm Tâm cảnh tăng qua mục tiêu). Công thức dùng tổng thời gian đã lưu và cả lịch sử mục tiêu còn ghi nhận. EXP chiến đấu, linh thạch và số dư linh lực nằm ngoài công thức.
+- Nhập Luyện Khí cần ít nhất 145 tu vi và một trong ba đường. Bốn khoản thưởng mục tiêu, hoặc 70 phút, hoặc hai khoản thưởng và 30 phút. Với đường chỉ tập trung, ngưỡng tu vi thực tế đạt từ 73 phút. Một khoản đóng góp chỉ ghi tiến độ mà chưa trao thưởng không được tính thêm.
+- Tính mốc Sơ kỳ, Trung kỳ, Hậu kỳ và Viên mãn tại 145, 240, 390 và 560 tu vi. Mốc tu vi lúc nhập đạo là giá trị tối thiểu để hiển thị giai đoạn Luyện Khí. Hoàn tác sửa lại căn cơ hiện tại. Cảnh giới và lựa chọn đã xác nhận được giữ.
+- Thưởng lần đầu +4 sinh mệnh và +1 phòng ngự. Công kích, EXP, linh lực, đồ đeo và cơ hội thưởng quái giữ theo công thức cũ. Ở cấp 2 với phòng ngự cơ bản 3, đòn công kích 13 của Trúc Lâm Yêu gây 10 sát thương trước nhập đạo và 9 sau nhập đạo khi không dùng Hộ Thể.
+- Tâm cảnh phản ánh điểm của nhân vật. Dữ liệu này chỉ dùng trong game.
+
+Mô phỏng dùng giao dịch thêm và hoàn thành mục tiêu, đồng hồ tích lũy mỗi phút rồi xác nhận. Giả định ưu tiên Vừa, lĩnh vực Học tập, chưa có thưởng chiến đấu và chưa tiêu linh lực.
+
+| Nhịp thử | Mỗi ngày có hoạt động | Lần đầu đủ căn cơ | Tu vi | Cấp | Linh lực |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Ít thời gian | 1 việc rất dễ và 5 phút | Ngày hoạt động thứ 8 | 160 | 2 | 56 |
+| Đều đặn | 1 việc dễ và 10 phút | Ngày hoạt động thứ 4 | 180 | 2 | 40 |
+| Nhiều hoạt động | 2 việc độ khó 2 và 20 phút | Ngày hoạt động thứ 2 | 280 | 4 | 48 |
+
+Đây là kết quả của các kịch bản kiểm thử. Ngày hoạt động có thể cách nhau. Căn cơ đủ là điều kiện mở đột phá bất kể lịch đăng nhập.

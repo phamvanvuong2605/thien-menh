@@ -1,3 +1,5 @@
+import {realmRank} from '../game/realms.js';
+import {realmReel,realmRite} from './realms.js';
 import {martialOf} from '../game/martial.js';
 import {mountGrove} from './grove/scene.js';
 import {character,inventory} from '../game/character.js';
@@ -27,7 +29,7 @@ const worldDialog=document.querySelector('#village-panel');
 let profileUI, journeyTab='today';
 const focusUI={client:crypto.randomUUID(),task:'',quiet:false,result:''};
 const cultivating=()=>state.timer?.phase==='focus'&&focusRunning(state.timer);
-let village, grove, groveId, openPanel='', trackerOpen=true, cameraView='normal', returnView='normal';
+let village, grove, groveId, realmRitual, openPanel='', trackerOpen=true, cameraView='normal', returnView='normal';
 const toast=document.querySelector('#toast');
 const picker=document.querySelector('#import');
 let state=fresh(), screen='home', failed=false, localDay=today(), toastTimeout, ticking=false, clockDirty=false;
@@ -69,10 +71,18 @@ function render() {
   animationScreen=view;
   main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?views[screen](state,screen==='tasks'?journeyTab:prefs,focusUI):welcome();
   setWorldTime(new Date(),prefs);
+  if(realmRitual&&(view!=='home'||failed||state.realm?.at!==realmRitual.at))realmRitual=null;
   if (view==='home'&&!failed) {
+    if(realmRitual){
+      const world=main.querySelector('.village-world');
+      world.dataset.rite='running';
+      world.querySelector('.village-hud').inert=true;
+      world.insertAdjacentHTML('beforeend',realmReel());
+    }
     mountVillage();
     applyCameraView();
     main.querySelector('[data-tracker]').open=trackerOpen;
+    if(realmRitual)main.querySelector('[data-action="realm-skip"]').focus({preventScroll:true});
   }
   if(view==='grove'&&!failed){
     mountGroveView();
@@ -121,6 +131,12 @@ async function dispatch(action,next,origin) {
     });
     const beforeMeters=Array.from(document.querySelectorAll('[data-reward="xp"] progress,.hud-profile .hp progress'),bar=>bar.value);
     state=result.state;
+    const breakthrough=action.type==='realmBreakthrough'&&!!result.message;
+    if(breakthrough){
+      if(dialog.open)dialog.close();
+      if(worldDialog.open)worldDialog.close();
+      realmRitual={at:state.realm.at,rank:realmRank(state),elapsed:0,message:result.message};
+    }
     if(action.type==='focusStart'||action.type==='rest'){focusUI.result='';focusUI.quiet=false;}
     if(action.type==='focusConfirm'&&result.message){focusUI.result='focus:'+action.id;focusUI.quiet=false;}
     if (next) screen=next;
@@ -142,7 +158,7 @@ async function dispatch(action,next,origin) {
     if (reward.level) cue('level');
     else if (reward.xp>0) cue('reward');
     else if (action.type==='turn') cue('strike');
-    notify(result.message);
+    if(!breakthrough)notify(result.message);
     if (action.type==='turn' && reward.added.length) {
       clearTimeout(chestTimer);
       const item=reward.added[0];
@@ -192,12 +208,38 @@ function mountGroveView(){
     void dispatch({type:'groveLeave',id},'map');
   }
 }
+function finishRitual(){
+  if(!realmRitual)return;
+  const message=realmRitual.message;
+  realmRitual=null;
+  village?.endRitual();
+  const world=main.querySelector('.village-world');
+  if(world){
+    delete world.dataset.rite;
+    world.querySelector('.village-hud').inert=false;
+    world.querySelector('.realm-reel')?.remove();
+    world.querySelector('.village-canvas')?.focus({preventScroll:true});
+  }
+  notify(message);
+}
+function ritualFrame(caption,done){
+  if(done){finishRitual();return;}
+  const label=main.querySelector('[data-rite-caption]');
+  if(!label||label.textContent===caption)return;
+  label.textContent=caption;
+  if(caption==='Linh khí hội tụ')cue('rite-wind');
+  if(caption.startsWith('Luyện Khí'))cue('rite');
+}
+window.addEventListener('keydown',event=>{
+  if(realmRitual&&event.key==='Escape'){event.preventDefault();finishRitual();}
+});
 function mountVillage() {
   const canvas=main.querySelector('.village-canvas');
   const identity=positionIdentity(state.profile);
   try {
     village=createVillage(canvas,{
       location:readPosition(localStorage,identity),
+      realm:state.realm?.id==='qi',ritual:realmRitual,onRitual:ritualFrame,
       view:cameraView,onLeaveScenic:()=>toggleScenic(),
       style:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:outfitOf(state.profile),
       onMove:p=>{try {localStorage.setItem('thien-menh.position.'+identity,JSON.stringify(p));} catch {}},
@@ -208,7 +250,7 @@ function mountVillage() {
         button.hidden=!place;
         if(place) button.textContent='Tương tác · '+place.name;
       },
-      blocked:()=>dialog.open||worldDialog.open,
+      blocked:()=>dialog.open||worldDialog.open||!!realmRitual,
       minimap:main.querySelector('[data-world-minimap]')
     });
     if(cultivating()){
@@ -297,9 +339,9 @@ function goToPlace(place) {
   sound(true);
   cue(place.panel==='landmark'?'landmark':place.npc?'greet':'click');
   if(place.panel==='landmark'){
-    modal(placeMarkup(place,true));
+    modal(placeMarkup(place,true,null,state));
   } else if(place.npc || place.panel==='square'){
-    modal(placeMarkup(place,true,climate(prefs)));
+    modal(placeMarkup(place,true,climate(prefs),state));
   } else if(place.panel==='character') showWorldPanel('character');
   else navigate(place.panel);
 }
@@ -319,6 +361,7 @@ function download(raw,name) {
 }
 function navigate(next) {
   if(next==='grove'||screen==='grove'||!Object.hasOwn(views,next))return;
+  if(next!=='focus')focusUI.rite=false;
   if(screen==='home'&&state.profile&&inWorldPanel(next)) return showWorldPanel(next);
   if(worldDialog.open) worldDialog.close();
   openPanel='';
@@ -339,6 +382,21 @@ document.addEventListener('click',async event=>{
   const origin={x:rect.left+rect.width/2,y:rect.top+rect.height/2};
   const task=state.tasks.find(t=>t.id===id);
   switch(action) {
+    case 'realm-skip': return finishRitual();
+    case 'realm-visit':
+      if(screen==='grove')return;
+      if(worldDialog.open)worldDialog.close();
+      return modal(realmRite(state));
+    case 'realmTrace':
+      if(await dispatch({type:action}))modal(realmRite(state));
+      return;
+    case 'realm-focus':
+      if(dialog.open)dialog.close();
+      focusUI.rite=true;
+      return navigate('focus');
+    case 'realm-martial':
+      if(dialog.open)dialog.close();
+      return navigate('martial');
     case 'martialLearn': return dispatch({type:action,id});
     case 'grove-backup': return download(localStorage.getItem(PRE_GROVE_BACKUP),'thien-menh-truoc-thanh-truc-lam.json');
     case 'nav': return navigate(target);
@@ -475,6 +533,7 @@ document.addEventListener('submit',async event=>{
       return;
     }
     const action=({
+      'realm-breakthrough':{type:'realmBreakthrough',insight:data.insight},
       create:{type,...data}, task:{type:id?'edit':'add',id,data}, delete:{type,id},
       advance:{type:'complete',id,amount:data.amount}, decrease:{type:'undo',id,amount:data.amount},
       focus:{type:'focusStart',minutes:data.minutes,mode:data.mode,rest:data.rest,task:data.task},rest:{type,minutes:data.minutes},
@@ -485,7 +544,7 @@ document.addEventListener('submit',async event=>{
     })[type];
     if(type==='task'&&!id)journeyTab=data.period==='long'?'goals':data.period==='weekly'?'week':
       ['weekdays','interval','monthly'].includes(data.period)?'habits':'today';
-    const next=type==='task'&&screen!=='home'?'tasks':null;
+    const next=type==='realm-breakthrough'?'home':type==='task'&&screen!=='home'?'tasks':null;
     if (await dispatch(action,next)) {
       const wasOpen=dialog.open;
       if (wasOpen) dialog.close();

@@ -5,7 +5,7 @@
 - Nghi thức ngồi thiền diễn ra dưới Linh Thụ Bạch Hoa với camera, linh khí, cánh hoa và pháp trận. Có bỏ qua và giảm chuyển động.
 - Ngộ Linh ghi lời cảm ngộ và thành công một lần. Sau nhập đạo, Dấu mạch Bạch Hoa mở thêm đường học Hàn Băng và lối vào Dẫn khí.
 - Hồ sơ thêm bảng Cảnh giới với ba đường đủ căn cơ. HUD hiển thị danh xưng theo bản lưu.
-- Tách cấp độ, tu vi và linh lực. Căn cơ dùng tiến độ mục tiêu và thời gian tập trung đã được ghi nhận.
+- Tách cấp độ, tu vi và linh lực. Căn cơ dùng tiến độ mục tiêu và thời gian tập trung đã được ghi nhận. Kiểm tra ba nhịp chơi và tương thích hồ sơ cũ.
 
 ## 0.3.1 · Võ học và pháp thuật
 

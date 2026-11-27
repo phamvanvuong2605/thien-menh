@@ -164,3 +164,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 - Nghi thức phát trong Canvas tại Linh Thụ Bạch Hoa với sprite ngồi thiền, camera, vòng linh khí, cánh hoa và danh xưng. Nút bỏ qua và Escape bỏ qua phần trình diễn. Tải lại giữ kết quả đã ghi. Người giữ đèn đổi lời thoại; vòng linh khí nhỏ đi theo lữ khách trong làng.
 - 63 kiểm thử Node. Chất lượng hoạt ảnh trên trình duyệt còn cần kiểm tra trực tiếp vì relay preview không mở.
+
+## Phiên 0.3.3 · Nhóm 5
+
+- 66 bài kiểm thử Node ở múi giờ mặc định và Asia/Bangkok. Ba mô phỏng dùng giao dịch nhiệm vụ và Bế quan, đạt điều kiện ở ngày hoạt động thứ 8, 4 và 2. Bản lưu cũ đủ thời gian có thể nhập đạo trực tiếp. Kịch bản thua Thanh Trúc Lâm kết thúc đúng và không ghi thưởng mới.
+- Kiểm tra DOM và Canvas chạy luồng Võ học, đổi ô, thi triển bằng số, chặn trong ô nhập và hộp thoại, giành lại điều khiển. Luồng Ngộ Linh đi qua các khung hình, đổi danh xưng, đọc dữ liệu đã ghi giữa nghi thức, bỏ qua, giảm chuyển động và mở Dẫn khí.
+- Preview Sites báo quá hạn mở relay 4173. Kết quả trên không thay cho duyệt trực quan hoặc thao tác trên điện thoại thật. Hướng dẫn chạy bản phát hành nằm trong README.

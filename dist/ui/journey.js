@@ -115,7 +115,9 @@ function journal(s,d){
   const day=today(d),oldNotes=Object.entries(s.diary).filter(([key])=>key!==day).sort(([a],[b])=>b.localeCompare(a));
   return summaryMarkup(s,d)+'<form class="panel journey-diary" data-form="diary"><label for="diary-notes">Ghi lại hôm nay</label>'+
     '<textarea name="text" id="diary-notes" maxlength="1400" rows="3" placeholder="Điều gì đáng nhớ hôm nay?">'+esc(s.diary[day]??'')+'</textarea>'+
-    '<button type="submit" class="primary">Lưu nhật ký</button></form>'+statsMarkup(s,d)+
+    '<button type="submit" class="primary">Lưu nhật ký</button></form>'+
+    (s.realm?'<article class="panel block"><h3>Ngộ Linh</h3><p>Đã nhập Luyện Khí với '+s.realm.foundation.tuvi+' tu vi.</p>'+
+      (s.realm.traceAt?'<p>Đã ghi Dấu mạch Bạch Hoa.</p>':'')+'</article>':'')+statsMarkup(s,d)+
     (oldNotes.length?'<section class="panel journey-stats"><h2>Ghi chép trước đây</h2>'+oldNotes.map(([date,note])=>
       '<details><summary>'+formatDate(date)+'</summary><p class="diary-saved">'+esc(note)+'</p></details>').join('')+'</section>':'')+
     '<details class="panel journey-stats"><summary>Lịch sử hoạt động</summary><ul>'+s.log.slice(0,30).map(item=>

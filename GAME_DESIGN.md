@@ -94,3 +94,11 @@ Liên kích theo nhịp chuẩn bị, chạm đòn, thu chiêu. Người chơi c
 Mở Võ học từ bản đồ để học và gắn chiêu. Kiếm kích và Thanh Vân Bộ giữ ô 1 và 4; các ô khác có thể hoán đổi. Tự chiến có bốn chính sách và chỉ dùng chiêu được cho phép. Bấm di chuyển hoặc ra chiêu để giành lại điều khiển.
 
 Tham khảo nguyên lý từ [phản hồi và khả năng đọc hiệu ứng Diablo IV](https://news.blizzard.com/en-us/article/23746639/diablo-iv-quarterly-updatedecember-2021), [nhịp võ học Lost Ark](https://www.playlostark.com/en-us/news/articles/breaker-breakdown) và [ngắt động tác trong Where Winds Meet](https://www.wherewindsmeetgame.com/news/official/1113PathBalance.html). Tư thế, quy tắc và hình ảnh của Thiên Mệnh được xây dựng riêng.
+
+## Phiên 0.3.3 · Ngộ Linh và cảnh giới
+
+Căn cơ dùng EXP từ công việc đã ghi nhận, số phút Bế quan xác nhận và đóng góp nhỏ của Tâm cảnh. Tu vi giữ nguyên khi tiêu linh lực. Cấp độ giữ công thức EXP tổng. Các đường nhập đạo dùng mục tiêu, tập trung hoặc kết hợp. Phàm Nhân dùng các hệ thống hiện có và chủ động chọn thời điểm nhập đạo.
+
+Người giữ đèn dẫn lữ khách đến Linh Thụ Bạch Hoa. Lời cảm ngộ ghi ý định Sức mạnh, Tri thức, Tự do hoặc Hòa hợp. Chọn chủ động đột phá khi đủ căn cơ luôn thành công. Cảnh giới, lựa chọn và số tu vi lúc nhập đạo được ghi trước khi chạy trình diễn. Bỏ qua, tải lại hoặc xác nhận trùng vẫn giữ một dấu mốc. Cảnh giới đã đạt được lưu kể cả khi hoàn tác mục tiêu về sau.
+
+Luyện Khí thêm sinh mệnh và phòng ngự, danh xưng, lớp linh khí, lời thoại và Dấu mạch Bạch Hoa. Dấu mạch cho phép ghi manh mối và tiếp cận Hàn Băng Quyết qua Võ học. Lối Tĩnh tu dẫn khí dùng chung tài nguyên và cách xác nhận của Bế quan. Bốn giai đoạn Luyện Khí biểu thị các mốc tu vi. Trúc Cơ về sau sẽ cần một trải nghiệm riêng.

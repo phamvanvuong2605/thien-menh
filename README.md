@@ -57,3 +57,7 @@ Hoàn thành một mục tiêu, đeo **Mộc Kiếm** trong **Túi đồ**, rồ
 ### Võ học
 
 Chọn **Khám phá → Võ học** để xem điều kiện học, hoán đổi phím của kỹ năng đã học và chọn chính sách tự chiến. **1** nối ba đòn Kiếm kích; **Space / 4** là Thanh Vân Bộ. Các phím còn lại theo ô bạn gắn. Khi dùng lôi hoặc băng, chọn tên đối thủ hoặc chạm điểm trên bãi đất rồi thi triển.
+
+## Nhập Luyện Khí
+
+Mở **Nhân vật → Cảnh giới** để theo dõi căn cơ và các đường nhập đạo. Khi đã đủ điều kiện, chọn **Gặp Người giữ đèn** hoặc nói chuyện tại **Linh Thụ Bạch Hoa**. Chọn một lời cảm ngộ và bấm **Chủ động đột phá**. Bạn có thể xem nghi thức hoặc bấm **Bỏ qua hoạt ảnh**. Mở lại tab Cảnh giới để thấy danh xưng và xem **Dấu mạch Bạch Hoa**.

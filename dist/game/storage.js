@@ -1,3 +1,4 @@
+import {validRealm} from './realms.js';
 import {validMartial} from './martial.js';
 import {validFocusGrant,validateFocus} from './focus-save.js';
 import {canWear} from './identity.js';
@@ -56,6 +57,7 @@ export function decode(raw) {
     }
   }
   requireValid(s.martial===undefined||(s.profile&&validMartial(s.martial)));
+  requireValid(s.realm===undefined||(s.profile&&validRealm(s.realm)));
   validateJourney(s,requireValid);
   for (const [slot,item] of Object.entries(s.equipped)) requireValid(inventory(s).includes(item) && items[item].slot===slot);
   validateFocus(s,requireValid);

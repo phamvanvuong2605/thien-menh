@@ -299,3 +299,20 @@ test('tự chiến chỉ chọn chiêu được phép và bảo toàn ngưỡng 
   f.auto=false;
   assert.equal(planGroveSkill(f,{mode:'defense',allowed:['ward']},ready),'');
 });
+
+test('đòn quái có thể hạ người chơi và đóng trận mà không phát thêm phần thưởng',()=>{
+  const f=createGroveFight(stats);
+  f.hero.hp=1;
+  f.foes[0].hp=0;
+  const wraith=f.foes[1];
+  Object.assign(wraith,{x:f.hero.x+95,y:f.hero.y});
+  ticks(f,1.00);
+  assert.equal(f.outcome,'defeat');
+  assert.equal(f.hero.hp,0);
+  const effects=takeGroveEvents(f);
+  assert.ok(effects.some(event=>event.kind==='fallen'));
+  assert.ok(!effects.some(event=>event.kind==='defeat'));
+  assert.equal(useGrove(f,'strike'),false);
+  ticks(f,3);
+  assert.deepEqual(takeGroveEvents(f),[]);
+});

@@ -87,3 +87,45 @@ test('nhịp nghi thức tăng sáng, hiện danh xưng rồi tắt và diễn r
   assert.equal(riteTitle(4.3,'Luyện Khí'), 'Luyện Khí');
   assert.equal(riteFade(ritualDuration),0);
 });
+
+function simulatePlan({goals,difficulty,minutes}){
+  const t=traveler();
+  for(let day=1;day<=14;day++){
+    const date=new Date(+start+(day-1)*86400000);
+    for(let i=0;i<goals;i++)t.goal(difficulty,'Học tập',date);
+    t.apply({type:'focusStart',minutes,client:'sim-tab'},date);
+    for(let i=1;i<=minutes;i++)t.apply({type:'tick',id:t.save.timer.id,client:'sim-tab'},new Date(+date+60000*i));
+    t.apply({type:'focusConfirm',id:t.save.timer.id,client:'sim-tab'},new Date(+date+60000*minutes+1000));
+    const p=realmProgress(t.save);
+    if(p.eligible)return {day,tuvi:p.foundation.tuvi,level:character(t.save).level,minutes:p.foundation.minutes,spirit:character(t.save).spirit};
+  }
+  return null;
+}
+
+test('mô phỏng ba thói quen và tính tài nguyên từ giao dịch thật',()=>{
+  const results=[
+    simulatePlan({goals:1,difficulty:0,minutes:5}),
+    simulatePlan({goals:1,difficulty:1,minutes:10}),
+    simulatePlan({goals:2,difficulty:2,minutes:20})
+  ];
+  assert.deepEqual(results.map(r=>r.day),[8,4,2]);
+  assert.deepEqual(results.map(r=>r.tuvi),[160,180,280]);
+  assert.deepEqual(results.map(r=>r.minutes),[40,40,40]);
+  assert.deepEqual(results.map(r=>r.level),[2,2,4]);
+  assert.deepEqual(results.map(r=>r.spirit),[56,40,48]);
+});
+test('bản cũ đi đường chỉ tập trung, Dấu mạch mở Hàn Băng mà không hạ cảnh giới khi tiêu linh lực',async()=>{
+  const {decode}=await import('../game/storage.js');
+  const initial=traveler().save;
+  const older=decode(JSON.stringify({...initial,seconds:73*60,spent:240}));
+  assert.ok(realmProgress(older).eligible);
+  const result=apply(older,{type:'realmBreakthrough',insight:'harmony'},start).state;
+  assert.equal(result.seconds,older.seconds);
+  assert.equal(result.spent,older.spent);
+  assert.equal(realmProgress(result).stage,'Sơ kỳ');
+  assert.throws(()=>apply(result,{type:'martialLearn',id:'frost'},start),/Điều kiện/);
+  const found=apply(result,{type:'realmTrace'},start).state;
+  const learned=apply(found,{type:'martialLearn',id:'frost'},start).state;
+  assert.ok(decode(JSON.stringify(learned)).martial.learned.includes('frost'));
+  assert.equal(character(learned).attack,character(older).attack);
+});

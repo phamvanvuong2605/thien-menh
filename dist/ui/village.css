@@ -319,3 +319,11 @@ nav.panel button>span{width:auto;color:inherit}
  .world-controls{max-width:100%}
  .hud-dock{padding-inline:.24rem}
 }
+
+.village-world[data-rite] .village-hud{visibility:hidden}
+.village-world[data-rite] .village-canvas{height:min(100%,100svh)}
+.realm-reel{position:absolute;z-index:20;inset:0 0 auto;height:min(100%,100svh);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(1rem,5vh,3rem) 1rem 1.15rem;pointer-events:none;background:linear-gradient(#0d1b17bf,transparent 25%,transparent 79%,#10221979)}
+.realm-reel>div{text-align:center;text-shadow:0 2px 13px #071613}
+.realm-reel .eyebrow{color:#cfbc8b}
+.realm-reel p{margin:.23rem 0;color:#fff0c9;font-family:var(--title);font-size:clamp(1.5rem,4.5vw,3.1rem);line-height:1.2}
+.realm-reel button{pointer-events:auto;background:#142822e9;border-color:#cbb482;color:#f7e5b8}

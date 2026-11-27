@@ -1,3 +1,5 @@
+import {realmRank} from '../game/realms.js';
+import {realmSheet} from './realms.js';
 import {avatars,items} from '../game/content.js';
 import {character} from '../game/character.js';
 import {appearance,canWear,identityProgress,milestones,outfitOf,outfits} from '../game/identity.js';
@@ -6,17 +8,17 @@ import {bar,button,esc} from './markup.js';
 import {equipmentSlots,qualityLegend} from './equipment.js';
 
 const journeys=new Intl.NumberFormat('vi-VN');
-const tabs={overview:'Hồ sơ',looks:'Ngoại hình',gear:'Trang bị',milestones:'Dấu mốc'};
+const tabs={overview:'Hồ sơ',looks:'Ngoại hình',gear:'Trang bị',milestones:'Dấu mốc',realm:'Cảnh giới'};
 const poses={idle:'Đứng',back:'Quay lưng',meditate:'Thiền'};
 const attributeInfo={
   'Thể chất':'Mục tiêu Sức khỏe tăng sinh mệnh tối đa và phòng ngự.',
   'Trí tuệ':'Ghi nhận mục tiêu Học tập. Hiện dùng để theo dõi quá trình rèn luyện.',
   'Năng lực':'Mục tiêu Công việc hoặc Tùy chỉnh góp điểm công kích.',
   'Ý chí':'Mục tiêu Kỷ luật góp công kích. Chỉ số tốc độ hiển thị trong hồ sơ; lượt đánh dùng thứ tự cố định.',
-  'Tâm cảnh':'Ghi nhận mục tiêu Tinh thần và Quan hệ xã hội. Hiện dùng để theo dõi quá trình rèn luyện.',
+  'Tâm cảnh':'Điểm từ mục tiêu Tinh thần và Quan hệ xã hội góp tu vi. Chỉ số này thuộc về nhân vật trong game.',
   'Tài phú':'Ghi nhận mục tiêu Tài chính. Đây là thuộc tính hành trình, tách khỏi linh thạch và chưa có hiệu ứng gameplay.'
 };
-const tracking=new Set(['Trí tuệ','Tâm cảnh','Tài phú','Tốc độ']);
+const tracking=new Set(['Trí tuệ','Tài phú','Tốc độ']);
 export const profileSelection=profile=>({tab:'overview',avatar:profile.avatar,outfit:outfitOf(profile),pose:'idle'});
 
 function attributes(state,c){
@@ -62,14 +64,14 @@ export function characterPanel(state,p=profileSelection(state.profile)){
   const pending=p.avatar!==state.profile.avatar||p.outfit!==outfitOf(state.profile);
   const view=p.tab==='looks'?wardrobe(state,p):p.tab==='gear'?
     '<section class="profile-sheet"><h3>Ô trang bị</h3>'+equipmentSlots(state)+qualityLegend()+'</section>':
-    p.tab==='milestones'?achievements(state):attributes(state,c);
+    p.tab==='milestones'?achievements(state):p.tab==='realm'?realmSheet(state):attributes(state,c);
   return '<section class="character-room" data-room-tab="'+p.tab+'" aria-label="Hồ sơ nhân vật">'+
     '<header class="character-header"><div>'+icon('portrait')+'<h2 id="character-title">Hồ sơ nhân vật</h2></div>'+
     button('Đóng','close-world','class="character-close" autofocus')+'</header>'+
     '<nav class="character-tabs" aria-label="Các mục hồ sơ">'+Object.entries(tabs).map(([id,label])=>
       button(label,'profile-tab','data-id="'+id+'" aria-pressed="'+(p.tab===id)+'"')).join('')+'</nav>'+
     '<div class="character-body"><section class="character-identity"><span class="eyebrow">'+journey.title+'</span><h3>'+esc(state.profile.name)+'</h3>'+
-    '<p class="character-rank">Phàm Nhân · Cấp '+c.level+'</p><dl><div><dt>Ngoại hình</dt><dd>'+state.profile.avatar+'</dd></div>'+
+    '<p class="character-rank">'+realmRank(state)+' · Cấp '+c.level+'</p><dl><div><dt>Ngoại hình</dt><dd>'+state.profile.avatar+'</dd></div>'+
     '<div><dt>Trang phục đang mặc</dt><dd>'+outfits[outfitOf(state.profile)].name+'</dd></div></dl>'+
     '<p class="character-story">'+appearance[state.profile.avatar].story+'</p>'+
     '<p class="character-weapon">'+(currentWeapon?art(currentWeapon,'character-weapon-art'):'')+
