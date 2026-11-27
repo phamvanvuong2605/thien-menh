@@ -174,3 +174,9 @@
 .realm-rules li[data-met=true]{border-color:#91bd87;color:#ddf0c9}
 .realm-rules li small{display:block}
 .realm-rules .glyph{width:20px;height:20px;flex:none;color:#dac690}
+.realm-dialog h2{color:#f3dca7}
+.realm-dialog fieldset{border:1px solid #7c937091;border-radius:6px;padding:.5rem .65rem;margin:.7rem 0}
+.realm-dialog legend{color:#d8c190;padding:0 .35rem}
+.realm-answer{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.62rem;padding:.43rem .25rem;color:#e7ead7}
+.realm-answer span,.realm-answer small{display:block}
+.realm-answer input{accent-color:#8bbd9e}

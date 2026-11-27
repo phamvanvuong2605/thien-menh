@@ -39,7 +39,7 @@ function profile(s,c,hud=false) {
 function menu(s,screen,hud=false) {
   const isUnlocked=key=>{
     if (key==='bag') return hud || inventory(s).length;
-    if (key==='log') return s.grants['battle:0']||s.grants['grove:wolf']||s.grants['grove:wraith'];
+    if (key==='log') return s.grants['battle:0']||s.grants['grove:wolf']||s.grants['grove:wraith']||s.realm;
     return true;
   };
   const links=navigation.filter(([key])=>(!hud||key!=='home')&&(isUnlocked(key)||screen===key)).map(([key,label])=>

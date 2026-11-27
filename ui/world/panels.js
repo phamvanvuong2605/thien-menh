@@ -1,3 +1,5 @@
+import {realmProgress} from '../../game/realms.js';
+import {button} from '../markup.js';
 import {residentLine} from './routines.js';
 import {icon} from '../art.js';
 import {esc,views} from '../views.js';
@@ -9,15 +11,18 @@ export function panelMarkup(screen,state,prefs,journeyTab,focusUI) {
     views[screen](state,screen==='tasks'?journeyTab:prefs,focusUI);
 }
 const portraits={elder:'elder',market:'merchant',shrine:'keeper',forge:'smith'};
-export function placeMarkup(place,unlocked,climate) {
+export function placeMarkup(place,unlocked,climate,state) {
+  const progress=state?realmProgress(state):null;
+  const rite=progress?button(progress.record?'Dấu mạch Bạch Hoa':'Hỏi về Ngộ Linh','realm-visit'):'';
+
   if(place.panel==='landmark'){
     const action=unlocked?'<button class="primary" type="button" data-action="place-panel" data-target="focus">Tĩnh tu dưới tán cây</button>':
       '<button class="primary" type="button" data-action="place-panel" data-target="tasks">Mở sổ mục tiêu</button>';
-    return '<h2>'+esc(place.name)+'</h2><p>Người trong thôn buộc một dải lụa đỏ lên cành sau mỗi lời hứa đã giữ. Dưới gốc cây, tiếng suối nghe rõ hơn tiếng bước chân.</p><div class="row-actions">'+action+'<button type="button" data-action="close">Rời gốc cây</button></div>';
+    return '<h2>'+esc(place.name)+'</h2><p>Người trong thôn buộc một dải lụa đỏ lên cành sau mỗi lời hứa đã giữ. Dưới gốc cây, tiếng suối nghe rõ hơn tiếng bước chân.</p><div class="row-actions">'+action+rite+'<button type="button" data-action="close">Rời gốc cây</button></div>';
   }
   if (!place.npc) return '<h2>Quảng trường</h2><p>Đường đá qua quảng trường nối bảng nhiệm vụ, lò rèn và cổng làng. Khi đến gần một địa điểm, nhấn E hoặc chọn nút tương tác.</p><button type="button" data-action="close">Tiếp tục</button>';
   const portrait='<img class="place-portrait" src="/assets/cinematic/'+portraits[place.id]+'-portrait.webp" width="96" height="118" alt="">';
   const cta=unlocked?'<button class="primary" type="button" data-action="place-panel" data-target="'+place.panel+'">'+place.cta+'</button>':'<p class="detail">Hãy đánh bại Vụ Hồ để mở chế độ tĩnh tu.</p>';
-  return '<article class="place-dialog">'+portrait+'<div><h2>'+esc(place.npc)+'</h2><p>'+esc(residentLine(place,climate))+'</p>'+
-    '<div class="row-actions">'+cta+'<button type="button" data-action="close">Rời đi</button></div></div></article>';
+  return '<article class="place-dialog">'+portrait+'<div><h2>'+esc(place.npc)+'</h2><p>'+esc(place.id==='shrine'&&progress?.record?'Linh khí đã theo nhịp thở của ngươi, lữ khách Luyện Khí. Khi Bạch Hoa rụng, hãy lắng nghe dưới rễ cây.':residentLine(place,climate))+'</p>'+
+    '<div class="row-actions">'+cta+(place.id==='shrine'?rite:'')+'<button type="button" data-action="close">Rời đi</button></div></div></article>';
 }

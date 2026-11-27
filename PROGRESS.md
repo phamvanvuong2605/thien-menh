@@ -154,3 +154,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 - Bản lưu v2 chấp nhận hồ sơ cũ và kiểm tra hồ sơ cảnh giới mới. HUD dùng danh xưng tính từ hồ sơ. Tab Cảnh giới cho thấy tu vi, từng đường đủ căn cơ và mốc nhỏ tiếp theo khi đã nhập đạo.
 - 61 kiểm thử Node.
+
+## Phiên 0.3.3 · Nhóm 3
+
+- Ngộ Linh mở từ Linh Thụ Bạch Hoa, Người giữ đèn và tab Cảnh giới. Lữ khách chọn lời cảm ngộ, chủ động xác nhận và nhận thuộc tính đúng một lần. Sau đó có thể ghi Dấu mạch, dùng lối Dẫn khí và học Hàn Băng nếu muốn.
+- 62 kiểm thử Node, gồm hành trình không giao chiến, đọc lại, nhận một lần và phản hồi trong nhật ký.

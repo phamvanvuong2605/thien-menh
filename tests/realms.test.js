@@ -47,3 +47,32 @@ test('đọc bản lưu chưa có cảnh giới và từ chối mốc nhập đ�
   assert.match(realmSheet(legacy),/0 \/ 70 phút/);
   assert.throws(()=>decode(JSON.stringify({...legacy,realm:{id:'qi',insight:'unknown'}})),/không hợp lệ/);
 });
+
+test('đột phá chủ động, không chiến đấu, giữ thành tựu và chỉ ghi một lần',async()=>{
+  const {decode}=await import('../game/storage.js');
+  const {views}=await import('../ui/views.js');
+  const {realmRite}=await import('../ui/realms.js');
+  const t=traveler();
+  assert.throws(()=>t.apply({type:'realmBreakthrough',insight:'knowledge'}),/chưa đủ/);
+  for(let i=0;i<4;i++)t.goal(2);
+  assert.match(realmRite(t.save),/Chủ động đột phá/);
+  assert.throws(()=>t.apply({type:'realmBreakthrough',insight:'oops'}),/Chọn/);
+  const before=t.save,c=character(before);
+  t.apply({type:'realmBreakthrough',insight:'knowledge'});
+  const ready=decode(JSON.stringify(t.save));
+  assert.equal(ready.realm.insight,'knowledge');
+  assert.equal(realmProgress(ready).stage,'Sơ kỳ');
+  assert.equal(character(ready).spirit,c.spirit);
+  assert.equal(character(ready).hp,c.hp+4);
+  assert.equal(character(ready).defense,c.defense+1);
+  assert.deepEqual(ready.tasks,before.tasks);
+  assert.deepEqual(ready.grants,before.grants);
+  assert.equal(t.apply({type:'realmBreakthrough',insight:'harmony'}).message,'');
+  assert.match(views.home(ready),/Luyện Khí · Sơ kỳ/);
+  assert.match(views.tasks(ready,'journal'),/Đã nhập Luyện Khí/);
+  assert.match(realmRite(ready),/Ghi dấu mạch/);
+  const first=t.apply({type:'realmTrace'});
+  assert.ok(first.state.realm.traceAt);
+  assert.equal(t.apply({type:'realmTrace'}).state,first.state);
+  assert.match(realmRite(decode(JSON.stringify(first.state))),/Tĩnh tu dẫn khí/);
+});

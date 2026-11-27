@@ -39,3 +39,21 @@ export function validRealm(realm){
   return !!f&&[f.tuvi,f.goals,f.minutes].every(nonnegative)&&readyFoundation(f)&&
     (realm.traceAt===undefined||timestamp(realm.traceAt)&&Date.parse(realm.traceAt)>=Date.parse(realm.at));
 }
+
+export const realmActions=new Set(['realmBreakthrough','realmTrace']);
+export function applyRealm(s,action,date){
+  if(action.type==='realmTrace'){
+    if(!s.realm)throw Error('Cần nhập Luyện Khí để đọc mạch linh khí.');
+    if(s.realm.traceAt)return null;
+    s.realm.traceAt=new Date(Math.max(+date,Date.parse(s.realm.at))).toISOString();
+    return 'Đã ghi Dấu mạch Bạch Hoa và mở đường học Hàn Băng Quyết.';
+  }
+  if(s.realm)return null;
+  const {insight}=action;
+  if(!Object.hasOwn(realmInsights,insight))throw Error('Chọn một lời cảm ngộ trước khi nhập đạo.');
+  const foundation=foundationOf(s);
+  if(!readyFoundation(foundation))throw Error('Căn cơ chưa đủ để nhập Luyện Khí.');
+  s.realm={id:'qi',at:date.toISOString(),insight,
+    foundation:{tuvi:foundation.tuvi,goals:foundation.goals,minutes:foundation.minutes}};
+  return 'Ngộ Linh · Nhập Luyện Khí · Cảm ngộ '+realmInsights[insight].name+'.';
+}

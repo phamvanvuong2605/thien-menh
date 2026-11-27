@@ -1,3 +1,4 @@
+import {realmRite} from './realms.js';
 import {martialOf} from '../game/martial.js';
 import {mountGrove} from './grove/scene.js';
 import {character,inventory} from '../game/character.js';
@@ -297,9 +298,9 @@ function goToPlace(place) {
   sound(true);
   cue(place.panel==='landmark'?'landmark':place.npc?'greet':'click');
   if(place.panel==='landmark'){
-    modal(placeMarkup(place,true));
+    modal(placeMarkup(place,true,null,state));
   } else if(place.npc || place.panel==='square'){
-    modal(placeMarkup(place,true,climate(prefs)));
+    modal(placeMarkup(place,true,climate(prefs),state));
   } else if(place.panel==='character') showWorldPanel('character');
   else navigate(place.panel);
 }
@@ -319,6 +320,7 @@ function download(raw,name) {
 }
 function navigate(next) {
   if(next==='grove'||screen==='grove'||!Object.hasOwn(views,next))return;
+  if(next!=='focus')focusUI.rite=false;
   if(screen==='home'&&state.profile&&inWorldPanel(next)) return showWorldPanel(next);
   if(worldDialog.open) worldDialog.close();
   openPanel='';
@@ -339,6 +341,20 @@ document.addEventListener('click',async event=>{
   const origin={x:rect.left+rect.width/2,y:rect.top+rect.height/2};
   const task=state.tasks.find(t=>t.id===id);
   switch(action) {
+    case 'realm-visit':
+      if(screen==='grove')return;
+      if(worldDialog.open)worldDialog.close();
+      return modal(realmRite(state));
+    case 'realmTrace':
+      if(await dispatch({type:action}))modal(realmRite(state));
+      return;
+    case 'realm-focus':
+      if(dialog.open)dialog.close();
+      focusUI.rite=true;
+      return navigate('focus');
+    case 'realm-martial':
+      if(dialog.open)dialog.close();
+      return navigate('martial');
     case 'martialLearn': return dispatch({type:action,id});
     case 'grove-backup': return download(localStorage.getItem(PRE_GROVE_BACKUP),'thien-menh-truoc-thanh-truc-lam.json');
     case 'nav': return navigate(target);
@@ -475,6 +491,7 @@ document.addEventListener('submit',async event=>{
       return;
     }
     const action=({
+      'realm-breakthrough':{type:'realmBreakthrough',insight:data.insight},
       create:{type,...data}, task:{type:id?'edit':'add',id,data}, delete:{type,id},
       advance:{type:'complete',id,amount:data.amount}, decrease:{type:'undo',id,amount:data.amount},
       focus:{type:'focusStart',minutes:data.minutes,mode:data.mode,rest:data.rest,task:data.task},rest:{type,minutes:data.minutes},
@@ -485,7 +502,7 @@ document.addEventListener('submit',async event=>{
     })[type];
     if(type==='task'&&!id)journeyTab=data.period==='long'?'goals':data.period==='weekly'?'week':
       ['weekdays','interval','monthly'].includes(data.period)?'habits':'today';
-    const next=type==='task'&&screen!=='home'?'tasks':null;
+    const next=type==='realm-breakthrough'?'home':type==='task'&&screen!=='home'?'tasks':null;
     if (await dispatch(action,next)) {
       const wasOpen=dialog.open;
       if (wasOpen) dialog.close();

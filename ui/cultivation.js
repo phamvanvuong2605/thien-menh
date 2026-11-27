@@ -92,7 +92,7 @@ function soundControls(s,prefs){
 export function focus(s,prefs={},ui={}){
   const t=s.timer,daily=dailySummary(s),seconds=t?timerDisplay(t,Date.now()):1500;
   const minutes=t?(t.status==='review'?Math.floor(checkedMilliseconds(t,Date.now())/60000):t.duration):25;
-  const title=t?.phase==='rest'?'Tĩnh dưỡng':'Bế quan';
+  const title=t?.phase==='rest'?'Tĩnh dưỡng':ui.rite&&s.realm?.traceAt?'Dẫn khí Bạch Hoa':'Bế quan';
   const source=heroSrc(s.profile.avatar,'meditate',outfitOf(s.profile));
   const quiet=Boolean(ui.quiet&&t?.status==='running');
   const motes='<div class="focus-glints" aria-hidden="true">'+Array.from({length:7},(_,i)=>'<i style="--x:'+(18+i*11)+'%;--shift:'+(i%2?1:-1)+';--delay:-'+(i*1.2)+'s"></i>').join('')+'</div>';
