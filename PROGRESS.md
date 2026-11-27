@@ -138,3 +138,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 - Giao diện Võ học có tầm, hiệu quả, thời gian hồi, chi phí và điều kiện học. Lĩnh ngộ được lưu. Thanh kỹ năng có bảy ô, trong đó 1 và 4 giữ đánh thường và né.
 - 57 kiểm thử Node. Có kiểm tra từ chối chiêu chưa học ở sổ linh lực, khóa ô, hoán đổi và đọc lại cấu hình từ bản lưu.
+
+## Phiên 3.1 · Nhóm 5
+
+- Tự chiến chỉ dùng chiêu đã chọn và gắn. Dừng khi điều khiển tay, rời tab hoặc quá 24 giây. Tiết kiệm giữ 4 linh lực. Phòng thủ ưu tiên Hộ Thể khi đòn đang tới.
+- Âm thanh chiến đấu tổng hợp chạy tại thời điểm phát sự kiện, tuân thủ âm lượng, quyền phát và tắt tiếng. 58 kiểm thử Node; giới hạn cổng xem trước được ghi ở Nhóm 1.
+- Ngự Kiếm Thuật để lại cho một phiên có đủ ngân sách hoạt ảnh và cân bằng.

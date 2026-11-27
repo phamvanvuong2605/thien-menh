@@ -1,5 +1,6 @@
 import {groveCombo,groveSkills} from '../../game/content.js';
-import {fixedMartialSlot,knowsMartial,martialOf,martialUnlocks} from '../../game/martial.js';
+import {autoModes} from '../../game/grove-auto.js';
+import {defaultGroveAuto,fixedMartialSlot,knowsMartial,martialOf,martialUnlocks} from '../../game/martial.js';
 import {icon} from '../art.js';
 import {button} from '../markup.js';
 
@@ -26,7 +27,7 @@ function effect(id,skill){
   return 'Công kích +'+skill.bonus;
 }
 export function martial(s){
-  const {slots}=martialOf(s);
+  const {slots,auto=defaultGroveAuto}=martialOf(s);
   const options=Object.entries(groveSkills).filter(([id])=>!['strike','dash'].includes(id)&&knowsMartial(s,id));
   const controls=slots.map((id,index)=>{
     const key=index===3?'4 / Space':index+1;
@@ -45,8 +46,14 @@ export function martial(s){
         button(ready?'Lĩnh ngộ':'Chưa mở','martialLearn','data-id="'+id+'" '+(ready?'class="primary"':'disabled')))+
       '</article>';
   }).join('');
+  const permit=slots.filter(id=>id&&!['strike','dash'].includes(id)).map(id=>
+    '<label class="martial-check"><input type="checkbox" name="allowed" value="'+id+'" '+(auto.allowed.includes(id)?'checked':'')+'> '+groveSkills[id].name+'</label>').join('');
+  const policy='<form class="panel martial-loadout" data-form="martial-auto"><h2>Tự chiến</h2><label>Cách chiến đấu<select name="mode">'+
+    Object.entries(autoModes).map(([id,label])=>'<option value="'+id+'" '+(auto.mode===id?'selected':'')+'>'+label+'</option>').join('')+
+    '</select></label><p>Chỉ dùng các chiêu đã cho phép. Tiết kiệm giữ lại 4 linh lực. Phòng thủ chỉ dùng Hộ Thể khi sắp trúng đòn.</p>'+
+    '<fieldset><legend>Chiêu cho phép</legend>'+permit+'</fieldset><button class="primary">Lưu tự chiến</button></form>';
   return '<section class="martial-room"><header class="section-title"><span class="eyebrow">THIÊN MỆNH</span><h1>Võ học</h1>'+
     '<p>Lĩnh ngộ bí quyết, rồi gắn các chiêu đã học vào ô chiến đấu.</p>'+button('Về bản đồ','nav','data-target="map"')+'</header>'+
     '<section class="panel martial-loadout"><h2>Thanh kỹ năng</h2><p>Kiếm kích và Thanh Vân Bộ có phím cố định. Gán một kỹ năng đã có ở ô khác sẽ hoán đổi hai ô.</p>'+
-    '<div class="martial-slots">'+controls+'</div></section><div class="martial-cards">'+cards+'</div></section>';
+    '<div class="martial-slots">'+controls+'</div></section>'+policy+'<div class="martial-cards">'+cards+'</div></section>';
 }

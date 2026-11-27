@@ -53,3 +53,7 @@ Hoàn thành một mục tiêu, đeo **Mộc Kiếm** trong **Túi đồ**, rồ
 - Trên điện thoại, giữ nút mũi tên và bấm các nút kỹ năng. **Tự chiến** hỗ trợ áp sát và đánh thường.
 - Khi vùng đỏ xuất hiện, di chuyển ra ngoài, né bằng Bộ Pháp hoặc dùng Hộ Thể để giảm sát thương. Bạn có thể chọn **Về làng** bất cứ lúc nào.
 - Trò chơi giữ phần thưởng lần đầu và linh lực đã chi khi tải lại. **Cài đặt → Tải bản trước khi vào rừng** xuất snapshot tạo ở lần đầu vào rừng. Mã phiên bản trước ở tag Git `pre-v0.3.0`. Nếu quay lại mã 0.2.8, dùng bản sao từ trước khi vào rừng.
+
+### Võ học
+
+Chọn **Khám phá → Võ học** để xem điều kiện học, hoán đổi phím của kỹ năng đã học và chọn chính sách tự chiến. **1** nối ba đòn Kiếm kích; **Space / 4** là Thanh Vân Bộ. Các phím còn lại theo ô bạn gắn. Khi dùng lôi hoặc băng, chọn tên đối thủ hoặc chạm điểm trên bãi đất rồi thi triển.

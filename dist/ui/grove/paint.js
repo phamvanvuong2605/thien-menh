@@ -1,19 +1,21 @@
+import {statusTime} from '../../game/grove-status.js';
 import {groveEnemies} from '../../game/content.js';
 import {groveSize,groveTrees,metric} from '../../game/grove-map.js';
 import {drawActor,loadActors} from '../world/actors.js';
 import {picture,ready,scenery} from '../world/artwork.js';
 import {pool,shadow} from '../world/lighting.js';
+import {rootedMarks,spellMarks} from './spell-vfx.js';
 import {combatEffects,groundMarks} from './vfx.js';
 
 const heroNames=['teal','ink','amber'];
 const asset=name=>picture('/assets/grove/'+name+'.webp');
 const cell={hero:[280,364,106],wolf:[320,303,98],wraith:[320,303,134]};
-const heroAtlas=(style,outfit,defenses=false)=>asset(heroNames[style]+(defenses?'-defense':'')+(outfit==='cultivator'?'-cultivator':''));
+const heroAtlas=(style,outfit,set='')=>asset(heroNames[style]+set+(outfit==='cultivator'?'-cultivator':''));
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 
 export function warmGrove(style,outfit){
   asset('forest');asset('wolf');asset('wraith');
-  heroAtlas(style,outfit);heroAtlas(style,outfit,true);
+  heroAtlas(style,outfit);heroAtlas(style,outfit,'-defense');heroAtlas(style,outfit,'-combo');heroAtlas(style,outfit,'-spells');
   loadActors(style,outfit);
   for(const prop of groveTrees)scenery(prop.art);
 }
@@ -40,10 +42,13 @@ function actor(ctx,entity,f,appearance,clock,animated){
   if(hero){
     const {style,outfit}=appearance;
     const a=entity.action;
-    const defense=f.outcome==='defeat'?3:entity.dash?0:entity.hit>f.time?2:entity.ward>f.time&&!a&&!entity.move?1:null;
-    const attack=a?(a.resolved?(a.id==='gale'?3:2):1):!entity.move&&f.target?0:null;
+    const defense=f.outcome==='defeat'?3:entity.dash?0:entity.hit>f.time?2:statusTime(entity,'ward',f.time)>0&&!a&&!entity.move?1:null;
+    const combo=a?.id==='strike'&&a.index>0&&defense===null;
+    const spell=defense===null&&(a?.id==='leaf'||a?.id==='thunder'||a?.id==='frost');
+    const base=a?(a.resolved?(a.id==='gale'?3:2):1):!entity.move&&f.target?0:null;
+    const attack=spell?(a.id==='leaf'?Number(a.resolved):a.resolved?(a.id==='frost'?3:2):0):combo?(a.index-1)*2+Number(a.resolved):base;
     const frame=defense??attack;
-    const img=heroAtlas(style,outfit,defense!==null);
+    const img=heroAtlas(style,outfit,defense!==null?'-defense':combo?'-combo':spell?'-spells':'');
     if(frame!==null&&f.outcome!=='victory'&&ready(img)){
       shadow(ctx,27,7,.82);
       pose(ctx,img,'hero',frame,entity.face.x<0);
@@ -54,7 +59,7 @@ function actor(ctx,entity,f,appearance,clock,animated){
   }else{
     const img=asset(entity.id);
     shadow(ctx,entity.id==='wolf'?35:44,9,.84);
-    const frame=entity.hit>f.time?(!entity.hp?3:1):entity.wind?2:entity.lunge>f.time?3:entity.move?Math.floor(entity.gait)%2:0;
+    const frame=entity.hit>f.time?(!entity.hp?3:1):statusTime(entity,'stun',f.time)?1:entity.wind?2:entity.lunge>f.time?3:entity.move?Math.floor(entity.gait)%2:0;
     pose(ctx,img,entity.id,frame,entity.face.x>0);
   }
 }
@@ -89,6 +94,15 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
     pool(ctx,298+(detail.animated?Math.sin(clock*.47)*26:0),314,286,57,'#b0d5c6',.17);
   }
   groundMarks(ctx,f);
+  spellMarks(ctx,f,detail.aim);
+  if(detail.full&&detail.animated){
+    for(const ghost of vfx.filter(v=>v.kind==='afterimage')){
+      ctx.save();ctx.translate(ghost.x,ghost.y);
+      ctx.globalAlpha=.24*Math.max(0,1-(clock-ghost.stamp)/.24);
+      pose(ctx,heroAtlas(appearance.style,appearance.outfit,'-defense'),'hero',0,ghost.face.x<0);
+      ctx.restore();
+    }
+  }
   const units=[...groveTrees,...f.foes.filter(foe=>foe.hp||vfx.some(v=>v.kind==='defeat'&&v.id===foe.id)),f.hero];
   for(const entity of units.sort((a,b)=>a.y-b.y)){
     ctx.save();ctx.translate(entity.x,entity.y);
@@ -99,6 +113,7 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
     }
     ctx.restore();
   }
+  rootedMarks(ctx,f,detail.animated?clock:0);
   for(const foe of f.foes)if(foe.hp)enemyHealth(ctx,foe,f);
   combatEffects(ctx,f,vfx,clock,detail);
   ctx.restore();

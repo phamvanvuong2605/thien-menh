@@ -2,6 +2,7 @@
 
 ## 0.3.1 · Võ học và pháp thuật
 
+- Tự chiến có danh sách chiêu cho phép, chế độ giữ linh lực và ưu tiên hộ thể, dừng sau tối đa 24 giây. Thêm tiếng vung, va chạm, sấm, băng và chiến thắng.
 - Võ học hiển thị điều kiện lĩnh ngộ và cho gắn hoặc hoán đổi kỹ năng. Cấu hình được giữ trong bản lưu.
 - Hàn Băng Quyết làm chậm bằng băng tinh. Choáng, chậm và hộ thể có biểu tượng, hiệu lực và thời điểm kết thúc.
 - Thêm Lạc Diệp Trảm quét nhiều mục tiêu và Thiên Lôi Quyết khóa vùng rồi ngắt đòn bằng choáng.

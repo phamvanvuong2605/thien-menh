@@ -86,3 +86,11 @@ Từ cổng Thôn Khởi Nguyên hoặc bản đồ Khám phá, lữ khách đã
 Thanh Lang đuổi nhanh và vồ sau một khoảng báo đòn ngắn. Trúc Lâm Yêu chịu đòn tốt và báo lâu trước cú quét diện rộng. Cả hai khóa vùng tấn công tại vị trí lữ khách khi bắt đầu báo đòn. Rời vùng báo hoặc dùng Bộ Pháp trước khi trúng đòn. Hộ thể giảm sát thương còn nhận khi đứng trong vùng.
 
 Mỗi quái chỉ thưởng EXP và linh thạch ở lần hạ đầu tiên, kể cả khi sau đó rút lui hoặc thua. Có thể về làng ở bất kỳ thời điểm nào. Mỗi lần vào bắt đầu với sinh mệnh đầy và dùng chỉ số trang bị hiện tại. Vị trí trong trận, đối thủ và thời gian hồi được dựng lại khi vào. Nếu tải lại trang, lữ khách trở về làng với phần thưởng đã ghi và linh lực đã dùng. Các ải theo lượt vẫn truy cập từ bản đồ.
+
+## Phiên 3.1 · Võ học và pháp thuật
+
+Liên kích theo nhịp chuẩn bị, chạm đòn, thu chiêu. Người chơi có thể đệm đòn khi đang thu kiếm. Né ngắt nhịp và hủy đòn chưa chạm; chi phí của chiêu đã khởi động vẫn được ghi. Thanh Phong Kiếm Khí dừng ở vật cản hoặc mục tiêu đầu tiên. Hộ Thể hiện thời gian và phần đỡ đòn. Lạc Diệp Trảm đánh nhiều mục tiêu trong cung. Thiên Lôi Quyết và Hàn Băng Quyết hiện pháp trận tại điểm đã khóa; có thể chọn đất hoặc chọn quái. Choáng ngắt gồng đòn và làm chậm kéo dài bước tiếp cận.
+
+Mở Võ học từ bản đồ để học và gắn chiêu. Kiếm kích và Thanh Vân Bộ giữ ô 1 và 4; các ô khác có thể hoán đổi. Tự chiến có bốn chính sách và chỉ dùng chiêu được cho phép. Bấm di chuyển hoặc ra chiêu để giành lại điều khiển.
+
+Tham khảo nguyên lý từ [phản hồi và khả năng đọc hiệu ứng Diablo IV](https://news.blizzard.com/en-us/article/23746639/diablo-iv-quarterly-updatedecember-2021), [nhịp võ học Lost Ark](https://www.playlostark.com/en-us/news/articles/breaker-breakdown) và [ngắt động tác trong Where Winds Meet](https://www.wherewindsmeetgame.com/news/official/1113PathBalance.html). Tư thế, quy tắc và hình ảnh của Thiên Mệnh được xây dựng riêng.

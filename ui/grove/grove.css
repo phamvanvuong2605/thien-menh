@@ -103,3 +103,5 @@
 .martial-learned{color:#b5e3c2}
 @media(max-width:1150px){.grove-skills{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.grove-skills{grid-template-columns:repeat(3,minmax(0,1fr))}.grove-empty-slot{min-height:42px}}
+.martial-loadout fieldset{display:flex;gap:.45rem 1rem;flex-wrap:wrap;margin:.7rem 0;border:1px solid #72856682;border-radius:5px}
+.martial-loadout .martial-check{display:flex;align-items:center;gap:.35rem}

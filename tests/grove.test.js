@@ -282,3 +282,20 @@ test('Võ học mở theo điều kiện, lưu kỹ năng vào ô và hoán đ�
   assert.match(views.martial(out),/Ba khoản ghi nhận/);
   assert.equal(out.grants['grove:wolf'].stone,11);
 });
+
+test('tự chiến chỉ chọn chiêu được phép và bảo toàn ngưỡng linh lực',async()=>{
+  const {planGroveSkill}=await import('../game/grove-auto.js');
+  const f=createGroveFight(stats),wolf=f.foes[0];
+  Object.assign(wolf,{x:f.hero.x+72,y:f.hero.y,ready:100});
+  f.auto=true;
+  targetGrove(f,'wolf');
+  const ready=id=>canUseGrove(f,id);
+  assert.equal(planGroveSkill(f,{mode:'normal',allowed:['gale']},ready),'');
+  assert.equal(planGroveSkill(f,{mode:'allowed',allowed:[]},ready),'');
+  assert.equal(planGroveSkill(f,{mode:'allowed',allowed:['gale']},ready),'gale');
+  assert.equal(planGroveSkill(f,{mode:'reserve',allowed:['gale']},ready),'');
+  wolf.wind={point:{x:f.hero.x,y:f.hero.y},ends:f.time+.1};
+  assert.equal(planGroveSkill(f,{mode:'defense',allowed:['gale','ward']},ready),'ward');
+  f.auto=false;
+  assert.equal(planGroveSkill(f,{mode:'defense',allowed:['ward']},ready),'');
+});

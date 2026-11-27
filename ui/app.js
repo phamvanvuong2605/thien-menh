@@ -480,6 +480,7 @@ document.addEventListener('submit',async event=>{
       focus:{type:'focusStart',minutes:data.minutes,mode:data.mode,rest:data.rest,task:data.task},rest:{type,minutes:data.minutes},
       'focus-confirm':{type:'focusConfirm',id,extra:data.extra},'focus-discard':{type:'focusCancel',id},
       'focus-rest-adjust':{type:'focusRestAdjust',id,minutes:data.minutes},
+      'martial-auto':{type:'martialAuto',mode:data.mode,allowed:values.getAll('allowed')},
       group:{type,...data},'rest-plan':{type,...data},diary:{type,...data}
     })[type];
     if(type==='task'&&!id)journeyTab=data.period==='long'?'goals':data.period==='weekly'?'week':

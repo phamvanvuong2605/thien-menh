@@ -78,3 +78,7 @@ Bãi đất ấm mở giữa hàng trúc mát, suối ôm sườn trái, cây gi
 Tư thế chuẩn bị, vung, phóng kiếm khí, né, phòng thủ, trúng đòn và khuỵu gối là các hình vẽ riêng cho cả ba ngoại hình. Đổi màu phục trang Lam Ngọc Pháp Y theo nguyên tắc của tủ ngoại hình. Đòn chiến đấu dùng góc chéo trước có đối xứng trái phải và chung hình kiếm. Đi bộ giữ các atlas hướng trước và sau của Thôn Khởi Nguyên. Trạng thái thắng dùng tư thế tĩnh tọa có sẵn. Thân Thanh Lang thấp và dài, thân Trúc Lâm Yêu cao và rộng. Hình hiệu giao chiến ưu tiên vòng cảnh báo đỏ cam, vòng chọn màu vàng và linh lực màu ngọc.
 
 Thiết lập Nhẹ bỏ lớp sương động và một số ánh sáng phụ. Giảm chuyển động tắt rung, hạt bay và trôi số sát thương. Vùng báo đòn, thanh sinh mệnh và đường bay kiếm khí luôn hiện.
+
+## Võ học 0.3.1
+
+Đánh thường có ba silhouette và nhịp riêng. Đòn kết thúc dùng vàng ấm, cung Lạc Diệp dùng ngọc sáng. Thiên Lôi có nhánh tím trắng đi từ trên xuống, Hàn Băng mọc tinh thể từ nền. Vòng xác định vùng nằm dưới diễn viên. Tàn ảnh dùng tư thế lướt thật. Chế độ nhẹ giữ vùng báo đòn, viền khiên, đường kiếm và tinh thể đại diện.

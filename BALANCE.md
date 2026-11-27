@@ -39,3 +39,10 @@ Sát thương cơ bản là `max(1, round(công kích − phòng ngự))`. Kiế
 | Trúc Lâm Yêu | 62 | 13 | 4 | 0,82 giây | 1,27 giây | 55 EXP, 18 linh thạch |
 
 Một mục tiêu khó 1 cho 25 EXP. Hạ lần đầu cả hai đối thủ nâng tổng lên 115 EXP, đủ đạt cấp 2. Có thể hoàn thành bằng Kiếm kích và né khi hết linh lực. Rừng không thu phí vào.
+
+## Thanh Trúc Lâm 0.3.1
+
+- Liên kích chạm ở 0,16 / 0,21 / 0,29 giây, tầm 92 / 103 / 112 và cộng 0 / 2 / 5 công kích. Thu chiêu gốc 0,29 / 0,27 / 0,33 giây, giảm 0,012 giây mỗi điểm tốc độ trên 6, tối thiểu 0,20 giây. Cửa sổ nối từ lúc chạm là 1,02 giây, đệm ở 0,18 giây cuối.
+- Lạc Diệp Trảm tầm 126, +4 công kích mỗi mục tiêu, chi phí 2, hồi 3,8 giây. Thiên Lôi tầm 386 và bán kính 82, +5 công kích, choáng 0,94 giây, chi phí 3, hồi 7,6 giây. Hàn Băng tầm 380 và bán kính 98, +1 công kích, giảm 46% tốc độ trong 3,1 giây, chi phí 2, hồi 6,2 giây.
+- Trạng thái cùng tên giữ hạn xa hơn. Choáng dừng hành động và kéo dài nhịp nghỉ ít nhất 0,18 giây sau khi tỉnh. Chậm chỉ tác động dịch chuyển và vẫn đếm thời gian khi bị choáng.
+- Thưởng quái giữ giới hạn lần đầu. Người chơi cấp 1 có thể giữ linh lực và dùng liên kích với né. Tự chiến tiết kiệm giữ tối thiểu 4 linh lực, mỗi lần bật kéo dài tối đa 24 giây.

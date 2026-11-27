@@ -161,13 +161,44 @@ export function configureAudio(next,gesture=false) {
   } catch { /* Visual feedback remains available on devices without Web Audio. */ }
 }
 
+const combatNoise={
+  swing:[.15,.20,.07,.16],impact:[.075,.29,.13,.1],hurt:[.16,.13,.19,.1],
+  gale:[.24,.15,.09,.18],thunder:[.49,.34,.53,.36],frost:[.33,.18,.035,.54],ward:[.22,.12,.14,.09]
+};
+const attackBuffers=new Map();
+function attackTexture(kind,at){
+  const recipe=combatNoise[kind];
+  if(!recipe)return;
+  let buffer=attackBuffers.get(kind);
+  if(!buffer){
+    const [duration,volume,low,high]=recipe;
+    buffer=audio.createBuffer(1,Math.round(22050*duration),22050);
+    const wave=buffer.getChannelData(0);
+    let bass=0,previous=0;
+    for(let i=0;i<wave.length;i++){
+      const p=i/wave.length,n=Math.random()*2-1;
+      bass+=.027*(n-bass);
+      const envelope=Math.min(1,p*42)*Math.pow(1-p,kind==='thunder'?1.7:2.9);
+      const crunch=kind==='frost'?.3+.7*Math.abs(Math.sin(i*.033)):1;
+      wave[i]=(bass*low*4+(n-previous*.61)*high)*volume*envelope*crunch;
+      previous=n;
+    }
+    attackBuffers.set(kind,buffer);
+  }
+  const voice=audio.createBufferSource();
+  voice.buffer=buffer;voice.connect(master);
+  voice.onended=()=>voice.disconnect();
+  voice.start(at);
+}
+
 export function cue(kind) {
   if (!audio||document.hidden||settings.muted||(kind==='focusBell'&&settings.soundBell===false)) return;
   const notes={
     click:[340],reward:[440,659.25,880],level:[392,523.25,659.25,783.99],
-    chest:[329.63,440,587.33,880],landmark:[493.88,659.25],greet:[392,523.25],strike:[150,222],focusBell:[528,792]
+    chest:[329.63,440,587.33,880],landmark:[493.88,659.25],greet:[392,523.25],strike:[150,222],swing:[390,185],gale:[285,570,855],impact:[102,244],hurt:[123,84],ward:[520,777],victory:[392,523.25,783.99,1046.5],thunder:[56,81,51],frost:[1210,1815,743],focusBell:[528,792]
   }[kind];
   if (!notes) return;
-  const at=audio.currentTime+.015;
-  notes.forEach((note,i)=>tone(note,at+i*.082,kind==='click'?.12:kind==='focusBell'?.65:.28,kind==='click'?.045:kind==='focusBell'?.035:.09,i===0&&kind==='strike'?'triangle':'sine'));
+  const at=audio.currentTime+.005;
+  attackTexture(kind,at);
+  notes.forEach((note,i)=>tone(note,at+i*.082,kind==='click'?.12:kind==='focusBell'?.65:.28,kind==='click'?.045:kind==='focusBell'?.035:.09,['strike','swing','impact','hurt','thunder'].includes(kind)?'triangle':'sine'));
 }
