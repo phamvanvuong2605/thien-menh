@@ -48,7 +48,7 @@ test('thiết lập đồ họa đọc riêng với bản lưu cũ và xử lý 
   });
   assert.equal(readPrefs({getItem:key=>key===PREF_KEY?'{"volume":21,"ambience":"both"}':null}).volume,21);
   assert.equal(readPrefs({getItem:()=>'{'}).ambience,'off');
-  assert.equal(decode(JSON.stringify(initial())).version,1);
+  assert.equal(decode(JSON.stringify({...initial(),version:1})).version,2);
 });
 test('chu kỳ ánh sáng dùng giờ địa phương',()=>{
   const phase=hour=>lightOfDay(new Date(2026,10,27,hour))[0];
@@ -84,7 +84,7 @@ test('chỉnh cảnh làng độc lập với giờ bản lưu và có thể t�
   assert.deepEqual(climate({...prefs,weatherFx:'off'},date),{phase:'night',weather:'clear'});
   assert.match(views.home(initial(),prefs),/<option value="night" selected>/);
   assert.match(views.settings(initial(),prefs),/<option value="rain" selected>/);
-  assert.equal(decode(JSON.stringify(initial())).version,1);
+  assert.equal(decode(JSON.stringify({...initial(),version:1})).version,2);
 });
 
 test('điều khiển quan sát có nhãn và giữ các lối vào mục tiêu',()=>{

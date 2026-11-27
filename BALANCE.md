@@ -8,3 +8,9 @@
 - Chi phí mở bốn trận lần lượt là 3, 5, 7 và 10 linh lực. Chi phí giữ nguyên khi rút lui. Chiến thắng đầu tiên mỗi ải thưởng 20 / 35 / 55 / 100 EXP và 8 / 14 / 22 / 40 linh thạch.
 - Phiên tập trung thưởng EXP bằng số phút (tối đa 30) và 1 linh lực mỗi 5 phút làm tròn lên (tối đa 10).
 - Linh thạch tích lũy trong phiên này. Chức năng tiêu linh thạch và cân bằng tăng cấp dài hạn nằm trong lộ trình tiếp theo.
+
+## Sổ hành trình 0.2.7
+
+- Giữ EXP gốc và hệ số ưu tiên của mục tiêu. Thời lượng khai báo từ trên 20 phút thêm hệ số `1 + min(0,2, (phút − 20) / 500)`. EXP mỗi khoản tối đa 240 và linh lực tối đa 14 trước trần ngày.
+- Từ lần thưởng rất dễ hoặc dễ thứ năm trong ngày, áp dụng 40% với tối thiểu một đơn vị cho mỗi phần thưởng có gốc dương. Tổng thưởng nhiệm vụ mỗi ngày tối đa 750 EXP, 130 linh thạch, 135 linh lực và 12 điểm thuộc tính. Hoàn thành và tiến độ vẫn được ghi khi chạm trần.
+- Mốc dài hạn lấy hiệu giữa hai phần ngân sách tích lũy đã làm tròn xuống. Mốc cuối mới cộng một điểm thuộc tính trong giới hạn ngày. Các cuộc gặp và phiên tập trung dùng quy tắc hiện hành. Thời lượng khai báo là dữ liệu ước tính, còn thời gian trong tổng kết lấy từ phiên tập trung đã kết thúc.

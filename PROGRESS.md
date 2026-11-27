@@ -84,3 +84,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Chế độ Quan sát gần lấy mẫu sprite ở mật độ cao hơn và bù sáng nhẹ cho nhân vật về đêm. Bộ kiểm thử Canvas dùng tài sản Lam Ngọc thực, kết xuất 48 ảnh bước/chạy và các tư thế nghỉ, chào, thiền. Kịch bản làng dựng ở 1920 × 1080, 1366 × 768 và 390 × 690, với thao tác đổi chế độ camera, di chuyển, tiếp cận địa điểm và tăng cấp. Kết quả trong `work/actors-qa-v026.png` và `work/scene-v026-*.png`.
 - 31 kiểm thử tự động qua với múi giờ Asia/Bangkok. Mô phỏng DOM chạy mã ứng dụng thật để xác nhận mở/đóng hồ sơ, xem trước, áp dụng, giữ tọa độ, tháo và trang bị lại. Bố cục hồ sơ, thao tác cảm ứng và chất lượng hoạt ảnh khi chạy trên trình duyệt thật còn chờ kiểm tra do cổng preview không mở được chuyển tiếp 4173.
 - Các bộ Trúc Cơ trở lên hiện có trong lộ trình mỹ thuật. Cảnh giới chơi được là Phàm Nhân, và các phẩm chất cao hơn Linh phẩm hiện có mẫu trình bày.
+
+# Phiên 2.7 · Dữ liệu nhiệm vụ
+
+- Mốc `pre-v0.2.7` lưu bản 0.2.6. Dữ liệu v1 đọc bằng bộ chuyển sang v2, bảo toàn mã nhiệm vụ, kỳ hoàn thành, thưởng, trang bị và ngoại hình. Lần ghi v2 đầu giữ bản v1 riêng ở cùng hồ sơ trình duyệt.
+- Lịch bổ sung theo thứ, tháng và mỗi N ngày. Có khoảng nghỉ chung, bỏ qua trong ngày, tạm dừng, sao chép và ghi tiến độ theo từng kỳ. Mục tiêu dài hạn có khung tuần, tháng, quý, năm và cột mốc.
+- Công việc liên kết ghi đóng góp vào mục tiêu cha khi mục tiêu còn mở. Mốc trả một phần ngân sách của mục tiêu. Hoàn tác nguồn đóng góp tính lại mốc, thu hồi phần thưởng liên quan và giữ khoản linh lực đã chi. Mốc kiểm thử dữ liệu có 36 bài qua.

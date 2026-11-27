@@ -1,33 +1,109 @@
-import { difficulties, fields, periods, priorities } from './content.js';
-const dateKey = d => [d.getFullYear(), d.getMonth()+1, d.getDate()].map((n,i)=>String(n).padStart(i ? 2 : 4,'0')).join('-');
-export const today = (d = new Date()) => dateKey(d);
-export function cycle(task, d = new Date()) {
-  if (task.period === 'daily') return today(d);
-  if (task.period !== 'weekly') return 'all';
-  const monday = new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);
-  monday.setDate(monday.getDate() - (monday.getDay()+6)%7);
-  return dateKey(monday);
+import {difficulties,fields,periods,priorities} from './content.js';
+
+const dateKey=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map((n,i)=>String(n).padStart(i?2:4,'0')).join('-');
+export const today=(d=new Date())=>dateKey(d);
+export function dayDate(day){
+  const date=new Date(day+'T12:00:00');
+  return date;
 }
-export const key = (task,d) => task.id + ':' + cycle(task,d);
-export const available = (task,d) => !task.start || task.start <= today(d);
-export const current = (s,task,d) => s.grants[key(task,d)]?.type === 'task' ? s.grants[key(task,d)] : null;
-export function taskInput(raw) {
-  const title = String(raw.title ?? '').trim();
-  const notes = String(raw.notes ?? '').trim();
-  const {field,period,priority} = raw;
-  const difficulty = Number(raw.difficulty);
-  const target = period === 'long' ? Number(raw.target) : 1;
-  const start = raw.start || '';
-  const due = raw.due || '';
-  const date = x => x === '' || (typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && !isNaN(Date.parse(x)) && new Date(x).toISOString().slice(0,10) === x);
-  if (!title || title.length > 100 || notes.length > 1000 || !Object.hasOwn(fields,field) ||
-      !Object.hasOwn(periods,period) || !priorities.includes(priority) ||
-      !Number.isInteger(difficulty) || !difficulties[difficulty] ||
-      !Number.isInteger(target) || target < 1 || target > 10000 ||
-      !date(start) || !date(due) || (start && due && start > due)) throw Error('Kiểm tra tên, thời hạn và chỉ tiêu của mục tiêu.');
-  return {title,notes,field,period,priority,difficulty,target,start,due};
+export const validDay=day=>typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&
+  Number.isFinite(dayDate(day).getTime())&&dateKey(dayDate(day))===day;
+const civilDay=day=>Date.parse(day+'T00:00:00Z')/86400000;
+export const daysBetween=(a,b)=>civilDay(b)-civilDay(a);
+export function shiftDay(day,count){
+  const d=dayDate(day);
+  d.setDate(d.getDate()+count);
+  return today(d);
 }
-export function dailyProgress(s,d) {
-  const tasks = s.tasks.filter(t=>t.period==='daily' && available(t,d));
+export const mondayOf=(d=new Date())=>shiftDay(today(d),-(d.getDay()+6)%7);
+export const recurring=task=>!['long','once'].includes(task.period);
+export const modes={check:'Đánh dấu hoàn thành',count:'Theo số lượng',minutes:'Theo số phút',percent:'Theo tỷ lệ',steps:'Theo các bước'};
+export const horizons={week:'Tuần',month:'Tháng',quarter:'Quý',year:'Năm',custom:'Tự chọn'};
+export function horizonEnd(horizon,day){
+  if(horizon==='custom'||!day)return '';
+  const d=dayDate(day), y=d.getFullYear(),m=d.getMonth();
+  if(horizon==='week')return shiftDay(mondayOf(d),6);
+  if(horizon==='month')return today(new Date(y,m+1,0,12));
+  if(horizon==='quarter')return today(new Date(y,m-m%3+3,0,12));
+  return today(new Date(y,11,31,12));
+}
+export function cycle(task,d=new Date()){
+  if(!recurring(task))return 'all';
+  if(task.period==='weekly')return mondayOf(d);
+  if(task.period==='monthly')return today(d).slice(0,7)+'-01';
+  return today(d);
+}
+export const key=(task,d)=>task.id+':'+cycle(task,d);
+export const current=(s,task,d)=>s.grants[key(task,d)]?.type==='task'?s.grants[key(task,d)]:null;
+export const isRest=(s,day)=>s?.rest?.some(({from,to})=>day>=from&&day<=to)??false;
+export const pausedAt=(task,day)=>(task.pauses??[]).some(({from,to})=>day>=from&&(!to||day<to));
+export const paused=task=>Boolean(task.pauses?.length&&!task.pauses.at(-1).to);
+export function available(task,d=new Date(),s){
+  const day=today(d);
+  if((task.start&&task.start>day)||pausedAt(task,day)||task.skips?.includes(day))return false;
+  if(recurring(task)&&isRest(s,day))return false;
+  if(task.period==='weekdays')return task.weekdays.includes(d.getDay());
+  if(task.period==='interval'){
+    const distance=daysBetween(task.start||task.created,day);
+    return distance>=0&&distance%task.repeatEvery===0;
+  }
+  return true;
+}
+export function lookupField(s,task){
+  return s.groups?.find(g=>g.id===task.group)?.attribute??fields[task.field];
+}
+export const modeOf=task=>task.mode??(task.period==='long'?'count':'check');
+export function entryOf(task,d){
+  if(!recurring(task))return {value:task.progress??0,steps:task.checked??[]};
+  return task.entries?.[cycle(task,d)]??{value:0,steps:[]};
+}
+export function linkedProgress(state,goal){
+  return Object.values(state.grants).reduce((sum,g)=>sum+(g.goal===goal.id?(g.contribution??0):0),0);
+}
+export function progressOf(state,task,d){
+  const {value}=entryOf(task,d);
+  if(task.period==='long')return Math.min(task.target,value+linkedProgress(state,task));
+  if(modeOf(task)==='check')return current(state,task,d)?1:0;
+  return value;
+}
+export const countsToday=task=>['daily','weekdays','once','interval'].includes(task.period);
+export function dailyProgress(s,d=new Date()){
+  const tasks=s.tasks.filter(t=>['daily','weekdays','interval'].includes(t.period)&&
+    (available(t,d,s)||current(s,t,d)));
   return {done:tasks.filter(t=>current(s,t,d)).length,total:tasks.length};
+}
+export const smallText=(value,max)=>typeof value==='string'&&value.length<=max;
+export const safeId=value=>smallText(value,80)&&/^[A-Za-z0-9_-]+$/.test(value);
+
+export function taskInput(raw){
+  const title=String(raw.title??'').trim(), notes=String(raw.notes??'').trim(), description=String(raw.description??'').trim();
+  const {field,period,priority}=raw;
+  const difficulty=Number(raw.difficulty), mode=modeOf(raw);
+  const unit=mode==='minutes'?'phút':mode==='percent'?'%':String(raw.unit??'').trim();
+  const steps=mode==='steps'?(Array.isArray(raw.steps)?raw.steps:String(raw.steps??'').split(/\r?\n/))
+    .map(step=>typeof step==='string'?step.trim():null).filter(step=>step!==''):[];
+  const target=mode==='steps'?steps.length:mode==='percent'?100:mode==='check'?1:Number(raw.target);
+  const start=raw.start||'',due=raw.due||'';
+  const minutes=Number(raw.minutes||0);
+  const weekdays=period==='weekdays'?[...new Set((Array.isArray(raw.weekdays)?raw.weekdays:[]).map(Number))].sort((a,b)=>a-b):[];
+  const repeatEvery=period==='interval'?Number(raw.repeatEvery):1;
+  const horizon=period==='long'?(raw.horizon||'custom'):'custom';
+  const milestones=period==='long'?(Array.isArray(raw.milestones)?raw.milestones:String(raw.milestones??'').split(/[,\s]+/).filter(Boolean))
+    .map(Number).sort((a,b)=>a-b):[];
+  const goal=period!=='long'?(raw.goal||''):'';
+  const contribution=goal?Number(raw.contribution||1):0;
+  const group=raw.group||'';
+  const validInt=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+  if(!title||title.length>100||notes.length>1000||description.length>1000||unit.length>20||
+    !Object.hasOwn(fields,field)||!Object.hasOwn(periods,period)||!priorities.includes(priority)||
+    !validInt(difficulty,0,difficulties.length-1)||!Object.hasOwn(modes,mode)||!validInt(target,1,600000)||
+    !validInt(minutes,0,1440)||!validInt(repeatEvery,1,365)||
+    (period==='weekdays'&&(!weekdays.length||!weekdays.every(day=>validInt(day,0,6))))||
+    (period==='long'&&mode==='check')||!Object.hasOwn(horizons,horizon)||
+    steps.length>30||steps.some(step=>!smallText(step,100))||
+    milestones.length>25||milestones.some((v,i)=>!validInt(v,1,target)||v===milestones[i-1])||
+    (goal&&(!safeId(goal)||!validInt(contribution,1,600000)))||(group&&!safeId(group))||
+    (start&&!validDay(start))||(due&&!validDay(due))||(start&&due&&start>due))
+    throw Error('Kiểm tra tên, lịch, kiểu hoàn thành và chỉ tiêu của mục tiêu.');
+  return {title,notes,description,field,group,period,priority,difficulty,mode,target,unit,start,due,minutes,steps,weekdays,repeatEvery,horizon,milestones,goal,contribution};
 }

@@ -1,5 +1,11 @@
 # Lịch sử cập nhật
 
+## 0.2.7 · Sổ hành trình
+
+- Mở rộng lịch lặp, nhóm riêng, ngày nghỉ, kiểu tiến độ và mục tiêu nhiều cột mốc.
+- Chuyển bản lưu v1 sang v2, giữ một bản trước chuyển đổi và tính lại mốc khi hoàn tác đóng góp.
+- Thêm giới hạn thưởng ngày và ghi khoản cộng hoặc thu hồi vào nhật ký.
+
 ## 0.2.6 · Hồ sơ và trưởng thành
 
 - Thêm hồ sơ lữ khách với góc đứng, quay lưng và thiền, lời giải thích thuộc tính và tiến độ.

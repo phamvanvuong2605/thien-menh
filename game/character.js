@@ -1,9 +1,9 @@
 import {fields,items} from './content.js';
-import {totals} from './economy.js';
+import {grantsAttribute,taskGrant,totals} from './economy.js';
 export function inventory(s) {
   const earned = Object.values(s.grants);
   return [...new Set([
-    ...(earned.some(g=>g.type==='task') ? ['sword'] : []),
+    ...(earned.some(g=>taskGrant(g)&&(g.xp>0||grantsAttribute(g))) ? ['sword'] : []),
     ...earned.map(g=>g.loot).filter(Boolean)
   ])];
 }
@@ -11,7 +11,7 @@ export function character(s) {
   const resources=totals(s);
   const level=Math.min(100,1+Math.floor(resources.xp/75));
   const attributes=Object.fromEntries([...new Set(Object.values(fields))].map(field=>[field,1]));
-  for (const g of Object.values(s.grants)) if (g.type==='task') attributes[g.field]++;
+  for (const g of Object.values(s.grants)) if(grantsAttribute(g)) attributes[g.field]++;
   const owned=inventory(s);
   const equipped=Object.values(s.equipped).filter(id=>owned.includes(id)).map(id=>items[id]);
   const bonus=stat=>equipped.filter(item=>item.stat===stat).reduce((sum,item)=>sum+item.power,0);

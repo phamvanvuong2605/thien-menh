@@ -56,3 +56,11 @@ Hồ sơ mở từ thanh chức năng hoặc Nhà lữ khách. Ba ngoại hình 
 Lam Ngọc Pháp Y mở khi tổng thời gian tập trung hoàn thành đạt 30 phút. Điều kiện đọc từ tiến trình đã ghi, nên người chơi đủ điều kiện trong bản lưu cũ dùng được ngay. Danh hiệu và mốc hiển thị phản ánh mục tiêu đã được ghi nhận, lần vượt cổng và thời gian tập trung. Nghỉ ngơi vẫn dùng cơ chế vốn có.
 
 Cảnh giới hiển thị Phàm Nhân theo hệ thống hiện hành. Trí tuệ, Tâm cảnh, Tài phú và Tốc độ có nhãn ghi nhận, kèm giải thích ngay tại hồ sơ. Nhóm trang bị có tác dụng hiện gồm vũ khí, áo và pháp bảo. Phụ kiện tóc, giày, nhẫn và dây chuyền có nhãn chưa có cơ chế.
+
+## Sổ hành trình 0.2.7
+
+Bản lưu v2 kế thừa mã nhiệm vụ và khóa giao dịch v1. Tiến độ lặp dùng kỳ lịch địa phương. Ngày và thứ dùng ngày ghi, tuần bắt đầu thứ Hai, tháng bắt đầu ngày 1. Khoảng N ngày tính từ ngày bắt đầu hoặc ngày tạo. Thời hạn dùng để nhắc. Khoảng nghỉ miễn lịch lặp, còn tiến độ một lần và dài hạn vẫn mở. Tiến độ và tài sản đã ghi được giữ qua ngày nghỉ.
+
+Một nhiệm vụ có thể góp một lượng đã định cho một mục tiêu dài hạn theo số lượng, phút hoặc tỷ lệ. Mỗi lần hoàn thành góp đúng một lần. Tổng tiến độ là phần nhập trực tiếp cộng các bản ghi đóng góp hiện hành. Khi mục tiêu cha còn mở, giao dịch con ghi việc đã làm mà phần thưởng đến từ các mốc của cha. Sau khi cha hoàn thành, những kỳ mới của nhiệm vụ con nhận thưởng riêng. Xóa mục tiêu giữ các giao dịch đã ghi. Hoàn tác khoản đóng góp dưới mốc thu hồi phần thưởng mốc tương ứng. Nhóm người chơi tạo nối tới một thuộc tính trong game.
+
+Bản cũ được đọc và chuyển đổi trong bộ nhớ. Lần ghi v2 đầu lưu thêm chuỗi JSON v1 dưới khóa `thien-menh.save.v1`. Tiến trình v2 tiếp tục ở khóa chính. Sơ đồ bản lưu cũ và mốc khôi phục mã hỗ trợ quay về 0.2.6 bằng bản sao v1.
