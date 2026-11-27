@@ -105,4 +105,11 @@
   <symbol id="zoom-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"><circle cx="10" cy="10" r="5.6"/><path d="m14.2 14.2 5.4 5.4M7.5 10h5"/></g></symbol>
   <symbol id="camera-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="10" r="2.2"/><path d="M8 16q4-5 8 0"/></g></symbol>
   <symbol id="scenic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6h17v12h-17zM4 16l5-5 4 4 2-2 5 4"/><circle cx="15.7" cy="9.3" r="1.15"/></g></symbol>
+  <symbol id="slot-weapon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 19 9-9m-6 0 6 6m1-3 5-9-9 5m-6 8-2 2 2 2 2-2"/></g></symbol>
+  <symbol id="slot-armor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-5 2-2 5 4 2v7h12v-7l4-2-2-5-5-2q0 4-3 4T9 4Zm-3 9 4-4m8 4-4-4m-8 6h12"/></g></symbol>
+  <symbol id="slot-hair" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 19 12-12m-7 9 10-6M16 7l2-4 3 2-2 5m-3-3 3 3M5 16l2 2"/></g></symbol>
+  <symbol id="slot-shoes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h7v8l3 3 3 1v3H4v-4l3-3V4Zm0 4h7m-9 8h12"/></g></symbol>
+  <symbol id="slot-ring" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14.5" r="5.2"/><path d="m8 7 2-3h4l2 3-4 3-4-3Z"/></g></symbol>
+  <symbol id="slot-neck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5q0 10 7 11 7-1 7-11m-7 10 3 3-3 3-3-3 3-3Z"/></g></symbol>
+  <symbol id="slot-charm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3m-5 4 5-4 5 4v6l-5 4-5-4V9Zm5 10v3m-2-10 2-2 2 2-2 3-2-3Z"/></g></symbol>
 </svg>

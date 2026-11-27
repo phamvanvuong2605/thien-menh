@@ -1,5 +1,12 @@
 # Lịch sử cập nhật
 
+## 0.2.6 · Hồ sơ và trưởng thành
+
+- Thêm hồ sơ lữ khách với góc đứng, quay lưng và thiền, lời giải thích thuộc tính và tiến độ.
+- Cho phép xem trước và đổi diện mạo. Lam Ngọc Pháp Y mở ở mốc 30 phút tập trung.
+- Mở giao diện ô trang bị, so sánh sức mạnh và nhận diện bảy phẩm chất.
+- Thêm pháp trận tăng cấp, thông báo chỉ số tăng và dấu mốc có thể đóng.
+
 ## 0.2.5 · Hoàn thiện Thôn Khởi Nguyên
 
 - Thêm Linh Thụ Bạch Hoa và điểm dừng mở sổ mục tiêu hoặc tĩnh tu.

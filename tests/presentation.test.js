@@ -27,8 +27,8 @@ test('mọi màn hình dựng được từ bản lưu trước, các đường 
   assert.match(html,/id="encounter-3"/);
   assert.match(html,/Kiếm Khí/);
   assert.match(html,/data-pref="motion"/);
-  assert.match(html,/assets\/art\/actor-1.webp/);
-  const css=(await Promise.all(['art','village'].map(name=>readFile(new URL('../ui/'+name+'.css',import.meta.url),'utf8')))).join('');
+  assert.match(html,/assets\/cinematic\/ink-idle.webp/);
+  const css=(await Promise.all(['art','village','profile'].map(name=>readFile(new URL('../ui/'+name+'.css',import.meta.url),'utf8')))).join('');
   const paths=new Set([...html.matchAll(/(?:src|href)="(\/assets\/[^"#]+)(?:#[^"]+)?"/g),
     ...css.matchAll(/url\((\/assets\/[^)]+)\)/g)].map(m=>m[1]));
   await Promise.all([...paths].map(path=>access(new URL('..'+path,import.meta.url))));

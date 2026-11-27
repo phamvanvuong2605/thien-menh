@@ -1,3 +1,5 @@
+import {outfitOf,positionIdentity} from '../game/identity.js';
+import {profileSelection} from './profile.js';
 import {climate} from './world/climate.js';
 import {apply,fresh} from '../game/engine.js';
 import {previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
@@ -5,7 +7,7 @@ import {today} from '../game/tasks.js';
 import {characterPanel,esc,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
 import {PREF_KEY,normalizePrefs,readPrefs} from './preferences.js';
-import {actionEffects,animateMeters,applyGraphics,chestContent,rewardReceipt,rewardChanges,rewardEffects,setWorldTime,watchMotion} from './effects.js';
+import {actionEffects,animateMeters,applyGraphics,chestContent,evolutionNotice,progressionChanges,rewardReceipt,rewardChanges,rewardEffects,setWorldTime,watchMotion} from './effects.js';
 
 import {createVillage,readPosition} from './world/scene.js';
 import {inWorldPanel,panelMarkup,placeMarkup} from './world/panels.js';
@@ -14,6 +16,7 @@ import {avatars} from '../game/content.js';
 const main=document.querySelector('#main');
 const dialog=document.querySelector('#dialog');
 const worldDialog=document.querySelector('#village-panel');
+let profileUI;
 let village, openPanel='', trackerOpen=true, cameraView='normal', returnView='normal';
 const toast=document.querySelector('#toast');
 const picker=document.querySelector('#import');
@@ -49,7 +52,8 @@ function render() {
     applyCameraView();
     main.querySelector('[data-tracker]').open=trackerOpen;
   }
-  if (worldDialog.open && openPanel) worldDialog.innerHTML=panelMarkup(openPanel,state,prefs);
+  if (worldDialog.open && openPanel && state.profile) drawWorldPanel();
+  else if(worldDialog.open)worldDialog.close();
   if (transitioning) requestAnimationFrame(()=>main.setAttribute('data-enter',''));
   updateClock();
 }
@@ -77,7 +81,7 @@ async function dispatch(action,next,origin) {
       const original=read(localStorage);
       const result=apply(original,action);
       if (result.state!==original) write(localStorage,result.state);
-      return {...result,reward:rewardChanges(original,result.state)};
+      return {...result,reward:rewardChanges(original,result.state),evolution:progressionChanges(original,result.state)};
     });
     const beforeMeters=Array.from(document.querySelectorAll('[data-reward="xp"] progress,.hud-profile .hp progress'),bar=>bar.value);
     state=result.state;
@@ -92,7 +96,8 @@ async function dispatch(action,next,origin) {
     actionEffects(action,reward);
     rewardEffects(reward,origin);
     if(worldDialog.open&&openPanel==='tasks')rewardReceipt(worldDialog,reward);
-    if (reward.xp>0 && document.documentElement.dataset.moving!=='false') village?.reward();
+    if(reward.xp>0&&document.documentElement.dataset.moving!=='false')village?.reward(Boolean(reward.level));
+    evolutionNotice(result.evolution,worldDialog.open?worldDialog:document.body);
     if (reward.level) cue('level');
     else if (reward.xp>0) cue('reward');
     else if (action.type==='turn') cue('strike');
@@ -119,12 +124,12 @@ function modal(content) {
 }
 function mountVillage() {
   const canvas=main.querySelector('.village-canvas');
-  const identity=encodeURIComponent(state.profile.name+':'+state.profile.avatar);
+  const identity=positionIdentity(state.profile);
   try {
     village=createVillage(canvas,{
       location:readPosition(localStorage,identity),
       view:cameraView,onLeaveScenic:()=>toggleScenic(),
-      style:Math.max(0,avatars.indexOf(state.profile.avatar)),
+      style:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:outfitOf(state.profile),
       onMove:p=>{try {localStorage.setItem('thien-menh.position.'+identity,JSON.stringify(p));} catch {}},
       onInteract:goToPlace,
       onNearby:place=>{
@@ -162,13 +167,34 @@ function toggleScenic() {
   }
   if(cameraView!=='scenic')main.querySelector('[data-action="world-scenic"]')?.focus({preventScroll:true});
 }
+function drawWorldPanel() {
+  const characterOpen=openPanel==='character';
+  worldDialog.dataset.panel=openPanel;
+  worldDialog.setAttribute('aria-label',characterOpen?'Hồ sơ nhân vật':'Bảng chức năng trong làng');
+  const slot=[...worldDialog.querySelectorAll('.equipment-slot[open]')].map(entry=>entry.dataset.slot);
+  const column=worldDialog.querySelector('.character-content');
+  const scroll=column?.scrollTop??0;
+  worldDialog.innerHTML=characterOpen?characterPanel(state,profileUI):panelMarkup(openPanel,state,prefs);
+  for(const detail of worldDialog.querySelectorAll('.equipment-slot[data-slot]')){
+    detail.open=slot.includes(detail.dataset.slot);
+  }
+  const nextColumn=worldDialog.querySelector('.character-content');
+  if(nextColumn)nextColumn.scrollTop=scroll;
+}
 function showWorldPanel(next) {
   if (dialog.open) dialog.close();
+  if(next==='character'&&openPanel!=='character')profileUI=profileSelection(state.profile);
   openPanel=next;
-  worldDialog.innerHTML=panelMarkup(next,state,prefs);
+  drawWorldPanel();
   if(!worldDialog.open) worldDialog.showModal();
   if(next==='focus') village?.setPose('meditate');
   updateClock();
+}
+function changePreview(key,value,trigger){
+  if(openPanel!=='character')return;
+  profileUI[key]=value;
+  drawWorldPanel();
+  worldDialog.querySelector('[data-action="'+trigger+'"][data-id="'+CSS.escape(value)+'"]')?.focus({preventScroll:true});
 }
 function goToPlace(place) {
   sound(true);
@@ -177,11 +203,12 @@ function goToPlace(place) {
     modal(placeMarkup(place,!!state.grants['battle:0']));
   } else if(place.npc || place.panel==='square'){
     modal(placeMarkup(place,place.panel!=='focus'||!!state.grants['battle:0'],climate(prefs)));
-  } else if(place.panel==='character') modal(characterPanel(state));
+  } else if(place.panel==='character') showWorldPanel('character');
   else navigate(place.panel);
 }
 worldDialog.addEventListener('close',()=>{
   openPanel='';
+  profileUI=undefined;
   if(state.timer?.phase!=='focus') village?.setPose('idle');
 });
 function download(raw,name) {
@@ -222,7 +249,21 @@ document.addEventListener('click',async event=>{
     case 'world-close': return setCameraView(cameraView==='close'?'normal':'close');
     case 'world-scenic': return toggleScenic();
     case 'world-zoom': return village?.changeZoom(Number(i));
-    case 'character': return modal(characterPanel(state));
+    case 'character': return showWorldPanel('character');
+    case 'dismiss-evolution':
+      button.closest('.evolution-notice')?.remove();
+      village?.dismissReward();
+      return;
+    case 'profile-tab': return changePreview('tab',id,action);
+    case 'profile-avatar': return changePreview('avatar',id,action);
+    case 'profile-outfit': return changePreview('outfit',id,action);
+    case 'profile-pose': return changePreview('pose',id,action);
+    case 'profile-apply':
+      if(openPanel==='character'){
+        await dispatch({type:'appearance',avatar:profileUI.avatar,outfit:profileUI.outfit},null,origin);
+        worldDialog.querySelector('[data-action="profile-tab"][data-id="looks"]')?.focus({preventScroll:true});
+      }
+      return;
     case 'add': return modal(taskForm());
     case 'edit': if (task) modal(taskForm(task)); return;
     case 'close': return dialog.close();

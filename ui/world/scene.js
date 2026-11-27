@@ -64,6 +64,36 @@ function drawPetals(ctx,time,wind) {
   }
   ctx.restore();
 }
+function drawLevelCircle(ctx,remaining) {
+  const t=1-remaining/1.25;
+  const pulse=Math.min(1,t*10,remaining*2.5);
+  ctx.save();
+  ctx.scale(1,.38);
+  ctx.globalAlpha=pulse*.78;
+  ctx.strokeStyle='#e8e2a5';
+  ctx.lineWidth=1.55;
+  ctx.beginPath();
+  for(const radius of [24,35,38]){
+    ctx.moveTo(radius,0);ctx.arc(0,0,radius,0,Math.PI*2);
+  }
+  for(let i=0;i<8;i++){
+    const a=i*Math.PI/4+t*.34;
+    const segment=[28,34,28,24];
+    for(let j=0;j<4;j++){
+      const angle=a+(j===0?.10:j===2?-.10:0);
+      const x=segment[j]*Math.cos(angle),y=segment[j]*Math.sin(angle);
+      if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+  }
+  ctx.stroke();ctx.restore();
+  pool(ctx,0,-9,49,27,'#c6f2d2',pulse*.36);
+  for(let i=0;i<8;i++){
+    const angle=i*Math.PI/4+t*2;
+    const r=(1-t)*30+7;
+    pool(ctx,Math.cos(angle)*r,Math.sin(angle)*r*.37-51*t-8,3.6,3.6,'#fff6bd',pulse*.88);
+  }
+}
 function dampGround(ctx,img,o,h,phase,wet) {
   if(!wet||!['hall','home','forge','gate','shrine'].includes(o.art))return;
   ctx.save();ctx.beginPath();ctx.ellipse(0,7,o.width*.46,11,-.035,0,Math.PI*2);ctx.clip();
@@ -88,7 +118,7 @@ function paintMinimap(canvas,pos) {
   for(const place of places)pin(place,2.3,'#d0a86a');
   pin(pos,5,'#172827');pin(pos,3.4,'#f9f4cd');
 }
-export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,blocked,minimap,onLeaveScenic,view:initialView}) {
+export function createVillage(canvas,{location,style,outfit,onMove,onInteract,onNearby,blocked,minimap,onLeaveScenic,view:initialView}) {
   const ctx=canvas.getContext('2d',{alpha:false});
   if(!ctx) throw Error('Trình duyệt chưa hỗ trợ Canvas 2D.');
   const ctl=new AbortController();
@@ -97,7 +127,7 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
   let camera=project(pos.x,pos.y), zoom=1.30, desiredZoom=1.30, width=1,height=1,pixelRatio=1;
   let hovered=null, view=initialView??'normal';
   let last=0, raf, target=null, path=[], nearby=null, lastSave=0, lastMini=-1, lastPaint=0, retried=false;
-  let stateTime=0,talkTime=0,gait=0;
+  let stateTime=0,talkTime=0,gait=0,levelFlash=0;
   const world=canvas.closest('[data-world]');
   const minimumZoom=()=>Math.max(view==='scenic'?.54:.95,width/2530,height/1510);
   const viewZoom={normal:1.30,close:2.08,scenic:.62};
@@ -109,7 +139,7 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
     return {...o,p:{x:foot.x+(o.offsetX??0),y:foot.y},opacity:1};
   });
   props.forEach(o=>scenery(o.art));
-  loadActors(style);
+  loadActors(style,outfit);
   terrain();
   function resize() {
     const firstResize=width===1&&height===1;
@@ -226,8 +256,9 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
           ctx.beginPath();ctx.ellipse(0,0,30+(1-flash)*18,12+(1-flash)*7,0,0,Math.PI*2);ctx.stroke();
           ctx.shadowColor='#f0cc73';ctx.shadowBlur=18*flash;
         }
+        if(levelFlash>0)drawLevelCircle(ctx,levelFlash);
         drawActor(ctx,style,facing,mode==='walk'||mode==='run'?gait:time?phase:0,mode,
-          {phase:light,weather,localLight:actorLight(feet)});
+          {phase:light,weather,outfit,localLight:actorLight(feet)});
         ctx.shadowBlur=0;
       }}
     ].sort((a,b)=>a.p.y-b.p.y);
@@ -243,6 +274,7 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
       marker(ctx,place,{x:x*zoom+dx,y:y*zoom+dy},place===nearby||place===hovered);
     }
     flash=Math.max(0,flash-dt);
+    levelFlash=Math.max(0,levelFlash-dt);
     if(stateTime-lastMini>.11){paintMinimap(minimap,pos);lastMini=stateTime;}
   }
   function frame(ms) {
@@ -336,7 +368,8 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
     travel:id=>{const place=places.find(p=>p.id===id);if(place)travel(place);},
     interact:()=>{if(nearby)interact(nearby);},
     setPose:pose=>{talkTime=0;mode=pose;keys.clear();path=[];target=null;},
-    reward:()=>{flash=1;},
+    reward:level=>{flash=level?0:.65;levelFlash=level?1.25:0;},
+    dismissReward:()=>{flash=0;levelFlash=0;},
     destroy:()=>{observer.disconnect();ctl.abort();cancelAnimationFrame(raf);onMove(pos);}
   };
 }

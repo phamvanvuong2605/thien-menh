@@ -1,3 +1,4 @@
+import {canWear} from './identity.js';
 import {avatars,enemies,fields,items} from './content.js';
 import {fresh} from './engine.js';
 import {inventory} from './character.js';
@@ -27,6 +28,10 @@ export function decode(raw) {
       (t.period==='long' || t.progress===0));
   }
   requireValid(object(s.grants) && object(s.equipped) && int(s.spent) && int(s.seconds) && typeof s.muted==='boolean');
+  if(s.profile){
+    requireValid(s.profile.originAvatar===undefined||avatars.includes(s.profile.originAvatar));
+    requireValid(s.profile.outfit===undefined||canWear(s,s.profile.outfit));
+  }
   for (const [key,g] of Object.entries(s.grants)) {
     requireValid(object(g) && ['task','battle','focus'].includes(g.type) &&
       /^\d{4}-\d{2}-\d{2}$/.test(g.day) && date(g.day) && int(g.xp,0,240) && int(g.stone,0,40) && int(g.spirit,0,14));

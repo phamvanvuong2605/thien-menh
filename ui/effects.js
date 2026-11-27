@@ -1,3 +1,4 @@
+import {identityProgress,milestones} from '../game/identity.js';
 import {climate,phases,skies} from './world/climate.js';
 import {character,inventory} from '../game/character.js';
 import {items} from '../game/content.js';
@@ -109,15 +110,33 @@ export function rewardEffects(reward,origin) {
     if (reward[key]>0) flight(art(key,'flight-icon'),origin,document.querySelector('[data-reward="'+key+'"]'));
   }
   if (reward.added.length) flight(art(reward.added[0],'flight-icon'),origin,document.querySelector('nav [data-target="bag"]'));
-  if (reward.level) {
-    const banner=document.createElement('div');
-    banner.className='reward-fanfare';
-    banner.textContent='Đạt cấp '+reward.level;
-    document.body.append(banner);
-    const fade=banner.animate([{opacity:0},{opacity:1,offset:.18},{opacity:1,offset:.76},{opacity:0}],{duration:1750});
-    fade.onfinish=()=>banner.remove();
-    fade.oncancel=()=>banner.remove();
-  }
+}
+export function progressionChanges(before,after) {
+  if(before.grants===after.grants)return null;
+  const a=character(before),b=character(after);
+  const old=identityProgress(before),next=identityProgress(after);
+  const level=b.level>a.level?b.level:0;
+  const newly=next.achieved.filter(id=>!old.achieved.includes(id));
+  if(!level&&!newly.length)return null;
+  const stats=level?Object.entries({
+    'Sinh mệnh':b.hp-a.hp,'Công kích':b.attack-a.attack,'Phòng ngự':b.defense-a.defense,
+    ...Object.fromEntries(Object.entries(b.attributes).map(([name,value])=>[name,value-a.attributes[name]]))
+  }).filter(([,increase])=>increase>0):[];
+  return {level,stats,milestones:newly};
+}
+export function evolutionNotice(evolution,container) {
+  if(!evolution)return;
+  document.querySelector('.evolution-notice')?.remove();
+  const {level,stats,milestones:achieved}=evolution;
+  const detail=achieved.map(id=>id==='still'?'Đã mở Lam Ngọc Pháp Y':id==='gate'?'Đã mở Tập trung và Nhật ký':'Thành tựu '+milestones[id].name);
+  const box=document.createElement('section');
+  box.className='evolution-notice';
+  box.dataset.level=String(Boolean(level));
+  box.innerHTML='<div role="status"><strong>'+ (level?'Đạt cấp '+level:'Dấu mốc mới')+'</strong>'+
+    (stats.length?'<p>'+stats.map(([name,increase])=>'+'+increase+' '+name).join(' · ')+'</p>':'')+
+    detail.map(name=>'<p>'+name+'</p>').join('')+'</div><button type="button" data-action="dismiss-evolution" aria-label="Bỏ qua hiệu ứng và đóng thông báo">Đóng</button>';
+  container.append(box);
+  setTimeout(()=>box.remove(),3400);
 }
 export function rewardReceipt(panel,{xp,stone,spirit,level}) {
   if(xp<=0&&stone<=0&&spirit<=0)return;

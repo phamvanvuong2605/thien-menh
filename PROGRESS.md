@@ -70,3 +70,11 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Tương tác có âm báo riêng cho cư dân và linh thụ. Bảng mục tiêu hiển thị EXP, linh thạch, linh lực và cấp độ từ phần thưởng vừa ghi.
 - 27 kiểm thử đạt ở múi giờ Asia/Bangkok. Kịch bản Canvas đã chạy di chuyển trong chế độ ngắm cảnh, thoát bằng Esc, tới linh thụ và mở bảng nhiệm vụ. Đã đối chiếu ảnh Canvas 0.2.4 và 0.2.5 ở 1366 × 768 và xem thêm cảnh rộng ở 1920 × 1080 và điện thoại 390 × 690. Ảnh đối chiếu nằm trong `work/v025-comparison.jpg`.
 - `sites-preview` báo cổng chuyển tiếp 4173 hết thời gian chờ và trả trạng thái stopped. Trang riêng tư trên Chrome mở tới màn đăng nhập. Kiểm tra HUD, thao tác cảm ứng và tốc độ khung hình trên thiết bị thật còn chờ phiên trình duyệt truy cập được trò chơi. Mã `game/` và định dạng bản lưu v1 được bảo toàn.
+
+# Phiên 2.6 · Hồ sơ, ngoại hình và trang bị
+
+- `pre-v0.2.6` lưu bản 0.2.5. Hồ sơ mới có bốn mục, bản xem nhân vật 2D theo các tư thế thật, thông tin nguồn/công dụng của chỉ số và tiến độ hành trình. Tiểu sử ngắn đi theo ba ngoại hình.
+- Lam Ngọc Pháp Y mở ở 30 phút tập trung hoàn thành. Bộ pháp y có cùng khung đứng, đi, chạy, quay lưng, chào và thiền với từng lữ khách. Xem thử và xác nhận riêng. Lúc đổi ngoại hình, tùy chọn v1 lưu chung với tiến trình và khóa vị trí vẫn dùng diện mạo gốc.
+- Ba loại ô hiện có thể trang bị, so sánh và tháo vật phẩm. Bốn loại ô còn lại hiện trạng thái chưa có cơ chế. Thang phẩm chất mô tả đủ bảy tên và màu viền. Kho trang bị thật hiện dùng Phàm phẩm và Linh phẩm.
+- Cập nhật phản hồi tăng cấp và mốc mới từ chính chênh lệch bản lưu. Pháp trận Canvas chạy ngắn dưới chân, thông báo phân biệt cấp độ và dấu mốc có thể đóng.
+- 30 kiểm thử qua, gồm đổi ngoại hình giữ đồ, chỉ số và vị trí, mốc tập trung không ghi lại, đọc bản v1, khôi phục tệp và các đường dẫn ảnh. Cổng preview 4173 hết thời gian chờ; kiểm tra DOM và Canvas bổ sung được ghi ở mốc phát hành.
