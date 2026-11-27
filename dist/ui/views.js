@@ -23,7 +23,7 @@ function resources(c) {
 }
 function profile(s,c,hud=false) {
   const hp=s.battle?.hp??c.hp;
-  return '<section class="profile panel">'+portrait(s.profile.avatar)+'<div><strong>'+esc(s.profile.name)+'</strong><small>Phàm Nhân · Cấp '+c.level+'</small></div>'+
+  return '<section class="profile panel">'+(hud?'<div class="hud-portrait-frame">'+portrait(s.profile.avatar)+'</div>':portrait(s.profile.avatar))+'<div><strong>'+esc(s.profile.name)+'</strong><small>Phàm Nhân · Cấp '+c.level+'</small></div>'+
     (hud?'<div class="hp"><div class="xp-label"><b>Sinh mệnh</b><small>'+hp+' / '+c.hp+'</small></div>'+bar(hp,c.hp,'Sinh mệnh')+'</div>':'')+
     '<div class="xp" data-reward="xp"><div class="xp-label"><b>'+ (hud?'EXP':'Cấp '+c.level)+'</b><small>'+c.xpInLevel+' / 75 EXP</small></div>'+bar(c.xpInLevel,75,'Kinh nghiệm')+'</div></section>';
 }
@@ -45,6 +45,7 @@ export function shell(s,screen) {
 }
 
 const scene=(content,character='',mode='')=>'<section class="hero world '+mode+'" data-world>'+environment()+character+content+'</section>';
+const tip=(symbol,label,action,extra='')=>button(icon(symbol)+'<span class="hud-tip" aria-hidden="true">'+label+'</span>',action,'aria-label="'+label+'" '+extra);
 const worldTime='<span class="world-time" data-world-time></span>';
 
 export function welcome() {
@@ -89,8 +90,10 @@ export function home(s,prefs=normalizePrefs()) {
     '<h1>Thôn Khởi Nguyên</h1><span>Tây Lĩnh</span></div>';
   const controls='<div class="world-controls" aria-label="Điều khiển thế giới"><p class="world-help" id="world-help">WASD, phím mũi tên hoặc chạm để di chuyển · E để tương tác</p>'+
     '<div class="world-actions">'+button('Tương tác','world-interact','data-world-interact hidden')+
-    button('−','world-zoom','data-i="-1" aria-label="Thu nhỏ cảnh" title="Thu nhỏ"')+
-    button('+','world-zoom','data-i="1" aria-label="Phóng to cảnh" title="Phóng to"')+'</div></div>';
+    tip('zoom-out','Thu nhỏ','world-zoom','data-i="-1" class="world-adjust"')+
+    tip('zoom-in','Phóng to','world-zoom','data-i="1" class="world-adjust"')+
+    tip('camera-close','Quan sát gần','world-close','class="world-adjust" aria-pressed="false"')+
+    button(icon('scenic')+'<span data-scenic-text>Ngắm cảnh</span>','world-scenic','class="world-scenic" aria-pressed="false"')+'</div></div>';
   return '<section class="hero world world-home village-world" data-world><canvas class="village-canvas" tabindex="0" role="img" aria-label="Cảnh isometric Thôn Khởi Nguyên" aria-describedby="world-help"></canvas>'+
     '<div class="village-hud"><div class="hud-profile">'+profile(s,c,true)+'</div><div class="resources hud-resources">'+resources(c)+'<details class="landscape-picker"><summary class="world-time" title="Chỉnh thời gian và thời tiết" aria-label="Chỉnh thời gian và thời tiết trong làng"><span data-world-time></span></summary><div class="landscape-popover"><strong data-world-weather></strong>'+landscapeOptions(prefs)+'</div></details></div>'+
     minimap+tracked+controls+menu(s,'home',true)+'</div></section>';

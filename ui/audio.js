@@ -163,7 +163,7 @@ export function cue(kind) {
   if (!audio||document.hidden||settings.muted) return;
   const notes={
     click:[340],reward:[440,659.25,880],level:[392,523.25,659.25,783.99],
-    chest:[329.63,440,587.33,880],landmark:[493.88,659.25],strike:[150,222]
+    chest:[329.63,440,587.33,880],landmark:[493.88,659.25],greet:[392,523.25],strike:[150,222]
   }[kind];
   if (!notes) return;
   const at=audio.currentTime+.015;

@@ -3,7 +3,7 @@ import {distance,keyboardVector,move,panCamera,recoverPosition,route} from './mo
 import {drawBridge,drawTerrain,mapTerrain,terrain} from './terrain.js';
 import {drawActor,loadActors} from './actors.js';
 import {ready,scenery} from './artwork.js';
-import {canopyLight,castShadow,fixtureLight,groundLight,localLightAt,propImage,shadow} from './lighting.js';
+import {canopyLight,castShadow,fixtureLight,groundLight,localLightAt,pool,propImage,shadow} from './lighting.js';
 import {drawAir,fireflies,wildlife} from './air.js';
 import {phases,skies} from './climate.js';
 import {drawWater} from './water.js';
@@ -12,9 +12,9 @@ import {newResident,updateResident} from './routines.js';
 const allMovement=['w','a','s','d','arrowup','arrowleft','arrowdown','arrowright'];
 const movingCss=()=>document.documentElement.dataset.moving!=='false';
 const detailed=()=>document.documentElement.dataset.detail!=='light';
-const markerPoint=(location,npc)=> {
+const markerPoint=(location,place)=> {
   const p=project(location.x,location.y);
-  return {x:p.x,y:p.y-(npc?84:18)};
+  return {x:p.x+(place.panel==='landmark'?-16:0),y:p.y-(place.npc?84:place.panel==='landmark'?32:18)};
 };
 function marker(ctx,place,p,active) {
   if(!active){
@@ -36,17 +36,31 @@ function drawProp(ctx,o,time,active,phase,weather) {
   if(!ready(img))return;
   const h=o.width*img.naturalHeight/img.naturalWidth;
   ctx.save();ctx.globalAlpha=o.opacity;
-  if(active&&(o.art==='pine'||o.art==='bamboo')){
+  if(active&&(o.art==='pine'||o.art==='bamboo'||o.art==='spirit-tree')){
     const sway=(Math.sin(time*1.08+o.x)+.32*Math.sin(time*2.27+o.y))*skies[weather].wind;
     ctx.transform(1,0,sway*(o.art==='bamboo'?.021:.010),1,0,0);
   }
   ctx.drawImage(propImage(img,phase),-o.width/2,-h,o.width,h);
+  if(o.art==='spirit-tree'&&active) drawPetals(ctx,time,skies[weather].wind);
   fixtureLight(ctx,o.art,o.width,h,phase,time);
   if(active&&o.smoke)for(let i=0;i<4;i++){
     const f=(time*.20+i/4+o.x*.15)%1;
     const x=o.width*.21+f*(16+skies[weather].wind*22),y=-h*.84-f*40;
     ctx.fillStyle='rgba(200,214,209,'+(.10*(1-f))+')';
     ctx.beginPath();ctx.ellipse(x,y,3+f*11,2+f*5,0,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
+}
+function drawPetals(ctx,time,wind) {
+  ctx.save();
+  const opacity=ctx.globalAlpha;
+  ctx.fillStyle='#ffe9ce';
+  for(let i=0;i<10;i++){
+    const fall=(time*(.10+i%3*.016)+i*.173)%1;
+    const x=(i*47%181)-90+fall*24*wind+Math.sin(time+i)*6;
+    const y=-151+fall*149+(i%4)*6;
+    ctx.globalAlpha=opacity*.72*Math.sin(Math.PI*fall);
+    ctx.beginPath();ctx.ellipse(x,y,2.1,1.05,time*1.2+i,0,Math.PI*2);ctx.fill();
   }
   ctx.restore();
 }
@@ -74,31 +88,37 @@ function paintMinimap(canvas,pos) {
   for(const place of places)pin(place,2.3,'#d0a86a');
   pin(pos,5,'#172827');pin(pos,3.4,'#f9f4cd');
 }
-export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,blocked,minimap}) {
+export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,blocked,minimap,onLeaveScenic,view:initialView}) {
   const ctx=canvas.getContext('2d',{alpha:false});
   if(!ctx) throw Error('Trình duyệt chưa hỗ trợ Canvas 2D.');
   const ctl=new AbortController();
   const events={signal:ctl.signal};
   let pos=recoverPosition(location), facing={x:1,y:1}, phase=0, mode='idle', flash=0;
   let camera=project(pos.x,pos.y), zoom=1.30, desiredZoom=1.30, width=1,height=1,pixelRatio=1;
-  let hovered=null;
+  let hovered=null, view=initialView??'normal';
   let last=0, raf, target=null, path=[], nearby=null, lastSave=0, lastMini=-1, lastPaint=0, retried=false;
-  let stateTime=0,turnTime=0,talkTime=0,turnFrom=facing;
+  let stateTime=0,talkTime=0,gait=0;
   const world=canvas.closest('[data-world]');
-  const minimumZoom=()=>Math.max(.95,width/2610,height/1570);
+  const minimumZoom=()=>Math.max(view==='scenic'?.54:.95,width/2530,height/1510);
+  const viewZoom={normal:1.30,close:2.08,scenic:.62};
+  desiredZoom=viewZoom[view];zoom=desiredZoom;
   const keys=new Set();
   const npcs=places.filter(p=>p.npc).map(newResident);
-  const objectList=props.map(o=>({...o,p:project(o.x,o.y),opacity:1}));
+  const objectList=props.map(o=>{
+    const foot=project(o.x,o.y);
+    return {...o,p:{x:foot.x+(o.offsetX??0),y:foot.y},opacity:1};
+  });
   props.forEach(o=>scenery(o.art));
   loadActors(style);
   terrain();
   function resize() {
+    const firstResize=width===1&&height===1;
     const box=canvas.getBoundingClientRect();
     width=Math.max(1,box.width);height=Math.max(1,box.height);
     zoom=Math.max(zoom,minimumZoom());
     pixelRatio=Math.min(devicePixelRatio||1,detailed()?1.8:1.25);
     canvas.width=Math.round(width*pixelRatio);canvas.height=Math.round(height*pixelRatio);
-    camera=panCamera(camera,project(pos.x,pos.y),width,height,zoom,6);
+    if(firstResize)camera=panCamera(camera,project(pos.x,pos.y),width,height,zoom,6);
   }
   const observer=new ResizeObserver(resize);
   observer.observe(canvas);resize();
@@ -121,10 +141,12 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
     let dx=v.x,dy=v.y;
     const speed=keys.has('shift')?4.5:3.15;
     if(target&&distance(pos,actual(target))<1.16){interact(target);return;}
+    while(path.length&&distance(pos,path[0])<.05)path.shift();
+    let step=speed*dt;
     if(path.length){
       const dest=path[0],d=distance(pos,dest);
-      if(d<.08) path.shift();
-      else { dx=(dest.x-pos.x)/d;dy=(dest.y-pos.y)/d; }
+      dx=(dest.x-pos.x)/d;dy=(dest.y-pos.y)/d;
+      step=Math.min(step,d);
     } else if(target){
       if (!retried&&target.npc){path=route(pos,actual(target));retried=true;}
       else target=null;
@@ -134,18 +156,14 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
       phase+=dt*2;
       return;
     }
-    const next=move(pos,dx*speed*dt,dy*speed*dt);
+    const next=move(pos,dx*step,dy*step);
     if(distance(next,pos)<.0001) {path=[];target=null;mode='idle';return;}
     const delta=project(next.x-pos.x,next.y-pos.y);
-    const nextFacing={x:Math.abs(delta.x)>.02?Math.sign(delta.x):facing.x,
-      y:Math.abs(delta.y)>.01?Math.sign(delta.y):0};
-    if(nextFacing.x!==facing.x || (nextFacing.y<0)!==(facing.y<0)){
-      turnFrom=facing;
-      turnTime=.13;
-    }
-    facing=nextFacing;
+    facing={x:Math.abs(delta.x)>.02?Math.sign(delta.x):facing.x,
+      y:Math.abs(delta.y)>.01?Math.sign(delta.y):facing.y};
+    if(mode!=='walk'&&mode!=='run')gait=0;
     mode=keys.has('shift')?'run':'walk';
-    phase+=distance(pos,next)*Math.PI*2/(mode==='run'?1.62:1.20);
+    gait=(gait+distance(pos,next)*Math.PI*2/(mode==='run'?1.62:1.20))%(Math.PI*2);
     pos=next;
     if(stateTime-lastSave>.55){onMove(pos);lastSave=stateTime;}
   }
@@ -171,6 +189,8 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
         ctx.save();ctx.translate(o.p.x,o.p.y);
         const h=o.width*img.naturalHeight/img.naturalWidth;
         dampGround(ctx,img,o,h,light,skies[weather].rain);
+        if(o.r&&o.width>150)pool(ctx,0,3,o.width*.37,o.width*.09,'#393728',.24);
+        if(o.art==='spirit-tree')pool(ctx,0,-7,86,21,'#b7dcad',light==='night'?.22:.10);
         shadow(ctx,o.width*.43,Math.min(21,o.width*.10),.53);
         castShadow(ctx,img,o.width,light,weather);
         fixtureLight(ctx,o.art,o.width,h,light,time,true);
@@ -190,7 +210,7 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
         const img=scenery(o.art);
         const h=ready(img)?o.width*img.naturalHeight/img.naturalWidth:0;
         const dz=o.p.y-feet.y;
-        const occludes=dz>0&&dz<h*.85&&Math.abs(o.p.x-feet.x)<o.width*.42;
+        const occludes=dz>0&&dz<h*.85&&Math.abs(o.p.x-feet.x)<o.width*(o.art==='spirit-tree'?.35:.42);
         const alpha=occludes?.38:1;
         o.opacity=movingCss()?alpha+(o.opacity-alpha)*Math.exp(-dt*14):alpha;
         drawProp(ctx,o,time,active,light,weather);
@@ -206,8 +226,8 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
           ctx.beginPath();ctx.ellipse(0,0,30+(1-flash)*18,12+(1-flash)*7,0,0,Math.PI*2);ctx.stroke();
           ctx.shadowColor='#f0cc73';ctx.shadowBlur=18*flash;
         }
-        drawActor(ctx,style,facing,mode==='walk'||mode==='run'||time?phase:0,turnTime>0&&movingCss()&&mode==='walk'?'turn':mode,
-          {phase:light,weather,turn:1-turnTime/.13,from:turnFrom,localLight:actorLight(feet)});
+        drawActor(ctx,style,facing,mode==='walk'||mode==='run'?gait:time?phase:0,mode,
+          {phase:light,weather,localLight:actorLight(feet)});
         ctx.shadowBlur=0;
       }}
     ].sort((a,b)=>a.p.y-b.p.y);
@@ -218,8 +238,8 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
     if(active)fireflies(ctx,light,weather,time);
     ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
     drawAir(ctx,width,height,light,weather,time,{reduced:!movingCss(),light:lightFx});
-    for(const place of places){
-      const {x,y}=markerPoint(actual(place),place.npc);
+    if(view!=='scenic')for(const place of places){
+      const {x,y}=markerPoint(actual(place),place);
       marker(ctx,place,{x:x*zoom+dx,y:y*zoom+dy},place===nearby||place===hovered);
     }
     flash=Math.max(0,flash-dt);
@@ -232,7 +252,6 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
       stateTime+=dt;
       const light=Object.hasOwn(phases,world.dataset.light)?world.dataset.light:'day';
       const weather=Object.hasOwn(skies,world.dataset.weather)?world.dataset.weather:'clear';
-      turnTime=Math.max(0,turnTime-dt);
       if(talkTime>0){
         talkTime=Math.max(0,talkTime-dt);phase+=dt*3;
         if(!talkTime&&mode==='talk')mode='idle';
@@ -248,7 +267,10 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
       const z=Math.max(desiredZoom,minimumZoom());
       zoom=movingCss()?z+(zoom-z)*Math.exp(-dt*9):z;
       const focus=project(pos.x,pos.y);
-      camera=panCamera(camera,{x:focus.x,y:focus.y-25},width,height,zoom,dt);
+      const scenic=view==='scenic',close=view==='close';
+      const drift=Math.min(Math.abs(focus.x)*.55,width*.25/zoom)*Math.sign(focus.x);
+      const aim={x:scenic?focus.x-drift:focus.x,y:scenic?focus.y*.55+202:focus.y-(close?46:25)};
+      camera=panCamera(camera,aim,width,height,zoom,movingCss()?dt:2);
       if (detailed()||stateTime-lastPaint>=1/35||stateTime===0) {
         paint(Math.min(stateTime-lastPaint,.15),light,weather);
         lastPaint=stateTime;
@@ -260,11 +282,14 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
     const r=canvas.getBoundingClientRect();
     const sx=event.clientX-r.left,sy=event.clientY-r.top;
     const ox=width/2-camera.x*zoom,oy=height*.52-camera.y*zoom;
-    const hit=places.find(place=>{
-      const p=markerPoint(actual(place),place.npc);
+    let hit=null, best=Infinity;
+    if(view!=='scenic')for(const place of places){
+      const p=markerPoint(actual(place),place);
       const radius=place===nearby||place===hovered?Math.max(24,place.name.length*4.1):17;
-      return Math.abs(p.x*zoom+ox-sx)<radius&&Math.abs(p.y*zoom+oy-sy)<17;
-    });
+      const x=p.x*zoom+ox-sx,y=p.y*zoom+oy-sy;
+      const miss=Math.hypot(x,y);
+      if(Math.abs(x)<radius&&Math.abs(y)<17&&miss<best){best=miss;hit=place;}
+    }
     return {hit,point:unproject((sx-ox)/zoom,(sy-oy)/zoom)};
   }
   canvas.addEventListener('pointermove',event=>{
@@ -292,7 +317,10 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
       keys.add(key);
     }
     if(key==='e'&&!event.repeat&&nearby){event.preventDefault();interact(nearby);}
-    if(key==='escape'){target=null;path=[];keys.clear();if(mode!=='meditate') mode='idle';}
+    if(key==='escape'){
+      if(view==='scenic'){onLeaveScenic?.();return;}
+      target=null;path=[];keys.clear();if(mode!=='meditate')mode='idle';
+    }
   },events);
   window.addEventListener('keyup',e=>{keys.delete(e.key.toLowerCase());if(!keys.size)onMove(pos);},events);
   window.addEventListener('blur',()=>{keys.clear();onMove(pos);},events);
@@ -301,9 +329,13 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
   raf=requestAnimationFrame(frame);
   return {
     changeZoom,
+    setView:next=>{
+      if(!Object.hasOwn(viewZoom,next))return;
+      view=next;hovered=null;desiredZoom=viewZoom[next];
+    },
     travel:id=>{const place=places.find(p=>p.id===id);if(place)travel(place);},
     interact:()=>{if(nearby)interact(nearby);},
-    setPose:pose=>{talkTime=0;turnTime=0;mode=pose;keys.clear();path=[];target=null;},
+    setPose:pose=>{talkTime=0;mode=pose;keys.clear();path=[];target=null;},
     reward:()=>{flash=1;},
     destroy:()=>{observer.disconnect();ctl.abort();cancelAnimationFrame(raf);onMove(pos);}
   };

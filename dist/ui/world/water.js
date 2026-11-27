@@ -7,7 +7,7 @@ const first=streamBank[0][0], last=streamBank.at(-1)[0];
 const riverBounds={x:-810,y:210,w:655,h:345};
 const palettes={
   dawn:{sky:'#edc68b',glint:'#ffe6ae',mist:.12,light:.63},
-  day:{sky:'#aec9bd',glint:'#e1f2d2',mist:0,light:.51},
+  day:{sky:'#75bda8',glint:'#daf8ed',mist:0,light:.51},
   dusk:{sky:'#d8a26d',glint:'#ffcc83',mist:.018,light:.78},
   night:{sky:'#759ab0',glint:'#c9dfec',mist:.035,light:.56}
 };
@@ -152,7 +152,7 @@ function glints(ctx,t,palette,condition,phase,low){
     const channel=phase==='dusk'?.7:phase==='night'?.37:.24;
     const beam=Math.max(0,1-Math.abs(f.u-channel)*2.8);
     const shimmer=.65+.35*Math.sin(i+t*1.32);
-    const a=(.04+beam**2*palette.light*.4)*shimmer*condition.softness;
+    const a=(.035+beam**2*palette.light*.52)*shimmer*condition.softness;
     ctx.globalAlpha=a;
     ctx.strokeStyle=palette.glint;ctx.lineWidth=.7+beam*.5;
     ctx.beginPath();ctx.moveTo(p.x-f.length,p.y);
@@ -213,7 +213,7 @@ export function drawWater(ctx,time,phase='day',weather='clear',animated=true,low
   if((x+w+75)*matrix.a+matrix.e<0 || (x-75)*matrix.a+matrix.e>ctx.canvas.width ||
      (y+h+25)*matrix.d+matrix.f<0 || (y-28)*matrix.d+matrix.f>ctx.canvas.height)return;
   ctx.save();riverPath(ctx);ctx.clip();
-  ctx.fillStyle=palette.sky;ctx.globalAlpha=phase==='night'?.12:.07;ctx.fillRect(x,y,w,h);
+  ctx.fillStyle=palette.sky;ctx.globalAlpha=phase==='night'?.12:phase==='day'?.12:.08;ctx.fillRect(x,y,w,h);
   const plate=getReflection(),bed=waterGlass(),band=low?22:10;
   const alpha=(phase==='night'?.31:.39)*(.6+.4*condition.softness);
   for(let row=0;row<h;row+=band){

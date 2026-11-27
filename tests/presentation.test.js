@@ -86,3 +86,11 @@ test('chỉnh cảnh làng độc lập với giờ bản lưu và có thể t�
   assert.match(views.settings(initial(),prefs),/<option value="rain" selected>/);
   assert.equal(decode(JSON.stringify(initial())).version,1);
 });
+
+test('điều khiển quan sát có nhãn và giữ các lối vào mục tiêu',()=>{
+  const html=views.home(initial());
+  assert.match(html,/class="hud-portrait-frame"/);
+  assert.match(html,/data-action="world-close" aria-label="Quan sát gần"[^>]*aria-pressed="false"/);
+  assert.match(html,/data-action="world-scenic"[^>]*aria-pressed="false"/);
+  assert.match(html,/data-action="nav"[^>]*data-target="tasks"/);
+});

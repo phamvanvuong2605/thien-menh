@@ -119,6 +119,24 @@ export function rewardEffects(reward,origin) {
     fade.oncancel=()=>banner.remove();
   }
 }
+export function rewardReceipt(panel,{xp,stone,spirit,level}) {
+  if(xp<=0&&stone<=0&&spirit<=0)return;
+  const receipt=document.createElement('div');
+  receipt.className='world-receipt';
+  receipt.setAttribute('role','status');
+  panel.querySelector('.world-panel-bar')?.after(receipt);
+  const entries=[
+    xp>0?icon('crest')+' +'+xp+' EXP':'',
+    stone>0?art('stone','')+' +'+stone+' linh thạch':'',
+    spirit>0?art('spirit','')+' +'+spirit+' linh lực':'',
+    level?'<strong>Đạt cấp '+level+'</strong>':''
+  ];
+  requestAnimationFrame(()=>{
+    if(!receipt.isConnected)return;
+    receipt.innerHTML=entries.filter(Boolean).map(entry=>'<span>'+entry+'</span>').join('');
+    if(moving())receipt.animate([{opacity:.3,transform:'translateY(3px)'},{opacity:1}],{duration:190});
+  });
+}
 export function actionEffects(action, reward) {
   if (!moving()) return;
   if (action.type==='complete' && reward.xp>0) {

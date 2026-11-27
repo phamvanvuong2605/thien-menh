@@ -10,5 +10,5 @@ export function picture(url) {
 export const ready=img=>img.complete&&img.naturalWidth>0;
 export const cinematic=file=>picture('/assets/cinematic/'+file+'.webp');
 export function scenery(name) {
-  return ['steps','garden','waterfall'].includes(name)?cinematic(name):picture('/assets/world/'+name+'.webp');
+  return ['steps','garden','waterfall','spirit-tree'].includes(name)?cinematic(name):picture('/assets/world/'+name+'.webp');
 }

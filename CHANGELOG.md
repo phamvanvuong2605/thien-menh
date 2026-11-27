@@ -4,6 +4,8 @@
 
 - Thêm Linh Thụ Bạch Hoa và điểm dừng mở sổ mục tiêu hoặc tĩnh tu.
 - Tinh chỉnh nhịp bước, bóng tiếp xúc, màu nước và độ sâu của cảnh làng.
+- Tinh chỉnh HUD, thêm quan sát gần và ngắm cảnh với nút khôi phục giao diện.
+- Thêm bảng tóm tắt phần thưởng trong sổ mục tiêu và âm báo khi tương tác với cư dân hoặc linh thụ.
 
 ## 0.2.4 · Cảnh làng sống động
 

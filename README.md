@@ -35,3 +35,5 @@ Dùng **WASD**, **phím mũi tên** hoặc **chạm vào mặt đất**. Giữ *
 Bảng nhiệm vụ, trang bị và tĩnh tu dùng bảng chức năng trong làng. Cổng làng dẫn đến bản đồ khám phá. Tiến trình v1 giữ theo cơ chế hiện tại; vị trí trong làng được nhớ riêng trên trình duyệt.
 
 Trong làng, chọn nhãn **Bình minh**, **Ban ngày**, **Hoàng hôn** hoặc **Đêm trăng** ở mép trên để mở bảng thời gian và thời tiết. Bạn có thể chỉnh buổi thủ công, dùng giờ địa phương hoặc giảm riêng hiệu ứng thời tiết. **Cài đặt → Thôn Khởi Nguyên** có cùng tùy chọn.
+
+**Quan sát gần** phóng vào lữ khách. **Ngắm cảnh** ẩn HUD và mở góc rộng trong cửa sổ trò chơi. Bạn vẫn có thể di chuyển. Chọn **Hiện giao diện** hoặc nhấn **Esc** để quay lại. Linh Thụ Bạch Hoa ở lối sang khu tu luyện dẫn đến sổ mục tiêu hoặc tĩnh tu đã mở khóa.

@@ -200,3 +200,122 @@ nav.panel button>span{width:auto;color:inherit}
  .landscape-picker{position:static}
  .landscape-popover{right:auto;left:0}
 }
+
+/* Thin metal bands and recessed gauges keep the scenery visible between panels. */
+.hud-profile .profile{
+  background:linear-gradient(140deg,#25342bed 0%,#101e23f2 66%);
+  border-color:#ad8f5ca6;
+  padding:.55rem .65rem;
+}
+.hud-portrait-frame{
+  position:relative;isolation:isolate;padding:3px;
+  background:linear-gradient(140deg,#eedcb0 2%,#987b45 29%,#475c50 53%,#c3ae7c 87%);
+  border:1px solid #1b2727;
+  clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);
+}
+.hud-portrait-frame::after{
+  content:"";position:absolute;inset:4px;
+  box-shadow:inset 0 0 10px #071319bb;pointer-events:none;
+}
+.hud-profile .hud-portrait-frame .portrait{
+  display:block;border:0;border-radius:0;background-size:cover;margin:0;
+  box-shadow:inset 0 0 0 1px #172828;
+}
+.hud-profile :is(.hp,.xp) progress{
+  height:7px;border-radius:2px;box-shadow:0 0 0 1px #b2945d75,0 2px 5px #02090d92;
+}
+.hud-profile progress::-webkit-progress-bar{background:linear-gradient(#081316,#34433e)}
+.hud-profile .hp progress::-webkit-progress-value{background:linear-gradient(180deg,#e0ab95,#a85250 47%,#743332)}
+.hud-profile .hp progress::-moz-progress-bar{background:linear-gradient(180deg,#e0ab95,#a85250 47%,#743332)}
+.hud-profile .xp progress::-webkit-progress-value{background:linear-gradient(180deg,#c6e3c2,#6ea28a 52%,#36675b)}
+.hud-profile .xp progress::-moz-progress-bar{background:linear-gradient(180deg,#c6e3c2,#6ea28a 52%,#36675b)}
+.hud-resources{flex-wrap:wrap}
+.hud-resources .currency{box-shadow:inset 0 1px 0 #ddc29132,0 3px 12px #06121961}
+.hud-resources .currency-icon{filter:drop-shadow(0 1px 3px #080b08)}
+.hud-resources [data-reward="spirit"] b{color:#b8e5d0}
+.hud-map .mini-map{
+  border-color:#d5b982;
+  box-shadow:0 0 0 4px #112829,0 0 0 5px #b59a66a8,0 5px 22px #071215aa;
+}
+.hud-map .mini-map::after{
+  content:"";position:absolute;inset:0;border:3px double #dabc8166;border-radius:50%;
+  background:linear-gradient(140deg,#ead9ac12,transparent 43%,#070e1b40);
+  box-shadow:inset 0 0 10px #071919aa;
+}
+.hud-map .mini-map::before{
+  content:"";position:absolute;z-index:1;top:3px;left:calc(50% - 3px);
+  width:6px;height:6px;background:#e1c587;transform:rotate(45deg);
+  box-shadow:0 0 0 1px #26352d;
+}
+.hud-tracker{
+  background:linear-gradient(151deg,#1c2f2aee,#112126f2);
+  padding:.68rem .82rem;
+}
+.hud-tracker-title{color:#f5dfb0}
+.hud-tracker-title>span:last-child{color:#a9d7bd;font-variant-numeric:tabular-nums}
+.hud-chapter h3{font-size:.98rem}
+.hud-chapter p{color:#c8d0c3}
+.hud-dock{
+  gap:.18rem;padding:.28rem .4rem;
+  background:linear-gradient(#304035ee,#102329f7 58%,#132024);
+  border-radius:7px 7px 4px 4px;
+  box-shadow:0 5px 25px #030c14a8,inset 0 1px 0 #d4b57966,inset 0 -2px 0 #d4b57921;
+}
+.hud-dock button,.world-actions button,.mini-map{
+  transition:background-color .15s, border-color .15s, box-shadow .15s,transform .12s;
+}
+.hud-dock button{min-height:48px;border-radius:4px;background:#1a2a2a33}
+.hud-dock button .glyph{filter:drop-shadow(0 2px 1px #091b20)}
+.village-hud button:focus-visible{outline:2px solid #f9dda0;outline-offset:3px}
+.hud-dock button:focus-visible,.world-actions button:focus-visible,.world-actions button[aria-pressed="true"]{
+  background:#213c36;border-color:#bf9c61;
+}
+@media(hover:hover){
+ .hud-dock button:hover,.world-actions button:hover{
+   background:#233b34;border-color:#b69e6dbb;box-shadow:inset 0 1px 0 #e9cc852e;
+ }
+}
+:is(.hud-dock,.world-actions) button:active{transform:translateY(1px);box-shadow:inset 0 2px 6px #060d12ad}
+.world-controls{max-width:380px}
+.world-actions{align-items:center}
+.world-actions button{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:42px;color:#f1d9a2}
+.world-actions button[hidden]{display:none}
+.world-actions .glyph{height:1.15rem;width:1.15rem}
+.world-actions .world-adjust{position:relative;width:42px}
+.world-actions .world-scenic{font-size:.84rem;white-space:nowrap}
+.world-actions [data-world-interact]{
+  flex-basis:100%;justify-content:flex-start;width:max-content;
+  color:#fff0c8;text-shadow:0 1px 3px #141915;border-color:#be9b62;
+  background:linear-gradient(125deg,#364336,#172c2d);
+}
+.hud-tip{
+  position:absolute;z-index:3;bottom:calc(100% + 7px);left:50%;
+  translate:-50% 4px;white-space:nowrap;
+  color:#fff0ce;background:#142628;border:1px solid #b09964;border-radius:4px;
+  padding:.28rem .47rem;font-size:.75rem;font-weight:600;
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .14s,translate .14s,visibility .14s;
+}
+.world-adjust:focus-visible .hud-tip{opacity:1;visibility:visible;translate:-50% 0}
+@media(hover:hover){.world-adjust:hover .hud-tip{opacity:1;visibility:visible;translate:-50% 0;transition-delay:.22s}}
+.village-world[data-view="scenic"]{height:100svh;min-height:0}
+.village-world[data-view="scenic"] .village-canvas{height:100%}
+.village-world[data-view="scenic"] .village-hud{
+  position:absolute;inset:0;grid-template:1fr auto / 1fr;
+  grid-template-areas:"." "controls";padding:clamp(.75rem,2vw,2rem);
+}
+.village-world[data-view="scenic"] :is(.hud-profile,.hud-resources,.hud-map,.hud-tracker,.hud-dock,.world-help,.world-actions button:not(.world-scenic)){display:none}
+.village-world[data-view="scenic"] .world-controls{justify-self:end}
+#village-panel[open]{animation:world-panel-reveal .18s ease-out both}
+@keyframes world-panel-reveal{from{opacity:0;transform:translateY(5px)}}
+.world-receipt{
+  display:flex;align-items:center;gap:.44rem .8rem;flex-wrap:wrap;
+  font-size:.85rem;padding:.38rem .55rem;margin:0 0 .72rem;color:#f6e4bc;
+  border-inline-start:2px solid #be9e63;background:linear-gradient(90deg,#6b653a65,#293b2f45);
+}
+.world-receipt span{display:inline-flex;gap:.32rem;align-items:center}
+.world-receipt .glyph,.world-receipt img{width:1.2rem;height:1.2rem}
+[data-moving="false"] .village-hud *,[data-moving="false"] #village-panel[open]{transition:none;animation:none}
+@media(max-width:760px){
+ .world-controls{max-width:100%}
+ .hud-dock{padding-inline:.24rem}
+}

@@ -12,9 +12,9 @@ import {newResident,updateResident} from './routines.js';
 const allMovement=['w','a','s','d','arrowup','arrowleft','arrowdown','arrowright'];
 const movingCss=()=>document.documentElement.dataset.moving!=='false';
 const detailed=()=>document.documentElement.dataset.detail!=='light';
-const markerPoint=(location,npc)=> {
+const markerPoint=(location,place)=> {
   const p=project(location.x,location.y);
-  return {x:p.x,y:p.y-(npc?84:18)};
+  return {x:p.x+(place.panel==='landmark'?-16:0),y:p.y-(place.npc?84:place.panel==='landmark'?32:18)};
 };
 function marker(ctx,place,p,active) {
   if(!active){
@@ -88,31 +88,37 @@ function paintMinimap(canvas,pos) {
   for(const place of places)pin(place,2.3,'#d0a86a');
   pin(pos,5,'#172827');pin(pos,3.4,'#f9f4cd');
 }
-export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,blocked,minimap}) {
+export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,blocked,minimap,onLeaveScenic,view:initialView}) {
   const ctx=canvas.getContext('2d',{alpha:false});
   if(!ctx) throw Error('Trình duyệt chưa hỗ trợ Canvas 2D.');
   const ctl=new AbortController();
   const events={signal:ctl.signal};
   let pos=recoverPosition(location), facing={x:1,y:1}, phase=0, mode='idle', flash=0;
   let camera=project(pos.x,pos.y), zoom=1.30, desiredZoom=1.30, width=1,height=1,pixelRatio=1;
-  let hovered=null;
+  let hovered=null, view=initialView??'normal';
   let last=0, raf, target=null, path=[], nearby=null, lastSave=0, lastMini=-1, lastPaint=0, retried=false;
   let stateTime=0,talkTime=0,gait=0;
   const world=canvas.closest('[data-world]');
-  const minimumZoom=()=>Math.max(.95,width/2610,height/1570);
+  const minimumZoom=()=>Math.max(view==='scenic'?.54:.95,width/2530,height/1510);
+  const viewZoom={normal:1.30,close:2.08,scenic:.62};
+  desiredZoom=viewZoom[view];zoom=desiredZoom;
   const keys=new Set();
   const npcs=places.filter(p=>p.npc).map(newResident);
-  const objectList=props.map(o=>({...o,p:project(o.x,o.y),opacity:1}));
+  const objectList=props.map(o=>{
+    const foot=project(o.x,o.y);
+    return {...o,p:{x:foot.x+(o.offsetX??0),y:foot.y},opacity:1};
+  });
   props.forEach(o=>scenery(o.art));
   loadActors(style);
   terrain();
   function resize() {
+    const firstResize=width===1&&height===1;
     const box=canvas.getBoundingClientRect();
     width=Math.max(1,box.width);height=Math.max(1,box.height);
     zoom=Math.max(zoom,minimumZoom());
     pixelRatio=Math.min(devicePixelRatio||1,detailed()?1.8:1.25);
     canvas.width=Math.round(width*pixelRatio);canvas.height=Math.round(height*pixelRatio);
-    camera=panCamera(camera,project(pos.x,pos.y),width,height,zoom,6);
+    if(firstResize)camera=panCamera(camera,project(pos.x,pos.y),width,height,zoom,6);
   }
   const observer=new ResizeObserver(resize);
   observer.observe(canvas);resize();
@@ -232,8 +238,8 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
     if(active)fireflies(ctx,light,weather,time);
     ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
     drawAir(ctx,width,height,light,weather,time,{reduced:!movingCss(),light:lightFx});
-    for(const place of places){
-      const {x,y}=markerPoint(actual(place),place.npc);
+    if(view!=='scenic')for(const place of places){
+      const {x,y}=markerPoint(actual(place),place);
       marker(ctx,place,{x:x*zoom+dx,y:y*zoom+dy},place===nearby||place===hovered);
     }
     flash=Math.max(0,flash-dt);
@@ -261,7 +267,10 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
       const z=Math.max(desiredZoom,minimumZoom());
       zoom=movingCss()?z+(zoom-z)*Math.exp(-dt*9):z;
       const focus=project(pos.x,pos.y);
-      camera=panCamera(camera,{x:focus.x,y:focus.y-25},width,height,zoom,dt);
+      const scenic=view==='scenic',close=view==='close';
+      const drift=Math.min(Math.abs(focus.x)*.55,width*.25/zoom)*Math.sign(focus.x);
+      const aim={x:scenic?focus.x-drift:focus.x,y:scenic?focus.y*.55+202:focus.y-(close?46:25)};
+      camera=panCamera(camera,aim,width,height,zoom,movingCss()?dt:2);
       if (detailed()||stateTime-lastPaint>=1/35||stateTime===0) {
         paint(Math.min(stateTime-lastPaint,.15),light,weather);
         lastPaint=stateTime;
@@ -273,11 +282,14 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
     const r=canvas.getBoundingClientRect();
     const sx=event.clientX-r.left,sy=event.clientY-r.top;
     const ox=width/2-camera.x*zoom,oy=height*.52-camera.y*zoom;
-    const hit=places.find(place=>{
-      const p=markerPoint(actual(place),place.npc);
+    let hit=null, best=Infinity;
+    if(view!=='scenic')for(const place of places){
+      const p=markerPoint(actual(place),place);
       const radius=place===nearby||place===hovered?Math.max(24,place.name.length*4.1):17;
-      return Math.abs(p.x*zoom+ox-sx)<radius&&Math.abs(p.y*zoom+oy-sy)<17;
-    });
+      const x=p.x*zoom+ox-sx,y=p.y*zoom+oy-sy;
+      const miss=Math.hypot(x,y);
+      if(Math.abs(x)<radius&&Math.abs(y)<17&&miss<best){best=miss;hit=place;}
+    }
     return {hit,point:unproject((sx-ox)/zoom,(sy-oy)/zoom)};
   }
   canvas.addEventListener('pointermove',event=>{
@@ -305,7 +317,10 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
       keys.add(key);
     }
     if(key==='e'&&!event.repeat&&nearby){event.preventDefault();interact(nearby);}
-    if(key==='escape'){target=null;path=[];keys.clear();if(mode!=='meditate') mode='idle';}
+    if(key==='escape'){
+      if(view==='scenic'){onLeaveScenic?.();return;}
+      target=null;path=[];keys.clear();if(mode!=='meditate')mode='idle';
+    }
   },events);
   window.addEventListener('keyup',e=>{keys.delete(e.key.toLowerCase());if(!keys.size)onMove(pos);},events);
   window.addEventListener('blur',()=>{keys.clear();onMove(pos);},events);
@@ -314,6 +329,10 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
   raf=requestAnimationFrame(frame);
   return {
     changeZoom,
+    setView:next=>{
+      if(!Object.hasOwn(viewZoom,next))return;
+      view=next;hovered=null;desiredZoom=viewZoom[next];
+    },
     travel:id=>{const place=places.find(p=>p.id===id);if(place)travel(place);},
     interact:()=>{if(nearby)interact(nearby);},
     setPose:pose=>{talkTime=0;mode=pose;keys.clear();path=[];target=null;},

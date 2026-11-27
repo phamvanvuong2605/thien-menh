@@ -62,3 +62,11 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Mốc khôi phục `pre-v0.2.5` lưu bản 0.2.4. Linh Thụ Bạch Hoa đặt đúng vùng va chạm của cây cũ, có hoa ngà, lụa đỏ, cánh rơi và ánh ngọc nhẹ. Tương tác mở mục tiêu hoặc bảng tĩnh tu khi đã mở khóa.
 - Giữ atlas 0.2.4, tách pha bước khỏi pha đứng, giữ hướng trên đoạn ngang và dùng khung bước thật trong lúc đổi hướng. Thu bóng sát chân và giữ màu trang phục dưới ánh sáng ban ngày. Chỉnh màu nước, sương và bóng nền công trình tại chỗ.
 - Kiểm tra đường đến linh thụ, điều kiện tĩnh tu và toàn bộ hồi quy. Ảnh dựng Canvas trước/sau lưu trong `work/`.
+
+## Mốc HUD, camera và phản hồi
+
+- Khung chân dung vát góc, thanh sinh mệnh và EXP dạng rãnh, viền bản đồ nhỏ và thanh chức năng bằng bảng màu ngọc và vàng cổ. Nút camera dùng biểu tượng có nhãn, tooltip khi rê chuột hoặc nhận focus và trạng thái nhấn.
+- Quan sát gần phóng tới nhân vật. Ngắm cảnh chiếm vùng hiển thị, ẩn HUD và mốc tên, giữ điều khiển di chuyển. Có nút **Hiện giao diện** hoặc **Esc** để khôi phục. Chế độ giảm chuyển động áp dụng trực tiếp mức zoom.
+- Tương tác có âm báo riêng cho cư dân và linh thụ. Bảng mục tiêu hiển thị EXP, linh thạch, linh lực và cấp độ từ phần thưởng vừa ghi.
+- 27 kiểm thử đạt ở múi giờ Asia/Bangkok. Kịch bản Canvas đã chạy di chuyển trong chế độ ngắm cảnh, thoát bằng Esc, tới linh thụ và mở bảng nhiệm vụ. Đã đối chiếu ảnh Canvas 0.2.4 và 0.2.5 ở 1366 × 768 và xem thêm cảnh rộng ở 1920 × 1080 và điện thoại 390 × 690. Ảnh đối chiếu nằm trong `work/v025-comparison.jpg`.
+- `sites-preview` báo cổng chuyển tiếp 4173 hết thời gian chờ và trả trạng thái stopped. Trang riêng tư trên Chrome mở tới màn đăng nhập. Kiểm tra HUD, thao tác cảm ứng và tốc độ khung hình trên thiết bị thật còn chờ phiên trình duyệt truy cập được trò chơi. Mã `game/` và định dạng bản lưu v1 được bảo toàn.

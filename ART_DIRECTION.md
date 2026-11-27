@@ -53,3 +53,7 @@ Nền được dựng từ vật liệu moss, stone, water và cliff. Hướng b
 Bốn bảng ánh sáng đặt độ dài bóng, sắc nền, độ sáng đèn và màu tán sáng. Ban ngày nhấn làn đá và tán cây. Sương bình minh tập trung trên bờ nước. Hoàng hôn tăng bóng chiếu và ánh ấm trong cửa. Ban đêm dùng lam bạc trên mái cùng đèn vàng gắn theo tọa độ điểm phát. Ánh sáng cục bộ dùng vùng loang trên mặt đất và màu sáng trên phần thân nhân vật gần đèn. Bóng nhân vật có lõi tiếp xúc dưới chân và quầng tán hướng về phía dưới bên phải.
 
 Đứng và bước dùng tỷ lệ 96–98 đơn vị Canvas. Mỗi chu kỳ bước gồm bốn tư thế gốc và bốn khung nội suy được kết xuất trước, neo theo thân dưới và chọn khung theo quãng đường di chuyển. Hiển thị hai góc trước/sau ba phần tư, có hướng trái và phải. Các atlas bước và chạy được tải theo ngoại hình đã chọn.
+
+## Hoàn thiện 0.2.5
+
+Linh Thụ Bạch Hoa dùng tán trắng ngà, lụa đỏ và rễ nâu đậm. Khi người chơi đứng sau tán, vật thể giảm độ đục để giữ đường nhìn tới lữ khách. Ánh ngọc tập trung sát nền và hoa rơi theo gió. Bộ HUD giữ viền kim loại mảnh cùng nền xanh tối. Vàng cổ dành cho hành động và viền, ngọc nhạt dành cho kinh nghiệm và linh lực. Ở chế độ ngắm cảnh, bố cục nhường vùng nhìn cho lòng thung lũng, ánh sáng và đường qua thôn.

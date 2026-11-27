@@ -5,7 +5,7 @@ import {today} from '../game/tasks.js';
 import {characterPanel,esc,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
 import {PREF_KEY,normalizePrefs,readPrefs} from './preferences.js';
-import {actionEffects,animateMeters,applyGraphics,chestContent,rewardChanges,rewardEffects,setWorldTime,watchMotion} from './effects.js';
+import {actionEffects,animateMeters,applyGraphics,chestContent,rewardReceipt,rewardChanges,rewardEffects,setWorldTime,watchMotion} from './effects.js';
 
 import {createVillage,readPosition} from './world/scene.js';
 import {inWorldPanel,panelMarkup,placeMarkup} from './world/panels.js';
@@ -14,7 +14,7 @@ import {avatars} from '../game/content.js';
 const main=document.querySelector('#main');
 const dialog=document.querySelector('#dialog');
 const worldDialog=document.querySelector('#village-panel');
-let village, openPanel='', trackerOpen=true;
+let village, openPanel='', trackerOpen=true, cameraView='normal', returnView='normal';
 const toast=document.querySelector('#toast');
 const picker=document.querySelector('#import');
 let state=fresh(), screen='home', failed=false, localDay=today(), toastTimeout, ticking=false;
@@ -46,6 +46,7 @@ function render() {
   setWorldTime(new Date(),prefs);
   if (view==='home'&&!failed) {
     mountVillage();
+    applyCameraView();
     main.querySelector('[data-tracker]').open=trackerOpen;
   }
   if (worldDialog.open && openPanel) worldDialog.innerHTML=panelMarkup(openPanel,state,prefs);
@@ -90,6 +91,7 @@ async function dispatch(action,next,origin) {
     if (!next) animateMeters(beforeMeters,!!reward.level);
     actionEffects(action,reward);
     rewardEffects(reward,origin);
+    if(worldDialog.open&&openPanel==='tasks')rewardReceipt(worldDialog,reward);
     if (reward.xp>0 && document.documentElement.dataset.moving!=='false') village?.reward();
     if (reward.level) cue('level');
     else if (reward.xp>0) cue('reward');
@@ -121,6 +123,7 @@ function mountVillage() {
   try {
     village=createVillage(canvas,{
       location:readPosition(localStorage,identity),
+      view:cameraView,onLeaveScenic:()=>toggleScenic(),
       style:Math.max(0,avatars.indexOf(state.profile.avatar)),
       onMove:p=>{try {localStorage.setItem('thien-menh.position.'+identity,JSON.stringify(p));} catch {}},
       onInteract:goToPlace,
@@ -136,6 +139,29 @@ function mountVillage() {
     if (openPanel==='focus' || state.timer?.phase==='focus') village.setPose('meditate');
   } catch (error) { notify(error.message); }
 }
+function applyCameraView() {
+  const scenery=main.querySelector('.village-world');
+  if(!scenery)return;
+  const scenic=cameraView==='scenic';
+  scenery.dataset.view=cameraView;
+  const toggle=scenery.querySelector('[data-action="world-scenic"]');
+  toggle.setAttribute('aria-pressed',String(scenic));
+  toggle.querySelector('[data-scenic-text]').textContent=scenic?'Hiện giao diện':'Ngắm cảnh';
+  scenery.querySelector('[data-action="world-close"]').setAttribute('aria-pressed',String(cameraView==='close'));
+}
+function setCameraView(next) {
+  cameraView=next;
+  village?.setView(next);
+  applyCameraView();
+}
+function toggleScenic() {
+  if(cameraView==='scenic')setCameraView(returnView);
+  else {
+    returnView=cameraView;
+    setCameraView('scenic');
+  }
+  if(cameraView!=='scenic')main.querySelector('[data-action="world-scenic"]')?.focus({preventScroll:true});
+}
 function showWorldPanel(next) {
   if (dialog.open) dialog.close();
   openPanel=next;
@@ -145,8 +171,9 @@ function showWorldPanel(next) {
   updateClock();
 }
 function goToPlace(place) {
+  sound(true);
+  cue(place.panel==='landmark'?'landmark':place.npc?'greet':'click');
   if(place.panel==='landmark'){
-    cue('landmark');
     modal(placeMarkup(place,!!state.grants['battle:0']));
   } else if(place.npc || place.panel==='square'){
     modal(placeMarkup(place,place.panel!=='focus'||!!state.grants['battle:0'],climate(prefs)));
@@ -183,7 +210,7 @@ document.addEventListener('click',async event=>{
   if (!button) return;
   const {action,id,target,i,move}=button.dataset;
   sound(true);
-  if (!['complete','turn'].includes(action)) cue('click');
+  if (!['complete','turn','world-interact'].includes(action)) cue('click');
   const rect=button.getBoundingClientRect();
   const origin={x:rect.left+rect.width/2,y:rect.top+rect.height/2};
   const task=state.tasks.find(t=>t.id===id);
@@ -192,6 +219,8 @@ document.addEventListener('click',async event=>{
     case 'place-panel': return showWorldPanel(target);
     case 'close-world': return worldDialog.close();
     case 'world-interact': return village?.interact();
+    case 'world-close': return setCameraView(cameraView==='close'?'normal':'close');
+    case 'world-scenic': return toggleScenic();
     case 'world-zoom': return village?.changeZoom(Number(i));
     case 'character': return modal(characterPanel(state));
     case 'add': return modal(taskForm());
