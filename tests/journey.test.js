@@ -125,14 +125,16 @@ test('thống kê tuần trừ lượt nghỉ, tổng kết tách kế hoạch k
   const g=session(),habit=g.add({period:'daily',minutes:20});
   g.send('complete',{id:habit});
   g.send('rest-plan',{from:tuesday,to:tuesday},tuesday);
-  g.send('focusStart',{minutes:60});
+  g.send('focusStart',{minutes:60,client:'tab'});
   // A completed focus session keeps its actual chosen duration in the grant.
   const timer=g.state().timer;
-  const finished=apply(g.state(),{type:'tick'},new Date(timer.end)).state;
+  const end=new Date(timer.end);
+  const review=apply(g.state(),{type:'tick',id:timer.id,client:'tab'},end).state;
+  const finished=apply(review,{type:'focusConfirm',id:timer.id,extra:60},end).state;
   const summary=dailySummary(finished,dayDate(monday));
   assert.equal(summary.completed.length,1);
   assert.equal(summary.focus,60);
-  assert.equal(summary.xp,55);
+  assert.equal(summary.xp,67);
   assert.equal(summary.attributes['Trí tuệ'],1);
   const week=weeklySummary(finished,dayDate(wednesday));
   assert.deepEqual([week.done,week.total],[1,2]);

@@ -157,23 +157,25 @@ test('mở khóa và đánh bại boss theo từng ải, trang bị rơi dùng �
   assert.equal(character(g.snapshot()).attack,attack-12);
 });
 
-test('Pomodoro dựa trên thời gian thực, chỉ ghi thưởng một lần sau khi mở lại',()=>{
+test('Pomodoro dựa trên thời gian thực và chỉ cấp thưởng sau xác nhận',()=>{
   const g=game();
   g.create();
-  g.send('focusStart',{minutes:25});
-  const deadline=g.snapshot().timer.end;
-  assert.equal(deadline-monday.getTime(),25*60_000);
-  g.jump(tuesday);
-  g.send('tick');
+  const {timer}=g.send('focusStart',{minutes:25,client:'tab'});
+  const start=monday.getTime();
+  assert.equal(timer.end,start+25*60_000);
+  for(let now=start+10000;now<=timer.end;now+=10000){
+    g.jump(new Date(now));
+    g.send('tick',{id:timer.id,client:'tab'});
+  }
   assert.equal(g.snapshot().seconds,0);
-  g.jump(new Date(deadline+10_000));
-  g.send('tick');
-  g.send('tick');
+  assert.equal(g.snapshot().timer.status,'review');
+  g.send('focusConfirm',{id:timer.id});
+  g.send('focusConfirm',{id:timer.id});
   assert.equal(g.snapshot().seconds,1500);
   assert.equal(character(g.snapshot()).xp,25);
-  g.send('rest',{minutes:5});
-  g.jump(new Date(deadline+600_000));
-  g.send('tick');
+  const rest=g.send('rest',{minutes:5,client:'tab'}).timer;
+  g.jump(new Date(rest.end));
+  g.send('focusEnd',{id:rest.id,client:'tab'});
   assert.equal(g.snapshot().timer,null);
   assert.equal(g.snapshot().seconds,1500);
 });

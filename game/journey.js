@@ -224,3 +224,14 @@ export function journeyAction(s,action,d,id){
     case 'undo':return undo(s,task,action,d);
   }
 }
+
+// Focus work lands in the occurrence chosen at session start. A changed or closed
+// occurrence can still be recorded as a focus session without editing the task.
+export function advanceFocusTask(s,link,minutes,d){
+  const task=s.tasks.find(row=>row.id===link.id&&modeOf(row)==='minutes');
+  if(!task||!minutes||cycle(task,d)!==link.cycle||!available(task,d,s)||current(s,task,d))return 0;
+  const credited=Math.min(minutes,task.target-progressOf(s,task,d));
+  if(credited<=0)return 0;
+  advance(s,task,{type:'complete',amount:credited},d);
+  return credited;
+}

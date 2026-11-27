@@ -19,3 +19,16 @@ export const enemies = [
   {name:'Thạch Vệ',detail:'Tượng đá canh giữ chân đền cổ.',icon:'guard',hp:58,attack:14,defense:4,cost:7,level:3,xp:55,stone:22,loot:'armor'},
   {name:'Vụ Linh',detail:'Chủ nhân của màn sương trên đỉnh đền.',icon:'boss',hp:90,attack:19,defense:5,cost:10,level:4,xp:100,stone:40,loot:'blade'}
 ];
+
+export const focusPresets=[15,25,45,60,90];
+export const cultivationMethods=[
+  {name:'Bế quan',icon:'focus',detail:'Làm việc hoặc học tập theo phiên. Thời gian đã xác nhận nuôi dưỡng linh lực.'},
+  {name:'Ngộ đạo',icon:'tasks',detail:'Ghi việc đọc và nghiên cứu trong nhóm Học tập để rèn Trí tuệ.'},
+  {name:'Luyện thể',icon:'slot-armor',detail:'Ghi buổi vận động trong nhóm Sức khỏe để rèn Thể chất.'},
+  {name:'Dưỡng tâm',icon:'crest',detail:'Ghi thiền hoặc chăm sóc tinh thần trong nhóm Tinh thần để rèn Tâm cảnh.'},
+  {name:'Tĩnh dưỡng',icon:'moon',detail:'Dành một khoảng nghỉ. Tổng thời gian tập trung và thành quả đã nhận vẫn được giữ.'}
+];
+export const focusMilestones=[
+  [1,'Tĩnh Tâm Sơ Nhập'],[5,'Bền Tâm'],[10,'Ngưng Thần'],[25,'Trúc Tâm'],
+  [50,'Tĩnh Hải'],[100,'Vân Tâm'],[250,'Thiền Nguyệt'],[500,'Minh Tâm'],[1000,'Thiên Tâm']
+];

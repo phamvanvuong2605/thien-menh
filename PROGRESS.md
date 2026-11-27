@@ -96,3 +96,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Hoàn thành sáu trang Hôm nay, Thói quen, Nhiệm vụ tuần, Dài hạn, Đã hoàn thành và Nhật ký hành trình. Nút Mục tiêu trên HUD mở trực tiếp. Các ngày nghỉ, nhóm riêng, thao tác ghi tiến độ, hoàn tác và bản trước chuyển đổi có đường dẫn trong giao diện.
 - Tổng kết ngày dùng giao dịch đã ghi để hiện số việc, EXP, linh thạch, thuộc tính, mốc và tiến độ nhân vật. Trang Nhật ký có ghi chép tự do và thống kê theo tuần, nhóm và mục tiêu dài hạn. Thời gian tập trung v1 ở các phiên có EXP chạm trần được ghi là mức tối thiểu.
 - 38 bài qua ở múi giờ Asia/Bangkok. Mô phỏng DOM chạy các luồng tạo mục tiêu, liên kết nhiệm vụ, mốc thưởng, tổng kết, lưu nhật ký, hoàn tác và hồi quy hồ sơ/trang bị. Cổng Sites preview 4173 hết thời gian chờ. Bố cục và thao tác thật trên trình duyệt còn chờ xác minh.
+
+# Phiên 2.8 · Đồng hồ và giao dịch Bế quan
+
+- Mốc `pre-v0.2.8` lưu mã 0.2.7. Đồng hồ dùng thời gian thực và mốc lưu định kỳ. Thời gian tạm dừng và nghỉ không tính vào thành quả. Khi gián đoạn, phiên chuyển sang xem lại và cần xác nhận phần thời gian thực sự đã tập trung.
+- Phiên 0.2.7 đang chạy được đưa vào trạng thái xác nhận. Bản lưu v2 và các khoản đã ghi trước đây tiếp tục đọc được. Mỗi phiên chỉ ghi thưởng qua một khóa trong sổ.
+- Nhiệm vụ theo phút được cộng vào kỳ đã chọn. Phần thời gian đã tính vào nhiệm vụ không được dùng lại để tính thưởng riêng. Công thức lũy tiến theo tổng phút một ngày giới hạn lợi ích của việc chia phiên.
