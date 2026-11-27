@@ -165,9 +165,9 @@ export function cue(kind) {
   if (!audio||document.hidden||settings.muted||(kind==='focusBell'&&settings.soundBell===false)) return;
   const notes={
     click:[340],reward:[440,659.25,880],level:[392,523.25,659.25,783.99],
-    chest:[329.63,440,587.33,880],landmark:[493.88,659.25],greet:[392,523.25],strike:[150,222],swing:[390,185],gale:[285,570,855],impact:[102,244],hurt:[123,84],ward:[520,777],victory:[392,523.25,783.99,1046.5],focusBell:[528,792]
+    chest:[329.63,440,587.33,880],landmark:[493.88,659.25],greet:[392,523.25],strike:[150,222],swing:[390,185],gale:[285,570,855],impact:[102,244],hurt:[123,84],ward:[520,777],victory:[392,523.25,783.99,1046.5],thunder:[56,81,51],focusBell:[528,792]
   }[kind];
   if (!notes) return;
   const at=audio.currentTime+.015;
-  notes.forEach((note,i)=>tone(note,at+i*.082,kind==='click'?.12:kind==='focusBell'?.65:.28,kind==='click'?.045:kind==='focusBell'?.035:.09,['strike','swing','impact','hurt'].includes(kind)?'triangle':'sine'));
+  notes.forEach((note,i)=>tone(note,at+i*.082,kind==='click'?.12:kind==='focusBell'?.65:.28,kind==='click'?.045:kind==='focusBell'?.035:.09,['strike','swing','impact','hurt','thunder'].includes(kind)?'triangle':'sine'));
 }

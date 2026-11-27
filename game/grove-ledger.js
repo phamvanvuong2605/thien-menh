@@ -16,8 +16,10 @@ export function applyGrove(s,action,d,id){
   }
   if(s.battle)throw Error('Một trận theo lượt đang diễn ra.');
   if(action.type==='groveSpend'){
-    const skill=groveSkills.gale;
-    if(character(s).spirit<skill.cost)throw Error('Thanh Phong Kiếm Khí cần '+skill.cost+' linh lực.');
+    const key=action.skill??'gale';
+    const skill=Object.hasOwn(groveSkills,key)?groveSkills[key]:null;
+    if(!skill?.cost)throw Error('Kỹ năng này không cần giao dịch linh lực.');
+    if(character(s).spirit<skill.cost)throw Error(skill.name+' cần '+skill.cost+' linh lực.');
     s.spent+=skill.cost;
     return '';
   }

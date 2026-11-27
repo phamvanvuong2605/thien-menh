@@ -188,3 +188,43 @@ test('liên kích đổi thời điểm trúng, giữ nhịp đệm và bị h�
   assert.equal(wolf.hp,17);
   assert.equal(nextGroveStrike(f),0);
 });
+
+test('Lạc Diệp Trảm quét hai đối thủ phía trước và trừ đúng linh lực',()=>{
+  const f=createGroveFight(stats);
+  const [wolf,wraith]=f.foes;
+  Object.assign(wolf,{x:f.hero.x+99,y:f.hero.y+18,ready:100});
+  Object.assign(wraith,{x:f.hero.x+88,y:f.hero.y-42,ready:100});
+  targetGrove(f,'wolf');
+  assert.ok(useGrove(f,'leaf'));
+  ticks(f,.25);
+  assert.equal(wolf.hp,wolf.maxHp);
+  ticks(f,.04);
+  assert.equal(wolf.hp,24);
+  assert.equal(wraith.hp,51);
+  assert.equal(f.hero.spirit,3);
+  assert.equal(useGrove(f,'leaf'),false);
+});
+
+test('Thiên Lôi Quyết đánh vào vị trí khóa trước và cắt đòn đang chuẩn bị',()=>{
+  const f=createGroveFight(stats);
+  const [wolf,wraith]=f.foes;
+  Object.assign(wolf,{x:f.hero.x-100,y:f.hero.y,ready:100});
+  Object.assign(wraith,{x:f.hero.x+98,y:f.hero.y});
+  ticks(f,.05);
+  assert.ok(wraith.wind);
+  const point={x:wraith.x,y:wraith.y};
+  assert.equal(useGrove(f,'thunder',undefined,{x:5,y:0}),false);
+  assert.equal(f.hero.spirit,5);
+  assert.ok(useGrove(f,'thunder',undefined,point));
+  targetGrove(f,'wolf');
+  ticks(f,.42);
+  assert.ok(wraith.wind);
+  ticks(f,.05);
+  assert.equal(wraith.hp,50);
+  assert.equal(wraith.wind,null);
+  assert.ok(wraith.stun>f.time);
+  assert.equal(wolf.hp,wolf.maxHp);
+  ticks(f,.8);
+  assert.equal(f.hero.hp,26);
+  assert.equal(f.hero.spirit,2);
+});

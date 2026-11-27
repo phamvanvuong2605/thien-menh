@@ -14,7 +14,7 @@ export function createGroveFight(stats){
       cooldown:{strike:0,gale:0,ward:0,dash:0}},
     foes:Object.entries(groveEnemies).map(([id,details])=>({
       id,...details.start,hp:details.hp,maxHp:details.hp,radius:details.radius,face:{x:-1,y:1},
-      wind:null,lunge:0,hop:0,ready:0,hit:0,move:false,gait:0
+      wind:null,lunge:0,hop:0,ready:0,stun:0,hit:0,move:false,gait:0
     }))
   };
 }
@@ -37,11 +37,19 @@ function hitFoe(f,foe,power,heavy=false){
     if(!alive(f).length){f.outcome='victory';effect(f,'victory',f.hero);}
   }
 }
-export function canUseGrove(f,id){
-  const h=f.hero,skill=groveSkills[id];
-  return Boolean(skill&&!f.outcome&&h.cooldown[id]<=f.time&&
-    (id!=='strike'&&id!=='gale'||!h.action&&!h.dash)&&
-    (id!=='gale'||h.spirit>=skill.cost));
+export function groveCastPoint(f,id,aim){
+  const skill=groveSkills[id];
+  if(skill?.target!=='ground')return null;
+  const target=aim??selected(f)??nearer(f.hero,alive(f));
+  if(!target||!Number.isFinite(target.x)||!Number.isFinite(target.y)||
+    metric(f.hero,target)>skill.range||!walkableGrove(target,3))return null;
+  return {x:target.x,y:target.y};
+}
+export function canUseGrove(f,id,aim){
+  const h=f.hero,skill=Object.hasOwn(groveSkills,id)?groveSkills[id]:null;
+  return Boolean(skill&&!f.outcome&&(h.cooldown[id]??0)<=f.time&&
+    (!skill.windup||!h.action&&!h.dash)&&h.spirit>=(skill.cost??0)&&
+    (skill.target!=='ground'||groveCastPoint(f,id,aim)));
 }
 export function nextGroveStrike(f){
   const chain=f.hero.chain;
@@ -54,8 +62,8 @@ export function queueGroveStrike(f){
   return true;
 }
 const breakChain=h=>{h.chain=null;h.buffered=false;};
-export function useGrove(f,id,input=calm){
-  if(!canUseGrove(f,id))return false;
+export function useGrove(f,id,input=calm,aim){
+  if(!canUseGrove(f,id,aim))return false;
   const h=f.hero,skill=groveSkills[id],target=selected(f)??nearer(h,alive(f));
   if(id!=='strike')breakChain(h);
   if(id==='dash'){
@@ -65,13 +73,15 @@ export function useGrove(f,id,input=calm){
   }else if(id==='ward'){
     h.ward=f.time+skill.duration;effect(f,'ward',h);
   }else{
-    if(target){h.face=direction(h,target);f.target=target.id;}
-    if(id==='gale')h.spirit-=skill.cost;
+    const point=groveCastPoint(f,id,aim);
+    if(target&&!point)f.target=target.id;
+    if(point||target)h.face=direction(h,point??target);
+    h.spirit-=skill.cost??0;
     const index=id==='strike'?nextGroveStrike(f):0;
     const variant=id==='strike'?groveCombo[index]:skill;
     const {windup}=variant;
-    const recovery=id==='strike'?Math.max(.20,variant.recover-(h.speed-6)*.012):.30;
-    h.action={id,index,start:f.time,impact:f.time+windup,resolved:false,end:f.time+windup+recovery};
+    const recovery=id==='strike'?Math.max(.20,variant.recover-(h.speed-6)*.012):(variant.recover??.30);
+    h.action={id,index,point,start:f.time,impact:f.time+windup,resolved:false,end:f.time+windup+recovery};
     if(id==='strike'){
       h.chain={index,ends:f.time+windup+groveComboWindow};
       h.buffered=false;
@@ -82,21 +92,41 @@ export function useGrove(f,id,input=calm){
   h.cooldown[id]=f.time+skill.cooldown;
   return true;
 }
+function inSwordArc(h,body,swing){
+  const heading=direction(h,body);
+  return metric(h,body)<=swing.range+body.radius*.25&&
+    heading.x*h.face.x+heading.y*h.face.y>=swing.arc&&clearGroveLine(h,body);
+}
+function swordImpact(f,a){
+  const h=f.hero,cleave=a.id==='leaf',swing=cleave?groveSkills.leaf:groveCombo[a.index];
+  effect(f,cleave?'cleave':'slash',h,{face:h.face,index:a.index,range:swing.range});
+  const targets=alive(f).filter(body=>inSwordArc(h,body,swing));
+  const hits=cleave?targets:[targets.find(foe=>foe.id===f.target)??nearer(h,targets)].filter(Boolean);
+  for(const foe of hits){
+    hitFoe(f,foe,damage(h.attack+swing.bonus,groveEnemies[foe.id].defense),cleave||a.index===2);
+  }
+}
+function groundImpact(f,a){
+  const skill=groveSkills[a.id],point=a.point;
+  effect(f,a.id,point,{radius:skill.radius,heavy:true});
+  for(const foe of alive(f)){
+    if(metric(point,foe)>skill.radius+foe.radius*.20||!clearGroveLine(point,foe))continue;
+    if(skill.stun){
+      foe.stun=Math.max(foe.stun,f.time+skill.stun);
+      foe.wind=null;foe.hop=0;foe.lunge=0;foe.move=false;
+      foe.ready=Math.max(foe.ready,foe.stun+.18);
+    }
+    hitFoe(f,foe,damage(f.hero.attack+skill.bonus,groveEnemies[foe.id].defense),a.id==='thunder');
+  }
+}
 function resolveAttack(f){
   const h=f.hero,a=h.action;
   if(!a)return;
   if(!a.resolved&&f.time>=a.impact){
     a.resolved=true;
-    if(a.id==='strike'){
-      const swing=groveCombo[a.index];
-      effect(f,'slash',h,{face:h.face,index:a.index,range:swing.range});
-      const foe=nearer(h,alive(f).filter(body=>{
-        const heading=direction(h,body);
-        return metric(h,body)<=swing.range+body.radius*.25&&
-          heading.x*h.face.x+heading.y*h.face.y>=swing.arc&&clearGroveLine(h,body);
-      }));
-      if(foe)hitFoe(f,foe,damage(h.attack+swing.bonus,groveEnemies[foe.id].defense),a.index===2);
-    }else{
+    if(a.id==='strike'||a.id==='leaf')swordImpact(f,a);
+    else if(a.point)groundImpact(f,a);
+    else{
       f.projectiles.push({x:h.x,y:h.y,face:{...h.face},range:groveSkills.gale.range,tail:[]});
       effect(f,'cast',h,{face:h.face});
     }
@@ -128,6 +158,7 @@ function enemyTurn(f,foe,dt){
   if(!foe.hp||f.outcome)return;
   const e=groveEnemies[foe.id],h=f.hero,distance=metric(h,foe);
   foe.move=false;
+  if(foe.stun>f.time)return;
   if(foe.hop){
     const hop=Math.min(foe.hop,dt*365);
     Object.assign(foe,stepGrove(foe,foe.face,hop,foe.radius,[h,...alive(f).filter(other=>other!==foe)]));

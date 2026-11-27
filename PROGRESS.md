@@ -123,3 +123,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Tag `pre-v0.3.1` trỏ tới `f13bb86`. Bộ 52 bài kiểm thử của 0.3.0 đã chạy qua trước khi sửa.
 - Đã bổ sung liên kích ba đòn với nhịp trúng khác nhau, đệm phím và ngắt khi né. Kiếm khí dò va chạm theo từng đoạn ngắn. Hộ thể có thời gian hiệu lực, phản hồi đỡ đòn và khi tắt. Tàn ảnh né dùng lại khung hình Thanh Vân Bộ.
 - 53 kiểm thử Node. Cổng xem trước Sites hết thời gian chờ relay 4173, nên chưa thử trực tiếp trên trình duyệt.
+
+## Phiên 3.1 · Nhóm 2
+
+- Lạc Diệp Trảm có tư thế riêng, cung đánh rộng và kiểm tra từng mục tiêu trước khi trừ sinh mệnh. Thiên Lôi Quyết khóa vị trí khi bắt đầu, hiện pháp trận rồi giáng sét, cắt đòn đang gồng và choáng ngắn.
+- Sổ linh lực lấy chi phí từ kỹ năng và giữ tương thích giao dịch Kiếm Khí cũ. Kiểm tra tầm thi triển trước khi ghi chi phí. Hai bài kiểm thử mới nâng tổng lên 55.

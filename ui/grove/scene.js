@@ -1,12 +1,12 @@
 import {groveEnemies,groveSkills} from '../../game/content.js';
-import {canUseGrove,createGroveFight,queueGroveStrike,stepGroveFight,takeGroveEvents,targetGrove,useGrove} from '../../game/grove.js';
+import {canUseGrove,createGroveFight,groveCastPoint,queueGroveStrike,stepGroveFight,takeGroveEvents,targetGrove,useGrove} from '../../game/grove.js';
 import {drawGrove,groveCamera,warmGrove} from './paint.js';
 import {effectDuration} from './vfx.js';
 
 const editable='input,select,textarea,[contenteditable],dialog[open]';
 const directions={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 const moveKeys={w:'up',a:'left',s:'down',d:'right',arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right'};
-const skillKeys={1:'strike',2:'gale',3:'ward',4:'dash',' ':'dash'};
+const skillKeys={1:'strike',2:'gale',3:'ward',4:'dash',5:'leaf',6:'thunder',' ':'dash'};
 const escapeText=error=>String(error?.message??error);
 function setText(node,text){if(node.textContent!==String(text))node.textContent=text;}
 function setPressed(node,value){
@@ -25,7 +25,7 @@ export function mountGrove(root,options){
   const result=display('result'),outcome=display('outcome'),resultBody=display('result-body'),status=display('status');
   const keys=new Set(),pointers=new Map(),fx=[];
   const unrecorded=new Set(),awards=new Map();
-  let last=null,raf=0,clock=0,freeze=0,camera,action=null,leaving=false,destroyed=false;
+  let last=null,raf=0,clock=0,freeze=0,camera,aim=null,action=null,leaving=false,destroyed=false;
   const say=message=>setText(status,message);
   const paused=()=>document.hidden||blocked();
   const movement=()=>{
@@ -50,15 +50,17 @@ export function mountGrove(root,options){
     if(paused()||leaving||action||f.outcome)return;
     const heading=movement();
     onGesture();
-    if(id!=='gale'){if(!useGrove(f,id,heading)&&id==='strike')queueGroveStrike(f);return;}
-    if(!canUseGrove(f,id)){
-      if(f.hero.spirit<groveSkills.gale.cost)say('Cần '+groveSkills.gale.cost+' linh lực để thi triển kiếm khí.');
+    const move=groveSkills[id],point=groveCastPoint(f,id,aim);
+    if(!move.cost){if(!useGrove(f,id,heading)&&id==='strike')queueGroveStrike(f);return;}
+    if(!canUseGrove(f,id,aim)){
+      if(f.hero.spirit<move.cost)say(move.name+' cần '+move.cost+' linh lực.');
+      else if(move.target==='ground'&&!point)say('Chọn điểm trên bãi đất hoặc đối thủ trong tầm thi triển.');
       return;
     }
-    action=Promise.resolve().then(onSpend).then(remaining=>{
+    action=Promise.resolve().then(()=>onSpend(id)).then(remaining=>{
       if(destroyed)return;
-      f.hero.spirit=remaining+groveSkills.gale.cost;
-      useGrove(f,id,heading);
+      f.hero.spirit=remaining+move.cost;
+      useGrove(f,id,heading,point);
       say('');
     }).catch(error=>say(escapeText(error))).finally(()=>{action=null;});
     await action;
@@ -93,7 +95,7 @@ export function mountGrove(root,options){
     if(groveBack!==undefined){void leave();return;}
     if(paused()||leaving)return;
     if(groveSkill)void skill(groveSkill);
-    if(groveTarget){onGesture();targetGrove(f,groveTarget);}
+    if(groveTarget){aim=null;onGesture();targetGrove(f,groveTarget);}
     if(groveAuto!==undefined){onGesture();f.auto=!f.auto;updateHud();}
   }
   function pointerdown(event){
@@ -112,6 +114,7 @@ export function mountGrove(root,options){
     const x=(event.clientX-bounds.left-camera.left)/camera.scale;
     const y=(event.clientY-bounds.top-camera.top)/camera.scale;
     const foe=f.foes.filter(unit=>unit.hp&&Math.abs(x-unit.x)<(unit.id==='wolf'?57:67)&&y<unit.y+18&&y>unit.y-(unit.id==='wolf'?94:127)).sort((a,b)=>b.y-a.y)[0];
+    aim=foe?null:{x,y};
     if(foe)targetGrove(f,foe.id);
   }
   function pointerend(event){pointers.delete(event.pointerId);}
@@ -130,17 +133,17 @@ export function mountGrove(root,options){
     }
     for(const button of buttons){
       const id=button.dataset.groveSkill;
-      const cooldown=Math.max(0,f.hero.cooldown[id]-f.time);
+      const cooldown=Math.max(0,(f.hero.cooldown[id]??0)-f.time);
       const label=button.querySelector('[data-grove-cooldown]');
-      setText(label,id==='ward'&&f.hero.ward>f.time?'Còn '+(f.hero.ward-f.time).toFixed(1)+' s':cooldown>0?cooldown.toFixed(1)+' s':id==='gale'&&f.hero.spirit<groveSkills.gale.cost?'Thiếu linh lực':'');
+      setText(label,id==='ward'&&f.hero.ward>f.time?'Còn '+(f.hero.ward-f.time).toFixed(1)+' s':cooldown>0?cooldown.toFixed(1)+' s':f.hero.spirit<(groveSkills[id].cost??0)?'Thiếu linh lực':'');
       if(id==='ward')setPressed(button,f.hero.ward>f.time);
-      button.setAttribute('aria-disabled',String(!canUseGrove(f,id)||!!action));
+      button.setAttribute('aria-disabled',String(!canUseGrove(f,id,aim)||!!action));
     }
   }
   function readEvents(){
     for(const event of takeGroveEvents(f)){
       fx.push({...event,stamp:clock});
-      const cue={slash:'swing',cast:'gale',hit:'impact',hurt:'hurt',ward:'ward','ward-hit':'ward',victory:'victory'}[event.kind];
+      const cue={slash:'swing',cleave:'swing',thunder:'thunder',cast:'gale',hit:'impact',hurt:'hurt',ward:'ward','ward-hit':'ward',victory:'victory'}[event.kind];
       if(cue)onCue(cue);
       const {moving,detail}=document.documentElement.dataset;
       if(event.kind==='hit'&&event.heavy&&moving!=='false'&&detail!=='light')freeze=.036;
@@ -175,7 +178,7 @@ export function mountGrove(root,options){
           const impact=full&&animated&&fx.find(event=>['hit','hurt'].includes(event.kind)&&event.heavy&&clock-event.stamp<.20);
           const kick=impact?Math.sin((clock-impact.stamp)*85)*3*(1-(clock-impact.stamp)/.20):0;
           camera=groveCamera(width,height,f.hero,kick);
-          drawGrove(ctx,width,height,camera,f,{style,outfit},fx,clock,{full,animated});
+          drawGrove(ctx,width,height,camera,f,{style,outfit},fx,clock,{full,animated,aim});
         }
       }
     }else clearInput();

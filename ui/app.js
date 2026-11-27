@@ -178,7 +178,7 @@ function mountGroveView(){
       stats:character(state),style:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:outfitOf(state.profile),
       blocked:()=>dialog.open||worldDialog.open,
       onGesture:()=>sound(true),onCue:cue,
-      onSpend:async()=>character((await record({type:'groveSpend'})).state).spirit,
+      onSpend:async skill=>character((await record({type:'groveSpend',skill})).state).spirit,
       onDefeat:async enemy=>(await record({type:'groveDefeat',enemy})).message,
       onLeave:()=>dispatch({type:'groveLeave',id},'home')
     });

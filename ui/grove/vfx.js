@@ -1,4 +1,5 @@
 import {groveEnemies} from '../../game/content.js';
+import {lightning} from './spell-vfx.js';
 import {pool} from '../world/lighting.js';
 const angle=face=>Math.atan2(face.y*.72,face.x);
 
@@ -48,6 +49,7 @@ function ring(ctx,x,y,r,alpha,color){
 }
 export function effectDuration(kind){
   if(kind==='afterimage')return .24;
+  if(kind==='thunder')return .54;
   return ['hit','hurt','defeat'].includes(kind)?.64:.32;
 }
 export function combatEffects(ctx,f,events,clock,{animated,full}){
@@ -67,6 +69,11 @@ export function combatEffects(ctx,f,events,clock,{animated,full}){
     const p=(clock-stamp)/effectDuration(kind);
     const alpha=Math.max(0,1-p);
     if(kind==='slash')swordArc(ctx,event,p,alpha,animated);
+    if(kind==='cleave'){
+      swordArc(ctx,{...event,index:1,range:event.range*1.22},p,alpha,animated);
+      if(full)ring(ctx,x+face.x*39,y+face.y*25,animated?35+69*p:74,.5*alpha,'#b0ecca');
+    }
+    if(kind==='thunder')lightning(ctx,event,p,alpha,{full,animated});
     if(kind==='gale-end')ring(ctx,x,y-24,animated?10+29*p:19,.66*alpha,'#afffff');
     if(kind==='ward-hit')ring(ctx,x,y-34,animated?27+22*p:37,.85*alpha,'#defad5');
     if(kind==='ward-end')ring(ctx,x,y-17,animated?44+25*p:48,.6*alpha,'#83d8bd');
