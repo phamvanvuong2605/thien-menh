@@ -167,13 +167,13 @@ function toggleScenic() {
   }
   if(cameraView!=='scenic')main.querySelector('[data-action="world-scenic"]')?.focus({preventScroll:true});
 }
-function drawWorldPanel() {
+function drawWorldPanel(resetScroll=false) {
   const characterOpen=openPanel==='character';
   worldDialog.dataset.panel=openPanel;
   worldDialog.setAttribute('aria-label',characterOpen?'Hồ sơ nhân vật':'Bảng chức năng trong làng');
   const slot=[...worldDialog.querySelectorAll('.equipment-slot[open]')].map(entry=>entry.dataset.slot);
   const column=worldDialog.querySelector('.character-content');
-  const scroll=column?.scrollTop??0;
+  const scroll=resetScroll?0:column?.scrollTop??0;
   worldDialog.innerHTML=characterOpen?characterPanel(state,profileUI):panelMarkup(openPanel,state,prefs);
   for(const detail of worldDialog.querySelectorAll('.equipment-slot[data-slot]')){
     detail.open=slot.includes(detail.dataset.slot);
@@ -193,7 +193,7 @@ function showWorldPanel(next) {
 function changePreview(key,value,trigger){
   if(openPanel!=='character')return;
   profileUI[key]=value;
-  drawWorldPanel();
+  drawWorldPanel(key==='tab');
   worldDialog.querySelector('[data-action="'+trigger+'"][data-id="'+CSS.escape(value)+'"]')?.focus({preventScroll:true});
 }
 function goToPlace(place) {
@@ -374,7 +374,7 @@ document.addEventListener('visibilitychange',()=>{
   applyGraphics(prefs);
   sound();
   if (document.hidden) {
-    for (const effect of document.querySelectorAll('.reward-flight,.reward-fanfare')) {
+    for (const effect of document.querySelectorAll('.reward-flight')) {
       for (const animation of effect.getAnimations()) animation.cancel();
     }
   } else void pulse();

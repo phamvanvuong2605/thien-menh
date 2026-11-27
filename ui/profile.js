@@ -29,7 +29,7 @@ function attributes(state,c){
     ...Object.entries(c.attributes).map(([label,value])=>[label,value,attributeInfo[label]])
   ];
   return '<section class="profile-sheet"><h3>Thuộc tính</h3><div class="profile-stats">'+rows.map(([label,value,help])=>
-    '<details class="profile-stat"><summary><span>'+label+(tracking.has(label)?'<small>Ghi nhận</small>':'')+
+    '<details class="profile-stat"><summary title="'+esc(help)+'"><span>'+label+(tracking.has(label)?'<small>Ghi nhận</small>':'')+
     '</span><b>'+value+'</b><span class="stat-info" aria-label="Giải thích">?</span></summary><p>'+help+'</p></details>'
   ).join('')+'</div></section>';
 }

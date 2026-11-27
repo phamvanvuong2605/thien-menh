@@ -48,3 +48,11 @@ Dãy mốc bờ suối trong `ui/world/layout.js` chia sẻ với phép va chạ
 Nút thời gian ở mép trên màn làng mở bảng chọn buổi, thời tiết và cường độ hiệu ứng. Mặc định lấy giờ địa phương. Chọn buổi thủ công chỉ đổi cảnh và lịch cư dân. Ngày nhiệm vụ, hạn chót và Pomodoro tiếp tục dùng thời gian thật. Các tùy chọn cảnh ghi chung với cấu hình đồ họa trong `thien-menh.visual`.
 
 Cư dân di chuyển qua các vị trí dự kiến theo buổi, dùng chung kiểm tra va chạm với lữ khách và đổi hoạt động khi mưa lớn. Hội thoại phản ánh buổi tối hoặc trời mưa. Sổ mục tiêu, trang bị và các chức năng đã mở tiếp tục truy cập qua HUD.
+
+## Danh tính lữ khách 0.2.6
+
+Hồ sơ mở từ thanh chức năng hoặc Nhà lữ khách. Ba ngoại hình có tiểu sử và dùng cùng tài sản đứng, quay lưng và thiền trong bản xem. Trang bị giữ nguyên vai trò tính sức mạnh. Tủ trang phục đổi sprite và chân dung. Khi xác nhận ngoại hình, bản lưu v1 chỉ thêm các trường hồ sơ tùy chọn, gồm trang phục và ngoại hình gốc để tiếp tục đọc vị trí cũ.
+
+Lam Ngọc Pháp Y mở khi tổng thời gian tập trung hoàn thành đạt 30 phút. Điều kiện đọc từ tiến trình đã ghi, nên người chơi đủ điều kiện trong bản lưu cũ dùng được ngay. Danh hiệu và mốc hiển thị phản ánh mục tiêu đã được ghi nhận, lần vượt cổng và thời gian tập trung. Nghỉ ngơi vẫn dùng cơ chế vốn có.
+
+Cảnh giới hiển thị Phàm Nhân theo hệ thống hiện hành. Trí tuệ, Tâm cảnh, Tài phú và Tốc độ có nhãn ghi nhận, kèm giải thích ngay tại hồ sơ. Nhóm trang bị có tác dụng hiện gồm vũ khí, áo và pháp bảo. Phụ kiện tóc, giày, nhẫn và dây chuyền có nhãn chưa có cơ chế.

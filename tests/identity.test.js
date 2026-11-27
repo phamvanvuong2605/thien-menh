@@ -74,3 +74,18 @@ test('hồ sơ dựng đủ tiến trình, ô trang bị và bản xem thử ngo
     }
   }
 });
+
+test('thông báo cấp chỉ lấy chênh lệch và tách dấu mốc khỏi cấp độ',async()=>{
+  const {progressionChanges}=await import('../ui/effects.js');
+  const initial=start();
+  let s=change(initial,{type:'add',data:{period:'once',title:'Đọc sách',field:'Học tập',priority:'Vừa',difficulty:3}});
+  const trained=change(s,{type:'complete',id:s.tasks[0].id});
+  const level=progressionChanges(s,trained);
+  assert.equal(level.level,2);
+  assert.deepEqual(level.milestones,['first']);
+  assert.ok(level.stats.some(([name,increase])=>name==='Sinh mệnh'&&increase===5));
+  assert.equal(progressionChanges(trained,decode(JSON.stringify(trained))),null);
+  s=change(initial,{type:'focusStart',minutes:30});
+  const focused=change(s,{type:'tick'},new Date(s.timer.end));
+  assert.deepEqual(progressionChanges(s,focused),{level:0,stats:[],milestones:['still']});
+});

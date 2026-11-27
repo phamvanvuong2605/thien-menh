@@ -78,3 +78,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Ba loại ô hiện có thể trang bị, so sánh và tháo vật phẩm. Bốn loại ô còn lại hiện trạng thái chưa có cơ chế. Thang phẩm chất mô tả đủ bảy tên và màu viền. Kho trang bị thật hiện dùng Phàm phẩm và Linh phẩm.
 - Cập nhật phản hồi tăng cấp và mốc mới từ chính chênh lệch bản lưu. Pháp trận Canvas chạy ngắn dưới chân, thông báo phân biệt cấp độ và dấu mốc có thể đóng.
 - 30 kiểm thử qua, gồm đổi ngoại hình giữ đồ, chỉ số và vị trí, mốc tập trung không ghi lại, đọc bản v1, khôi phục tệp và các đường dẫn ảnh. Cổng preview 4173 hết thời gian chờ; kiểm tra DOM và Canvas bổ sung được ghi ở mốc phát hành.
+
+## Mốc kiểm tra và đóng gói 0.2.6
+
+- Chế độ Quan sát gần lấy mẫu sprite ở mật độ cao hơn và bù sáng nhẹ cho nhân vật về đêm. Bộ kiểm thử Canvas dùng tài sản Lam Ngọc thực, kết xuất 48 ảnh bước/chạy và các tư thế nghỉ, chào, thiền. Kịch bản làng dựng ở 1920 × 1080, 1366 × 768 và 390 × 690, với thao tác đổi chế độ camera, di chuyển, tiếp cận địa điểm và tăng cấp. Kết quả trong `work/actors-qa-v026.png` và `work/scene-v026-*.png`.
+- 31 kiểm thử tự động qua với múi giờ Asia/Bangkok. Mô phỏng DOM chạy mã ứng dụng thật để xác nhận mở/đóng hồ sơ, xem trước, áp dụng, giữ tọa độ, tháo và trang bị lại. Bố cục hồ sơ, thao tác cảm ứng và chất lượng hoạt ảnh khi chạy trên trình duyệt thật còn chờ kiểm tra do cổng preview không mở được chuyển tiếp 4173.
+- Các bộ Trúc Cơ trở lên hiện có trong lộ trình mỹ thuật. Cảnh giới chơi được là Phàm Nhân, và các phẩm chất cao hơn Linh phẩm hiện có mẫu trình bày.

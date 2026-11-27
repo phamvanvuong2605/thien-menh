@@ -57,3 +57,16 @@ Bốn bảng ánh sáng đặt độ dài bóng, sắc nền, độ sáng đèn 
 ## Hoàn thiện 0.2.5
 
 Linh Thụ Bạch Hoa dùng tán trắng ngà, lụa đỏ và rễ nâu đậm. Khi người chơi đứng sau tán, vật thể giảm độ đục để giữ đường nhìn tới lữ khách. Ánh ngọc tập trung sát nền và hoa rơi theo gió. Bộ HUD giữ viền kim loại mảnh cùng nền xanh tối. Vàng cổ dành cho hành động và viền, ngọc nhạt dành cho kinh nghiệm và linh lực. Ở chế độ ngắm cảnh, bố cục nhường vùng nhìn cho lòng thung lũng, ánh sáng và đường qua thôn.
+
+## Lộ trình trang phục
+
+| Cảnh giới định hướng | Ngôn ngữ tạo hình |
+| --- | --- |
+| Phàm Nhân | Lữ phục có đường viền, giày và đai giản dị. Ba diện mạo đã dùng trong làng. |
+| Luyện Khí | Lam Ngọc Pháp Y chuyển màu vải sang lam ngọc và bạc, giữ gương mặt, nếp áo và nhịp bước. Đây là trang phục mở bằng thời gian tập trung. |
+| Trúc Cơ | Chất liệu dày hơn ở vai, đường thêu sắc nét và phụ kiện có chức năng. |
+| Kim Đan | Pháp y dệt hoa văn mạch linh lực, hiệu ứng ngắn quanh đường chỉ khi thiền. |
+| Nguyên Anh | Một mô-típ gia huy theo từng diện mạo, pháp bảo và dải vải có nhịp động riêng. |
+| Hóa Thần trở lên | Hình dáng và trang sức chủ đạo riêng, chỉ xuất hiện khi có đủ bộ tranh và tư thế. |
+
+Hồ sơ dùng khung núi tối, sân đá và ánh sáng ngọc sau dáng 2D. Cảnh giới là định hướng mỹ thuật cho các bộ tương lai. Lam Ngọc Pháp Y là biến thể trang phục đang chơi được. Các bậc sau mới có định hướng trong tài liệu.

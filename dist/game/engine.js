@@ -1,3 +1,4 @@
+import {outfitOf,selectAppearance} from './identity.js';
 import {avatars,items} from './content.js';
 import {available,current,key,taskInput,today} from './tasks.js';
 import {taskReward} from './economy.js';
@@ -25,6 +26,11 @@ export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
       message='Bắt đầu hành trình tại Thôn Khởi Nguyên.';
       break;
     }
+    case 'appearance':
+      if(action.avatar===s.profile.avatar && action.outfit===outfitOf(s.profile))return {state:original,message};
+      selectAppearance(s,action.avatar,action.outfit);
+      message='Đã đổi ngoại hình.';
+      break;
     case 'add':
       s.tasks.push({...taskInput(action.data),id:id(),progress:0});
       message='Đã ghi mục tiêu mới.';

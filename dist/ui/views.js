@@ -1,16 +1,18 @@
+import {outfitOf} from '../game/identity.js';
+import {itemCard,qualityLegend} from './equipment.js';
+import {bar,button,esc} from './markup.js';
+export {esc} from './markup.js';
+export {characterPanel} from './profile.js';
 import {phases,skies} from './world/climate.js';
-import {avatars,difficulties,enemies,fields,items,periods,priorities} from '../game/content.js';
+import {avatars,difficulties,enemies,fields,periods,priorities} from '../game/content.js';
 import {character,inventory} from '../game/character.js';
 import {available,current,dailyProgress,today} from '../game/tasks.js';
 
-import {actor,art,beast,environment,icon} from './art.js';
+import {art,beast,environment,heroArt,heroSrc,icon} from './art.js';
 import {normalizePrefs} from './preferences.js';
 
-export const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const button=(text,action,extra='')=>'<button type="button" data-action="'+action+'" '+extra+'>'+text+'</button>';
 const headings=(k,title,desc='')=>'<header class="section-title"><span class="eyebrow">'+k+'</span><h1>'+title+'</h1>'+(desc?'<p>'+desc+'</p>':'')+'</header>';
-const portrait=(a)=>'<span class="portrait avatar-'+avatars.indexOf(a)+'" aria-hidden="true"></span>';
-const bar=(value,max,label)=>'<progress value="'+value+'" max="'+Math.max(1,max)+'" aria-label="'+label+'"></progress>';
+const portrait=profile=>'<img class="portrait" src="'+heroSrc(profile.avatar,'portrait',outfitOf(profile))+'" alt="" width="64" height="64">';
 const options=(list,value)=>list.map(([key,label])=>'<option value="'+esc(key)+'" '+(String(value)===String(key)?'selected':'')+'>'+esc(label)+'</option>').join('');
 const named=list=>list.map(a=>[a,a]);
 const time=d=>new Date(d).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});
@@ -23,7 +25,7 @@ function resources(c) {
 }
 function profile(s,c,hud=false) {
   const hp=s.battle?.hp??c.hp;
-  return '<section class="profile panel">'+(hud?'<div class="hud-portrait-frame">'+portrait(s.profile.avatar)+'</div>':portrait(s.profile.avatar))+'<div><strong>'+esc(s.profile.name)+'</strong><small>Phàm Nhân · Cấp '+c.level+'</small></div>'+
+  return '<section class="profile panel">'+(hud?'<div class="hud-portrait-frame">'+portrait(s.profile)+'</div>':portrait(s.profile))+'<div><strong>'+esc(s.profile.name)+'</strong><small>Phàm Nhân · Cấp '+c.level+'</small></div>'+
     (hud?'<div class="hp"><div class="xp-label"><b>Sinh mệnh</b><small>'+hp+' / '+c.hp+'</small></div>'+bar(hp,c.hp,'Sinh mệnh')+'</div>':'')+
     '<div class="xp" data-reward="xp"><div class="xp-label"><b>'+ (hud?'EXP':'Cấp '+c.level)+'</b><small>'+c.xpInLevel+' / 75 EXP</small></div>'+bar(c.xpInLevel,75,'Kinh nghiệm')+'</div></section>';
 }
@@ -35,7 +37,7 @@ function menu(s,screen,hud=false) {
   };
   const links=navigation.filter(([key])=>(!hud||key!=='home')&&(isUnlocked(key)||screen===key)).map(([key,label])=>
     button(icon(key)+'<span>'+(hud&&key==='map'?'Bản đồ':label)+'</span>','nav','title="'+label+'" data-target="'+key+'" '+(screen===key?'aria-current="page"':'')));
-  if (hud) links.unshift(button(icon('portrait')+'<span>Nhân vật</span>','character'));
+  links.unshift(button(icon('portrait')+'<span>Nhân vật</span>','character'));
   return '<nav class="'+(hud?'hud-dock':'panel')+'" aria-label="Điều hướng">'+links.join('')+'</nav>';
 }
 export function shell(s,screen) {
@@ -49,7 +51,7 @@ const tip=(symbol,label,action,extra='')=>button(icon(symbol)+'<span class="hud-
 const worldTime='<span class="world-time" data-world-time></span>';
 
 export function welcome() {
-  const setup='<section class="panel welcome"><h2>Thắp ngọn đèn đầu tiên</h2><div class="keeper">'+art('keeper','keeper-image','width="400" height="650"')+'<p><strong>Người giữ đèn</strong>“Mỗi việc ngươi hoàn thành ngoài đời sẽ thắp thêm ánh sáng cho thôn.”</p></div><form data-form="create"><label>Tên lữ khách<input name="name" maxlength="24" required placeholder="Nhập tên nhân vật" autocomplete="off"></label><fieldset><legend>Ngoại hình</legend><div class="avatar-options">'+avatars.map((a,i)=>'<label><input type="radio" name="avatar" value="'+a+'" '+(i===0?'checked':'')+'>'+actor(a,'avatar-preview')+'<span>'+a+'</span></label>').join('')+'</div></fieldset><button class="primary">Bắt đầu hành trình</button></form><button type="button" class="quiet" data-action="import">Khôi phục từ bản sao lưu</button></section>';
+  const setup='<section class="panel welcome"><h2>Thắp ngọn đèn đầu tiên</h2><div class="keeper">'+art('keeper','keeper-image','width="400" height="650"')+'<p><strong>Người giữ đèn</strong>“Mỗi việc ngươi hoàn thành ngoài đời sẽ thắp thêm ánh sáng cho thôn.”</p></div><form data-form="create"><label>Tên lữ khách<input name="name" maxlength="24" required placeholder="Nhập tên nhân vật" autocomplete="off"></label><fieldset><legend>Ngoại hình</legend><div class="avatar-options">'+avatars.map((a,i)=>'<label><input type="radio" name="avatar" value="'+a+'" '+(i===0?'checked':'')+'>'+heroArt(a,'traveler','avatar-preview')+'<span>'+a+'</span></label>').join('')+'</div></fieldset><button class="primary">Bắt đầu hành trình</button></form><button type="button" class="quiet" data-action="import">Khôi phục từ bản sao lưu</button></section>';
   return scene('<div class="welcome-layout"><div class="hero-copy">'+worldTime+'<h1>Thôn Khởi Nguyên</h1><p>Hắc Vụ đã phủ kín đường lên đền cổ. Một ngọn đèn vẫn sáng dưới chân núi Tây Lĩnh.</p></div>'+setup+'</div>','','world-welcome');
 }
 function tutorial(s) {
@@ -58,13 +60,6 @@ function tutorial(s) {
   if (inventory(s).includes('sword')) return ['Người giữ đèn gửi bạn Mộc Kiếm. Hãy trang bị nó trong túi đồ.','Mở túi đồ','bag'];
   if (s.tasks.length) return ['Hoàn thành mục tiêu ngoài đời rồi ghi nhận để nhận kinh nghiệm và Mộc Kiếm.','Xem mục tiêu','tasks'];
   return ['Ghi một việc bạn muốn làm ngoài đời. Nó sẽ trở thành mục tiêu đầu tiên của lữ khách.','Tạo mục tiêu đầu tiên','add'];
-}
-export function characterPanel(s) {
-  const c=character(s);
-  const values={...c.attributes,'Sinh mệnh':c.hp,'Công kích':c.attack,'Phòng ngự':c.defense,'Tốc độ':c.speed};
-  return '<h2>Nhân vật</h2><p>'+esc(s.profile.name)+' · Phàm Nhân · Cấp '+c.level+'</p><dl class="stats">'+
-    Object.entries(values).map(([label,n])=>'<div><dt>'+label+'</dt><dd>'+n+'</dd></div>').join('')+
-    '</dl><div class="row-actions character-actions">'+button('Đóng','close')+'</div>';
 }
 const labeledOptions=data=>Object.entries(data).map(([id,v])=>[id,v.label]);
 function landscapeOptions(p) {
@@ -131,19 +126,15 @@ export function taskForm(t={}) {
 export function bag(s) {
   const owned=inventory(s);
   return headings('HÀNH TRANG','Túi đồ','Trang bị vật phẩm để thay đổi chỉ số chiến đấu.')+
-    (owned.length?'<div class="cards">'+owned.map(id=>{
-      const item=items[id];
-      const equipped=s.equipped[item.slot]===id;
-      return '<article class="panel block item" data-quality="'+(item.quality==='Linh phẩm'?'rare':'common')+'"><div class="item-frame">'+art(id,'item-icon','width="220" height="220"')+'</div><span class="eyebrow">'+item.quality+(equipped?' · Đang dùng':'')+'</span><h2>'+item.name+'</h2><p>+'+item.power+' '+item.stat+' · '+item.source+'</p>'+
-        button(equipped?'Tháo trang bị':'Trang bị','equip','data-id="'+id+'" '+(!equipped?'class="primary"':'')+(s.battle?' disabled':''))+'</article>';
-    }).join('')+'</div>':'<section class="panel block"><p>Hoàn thành mục tiêu đầu tiên để nhận Mộc Kiếm.</p>'+button('Xem mục tiêu','nav','data-target="tasks"')+'</section>')+
+    (owned.length?'<div class="cards">'+owned.map(id=>itemCard(s,id)).join('')+'</div>'+qualityLegend():
+      '<section class="panel block"><p>Hoàn thành mục tiêu đầu tiên để nhận Mộc Kiếm.</p>'+button('Xem mục tiêu','nav','data-target="tasks"')+'</section>')+
     (s.equipped.weapon&&!s.grants['battle:0']?'<p>'+button('Đến cổng làng','nav','class="primary" data-target="map"')+'</p>':'');
 }
 export function map(s) {
   if (s.battle) {
     const b=s.battle;
     const e=enemies[b.i];
-    return headings('GIAO CHIẾN',e.name)+ '<section class="panel arena"><div class="duel"><div class="duel-unit">'+actor(s.profile.avatar,'duelist')+'<div class="vitals"><h2>'+esc(s.profile.name)+'</h2>'+bar(b.hp,character(s).hp,'Sinh mệnh nhân vật')+'<p>'+b.hp+' sinh mệnh</p></div></div><div class="duel-unit foe">'+beast(e,'duelist')+'<div class="vitals"><h2>'+e.name+'</h2>'+bar(b.enemyHp,e.hp,'Sinh mệnh đối thủ')+'<p>'+b.enemyHp+' / '+e.hp+' sinh mệnh</p></div></div><img class="slash" src="/assets/qi.svg" alt="" hidden></div>'+
+    return headings('GIAO CHIẾN',e.name)+ '<section class="panel arena"><div class="duel"><div class="duel-unit">'+heroArt(s.profile.avatar,outfitOf(s.profile),'duelist')+'<div class="vitals"><h2>'+esc(s.profile.name)+'</h2>'+bar(b.hp,character(s).hp,'Sinh mệnh nhân vật')+'<p>'+b.hp+' sinh mệnh</p></div></div><div class="duel-unit foe">'+beast(e,'duelist')+'<div class="vitals"><h2>'+e.name+'</h2>'+bar(b.enemyHp,e.hp,'Sinh mệnh đối thủ')+'<p>'+b.enemyHp+' / '+e.hp+' sinh mệnh</p></div></div><img class="slash" src="/assets/qi.svg" alt="" hidden></div>'+
       '<p aria-live="polite">'+esc(b.message)+'</p><div class="row-actions">'+button('Đánh thường','turn','class="primary" data-move="strike"')+button('Kiếm Khí · 2 linh lực','turn','data-move="skill" '+(character(s).spirit<2?'disabled':''))+button('Thủ thế','turn','data-move="guard"')+button('Rút lui','turn','data-move="retreat"')+'</div></section>';
   }
   const c=character(s);

@@ -258,7 +258,7 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
         }
         if(levelFlash>0)drawLevelCircle(ctx,levelFlash);
         drawActor(ctx,style,facing,mode==='walk'||mode==='run'?gait:time?phase:0,mode,
-          {phase:light,weather,outfit,localLight:actorLight(feet)});
+          {phase:light,weather,outfit,inspection:view==='close',localLight:actorLight(feet)});
         ctx.shadowBlur=0;
       }}
     ].sort((a,b)=>a.p.y-b.p.y);

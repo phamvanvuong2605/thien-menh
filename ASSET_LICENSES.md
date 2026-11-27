@@ -35,3 +35,8 @@
 ## Linh Thụ Bạch Hoa 0.2.5
 
 - `assets/cinematic/spirit-tree.webp` là sprite alpha tạo bằng ImageGen cho Thiên Mệnh. Ảnh được cắt theo tán và rễ rồi nén WebP. Cánh hoa và vùng sáng được vẽ bằng Canvas.
+
+## Tủ ngoại hình 0.2.6
+
+- `assets/cinematic/character-hall.webp` là nền đại sảnh được tạo bằng ImageGen cho dự án.
+- `assets/cultivator/` gồm các biến thể vải lam ngọc kết xuất từ tranh và atlas gốc của Thiên Mệnh. Mặt nạ giữ tóc, da và nếp vải, dùng cùng vùng alpha và lưới khung với bộ lữ phục. Chân dung cắt từ tư thế đứng của bộ này. Các nét biểu tượng ô trang bị được vẽ trong `assets/glyphs.svg`.

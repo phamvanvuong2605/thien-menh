@@ -6,6 +6,7 @@ const heroes=['teal','ink','amber'];
 const villagers=['elder','merchant','keeper','smith'];
 const size={w:280,h:364};
 const cycle=Math.PI*2;
+const layerWidth=500,layerHeight=360;
 const atlas=(name,pose)=>picture('/assets/motion/'+name+'-'+pose+'.webp');
 const tailored=(name,pose)=>picture('/assets/cultivator/'+name+'-'+pose+'.webp');
 const heroImage=(name,pose,outfit,motion=false)=>{
@@ -94,13 +95,13 @@ function colorFrame(ctx,w,h,phase,weather,localLight){
   ctx.globalCompositeOperation='source-over';
 }
 
-function drawFrame(ctx,sprite,mirror,progress,phase,weather,localLight) {
+function drawFrame(ctx,sprite,mirror,progress,phase,weather,localLight,inspection) {
   const {img,x,y,w,h,height,quiet}=sprite;
-  const density=Math.min(2.5,360*h/(height*w));
-  const dh=Math.round(height*density),dw=Math.min(360,Math.round(dh*w/h));
+  const density=Math.min(inspection?3.55:2.5,layerWidth*h/(height*w));
+  const dh=Math.round(height*density),dw=Math.min(layerWidth,Math.round(dh*w/h));
   if(!layer){
     layer=document.createElement('canvas');
-    layer.width=360;layer.height=260;
+    layer.width=layerWidth;layer.height=layerHeight;
   }
   const c=layer.getContext('2d');
   c.clearRect(0,0,dw,dh);
@@ -120,7 +121,7 @@ function drawFrame(ctx,sprite,mirror,progress,phase,weather,localLight) {
 }
 
 export function drawActor(ctx,style,direction,progress,pose='idle',options={}){
-  const {phase='day',weather='clear',localLight=0,outfit='traveler'}=options;
+  const {phase='day',weather='clear',localLight=0,outfit='traveler',inspection=false}=options;
   const hero=style<heroes.length;
   const sprite=hero?heroFrame(heroes[style],pose,direction,progress,outfit):residentFrame(villagers[style-heroes.length],pose,progress);
   const light=phases[phase],coverage=skies[weather].cover;
@@ -128,5 +129,6 @@ export function drawActor(ctx,style,direction,progress,pose='idle',options={}){
   pool(ctx,hero?6*light.length:5*light.length,3,hero?33:26,hero?11:8,'#14222b',light.shadow*(1-.5*coverage));
   shadow(ctx,hero?22:18,hero?6:5,.58);
   shadow(ctx,hero?12:9,hero?3.4:2.7,.46);
-  if(sprite)drawFrame(ctx,sprite,direction.x<0,progress,phase,weather,localLight);
+  const inspectLight=inspection&&phase==='night'?.24:0;
+  if(sprite)drawFrame(ctx,sprite,direction.x<0,progress,phase,weather,Math.max(inspectLight,localLight),inspection);
 }

@@ -119,7 +119,7 @@ export function progressionChanges(before,after) {
   const newly=next.achieved.filter(id=>!old.achieved.includes(id));
   if(!level&&!newly.length)return null;
   const stats=level?Object.entries({
-    'Sinh mệnh':b.hp-a.hp,'Công kích':b.attack-a.attack,'Phòng ngự':b.defense-a.defense,
+    'Sinh mệnh':b.hp-a.hp,'Công kích':b.attack-a.attack,'Phòng ngự':b.defense-a.defense,'Tốc độ':b.speed-a.speed,
     ...Object.fromEntries(Object.entries(b.attributes).map(([name,value])=>[name,value-a.attributes[name]]))
   }).filter(([,increase])=>increase>0):[];
   return {level,stats,milestones:newly};

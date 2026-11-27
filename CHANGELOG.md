@@ -6,6 +6,7 @@
 - Cho phép xem trước và đổi diện mạo. Lam Ngọc Pháp Y mở ở mốc 30 phút tập trung.
 - Mở giao diện ô trang bị, so sánh sức mạnh và nhận diện bảy phẩm chất.
 - Thêm pháp trận tăng cấp, thông báo chỉ số tăng và dấu mốc có thể đóng.
+- Tăng mật độ lấy mẫu sprite và bù sáng nhẹ trong chế độ Quan sát gần ban đêm.
 
 ## 0.2.5 · Hoàn thiện Thôn Khởi Nguyên
 

@@ -37,3 +37,5 @@ Bảng nhiệm vụ, trang bị và tĩnh tu dùng bảng chức năng trong là
 Trong làng, chọn nhãn **Bình minh**, **Ban ngày**, **Hoàng hôn** hoặc **Đêm trăng** ở mép trên để mở bảng thời gian và thời tiết. Bạn có thể chỉnh buổi thủ công, dùng giờ địa phương hoặc giảm riêng hiệu ứng thời tiết. **Cài đặt → Thôn Khởi Nguyên** có cùng tùy chọn.
 
 **Quan sát gần** phóng vào lữ khách. **Ngắm cảnh** ẩn HUD và mở góc rộng trong cửa sổ trò chơi. Bạn vẫn có thể di chuyển. Chọn **Hiện giao diện** hoặc nhấn **Esc** để quay lại. Linh Thụ Bạch Hoa ở lối sang khu tu luyện dẫn đến sổ mục tiêu hoặc tĩnh tu đã mở khóa.
+
+Mở **Nhân vật → Ngoại hình** để thử dáng, trang phục và các tư thế 2D. Chọn **Áp dụng ngoại hình** khi đã chọn xong. **Lam Ngọc Pháp Y** mở sau 30 phút tập trung hoàn thành. Mục **Trang bị** dùng các vật phẩm trong túi và áp dụng thay đổi chỉ số theo trang bị thực.

@@ -150,7 +150,6 @@ input[type="range"]{accent-color:var(--gold);padding:.5rem 0}
 .reward-art::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse,#b389495c,transparent 62%);animation:lantern-light 1.5s infinite alternate}
 .reward-art[data-rare="true"]::before{background:radial-gradient(ellipse,#b1dcea80,transparent 63%)}
 .reward-object{width:150px;height:150px;object-fit:contain;animation:reward-rise .48s ease-out both}
-.reward-fanfare{position:fixed;z-index:14;left:50%;top:16%;translate:-50% 0;padding:.72rem 1.6rem;color:#fff0c3;background:#253337f5;border-block:1px solid #ccab68;font:clamp(1.2rem,3vw,2rem) var(--title);text-align:center;pointer-events:none}
 @keyframes reward-rise{from{opacity:0;transform:translateY(24px) scale(.75)}}
 @media(max-width:850px){
  .layout{grid-template-columns:1fr;padding-top:.75rem}.layout aside{gap:.45rem}nav.panel{margin:0}nav button{padding-inline:.65rem}
