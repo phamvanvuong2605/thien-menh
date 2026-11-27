@@ -19,3 +19,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Máy chủ cục bộ trả HTTP 200 cho cả 52 tệp ứng dụng và tài sản trong bản phát hành.
 - Ảnh trước nâng cấp lưu tại `work/before.png` trong workspace. Bản xem trước không mở được cổng chuyển tiếp. Trang Sites riêng tư yêu cầu đăng nhập trong Chrome kiểm thử. Việc chụp ảnh sau, kiểm tra thao tác trực tiếp và nghe âm thanh trong trình duyệt vẫn chờ phiên duyệt có quyền.
 - Nhịp thở dùng chuyển động lớp ảnh. Chưa dùng rig, hoạt ảnh từng khung hay đo tốc độ khung hình trên thiết bị thật.
+
+# Bố cục màn hình chính 0.2.1
+
+- Triển khai phần bố cục từ phác thảo SVG tại màn Thôn Khởi Nguyên, với cảnh làng, HUD có dữ liệu thật, bảng mục tiêu và thanh điều hướng.
+- Kỹ năng và động phủ chưa có chức năng trong phiên bản hiện tại. Thanh điều hướng dùng các màn đã có. Mục tiêu, trang bị, chiến đấu và bản lưu v1 tiếp tục dùng mô-đun hiện có.
+- Cổng xem trước vẫn lỗi chuyển tiếp. Kiểm thử tự động xác nhận HUD, điều kiện chiến đấu khi mở bản đồ sớm và các đường dẫn đồ họa. Chưa đo bố cục trực tiếp trên trình duyệt ở từng độ phân giải.

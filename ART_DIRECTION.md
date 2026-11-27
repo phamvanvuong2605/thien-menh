@@ -27,3 +27,9 @@ Dùng Noto Serif với tập ký tự tiếng Việt cho địa danh, tên màn 
 ## Âm thanh
 
 Các âm giao diện, thưởng, lên cấp và rương là tín hiệu tổng hợp. Nền thiên nhiên kết hợp tiếng ồn lọc và âm chim mô phỏng; nhạc dùng chuỗi nốt rải chậm. Âm thanh mặc định tắt và chỉ mở sau thao tác của người chơi.
+
+## Bố cục màn hình chính 0.2.1
+
+Phác thảo SVG của người dùng đặt các cụm HUD quanh rìa để giữ lối làng và lữ khách ở tâm hình. Góc trái gom hồ sơ, sinh mệnh và EXP. Tài nguyên cùng giờ địa phương nằm ở giữa mép trên. Góc phải đặt bản đồ nhỏ, bên dưới là danh sách mục tiêu hôm nay. Thanh chức năng nằm giữa mép dưới. Trên màn hình hẹp, mục tiêu chuyển xuống dưới nhân vật và thanh chức năng cuộn ngang khi cần.
+
+Hình nền làng mới dành riêng cho màn chính. Lối lát đá giữa hình dẫn về quảng trường, với ánh đèn ấm trong kiến trúc trung cảnh và núi xa nhạt màu. Bản đồ nhỏ dùng lại tranh địa hình của bản đồ khu vực.

@@ -1,0 +1,151 @@
+.at-village .mast,.at-village #sidebar{display:none}
+.at-village .layout{display:block;max-width:none;padding:0}
+.village-world{
+  --hud-edge:clamp(1rem,2.3vw,2.75rem);
+  display:block;
+  min-height:560px;
+  height:100vh;
+  height:100svh;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+.village-world::after{display:none}
+.village-world .world-back{background-image:url(/assets/art/khoi-nguyen.webp);background-position:center 61%}
+.village-world[data-light="night"]{--wash:#1127488e;--shine:#93bbe34d}
+.village-world .world-veil{
+  background:linear-gradient(180deg,#0812149e,transparent 29%,transparent 75%,#091011a8),
+             linear-gradient(270deg,#0a161771,transparent 34%);
+}
+.village-hud{
+  position:absolute;
+  z-index:2;
+  inset:0;
+  display:grid;
+  grid-template-columns:minmax(215px,1fr) minmax(260px,2.4fr) minmax(215px,1fr);
+  grid-template-rows:auto 1fr auto;
+  grid-template-areas:"profile resources map" ". . tracker" "dock dock dock";
+  column-gap:1rem;
+  padding:var(--hud-edge);
+  align-items:start;
+  pointer-events:none;
+}
+.village-hud :is(button,nav,.hud-tracker){pointer-events:auto}
+.hud-profile{grid-area:profile;justify-self:start;width:min(100%,270px)}
+.hud-profile .profile{background:linear-gradient(135deg,#132123f5,#102025d9);border-color:#a98c598c;gap:.38rem .7rem}
+.hud-profile .portrait{height:54px;width:54px;border-radius:5px}
+.hud-profile :is(.hp,.xp){grid-column:1/-1}
+.hud-profile :is(.hp,.xp) progress{margin:.25rem 0 .15rem}
+.hud-profile .xp-label{margin:0}
+.hud-profile .hp .xp-label{color:#e2b7aa}
+.hud-profile .hp small{color:#d3beb6}
+.hud-profile .hp progress::-webkit-progress-value{background:linear-gradient(90deg,#9a514a,#d49380)}
+.hud-profile .hp progress::-moz-progress-bar{background:linear-gradient(90deg,#9a514a,#d49380)}
+.hud-resources{grid-area:resources;align-items:center;justify-content:center}
+.hud-resources .currency{background:linear-gradient(135deg,#162729f2,#0f1c21e0)}
+.hud-resources .world-time{border:1px solid #9d84528a;padding:.6rem .75rem;background:#122024dc;border-radius:4px;white-space:nowrap}
+.hud-map{grid-area:map;justify-self:end;text-align:center;text-shadow:0 2px 7px #000}
+.hud-map h1{max-width:none;margin:.48rem 0 .22rem;font-size:clamp(.97rem,1.35vw,1.26rem)}
+.hud-map>span{font-size:.82rem;color:#e6e1cc}
+.mini-map{
+  display:grid;
+  place-items:center;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:0;
+  margin-inline:auto;
+  width:clamp(94px,11vw,148px);
+  aspect-ratio:1;
+  border-radius:50%;
+  border:2px solid #cfb679;
+  outline:1px solid #bcaa6e69;
+  outline-offset:4px;
+  background:#132827;
+  box-shadow:0 2px 25px #0009,inset 0 0 22px #101718;
+}
+.mini-terrain{position:absolute;inset:0;z-index:-1;background:radial-gradient(transparent 10%,#071317b5),url(/assets/art/atlas.webp) 27% 67%/215% auto}
+.mini-map .glyph{color:#fff2b4;filter:drop-shadow(0 1px 4px #000);width:1.45rem;height:1.45rem}
+.hud-tracker{
+  grid-area:tracker;
+  justify-self:end;
+  width:min(100%,270px);
+  margin-top:.9rem;
+  padding:.85rem .95rem;
+  background:linear-gradient(125deg,#132325f6,#102026e6);
+  border-color:#a8895995;
+  box-shadow:0 9px 31px #040b0e70;
+  overflow:auto;
+  max-height:100%;
+}
+.hud-tracker-title{display:flex;justify-content:space-between;gap:.5rem;align-items:center;color:var(--gold)}
+.hud-tracker-title h2{display:flex;align-items:center;gap:.4rem;font-size:1.02rem}
+.hud-tracker-title>span{font-size:.88rem;white-space:nowrap}
+.hud-quests{list-style:none;padding:0;margin:.65rem 0;display:grid;gap:.4rem}
+.hud-quests li{display:flex;gap:.55rem;align-items:baseline;font-size:.88rem}
+.hud-quests li>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud-quest-done{color:var(--jade)}
+.hud-chapter{padding-top:.7rem;border-top:1px solid #9a825569;margin-top:.72rem}
+.hud-chapter h3{font-size:1.03rem;color:#f4dfb3}
+.hud-tracker p{font-size:.875rem;margin:.42rem 0 .68rem}
+.hud-chapter button{max-width:100%;min-height:36px}
+.hud-dock{
+  grid-area:dock;
+  justify-self:center;
+  display:flex;
+  gap:.32rem;
+  max-width:100%;
+  margin:0;
+  padding:.36rem;
+  background:linear-gradient(140deg,#182a2cea,#0e1c20f0);
+  border:1px solid #ac905aaf;
+  border-radius:7px;
+  box-shadow:0 12px 26px #050b10ba;
+  overflow:auto;
+}
+.hud-dock button{
+  display:grid;
+  justify-items:center;
+  gap:.22rem;
+  margin:0;
+  padding:.38rem .68rem;
+  min-width:72px;
+  min-height:48px;
+  border-color:transparent;
+  line-height:1.32;
+  text-align:center;
+}
+.hud-dock button span{width:auto;color:#efe3c6;font-size:.79rem}
+.hud-dock button .glyph{color:#e2c182;width:1.45rem;height:1.45rem}
+.village-actor{position:absolute;inset:23% 25% 14%;pointer-events:none}
+.village-actor .world-actor{bottom:0;right:0;width:100%;height:89%;object-position:center bottom;z-index:0}
+.village-actor .actor-name{bottom:90%;right:50%;translate:50% 0;width:auto;max-width:100%;padding:.08rem .7rem;border:1px solid #a9915e76;border-radius:16px;color:#fbefca;background:#12232ac9;font-size:.92rem}
+.village-actor::before{content:"";position:absolute;z-index:-1;bottom:-.25rem;width:clamp(48px,11vw,130px);height:17px;left:50%;translate:-50% 0;border-radius:50%;background:#0817198a;filter:blur(6px)}
+.character-actions{margin-top:1rem}
+@media(max-width:760px){
+ .village-world{height:auto;min-height:100vh;min-height:100svh;display:grid}
+ .village-world .world-back{background-image:url(/assets/art/khoi-nguyen-small.webp);background-position:50% 65%}
+ .village-hud{
+   position:relative;inset:auto;
+   grid-template-columns:minmax(0,1fr) auto;
+   grid-template-rows:auto auto minmax(295px,1fr) auto auto;
+   grid-template-areas:"profile map" "resources resources" ". ." "tracker tracker" "dock dock";
+   gap:.62rem;padding:.85rem;
+ }
+ .hud-profile .profile{grid-template-columns:auto minmax(0,1fr)}
+ .hud-map{max-width:120px}
+ .hud-map h1{font-size:.94rem}
+ .mini-map{width:78px}
+ .hud-resources{justify-content:start}
+ .hud-resources .world-time{padding:.35rem .43rem;font-size:.75rem}
+ .hud-tracker{margin:0;justify-self:stretch;width:auto}
+ .hud-dock{width:100%;min-width:0}
+ .hud-dock button{min-width:65px;padding-inline:.35rem}
+ .village-actor{inset:22% 7% auto;height:clamp(255px,38vh,330px)}
+}
+@media(max-width:380px){
+ .village-hud{padding:.65rem}
+ .hud-map{max-width:96px}
+ .hud-profile .portrait{width:42px;height:42px}
+}
+nav.panel button>span{width:auto;color:inherit}

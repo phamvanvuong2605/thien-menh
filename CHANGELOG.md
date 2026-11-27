@@ -1,5 +1,11 @@
 # Lịch sử cập nhật
 
+## 0.2.1 · Bố cục màn hình chính
+
+- Dùng bố cục HUD từ phác thảo người dùng cho Thôn Khởi Nguyên.
+- Thêm nền làng riêng, hồ sơ sinh mệnh và EXP ở góc trái, tài nguyên ở phía trên, bản đồ nhỏ ở góc phải, mục tiêu bên phải và thanh chức năng ở dưới.
+- Thêm bảng nhân vật dạng hộp thoại. Bản đồ có thể xem trước, điều kiện vào trận vẫn do hệ thống chiến đấu kiểm tra.
+
 ## 0.2.0 · Phiên 2
 
 - Dựng lại cảnh Thôn Khởi Nguyên, màn tạo lữ khách, HUD, sổ mục tiêu, hành trang, bản đồ, đấu trường và màn tĩnh tu.

@@ -6,7 +6,7 @@ import {decode} from '../game/storage.js';
 import {lightOfDay} from '../ui/art.js';
 import {chestContent,rewardChanges} from '../ui/effects.js';
 import {PREF_KEY, normalizePrefs, readPrefs} from '../ui/preferences.js';
-import {shell,views,welcome} from '../ui/views.js';
+import {characterPanel,shell,views,welcome} from '../ui/views.js';
 
 const date=new Date(2026,10,27,11);
 const state=(s,action)=>apply(s,action,date,()=> 'first-quest').state;
@@ -28,7 +28,7 @@ test('mọi màn hình dựng được từ bản lưu trước, các đường 
   assert.match(html,/Kiếm Khí/);
   assert.match(html,/data-pref="motion"/);
   assert.match(html,/assets\/art\/actor-1.webp/);
-  const css=await readFile(new URL('../ui/art.css',import.meta.url),'utf8');
+  const css=(await Promise.all(['art','village'].map(name=>readFile(new URL('../ui/'+name+'.css',import.meta.url),'utf8')))).join('');
   const paths=new Set([...html.matchAll(/(?:src|href)="(\/assets\/[^"#]+)(?:#[^"]+)?"/g),
     ...css.matchAll(/url\((\/assets\/[^)]+)\)/g)].map(m=>m[1]));
   await Promise.all([...paths].map(path=>access(new URL('..'+path,import.meta.url))));
@@ -53,4 +53,24 @@ test('thiết lập đồ họa đọc riêng với bản lưu cũ và xử lý 
 test('chu kỳ ánh sáng dùng giờ địa phương',()=>{
   const phase=hour=>lightOfDay(new Date(2026,10,27,hour))[0];
   assert.deepEqual([phase(2),phase(6),phase(10),phase(18),phase(22)],['night','dawn','day','dusk','night']);
+});
+
+test('HUD hiện dữ liệu người chơi, nút thật và bản đồ xem được trước trận',()=>{
+  const empty=initial();
+  const starter=views.home(empty);
+  assert.match(starter,/Sinh mệnh/);
+  assert.match(starter,/0 \/ 75 EXP/);
+  assert.match(starter,/Mở bản đồ Thôn Khởi Nguyên/);
+  assert.match(starter,/data-action="character"/);
+  assert.match(starter,/data-target="bag"/);
+  assert.match(starter,/data-action="add"/);
+  assert.doesNotMatch(starter,/Động phủ|Kỹ năng/);
+  assert.match(views.map(empty),/Trang bị Mộc Kiếm để khiêu chiến/);
+  assert.match(views.map(empty),/data-i="0" disabled/);
+  const s=givesSword(empty);
+  const played=views.home(s);
+  assert.match(played,/1 \/ 1/);
+  assert.match(played,/Đọc sách/);
+  assert.match(played,/Mở túi đồ/);
+  assert.match(characterPanel(s),/Lữ khách.*Phàm Nhân/);
 });

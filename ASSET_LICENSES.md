@@ -12,3 +12,7 @@
 - `assets/crest.svg`, `assets/glyphs.svg` và `assets/qi.svg` được vẽ riêng trong dự án.
 - Noto Serif do Noto Project cung cấp qua Google Fonts theo SIL Open Font License 1.1. Bản giấy phép có tại `assets/fonts/OFL-NotoSerif.txt`. [Nguồn phông chữ](https://github.com/google/fonts/tree/main/ofl/notoserif)
 - Nền thiên nhiên, giai điệu và âm hiệu Phiên 2 phát bằng Web Audio từ mã trong `ui/audio.js`.
+
+## Bố cục 0.2.1
+
+- `assets/art/khoi-nguyen.webp` và phiên bản kích thước nhỏ được tạo bằng ImageGen cho dự án, dựa trên định hướng bố cục và làng do người dùng gửi. SVG phác thảo dùng để tham chiếu cách sắp xếp HUD. Biểu tượng hồ sơ được vẽ trong bộ SVG của dự án.

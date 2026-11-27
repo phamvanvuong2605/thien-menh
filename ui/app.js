@@ -1,7 +1,7 @@
 import {apply,fresh} from '../game/engine.js';
 import {previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
 import {today} from '../game/tasks.js';
-import {esc,shell,taskForm,views,welcome} from './views.js';
+import {characterPanel,esc,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
 import {PREF_KEY,normalizePrefs,readPrefs} from './preferences.js';
 import {actionEffects,applyGraphics,chestContent,rewardChanges,rewardEffects,setWorldTime,watchMotion} from './effects.js';
@@ -27,6 +27,7 @@ function render() {
   document.querySelector('.layout').classList.toggle('solo',!state.profile);
   document.querySelector('#resources').innerHTML=header.resources;
   const view=state.profile?screen:'welcome';
+  document.body.classList.toggle('at-village',view==='home'&&!failed);
   main.removeAttribute('data-enter');
   const transitioning=animationScreen!==view;
   animationScreen=view;
@@ -124,6 +125,7 @@ document.addEventListener('click',async event=>{
   const task=state.tasks.find(t=>t.id===id);
   switch(action) {
     case 'nav': return navigate(target);
+    case 'character': return modal(characterPanel(state));
     case 'add': return modal(taskForm());
     case 'edit': if (task) modal(taskForm(task)); return;
     case 'close': return dialog.close();
