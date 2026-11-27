@@ -1,3 +1,4 @@
+import {applyMartial,martialActions} from './martial.js';
 import {applyGrove,groveActions} from './grove-ledger.js';
 import {outfitOf,selectAppearance} from './identity.js';
 import {avatars,items} from './content.js';
@@ -37,8 +38,8 @@ export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
     if(message)journal(s,d,message);
     return {state:s,message};
   }
-  if(groveActions.has(type)){
-    message=applyGrove(s,action,d,id);
+  if(groveActions.has(type)||martialActions.has(type)){
+    message=martialActions.has(type)?applyMartial(s,action):applyGrove(s,action,d,id);
     if(message===null)return {state:original,message:''};
     if(message)journal(s,d,message);
     return {state:s,message};

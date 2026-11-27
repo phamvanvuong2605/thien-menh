@@ -2,6 +2,7 @@
 
 ## 0.3.1 · Võ học và pháp thuật
 
+- Võ học hiển thị điều kiện lĩnh ngộ và cho gắn hoặc hoán đổi kỹ năng. Cấu hình được giữ trong bản lưu.
 - Hàn Băng Quyết làm chậm bằng băng tinh. Choáng, chậm và hộ thể có biểu tượng, hiệu lực và thời điểm kết thúc.
 - Thêm Lạc Diệp Trảm quét nhiều mục tiêu và Thiên Lôi Quyết khóa vùng rồi ngắt đòn bằng choáng.
 - Kiếm kích có ba nhịp chém. Thanh Phong Kiếm Khí có vệt và tán khí. Hộ Thể hiển thị thời gian còn lại và phản hồi đỡ đòn. Thanh Vân Bộ có tàn ảnh.

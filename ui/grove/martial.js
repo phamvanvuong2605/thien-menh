@@ -1,0 +1,52 @@
+import {groveCombo,groveSkills} from '../../game/content.js';
+import {fixedMartialSlot,knowsMartial,martialOf,martialUnlocks} from '../../game/martial.js';
+import {icon} from '../art.js';
+import {button} from '../markup.js';
+
+export const skillDescriptions={
+  strike:'Chém nhanh, chém ngang rồi kết thúc bằng nhát kiếm nặng.',
+  gale:'Phóng lưỡi kiếm khí bay đến đối thủ đầu tiên trên đường.',
+  ward:'Giảm sát thương sau khi tính phòng ngự trong 1,35 giây.',
+  dash:'Lướt theo hướng di chuyển hoặc hướng nhìn, tránh đòn trong lúc lướt.',
+  leaf:'Quét tất cả đối thủ trong cung rộng phía trước.',
+  thunder:'Khóa khu vực và gọi sét cắt đòn, choáng 0,94 giây.',
+  frost:'Băng tinh làm giảm 46% tốc độ chạy trong 3,1 giây.'
+};
+const seconds=value=>value.toLocaleString('vi-VN')+' giây';
+function reach(id,skill){
+  if(id==='ward')return 'Bản thân';
+  if(id==='dash')return 'Lướt tối đa 136';
+  if(id==='strike')return '92 / 103 / 112';
+  return skill.range+(skill.radius?' · Bán kính '+skill.radius:'');
+}
+function effect(id,skill){
+  if(id==='strike')return groveCombo.map(s=>'+'+s.bonus).join(' / ')+' công kích';
+  if(id==='ward')return 'Sát thương × 0,42';
+  if(id==='dash')return 'Né trong '+seconds(skill.duration);
+  return 'Công kích +'+skill.bonus;
+}
+export function martial(s){
+  const {slots}=martialOf(s);
+  const options=Object.entries(groveSkills).filter(([id])=>!['strike','dash'].includes(id)&&knowsMartial(s,id));
+  const controls=slots.map((id,index)=>{
+    const key=index===3?'4 / Space':index+1;
+    const picker=fixedMartialSlot(index)?'<strong>'+groveSkills[id].name+'</strong>':
+      '<select data-martial-slot="'+index+'"><option value="">Ô trống</option>'+options.map(([id2,skill])=>'<option value="'+id2+'" '+(id2===id?'selected':'')+'>'+skill.name+'</option>').join('')+'</select>';
+    return '<label><span>Ô '+key+'</span>'+picker+'</label>';
+  }).join('');
+  const cards=Object.entries(groveSkills).map(([id,skill])=>{
+    const learned=knowsMartial(s,id),unlock=martialUnlocks[id];
+    const ready=unlock?.check(s);
+    return '<article class="panel martial-card"><header>'+icon(skill.icon)+'<h2>'+skill.name+'</h2></header><p>'+skillDescriptions[id]+'</p>'+
+      '<dl><div><dt>Tầm</dt><dd>'+reach(id,skill)+'</dd></div><div><dt>Hiệu quả</dt><dd>'+effect(id,skill)+'</dd></div>'+
+      '<div><dt>Linh lực</dt><dd>'+(skill.cost??0)+'</dd></div><div><dt>Hồi chiêu</dt><dd>'+(id==='strike'?'Theo nhịp chém':seconds(skill.cooldown))+'</dd></div></dl>'+
+      '<p class="detail">'+(unlock?.text??'Võ học khởi đầu')+'</p>'+
+      (learned?'<strong class="martial-learned">'+icon('check')+' Đã học</strong>':
+        button(ready?'Lĩnh ngộ':'Chưa mở','martialLearn','data-id="'+id+'" '+(ready?'class="primary"':'disabled')))+
+      '</article>';
+  }).join('');
+  return '<section class="martial-room"><header class="section-title"><span class="eyebrow">THIÊN MỆNH</span><h1>Võ học</h1>'+
+    '<p>Lĩnh ngộ bí quyết, rồi gắn các chiêu đã học vào ô chiến đấu.</p>'+button('Về bản đồ','nav','data-target="map"')+'</header>'+
+    '<section class="panel martial-loadout"><h2>Thanh kỹ năng</h2><p>Kiếm kích và Thanh Vân Bộ có phím cố định. Gán một kỹ năng đã có ở ô khác sẽ hoán đổi hai ô.</p>'+
+    '<div class="martial-slots">'+controls+'</div></section><div class="martial-cards">'+cards+'</div></section>';
+}

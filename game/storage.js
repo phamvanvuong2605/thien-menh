@@ -1,3 +1,4 @@
+import {validMartial} from './martial.js';
 import {validFocusGrant,validateFocus} from './focus-save.js';
 import {canWear} from './identity.js';
 import {avatars,enemies,fields,groveEnemies,items} from './content.js';
@@ -54,6 +55,7 @@ export function decode(raw) {
       requireValid(match && enemies[Number(match[1])].loot===g.loot);
     }
   }
+  requireValid(s.martial===undefined||(s.profile&&validMartial(s.martial)));
   validateJourney(s,requireValid);
   for (const [slot,item] of Object.entries(s.equipped)) requireValid(inventory(s).includes(item) && items[item].slot===slot);
   validateFocus(s,requireValid);

@@ -256,3 +256,29 @@ test('Hàn Băng Quyết làm chậm bước chạy, không cộng chồng và h
   assert.equal(statusTime(wolf,'slow',f.time),0);
   assert.equal(wolf.status.slow,undefined);
 });
+
+test('Võ học mở theo điều kiện, lưu kỹ năng vào ô và hoán đổi qua bản lưu cũ',()=>{
+  const p=player();
+  assert.equal(p.reload().martial,undefined);
+  assert.throws(()=>p.save('martialLearn',{id:'leaf'}),/Điều kiện/);
+  assert.throws(()=>p.save('martialSlot',{slot:4,id:'leaf'}),/chưa hợp lệ/);
+  p.save('equip',{id:'sword'});
+  p.save('groveEnter');
+  const {id}=p.get().groveBattle;
+  assert.throws(()=>p.save('groveSpend',{id,skill:'leaf'}),/Chưa lĩnh ngộ/);
+  p.save('groveDefeat',{id,enemy:'wolf'});
+  p.save('groveDefeat',{id,enemy:'wraith'});
+  p.save('groveLeave',{id});
+  p.save('martialLearn',{id:'leaf'});
+  p.save('martialLearn',{id:'thunder'});
+  p.save('martialSlot',{slot:4,id:'leaf'});
+  p.save('martialSlot',{slot:1,id:'thunder'});
+  assert.throws(()=>p.save('martialSlot',{slot:3,id:'leaf'}),/chưa hợp lệ/);
+  p.save('martialSlot',{slot:4,id:'thunder'});
+  const out=p.reload();
+  assert.deepEqual(out.martial.slots,['strike','leaf','ward','dash','thunder','','']);
+  assert.match(views.grove(out),/data-grove-skill="thunder"/);
+  assert.doesNotMatch(views.grove(out),/data-grove-skill="gale"/);
+  assert.match(views.martial(out),/Ba khoản ghi nhận/);
+  assert.equal(out.grants['grove:wolf'].stone,11);
+});

@@ -1,3 +1,4 @@
+import {martialOf} from '../game/martial.js';
 import {mountGrove} from './grove/scene.js';
 import {character,inventory} from '../game/character.js';
 import {CHECKPOINT_MS,MAX_GAP_MS,focusRunning,timerDisplay} from '../game/focus.js';
@@ -175,7 +176,7 @@ function mountGroveView(){
   });
   try{
     grove=mountGrove(main.querySelector('.grove-world'),{
-      stats:character(state),style:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:outfitOf(state.profile),
+      stats:character(state),martial:martialOf(state),style:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:outfitOf(state.profile),
       blocked:()=>dialog.open||worldDialog.open,
       onGesture:()=>sound(true),onCue:cue,
       onSpend:async skill=>character((await record({type:'groveSpend',skill})).state).spirit,
@@ -338,6 +339,7 @@ document.addEventListener('click',async event=>{
   const origin={x:rect.left+rect.width/2,y:rect.top+rect.height/2};
   const task=state.tasks.find(t=>t.id===id);
   switch(action) {
+    case 'martialLearn': return dispatch({type:action,id});
     case 'grove-backup': return download(localStorage.getItem(PRE_GROVE_BACKUP),'thien-menh-truoc-thanh-truc-lam.json');
     case 'nav': return navigate(target);
     case 'grove-enter':
@@ -420,7 +422,14 @@ document.addEventListener('click',async event=>{
   }
 });
 document.addEventListener('change',event=>{
-  const {pref}=event.target.dataset;
+  const {pref,martialSlot}=event.target.dataset;
+  if(martialSlot!==undefined&&screen==='martial'){
+    const slot=Number(martialSlot),id=event.target.value;
+    void dispatch({type:'martialSlot',slot,id}).then(()=>{
+      main.querySelector('[data-martial-slot="'+slot+'"]')?.focus({preventScroll:true});
+    });
+    return;
+  }
   if (pref) {
     prefs=normalizePrefs({...prefs,[pref]:event.target.type==='checkbox'?event.target.checked:pref==='volume'?Number(event.target.value):event.target.value});
     try { localStorage.setItem(PREF_KEY,JSON.stringify(prefs)); }

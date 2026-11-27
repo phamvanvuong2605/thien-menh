@@ -83,3 +83,23 @@
 .grove-world .grove-condition small{font-size:inherit;color:inherit}
 .grove-condition[data-grove-effect=stun]{color:#e1cef7}
 .grove-condition[data-grove-effect=ward]{color:#c2f1ca}
+.grove-skills{grid-template-columns:repeat(7,minmax(0,1fr))}
+.grove-empty-slot{min-height:52px;border:1px dashed #5e6d5373;border-radius:5px;color:#bcaa84;display:grid;place-items:center}
+.grove-skills small{flex-wrap:wrap}
+.martial-room h1,.martial-card h2,.martial-loadout h2{color:#f1d69e}
+.martial-loadout,.martial-card{padding:1.15rem}
+.martial-loadout{margin-bottom:1rem;background:linear-gradient(132deg,#223d32,#17231f 64%,#28382b);border-color:#a28b576d}
+.martial-slots,.martial-cards{display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))}
+.martial-slots label{display:grid;gap:.3rem;background:#1020199e;padding:.6rem;border:1px solid #70866862;border-radius:.4rem}
+.martial-slots label>span{font-size:.82rem;color:#c7d8bd}
+.martial-slots select{width:100%}
+.martial-card header,.martial-learned{display:flex;align-items:center;gap:.5rem}
+.martial-card h2{font-size:1.24rem}
+.martial-card .glyph{width:1.35rem;height:1.35rem;color:#d8c691;flex:none}
+.martial-card dl{display:grid;gap:.4rem;grid-template-columns:1fr 1fr}
+.martial-card dl div{padding:.35rem 0;border-bottom:1px solid #736b4b51}
+.martial-card dt{color:#c2ccbe;font-size:.78rem}
+.martial-card dd{font-size:.87rem;margin:0}
+.martial-learned{color:#b5e3c2}
+@media(max-width:1150px){.grove-skills{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.grove-skills{grid-template-columns:repeat(3,minmax(0,1fr))}.grove-empty-slot{min-height:42px}}

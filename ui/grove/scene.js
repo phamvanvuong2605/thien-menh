@@ -7,7 +7,7 @@ import {effectDuration} from './vfx.js';
 const editable='input,select,textarea,[contenteditable],dialog[open]';
 const directions={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 const moveKeys={w:'up',a:'left',s:'down',d:'right',arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right'};
-const skillKeys={1:'strike',2:'gale',3:'ward',4:'dash',5:'leaf',6:'thunder',7:'frost',' ':'dash'};
+import {baseSlots} from '../../game/martial.js';
 const escapeText=error=>String(error?.message??error);
 function setText(node,text){if(node.textContent!==String(text))node.textContent=text;}
 function setPressed(node,value){
@@ -15,8 +15,10 @@ function setPressed(node,value){
 }
 
 export function mountGrove(root,options){
-  const {stats,style,outfit,blocked,onGesture,onSpend,onDefeat,onLeave,onCue}=options;
+  const {stats,martial,style,outfit,blocked,onGesture,onSpend,onDefeat,onLeave,onCue}=options;
   const f=createGroveFight(stats);
+  const skillKeys=Object.fromEntries((martial?.slots??baseSlots).map((id,index)=>[String(index+1),id]));
+  skillKeys[' ']='dash';
   const display=selector=>root.querySelector('[data-grove-'+selector+']');
   const canvas=display('canvas'),ctx=canvas.getContext('2d');
   if(!ctx)throw Error('Trình duyệt chưa mở được khung chiến đấu Canvas.');

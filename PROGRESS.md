@@ -133,3 +133,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 - Hàn Băng Quyết tạo tinh thể và hiệu lực làm chậm di chuyển. Hộ thể, choáng và làm chậm dùng cùng cơ chế thời hạn. Áp dụng lại giữ thời hạn xa hơn, không nhân mức tác động. Choáng cắt hành động đang gồng, còn làm chậm vẫn đếm thời gian.
 - 56 kiểm thử Node, gồm kiểm tra tốc độ chạy thực tế khi làm chậm, quy tắc làm mới và hết hạn.
+
+## Phiên 3.1 · Nhóm 4
+
+- Giao diện Võ học có tầm, hiệu quả, thời gian hồi, chi phí và điều kiện học. Lĩnh ngộ được lưu. Thanh kỹ năng có bảy ô, trong đó 1 và 4 giữ đánh thường và né.
+- 57 kiểm thử Node. Có kiểm tra từ chối chiêu chưa học ở sổ linh lực, khóa ô, hoán đổi và đọc lại cấu hình từ bản lưu.
