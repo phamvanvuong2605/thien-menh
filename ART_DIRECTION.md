@@ -33,3 +33,9 @@ Các âm giao diện, thưởng, lên cấp và rương là tín hiệu tổng h
 Phác thảo SVG của người dùng đặt các cụm HUD quanh rìa để giữ lối làng và lữ khách ở tâm hình. Góc trái gom hồ sơ, sinh mệnh và EXP. Tài nguyên cùng giờ địa phương nằm ở giữa mép trên. Góc phải đặt bản đồ nhỏ, bên dưới là danh sách mục tiêu hôm nay. Thanh chức năng nằm giữa mép dưới. Trên màn hình hẹp, mục tiêu chuyển xuống dưới nhân vật và thanh chức năng cuộn ngang khi cần.
 
 Hình nền làng mới dành riêng cho màn chính. Lối lát đá giữa hình dẫn về quảng trường, với ánh đèn ấm trong kiến trúc trung cảnh và núi xa nhạt màu. Bản đồ nhỏ dùng lại tranh địa hình của bản đồ khu vực.
+
+## Cảnh isometric 0.2.2
+
+Ảnh tham khảo Tree of Savior gợi ý khoảng trống quảng trường và sự che khuất giữa nhân vật với công trình. AFK Journey gợi ý lối đi dẫn đến các điểm tương tác rõ ràng. Ragnarok Online gợi ý kích thước nhân vật so với kiến trúc, nền lát và ranh nước. Trong Thiên Mệnh, chân đổ bóng trên mặt đường, mỗi sprite đặt theo chân, mái và tán cây có thể che lữ khách khi đi phía sau. Ngôn ngữ màu tiếp tục dùng ngọc, vàng lồng đèn và bóng xanh. Tài sản của các game tham khảo chỉ dùng để quan sát bố cục.
+
+Địa hình sinh từ vật liệu và chi tiết nhỏ; nhà, cây, đá và bảng nhiệm vụ có ảnh alpha riêng. Nhân vật Canvas khớp bộ phận theo trạng thái, gồm chân, đầu gối, tay, áo và đầu. Các trạng thái hiện có là nghỉ, đi/chạy, tương tác và thiền. Gợn nước, khói, đèn và hạt nhỏ tuân theo cấu hình đồ họa.

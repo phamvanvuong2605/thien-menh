@@ -6,8 +6,15 @@ import {configureAudio,cue} from './audio.js';
 import {PREF_KEY,normalizePrefs,readPrefs} from './preferences.js';
 import {actionEffects,applyGraphics,chestContent,rewardChanges,rewardEffects,setWorldTime,watchMotion} from './effects.js';
 
+import {createVillage,readPosition} from './world/scene.js';
+import {figure} from './world/figures.js';
+import {inWorldPanel,panelMarkup,placeMarkup} from './world/panels.js';
+import {avatars} from '../game/content.js';
+
 const main=document.querySelector('#main');
 const dialog=document.querySelector('#dialog');
+const worldDialog=document.querySelector('#village-panel');
+let village, openPanel='', trackerOpen=true;
 const toast=document.querySelector('#toast');
 const picker=document.querySelector('#import');
 let state=fresh(), screen='home', failed=false, localDay=today(), toastTimeout, ticking=false;
@@ -22,6 +29,10 @@ function notify(message) {
   toastTimeout=setTimeout(()=>{toast.textContent='';},4400);
 }
 function render() {
+  const tracker=main.querySelector('[data-tracker]');
+  if (tracker) trackerOpen=tracker.open;
+  village?.destroy();
+  village=null;
   const header=shell(state,screen);
   document.querySelector('#sidebar').innerHTML=header.sidebar;
   document.querySelector('.layout').classList.toggle('solo',!state.profile);
@@ -33,6 +44,11 @@ function render() {
   animationScreen=view;
   main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?views[screen](state,prefs):welcome();
   setWorldTime();
+  if (view==='home'&&!failed) {
+    mountVillage();
+    main.querySelector('[data-tracker]').open=trackerOpen;
+  }
+  if (worldDialog.open && openPanel) worldDialog.innerHTML=panelMarkup(openPanel,state,prefs);
   if (transitioning) requestAnimationFrame(()=>main.setAttribute('data-enter',''));
   updateClock();
 }
@@ -67,11 +83,12 @@ async function dispatch(action,next,origin) {
     const active=document.activeElement?.closest('button[data-action]');
     const selector=active?['action','id','move'].filter(k=>active.dataset[k]).map(k=>'[data-'+k+'="'+CSS.escape(active.dataset[k])+'"]').join(''):'';
     render();
-    if (selector && !next && !dialog.open) main.querySelector(selector)?.focus({preventScroll:true});
+    if (selector && !next && !dialog.open) (worldDialog.open?worldDialog:main).querySelector(selector)?.focus({preventScroll:true});
     sound(action.type==='sound');
     const reward=result.reward;
     actionEffects(action,reward);
     rewardEffects(reward,origin);
+    if (reward.xp>0 && document.documentElement.dataset.moving!=='false') village?.reward();
     if (reward.level) cue('level');
     else if (reward.xp>0) cue('reward');
     else if (action.type==='turn') cue('strike');
@@ -96,6 +113,51 @@ function modal(content) {
   dialog.innerHTML=content+'<p class="inline-error" data-error role="alert"></p>';
   if (!dialog.open) dialog.showModal();
 }
+function mountVillage() {
+  const canvas=main.querySelector('.village-canvas');
+  const identity=encodeURIComponent(state.profile.name+':'+state.profile.avatar);
+  try {
+    village=createVillage(canvas,{
+      location:readPosition(localStorage,identity),
+      style:Math.max(0,avatars.indexOf(state.profile.avatar)),
+      onMove:p=>{try {localStorage.setItem('thien-menh.position.'+identity,JSON.stringify(p));} catch {}},
+      onInteract:goToPlace,
+      onNearby:place=>{
+        const button=main.querySelector('[data-world-interact]');
+        if(!button) return;
+        button.hidden=!place;
+        if(place) button.textContent='Tương tác · '+place.name;
+      },
+      blocked:()=>dialog.open||worldDialog.open,
+      minimap:main.querySelector('[data-world-minimap]')
+    });
+    if (openPanel==='focus' || state.timer?.phase==='focus') village.setPose('meditate');
+  } catch (error) { notify(error.message); }
+}
+function showWorldPanel(next) {
+  if (dialog.open) dialog.close();
+  openPanel=next;
+  worldDialog.innerHTML=panelMarkup(next,state,prefs);
+  if(!worldDialog.open) worldDialog.showModal();
+  if(next==='focus') village?.setPose('meditate');
+  updateClock();
+}
+function goToPlace(place) {
+  if(place.npc || place.panel==='square'){
+    modal(placeMarkup(place,place.panel!=='focus'||!!state.grants['battle:0']));
+    const portrait=dialog.querySelector('.npc-portrait');
+    if(portrait){
+      const c=portrait.getContext('2d');
+      c.translate(60,127);c.scale(1.5,1.5);
+      figure(c,place.style,{x:1,y:1},0,'talk');
+    }
+  } else if(place.panel==='character') modal(characterPanel(state));
+  else navigate(place.panel);
+}
+worldDialog.addEventListener('close',()=>{
+  openPanel='';
+  if(state.timer?.phase!=='focus') village?.setPose('idle');
+});
 function download(raw,name) {
   if (raw===null) return notify('Chưa có bản sao này.');
   const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
@@ -107,6 +169,9 @@ function download(raw,name) {
 }
 function navigate(next) {
   if (!Object.hasOwn(views,next)) return;
+  if(screen==='home'&&state.profile&&inWorldPanel(next)) return showWorldPanel(next);
+  if(worldDialog.open) worldDialog.close();
+  openPanel='';
   screen=next;
   render();
   main.querySelector('h1')?.setAttribute('tabindex','-1');
@@ -125,6 +190,10 @@ document.addEventListener('click',async event=>{
   const task=state.tasks.find(t=>t.id===id);
   switch(action) {
     case 'nav': return navigate(target);
+    case 'place-panel': return showWorldPanel(target);
+    case 'close-world': return worldDialog.close();
+    case 'world-interact': return village?.interact();
+    case 'world-zoom': return village?.changeZoom(Number(i));
     case 'character': return modal(characterPanel(state));
     case 'add': return modal(taskForm());
     case 'edit': if (task) modal(taskForm(task)); return;
@@ -186,7 +255,12 @@ document.addEventListener('submit',async event=>{
       advance:{type:'complete',id,amount:data.amount}, decrease:{type:'undo',id,amount:data.amount},
       focus:{type:'focusStart',minutes:data.minutes},rest:{type,minutes:data.minutes}
     })[type];
-    if (await dispatch(action,type==='task'?'tasks':null) && dialog.open) dialog.close();
+    const next=type==='task'&&screen!=='home'?'tasks':null;
+    if (await dispatch(action,next)) {
+      const wasOpen=dialog.open;
+      if (wasOpen) dialog.close();
+      if (type==='task'&&screen==='home'&&!worldDialog.open) showWorldPanel('tasks');
+    }
   } finally { delete form.dataset.pending; }
 });
 picker.addEventListener('change',async()=>{

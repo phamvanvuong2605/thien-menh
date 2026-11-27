@@ -16,3 +16,7 @@
 ## Bố cục 0.2.1
 
 - `assets/art/khoi-nguyen.webp` và phiên bản kích thước nhỏ được tạo bằng ImageGen cho dự án, dựa trên định hướng bố cục và làng do người dùng gửi. SVG phác thảo dùng để tham chiếu cách sắp xếp HUD. Biểu tượng hồ sơ được vẽ trong bộ SVG của dự án.
+
+## Cảnh làng 0.2.2
+
+- Mười ảnh WebP trong `assets/world/` được tạo bằng ImageGen riêng cho Thiên Mệnh từ hai atlas alpha. Ảnh tách ra thành công trình, cổng, sạp, cây, đá và bảng. Bộ phận nhân vật, bóng, địa hình, mặt nước và hiệu ứng là đồ họa vẽ bằng mã Canvas trong dự án.

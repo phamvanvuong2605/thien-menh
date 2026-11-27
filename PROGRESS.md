@@ -25,3 +25,11 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Triển khai phần bố cục từ phác thảo SVG tại màn Thôn Khởi Nguyên, với cảnh làng, HUD có dữ liệu thật, bảng mục tiêu và thanh điều hướng.
 - Kỹ năng và động phủ chưa có chức năng trong phiên bản hiện tại. Thanh điều hướng dùng các màn đã có. Mục tiêu, trang bị, chiến đấu và bản lưu v1 tiếp tục dùng mô-đun hiện có.
 - Cổng xem trước vẫn lỗi chuyển tiếp. Kiểm thử tự động xác nhận HUD, điều kiện chiến đấu khi mở bản đồ sớm và các đường dẫn đồ họa. Chưa đo bố cục trực tiếp trên trình duyệt ở từng độ phân giải.
+
+# Cảnh làng isometric 0.2.2
+
+- Điểm khôi phục nguồn `pre-v0.2.2` giữ phiên bản trước. Đã chuyển riêng màn chính sang Canvas 2D, giữ mã nhiệm vụ, tiến triển và bản lưu JSON v1.
+- Có tám điểm tiếp cận, ba NPC, hội thoại, điều khiển bàn phím/chạm, bóng chân, che khuất theo vị trí, camera, zoom và bản đồ nhỏ theo tọa độ.
+- 20 kiểm thử tự động qua. Đã dựng bằng Canvas trong Node ở 1366 × 768 và 390 × 690, chạy cùng vòng lặp của cảnh, mô phỏng phím di chuyển, tìm đến bảng nhiệm vụ, đổi zoom và dừng vòng lặp. Ảnh kiểm tra riêng phần Canvas nằm trong `work/scene-1366.png` và `work/scene-390.png`.
+- Cổng preview vẫn gặp lỗi chuyển tiếp. Ảnh Canvas không bao gồm HUD của trình duyệt. Chưa xác minh tương tác DOM, bố cục thật hoặc hiệu năng trên thiết bị di động.
+- Chuyển động nhân vật dùng các khớp và bộ phận vẽ bằng Canvas. Thương nhân chỉ mở túi đồ, lò rèn chỉ mở trang bị; vị trí lưu trên trình duyệt, chưa mang theo khi xuất JSON.

@@ -1,5 +1,11 @@
 # Lịch sử cập nhật
 
+## 0.2.2 · Thôn Khởi Nguyên isometric
+
+- Thêm cảnh Canvas 2D có địa hình, đường đi, va chạm, camera bám, zoom, sắp lớp theo chân và bản đồ nhỏ theo tọa độ.
+- Thêm điều khiển bàn phím/chạm, tám địa điểm, ba NPC tuần tra và hội thoại.
+- Thêm tư thế có chuyển động khớp, phản hồi nhận thưởng và lưu vị trí riêng. Mục tiêu, trang bị và tĩnh tu mở trong làng.
+
 ## 0.2.1 · Bố cục màn hình chính
 
 - Dùng bố cục HUD từ phác thảo người dùng cho Thôn Khởi Nguyên.

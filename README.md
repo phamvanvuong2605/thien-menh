@@ -27,3 +27,9 @@ Chạy kiểm thử bằng `npm test`. Xem [thiết kế](GAME_DESIGN.md), [ti�
 Mở [Thiên Mệnh trên Sites](https://thien-menh-hanh-trinh.bolddragonfly2.chatgpt.site) và đăng nhập bằng tài khoản ChatGPT có quyền truy cập trang riêng tư. Trong **Cài đặt**, bật âm thanh trước khi chọn nhạc nền hoặc tiếng thiên nhiên. **Đồ họa → Nhẹ** giảm tải hiệu ứng môi trường. **Giảm chuyển động** tắt các hiệu ứng bay và chuyển cảnh.
 
 Chạy `npm run build` để đồng bộ mã và tài sản vào thư mục phát hành tĩnh `dist/`.
+
+## Di chuyển tại Thôn Khởi Nguyên
+
+Dùng **WASD**, **phím mũi tên** hoặc **chạm vào mặt đất**. Giữ **Shift** để chạy; nhấn **Esc** để hủy đường đi đang chọn. Chạm nhãn địa điểm để đi tới và tương tác. Khi đến gần, nhấn **E** hoặc chọn **Tương tác**. Dùng **+ / −** để chỉnh zoom. Bấm tiêu đề **Mục tiêu hôm nay** để thu gọn bảng theo dõi.
+
+Bảng nhiệm vụ, trang bị và tĩnh tu dùng bảng chức năng trong làng. Cổng làng dẫn đến bản đồ khám phá. Tiến trình v1 giữ theo cơ chế hiện tại; vị trí trong làng được nhớ riêng trên trình duyệt.

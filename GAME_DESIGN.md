@@ -28,3 +28,11 @@ Bản đầu dùng JavaScript ESM, HTML và CSS thuần để chạy cục bộ 
 Các lớp cảnh, hình nhân vật, bản đồ, biểu tượng và âm thanh nằm trong `ui/`. Bản đồ đánh dấu các địa điểm đã vượt qua, các điểm mốc đưa người chơi đến thông tin và nút khiêu chiến tương ứng. Khi trận đấu trao chiến lợi phẩm, trò chơi ghi nhận phần thưởng rồi mới hiển thị rương. Bỏ qua hộp thoại rương vẫn giữ vật phẩm và mở lại hộp thoại không phát sinh giao dịch.
 
 Cài đặt âm lượng, âm nền, giảm chuyển động và hiệu ứng lưu riêng với mã khóa `thien-menh.visual`. Tiến trình vẫn dùng bản lưu JSON v1.
+
+## Cảnh chơi Thôn Khởi Nguyên 0.2.2
+
+Phiên 0.2.1 dùng HTML, CSS, tranh nền, ảnh nhân vật và parallax. Cảnh làng 0.2.2 dùng Canvas 2D và vòng lặp `requestAnimationFrame` trong `ui/world/`; HUD, hộp thoại và các màn kết nối vẫn dùng HTML. Địa hình là lưới 22 × 22, chiếu bằng `project`; sự kiện chuột dùng phép chiếu nghịch. Nhà, cây và nhân vật được xếp theo tọa độ y chân sau phép chiếu. Va chạm dùng chân nhân vật, biên bản đồ, ô ao và vật cản. Đường đi bằng chuột tìm trên lưới, còn phím điều khiển di chuyển theo trục màn hình. Camera bám theo nhân vật, có giới hạn bản đồ và mức zoom.
+
+Tám địa điểm nối với hội thoại hoặc tính năng có sẵn. Nhà mở hồ sơ nhân vật; quảng trường giải thích đường đi; trưởng làng giới thiệu nhiệm vụ; bảng nhiệm vụ mở mục tiêu; lò rèn mở trang bị; thương nhân cho xem túi đồ; khu tu luyện kết nối Pomodoro; cổng làng mở bản đồ khám phá. Điều kiện mở Pomodoro và chiến đấu được giữ. Thương nhân chưa có mua bán và lò rèn chưa có chế tạo.
+
+Vị trí lưu riêng theo hồ sơ tại `thien-menh.position.*`. Khi đọc lại, tọa độ sai hoặc rơi vào ô bị chặn trở về điểm xuất phát. Tọa độ cục bộ chưa được đưa vào tệp sao lưu JSON; cấu trúc và khóa lưu v1 của tiến trình giữ nguyên.

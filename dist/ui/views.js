@@ -33,7 +33,7 @@ function menu(s,screen,hud=false) {
     return true;
   };
   const links=navigation.filter(([key])=>(!hud||key!=='home')&&(isUnlocked(key)||screen===key)).map(([key,label])=>
-    button(icon(key)+'<span>'+(hud&&key==='map'?'Bản đồ':label)+'</span>','nav','data-target="'+key+'" '+(screen===key?'aria-current="page"':'')));
+    button(icon(key)+'<span>'+(hud&&key==='map'?'Bản đồ':label)+'</span>','nav','title="'+label+'" data-target="'+key+'" '+(screen===key?'aria-current="page"':'')));
   if (hud) links.unshift(button(icon('portrait')+'<span>Nhân vật</span>','character'));
   return '<nav class="'+(hud?'hud-dock':'panel')+'" aria-label="Điều hướng">'+links.join('')+'</nav>';
 }
@@ -74,15 +74,19 @@ export function home(s) {
     const done=!!current(s,t);
     return '<li class="'+(done?'hud-quest-done':'')+'"><span role="img" aria-label="'+(done?'Đã hoàn thành':'Đang chờ')+'">'+icon(done?'check':'crest')+'</span><span>'+esc(t.title)+'</span></li>';
   }).join('')+'</ul>':'<p>Chưa có mục tiêu hằng ngày.</p>';
-  const tracked='<section class="hud-tracker panel" aria-label="Mục tiêu hôm nay"><div class="hud-tracker-title"><h2>'+icon('tasks')+' Mục tiêu hôm nay</h2><span>'+p.done+' / '+p.total+'</span></div>'+
+  const tracked='<details class="hud-tracker panel" data-tracker open><summary class="hud-tracker-title"><span>'+icon('tasks')+' Mục tiêu hôm nay</span><span>'+p.done+' / '+p.total+'</span></summary>'+
     bar(p.done,p.total,'Tiến độ hằng ngày')+list+
     '<div class="hud-chapter"><h3>Ngọn đèn trước sương</h3><p>'+hint+'</p>'+
-    button(label,target==='add'?'add':'nav','class="primary" data-target="'+target+'"')+'</div></section>';
-  const minimap='<div class="hud-map">'+button('<span class="mini-terrain"></span>'+icon('pin'),'nav','class="mini-map" data-target="map" aria-label="Mở bản đồ Thôn Khởi Nguyên"')+
+    button(label,target==='add'?'add':'nav','class="primary" data-target="'+target+'"')+'</div></details>';
+  const minimap='<div class="hud-map">'+button('<canvas width="144" height="144" data-world-minimap aria-hidden="true"></canvas>','nav','class="mini-map" data-target="map" aria-label="Mở bản đồ Thôn Khởi Nguyên" title="Mở bản đồ khu vực"')+
     '<h1>Thôn Khởi Nguyên</h1><span>Tây Lĩnh</span></div>';
-  return scene('<div class="village-hud"><div class="hud-profile">'+profile(s,c,true)+'</div><div class="resources hud-resources">'+resources(c)+worldTime+'</div>'+
-    minimap+tracked+menu(s,'home',true)+'</div><div class="village-actor">'+actor(s.profile.avatar,'world-actor')+
-    '<span class="actor-name">'+esc(s.profile.name)+'</span></div>','','world-home village-world');
+  const controls='<div class="world-controls" aria-label="Điều khiển thế giới"><p class="world-help" id="world-help">WASD, phím mũi tên hoặc chạm để di chuyển · E để tương tác</p>'+
+    '<div class="world-actions">'+button('Tương tác','world-interact','data-world-interact hidden')+
+    button('−','world-zoom','data-i="-1" aria-label="Thu nhỏ cảnh" title="Thu nhỏ"')+
+    button('+','world-zoom','data-i="1" aria-label="Phóng to cảnh" title="Phóng to"')+'</div></div>';
+  return '<section class="hero world world-home village-world" data-world><canvas class="village-canvas" tabindex="0" role="img" aria-label="Cảnh isometric Thôn Khởi Nguyên" aria-describedby="world-help"></canvas>'+
+    '<div class="village-hud"><div class="hud-profile">'+profile(s,c,true)+'</div><div class="resources hud-resources">'+resources(c)+worldTime+'</div>'+
+    minimap+tracked+controls+menu(s,'home',true)+'</div></section>';
 }
 
 function taskRow(s,t) {
