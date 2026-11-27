@@ -162,7 +162,7 @@ export function configureAudio(next,gesture=false) {
 }
 
 const combatNoise={
-  swing:[.15,.20,.07,.16],impact:[.075,.29,.13,.1],hurt:[.16,.13,.19,.1],
+  'rite-wind':[.65,.07,.18,.11],swing:[.15,.20,.07,.16],impact:[.075,.29,.13,.1],hurt:[.16,.13,.19,.1],
   gale:[.24,.15,.09,.18],thunder:[.49,.34,.53,.36],frost:[.33,.18,.035,.54],ward:[.22,.12,.14,.09]
 };
 const attackBuffers=new Map();
@@ -195,7 +195,7 @@ export function cue(kind) {
   if (!audio||document.hidden||settings.muted||(kind==='focusBell'&&settings.soundBell===false)) return;
   const notes={
     click:[340],reward:[440,659.25,880],level:[392,523.25,659.25,783.99],
-    chest:[329.63,440,587.33,880],landmark:[493.88,659.25],greet:[392,523.25],strike:[150,222],swing:[390,185],gale:[285,570,855],impact:[102,244],hurt:[123,84],ward:[520,777],victory:[392,523.25,783.99,1046.5],thunder:[56,81,51],frost:[1210,1815,743],focusBell:[528,792]
+    chest:[329.63,440,587.33,880],landmark:[493.88,659.25],greet:[392,523.25],strike:[150,222],swing:[390,185],gale:[285,570,855],impact:[102,244],hurt:[123,84],ward:[520,777],victory:[392,523.25,783.99,1046.5],thunder:[56,81,51],frost:[1210,1815,743],rite:[330,495,660,990],'rite-wind':[148,216],focusBell:[528,792]
   }[kind];
   if (!notes) return;
   const at=audio.currentTime+.005;

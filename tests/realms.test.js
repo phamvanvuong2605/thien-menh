@@ -76,3 +76,14 @@ test('đột phá chủ động, không chiến đấu, giữ thành tựu và c
   assert.equal(t.apply({type:'realmTrace'}).state,first.state);
   assert.match(realmRite(decode(JSON.stringify(first.state))),/Tĩnh tu dẫn khí/);
 });
+
+test('nhịp nghi thức tăng sáng, hiện danh xưng rồi tắt và diễn ra trên nền đi được',async()=>{
+  const {riteFade,ritualDuration,ritualSpot,riteTitle}=await import('../ui/world/realm-effects.js');
+  const {walkable}=await import('../ui/world/movement.js');
+  assert.equal(walkable(ritualSpot),true);
+  assert.equal(riteFade(0),0);
+  assert.ok(riteFade(2.4)>.8);
+  assert.equal(riteTitle(2,'Luyện Khí'), 'Linh khí hội tụ');
+  assert.equal(riteTitle(4.3,'Luyện Khí'), 'Luyện Khí');
+  assert.equal(riteFade(ritualDuration),0);
+});

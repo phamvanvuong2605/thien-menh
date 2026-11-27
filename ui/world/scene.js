@@ -1,3 +1,4 @@
+import {drawRealmAura,drawRiteAir,drawRiteFloor,riteFade,ritualDuration,ritualSpot,riteTitle} from './realm-effects.js';
 import {SIZE,SPAWN,SX,SY,places,project,props,unproject} from './layout.js';
 import {distance,keyboardVector,move,panCamera,recoverPosition,route} from './movement.js';
 import {drawBridge,drawTerrain,mapTerrain,terrain} from './terrain.js';
@@ -118,7 +119,7 @@ function paintMinimap(canvas,pos) {
   for(const place of places)pin(place,2.3,'#d0a86a');
   pin(pos,5,'#172827');pin(pos,3.4,'#f9f4cd');
 }
-export function createVillage(canvas,{location,style,outfit,onMove,onInteract,onNearby,blocked,minimap,onLeaveScenic,view:initialView}) {
+export function createVillage(canvas,{location,style,outfit,onMove,onInteract,onNearby,blocked,minimap,onLeaveScenic,realm=false,ritual,onRitual,view:initialView}) {
   const ctx=canvas.getContext('2d',{alpha:false});
   if(!ctx) throw Error('Trình duyệt chưa hỗ trợ Canvas 2D.');
   const ctl=new AbortController();
@@ -228,7 +229,14 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
         ctx.restore();
       }
     }
-    const feet=project(pos.x,pos.y);
+    const spot=ritual?ritualSpot:pos;
+    const feet=project(spot.x,spot.y);
+    const riteTime=movingCss()?ritual?.elapsed:4.30;
+    if(ritual){
+      ctx.save();ctx.translate(feet.x,feet.y);
+      drawRiteFloor(ctx,riteTime,detailed(),movingCss());
+      ctx.restore();
+    }
     const actorLight=p=>localLightAt(p,objectList,light);
     if(path.length) {
       const goal=path.at(-1),p=project(goal.x,goal.y);
@@ -257,8 +265,10 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
           ctx.shadowColor='#f0cc73';ctx.shadowBlur=18*flash;
         }
         if(levelFlash>0)drawLevelCircle(ctx,levelFlash);
-        drawActor(ctx,style,facing,mode==='walk'||mode==='run'?gait:time?phase:0,mode,
-          {phase:light,weather,outfit,inspection:view==='close',localLight:actorLight(feet)});
+        drawActor(ctx,style,ritual?{x:1,y:1}:facing,mode==='walk'||mode==='run'?gait:time?phase:0,ritual?'meditate':mode,
+          {phase:light,weather,outfit,inspection:!!ritual||view==='close',localLight:Math.max(actorLight(feet),ritual?riteFade(riteTime)*.31:0)});
+        if(ritual||realm)drawRealmAura(ctx,riteTime,detailed(),Boolean(ritual));
+        if(ritual)drawRiteAir(ctx,riteTime,detailed(),movingCss());
         ctx.shadowBlur=0;
       }}
     ].sort((a,b)=>a.p.y-b.p.y);
@@ -269,7 +279,7 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
     if(active)fireflies(ctx,light,weather,time);
     ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
     drawAir(ctx,width,height,light,weather,time,{reduced:!movingCss(),light:lightFx});
-    if(view!=='scenic')for(const place of places){
+    if(!ritual&&view!=='scenic')for(const place of places){
       const {x,y}=markerPoint(actual(place),place);
       marker(ctx,place,{x:x*zoom+dx,y:y*zoom+dy},place===nearby||place===hovered);
     }
@@ -296,12 +306,20 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
       const closest=places.filter(p=>distance(pos,actual(p))<1.2)
         .sort((a,b)=>distance(pos,actual(a))-distance(pos,actual(b)))[0]||null;
       if(nearby!==closest){nearby=closest;onNearby(nearby);}
-      const z=Math.max(desiredZoom,minimumZoom());
+      if(ritual){
+        ritual.elapsed+=dt;
+        const reduced=!movingCss();
+        const caption=riteTitle(reduced?4.30:ritual.elapsed,ritual.rank);
+        onRitual?.(caption,ritual.elapsed>=(reduced?1.45:ritualDuration));
+      }
+      const z=Math.max(ritual?1.54+riteFade(movingCss()?ritual.elapsed:4.3)*.42:desiredZoom,minimumZoom());
       zoom=movingCss()?z+(zoom-z)*Math.exp(-dt*9):z;
-      const focus=project(pos.x,pos.y);
+      const location=ritual?ritualSpot:pos;
+      const focus=project(location.x,location.y);
       const scenic=view==='scenic',close=view==='close';
       const drift=Math.min(Math.abs(focus.x)*.55,width*.25/zoom)*Math.sign(focus.x);
-      const aim={x:scenic?focus.x-drift:focus.x,y:scenic?focus.y*.55+202:focus.y-(close?46:25)};
+      const aim=ritual?{x:focus.x+12,y:focus.y-47}:
+        {x:scenic?focus.x-drift:focus.x,y:scenic?focus.y*.55+202:focus.y-(close?46:25)};
       camera=panCamera(camera,aim,width,height,zoom,movingCss()?dt:2);
       if (detailed()||stateTime-lastPaint>=1/35||stateTime===0) {
         paint(Math.min(stateTime-lastPaint,.15),light,weather);
@@ -368,6 +386,7 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
     travel:id=>{const place=places.find(p=>p.id===id);if(place)travel(place);},
     interact:()=>{if(nearby)interact(nearby);},
     setPose:pose=>{talkTime=0;mode=pose;keys.clear();path=[];target=null;},
+    endRitual:()=>{ritual=null;},
     reward:level=>{flash=level?0:.65;levelFlash=level?1.25:0;},
     dismissReward:()=>{flash=0;levelFlash=0;},
     destroy:()=>{observer.disconnect();ctl.abort();cancelAnimationFrame(raf);onMove(pos);}

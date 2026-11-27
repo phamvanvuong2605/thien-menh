@@ -58,3 +58,9 @@ export function realmRite(s){
       '<p>“Mạch khí còn rời rạc. Hãy giữ những việc vừa sức hoặc dành một khoảng tập trung, rồi trở lại khi căn cơ đã đủ.”</p>'+
       realmSheet(s,false)+button('Rời gốc cây','close'))+'</section>';
 }
+
+export function realmReel(){
+  return '<section class="realm-reel" aria-label="Nghi thức đột phá"><div><span class="eyebrow">NGỘ LINH</span>'+
+    '<p data-rite-caption role="status">Lắng nghe dưới tán Bạch Hoa</p></div>'+
+    '<button type="button" data-action="realm-skip">Bỏ qua hoạt ảnh</button></section>';
+}

@@ -159,3 +159,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 - Ngộ Linh mở từ Linh Thụ Bạch Hoa, Người giữ đèn và tab Cảnh giới. Lữ khách chọn lời cảm ngộ, chủ động xác nhận và nhận thuộc tính đúng một lần. Sau đó có thể ghi Dấu mạch, dùng lối Dẫn khí và học Hàn Băng nếu muốn.
 - 62 kiểm thử Node, gồm hành trình không giao chiến, đọc lại, nhận một lần và phản hồi trong nhật ký.
+
+## Phiên 0.3.3 · Nhóm 4
+
+- Nghi thức phát trong Canvas tại Linh Thụ Bạch Hoa với sprite ngồi thiền, camera, vòng linh khí, cánh hoa và danh xưng. Nút bỏ qua và Escape bỏ qua phần trình diễn. Tải lại giữ kết quả đã ghi. Người giữ đèn đổi lời thoại; vòng linh khí nhỏ đi theo lữ khách trong làng.
+- 63 kiểm thử Node. Chất lượng hoạt ảnh trên trình duyệt còn cần kiểm tra trực tiếp vì relay preview không mở.

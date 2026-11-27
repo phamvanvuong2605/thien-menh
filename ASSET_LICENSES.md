@@ -53,3 +53,7 @@
 - Atlas `*-spells*.webp` có khung Lạc Diệp Trảm, tư thế gọi sét và ấn pháp băng, tạo từ bộ nhân vật của dự án theo cùng quy trình. Pháp trận, nhánh sét và cung chém vẽ bằng Canvas. Hai biểu tượng Lạc Diệp và Thiên Lôi vẽ mới trong `assets/glyphs.svg`.
 - Đồ họa băng tinh, sương bám và dấu choáng tạo bằng mã Canvas. Biểu tượng băng vẽ trong dự án.
 - Tiếng vung, va chạm, lôi, băng, khiên và thắng tạo bằng bộ dao động cùng nhiễu ngắn tổng hợp trong `ui/audio.js`.
+
+## Ngộ Linh 0.3.3
+
+- Nghi thức dùng lại Canvas Thôn Khởi Nguyên, Linh Thụ Bạch Hoa và sprite thiền của từng ngoại hình. Cánh hoa, pháp trận, linh khí và ánh sáng được tạo bằng mã. Chuông và gió tạo bằng Web Audio.
