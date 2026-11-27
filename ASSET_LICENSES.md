@@ -1,5 +1,14 @@
 # Nguồn tài sản
 
+## Phiên 1
+
 - `assets/valley.webp`, `assets/portrait.webp`, `assets/portrait-mac-vu.webp` và `assets/portrait-kim-diep.webp` được tạo bằng công cụ tạo ảnh OpenAI riêng cho dự án, sau đó nén sang WebP. Không tích hợp hình ảnh thương mại của các trò chơi tham chiếu.
 - Các hình SVG của đối thủ và trang bị được vẽ trong dự án.
 - Âm phản hồi được tổng hợp bằng Web Audio trong `ui/audio.js`, tắt mặc định. Dự án không nhúng bản ghi nhạc hay phông chữ của bên thứ ba.
+
+## Phiên 2
+
+- Các WebP trong `assets/art/` do ImageGen tạo riêng cho Thiên Mệnh, gồm phong cảnh Tây Lĩnh, bản đồ, ba lữ khách toàn thân, Người giữ đèn, bốn đối thủ, bốn trang bị, hai tài nguyên và hai trạng thái rương. Các ảnh được tách lớp alpha và nén cục bộ. Không dùng tài sản từ trò chơi thương mại tham chiếu.
+- `assets/crest.svg`, `assets/glyphs.svg` và `assets/qi.svg` được vẽ riêng trong dự án.
+- Noto Serif do Noto Project cung cấp qua Google Fonts theo SIL Open Font License 1.1. Bản giấy phép có tại `assets/fonts/OFL-NotoSerif.txt`. [Nguồn phông chữ](https://github.com/google/fonts/tree/main/ofl/notoserif)
+- Nền thiên nhiên, giai điệu và âm hiệu Phiên 2 phát bằng Web Audio từ mã trong `ui/audio.js`.

@@ -2,6 +2,9 @@ import {avatars,difficulties,enemies,fields,items,periods,priorities} from '../g
 import {character,inventory} from '../game/character.js';
 import {available,current,dailyProgress,today} from '../game/tasks.js';
 
+import {actor,art,beast,environment,icon} from './art.js';
+import {normalizePrefs} from './preferences.js';
+
 export const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const button=(text,action,extra='')=>'<button type="button" data-action="'+action+'" '+extra+'>'+text+'</button>';
 const headings=(k,title,desc='')=>'<header class="section-title"><span class="eyebrow">'+k+'</span><h1>'+title+'</h1>'+(desc?'<p>'+desc+'</p>':'')+'</header>';
@@ -11,7 +14,8 @@ const options=(list,value)=>list.map(([key,label])=>'<option value="'+esc(key)+'
 const named=list=>list.map(a=>[a,a]);
 const time=d=>new Date(d).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});
 const grantType={task:'Mục tiêu',battle:'Chiến đấu',focus:'Tập trung'};
-const navigation=[['home','⌂','Thôn Khởi Nguyên'],['tasks','▤','Mục tiêu'],['bag','◇','Túi đồ'],['map','♧','Khám phá'],['focus','◷','Tập trung'],['log','≡','Nhật ký'],['settings','⚙','Cài đặt']];
+const locations=['Cổng làng','Rặng trúc','Chân đền','Đỉnh đền'];
+const navigation=[['home','Thôn Khởi Nguyên'],['tasks','Mục tiêu'],['bag','Túi đồ'],['map','Khám phá'],['focus','Tập trung'],['log','Nhật ký'],['settings','Cài đặt']];
 
 export function shell(s,screen) {
   const c=character(s);
@@ -22,16 +26,17 @@ export function shell(s,screen) {
     return true;
   };
   return {
-    resources:s.profile?'<span>✦ <b>'+c.stone+'</b> Linh thạch</span><span>◈ <b>'+c.spirit+'</b> Linh lực</span>':'',
-    sidebar:s.profile?'<section class="profile panel">'+portrait(s.profile.avatar)+'<div><strong>'+esc(s.profile.name)+'</strong><small>Phàm Nhân · Cấp '+c.level+'</small></div><div class="xp">'+bar(c.xpInLevel,75,'Kinh nghiệm')+'<small>'+c.xpInLevel+' / 75 EXP</small></div></section><nav class="panel" aria-label="Điều hướng">'+navigation.filter(([key])=>isUnlocked(key)||screen===key).map(([key,icon,label])=>button('<span aria-hidden="true">'+icon+'</span>'+label,'nav','data-target="'+key+'" '+(screen===key?'aria-current="page"':''))).join('')+'</nav>':''
+    resources:s.profile?'<span class="currency" data-reward="stone">'+art('stone','currency-icon','width="30" height="30"')+'<span>Linh thạch<b>'+c.stone+'</b></span></span><span class="currency" data-reward="spirit">'+art('spirit','currency-icon','width="30" height="30"')+'<span>Linh lực<b>'+c.spirit+'</b></span></span>':'',
+    sidebar:s.profile?'<section class="profile panel">'+portrait(s.profile.avatar)+'<div><strong>'+esc(s.profile.name)+'</strong><small>Phàm Nhân</small></div><div class="xp" data-reward="xp"><div class="xp-label"><b>Cấp '+c.level+'</b><small>'+c.xpInLevel+' / 75 EXP</small></div>'+bar(c.xpInLevel,75,'Kinh nghiệm')+'</div></section><nav class="panel" aria-label="Điều hướng">'+navigation.filter(([key])=>isUnlocked(key)||screen===key).map(([key,label])=>button(icon(key)+label,'nav','data-target="'+key+'" '+(screen===key?'aria-current="page"':''))).join('')+'</nav>':''
   };
 }
 
-export function hero(body='') {
-  return '<section class="hero '+(!body?'hero-short':'')+'"><div class="hero-copy"><span class="eyebrow">VÙNG ĐẤT KHỞI ĐẦU</span><h1>Thôn Khởi Nguyên</h1><p>Giữa Tây Lĩnh, một ngọn đèn vẫn sáng bên màn Hắc Vụ.</p>'+body+'</div><div class="motes" aria-hidden="true"></div></section>';
-}
+const scene=(content,character='',mode='')=>'<section class="hero world '+mode+'" data-world>'+environment()+character+content+'</section>';
+const worldTime='<span class="world-time" data-world-time></span>';
+
 export function welcome() {
-  return hero()+ '<section class="panel welcome"><span class="eyebrow">LỮ KHÁCH VÔ DANH</span><h2>Thắp ngọn đèn đầu tiên</h2><p>Hắc Vụ đã phủ kín đường lên đền cổ. Người giữ đèn trao bạn một cuốn sổ và nhắn rằng mỗi việc bạn hoàn thành ngoài đời sẽ thắp thêm ánh sáng cho thôn.</p><form data-form="create"><label>Tên lữ khách<input name="name" maxlength="24" required placeholder="Nhập tên nhân vật" autocomplete="off"></label><fieldset><legend>Ngoại hình</legend><div class="avatar-options">'+avatars.map((a,i)=>'<label><input type="radio" name="avatar" value="'+a+'" '+(i===0?'checked':'')+'>'+portrait(a)+'<span>'+a+'</span></label>').join('')+'</div></fieldset><button class="primary">Bắt đầu hành trình</button></form><button type="button" class="quiet" data-action="import">Khôi phục từ bản sao lưu</button></section>';
+  const setup='<section class="panel welcome"><h2>Thắp ngọn đèn đầu tiên</h2><div class="keeper">'+art('keeper','keeper-image','width="400" height="650"')+'<p><strong>Người giữ đèn</strong>“Mỗi việc ngươi hoàn thành ngoài đời sẽ thắp thêm ánh sáng cho thôn.”</p></div><form data-form="create"><label>Tên lữ khách<input name="name" maxlength="24" required placeholder="Nhập tên nhân vật" autocomplete="off"></label><fieldset><legend>Ngoại hình</legend><div class="avatar-options">'+avatars.map((a,i)=>'<label><input type="radio" name="avatar" value="'+a+'" '+(i===0?'checked':'')+'>'+actor(a,'avatar-preview')+'<span>'+a+'</span></label>').join('')+'</div></fieldset><button class="primary">Bắt đầu hành trình</button></form><button type="button" class="quiet" data-action="import">Khôi phục từ bản sao lưu</button></section>';
+  return scene('<div class="welcome-layout"><div class="hero-copy">'+worldTime+'<h1>Thôn Khởi Nguyên</h1><p>Hắc Vụ đã phủ kín đường lên đền cổ. Một ngọn đèn vẫn sáng dưới chân núi Tây Lĩnh.</p></div>'+setup+'</div>','','world-welcome');
 }
 function tutorial(s) {
   if (s.grants['battle:0']) return ['Ánh đèn ở cổng làng đã sáng trở lại.','Tiếp tục khám phá','map'];
@@ -45,18 +50,19 @@ export function home(s) {
   const p=dailyProgress(s);
   const c=character(s);
   const daily=s.tasks.filter(t=>t.period==='daily'&&available(t)).slice(0,4);
-  return hero(button(s.grants['battle:0']?'Khám phá':'Xem hành trình','jump','class="primary"'))+
-    '<div class="home-grid"><section id="journey" class="panel block"><span class="eyebrow">HÀNH TRÌNH</span><h2>Ngọn đèn trước sương</h2><p>'+hint+'</p>'+button(label,target==='add'?'add':'nav','class="primary" data-target="'+target+'"')+'</section>'+
-    '<section class="panel block"><span class="eyebrow">HÔM NAY</span><h2>Tiến độ hằng ngày</h2><div class="metric">'+p.done+' <small>/ '+p.total+' mục tiêu</small></div>'+bar(p.done,p.total,'Tiến độ hằng ngày')+
+  const chapter='<section id="journey" class="journal-overlay panel"><span class="eyebrow">Hành trình</span><h2>Ngọn đèn trước sương</h2><p>'+hint+'</p>'+button(label,target==='add'?'add':'nav','class="primary" data-target="'+target+'"')+'</section>';
+  const landscape=scene('<div class="home-location">'+worldTime+'<h1>Thôn Khởi Nguyên</h1><span class="world-region">'+icon('pin')+'Tây Lĩnh</span></div>'+chapter+'<span class="actor-name">'+esc(s.profile.name)+'</span>',actor(s.profile.avatar,'world-actor'),'world-home');
+  return landscape+'<div class="home-grid"><section class="panel block"><h2>Tiến độ hằng ngày</h2><div class="metric">'+p.done+' <small>/ '+p.total+' mục tiêu</small></div>'+bar(p.done,p.total,'Tiến độ hằng ngày')+
     (daily.length?'<ul class="compact">'+daily.map(t=>'<li><span>'+esc(t.title)+'</span><span>'+ (current(s,t)?'Đã xong':'Đang chờ')+'</span></li>').join('')+'</ul>':'<p>Chưa có mục tiêu hằng ngày.</p>')+'</section>'+
-    '<section class="panel block wide"><span class="eyebrow">HỒ SƠ NHÂN VẬT</span><h2>Thuộc tính</h2><dl class="stats">'+Object.entries({...c.attributes,'Sinh mệnh':c.hp,'Công kích':c.attack,'Phòng ngự':c.defense,'Tốc độ':c.speed}).map(([k,n])=>'<div><dt>'+k+'</dt><dd>'+n+'</dd></div>').join('')+'</dl></section></div>';
+    '<section class="panel block"><h2>Thuộc tính</h2><dl class="stats">'+Object.entries({...c.attributes,'Sinh mệnh':c.hp,'Công kích':c.attack,'Phòng ngự':c.defense,'Tốc độ':c.speed}).map(([k,n])=>'<div><dt>'+k+'</dt><dd>'+n+'</dd></div>').join('')+'</dl></section></div>';
 }
+
 function taskRow(s,t) {
   const grant=current(s,t);
   const long=t.period==='long';
   const ready=available(t);
   const id='data-id="'+esc(t.id)+'"';
-  return '<article class="panel task"><div><p class="tags">'+esc(t.field)+' <span>·</span> '+difficulties[t.difficulty]+' <span>·</span> Ưu tiên '+t.priority.toLowerCase()+'</p><h3>'+esc(t.title)+'</h3>'+
+  return '<article class="task '+(grant?'task-done':'')+'" data-task-row="'+esc(t.id)+'"><span class="task-mark">'+icon(grant?'check':'crest')+'</span><div class="task-text"><p class="tags">'+esc(t.field)+' <span>·</span> '+difficulties[t.difficulty]+' <span>·</span> Ưu tiên '+t.priority.toLowerCase()+'</p><h3>'+esc(t.title)+'</h3>'+
     (t.notes?'<p class="notes">'+esc(t.notes)+'</p>':'')+
     '<div class="detail">'+[t.start?'Bắt đầu '+t.start:'',t.due?(t.due<today()&&!grant?'Quá hạn ':'Hạn ')+t.due:'',grant?'Đã hoàn thành · +'+grant.xp+' EXP':!ready?'Chưa đến ngày':''].filter(Boolean).join(' · ')+'</div>'+
     (long?'<p class="detail">'+t.progress+' / '+t.target+' đơn vị</p>'+bar(t.progress,t.target,'Tiến độ mục tiêu'):'')+
@@ -66,11 +72,11 @@ function taskRow(s,t) {
 }
 export function tasks(s) {
   return '<div class="section-actions">'+headings('SỔ HÀNH TRÌNH','Mục tiêu','Ghi lại những việc bạn muốn hoàn thành ngoài đời.')+button('Thêm mục tiêu','add','class="primary"')+'</div>'+
-    (!s.grants['battle:0'] && inventory(s).includes('sword') ? '<section class="panel block"><h2>Mộc Kiếm đã vào túi</h2><p>Trang bị kiếm để mở lối ra cổng làng.</p>'+button('Mở túi đồ','nav','class="primary" data-target="bag"')+'</section>' : '')+
-    Object.entries(periods).map(([period,label])=>{
+    (!s.grants['battle:0'] && inventory(s).includes('sword') ? '<section class="panel block quest-banner">'+art('sword','banner-item','width="80" height="80"')+'<div><h2>Mộc Kiếm đã vào túi</h2><p>Trang bị kiếm để mở lối ra cổng làng.</p></div>'+button('Mở túi đồ','nav','class="primary" data-target="bag"')+'</section>' : '')+
+    '<div class="quest-book panel">'+Object.entries(periods).map(([period,label])=>{
       const rows=s.tasks.filter(t=>t.period===period).sort((a,b)=>Number(!!current(s,a))-Number(!!current(s,b))||priorities.indexOf(b.priority)-priorities.indexOf(a.priority)||(a.due||'9999').localeCompare(b.due||'9999'));
-      return '<section class="task-group"><h2>'+label+'</h2>'+(rows.length?rows.map(t=>taskRow(s,t)).join(''):'<p class="empty">Chưa có mục tiêu.</p>')+'</section>';
-    }).join('');
+      return '<section class="task-group"><h2>'+icon('crest')+label+'</h2>'+(rows.length?rows.map(t=>taskRow(s,t)).join(''):'<p class="empty">Chưa có mục tiêu.</p>')+'</section>';
+    }).join('')+'</div>';
 }
 export function taskForm(t={}) {
   return '<h2>'+(t.id?'Sửa mục tiêu':'Tạo mục tiêu')+'</h2><form data-form="task" data-id="'+esc(t.id)+'"><label>Tên mục tiêu<input name="title" maxlength="100" required value="'+esc(t.title)+'" placeholder="Ví dụ: Đọc 10 trang sách"></label>'+
@@ -86,35 +92,35 @@ export function bag(s) {
     (owned.length?'<div class="cards">'+owned.map(id=>{
       const item=items[id];
       const equipped=s.equipped[item.slot]===id;
-      return '<article class="panel block item"><img class="item-icon" src="/assets/'+id+'.svg" alt="" width="62" height="62"><span class="eyebrow">'+item.quality+'</span><h2>'+item.name+'</h2><p>+'+item.power+' '+item.stat+' · '+item.source+'</p>'+
+      return '<article class="panel block item" data-quality="'+(item.quality==='Linh phẩm'?'rare':'common')+'"><div class="item-frame">'+art(id,'item-icon','width="220" height="220"')+'</div><span class="eyebrow">'+item.quality+(equipped?' · Đang dùng':'')+'</span><h2>'+item.name+'</h2><p>+'+item.power+' '+item.stat+' · '+item.source+'</p>'+
         button(equipped?'Tháo trang bị':'Trang bị','equip','data-id="'+id+'" '+(!equipped?'class="primary"':'')+(s.battle?' disabled':''))+'</article>';
     }).join('')+'</div>':'<section class="panel block"><p>Hoàn thành mục tiêu đầu tiên để nhận Mộc Kiếm.</p>'+button('Xem mục tiêu','nav','data-target="tasks"')+'</section>')+
     (s.equipped.weapon&&!s.grants['battle:0']?'<p>'+button('Đến cổng làng','nav','class="primary" data-target="map"')+'</p>':'');
 }
-const beast=(enemy)=>'<img class="beast" src="/assets/'+enemy.icon+'.svg" alt="" width="90" height="90">';
 export function map(s) {
   if (s.battle) {
     const b=s.battle;
     const e=enemies[b.i];
-    return headings('GIAO CHIẾN',e.name)+ '<section class="panel arena"><div class="duel"><div>'+portrait(s.profile.avatar)+'<h2>'+esc(s.profile.name)+'</h2>'+bar(b.hp,character(s).hp,'Sinh mệnh nhân vật')+'<p>'+b.hp+' sinh mệnh</p></div><div>'+beast(e)+'<h2>'+e.name+'</h2>'+bar(b.enemyHp,e.hp,'Sinh mệnh đối thủ')+'<p>'+b.enemyHp+' / '+e.hp+' sinh mệnh</p></div></div>'+
+    return headings('GIAO CHIẾN',e.name)+ '<section class="panel arena"><div class="duel"><div class="duel-unit">'+actor(s.profile.avatar,'duelist')+'<div class="vitals"><h2>'+esc(s.profile.name)+'</h2>'+bar(b.hp,character(s).hp,'Sinh mệnh nhân vật')+'<p>'+b.hp+' sinh mệnh</p></div></div><div class="duel-unit foe">'+beast(e,'duelist')+'<div class="vitals"><h2>'+e.name+'</h2>'+bar(b.enemyHp,e.hp,'Sinh mệnh đối thủ')+'<p>'+b.enemyHp+' / '+e.hp+' sinh mệnh</p></div></div><img class="slash" src="/assets/qi.svg" alt="" hidden></div>'+
       '<p aria-live="polite">'+esc(b.message)+'</p><div class="row-actions">'+button('Đánh thường','turn','class="primary" data-move="strike"')+button('Kiếm Khí · 2 linh lực','turn','data-move="skill" '+(character(s).spirit<2?'disabled':''))+button('Thủ thế','turn','data-move="guard"')+button('Rút lui','turn','data-move="retreat"')+'</div></section>';
   }
   const c=character(s);
-  return headings('TÂY LĨNH','Khám phá Thôn Khởi Nguyên','Vượt qua từng địa điểm để tìm đường lên đền cổ.')+
+  const atlas='<section class="atlas" aria-label="Bản đồ Thôn Khởi Nguyên"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18 76Q31 76 40 60T62 44 81 25"/></svg>'+locations.map((place,i)=>'<a class="map-pin" data-cleared="'+Boolean(s.grants['battle:'+i])+'" href="#encounter-'+i+'">'+icon(s.grants['battle:'+i]?'check':'pin')+'<span>'+place+'</span></a>').join('')+'</section>';
+  return headings('TÂY LĨNH','Khám phá Thôn Khởi Nguyên','Vượt qua từng địa điểm để tìm đường lên đền cổ.')+atlas+
     (s.result?'<p class="panel result" role="status">'+esc(s.result.message)+'</p>':'')+
     '<div class="cards">'+enemies.map((e,i)=>{
       const unlocked=c.level>=e.level && (!i||s.grants['battle:'+(i-1)]) && (s.equipped.weapon||s.grants['battle:0']);
       const defeated=s.grants['battle:'+i];
-      return '<article class="panel block encounter">'+beast(e)+'<span class="eyebrow">'+['CỔNG LÀNG','RẶNG TRÚC','CHÂN ĐỀN','ĐỈNH ĐỀN · BOSS'][i]+'</span><h2>'+e.name+'</h2><p>'+e.detail+'</p><p class="detail">Cấp '+e.level+' · '+e.cost+' linh lực'+(defeated?' · Đã đánh bại':'')+'</p>'+
+      return '<article id="encounter-'+i+'" class="panel block encounter"><div class="beast-frame">'+beast(e)+'</div><span class="eyebrow">'+locations[i]+(i===3?' · Boss':'')+'</span><h2>'+e.name+'</h2><p>'+e.detail+'</p><p class="detail">Cấp '+e.level+' · '+e.cost+' linh lực'+(defeated?' · Đã đánh bại':'')+'</p>'+
         button(!unlocked?'Chưa mở khóa':'Khiêu chiến','encounter','data-i="'+i+'" '+(unlocked&&c.spirit>=e.cost?'class="primary"':'disabled'))+
         (unlocked&&c.spirit<e.cost?'<small>Cần thêm linh lực</small>':'')+'</article>';
     }).join('')+'</div>';
 }
 export function focus(s) {
   return headings('TĨNH TU','Tập trung','Dành một khoảng thời gian cho việc bạn đang làm.')+
-    '<section class="panel block focus"><span class="eyebrow">'+(s.timer?.phase==='rest'?'NGHỈ NGƠI':'PHIÊN TẬP TRUNG')+'</span><div id="clock" class="clock" aria-label="Thời gian còn lại">25:00</div>'+
+    '<section class="panel block focus">'+environment()+'<div class="focus-content"><span class="eyebrow">'+(s.timer?.phase==='rest'?'NGHỈ NGƠI':'PHIÊN TẬP TRUNG')+'</span><div id="clock" class="clock" aria-label="Thời gian còn lại">25:00</div>'+
       (s.timer?button('Dừng phiên','focusCancel'):'<form data-form="focus" class="focus-options"><label>Phút tập trung<input id="focus-minutes" type="number" name="minutes" min="1" max="120" value="25" required></label><button class="primary">Bắt đầu tập trung</button></form><form data-form="rest" class="focus-options"><label>Phút nghỉ<input type="number" name="minutes" min="1" max="30" value="5" required></label><button>Bắt đầu nghỉ</button></form>')+
-      '<p>Tổng thời gian tập trung · '+Math.floor(s.seconds/60)+' phút</p></section>';
+      '<p>Tổng thời gian tập trung · '+Math.floor(s.seconds/60)+' phút</p></div></section>';
 }
 export function log(s) {
   const grants=Object.values(s.grants).reverse();
@@ -122,9 +128,10 @@ export function log(s) {
     '<section class="panel block"><h2>Hoạt động</h2><ul class="ledger">'+s.log.map(l=>'<li><span>'+esc(l.message)+'</span><time>'+esc(time(l.at))+'</time></li>').join('')+'</ul></section>'+
     '<section class="panel block"><h2>Phần thưởng hiện có</h2>'+(grants.length?'<ul class="ledger">'+grants.map(g=>'<li><span>'+grantType[g.type]+' · '+esc(g.day)+'</span><span>+'+g.xp+' EXP · +'+g.stone+' linh thạch · +'+g.spirit+' linh lực</span></li>').join('')+'</ul>':'<p>Chưa có phần thưởng.</p>')+'<p>Linh lực đã dùng trong chiến đấu · '+s.spent+'</p></section>';
 }
-export function settings(s) {
+export function settings(s,p=normalizePrefs()) {
   return headings('DỮ LIỆU CỤC BỘ','Cài đặt')+
     '<section class="panel block"><h2>Sao lưu tiến trình</h2><p>Tải tệp JSON để giữ một bản sao. Khi khôi phục, trò chơi giữ lại dữ liệu ngay trước lần nhập gần nhất.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Nhập bản sao','import')+button('Tải bản trước lần nhập','previous')+'</div></section>'+
-    '<section class="panel block"><h2>Âm thanh</h2>'+button(s.muted?'Bật âm phản hồi':'Tắt âm phản hồi','sound','aria-pressed="'+!s.muted+'"')+'</section>';
+    '<section class="panel block"><h2>Âm thanh</h2><div class="setting-grid"><label>Âm lượng <input data-pref="volume" type="range" min="0" max="100" value="'+p.volume+'"></label><label>Nền âm thanh<select data-pref="ambience">'+options([['off','Tắt'],['forest','Gió, suối và rừng'],['music','Nhạc nền'],['both','Thiên nhiên và nhạc nền']],p.ambience)+'</select></label></div>'+button(s.muted?'Bật âm thanh':'Tắt âm thanh','sound','aria-pressed="'+!s.muted+'"')+'</section>'+
+    '<section class="panel block"><h2>Đồ họa</h2><div class="setting-grid"><label>Chuyển động<select data-pref="motion">'+options([['auto','Theo thiết bị'],['reduced','Giảm chuyển động']],p.motion)+'</select></label><label>Hiệu ứng đồ họa<select data-pref="detail">'+options([['auto','Tự động'],['light','Nhẹ'],['full','Đầy đủ']],p.detail)+'</select></label></div></section>';
 }
 export const views={home,tasks,bag,map,focus,log,settings};

@@ -1,5 +1,29 @@
-# Định hướng mỹ thuật
+# Quy chuẩn mỹ thuật Thiên Mệnh
 
-Thiên Mệnh dùng mỹ thuật huyền huyễn phương Đông. Phong cảnh Thôn Khởi Nguyên có cổng làng nép dưới núi đá, đèn vàng và mây xanh. Giao diện dùng nền lục sẫm, chữ ngà và điểm nhấn vàng trên thao tác chính. Tên địa danh dùng kiểu chữ có chân, văn bản và điều khiển dùng phông hệ thống.
+## Bảng màu và ánh sáng
 
-Ba chân dung lữ khách có hình dáng, trang phục và tông màu riêng. Quái vật và vật phẩm dùng minh họa SVG gốc. Hoạt ảnh môi trường hiện gồm bụi sáng, giao chiến có phản hồi khi đánh. Các hiệu ứng tôn trọng thiết lập giảm chuyển động của hệ điều hành. Sprite toàn thân, parallax nhiều lớp và hoạt ảnh kiếm chuyên biệt thuộc lộ trình sau.
+| Vai trò | Màu chuẩn | Cách dùng |
+| --- | --- | --- |
+| Xanh đêm | `#0b1217` | Khung HUD, khoảng lùi giữa các màn hình |
+| Mặt nền lam trầm | `#101c22` | Sổ tay, hộp thoại, chiến đấu |
+| Ngọc bích | `#a5d4bc` | Thanh tiến độ, biểu tượng hoàn thành |
+| Vàng cổ | `#e3c387` | Hành động chính, viền tuyển chọn, phần thưởng |
+| Trắng bạc | `#f5f1e6` | Nội dung chính và tên nhân vật |
+| Bạc xám | `#bfcac7` | Nhãn phụ; đặt trên mặt nền tối |
+
+Tây Lĩnh dùng lớp rửa màu theo giờ địa phương. Bình minh và hoàng hôn hắt vàng ấm qua sương, ban ngày thiên về ngọc sáng, ban đêm chuyển sang lam bạc. Chữ trên ảnh luôn đứng trong vùng tối hoặc có bóng đổ. Chữ tối trên nút vàng dùng độ tương phản cao. Cấp phẩm còn được viết bằng chữ.
+
+## Typography, biểu tượng và khung
+
+Dùng Noto Serif với tập ký tự tiếng Việt cho địa danh, tên màn và tên vật phẩm; dùng sans hệ thống cho điều khiển, mô tả và số liệu. Bộ SVG điều hướng dùng lưới 24 × 24 và nét 1,45 px, gồm dấu triện, cổng làng, sổ, túi, bản đồ, hoa sen, ký lục và thanh điều chỉnh. Tài nguyên dùng minh họa tinh thể và linh diễm. Viền vàng mảnh chỉ nhấn cảnh chính, hành động chủ đạo và phần thưởng. Khung vật phẩm dùng họa tiết thoi, với xanh bạc riêng cho Linh phẩm.
+
+## Chuyển động
+
+- Cảnh gồm lớp thung lũng, ánh sáng, mây và sương, lữ khách, lá bay. Nền và lữ khách dịch khác tốc độ khi rê chuột. Chân lữ khách dùng làm gốc cho nhịp thở.
+- Nút phản hồi nhanh. Chuyển màn và hộp thoại dùng 200–240 ms. Đòn Kiếm Khí dùng vệt sáng khoảng 440 ms.
+- Phản hồi mục tiêu dùng vệt sáng tại dòng vừa hoàn thành và biểu tượng bay tới HUD. Tăng cấp giữ bảng hiệu khoảng 1,75 giây. Rương có hai trạng thái và chỉ trình bày phần thưởng đã ghi nhận.
+- Chế độ đồ họa Nhẹ bỏ lá bay, parallax và các vòng lặp sương/ánh sáng. Giảm chuyển động hỗ trợ cả tùy chọn game và thiết lập hệ điều hành. Khi tab ẩn, hoạt ảnh môi trường và âm thanh dừng.
+
+## Âm thanh
+
+Các âm giao diện, thưởng, lên cấp và rương là tín hiệu tổng hợp. Nền thiên nhiên kết hợp tiếng ồn lọc và âm chim mô phỏng; nhạc dùng chuỗi nốt rải chậm. Âm thanh mặc định tắt và chỉ mở sau thao tác của người chơi.

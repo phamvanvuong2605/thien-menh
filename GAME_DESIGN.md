@@ -22,3 +22,9 @@ Mục tiêu có chu kỳ ngày, tuần, một lần hoặc dài hạn. Lĩnh v�
 `game/engine.js` áp dụng lệnh lên bản sao trạng thái. `tasks.js` xử lý vòng lặp và dữ liệu mục tiêu, `economy.js` tính thưởng, `character.js` tính chỉ số và hành trang, `combat.js` giải lượt, `storage.js` xử lý bản lưu, `content.js` giữ dữ liệu nội dung. `ui/` điều khiển màn hình, nhập liệu, hoạt ảnh và âm thanh. `assets/` giữ đồ họa cục bộ. `tests/` kiểm thử các quy tắc và vòng lặp.
 
 Bản đầu dùng JavaScript ESM, HTML và CSS thuần để chạy cục bộ bằng một lệnh và tránh phụ thuộc lúc chạy. Chuyển sang IndexedDB khi lịch sử dài hạn hoặc dữ liệu nhiều hồ sơ cần truy vấn và lưu theo bảng. Phiên bản hiện tại có một nhân vật cho mỗi hồ sơ trình duyệt.
+
+## Phiên 2
+
+Các lớp cảnh, hình nhân vật, bản đồ, biểu tượng và âm thanh nằm trong `ui/`. Bản đồ đánh dấu các địa điểm đã vượt qua, các điểm mốc đưa người chơi đến thông tin và nút khiêu chiến tương ứng. Khi trận đấu trao chiến lợi phẩm, trò chơi ghi nhận phần thưởng rồi mới hiển thị rương. Bỏ qua hộp thoại rương vẫn giữ vật phẩm và mở lại hộp thoại không phát sinh giao dịch.
+
+Cài đặt âm lượng, âm nền, giảm chuyển động và hiệu ứng lưu riêng với mã khóa `thien-menh.visual`. Tiến trình vẫn dùng bản lưu JSON v1.

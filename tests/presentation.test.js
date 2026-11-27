@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {access, readFile} from 'node:fs/promises';
+import {apply,fresh} from '../game/engine.js';
+import {decode} from '../game/storage.js';
+import {lightOfDay} from '../ui/art.js';
+import {chestContent,rewardChanges} from '../ui/effects.js';
+import {PREF_KEY, normalizePrefs, readPrefs} from '../ui/preferences.js';
+import {shell,views,welcome} from '../ui/views.js';
+
+const date=new Date(2026,10,27,11);
+const state=(s,action)=>apply(s,action,date,()=> 'first-quest').state;
+const initial=()=>state(fresh(),{type:'create',name:'Lữ khách',avatar:'Mặc Vũ'});
+const givesSword=s=>state(state(s,{type:'add',data:{
+  title:'Đọc sách',field:'Học tập',period:'daily',priority:'Vừa',difficulty:2
+}}),{type:'complete',id:'first-quest'});
+function visitAll(s) {
+  return Object.values(views).map(view=>view(s)).join('')+shell(s,'home').sidebar+shell(s,'home').resources;
+}
+test('mọi màn hình dựng được từ bản lưu trước, các đường dẫn tài sản tồn tại',async()=>{
+  const withSword=givesSword(initial());
+  const equipped=state(withSword,{type:'equip',id:'sword'});
+  const battle=state(equipped,{type:'encounter',i:0});
+  const previous=decode(JSON.stringify(battle));
+  const html=welcome()+visitAll(equipped)+visitAll(previous)+chestContent('blade',false)+chestContent('blade',true);
+  assert.match(html,/href="#encounter-3"/);
+  assert.match(html,/id="encounter-3"/);
+  assert.match(html,/Kiếm Khí/);
+  assert.match(html,/data-pref="motion"/);
+  assert.match(html,/assets\/art\/actor-1.webp/);
+  const css=await readFile(new URL('../ui/art.css',import.meta.url),'utf8');
+  const paths=new Set([...html.matchAll(/(?:src|href)="(\/assets\/[^"#]+)(?:#[^"]+)?"/g),
+    ...css.matchAll(/url\((\/assets\/[^)]+)\)/g)].map(m=>m[1]));
+  await Promise.all([...paths].map(path=>access(new URL('..'+path,import.meta.url))));
+});
+test('hiệu ứng chỉ lấy chênh lệch của giao dịch đã ghi, rương chỉ trình bày',()=>{
+  const a=initial();
+  const b=givesSword(a);
+  assert.deepEqual(rewardChanges(a,b),{xp:50,stone:9,spirit:10,level:0,added:['sword']});
+  const raw=JSON.stringify(b);
+  assert.match(chestContent('sword',true),/Mộc Kiếm/);
+  assert.equal(JSON.stringify(b),raw);
+  assert.deepEqual(rewardChanges(b,b).added,[]);
+});
+test('thiết lập đồ họa đọc riêng với bản lưu cũ và xử lý dữ liệu sai',()=>{
+  assert.deepEqual(normalizePrefs({volume:-1,motion:'unknown',detail:'light'}),{
+    motion:'auto',detail:'light',volume:55,ambience:'off'
+  });
+  assert.equal(readPrefs({getItem:key=>key===PREF_KEY?'{"volume":21,"ambience":"both"}':null}).volume,21);
+  assert.equal(readPrefs({getItem:()=>'{'}).ambience,'off');
+  assert.equal(decode(JSON.stringify(initial())).version,1);
+});
+test('chu kỳ ánh sáng dùng giờ địa phương',()=>{
+  const phase=hour=>lightOfDay(new Date(2026,10,27,hour))[0];
+  assert.deepEqual([phase(2),phase(6),phase(10),phase(18),phase(22)],['night','dawn','day','dusk','night']);
+});

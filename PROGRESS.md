@@ -10,3 +10,12 @@ Thư mục ban đầu có Master Prompt và chưa có mã trò chơi hoặc dữ
 - Dịch vụ preview không mở được cổng chuyển tiếp. Chưa xác minh thao tác bấm, bố cục hoặc tải lại bằng trình duyệt cloud.
 
 Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ năng, chế tạo, động phủ, linh thú, nơi tiêu linh thạch và cân bằng tiến độ dài hạn. Hoạt ảnh chiến đấu hiện ở mức phản hồi đòn đánh.
+
+# Tiến độ Phiên 2
+
+- Đánh giá ảnh Sites của Phiên 1 và cấu trúc từng màn hình. Cảnh mở đầu từng tách bảng tạo nhân vật khỏi ảnh nền, hành trang và chiến đấu dùng khung đồng dạng với sổ mục tiêu, còn khám phá thiếu bản đồ trực quan.
+- Bản 0.2.0 dùng cảnh nhiều lớp, ba lữ khách toàn thân, NPC, bốn quái, bản đồ tương tác, minh họa tài nguyên và trang bị, rương, chuyển cảnh, thưởng bay và âm thanh điều chỉnh được.
+- Bản lưu v1 dùng lại trực tiếp. Cả 14 bài kiểm thử qua với môi trường mặc định và Asia/Bangkok. Kiểm thử kiểm tra dựng từng màn từ bản v1, đường dẫn tài sản, hiệu ứng dựa trên chênh lệch trạng thái đã lưu, và chu kỳ theo giờ địa phương.
+- Máy chủ cục bộ trả HTTP 200 cho cả 52 tệp ứng dụng và tài sản trong bản phát hành.
+- Ảnh trước nâng cấp lưu tại `work/before.png` trong workspace. Bản xem trước không mở được cổng chuyển tiếp. Trang Sites riêng tư yêu cầu đăng nhập trong Chrome kiểm thử. Việc chụp ảnh sau, kiểm tra thao tác trực tiếp và nghe âm thanh trong trình duyệt vẫn chờ phiên duyệt có quyền.
+- Nhịp thở dùng chuyển động lớp ảnh. Chưa dùng rig, hoạt ảnh từng khung hay đo tốc độ khung hình trên thiết bị thật.

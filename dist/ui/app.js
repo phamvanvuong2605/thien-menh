@@ -2,13 +2,17 @@ import {apply,fresh} from '../game/engine.js';
 import {previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
 import {today} from '../game/tasks.js';
 import {esc,shell,taskForm,views,welcome} from './views.js';
-import {chime} from './audio.js';
+import {configureAudio,cue} from './audio.js';
+import {PREF_KEY,normalizePrefs,readPrefs} from './preferences.js';
+import {actionEffects,applyGraphics,chestContent,rewardChanges,rewardEffects,setWorldTime,watchMotion} from './effects.js';
 
 const main=document.querySelector('#main');
 const dialog=document.querySelector('#dialog');
 const toast=document.querySelector('#toast');
 const picker=document.querySelector('#import');
 let state=fresh(), screen='home', failed=false, localDay=today(), toastTimeout, ticking=false;
+let prefs=readPrefs(localStorage), animationScreen='', lastHour=-1, chestTimer;
+const sound=(gesture=false)=>configureAudio({...prefs,muted:state.muted},gesture);
 const atomically=fn=>navigator.locks?navigator.locks.request(SAVE_KEY,fn):fn();
 const errorMessage=error=>error.name==='QuotaExceededError'?'Bộ nhớ trình duyệt đã đầy. Hãy xuất bản sao để giữ tiến trình.':error.message;
 function notify(message) {
@@ -22,7 +26,13 @@ function render() {
   document.querySelector('#sidebar').innerHTML=header.sidebar;
   document.querySelector('.layout').classList.toggle('solo',!state.profile);
   document.querySelector('#resources').innerHTML=header.resources;
-  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?views[screen](state):welcome();
+  const view=state.profile?screen:'welcome';
+  main.removeAttribute('data-enter');
+  const transitioning=animationScreen!==view;
+  animationScreen=view;
+  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?views[screen](state,prefs):welcome();
+  setWorldTime();
+  if (transitioning) requestAnimationFrame(()=>main.setAttribute('data-enter',''));
   updateClock();
 }
 function sync() {
@@ -34,6 +44,7 @@ function sync() {
     notify(errorMessage(error));
   }
   render();
+  sound();
 }
 function updateClock() {
   const clock=document.querySelector('#clock');
@@ -42,13 +53,13 @@ function updateClock() {
   const seconds=state.timer?Math.max(0,Math.ceil((state.timer.end-Date.now())/1000)):minutes*60;
   clock.textContent=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
 }
-async function dispatch(action,next) {
+async function dispatch(action,next,origin) {
   try {
     const result=await atomically(()=>{
       const original=read(localStorage);
       const result=apply(original,action);
       if (result.state!==original) write(localStorage,result.state);
-      return result;
+      return {...result,reward:rewardChanges(original,result.state)};
     });
     state=result.state;
     if (next) screen=next;
@@ -56,11 +67,22 @@ async function dispatch(action,next) {
     const selector=active?['action','id','move'].filter(k=>active.dataset[k]).map(k=>'[data-'+k+'="'+CSS.escape(active.dataset[k])+'"]').join(''):'';
     render();
     if (selector && !next && !dialog.open) main.querySelector(selector)?.focus({preventScroll:true});
-    if (action.type==='turn') main.querySelector('.arena')?.animate(
-      [{opacity:.76,transform:'translateX(2px)'},{opacity:1,transform:'translateX(0)'}],
-      {duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:240});
-    if (['complete','equip','turn','create','tick'].includes(action.type) && result.message) chime(state.muted);
+    sound(action.type==='sound');
+    const reward=result.reward;
+    actionEffects(action,reward);
+    rewardEffects(reward,origin);
+    if (reward.level) cue('level');
+    else if (reward.xp>0) cue('reward');
+    else if (action.type==='turn') cue('strike');
     notify(result.message);
+    if (action.type==='turn' && reward.added.length) {
+      clearTimeout(chestTimer);
+      const item=reward.added[0];
+      const result=state.result;
+      chestTimer=setTimeout(()=>{
+        if (!dialog.open && screen==='map' && state.result===result && result?.win) modal(chestContent(item,false));
+      },document.documentElement.dataset.moving==='true'?720:0);
+    }
     return true;
   } catch (error) {
     notify(errorMessage(error));
@@ -89,18 +111,27 @@ function navigate(next) {
   main.querySelector('h1')?.setAttribute('tabindex','-1');
   main.querySelector('h1')?.focus({preventScroll:true});
   window.scrollTo(0,0);
+  clearTimeout(chestTimer);
 }
 document.addEventListener('click',async event=>{
   const button=event.target.closest('[data-action]');
   if (!button) return;
   const {action,id,target,i,move}=button.dataset;
+  sound(true);
+  if (!['complete','turn'].includes(action)) cue('click');
+  const rect=button.getBoundingClientRect();
+  const origin={x:rect.left+rect.width/2,y:rect.top+rect.height/2};
   const task=state.tasks.find(t=>t.id===id);
   switch(action) {
     case 'nav': return navigate(target);
-    case 'jump': return state.grants['battle:0']?navigate('map'):document.querySelector('#journey').scrollIntoView({block:'nearest'});
     case 'add': return modal(taskForm());
     case 'edit': if (task) modal(taskForm(task)); return;
     case 'close': return dialog.close();
+    case 'reveal':
+      modal(chestContent(id,true));
+      dialog.querySelector('button').focus({preventScroll:true});
+      cue('chest');
+      return;
     case 'delete':
       return modal('<h2>Xóa mục tiêu</h2><p>Xóa “'+esc(task?.title)+'”? Phần thưởng đã ghi nhận vẫn được giữ.</p><form data-form="delete" data-id="'+esc(id)+'"><div class="row-actions"><button class="primary">Xác nhận xóa</button><button type="button" data-action="close">Hủy</button></div></form>');
     case 'advance':
@@ -110,10 +141,18 @@ document.addEventListener('click',async event=>{
     case 'export': return download(JSON.stringify(state,null,2),'thien-menh-'+today()+'.json');
     case 'raw': return download(localStorage.getItem(SAVE_KEY),'thien-menh-du-lieu.json');
     case 'previous': return download(previous(localStorage),'thien-menh-truoc-khi-nhap.json');
-    default: return dispatch({type:action,id,i:Number(i),move});
+    default: return dispatch({type:action,id,i:Number(i),move},null,origin);
   }
 });
 document.addEventListener('change',event=>{
+  const {pref}=event.target.dataset;
+  if (pref) {
+    prefs=normalizePrefs({...prefs,[pref]:pref==='volume'?Number(event.target.value):event.target.value});
+    try { localStorage.setItem(PREF_KEY,JSON.stringify(prefs)); }
+    catch (error) { notify(errorMessage(error)); }
+    applyGraphics(prefs);
+    sound(true);
+  }
   if (event.target.name==='period') dialog.querySelector('[data-target-field]').hidden=event.target.value!=='long';
 });
 document.addEventListener('input',event=>{if(event.target.id==='focus-minutes') updateClock();});
@@ -122,6 +161,7 @@ document.addEventListener('submit',async event=>{
   const type=form.dataset.form;
   if (!type) return;
   event.preventDefault();
+  sound(true);
   if (form.dataset.pending) return;
   form.dataset.pending='true';
   try {
@@ -134,6 +174,7 @@ document.addEventListener('submit',async event=>{
         failed=false;
         dialog.close();
         navigate('home');
+        sound();
         notify('Đã khôi phục tiến trình.');
       } catch (error) { dialog.querySelector('[data-error]').textContent=errorMessage(error); }
       return;
@@ -156,8 +197,21 @@ picker.addEventListener('change',async()=>{
     modal('<h2>Khôi phục tiến trình</h2><p>Nhập thay thế tiến trình hiện tại từ “'+esc(file.name)+'”?</p><form data-form="restore"><div class="row-actions"><button class="primary">Xác nhận khôi phục</button><button type="button" data-action="close">Hủy</button></div></form>');
   } catch (error) { notify(errorMessage(error)); }
 });
-window.addEventListener('storage',event=>{if (event.key===SAVE_KEY||event.key===null) sync();});
+window.addEventListener('storage',event=>{
+  if (event.key===PREF_KEY||event.key===null) {
+    prefs=readPrefs(localStorage);
+    applyGraphics(prefs);
+    sound();
+    if (screen==='settings') render();
+  }
+  if (event.key===SAVE_KEY||event.key===null) sync();
+});
 async function pulse() {
+  const now=new Date();
+  if (now.getHours()!==lastHour) {
+    lastHour=now.getHours();
+    setWorldTime(now);
+  }
   if (today()!==localDay) {
     localDay=today();
     if (screen==='home'||screen==='tasks') render();
@@ -168,7 +222,17 @@ async function pulse() {
     try { await dispatch({type:'tick'}); } finally { ticking=false; }
   }
 }
-document.addEventListener('visibilitychange',pulse);
+document.addEventListener('visibilitychange',()=>{
+  applyGraphics(prefs);
+  sound();
+  if (document.hidden) {
+    for (const effect of document.querySelectorAll('.reward-flight,.reward-fanfare')) {
+      for (const animation of effect.getAnimations()) animation.cancel();
+    }
+  } else void pulse();
+});
+watchMotion(()=>applyGraphics(prefs));
+applyGraphics(prefs);
 sync();
 void pulse();
-setInterval(pulse,500);
+setInterval(()=>{if (!document.hidden) void pulse();},500);

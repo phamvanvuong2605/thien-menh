@@ -21,3 +21,9 @@ Dự án có sẵn toàn bộ tài sản và chạy ngoại tuyến qua máy ch�
 - **Nhập bản sao** yêu cầu xác nhận, kiểm tra dữ liệu trước khi khôi phục và giữ một bản của tiến trình cũ.
 
 Chạy kiểm thử bằng `npm test`. Xem [thiết kế](GAME_DESIGN.md), [tiến độ](PROGRESS.md) và [lộ trình](ROADMAP.md).
+
+## Giao diện Phiên 2
+
+Mở [Thiên Mệnh trên Sites](https://thien-menh-hanh-trinh.bolddragonfly2.chatgpt.site) và đăng nhập bằng tài khoản ChatGPT có quyền truy cập trang riêng tư. Trong **Cài đặt**, bật âm thanh trước khi chọn nhạc nền hoặc tiếng thiên nhiên. **Đồ họa → Nhẹ** giảm tải hiệu ứng môi trường. **Giảm chuyển động** tắt các hiệu ứng bay và chuyển cảnh.
+
+Chạy `npm run build` để đồng bộ mã và tài sản vào thư mục phát hành tĩnh `dist/`.
