@@ -1,5 +1,9 @@
 # Lịch sử cập nhật
 
+## 0.3.3 · Cảnh giới và Ngộ Linh
+
+- Tách cấp độ, tu vi và linh lực. Căn cơ dùng tiến độ mục tiêu và thời gian tập trung đã được ghi nhận.
+
 ## 0.3.1 · Võ học và pháp thuật
 
 - Tự chiến có danh sách chiêu cho phép, chế độ giữ linh lực và ưu tiên hộ thể, dừng sau tối đa 24 giây. Thêm tiếng vung, va chạm, sấm, băng và chiến thắng.

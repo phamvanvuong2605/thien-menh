@@ -61,3 +61,16 @@ export const groveStatuses={
   stun:{label:'Choáng',icon:'martial-thunder'},
   slow:{label:'Chậm',icon:'martial-frost',speed:.54}
 };
+
+export const realms={
+  mortal:{name:'Phàm Nhân',hp:0,defense:0},
+  qi:{name:'Luyện Khí',hp:4,defense:1,stages:[
+    [145,'Sơ kỳ'],[240,'Trung kỳ'],[390,'Hậu kỳ'],[560,'Viên mãn']
+  ]}
+};
+export const realmInsights={
+  strength:{name:'Sức mạnh',line:'Ta muốn đủ sức che chở những gì mình trân trọng.'},
+  knowledge:{name:'Tri thức',line:'Ta muốn hiểu những điều chưa thể gọi tên.'},
+  freedom:{name:'Tự do',line:'Ta muốn có thể tự chọn đường đi của mình.'},
+  harmony:{name:'Hòa hợp',line:'Ta muốn học cách sống cùng vạn vật quanh ta.'}
+};

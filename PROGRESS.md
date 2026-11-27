@@ -144,3 +144,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Tự chiến chỉ dùng chiêu đã chọn và gắn. Dừng khi điều khiển tay, rời tab hoặc quá 24 giây. Tiết kiệm giữ 4 linh lực. Phòng thủ ưu tiên Hộ Thể khi đòn đang tới.
 - Âm thanh chiến đấu tổng hợp chạy tại thời điểm phát sự kiện, tuân thủ âm lượng, quyền phát và tắt tiếng. 58 kiểm thử Node; giới hạn cổng xem trước được ghi ở Nhóm 1.
 - Ngự Kiếm Thuật để lại cho một phiên có đủ ngân sách hoạt ảnh và cân bằng.
+
+## Phiên 0.3.3 · Nhóm 1
+
+- Kho mã có bản 0.3.0 và các commit Võ học 0.3.1. Không tìm thấy bản 0.3.2 hoặc ba tệp tầm nhìn ở mốc kiểm tra. Tag `pre-v0.3.3` giữ nền 0.3.1.
+- Tách căn cơ khỏi EXP quái và linh lực tiêu hao. Khai báo Phàm Nhân và Luyện Khí, công thức tu vi và các đường đạt điều kiện. 60 kiểm thử Node.
