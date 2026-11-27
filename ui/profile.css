@@ -162,3 +162,15 @@
 .item-grade[data-tier="3"],.item-grade[data-tier="5"]{border-bottom-style:double}
 .item-grade[data-tier="6"]{border-block:1px solid var(--tier)}
 [data-hidden="true"] .character-figure{animation-play-state:paused}
+
+.realm-sheet{background:radial-gradient(ellipse at 80% 2%,#315b4884,transparent 62%),#13251f;border-color:#9f855c75}
+.realm-heading{text-align:center;padding:.78rem .36rem .3rem}
+.realm-heading>div{width:58px;height:58px;margin:0 auto .55rem;border:1px solid #b59d6d;border-radius:50%;background:#1c3c30;display:grid;place-items:center;box-shadow:0 0 0 5px #a28e4933}
+.realm-heading .glyph{width:33px;height:33px;color:#d8c18d}
+.realm-heading h3,.realm-sheet h4{color:#f2d9a3}
+.realm-sheet h4{margin:.85rem 0 .35rem;font-size:.99rem}
+.realm-rules{list-style:none;margin:.45rem 0;padding:0;display:grid;gap:.35rem}
+.realm-rules li{display:flex;align-items:center;gap:.6rem;padding:.5rem;background:#0e1c17a9;border:1px solid #62775c69;border-radius:4px}
+.realm-rules li[data-met=true]{border-color:#91bd87;color:#ddf0c9}
+.realm-rules li small{display:block}
+.realm-rules .glyph{width:20px;height:20px;flex:none;color:#dac690}

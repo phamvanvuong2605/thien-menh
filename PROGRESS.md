@@ -149,3 +149,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 - Kho mã có bản 0.3.0 và các commit Võ học 0.3.1. Không tìm thấy bản 0.3.2 hoặc ba tệp tầm nhìn ở mốc kiểm tra. Tag `pre-v0.3.3` giữ nền 0.3.1.
 - Tách căn cơ khỏi EXP quái và linh lực tiêu hao. Khai báo Phàm Nhân và Luyện Khí, công thức tu vi và các đường đạt điều kiện. 60 kiểm thử Node.
+
+## Phiên 0.3.3 · Nhóm 2
+
+- Bản lưu v2 chấp nhận hồ sơ cũ và kiểm tra hồ sơ cảnh giới mới. HUD dùng danh xưng tính từ hồ sơ. Tab Cảnh giới cho thấy tu vi, từng đường đủ căn cơ và mốc nhỏ tiếp theo khi đã nhập đạo.
+- 61 kiểm thử Node.

@@ -1,3 +1,4 @@
+import {realmRank} from '../game/realms.js';
 import {martial} from './grove/martial.js';
 import {grove,groveEntrance} from './grove/view.js';
 import {focus} from './cultivation.js';
@@ -31,7 +32,7 @@ function resources(c) {
 }
 function profile(s,c,hud=false) {
   const hp=s.battle?.hp??c.hp;
-  return '<section class="profile panel">'+(hud?'<div class="hud-portrait-frame">'+portrait(s.profile)+'</div>':portrait(s.profile))+'<div><strong>'+esc(s.profile.name)+'</strong><small>Phàm Nhân · Cấp '+c.level+'</small></div>'+
+  return '<section class="profile panel">'+(hud?'<div class="hud-portrait-frame">'+portrait(s.profile)+'</div>':portrait(s.profile))+'<div><strong>'+esc(s.profile.name)+'</strong><small>'+realmRank(s)+' · Cấp '+c.level+'</small></div>'+
     (hud?'<div class="hp"><div class="xp-label"><b>Sinh mệnh</b><small>'+hp+' / '+c.hp+'</small></div>'+bar(hp,c.hp,'Sinh mệnh')+'</div>':'')+
     '<div class="xp" data-reward="xp"><div class="xp-label"><b>'+ (hud?'EXP':'Cấp '+c.level)+'</b><small>'+c.xpInLevel+' / 75 EXP</small></div>'+bar(c.xpInLevel,75,'Kinh nghiệm')+'</div></section>';
 }

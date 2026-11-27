@@ -28,6 +28,10 @@ export function realmProgress(s){
   const index=realms.qi.stages.findLastIndex(([required])=>tuvi>=required);
   return {id:'qi',name:realms.qi.name,stage:realms.qi.stages[Math.max(0,index)][1],foundation,record};
 }
+export function realmRank(s){
+  const {name,stage}=realmProgress(s);
+  return stage?name+' · '+stage:name;
+}
 export const realmStats=s=>s.realm?.id==='qi'?realms.qi:realms.mortal;
 export function validRealm(realm){
   if(!realm||realm.id!=='qi'||!timestamp(realm.at)||!Object.hasOwn(realmInsights,realm.insight))return false;

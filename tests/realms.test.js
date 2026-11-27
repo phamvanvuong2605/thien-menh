@@ -37,3 +37,13 @@ test('căn cơ hỗ trợ lộ trình chỉ tập trung, chỉ mục tiêu và k
   assert.equal(readyFoundation({tuvi:155,goals:2,minutes:30}),true);
   assert.equal(readyFoundation({tuvi:200,goals:1,minutes:20}),false);
 });
+
+test('đọc bản lưu chưa có cảnh giới và từ chối mốc nhập đạo hỏng',async()=>{
+  const {decode}=await import('../game/storage.js');
+  const {realmSheet}=await import('../ui/realms.js');
+  const t=traveler(),legacy=decode(JSON.stringify(t.save));
+  assert.equal(realmProgress(legacy).id,'mortal');
+  assert.match(realmSheet(legacy),/0 \/ 145/);
+  assert.match(realmSheet(legacy),/0 \/ 70 phút/);
+  assert.throws(()=>decode(JSON.stringify({...legacy,realm:{id:'qi',insight:'unknown'}})),/không hợp lệ/);
+});

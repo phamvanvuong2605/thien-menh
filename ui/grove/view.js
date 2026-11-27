@@ -1,3 +1,4 @@
+import {realmRank} from '../../game/realms.js';
 import {autoModes} from '../../game/grove-auto.js';
 import {defaultGroveAuto,martialOf} from '../../game/martial.js';
 import {skillDescriptions} from './martial.js';
@@ -36,7 +37,7 @@ export function grove(s){
     '<header class="grove-title"><span class="eyebrow">TÂY LĨNH · NGOẠI VI THÔN</span><h1 id="grove-heading">Thanh Trúc Lâm</h1></header>'+
     '<div class="grove-top"><div class="grove-vitals"><img src="'+heroSrc(s.profile.avatar,'portrait',outfitOf(s.profile))+'" width="52" height="52" alt="">'+
     '<div><strong>'+esc(s.profile.name)+'</strong><div class="grove-hp"><progress data-grove-hp value="'+c.hp+'" max="'+c.hp+'" aria-label="Sinh mệnh"></progress><span data-grove-health>'+c.hp+' / '+c.hp+'</span></div>'+
-    '<small>Linh lực <b data-grove-spirit>'+c.spirit+'</b><span> · Cấp '+c.level+'</span></small><div data-grove-hero-effects>'+effectTag('ward')+'</div></div></div>'+
+    '<small>Linh lực <b data-grove-spirit>'+c.spirit+'</b><span> · Cấp '+c.level+'</span></small><small class="grove-rank">'+realmRank(s)+'</small><div data-grove-hero-effects>'+effectTag('ward')+'</div></div></div>'+
     '<div class="grove-roster" aria-label="Chọn mục tiêu">'+roster+'</div></div>'+
     '<div class="grove-utility"><button type="button" data-grove-auto title="'+autoModes[(martial.auto??defaultGroveAuto).mode]+'" aria-pressed="false" >Tự chiến<span> Tắt</span></button><button type="button" data-grove-back>Về làng</button></div>'+
     '<div class="grove-touch" aria-label="Điều khiển di chuyển">'+

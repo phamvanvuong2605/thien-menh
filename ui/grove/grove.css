@@ -105,3 +105,4 @@
 @media(max-width:600px){.grove-skills{grid-template-columns:repeat(3,minmax(0,1fr))}.grove-empty-slot{min-height:42px}}
 .martial-loadout fieldset{display:flex;gap:.45rem 1rem;flex-wrap:wrap;margin:.7rem 0;border:1px solid #72856682;border-radius:5px}
 .martial-loadout .martial-check{display:flex;align-items:center;gap:.35rem}
+.grove-rank{display:block;color:#ead3a6!important}
