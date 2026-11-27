@@ -1,0 +1,10 @@
+# Cân bằng ban đầu
+
+- EXP gốc của năm mức khó lần lượt là 10, 25, 50, 100 và 200. Ưu tiên nhân EXP với 0,9 / 1 / 1,2. Mục tiêu rất dễ hoặc dễ sau bốn mục tiêu nhỏ cùng ngày nhận 40% phần thưởng.
+- Linh thạch theo công thức `3 + 3 × bậc khó`, linh lực theo `6 + 2 × bậc khó` với bậc khó từ 0. Áp dụng hệ số giảm dần và làm tròn, tối thiểu 1 mỗi tài nguyên. Mỗi mục tiêu tăng một điểm thuộc tính lĩnh vực.
+- Cấp độ bằng `1 + floor(EXP / 75)`, tối đa 100. Cảnh giới Phiên 1 là Phàm Nhân.
+- Cấp 1 có 26 sinh mệnh, 5 công kích, 2 phòng ngự và 6 tốc độ. Mỗi cấp tăng 5 sinh mệnh, 3 công kích, 1 phòng ngự và 1 tốc độ. Thể chất tăng sinh mệnh và phòng ngự. Ý chí và Năng lực có thể tăng công kích. Tốc độ là thuộc tính hiển thị trong Phiên 1, lượt người chơi luôn đi trước.
+- Mộc Kiếm tăng 6 công kích. Đòn đánh lấy công kích trừ phòng ngự, tối thiểu 1. Kiếm Khí thêm 6 sát thương thô và tiêu 2 linh lực. Thủ thế giảm 3 sát thương thô gây ra và giảm 5 sát thương phản đòn.
+- Chi phí mở bốn trận lần lượt là 3, 5, 7 và 10 linh lực. Chi phí giữ nguyên khi rút lui. Chiến thắng đầu tiên mỗi ải thưởng 20 / 35 / 55 / 100 EXP và 8 / 14 / 22 / 40 linh thạch.
+- Phiên tập trung thưởng EXP bằng số phút (tối đa 30) và 1 linh lực mỗi 5 phút làm tròn lên (tối đa 10).
+- Linh thạch tích lũy trong phiên này. Chức năng tiêu linh thạch và cân bằng tăng cấp dài hạn nằm trong lộ trình tiếp theo.

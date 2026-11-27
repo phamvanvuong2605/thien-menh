@@ -1,0 +1,25 @@
+import {fields,items} from './content.js';
+import {totals} from './economy.js';
+export function inventory(s) {
+  const earned = Object.values(s.grants);
+  return [...new Set([
+    ...(earned.some(g=>g.type==='task') ? ['sword'] : []),
+    ...earned.map(g=>g.loot).filter(Boolean)
+  ])];
+}
+export function character(s) {
+  const resources=totals(s);
+  const level=Math.min(100,1+Math.floor(resources.xp/75));
+  const attributes=Object.fromEntries([...new Set(Object.values(fields))].map(field=>[field,1]));
+  for (const g of Object.values(s.grants)) if (g.type==='task') attributes[g.field]++;
+  const owned=inventory(s);
+  const equipped=Object.values(s.equipped).filter(id=>owned.includes(id)).map(id=>items[id]);
+  const bonus=stat=>equipped.filter(item=>item.stat===stat).reduce((sum,item)=>sum+item.power,0);
+  return { ...resources, spirit:Math.max(0,resources.spirit), level, attributes,
+    hp:26+(level-1)*5+(attributes['Thể chất']-1)*2,
+    attack:5+(level-1)*3+Math.floor((attributes['Năng lực']+attributes['Ý chí']-2)/2)+bonus('Công kích'),
+    defense:2+(level-1)+Math.floor((attributes['Thể chất']-1)/2)+bonus('Phòng ngự'),
+    speed:5+level+Math.floor((attributes['Ý chí']-1)/2),
+    xpInLevel:level===100?75:resources.xp%75
+  };
+}
