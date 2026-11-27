@@ -1,3 +1,4 @@
+import {phases,localPhase} from './world/climate.js';
 import {avatars} from '../game/content.js';
 
 export const icon = name => '<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/glyphs.svg#'+name+'"></use></svg>';
@@ -11,9 +12,6 @@ export function environment() {
     Array.from({length:12},(_,i)=>'<i style="--leaf-x:'+((i*31+7)%100)+'%;--leaf-delay:-'+(i*1.73).toFixed(1)+'s;--leaf-time:'+(11+i%5*3)+'s"></i>').join('')+'</div>';
 }
 export function lightOfDay(time=new Date()) {
-  const hour=time.getHours();
-  if (hour<5 || hour>=19) return ['night','Đêm','moon'];
-  if (hour<8) return ['dawn','Bình minh','sun'];
-  if (hour<17) return ['day','Ban ngày','sun'];
-  return ['dusk','Hoàng hôn','sun'];
+  const id=localPhase(time);
+  return [id,phases[id].label,phases[id].icon];
 }

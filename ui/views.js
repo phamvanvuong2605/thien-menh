@@ -1,3 +1,4 @@
+import {phases,skies} from './world/climate.js';
 import {avatars,difficulties,enemies,fields,items,periods,priorities} from '../game/content.js';
 import {character,inventory} from '../game/character.js';
 import {available,current,dailyProgress,today} from '../game/tasks.js';
@@ -64,7 +65,13 @@ export function characterPanel(s) {
     Object.entries(values).map(([label,n])=>'<div><dt>'+label+'</dt><dd>'+n+'</dd></div>').join('')+
     '</dl><div class="row-actions character-actions">'+button('Đóng','close')+'</div>';
 }
-export function home(s) {
+const labeledOptions=data=>Object.entries(data).map(([id,v])=>[id,v.label]);
+function landscapeOptions(p) {
+  return '<div class="setting-grid landscape-fields"><label>Thời gian trong làng<select data-pref="time">'+options([['local','Theo giờ địa phương'],...labeledOptions(phases)],p.time)+'</select></label>'+
+    '<label>Thời tiết<select data-pref="weather">'+options(labeledOptions(skies),p.weather)+'</select></label>'+
+    '<label>Hiệu ứng thời tiết<select data-pref="weatherFx">'+options([['full','Đầy đủ'],['light','Nhẹ'],['off','Tắt']],p.weatherFx)+'</select></label></div>';
+}
+export function home(s,prefs=normalizePrefs()) {
   const [hint,label,target]=tutorial(s);
   const p=dailyProgress(s);
   const c=character(s);
@@ -85,7 +92,7 @@ export function home(s) {
     button('−','world-zoom','data-i="-1" aria-label="Thu nhỏ cảnh" title="Thu nhỏ"')+
     button('+','world-zoom','data-i="1" aria-label="Phóng to cảnh" title="Phóng to"')+'</div></div>';
   return '<section class="hero world world-home village-world" data-world><canvas class="village-canvas" tabindex="0" role="img" aria-label="Cảnh isometric Thôn Khởi Nguyên" aria-describedby="world-help"></canvas>'+
-    '<div class="village-hud"><div class="hud-profile">'+profile(s,c,true)+'</div><div class="resources hud-resources">'+resources(c)+worldTime+'</div>'+
+    '<div class="village-hud"><div class="hud-profile">'+profile(s,c,true)+'</div><div class="resources hud-resources">'+resources(c)+'<details class="landscape-picker"><summary class="world-time" title="Chỉnh thời gian và thời tiết" aria-label="Chỉnh thời gian và thời tiết trong làng"><span data-world-time></span></summary><div class="landscape-popover"><strong data-world-weather></strong>'+landscapeOptions(prefs)+'</div></details></div>'+
     minimap+tracked+controls+menu(s,'home',true)+'</div></section>';
 }
 
@@ -165,6 +172,7 @@ export function settings(s,p=normalizePrefs()) {
   return headings('DỮ LIỆU CỤC BỘ','Cài đặt')+
     '<section class="panel block"><h2>Sao lưu tiến trình</h2><p>Tải tệp JSON để giữ một bản sao. Khi khôi phục, trò chơi giữ lại dữ liệu ngay trước lần nhập gần nhất.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Nhập bản sao','import')+button('Tải bản trước lần nhập','previous')+'</div></section>'+
     '<section class="panel block"><h2>Âm thanh</h2><div class="setting-grid"><label>Âm lượng <input data-pref="volume" type="range" min="0" max="100" value="'+p.volume+'"></label><label>Nền âm thanh<select data-pref="ambience">'+options([['off','Tắt'],['forest','Gió, suối và rừng'],['music','Nhạc nền'],['both','Thiên nhiên và nhạc nền']],p.ambience)+'</select></label></div>'+button(s.muted?'Bật âm thanh':'Tắt âm thanh','sound','aria-pressed="'+!s.muted+'"')+'</section>'+
+    '<section class="panel block"><h2>Thôn Khởi Nguyên</h2>'+landscapeOptions(p)+'</section>'+
     '<section class="panel block"><h2>Đồ họa</h2><div class="setting-grid"><label>Chuyển động<select data-pref="motion">'+options([['auto','Theo thiết bị'],['reduced','Giảm chuyển động']],p.motion)+'</select></label><label>Hiệu ứng đồ họa<select data-pref="detail">'+options([['auto','Tự động'],['light','Nhẹ'],['full','Đầy đủ']],p.detail)+'</select></label></div></section>';
 }
 export const views={home,tasks,bag,map,focus,log,settings};

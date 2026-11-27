@@ -75,3 +75,24 @@ test('cầu đá đi được còn lòng suối liền kề vẫn chặn',()=>{
   const result=travel({x:4.45,y:bridge.y},target);
   assert.ok(distance(result,target)<.16);
 });
+
+test('thợ rèn đến mọi ca và chỗ trú mưa qua các bước hợp lệ',async()=>{
+  const {newResident,updateResident}=await import('../ui/world/routines.js');
+  const place=places.find(p=>p.id==='forge');
+  const shifts=[
+    ['dawn','clear',[15.5,12.5]],['day','clear',[15.7,11.8]],
+    ['dusk','clear',[15.9,12.85]],['night','clear',[15.5,12.5]],
+    ['night','rain',[15.7,11.8]]
+  ];
+  for(const [start,sky] of shifts) for(const [phase,weather,[x,y]] of shifts){
+    const resident=newResident(place);
+    for(let i=0;i<400;i++)updateResident(resident,.04,start,sky);
+    let arrived=false;
+    for(let i=0;i<400;i++){
+      updateResident(resident,.04,phase,weather);
+      assert.ok(walkable(resident.pos));
+      if(resident.settled&&distance(resident.pos,{x,y})<.09)arrived=true;
+    }
+    assert.ok(arrived,start+' '+sky+' → '+phase+' '+weather);
+  }
+});

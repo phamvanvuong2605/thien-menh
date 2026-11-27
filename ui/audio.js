@@ -1,81 +1,169 @@
-let audio, master, forest, music, score;
-let settings={muted:true,volume:55,ambience:'off'};
-let armed=false;
+let audio, master, melodyBus, wildlifeBus, interval;
+let layers=[], score=0, armed=false, mixKey='';
+let settings={muted:true,volume:55,ambience:'off',phase:'day',weather:'clear'};
 const melodies=[[220,329.63,440],[196,293.66,392],[174.61,261.63,349.23],[196,293.66,440]];
 
-function tone(frequency, at, duration, volume, type='sine') {
+// Relative gains for three independently looping synthesized outdoor textures.
+const weatherMix={
+  clear:{wind:.25,water:.23,rain:0,wildlife:1},
+  cloudy:{wind:.46,water:.21,rain:0,wildlife:.72},
+  drizzle:{wind:.38,water:.28,rain:.22,wildlife:.46},
+  rain:{wind:.72,water:.36,rain:.76,wildlife:0},
+  fog:{wind:.10,water:.16,rain:0,wildlife:.34}
+};
+
+function gainBus(destination) {
+  const node=audio.createGain();
+  node.gain.value=0;
+  node.connect(destination);
+  return node;
+}
+
+function tone(frequency,at,duration,volume,type='sine',destination=master,endFrequency=frequency) {
   const voice=audio.createOscillator();
   const gain=audio.createGain();
   voice.type=type;
-  voice.frequency.value=frequency;
+  voice.frequency.setValueAtTime(frequency,at);
+  if (endFrequency!==frequency) voice.frequency.exponentialRampToValueAtTime(endFrequency,at+duration);
   gain.gain.setValueAtTime(.0001,at);
-  gain.gain.exponentialRampToValueAtTime(volume,at+.045);
+  gain.gain.exponentialRampToValueAtTime(volume,at+Math.min(.045,duration*.22));
   gain.gain.exponentialRampToValueAtTime(.0001,at+duration);
-  voice.connect(gain).connect(master);
+  voice.connect(gain).connect(destination);
+  voice.onended=()=>{voice.disconnect();gain.disconnect();};
   voice.start(at);
-  voice.stop(at+duration+.025);
+  voice.stop(at+duration+.01);
 }
-function startForest() {
-  const duration=4;
-  const buffer=audio.createBuffer(1,audio.sampleRate*duration,audio.sampleRate);
-  const samples=buffer.getChannelData(0);
-  let wind=0,stream=0;
-  for (let i=0;i<samples.length;i++) {
+
+const loopBuffers=new Map();
+function loopBuffer(kind,seconds) {
+  if (loopBuffers.has(kind)) return loopBuffers.get(kind);
+  const rate=22050;
+  const frames=Math.round(rate*seconds);
+  const overlap=800;
+  const raw=new Float32Array(frames+overlap);
+  let low=0,medium=0,last=0,patter=0;
+  for (let i=0;i<raw.length;i++) {
     const noise=Math.random()*2-1;
-    wind=.996*wind+.004*noise;
-    stream=.75*stream+.25*noise;
-    const phase=i/samples.length*2*Math.PI;
-    const seam=Math.min(1,i/800,(samples.length-i-1)/800);
-    samples[i]=seam*(wind*(.6+.35*Math.sin(phase))+.043*stream);
+    low+=.009*(noise-low);
+    medium+=.22*(noise-medium);
+    if (kind==='wind') {
+      const gust=.70+.18*Math.sin(i*.00013)+.12*Math.sin(i*.00027);
+      raw[i]=gust*(low*1.8+medium*.035);
+    } else if (kind==='water') {
+      const eddy=.65+.22*Math.sin(i*.00051)+.12*Math.sin(i*.00092);
+      raw[i]=eddy*((medium-low)*.54+noise*.055);
+    } else {
+      patter*=.991;
+      if (Math.random()<.0016) patter+=Math.random()*.43;
+      const splash=(.09+patter)*(noise-last*.46)+.25*medium;
+      raw[i]=splash/(1+Math.abs(splash)*.65);
+    }
+    last=noise;
   }
-  forest=audio.createBufferSource();
-  forest.buffer=buffer;
-  forest.loop=true;
-  forest.connect(master);
-  forest.start();
+  const buffer=audio.createBuffer(1,frames,rate);
+  const output=buffer.getChannelData(0);
+  output.set(raw.subarray(0,frames));
+  for (let i=0;i<overlap;i++) {
+    const blend=i/overlap;
+    output[i]=raw[frames+i]*(1-blend)+raw[i]*blend;
+  }
+  loopBuffers.set(kind,buffer);
+  return buffer;
 }
+
+function startNature() {
+  for (const [kind,duration] of [['wind',6.7],['water',5.3],['rain',4.7]]) {
+    const source=audio.createBufferSource();
+    source.buffer=loopBuffer(kind,duration);
+    source.loop=true;
+    const bus=gainBus(master);
+    source.connect(bus);
+    source.start();
+    layers.push({kind,source,bus});
+  }
+}
+function stopNature() {
+  for (const {source,bus} of layers) {
+    source.stop();source.disconnect();bus.disconnect();
+  }
+  layers=[];
+}
+
 function playAmbience() {
-  if (!audio || audio.state!=='running' || document.hidden || settings.muted) return;
-  const now=audio.currentTime+.045;
-  const verse=melodies[(score++)%melodies.length];
-  if (['both','music'].includes(settings.ambience)) verse.forEach((note,i)=>tone(note,now+i*.62,2.2,.035));
-  if (['both','forest'].includes(settings.ambience) && score%3===0) {
-    tone(1260,now+2, .2, .014);
-    tone(1510,now+2.23, .14, .012);
+  if (!audio||audio.state!=='running'||document.hidden||settings.muted) return;
+  const at=audio.currentTime+.06;
+  const verse=melodies[score%melodies.length];
+  score++;
+  if (['both','music'].includes(settings.ambience)) {
+    verse.forEach((note,i)=>tone(note,at+i*.62,2.2,.035,'sine',melodyBus));
+  }
+  const mix=weatherMix[settings.weather]??weatherMix.clear;
+  if (!layers.length||mix.wildlife===0) return;
+  if (settings.phase==='night'||(settings.phase==='dusk'&&score%2===0)) {
+    // A short stridulation phrase rather than a continuous high tone.
+    const base=2720+(score%3)*95;
+    for(let i=0;i<4;i++) tone(base,at+.09*i,.064,.006,'triangle',wildlifeBus,base+95);
+  } else {
+    const every=settings.phase==='dawn'?1:settings.phase==='dusk'?4:3;
+    if (score%every!==0) return;
+    const base=1450+(score%4)*130;
+    tone(base,at,.15,.017,'sine',wildlifeBus,base*1.34);
+    tone(base*1.22,at+.20,.20,.013,'sine',wildlifeBus,base*.91);
+    if (settings.phase==='dawn'&&score%2===1) tone(base*.82,at+.68,.16,.009,'sine',wildlifeBus,base*1.08);
   }
 }
+
+function applyMix(active) {
+  const nature=active&&['both','forest'].includes(settings.ambience);
+  const musical=active&&['both','music'].includes(settings.ambience);
+  const key=[active,settings.volume,settings.ambience,settings.phase,settings.weather].join('/');
+  if (mixKey===key) return;
+  const mix=weatherMix[settings.weather]??weatherMix.clear;
+  if (nature&&!layers.length) startNature();
+  if (!nature&&layers.length) stopNature();
+  const at=audio.currentTime;
+  for (const {kind,bus} of layers) {
+    const nightWind=(kind==='wind'&&settings.phase==='night') ? .67 : 1;
+    bus.gain.setTargetAtTime(mix[kind]*nightWind,at,.32);
+  }
+  master.gain.setTargetAtTime(active?settings.volume/100:0,at,.045);
+  melodyBus.gain.setTargetAtTime(musical?1:0,at,.045);
+  wildlifeBus.gain.setTargetAtTime(nature?mix.wildlife:0,at,.045);
+  if ((nature||musical)&&!interval) {
+    score=0;
+    playAmbience();
+    interval=setInterval(playAmbience,3300);
+  }
+  if (!nature&&!musical&&interval) {
+    clearInterval(interval);
+    interval=null;
+  }
+  mixKey=key;
+}
+
 export function configureAudio(next,gesture=false) {
   settings=next;
-  if (gesture && !settings.muted) armed=true;
-  if (!armed || (!audio && (settings.muted||document.hidden))) return;
+  const active=!settings.muted&&!document.hidden;
+  if (gesture&&active) armed=true;
+  if (!armed||(!audio&&!active)) return;
   try {
     if (!audio) {
       audio=new AudioContext();
-      master=audio.createGain();
-      master.gain.value=0;
-      master.connect(audio.destination);
+      master=gainBus(audio.destination);
+      melodyBus=gainBus(master);
+      wildlifeBus=gainBus(master);
     }
-    master.gain.setTargetAtTime(settings.muted?0:settings.volume/100,audio.currentTime,.045);
-    const active=!settings.muted&&!document.hidden;
-    if (active) void audio.resume().catch(()=>{});
-    else void audio.suspend().catch(()=>{});
-    const nature=active&&['both','forest'].includes(settings.ambience);
-    if (nature && !forest) startForest();
-    if (!nature && forest) { forest.stop(); forest.disconnect(); forest=null; }
-    const scoreOn=active&&settings.ambience!=='off';
-    if (scoreOn && !music) {
-      score=0;
-      playAmbience();
-      music=setInterval(playAmbience,3300);
-    }
-    if (!scoreOn && music) { clearInterval(music); music=null; }
-  } catch { /* Sound is optional. */ }
+    if (active&&audio.state!=='running') void audio.resume().catch(()=>{});
+    if (!active&&audio.state!=='suspended') void audio.suspend().catch(()=>{});
+    applyMix(active);
+  } catch { /* Visual feedback remains available on devices without Web Audio. */ }
 }
+
 export function cue(kind) {
-  if (!audio || document.hidden || settings.muted) return;
+  if (!audio||document.hidden||settings.muted) return;
   const notes={
-    click:[340], reward:[440,659.25,880], level:[392,523.25,659.25,783.99],
-    chest:[329.63,440,587.33,880], strike:[150,222]
+    click:[340],reward:[440,659.25,880],level:[392,523.25,659.25,783.99],
+    chest:[329.63,440,587.33,880],strike:[150,222]
   }[kind];
   if (!notes) return;
   const at=audio.currentTime+.015;

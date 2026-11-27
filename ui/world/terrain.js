@@ -1,7 +1,9 @@
-import {SIZE,bridge,project,streamBank,waterAt} from './layout.js';
+import {SIZE,bridge,project} from './layout.js';
+import {propImage} from './lighting.js';
+import {drawRiverBed,riverPath} from './water.js';
 import {cinematic,ready} from './artwork.js';
 
-const materialNames=['vista','moss','stone','water','cliff'];
+const materialNames=['vista','moss-quilt','stone-quilt','water-quilt','cliff'];
 const X=-1344,Y=-360,W=2688,H=1690;
 let baked,bakedSources=-1;
 function polygon(ctx,points){
@@ -12,27 +14,14 @@ function polygon(ctx,points){
   });
   ctx.closePath();
 }
-function texture(ctx,img,size,color){
-  ctx.fillStyle=color;
+function texture(ctx,img,color){
+  ctx.fillStyle=ready(img)?ctx.createPattern(img,'repeat'):color;
   ctx.fillRect(X,Y,W,H);
-  if(!ready(img))return;
-  // Mirror alternating samples so adjacent texture edges share the same pixels.
-  for(let y=Math.floor(Y/size);y*size<Y+H;y++)for(let x=Math.floor(X/size);x*size<X+W;x++){
-    ctx.save();
-    ctx.translate((x+Math.abs(x%2))*size,(y+Math.abs(y%2))*size);
-    ctx.scale(x%2?-1:1,y%2?-1:1);
-    ctx.drawImage(img,0,0,size+.6,size+.6);
-    ctx.restore();
-  }
 }
 const groundEdge=[
   [-2,3],[1,-1],[8,-2],[13,-.8],[18,-2],[23,1],[26,5],[24.5,10],
   [25,15],[23.4,22],[19,25],[13,24],[9,25.3],[4,23.8],[-.7,23.4],
   [-3,19],[-2,14],[-3.8,9]
-];
-const riverShape=[
-  ...streamBank.map(([y,x])=>[x,y]),
-  ...streamBank.toReversed().map(([y,,x])=>[x,y])
 ];
 const paths=[
   {width:103,points:[[12.8,24.5],[12.3,22.2],[11.9,20.9],[12,18.6],[11.6,16.8],[11.1,14.6],[11.5,12],[11.2,10],[11.4,8.4],[10.9,7.1]]},
@@ -50,32 +39,88 @@ function roadLine(ctx,points){
   const last=p.at(-1);
   ctx.lineTo(last.x,last.y);
 }
+function hash(n){
+  const v=Math.sin(n*123.74+.31)*8152.43;
+  return v-Math.floor(v);
+}
+// Follow the same midpoint Bézier segments used to stroke the road. Marking a
+// separate polyline makes tufts float into the path at bends.
+function pathEdges(points,width,mark){
+  const p=points.map(([x,y])=>project(x,y));
+  let from=p[0],index=0;
+  for(let i=1;i<p.length;i++){
+    const ctrl=p[i],next=p[i+1];
+    const to=next?{x:(ctrl.x+next.x)/2,y:(ctrl.y+next.y)/2}:ctrl;
+    const steps=Math.max(2,Math.ceil(Math.hypot(to.x-from.x,to.y-from.y)/3.2));
+    for(let j=0;j<steps;j++){
+      const t=j/steps,k=1-t;
+      const x=k*k*from.x+2*k*t*ctrl.x+t*t*to.x;
+      const y=k*k*from.y+2*k*t*ctrl.y+t*t*to.y;
+      const dx=k*(ctrl.x-from.x)+t*(to.x-ctrl.x);
+      const dy=k*(ctrl.y-from.y)+t*(to.y-ctrl.y);
+      const d=Math.hypot(dx,dy)||1;
+      for(const sign of [-1,1]){
+        const r=(width/2+(hash(index+.4)-.5)*7)*sign;
+        mark(x-dy/d*r,y+dx/d*r,index++);
+      }
+    }
+    from=to;
+  }
+}
 function revealRoads(ctx,stone) {
   const start=project(11.45,11.6);
-  function strokes(mult){
-    ctx.lineCap='round';ctx.lineJoin='round';
-    for(const path of paths) {roadLine(ctx,path.points);ctx.lineWidth=path.width*mult;ctx.stroke();}
-    ctx.beginPath();ctx.ellipse(start.x,start.y,133*mult,73*mult,-.06,0,Math.PI*2);ctx.fill();
-  }
-  ctx.save();
-  ctx.strokeStyle='#39382a91';ctx.fillStyle='#39382a91';
-  strokes(1.095);ctx.restore();
-  const mask=document.createElement('canvas');
-  mask.width=W;mask.height=H;
-  const m=mask.getContext('2d');
-  m.translate(-X,-Y);texture(m,stone,195,'#a08c6a');
-  m.globalCompositeOperation='destination-in';
-  // All path shapes form one opaque mask, avoiding dark seams where roads cross.
+  const locations=paths.flatMap(path=>path.points.map(([x,y])=>project(x,y)));
+  // The full terrain plate includes distant scenery. Only allocate the road
+  // material and alpha mask around the strokes (and the courtyard).
+  const left=Math.floor(Math.min(start.x-133,...locations.map(p=>p.x-60))-5);
+  const top=Math.floor(Math.min(start.y-73,...locations.map(p=>p.y-60))-5);
+  const width=Math.ceil(Math.max(start.x+133,...locations.map(p=>p.x+60))-left+5);
+  const height=Math.ceil(Math.max(start.y+73,...locations.map(p=>p.y+60))-top+5);
+  const material=document.createElement('canvas');
+  material.width=width;material.height=height;
+  const m=material.getContext('2d');
+  m.translate(-left,-top);texture(m,stone,'#9c9276');
   const shape=document.createElement('canvas');
-  shape.width=W;shape.height=H;
+  shape.width=width;shape.height=height;
   const s=shape.getContext('2d');
-  s.translate(-X,-Y);s.fillStyle='#000';s.strokeStyle='#000';
+  s.translate(-left,-top);s.lineJoin='round';s.lineCap='round';
+  // A narrow feather reveals real earth below loose and missing stones.
+  s.filter='blur(2.6px)';
   for(const path of paths){
-    roadLine(s,path.points);s.lineCap='round';s.lineJoin='round';s.lineWidth=path.width;s.stroke();
+    roadLine(s,path.points);s.lineWidth=path.width;s.stroke();
   }
   s.beginPath();s.ellipse(start.x,start.y,133,73,-.06,0,Math.PI*2);s.fill();
-  m.setTransform(1,0,0,1,0,0);m.drawImage(shape,0,0);
-  ctx.drawImage(mask,X,Y);
+  s.filter='none';
+  s.globalCompositeOperation='destination-out';
+  const edgeMarks=[];
+  const nick=(x,y,i)=>{
+    const clustered=.5+.5*Math.sin(x*.039+y*.025);
+    const r=1.3+hash(i+.5)*5.5*clustered;
+    s.fillStyle='rgba(0,0,0,'+(.28+.61*hash(i+.7))+')';
+    s.beginPath();s.ellipse(x,y,r*1.38,r*.72,-.26,0,Math.PI*2);s.fill();
+    if(hash(i+6.31)<.13*clustered)edgeMarks.push({x,y,r});
+  };
+  for(const path of paths)pathEdges(path.points,path.width,nick);
+  for(let i=0;i<240;i++){
+    const a=i/240*Math.PI*2,rad=hash(i+.3)*.043+.978;
+    nick(start.x+Math.cos(a)*133*rad,start.y+Math.sin(a)*73*rad,i);
+  }
+  // Fractures have a little loam and thin, short blades in the shoulder.
+  for(const {x,y,r} of edgeMarks){
+    ctx.fillStyle='#534e3766';ctx.beginPath();ctx.ellipse(x,y,r*1.8,r*.63,-.23,0,Math.PI*2);ctx.fill();
+  }
+  m.globalCompositeOperation='destination-in';m.setTransform(1,0,0,1,0,0);m.drawImage(shape,0,0);
+  ctx.drawImage(material,left,top);
+  ctx.lineWidth=.86;ctx.strokeStyle='#7b845acf';
+  for(const {x,y,r} of edgeMarks){
+    ctx.beginPath();ctx.moveTo(x-r*.53,y-r*.47);ctx.lineTo(x,y);ctx.lineTo(x+r*.26,y-r*.68);ctx.stroke();
+  }
+  // Scuffed earth at the stair landing ties the separate step sprite to the lane.
+  const foot=project(10.7,7.88);
+  ctx.save();ctx.translate(foot.x,foot.y);ctx.scale(1,.29);
+  const contact=ctx.createRadialGradient(0,0,2,0,0,48);
+  contact.addColorStop(0,'#4a4d3b62');contact.addColorStop(1,'#66654800');
+  ctx.fillStyle=contact;ctx.fillRect(-48,-48,96,96);ctx.restore();
 }
 export function terrain() {
   const layers=materialNames.map(cinematic);
@@ -94,21 +139,31 @@ export function terrain() {
   land.width=W;land.height=H;
   const g=land.getContext('2d');
   g.translate(-X,-Y);
-  g.save();texture(g,moss,440,'#536347');
+  g.save();texture(g,moss,'#596a4c');
   const sun=g.createLinearGradient(-530,100,650,900);
-  sun.addColorStop(0,'#e9c28031');sun.addColorStop(.52,'#00000000');sun.addColorStop(1,'#0d2e36a6');
+  sun.addColorStop(0,'#e9c28031');sun.addColorStop(.52,'#00000000');sun.addColorStop(1,'#1c444c53');
   g.fillStyle=sun;g.fillRect(X,Y,W,H);g.restore();
 
   // The same surveyed banks define the drawn water and the collision map.
-  g.save();polygon(g,riverShape);g.lineWidth=24;g.strokeStyle='#66674798';g.stroke();
-  g.lineWidth=9;g.strokeStyle='#343c31bc';g.stroke();g.clip();
-  texture(g,water,435,'#28545b');
+  g.save();riverPath(g);g.lineJoin='round';
+  g.lineWidth=17;g.strokeStyle='#707b5c5a';g.stroke();
+  g.lineWidth=5;g.strokeStyle='#45594594';g.stroke();g.clip();
+  texture(g,water,'#386871');
   const current=g.createLinearGradient(-820,250,-370,570);
-  current.addColorStop(0,'#1b384b65');current.addColorStop(.46,'#8fdac025');current.addColorStop(1,'#0a343e55');
+  current.addColorStop(0,'#16384755');current.addColorStop(.46,'#80c3ae32');current.addColorStop(1,'#19565c42');
   g.fillStyle=current;g.fillRect(X,Y,W,H);g.restore();
-  g.save();
-  polygon(g,[[1.05,7.8],[2.4,7.08],[4.5,7.1],[4.93,8.4],[4.1,9.3],[3.45,8.15],[1.3,8.86]]);
-  g.clip();texture(g,cliff,550,'#65634f');g.restore();
+  drawRiverBed(g);
+  // The waterfall already includes its cliff. Restrict the supplemental
+  // shale to a short, feathered ledge behind it.
+  if(ready(cliff)){
+    const p=project(2.55,7.7);
+    const shelf=document.createElement('canvas');shelf.width=166;shelf.height=68;
+    const c=shelf.getContext('2d');c.drawImage(cliff,0,0,166,68);
+    c.globalCompositeOperation='destination-in';c.scale(1,68/166);
+    const edge=c.createRadialGradient(83,83,15,83,83,82);
+    edge.addColorStop(0,'#fff');edge.addColorStop(1,'#fff0');c.fillStyle=edge;c.fillRect(0,0,166,166);
+    g.drawImage(shelf,p.x-83,p.y-43);
+  }
   revealRoads(g,stone);
 
   if(ready(vista)){
@@ -139,27 +194,12 @@ export function mapTerrain(ctx){
   const w=SIZE*86,h=SIZE*46;
   ctx.drawImage(ground,-X-w/2,-Y,w,h,-w/2,0,w,h);
 }
-export function waterDetail(ctx,time) {
-  for(let y=8;y<20;y+=.44)for(let x=1.8;x<4;x+=.55){
-    if(!waterAt(x,y))continue;
-    const p=project(x,y);
-    const wave=Math.sin(time*1.5+y*.6+x*2);
-    ctx.strokeStyle='rgba(178,227,211,'+(.11+.16*wave*wave)+')';ctx.lineWidth=.8;
-    ctx.beginPath();ctx.moveTo(p.x-8,p.y);ctx.quadraticCurveTo(p.x,p.y+2+wave,p.x+8,p.y-1);ctx.stroke();
-  }
-  const p=project(2.69,8.2);
-  for(let i=0;i<7;i++){
-    const n=(time*.68+i*.146)%1;
-    ctx.strokeStyle='rgba(220,248,233,'+(.32*(1-n))+')';ctx.lineWidth=.8;
-    ctx.beginPath();ctx.ellipse(p.x,p.y+n*12,6+n*14,3+n*4,0,0,Math.PI*2);ctx.stroke();
-  }
-}
-export function drawBridge(ctx){
+export function drawBridge(ctx,phase='day'){
   const p=project(bridge.x,bridge.y);
   const img=cinematic('bridge');
   if(ready(img)){
     const w=168,h=w*img.naturalHeight/img.naturalWidth;
-    ctx.drawImage(img,p.x-w/2,p.y-h*.64,w,h);
+    ctx.drawImage(propImage(img,phase),p.x-w/2,p.y-h*.64,w,h);
   }else{
     ctx.strokeStyle='#ae9d7d';ctx.lineWidth=27;
     roadLine(ctx,[[1.1,bridge.y],[2.7,bridge.y],[4.4,bridge.y]]);

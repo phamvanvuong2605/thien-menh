@@ -44,7 +44,7 @@ test('hiệu ứng chỉ lấy chênh lệch của giao dịch đã ghi, rương
 });
 test('thiết lập đồ họa đọc riêng với bản lưu cũ và xử lý dữ liệu sai',()=>{
   assert.deepEqual(normalizePrefs({volume:-1,motion:'unknown',detail:'light'}),{
-    motion:'auto',detail:'light',volume:55,ambience:'off'
+    motion:'auto',detail:'light',volume:55,ambience:'off',time:'local',weather:'clear',weatherFx:'full'
   });
   assert.equal(readPrefs({getItem:key=>key===PREF_KEY?'{"volume":21,"ambience":"both"}':null}).volume,21);
   assert.equal(readPrefs({getItem:()=>'{'}).ambience,'off');

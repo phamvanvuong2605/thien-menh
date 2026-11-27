@@ -1,80 +1,120 @@
-export function shadow(ctx,rx,ry,opacity=.42) {
-  const glow=ctx.createRadialGradient(0,0,1,0,0,rx);
-  glow.addColorStop(0,'rgba(12,25,22,'+opacity+')');
-  glow.addColorStop(1,'rgba(12,25,22,0)');
-  ctx.save();
-  ctx.scale(1,ry/rx);ctx.fillStyle=glow;ctx.fillRect(-rx,-rx,rx*2,rx*2);
-  ctx.restore();
-}
-const shadows=new WeakMap();
-function projectedShadow(img) {
-  if(shadows.has(img))return shadows.get(img);
-  const w=img.naturalWidth,h=img.naturalHeight,padding=12;
-  const silhouette=document.createElement('canvas');
-  silhouette.width=w;silhouette.height=h;
-  const source=silhouette.getContext('2d');
-  source.drawImage(img,0,0);source.globalCompositeOperation='source-in';
-  source.fillStyle='#152121';source.fillRect(0,0,w,h);
+import {phases,skies} from './climate.js';
 
+export function pool(ctx,x,y,rx,ry,color,strength) {
+  if(strength<.01) return;
+  ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);
+  const g=ctx.createRadialGradient(0,0,0,0,0,1);
+  g.addColorStop(0,color);g.addColorStop(1,color+'00');
+  ctx.globalAlpha*=strength;ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
+}
+export function shadow(ctx,rx,ry,opacity=.42) {
+  pool(ctx,0,0,rx,ry,'#121e25',opacity);
+}
+
+const shadowImages=new WeakMap();
+function silhouette(img) {
+  if(shadowImages.has(img))return shadowImages.get(img);
   const plate=document.createElement('canvas');
-  plate.width=Math.ceil(w+h*.51+padding*2);
-  plate.height=Math.ceil(w*.12+h*.27+padding*2);
-  const shadow=plate.getContext('2d');
-  const x=padding+w/2,y=padding+w*.06;
-  shadow.translate(x,y);
-  shadow.filter='blur(4px)';
-  shadow.transform(1,.12,-.51,-.27,0,0);
-  shadow.drawImage(silhouette,-w/2,-h,w,h);
-  const value={plate,x,y};shadows.set(img,value);
-  return value;
+  plate.width=Math.min(340,img.naturalWidth);
+  plate.height=Math.round(plate.width*img.naturalHeight/img.naturalWidth);
+  const c=plate.getContext('2d');
+  c.drawImage(img,0,0,plate.width,plate.height);
+  c.globalCompositeOperation='source-in';
+  c.fillStyle='#14202a';c.fillRect(0,0,plate.width,plate.height);
+  shadowImages.set(img,plate);
+  return plate;
 }
-export function castShadow(ctx,img,width,night){
-  const {plate,x,y}=projectedShadow(img);
-  const scale=width/img.naturalWidth;
+export function castShadow(ctx,img,width,phase,weather) {
+  const light=phases[phase],sky=skies[weather];
+  const h=width*img.naturalHeight/img.naturalWidth;
   ctx.save();
-  ctx.globalAlpha=night?.19:.31;
-  ctx.drawImage(plate,-x*scale,-y*scale,plate.width*scale,plate.height*scale);
-  ctx.restore();
+  ctx.globalAlpha=light.shadow*(1-sky.cover*.74);
+  ctx.transform(1,.04,-.46*light.length,-.22*light.length,0,0);
+  ctx.drawImage(silhouette(img),-width/2,-h,width,h);ctx.restore();
 }
-function radial(ctx,x,y,r,inner,outer='#00000000'){
-  const light=ctx.createRadialGradient(x,y,0,x,y,r);
-  light.addColorStop(0,inner);light.addColorStop(1,outer);
-  ctx.fillStyle=light;
-}
-const grades={
-  night:{shade:'#10243e65',beam:'#abb5e31b',mist:'#c4e1eb20'},
-  dawn:{shade:'#49424e14',beam:'#ffe0aa54',mist:'#e1f1e42f'},
-  day:{shade:'#18333412',beam:'#e3c88d37',mist:'#c1dedc24'},
-  dusk:{shade:'#2f233530',beam:'#ffc78842',mist:'#d1cedd27'}
+// Sprite-local measurements, from the upper-left of each unscaled painting.
+const fixtures={
+  hall:[[.278,.602],[.563,.612]],
+  home:[[.548,.548],[.275,.591,'window'],[.790,.586,'window']],
+  forge:[[.208,.486],[.735,.648,'fire']],
+  shrine:[[.916,.488]],gate:[[.343,.526],[.622,.526]],market:[[.084,.479]]
 };
-export function atmosphere(ctx,w,h,light,time,rich){
-  const {shade,beam,mist}=grades[light]??grades.day;
-  ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
-  if(rich){
-    ctx.save();ctx.scale(1,.42);
-    radial(ctx,w*.38+Math.sin(time*.13)*w*.14,h*.13/.42,w*.66,mist);
-    ctx.fillRect(0,0,w,h/.42);ctx.restore();
-    if(light!=='night'){
-      const lightRay=ctx.createLinearGradient(w*.14,0,w*.49,h*.65);
-      lightRay.addColorStop(0,'#ffe3a624');lightRay.addColorStop(1,'#ffe3a600');
-      ctx.fillStyle=lightRay;
-      for(const [a,b] of [[.13,.23],[.29,.34]]){
-        ctx.beginPath();ctx.moveTo(w*a,-h*.1);ctx.lineTo(w*b,-h*.1);
-        ctx.lineTo(w*(b+.34),h*.69);ctx.lineTo(w*(a+.27),h*.69);ctx.closePath();ctx.fill();
-      }
+export function fixtureLight(ctx,art,w,h,phase,time,onGround=false) {
+  const lamps=fixtures[art];if(!lamps)return;
+  ctx.save();ctx.globalCompositeOperation='screen';
+  for(const [u,v,kind] of lamps){
+    const fire=kind==='fire',window=kind==='window';
+    const energy=(fire?.50+phases[phase].lamps*.40:phases[phase].lamps)*(1+.035*Math.sin(time*(fire?5:1.7)+u*16));
+    const x=(u-.5)*w,y=(v-1)*h;
+    if(onGround){
+      pool(ctx,x-3,2,w*(fire?.27:.20),h*.067,fire?'#ffa247':'#ffd083',energy*.38);
+    } else {
+      pool(ctx,x,y,w*(fire?.12:.085),h*.105,'#ffb652',energy*.57);
+      if(window){
+        ctx.save();ctx.globalAlpha*=energy*.68;ctx.fillStyle='#efaf60';
+        // Three slats retain the original wooden mullions.
+        for(let i=-1;i<=1;i++)ctx.fillRect(x+i*w*.016,y-h*.027,w*.009,h*.054);
+        ctx.restore();
+      }else pool(ctx,x,y,w*.027,h*.045,'#fff0ae',energy*.95);
     }
   }
-  radial(ctx,w*.11,h*.01,w*.72,beam);
-  ctx.fillRect(0,0,w,h);
-  const vignette=ctx.createRadialGradient(w*.5,h*.46,Math.min(w,h)*.22,w*.5,h*.46,Math.max(w,h)*.69);
-  vignette.addColorStop(0,'#0a1c1b00');vignette.addColorStop(.54,'#0a1c1b12');vignette.addColorStop(1,'#07131393');
-  ctx.fillStyle=vignette;ctx.fillRect(0,0,w,h);
+  ctx.restore();
 }
-export function drawEmbers(ctx,w,h,time){
-  for(let i=0;i<13;i++){
-    const x=(i*213.37+time*(6+i%4))%w;
-    const y=(i*78.23+Math.sin(time*.72+i)*19+h)%h;
-    ctx.fillStyle='rgba(249,218,153,'+(.14+.15*Math.sin(time+i)**2)+')';
-    ctx.beginPath();ctx.ellipse(x,y,1.2,.65,.5,0,Math.PI*2);ctx.fill();
+export function groundLight(ctx,phase,weather,time) {
+  const p=phases[phase],s=skies[weather];
+  ctx.save();
+  ctx.globalAlpha=p.mix;
+  ctx.fillStyle=p.ambient;ctx.fillRect(-1400,-420,2800,1840);
+  ctx.globalAlpha=s.cover*.22;ctx.fillStyle='#435765';ctx.fillRect(-1400,-420,2800,1840);
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='screen';
+  pool(ctx,-125,443,465,121,p.light,(1-s.cover)*(.11+(phase==='dusk'?.08:0)));
+  pool(ctx,185,358,242,67,p.light,(1-s.cover)*.14);
+  ctx.globalCompositeOperation='source-over';
+  // Far bank and distant foothills retain the deepest atmospheric perspective.
+  const mist=ctx.createLinearGradient(0,-250,0,420);
+  const mistColor=phase==='night'?'#9eb1cb':phase==='dusk'?'#ffd2a1':'#d8efeb';
+  mist.addColorStop(0,mistColor);mist.addColorStop(1,mistColor+'00');
+  ctx.globalAlpha=.13+s.mist*.42+(phase==='dawn'?.19:0);ctx.fillStyle=mist;
+  ctx.fillRect(-1400,-360,2800,800);
+  ctx.globalAlpha=1;
+  if(s.cover){
+    const drift=Math.sin(time*.09)*95;
+    pool(ctx,-230+drift,450,300,105,'#253941',s.cover*.22);
+    pool(ctx,310+drift,765,355,150,'#263744',s.cover*.24);
   }
+  ctx.restore();
+}
+
+const litSprites=new WeakMap();
+export function propImage(img,phase) {
+  if(phase==='day')return img;
+  let cache=litSprites.get(img);
+  if(!cache){cache=new Map();litSprites.set(img,cache);}
+  if(cache.has(phase))return cache.get(phase);
+  const plate=document.createElement('canvas');
+  plate.width=Math.min(560,img.naturalWidth);
+  plate.height=Math.round(plate.width*img.naturalHeight/img.naturalWidth);
+  const c=plate.getContext('2d');
+  c.drawImage(img,0,0,plate.width,plate.height);
+  c.globalCompositeOperation='source-atop';
+  const wash=c.createLinearGradient(0,0,plate.width,plate.height);
+  if(phase==='night'){
+    wash.addColorStop(0,'#7895aa55');wash.addColorStop(.38,'#1629518a');wash.addColorStop(1,'#0c193ba8');
+  }else{
+    wash.addColorStop(0,phase==='dawn'?'#ffdc8c29':'#ffc27e55');
+    wash.addColorStop(1,phase==='dawn'?'#64799116':'#3c32454a');
+  }
+  c.fillStyle=wash;c.fillRect(0,0,plate.width,plate.height);cache.set(phase,plate);
+  return plate;
+}
+
+export function canopyLight(ctx,x,y,width,phase,weather,t) {
+  if(phase==='night')return;
+  ctx.save();ctx.translate(x,y);ctx.globalCompositeOperation='screen';
+  const strength=(1-skies[weather].cover)*(phase==='dusk'?.16:.12);
+  for(let i=0;i<9;i++){
+    const spread=Math.sin(i*37+x)*width*.22;
+    pool(ctx,spread+width*.22+Math.sin(t+i)*1.4,i*2-11,4+i%4*2,1.5+i%3,phases[phase].light,strength);
+  }
+  ctx.restore();
 }

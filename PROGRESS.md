@@ -42,3 +42,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - 21 kiểm thử qua, gồm đường đi qua cầu, va chạm dưới suối, tiếp cận các điểm và đọc bản lưu. Kiểm tra riêng vòng lặp dựng hình Canvas ở 1920 × 1080, 1366 × 768 và 390 × 690, có mô phỏng phím, mở tương tác và đổi zoom.
 - Cổng Sites preview vẫn hết thời gian chờ chuyển tiếp. Ảnh dựng Canvas không gồm HUD trình duyệt. Chưa xác minh đầy đủ hiệu năng trên thiết bị thật hoặc chụp ảnh giao diện toàn trình duyệt.
 - Chu kỳ bước lữ khách có hai khung ở hướng ba phần tư phía trước; hướng sau và NPC lúc đi dùng tư thế kết hợp chuyển động nhẹ. Chạy dùng chung khung đi. Phiên này ưu tiên nghỉ, đi và thiền; chưa thêm bộ rút kiếm hoặc tấn công riêng.
+
+# Phiên 2.4 · Mốc sửa cảnh làng
+
+- `pre-v0.2.4` trỏ tới bản 0.2.3. Tiếp tục phần Canvas, thời tiết, âm nền, HUD và địa hình của phiên trước.
+- Cầu đá đã nhận bảng ánh sáng theo buổi. Đổi điểm trực đèn của thợ rèn sang lối cạnh băng ghế; kiểm tra 25 lần chuyển giữa ca ngày, đêm và trú mưa, đồng thời xác nhận va chạm từng bước.
+- 23 kiểm thử qua. Kịch bản Canvas chạy di chuyển, mở bảng mục tiêu, đổi zoom và dựng lại ở ba kích thước. Nhóm hoạt ảnh lữ khách sẽ được kiểm tra và nối vào cảnh ở mốc tiếp theo.

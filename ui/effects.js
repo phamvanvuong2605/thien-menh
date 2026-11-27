@@ -1,6 +1,7 @@
+import {climate,phases,skies} from './world/climate.js';
 import {character,inventory} from '../game/character.js';
 import {items} from '../game/content.js';
-import {art,icon,lightOfDay} from './art.js';
+import {art,icon} from './art.js';
 
 const systemMotion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 let queuedPointer=0;
@@ -41,13 +42,16 @@ export function watchMotion(onChange) {
     }
   });
 }
-export function setWorldTime(now=new Date()) {
-  const [period,label,symbol]=lightOfDay(now);
+export function setWorldTime(now=new Date(),prefs={}) {
+  const {phase,weather}=climate(prefs,now);
   for (const frame of document.querySelectorAll('[data-world],.focus')) {
-    if (frame.dataset.light===period) continue;
-    frame.dataset.light=period;
+    frame.dataset.light=phase;
+    frame.dataset.weather=weather;
+    frame.dataset.weatherFx=prefs.weatherFx??'full';
     const time=frame.querySelector('[data-world-time]');
-    if (time) time.innerHTML=icon(symbol)+' '+label;
+    if (time) time.innerHTML=icon(phases[phase].icon)+' '+phases[phase].label;
+    const sky=frame.querySelector('[data-world-weather]');
+    if (sky) sky.innerHTML=icon(weather)+' '+skies[weather].label;
   }
 }
 export function rewardChanges(before,after) {

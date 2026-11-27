@@ -1,5 +1,11 @@
 # Lịch sử cập nhật
 
+## 0.2.4 · Cảnh làng sống động
+
+- Thêm bốn buổi, năm kiểu thời tiết, âm nền theo cảnh và lịch trình cho cư dân.
+- Tinh chỉnh nền đá, suối, đèn cửa và bóng cây. Cầu đá nhận ánh sáng theo buổi.
+- Sửa điểm trực đèn khiến thợ rèn mắc kẹt khi đổi ca.
+
 ## 0.2.3 · Đại tu mỹ thuật Thôn Khởi Nguyên
 
 - Thay nền kẻ ô bằng cảnh núi, địa hình pha lớp, sân đình, đường cong, suối và cầu.
