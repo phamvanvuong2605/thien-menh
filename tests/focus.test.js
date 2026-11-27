@@ -111,3 +111,42 @@ test('phần thưởng theo tổng phút ngày có trần và không tăng do ch
   assert.equal(Object.values(s.grants).reduce((sum,g)=>sum+g.spirit,0),one.spirit);
   assert.deepEqual(focusReward(s,120,day),{xp:0,spirit:0});
 });
+
+test('tab nền còn sống có thể xác nhận mốc sau khi trình duyệt giảm tần suất',()=>{
+  const g=run();
+  g.send('focusStart',{minutes:15});
+  g.send('tick',{},60);
+  assert.equal(g.state.timer.elapsed,60000);
+  assert.equal(g.state.timer.status,'running');
+  g.send('tick',{},65,'another');
+  assert.equal(g.state.timer.elapsed,60000);
+  g.send('tick',{},121);
+  assert.equal(g.state.timer.elapsed,121000);
+  assert.equal(g.state.seconds,0);
+});
+
+test('danh hiệu tích lũy mở từ thời gian đã xác nhận cả ở bản lưu cũ',async()=>{
+  const {identityProgress}=await import('../game/identity.js');
+  const legacy={...avatar(),seconds:3600*25};
+  const identity=identityProgress(decode(JSON.stringify(legacy)));
+  assert.equal(identity.title,'Trúc Tâm');
+  assert.deepEqual(identity.achieved.filter(id=>id.startsWith('focus-')),['focus-1','focus-5','focus-10','focus-25']);
+  const g=run(legacy);
+  g.send('rest',{minutes:5});
+  g.send('focusEnd',{},10);
+  assert.equal(identityProgress(g.state).title,'Trúc Tâm');
+});
+
+test('giao diện Bế quan có đường vào cấp 1, liên kết và xem lại thời gian ngắt',async()=>{
+  const {views}=await import('../ui/views.js');
+  const g=run();
+  assert.match(views.home(g.state),/data-target="focus"/);
+  assert.match(views.focus(g.state),/90 phút/);
+  assert.match(views.focus(g.state),/Ngộ đạo/);
+  g.send('focusStart',{minutes:25});
+  g.send('tick',{},780,'restored');
+  const screen=views.focus(g.state,{}, {client:'restored'});
+  assert.match(screen,/Xác nhận thời gian/);
+  assert.match(screen,/name="extra"[^>]+value="0"/);
+  assert.match(screen,/Tiếp tục từ mốc đã lưu/);
+});

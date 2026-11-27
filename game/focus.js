@@ -3,7 +3,7 @@ import {advanceFocusTask} from './journey.js';
 import {available,current,cycle,dayDate,modeOf,safeId,today} from './tasks.js';
 
 export const CHECKPOINT_MS=5000;
-export const MAX_GAP_MS=20000;
+export const MAX_GAP_MS=75000;
 const MINUTE=60000;
 export const focusPlan=s=>s.focusPlan??{mode:'pomodoro',rest:5};
 export const focusRunning=t=>t?.status==='running';
@@ -38,7 +38,7 @@ function resume(t,now,client){
 function review(t,now,uncertain=0){
   t.status='review';
   t.uncertain=uncertain;
-  t.finished=now;
+  t.finished=Math.max(1,now);
   t.owner='';
 }
 function migrateOldTimer(t,now){
@@ -51,7 +51,7 @@ function checkpoint(t,now){
     const possible=Math.max(0,Math.min(t.end,now)-t.at);
     if(t.phase==='rest'){
       t.status='paused';t.owner='';
-    }else review(t,now,possible);
+    }else review(t,Math.min(t.end,now),possible);
     return;
   }
   t.elapsed=checkedMilliseconds(t,now);
@@ -94,7 +94,7 @@ export function focusReward(s,freeMinutes,day){
     spirit:Math.min(after.spirit-before.spirit,Math.max(0,16-prior.reduce((n,g)=>n+g.spirit,0)))
   };
 }
-function confirm(s,t,action,d){
+function confirm(s,t,action){
   if(t.phase!=='focus'||t.status!=='review')throw Error('Hãy kết thúc phiên trước khi xác nhận.');
   const extra=Number(action.extra??0);
   if(!Number.isInteger(extra)||extra<0||extra>Math.floor(t.uncertain/MINUTE))throw Error('Số phút xác nhận vượt khoảng thời gian đang chờ.');
@@ -125,7 +125,12 @@ export function applyFocus(s,action,d,id){
   let t=s.timer;
   if(!t||action.id!==t.id)return null;
   if(!t.status){
-    if(t.phase==='rest'){s.timer=null;return 'Đã đóng kỳ nghỉ từ phiên bản trước.';}
+    if(t.phase==='rest'){
+      const elapsed=Math.max(0,now-t.end+t.duration*MINUTE);
+      if(elapsed>=t.duration*MINUTE){s.timer=null;return 'Kỳ nghỉ đã kết thúc.';}
+      s.timer={...t,status:'paused',mode:'pomodoro',elapsed,at:now,owner:'',uncertain:0,linked:null};
+      return 'Đã khôi phục kỳ nghỉ đang tạm dừng.';
+    }
     t=s.timer=migrateOldTimer(t,now);
     if(action.type==='tick'||action.type==='focusRecover')return 'Phiên cũ đang chờ xác nhận.';
   }
@@ -142,7 +147,7 @@ export function applyFocus(s,action,d,id){
     case 'focusRecover':
       if(!focusRunning(t)||t.owner===action.client)return null;
       if(t.phase==='rest'){t.owner='';t.status='paused';}
-      else review(t,now,Math.max(0,Math.min(t.end,now)-t.at));
+      else review(t,Math.min(t.end,now),Math.max(0,Math.min(t.end,now)-t.at));
       return 'Đã mở phiên để xem lại thời gian.';
     case 'focusPause':
     case 'focusEnd':{
@@ -162,7 +167,7 @@ export function applyFocus(s,action,d,id){
       resume(t,now,action.client);
       delete t.finished;
       return 'Tiếp tục từ thời gian đã lưu.';
-    case 'focusConfirm':return confirm(s,t,action,d);
+    case 'focusConfirm':return confirm(s,t,action);
     case 'focusCancel':
       s.timer=null;
       return 'Đã bỏ phiên chưa ghi nhận. Thành quả trước đó vẫn được giữ.';

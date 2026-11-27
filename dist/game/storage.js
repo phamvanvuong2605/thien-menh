@@ -1,3 +1,4 @@
+import {validFocusGrant,validateFocus} from './focus-save.js';
 import {canWear} from './identity.js';
 import {avatars,enemies,fields,items} from './content.js';
 import {fresh} from './engine.js';
@@ -42,7 +43,7 @@ export function decode(raw) {
         (g.goal===undefined?g.contribution===undefined:g.type==='task'&&safeId(g.goal)&&int(g.contribution,1,600000)&&
           !g.xp&&!g.stone&&!g.spirit&&g.attribute===false));
     }
-    if(g.type==='focus')requireValid(/^focus:[A-Za-z0-9_-]+$/.test(key)&&g.loot===undefined&&(g.minutes===undefined||int(g.minutes,1,120)));
+    if(g.type==='focus')requireValid(/^focus:[A-Za-z0-9_-]+$/.test(key)&&g.loot===undefined&&validFocusGrant(g));
     if (g.type==='battle') {
       const match=/^battle:([0-3])$/.exec(key);
       requireValid(match && enemies[Number(match[1])].loot===g.loot);
@@ -50,8 +51,7 @@ export function decode(raw) {
   }
   validateJourney(s,requireValid);
   for (const [slot,item] of Object.entries(s.equipped)) requireValid(inventory(s).includes(item) && items[item].slot===slot);
-  requireValid(s.timer===null || (object(s.timer) && id(s.timer.id) && ['focus','rest'].includes(s.timer.phase) &&
-    int(s.timer.end,1,8640000000000000) && int(s.timer.duration,1,s.timer.phase==='focus'?120:30)));
+  validateFocus(s,requireValid);
   requireValid(s.battle===null || (object(s.battle) && int(s.battle.i,0,enemies.length-1) &&
     int(s.battle.hp,1) && int(s.battle.enemyHp,1,enemies[s.battle.i].hp) && int(s.battle.attack,1) &&
     int(s.battle.defense) && int(s.battle.turn) && str(s.battle.message,300)));

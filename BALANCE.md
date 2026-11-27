@@ -14,3 +14,10 @@
 - Giữ EXP gốc và hệ số ưu tiên của mục tiêu. Thời lượng khai báo từ trên 20 phút thêm hệ số `1 + min(0,2, (phút − 20) / 500)`. EXP mỗi khoản tối đa 240 và linh lực tối đa 14 trước trần ngày.
 - Từ lần thưởng rất dễ hoặc dễ thứ năm trong ngày, áp dụng 40% với tối thiểu một đơn vị cho mỗi phần thưởng có gốc dương. Tổng thưởng nhiệm vụ mỗi ngày tối đa 750 EXP, 130 linh thạch, 135 linh lực và 12 điểm thuộc tính. Hoàn thành và tiến độ vẫn được ghi khi chạm trần.
 - Mốc dài hạn lấy hiệu giữa hai phần ngân sách tích lũy đã làm tròn xuống. Mốc cuối mới cộng một điểm thuộc tính trong giới hạn ngày. Các cuộc gặp và phiên tập trung dùng quy tắc hiện hành. Thời lượng khai báo là dữ liệu ước tính, còn thời gian trong tổng kết lấy từ phiên tập trung đã kết thúc.
+
+## Tu luyện 0.2.8
+
+- Giữ số giây đã xác nhận. Tính phần thưởng và tiến độ nhiệm vụ trên số phút tròn. Phiên ngắn vẫn ghi thời gian.
+- Thưởng Bế quan riêng tính bằng chênh lệch của hàm tích lũy theo phút trong ngày. 25 phút đầu được 1 EXP/phút, 35 phút kế tiếp 0,5 EXP/phút, phần phút tiếp theo 0,2 EXP/phút. Linh lực là 1 mỗi 5 phút trong 60 phút đầu, rồi 1 mỗi 15 phút. Tổng ngày tối đa 54 EXP và 16 linh lực từ nguồn này.
+- Phút dùng để cộng nhiệm vụ nhận thưởng theo ngân sách nhiệm vụ và cột mốc hiện có. Phần vượt chỉ tiêu còn thiếu hoặc phiên dùng làm ghi chú liên kết đi vào ngân sách Bế quan riêng. Ngày nhận thưởng Bế quan lấy theo mốc kết thúc phiên. Nhiệm vụ liên kết dùng kỳ đã chọn lúc bắt đầu.
+- Tạm dừng, kỳ nghỉ và khoảng gián đoạn chưa xác nhận có mức thưởng bằng 0. Sổ nhận thưởng giữ mã phiên, giây xác nhận, phút đã góp và nguồn.

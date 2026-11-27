@@ -1,3 +1,5 @@
+import {focus} from './cultivation.js';
+export {focus} from './cultivation.js';
 import {tasks} from './journey.js';
 export {tasks} from './journey.js';
 export {taskForm} from './journey-forms.js';
@@ -34,7 +36,7 @@ function profile(s,c,hud=false) {
 function menu(s,screen,hud=false) {
   const isUnlocked=key=>{
     if (key==='bag') return hud || inventory(s).length;
-    if (key==='focus'||key==='log') return s.grants['battle:0'];
+    if (key==='log') return s.grants['battle:0'];
     return true;
   };
   const links=navigation.filter(([key])=>(!hud||key!=='home')&&(isUnlocked(key)||screen===key)).map(([key,label])=>
@@ -122,12 +124,6 @@ export function map(s) {
         button(!unlocked?'Chưa mở khóa':'Khiêu chiến','encounter','data-i="'+i+'" '+(unlocked&&c.spirit>=e.cost?'class="primary"':'disabled'))+
         (unlocked&&c.spirit<e.cost?'<small>Cần thêm linh lực</small>':'')+'</article>';
     }).join('')+'</div>';
-}
-export function focus(s) {
-  return headings('TĨNH TU','Tập trung','Dành một khoảng thời gian cho việc bạn đang làm.')+
-    '<section class="panel block focus">'+environment()+'<div class="focus-content"><span class="eyebrow">'+(s.timer?.phase==='rest'?'NGHỈ NGƠI':'PHIÊN TẬP TRUNG')+'</span><div id="clock" class="clock" aria-label="Thời gian còn lại">25:00</div>'+
-      (s.timer?button('Dừng phiên','focusCancel'):'<form data-form="focus" class="focus-options"><label>Phút tập trung<input id="focus-minutes" type="number" name="minutes" min="1" max="120" value="25" required></label><button class="primary">Bắt đầu tập trung</button></form><form data-form="rest" class="focus-options"><label>Phút nghỉ<input type="number" name="minutes" min="1" max="30" value="5" required></label><button>Bắt đầu nghỉ</button></form>')+
-      '<p>Tổng thời gian tập trung · '+Math.floor(s.seconds/60)+' phút</p></div></section>';
 }
 export function log(s) {
   const grants=Object.values(s.grants).reverse();

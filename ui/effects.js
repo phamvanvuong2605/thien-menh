@@ -128,7 +128,7 @@ export function evolutionNotice(evolution,container) {
   if(!evolution)return;
   document.querySelector('.evolution-notice')?.remove();
   const {level,stats,milestones:achieved}=evolution;
-  const detail=achieved.map(id=>id==='still'?'Đã mở Lam Ngọc Pháp Y':id==='gate'?'Đã mở Tập trung và Nhật ký':'Thành tựu '+milestones[id].name);
+  const detail=achieved.map(id=>id==='still'?'Đã mở Lam Ngọc Pháp Y':id==='gate'?'Đã mở Nhật ký phiêu lưu':'Thành tựu '+milestones[id].name);
   const box=document.createElement('section');
   box.className='evolution-notice';
   box.dataset.level=String(Boolean(level));

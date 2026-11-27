@@ -1,0 +1,127 @@
+#village-panel[data-panel="focus"]{width:min(1040px,calc(100% - 1rem));padding:.55rem .74rem}
+#village-panel[data-panel="focus"] .world-panel-bar{margin-bottom:.45rem;padding-bottom:.48rem}
+.cultivation{
+  --hall-gold:#e6ce95;--hall-line:#beac7860;--hall-muted:#c6dcd4;
+  text-align:left;border:1px solid var(--hall-line);border-radius:7px;padding:clamp(.7rem,2.4vw,1.45rem);
+  background:#102a28;color:#ebeee1;min-width:0;
+}
+.cultivation .world-back{
+  background-image:url(/assets/art/khoi-nguyen.webp);background-position:center 56%;
+}
+.cultivation .world-veil{background:linear-gradient(0deg,#071819 2%,#102b2bf0 43%,#07191722 82%),linear-gradient(90deg,#122a2460,#10282b4d)}
+.cultivation .world-leaves{z-index:-1}
+.cultivation-header,.focus-top{display:flex;justify-content:space-between;align-items:start;gap:.55rem}
+.cultivation-header h1{font:600 clamp(1.68rem,4.8vw,3.2rem)/1.12 var(--title);color:#fff0cb;margin:.14rem 0}
+.cultivation-header .eyebrow{margin:0;text-shadow:0 2px 7px #102324}
+.focus-top{align-items:center;flex-wrap:wrap;justify-content:end}
+.focus-top button{margin:0;font-size:.85rem}
+.cultivation-sound{position:relative;padding:.3rem .55rem;background:#172d2cf5;border:1px solid var(--hall-line);border-radius:5px}
+.cultivation-sound[open]{z-index:3;box-shadow:0 5px 15px #071719aa}
+.cultivation-sound :is(label,summary){color:#e2e4d0;font-size:.85rem}
+.cultivation-sound summary,.cultivation-extra summary,.rest-adjust summary{cursor:pointer}
+.cultivation-sound button{margin:.38rem 0}
+.focus-audio-switches{display:grid;gap:.17rem}
+.focus-audio-switches label{display:flex;align-items:center;gap:.4rem}
+.focus-audio-switches input{width:auto;accent-color:#c9b878}
+.cultivation-stage{
+  display:grid;grid-template-columns:minmax(145px,1fr) minmax(190px,.92fr);align-items:center;gap:clamp(.45rem,3vw,1.8rem);
+  max-width:800px;margin:0 auto;
+}
+.cultivation-figure{
+  position:relative;isolation:isolate;display:grid;justify-items:center;align-items:end;
+  min-height:clamp(165px,36vh,300px);margin:0;
+}
+.cultivation-figure::before{
+  content:"";position:absolute;inset:3% -15% -6%;z-index:-1;
+  background:radial-gradient(ellipse 46% 40% at 51% 55%,#9ad2aa4d,transparent 89%);
+}
+.cultivation-figure img{
+  height:clamp(156px,34vh,310px);width:min(100%,290px);object-fit:contain;object-position:50% 95%;
+  filter:drop-shadow(0 8px 14px #061412d4);align-self:end;margin-bottom:1.14rem;transform-origin:50% 98%;
+}
+.focus-circle{
+  z-index:-1;position:absolute;left:50%;bottom:.3rem;width:min(94%,272px);aspect-ratio:1;
+  border:4px double #cbe7b57a;border-radius:50%;transform:translateX(-50%) scaleY(.24);
+  transform-origin:bottom;background:radial-gradient(ellipse,#b5df9160,transparent 67%);
+  box-shadow:0 0 28px #8bd9ae3b,inset 0 0 23px #b2e3ba64;
+}
+.cultivation[data-active="true"] .focus-circle{animation:focus-breathe 5s ease-in-out infinite alternate}
+.cultivation[data-active="true"] .cultivation-figure img{animation:focus-still 4.5s ease-in-out infinite alternate}
+@keyframes focus-breathe{to{opacity:.55;transform:translateX(-50%) scale(.93,.22)}}
+@keyframes focus-still{to{transform:scaleY(1.007)}}
+.cultivation-clockwork{text-align:center;text-shadow:0 2px 10px #051a18}
+.cultivation-clockwork h2{font:600 1rem var(--title);margin:.2rem 0;overflow-wrap:anywhere}
+.cultivation-clockwork .clock{
+  color:#fff3cf;font:400 clamp(2.55rem,8vw,5.5rem)/1.1 var(--title);font-variant-numeric:tabular-nums;
+  margin:.14em 0;white-space:nowrap;
+}
+.cultivation-today,.focus-preview{font-size:.86rem;margin:.32rem 0;color:var(--hall-muted)}
+.focus-preview{color:#e5d2a2}
+.cultivation-controls,.cultivation-extra{max-width:800px;margin:.85rem auto 0}
+.cultivation-controls{border:1px solid var(--hall-line);padding:.7rem .85rem;border-radius:6px;background:#112724da}
+.cultivation-form{display:grid;gap:.56rem;margin:0}
+.focus-modes{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.38rem 1rem}
+.focus-modes legend{margin-bottom:.24rem;font-size:.81rem;color:var(--hall-muted)}
+.focus-modes label{display:flex;align-items:center;gap:.3rem;font-size:.9rem}
+.focus-modes input{width:auto;accent-color:#b9cd91}
+.focus-presets{display:flex;flex-wrap:wrap;gap:.35rem}
+.focus-presets button{min-width:44px;min-height:39px;padding:.25rem .5rem;margin:0}
+.focus-presets button[aria-pressed="true"]{border-color:#d9c18a;background:#2b4a37;color:#f7e7b4}
+.cultivation-fields{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.cultivation-controls form .primary{justify-self:start}
+.rest-quick,.rest-adjust form,.focus-review form{display:flex;gap:.55rem;flex-wrap:wrap;align-items:end}
+.rest-quick{margin-top:.7rem;padding-top:.62rem;border-top:1px solid var(--hall-line)}
+.focus-actions{display:flex;flex-wrap:wrap;gap:.38rem;margin:.35rem 0}
+.focus-actions button,.rest-quick button,.focus-review button{margin:0}
+.focus-review p{margin:.28rem 0}
+.cultivation-controls .detail{margin:.18rem 0}
+.cultivation-extra{display:grid;border-top:1px solid var(--hall-line);color:#d9e6d8}
+.cultivation-extra>details{border-bottom:1px solid var(--hall-line);padding:.48rem .2rem}
+.focus-history,.focus-milestones,.cultivation-methods{list-style:none;padding:0;margin:.55rem 0;display:grid;gap:.3rem}
+.focus-history li{display:grid;grid-template-columns:minmax(80px,.5fr) 1.2fr 1fr;gap:.38rem;padding:.3rem;border-bottom:1px solid var(--hall-line);font-size:.86rem}
+.focus-milestones{grid-template-columns:repeat(3,minmax(0,1fr))}
+.focus-milestones li{font-size:.82rem;color:#c4cec0;overflow-wrap:anywhere}
+.focus-milestones li[data-earned="true"]{color:#a5ddb2}
+.focus-milestones .glyph{vertical-align:middle}
+.cultivation-methods li{display:grid;grid-template-columns:auto 1fr;gap:.65rem;padding:.46rem 0}
+.cultivation-methods :is(strong,.glyph){color:var(--hall-gold)}
+.cultivation-methods p{margin:.15rem 0 .26rem;font-size:.86rem}
+.cultivation-result{
+  display:flex;justify-content:space-between;align-items:start;gap:.6rem;margin:.7rem 0 0;padding:.5rem .7rem;
+  border:1px solid #afce8e;border-radius:5px;background:#2b4b38;color:#f4eac9;animation:focus-result .6s ease-out both;
+}
+.cultivation-result p,.cultivation-result button{margin:.15rem 0}
+@keyframes focus-result{from{opacity:.4;box-shadow:0 0 24px #ace5a488;transform:translateY(4px)}}
+.cultivation[data-quiet="true"] :is(.cultivation-controls,.cultivation-extra,.cultivation-sound,.focus-preview){display:none}
+.cultivation[data-quiet="true"] .cultivation-stage{min-height:min(55vh,430px)}
+[data-moving="false"] .cultivation :is(.focus-circle,img,.cultivation-result){animation:none}
+[data-hidden="true"] .cultivation :is(.focus-circle,img){animation-play-state:paused}
+@media(max-width:550px){
+ .cultivation-header{align-items:start;flex-wrap:wrap}
+ .cultivation-stage{grid-template-columns:1fr;gap:.2rem}
+ .cultivation-figure{min-height:117px}
+ .cultivation-figure img{height:149px}
+ .focus-circle{width:150px}
+ .focus-milestones{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .focus-history li{grid-template-columns:74px minmax(0,1fr)}
+ .focus-history li span:last-child{grid-column:2}
+ .cultivation-controls{padding:.5rem}
+}
+.focus-glints{position:absolute;inset:0 0 32%;pointer-events:none;z-index:-1;overflow:hidden}
+.focus-glints i{
+  position:absolute;left:var(--x);top:78%;width:3px;height:3px;border-radius:50%;
+  color:#d2efae;background:currentColor;box-shadow:0 0 7px currentColor;
+  opacity:0;animation:focus-mote 9s var(--delay) ease-out infinite;
+}
+.cultivation[data-light="night"] .focus-glints i{color:#dced81}
+.cultivation:not([data-active="true"]) .focus-glints{display:none}
+@keyframes focus-mote{16%{opacity:.46}72%{opacity:.25}to{opacity:0;transform:translate(calc(var(--shift)*38px),-143px)}}
+[data-moving="false"] .focus-glints,[data-detail="light"] .focus-glints{display:none}
+body:has(#village-panel[data-panel="focus"][open]) .village-hud{visibility:hidden}
+.cultivation[data-light="night"] .world-back{
+  background-image:url(/assets/art/tay-linh.webp);background-position:center 37%;
+}
+@media(max-width:550px){
+ .cultivation .world-back{background-image:url(/assets/art/khoi-nguyen-small.webp)}
+ .cultivation[data-light="night"] .world-back{background-image:url(/assets/art/tay-linh-small.webp)}
+}

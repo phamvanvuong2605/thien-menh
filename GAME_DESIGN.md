@@ -68,3 +68,13 @@ Bản cũ được đọc và chuyển đổi trong bộ nhớ. Lần ghi v2 đ�
 Thống kê tuần dùng các kỳ lặp đã đến lịch từ thứ Hai đến hôm nay. Ngày nghỉ, buổi bỏ qua và thời gian tạm dừng được loại khỏi lịch dự kiến. Số việc theo ngày tính các lần đã ghi trong sổ thưởng, kể cả mục tiêu một lần. Thời gian tập trung v2 lấy số phút đã hoàn thành theo phiên. Với phiên cũ có EXP chạm trần, tổng kết ngày có thể chỉ xác định mức tối thiểu. Tổng phút toàn hành trình vẫn lấy từ số giây đã lưu.
 
 Các hàm thống kê đọc theo ngày và kỳ từ sổ giao dịch, có thể dùng lại cho báo cáo tháng và năm. Các hệ thống chiến đấu, khám phá và tu luyện tiếp tục đọc tài nguyên hiện có. Bí cảnh, chế tạo và đột phá có thể dùng cùng nguyên tắc ghi thưởng và đọc điều kiện khi các tính năng đó được triển khai.
+
+## Tu luyện 0.2.8
+
+**Bế quan** mở từ HUD ngay khi tạo nhân vật, cũng như ở Linh Thụ Bạch Hoa và khu tu luyện. Pomodoro dùng các mốc 15, 25, 45, 60, 90 phút hoặc mốc tùy chỉnh. Chế độ Liên tục đếm lên và dừng khi người chơi kết thúc hoặc chạm 120 phút. Người chơi chủ động bắt đầu nghỉ và có thể điều chỉnh 1–30 phút. **Ngộ đạo**, **Luyện thể** và **Dưỡng tâm** mở mẫu nhiệm vụ Học tập, Sức khỏe và Tinh thần với các thuộc tính hiện có. **Tĩnh dưỡng** mở đồng hồ nghỉ.
+
+Mỗi lần chạy có mã phiên và mã tab điều khiển. Thời gian lấy từ đồng hồ thực, với mốc lưu khoảng 5 giây khi trình duyệt có thể chạy. Mức dung sai tối đa 75 giây cho nhịp tab nền thông thường. Khi trình duyệt ngắt lâu hoặc một tab khác mở phần khôi phục, phiên giữ thời gian đã lưu và đưa chênh lệch vào phần chờ xác nhận. Phiên 0.2.7 còn dang dở cũng đi vào bước xem lại. Người chơi có thể xác nhận, tiếp tục từ mốc đã lưu hoặc bỏ phiên. Khi đóng trang, ứng dụng thử lưu và tạm dừng phiên. Web Locks tuần tự hóa giao dịch ở trình duyệt hỗ trợ. Mỗi mã phiên có đúng một khóa thưởng.
+
+Một lần Bế quan có thể gắn với một nhiệm vụ. Mục tiêu đo theo phút nhận số phút thực sự xác nhận, giới hạn bởi tiến độ còn thiếu trong kỳ chọn khi bắt đầu. Nhiệm vụ khác ghi liên kết trong lịch sử để người chơi tự ghi số lượng, tỷ lệ hoặc bước. Tài nguyên thưởng tiếp tục đi vào sổ hiện có. Linh lực có thể dùng ở các hành động chiến đấu hiện hành. Công pháp, bí cảnh và đột phá có thể đọc cùng nguồn tài nguyên khi được triển khai.
+
+Danh hiệu thời gian tích lũy mở ở 1, 5, 10, 25, 50, 100, 250, 500 và 1.000 giờ. Danh hiệu hiển thị trong hồ sơ dựa trên tổng thời gian đã xác nhận. Lam Ngọc Pháp Y giữ điều kiện 30 phút. Nghỉ ngơi không làm giảm tổng thời gian hoặc thành quả.

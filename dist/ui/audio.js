@@ -116,19 +116,21 @@ function playAmbience() {
 function applyMix(active) {
   const nature=active&&['both','forest'].includes(settings.ambience);
   const musical=active&&['both','music'].includes(settings.ambience);
-  const key=[active,settings.volume,settings.ambience,settings.phase,settings.weather].join('/');
+  const key=[active,settings.volume,settings.ambience,settings.phase,settings.weather,settings.cultivating,settings.soundWind,settings.soundWater,settings.soundRain,settings.soundWildlife].join('/');
   if (mixKey===key) return;
   const mix=weatherMix[settings.weather]??weatherMix.clear;
   if (nature&&!layers.length) startNature();
   if (!nature&&layers.length) stopNature();
   const at=audio.currentTime;
+  const sources={wind:settings.soundWind,water:settings.soundWater,rain:settings.soundRain};
   for (const {kind,bus} of layers) {
     const nightWind=(kind==='wind'&&settings.phase==='night') ? .67 : 1;
-    bus.gain.setTargetAtTime(mix[kind]*nightWind,at,.32);
+    const quiet=settings.cultivating?(kind==='water'?.91:.57):1;
+    bus.gain.setTargetAtTime(sources[kind]===false?0:mix[kind]*nightWind*quiet,at,.32);
   }
   master.gain.setTargetAtTime(active?settings.volume/100:0,at,.045);
-  melodyBus.gain.setTargetAtTime(musical?1:0,at,.045);
-  wildlifeBus.gain.setTargetAtTime(nature?mix.wildlife:0,at,.045);
+  melodyBus.gain.setTargetAtTime(musical?(settings.cultivating?.48:1):0,at,.045);
+  wildlifeBus.gain.setTargetAtTime(nature&&settings.soundWildlife!==false?mix.wildlife*(settings.cultivating?.46:1):0,at,.045);
   if ((nature||musical)&&!interval) {
     score=0;
     playAmbience();
@@ -160,12 +162,12 @@ export function configureAudio(next,gesture=false) {
 }
 
 export function cue(kind) {
-  if (!audio||document.hidden||settings.muted) return;
+  if (!audio||document.hidden||settings.muted||(kind==='focusBell'&&settings.soundBell===false)) return;
   const notes={
     click:[340],reward:[440,659.25,880],level:[392,523.25,659.25,783.99],
-    chest:[329.63,440,587.33,880],landmark:[493.88,659.25],greet:[392,523.25],strike:[150,222]
+    chest:[329.63,440,587.33,880],landmark:[493.88,659.25],greet:[392,523.25],strike:[150,222],focusBell:[528,792]
   }[kind];
   if (!notes) return;
   const at=audio.currentTime+.015;
-  notes.forEach((note,i)=>tone(note,at+i*.082,kind==='click'?.12:.28,kind==='click'?.045:.09,i===0&&kind==='strike'?'triangle':'sine'));
+  notes.forEach((note,i)=>tone(note,at+i*.082,kind==='click'?.12:kind==='focusBell'?.65:.28,kind==='click'?.045:kind==='focusBell'?.035:.09,i===0&&kind==='strike'?'triangle':'sine'));
 }

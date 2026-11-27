@@ -102,3 +102,10 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Mốc `pre-v0.2.8` lưu mã 0.2.7. Đồng hồ dùng thời gian thực và mốc lưu định kỳ. Thời gian tạm dừng và nghỉ không tính vào thành quả. Khi gián đoạn, phiên chuyển sang xem lại và cần xác nhận phần thời gian thực sự đã tập trung.
 - Phiên 0.2.7 đang chạy được đưa vào trạng thái xác nhận. Bản lưu v2 và các khoản đã ghi trước đây tiếp tục đọc được. Mỗi phiên chỉ ghi thưởng qua một khóa trong sổ.
 - Nhiệm vụ theo phút được cộng vào kỳ đã chọn. Phần thời gian đã tính vào nhiệm vụ không được dùng lại để tính thưởng riêng. Công thức lũy tiến theo tổng phút một ngày giới hạn lợi ích của việc chia phiên.
+
+## Mốc không gian tu luyện và kiểm tra phát hành
+
+- Nối Bế quan cấp 1 với HUD, khu tu luyện, Linh Thụ và từng công việc còn mở trong Sổ hành trình. Có đồng hồ đếm ngược và đếm lên, chỉnh nghỉ, ẩn điều khiển và lịch sử. Lam Ngọc và các danh hiệu tích lũy dùng tổng thời gian đã xác nhận.
+- Dùng tư thế thiền và pháp trận hiện có, chuyển camera gần hơn, thêm nền thay theo buổi, linh khí nhẹ và bảng tổng kết có thể đóng. Âm thanh lấy từ bộ tổng hợp của dự án, với công tắc riêng cho suối, mưa, gió, chim và chuông. Nhạc nền có thể bật riêng.
+- 46 bài kiểm thử qua với múi giờ Asia/Bangkok. Mô phỏng DOM qua luồng cấp 1, liên kết nhiệm vụ, ẩn điều khiển, tạm dừng, kết thúc sớm, xác nhận và lưu khi rời trang. Kiểm thử Web Audio mô phỏng xác nhận bật từng lớp, chuyển độ yên tĩnh và tắt chuông. Bộ dựng Canvas chạy tư thế thiền và pháp trận ở 1366 × 768, thu nhỏ ở 390 × 690.
+- Sites Preview hết thời gian chờ khi chuyển tiếp cổng 4173. Giao diện và âm thanh trên trình duyệt thật, thao tác cảm ứng và hành vi hệ điều hành treo tab chưa được kiểm tra trực tiếp.

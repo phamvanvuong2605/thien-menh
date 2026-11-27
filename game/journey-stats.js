@@ -12,19 +12,19 @@ export function history(s){
 export function dailySummary(s,d=new Date()){
   const day=today(d);
   const completed=[],milestones=[],attributes={};
-  let focus=0,estimated=false,xp=0,stone=0,spirit=0;
+  let focusSeconds=0,estimated=false,xp=0,stone=0,spirit=0;
   for(const row of history(s)){
     if(row.day!==day)continue;
     if(row.type==='task')completed.push(row);
     if(row.type==='milestone')milestones.push(row);
     if(row.type==='focus'){
-      focus+=row.minutes??row.xp;
+      focusSeconds+=row.seconds??(row.minutes??row.xp)*60;
       estimated||=row.minutes===undefined&&row.xp>=30;
     }
     xp+=row.xp;stone+=row.stone;spirit+=row.spirit;
     if(grantsAttribute(row))attributes[row.field]=(attributes[row.field]??0)+1;
   }
-  return {day,completed,milestones,attributes,focus,estimated,xp,stone,spirit};
+  return {day,completed,milestones,attributes,focus:Math.floor(focusSeconds/60),focusSeconds,estimated,xp,stone,spirit};
 }
 
 export function weeklySummary(s,d=new Date()){

@@ -28,7 +28,7 @@ test('mọi màn hình dựng được từ bản lưu trước, các đường 
   assert.match(html,/Kiếm Khí/);
   assert.match(html,/data-pref="motion"/);
   assert.match(html,/assets\/cinematic\/ink-idle.webp/);
-  const css=(await Promise.all(['art','village','profile'].map(name=>readFile(new URL('../ui/'+name+'.css',import.meta.url),'utf8')))).join('');
+  const css=(await Promise.all(['art','village','profile','cultivation'].map(name=>readFile(new URL('../ui/'+name+'.css',import.meta.url),'utf8')))).join('');
   const paths=new Set([...html.matchAll(/(?:src|href)="(\/assets\/[^"#]+)(?:#[^"]+)?"/g),
     ...css.matchAll(/url\((\/assets\/[^)]+)\)/g)].map(m=>m[1]));
   await Promise.all([...paths].map(path=>access(new URL('..'+path,import.meta.url))));
@@ -44,7 +44,7 @@ test('hiệu ứng chỉ lấy chênh lệch của giao dịch đã ghi, rương
 });
 test('thiết lập đồ họa đọc riêng với bản lưu cũ và xử lý dữ liệu sai',()=>{
   assert.deepEqual(normalizePrefs({volume:-1,motion:'unknown',detail:'light'}),{
-    motion:'auto',detail:'light',volume:55,ambience:'off',time:'local',weather:'clear',weatherFx:'full'
+    soundWater:true,soundRain:true,soundWind:true,soundWildlife:true,soundBell:true,motion:'auto',detail:'light',volume:55,ambience:'off',time:'local',weather:'clear',weatherFx:'full'
   });
   assert.equal(readPrefs({getItem:key=>key===PREF_KEY?'{"volume":21,"ambience":"both"}':null}).volume,21);
   assert.equal(readPrefs({getItem:()=>'{'}).ambience,'off');

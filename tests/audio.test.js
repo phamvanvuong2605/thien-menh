@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {configureAudio} from '../ui/audio.js';
+import {configureAudio,cue} from '../ui/audio.js';
 
 test('âm nền đổi thời tiết tại chỗ, theo buổi, dừng khi ẩn hoặc tắt',t=>{
   const params=()=>({
@@ -45,6 +45,16 @@ test('âm nền đổi thời tiết tại chỗ, theo buổi, dừng khi ẩn h
   const gentle=rainfall.value;
   configureAudio({...settings,weather:'rain'});
   assert.ok(gentle>0&&rainfall.value>gentle);
+  const fullWind=loops[0].target.gain.value;
+  configureAudio({...settings,weather:'rain',cultivating:true,soundRain:false,soundBell:false});
+  assert.equal(rainfall.value,0);
+  assert.ok(loops[0].target.gain.value<fullWind);
+  const withoutBell=voices.length;
+  cue('focusBell');
+  assert.equal(voices.length,withoutBell);
+  configureAudio({...settings,weather:'rain',cultivating:true});
+  cue('focusBell');
+  assert.equal(voices.length,withoutBell+2);
   const before=voices.length;
   tick();
   assert.equal(voices.length,before);

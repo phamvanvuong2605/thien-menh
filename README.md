@@ -13,7 +13,7 @@ Dự án có sẵn toàn bộ tài sản và chạy ngoại tuyến qua máy ch�
 
 ## Chơi lần đầu
 
-Đặt tên, chọn một trong ba ngoại hình rồi tạo một mục tiêu nhỏ. Sau khi thực hiện việc đó, mở **Mục tiêu** và chọn **Hoàn thành**. Mở **Túi đồ**, trang bị **Mộc Kiếm**, đến **Khám phá** và khiêu chiến **Vụ Hồ**. Ba đòn thường đủ để thắng Vụ Hồ với Mộc Kiếm ở cấp 1. **Tập trung** và **Nhật ký** mở trên thanh điều hướng sau chiến thắng đầu tiên.
+Đặt tên, chọn một trong ba ngoại hình rồi tạo một mục tiêu nhỏ. Sau khi thực hiện việc đó, mở **Mục tiêu** và chọn **Hoàn thành**. Mở **Túi đồ**, trang bị **Mộc Kiếm**, đến **Khám phá** và khiêu chiến **Vụ Hồ**. Ba đòn thường đủ để thắng Vụ Hồ với Mộc Kiếm ở cấp 1. **Tập trung** dùng được ngay. **Nhật ký phiêu lưu** mở sau chiến thắng đầu tiên.
 
 - Nhiệm vụ ngày mở kỳ mới lúc 0 giờ địa phương. Nhiệm vụ tuần mở kỳ mới vào thứ Hai.
 - Chọn **Dài hạn** để cộng tiến độ từng phần. Hạn chót hiển thị nhắc việc, kể cả khi đã quá hạn.
@@ -41,3 +41,5 @@ Trong làng, chọn nhãn **Bình minh**, **Ban ngày**, **Hoàng hôn** hoặc 
 Mở **Nhân vật → Ngoại hình** để thử dáng, trang phục và các tư thế 2D. Chọn **Áp dụng ngoại hình** khi đã chọn xong. **Lam Ngọc Pháp Y** mở sau 30 phút tập trung hoàn thành. Mục **Trang bị** dùng các vật phẩm trong túi và áp dụng thay đổi chỉ số theo trang bị thực.
 
 Mở **Mục tiêu** trên HUD để dùng Sổ hành trình. Chọn **Hôm nay** để ghi việc nhanh, **Thói quen** để quản lý lịch lặp, **Dài hạn** để đặt cột mốc, và **Nhật ký hành trình** để xem tổng kết hoặc ghi vài dòng. Trong **Cài đặt**, chọn **Tải bản trước chuyển đổi v2** nếu cần lấy bản 0.2.6 đã được giữ khi nâng cấp.
+
+Mở **Tập trung** trên HUD để bắt đầu Bế quan ngay từ cấp 1. Chọn mốc Pomodoro hoặc Liên tục, liên kết nhiệm vụ nếu cần, rồi bấm **Xác nhận thời gian** sau khi kết thúc. Với phiên gián đoạn, game giữ mốc đã lưu và để bạn chọn phần thời gian thực sự đã tập trung. **Tĩnh dưỡng** ghi khoảng nghỉ mà không nhận thưởng.

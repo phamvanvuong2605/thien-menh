@@ -1,5 +1,12 @@
 # Lịch sử cập nhật
 
+## 0.2.8 · Tu luyện
+
+- Mở Bế quan từ HUD, Linh Thụ Bạch Hoa, khu tu luyện và công việc trong Sổ hành trình.
+- Thêm Pomodoro, Liên tục, tạm dừng, xem lại phiên gián đoạn và chỉnh giờ nghỉ.
+- Ghi tiến độ nhiệm vụ và phần thưởng từ thời gian xác nhận, kèm lịch sử và danh hiệu tích lũy.
+- Thêm không gian thiền, camera gần, pháp trận và các lớp âm tùy chọn.
+
 ## 0.2.7 · Sổ hành trình
 
 - Mở rộng lịch lặp, nhóm riêng, ngày nghỉ, kiểu tiến độ và mục tiêu nhiều cột mốc.

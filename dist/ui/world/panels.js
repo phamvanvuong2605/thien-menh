@@ -2,11 +2,11 @@ import {residentLine} from './routines.js';
 import {icon} from '../art.js';
 import {esc,views} from '../views.js';
 
-const titles={tasks:'Bảng nhiệm vụ',bag:'Trang bị',focus:'Tĩnh tu'};
+const titles={tasks:'Bảng nhiệm vụ',bag:'Trang bị',focus:'Tu luyện'};
 export const inWorldPanel=screen=>Object.hasOwn(titles,screen);
-export function panelMarkup(screen,state,prefs,journeyTab) {
+export function panelMarkup(screen,state,prefs,journeyTab,focusUI) {
   return '<div class="world-panel-bar"><span>'+icon(screen)+' '+titles[screen]+'</span><button type="button" data-action="close-world">Quay lại làng</button></div>'+
-    views[screen](state,screen==='tasks'?journeyTab:prefs);
+    views[screen](state,screen==='tasks'?journeyTab:prefs,focusUI);
 }
 const portraits={elder:'elder',market:'merchant',shrine:'keeper',forge:'smith'};
 export function placeMarkup(place,unlocked,climate) {

@@ -1,3 +1,5 @@
+import {CHECKPOINT_MS,MAX_GAP_MS,focusRunning,timerDisplay} from '../game/focus.js';
+import {clockText,updateFocusPreview} from './cultivation.js';
 import {journeyTabs} from './journey.js';
 import {groupForm,restForm,taskFormValues,updateTaskForm} from './journey-forms.js';
 import {current,modeOf} from '../game/tasks.js';
@@ -20,12 +22,14 @@ const main=document.querySelector('#main');
 const dialog=document.querySelector('#dialog');
 const worldDialog=document.querySelector('#village-panel');
 let profileUI, journeyTab='today';
+const focusUI={client:crypto.randomUUID(),task:'',quiet:false,result:''};
+const cultivating=()=>state.timer?.phase==='focus'&&focusRunning(state.timer);
 let village, openPanel='', trackerOpen=true, cameraView='normal', returnView='normal';
 const toast=document.querySelector('#toast');
 const picker=document.querySelector('#import');
-let state=fresh(), screen='home', failed=false, localDay=today(), toastTimeout, ticking=false;
+let state=fresh(), screen='home', failed=false, localDay=today(), toastTimeout, ticking=false, clockDirty=false;
 let prefs=readPrefs(localStorage), animationScreen='', lastHour=-1, chestTimer;
-const sound=(gesture=false)=>configureAudio({...prefs,...climate(prefs),muted:state.muted},gesture);
+const sound=(gesture=false)=>configureAudio({...prefs,...climate(prefs),muted:state.muted,cultivating:cultivating()},gesture);
 const atomically=fn=>navigator.locks?navigator.locks.request(SAVE_KEY,fn):fn();
 const errorMessage=error=>error.name==='QuotaExceededError'?'Bộ nhớ trình duyệt đã đầy. Hãy xuất bản sao để giữ tiến trình.':error.message;
 function notify(message) {
@@ -48,7 +52,7 @@ function render() {
   main.removeAttribute('data-enter');
   const transitioning=animationScreen!==view;
   animationScreen=view;
-  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?views[screen](state,screen==='tasks'?journeyTab:prefs):welcome();
+  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?views[screen](state,screen==='tasks'?journeyTab:prefs,focusUI):welcome();
   setWorldTime(new Date(),prefs);
   if (view==='home'&&!failed) {
     mountVillage();
@@ -60,9 +64,17 @@ function render() {
   if (transitioning) requestAnimationFrame(()=>main.setAttribute('data-enter',''));
   updateClock();
 }
-function sync() {
+function sync(event) {
   try {
-    state=read(localStorage);
+    const next=read(localStorage);
+    if(event&&state.timer?.id===next.timer?.id&&next.timer&&focusRunning(state.timer)&&focusRunning(next.timer)&&
+      state.timer.owner===next.timer.owner&&state.timer.duration===next.timer.duration&&next.timer.at!==state.timer.at&&
+      JSON.stringify({...state,timer:null})===JSON.stringify({...next,timer:null})){
+      state=next;
+      updateClock();
+      return;
+    }
+    state=next;
     failed=false;
   } catch (error) {
     failed=true;
@@ -73,16 +85,16 @@ function sync() {
 }
 function updateClock() {
   const clock=document.querySelector('#clock');
-  if (!clock) return;
-  const minutes=Number(document.querySelector('#focus-minutes')?.value)||25;
-  const seconds=state.timer?Math.max(0,Math.ceil((state.timer.end-Date.now())/1000)):minutes*60;
-  clock.textContent=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+  if(!clock)return;
+  const set=Math.max(1,Math.min(120,Number(document.querySelector('#focus-minutes')?.value)||25));
+  clock.textContent=clockText(state.timer?timerDisplay(state.timer,Date.now()):set*60);
+  if(!state.timer)updateFocusPreview(state,set);
 }
 async function dispatch(action,next,origin) {
   try {
     const result=await atomically(()=>{
       const original=read(localStorage);
-      const result=apply(original,action);
+      const result=apply(original,{...action,client:focusUI.client});
       if (result.state!==original) write(localStorage,result.state);
       const task=original.tasks.find(t=>t.id===action.id);
       const important=task&&(task.priority==='Cao'||task.difficulty>=3)&&!current(original,task)&&current(result.state,task);
@@ -90,6 +102,8 @@ async function dispatch(action,next,origin) {
     });
     const beforeMeters=Array.from(document.querySelectorAll('[data-reward="xp"] progress,.hud-profile .hp progress'),bar=>bar.value);
     state=result.state;
+    if(action.type==='focusStart'||action.type==='rest'){focusUI.result='';focusUI.quiet=false;}
+    if(action.type==='focusConfirm'&&result.message){focusUI.result='focus:'+action.id;focusUI.quiet=false;}
     if (next) screen=next;
     const active=document.activeElement?.closest('button[data-action]');
     const selector=active?['action','id','move','i'].filter(k=>active.dataset[k]).map(k=>'[data-'+k+'="'+CSS.escape(active.dataset[k])+'"]').join(''):'';
@@ -101,9 +115,11 @@ async function dispatch(action,next,origin) {
     actionEffects(action,reward);
     rewardEffects(reward,origin);
     if(worldDialog.open&&openPanel==='tasks')rewardReceipt(worldDialog,reward);
-    if(reward.xp>0&&document.documentElement.dataset.moving!=='false')village?.reward(Boolean(reward.level));
+    const completedFocus=action.type==='focusConfirm'&&result.message;
+    if((reward.xp>0||completedFocus)&&document.documentElement.dataset.moving!=='false')village?.reward(Boolean(reward.level||completedFocus));
     evolutionNotice(result.evolution,worldDialog.open?worldDialog:document.body);
     if(result.important)noticeJourneySummary();
+    if(completedFocus)cue('focusBell');
     if (reward.level) cue('level');
     else if (reward.xp>0) cue('reward');
     else if (action.type==='turn') cue('strike');
@@ -119,8 +135,8 @@ async function dispatch(action,next,origin) {
     return true;
   } catch (error) {
     notify(errorMessage(error));
-    const form=dialog.querySelector('[data-error]');
-    if (form) form.textContent=errorMessage(error);
+    const target=dialog.open?dialog.querySelector('[data-error]'):document.querySelector('[data-focus-error]');
+    if(target)target.textContent=errorMessage(error);
     return false;
   }
 }
@@ -147,7 +163,10 @@ function mountVillage() {
       blocked:()=>dialog.open||worldDialog.open,
       minimap:main.querySelector('[data-world-minimap]')
     });
-    if (openPanel==='focus' || state.timer?.phase==='focus') village.setPose('meditate');
+    if(cultivating()){
+      village.setPose('meditate');
+      if(cameraView!=='scenic')village.setView('close');
+    }
   } catch (error) { notify(error.message); }
 }
 function applyCameraView() {
@@ -180,10 +199,11 @@ function drawWorldPanel(resetScroll=false) {
   const slot=[...worldDialog.querySelectorAll('.equipment-slot[open]')].map(entry=>entry.dataset.slot);
   const column=worldDialog.querySelector('.character-content');
   const scroll=resetScroll?0:column?.scrollTop??0;
-  worldDialog.innerHTML=characterOpen?characterPanel(state,profileUI):panelMarkup(openPanel,state,prefs,journeyTab);
+  worldDialog.innerHTML=characterOpen?characterPanel(state,profileUI):panelMarkup(openPanel,state,prefs,journeyTab,focusUI);
   for(const detail of worldDialog.querySelectorAll('.equipment-slot[data-slot]')){
     detail.open=slot.includes(detail.dataset.slot);
   }
+  if(openPanel==='focus')setWorldTime(new Date(),prefs);
   const nextColumn=worldDialog.querySelector('.character-content');
   if(nextColumn)nextColumn.scrollTop=scroll;
 }
@@ -204,8 +224,9 @@ function switchJourney(tab){
   const container=inVillage?worldDialog:main;
   container.querySelector('[data-action="journey-tab"][data-id="'+tab+'"]')?.focus({preventScroll:true});
 }
-function openTaskForm(task){
-  const defaults=journeyTab==='goals'?{period:'long'}:journeyTab==='week'?{period:'weekly'}:{};
+function openTaskForm(task,field){
+  focusUI.practice=Boolean(field);
+  const defaults=field?{field}:journeyTab==='goals'?{period:'long'}:journeyTab==='week'?{period:'weekly'}:{};
   modal(taskForm(task??defaults,state));
   updateTaskForm(dialog.querySelector('[data-form="task"]'));
 }
@@ -215,7 +236,7 @@ function showWorldPanel(next) {
   openPanel=next;
   drawWorldPanel();
   if(!worldDialog.open) worldDialog.showModal();
-  if(next==='focus') village?.setPose('meditate');
+  if(next==='focus'&&cultivating())village?.setPose('meditate');
   updateClock();
 }
 function changePreview(key,value,trigger){
@@ -228,16 +249,16 @@ function goToPlace(place) {
   sound(true);
   cue(place.panel==='landmark'?'landmark':place.npc?'greet':'click');
   if(place.panel==='landmark'){
-    modal(placeMarkup(place,!!state.grants['battle:0']));
+    modal(placeMarkup(place,true));
   } else if(place.npc || place.panel==='square'){
-    modal(placeMarkup(place,place.panel!=='focus'||!!state.grants['battle:0'],climate(prefs)));
+    modal(placeMarkup(place,true,climate(prefs)));
   } else if(place.panel==='character') showWorldPanel('character');
   else navigate(place.panel);
 }
 worldDialog.addEventListener('close',()=>{
   openPanel='';
   profileUI=undefined;
-  if(state.timer?.phase!=='focus') village?.setPose('idle');
+  if(!cultivating())village?.setPose('idle');
 });
 function download(raw,name) {
   if (raw===null) return notify('Chưa có bản sao này.');
@@ -292,6 +313,31 @@ document.addEventListener('click',async event=>{
         worldDialog.querySelector('[data-action="profile-tab"][data-id="looks"]')?.focus({preventScroll:true});
       }
       return;
+    case 'focus-for':
+      focusUI.task=id;
+      return navigate('focus');
+    case 'focus-practice':
+      return openTaskForm(undefined,['','Học tập','Sức khỏe','Tinh thần'][Number(i)]);
+    case 'focus-preset':{
+      const input=document.querySelector('#focus-minutes');
+      input.value=i;
+      updateClock();
+      updatePresets(input);
+      return;
+    }
+    case 'focus-quiet':
+      focusUI.quiet=!focusUI.quiet;
+      button.closest('.cultivation').dataset.quiet=String(focusUI.quiet);
+      button.textContent=focusUI.quiet?'Hiện điều khiển':'Ẩn điều khiển';
+      button.setAttribute('aria-pressed',String(focusUI.quiet));
+      return;
+    case 'focus-result-close':
+      focusUI.result='';
+      village?.dismissReward();
+      button.closest('.cultivation-result')?.remove();
+      return;
+    case 'focus-discard':
+      return modal('<h2>Bỏ phiên này?</h2><p>Thời gian của phiên chưa được ghi vào tiến trình.</p><form data-form="focus-discard" data-id="'+esc(id)+'"><div class="row-actions"><button class="primary">Bỏ phiên</button><button type="button" data-action="close">Quay lại</button></div></form>');
     case 'journey-tab': return switchJourney(id);
     case 'plan-rest': return modal(restForm());
     case 'new-group': return modal(groupForm());
@@ -323,17 +369,25 @@ document.addEventListener('click',async event=>{
 document.addEventListener('change',event=>{
   const {pref}=event.target.dataset;
   if (pref) {
-    prefs=normalizePrefs({...prefs,[pref]:pref==='volume'?Number(event.target.value):event.target.value});
+    prefs=normalizePrefs({...prefs,[pref]:event.target.type==='checkbox'?event.target.checked:pref==='volume'?Number(event.target.value):event.target.value});
     try { localStorage.setItem(PREF_KEY,JSON.stringify(prefs)); }
     catch (error) { notify(errorMessage(error)); }
     applyGraphics(prefs);
     setWorldTime(new Date(),prefs);
     sound(true);
   }
+  if(event.target.name==='task'&&event.target.closest('[data-form="focus"]'))updateClock();
   const taskEditor=event.target.closest('[data-form="task"]');
   if(taskEditor&&['period','mode'].includes(event.target.name))updateTaskForm(taskEditor);
 });
-document.addEventListener('input',event=>{if(event.target.id==='focus-minutes') updateClock();});
+function updatePresets(input){
+  for(const item of input.closest('form').querySelectorAll('[data-action="focus-preset"]')){
+    item.setAttribute('aria-pressed',String(item.dataset.i===input.value));
+  }
+}
+document.addEventListener('input',event=>{
+  if(event.target.id==='focus-minutes'){updateClock();updatePresets(event.target);}
+});
 document.addEventListener('submit',async event=>{
   const form=event.target;
   const type=form.dataset.form;
@@ -361,7 +415,9 @@ document.addEventListener('submit',async event=>{
     const action=({
       create:{type,...data}, task:{type:id?'edit':'add',id,data}, delete:{type,id},
       advance:{type:'complete',id,amount:data.amount}, decrease:{type:'undo',id,amount:data.amount},
-      focus:{type:'focusStart',minutes:data.minutes},rest:{type,minutes:data.minutes},
+      focus:{type:'focusStart',minutes:data.minutes,mode:data.mode,rest:data.rest,task:data.task},rest:{type,minutes:data.minutes},
+      'focus-confirm':{type:'focusConfirm',id,extra:data.extra},'focus-discard':{type:'focusCancel',id},
+      'focus-rest-adjust':{type:'focusRestAdjust',id,minutes:data.minutes},
       group:{type,...data},'rest-plan':{type,...data},diary:{type,...data}
     })[type];
     if(type==='task'&&!id)journeyTab=data.period==='long'?'goals':data.period==='weekly'?'week':
@@ -370,7 +426,7 @@ document.addEventListener('submit',async event=>{
     if (await dispatch(action,next)) {
       const wasOpen=dialog.open;
       if (wasOpen) dialog.close();
-      if (type==='task'&&screen==='home'&&!worldDialog.open) showWorldPanel('tasks');
+      if(type==='task'&&screen==='home'&&(!worldDialog.open||focusUI.practice))showWorldPanel('tasks');
     }
   } finally { delete form.dataset.pending; }
 });
@@ -390,27 +446,70 @@ window.addEventListener('storage',event=>{
     applyGraphics(prefs);
     setWorldTime(new Date(),prefs);
     sound();
-    for(const el of document.querySelectorAll('[data-pref]')) el.value=prefs[el.dataset.pref];
+    for(const el of document.querySelectorAll('[data-pref]')){
+      if(el.type==='checkbox')el.checked=prefs[el.dataset.pref];
+      else el.value=prefs[el.dataset.pref];
+    }
   }
-  if (event.key===SAVE_KEY||event.key===null) sync();
+  if (event.key===SAVE_KEY||event.key===null) sync(event);
 });
 async function pulse() {
   const now=new Date();
-  if (now.getHours()!==lastHour) {
+  if(!document.hidden && now.getHours()!==lastHour) {
     lastHour=now.getHours();
     setWorldTime(now,prefs);
     sound();
   }
-  if (today()!==localDay) {
+  if(!document.hidden && today()!==localDay) {
     localDay=today();
-    if (screen==='home'||screen==='tasks') render();
+    if(['home','tasks','focus'].includes(screen))render();
   }
   updateClock();
-  if (!failed && !ticking && state.timer && Date.now()>=state.timer.end) {
-    ticking=true;
-    try { await dispatch({type:'tick'}); } finally { ticking=false; }
-  }
+  const timer=state.timer,stamp=now.getTime();
+  if(failed||ticking||!timer)return;
+  const gap=stamp-(timer.at??stamp);
+  const due=!timer.status||focusRunning(timer)&&(gap<0||gap>MAX_GAP_MS||
+    timer.owner===focusUI.client&&(gap>=CHECKPOINT_MS||stamp>=timer.end));
+  if(!due)return;
+  ticking=true;
+  try{
+    const next=await atomically(()=>{
+      const live=read(localStorage);
+      if(!live.profile||live.timer?.id!==timer.id)return live;
+      const r=apply(live,{type:'tick',id:timer.id,client:focusUI.client},now);
+      if(r.state!==live)write(localStorage,r.state);
+      return r.state;
+    });
+    const statusChanged=state.timer?.id!==next.timer?.id||state.timer?.status!==next.timer?.status;
+    state=next;
+    if(statusChanged){
+      focusUI.quiet=false;
+      clockDirty=document.hidden;
+      if(!document.hidden){
+        render();
+        sound();
+        if(next.timer?.status==='review'&&!next.timer.uncertain)cue('focusBell');
+      }
+    }
+  }catch(error){if(!document.hidden)notify(errorMessage(error));}
+  finally{ticking=false;}
 }
+window.addEventListener('pagehide',()=>{
+  const {timer}=state;
+  if(!focusRunning(timer)||timer.owner!==focusUI.client)return;
+  const at=new Date();
+  const commit=()=>{
+    const live=read(localStorage);
+    if(live.timer?.id!==timer.id||live.timer.owner!==focusUI.client||!focusRunning(live.timer))return;
+    const next=apply(live,{type:'focusPause',id:timer.id,client:focusUI.client},at).state;
+    if(next!==live)write(localStorage,next);
+  };
+  if(navigator.locks)void navigator.locks.request(SAVE_KEY,{ifAvailable:true}, lock=>{if(lock)commit();}).catch(()=>{});
+  else try {commit();} catch {}
+});
+window.addEventListener('pageshow',event=>{
+  if(event.persisted){focusUI.client=crypto.randomUUID();sync();void pulse();}
+});
 document.addEventListener('visibilitychange',()=>{
   applyGraphics(prefs);
   sound();
@@ -418,10 +517,13 @@ document.addEventListener('visibilitychange',()=>{
     for (const effect of document.querySelectorAll('.reward-flight')) {
       for (const animation of effect.getAnimations()) animation.cancel();
     }
-  } else void pulse();
+  } else {
+    if(clockDirty){clockDirty=false;render();}
+    void pulse();
+  }
 });
 watchMotion(()=>applyGraphics(prefs));
 applyGraphics(prefs);
 sync();
 void pulse();
-setInterval(()=>{if (!document.hidden) void pulse();},500);
+setInterval(()=>{if(!document.hidden||state.timer)void pulse();},500);

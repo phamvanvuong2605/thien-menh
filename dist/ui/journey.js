@@ -62,7 +62,7 @@ function taskRow(s,t,d){
     (linked?'<p class="journey-meta">Đóng góp '+number.format(t.contribution)+' '+esc(units(linked))+' → '+esc(linked.title)+'</p>':'')+
     (t.notes?'<details class="journey-note"><summary>Ghi chú</summary><p>'+esc(t.notes)+'</p></details>':'')+
     '</div><div class="journey-row-actions">'+primary+'<details class="quest-more"><summary aria-label="Thao tác với '+esc(t.title)+'">Thao tác</summary><div>'+
-    button('Sửa','edit',id)+button('Sao chép','copy',id)+button(paused(t)?'Tiếp tục':'Tạm dừng','pause',id)+toggleSkip+reduce+
+    (ready&&!grant?button('Bế quan cho việc này','focus-for',id):'')+button('Sửa','edit',id)+button('Sao chép','copy',id)+button(paused(t)?'Tiếp tục':'Tạm dừng','pause',id)+toggleSkip+reduce+
     button('Xóa','delete',id+' class="quiet"')+'</div></details></div></article>';
 }
 function taskList(s,list,d,empty){
