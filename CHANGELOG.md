@@ -1,5 +1,10 @@
 # Lịch sử cập nhật
 
+## 0.2.5 · Hoàn thiện Thôn Khởi Nguyên
+
+- Thêm Linh Thụ Bạch Hoa và điểm dừng mở sổ mục tiêu hoặc tĩnh tu.
+- Tinh chỉnh nhịp bước, bóng tiếp xúc, màu nước và độ sâu của cảnh làng.
+
 ## 0.2.4 · Cảnh làng sống động
 
 - Thêm bốn buổi, năm kiểu thời tiết, âm nền theo cảnh và lịch trình cho cư dân.

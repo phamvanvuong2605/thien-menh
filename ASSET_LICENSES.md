@@ -31,3 +31,7 @@
 
 - Các atlas WebP trong `assets/motion/` bắt nguồn từ tranh ImageGen dành cho dự án và tham chiếu dàn nhân vật Thiên Mệnh 0.2.3. Khâu xử lý làm sạch alpha, căn các tư thế và dựng khung giữa bằng nội suy ảnh. Bộ chào của lữ khách và bộ bước theo nghề của cư dân có tranh riêng.
 - Ba vật liệu `*-quilt.webp` ghép và làm mềm các ô lấy từ ảnh ImageGen 0.2.3. Biểu tượng HUD trong `assets/glyphs.svg` được vẽ trong dự án. Mưa, tiếng suối, gió, chim và côn trùng dùng tín hiệu tổng hợp trong `ui/audio.js`.
+
+## Linh Thụ Bạch Hoa 0.2.5
+
+- `assets/cinematic/spirit-tree.webp` là sprite alpha tạo bằng ImageGen cho Thiên Mệnh. Ảnh được cắt theo tán và rễ rồi nén WebP. Cánh hoa và vùng sáng được vẽ bằng Canvas.

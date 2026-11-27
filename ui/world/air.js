@@ -10,9 +10,9 @@ export function drawAir(ctx,w,h,phase,weather,t,{reduced=false,light=false}={}) 
   // Cool airborne moisture settles behind the foreground and fades over the path.
   if(sky.mist>.1||phase==='dawn'){
     const color=night?'#a1b8cc':phase==='dusk'?'#ffdbb1':'#dcefe9';
-    const base=sky.mist*.25+(phase==='dawn'?.10:0);
+    const base=sky.mist*.20+(phase==='dawn'?.08:0);
     pool(ctx,w*(.27+.06*Math.sin(t*.09)),h*.20,w*.68,h*.21,color,base);
-    pool(ctx,w*(.84+.04*Math.cos(t*.074)),h*.48,w*.42,h*.10,color,base*.65);
+    pool(ctx,w*(.84+.04*Math.cos(t*.074)),h*.40,w*.42,h*.083,color,base*.65);
   }
   if(!night&&sky.cover<.6&&!light){
     // Feathered shafts use cross-beam gradients, without hard polygon edges.

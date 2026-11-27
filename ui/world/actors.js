@@ -67,13 +67,13 @@ function colorFrame(ctx,w,h,phase,weather,localLight){
     color.addColorStop(.48,'#2439596b');
     color.addColorStop(1,'#14203183');
   }else{
-    const tint=phase==='dawn'?'31':phase==='dusk'?'57':'19';
+    const tint=phase==='dawn'?'28':phase==='dusk'?'43':'11';
     color.addColorStop(0,light.light+tint);
-    color.addColorStop(1,'#33444921');
+    color.addColorStop(1,'#253b4915');
   }
   ctx.fillStyle=color;ctx.fillRect(0,0,w,h);
   if(sky.cover){
-    ctx.globalAlpha=sky.cover*.36;ctx.fillStyle='#42515f';ctx.fillRect(0,0,w,h);
+    ctx.globalAlpha=sky.cover*.29;ctx.fillStyle='#42515f';ctx.fillRect(0,0,w,h);
     ctx.globalAlpha=1;
   }
   if(localLight>.03){
@@ -111,15 +111,13 @@ function drawFrame(ctx,sprite,mirror,progress,phase,weather,localLight) {
 }
 
 export function drawActor(ctx,style,direction,progress,pose='idle',options={}){
-  const {phase='day',weather='clear',turn=1,from=direction,localLight=0}=options;
+  const {phase='day',weather='clear',localLight=0}=options;
   const hero=style<heroes.length;
-  const face=pose==='turn'&&turn<.42?from:direction;
-  const state=pose==='turn'?(turn<.42?'idle':'walk'):pose;
-  const sprite=hero?heroFrame(heroes[style],state,face,progress):residentFrame(villagers[style-heroes.length],state,progress);
+  const sprite=hero?heroFrame(heroes[style],pose,direction,progress):residentFrame(villagers[style-heroes.length],pose,progress);
   const light=phases[phase],coverage=skies[weather].cover;
   // Tight contact shadow plus a softer penumbra in the same direction as the trees.
   pool(ctx,hero?6*light.length:5*light.length,3,hero?33:26,hero?11:8,'#14222b',light.shadow*(1-.5*coverage));
-  if(hero)pool(ctx,0,-.3,26,10,phase==='night'?'#a5c5bb':'#cfe2b2',phase==='night'?.10:.13);
-  shadow(ctx,hero?21:18,hero?6:5,.70);
-  if(sprite)drawFrame(ctx,sprite,face.x<0,progress,phase,weather,localLight);
+  shadow(ctx,hero?22:18,hero?6:5,.58);
+  shadow(ctx,hero?12:9,hero?3.4:2.7,.46);
+  if(sprite)drawFrame(ctx,sprite,direction.x<0,progress,phase,weather,localLight);
 }

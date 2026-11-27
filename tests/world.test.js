@@ -102,3 +102,11 @@ test('chu kỳ khung hình đi và chạy đổi đủ tám bước và lặp đ
   assert.deepEqual(Array.from({length:8},(_,i)=>strideFrame((i+.5)*Math.PI/4)),[0,1,2,3,4,5,6,7]);
   assert.equal(strideFrame(2*Math.PI),0);
 });
+
+test('linh thụ nằm trên lối đi và dùng các bảng đã mở trong tiến trình',()=>{
+  const landmark=places.find(p=>p.id==='spirit-tree');
+  assert.ok(distance(travel(SPAWN,landmark),landmark)<1.15);
+  assert.match(placeMarkup(landmark,false),/data-target="tasks"/);
+  assert.match(placeMarkup(landmark,true),/data-target="focus"/);
+  assert.equal(walkable(props.find(p=>p.art==='spirit-tree')),false);
+});

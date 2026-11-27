@@ -145,7 +145,10 @@ function showWorldPanel(next) {
   updateClock();
 }
 function goToPlace(place) {
-  if(place.npc || place.panel==='square'){
+  if(place.panel==='landmark'){
+    cue('landmark');
+    modal(placeMarkup(place,!!state.grants['battle:0']));
+  } else if(place.npc || place.panel==='square'){
     modal(placeMarkup(place,place.panel!=='focus'||!!state.grants['battle:0'],climate(prefs)));
   } else if(place.panel==='character') modal(characterPanel(state));
   else navigate(place.panel);

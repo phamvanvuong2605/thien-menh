@@ -31,7 +31,7 @@ export const props=[
   {art:'shrine',x:17.3,y:16,width:177,r:.85},
   {art:'board',x:8.3,y:9.3,width:91,r:.52},
   {art:'pine',x:6.8,y:8,width:180,r:.53},
-  {art:'pine',x:14.6,y:13.8,width:187,r:.55},
+  {art:'spirit-tree',x:14.6,y:13.8,width:288,r:.55},
   {art:'pine',x:7.1,y:17.8,width:190,r:.56},
   {art:'pine',x:4.6,y:12.5,width:147,r:.5},
   {art:'pine',x:18.5,y:8.3,width:175,r:.55},
@@ -74,6 +74,7 @@ export const places=[
   {id:'shrine',name:'Khu tu luyện',x:16.1,y:16.2,npc:'Người giữ đèn',style:5,
     patrol:[{x:16.1,y:16.2},{x:15.7,y:17.7}],
     text:'Ngồi xuống, thở chậm, rồi dành trọn một khoảng thời gian cho việc ngươi đã chọn.',panel:'focus',cta:'Bắt đầu tĩnh tu'},
+  {id:'spirit-tree',name:'Linh Thụ Bạch Hoa',x:14.25,y:14.68,panel:'landmark'},
   {id:'gate',name:'Cổng làng',x:12,y:17.7,panel:'map'},
   {id:'square',name:'Quảng trường',x:11.3,y:11.7,panel:'square'}
 ];

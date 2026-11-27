@@ -56,3 +56,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Kiểm tra bằng ảnh Canvas `work/actors-qa-v024.png` và `work/v024-final-review.jpg`. Bộ QA đối chiếu 48 ảnh đi/chạy, các tư thế đứng, chào, thiền và ánh sáng ban đêm. Đã sửa quầng alpha ở atlas chạy Mặc Vũ.
 - 25 kiểm thử qua với múi giờ Asia/Bangkok, gồm ca thợ rèn, bước chuyển động, thiết lập thời tiết độc lập và chuỗi cấp 1 → mục tiêu → Mộc Kiếm → Vụ Hồ → nạp lại tiến trình v1. Mã trong `game/` khớp bản 0.2.3.
 - Cổng Sites preview hết thời gian chờ chuyển tiếp lần nữa. Kiểm tra hình ảnh và mô phỏng tương tác dùng Canvas trong Node. HUD trong Chrome, âm thanh qua loa và tốc độ khung hình trên thiết bị thật còn chờ xác minh.
+
+# Phiên 2.5 · Mốc cảnh quan và hoạt ảnh
+
+- Mốc khôi phục `pre-v0.2.5` lưu bản 0.2.4. Linh Thụ Bạch Hoa đặt đúng vùng va chạm của cây cũ, có hoa ngà, lụa đỏ, cánh rơi và ánh ngọc nhẹ. Tương tác mở mục tiêu hoặc bảng tĩnh tu khi đã mở khóa.
+- Giữ atlas 0.2.4, tách pha bước khỏi pha đứng, giữ hướng trên đoạn ngang và dùng khung bước thật trong lúc đổi hướng. Thu bóng sát chân và giữ màu trang phục dưới ánh sáng ban ngày. Chỉnh màu nước, sương và bóng nền công trình tại chỗ.
+- Kiểm tra đường đến linh thụ, điều kiện tĩnh tu và toàn bộ hồi quy. Ảnh dựng Canvas trước/sau lưu trong `work/`.
