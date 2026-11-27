@@ -1,12 +1,15 @@
+import {tasks} from './journey.js';
+export {tasks} from './journey.js';
+export {taskForm} from './journey-forms.js';
 import {outfitOf} from '../game/identity.js';
 import {itemCard,qualityLegend} from './equipment.js';
 import {bar,button,esc} from './markup.js';
 export {esc} from './markup.js';
 export {characterPanel} from './profile.js';
 import {phases,skies} from './world/climate.js';
-import {avatars,difficulties,enemies,fields,periods,priorities} from '../game/content.js';
+import {avatars,enemies} from '../game/content.js';
 import {character,inventory} from '../game/character.js';
-import {available,current,dailyProgress,today} from '../game/tasks.js';
+import {available,current,dailyProgress} from '../game/tasks.js';
 
 import {art,beast,environment,heroArt,heroSrc,icon} from './art.js';
 import {normalizePrefs} from './preferences.js';
@@ -14,9 +17,8 @@ import {normalizePrefs} from './preferences.js';
 const headings=(k,title,desc='')=>'<header class="section-title"><span class="eyebrow">'+k+'</span><h1>'+title+'</h1>'+(desc?'<p>'+desc+'</p>':'')+'</header>';
 const portrait=profile=>'<img class="portrait" src="'+heroSrc(profile.avatar,'portrait',outfitOf(profile))+'" alt="" width="64" height="64">';
 const options=(list,value)=>list.map(([key,label])=>'<option value="'+esc(key)+'" '+(String(value)===String(key)?'selected':'')+'>'+esc(label)+'</option>').join('');
-const named=list=>list.map(a=>[a,a]);
 const time=d=>new Date(d).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});
-const grantType={task:'Mục tiêu',battle:'Chiến đấu',focus:'Tập trung'};
+const grantType={task:'Mục tiêu',milestone:'Cột mốc',battle:'Chiến đấu',focus:'Tập trung'};
 const locations=['Cổng làng','Rặng trúc','Chân đền','Đỉnh đền'];
 const navigation=[['home','Thôn Khởi Nguyên'],['tasks','Mục tiêu'],['bag','Túi đồ'],['map','Khám phá'],['focus','Tập trung'],['log','Nhật ký'],['settings','Cài đặt']];
 
@@ -71,7 +73,7 @@ export function home(s,prefs=normalizePrefs()) {
   const [hint,label,target]=tutorial(s);
   const p=dailyProgress(s);
   const c=character(s);
-  const daily=s.tasks.filter(t=>t.period==='daily'&&available(t))
+  const daily=s.tasks.filter(t=>['daily','weekdays','interval'].includes(t.period)&&(available(t,new Date(),s)||current(s,t)))
     .sort((a,b)=>Number(!!current(s,a))-Number(!!current(s,b))).slice(0,3);
   const list=daily.length?'<ul class="hud-quests">'+daily.map(t=>{
     const done=!!current(s,t);
@@ -94,35 +96,6 @@ export function home(s,prefs=normalizePrefs()) {
     minimap+tracked+controls+menu(s,'home',true)+'</div></section>';
 }
 
-function taskRow(s,t) {
-  const grant=current(s,t);
-  const long=t.period==='long';
-  const ready=available(t);
-  const id='data-id="'+esc(t.id)+'"';
-  return '<article class="task '+(grant?'task-done':'')+'" data-task-row="'+esc(t.id)+'"><span class="task-mark">'+icon(grant?'check':'crest')+'</span><div class="task-text"><p class="tags">'+esc(t.field)+' <span>·</span> '+difficulties[t.difficulty]+' <span>·</span> Ưu tiên '+t.priority.toLowerCase()+'</p><h3>'+esc(t.title)+'</h3>'+
-    (t.notes?'<p class="notes">'+esc(t.notes)+'</p>':'')+
-    '<div class="detail">'+[t.start?'Bắt đầu '+t.start:'',t.due?(t.due<today()&&!grant?'Quá hạn ':'Hạn ')+t.due:'',grant?'Đã hoàn thành · +'+grant.xp+' EXP':!ready?'Chưa đến ngày':''].filter(Boolean).join(' · ')+'</div>'+
-    (long?'<p class="detail">'+t.progress+' / '+t.target+' đơn vị</p>'+bar(t.progress,t.target,'Tiến độ mục tiêu'):'')+
-    '</div><div class="row-actions">'+(grant?button('Hoàn tác','undo',id):ready?button(long?'Ghi tiến độ':'Hoàn thành',long?'advance':'complete',id+' class="primary"'):'')+
-    (long&&!grant&&t.progress?button('Giảm tiến độ','decrease',id):'')+
-    button('Sửa','edit',id)+button('Xóa','delete',id+' class="quiet"')+'</div></article>';
-}
-export function tasks(s) {
-  return '<div class="section-actions">'+headings('SỔ HÀNH TRÌNH','Mục tiêu','Ghi lại những việc bạn muốn hoàn thành ngoài đời.')+button('Thêm mục tiêu','add','class="primary"')+'</div>'+
-    (!s.grants['battle:0'] && inventory(s).includes('sword') ? '<section class="panel block quest-banner">'+art('sword','banner-item','width="80" height="80"')+'<div><h2>Mộc Kiếm đã vào túi</h2><p>Trang bị kiếm để mở lối ra cổng làng.</p></div>'+button('Mở túi đồ','nav','class="primary" data-target="bag"')+'</section>' : '')+
-    '<div class="quest-book panel">'+Object.entries(periods).map(([period,label])=>{
-      const rows=s.tasks.filter(t=>t.period===period).sort((a,b)=>Number(!!current(s,a))-Number(!!current(s,b))||priorities.indexOf(b.priority)-priorities.indexOf(a.priority)||(a.due||'9999').localeCompare(b.due||'9999'));
-      return '<section class="task-group"><h2>'+icon('crest')+label+'</h2>'+(rows.length?rows.map(t=>taskRow(s,t)).join(''):'<p class="empty">Chưa có mục tiêu.</p>')+'</section>';
-    }).join('')+'</div>';
-}
-export function taskForm(t={}) {
-  return '<h2>'+(t.id?'Sửa mục tiêu':'Tạo mục tiêu')+'</h2><form data-form="task" data-id="'+esc(t.id)+'"><label>Tên mục tiêu<input name="title" maxlength="100" required value="'+esc(t.title)+'" placeholder="Ví dụ: Đọc 10 trang sách"></label>'+
-    '<div class="form-grid"><label>Chu kỳ<select name="period">'+options(Object.entries(periods),t.period||'daily')+'</select></label><label>Lĩnh vực<select name="field">'+options(named(Object.keys(fields)),t.field)+'</select></label>'+
-    '<label>Độ khó<select name="difficulty">'+options(difficulties.map((x,i)=>[i,x]),t.difficulty??1)+'</select></label><label>Mức ưu tiên<select name="priority">'+options(named(priorities),t.priority||'Vừa')+'</select></label>'+
-    '<label>Ngày bắt đầu<input type="date" name="start" value="'+esc(t.start)+'"></label><label>Thời hạn<input type="date" name="due" value="'+esc(t.due)+'"></label></div>'+
-    '<label data-target-field '+(t.period==='long'?'':'hidden')+'>Chỉ tiêu (ví dụ: 12 cuốn sách)<input name="target" type="number" min="1" max="10000" value="'+(t.target||1)+'"></label><label>Ghi chú<textarea name="notes" maxlength="1000" rows="3">'+esc(t.notes)+'</textarea></label>'+
-    '<div class="row-actions"><button class="primary">Lưu mục tiêu</button>'+button('Hủy','close')+'</div></form>';
-}
 export function bag(s) {
   const owned=inventory(s);
   return headings('HÀNH TRANG','Túi đồ','Trang bị vật phẩm để thay đổi chỉ số chiến đấu.')+
@@ -164,7 +137,7 @@ export function log(s) {
 }
 export function settings(s,p=normalizePrefs()) {
   return headings('DỮ LIỆU CỤC BỘ','Cài đặt')+
-    '<section class="panel block"><h2>Sao lưu tiến trình</h2><p>Tải tệp JSON để giữ một bản sao. Khi khôi phục, trò chơi giữ lại dữ liệu ngay trước lần nhập gần nhất.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Nhập bản sao','import')+button('Tải bản trước lần nhập','previous')+'</div></section>'+
+    '<section class="panel block"><h2>Sao lưu tiến trình</h2><p>Tải tệp JSON để giữ một bản sao. Khi khôi phục, trò chơi giữ lại dữ liệu ngay trước lần nhập gần nhất.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Nhập bản sao','import')+button('Tải bản trước lần nhập','previous')+button('Tải bản trước chuyển đổi v2','legacy-backup')+'</div></section>'+
     '<section class="panel block"><h2>Âm thanh</h2><div class="setting-grid"><label>Âm lượng <input data-pref="volume" type="range" min="0" max="100" value="'+p.volume+'"></label><label>Nền âm thanh<select data-pref="ambience">'+options([['off','Tắt'],['forest','Gió, suối và rừng'],['music','Nhạc nền'],['both','Thiên nhiên và nhạc nền']],p.ambience)+'</select></label></div>'+button(s.muted?'Bật âm thanh':'Tắt âm thanh','sound','aria-pressed="'+!s.muted+'"')+'</section>'+
     '<section class="panel block"><h2>Thôn Khởi Nguyên</h2>'+landscapeOptions(p)+'</section>'+
     '<section class="panel block"><h2>Đồ họa</h2><div class="setting-grid"><label>Chuyển động<select data-pref="motion">'+options([['auto','Theo thiết bị'],['reduced','Giảm chuyển động']],p.motion)+'</select></label><label>Hiệu ứng đồ họa<select data-pref="detail">'+options([['auto','Tự động'],['light','Nhẹ'],['full','Đầy đủ']],p.detail)+'</select></label></div></section>';

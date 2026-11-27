@@ -119,3 +119,38 @@ test('kiểu tỷ lệ, bước con, nhóm riêng và trần thưởng',()=>{
   g.send('diary',{text:'Hôm nay giữ nhịp.'});
   assert.equal(g.state().diary[monday],'Hôm nay giữ nhịp.');
 });
+
+test('thống kê tuần trừ lượt nghỉ, tổng kết tách kế hoạch khỏi thời gian đã tập trung',async()=>{
+  const {dailySummary,weeklySummary,history}=await import('../game/journey-stats.js');
+  const g=session(),habit=g.add({period:'daily',minutes:20});
+  g.send('complete',{id:habit});
+  g.send('rest-plan',{from:tuesday,to:tuesday},tuesday);
+  g.send('focusStart',{minutes:60});
+  // A completed focus session keeps its actual chosen duration in the grant.
+  const timer=g.state().timer;
+  const finished=apply(g.state(),{type:'tick'},new Date(timer.end)).state;
+  const summary=dailySummary(finished,dayDate(monday));
+  assert.equal(summary.completed.length,1);
+  assert.equal(summary.focus,60);
+  assert.equal(summary.xp,55);
+  assert.equal(summary.attributes['Trí tuệ'],1);
+  const week=weeklySummary(finished,dayDate(wednesday));
+  assert.deepEqual([week.done,week.total],[1,2]);
+  assert.deepEqual(week.days.map(row=>row.done),[1,0,0]);
+  g.send('delete',{id:habit},wednesday);
+  assert.equal(history(g.state()).find(row=>row.type==='task').title,'Đọc sách');
+});
+
+test('sổ có sáu trang, lịch nghỉ và mẫu nhập nhóm riêng',async()=>{
+  const {tasks,journeyTabs}=await import('../ui/journey.js');
+  const {taskForm}=await import('../ui/journey-forms.js');
+  const g=session();
+  const goal=g.add({period:'long',mode:'percent',horizon:'month',milestones:[50]});
+  g.add({period:'monthly',mode:'minutes',target:5,goal,contribution:50,title:'Xem bảng tiến độ'});
+  const overview=tasks(g.state(),'goals',dayDate(monday));
+  for(const label of Object.values(journeyTabs))assert.ok(overview.includes(label));
+  assert.match(overview,/50 %/);
+  assert.match(tasks(g.state(),'habits',dayDate(monday)),/Xem bảng tiến độ/);
+  assert.match(tasks(g.state(),'journal',dayDate(monday)),/Tổng kết hôm nay/);
+  assert.match(taskForm({},g.state()),/Đóng góp cho mục tiêu/);
+});

@@ -1,11 +1,12 @@
 import {outfitOf,selectAppearance} from './identity.js';
 import {avatars,items} from './content.js';
-import {available,current,key,taskInput,today} from './tasks.js';
-import {taskReward} from './economy.js';
+import {totals} from './economy.js';
+import {today} from './tasks.js';
+import {isJourneyAction,journeyAction} from './journey.js';
 import {inventory} from './character.js';
 import {encounter,turn} from './combat.js';
 
-export const fresh = () => ({version:1,profile:null,tasks:[],grants:{},spent:0,equipped:{},battle:null,result:null,
+export const fresh = () => ({version:2,profile:null,tasks:[],grants:{},groups:[],rest:[],diary:{},spent:0,equipped:{},battle:null,result:null,
   timer:null,seconds:0,log:[],muted:true});
 function journal(s,d,message) {
   s.log.unshift({at:d.toISOString(),message});
@@ -14,10 +15,22 @@ function journal(s,d,message) {
 export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
   const s=structuredClone(original);
   const {type}=action;
-  const task=s.tasks.find(t=>t.id===action.id);
   const now=d.getTime();
   let message='';
   if (!s.profile && type!=='create') throw Error('Hãy tạo nhân vật trước.');
+  if(isJourneyAction(type)){
+    message=journeyAction(s,action,d,id);
+    if(['complete','undo','step'].includes(type)){
+      const before=totals(original),after=totals(s);
+      const changes=[['xp','EXP'],['stone','linh thạch'],['spirit','linh lực']].map(([key,label])=>{
+        const difference=after[key]-before[key];
+        return difference?(difference>0?'+':'')+difference+' '+label:'';
+      }).filter(Boolean);
+      if(changes.length)message+=' · '+changes.join(' · ');
+    }
+    journal(s,d,message);
+    return {state:s,message};
+  }
   switch(type) {
     case 'create': {
       const name=String(action.name ?? '').trim();
@@ -30,59 +43,6 @@ export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
       if(action.avatar===s.profile.avatar && action.outfit===outfitOf(s.profile))return {state:original,message};
       selectAppearance(s,action.avatar,action.outfit);
       message='Đã đổi ngoại hình.';
-      break;
-    case 'add':
-      s.tasks.push({...taskInput(action.data),id:id(),progress:0});
-      message='Đã ghi mục tiêu mới.';
-      break;
-    case 'edit': {
-      if (!task) throw Error('Không tìm thấy mục tiêu.');
-      const next=taskInput(action.data);
-      if ((next.period!==task.period || next.target!==task.target) &&
-          (task.progress || Object.keys(s.grants).some(k=>k.startsWith(task.id+':')))) {
-        throw Error('Chu kỳ và chỉ tiêu được cố định sau khi đã ghi tiến độ.');
-      }
-      Object.assign(task,next);
-      message='Đã cập nhật mục tiêu.';
-      break;
-    }
-    case 'delete':
-      if (!task) throw Error('Không tìm thấy mục tiêu.');
-      s.tasks=s.tasks.filter(t=>t!==task);
-      message='Đã xóa mục tiêu: '+task.title;
-      break;
-    case 'complete':
-      if (!task || !available(task,d) || current(s,task,d)) throw Error('Mục tiêu chưa đến ngày hoặc đã hoàn thành trong kỳ này.');
-      const previousProgress=task.progress;
-      if (task.period==='long') {
-        const amount=Number(action.amount);
-        if (!Number.isInteger(amount) || amount<1) throw Error('Nhập số đơn vị tiến độ hợp lệ.');
-        task.progress=Math.min(task.target,task.progress+amount);
-        if (task.progress<task.target) {
-          message='Đã cập nhật tiến độ: '+task.title+' ('+task.progress+'/'+task.target+').';
-          break;
-        }
-      }
-      s.grants[key(task,d)]=taskReward(s,task,d);
-      if (task.period==='long') s.grants[key(task,d)].previousProgress=previousProgress;
-      message='Hoàn thành '+task.title+' · +'+s.grants[key(task,d)].xp+' EXP';
-      break;
-    case 'undo':
-      if (s.battle) throw Error('Hãy kết thúc trận đấu trước khi hoàn tác phần thưởng.');
-      if (!task) throw Error('Không tìm thấy mục tiêu.');
-      if (current(s,task,d)) {
-        if (task.period==='long') task.progress=current(s,task,d).previousProgress ?? task.target-1;
-        delete s.grants[key(task,d)];
-        for (const slot of Object.keys(s.equipped)) {
-          if (!inventory(s).includes(s.equipped[slot])) delete s.equipped[slot];
-        }
-        message='Đã hoàn tác và thu hồi thưởng: '+task.title;
-      } else if (task.period==='long' && task.progress>0) {
-        const amount=Number(action.amount);
-        if (!Number.isInteger(amount) || amount<1) throw Error('Nhập số đơn vị tiến độ cần giảm.');
-        task.progress=Math.max(0,task.progress-amount);
-        message='Đã giảm tiến độ: '+task.title;
-      } else throw Error('Mục tiêu chưa có tiến độ để hoàn tác.');
       break;
     case 'equip': {
       const item=items[action.id];
@@ -130,7 +90,7 @@ export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
       const rewardId='focus:'+timerId;
       if (!s.grants[rewardId]) {
         s.seconds+=duration*60;
-        s.grants[rewardId]={type:'focus',day:today(new Date(end)),xp:Math.min(30,duration),stone:0,spirit:Math.min(10,Math.ceil(duration/5))};
+        s.grants[rewardId]={type:'focus',day:today(new Date(end)),minutes:duration,xp:Math.min(30,duration),stone:0,spirit:Math.min(10,Math.ceil(duration/5))};
         message='Hoàn thành '+duration+' phút tập trung.';
       }
       break;

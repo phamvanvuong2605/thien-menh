@@ -90,3 +90,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Mốc `pre-v0.2.7` lưu bản 0.2.6. Dữ liệu v1 đọc bằng bộ chuyển sang v2, bảo toàn mã nhiệm vụ, kỳ hoàn thành, thưởng, trang bị và ngoại hình. Lần ghi v2 đầu giữ bản v1 riêng ở cùng hồ sơ trình duyệt.
 - Lịch bổ sung theo thứ, tháng và mỗi N ngày. Có khoảng nghỉ chung, bỏ qua trong ngày, tạm dừng, sao chép và ghi tiến độ theo từng kỳ. Mục tiêu dài hạn có khung tuần, tháng, quý, năm và cột mốc.
 - Công việc liên kết ghi đóng góp vào mục tiêu cha khi mục tiêu còn mở. Mốc trả một phần ngân sách của mục tiêu. Hoàn tác nguồn đóng góp tính lại mốc, thu hồi phần thưởng liên quan và giữ khoản linh lực đã chi. Mốc kiểm thử dữ liệu có 36 bài qua.
+
+## Mốc sổ hành trình và tổng kết
+
+- Hoàn thành sáu trang Hôm nay, Thói quen, Nhiệm vụ tuần, Dài hạn, Đã hoàn thành và Nhật ký hành trình. Nút Mục tiêu trên HUD mở trực tiếp. Các ngày nghỉ, nhóm riêng, thao tác ghi tiến độ, hoàn tác và bản trước chuyển đổi có đường dẫn trong giao diện.
+- Tổng kết ngày dùng giao dịch đã ghi để hiện số việc, EXP, linh thạch, thuộc tính, mốc và tiến độ nhân vật. Trang Nhật ký có ghi chép tự do và thống kê theo tuần, nhóm và mục tiêu dài hạn. Thời gian tập trung v1 ở các phiên có EXP chạm trần được ghi là mức tối thiểu.
+- 38 bài qua ở múi giờ Asia/Bangkok. Mô phỏng DOM chạy các luồng tạo mục tiêu, liên kết nhiệm vụ, mốc thưởng, tổng kết, lưu nhật ký, hoàn tác và hồi quy hồ sơ/trang bị. Cổng Sites preview 4173 hết thời gian chờ. Bố cục và thao tác thật trên trình duyệt còn chờ xác minh.

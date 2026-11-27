@@ -39,3 +39,5 @@ Trong làng, chọn nhãn **Bình minh**, **Ban ngày**, **Hoàng hôn** hoặc 
 **Quan sát gần** phóng vào lữ khách. **Ngắm cảnh** ẩn HUD và mở góc rộng trong cửa sổ trò chơi. Bạn vẫn có thể di chuyển. Chọn **Hiện giao diện** hoặc nhấn **Esc** để quay lại. Linh Thụ Bạch Hoa ở lối sang khu tu luyện dẫn đến sổ mục tiêu hoặc tĩnh tu đã mở khóa.
 
 Mở **Nhân vật → Ngoại hình** để thử dáng, trang phục và các tư thế 2D. Chọn **Áp dụng ngoại hình** khi đã chọn xong. **Lam Ngọc Pháp Y** mở sau 30 phút tập trung hoàn thành. Mục **Trang bị** dùng các vật phẩm trong túi và áp dụng thay đổi chỉ số theo trang bị thực.
+
+Mở **Mục tiêu** trên HUD để dùng Sổ hành trình. Chọn **Hôm nay** để ghi việc nhanh, **Thói quen** để quản lý lịch lặp, **Dài hạn** để đặt cột mốc, và **Nhật ký hành trình** để xem tổng kết hoặc ghi vài dòng. Trong **Cài đặt**, chọn **Tải bản trước chuyển đổi v2** nếu cần lấy bản 0.2.6 đã được giữ khi nâng cấp.

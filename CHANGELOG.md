@@ -5,6 +5,7 @@
 - Mở rộng lịch lặp, nhóm riêng, ngày nghỉ, kiểu tiến độ và mục tiêu nhiều cột mốc.
 - Chuyển bản lưu v1 sang v2, giữ một bản trước chuyển đổi và tính lại mốc khi hoàn tác đóng góp.
 - Thêm giới hạn thưởng ngày và ghi khoản cộng hoặc thu hồi vào nhật ký.
+- Thêm sáu trang sổ, tổng kết ngày, ghi chú cá nhân, tỷ lệ tuần và báo cáo tiến độ theo nhóm.
 
 ## 0.2.6 · Hồ sơ và trưởng thành
 

@@ -1,8 +1,11 @@
+import {journeyTabs} from './journey.js';
+import {groupForm,restForm,taskFormValues,updateTaskForm} from './journey-forms.js';
+import {current,modeOf} from '../game/tasks.js';
 import {outfitOf,positionIdentity} from '../game/identity.js';
 import {profileSelection} from './profile.js';
 import {climate} from './world/climate.js';
 import {apply,fresh} from '../game/engine.js';
-import {previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
+import {LEGACY_BACKUP,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
 import {today} from '../game/tasks.js';
 import {characterPanel,esc,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
@@ -16,7 +19,7 @@ import {avatars} from '../game/content.js';
 const main=document.querySelector('#main');
 const dialog=document.querySelector('#dialog');
 const worldDialog=document.querySelector('#village-panel');
-let profileUI;
+let profileUI, journeyTab='today';
 let village, openPanel='', trackerOpen=true, cameraView='normal', returnView='normal';
 const toast=document.querySelector('#toast');
 const picker=document.querySelector('#import');
@@ -45,7 +48,7 @@ function render() {
   main.removeAttribute('data-enter');
   const transitioning=animationScreen!==view;
   animationScreen=view;
-  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?views[screen](state,prefs):welcome();
+  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?views[screen](state,screen==='tasks'?journeyTab:prefs):welcome();
   setWorldTime(new Date(),prefs);
   if (view==='home'&&!failed) {
     mountVillage();
@@ -81,13 +84,15 @@ async function dispatch(action,next,origin) {
       const original=read(localStorage);
       const result=apply(original,action);
       if (result.state!==original) write(localStorage,result.state);
-      return {...result,reward:rewardChanges(original,result.state),evolution:progressionChanges(original,result.state)};
+      const task=original.tasks.find(t=>t.id===action.id);
+      const important=task&&(task.priority==='Cao'||task.difficulty>=3)&&!current(original,task)&&current(result.state,task);
+      return {...result,reward:rewardChanges(original,result.state),evolution:progressionChanges(original,result.state),important};
     });
     const beforeMeters=Array.from(document.querySelectorAll('[data-reward="xp"] progress,.hud-profile .hp progress'),bar=>bar.value);
     state=result.state;
     if (next) screen=next;
     const active=document.activeElement?.closest('button[data-action]');
-    const selector=active?['action','id','move'].filter(k=>active.dataset[k]).map(k=>'[data-'+k+'="'+CSS.escape(active.dataset[k])+'"]').join(''):'';
+    const selector=active?['action','id','move','i'].filter(k=>active.dataset[k]).map(k=>'[data-'+k+'="'+CSS.escape(active.dataset[k])+'"]').join(''):'';
     render();
     if (selector && !next && !dialog.open) (worldDialog.open?worldDialog:main).querySelector(selector)?.focus({preventScroll:true});
     sound(action.type==='sound');
@@ -98,6 +103,7 @@ async function dispatch(action,next,origin) {
     if(worldDialog.open&&openPanel==='tasks')rewardReceipt(worldDialog,reward);
     if(reward.xp>0&&document.documentElement.dataset.moving!=='false')village?.reward(Boolean(reward.level));
     evolutionNotice(result.evolution,worldDialog.open?worldDialog:document.body);
+    if(result.important)noticeJourneySummary();
     if (reward.level) cue('level');
     else if (reward.xp>0) cue('reward');
     else if (action.type==='turn') cue('strike');
@@ -174,12 +180,34 @@ function drawWorldPanel(resetScroll=false) {
   const slot=[...worldDialog.querySelectorAll('.equipment-slot[open]')].map(entry=>entry.dataset.slot);
   const column=worldDialog.querySelector('.character-content');
   const scroll=resetScroll?0:column?.scrollTop??0;
-  worldDialog.innerHTML=characterOpen?characterPanel(state,profileUI):panelMarkup(openPanel,state,prefs);
+  worldDialog.innerHTML=characterOpen?characterPanel(state,profileUI):panelMarkup(openPanel,state,prefs,journeyTab);
   for(const detail of worldDialog.querySelectorAll('.equipment-slot[data-slot]')){
     detail.open=slot.includes(detail.dataset.slot);
   }
   const nextColumn=worldDialog.querySelector('.character-content');
   if(nextColumn)nextColumn.scrollTop=scroll;
+}
+function noticeJourneySummary(){
+  const page=(worldDialog.open?worldDialog:main).querySelector('.journey-page');
+  if(!page||journeyTab==='journal')return;
+  const note=document.createElement('div');
+  note.className='journey-review';
+  note.innerHTML='<span role="status">Đã ghi một mục tiêu quan trọng.</span><button type="button" data-action="journey-tab" data-id="journal">Xem tổng kết</button>';
+  page.prepend(note);
+}
+function switchJourney(tab){
+  if(!Object.hasOwn(journeyTabs,tab))return;
+  journeyTab=tab;
+  const inVillage=openPanel==='tasks'&&worldDialog.open;
+  if(inVillage){drawWorldPanel();worldDialog.scrollTop=0;}
+  else if(screen==='tasks')render();
+  const container=inVillage?worldDialog:main;
+  container.querySelector('[data-action="journey-tab"][data-id="'+tab+'"]')?.focus({preventScroll:true});
+}
+function openTaskForm(task){
+  const defaults=journeyTab==='goals'?{period:'long'}:journeyTab==='week'?{period:'weekly'}:{};
+  modal(taskForm(task??defaults,state));
+  updateTaskForm(dialog.querySelector('[data-form="task"]'));
 }
 function showWorldPanel(next) {
   if (dialog.open) dialog.close();
@@ -264,8 +292,12 @@ document.addEventListener('click',async event=>{
         worldDialog.querySelector('[data-action="profile-tab"][data-id="looks"]')?.focus({preventScroll:true});
       }
       return;
-    case 'add': return modal(taskForm());
-    case 'edit': if (task) modal(taskForm(task)); return;
+    case 'journey-tab': return switchJourney(id);
+    case 'plan-rest': return modal(restForm());
+    case 'new-group': return modal(groupForm());
+    case 'rest-remove': return dispatch({type:action,from:button.dataset.from,to:button.dataset.to});
+    case 'add': return openTaskForm();
+    case 'edit': if(task)openTaskForm(task); return;
     case 'close': return dialog.close();
     case 'reveal':
       modal(chestContent(id,true));
@@ -276,10 +308,14 @@ document.addEventListener('click',async event=>{
       return modal('<h2>Xóa mục tiêu</h2><p>Xóa “'+esc(task?.title)+'”? Phần thưởng đã ghi nhận vẫn được giữ.</p><form data-form="delete" data-id="'+esc(id)+'"><div class="row-actions"><button class="primary">Xác nhận xóa</button><button type="button" data-action="close">Hủy</button></div></form>');
     case 'advance':
     case 'decrease':
-      return modal('<h2>'+(action==='advance'?'Ghi tiến độ':'Giảm tiến độ')+'</h2><form data-form="'+action+'" data-id="'+esc(id)+'"><label>Số đơn vị<input name="amount" type="number" min="1" max="10000" value="1" required></label><div class="row-actions"><button class="primary">Xác nhận</button><button type="button" data-action="close">Hủy</button></div></form>');
+      if(!task)return;
+      return modal('<h2>'+(action==='advance'?'Ghi tiến độ':'Giảm tiến độ')+'</h2><p>'+esc(task.title)+'</p><form data-form="'+action+'" data-id="'+esc(id)+'"><label>'+
+        (modeOf(task)==='percent'?'Số điểm phần trăm':task.unit?'Số '+esc(task.unit):'Số đơn vị')+
+        '<input name="amount" type="number" min="1" max="'+task.target+'" value="1" required></label><div class="row-actions"><button class="primary">Xác nhận</button><button type="button" data-action="close">Hủy</button></div></form>');
     case 'import': return picker.click();
     case 'export': return download(JSON.stringify(state,null,2),'thien-menh-'+today()+'.json');
     case 'raw': return download(localStorage.getItem(SAVE_KEY),'thien-menh-du-lieu.json');
+    case 'legacy-backup': return download(localStorage.getItem(LEGACY_BACKUP),'thien-menh-truoc-0.2.7.json');
     case 'previous': return download(previous(localStorage),'thien-menh-truoc-khi-nhap.json');
     default: return dispatch({type:action,id,i:Number(i),move},null,origin);
   }
@@ -294,7 +330,8 @@ document.addEventListener('change',event=>{
     setWorldTime(new Date(),prefs);
     sound(true);
   }
-  if (event.target.name==='period') dialog.querySelector('[data-target-field]').hidden=event.target.value!=='long';
+  const taskEditor=event.target.closest('[data-form="task"]');
+  if(taskEditor&&['period','mode'].includes(event.target.name))updateTaskForm(taskEditor);
 });
 document.addEventListener('input',event=>{if(event.target.id==='focus-minutes') updateClock();});
 document.addEventListener('submit',async event=>{
@@ -306,7 +343,8 @@ document.addEventListener('submit',async event=>{
   if (form.dataset.pending) return;
   form.dataset.pending='true';
   try {
-    const data=Object.fromEntries(new FormData(form));
+    const values=new FormData(form);
+    const data=type==='task'?taskFormValues(values):Object.fromEntries(values);
     const id=form.dataset.id;
     if (type==='restore') {
       try {
@@ -323,8 +361,11 @@ document.addEventListener('submit',async event=>{
     const action=({
       create:{type,...data}, task:{type:id?'edit':'add',id,data}, delete:{type,id},
       advance:{type:'complete',id,amount:data.amount}, decrease:{type:'undo',id,amount:data.amount},
-      focus:{type:'focusStart',minutes:data.minutes},rest:{type,minutes:data.minutes}
+      focus:{type:'focusStart',minutes:data.minutes},rest:{type,minutes:data.minutes},
+      group:{type,...data},'rest-plan':{type,...data},diary:{type,...data}
     })[type];
+    if(type==='task'&&!id)journeyTab=data.period==='long'?'goals':data.period==='weekly'?'week':
+      ['weekdays','interval','monthly'].includes(data.period)?'habits':'today';
     const next=type==='task'&&screen!=='home'?'tasks':null;
     if (await dispatch(action,next)) {
       const wasOpen=dialog.open;

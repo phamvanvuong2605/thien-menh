@@ -1,11 +1,11 @@
 export const fields = {
   'Học tập':'Trí tuệ', 'Công việc':'Năng lực', 'Sức khỏe':'Thể chất',
   'Tài chính':'Tài phú', 'Kỷ luật':'Ý chí', 'Tinh thần':'Tâm cảnh',
-  'Quan hệ xã hội':'Tâm cảnh', 'Tùy chỉnh':'Năng lực'
+  'Quan hệ xã hội':'Tâm cảnh', 'Nghỉ ngơi':'Tâm cảnh', 'Tùy chỉnh':'Năng lực'
 };
 export const difficulties = ['Rất dễ','Dễ','Trung bình','Khó','Rất khó'];
 export const priorities = ['Thấp','Vừa','Cao'];
-export const periods = {daily:'Hằng ngày', weekly:'Hằng tuần', long:'Dài hạn', once:'Một lần'};
+export const periods = {daily:'Hằng ngày', weekdays:'Theo thứ trong tuần', weekly:'Hằng tuần', monthly:'Hằng tháng', interval:'Mỗi N ngày', long:'Dài hạn', once:'Một lần'};
 export const avatars = ['Thanh Vân','Mặc Vũ','Kim Diệp'];
 export const items = {
   sword:{name:'Mộc Kiếm',slot:'weapon',stat:'Công kích',power:6,quality:'Phàm phẩm',source:'Mục tiêu đầu tiên'},

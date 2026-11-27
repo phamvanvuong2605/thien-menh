@@ -64,3 +64,7 @@ Bản lưu v2 kế thừa mã nhiệm vụ và khóa giao dịch v1. Tiến đ�
 Một nhiệm vụ có thể góp một lượng đã định cho một mục tiêu dài hạn theo số lượng, phút hoặc tỷ lệ. Mỗi lần hoàn thành góp đúng một lần. Tổng tiến độ là phần nhập trực tiếp cộng các bản ghi đóng góp hiện hành. Khi mục tiêu cha còn mở, giao dịch con ghi việc đã làm mà phần thưởng đến từ các mốc của cha. Sau khi cha hoàn thành, những kỳ mới của nhiệm vụ con nhận thưởng riêng. Xóa mục tiêu giữ các giao dịch đã ghi. Hoàn tác khoản đóng góp dưới mốc thu hồi phần thưởng mốc tương ứng. Nhóm người chơi tạo nối tới một thuộc tính trong game.
 
 Bản cũ được đọc và chuyển đổi trong bộ nhớ. Lần ghi v2 đầu lưu thêm chuỗi JSON v1 dưới khóa `thien-menh.save.v1`. Tiến trình v2 tiếp tục ở khóa chính. Sơ đồ bản lưu cũ và mốc khôi phục mã hỗ trợ quay về 0.2.6 bằng bản sao v1.
+
+Thống kê tuần dùng các kỳ lặp đã đến lịch từ thứ Hai đến hôm nay. Ngày nghỉ, buổi bỏ qua và thời gian tạm dừng được loại khỏi lịch dự kiến. Số việc theo ngày tính các lần đã ghi trong sổ thưởng, kể cả mục tiêu một lần. Thời gian tập trung v2 lấy số phút đã hoàn thành theo phiên. Với phiên cũ có EXP chạm trần, tổng kết ngày có thể chỉ xác định mức tối thiểu. Tổng phút toàn hành trình vẫn lấy từ số giây đã lưu.
+
+Các hàm thống kê đọc theo ngày và kỳ từ sổ giao dịch, có thể dùng lại cho báo cáo tháng và năm. Các hệ thống chiến đấu, khám phá và tu luyện tiếp tục đọc tài nguyên hiện có. Bí cảnh, chế tạo và đột phá có thể dùng cùng nguyên tắc ghi thưởng và đọc điều kiện khi các tính năng đó được triển khai.
