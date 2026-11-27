@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {places,props,project,SPAWN,unproject} from '../ui/world/layout.js';
+import {bridge,places,props,project,SPAWN,unproject,waterAt} from '../ui/world/layout.js';
 import {distance,keyboardVector,move,panCamera,route,walkable} from '../ui/world/movement.js';
 import {readPosition} from '../ui/world/scene.js';
 import {fresh,apply} from '../game/engine.js';
@@ -64,4 +64,14 @@ test('bảng trong làng nối đến cơ chế thật và phần thưởng cũ'
   assert.match(panelMarkup('tasks',s,{}),/Đọc sách/);
   s=apply(s,{type:'complete',id:'world-task'}).state;
   assert.equal(character(s).xp,50);
+});
+
+
+test('cầu đá đi được còn lòng suối liền kề vẫn chặn',()=>{
+  assert.ok(waterAt(2.7,bridge.y));
+  assert.ok(walkable({x:2.7,y:bridge.y}));
+  assert.equal(walkable({x:2.7,y:bridge.y-1.2}),false);
+  const target={x:1.45,y:bridge.y};
+  const result=travel({x:4.45,y:bridge.y},target);
+  assert.ok(distance(result,target)<.16);
 });

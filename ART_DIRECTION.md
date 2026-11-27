@@ -39,3 +39,11 @@ Hình nền làng mới dành riêng cho màn chính. Lối lát đá giữa hì
 Ảnh tham khảo Tree of Savior gợi ý khoảng trống quảng trường và sự che khuất giữa nhân vật với công trình. AFK Journey gợi ý lối đi dẫn đến các điểm tương tác rõ ràng. Ragnarok Online gợi ý kích thước nhân vật so với kiến trúc, nền lát và ranh nước. Trong Thiên Mệnh, chân đổ bóng trên mặt đường, mỗi sprite đặt theo chân, mái và tán cây có thể che lữ khách khi đi phía sau. Ngôn ngữ màu tiếp tục dùng ngọc, vàng lồng đèn và bóng xanh. Tài sản của các game tham khảo chỉ dùng để quan sát bố cục.
 
 Địa hình sinh từ vật liệu và chi tiết nhỏ; nhà, cây, đá và bảng nhiệm vụ có ảnh alpha riêng. Nhân vật Canvas khớp bộ phận theo trạng thái, gồm chân, đầu gối, tay, áo và đầu. Các trạng thái hiện có là nghỉ, đi/chạy, tương tác và thiền. Gợn nước, khói, đèn và hạt nhỏ tuân theo cấu hình đồ họa.
+
+## Pre-rendered isometric 0.2.3
+
+Concept gốc của dự án nằm tại `design/concepts/thon-khoi-nguyen.webp`. Hướng sáng từ trên trái, mái tối, cửa sổ và đèn lồng vàng ấm, nền đất rêu lạnh, suối xanh ngọc. Lấy sân đình làm điểm nhìn, dùng lối lát đá cong nối khu chợ, nhà, lò rèn, nơi tĩnh tu và cổng. Phong cảnh núi xa tiếp tục ra ngoài vùng va chạm và hòa với mép đất bằng lớp chuyển tiếp có sương.
+
+Quy mô đứng của lữ khách là 81 đơn vị Canvas trước zoom, NPC khoảng 74, công trình giữ chân neo theo vị trí bản đồ. Nhân vật dùng ảnh alpha bán hiện thực và cùng nguồn hình giữa sprite nghỉ và chân dung HUD. Front ba phần tư có hai khung đi. Hướng sau có một góc nhìn riêng. Tư thế thiền được vẽ riêng theo ba ngoại hình. NPC giữ chân dung riêng theo nghề.
+
+Nền được dựng từ vật liệu moss, stone, water và cliff. Hướng bóng chân và bóng chiếu trực tiếp cùng chếch xuống phải. Sương, khói bếp, gợn suối, cây và chấm sáng có mức tương phản thấp hơn nhân vật và lối đi. Nhãn địa điểm chỉ mở khi đến gần hoặc rê vào dấu tương tác.

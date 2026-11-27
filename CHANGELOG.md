@@ -1,5 +1,11 @@
 # Lịch sử cập nhật
 
+## 0.2.3 · Đại tu mỹ thuật Thôn Khởi Nguyên
+
+- Thay nền kẻ ô bằng cảnh núi, địa hình pha lớp, sân đình, đường cong, suối và cầu.
+- Thêm hình bán hiện thực cho ba lữ khách và bốn NPC, bóng chiếu dựng sẵn, gợn nước, sương và chuyển động cây.
+- Thu nhãn địa điểm, siết phạm vi zoom và thêm chuyển động cho thanh sinh mệnh, kinh nghiệm.
+
 ## 0.2.2 · Thôn Khởi Nguyên isometric
 
 - Thêm cảnh Canvas 2D có địa hình, đường đi, va chạm, camera bám, zoom, sắp lớp theo chân và bản đồ nhỏ theo tọa độ.

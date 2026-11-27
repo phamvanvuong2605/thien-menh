@@ -36,3 +36,9 @@ Phiên 0.2.1 dùng HTML, CSS, tranh nền, ảnh nhân vật và parallax. Cản
 Tám địa điểm nối với hội thoại hoặc tính năng có sẵn. Nhà mở hồ sơ nhân vật; quảng trường giải thích đường đi; trưởng làng giới thiệu nhiệm vụ; bảng nhiệm vụ mở mục tiêu; lò rèn mở trang bị; thương nhân cho xem túi đồ; khu tu luyện kết nối Pomodoro; cổng làng mở bản đồ khám phá. Điều kiện mở Pomodoro và chiến đấu được giữ. Thương nhân chưa có mua bán và lò rèn chưa có chế tạo.
 
 Vị trí lưu riêng theo hồ sơ tại `thien-menh.position.*`. Khi đọc lại, tọa độ sai hoặc rơi vào ô bị chặn trở về điểm xuất phát. Tọa độ cục bộ chưa được đưa vào tệp sao lưu JSON; cấu trúc và khóa lưu v1 của tiến trình giữ nguyên.
+
+## Môi trường 0.2.3
+
+Phép chiếu isometric, tọa độ lữ khách và luồng tương tác tiếp tục dùng cảnh Canvas. Địa hình nhìn thấy được dựng vào bộ đệm từ tranh nền núi, mặt đất, đường cong, suối và bờ đá. Vật thể alpha, bóng chiếu, nhân vật, nước động, sương và HUD tiếp tục chia lớp. Pha trộn ở rìa giúp rừng và núi tiếp nối ngoài biên di chuyển. Vật thể gần có thể bán trong suốt khi đè lên vị trí lữ khách.
+
+Dãy mốc bờ suối trong `ui/world/layout.js` chia sẻ với phép va chạm. Khoảng đá đi được trên cầu có kiểm thử riêng. Thợ rèn Đào có hội thoại dẫn tới cùng bảng trang bị. Các hệ thống kinh tế, chiến đấu, nhiệm vụ và định dạng lưu v1 giữ nguyên.

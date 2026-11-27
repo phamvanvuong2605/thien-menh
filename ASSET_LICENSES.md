@@ -20,3 +20,9 @@
 ## Cảnh làng 0.2.2
 
 - Mười ảnh WebP trong `assets/world/` được tạo bằng ImageGen riêng cho Thiên Mệnh từ hai atlas alpha. Ảnh tách ra thành công trình, cổng, sạp, cây, đá và bảng. Bộ phận nhân vật, bóng, địa hình, mặt nước và hiệu ứng là đồ họa vẽ bằng mã Canvas trong dự án.
+
+## Đại tu mỹ thuật 0.2.3
+
+- `assets/cinematic/` chứa texture, cảnh núi, hình alpha cầu/vườn/thác/bậc đá, các tư thế lữ khách và NPC tạo bằng ImageGen riêng cho dự án. Chân dung được cắt từ cùng bản vẽ của từng nhân vật. Các ảnh được cắt, chuẩn hóa kích thước và mã hóa WebP.
+- `design/concepts/thon-khoi-nguyen.webp` là tranh ý tưởng ImageGen riêng của Thôn Khởi Nguyên. Bố cục sản xuất dùng tranh làm tiêu chuẩn hướng sáng, tỷ lệ và màu. Không tích hợp tài sản của trò chơi tham khảo.
+- Các nhà và cây sử dụng lại những tài sản alpha của Phiên 2.2. Bóng, ánh sáng, đường, bờ nước và sương được dựng riêng bằng mã Canvas.

@@ -33,3 +33,12 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - 20 kiểm thử tự động qua. Đã dựng bằng Canvas trong Node ở 1366 × 768 và 390 × 690, chạy cùng vòng lặp của cảnh, mô phỏng phím di chuyển, tìm đến bảng nhiệm vụ, đổi zoom và dừng vòng lặp. Ảnh kiểm tra riêng phần Canvas nằm trong `work/scene-1366.png` và `work/scene-390.png`.
 - Cổng preview vẫn gặp lỗi chuyển tiếp. Ảnh Canvas không bao gồm HUD của trình duyệt. Chưa xác minh tương tác DOM, bố cục thật hoặc hiệu năng trên thiết bị di động.
 - Chuyển động nhân vật dùng các khớp và bộ phận vẽ bằng Canvas. Thương nhân chỉ mở túi đồ, lò rèn chỉ mở trang bị; vị trí lưu trên trình duyệt, chưa mang theo khi xuất JSON.
+
+# Đại tu mỹ thuật 0.2.3
+
+- Điểm khôi phục nguồn `pre-v0.2.3` trỏ tới 0.2.2. Hệ thống nhiệm vụ, thưởng, chiến đấu và khóa lưu không đổi.
+- Thôn dùng lớp nền núi, mặt đất dựng sẵn, đường cong, sân đình, bờ nước, cầu, bậc đá, vườn, bóng chiếu và sương. Nhà và cây tiếp tục che nhân vật theo tọa độ chân. Nhãn mở khi đến gần hoặc rê chuột.
+- Đã đối chiếu bản Canvas 0.2.2 và bản mỹ thuật mới. Đã chỉnh tỷ lệ bề mặt đá, giảm số nhãn cùng lúc, làm mềm ranh giới cảnh quan và kết nối đường phía dưới cổng. Ảnh kiểm tra Canvas có trong `work/scene-v023-1920.png`, `work/scene-v023-1366.png`, `work/scene-v023-390.png` và `work/scene-v023-board.png`.
+- 21 kiểm thử qua, gồm đường đi qua cầu, va chạm dưới suối, tiếp cận các điểm và đọc bản lưu. Kiểm tra riêng vòng lặp dựng hình Canvas ở 1920 × 1080, 1366 × 768 và 390 × 690, có mô phỏng phím, mở tương tác và đổi zoom.
+- Cổng Sites preview vẫn hết thời gian chờ chuyển tiếp. Ảnh dựng Canvas không gồm HUD trình duyệt. Chưa xác minh đầy đủ hiệu năng trên thiết bị thật hoặc chụp ảnh giao diện toàn trình duyệt.
+- Chu kỳ bước lữ khách có hai khung ở hướng ba phần tư phía trước; hướng sau và NPC lúc đi dùng tư thế kết hợp chuyển động nhẹ. Chạy dùng chung khung đi. Phiên này ưu tiên nghỉ, đi và thiền; chưa thêm bộ rút kiếm hoặc tấn công riêng.

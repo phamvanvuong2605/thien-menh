@@ -4,10 +4,9 @@ import {today} from '../game/tasks.js';
 import {characterPanel,esc,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
 import {PREF_KEY,normalizePrefs,readPrefs} from './preferences.js';
-import {actionEffects,applyGraphics,chestContent,rewardChanges,rewardEffects,setWorldTime,watchMotion} from './effects.js';
+import {actionEffects,animateMeters,applyGraphics,chestContent,rewardChanges,rewardEffects,setWorldTime,watchMotion} from './effects.js';
 
 import {createVillage,readPosition} from './world/scene.js';
-import {figure} from './world/figures.js';
 import {inWorldPanel,panelMarkup,placeMarkup} from './world/panels.js';
 import {avatars} from '../game/content.js';
 
@@ -78,6 +77,7 @@ async function dispatch(action,next,origin) {
       if (result.state!==original) write(localStorage,result.state);
       return {...result,reward:rewardChanges(original,result.state)};
     });
+    const beforeMeters=Array.from(document.querySelectorAll('[data-reward="xp"] progress,.hud-profile .hp progress'),bar=>bar.value);
     state=result.state;
     if (next) screen=next;
     const active=document.activeElement?.closest('button[data-action]');
@@ -86,6 +86,7 @@ async function dispatch(action,next,origin) {
     if (selector && !next && !dialog.open) (worldDialog.open?worldDialog:main).querySelector(selector)?.focus({preventScroll:true});
     sound(action.type==='sound');
     const reward=result.reward;
+    if (!next) animateMeters(beforeMeters,!!reward.level);
     actionEffects(action,reward);
     rewardEffects(reward,origin);
     if (reward.xp>0 && document.documentElement.dataset.moving!=='false') village?.reward();
@@ -145,12 +146,6 @@ function showWorldPanel(next) {
 function goToPlace(place) {
   if(place.npc || place.panel==='square'){
     modal(placeMarkup(place,place.panel!=='focus'||!!state.grants['battle:0']));
-    const portrait=dialog.querySelector('.npc-portrait');
-    if(portrait){
-      const c=portrait.getContext('2d');
-      c.translate(60,127);c.scale(1.5,1.5);
-      figure(c,place.style,{x:1,y:1},0,'talk');
-    }
   } else if(place.panel==='character') modal(characterPanel(state));
   else navigate(place.panel);
 }

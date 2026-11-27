@@ -79,6 +79,25 @@ function flight(content, origin, target) {
   };
   animation.oncancel=()=>node.remove();
 }
+export function animateMeters(previous,resetXp=false) {
+  if(!moving())return;
+  const bars=document.querySelectorAll('[data-reward="xp"] progress,.hud-profile .hp progress');
+  bars.forEach((bar,i)=>{
+    const end=bar.value;
+    const start=resetXp&&bar.closest('[data-reward="xp"]')?0:previous[i];
+    if(!Number.isFinite(start)||start===end)return;
+    const first=performance.now();
+    bar.value=start;
+    function step(now){
+      if(!bar.isConnected)return;
+      const elapsed=Math.min(1,(now-first)/380);
+      bar.value=start+(end-start)*(1-(1-elapsed)**3);
+      if(elapsed<1&&moving())requestAnimationFrame(step);
+      else bar.value=end;
+    }
+    requestAnimationFrame(step);
+  });
+}
 export function rewardEffects(reward,origin) {
   if (!moving()) return;
   if (reward.xp>0) flight(icon('crest'),origin,document.querySelector('[data-reward="xp"]'));

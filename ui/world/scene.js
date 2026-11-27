@@ -1,24 +1,24 @@
 import {SIZE,SPAWN,SX,SY,places,project,props,unproject} from './layout.js';
 import {distance,keyboardVector,move,panCamera,recoverPosition,route} from './movement.js';
-import {terrain,waterDetail} from './terrain.js';
-import {figure,shadow} from './figures.js';
+import {drawBridge,drawTerrain,mapTerrain,terrain,waterDetail} from './terrain.js';
+import {drawActor,loadActors} from './actors.js';
+import {ready,scenery} from './artwork.js';
+import {atmosphere,castShadow,drawEmbers,shadow} from './lighting.js';
 
-const images=new Map();
 const allMovement=['w','a','s','d','arrowup','arrowleft','arrowdown','arrowright'];
 const movingCss=()=>document.documentElement.dataset.moving!=='false';
 const detailed=()=>document.documentElement.dataset.detail!=='light';
-const ready=img=>img.complete&&img.naturalWidth>0;
-function resource(name) {
-  if(!images.has(name)){
-    const img=new Image();img.src='/assets/world/'+name+'.webp';images.set(name,img);
-  }
-  return images.get(name);
-}
 const markerPoint=(location,npc)=> {
   const p=project(location.x,location.y);
-  return {x:p.x,y:p.y-(npc?80:18)};
+  return {x:p.x,y:p.y-(npc?84:18)};
 };
 function marker(ctx,place,p,active) {
+  if(!active){
+    ctx.beginPath();ctx.arc(p.x,p.y,3.3,0,Math.PI*2);
+    ctx.fillStyle='#ead09a';ctx.fill();
+    ctx.strokeStyle='#1d322f';ctx.lineWidth=1.6;ctx.stroke();
+    return;
+  }
   ctx.font='600 13px system-ui,sans-serif';
   const w=ctx.measureText(place.name).width+26;
   ctx.beginPath();ctx.roundRect(p.x-w/2,p.y-14,w,26,6);
@@ -27,13 +27,13 @@ function marker(ctx,place,p,active) {
   ctx.fillStyle=active?'#1c2924':'#fff0cd';ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.fillText(place.name,p.x,p.y);
 }
-function drawProp(ctx,o,time,active,night) {
-  const img=resource(o.art);
+function drawProp(ctx,o,time,active,night,opacity=1) {
+  const img=scenery(o.art);
   if (!ready(img)) return;
   const h=o.width*img.naturalHeight/img.naturalWidth;
   ctx.save();
-  shadow(ctx,o.width*.52,Math.min(24,o.width*.12),.62);
-  if(active&&o.art==='pine') {
+  ctx.globalAlpha=opacity;
+  if(active&&['pine','bamboo'].includes(o.art)) {
     ctx.transform(1,0,Math.sin(time*.7+o.x)*.013,1,0,0);
   }
   ctx.drawImage(img,-o.width/2,-h,o.width,h);
@@ -58,7 +58,7 @@ function paintMinimap(canvas,pos) {
   ctx.fillStyle='#192d2b';ctx.fillRect(0,0,w,h);
   ctx.save();
   ctx.translate(w/2,9);ctx.scale((w-10)/(2*SIZE*SX),(h-18)/(2*SIZE*SY));
-  const map=terrain();ctx.drawImage(map,-map.width/2,0);
+  mapTerrain(ctx);
   ctx.restore();
   const pin=(location,r,color)=>{
     const p=project(location.x,location.y);
@@ -75,15 +75,17 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
   const ctl=new AbortController();
   const events={signal:ctl.signal};
   let pos=recoverPosition(location), facing={x:1,y:1}, phase=0, mode='idle', flash=0;
-  let camera=project(pos.x,pos.y), zoom=1, width=1,height=1,pixelRatio=1;
+  let camera=project(pos.x,pos.y), zoom=1.24, width=1,height=1,pixelRatio=1;
+  let hovered=null;
   let last=0, raf, target=null, path=[], nearby=null, lastSave=0, lastMini=-1, lastPaint=0, retried=false;
   let stateTime=0;
   const keys=new Set();
   const npcs=places.filter(p=>p.npc).map(place=>({...place,pos:{x:place.x,y:place.y},direction:{x:1,y:1},phase:0,
     step:1,wait:1.1,walk:false}));
   const objectList=props.map(o=>({...o,p:project(o.x,o.y)}));
-  const ground=terrain();
-  props.forEach(o=>resource(o.art));
+  props.forEach(o=>scenery(o.art));
+  loadActors(style);
+  terrain();
   function resize() {
     const box=canvas.getBoundingClientRect();
     width=Math.max(1,box.width);height=Math.max(1,box.height);
@@ -154,23 +156,38 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
     bg.addColorStop(0,'#233b3b');bg.addColorStop(1,'#132728');
     ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
     ctx.translate(dx,dy);ctx.scale(zoom,zoom);
-    ctx.drawImage(ground,-ground.width/2,0);
+    drawTerrain(ctx);
     waterDetail(ctx,active?time:0);
+    drawBridge(ctx);
+    for(const o of objectList) {
+      if(o.p.x*zoom+dx<-320||o.p.x*zoom+dx>width+320||o.p.y*zoom+dy<-100||o.p.y*zoom+dy>height+260) continue;
+      const img=scenery(o.art);
+      if(ready(img)&&!['steps','garden'].includes(o.art)){
+        ctx.save();ctx.translate(o.p.x,o.p.y);
+        shadow(ctx,o.width*.48,Math.min(24,o.width*.11),.57);
+        castShadow(ctx,img,o.width,night);
+        ctx.restore();
+      }
+    }
+    const feet=project(pos.x,pos.y);
     if(path.length) {
       const goal=path.at(-1),p=project(goal.x,goal.y);
       ctx.strokeStyle='#fae0a7b0';ctx.lineWidth=2;
       ctx.beginPath();ctx.ellipse(p.x,p.y,12,6,0,0,Math.PI*2);ctx.stroke();
     }
     const paintList=[
-      ...objectList.map(o=>({p:o.p,draw:()=>drawProp(ctx,o,time,active,night)})),
-      ...npcs.map(n=>({p:project(n.pos.x,n.pos.y),draw:()=>figure(ctx,n.style,n.direction,time?n.phase:0,n.walk?'walk':'idle')})),
-      {p:project(pos.x,pos.y),draw:()=>{
+      ...objectList.map(o=>({p:o.p,draw:()=>{
+        const occludesFeet=o.p.y>feet.y&&o.p.y-feet.y<125&&Math.abs(o.p.x-feet.x)<o.width*.36;
+        drawProp(ctx,o,time,active,night,occludesFeet?.63:1);
+      }})),
+      ...npcs.map(n=>({p:project(n.pos.x,n.pos.y),draw:()=>drawActor(ctx,n.style,n.direction,time?n.phase:0,n.walk?'walk':'idle')})),
+      {p:feet,draw:()=>{
         if(flash>0){
           ctx.strokeStyle='rgba(243,222,153,'+Math.min(.9,flash)+')';ctx.lineWidth=3;
           ctx.beginPath();ctx.ellipse(0,0,30+(1-flash)*18,12+(1-flash)*7,0,0,Math.PI*2);ctx.stroke();
           ctx.shadowColor='#f0cc73';ctx.shadowBlur=18*flash;
         }
-        figure(ctx,style,facing,mode==='walk'||time?phase:0,mode);
+        drawActor(ctx,style,facing,mode==='walk'||time?phase:0,mode);
         ctx.shadowBlur=0;
       }}
     ].sort((a,b)=>a.p.y-b.p.y);
@@ -179,17 +196,11 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
       ctx.save();ctx.translate(o.p.x,o.p.y);o.draw();ctx.restore();
     }
     ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
-    const tint={night:'#15294343',dawn:'#c9946226',dusk:'#80408b22'}[light];
-    if(tint){ctx.fillStyle=tint;ctx.fillRect(0,0,width,height);}
-    if(active) for(let i=0;i<24;i++){
-      const x=((i*151.3+time*(9+i%5))%width+width)%width;
-      const y=(i*55.8+Math.sin(time*.5+i)*11+height)%height;
-      ctx.fillStyle='rgba(248,224,135,'+(.13+.24*Math.pow(Math.sin(time+i),2))+')';
-      ctx.fillRect(x,y,2,2);
-    }
+    atmosphere(ctx,width,height,light,active?time:0,detailed());
+    if(active)drawEmbers(ctx,width,height,time);
     for(const place of places){
       const {x,y}=markerPoint(actual(place),place.npc);
-      marker(ctx,place,{x:x*zoom+dx,y:y*zoom+dy},place===nearby);
+      marker(ctx,place,{x:x*zoom+dx,y:y*zoom+dy},place===nearby||place===hovered);
     }
     flash=Math.max(0,flash-dt);
     if(stateTime-lastMini>.11){paintMinimap(minimap,pos);lastMini=stateTime;}
@@ -213,18 +224,27 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
     }
     raf=requestAnimationFrame(frame);
   }
-  canvas.addEventListener('click',event=>{
-    if(blocked())return;
+  function pointerAt(event){
     const r=canvas.getBoundingClientRect();
     const sx=event.clientX-r.left,sy=event.clientY-r.top;
     const ox=width/2-camera.x*zoom,oy=height*.52-camera.y*zoom;
     const hit=places.find(place=>{
       const p=markerPoint(actual(place),place.npc);
-      return Math.abs(p.x*zoom+ox-sx)<Math.max(24,place.name.length*4.1)&&Math.abs(p.y*zoom+oy-sy)<19;
+      const radius=place===nearby||place===hovered?Math.max(24,place.name.length*4.1):17;
+      return Math.abs(p.x*zoom+ox-sx)<radius&&Math.abs(p.y*zoom+oy-sy)<17;
     });
+    return {hit,point:unproject((sx-ox)/zoom,(sy-oy)/zoom)};
+  }
+  canvas.addEventListener('pointermove',event=>{
+    hovered=blocked()?null:pointerAt(event).hit;
+  },events);
+  canvas.addEventListener('pointerleave',()=>{hovered=null;},events);
+  canvas.addEventListener('click',event=>{
+    if(blocked())return;
+    const {hit,point}=pointerAt(event);
     if(hit)travel(hit);
     else {
-      target=null;path=route(pos,unproject((sx-ox)/zoom,(sy-oy)/zoom));
+      target=null;path=route(pos,point);
       if(!path.length){mode='idle';onMove(pos);}
     }
   },events);
@@ -245,7 +265,7 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
   window.addEventListener('keyup',e=>{keys.delete(e.key.toLowerCase());if(!keys.size)onMove(pos);},events);
   window.addEventListener('blur',()=>{keys.clear();onMove(pos);},events);
   window.addEventListener('pagehide',()=>onMove(pos),events);
-  function changeZoom(delta){zoom=Math.max(.64,Math.min(1.52,zoom+delta*.13));}
+  function changeZoom(delta){zoom=Math.max(.95,Math.min(1.72,zoom+delta*.13));}
   raf=requestAnimationFrame(frame);
   return {
     changeZoom,

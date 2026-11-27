@@ -1,6 +1,6 @@
 import {SIZE,SPAWN,SX,SY,props,tileAt,key} from './layout.js';
 
-const solid=(x,y)=>['edge','water'].includes(tileAt(Math.floor(x),Math.floor(y)));
+const solid=(x,y)=>['edge','water'].includes(tileAt(x,y));
 export function walkable(p) {
   return p && Number.isFinite(p.x) && Number.isFinite(p.y) &&
     [[0,0],[.16,0],[-.16,0],[0,.16],[0,-.16]].every(([dx,dy])=>!solid(p.x+dx,p.y+dy)) &&
