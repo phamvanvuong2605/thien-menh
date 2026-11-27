@@ -78,3 +78,11 @@ Mỗi lần chạy có mã phiên và mã tab điều khiển. Thời gian lấy
 Một lần Bế quan có thể gắn với một nhiệm vụ. Mục tiêu đo theo phút nhận số phút thực sự xác nhận, giới hạn bởi tiến độ còn thiếu trong kỳ chọn khi bắt đầu. Nhiệm vụ khác ghi liên kết trong lịch sử để người chơi tự ghi số lượng, tỷ lệ hoặc bước. Tài nguyên thưởng tiếp tục đi vào sổ hiện có. Linh lực có thể dùng ở các hành động chiến đấu hiện hành. Công pháp, bí cảnh và đột phá có thể đọc cùng nguồn tài nguyên khi được triển khai.
 
 Danh hiệu thời gian tích lũy mở ở 1, 5, 10, 25, 50, 100, 250, 500 và 1.000 giờ. Danh hiệu hiển thị trong hồ sơ dựa trên tổng thời gian đã xác nhận. Lam Ngọc Pháp Y giữ điều kiện 30 phút. Nghỉ ngơi không làm giảm tổng thời gian hoặc thành quả.
+
+## Phiên 3.0 · Thanh Trúc Lâm
+
+Từ cổng Thôn Khởi Nguyên hoặc bản đồ Khám phá, lữ khách đã đeo kiếm có thể vào bãi đất bên suối. Đi bộ bằng WASD hoặc phím mũi tên và chọn quái bằng con trỏ hoặc tên trên HUD. Hỗ trợ bốn nút di chuyển giữ tay và bốn kỹ năng bấm được trên màn hình cảm ứng. Tự chiến chỉ áp sát và dùng Kiếm kích. Người chơi quyết định thời điểm hộ thể, phóng kiếm khí hoặc né.
+
+Thanh Lang đuổi nhanh và vồ sau một khoảng báo đòn ngắn. Trúc Lâm Yêu chịu đòn tốt và báo lâu trước cú quét diện rộng. Cả hai khóa vùng tấn công tại vị trí lữ khách khi bắt đầu báo đòn. Rời vùng báo hoặc dùng Bộ Pháp trước khi trúng đòn. Hộ thể giảm sát thương còn nhận khi đứng trong vùng.
+
+Mỗi quái chỉ thưởng EXP và linh thạch ở lần hạ đầu tiên, kể cả khi sau đó rút lui hoặc thua. Có thể về làng ở bất kỳ thời điểm nào. Mỗi lần vào bắt đầu với sinh mệnh đầy và dùng chỉ số trang bị hiện tại. Vị trí trong trận, đối thủ và thời gian hồi được dựng lại khi vào. Nếu tải lại trang, lữ khách trở về làng với phần thưởng đã ghi và linh lực đã dùng. Các ải theo lượt vẫn truy cập từ bản đồ.

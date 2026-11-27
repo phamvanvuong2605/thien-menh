@@ -109,3 +109,11 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Dùng tư thế thiền và pháp trận hiện có, chuyển camera gần hơn, thêm nền thay theo buổi, linh khí nhẹ và bảng tổng kết có thể đóng. Âm thanh lấy từ bộ tổng hợp của dự án, với công tắc riêng cho suối, mưa, gió, chim và chuông. Nhạc nền có thể bật riêng.
 - 46 bài kiểm thử qua với múi giờ Asia/Bangkok. Mô phỏng DOM qua luồng cấp 1, liên kết nhiệm vụ, ẩn điều khiển, tạm dừng, kết thúc sớm, xác nhận và lưu khi rời trang. Kiểm thử Web Audio mô phỏng xác nhận bật từng lớp, chuyển độ yên tĩnh và tắt chuông. Bộ dựng Canvas chạy tư thế thiền và pháp trận ở 1366 × 768, thu nhỏ ở 390 × 690.
 - Sites Preview hết thời gian chờ khi chuyển tiếp cổng 4173. Giao diện và âm thanh trên trình duyệt thật, thao tác cảm ứng và hành vi hệ điều hành treo tab chưa được kiểm tra trực tiếp.
+
+## Phiên 3.0 · Combat Foundation
+
+- Mốc khôi phục `pre-v0.3.0` trỏ tới mã phát hành Web 0.2.8 (commit `2cfe370`). Bản lưu vẫn dùng cấu trúc v2. Lần đầu vào Thanh Trúc Lâm giữ một bản sao trước trận. Sau khi tải lại, lữ khách ở làng và giữ khoản EXP, linh thạch, linh lực đã ghi.
+- Thanh Trúc Lâm có lối vào từ cổng làng. Hai quái có bán kính, tốc độ, báo đòn và thời gian hồi riêng. Bốn hành động dùng chỉ số và tài nguyên từ tiến trình hiện tại. Tự chiến áp sát và đánh thường. Phím kỹ năng bị chặn ở trường nhập liệu hoặc khi hộp thoại đang mở.
+- Hoàn tất bộ ảnh môi trường, quái, tư thế công và thủ cho 3 ngoại hình × 2 trang phục. Tư thế giao chiến dùng góc nhìn chéo trước và hình kiếm chung. Hướng đi giữ từ phiên trước.
+- 52 kiểm thử Node đạt. Mô phỏng cấp 1 hoàn thành mục tiêu, trang bị Mộc Kiếm, hạ Thanh Lang và Trúc Lâm Yêu, đạt cấp 2 và đọc lại bản lưu với đủ thưởng. Có kiểm tra hồi chiêu, va chạm khi né, đường bay bị chặn, giảm sát thương, chống thưởng trùng, bản sao trước trận và phần thưởng Bế quan 120 phút.
+- Kiểm tra kết hợp DOM và Canvas xác nhận vào từ cổng, chặn phím trong ô nhập và modal, chọn mục tiêu, nút chạm, ghi chi phí, tự chiến và trở về làng. Kết xuất Canvas riêng ở 1366 px và 390 px để kiểm tra cảnh, đòn đánh, kiếm khí và tư thế khuỵu gối. Dịch vụ preview hết thời gian chờ cổng chuyển tiếp 4173. Bố cục và thao tác trên trình duyệt hoặc điện thoại thật vẫn cần kiểm tra trực tiếp.

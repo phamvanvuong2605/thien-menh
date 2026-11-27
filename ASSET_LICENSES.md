@@ -40,3 +40,9 @@
 
 - `assets/cinematic/character-hall.webp` là nền đại sảnh được tạo bằng ImageGen cho dự án.
 - `assets/cultivator/` gồm các biến thể vải lam ngọc kết xuất từ tranh và atlas gốc của Thiên Mệnh. Mặt nạ giữ tóc, da và nếp vải, dùng cùng vùng alpha và lưới khung với bộ lữ phục. Chân dung cắt từ tư thế đứng của bộ này. Các nét biểu tượng ô trang bị được vẽ trong `assets/glyphs.svg`.
+
+## Thanh Trúc Lâm 0.3.0
+
+- `assets/grove/forest.webp` là tranh môi trường ImageGen nguyên bản dành cho Thiên Mệnh. `wolf.webp` và `wraith.webp` là atlas quái tạo bằng ImageGen và được tách nền, căn điểm chân, nén WebP trong dự án.
+- Các atlas lữ khách `teal`, `ink` và `amber` trong `assets/grove/` dùng tranh ImageGen dựa trên chính ngoại hình Thiên Mệnh. Hậu tố `-defense` là bộ né, hộ thể, trúng đòn và khuỵu gối. Hậu tố `-cultivator` là biến thể màu trang phục dựng từ cùng hình gốc.
+- Vùng chiến đấu dùng lại cây, đá, biểu tượng và âm báo của dự án. Vệt kiếm, kiếm khí, vòng báo đòn và khiên được vẽ bằng Canvas. Tài sản tạo mới dùng theo điều khoản công cụ tạo ảnh, cùng quy ước tài sản của dự án.

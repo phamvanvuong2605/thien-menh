@@ -1,3 +1,4 @@
+import {applyGrove,groveActions} from './grove-ledger.js';
 import {outfitOf,selectAppearance} from './identity.js';
 import {avatars,items} from './content.js';
 import {totals} from './economy.js';
@@ -32,6 +33,12 @@ export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
   }
   if(focusActions.has(type)){
     message=applyFocus(s,action,d,id);
+    if(message===null)return {state:original,message:''};
+    if(message)journal(s,d,message);
+    return {state:s,message};
+  }
+  if(groveActions.has(type)){
+    message=applyGrove(s,action,d,id);
     if(message===null)return {state:original,message:''};
     if(message)journal(s,d,message);
     return {state:s,message};

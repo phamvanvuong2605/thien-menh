@@ -43,3 +43,13 @@ Mở **Nhân vật → Ngoại hình** để thử dáng, trang phục và các 
 Mở **Mục tiêu** trên HUD để dùng Sổ hành trình. Chọn **Hôm nay** để ghi việc nhanh, **Thói quen** để quản lý lịch lặp, **Dài hạn** để đặt cột mốc, và **Nhật ký hành trình** để xem tổng kết hoặc ghi vài dòng. Trong **Cài đặt**, chọn **Tải bản trước chuyển đổi v2** nếu cần lấy bản 0.2.6 đã được giữ khi nâng cấp.
 
 Mở **Tập trung** trên HUD để bắt đầu Bế quan ngay từ cấp 1. Chọn mốc Pomodoro hoặc Liên tục, liên kết nhiệm vụ nếu cần, rồi bấm **Xác nhận thời gian** sau khi kết thúc. Với phiên gián đoạn, game giữ mốc đã lưu và để bạn chọn phần thời gian thực sự đã tập trung. **Tĩnh dưỡng** ghi khoảng nghỉ mà không nhận thưởng.
+
+## Thanh Trúc Lâm
+
+Hoàn thành một mục tiêu, đeo **Mộc Kiếm** trong **Túi đồ**, rồi đến **Cổng làng → Vào Thanh Trúc Lâm**. Bạn cũng có thể mở từ bảng **Khám phá**.
+
+- **WASD / phím mũi tên** di chuyển. Bấm đối thủ hoặc tên đối thủ để chọn.
+- **1** dùng Kiếm kích. **2** phóng Thanh Phong Kiếm Khí. **3** bật Linh Khí Hộ Thể. **Space / 4** dùng Bộ Pháp theo hướng đang di chuyển hoặc hướng nhìn.
+- Trên điện thoại, giữ nút mũi tên và bấm các nút kỹ năng. **Tự chiến** hỗ trợ áp sát và đánh thường.
+- Khi vùng đỏ xuất hiện, di chuyển ra ngoài, né bằng Bộ Pháp hoặc dùng Hộ Thể để giảm sát thương. Bạn có thể chọn **Về làng** bất cứ lúc nào.
+- Trò chơi giữ phần thưởng lần đầu và linh lực đã chi khi tải lại. **Cài đặt → Tải bản trước khi vào rừng** xuất snapshot tạo ở lần đầu vào rừng. Mã phiên bản trước ở tag Git `pre-v0.3.0`. Nếu quay lại mã 0.2.8, dùng bản sao từ trước khi vào rừng.

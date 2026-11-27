@@ -1,6 +1,6 @@
 import {validFocusGrant,validateFocus} from './focus-save.js';
 import {canWear} from './identity.js';
-import {avatars,enemies,fields,items} from './content.js';
+import {avatars,enemies,fields,groveEnemies,items} from './content.js';
 import {fresh} from './engine.js';
 import {inventory} from './character.js';
 import {safeId,validDay} from './tasks.js';
@@ -8,6 +8,7 @@ import {upgradeJourney,validateJourney} from './journey-save.js';
 export const SAVE_KEY='thien-menh.save';
 const PREVIOUS=SAVE_KEY+'.previous';
 export const LEGACY_BACKUP=SAVE_KEY+'.v1';
+export const PRE_GROVE_BACKUP=SAVE_KEY+'.pre-grove';
 const object=o=>o!==null && typeof o==='object' && !Array.isArray(o);
 const int=(n,min=0,max=1e9)=>Number.isSafeInteger(n) && n>=min && n<=max;
 const str=(s,max)=>typeof s==='string' && s.length<=max;
@@ -29,8 +30,8 @@ export function decode(raw) {
     requireValid(s.profile.outfit===undefined||canWear(s,s.profile.outfit));
   }
   for (const [key,g] of Object.entries(s.grants)) {
-    requireValid(object(g) && ['task','milestone','battle','focus'].includes(g.type) &&
-      validDay(g.day) && int(g.xp,0,240) && int(g.stone,0,40) && int(g.spirit,0,14));
+    requireValid(object(g) && ['task','milestone','battle','focus','grove'].includes(g.type) &&
+      validDay(g.day) && int(g.xp,0,240) && int(g.stone,0,40) && int(g.spirit,0,g.type==='focus'?16:14));
     if(g.type==='task'||g.type==='milestone'){
       const match=/^([A-Za-z0-9_-]+):(all|\d{4}-\d{2}-\d{2})$/.exec(key);
       const milestone=/^milestone:([A-Za-z0-9_-]+):([1-9][0-9]*)$/.exec(key);
@@ -44,6 +45,10 @@ export function decode(raw) {
           !g.xp&&!g.stone&&!g.spirit&&g.attribute===false));
     }
     if(g.type==='focus')requireValid(/^focus:[A-Za-z0-9_-]+$/.test(key)&&g.loot===undefined&&validFocusGrant(g));
+    if(g.type==='grove'){
+      const enemy=key.startsWith('grove:')&&Object.hasOwn(groveEnemies,key.slice(6))?groveEnemies[key.slice(6)]:null;
+      requireValid(enemy&&g.spirit===0&&g.loot===undefined);
+    }
     if (g.type==='battle') {
       const match=/^battle:([0-3])$/.exec(key);
       requireValid(match && enemies[Number(match[1])].loot===g.loot);
@@ -52,6 +57,7 @@ export function decode(raw) {
   validateJourney(s,requireValid);
   for (const [slot,item] of Object.entries(s.equipped)) requireValid(inventory(s).includes(item) && items[item].slot===slot);
   validateFocus(s,requireValid);
+  requireValid(s.groveBattle===undefined||(s.profile&&object(s.groveBattle)&&id(s.groveBattle.id)));
   requireValid(s.battle===null || (object(s.battle) && int(s.battle.i,0,enemies.length-1) &&
     int(s.battle.hp,1) && int(s.battle.enemyHp,1,enemies[s.battle.i].hp) && int(s.battle.attack,1) &&
     int(s.battle.defense) && int(s.battle.turn) && str(s.battle.message,300)));
@@ -72,6 +78,13 @@ export function write(storage,state) {
     try {v=JSON.parse(raw)?.version;} catch {}
     // The upgrade remains in memory until a save succeeds. Keep one legacy snapshot for rollback.
     if(v===1&&state.version===2)storage.setItem(LEGACY_BACKUP,raw);
+  }
+  if(raw!==null&&state.groveBattle&&storage.getItem(PRE_GROVE_BACKUP)===null){
+    let before;
+    try {before=decode(raw);} catch {}
+    if(before&&!before.groveBattle&&!Object.hasOwn(before.grants,'grove:wolf')&&!Object.hasOwn(before.grants,'grove:wraith')){
+      storage.setItem(PRE_GROVE_BACKUP,raw);
+    }
   }
   storage.setItem(SAVE_KEY,JSON.stringify(state));
 }

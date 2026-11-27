@@ -1,5 +1,13 @@
 # Lịch sử cập nhật
 
+## 0.3.0 · Nền tảng chiến đấu
+
+- Mở Thanh Trúc Lâm từ cổng làng. Có chiến đấu thời gian thực, chọn mục tiêu, điều khiển cảm ứng, tự chiến hỗ trợ và lối về Thôn Khởi Nguyên.
+- Thêm Kiếm kích, Thanh Phong Kiếm Khí, Linh Khí Hộ Thể và Bộ Pháp. Thanh Lang áp sát nhanh, Trúc Lâm Yêu ra đòn chậm và đánh vùng rộng.
+- Thêm bãi trúc ven suối, sprite chiến đấu cho ba ngoại hình và hai phục trang, chỉ báo đòn và hiệu ứng có thể giảm.
+- Ghi linh lực đã dùng và thưởng lần đầu hạ từng đối thủ. Giữ cơ chế ải theo lượt và bản lưu cũ. Lưu thêm một bản sao trước lần vào rừng đầu tiên.
+- Sửa đọc bản lưu có phần thưởng Bế quan hợp lệ lên tới 16 linh lực.
+
 ## 0.2.8 · Tu luyện
 
 - Mở Bế quan từ HUD, Linh Thụ Bạch Hoa, khu tu luyện và công việc trong Sổ hành trình.

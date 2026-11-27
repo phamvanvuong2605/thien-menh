@@ -21,3 +21,21 @@
 - Thưởng Bế quan riêng tính bằng chênh lệch của hàm tích lũy theo phút trong ngày. 25 phút đầu được 1 EXP/phút, 35 phút kế tiếp 0,5 EXP/phút, phần phút tiếp theo 0,2 EXP/phút. Linh lực là 1 mỗi 5 phút trong 60 phút đầu, rồi 1 mỗi 15 phút. Tổng ngày tối đa 54 EXP và 16 linh lực từ nguồn này.
 - Phút dùng để cộng nhiệm vụ nhận thưởng theo ngân sách nhiệm vụ và cột mốc hiện có. Phần vượt chỉ tiêu còn thiếu hoặc phiên dùng làm ghi chú liên kết đi vào ngân sách Bế quan riêng. Ngày nhận thưởng Bế quan lấy theo mốc kết thúc phiên. Nhiệm vụ liên kết dùng kỳ đã chọn lúc bắt đầu.
 - Tạm dừng, kỳ nghỉ và khoảng gián đoạn chưa xác nhận có mức thưởng bằng 0. Sổ nhận thưởng giữ mã phiên, giây xác nhận, phút đã góp và nguồn.
+
+## Thanh Trúc Lâm 0.3.0
+
+| Hành động | Tầm theo tọa độ chiến đấu | Nhịp và chi phí |
+| --- | --- | --- |
+| Kiếm kích | 92, trong cung trước mặt | Chuẩn bị 0,16 giây. Hồi `max(0,34; 0,68 − (tốc độ − 6) × 0,019)` giây. |
+| Thanh Phong Kiếm Khí | Bay tối đa 460 ở tốc độ 610/giây | Chuẩn bị 0,20 giây. Hồi 2,25 giây. Tiêu 2 linh lực. |
+| Linh Khí Hộ Thể | Bản thân | Tồn tại 1,35 giây. Hồi 5,1 giây. |
+| Bộ Pháp | Di chuyển nhanh tối đa 136 | Tồn tại 0,23 giây và miễn trúng đòn trong lúc né. Hồi 2,1 giây. |
+
+Sát thương cơ bản là `max(1, round(công kích − phòng ngự))`. Kiếm khí thêm 6 công kích trước khi trừ phòng ngự. Hộ thể nhân sát thương còn lại với 0,42 rồi làm tròn lên. Thể chất và chỉ số trang bị lấy từ nhân vật hiện có khi vào rừng. Phần thưởng ghi ngay, chỉ số cấp mới áp dụng ở lần vào kế tiếp.
+
+| Quái | Sinh mệnh | Công kích | Phòng ngự | Chuẩn bị | Nhịp nghỉ | Thưởng lần đầu |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Thanh Lang | 37 | 8 | 2 | 0,43 giây | 0,86 giây | 35 EXP, 11 linh thạch |
+| Trúc Lâm Yêu | 62 | 13 | 4 | 0,82 giây | 1,27 giây | 55 EXP, 18 linh thạch |
+
+Một mục tiêu khó 1 cho 25 EXP. Hạ lần đầu cả hai đối thủ nâng tổng lên 115 EXP, đủ đạt cấp 2. Có thể hoàn thành bằng Kiếm kích và né khi hết linh lực. Rừng không thu phí vào.

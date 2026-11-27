@@ -32,3 +32,16 @@ export const focusMilestones=[
   [1,'Tĩnh Tâm Sơ Nhập'],[5,'Bền Tâm'],[10,'Ngưng Thần'],[25,'Trúc Tâm'],
   [50,'Tĩnh Hải'],[100,'Vân Tâm'],[250,'Thiền Nguyệt'],[500,'Minh Tâm'],[1000,'Thiên Tâm']
 ];
+
+export const groveEnemies={
+  wolf:{name:'Thanh Lang',hp:37,attack:8,defense:2,speed:143,aggro:298,reach:74,windup:.43,
+    recovery:.86,radius:25,hitRadius:42,start:{x:475,y:397},xp:35,stone:11},
+  wraith:{name:'Trúc Lâm Yêu',hp:62,attack:13,defense:4,speed:74,aggro:301,reach:109,windup:.82,
+    recovery:1.27,radius:30,hitRadius:62,start:{x:847,y:342},xp:55,stone:18}
+};
+export const groveSkills={
+  strike:{name:'Kiếm kích',key:'1',icon:'slot-weapon',range:92,windup:.16,cooldown:.68},
+  gale:{name:'Thanh Phong Kiếm Khí',key:'2',icon:'slot-weapon',range:460,windup:.20,cooldown:2.25,cost:2,bonus:6,speed:610},
+  ward:{name:'Linh Khí Hộ Thể',key:'3',icon:'slot-charm',cooldown:5.1,duration:1.35,multiplier:.42},
+  dash:{name:'Bộ Pháp',key:'Space / 4',icon:'zoom-in',cooldown:2.1,duration:.23,speed:590}
+};

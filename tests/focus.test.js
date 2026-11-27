@@ -150,3 +150,12 @@ test('giao diện Bế quan có đường vào cấp 1, liên kết và xem lạ
   assert.match(screen,/name="extra"[^>]+value="0"/);
   assert.match(screen,/Tiếp tục từ mốc đã lưu/);
 });
+
+test('bản lưu đọc lại phần thưởng 16 linh lực từ phiên Bế quan đủ 120 phút',()=>{
+  const g=run();
+  g.send('focusStart',{minutes:120});
+  for(let sec=60;sec<=7200;sec+=60)g.send('tick',{},sec);
+  g.send('focusConfirm',{},7201);
+  assert.equal(character(g.state).spirit,16);
+  assert.equal(g.state.seconds,7200);
+});

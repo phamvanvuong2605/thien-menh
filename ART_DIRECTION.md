@@ -70,3 +70,11 @@ Linh Thụ Bạch Hoa dùng tán trắng ngà, lụa đỏ và rễ nâu đậm.
 | Hóa Thần trở lên | Hình dáng và trang sức chủ đạo riêng, chỉ xuất hiện khi có đủ bộ tranh và tư thế. |
 
 Hồ sơ dùng khung núi tối, sân đá và ánh sáng ngọc sau dáng 2D. Cảnh giới là định hướng mỹ thuật cho các bộ tương lai. Lam Ngọc Pháp Y là biến thể trang phục đang chơi được. Các bậc sau mới có định hướng trong tài liệu.
+
+## Thanh Trúc Lâm 0.3.0
+
+Bãi đất ấm mở giữa hàng trúc mát, suối ôm sườn trái, cây già chặn khối ở tiền cảnh và ánh sáng chéo từ tán cây. Camera dùng cùng ngôn ngữ 2.5D của làng. Lớp cây và đá xếp theo chân thực thể. Bóng tiếp xúc giữ nhân vật trên mặt đất, còn viền tối ở mép cảnh giảm nhiễu thị giác. HUD gọn ở mép sân, tên và thanh sinh mệnh quái nổi khi được chọn, báo đòn hoặc bị thương.
+
+Tư thế chuẩn bị, vung, phóng kiếm khí, né, phòng thủ, trúng đòn và khuỵu gối là các hình vẽ riêng cho cả ba ngoại hình. Đổi màu phục trang Lam Ngọc Pháp Y theo nguyên tắc của tủ ngoại hình. Đòn chiến đấu dùng góc chéo trước có đối xứng trái phải và chung hình kiếm. Đi bộ giữ các atlas hướng trước và sau của Thôn Khởi Nguyên. Trạng thái thắng dùng tư thế tĩnh tọa có sẵn. Thân Thanh Lang thấp và dài, thân Trúc Lâm Yêu cao và rộng. Hình hiệu giao chiến ưu tiên vòng cảnh báo đỏ cam, vòng chọn màu vàng và linh lực màu ngọc.
+
+Thiết lập Nhẹ bỏ lớp sương động và một số ánh sáng phụ. Giảm chuyển động tắt rung, hạt bay và trôi số sát thương. Vùng báo đòn, thanh sinh mệnh và đường bay kiếm khí luôn hiện.

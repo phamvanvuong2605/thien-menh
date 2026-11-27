@@ -1,0 +1,163 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {character} from '../game/character.js';
+import {groveEnemies,groveSkills} from '../game/content.js';
+import {apply,fresh} from '../game/engine.js';
+import {canUseGrove,createGroveFight,stepGroveFight,takeGroveEvents,targetGrove,useGrove} from '../game/grove.js';
+import {direction,groveTrees,metric,stepGrove,walkableGrove} from '../game/grove-map.js';
+import {PRE_GROVE_BACKUP,read,write} from '../game/storage.js';
+import {views} from '../ui/views.js';
+
+const date=new Date(2026,10,27,11);
+const task={title:'Đọc 10 trang sách',field:'Học tập',period:'daily',priority:'Vừa',difficulty:1};
+function player(){
+  let serial=0,state=fresh();
+  const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+  const save=(type,data={})=>{
+    const result=apply(state,{type,...data},date,()=>String(++serial));
+    if(state!==result.state)write(storage,result.state);
+    state=result.state;
+    return result;
+  };
+  save('create',{name:'Lan',avatar:'Thanh Vân'});
+  save('add',{data:task});
+  save('complete',{id:state.tasks[0].id});
+  return {save,storage,get:()=>state,reload:()=>{state=read(storage);return state;}};
+}
+const stats={hp:26,attack:11,defense:2,speed:6,spirit:5};
+function ticks(f,seconds,heading={x:0,y:0}){
+  for(let i=0;i<Math.round(seconds*60);i++)stepGroveFight(f,1/60,heading);
+}
+test('mở rừng từ bản đồ chỉ khi có kiếm, giữ ngoại hình và dữ liệu khi rời hoặc tải lại',()=>{
+  const p=player();
+  assert.match(views.map(p.get()),/data-action="grove-enter"[^>]*disabled/);
+  assert.throws(()=>p.save('groveEnter'),/trang bị kiếm/);
+  p.save('equip',{id:'sword'});
+  assert.doesNotMatch(views.map(p.get()),/data-action="grove-enter"[^>]*disabled/);
+  p.save('encounter',{i:0});
+  assert.throws(()=>p.save('groveEnter'),/ải theo lượt/);
+  p.save('turn',{move:'retreat'});
+  const before=p.get();
+  p.save('groveEnter');
+  assert.deepEqual(JSON.parse(p.storage.getItem(PRE_GROVE_BACKUP)),before);
+  const {id}=p.get().groveBattle;
+  assert.match(views.grove(p.get()),/data-grove-skill="gale"/);
+  p.save('groveSpend',{id});
+  p.save('groveDefeat',{id,enemy:'wolf'});
+  const saved=p.reload();
+  assert.equal(saved.groveBattle.id,id);
+  assert.equal(saved.grants['grove:wolf'].xp,35);
+  assert.equal(saved.spent,5);
+  assert.equal(saved.tasks[0].title,task.title);
+  assert.equal(saved.profile.avatar,'Thanh Vân');
+  assert.equal(saved.equipped.weapon,'sword');
+  assert.equal(p.save('groveDefeat',{id,enemy:'wolf'}).state,saved);
+  p.save('groveLeave',{id});
+  assert.equal(p.reload().groveBattle,undefined);
+  p.save('groveEnter');
+  assert.notEqual(p.get().groveBattle.id,id);
+  assert.deepEqual(JSON.parse(p.storage.getItem(PRE_GROVE_BACKUP)),before);
+  assert.equal(p.save('groveDefeat',{id,enemy:'wraith'}).state.grants['grove:wraith'],undefined);
+});
+test('kiếm kích có nhịp và tầm, kiếm khí tốn linh lực và trúng sau thời gian bay',()=>{
+  const f=createGroveFight(stats);
+  const wolf=f.foes[0];
+  f.foes[1].hp=0;
+  wolf.x=f.hero.x+235;wolf.y=f.hero.y;wolf.ready=100;
+  targetGrove(f,'wolf');
+  assert.ok(useGrove(f,'strike'));
+  assert.equal(useGrove(f,'strike'),false);
+  ticks(f,.22);
+  assert.equal(wolf.hp,wolf.maxHp);
+  assert.equal(f.hero.spirit,5);
+  ticks(f,.50);
+  assert.ok(useGrove(f,'gale'));
+  assert.equal(f.hero.spirit,3);
+  ticks(f,.25);
+  assert.equal(wolf.hp,wolf.maxHp);
+  assert.ok(f.projectiles[0].x>f.hero.x);
+  ticks(f,.40);
+  assert.equal(wolf.hp,wolf.maxHp-15);
+  assert.equal(useGrove(f,'gale'),false);
+  wolf.x=f.hero.x+80;
+  assert.ok(useGrove(f,'strike'));
+  ticks(f,.20);
+  assert.equal(wolf.hp,wolf.maxHp-24);
+});
+test('trụ trong vùng báo đòn chịu sát thương, hộ thể giảm đòn và bộ pháp né được',()=>{
+  const run=skill=>{
+    const f=createGroveFight(stats);
+    f.foes[0].hp=0;
+    const enemy=f.foes[1];
+    enemy.x=f.hero.x+100;enemy.y=f.hero.y;
+    ticks(f,.1);
+    assert.ok(enemy.wind);
+    ticks(f,.63);
+    if(skill)assert.ok(useGrove(f,skill,{x:0,y:1}));
+    ticks(f,.27);
+    return f;
+  };
+  assert.equal(run('').hero.hp,15);
+  assert.equal(run('ward').hero.hp,21);
+  assert.equal(run('dash').hero.hp,26);
+});
+test('bộ pháp, đi thường và đạn không vượt mép rừng hoặc xuyên đá',()=>{
+  const f=createGroveFight(stats);
+  const stone=groveTrees.find(value=>value.id==='left-stone');
+  const from={x:stone.x+94,y:stone.y};
+  Object.assign(f.hero,from);
+  assert.ok(walkableGrove(from));
+  assert.ok(useGrove(f,'dash',{x:-1,y:0}));
+  ticks(f,.25);
+  assert.ok(f.hero.x>stone.x+stone.r&&f.hero.x<from.x);
+  const start={x:645,y:689};
+  const stop=stepGrove(start,{x:0,y:1},500);
+  assert.ok(stop.y<745&&walkableGrove(stop));
+  const distant=f.foes[0];
+  f.foes[1].hp=0;
+  distant.x=stone.x-54;distant.y=stone.y;distant.ready=100;
+  Object.assign(f.hero,from);
+  targetGrove(f,'wolf');
+  assert.ok(useGrove(f,'gale'));
+  ticks(f,.7);
+  assert.equal(distant.hp,distant.maxHp);
+  assert.deepEqual(f.projectiles,[]);
+});
+test('cấp 1 từ mục tiêu thực tế, dùng né và kiếm khí để hạ cả hai quái rồi giữ tiến trình',()=>{
+  const p=player();
+  p.save('equip',{id:'sword'});
+  assert.equal(character(p.get()).level,1);
+  p.save('groveEnter');
+  const {id}=p.get().groveBattle;
+  const f=createGroveFight(character(p.get()));
+  f.auto=true;
+  targetGrove(f,'wolf');
+  const defeated=[];
+  for(let i=0;i<1800&&!f.outcome;i++){
+    const wind=f.foes.find(foe=>foe.wind&&foe.wind.ends-f.time<.15);
+    if(wind){
+      if(canUseGrove(f,'dash'))useGrove(f,'dash',{x:0,y:1});
+      else useGrove(f,'ward');
+    }
+    const target=f.foes.find(foe=>foe.id===f.target&&foe.hp);
+    if(target&&metric(f.hero,target)<280&&canUseGrove(f,'gale')){
+      p.save('groveSpend',{id});
+      useGrove(f,'gale',direction(f.hero,target));
+    }
+    ticks(f,1/60);
+    for(const event of takeGroveEvents(f))if(event.kind==='defeat'){
+      p.save('groveDefeat',{id,enemy:event.id});
+      defeated.push(event.id);
+    }
+  }
+  assert.equal(f.outcome,'victory');
+  assert.deepEqual(defeated,['wolf','wraith']);
+  p.save('groveLeave',{id});
+  const after=p.reload();
+  assert.equal(character(after).level,2);
+  assert.equal(character(after).xp,25+groveEnemies.wolf.xp+groveEnemies.wraith.xp);
+  assert.equal(after.equipped.weapon,'sword');
+  p.save('groveEnter');
+  const replay=p.get();
+  assert.equal(p.save('groveDefeat',{id:replay.groveBattle.id,enemy:'wraith'}).state,replay);
+});

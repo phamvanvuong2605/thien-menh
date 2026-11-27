@@ -1,3 +1,5 @@
+import {mountGrove} from './grove/scene.js';
+import {character,inventory} from '../game/character.js';
 import {CHECKPOINT_MS,MAX_GAP_MS,focusRunning,timerDisplay} from '../game/focus.js';
 import {clockText,updateFocusPreview} from './cultivation.js';
 import {journeyTabs} from './journey.js';
@@ -7,7 +9,7 @@ import {outfitOf,positionIdentity} from '../game/identity.js';
 import {profileSelection} from './profile.js';
 import {climate} from './world/climate.js';
 import {apply,fresh} from '../game/engine.js';
-import {LEGACY_BACKUP,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
+import {LEGACY_BACKUP,PRE_GROVE_BACKUP,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
 import {today} from '../game/tasks.js';
 import {characterPanel,esc,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
@@ -24,7 +26,7 @@ const worldDialog=document.querySelector('#village-panel');
 let profileUI, journeyTab='today';
 const focusUI={client:crypto.randomUUID(),task:'',quiet:false,result:''};
 const cultivating=()=>state.timer?.phase==='focus'&&focusRunning(state.timer);
-let village, openPanel='', trackerOpen=true, cameraView='normal', returnView='normal';
+let village, grove, groveId, openPanel='', trackerOpen=true, cameraView='normal', returnView='normal';
 const toast=document.querySelector('#toast');
 const picker=document.querySelector('#import');
 let state=fresh(), screen='home', failed=false, localDay=today(), toastTimeout, ticking=false, clockDirty=false;
@@ -39,16 +41,28 @@ function notify(message) {
   toastTimeout=setTimeout(()=>{toast.textContent='';},4400);
 }
 function render() {
+  if(grove && screen==='grove' && !failed && state.groveBattle?.id===groveId && !state.battle && inventory(state).includes(state.equipped.weapon)){
+    grove.spirit(character(state).spirit);
+    return;
+  }
+  grove?.destroy();
+  grove=null;
+  if(screen==='grove'&&(failed||!state.profile||!state.groveBattle||state.battle||!inventory(state).includes(state.equipped.weapon)||groveId&&state.groveBattle.id!==groveId)){
+    screen='map';
+    notify('Phiên chiến đấu đã thay đổi. Hãy vào rừng lại từ cổng làng.');
+  }
+  if(screen!=='grove')groveId=null;
   const tracker=main.querySelector('[data-tracker]');
   if (tracker) trackerOpen=tracker.open;
   village?.destroy();
   village=null;
   const header=shell(state,screen);
   document.querySelector('#sidebar').innerHTML=header.sidebar;
-  document.querySelector('.layout').classList.toggle('solo',!state.profile);
+  document.querySelector('.layout').classList.toggle('solo',!state.profile||screen==='grove');
   document.querySelector('#resources').innerHTML=header.resources;
   const view=state.profile?screen:'welcome';
   document.body.classList.toggle('at-village',view==='home'&&!failed);
+  document.body.classList.toggle('at-grove',view==='grove'&&!failed);
   main.removeAttribute('data-enter');
   const transitioning=animationScreen!==view;
   animationScreen=view;
@@ -58,6 +72,10 @@ function render() {
     mountVillage();
     applyCameraView();
     main.querySelector('[data-tracker]').open=trackerOpen;
+  }
+  if(view==='grove'&&!failed){
+    mountGroveView();
+    return;
   }
   if (worldDialog.open && openPanel && state.profile) drawWorldPanel();
   else if(worldDialog.open)worldDialog.close();
@@ -143,6 +161,35 @@ async function dispatch(action,next,origin) {
 function modal(content) {
   dialog.innerHTML=content+'<p class="inline-error" data-error role="alert"></p>';
   if (!dialog.open) dialog.showModal();
+}
+function mountGroveView(){
+  const id=state.groveBattle.id;
+  groveId=id;
+  const record=action=>atomically(()=>{
+    const saved=read(localStorage);
+    if(saved.groveBattle?.id!==id)throw Error('Phiên chiến đấu đã thay đổi. Hãy vào rừng lại từ cổng làng.');
+    const result=apply(saved,{...action,id});
+    if(result.state!==saved)write(localStorage,result.state);
+    state=result.state;
+    return result;
+  });
+  try{
+    grove=mountGrove(main.querySelector('.grove-world'),{
+      stats:character(state),style:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:outfitOf(state.profile),
+      blocked:()=>dialog.open||worldDialog.open,
+      onGesture:()=>sound(true),onCue:cue,
+      onSpend:async()=>character((await record({type:'groveSpend'})).state).spirit,
+      onDefeat:async enemy=>(await record({type:'groveDefeat',enemy})).message,
+      onLeave:()=>dispatch({type:'groveLeave',id},'home')
+    });
+    window.scrollTo(0,0);
+    const heading=main.querySelector('h1');
+    heading.setAttribute('tabindex','-1');
+    heading.focus({preventScroll:true});
+  }catch(error){
+    notify(errorMessage(error));
+    void dispatch({type:'groveLeave',id},'map');
+  }
 }
 function mountVillage() {
   const canvas=main.querySelector('.village-canvas');
@@ -270,7 +317,7 @@ function download(raw,name) {
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function navigate(next) {
-  if (!Object.hasOwn(views,next)) return;
+  if(next==='grove'||screen==='grove'||!Object.hasOwn(views,next))return;
   if(screen==='home'&&state.profile&&inWorldPanel(next)) return showWorldPanel(next);
   if(worldDialog.open) worldDialog.close();
   openPanel='';
@@ -291,7 +338,13 @@ document.addEventListener('click',async event=>{
   const origin={x:rect.left+rect.width/2,y:rect.top+rect.height/2};
   const task=state.tasks.find(t=>t.id===id);
   switch(action) {
+    case 'grove-backup': return download(localStorage.getItem(PRE_GROVE_BACKUP),'thien-menh-truoc-thanh-truc-lam.json');
     case 'nav': return navigate(target);
+    case 'grove-enter':
+      if(screen!=='map'||button.disabled)return;
+      button.disabled=true;
+      if(!await dispatch({type:'groveEnter'},'grove'))button.disabled=false;
+      return;
     case 'place-panel': return showWorldPanel(target);
     case 'close-world': return worldDialog.close();
     case 'world-interact': return village?.interact();
