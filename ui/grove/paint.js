@@ -1,9 +1,10 @@
+import {statusTime} from '../../game/grove-status.js';
 import {groveEnemies} from '../../game/content.js';
 import {groveSize,groveTrees,metric} from '../../game/grove-map.js';
 import {drawActor,loadActors} from '../world/actors.js';
 import {picture,ready,scenery} from '../world/artwork.js';
 import {pool,shadow} from '../world/lighting.js';
-import {spellMarks} from './spell-vfx.js';
+import {rootedMarks,spellMarks} from './spell-vfx.js';
 import {combatEffects,groundMarks} from './vfx.js';
 
 const heroNames=['teal','ink','amber'];
@@ -41,11 +42,11 @@ function actor(ctx,entity,f,appearance,clock,animated){
   if(hero){
     const {style,outfit}=appearance;
     const a=entity.action;
-    const defense=f.outcome==='defeat'?3:entity.dash?0:entity.hit>f.time?2:entity.ward>f.time&&!a&&!entity.move?1:null;
+    const defense=f.outcome==='defeat'?3:entity.dash?0:entity.hit>f.time?2:statusTime(entity,'ward',f.time)>0&&!a&&!entity.move?1:null;
     const combo=a?.id==='strike'&&a.index>0&&defense===null;
-    const spell=defense===null&&(a?.id==='leaf'||a?.id==='thunder');
+    const spell=defense===null&&(a?.id==='leaf'||a?.id==='thunder'||a?.id==='frost');
     const base=a?(a.resolved?(a.id==='gale'?3:2):1):!entity.move&&f.target?0:null;
-    const attack=spell?(a.id==='leaf'?Number(a.resolved):a.resolved?2:0):combo?(a.index-1)*2+Number(a.resolved):base;
+    const attack=spell?(a.id==='leaf'?Number(a.resolved):a.resolved?(a.id==='frost'?3:2):0):combo?(a.index-1)*2+Number(a.resolved):base;
     const frame=defense??attack;
     const img=heroAtlas(style,outfit,defense!==null?'-defense':combo?'-combo':spell?'-spells':'');
     if(frame!==null&&f.outcome!=='victory'&&ready(img)){
@@ -58,7 +59,7 @@ function actor(ctx,entity,f,appearance,clock,animated){
   }else{
     const img=asset(entity.id);
     shadow(ctx,entity.id==='wolf'?35:44,9,.84);
-    const frame=entity.hit>f.time?(!entity.hp?3:1):entity.wind?2:entity.lunge>f.time?3:entity.move?Math.floor(entity.gait)%2:0;
+    const frame=entity.hit>f.time?(!entity.hp?3:1):statusTime(entity,'stun',f.time)?1:entity.wind?2:entity.lunge>f.time?3:entity.move?Math.floor(entity.gait)%2:0;
     pose(ctx,img,entity.id,frame,entity.face.x>0);
   }
 }
@@ -112,6 +113,7 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
     }
     ctx.restore();
   }
+  rootedMarks(ctx,f,detail.animated?clock:0);
   for(const foe of f.foes)if(foe.hp)enemyHealth(ctx,foe,f);
   combatEffects(ctx,f,vfx,clock,detail);
   ctx.restore();

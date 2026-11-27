@@ -51,3 +51,4 @@
 
 - Các atlas `*-combo*.webp` dùng ImageGen từ bộ nhân vật Thiên Mệnh, với hai cặp tư thế chém ngang và chém kết thúc riêng. Bản Lam Ngọc Pháp Y đổi màu trên cùng khung ảnh. Tài sản mới dùng theo điều khoản công cụ tạo ảnh.
 - Atlas `*-spells*.webp` có khung Lạc Diệp Trảm, tư thế gọi sét và ấn pháp băng, tạo từ bộ nhân vật của dự án theo cùng quy trình. Pháp trận, nhánh sét và cung chém vẽ bằng Canvas. Hai biểu tượng Lạc Diệp và Thiên Lôi vẽ mới trong `assets/glyphs.svg`.
+- Đồ họa băng tinh, sương bám và dấu choáng tạo bằng mã Canvas. Biểu tượng băng vẽ trong dự án.

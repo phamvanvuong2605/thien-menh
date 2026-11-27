@@ -77,3 +77,9 @@
   .grove-hint,.grove-status{font-size:.71rem}
 }
 @media (pointer:coarse),(max-width:700px){.grove-touch{display:grid}}
+.grove-world .grove-condition{display:flex;gap:.22rem;align-items:center;flex-wrap:wrap;color:#c7eafa;font-size:.68rem;line-height:1.2;margin-top:.24rem}
+.grove-world .grove-condition span{display:inline;margin:0}
+.grove-condition .glyph{width:.88rem;height:.88rem;flex:none}
+.grove-world .grove-condition small{font-size:inherit;color:inherit}
+.grove-condition[data-grove-effect=stun]{color:#e1cef7}
+.grove-condition[data-grove-effect=ward]{color:#c2f1ca}

@@ -128,3 +128,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 - Lạc Diệp Trảm có tư thế riêng, cung đánh rộng và kiểm tra từng mục tiêu trước khi trừ sinh mệnh. Thiên Lôi Quyết khóa vị trí khi bắt đầu, hiện pháp trận rồi giáng sét, cắt đòn đang gồng và choáng ngắn.
 - Sổ linh lực lấy chi phí từ kỹ năng và giữ tương thích giao dịch Kiếm Khí cũ. Kiểm tra tầm thi triển trước khi ghi chi phí. Hai bài kiểm thử mới nâng tổng lên 55.
+
+## Phiên 3.1 · Nhóm 3
+
+- Hàn Băng Quyết tạo tinh thể và hiệu lực làm chậm di chuyển. Hộ thể, choáng và làm chậm dùng cùng cơ chế thời hạn. Áp dụng lại giữ thời hạn xa hơn, không nhân mức tác động. Choáng cắt hành động đang gồng, còn làm chậm vẫn đếm thời gian.
+- 56 kiểm thử Node, gồm kiểm tra tốc độ chạy thực tế khi làm chậm, quy tắc làm mới và hết hạn.

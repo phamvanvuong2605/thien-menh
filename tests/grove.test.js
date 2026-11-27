@@ -7,6 +7,7 @@ import {canUseGrove,createGroveFight,stepGroveFight,takeGroveEvents,targetGrove,
 import {direction,groveTrees,metric,stepGrove,walkableGrove} from '../game/grove-map.js';
 import {PRE_GROVE_BACKUP,read,write} from '../game/storage.js';
 import {views} from '../ui/views.js';
+import {applyStatus,statusTime} from '../game/grove-status.js';
 
 const date=new Date(2026,10,27,11);
 const task={title:'Đọc 10 trang sách',field:'Học tập',period:'daily',priority:'Vừa',difficulty:1};
@@ -222,9 +223,36 @@ test('Thiên Lôi Quyết đánh vào vị trí khóa trước và cắt đòn �
   ticks(f,.05);
   assert.equal(wraith.hp,50);
   assert.equal(wraith.wind,null);
-  assert.ok(wraith.stun>f.time);
+  assert.ok(statusTime(wraith,'stun',f.time)>0);
   assert.equal(wolf.hp,wolf.maxHp);
   ticks(f,.8);
   assert.equal(f.hero.hp,26);
   assert.equal(f.hero.spirit,2);
+});
+
+
+test('Hàn Băng Quyết làm chậm bước chạy, không cộng chồng và hết hiệu lực đúng lúc',()=>{
+  const f=createGroveFight(stats);
+  const wolf=f.foes[0];
+  Object.assign(wolf,{x:620,y:493,ready:5});
+  const other=f.foes[1];
+  Object.assign(other,{x:760,y:380,ready:5});
+  assert.ok(useGrove(f,'frost',undefined,wolf));
+  ticks(f,.39);
+  assert.equal(wolf.hp,27);
+  assert.equal(other.hp,62);
+  assert.equal(f.hero.spirit,3);
+  const previous=statusTime(wolf,'slow',f.time);
+  applyStatus(wolf,'slow',f.time,.1);
+  assert.equal(statusTime(wolf,'slow',f.time),previous);
+  applyStatus(wolf,'slow',f.time,3.1);
+  wolf.ready=0;
+  const start={x:wolf.x,y:wolf.y};
+  ticks(f,.2);
+  assert.ok(metric(start,wolf)<143*.2*.55);
+  assert.ok(metric(start,wolf)>10);
+  wolf.ready=6;
+  ticks(f,3.15);
+  assert.equal(statusTime(wolf,'slow',f.time),0);
+  assert.equal(wolf.status.slow,undefined);
 });

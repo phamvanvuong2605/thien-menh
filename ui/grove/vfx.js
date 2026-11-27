@@ -1,5 +1,6 @@
 import {groveEnemies} from '../../game/content.js';
-import {lightning} from './spell-vfx.js';
+import {frostBloom,lightning} from './spell-vfx.js';
+import {statusTime} from '../../game/grove-status.js';
 import {pool} from '../world/lighting.js';
 const angle=face=>Math.atan2(face.y*.72,face.x);
 
@@ -50,11 +51,12 @@ function ring(ctx,x,y,r,alpha,color){
 export function effectDuration(kind){
   if(kind==='afterimage')return .24;
   if(kind==='thunder')return .54;
+  if(kind==='frost')return .74;
   return ['hit','hurt','defeat'].includes(kind)?.64:.32;
 }
 export function combatEffects(ctx,f,events,clock,{animated,full}){
   const h=f.hero;
-  if(h.ward>f.time){
+  if(statusTime(h,'ward',f.time)){
     if(full)pool(ctx,h.x,h.y-37,55,65,'#7bf6d8',.26);
     ctx.strokeStyle='#a2f4d6d0';ctx.lineWidth=2.4;
     ctx.beginPath();ctx.ellipse(h.x,h.y-34,35,48,0,-Math.PI*.9,Math.PI*.87);ctx.stroke();
@@ -74,6 +76,7 @@ export function combatEffects(ctx,f,events,clock,{animated,full}){
       if(full)ring(ctx,x+face.x*39,y+face.y*25,animated?35+69*p:74,.5*alpha,'#b0ecca');
     }
     if(kind==='thunder')lightning(ctx,event,p,alpha,{full,animated});
+    if(kind==='frost')frostBloom(ctx,event,p,alpha,{full,animated});
     if(kind==='gale-end')ring(ctx,x,y-24,animated?10+29*p:19,.66*alpha,'#afffff');
     if(kind==='ward-hit')ring(ctx,x,y-34,animated?27+22*p:37,.85*alpha,'#defad5');
     if(kind==='ward-end')ring(ctx,x,y-17,animated?44+25*p:48,.6*alpha,'#83d8bd');

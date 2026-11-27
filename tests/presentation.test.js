@@ -8,7 +8,7 @@ import {chestContent,rewardChanges} from '../ui/effects.js';
 import {PREF_KEY, normalizePrefs, readPrefs} from '../ui/preferences.js';
 import {characterPanel,shell,views,welcome} from '../ui/views.js';
 
-const date=new Date(2026,10,27,11);
+const date=new Date();
 const state=(s,action)=>apply(s,action,date,()=> 'first-quest').state;
 const initial=()=>state(fresh(),{type:'create',name:'Lữ khách',avatar:'Mặc Vũ'});
 const givesSword=s=>state(state(s,{type:'add',data:{

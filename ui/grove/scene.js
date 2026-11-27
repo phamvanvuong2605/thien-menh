@@ -1,3 +1,4 @@
+import {statusTime} from '../../game/grove-status.js';
 import {groveEnemies,groveSkills} from '../../game/content.js';
 import {canUseGrove,createGroveFight,groveCastPoint,queueGroveStrike,stepGroveFight,takeGroveEvents,targetGrove,useGrove} from '../../game/grove.js';
 import {drawGrove,groveCamera,warmGrove} from './paint.js';
@@ -6,7 +7,7 @@ import {effectDuration} from './vfx.js';
 const editable='input,select,textarea,[contenteditable],dialog[open]';
 const directions={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 const moveKeys={w:'up',a:'left',s:'down',d:'right',arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right'};
-const skillKeys={1:'strike',2:'gale',3:'ward',4:'dash',5:'leaf',6:'thunder',' ':'dash'};
+const skillKeys={1:'strike',2:'gale',3:'ward',4:'dash',5:'leaf',6:'thunder',7:'frost',' ':'dash'};
 const escapeText=error=>String(error?.message??error);
 function setText(node,text){if(node.textContent!==String(text))node.textContent=text;}
 function setPressed(node,value){
@@ -118,7 +119,16 @@ export function mountGrove(root,options){
     if(foe)targetGrove(f,foe.id);
   }
   function pointerend(event){pointers.delete(event.pointerId);}
+  function updateStatuses(parent,unit){
+    for(const tag of parent.querySelectorAll('[data-grove-effect]')){
+      const time=f.outcome||unit.hp===0?0:statusTime(unit,tag.dataset.groveEffect,f.time);
+      tag.hidden=!time;
+      if(time)setText(tag.querySelector('small'),time.toFixed(1)+' s');
+    }
+  }
   function updateHud(){
+    const ward=statusTime(f.hero,'ward',f.time);
+    updateStatuses(display('hero-effects'),f.hero);
     hp.value=f.hero.hp;
     setText(health,f.hero.hp+' / '+f.hero.maxHp);
     setText(spirit,f.hero.spirit);
@@ -130,20 +140,21 @@ export function mountGrove(root,options){
       button.querySelector('progress').value=foe.hp;
       button.disabled=!foe.hp||!!f.outcome;
       setPressed(button,f.target===foe.id);
+      updateStatuses(button,foe);
     }
     for(const button of buttons){
       const id=button.dataset.groveSkill;
       const cooldown=Math.max(0,(f.hero.cooldown[id]??0)-f.time);
       const label=button.querySelector('[data-grove-cooldown]');
-      setText(label,id==='ward'&&f.hero.ward>f.time?'Còn '+(f.hero.ward-f.time).toFixed(1)+' s':cooldown>0?cooldown.toFixed(1)+' s':f.hero.spirit<(groveSkills[id].cost??0)?'Thiếu linh lực':'');
-      if(id==='ward')setPressed(button,f.hero.ward>f.time);
+      setText(label,id==='ward'&&ward?'Còn '+ward.toFixed(1)+' s':cooldown>0?cooldown.toFixed(1)+' s':f.hero.spirit<(groveSkills[id].cost??0)?'Thiếu linh lực':'');
+      if(id==='ward')setPressed(button,ward>0);
       button.setAttribute('aria-disabled',String(!canUseGrove(f,id,aim)||!!action));
     }
   }
   function readEvents(){
     for(const event of takeGroveEvents(f)){
       fx.push({...event,stamp:clock});
-      const cue={slash:'swing',cleave:'swing',thunder:'thunder',cast:'gale',hit:'impact',hurt:'hurt',ward:'ward','ward-hit':'ward',victory:'victory'}[event.kind];
+      const cue={slash:'swing',cleave:'swing',thunder:'thunder',frost:'frost',cast:'gale',hit:'impact',hurt:'hurt',ward:'ward','ward-hit':'ward',victory:'victory'}[event.kind];
       if(cue)onCue(cue);
       const {moving,detail}=document.documentElement.dataset;
       if(event.kind==='hit'&&event.heavy&&moving!=='false'&&detail!=='light')freeze=.036;

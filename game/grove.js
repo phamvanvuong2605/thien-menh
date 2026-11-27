@@ -1,3 +1,4 @@
+import {applyStatus,expireStatuses,movementFactor,statusTime} from './grove-status.js';
 import {groveCombo,groveComboWindow,groveEnemies,groveSkills} from './content.js';
 import {clearGroveLine,direction,groveStart,metric,stepGrove,vector,walkableGrove} from './grove-map.js';
 
@@ -10,11 +11,11 @@ export function createGroveFight(stats){
   return {
     time:0,outcome:'',target:'',auto:false,projectiles:[],events:[],
     hero:{...groveStart,hp:stats.hp,maxHp:stats.hp,attack:stats.attack,defense:stats.defense,speed:stats.speed,
-      radius:13,spirit:stats.spirit,face:vector(1,-1),move:false,gait:0,action:null,hit:0,ward:0,dash:null,chain:null,buffered:false,
+      radius:13,spirit:stats.spirit,face:vector(1,-1),move:false,gait:0,action:null,hit:0,status:{},dash:null,chain:null,buffered:false,
       cooldown:{strike:0,gale:0,ward:0,dash:0}},
     foes:Object.entries(groveEnemies).map(([id,details])=>({
       id,...details.start,hp:details.hp,maxHp:details.hp,radius:details.radius,face:{x:-1,y:1},
-      wind:null,lunge:0,hop:0,ready:0,stun:0,hit:0,move:false,gait:0
+      wind:null,lunge:0,hop:0,ready:0,status:{},hit:0,move:false,gait:0
     }))
   };
 }
@@ -71,7 +72,7 @@ export function useGrove(f,id,input=calm,aim){
     h.action=null;h.dash={ends:f.time+skill.duration,face,trail:f.time+.045};
     h.face=face;effect(f,'dash',h);
   }else if(id==='ward'){
-    h.ward=f.time+skill.duration;effect(f,'ward',h);
+    applyStatus(h,'ward',f.time,skill.duration);effect(f,'ward',h);
   }else{
     const point=groveCastPoint(f,id,aim);
     if(target&&!point)f.target=target.id;
@@ -112,10 +113,11 @@ function groundImpact(f,a){
   for(const foe of alive(f)){
     if(metric(point,foe)>skill.radius+foe.radius*.20||!clearGroveLine(point,foe))continue;
     if(skill.stun){
-      foe.stun=Math.max(foe.stun,f.time+skill.stun);
+      const end=applyStatus(foe,'stun',f.time,skill.stun);
       foe.wind=null;foe.hop=0;foe.lunge=0;foe.move=false;
-      foe.ready=Math.max(foe.ready,foe.stun+.18);
+      foe.ready=Math.max(foe.ready,end+.18);
     }
+    if(skill.slow)applyStatus(foe,'slow',f.time,skill.slow);
     hitFoe(f,foe,damage(f.hero.attack+skill.bonus,groveEnemies[foe.id].defense),a.id==='thunder');
   }
 }
@@ -158,9 +160,11 @@ function enemyTurn(f,foe,dt){
   if(!foe.hp||f.outcome)return;
   const e=groveEnemies[foe.id],h=f.hero,distance=metric(h,foe);
   foe.move=false;
-  if(foe.stun>f.time)return;
+  expireStatuses(foe,f.time);
+  if(statusTime(foe,'stun',f.time))return;
+  const speed=movementFactor(foe,f.time);
   if(foe.hop){
-    const hop=Math.min(foe.hop,dt*365);
+    const hop=Math.min(foe.hop,dt*365*speed);
     Object.assign(foe,stepGrove(foe,foe.face,hop,foe.radius,[h,...alive(f).filter(other=>other!==foe)]));
     foe.hop-=hop;
     return;
@@ -172,7 +176,7 @@ function enemyTurn(f,foe,dt){
     foe.wind=null;foe.ready=f.time+e.recovery;foe.lunge=f.time+.30;
     effect(f,'enemy-swipe',locked,{heavy:foe.id==='wraith'});
     if(metric(h,locked)<e.hitRadius+h.radius&&!h.dash){
-      const guarded=f.time<h.ward;
+      const guarded=statusTime(h,'ward',f.time)>0;
       const power=damage(e.attack,h.defense);
       const amount=Math.max(1,Math.ceil(power*(guarded?groveSkills.ward.multiplier:1)));
       h.hp=Math.max(0,h.hp-amount);h.hit=f.time+.17;
@@ -190,7 +194,7 @@ function enemyTurn(f,foe,dt){
     return;
   }
   const bodies=[h,...alive(f).filter(other=>other!==foe)];
-  const next=stepGrove(foe,foe.face,e.speed*dt,foe.radius,bodies);
+  const next=stepGrove(foe,foe.face,e.speed*dt*speed,foe.radius,bodies);
   const moved=metric(foe,next);
   Object.assign(foe,next);
   foe.move=moved>.1;foe.gait+=moved*.12;
@@ -209,7 +213,7 @@ function frame(f,dt,input){
   const h=f.hero;
   let heading=vector(input.x,input.y);
   const bodies=alive(f);
-  if(h.ward&&f.time>=h.ward){h.ward=0;effect(f,'ward-end',h);}
+  if(expireStatuses(h,f.time).includes('ward'))effect(f,'ward-end',h);
   if(h.buffered&&!h.action)useGrove(f,'strike');
   const autoTarget=f.auto&&(selected(f)??nearer(h,bodies));
   if(autoTarget&&!heading.x&&!heading.y&&!h.action&&!h.dash){

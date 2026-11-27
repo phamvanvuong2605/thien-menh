@@ -22,7 +22,7 @@ export function spellMarks(ctx,f,aim){
   }
   if(!a?.point||a.resolved)return;
   const progress=Math.max(.06,(f.time-a.start)/(a.impact-a.start));
-  sigil(ctx,a.point,groveSkills[a.id].radius,'#e0d4ffa8',progress);
+  sigil(ctx,a.point,groveSkills[a.id].radius,a.id==='frost'?'#adf2ffa8':'#e0d4ffa8',progress);
 }
 function bolt(ctx,x,y,width,height){
   ctx.beginPath();ctx.moveTo(x+width,y-height);
@@ -46,4 +46,46 @@ export function lightning(ctx,event,progress,alpha,{full,animated}){
     }
   }
   ctx.restore();
+}
+
+
+function iceShard(ctx,x,y,w,h,alpha){
+  ctx.save();ctx.globalAlpha=alpha;
+  ctx.translate(x,y);
+  const face=ctx.createLinearGradient(-w,0,w,-h);
+  face.addColorStop(0,'#55aec8');face.addColorStop(.8,'#dafbff');face.addColorStop(1,'#f3feff');
+  ctx.fillStyle=face;ctx.strokeStyle='#c4edff';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(-w,0);ctx.lineTo(-w*.85,-h*.58);ctx.lineTo(w*.18,-h);
+  ctx.lineTo(w,-h*.44);ctx.lineTo(w*.72,0);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.strokeStyle='#2a91ad';ctx.beginPath();ctx.moveTo(w*.18,-h);ctx.lineTo(-w*.07,-h*.47);ctx.lineTo(w*.30,0);ctx.stroke();
+  ctx.restore();
+}
+export function frostBloom(ctx,event,progress,alpha,{full,animated}){
+  const {x,y,radius}=event;
+  if(full)pool(ctx,x,y,radius*1.11,radius*.52,'#a5ddf1',.36*alpha);
+  const bloom=animated?Math.min(1,progress*5):1;
+  const count=full?10:5;
+  for(let i=0;i<count;i++){
+    const angle=i*Math.PI*(3-Math.sqrt(5));
+    const distance=radius*(.27+(i%4)*.166);
+    const height=(17+(i%3)*9)*bloom;
+    iceShard(ctx,x+Math.cos(angle)*distance,y+Math.sin(angle)*distance*.63,5+i%3,height,.88*alpha);
+  }
+}
+export function rootedMarks(ctx,f,time){
+  for(const foe of f.foes){
+    if(!foe.hp)continue;
+    if((foe.status.slow??0)>f.time){
+      for(const [dx,dy] of [[-21,0],[19,3],[-4,6]])iceShard(ctx,foe.x+dx,foe.y+dy,3.7,13,.76);
+    }
+    if((foe.status.stun??0)<=f.time)continue;
+    const y=foe.y-(foe.id==='wolf'?64:104);
+    ctx.save();ctx.strokeStyle='#f0dcff';ctx.lineWidth=1.7;
+    for(let i=0;i<3;i++){
+      const angle=time*2.7+i*2.094;
+      const x=foe.x+22*Math.cos(angle),z=y+8*Math.sin(angle);
+      ctx.beginPath();ctx.moveTo(x-3,z);ctx.lineTo(x+3,z);ctx.moveTo(x,z-3);ctx.lineTo(x,z+3);ctx.stroke();
+    }
+    ctx.restore();
+  }
 }
