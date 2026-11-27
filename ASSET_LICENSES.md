@@ -26,3 +26,8 @@
 - `assets/cinematic/` chứa texture, cảnh núi, hình alpha cầu/vườn/thác/bậc đá, các tư thế lữ khách và NPC tạo bằng ImageGen riêng cho dự án. Chân dung được cắt từ cùng bản vẽ của từng nhân vật. Các ảnh được cắt, chuẩn hóa kích thước và mã hóa WebP.
 - `design/concepts/thon-khoi-nguyen.webp` là tranh ý tưởng ImageGen riêng của Thôn Khởi Nguyên. Bố cục sản xuất dùng tranh làm tiêu chuẩn hướng sáng, tỷ lệ và màu. Không tích hợp tài sản của trò chơi tham khảo.
 - Các nhà và cây sử dụng lại những tài sản alpha của Phiên 2.2. Bóng, ánh sáng, đường, bờ nước và sương được dựng riêng bằng mã Canvas.
+
+## Ánh sáng và hoạt ảnh 0.2.4
+
+- Các atlas WebP trong `assets/motion/` bắt nguồn từ tranh ImageGen dành cho dự án và tham chiếu dàn nhân vật Thiên Mệnh 0.2.3. Khâu xử lý làm sạch alpha, căn các tư thế và dựng khung giữa bằng nội suy ảnh. Bộ chào của lữ khách và bộ bước theo nghề của cư dân có tranh riêng.
+- Ba vật liệu `*-quilt.webp` ghép và làm mềm các ô lấy từ ảnh ImageGen 0.2.3. Biểu tượng HUD trong `assets/glyphs.svg` được vẽ trong dự án. Mưa, tiếng suối, gió, chim và côn trùng dùng tín hiệu tổng hợp trong `ui/audio.js`.

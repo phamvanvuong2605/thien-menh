@@ -39,6 +39,17 @@ const fixtures={
   forge:[[.208,.486],[.735,.648,'fire']],
   shrine:[[.916,.488]],gate:[[.343,.526],[.622,.526]],market:[[.084,.479]]
 };
+export function localLightAt(p,props,phase) {
+  const strength=phases[phase].lamps;
+  if(strength<.1)return 0;
+  let nearest=0;
+  for(const {art,width,p:origin} of props){
+    if(!fixtures[art])continue;
+    const d=Math.hypot(p.x-origin.x,(p.y-origin.y-3)*1.7);
+    nearest=Math.max(nearest,1-d/(width*.45));
+  }
+  return nearest*strength;
+}
 export function fixtureLight(ctx,art,w,h,phase,time,onGround=false) {
   const lamps=fixtures[art];if(!lamps)return;
   ctx.save();ctx.globalCompositeOperation='screen';

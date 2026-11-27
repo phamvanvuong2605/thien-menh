@@ -195,4 +195,8 @@ nav.panel button>span{width:auto;color:inherit}
 .landscape-popover .setting-grid{display:grid;grid-template-columns:1fr;gap:.48rem}
 .landscape-popover label{font-size:.84rem;white-space:normal}
 .landscape-popover select{width:100%}
-@media(max-width:760px){.hud-resources{flex-wrap:wrap}.landscape-popover{right:auto;left:50%;transform:translateX(-75%)}}
+@media(max-width:760px){
+ .hud-resources{flex-wrap:wrap;position:relative}
+ .landscape-picker{position:static}
+ .landscape-popover{right:auto;left:0}
+}

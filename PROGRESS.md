@@ -48,3 +48,11 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - `pre-v0.2.4` trỏ tới bản 0.2.3. Tiếp tục phần Canvas, thời tiết, âm nền, HUD và địa hình của phiên trước.
 - Cầu đá đã nhận bảng ánh sáng theo buổi. Đổi điểm trực đèn của thợ rèn sang lối cạnh băng ghế; kiểm tra 25 lần chuyển giữa ca ngày, đêm và trú mưa, đồng thời xác nhận va chạm từng bước.
 - 23 kiểm thử qua. Kịch bản Canvas chạy di chuyển, mở bảng mục tiêu, đổi zoom và dựng lại ở ba kích thước. Nhóm hoạt ảnh lữ khách sẽ được kiểm tra và nối vào cảnh ở mốc tiếp theo.
+
+## Mốc hoạt ảnh và ánh sáng nhân vật
+
+- Đã nối 13 atlas WebP vào Canvas. Mỗi ngoại hình có tám khung đi và tám khung chạy theo từng hướng nhìn trước/sau ba phần tư, lật trái/phải để có bốn hướng. Mỗi chu kỳ kết hợp bốn tư thế vẽ và bốn khung trung gian. Nhịp bước lấy từ quãng đường thực sau va chạm. Tư thế chào là ảnh riêng, tư thế thiền dùng lớp áo chuyển động nhẹ và đổi hướng dùng chuyển tiếp ngắn.
+- Bốn cư dân có hai tư thế bước, hai khung giữa và một tư thế theo vai trò. Cư dân dùng cùng góc ba phần tư được lật trái/phải. Lữ khách cao khoảng 96–98 đơn vị khi đứng và di chuyển, so với 81 ở 0.2.3. Ánh sáng theo buổi và đèn gần tác động trên sprite, cùng bóng tiếp xúc và bóng tán mềm theo hướng sáng.
+- Kiểm tra bằng ảnh Canvas `work/actors-qa-v024.png` và `work/v024-final-review.jpg`. Bộ QA đối chiếu 48 ảnh đi/chạy, các tư thế đứng, chào, thiền và ánh sáng ban đêm. Đã sửa quầng alpha ở atlas chạy Mặc Vũ.
+- 25 kiểm thử qua với múi giờ Asia/Bangkok, gồm ca thợ rèn, bước chuyển động, thiết lập thời tiết độc lập và chuỗi cấp 1 → mục tiêu → Mộc Kiếm → Vụ Hồ → nạp lại tiến trình v1. Mã trong `game/` khớp bản 0.2.3.
+- Cổng Sites preview hết thời gian chờ chuyển tiếp lần nữa. Kiểm tra hình ảnh và mô phỏng tương tác dùng Canvas trong Node. HUD trong Chrome, âm thanh qua loa và tốc độ khung hình trên thiết bị thật còn chờ xác minh.

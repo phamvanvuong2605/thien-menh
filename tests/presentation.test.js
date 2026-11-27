@@ -74,3 +74,15 @@ test('HUD hiện dữ liệu người chơi, nút thật và bản đồ xem đ�
   assert.match(played,/Mở túi đồ/);
   assert.match(characterPanel(s),/Lữ khách.*Phàm Nhân/);
 });
+
+test('chỉnh cảnh làng độc lập với giờ bản lưu và có thể tắt thời tiết',async()=>{
+  const {climate}=await import('../ui/world/climate.js');
+  const date=new Date(2026,10,27,6);
+  assert.deepEqual(climate({},date),{phase:'dawn',weather:'clear'});
+  const prefs=normalizePrefs({time:'night',weather:'rain',weatherFx:'light'});
+  assert.deepEqual(climate(prefs,date),{phase:'night',weather:'rain'});
+  assert.deepEqual(climate({...prefs,weatherFx:'off'},date),{phase:'night',weather:'clear'});
+  assert.match(views.home(initial(),prefs),/<option value="night" selected>/);
+  assert.match(views.settings(initial(),prefs),/<option value="rain" selected>/);
+  assert.equal(decode(JSON.stringify(initial())).version,1);
+});

@@ -33,3 +33,5 @@ Chạy `npm run build` để đồng bộ mã và tài sản vào thư mục ph�
 Dùng **WASD**, **phím mũi tên** hoặc **chạm vào mặt đất**. Giữ **Shift** để chạy; nhấn **Esc** để hủy đường đi đang chọn. Chạm nhãn địa điểm để đi tới và tương tác. Khi đến gần, nhấn **E** hoặc chọn **Tương tác**. Dùng **+ / −** để chỉnh zoom. Bấm tiêu đề **Mục tiêu hôm nay** để thu gọn bảng theo dõi.
 
 Bảng nhiệm vụ, trang bị và tĩnh tu dùng bảng chức năng trong làng. Cổng làng dẫn đến bản đồ khám phá. Tiến trình v1 giữ theo cơ chế hiện tại; vị trí trong làng được nhớ riêng trên trình duyệt.
+
+Trong làng, chọn nhãn **Bình minh**, **Ban ngày**, **Hoàng hôn** hoặc **Đêm trăng** ở mép trên để mở bảng thời gian và thời tiết. Bạn có thể chỉnh buổi thủ công, dùng giờ địa phương hoặc giảm riêng hiệu ứng thời tiết. **Cài đặt → Thôn Khởi Nguyên** có cùng tùy chọn.

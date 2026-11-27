@@ -42,3 +42,9 @@ Vị trí lưu riêng theo hồ sơ tại `thien-menh.position.*`. Khi đọc l�
 Phép chiếu isometric, tọa độ lữ khách và luồng tương tác tiếp tục dùng cảnh Canvas. Địa hình nhìn thấy được dựng vào bộ đệm từ tranh nền núi, mặt đất, đường cong, suối và bờ đá. Vật thể alpha, bóng chiếu, nhân vật, nước động, sương và HUD tiếp tục chia lớp. Pha trộn ở rìa giúp rừng và núi tiếp nối ngoài biên di chuyển. Vật thể gần có thể bán trong suốt khi đè lên vị trí lữ khách.
 
 Dãy mốc bờ suối trong `ui/world/layout.js` chia sẻ với phép va chạm. Khoảng đá đi được trên cầu có kiểm thử riêng. Thợ rèn Đào có hội thoại dẫn tới cùng bảng trang bị. Các hệ thống kinh tế, chiến đấu, nhiệm vụ và định dạng lưu v1 giữ nguyên.
+
+## Môi trường 0.2.4
+
+Nút thời gian ở mép trên màn làng mở bảng chọn buổi, thời tiết và cường độ hiệu ứng. Mặc định lấy giờ địa phương. Chọn buổi thủ công chỉ đổi cảnh và lịch cư dân. Ngày nhiệm vụ, hạn chót và Pomodoro tiếp tục dùng thời gian thật. Các tùy chọn cảnh ghi chung với cấu hình đồ họa trong `thien-menh.visual`.
+
+Cư dân di chuyển qua các vị trí dự kiến theo buổi, dùng chung kiểm tra va chạm với lữ khách và đổi hoạt động khi mưa lớn. Hội thoại phản ánh buổi tối hoặc trời mưa. Sổ mục tiêu, trang bị và các chức năng đã mở tiếp tục truy cập qua HUD.

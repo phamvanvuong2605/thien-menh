@@ -43,6 +43,7 @@ export function updateResident(n,dt,phase,weather) {
       n.settled=true;
       n.pose=n.id==='shrine'&&label==='steps'?'meditate':
         (n.id==='forge'||n.id==='market')&&label==='work'&&phase!=='night'?'work':'idle';
+      if(n.id==='elder'&&label==='board')n.pose='read';
       n.wait=visits.length===1?12:3+n.style*.5+(label==='work'?3:0);
       n.direction={x:n.id==='forge'?-1:1,y:1};return;
     }

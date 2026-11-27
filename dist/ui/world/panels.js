@@ -1,3 +1,4 @@
+import {residentLine} from './routines.js';
 import {icon} from '../art.js';
 import {esc,views} from '../views.js';
 
@@ -8,10 +9,10 @@ export function panelMarkup(screen,state,prefs) {
     views[screen](state,prefs);
 }
 const portraits={elder:'elder',market:'merchant',shrine:'keeper',forge:'smith'};
-export function placeMarkup(place,unlocked) {
+export function placeMarkup(place,unlocked,climate) {
   if (!place.npc) return '<h2>Quảng trường</h2><p>Đường đá qua quảng trường nối bảng nhiệm vụ, lò rèn và cổng làng. Khi đến gần một địa điểm, nhấn E hoặc chọn nút tương tác.</p><button type="button" data-action="close">Tiếp tục</button>';
   const portrait='<img class="place-portrait" src="/assets/cinematic/'+portraits[place.id]+'-portrait.webp" width="96" height="118" alt="">';
   const cta=unlocked?'<button class="primary" type="button" data-action="place-panel" data-target="'+place.panel+'">'+place.cta+'</button>':'<p class="detail">Hãy đánh bại Vụ Hồ để mở chế độ tĩnh tu.</p>';
-  return '<article class="place-dialog">'+portrait+'<div><h2>'+esc(place.npc)+'</h2><p>'+esc(place.text)+'</p>'+
+  return '<article class="place-dialog">'+portrait+'<div><h2>'+esc(place.npc)+'</h2><p>'+esc(residentLine(place,climate))+'</p>'+
     '<div class="row-actions">'+cta+'<button type="button" data-action="close">Rời đi</button></div></div></article>';
 }

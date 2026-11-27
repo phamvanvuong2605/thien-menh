@@ -96,3 +96,9 @@ test('thợ rèn đến mọi ca và chỗ trú mưa qua các bước hợp lệ
     assert.ok(arrived,start+' '+sky+' → '+phase+' '+weather);
   }
 });
+
+test('chu kỳ khung hình đi và chạy đổi đủ tám bước và lặp đúng biên',async()=>{
+  const {strideFrame}=await import('../ui/world/actors.js');
+  assert.deepEqual(Array.from({length:8},(_,i)=>strideFrame((i+.5)*Math.PI/4)),[0,1,2,3,4,5,6,7]);
+  assert.equal(strideFrame(2*Math.PI),0);
+});

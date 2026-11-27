@@ -1,3 +1,4 @@
+import {climate} from './world/climate.js';
 import {apply,fresh} from '../game/engine.js';
 import {previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
 import {today} from '../game/tasks.js';
@@ -18,7 +19,7 @@ const toast=document.querySelector('#toast');
 const picker=document.querySelector('#import');
 let state=fresh(), screen='home', failed=false, localDay=today(), toastTimeout, ticking=false;
 let prefs=readPrefs(localStorage), animationScreen='', lastHour=-1, chestTimer;
-const sound=(gesture=false)=>configureAudio({...prefs,muted:state.muted},gesture);
+const sound=(gesture=false)=>configureAudio({...prefs,...climate(prefs),muted:state.muted},gesture);
 const atomically=fn=>navigator.locks?navigator.locks.request(SAVE_KEY,fn):fn();
 const errorMessage=error=>error.name==='QuotaExceededError'?'Bộ nhớ trình duyệt đã đầy. Hãy xuất bản sao để giữ tiến trình.':error.message;
 function notify(message) {
@@ -42,7 +43,7 @@ function render() {
   const transitioning=animationScreen!==view;
   animationScreen=view;
   main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?views[screen](state,prefs):welcome();
-  setWorldTime();
+  setWorldTime(new Date(),prefs);
   if (view==='home'&&!failed) {
     mountVillage();
     main.querySelector('[data-tracker]').open=trackerOpen;
@@ -145,7 +146,7 @@ function showWorldPanel(next) {
 }
 function goToPlace(place) {
   if(place.npc || place.panel==='square'){
-    modal(placeMarkup(place,place.panel!=='focus'||!!state.grants['battle:0']));
+    modal(placeMarkup(place,place.panel!=='focus'||!!state.grants['battle:0'],climate(prefs)));
   } else if(place.panel==='character') modal(characterPanel(state));
   else navigate(place.panel);
 }
@@ -217,6 +218,7 @@ document.addEventListener('change',event=>{
     try { localStorage.setItem(PREF_KEY,JSON.stringify(prefs)); }
     catch (error) { notify(errorMessage(error)); }
     applyGraphics(prefs);
+    setWorldTime(new Date(),prefs);
     sound(true);
   }
   if (event.target.name==='period') dialog.querySelector('[data-target-field]').hidden=event.target.value!=='long';
@@ -272,8 +274,9 @@ window.addEventListener('storage',event=>{
   if (event.key===PREF_KEY||event.key===null) {
     prefs=readPrefs(localStorage);
     applyGraphics(prefs);
+    setWorldTime(new Date(),prefs);
     sound();
-    if (screen==='settings') render();
+    for(const el of document.querySelectorAll('[data-pref]')) el.value=prefs[el.dataset.pref];
   }
   if (event.key===SAVE_KEY||event.key===null) sync();
 });
@@ -281,7 +284,8 @@ async function pulse() {
   const now=new Date();
   if (now.getHours()!==lastHour) {
     lastHour=now.getHours();
-    setWorldTime(now);
+    setWorldTime(now,prefs);
+    sound();
   }
   if (today()!==localDay) {
     localDay=today();

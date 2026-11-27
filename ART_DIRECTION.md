@@ -47,3 +47,9 @@ Concept gốc của dự án nằm tại `design/concepts/thon-khoi-nguyen.webp`
 Quy mô đứng của lữ khách là 81 đơn vị Canvas trước zoom, NPC khoảng 74, công trình giữ chân neo theo vị trí bản đồ. Nhân vật dùng ảnh alpha bán hiện thực và cùng nguồn hình giữa sprite nghỉ và chân dung HUD. Front ba phần tư có hai khung đi. Hướng sau có một góc nhìn riêng. Tư thế thiền được vẽ riêng theo ba ngoại hình. NPC giữ chân dung riêng theo nghề.
 
 Nền được dựng từ vật liệu moss, stone, water và cliff. Hướng bóng chân và bóng chiếu trực tiếp cùng chếch xuống phải. Sương, khói bếp, gợn suối, cây và chấm sáng có mức tương phản thấp hơn nhân vật và lối đi. Nhãn địa điểm chỉ mở khi đến gần hoặc rê vào dấu tương tác.
+
+## Ánh sáng và nhân vật 0.2.4
+
+Bốn bảng ánh sáng đặt độ dài bóng, sắc nền, độ sáng đèn và màu tán sáng. Ban ngày nhấn làn đá và tán cây. Sương bình minh tập trung trên bờ nước. Hoàng hôn tăng bóng chiếu và ánh ấm trong cửa. Ban đêm dùng lam bạc trên mái cùng đèn vàng gắn theo tọa độ điểm phát. Ánh sáng cục bộ dùng vùng loang trên mặt đất và màu sáng trên phần thân nhân vật gần đèn. Bóng nhân vật có lõi tiếp xúc dưới chân và quầng tán hướng về phía dưới bên phải.
+
+Đứng và bước dùng tỷ lệ 96–98 đơn vị Canvas. Mỗi chu kỳ bước gồm bốn tư thế gốc và bốn khung nội suy được kết xuất trước, neo theo thân dưới và chọn khung theo quãng đường di chuyển. Hiển thị hai góc trước/sau ba phần tư, có hướng trái và phải. Các atlas bước và chạy được tải theo ngoại hình đã chọn.

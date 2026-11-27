@@ -183,3 +183,20 @@ nav.panel button>span{width:auto;color:inherit}
   pointer-events:none;
 }
 .hud-profile .profile,.hud-tracker{position:relative}
+
+.landscape-picker{position:relative;pointer-events:auto;z-index:4}
+.landscape-picker summary{cursor:pointer;list-style:none}
+.landscape-picker summary::-webkit-details-marker{display:none}
+.landscape-picker summary span,.landscape-popover strong{display:flex;align-items:center;gap:.4rem}
+.landscape-picker summary::after{content:'';width:.42rem;height:.42rem;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
+.landscape-picker summary:focus-visible{outline:2px solid var(--gold)}
+.landscape-popover{position:absolute;right:0;top:calc(100% + .45rem);width:min(15.5rem,85vw);border:1px solid #9a855c;border-radius:6px;background:#142729f7;padding:.85rem;box-shadow:0 8px 20px #07101287;color:var(--text)}
+.landscape-popover strong{color:var(--gold);padding-bottom:.5rem}
+.landscape-popover .setting-grid{display:grid;grid-template-columns:1fr;gap:.48rem}
+.landscape-popover label{font-size:.84rem;white-space:normal}
+.landscape-popover select{width:100%}
+@media(max-width:760px){
+ .hud-resources{flex-wrap:wrap;position:relative}
+ .landscape-picker{position:static}
+ .landscape-popover{right:auto;left:0}
+}

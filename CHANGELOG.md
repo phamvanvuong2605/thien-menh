@@ -5,6 +5,8 @@
 - Thêm bốn buổi, năm kiểu thời tiết, âm nền theo cảnh và lịch trình cho cư dân.
 - Tinh chỉnh nền đá, suối, đèn cửa và bóng cây. Cầu đá nhận ánh sáng theo buổi.
 - Sửa điểm trực đèn khiến thợ rèn mắc kẹt khi đổi ca.
+- Thêm hoạt ảnh đi và chạy tám khung theo bốn hướng cho ba lữ khách, cùng tư thế chào và các hoạt ảnh của cư dân.
+- Tăng tỷ lệ lữ khách, làm rõ bóng chân và phản ứng với đèn gần. Làm mượt zoom và độ mờ vật thể che người.
 
 ## 0.2.3 · Đại tu mỹ thuật Thôn Khởi Nguyên
 

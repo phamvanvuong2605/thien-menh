@@ -1,30 +1,125 @@
-import {cinematic,ready} from './artwork.js';
-import {shadow} from './lighting.js';
+import {cinematic,picture,ready} from './artwork.js';
+import {phases,skies} from './climate.js';
+import {pool,shadow} from './lighting.js';
 
 const heroes=['teal','ink','amber'];
 const villagers=['elder','merchant','keeper','smith'];
+const size={w:280,h:364};
+const cycle=Math.PI*2;
+const atlas=(name,pose)=>picture('/assets/motion/'+name+'-'+pose+'.webp');
+const first=(img)=>({img,x:0,y:0,w:img.naturalWidth,h:img.naturalHeight});
+let layer;
+
 export function loadActors(style){
-  for(const pose of ['idle','walk-a','walk-b','back','meditate'])cinematic(heroes[style]+'-'+pose);
-  for(const npc of villagers)cinematic(npc);
+  const name=heroes[style];
+  for(const pose of ['idle','back','meditate','walk-a','walk-b']) cinematic(name+'-'+pose);
+  for(const pose of ['walk','run','greet']) atlas(name,pose);
+  for(const npc of villagers) {
+    cinematic(npc);
+    atlas(npc,'routine');
+  }
 }
-export function drawActor(ctx,style,direction,phase,pose='idle'){
+export function strideFrame(progress){
+  const revolution=progress/cycle;
+  return Math.floor((revolution-Math.floor(revolution))*8);
+}
+function heroFrame(name,pose,direction,progress){
+  const rear=direction.y<0;
+  const idle=cinematic(name+'-'+(rear?'back':'idle'));
+  const front=cinematic(name+'-idle');
+  if(pose==='meditate'){
+    const img=cinematic(name+'-meditate');
+    if(ready(img))return {...first(img),height:64,quiet:true};
+  }
+  if(pose==='talk'){
+    const img=atlas(name,'greet');
+    if(ready(img))return {img,x:0,y:rear?size.h:0,...size,height:98};
+  }
+  if(pose==='walk'||pose==='run'){
+    let sheet=atlas(name,pose);
+    if(!ready(sheet)) sheet=atlas(name,'walk');
+    if(ready(sheet))return {img:sheet,x:strideFrame(progress)*size.w,y:rear?size.h:0,...size,height:98};
+    if(!rear){
+      const fallback=cinematic(name+(strideFrame(progress)<4?'-walk-a':'-walk-b'));
+      if(ready(fallback))return {...first(fallback),height:96};
+    }
+  }
+  const img=ready(idle)?idle:front;
+  return ready(img)?{...first(img),height:96,quiet:pose==='idle'}:null;
+}
+function residentFrame(name,pose,progress){
+  const img=atlas(name,'routine');
+  const acting=pose==='work'||pose==='read'||pose==='meditate';
+  if(ready(img) && (pose==='walk'||acting)){
+    const frame=acting?4:Math.floor(strideFrame(progress)/2);
+    return {img,x:size.w*frame,y:0,...size,height:pose==='meditate'?57:75};
+  }
+  const fallback=cinematic(name);
+  return ready(fallback)?{...first(fallback),height:74,quiet:true}:null;
+}
+
+function colorFrame(ctx,w,h,phase,weather,localLight){
+  const sky=skies[weather],light=phases[phase];
+  ctx.globalCompositeOperation='source-atop';
+  const color=ctx.createLinearGradient(w*.20,0,w,h);
+  if(phase==='night'){
+    color.addColorStop(0,'#9ec5ee39');
+    color.addColorStop(.48,'#2439596b');
+    color.addColorStop(1,'#14203183');
+  }else{
+    const tint=phase==='dawn'?'31':phase==='dusk'?'57':'19';
+    color.addColorStop(0,light.light+tint);
+    color.addColorStop(1,'#33444921');
+  }
+  ctx.fillStyle=color;ctx.fillRect(0,0,w,h);
+  if(sky.cover){
+    ctx.globalAlpha=sky.cover*.36;ctx.fillStyle='#42515f';ctx.fillRect(0,0,w,h);
+    ctx.globalAlpha=1;
+  }
+  if(localLight>.03){
+    const spill=ctx.createLinearGradient(w,0,0,h);
+    spill.addColorStop(0,'#ffd18c');spill.addColorStop(1,'#ffd18c00');
+    ctx.globalAlpha=localLight*.53;ctx.fillStyle=spill;ctx.fillRect(0,0,w,h);
+    ctx.globalAlpha=1;
+  }
+  ctx.globalCompositeOperation='source-over';
+}
+
+function drawFrame(ctx,sprite,mirror,progress,phase,weather,localLight) {
+  const {img,x,y,w,h,height,quiet}=sprite;
+  const density=Math.min(2.5,360*h/(height*w));
+  const dh=Math.round(height*density),dw=Math.min(360,Math.round(dh*w/h));
+  if(!layer){
+    layer=document.createElement('canvas');
+    layer.width=360;layer.height=260;
+  }
+  const c=layer.getContext('2d');
+  c.clearRect(0,0,dw,dh);
+  c.save();
+  if(mirror){c.translate(dw,0);c.scale(-1,1);}
+  if(quiet&&progress){
+    // Leave feet planted and animate the upper garment with narrow aligned strips.
+    for(let i=0;i<12;i++){
+      const low=i/12,offset=Math.sin(progress*1.35+low*.6)*(1-low)**1.45*1.45;
+      c.drawImage(img,x,y+h*low,w,h/12,offset,dh*low,dw,dh/12+.42);
+    }
+  }else c.drawImage(img,x,y,w,h,0,0,dw,dh);
+  c.restore();
+  colorFrame(c,dw,dh,phase,weather,localLight);
+  const width=height*w/h;
+  ctx.drawImage(layer,0,0,dw,dh,-width/2,-height,width,height);
+}
+
+export function drawActor(ctx,style,direction,progress,pose='idle',options={}){
+  const {phase='day',weather='clear',turn=1,from=direction,localLight=0}=options;
   const hero=style<heroes.length;
-  const moving=pose==='walk';
-  const back=direction.y<-.38;
-  const seated=pose==='meditate';
-  const frame=seated?'meditate':moving?(Math.sin(phase)>=0?'walk-a':'walk-b'):'idle';
-  const name=hero?heroes[style]+'-'+(back&&!seated?'back':frame):villagers[style-heroes.length];
-  const fallback=hero?heroes[style]+'-idle':name;
-  let img=cinematic(name);
-  if(!ready(img))img=cinematic(fallback);
-  // The sprite scale is fixed to the game world rather than the source crop width.
-  const height=seated&&ready(img)&&img===cinematic(name)?55:hero?81:74;
-  const lift=moving?(hero?Math.abs(Math.sin(phase*2))*1.4:Math.abs(Math.sin(phase))*2.5):0;
-  shadow(ctx,hero?24:22,8,.63);
-  if(!ready(img))return;
-  const width=height*img.naturalWidth/img.naturalHeight;
-  ctx.save();
-  if(direction.x<-.12)ctx.scale(-1,1);
-  ctx.drawImage(img,-width/2,-height-lift,width,height);
-  ctx.restore();
+  const face=pose==='turn'&&turn<.42?from:direction;
+  const state=pose==='turn'?(turn<.42?'idle':'walk'):pose;
+  const sprite=hero?heroFrame(heroes[style],state,face,progress):residentFrame(villagers[style-heroes.length],state,progress);
+  const light=phases[phase],coverage=skies[weather].cover;
+  // Tight contact shadow plus a softer penumbra in the same direction as the trees.
+  pool(ctx,hero?6*light.length:5*light.length,3,hero?33:26,hero?11:8,'#14222b',light.shadow*(1-.5*coverage));
+  if(hero)pool(ctx,0,-.3,26,10,phase==='night'?'#a5c5bb':'#cfe2b2',phase==='night'?.10:.13);
+  shadow(ctx,hero?21:18,hero?6:5,.70);
+  if(sprite)drawFrame(ctx,sprite,face.x<0,progress,phase,weather,localLight);
 }

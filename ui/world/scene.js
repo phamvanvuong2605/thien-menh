@@ -3,7 +3,7 @@ import {distance,keyboardVector,move,panCamera,recoverPosition,route} from './mo
 import {drawBridge,drawTerrain,mapTerrain,terrain} from './terrain.js';
 import {drawActor,loadActors} from './actors.js';
 import {ready,scenery} from './artwork.js';
-import {canopyLight,castShadow,fixtureLight,groundLight,propImage,shadow} from './lighting.js';
+import {canopyLight,castShadow,fixtureLight,groundLight,localLightAt,propImage,shadow} from './lighting.js';
 import {drawAir,fireflies,wildlife} from './air.js';
 import {phases,skies} from './climate.js';
 import {drawWater} from './water.js';
@@ -83,7 +83,7 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
   let camera=project(pos.x,pos.y), zoom=1.30, desiredZoom=1.30, width=1,height=1,pixelRatio=1;
   let hovered=null;
   let last=0, raf, target=null, path=[], nearby=null, lastSave=0, lastMini=-1, lastPaint=0, retried=false;
-  let stateTime=0,turnTime=0,talkTime=0;
+  let stateTime=0,turnTime=0,talkTime=0,turnFrom=facing;
   const world=canvas.closest('[data-world]');
   const minimumZoom=()=>Math.max(.95,width/2610,height/1570);
   const keys=new Set();
@@ -139,7 +139,10 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
     const delta=project(next.x-pos.x,next.y-pos.y);
     const nextFacing={x:Math.abs(delta.x)>.02?Math.sign(delta.x):facing.x,
       y:Math.abs(delta.y)>.01?Math.sign(delta.y):0};
-    if(nextFacing.x!==facing.x || (nextFacing.y<0)!==(facing.y<0))turnTime=.13;
+    if(nextFacing.x!==facing.x || (nextFacing.y<0)!==(facing.y<0)){
+      turnFrom=facing;
+      turnTime=.13;
+    }
     facing=nextFacing;
     mode=keys.has('shift')?'run':'walk';
     phase+=distance(pos,next)*Math.PI*2/(mode==='run'?1.62:1.20);
@@ -176,6 +179,7 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
       }
     }
     const feet=project(pos.x,pos.y);
+    const actorLight=p=>localLightAt(p,objectList,light);
     if(path.length) {
       const goal=path.at(-1),p=project(goal.x,goal.y);
       ctx.strokeStyle='#fae0a7b0';ctx.lineWidth=2;
@@ -191,15 +195,19 @@ export function createVillage(canvas,{location,style,onMove,onInteract,onNearby,
         o.opacity=movingCss()?alpha+(o.opacity-alpha)*Math.exp(-dt*14):alpha;
         drawProp(ctx,o,time,active,light,weather);
       }})),
-      ...npcs.map(n=>({p:project(n.pos.x,n.pos.y),draw:()=>drawActor(ctx,n.style,n.direction,time?n.phase:0,n.pose,{phase:light,weather})})),
+      ...npcs.map(n=>{
+        const p=project(n.pos.x,n.pos.y);
+        return {p,draw:()=>drawActor(ctx,n.style,n.direction,time?n.phase:0,n.pose,
+          {phase:light,weather,localLight:actorLight(p)})};
+      }),
       {p:feet,draw:()=>{
         if(flash>0){
           ctx.strokeStyle='rgba(243,222,153,'+Math.min(.9,flash)+')';ctx.lineWidth=3;
           ctx.beginPath();ctx.ellipse(0,0,30+(1-flash)*18,12+(1-flash)*7,0,0,Math.PI*2);ctx.stroke();
           ctx.shadowColor='#f0cc73';ctx.shadowBlur=18*flash;
         }
-        drawActor(ctx,style,facing,mode==='walk'||mode==='run'||time?phase:0,turnTime>0?'turn':mode,
-          {phase:light,weather,turn:1-turnTime/.13});
+        drawActor(ctx,style,facing,mode==='walk'||mode==='run'||time?phase:0,turnTime>0&&movingCss()&&mode==='walk'?'turn':mode,
+          {phase:light,weather,turn:1-turnTime/.13,from:turnFrom,localLight:actorLight(feet)});
         ctx.shadowBlur=0;
       }}
     ].sort((a,b)=>a.p.y-b.p.y);
