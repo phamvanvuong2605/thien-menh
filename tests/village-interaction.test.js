@@ -671,3 +671,29 @@ test('lượt thử sức mở ngay từ phiến đá và khi rời bãi trở v
   assert.ok(ui.dialog.querySelector('[data-move="read"]'));
   assert.ok(ui.dialog.querySelector('[data-move="prove"]').disabled);
 });
+
+test('HUD bãi trúc cập nhật võ học và Q trả quyền điều khiển thủ công',async()=>{
+  const saved=fixture(places.find(place=>place.id==='gate'));
+  let s=read(saved.storage);
+  s=apply(s,{type:'complete',id:s.tasks[0].id}).state;
+  s=apply(s,{type:'equip',id:'sword'}).state;
+  write(saved.storage,s);
+  const ui=await mount(saved.storage);
+  ui.tick(6);ui.key('e');
+  ui.click('[data-action="grove-enter"]');
+  await settle();
+  ui.tick(3);
+  assert.ok(ui.query('.grove-combat .arena-skills'));
+  assert.equal(ui.queryAll('.arena-slot').length,7);
+  assert.ok(ui.query('[data-grove-hp]'));
+  assert.ok(ui.query('[data-grove-spirit-bar]'));
+  ui.click('[data-grove-auto]');
+  assert.equal(ui.query('[data-grove-auto]').getAttribute('aria-pressed'),'true');
+  ui.key('q');ui.tick(3);
+  assert.equal(ui.query('[data-grove-auto]').getAttribute('aria-pressed'),'false');
+  assert.ok(ui.query('[data-grove-target][aria-pressed="true"]'));
+  ui.key('1');ui.tick(3);
+  const attack=ui.query('[data-grove-skill="strike"]');
+  assert.equal(attack.dataset.firing,'true');
+  assert.notEqual(attack.style.getPropertyValue('--cool'),'0%');
+});

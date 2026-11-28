@@ -34,30 +34,42 @@ export function grove(s){
   const returnText=s.groveBattle?.origin==='sluice'?'Về phiến đá':'Về làng';
   const roster=groveEncounters[kind].foes.map(key=>{
     const v=groveEnemies[key];
-    return '<button type="button" data-grove-target="'+key+'" aria-pressed="false"><span>'+v.name+'</span><progress aria-label="Sinh mệnh '+v.name+'" value="'+v.hp+'" max="'+v.hp+'"></progress>'+effectTag('stun')+effectTag('slow')+'<small data-grove-tell></small></button>';
+    return '<button type="button" data-grove-target="'+key+'" aria-pressed="false"><span>'+v.name+'</span>'+
+      '<progress aria-label="Sinh mệnh '+v.name+'" value="'+v.hp+'" max="'+v.hp+'"></progress>'+
+      '<small data-grove-tell></small><span class="arena-enemy-effects">'+effectTag('stun')+effectTag('slow')+'</span></button>';
   }).join('');
   const actions=martial.slots.map((id,index)=>{
-    const binding=index===3?'4 / Space':index+1;
-    if(!id)return '<div class="grove-empty-slot" aria-hidden="true"><kbd>'+binding+'</kbd></div>';
+    const binding=index===3?'4 / Space':String(index+1);
+    const key=index===3?'Space':binding;
+    if(!id)return '<div class="arena-slot arena-empty" aria-label="Ô '+binding+' chưa gắn võ học" title="Ô '+binding+' chưa gắn võ học">'+
+      icon('martial-lock')+'<kbd>'+key+'</kbd></div>';
     const {name,icon:symbol,cost=0}=groveSkills[id];
-    const desc=skillDescriptions[id];
-    return '<button type="button" data-grove-skill="'+id+'" title="'+desc+'" aria-label="'+name+' · '+desc+' · '+binding+'">'+
-      icon(symbol)+'<span><b>'+name+'</b><small><kbd>'+binding+'</kbd>'+(cost?'<span>'+cost+' LL</span>':'')+
-      '<span data-grove-cooldown></span></small></span></button>';
+    const hint=name+' · '+binding+' · '+(cost?cost+' linh lực. ':'')+skillDescriptions[id];
+    return '<button type="button" class="arena-slot" data-grove-skill="'+id+'" title="'+hint+'" aria-label="'+hint+'">'+
+      '<span class="arena-skill-art">'+icon(symbol)+'</span><span class="arena-cool" aria-hidden="true"></span>'+
+      '<kbd>'+key+'</kbd>'+(cost?'<small class="arena-cost" aria-hidden="true">'+cost+'</small>':'')+
+      '<span data-grove-cooldown aria-hidden="true"></span></button>';
   }).join('');
-  return '<section class="grove-world" aria-labelledby="grove-heading"><div class="grove-stage">'+
-    '<canvas data-grove-canvas aria-label="Bãi đất chiến đấu giữa rừng trúc, cạnh một dòng suối"></canvas>'+
-    '<header class="grove-title"><span class="eyebrow">THANH TRÚC LÂM · KHU NGUY HIỂM</span><h1 id="grove-heading">'+(kind==='patrol'?'Thanh Trúc Lâm':groveEnemies[kind].name)+'</h1></header>'+
-    '<div class="grove-top"><div class="grove-vitals"><img src="'+heroSrc(s.profile.avatar,'portrait',outfitOf(s.profile))+'" width="52" height="52" alt="">'+
-    '<div><strong>'+esc(s.profile.name)+'</strong><div class="grove-hp"><progress data-grove-hp value="'+c.hp+'" max="'+c.hp+'" aria-label="Sinh mệnh"></progress><span data-grove-health>'+c.hp+' / '+c.hp+'</span></div>'+
-    '<small>Linh lực <b data-grove-spirit>'+c.spirit+'</b><span> · Cấp '+c.level+'</span></small><small class="grove-rank">'+realmRank(s)+'</small><div data-grove-hero-effects>'+effectTag('ward')+'</div></div></div>'+
-    '<div class="grove-roster" aria-label="Chọn mục tiêu">'+roster+'</div></div>'+
-    '<div class="grove-utility"><button type="button" data-grove-auto title="'+autoModes[(martial.auto??defaultGroveAuto).mode]+'" aria-pressed="false" >Tự chiến<span> Tắt</span></button><button type="button" data-grove-back>'+returnText+'</button></div>'+
-    '<div class="grove-touch" aria-label="Điều khiển di chuyển">'+
+  return '<section class="grove-world grove-combat" aria-labelledby="grove-heading"><div class="grove-stage">'+
+    '<canvas data-grove-canvas aria-label="Bãi giao chiến Thanh Trúc Lâm"></canvas>'+
+    '<header class="arena-player"><h1 id="grove-heading">'+(kind==='patrol'?'Thanh Trúc Lâm':groveEnemies[kind].name)+'</h1>'+
+    '<div class="grove-vitals"><img src="'+heroSrc(s.profile.avatar,'portrait',outfitOf(s.profile))+'" width="52" height="52" alt="">'+
+    '<div><strong>'+esc(s.profile.name)+'</strong><small class="grove-rank">'+realmRank(s)+'</small>'+
+    '<div class="arena-meter"><progress data-grove-hp value="'+c.hp+'" max="'+c.hp+'" aria-label="Sinh mệnh"></progress>'+
+    '<span data-grove-health>'+c.hp+' / '+c.hp+'</span></div>'+
+    '<div class="arena-meter"><progress data-grove-spirit-bar value="'+c.spirit+'" max="'+Math.max(1,c.spirit)+'" aria-label="Linh lực"></progress>'+
+    '<span data-grove-spirit>'+c.spirit+'</span></div><div data-grove-hero-effects>'+effectTag('ward')+'</div></div></div></header>'+
+    '<div class="grove-roster arena-foes" aria-label="Chọn mục tiêu" data-arena-kind="'+kind+'">'+roster+'</div>'+
+    '<div class="grove-utility arena-utility"><button type="button" data-grove-auto title="'+autoModes[(martial.auto??defaultGroveAuto).mode]+
+    '" aria-pressed="false"><i></i>Tự chiến<span> Tắt</span></button><button type="button" data-grove-back>'+returnText+'</button>'+
+    '<details class="arena-help"><summary aria-label="Cách điều khiển">?</summary><p>WASD để đi, Shift để chạy. Chạm đối thủ hoặc nhấn Q để đổi mục tiêu. '+
+    'Bấm số để ra chiêu, Space để né. Luôn rời dấu báo đòn.</p></details></div>'+
+    '<div class="grove-touch arena-touch" aria-label="Điều khiển di chuyển">'+
     [['up','lên','↑'],['left','trái','←'],['down','xuống','↓'],['right','phải','→']].map(([id,label,mark])=>
       '<button type="button" data-grove-dir="'+id+'" aria-label="Di chuyển '+label+'">'+mark+'</button>').join('')+'</div>'+
-    '<div class="grove-result panel" data-grove-result hidden><h2 data-grove-outcome></h2><p data-grove-result-body></p><button type="button" class="primary" data-grove-back>'+returnText+'</button></div>'+
-    '</div><div class="grove-controls"><div class="grove-skills" aria-label="Kỹ năng chiến đấu">'+actions+'</div>'+
-    '<p class="grove-hint">WASD hoặc phím mũi tên để di chuyển. Bấm liên tiếp Kiếm kích để nối ba đòn. Chọn đối thủ hoặc chọn điểm đất để nhắm pháp thuật. Rời vùng đỏ hoặc dùng Thanh Vân Bộ để né. Di chuyển hoặc ra chiêu để giành lại điều khiển từ tự chiến.</p>'+
-    '<p class="grove-status" data-grove-status role="status"></p></div></section>';
+    '<div class="arena-dock"><p class="grove-status" data-grove-status role="status"></p>'+
+    '<div class="grove-skills arena-skills" aria-label="Thanh võ học">'+actions+'</div></div>'+
+    '<div class="grove-result panel" data-grove-result hidden><h2 data-grove-outcome></h2><p data-grove-result-body></p>'+
+    '<button type="button" class="primary" data-grove-back>'+returnText+'</button></div>'+
+    '</div></section>';
 }

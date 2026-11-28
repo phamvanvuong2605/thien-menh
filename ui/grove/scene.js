@@ -8,6 +8,8 @@ import {createCombatEffects} from './fx-pool.js';
 import {combatFocus} from './framing.js';
 
 const editable='input,select,textarea,[contenteditable],dialog[open]';
+const sounds={slash:'swing',cleave:'swing',thunder:'thunder',frost:'frost',cast:'gale',hit:'impact',
+  hurt:'hurt',ward:'ward','ward-hit':'ward-impact',warning:'threat',phase:'threat',victory:'victory',dash:'dash'};
 const directions={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 const moveKeys={w:'up',a:'left',s:'down',d:'right',arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right'};
 import {baseSlots,defaultGroveAuto} from '../../game/martial.js';
@@ -26,16 +28,30 @@ export function mountGrove(root,options){
   const display=selector=>root.querySelector('[data-grove-'+selector+']');
   const canvas=display('canvas'),ctx=canvas.getContext('2d');
   if(!ctx)throw Error('Trình duyệt chưa mở được khung chiến đấu Canvas.');
-  const buttons=[...root.querySelectorAll('[data-grove-skill]')];
-  const targets=[...root.querySelectorAll('[data-grove-target]')];
+  const effectFields=area=>Array.from(area.querySelectorAll('[data-grove-effect]'),tag=>
+    ({tag,label:tag.querySelector('small'),id:tag.dataset.groveEffect}));
+  const buttons=Array.from(root.querySelectorAll('[data-grove-skill]'),button=>
+    ({button,id:button.dataset.groveSkill,label:button.querySelector('[data-grove-cooldown]')}));
+  const targets=Array.from(root.querySelectorAll('[data-grove-target]'),button=>({
+    button,foe:f.foes.find(foe=>foe.id===button.dataset.groveTarget),bar:button.querySelector('progress'),
+    tell:button.querySelector('[data-grove-tell]'),effects:effectFields(button)
+  }));
+  const heroEffects=effectFields(display('hero-effects'));
   const auto=display('auto'),hp=display('hp'),health=display('health'),spirit=display('spirit');
+  const spiritBar=display('spirit-bar'),autoLabel=auto.querySelector('span');
   const result=display('result'),outcome=display('outcome'),resultBody=display('result-body'),status=display('status');
   const timing=createCombatClock(f),stops=new Map();
   const keys=new Set(),pointers=new Map(),effects=createCombatEffects();
   const fx=effects.active;
-  const unrecorded=new Set(),awards=new Map();
+  const unrecorded=new Set(),awards=new Map(),lastSound=new Map();
+  let lastHud=-1,stepMark=-1;
   let raf=0,clock=0,autoUntil=0,camera,follow,aim=null,action=null,intent=null,leaving=false,destroyed=false,wasPaused=false;
   const say=message=>setText(status,message);
+  function play(id,gap=.075){
+    if(clock-(lastSound.get(id)??-Infinity)<gap)return;
+    lastSound.set(id,clock);
+    onCue(id);
+  }
   const paused=()=>document.hidden||blocked();
   const movement=()=>{
     const held=new Set(pointers.values());
@@ -141,45 +157,49 @@ export function mountGrove(root,options){
     if(foe)targetGrove(f,foe.id);
   }
   function pointerend(event){pointers.delete(event.pointerId);}
-  function updateStatuses(parent,unit){
-    for(const tag of parent.querySelectorAll('[data-grove-effect]')){
-      const time=f.outcome||unit.hp===0?0:statusTime(unit,tag.dataset.groveEffect,f.time);
-      tag.hidden=!time;
-      if(time)setText(tag.querySelector('small'),time.toFixed(1)+' s');
+  function updateStatuses(fields,unit){
+    for(const {tag,label,id} of fields){
+      const time=f.outcome||unit.hp===0?0:statusTime(unit,id,f.time);
+      if(tag.hidden!==!time)tag.hidden=!time;
+      if(time)setText(label,time.toFixed(1)+' s');
     }
   }
   function updateHud(){
-    const ward=statusTime(f.hero,'ward',f.time);
-    updateStatuses(display('hero-effects'),f.hero);
-    hp.value=f.hero.hp;
-    setText(health,f.hero.hp+' / '+f.hero.maxHp);
-    setText(spirit,f.hero.spirit);
+    const h=f.hero,ward=statusTime(h,'ward',f.time);
+    updateStatuses(heroEffects,h);
+    if(hp.value!==h.hp)hp.value=h.hp;
+    setText(health,h.hp+' / '+h.maxHp);
+    setText(spirit,h.spirit);
+    if(spiritBar.max<h.spirit)spiritBar.max=h.spirit;
+    if(spiritBar.value!==h.spirit)spiritBar.value=h.spirit;
     setPressed(auto,f.auto);
-    setText(auto.querySelector('span'),f.auto?' Bật':' Tắt');
-    auto.disabled=!!f.outcome||f.hero.hp/f.hero.maxHp<=.23;
-    for(const button of targets){
-      const foe=f.foes.find(row=>row.id===button.dataset.groveTarget);
-      button.querySelector('progress').value=foe.hp;
+    setText(autoLabel,f.auto?' Bật':' Tắt');
+    auto.disabled=!!f.outcome||h.hp/h.maxHp<=.23;
+    for(const {foe,button,bar,tell,effects:flags} of targets){
+      if(bar.value!==foe.hp)bar.value=foe.hp;
       button.disabled=!foe.hp||!!f.outcome;
       setPressed(button,f.target===foe.id);
-      updateStatuses(button,foe);
-      setText(button.querySelector('[data-grove-tell]'),foe.wind?.name??
-        (foe.exposed>f.time?'Hở thế':foe.id==='king'&&foe.phase===2?'Giai đoạn II':''));
+      updateStatuses(flags,foe);
+      setText(tell,foe.wind?.name??(foe.exposed>f.time?'Hở thế':foe.id==='king'&&foe.phase===2?'Giai đoạn II':''));
     }
-    for(const button of buttons){
-      const id=button.dataset.groveSkill;
-      const cooldown=Math.max(0,(f.hero.cooldown[id]??0)-f.time);
-      const label=button.querySelector('[data-grove-cooldown]');
-      setText(label,id==='ward'&&ward?'Còn '+ward.toFixed(1)+' s':cooldown>0?cooldown.toFixed(1)+' s':f.hero.spirit<(groveSkills[id].cost??0)?'Thiếu linh lực':'');
+    for(const {button,id,label} of buttons){
+      const remaining=Math.max(0,(h.cooldown[id]??0)-f.time),move=groveSkills[id];
+      const span=(id==='strike'&&h.action?.id==='strike'?h.action.end-h.action.start:move.cooldown)||1;
+      const fill=Math.min(1,remaining/span);
+      const sweep=Math.round(fill*100)+'%';
+      if(button.style.getPropertyValue('--cool')!==sweep)button.style.setProperty('--cool',sweep);
+      setText(label,remaining>.25?Math.ceil(remaining):'');
+      button.dataset.unaffordable=String(h.spirit<(move.cost??0));
+      button.dataset.firing=String((h.action?.id===id||id==='ward'&&ward>0||id==='dash'&&!!h.dash)&&!f.outcome);
       if(id==='ward')setPressed(button,ward>0);
-      button.setAttribute('aria-disabled',String(!canUseGrove(f,id,aim)||!!action));
+      button.setAttribute('aria-disabled',String(!canUseGrove(f,id,aim)||!!action&&!!move.cost));
     }
   }
   function readEvents(){
     for(const event of takeGroveEvents(f)){
       effects.add(event,clock);
-      const cue={slash:'swing',cleave:'swing',thunder:'thunder',frost:'frost',cast:'gale',hit:'impact',hurt:'hurt',ward:'ward','ward-hit':'ward',victory:'victory'}[event.kind];
-      if(cue)onCue(cue);
+      const sound=sounds[event.kind];
+      if(sound)play(sound,sound==='threat'?.42:undefined);
       const {moving,detail}=document.documentElement.dataset;
       if(event.kind==='hit'&&event.heavy&&moving!=='false'&&detail!=='light'){
         const stop={time:f.time,until:clock+.045};
@@ -218,7 +238,13 @@ export function mountGrove(root,options){
       clock+=dt;
       if(f.auto&&clock>=autoUntil){f.auto=false;say('Tự chiến đã dừng. Bấm Tự chiến để tiếp tục.');}
       readEvents();
-      updateHud();
+      const foot=Math.floor(f.hero.gait/Math.PI);
+      if(foot!==stepMark&&f.hero.move&&!f.hero.action&&!f.hero.dash&&!f.outcome)play('footstep',.18);
+      stepMark=foot;
+      if(clock-lastHud>=.048){
+        lastHud=clock;
+        updateHud();
+      }
       effects.expire(clock);
       const {width,height}=canvas.getBoundingClientRect();
       if(width>0&&height>0){
@@ -231,7 +257,8 @@ export function mountGrove(root,options){
           ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
           const impact=full&&animated&&combatShake!=='false'&&fx.find(event=>['hit','hurt'].includes(event.kind)&&event.heavy&&clock-event.stamp<.20);
           const kick=impact?Math.sin((clock-impact.stamp)*85)*3*(1-(clock-impact.stamp)/.20):0;
-          const focus=combatFocus(f,timing.sample(f.hero));
+          const hero=timing.sample(f.hero);
+          const focus=animated?combatFocus(f,hero):hero;
           follow??=focus;
           const smoothing=animated?1-Math.exp(-dt*13):1;
           follow.x+=(focus.x-follow.x)*smoothing;

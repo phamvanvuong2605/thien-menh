@@ -1,3 +1,4 @@
+import {arenaArt,drawArenaGround} from './arena-paint.js';
 import {drawEncounter} from './encounter-art.js';
 import {foeCombatCel,heroCombatCel} from './animation.js';
 import {groveEncounters,groveEnemies} from '../../game/content.js';
@@ -15,7 +16,7 @@ const heroAtlas=(style,outfit,set='')=>asset(heroNames[style]+set+(outfit==='cul
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 
 export function warmGrove(style,outfit,peaceful=false,kind='patrol'){
-  asset('forest');
+  arenaArt(peaceful);
   if(!peaceful){
     for(const id of groveEncounters[kind].foes){
       const name=groveEnemies[id].art;
@@ -93,15 +94,9 @@ function enemyHealth(ctx,foe,f){
 }
 export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail){
   const {scale,left,top}=camera;
-  const {width:w,height:h}=groveSize;
   ctx.fillStyle='#132820';ctx.fillRect(0,0,width,height);
   ctx.save();ctx.translate(left,top);ctx.scale(scale,scale);
-  const forest=asset('forest');
-  if(ready(forest))ctx.drawImage(forest,0,0,w,h);
-  if(detail.full){
-    pool(ctx,906,259,218,105,'#ffeabc',.12);
-    pool(ctx,298+(detail.animated?Math.sin(clock*.47)*26:0),314,286,57,'#b0d5c6',.17);
-  }
+  drawArenaGround(ctx,clock,detail);
   if(!detail.spots){groundMarks(ctx,f);spellMarks(ctx,f,detail.aim,detail);}
   if(detail.full&&detail.animated){
     for(const ghost of vfx.filter(v=>v.kind==='afterimage')){
@@ -115,6 +110,8 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
   const sample=detail.sample??(entity=>entity);
   const layers=units.map(entity=>({entity,position:sample(entity)}));
   for(const {entity,position} of layers.sort((a,b)=>a.position.y-b.position.y)){
+    const groundX=position.x*scale+left,groundY=position.y*scale+top;
+    if(groundX<-260*scale||groundX>width+260*scale||groundY<0||groundY>height+280*scale)continue;
     ctx.save();ctx.translate(position.x,position.y);
     if(typeof entity.known==='boolean')drawEncounter(ctx,entity,metric(entity,f.hero)<100,clock,detail);
     else if(entity.art)prop(ctx,entity,f.hero);

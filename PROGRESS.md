@@ -249,3 +249,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Quái dùng atlas riêng cho nhịp đứng và hai chân di chuyển. Khung báo đòn, lao, choáng và bị đánh tách khỏi bước. Phản ứng va chạm dịch tư thế rất nhẹ trong trình diễn.
 - Cung hiển thị Kiếm kích và Lạc Diệp bám góc và bán kính thực. Kiếm Khí lấy mẫu đuôi trong bộ đệm cố định, Thiên Lôi có điện tụ, Hàn Băng có tinh thể và Hộ Thể có lớp khiên. Hiệu ứng có ngân sách 72 ô tái dùng.
 - Camera đặt tâm gần người chơi và mối đe dọa đang hiện diện. Tắt rung ở Cài đặt giữ nguyên vị trí theo dõi và cảnh báo. Tùy chọn giảm chuyển động tắt rung và tàn ảnh phụ.
+
+## 0.3.5c · Mốc 3 · HUD, chiến trường và âm thanh
+
+- HUD đặt trực tiếp trên Canvas. Có thanh tài nguyên và sinh mệnh, chân dung, thanh thủ lĩnh, trạng thái, phím tắt, báo thiếu linh lực và mặt che hồi chiêu. Bảng trợ giúp có thể mở theo nhu cầu.
+- Bãi trúc có nền cỏ, đất và lối mòn mới, bóng tiếp xúc và vệt nước. Cây, đá và ranh đi được giữ tọa độ cũ. Lối dạo 0.3.4a vẫn dùng nền và hình học riêng.
+- Thêm tiếng chân, khiên trúng đòn và lướt bằng Web Audio, hạn chế tiếng lặp cùng loại. HUD lưu sẵn tham chiếu nút và ghi theo nhịp khoảng 50 ms.
