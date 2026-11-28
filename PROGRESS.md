@@ -170,3 +170,11 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - 66 bài kiểm thử Node ở múi giờ mặc định và Asia/Bangkok. Ba mô phỏng dùng giao dịch nhiệm vụ và Bế quan, đạt điều kiện ở ngày hoạt động thứ 8, 4 và 2. Bản lưu cũ đủ thời gian có thể nhập đạo trực tiếp. Kịch bản thua Thanh Trúc Lâm kết thúc đúng và không ghi thưởng mới.
 - Kiểm tra DOM và Canvas chạy luồng Võ học, đổi ô, thi triển bằng số, chặn trong ô nhập và hộp thoại, giành lại điều khiển. Luồng Ngộ Linh đi qua các khung hình, đổi danh xưng, đọc dữ liệu đã ghi giữa nghi thức, bỏ qua, giảm chuyển động và mở Dẫn khí.
 - Preview Sites báo quá hạn mở relay 4173. Kết quả trên không thay cho duyệt trực quan hoặc thao tác trên điện thoại thật. Hướng dẫn chạy bản phát hành nằm trong README.
+
+## Phiên 0.3.3a · Bảng nhiệm vụ
+
+- Mốc `pre-v0.3.3a` trỏ tới Web 0.3.3 ở `7858586`. Phạm vi mã phát hành nằm ở UI, Canvas tương tác và xử lý âm báo. Dữ liệu người chơi, cảnh giới và công thức thưởng dùng cùng cấu trúc và cơ chế.
+- Tái hiện đúng triệu chứng trên nền 0.3.3 bằng cách đi tới gần Bảng nhiệm vụ rồi nhấn E. Sổ chưa mở vì phát sinh `TypeError: d.getFullYear is not a function`. Bộ dựng màn hình từ commit `2cfe370` của 0.2.8 chuyển `focusUI` vào tham số ngày của Sổ hành trình. Bản 0.2.7 đã đối chiếu chưa truyền tham số này.
+- Sổ ở làng và trang riêng dùng cùng đường dựng, với đúng tham số cho Mục tiêu và Tập trung. Thống nhất bán kính tương tác, giữ mức thu phóng qua lần dựng lại HUD và bảo vệ bảng vừa mở khỏi sự kiện đóng cũ. Hai tình huống kiểm tra bổ sung phát hiện lỗi âm báo có thể chặn tương tác và vòng lặp Canvas cũ còn chạy khi tự đi qua cổng. Cả hai đã có kiểm thử.
+- Bộ kiểm tra gồm 80 bài. Kiểm thử tích hợp DOM và đầu vào Canvas dựng Sổ thật, thấy mục tiêu thật, ghi mục tiêu, đóng rồi di chuyển tiếp. Các đường E, nút Tương tác, nhãn chuột/chạm, HUD, Mục tiêu hôm nay, tải lại và các điểm tương tác liên quan đều có xác nhận. Điểm rà soát gồm Trưởng làng, Sạp hàng, Lò rèn, Nhà lữ khách, Người giữ đèn tại Khu tu luyện, Linh Thụ Bạch Hoa, Cổng làng và Dấu mạch Bạch Hoa.
+- Relay xem trước trên cổng 4173 hết thời gian chờ, trạng thái dịch vụ đã dừng. Chrome tới trang đăng nhập của bản Sites riêng tư. Kiểm tra đầu vào trình duyệt và hit-test cảm ứng trên thiết bị thật vẫn cần thực hiện sau khi mở trang bằng tài khoản có quyền.

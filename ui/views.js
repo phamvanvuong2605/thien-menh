@@ -142,3 +142,9 @@ export function settings(s,p=normalizePrefs()) {
     '<section class="panel block"><h2>Đồ họa</h2><div class="setting-grid"><label>Chuyển động<select data-pref="motion">'+options([['auto','Theo thiết bị'],['reduced','Giảm chuyển động']],p.motion)+'</select></label><label>Hiệu ứng đồ họa<select data-pref="detail">'+options([['auto','Tự động'],['light','Nhẹ'],['full','Đầy đủ']],p.detail)+'</select></label></div></section>';
 }
 export const views={home,tasks,bag,map,grove,martial,focus,log,settings};
+
+export function renderView(screen,state,{prefs,journeyTab,focusUI}){
+  if(screen==='tasks')return views.tasks(state,journeyTab);
+  if(screen==='focus')return views.focus(state,prefs,focusUI);
+  return views[screen](state,prefs);
+}

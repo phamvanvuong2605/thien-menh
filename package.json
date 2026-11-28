@@ -1,11 +1,14 @@
 {
   "name": "thien-menh",
-  "version": "0.3.3",
+  "version": "0.3.3-a",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "node tools/serve.js",
     "test": "node --test",
     "build": "node tools/build.js"
+  },
+  "devDependencies": {
+    "linkedom": "0.18.15"
   }
 }

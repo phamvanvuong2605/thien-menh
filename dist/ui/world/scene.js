@@ -10,6 +10,7 @@ import {phases,skies} from './climate.js';
 import {drawWater} from './water.js';
 import {newResident,updateResident} from './routines.js';
 
+const interactionRadius=1.2;
 const allMovement=['w','a','s','d','arrowup','arrowleft','arrowdown','arrowright'];
 const movingCss=()=>document.documentElement.dataset.moving!=='false';
 const detailed=()=>document.documentElement.dataset.detail!=='light';
@@ -119,7 +120,7 @@ function paintMinimap(canvas,pos) {
   for(const place of places)pin(place,2.3,'#d0a86a');
   pin(pos,5,'#172827');pin(pos,3.4,'#f9f4cd');
 }
-export function createVillage(canvas,{location,style,outfit,onMove,onInteract,onNearby,blocked,minimap,onLeaveScenic,realm=false,ritual,onRitual,view:initialView}) {
+export function createVillage(canvas,{location,style,outfit,onMove,onInteract,onNearby,blocked,minimap,onLeaveScenic,realm=false,ritual,onRitual,view:initialView,zoom:initialZoom}) {
   const ctx=canvas.getContext('2d',{alpha:false});
   if(!ctx) throw Error('Trình duyệt chưa hỗ trợ Canvas 2D.');
   const ctl=new AbortController();
@@ -132,7 +133,7 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
   const world=canvas.closest('[data-world]');
   const minimumZoom=()=>Math.max(view==='scenic'?.54:.95,width/2530,height/1510);
   const viewZoom={normal:1.30,close:2.08,scenic:.62};
-  desiredZoom=viewZoom[view];zoom=desiredZoom;
+  desiredZoom=initialZoom??viewZoom[view];zoom=desiredZoom;
   const keys=new Set();
   const npcs=places.filter(p=>p.npc).map(newResident);
   const objectList=props.map(o=>{
@@ -155,23 +156,25 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
   observer.observe(canvas);resize();
   const actual=place=>npcs.find(n=>n.id===place.id)?.pos||place;
   function interact(place) {
-    const spot=actual(place),look=project(spot.x-pos.x,spot.y-pos.y);
+    if(!place||blocked())return false;
+    const spot=actual(place);
+    if(distance(spot,pos)>=interactionRadius)return false;
+    const look=project(spot.x-pos.x,spot.y-pos.y);
     facing={x:Math.abs(look.x)>.5?Math.sign(look.x):facing.x,y:Math.sign(look.y)};
     mode='talk';phase=0;talkTime=.72;target=null;path=[];keys.clear();
     onInteract(place);
+    return true;
   }
   function travel(place) {
-    if(blocked()) return;
-    const spot=actual(place);
-    if (distance(spot,pos)<1.15) interact(place);
-    else {target=place;retried=false;path=route(pos,spot);}
+    if(blocked()||interact(place))return;
+    target=place;retried=false;path=route(pos,actual(place));
   }
   function advance(dt) {
     const v=keyboardVector(keys);
     if(v.x||v.y){target=null;path=[];}
     let dx=v.x,dy=v.y;
     const speed=keys.has('shift')?4.5:3.15;
-    if(target&&distance(pos,actual(target))<1.16){interact(target);return;}
+    if(target&&interact(target))return;
     while(path.length&&distance(pos,path[0])<.05)path.shift();
     let step=speed*dt;
     if(path.length){
@@ -299,11 +302,12 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
         if(!talkTime&&mode==='talk')mode='idle';
       }
       if(!blocked()&&!talkTime)advance(dt);
+      if(ctl.signal.aborted)return;
       if(blocked()&&(mode==='walk'||mode==='run'))mode='idle';
       if(movingCss()&&!blocked())for(const npc of npcs){
         if(target?.id!==npc.id)updateResident(npc,dt,light,weather);
       }
-      const closest=places.filter(p=>distance(pos,actual(p))<1.2)
+      const closest=places.filter(p=>distance(pos,actual(p))<interactionRadius)
         .sort((a,b)=>distance(pos,actual(a))-distance(pos,actual(b)))[0]||null;
       if(nearby!==closest){nearby=closest;onNearby(nearby);}
       if(ritual){
@@ -360,13 +364,13 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
     event.preventDefault();changeZoom(Math.sign(-event.deltaY));
   },{...events,passive:false});
   window.addEventListener('keydown',event=>{
-    if(blocked()||event.ctrlKey||event.metaKey||event.altKey||event.target.closest?.('input,select,textarea,[contenteditable]')) return;
+    if(blocked()||event.defaultPrevented||event.isComposing||event.ctrlKey||event.metaKey||event.altKey||event.target?.closest?.('input,select,textarea,[contenteditable]'))return;
     const key=event.key.toLowerCase();
     if(allMovement.includes(key)||key==='shift'){
       if(key!=='shift')event.preventDefault();
       keys.add(key);
     }
-    if(key==='e'&&!event.repeat&&nearby){event.preventDefault();interact(nearby);}
+    if(key==='e'&&!event.repeat&&interact(nearby))event.preventDefault();
     if(key==='escape'){
       if(view==='scenic'){onLeaveScenic?.();return;}
       target=null;path=[];keys.clear();if(mode!=='meditate')mode='idle';
@@ -384,7 +388,8 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
       view=next;hovered=null;desiredZoom=viewZoom[next];
     },
     travel:id=>{const place=places.find(p=>p.id===id);if(place)travel(place);},
-    interact:()=>{if(nearby)interact(nearby);},
+    interact:()=>interact(nearby),
+    zoomSetting:()=>desiredZoom,
     setPose:pose=>{talkTime=0;mode=pose;keys.clear();path=[];target=null;},
     endRitual:()=>{ritual=null;},
     reward:level=>{flash=level?0:.65;levelFlash=level?1.25:0;},

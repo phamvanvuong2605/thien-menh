@@ -1,5 +1,11 @@
 # Lịch sử cập nhật
 
+## 0.3.3a · Sửa tương tác trong làng
+
+- Khôi phục Sổ hành trình từ Bảng nhiệm vụ, HUD, bảng Mục tiêu hôm nay và lời thoại của Trưởng làng.
+- Đồng bộ tầm hiển thị với tầm tương tác. Giữ vị trí và mức thu phóng khi đóng sổ hoặc lưu mục tiêu. Ngăn sự kiện đóng cũ làm mất bảng vừa mở lại.
+- Cô lập lỗi phát âm báo. Dừng vòng lặp Canvas cũ khi chạm Cổng làng và tự đi tới cổng.
+
 ## 0.3.3 · Cảnh giới và Ngộ Linh
 
 - Nghi thức ngồi thiền diễn ra dưới Linh Thụ Bạch Hoa với camera, linh khí, cánh hoa và pháp trận. Có bỏ qua và giảm chuyển động.

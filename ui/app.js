@@ -14,7 +14,7 @@ import {climate} from './world/climate.js';
 import {apply,fresh} from '../game/engine.js';
 import {LEGACY_BACKUP,PRE_GROVE_BACKUP,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
 import {today} from '../game/tasks.js';
-import {characterPanel,esc,shell,taskForm,views,welcome} from './views.js';
+import {characterPanel,esc,renderView,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
 import {PREF_KEY,normalizePrefs,readPrefs} from './preferences.js';
 import {actionEffects,animateMeters,applyGraphics,chestContent,evolutionNotice,progressionChanges,rewardReceipt,rewardChanges,rewardEffects,setWorldTime,watchMotion} from './effects.js';
@@ -57,6 +57,7 @@ function render() {
   if(screen!=='grove')groveId=null;
   const tracker=main.querySelector('[data-tracker]');
   if (tracker) trackerOpen=tracker.open;
+  const oldVillageZoom=screen==='home'?village?.zoomSetting():undefined;
   village?.destroy();
   village=null;
   const header=shell(state,screen);
@@ -69,7 +70,7 @@ function render() {
   main.removeAttribute('data-enter');
   const transitioning=animationScreen!==view;
   animationScreen=view;
-  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?views[screen](state,screen==='tasks'?journeyTab:prefs,focusUI):welcome();
+  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?renderView(screen,state,{prefs,journeyTab,focusUI}):welcome();
   setWorldTime(new Date(),prefs);
   if(realmRitual&&(view!=='home'||failed||state.realm?.at!==realmRitual.at))realmRitual=null;
   if (view==='home'&&!failed) {
@@ -79,7 +80,7 @@ function render() {
       world.querySelector('.village-hud').inert=true;
       world.insertAdjacentHTML('beforeend',realmReel());
     }
-    mountVillage();
+    mountVillage(oldVillageZoom);
     applyCameraView();
     main.querySelector('[data-tracker]').open=trackerOpen;
     if(realmRitual)main.querySelector('[data-action="realm-skip"]').focus({preventScroll:true});
@@ -233,14 +234,14 @@ function ritualFrame(caption,done){
 window.addEventListener('keydown',event=>{
   if(realmRitual&&event.key==='Escape'){event.preventDefault();finishRitual();}
 });
-function mountVillage() {
+function mountVillage(zoom) {
   const canvas=main.querySelector('.village-canvas');
   const identity=positionIdentity(state.profile);
   try {
     village=createVillage(canvas,{
       location:readPosition(localStorage,identity),
       realm:state.realm?.id==='qi',ritual:realmRitual,onRitual:ritualFrame,
-      view:cameraView,onLeaveScenic:()=>toggleScenic(),
+      view:cameraView,zoom,onLeaveScenic:()=>toggleScenic(),
       style:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:outfitOf(state.profile),
       onMove:p=>{try {localStorage.setItem('thien-menh.position.'+identity,JSON.stringify(p));} catch {}},
       onInteract:goToPlace,
@@ -285,7 +286,7 @@ function toggleScenic() {
 function drawWorldPanel(resetScroll=false) {
   const characterOpen=openPanel==='character';
   worldDialog.dataset.panel=openPanel;
-  worldDialog.setAttribute('aria-label',characterOpen?'Hồ sơ nhân vật':'Bảng chức năng trong làng');
+  worldDialog.setAttribute('aria-label',characterOpen?'Hồ sơ nhân vật':openPanel==='tasks'?'Sổ hành trình':'Bảng chức năng trong làng');
   const slot=[...worldDialog.querySelectorAll('.equipment-slot[open]')].map(entry=>entry.dataset.slot);
   const column=worldDialog.querySelector('.character-content');
   const scroll=resetScroll?0:column?.scrollTop??0;
@@ -321,12 +322,14 @@ function openTaskForm(task,field){
   updateTaskForm(dialog.querySelector('[data-form="task"]'));
 }
 function showWorldPanel(next) {
-  if (dialog.open) dialog.close();
+  if(!state.profile||realmRitual||next!=='character'&&!inWorldPanel(next))return;
+  if(dialog.open)dialog.close();
+  if(worldDialog.open&&openPanel===next)return;
   if(next==='character'&&openPanel!=='character')profileUI=profileSelection(state.profile);
   openPanel=next;
   drawWorldPanel();
   if(!worldDialog.open) worldDialog.showModal();
-  if(next==='focus'&&cultivating())village?.setPose('meditate');
+  village?.setPose(cultivating()?'meditate':'idle');
   updateClock();
 }
 function changePreview(key,value,trigger){
@@ -346,6 +349,7 @@ function goToPlace(place) {
   else navigate(place.panel);
 }
 worldDialog.addEventListener('close',()=>{
+  if(worldDialog.open)return;
   openPanel='';
   profileUI=undefined;
   if(!cultivating())village?.setPose('idle');

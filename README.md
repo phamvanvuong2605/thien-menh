@@ -9,7 +9,7 @@ Life RPG tiếng Việt. Bạn hoàn thành các mục tiêu ngoài đời, nh�
 3. Chạy `npm run dev` và giữ cửa sổ Terminal mở.
 4. Trong trình duyệt hiện đại, mở [trò chơi trên máy của bạn](http://localhost:4173). Luôn dùng cùng địa chỉ và hồ sơ trình duyệt để mở lại tiến trình.
 
-Dự án có sẵn toàn bộ tài sản và chạy ngoại tuyến qua máy chủ cục bộ sau khi đã có Node.js. Không cần chạy `npm install`.
+Dự án có sẵn toàn bộ tài sản và chạy ngoại tuyến qua máy chủ cục bộ sau khi đã có Node.js. Có thể chơi mà không cần cài gói npm.
 
 ## Chơi lần đầu
 
@@ -20,7 +20,7 @@ Dự án có sẵn toàn bộ tài sản và chạy ngoại tuyến qua máy ch�
 - **Cài đặt → Xuất bản sao** lưu tệp JSON để chuyển trình duyệt hoặc phục hồi khi dữ liệu trình duyệt bị xóa.
 - **Nhập bản sao** yêu cầu xác nhận, kiểm tra dữ liệu trước khi khôi phục và giữ một bản của tiến trình cũ.
 
-Chạy kiểm thử bằng `npm test`. Xem [thiết kế](GAME_DESIGN.md), [tiến độ](PROGRESS.md) và [lộ trình](ROADMAP.md).
+Cài gói kiểm thử bằng `npm ci` rồi chạy `npm test`. Xem [thiết kế](GAME_DESIGN.md), [tiến độ](PROGRESS.md) và [lộ trình](ROADMAP.md).
 
 ## Giao diện Phiên 2
 

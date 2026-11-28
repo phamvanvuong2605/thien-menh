@@ -1,0 +1,284 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {parseHTML} from 'linkedom';
+import {apply,fresh} from '../game/engine.js';
+import {positionIdentity} from '../game/identity.js';
+import {SAVE_KEY,read,write} from '../game/storage.js';
+import {places} from '../ui/world/layout.js';
+
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const settle=()=>new Promise(resolve=>setImmediate(resolve));
+let mounts=0;
+
+function fixture(location,extras={}){
+  const values=new Map();
+  const storage={getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value)};
+  let state=apply(fresh(),{type:'create',name:'Lữ khách thử',avatar:'Thanh Vân'}).state;
+  state=apply(state,{type:'add',data:{title:'Đọc 10 trang sách',field:'Học tập',period:'daily',priority:'Vừa',difficulty:1}}).state;
+  state={...state,...extras};
+  write(storage,state);
+  storage.setItem('thien-menh.visual',JSON.stringify({motion:'reduced',weatherFx:'off'}));
+  const positionKey='thien-menh.position.'+positionIdentity(state.profile);
+  storage.setItem(positionKey,JSON.stringify({x:location.x,y:location.y}));
+  return {storage,position:()=>JSON.parse(storage.getItem(positionKey))};
+}
+
+class FormValues {
+  constructor(form){
+    this.values=[...form.querySelectorAll('[name]')].filter(el=>!el.disabled&&!el.closest('fieldset[disabled]')&&
+      (!['checkbox','radio'].includes(el.type)||el.hasAttribute('checked'))).map(el=>[el.name,el.value??'']);
+  }
+  getAll(name){return this.values.filter(([key])=>key===name).map(([,value])=>value);}
+  [Symbol.iterator](){return this.values[Symbol.iterator]();}
+}
+
+// Run the game entry point with real markup and event propagation. Canvas records labels
+// while the game's scene, camera, keyboard, and hit detection run on their normal code paths.
+async function mount(storage){
+  const {document,window}=parseHTML(html);
+  const labels=new Map(),dots=[];
+  const noop=()=>{};
+  const gradient={addColorStop:noop};
+  const context=new Proxy({
+    globalAlpha:1,
+    getTransform:()=>({a:1,d:1,e:0,f:0}),
+    canvas:{width:740,height:540},
+    measureText:text=>({width:text.length*7}),
+    fillText:(text,x,y)=>labels.set(text,{clientX:x,clientY:y}),
+    arc:(x,y,r)=>{if(r===3.3)dots.push({clientX:x,clientY:y});},
+    createLinearGradient:()=>gradient,
+    createRadialGradient:()=>gradient
+  },{get:(obj,key)=>obj[key]??noop});
+  window.HTMLCanvasElement.prototype.getContext=()=>context;
+  window.HTMLElement.prototype.getBoundingClientRect=()=>({left:0,top:0,width:740,height:540});
+  window.HTMLElement.prototype.animate=()=>({cancel:noop});
+  window.scrollTo=noop;
+  let active=document.body;
+  Object.defineProperty(document,'activeElement',{get:()=>active});
+  window.HTMLElement.prototype.focus=function(){active=this;};
+  const modalCount=new Map();
+  for(const dialog of document.querySelectorAll('dialog')){
+    Object.defineProperty(dialog,'open',{get:()=>dialog.hasAttribute('open')});
+    dialog.showModal=()=>{
+      assert.equal(dialog.open,false);
+      modalCount.set(dialog.id,(modalCount.get(dialog.id)??0)+1);
+      dialog.setAttribute('open','');
+      (dialog.querySelector('button')??dialog).focus();
+    };
+    dialog.close=()=>{
+      if(!dialog.open)return;
+      dialog.removeAttribute('open');
+      active=document.body;
+      setImmediate(()=>dialog.dispatchEvent(new window.Event('close')));
+    };
+  }
+  const add=window.addEventListener.bind(window),remove=window.removeEventListener.bind(window);
+  window.addEventListener=(name,callback,options)=>{
+    add(name,callback,options);
+    options?.signal?.addEventListener('abort',()=>remove(name,callback),{once:true});
+  };
+  const queue=new Map();
+  let id=0,time=0;
+  Object.assign(globalThis,{
+    document,window,localStorage:storage,FormData:FormValues,CSS:{escape:String},devicePixelRatio:1,
+    requestAnimationFrame:fn=>{queue.set(++id,fn);return id;},cancelAnimationFrame:id=>queue.delete(id),
+    ResizeObserver:class {observe(){} disconnect(){}},
+    Image:class {complete=false;}
+  });
+  const beginInterval=globalThis.setInterval;
+  globalThis.setInterval=()=>0;
+  try{await import('../ui/app.js?interaction='+ ++mounts);}
+  finally{globalThis.setInterval=beginInterval;}
+  const query=selector=>document.querySelector(selector);
+  function dispatch(target,type,props={}){
+    assert.ok(target,type);
+    const event=new window.Event(type,{bubbles:true,cancelable:true});
+    Object.assign(event,props);
+    target.dispatchEvent(event);
+    return event;
+  }
+  const click=(selector,props)=>dispatch(query(selector),'click',props);
+  const panel=query('#village-panel');
+  return {
+    query,dispatch,click,panel,dialog:query('#dialog'),modalCount,
+    key:(key,props={},target=window)=>dispatch(target,'keydown',{key,...props}),
+    release:key=>dispatch(window,'keyup',{key}),
+    sync:()=>dispatch(window,'storage',{key:SAVE_KEY}),
+    tick(count=1){
+      for(let i=0;i<count;i++){
+        dots.length=0;
+        time+=35;
+        for(const [id,fn] of [...queue]){queue.delete(id);fn(time);}
+      }
+    },
+    tapDot(id){click('.village-canvas',dots[places.findIndex(place=>place.id===id)]);},
+    pendingFrames:()=>queue.size,
+    label:name=>labels.get(name),
+    tapLabel(name,pointerType){
+      const coords=labels.get(name);
+      assert.ok(coords,'Canvas đã vẽ nhãn '+name);
+      click('.village-canvas',{...coords,pointerType});
+    }
+  };
+}
+
+function expectJourney(ui,title='Đọc 10 trang sách'){
+  assert.equal(ui.panel.open,true);
+  assert.equal(ui.panel.querySelector('h1')?.textContent,'Sổ hành trình');
+  assert.ok([...ui.panel.querySelectorAll('[data-task-row] h3')].some(row=>row.textContent===title),title);
+}
+
+test('đi tới Bảng nhiệm vụ, mở sổ bằng E, tạo mục tiêu rồi trở lại điều khiển',async()=>{
+  const saved=fixture({x:10.5,y:10.75});
+  const ui=await mount(saved.storage);
+  ui.tick(5);
+  assert.equal(ui.query('[data-world-interact]').hidden,true);
+  ui.key('w');ui.tick(7);ui.release('w');ui.tick(2);
+  assert.match(ui.query('[data-world-interact]').textContent,/Tương tác.*Bảng nhiệm vụ/);
+  const reached=saved.position();
+  ui.click('[data-action="world-zoom"][data-i="1"]');
+  ui.tick(5);
+  const zoomed=ui.label('Bảng nhiệm vụ');
+  assert.ok(zoomed);
+  ui.key('e');
+  expectJourney(ui);
+  ui.key('e',{repeat:true});
+  ui.click('[data-world-interact]');
+  assert.equal(ui.modalCount.get('village-panel'),1);
+  ui.click('#village-panel [data-action="add"]');
+  const title=ui.query('#dialog input[name="title"]');
+  title.value='Việc lưu qua Bảng nhiệm vụ';
+  assert.equal(ui.key('e',{},title).defaultPrevented,false);
+  assert.equal(ui.key('w',{},title).defaultPrevented,false);
+  ui.dispatch(ui.query('#dialog form'),'submit');
+  await settle();
+  assert.equal(ui.dialog.open,false);
+  expectJourney(ui,title.value);
+  ui.click('[data-action="close-world"]');
+  await settle();
+  assert.equal(ui.panel.open,false);
+  assert.deepEqual(saved.position(),reached);
+  ui.tick(5);
+  const restored=ui.label('Bảng nhiệm vụ');
+  assert.ok(Math.hypot(restored.clientX-zoomed.clientX,restored.clientY-zoomed.clientY)<.01);
+  ui.key('s');ui.tick(8);ui.release('s');
+  assert.notDeepEqual(saved.position(),reached);
+  assert.ok(ui.query('.village-canvas')?.isConnected);
+});
+
+test('nút gần bảng, chuột, chạm và hai đường HUD cùng mở sổ sau khi tải lại',async()=>{
+  const board=places.find(p=>p.id==='board');
+  const saved=fixture(board);
+  const ui=await mount(saved.storage);
+  ui.tick(6);
+  const entries=[
+    ()=>ui.click('[data-world-interact]'),
+    ()=>ui.tapLabel(board.name,'mouse'),
+    ()=>ui.tapLabel(board.name,'touch'),
+    ()=>ui.click('.hud-dock [data-target="tasks"]'),
+    ()=>ui.click('[data-tracker] .hud-chapter [data-target="tasks"]')
+  ];
+  for(const entry of entries){
+    entry();await settle();expectJourney(ui);
+    ui.click('[data-action="close-world"]');await settle();
+    assert.equal(ui.panel.open,false);
+    assert.deepEqual(saved.position(),{x:board.x,y:board.y});
+  }
+  const reloaded=await mount(saved.storage);
+  reloaded.tick(6);
+  assert.match(reloaded.query('[data-world-interact]').textContent,/Bảng nhiệm vụ/);
+  reloaded.key('e');
+  expectJourney(reloaded);
+});
+
+test('đóng rồi mở lại ngay không làm mất sổ khi đồng bộ dữ liệu',async()=>{
+  const board=places.find(p=>p.id==='board');
+  const {storage}=fixture(board);
+  const ui=await mount(storage);
+  ui.tick(6);
+  ui.key('e');
+  expectJourney(ui);
+  ui.click('[data-action="close-world"]');
+  ui.click('[data-world-interact]');
+  await settle();
+  ui.sync();
+  expectJourney(ui);
+});
+
+test('các điểm tương tác trong làng mở lại những chức năng hiện có',async t=>{
+  const records=[
+    ['elder','Trưởng làng An','tasks','Sổ hành trình'],
+    ['market','Thương nhân Lâm','bag','Túi đồ'],
+    ['forge','Thợ rèn Đào','bag','Túi đồ'],
+    ['shrine','Người giữ đèn','focus','Bế quan'],
+    ['spirit-tree','Linh Thụ Bạch Hoa','focus','Bế quan'],
+    ['home',null,'character','Hồ sơ nhân vật'],
+    ['gate',null,'map','Khám phá Thôn Khởi Nguyên']
+  ];
+  for(const [id,speaker,target,title] of records){
+    await t.test(id,async()=>{
+      const place=places.find(p=>p.id===id);
+      const ui=await mount(fixture(place).storage);
+      ui.tick(6);
+      assert.match(ui.query('[data-world-interact]').textContent,new RegExp(place.name));
+      ui.key('e');
+      if(speaker){
+        assert.equal(ui.dialog.open,true);
+        assert.equal(ui.dialog.querySelector('h2').textContent,speaker);
+        ui.click('#dialog [data-target="'+target+'"]');
+      }
+      const heading=target==='character'?'#village-panel h2':target==='map'?'#main h1':'#village-panel h1';
+      assert.equal(ui.query(heading)?.textContent,title);
+      await settle();
+    });
+  }
+  await t.test('Dấu mạch Bạch Hoa',async()=>{
+    const tree=places.find(p=>p.id==='spirit-tree');
+    const at=new Date().toISOString();
+    const realm={id:'qi',at,insight:'harmony',foundation:{tuvi:146,goals:0,minutes:73}};
+    const {storage}=fixture(tree,{realm,seconds:73*60});
+    const ui=await mount(storage);
+    ui.tick(6);
+    ui.key('e');
+    ui.click('#dialog [data-action="realm-visit"]');
+    assert.equal(ui.dialog.querySelector('h2')?.textContent,'Dấu mạch Bạch Hoa');
+    ui.click('#dialog [data-action="realmTrace"]');
+    await settle();
+    assert.ok(read(storage).realm.traceAt);
+    ui.click('#dialog [data-action="realm-focus"]');
+    assert.equal(ui.panel.querySelector('h1')?.textContent,'Dẫn khí Bạch Hoa');
+  });
+});
+
+test('lỗi phát âm báo vẫn cho phép mở Sổ hành trình',async()=>{
+  const atBoard=places.find(p=>p.id==='board');
+  const saved=fixture(atBoard,{muted:false});
+  const previous=globalThis.AudioContext;
+  globalThis.AudioContext=class {
+    state='running';
+    currentTime=0;
+    destination={};
+    createGain(){return {gain:{setTargetAtTime(){}},connect(){}};}
+    createOscillator(){throw new DOMException('Không thể phát âm báo','InvalidStateError');}
+  };
+  try{
+    const ui=await mount(saved.storage);
+    ui.tick(6);
+    ui.key('e');
+    expectJourney(ui);
+  } finally {globalThis.AudioContext=previous;}
+});
+
+test('chạm dấu Cổng làng từ xa chạy đến bản đồ và dừng vòng lặp Canvas cũ',async()=>{
+  const ui=await mount(fixture({x:12,y:16.25}).storage);
+  ui.tick(5);
+  assert.equal(ui.query('[data-world-interact]').hidden,true);
+  ui.tapDot('gate');
+  ui.tick(40);
+  assert.equal(ui.query('main h1')?.textContent,'Khám phá Thôn Khởi Nguyên');
+  assert.equal(ui.pendingFrames(),0);
+  ui.click('#sidebar [data-target="tasks"]');
+  assert.equal(ui.query('main h1')?.textContent,'Sổ hành trình');
+  assert.equal(ui.query('main [data-task-row] h3')?.textContent,'Đọc 10 trang sách');
+});
