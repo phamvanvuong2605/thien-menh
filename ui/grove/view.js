@@ -1,22 +1,27 @@
+import {canChallengeGrove,groveKind} from '../../game/grove-ledger.js';
 import {realmRank} from '../../game/realms.js';
 import {autoModes} from '../../game/grove-auto.js';
 import {defaultGroveAuto,martialOf} from '../../game/martial.js';
 import {skillDescriptions} from './martial.js';
 import {character,inventory} from '../../game/character.js';
-import {groveEnemies,groveSkills,groveStatuses} from '../../game/content.js';
+import {groveEncounters,groveEnemies,groveSkills,groveStatuses} from '../../game/content.js';
 import {outfitOf} from '../../game/identity.js';
 import {heroSrc,icon} from '../art.js';
 import {button,esc} from '../markup.js';
 
 export function groveEntrance(s){
   const equipped=inventory(s).includes(s.equipped.weapon);
+  const challenge=kind=>button(groveEncounters[kind].name,'grove-challenge',
+    'data-id="'+kind+'" '+(equipped&&canChallengeGrove(s,kind)?'':'disabled'));
   return '<article class="grove-entrance panel"><div><span class="eyebrow">LỐI RA TỪ CỔNG LÀNG</span><h2>Thanh Trúc Lâm</h2>'+
     '<p>Qua lối mòn, theo suối và tìm dấu tích trong rừng. Lối dạo an toàn mở cả khi chưa có kiếm.</p>'+
     button('Dạo Thanh Trúc Lâm','nav','class="primary" data-target="explore"')+
     '<div class="grove-danger"><strong>Khu giao chiến</strong><p>Thanh Lang và Trúc Lâm Yêu tuần tra bãi đất riêng.'+
     (equipped?'':' Cần trang bị Mộc Kiếm để vào.')+'</p><div class="row-actions">'+
     button('Vào bãi giao chiến','grove-enter',equipped?'':'disabled')+button('Võ học','nav','data-target="martial"')+
-    '</div></div></div></article>';
+    '</div><details class="grove-challenges"><summary>Thử thách ở bãi trúc</summary>'+
+    '<p>Hạ Thanh Lang và Trúc Lâm Yêu để mở Tinh Anh. Hạ Tinh Anh để gặp Thanh Lang Vương.</p><div class="row-actions">'+
+    challenge('elite')+challenge('king')+'</div></details></div></div></article>';
 }
 
 const effectTag=id=>{
@@ -25,8 +30,11 @@ const effectTag=id=>{
 };
 export function grove(s){
   const c=character(s),martial=martialOf(s);
-  const roster=Object.entries(groveEnemies).map(([key,v])=>
-    '<button type="button" data-grove-target="'+key+'" aria-pressed="false"><span>'+v.name+'</span><progress aria-label="Sinh mệnh '+v.name+'" value="'+v.hp+'" max="'+v.hp+'"></progress>'+effectTag('stun')+effectTag('slow')+'</button>').join('');
+  const kind=groveKind(s);
+  const roster=groveEncounters[kind].foes.map(key=>{
+    const v=groveEnemies[key];
+    return '<button type="button" data-grove-target="'+key+'" aria-pressed="false"><span>'+v.name+'</span><progress aria-label="Sinh mệnh '+v.name+'" value="'+v.hp+'" max="'+v.hp+'"></progress>'+effectTag('stun')+effectTag('slow')+'<small data-grove-tell></small></button>';
+  }).join('');
   const actions=martial.slots.map((id,index)=>{
     const binding=index===3?'4 / Space':index+1;
     if(!id)return '<div class="grove-empty-slot" aria-hidden="true"><kbd>'+binding+'</kbd></div>';
@@ -38,7 +46,7 @@ export function grove(s){
   }).join('');
   return '<section class="grove-world" aria-labelledby="grove-heading"><div class="grove-stage">'+
     '<canvas data-grove-canvas aria-label="Bãi đất chiến đấu giữa rừng trúc, cạnh một dòng suối"></canvas>'+
-    '<header class="grove-title"><span class="eyebrow">THANH TRÚC LÂM · KHU NGUY HIỂM</span><h1 id="grove-heading">Thanh Trúc Lâm</h1></header>'+
+    '<header class="grove-title"><span class="eyebrow">THANH TRÚC LÂM · KHU NGUY HIỂM</span><h1 id="grove-heading">'+(kind==='patrol'?'Thanh Trúc Lâm':groveEnemies[kind].name)+'</h1></header>'+
     '<div class="grove-top"><div class="grove-vitals"><img src="'+heroSrc(s.profile.avatar,'portrait',outfitOf(s.profile))+'" width="52" height="52" alt="">'+
     '<div><strong>'+esc(s.profile.name)+'</strong><div class="grove-hp"><progress data-grove-hp value="'+c.hp+'" max="'+c.hp+'" aria-label="Sinh mệnh"></progress><span data-grove-health>'+c.hp+' / '+c.hp+'</span></div>'+
     '<small>Linh lực <b data-grove-spirit>'+c.spirit+'</b><span> · Cấp '+c.level+'</span></small><small class="grove-rank">'+realmRank(s)+'</small><div data-grove-hero-effects>'+effectTag('ward')+'</div></div></div>'+

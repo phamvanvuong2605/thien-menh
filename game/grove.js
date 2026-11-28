@@ -1,5 +1,6 @@
-import {applyStatus,expireStatuses,movementFactor,statusTime} from './grove-status.js';
-import {groveCombo,groveComboWindow,groveEnemies,groveSkills} from './content.js';
+import {enemyTurn} from './grove-ai.js';
+import {applyStatus,expireStatuses} from './grove-status.js';
+import {groveCombo,groveComboWindow,groveEncounters,groveEnemies,groveSkills} from './content.js';
 import {clearGroveLine,direction,groveStart,metric,stepGrove,vector,walkableGrove} from './grove-map.js';
 
 const calm={x:0,y:0};
@@ -7,16 +8,18 @@ const alive=field=>field.foes.filter(foe=>foe.hp>0);
 const nearer=(from,rows)=>rows.reduce((best,row)=>!best||metric(from,row)<metric(from,best)?row:best,null);
 const selected=f=>f.foes.find(foe=>foe.id===f.target&&foe.hp>0);
 const damage=(attack,defense)=>Math.max(1,Math.round(attack-defense));
-export function createGroveFight(stats){
+export function createGroveFight(stats,kind='patrol'){
   return {
-    time:0,outcome:'',target:'',auto:false,projectiles:[],events:[],
+    kind,time:0,outcome:'',target:'',auto:false,projectiles:[],events:[],
     hero:{...groveStart,hp:stats.hp,maxHp:stats.hp,attack:stats.attack,defense:stats.defense,speed:stats.speed,
       radius:13,spirit:stats.spirit,face:vector(1,-1),move:false,gait:0,action:null,hit:0,status:{},dash:null,chain:null,buffered:false,
       cooldown:{strike:0,gale:0,ward:0,dash:0}},
-    foes:Object.entries(groveEnemies).map(([id,details])=>({
+    foes:groveEncounters[kind].foes.map(id=>{
+      const details=groveEnemies[id];
+      return {
       id,...details.start,hp:details.hp,maxHp:details.hp,radius:details.radius,face:{x:-1,y:1},
-      wind:null,lunge:0,hop:0,ready:0,status:{},hit:0,move:false,gait:0
-    }))
+      wind:null,lunge:0,hop:0,ready:0,status:{},hit:0,move:false,gait:0,phase:1,attacks:0,strafe:0,exposed:0};
+    })
   };
 }
 export function targetGrove(f,id){
@@ -27,6 +30,7 @@ function effect(f,kind,where,more={}){
 }
 function hitFoe(f,foe,power,heavy=false){
   if(foe.hp<=0)return;
+  power+=foe.exposed>f.time?2:0;
   foe.hp=Math.max(0,foe.hp-power);
   foe.hit=f.time+.20;
   effect(f,'hit',foe,{amount:power,heavy});
@@ -43,7 +47,7 @@ export function groveCastPoint(f,id,aim){
   if(skill?.target!=='ground')return null;
   const target=aim??selected(f)??nearer(f.hero,alive(f));
   if(!target||!Number.isFinite(target.x)||!Number.isFinite(target.y)||
-    metric(f.hero,target)>skill.range||!walkableGrove(target,3))return null;
+    metric(f.hero,target)>skill.range||!walkableGrove(target,3)||!clearGroveLine(f.hero,target,3))return null;
   return {x:target.x,y:target.y};
 }
 export function canUseGrove(f,id,aim){
@@ -69,19 +73,22 @@ export function useGrove(f,id,input=calm,aim){
   if(id!=='strike')breakChain(h);
   if(id==='dash'){
     const face=input.x||input.y?vector(input.x,input.y):h.face;
+    h.lastDash={time:f.time,origin:{x:h.x,y:h.y}};
     h.action=null;h.dash={ends:f.time+skill.duration,face,trail:f.time+.045};
     h.face=face;effect(f,'dash',h);
   }else if(id==='ward'){
     applyStatus(h,'ward',f.time,skill.duration);effect(f,'ward',h);
   }else{
     const point=groveCastPoint(f,id,aim);
+    const manualGale=id==='gale'&&Number.isFinite(aim?.x)&&Number.isFinite(aim?.y)&&metric(h,aim)>.01;
     if(target&&!point)f.target=target.id;
-    if(point||target)h.face=direction(h,point??target);
+    if(point||target||manualGale)h.face=direction(h,manualGale?aim:point??target);
     h.spirit-=skill.cost??0;
     const index=id==='strike'?nextGroveStrike(f):0;
     const variant=id==='strike'?groveCombo[index]:skill;
     const {windup}=variant;
     const recovery=id==='strike'?Math.max(.20,variant.recover-(h.speed-6)*.012):(variant.recover??.30);
+    effect(f,'ready-hit',h,{id});
     h.action={id,index,point,start:f.time,impact:f.time+windup,resolved:false,end:f.time+windup+recovery};
     if(id==='strike'){
       h.chain={index,ends:f.time+windup+groveComboWindow};
@@ -103,8 +110,10 @@ function swordImpact(f,a){
   effect(f,cleave?'cleave':'slash',h,{face:h.face,index:a.index,range:swing.range});
   const targets=alive(f).filter(body=>inSwordArc(h,body,swing));
   const hits=cleave?targets:[targets.find(foe=>foe.id===f.target)??nearer(h,targets)].filter(Boolean);
-  for(const foe of hits){
-    hitFoe(f,foe,damage(h.attack+swing.bonus,groveEnemies[foe.id].defense),cleave||a.index===2);
+  const counter=hits.length&&h.counter>f.time;
+  if(counter){h.counter=0;effect(f,'counter',hits[0]);}
+  for(const [index,foe] of hits.entries()){
+    hitFoe(f,foe,damage(h.attack+swing.bonus+(counter&&index===0?4:0),groveEnemies[foe.id].defense),cleave||a.index===2||!!counter);
   }
 }
 function groundImpact(f,a){
@@ -112,8 +121,9 @@ function groundImpact(f,a){
   effect(f,a.id,point,{radius:skill.radius,heavy:true});
   for(const foe of alive(f)){
     if(metric(point,foe)>skill.radius+foe.radius*.20||!clearGroveLine(point,foe))continue;
-    if(skill.stun){
+    if(skill.stun&&foe.wind?.interruptible!==false){
       const end=applyStatus(foe,'stun',f.time,skill.stun);
+      if(foe.wind)effect(f,'interrupt',foe);
       foe.wind=null;foe.hop=0;foe.lunge=0;foe.move=false;
       foe.ready=Math.max(foe.ready,end+.18);
     }
@@ -156,49 +166,6 @@ function fly(f,dt){
   }
   f.projectiles=f.projectiles.filter(shot=>shot.range>0);
 }
-function enemyTurn(f,foe,dt){
-  if(!foe.hp||f.outcome)return;
-  const e=groveEnemies[foe.id],h=f.hero,distance=metric(h,foe);
-  foe.move=false;
-  expireStatuses(foe,f.time);
-  if(statusTime(foe,'stun',f.time))return;
-  const speed=movementFactor(foe,f.time);
-  if(foe.hop){
-    const hop=Math.min(foe.hop,dt*365*speed);
-    Object.assign(foe,stepGrove(foe,foe.face,hop,foe.radius,[h,...alive(f).filter(other=>other!==foe)]));
-    foe.hop-=hop;
-    return;
-  }
-  if(foe.wind){
-    if(f.time<foe.wind.ends)return;
-    const locked=foe.wind.point;
-    if(foe.id==='wolf')foe.hop=Math.min(52,metric(foe,locked));
-    foe.wind=null;foe.ready=f.time+e.recovery;foe.lunge=f.time+.30;
-    effect(f,'enemy-swipe',locked,{heavy:foe.id==='wraith'});
-    if(metric(h,locked)<e.hitRadius+h.radius&&!h.dash){
-      const guarded=statusTime(h,'ward',f.time)>0;
-      const power=damage(e.attack,h.defense);
-      const amount=Math.max(1,Math.ceil(power*(guarded?groveSkills.ward.multiplier:1)));
-      h.hp=Math.max(0,h.hp-amount);h.hit=f.time+.17;
-      effect(f,'hurt',h,{amount,heavy:foe.id==='wraith'&&!guarded});
-      if(guarded)effect(f,'ward-hit',h,{amount:power-amount});
-      if(!h.hp){f.outcome='defeat';effect(f,'fallen',h);}
-    }
-    return;
-  }
-  if(f.time<foe.ready||distance>e.aggro)return;
-  foe.face=direction(foe,h);
-  if(distance<=e.reach){
-    foe.wind={start:f.time,ends:f.time+e.windup,point:{x:h.x,y:h.y}};
-    effect(f,'warning',foe);
-    return;
-  }
-  const bodies=[h,...alive(f).filter(other=>other!==foe)];
-  const next=stepGrove(foe,foe.face,e.speed*dt*speed,foe.radius,bodies);
-  const moved=metric(foe,next);
-  Object.assign(foe,next);
-  foe.move=moved>.1;foe.gait+=moved*.12;
-}
 export function stepGroveFight(f,dt,input=calm){
   if(f.outcome||!(dt>0))return;
   for(let rest=Math.min(dt,.10);rest>1e-7;){
@@ -215,6 +182,7 @@ function frame(f,dt,input){
   const bodies=alive(f);
   if(expireStatuses(h,f.time).includes('ward'))effect(f,'ward-end',h);
   if(h.buffered&&!h.action)useGrove(f,'strike');
+  if(f.auto&&h.hp/h.maxHp<=.23){f.auto=false;effect(f,'auto-low',h);}
   const autoTarget=f.auto&&(selected(f)??nearer(h,bodies));
   if(autoTarget&&!heading.x&&!heading.y&&!h.action&&!h.dash){
     f.target=autoTarget.id;
@@ -226,7 +194,7 @@ function frame(f,dt,input){
     heading=h.dash.face;
     if(f.time>=h.dash.trail){effect(f,'afterimage',h,{face:h.face});h.dash.trail+=.045;}
   }
-  const stride=dt*(h.dash?groveSkills.dash.speed:h.action?63:160+Math.min(36,h.speed*2));
+  const stride=dt*(h.dash?groveSkills.dash.speed:h.action?(h.action.resolved?103:63):160+Math.min(36,h.speed*2));
   if((heading.x||heading.y)&&!h.action)h.face=heading;
   const next=stepGrove(h,heading,stride,h.radius,bodies);
   const distance=metric(next,h);

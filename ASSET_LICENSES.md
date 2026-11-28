@@ -67,3 +67,7 @@
 ## 0.3.4a · Địa hình lối dạo
 
 - `assets/grove/trail.webp` là nền địa hình gốc tạo bằng OpenAI Image Generation cho Thiên Mệnh. Ảnh tham chiếu là `assets/grove/forest.webp` của dự án. Nền đóng gói WebP 1536 × 989. Các sprite nhân vật, cây, đá và đạo cụ kỳ ngộ dùng từ tài sản đã ghi nguồn.
+
+## 0.3.5a · Thanh Lang
+
+- `assets/grove/elite.webp` và `assets/grove/king.webp` dùng tài sản gốc tạo bằng OpenAI Image Generation, tham chiếu atlas Thanh Lang do dự án sở hữu. Mỗi atlas có bốn tư thế tách riêng và căn chung điểm chân. Tinh Anh đeo vòng trúc buộc đồng, Thanh Lang Vương có bờm bạc và phiến đá ngọc. Hiệu ứng vùng báo đòn là Canvas.

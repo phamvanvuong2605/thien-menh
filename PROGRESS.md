@@ -221,3 +221,10 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Va chạm liên tục dùng cùng bán kính chân khi chạy phím, tìm đường và đến tương tác. Các tuyến tính từ cổng tới bốn điểm đều dưới bảy giây ở tốc độ đi thường trong kiểm thử. HUD dùng chân dung, cảnh giới và tài nguyên hiện có. Sổ hành trình, Tập trung, Nhật ký và bản đồ mở tại chỗ.
 - 107 bài đạt ở múi giờ mặc định và Asia/Bangkok. Đã xác minh đi qua cầu, chặn lòng suối và dốc đá, hủy đường tự đi bằng phím, tạo mục tiêu và bắt đầu Bế quan ở ngã rẽ, trở lại đúng vị trí, gặp Tạ Vân rồi tải lại, mở nhánh bia ở làng và giữ phần thưởng linh thảo một lần. Bản dựng sản xuất đã tạo thành công.
 - Đã đối chiếu tâm lối và vùng cầu với nền vẽ. Canvas raster ở 800 × 515 và 390 × 640 cho thấy đủ ba địa điểm, kiểm tra hiệu ứng thường và giảm chuyển động. Relay Sites hết thời gian chờ trên cổng 4173, nên giao diện trên trình duyệt và thiết bị cảm ứng thật chưa được xác minh trong phiên này.
+
+## Phiên 0.3.5a · Chiến đấu
+
+- Mốc `pre-v0.3.5` trỏ tới `e731eb3`. 107 bài kiểm thử 0.3.4a đã qua trước khi thay đổi.
+- Tái kiểm tra sát thương, bảy võ học, trạng thái quái, thanh đòn và giao dịch linh lực. Đã chỉnh ngắm kiếm khí, hồi thân sau vung kiếm, né phản công, camera và dừng tự chiến ở sinh mệnh thấp. Đòn báo trước có hình tròn, đường lao và vành với tâm an toàn.
+- Tinh Anh và Thanh Lang Vương dùng cùng bãi, lượt riêng. Sprite bốn tư thế, đòn lao và giai đoạn II có kiểm thử. Phần thưởng dùng Ngọc Trúc và Áo Huyền Lâm hiện có.
+- 111 bài đạt trước khi chuyển sang cơ duyên, gồm mô phỏng thắng Tinh Anh và Thanh Lang Vương bằng điều khiển chủ động với chỉ số đầu game.

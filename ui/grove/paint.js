@@ -1,6 +1,6 @@
 import {drawEncounter} from './encounter-art.js';
 import {statusTime} from '../../game/grove-status.js';
-import {groveEnemies} from '../../game/content.js';
+import {groveEncounters,groveEnemies} from '../../game/content.js';
 import {groveSize,groveTrees,metric} from '../../game/grove-map.js';
 import {drawActor,loadActors} from '../world/actors.js';
 import {picture,ready,scenery} from '../world/artwork.js';
@@ -10,14 +10,14 @@ import {combatEffects,groundMarks} from './vfx.js';
 
 const heroNames=['teal','ink','amber'];
 const asset=name=>picture('/assets/grove/'+name+'.webp');
-const cell={hero:[280,364,106],wolf:[320,303,98],wraith:[320,303,134]};
+const cell={hero:[280,364,106],wolf:[320,303,98],wraith:[320,303,134],elite:[320,303,104],king:[320,303,130]};
 const heroAtlas=(style,outfit,set='')=>asset(heroNames[style]+set+(outfit==='cultivator'?'-cultivator':''));
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 
-export function warmGrove(style,outfit,peaceful=false){
+export function warmGrove(style,outfit,peaceful=false,kind='patrol'){
   asset('forest');
   if(!peaceful){
-    asset('wolf');asset('wraith');
+    for(const id of groveEncounters[kind].foes)asset(groveEnemies[id].art);
     heroAtlas(style,outfit);heroAtlas(style,outfit,'-defense');heroAtlas(style,outfit,'-combo');heroAtlas(style,outfit,'-spells');
   }
   loadActors(style,outfit);
@@ -61,8 +61,8 @@ function actor(ctx,entity,f,appearance,clock,animated){
       drawActor(ctx,style,entity.face,entity.move?entity.gait:animated?clock:0,gait,{outfit,localLight:.24});
     }
   }else{
-    const img=asset(entity.id);
-    shadow(ctx,entity.id==='wolf'?35:44,9,.84);
+    const img=asset(groveEnemies[entity.id].art);
+    shadow(ctx,entity.radius*1.4,9,.84);
     const frame=entity.hit>f.time?(!entity.hp?3:1):statusTime(entity,'stun',f.time)?1:entity.wind?2:entity.lunge>f.time?3:entity.move?Math.floor(entity.gait)%2:0;
     pose(ctx,img,entity.id,frame,entity.face.x>0);
   }
@@ -76,8 +76,8 @@ function prop(ctx,entity,hero){
   ctx.drawImage(img,-entity.w/2,-h,entity.w,h);
 }
 function enemyHealth(ctx,foe,f){
-  const w=foe.id==='wolf'?56:72;
-  const y=foe.y-(foe.id==='wolf'?85:122);
+  const w=foe.radius<30?60:76;
+  const y=foe.y-(cell[foe.id][2]-12);
   const selected=f.target===foe.id;
   if (!selected&&!foe.wind&&foe.hp===foe.maxHp&&metric(foe,f.hero)>168)return;
   ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.textBaseline='bottom';

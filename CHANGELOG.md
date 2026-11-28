@@ -1,5 +1,10 @@
 # Lịch sử cập nhật
 
+## 0.3.5a · Combat Depth
+
+- Chỉnh nhịp đánh, ngắm kiếm khí, né phản công, camera và tự chiến. Thanh Lang và Trúc Lâm Yêu có tuần tra và đòn riêng.
+- Thêm lượt Tinh Anh và Thanh Lang Vương hai giai đoạn tại bãi hiện có. Chiến lợi phẩm ghi một lần.
+
 ## 0.3.4a · Địa hình Thanh Trúc Lâm
 
 - Lối dạo có ba nhánh, cầu đá qua suối, bậc dốc lên di tích và vạt linh thảo phía đông. Tìm đường, bước chân và cầu dùng cùng vùng va chạm.

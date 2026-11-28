@@ -294,7 +294,7 @@ test('tự chiến chỉ chọn chiêu được phép và bảo toàn ngưỡng 
   assert.equal(planGroveSkill(f,{mode:'allowed',allowed:[]},ready),'');
   assert.equal(planGroveSkill(f,{mode:'allowed',allowed:['gale']},ready),'gale');
   assert.equal(planGroveSkill(f,{mode:'reserve',allowed:['gale']},ready),'');
-  wolf.wind={point:{x:f.hero.x,y:f.hero.y},ends:f.time+.1};
+  wolf.wind={shape:'circle',radius:42,point:{x:f.hero.x,y:f.hero.y},ends:f.time+.1};
   assert.equal(planGroveSkill(f,{mode:'defense',allowed:['gale','ward']},ready),'ward');
   f.auto=false;
   assert.equal(planGroveSkill(f,{mode:'defense',allowed:['ward']},ready),'');
@@ -315,4 +315,100 @@ test('đòn quái có thể hạ người chơi và đóng trận mà không ph�
   assert.equal(useGrove(f,'strike'),false);
   ticks(f,3);
   assert.deepEqual(takeGroveEvents(f),[]);
+});
+
+test('tinh anh và thủ lĩnh dùng cùng bãi, mở lần lượt và ghi trang bị một lần',()=>{
+  const p=player();
+  p.save('equip',{id:'sword'});
+  assert.throws(()=>p.save('groveEnter',{kind:'elite'}),/thử thách trước/);
+  p.save('groveEnter');
+  let {id}=p.get().groveBattle;
+  assert.throws(()=>p.save('groveDefeat',{enemy:'king',id}),/không thuộc/);
+  for(const enemy of ['wolf','wraith'])p.save('groveDefeat',{enemy,id});
+  p.save('groveLeave',{id});
+  p.save('groveEnter',{kind:'elite'});
+  assert.deepEqual(createGroveFight(stats,'elite').foes.map(foe=>foe.id),['elite']);
+  assert.match(views.grove(p.reload()),/Thanh Lang Tinh Anh/);
+  id=p.get().groveBattle.id;
+  p.save('groveDefeat',{enemy:'elite',id});
+  const once=p.reload();
+  assert.equal(once.grants['grove:elite'].loot,'charm');
+  assert.equal(p.save('groveDefeat',{enemy:'elite',id}).state,once);
+  p.save('groveLeave',{id});
+  p.save('groveEnter',{kind:'king'});
+  p.save('groveDefeat',{enemy:'king',id:p.get().groveBattle.id});
+  assert.equal(p.reload().grants['grove:king'].loot,'armor');
+  assert.equal(p.get().tasks.length,1);
+});
+
+test('đòn xé rừng và vòng chấn sơn có vùng an toàn, cắt đòn và phản công có ranh giới rõ',async()=>{
+  const {inThreat}=await import('../game/grove-threat.js');
+  const f=createGroveFight(stats,'king'),king=f.foes[0];
+  Object.assign(king,{x:f.hero.x+110,y:f.hero.y});
+  ticks(f,.03);
+  assert.equal(king.wind.shape,'line');
+  assert.ok(inThreat(king.wind,f.hero));
+  assert.equal(inThreat(king.wind,{x:f.hero.x,y:f.hero.y+42,radius:f.hero.radius}),false);
+  assert.ok(useGrove(f,'thunder',{},king));
+  ticks(f,.48);
+  assert.equal(king.wind,null);
+  assert.equal(takeGroveEvents(f).some(event=>event.kind==='interrupt'),true);
+  king.hp=50;king.ready=f.time;king.status={};
+  ticks(f,.49);
+  assert.equal(king.phase,2);
+  assert.equal(king.wind.name,'Vòng Chấn Sơn');
+  assert.equal(inThreat(king.wind,{...king,radius:13}),false);
+  assert.ok(inThreat(king.wind,f.hero));
+  assert.equal(king.wind.interruptible,false);
+
+  const e=createGroveFight(stats,'elite'),elite=e.foes[0];
+  Object.assign(elite,{x:e.hero.x+87,y:e.hero.y});
+  ticks(e,.56);
+  assert.ok(useGrove(e,'dash',{x:0,y:1}));
+  ticks(e,.31);
+  assert.equal(e.hero.hp,stats.hp);
+  assert.ok(e.hero.counter>e.time);
+  Object.assign(elite,{x:e.hero.x+66,y:e.hero.y,hop:0,ready:100});
+  const hp=elite.hp;
+  assert.ok(useGrove(e,'strike'));
+  ticks(e,.18);
+  assert.ok(elite.hp<=hp-(stats.attack-3+4));
+  assert.equal(e.hero.counter,0);
+});
+
+test('thắng cả hai lượt thách đấu với chỉ số đầu game và đọc báo đòn thủ công',async()=>{
+  const {inThreat}=await import('../game/grove-threat.js');
+  for(const kind of ['elite','king']){
+    const f=createGroveFight({hp:31,attack:14,defense:3,speed:7,spirit:6},kind),foe=f.foes[0];
+    const phases=new Set();
+    for(let i=0;i<3600&&!f.outcome;i++){
+      const to=direction(f.hero,foe),range=metric(f.hero,foe);
+      const wind=foe.wind;
+      let heading=range>85?to:{x:0,y:0};
+      if(wind){
+        phases.add(wind.shape);
+        heading={x:0,y:0};
+        if(wind.ends-f.time<.19&&inThreat(wind,f.hero)){
+          heading=wind.shape==='ring'?to:{x:-to.y,y:to.x};
+          if(!useGrove(f,'dash',heading))useGrove(f,'ward');
+        }
+      }else if(!f.hero.dash){
+        if(range>124&&range<330&&f.hero.spirit>=2)useGrove(f,'gale');
+        else if(range<=88)useGrove(f,'strike');
+      }
+      stepGroveFight(f,1/60,heading);
+    }
+    assert.equal(f.outcome,'victory',kind+' '+f.hero.hp+' HP · '+foe.hp+' HP');
+    assert.ok(phases.has('line'));
+    if(kind==='king')assert.ok(phases.has('ring'));
+  }
+});
+
+test('dừng tự chiến ở ngưỡng sinh mệnh thấp',()=>{
+  const f=createGroveFight(stats);
+  f.auto=true;
+  f.hero.hp=4;
+  ticks(f,.04);
+  assert.equal(f.auto,false);
+  assert.ok(takeGroveEvents(f).some(event=>event.kind==='auto-low'));
 });

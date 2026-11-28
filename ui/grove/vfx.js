@@ -1,4 +1,4 @@
-import {groveEnemies} from '../../game/content.js';
+import {metric} from '../../game/grove-map.js';
 import {frostBloom,lightning} from './spell-vfx.js';
 import {statusTime} from '../../game/grove-status.js';
 import {pool} from '../world/lighting.js';
@@ -12,13 +12,31 @@ export function groundMarks(ctx,f){
       ctx.strokeStyle='#f5d899';ctx.lineWidth=2;ctx.stroke();
     }
     if(!foe.wind)continue;
-    const {x,y}=foe.wind.point,r=groveEnemies[foe.id].hitRadius;
-    const progress=Math.min(1,(f.time-foe.wind.start)/(foe.wind.ends-foe.wind.start));
-    ctx.fillStyle='#c74238'+Math.round(77+progress*80).toString(16);
-    ctx.strokeStyle='#ffb39c';ctx.lineWidth=2.8;
-    ctx.beginPath();ctx.ellipse(x,y,r,r*.72,0,0,Math.PI*2);ctx.fill();ctx.stroke();
-    ctx.strokeStyle='#fff0b0';ctx.lineWidth=3;
-    ctx.beginPath();ctx.ellipse(x,y,r-4,(r-4)*.72,0,-Math.PI/2,Math.PI*2*progress-Math.PI/2);ctx.stroke();
+    const wind=foe.wind,{point,origin,radius,inner,shape}=wind;
+    const progress=Math.min(1,(f.time-wind.start)/(wind.ends-wind.start));
+    ctx.save();
+    ctx.fillStyle='#bf403c'+Math.round(76+progress*78).toString(16);
+    ctx.strokeStyle=wind.interruptible?'#ffb39c':'#ffdb92';ctx.lineWidth=2.6;
+    ctx.beginPath();
+    if(shape==='line'){
+      ctx.translate(origin.x,origin.y);ctx.scale(1,.72);
+      ctx.rotate(Math.atan2(wind.face.y,wind.face.x));
+      const length=metric(origin,point);
+      ctx.roundRect(-radius,-radius,length+2*radius,2*radius,radius);
+      ctx.fill();ctx.stroke();
+      ctx.strokeStyle='#fff0b0';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(length*progress,0);ctx.stroke();
+    }else{
+      ctx.ellipse(point.x,point.y,radius,radius*.72,0,0,Math.PI*2);
+      if(inner){
+        ctx.moveTo(point.x+inner,point.y);
+        ctx.ellipse(point.x,point.y,inner,inner*.72,0,0,Math.PI*2);
+      }
+      ctx.fill('evenodd');ctx.stroke();
+      ctx.strokeStyle='#fff0b0';ctx.beginPath();
+      ctx.ellipse(point.x,point.y,radius-4,(radius-4)*.72,0,-Math.PI/2,Math.PI*2*progress-Math.PI/2);
+      ctx.stroke();
+    }
+    ctx.restore();
   }
 }
 function ribbon(ctx,x,y,a,wide,alpha){
@@ -81,6 +99,10 @@ export function combatEffects(ctx,f,events,clock,{animated,full}){
     if(kind==='ward-hit')ring(ctx,x,y-34,animated?27+22*p:37,.85*alpha,'#defad5');
     if(kind==='ward-end')ring(ctx,x,y-17,animated?44+25*p:48,.6*alpha,'#83d8bd');
     if(kind==='defeat'&&full)ring(ctx,x,y,animated?12+44*p:28,.55*alpha,'#ffe7ae');
+    if(kind==='counter')ring(ctx,x,y-17,animated?23+22*p:35,.95*alpha,'#f6d89e');
+    if(kind==='interrupt')ring(ctx,x,y-35,27,.8*alpha,'#d7c5ff');
+    if(kind==='phase'&&full)pool(ctx,x,y-29,80,45,'#eec789',.28*alpha);
+    if(kind==='ready-hit'&&full&&event.id==='strike')ring(ctx,x,y-19,24,.37*alpha,'#f0e2b3');
     if(kind==='cast'&&full)pool(ctx,x,y-43,65,48,'#a4fce3',.50*alpha);
     if(kind==='dash'&&animated&&full)pool(ctx,x,y-4,53+34*p,10+8*p,'#e2c99a',.35*alpha);
     if(kind==='enemy-swipe'&&full)pool(ctx,x,y,event.heavy?80:53,event.heavy?57:33,'#f18b64',.52*alpha);

@@ -1,3 +1,4 @@
+import {groveKind} from '../game/grove-ledger.js';
 import {explorationAtlas,groveAtlas,locateTraveler} from './exploration-map.js';
 import {trailEntry} from '../game/trail-layout.js';
 import {returnedHermit} from '../game/relationships.js';
@@ -254,7 +255,7 @@ function mountGroveView(){
   });
   try{
     grove=mountGrove(main.querySelector('.grove-world'),{
-      stats:character(state),martial:martialOf(state),style:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:outfitOf(state.profile),
+      stats:character(state),kind:groveKind(state),martial:martialOf(state),style:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:outfitOf(state.profile),
       blocked:()=>dialog.open||worldDialog.open,
       onGesture:()=>sound(true),onCue:cue,
       onSpend:async skill=>character((await record({type:'groveSpend',skill})).state).spirit,
@@ -498,10 +499,11 @@ document.addEventListener('click',async event=>{
     case 'plans-backup': return download(localStorage.getItem(PRE_PLANS_BACKUP),'thien-menh-truoc-0.3.3b.json');
     case 'grove-backup': return download(localStorage.getItem(PRE_GROVE_BACKUP),'thien-menh-truoc-thanh-truc-lam.json');
     case 'nav': return navigate(target);
+    case 'grove-challenge':
     case 'grove-enter':
       if(screen!=='map'||button.disabled)return;
       button.disabled=true;
-      if(!await dispatch({type:'groveEnter'},'grove'))button.disabled=false;
+      if(!await dispatch({type:'groveEnter',kind:id},'grove'))button.disabled=false;
       return;
     case 'place-panel': return showWorldPanel(target);
     case 'close-world': return worldDialog.close();
