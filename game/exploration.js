@@ -45,13 +45,15 @@ export function meetsCondition(state,condition){
 
 export function canDiscover(state,id){
   const place=placeOf(id);
-  return !!place&&(Object.hasOwn(chronicleOf(state).places,id)||meetsCondition(state,place.when));
+  if(!place)return false;
+  if(!Object.hasOwn(chronicleOf(state).places,id))return meetsCondition(state,place.when);
+  return !place.event||encounters[place.event].revisit==='read'||!!eventNode(state,place.event).choices;
 }
 export const explorationActions=new Set(['exploreDiscover','encounterChoose','meetResident']);
 
 export function applyExploration(state,action,date){
   const {type,id}=action;
-  if(state.battle||state.groveBattle)throw Error('Hãy trở về an toàn trước khi khám phá.');
+  if(state.battle&&type!=='meetResident')return null;
   const chronicle=state.chronicle??=structuredClone(empty);
   const at=date.toISOString();
   if(type==='meetResident')return meetInVillage(state,chronicle,id,at);
@@ -82,9 +84,6 @@ export function applyExploration(state,action,date){
 
 const recordObject=obj=>obj!==null&&typeof obj==='object'&&!Array.isArray(obj);
 const stamp=str=>typeof str==='string'&&str.length===24&&Number.isFinite(Date.parse(str));
-const authoredMoments=new Set(Object.values(encounters).flatMap(event=>Object.values(event.nodes)
-  .flatMap(node=>Object.values(node.choices??{}).flatMap(choice=>choice.bond?[choice.bond.join('/')]:[]))));
-
 export function validChronicle(state){
   const grants=Object.entries(state.grants).filter(([,grant])=>grant.type==='encounter');
   if(state.chronicle===undefined)return grants.length===0;
@@ -94,7 +93,7 @@ export function validChronicle(state){
     const place=placeOf(id);
     if(!place||!stamp(date)||(place.event&&!Object.hasOwn(events,place.event)))return false;
   }
-  const rewards={};
+  const rewards={},moments=new Map();
   for(const [id,record] of Object.entries(events)){
     const event=eventOf(id);
     if(!event||!Object.entries(places).some(([key])=>placeOf(key).event===id)||
@@ -106,15 +105,23 @@ export function validChronicle(state){
       const branch=choices[step.choice];
       current=branch.next;
       if(branch.reward)rewards['encounter:'+id]??=branch.reward;
-      if(branch.bond&&npcs[branch.bond[0]]?.moments?.[branch.bond[1]]!==step.at)return false;
+      if(branch.bond){
+        const [npc,key]=branch.bond;
+        if(npcs[npc]?.moments?.[key]!==step.at)return false;
+        moments.set(npc+'/'+key,step.at);
+      }
       if(branch.clues?.some(clue=>!Object.hasOwn(encounterClues,clue)))return false;
     }
     if(record.node!==current||!Object.hasOwn(event.nodes,current))return false;
   }
   const visit=npcs.hermit?.moments?.['village-return'];
-  if(visit!==undefined&&(!returnedHermit(state)||!stamp(visit)))return false;
+  if(visit!==undefined){
+    if(!returnedHermit(state)||!stamp(visit))return false;
+    moments.set('hermit/village-return',visit);
+  }
+  if(npcs.hermit?.first!==places.stream)return false;
   return Object.entries(npcs).every(([id,entry])=>Object.hasOwn(encounterResidents,id)&&recordObject(entry)&&stamp(entry.first)&&
-    recordObject(entry.moments)&&Object.entries(entry.moments).every(([key,at])=>(authoredMoments.has(id+'/'+key)||id==='hermit'&&key==='village-return')&&stamp(at)))&&
+    recordObject(entry.moments)&&Object.entries(entry.moments).every(([key,at])=>moments.get(id+'/'+key)===at))&&
     grants.length===Object.keys(rewards).length&&grants.every(([key,grant])=>Object.hasOwn(rewards,key)&&grant.loot===undefined&&
       ['xp','stone','spirit'].every(resource=>grant[resource]===(rewards[key][resource]??0)));
 }

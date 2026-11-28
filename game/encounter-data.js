@@ -1,7 +1,7 @@
 // Canonical IDs are part of the save format. Keep old choices readable when extending the story.
 export const explorationPlaces={
-  stream:{name:'Suối Thanh Trúc',x:451,y:475,hint:'Theo tiếng nước về phía tây bãi trúc.',
-    detail:'Nước từ Tây Lĩnh đổ qua một doi đá cạnh lối rừng.',event:'stream',art:'hermit'},
+  stream:{name:'Suối Thanh Trúc',x:377,y:446,hint:'Theo tiếng nước về phía tây bãi trúc.',
+    detail:'Nước từ Tây Lĩnh đổ qua một doi đá cạnh lối rừng.',event:'stream',art:'hermit-bank'},
   stele:{name:'Di tích bia vô danh',x:681,y:318,hint:'Xem triền phía bắc, nơi dấu nước cũ khuất nắng.',rumor:'water-path',
     detail:'Một tấm bia và nền máng xây thấp còn sót lại ở triền phía bắc.',event:'stele',art:'stele'},
   herbs:{name:'Vạt Linh Thảo',x:829,y:497,hint:'Sương đọng dọc mé đông của bãi trúc.',

@@ -13,7 +13,7 @@ Dự án có sẵn toàn bộ tài sản và chạy ngoại tuyến qua máy ch�
 
 ## Chơi lần đầu
 
-Đặt tên, chọn một trong ba ngoại hình rồi tạo một mục tiêu nhỏ. Sau khi thực hiện việc đó, mở **Mục tiêu** và chọn **Hoàn thành**. Mở **Túi đồ**, trang bị **Mộc Kiếm**, đến **Khám phá** và khiêu chiến **Vụ Hồ**. Ba đòn thường đủ để thắng Vụ Hồ với Mộc Kiếm ở cấp 1. **Tập trung** dùng được ngay. **Nhật ký phiêu lưu** mở sau chiến thắng đầu tiên.
+Đặt tên, chọn một trong ba ngoại hình rồi tạo một mục tiêu nhỏ. Sau khi thực hiện việc đó, mở **Mục tiêu** và chọn **Hoàn thành**. Mở **Túi đồ**, trang bị **Mộc Kiếm**, đến **Khám phá** và khiêu chiến **Vụ Hồ**. Ba đòn thường đủ để thắng Vụ Hồ với Mộc Kiếm ở cấp 1. **Tập trung** dùng được ngay. **Nhật ký → Thiên Địa Ký** ghi lại khám phá và nhân duyên từ lần gặp đầu.
 
 - Nhiệm vụ ngày mở kỳ mới lúc 0 giờ địa phương. Nhiệm vụ tuần mở kỳ mới vào thứ Hai.
 - Chọn **Dài hạn** để cộng tiến độ từng phần. Hạn chót hiển thị nhắc việc, kể cả khi đã quá hạn.
@@ -44,9 +44,15 @@ Mở **Mục tiêu** trên HUD để dùng Sổ hành trình. Chọn **Hôm nay*
 
 Mở **Tập trung** trên HUD để bắt đầu Bế quan ngay từ cấp 1. Chọn mốc Pomodoro hoặc Liên tục, liên kết nhiệm vụ nếu cần, rồi bấm **Xác nhận thời gian** sau khi kết thúc. Với phiên gián đoạn, game giữ mốc đã lưu và để bạn chọn phần thời gian thực sự đã tập trung. **Tĩnh dưỡng** ghi khoảng nghỉ mà không nhận thưởng.
 
-## Thanh Trúc Lâm
+## Dạo Thanh Trúc Lâm
 
-Hoàn thành một mục tiêu, đeo **Mộc Kiếm** trong **Túi đồ**, rồi đến **Cổng làng → Vào Thanh Trúc Lâm**. Bạn cũng có thể mở từ bảng **Khám phá**.
+Đến **Cổng làng → Dạo Thanh Trúc Lâm**, đi theo tiếng nước về phía tây, rồi nhấn **E** hoặc chạm **Tương tác** khi thấy dấu vết. Có thể dùng WASD, phím mũi tên hoặc chạm vào đất. Lối dạo mở từ cấp 1, kể cả khi chưa có kiếm.
+
+**Nhật ký → Thiên Địa Ký** giữ địa điểm đã ghi, manh mối, các lựa chọn và câu chuyện còn dang dở. **Cài đặt → Tải bản trước Thiên Địa Ký** tải bản sao trước lần ghi đầu tiên nếu có đủ dung lượng khi nâng cấp. Mốc mã trước phiên này là `pre-v0.3.4`.
+
+## Giao chiến ở Thanh Trúc Lâm
+
+Hoàn thành một mục tiêu, đeo **Mộc Kiếm** trong **Túi đồ**, rồi đến **Cổng làng → Vào Thanh Trúc Lâm để giao chiến**. Bạn cũng có thể mở từ bảng **Khám phá**.
 
 - **WASD / phím mũi tên** di chuyển. Bấm đối thủ hoặc tên đối thủ để chọn.
 - **1** dùng Kiếm kích. **2** phóng Thanh Phong Kiếm Khí. **3** bật Linh Khí Hộ Thể. **Space / 4** dùng Bộ Pháp theo hướng đang di chuyển hoặc hướng nhìn.

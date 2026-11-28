@@ -1,3 +1,5 @@
+import {explorationAtlas,explorationJournal} from './exploration-map.js';
+import {explore} from './exploration.js';
 import {realmRank} from '../game/realms.js';
 import {martial} from './grove/martial.js';
 import {grove,groveEntrance} from './grove/view.js';
@@ -23,7 +25,7 @@ const headings=(k,title,desc='')=>'<header class="section-title"><span class="ey
 const portrait=profile=>'<img class="portrait" src="'+heroSrc(profile.avatar,'portrait',outfitOf(profile))+'" alt="" width="64" height="64">';
 const options=(list,value)=>list.map(([key,label])=>'<option value="'+esc(key)+'" '+(String(value)===String(key)?'selected':'')+'>'+esc(label)+'</option>').join('');
 const time=d=>new Date(d).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});
-const grantType={task:'Mục tiêu',milestone:'Cột mốc',battle:'Chiến đấu',grove:'Thanh Trúc Lâm',focus:'Tập trung'};
+const grantType={task:'Mục tiêu',milestone:'Cột mốc',battle:'Chiến đấu',grove:'Thanh Trúc Lâm',focus:'Tập trung',encounter:'Kỳ ngộ'};
 const locations=['Cổng làng','Rặng trúc','Chân đền','Đỉnh đền'];
 const navigation=[['home','Thôn Khởi Nguyên'],['tasks','Mục tiêu'],['bag','Túi đồ'],['map','Khám phá'],['focus','Tập trung'],['log','Nhật ký'],['settings','Cài đặt']];
 
@@ -39,7 +41,6 @@ function profile(s,c,hud=false) {
 function menu(s,screen,hud=false) {
   const isUnlocked=key=>{
     if (key==='bag') return hud || inventory(s).length;
-    if (key==='log') return s.grants['battle:0']||s.grants['grove:wolf']||s.grants['grove:wraith']||s.realm;
     return true;
   };
   const links=navigation.filter(([key])=>(!hud||key!=='home')&&(isUnlocked(key)||screen===key)).map(([key,label])=>
@@ -48,7 +49,7 @@ function menu(s,screen,hud=false) {
   return '<nav class="'+(hud?'hud-dock':'panel')+'" aria-label="Điều hướng">'+links.join('')+'</nav>';
 }
 export function shell(s,screen) {
-  if (!s.profile || screen==='home'||screen==='grove') return {resources:'',sidebar:''};
+  if (!s.profile || screen==='home'||screen==='grove'||screen==='explore') return {resources:'',sidebar:''};
   const c=character(s);
   return {resources:resources(c),sidebar:profile(s,c)+menu(s,screen)};
 }
@@ -117,7 +118,7 @@ export function map(s) {
   }
   const c=character(s);
   const atlas='<section class="atlas" aria-label="Bản đồ Thôn Khởi Nguyên"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18 76Q31 76 40 60T62 44 81 25"/></svg>'+locations.map((place,i)=>'<a class="map-pin" data-cleared="'+Boolean(s.grants['battle:'+i])+'" href="#encounter-'+i+'">'+icon(s.grants['battle:'+i]?'check':'pin')+'<span>'+place+'</span></a>').join('')+'</section>';
-  return headings('TÂY LĨNH','Khám phá Thôn Khởi Nguyên','Tìm lối ra cổng làng hoặc theo đường lên đền cổ.')+groveEntrance(s)+atlas+
+  return headings('TÂY LĨNH','Khám phá Thôn Khởi Nguyên','Tìm lối ra cổng làng hoặc theo đường lên đền cổ.')+groveEntrance(s)+explorationAtlas(s)+atlas+
     (!s.equipped.weapon&&!s.grants['battle:0']?'<p>Trang bị Mộc Kiếm để khiêu chiến tại cổng làng.</p>':'')+
     (s.result?'<p class="panel result" role="status">'+esc(s.result.message)+'</p>':'')+
     '<div class="cards">'+enemies.map((e,i)=>{
@@ -130,18 +131,18 @@ export function map(s) {
 }
 export function log(s) {
   const grants=Object.values(s.grants).reverse();
-  return headings('SỬ KÝ','Nhật ký')+
+  return headings('SỬ KÝ','Nhật ký')+explorationJournal(s)+
     '<section class="panel block"><h2>Hoạt động</h2><ul class="ledger">'+s.log.map(l=>'<li><span>'+esc(l.message)+'</span><time>'+esc(time(l.at))+'</time></li>').join('')+'</ul></section>'+
     '<section class="panel block"><h2>Phần thưởng hiện có</h2>'+(grants.length?'<ul class="ledger">'+grants.map(g=>'<li><span>'+grantType[g.type]+' · '+esc(g.day)+'</span><span>+'+g.xp+' EXP · +'+g.stone+' linh thạch · +'+g.spirit+' linh lực</span></li>').join('')+'</ul>':'<p>Chưa có phần thưởng.</p>')+'<p>Linh lực đã dùng trong chiến đấu · '+s.spent+'</p></section>';
 }
 export function settings(s,p=normalizePrefs()) {
   return headings('DỮ LIỆU CỤC BỘ','Cài đặt')+
-    '<section class="panel block"><h2>Sao lưu tiến trình</h2><p>Tải tệp JSON để giữ một bản sao. Khi khôi phục, trò chơi giữ lại dữ liệu ngay trước lần nhập gần nhất.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Nhập bản sao','import')+button('Tải bản trước lần nhập','previous')+button('Tải bản trước chuyển đổi v2','legacy-backup')+button('Tải bản trước khi vào rừng','grove-backup')+button('Tải bản trước nâng cấp Sổ','plans-backup')+'</div></section>'+
+    '<section class="panel block"><h2>Sao lưu tiến trình</h2><p>Tải tệp JSON để giữ một bản sao. Khi khôi phục, trò chơi giữ lại dữ liệu ngay trước lần nhập gần nhất.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Nhập bản sao','import')+button('Tải bản trước lần nhập','previous')+button('Tải bản trước chuyển đổi v2','legacy-backup')+button('Tải bản trước khi vào rừng','grove-backup')+button('Tải bản trước nâng cấp Sổ','plans-backup')+button('Tải bản trước Thiên Địa Ký','exploration-backup')+'</div></section>'+
     '<section class="panel block"><h2>Âm thanh</h2><div class="setting-grid"><label>Âm lượng <input data-pref="volume" type="range" min="0" max="100" value="'+p.volume+'"></label><label>Nền âm thanh<select data-pref="ambience">'+options([['off','Tắt'],['forest','Gió, suối và rừng'],['music','Nhạc nền'],['both','Thiên nhiên và nhạc nền']],p.ambience)+'</select></label></div>'+button(s.muted?'Bật âm thanh':'Tắt âm thanh','sound','aria-pressed="'+!s.muted+'"')+'</section>'+
     '<section class="panel block"><h2>Thôn Khởi Nguyên</h2>'+landscapeOptions(p)+'</section>'+
     '<section class="panel block"><h2>Đồ họa</h2><div class="setting-grid"><label>Chuyển động<select data-pref="motion">'+options([['auto','Theo thiết bị'],['reduced','Giảm chuyển động']],p.motion)+'</select></label><label>Hiệu ứng đồ họa<select data-pref="detail">'+options([['auto','Tự động'],['light','Nhẹ'],['full','Đầy đủ']],p.detail)+'</select></label></div></section>';
 }
-export const views={home,tasks,bag,map,grove,martial,focus,log,settings};
+export const views={home,tasks,bag,map,grove,explore,martial,focus,log,settings};
 
 export function renderView(screen,state,{prefs,journeyTab,focusUI,planning}){
   if(screen==='tasks')return views.tasks(state,journeyTab,new Date(),planning);

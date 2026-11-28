@@ -13,3 +13,9 @@ Các mốc là khung thiết kế nội dung. Điều kiện mở vùng dựa v�
 ## Cảnh giới dài hạn
 
 Phàm Nhân và Luyện Khí đã triển khai. Các cảnh giới sau thuộc thiết kế tương lai gồm Trúc Cơ, Kim Đan, Nguyên Anh, Hóa Thần, Luyện Hư, Hợp Thể, Đại Thừa, Độ Kiếp và Phi Thăng. Mỗi lần mở cảnh giới sẽ cần thêm một cơ chế, mối liên hệ với thế giới và lựa chọn phù hợp. Công pháp, truyền thừa, nghề nghiệp và tông môn là hướng tích hợp sau.
+
+## Mốc 0.3.4
+
+Đã có lối dạo, ba kỳ ngộ, Hõm Tĩnh Vân, lần tái ngộ Tạ Vân, đối thoại theo tiến trình và Thiên Địa Ký. Cảnh giới, mục tiêu, thời gian tập trung và những cư dân hiện tại nối vào hành trình này.
+
+Các câu chuyện tiếp theo có thể dùng dấu vết công pháp, nhân duyên đã hình thành và khu vực có sẵn. Truyền thừa mở rộng, đồng hành, nghề nghiệp và tông môn nằm trong lộ trình.

@@ -74,3 +74,5 @@ export const realmInsights={
   freedom:{name:'Tự do',line:'Ta muốn có thể tự chọn đường đi của mình.'},
   harmony:{name:'Hòa hợp',line:'Ta muốn học cách sống cùng vạn vật quanh ta.'}
 };
+
+export {encounterClues,encounterResidents,encounters,explorationPlaces,relationshipMoments} from './encounter-data.js';

@@ -1,0 +1,44 @@
+import {encounterResidents,relationshipMoments} from './content.js';
+
+export const returnedHermit=state=>state.chronicle?.events.stream?.node==='helped';
+export function markMeeting(chronicle,id,at,moment){
+  const meeting=chronicle.npcs[id]??(chronicle.npcs[id]={first:at,moments:{}});
+  if(moment)meeting.moments[moment]??=at;
+}
+
+export function meetInVillage(state,chronicle,id,at){
+  if(!Object.hasOwn(encounterResidents,id))return null;
+  const record=chronicle.npcs[id];
+  if(id==='hermit'){
+    if(!returnedHermit(state)||record?.moments['village-return'])return null;
+    markMeeting(chronicle,id,at,'village-return');
+    return 'Đã gặp lại Tạ Vân bên Linh Thụ Bạch Hoa.';
+  }
+  if(record)return null;
+  markMeeting(chronicle,id,at);
+  return 'Đã gặp '+encounterResidents[id].name+'.';
+}
+
+const ranks=['Sơ giao','Quen biết','Thiện hữu','Tri kỷ'];
+export function relationshipRank(record){
+  if(!record)return 'Chưa quen biết';
+  return Object.keys(record.moments).reduce((best,key)=>{
+    const rank=relationshipMoments[key].rank;
+    return ranks.indexOf(rank)>ranks.indexOf(best)?rank:best;
+  },ranks[0]);
+}
+
+export function residentGreeting(state,id){
+  const lines=Object.hasOwn(encounterResidents,id)&&encounterResidents[id].village;
+  if(!lines)return '';
+  const record=state.chronicle?.npcs[id];
+  if(id==='hermit')return record?.moments['village-return']?lines.later:lines.first;
+  if(!record)return lines.first;
+  if(id==='elder'&&(record.moments['water-record']||record.moments['water-memory']))
+    return 'Ta đã chừa một dòng dưới chuyện tấm bia. Hôm nào có thêm tên người sửa máng, ta sẽ ghi vào đó.';
+  if(id==='market'&&record.moments['seed-keeping'])
+    return 'Hôm qua ta treo dấu ở vạt cây. Tới khi quả chín, ta sẽ mang giống về thôn.';
+  if(state.realm?.id==='qi')return lines.realm;
+  if(Object.values(state.grants).some(grant=>grant.type==='milestone'&&grant.xp>0))return lines.milestone;
+  return lines.later;
+}

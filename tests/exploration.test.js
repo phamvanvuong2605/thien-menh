@@ -145,3 +145,11 @@ test('bia có đường tự đọc nhờ căn cơ và hai cuộc trao đổi kh
     assert.ok(clearGroveLine(groveStart,place,13));
   }
 });
+
+test('bản lưu cũ đang giữ mã trận thời gian thực vẫn dùng được lối dạo mà giữ nguyên trận',()=>{
+  const previous=decode(JSON.stringify({...traveler(),groveBattle:{id:'previous-grove'}}));
+  const found=discover(previous,'stream');
+  assert.ok(found.chronicle.places.stream);
+  assert.deepEqual(found.groveBattle,previous.groveBattle);
+  assert.deepEqual(found.grants,previous.grants);
+});

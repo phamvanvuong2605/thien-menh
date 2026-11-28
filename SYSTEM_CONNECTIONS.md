@@ -13,3 +13,11 @@
 Mô-đun tu vi tính căn cơ và xét điều kiện từ sổ thưởng. Game engine là điểm áp dụng lệnh. Mô-đun lưu trữ kiểm tra hồ sơ Luyện Khí khi tải hoặc nhập. Canvas và cảnh làng đọc kết quả để phát nghi thức. Mã hoạt ảnh chỉ trình bày kết quả đã ghi.
 
 Công pháp, các đạo tu luyện và nghề nghiệp có thể dùng điều kiện trên cảnh giới và căn cơ ở phiên sau. Hồ sơ cảm ngộ lưu lựa chọn độc lập với các ô Võ học.
+
+## Luồng lối dạo và kỳ ngộ 0.3.4
+
+- `game/encounter-data.js` định nghĩa địa điểm, điều kiện, hội thoại và kết quả. `game/exploration.js` kiểm tra tiến trình và ghi lựa chọn. `game/relationships.js` suy ra lần gặp lại, mức quan hệ và lời chào.
+- Lối dạo dùng va chạm `grove-map.js`, camera Thanh Trúc Lâm và họa sĩ Canvas hiện tại. `ui/grove/walk.js` quản lý đầu vào khi đi dạo. `ui/exploration.js` dựng hội thoại và `ui/exploration-map.js` dựng bản đồ và mục Thiên Địa Ký.
+- Mục tiêu, Tập trung, Cảnh giới → điều kiện xuất hiện và lựa chọn. Ba nguồn dùng trạng thái đã ghi. Hõm Tĩnh Vân → màn hình Tập trung hiện có. Khi xác nhận thời gian, Tập trung tiếp tục ghi theo giao dịch cũ.
+- Lựa chọn → nhánh sau, manh mối, mốc gặp gỡ và phần thưởng nếu có. Bản lưu v2 thêm chronicle tùy chọn. Bản lưu cũ không cần chuyển đổi riêng. Phần thưởng linh thảo dùng một khóa `encounter:herbs` trong sổ tài nguyên.
+- Giao dịch trên trình duyệt có Web Locks lấy lại trạng thái mới nhất bên trong khóa. Mã cuộc gặp và mã nút chặn chọn lại từ một ảnh giao diện cũ. Ở trình duyệt thiếu Web Locks, đường lưu dùng cơ chế đồng bộ cục bộ sẵn có.

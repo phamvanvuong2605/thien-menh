@@ -1,3 +1,4 @@
+import {drawEncounter} from './encounter-art.js';
 import {statusTime} from '../../game/grove-status.js';
 import {groveEnemies} from '../../game/content.js';
 import {groveSize,groveTrees,metric} from '../../game/grove-map.js';
@@ -108,20 +109,7 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
   const units=[...groveTrees,...(detail.spots??[]),...f.foes.filter(foe=>foe.hp||vfx.some(v=>v.kind==='defeat'&&v.id===foe.id)),f.hero];
   for(const entity of units.sort((a,b)=>a.y-b.y)){
     ctx.save();ctx.translate(entity.x,entity.y);
-    if(entity.id&&typeof entity.known==='boolean'){
-      if(entity.node!=='helped'&&entity.art!=='quiet'){
-        const img=picture('/assets/cinematic/'+entity.art+'.webp');
-        if(ready(img)){
-          const h=entity.art==='mist-herbs'?entity.node==='harvested'?24:38:82,w=h*img.naturalWidth/img.naturalHeight;
-          shadow(ctx,23,6,.6);
-          ctx.drawImage(img,-w/2,-h,w,h);
-        }
-      }
-      if(metric(entity,f.hero)<100){
-        ctx.strokeStyle='#e7c98b';ctx.lineWidth=1.6;
-        ctx.beginPath();ctx.ellipse(0,0,22,8,0,0,Math.PI*2);ctx.stroke();
-      }
-    }
+    if(typeof entity.known==='boolean')drawEncounter(ctx,entity,metric(entity,f.hero)<100,clock,detail);
     else if(entity.art)prop(ctx,entity,f.hero);
     else{
       if (!entity.hp&&entity!==f.hero)ctx.globalAlpha=Math.max(.12,.85-(clock-vfx.find(v=>v.kind==='defeat'&&v.id===entity.id).stamp)*1.5);

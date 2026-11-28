@@ -112,3 +112,9 @@ Từ **Dài hạn**, lữ khách chọn tháng, quý, năm, nhiều năm, hạn 
 Nhiệm vụ định lượng nhận đóng góp theo kiểu đo tương thích. Giờ và phút quy về phút trong bản lưu. Công việc ngày có thể góp một số đơn vị cố định khi hoàn thành hoặc chuyển số đo thực tế theo từng lần ghi. Tuần chuyển tiến độ cùng đơn vị lên Dài hạn. Nhiệm vụ có các bước vẫn ghi bằng đánh dấu từng bước. Mỗi nguồn có một tuyến đi lên. Đổi liên kết áp dụng cho lần ghi mới. Sổ giữ các tuyến cũ để xem và hoàn tác đúng nguồn.
 
 Ở Thôn Khởi Nguyên, mô phỏng chuyển động chạy bước 1/120 giây và dựng khung hình nội suy. Gia tốc ngắn vào tốc độ đi hoặc chạy. Thả phím dừng ngay. Chạm địa điểm làm mới đường, phím điều hướng ngắt đường tự đi và khoảng ngắt tab được bỏ khỏi chuyển động. Đường đi ưu tiên đoạn thẳng khi kiểm tra được toàn bộ đường tránh vật cản.
+
+## Phiên 0.3.4 · Khám phá và nhân duyên
+
+Từ Cổng làng, **Dạo Thanh Trúc Lâm** mở lối đi tự do trên địa hình hiện có. Người chơi theo tiếng suối, tìm dấu vết hoặc quay về thôn qua nút **Về làng**. Bản đồ lối dạo chỉ hiện tên địa điểm khi đã quan sát và ghi vào Thiên Địa Ký. Manh mối cho một vùng tìm kiếm gần đúng.
+
+Tạ Vân, bia cổ và vạt cây có kết quả lưu theo lựa chọn. Giúp Tạ Vân mang lại một lần gặp mới ở làng. Bia mở thêm đối thoại với An. Thảo mộc nối với Hõm Tĩnh Vân, nguồn linh lực nhỏ hoặc câu chuyện giữ giống của Lâm. Xem [Kỳ ngộ](ENCOUNTER_DESIGN.md), [Nhân duyên](RELATIONSHIP_DESIGN.md) và [Bối cảnh Tây Lĩnh](WORLD_LORE.md).

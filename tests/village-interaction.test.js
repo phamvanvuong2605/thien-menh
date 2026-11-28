@@ -388,7 +388,7 @@ test('rời cổng làng không mang kiếm, đi tới suối và giữ lựa ch
   ui.click('[data-target="explore"]');
   ui.tick(2);
   assert.equal(ui.query('[data-explore-interact]').hidden,true);
-  ui.key('a');ui.key('w');ui.tick(39);ui.release('a');ui.release('w');ui.tick();
+  ui.key('a');ui.key('w');ui.tick(39);ui.release('w');ui.tick(13);ui.release('a');ui.tick();
   assert.match(ui.query('[data-explore-interact]').textContent,/Dấu vết lạ/);
   ui.key('e');
   await settle();
@@ -469,4 +469,55 @@ test('bản đồ giấu bia, dấu chân xuất hiện trên lối dạo và nh
   assert.match(ui.query('.chronicle').textContent,/Đã khép lại/);
   assert.match(ui.query('.chronicle').textContent,/Trưởng làng AnQuen biết/);
   assert.ok(read(saved.storage).chronicle.places.stele);
+});
+
+test('hai tab dùng khóa lưu, lựa chọn cũ không nhận thêm linh lực',async t=>{
+  const saved=fixture(places.find(place=>place.id==='gate'),{seconds:900});
+  const ui=await mount(saved.storage);
+  ui.tick(4);ui.key('e');ui.click('[data-target="explore"]');ui.tick(3);
+  approachSpot(ui,'herbs');
+  await settle();
+  assert.match(ui.dialog.textContent,/Linh thảo trong sương/);
+  const transactions=[];
+  Object.defineProperty(navigator,'locks',{configurable:true,value:{
+    request(key,commit){
+      assert.equal(key,SAVE_KEY);
+      return new Promise(resolve=>transactions.push(()=>resolve(commit())));
+    }
+  }});
+  t.after(()=>delete navigator.locks);
+  ui.click('#dialog [data-move="harvest"]');
+  ui.click('#dialog [data-move="harvest"]');
+  ui.click('#dialog [data-move="protect"]');
+  assert.equal(transactions.length,1);
+  const prior=read(saved.storage);
+  const otherTab=apply(prior,{type:'encounterChoose',id:'herbs',node:'dew',choice:'harvest',site:'forest'}).state;
+  write(saved.storage,otherTab);
+  ui.sync();
+  assert.match(ui.dialog.textContent,/Một nhánh cho 3 linh lực/);
+  transactions.shift()();
+  await settle();
+  assert.equal(ui.dialog.querySelector('[data-move="harvest"]'),null);
+  assert.deepEqual(read(saved.storage),otherTab);
+  assert.equal(otherTab.grants['encounter:herbs'].spirit,3);
+  assert.equal(otherTab.chronicle.events.herbs.trail.length,1);
+});
+
+test('lối tĩnh tu sau khi giữ cây mở màn hình tập trung đang có',async()=>{
+  const saved=fixture(places.find(place=>place.id==='gate'),{seconds:900});
+  const current=read(saved.storage);
+  const herbs=apply(current,{type:'exploreDiscover',id:'herbs'}).state;
+  const kept=apply(herbs,{type:'encounterChoose',id:'herbs',node:'dew',choice:'protect',site:'forest'}).state;
+  write(saved.storage,kept);
+  const ui=await mount(saved.storage);
+  ui.tick(4);ui.key('e');
+  assert.match(ui.query('.trail-atlas').textContent,/hõm đất kín gió/);
+  assert.doesNotMatch(ui.query('.trail-atlas').textContent,/Hõm Tĩnh Vân/);
+  ui.click('[data-target="explore"]');ui.tick(3);approachSpot(ui,'quiet','touch');
+  await settle();
+  assert.match(ui.dialog.textContent,/Hõm Tĩnh Vân/);
+  ui.click('[data-action="explore-focus"]');
+  assert.equal(ui.dialog.open,false);
+  assert.ok(ui.query('form[data-form="focus"]'));
+  assert.ok(read(saved.storage).chronicle.places.quiet);
 });

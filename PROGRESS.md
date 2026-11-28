@@ -206,3 +206,10 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Bia đá có nhánh tự đọc và hai hướng hỏi Trưởng làng An. Vạt Linh Thảo có nhánh hấp thu 3 linh lực một lần, đường tìm Hõm Tĩnh Vân và đường giữ giống cùng Thương nhân Lâm. Hõm dùng chức năng Tập trung hiện có.
 - Bản đồ theo dõi vị trí trên lối dạo, hiển thị dấu chân đã ghi và vùng có manh mối. Thiên Địa Ký giữ thời điểm khám phá, lựa chọn, việc còn dang dở và lịch sử nhân duyên. Tên những bí mật chưa biết được che.
 - 101 bài đạt. Kiểm thử tích hợp dùng đầu vào chạm mô phỏng để tới bia, thấy dấu vị trí thay đổi, sao văn tự, đọc việc còn dang dở rồi hoàn thành qua Trưởng làng. Các nhánh khác, tiến trình tập trung đã xác nhận và thưởng linh lực sau khi tải lại có kiểm thử logic.
+
+## Phiên 0.3.4 · Nhóm 4 · Mỹ thuật, cân bằng và nghiệm thu
+
+- Tạ Vân có tư thế bị thương bên suối, sprite đứng ở làng và chân dung nhất quán. Bia và linh thảo dùng tài sản WebP riêng. Linh thảo hiện khác sau khi hái hoặc để dành giống. Hiệu ứng nhỏ ở bia, vạt cây, dấu tương tác và hội thoại dùng tùy chọn chuyển động.
+- 104 bài kiểm thử đạt ở múi giờ mặc định và Asia/Bangkok. Các luồng tích hợp gồm đi dạo từ cổng không trang bị kiếm, dừng giữa cuộc thoại, Tạ Vân tái ngộ ở làng sau khi giúp, mở lại dữ liệu, chạm vào bia và nối chuyện với An, vào Tập trung từ Hõm Tĩnh Vân. Bài kiểm thử hai tab mô phỏng Web Locks và sự kiện storage, xác nhận khoản 3 linh lực và lựa chọn chỉ ghi một lần.
+- Hồi quy chạy cùng bộ kiểm thử hiện có cho Bảng nhiệm vụ, Sổ tuần, mục tiêu dài hạn, Bế quan, chiến đấu, cảnh giới, camera, đường đi và bản lưu cũ. Canvas raster ở khổ ngang và dọc đã kiểm tra tài sản, thay đổi khung khi Tạ Vân rời đi, hiệu ứng linh thảo và giảm chuyển động.
+- `npm run build` đã tạo gói Web 0.3.4. Relay quản lý của Sites quá hạn ở cổng 4173. Trình duyệt thật và thiết bị cảm ứng thật chưa được xác minh trong phiên này.

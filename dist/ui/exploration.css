@@ -1,0 +1,93 @@
+.exploration-controls {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;padding:.65rem 1rem}
+.exploration-controls p {margin:0}
+.exploration-controls .grove-hint {flex-basis:100%}
+.exploration-controls button.primary {background:#d8bc82;color:#18241e}
+.exploration-world .grove-utility .glyph {width:1.1rem;height:1.1rem;vertical-align:middle;margin-right:.38rem}
+.encounter-dialog {display:grid;grid-template-columns:minmax(80px,134px) minmax(0,1fr);gap:1rem}
+.encounter-dialog:not(:has(img)) {grid-template-columns:1fr}
+.encounter-portrait {width:100%;height:auto;align-self:start;border:1px solid #a88c577a;border-radius:6px;background:#273a2f}
+.encounter-dialog h2 {margin:.25rem 0;color:#f2d5a0}
+.encounter-dialog .speaker {color:#e3c897;font-weight:600;margin:.35rem 0}
+.encounter-dialog .speaker span {color:#b9cebc;font-weight:normal}
+.encounter-choices {display:grid;justify-items:start;gap:.45rem;margin-top:1rem}
+.encounter-choices button {text-align:left}
+.encounter-choices small {color:#c0cabd}
+.encounter-discovery {display:flex;align-items:baseline;gap:.6rem;border-left:2px solid #abcbb2;padding:0 .7rem;background:#2b473638;color:#d2e8d6}
+.encounter-discovery .glyph {width:1rem;height:1rem;flex:none}
+@media (max-width:520px){
+  .encounter-dialog {grid-template-columns:66px minmax(0,1fr);gap:.65rem}
+  .encounter-choices {grid-column:1/-1}
+}
+
+.walk-atlas {position:absolute;top:.85rem;right:1rem;width:clamp(105px,21vw,230px);border:1px solid #baab7269;pointer-events:none}
+.grove-atlas {position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1280/824;
+  background:linear-gradient(#1c302c60,#15262354),url('/assets/grove/forest.webp') center/100% 100%;border-radius:5px}
+.atlas-veil {position:absolute;inset:0;background:radial-gradient(ellipse at 51% 59%,#20434400 17%,#101d22c9 67%,#0e1e24 91%)}
+.atlas-sign,.key-sign {display:inline-block;width:.64rem;height:.64rem;border:1px solid #152822;background:#e6d087}
+.atlas-sign {position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #19302c88}
+.atlas-sign.gate,.key-sign.gate {border-radius:2px;background:#e4bb7d}
+.atlas-sign.found,.key-sign.found {border-radius:50%;background:#89d3ac}
+.atlas-sign.rumor,.key-sign.rumor {transform:rotate(45deg);border:1px solid #f8dfa8;background:#b294527a}
+.atlas-sign.player {z-index:1;border-radius:50%;background:#fbf4de;border:2px solid #305e52;box-shadow:0 0 0 2px #f2ecd6b3}
+.key-sign.veil {border:1px solid #677e75;background:#22332f}
+.trail-atlas {margin-bottom:1.1rem}
+.trail-atlas header {margin-bottom:.6rem}
+.trail-atlas h2,.chronicle h2 {margin:.24rem 0 .65rem;color:#f2d5a2}
+.trail-columns {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;gap:1rem}
+.map-key,.chronicle ul {list-style:none;padding:0;margin:.35rem 0 .85rem}
+.map-key li {display:grid;grid-template-columns:1rem 1fr;align-items:baseline;gap:.5rem;margin:.6rem 0}
+.map-key li span {color:#d2e1d2}
+.chronicle {margin-bottom:1.2rem}
+.chronicle-pages {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem 1.5rem}
+.chronicle-pages section {border-top:1px solid #caae7645;padding-top:.6rem}
+.chronicle-pages p {margin:.28rem 0 .65rem}
+.chronicle-pages section>ul>li {margin:.64rem 0}
+.chronicle-status {display:inline-block;margin-left:.5rem;color:#afdbca;font-weight:500}
+.chronicle time {font-variant-numeric:tabular-nums;color:#b2c2b6;font-size:.85em}
+.chronicle-choices {padding-left:1.25rem}
+.chronicle-person {display:grid;grid-template-columns:56px 1fr;align-items:start;gap:.65rem}
+.chronicle-person img {object-fit:cover;border:1px solid #b79a6669;border-radius:5px;background:#23372e}
+.encounter-portrait.object {padding:.4rem;max-height:160px;object-fit:contain}
+.resident-title {color:#c9d6bf}
+@media (max-width:550px) {
+  .walk-atlas {top:.5rem;right:.5rem}
+  .trail-columns,.chronicle-pages {grid-template-columns:1fr}
+}
+
+#dialog:has(.encounter-dialog) {
+  width:min(615px,calc(100% - 1.1rem));max-height:calc(100dvh - 1.1rem);
+  border-color:#a38a586e;background:linear-gradient(133deg,#233831,#15241f 58%,#121e1a);
+  box-shadow:0 20px 66px #030c08c7,inset 0 0 0 3px #c0a57714;
+  padding:clamp(.85rem,3vw,1.45rem);
+}
+.encounter-portrait {box-shadow:inset 0 0 22px #c9d4a714,0 7px 18px #07161180}
+.encounter-dialog .speaker {margin:.45rem 0;font-size:.94rem}
+.encounter-choices {justify-items:stretch}
+.encounter-choices button {background:#23372f;border-color:#79938068;min-height:44px}
+.encounter-choices button:hover:not(:disabled) {border-color:#d2b57d;background:#34483c}
+.encounter-choices button[data-action=close] {justify-self:start;background:#182a22;color:#dce6d6}
+.encounter-choices button:disabled {opacity:.70}
+.encounter-receipt,.encounter-recorded {display:flex;align-items:center;gap:.45rem;color:#f0dba4}
+.encounter-recorded {margin:.28rem 0;font-size:.8rem;color:#b6ddca}
+.encounter-receipt .glyph,.encounter-recorded .glyph,.exploration-controls .glyph {width:1rem;height:1rem;flex:none}
+.exploration-controls button {display:inline-flex;align-items:center;justify-content:center;gap:.42rem}
+.exploration-controls button[hidden] {display:none}
+.exploration-controls kbd {border:1px solid #443b326e;border-radius:3px;padding:0 .28rem}
+.exploration-world .atlas-sign.player {width:.72rem;height:.72rem}
+@media (max-width:700px),(pointer:coarse) {
+  .exploration-controls kbd {display:none}
+}
+@media (max-width:520px) {
+  .encounter-dialog:has(.encounter-portrait) {display:block}
+  .encounter-portrait {float:left;width:72px;margin:0 .65rem .4rem 0}
+  .encounter-choices,.encounter-discovery,.encounter-receipt {clear:both}
+  .encounter-dialog .encounter-recorded {display:block}
+  .encounter-recorded .glyph {margin-right:.33rem;vertical-align:middle}
+}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-moving=true] .encounter-dialog {animation:encounter-fade 200ms ease-out both}
+  html[data-moving=true] .encounter-recorded,
+  html[data-moving=true] .encounter-receipt {animation:encounter-beam 520ms ease-out both}
+}
+@keyframes encounter-fade {from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes encounter-beam {from{opacity:.28;filter:brightness(1.6)}to{opacity:1;filter:brightness(1)}}

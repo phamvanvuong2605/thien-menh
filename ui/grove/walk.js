@@ -10,6 +10,7 @@ export function mountGroveWalk(root,{position,appearance,spots,blocked,onInterac
   const ctx=canvas.getContext('2d');
   if(!ctx)throw Error('Trình duyệt chưa mở được khung cảnh Canvas.');
   const interact=root.querySelector('[data-explore-interact]');
+  const caption=interact.querySelector('span');
   const sign=root.querySelector('[data-explore-direction]');
   const hero={...(position??groveStart),face:{x:1,y:-1},gait:0,move:false,status:{},hit:0};
   const view={hero,foes:[],time:0};
@@ -32,9 +33,9 @@ export function mountGroveWalk(root,{position,appearance,spots,blocked,onInterac
     if(paused()||event.defaultPrevented||event.isComposing||event.altKey||event.ctrlKey||event.metaKey||
        event.target?.closest?.('input,textarea,select,[contenteditable],dialog[open]'))return;
     const key=event.key.toLowerCase();
-    if(!bindings[key]&&key!=='e')return;
+    if(!Object.hasOwn(bindings,key)&&key!=='e')return;
     event.preventDefault();
-    if(bindings[key]){goal=approach=null;keys.add(key);}
+    if(key!=='e'){goal=approach=null;keys.add(key);}
     else if(!event.repeat)void inspect();
   });
   listen(window,'keyup',event=>keys.delete(event.key.toLowerCase()));
@@ -56,7 +57,7 @@ export function mountGroveWalk(root,{position,appearance,spots,blocked,onInterac
     onGesture();
     const bounds=canvas.getBoundingClientRect();
     const point={x:(event.clientX-bounds.left-camera.left)/camera.scale,y:(event.clientY-bounds.top-camera.top)/camera.scale};
-    const spot=spots.find(item=>Math.abs(item.x-point.x)<32&&item.y-68<point.y&&item.y+20>point.y);
+    const spot=spots.find(item=>Math.abs(item.x-point.x)<32&&item.y-90<point.y&&item.y+20>point.y);
     if(spot&&metric(spot,hero)<radius){void inspect();return;}
     goal=spot??point;
     approach=spot;
@@ -89,8 +90,8 @@ export function mountGroveWalk(root,{position,appearance,spots,blocked,onInterac
       if(key!==nearby){
         nearby=key;
         interact.hidden=!spot;
-        interact.textContent=spot?'Tương tác · '+(spot.known?spot.name:'Dấu vết lạ'):'';
-        sign.textContent=spot?(spot.known?spot.name:'Có dấu vết ở gần. Hãy dừng chân quan sát.'):'Lối dạo an toàn · Cổng làng ở phía nam';
+        caption.textContent=spot?'Tương tác · '+(spot.known?spot.name:'Dấu vết lạ'):'';
+        sign.textContent=spot?(spot.known?spot.name:'Có dấu vết ở gần. Hãy dừng chân quan sát.'):spots.some(item=>item.id==='stream'&&!item.known)?'Theo lối đất đến bờ suối phía tây.':'Lối dạo an toàn · Cổng làng ở phía nam';
       }
       const {width,height}=canvas.getBoundingClientRect();
       if(width>0&&height>0){

@@ -1,3 +1,4 @@
+import {validChronicle} from './exploration.js';
 import {validRealm} from './realms.js';
 import {validMartial} from './martial.js';
 import {validFocusGrant,validateFocus} from './focus-save.js';
@@ -12,6 +13,7 @@ const PREVIOUS=SAVE_KEY+'.previous';
 export const LEGACY_BACKUP=SAVE_KEY+'.v1';
 export const PRE_GROVE_BACKUP=SAVE_KEY+'.pre-grove';
 export const PRE_PLANS_BACKUP=SAVE_KEY+'.pre-plans';
+export const PRE_EXPLORATION_BACKUP=SAVE_KEY+'.pre-exploration';
 const hasPlanning=state=>state.journeyWork?.length||state.tasks.some(task=>
   task.flow||task.weekStart||task.displayUnit||task.reason||['open','multi'].includes(task.horizon));
 const object=o=>o!==null && typeof o==='object' && !Array.isArray(o);
@@ -35,7 +37,7 @@ export function decode(raw) {
     requireValid(s.profile.outfit===undefined||canWear(s,s.profile.outfit));
   }
   for (const [key,g] of Object.entries(s.grants)) {
-    requireValid(object(g) && ['task','milestone','battle','focus','grove'].includes(g.type) &&
+    requireValid(object(g) && ['task','milestone','battle','focus','grove','encounter'].includes(g.type) &&
       validDay(g.day) && int(g.xp,0,240) && int(g.stone,0,40) && int(g.spirit,0,g.type==='focus'?16:14));
     if(g.type==='task'||g.type==='milestone'){
       const match=/^([A-Za-z0-9_-]+):(all|\d{4}-\d{2}-\d{2})$/.exec(key);
@@ -62,6 +64,7 @@ export function decode(raw) {
   requireValid(s.martial===undefined||(s.profile&&validMartial(s.martial)));
   requireValid(s.realm===undefined||(s.profile&&validRealm(s.realm)));
   validateJourney(s,requireValid);
+  requireValid(validChronicle(s));
   for (const [slot,item] of Object.entries(s.equipped)) requireValid(inventory(s).includes(item) && items[item].slot===slot);
   validateFocus(s,requireValid);
   requireValid(s.groveBattle===undefined||(s.profile&&object(s.groveBattle)&&id(s.groveBattle.id)));
@@ -98,6 +101,14 @@ export function write(storage,state) {
     try{before=decode(raw);}catch{}
     if(before&&!hasPlanning(before)){
       try{storage.setItem(PRE_PLANS_BACKUP,raw);}
+      catch(error){if(error.name!=='QuotaExceededError')throw error;}
+    }
+  }
+  if(raw!==null&&state.chronicle&&storage.getItem(PRE_EXPLORATION_BACKUP)===null){
+    let before;
+    try{before=decode(raw);}catch{}
+    if(before&&!before.chronicle){
+      try{storage.setItem(PRE_EXPLORATION_BACKUP,raw);}
       catch(error){if(error.name!=='QuotaExceededError')throw error;}
     }
   }

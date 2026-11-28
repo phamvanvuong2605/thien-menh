@@ -53,3 +53,41 @@
   .walk-atlas {top:.5rem;right:.5rem}
   .trail-columns,.chronicle-pages {grid-template-columns:1fr}
 }
+
+#dialog:has(.encounter-dialog) {
+  width:min(615px,calc(100% - 1.1rem));max-height:calc(100dvh - 1.1rem);
+  border-color:#a38a586e;background:linear-gradient(133deg,#233831,#15241f 58%,#121e1a);
+  box-shadow:0 20px 66px #030c08c7,inset 0 0 0 3px #c0a57714;
+  padding:clamp(.85rem,3vw,1.45rem);
+}
+.encounter-portrait {box-shadow:inset 0 0 22px #c9d4a714,0 7px 18px #07161180}
+.encounter-dialog .speaker {margin:.45rem 0;font-size:.94rem}
+.encounter-choices {justify-items:stretch}
+.encounter-choices button {background:#23372f;border-color:#79938068;min-height:44px}
+.encounter-choices button:hover:not(:disabled) {border-color:#d2b57d;background:#34483c}
+.encounter-choices button[data-action=close] {justify-self:start;background:#182a22;color:#dce6d6}
+.encounter-choices button:disabled {opacity:.70}
+.encounter-receipt,.encounter-recorded {display:flex;align-items:center;gap:.45rem;color:#f0dba4}
+.encounter-recorded {margin:.28rem 0;font-size:.8rem;color:#b6ddca}
+.encounter-receipt .glyph,.encounter-recorded .glyph,.exploration-controls .glyph {width:1rem;height:1rem;flex:none}
+.exploration-controls button {display:inline-flex;align-items:center;justify-content:center;gap:.42rem}
+.exploration-controls button[hidden] {display:none}
+.exploration-controls kbd {border:1px solid #443b326e;border-radius:3px;padding:0 .28rem}
+.exploration-world .atlas-sign.player {width:.72rem;height:.72rem}
+@media (max-width:700px),(pointer:coarse) {
+  .exploration-controls kbd {display:none}
+}
+@media (max-width:520px) {
+  .encounter-dialog:has(.encounter-portrait) {display:block}
+  .encounter-portrait {float:left;width:72px;margin:0 .65rem .4rem 0}
+  .encounter-choices,.encounter-discovery,.encounter-receipt {clear:both}
+  .encounter-dialog .encounter-recorded {display:block}
+  .encounter-recorded .glyph {margin-right:.33rem;vertical-align:middle}
+}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-moving=true] .encounter-dialog {animation:encounter-fade 200ms ease-out both}
+  html[data-moving=true] .encounter-recorded,
+  html[data-moving=true] .encounter-receipt {animation:encounter-beam 520ms ease-out both}
+}
+@keyframes encounter-fade {from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes encounter-beam {from{opacity:.28;filter:brightness(1.6)}to{opacity:1;filter:brightness(1)}}

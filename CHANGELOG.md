@@ -3,10 +3,9 @@
 ## 0.3.4 · Phiêu lưu và nhân duyên
 
 - Cổng làng mở lối dạo Thanh Trúc Lâm. Thêm kỳ ngộ Gặp gỡ bên dòng suối với bốn lựa chọn và bản sao tiến trình trước lần ghi Thiên Địa Ký đầu tiên.
-
 - Tạ Vân chuyển đến gần Linh Thụ Bạch Hoa sau khi được giúp. Trưởng làng An và Thương nhân Lâm có chuyện riêng và đổi lời chào theo tiến trình.
-
 - Di tích bia vô danh và Vạt Linh Thảo có kết quả riêng, gồm hội thoại tiếp nối trong làng và lối tĩnh tu ở Hõm Tĩnh Vân. Thêm bản đồ lối dạo và Thiên Địa Ký trong Nhật ký.
+- Thêm tư thế Tạ Vân ở bờ suối, ánh sáng và hiệu ứng theo trạng thái địa điểm. Giao dịch kỳ ngộ xử lý lựa chọn cũ từ tab khác và giữ phần thưởng đúng một lần.
 
 ## 0.3.3b · Sổ hành trình và chuyển động
 

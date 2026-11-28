@@ -15,3 +15,10 @@
 ## Luyện Khí
 
 Người giữ đèn có lời thoại mới và lữ khách có thêm đường linh khí nhạt trong làng. Quay lại hỏi về **Dấu mạch Bạch Hoa**, đọc manh mối rồi chọn **Ghi dấu mạch**. Cột mốc này mở thêm điều kiện học Hàn Băng Quyết và lối **Tĩnh tu dẫn khí** vào phiên tập trung. Các mốc sau của Luyện Khí hiện trong Hồ sơ. Trúc Cơ thuộc lộ trình.
+
+## Lối dạo ngay từ cấp 1
+
+1. Từ làng, đến Cổng làng rồi chọn **Dạo Thanh Trúc Lâm**.
+2. Theo bờ suối phía tây. Nhấn **E** hoặc chạm **Tương tác** để xem dấu vết. Có thể đóng hội thoại và quay lại khi muốn quyết định.
+3. Xem ngày phát hiện và kết quả trong **Nhật ký → Thiên Địa Ký**. Nếu câu chuyện cần gặp cư dân, nhật ký cho biết gặp ai và mang theo manh mối gì.
+4. Chọn **Về làng**. Những người đã gặp và kết quả đã xác nhận sẽ được giữ khi mở lại game. Khi trở lại lối dạo sau khi tải lại trang, lữ khách bắt đầu ở lối vào.
