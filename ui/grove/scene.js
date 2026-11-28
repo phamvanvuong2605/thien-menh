@@ -4,7 +4,8 @@ import {statusTime} from '../../game/grove-status.js';
 import {groveEnemies,groveSkills} from '../../game/content.js';
 import {canBufferGrove,canUseGrove,createGroveFight,cycleGroveTarget,groveCastPoint,queueGroveStrike,settleGroveCast,stepGroveFight,takeGroveEvents,targetGrove,useGrove} from '../../game/grove.js';
 import {drawGrove,groveCamera,warmGrove} from './paint.js';
-import {effectDuration} from './vfx.js';
+import {createCombatEffects} from './fx-pool.js';
+import {combatFocus} from './framing.js';
 
 const editable='input,select,textarea,[contenteditable],dialog[open]';
 const directions={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
@@ -30,7 +31,8 @@ export function mountGrove(root,options){
   const auto=display('auto'),hp=display('hp'),health=display('health'),spirit=display('spirit');
   const result=display('result'),outcome=display('outcome'),resultBody=display('result-body'),status=display('status');
   const timing=createCombatClock(f),stops=new Map();
-  const keys=new Set(),pointers=new Map(),fx=[];
+  const keys=new Set(),pointers=new Map(),effects=createCombatEffects();
+  const fx=effects.active;
   const unrecorded=new Set(),awards=new Map();
   let raf=0,clock=0,autoUntil=0,camera,follow,aim=null,action=null,intent=null,leaving=false,destroyed=false,wasPaused=false;
   const say=message=>setText(status,message);
@@ -175,7 +177,7 @@ export function mountGrove(root,options){
   }
   function readEvents(){
     for(const event of takeGroveEvents(f)){
-      fx.push({...event,stamp:clock});
+      effects.add(event,clock);
       const cue={slash:'swing',cleave:'swing',thunder:'thunder',frost:'frost',cast:'gale',hit:'impact',hurt:'hurt',ward:'ward','ward-hit':'ward',victory:'victory'}[event.kind];
       if(cue)onCue(cue);
       const {moving,detail}=document.documentElement.dataset;
@@ -217,24 +219,25 @@ export function mountGrove(root,options){
       if(f.auto&&clock>=autoUntil){f.auto=false;say('Tự chiến đã dừng. Bấm Tự chiến để tiếp tục.');}
       readEvents();
       updateHud();
-      for(let i=fx.length-1;i>=0;i--)if(clock-fx[i].stamp>=effectDuration(fx[i].kind))fx.splice(i,1);
+      effects.expire(clock);
       const {width,height}=canvas.getBoundingClientRect();
       if(width>0&&height>0){
-        const {moving,detail}=document.documentElement.dataset;
+        const {moving,detail,combatShake}=document.documentElement.dataset;
         const full=detail!=='light',animated=moving!=='false';
         const ratio=Math.min(full?2:1.25,window.devicePixelRatio||1);
         const w=Math.floor(width*ratio),h=Math.floor(height*ratio);
         if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
         if(canvas.width&&canvas.height){
           ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
-          const impact=full&&animated&&fx.find(event=>['hit','hurt'].includes(event.kind)&&event.heavy&&clock-event.stamp<.20);
+          const impact=full&&animated&&combatShake!=='false'&&fx.find(event=>['hit','hurt'].includes(event.kind)&&event.heavy&&clock-event.stamp<.20);
           const kick=impact?Math.sin((clock-impact.stamp)*85)*3*(1-(clock-impact.stamp)/.20):0;
-          const hero=timing.sample(f.hero);
-          follow??={x:hero.x,y:hero.y};
+          const focus=combatFocus(f,timing.sample(f.hero));
+          follow??=focus;
           const smoothing=animated?1-Math.exp(-dt*13):1;
-          follow.x+=(hero.x-follow.x)*smoothing;
-          follow.y+=(hero.y-follow.y)*smoothing;
-          camera=groveCamera(width,height,follow,kick);
+          follow.x+=(focus.x-follow.x)*smoothing;
+          follow.y+=(focus.y-follow.y)*smoothing;
+          const zoom=f.kind==='king'||width<700?1:1.09;
+          camera=groveCamera(width,height,follow,kick,zoom,.59);
           drawGrove(ctx,width,height,camera,f,{style,outfit},fx,clock,{full,animated,aim,
             sample:entity=>timing.sample(entity),
             poseTime:entity=>{const stop=stops.get(entity.id??null);return stop&&clock<stop.until?stop.time:f.time;}

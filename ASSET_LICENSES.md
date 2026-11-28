@@ -75,3 +75,4 @@
 ## 0.3.5c · Hoạt ảnh và chiến trường
 
 - `teal-follow.webp`, `ink-follow.webp`, `amber-follow.webp` và các biến thể `-cultivator` trong `assets/grove` dùng tư thế mới tạo bằng OpenAI Image Generation, tham chiếu sprite nguyên gốc của dự án. Cắt thành ba ô, căn chân và nhuộm phục trang theo bảng màu sẵn có.
+- `wolf-stride.webp`, `wraith-stride.webp`, `elite-stride.webp` và `king-stride.webp` trong `assets/grove` là các tư thế đứng và hai chân tiếp đất mới. Tạo bằng OpenAI Image Generation từ sprite đối thủ có sẵn của dự án, đóng atlas 320 × 303 mỗi ô.

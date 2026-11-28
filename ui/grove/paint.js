@@ -1,6 +1,5 @@
 import {drawEncounter} from './encounter-art.js';
-import {heroCombatCel} from './animation.js';
-import {statusTime} from '../../game/grove-status.js';
+import {foeCombatCel,heroCombatCel} from './animation.js';
 import {groveEncounters,groveEnemies} from '../../game/content.js';
 import {groveSize,groveTrees,metric} from '../../game/grove-map.js';
 import {drawActor,loadActors} from '../world/actors.js';
@@ -18,17 +17,20 @@ const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 export function warmGrove(style,outfit,peaceful=false,kind='patrol'){
   asset('forest');
   if(!peaceful){
-    for(const id of groveEncounters[kind].foes)asset(groveEnemies[id].art);
+    for(const id of groveEncounters[kind].foes){
+      const name=groveEnemies[id].art;
+      asset(name);asset(name+'-stride');
+    }
     heroAtlas(style,outfit);heroAtlas(style,outfit,'-defense');heroAtlas(style,outfit,'-combo');heroAtlas(style,outfit,'-spells');heroAtlas(style,outfit,'-follow');
   }
   loadActors(style,outfit);
   for(const prop of groveTrees)scenery(prop.art);
 }
-export function groveCamera(width,height,hero,kick=0){
+export function groveCamera(width,height,hero,kick=0,zoom=1,anchorY){
   const {width:w,height:h}=groveSize;
-  const scale=Math.max(width/w,height/h,Math.min(.74,width/670));
+  const scale=Math.max(width/w,height/h,Math.min(.74,width/670))*zoom;
   const left=clamp(width*.50-hero.x*scale,width-w*scale,0);
-  const horizon=width>height*1.8?.78:.65;
+  const horizon=anchorY??(width>height*1.8?.78:.65);
   const top=clamp(height*horizon-hero.y*scale,height-h*scale,0);
   return {scale,left:left+kick,top};
 }
@@ -56,9 +58,13 @@ function actor(ctx,entity,f,appearance,clock,animated,time,sample){
       drawActor(ctx,style,entity.face,entity.move?sample.gait:animated?clock:0,gait,{outfit,localLight:.24});
     }
   }else{
-    const img=asset(groveEnemies[entity.id].art);
+    const name=groveEnemies[entity.id].art;
+    const motion=foeCombatCel(entity,time,sample.gait);
+    const stride=motion.motion?asset(name+'-stride'):null;
+    const hasStride=stride&&ready(stride);
+    const img=hasStride?stride:asset(name);
     shadow(ctx,entity.radius*1.4,9,.84);
-    const frame=entity.hit>time?(!entity.hp?3:1):statusTime(entity,'stun',f.time)?1:entity.wind?2:entity.lunge>time?3:entity.move?Math.floor(sample.gait)%2:0;
+    const frame=hasStride?motion.frame:motion.motion?0:motion.frame;
     if(animated&&entity.recoil){
       const scale=Math.max(0,1-(f.time-entity.recoil.at)/.12)*entity.recoil.force;
       ctx.translate(entity.recoil.face.x*scale,entity.recoil.face.y*scale*.72);
@@ -96,7 +102,7 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
     pool(ctx,906,259,218,105,'#ffeabc',.12);
     pool(ctx,298+(detail.animated?Math.sin(clock*.47)*26:0),314,286,57,'#b0d5c6',.17);
   }
-  if(!detail.spots){groundMarks(ctx,f);spellMarks(ctx,f,detail.aim);}
+  if(!detail.spots){groundMarks(ctx,f);spellMarks(ctx,f,detail.aim,detail);}
   if(detail.full&&detail.animated){
     for(const ghost of vfx.filter(v=>v.kind==='afterimage')){
       ctx.save();ctx.translate(ghost.x,ghost.y);

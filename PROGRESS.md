@@ -243,3 +243,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Chẩn đoán thấy nhịp bước và HUD bám vào delta khung hình, hit-stop trừ thời gian mô phỏng, giao dịch linh lực giữ lại cả vòng lặp, chọn quái bằng chuột chưa luôn tắt tự chiến và tọa độ ngắm tay bị bỏ khi gửi Kiếm Khí trả phí.
 - Trình diễn dùng bước cố định 120 Hz và nội suy vị trí. Giao dịch bắt đầu tư thế ngay, chỉ chờ xác nhận trước lúc gây sát thương. Hệ thống đệm thao tác gần cuối đòn, khóa hủy né trong khoảng chạm, tách hit-stop thị giác khỏi đồng hồ hồi chiêu, hỗ trợ Q và chạy bằng Shift.
 - Kiếm kích dùng thêm ba tư thế thu đòn mỗi ngoại hình, kèm phong cách Lam Ngọc Pháp Y. 118 bài đạt, gồm các mức nhịp mô phỏng 15–144 và trạng thái trả giao dịch.
+
+## 0.3.5c · Mốc 2 · Hiệu ứng, chuyển động quái và camera
+
+- Quái dùng atlas riêng cho nhịp đứng và hai chân di chuyển. Khung báo đòn, lao, choáng và bị đánh tách khỏi bước. Phản ứng va chạm dịch tư thế rất nhẹ trong trình diễn.
+- Cung hiển thị Kiếm kích và Lạc Diệp bám góc và bán kính thực. Kiếm Khí lấy mẫu đuôi trong bộ đệm cố định, Thiên Lôi có điện tụ, Hàn Băng có tinh thể và Hộ Thể có lớp khiên. Hiệu ứng có ngân sách 72 ô tái dùng.
+- Camera đặt tâm gần người chơi và mối đe dọa đang hiện diện. Tắt rung ở Cài đặt giữ nguyên vị trí theo dõi và cảnh báo. Tùy chọn giảm chuyển động tắt rung và tàn ảnh phụ.

@@ -44,7 +44,7 @@ test('hiệu ứng chỉ lấy chênh lệch của giao dịch đã ghi, rương
 });
 test('thiết lập đồ họa đọc riêng với bản lưu cũ và xử lý dữ liệu sai',()=>{
   assert.deepEqual(normalizePrefs({volume:-1,motion:'unknown',detail:'light'}),{
-    soundWater:true,soundRain:true,soundWind:true,soundWildlife:true,soundBell:true,motion:'auto',detail:'light',volume:55,ambience:'off',time:'local',weather:'clear',weatherFx:'full'
+    combatShake:true,soundWater:true,soundRain:true,soundWind:true,soundWildlife:true,soundBell:true,motion:'auto',detail:'light',volume:55,ambience:'off',time:'local',weather:'clear',weatherFx:'full'
   });
   assert.equal(readPrefs({getItem:key=>key===PREF_KEY?'{"volume":21,"ambience":"both"}':null}).volume,21);
   assert.equal(readPrefs({getItem:()=>'{'}).ambience,'off');
@@ -93,4 +93,9 @@ test('điều khiển quan sát có nhãn và giữ các lối vào mục tiêu'
   assert.match(html,/data-action="world-close" aria-label="Quan sát gần"[^>]*aria-pressed="false"/);
   assert.match(html,/data-action="world-scenic"[^>]*aria-pressed="false"/);
   assert.match(html,/data-action="nav"[^>]*data-target="tasks"/);
+});
+
+test('cho phép tắt riêng rung camera trong cấu hình cũ',()=>{
+  assert.equal(normalizePrefs({combatShake:false}).combatShake,false);
+  assert.equal(normalizePrefs({motion:'reduced'}).combatShake,true);
 });

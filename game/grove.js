@@ -142,7 +142,7 @@ function inSwordArc(h,body,swing){
 }
 function swordImpact(f,a){
   const h=f.hero,cleave=a.id==='leaf',swing=cleave?groveSkills.leaf:groveCombo[a.index];
-  effect(f,cleave?'cleave':'slash',h,{face:h.face,index:a.index,range:swing.range});
+  effect(f,cleave?'cleave':'slash',h,{face:h.face,index:a.index,range:swing.range,arc:swing.arc});
   const targets=alive(f).filter(body=>inSwordArc(h,body,swing));
   const hits=cleave?targets:[targets.find(foe=>foe.id===f.target)??nearer(h,targets)].filter(Boolean);
   const counter=hits.length&&h.counter>f.time;
@@ -174,7 +174,7 @@ function resolveAttack(f){
     if(a.id==='strike'||a.id==='leaf')swordImpact(f,a);
     else if(a.point)groundImpact(f,a);
     else{
-      f.projectiles.push({x:h.x,y:h.y,face:{...h.face},range:groveSkills.gale.range,tail:[]});
+      f.projectiles.push({x:h.x,y:h.y,face:{...h.face},range:groveSkills.gale.range,tail:Array.from({length:7},()=>({x:h.x,y:h.y})),tailIndex:-1,tailCount:0,trailDistance:0});
       effect(f,'cast',h,{face:h.face});
     }
   }
@@ -184,8 +184,13 @@ function fly(f,dt){
   for(const shot of f.projectiles){
     const move=Math.min(shot.range,groveSkills.gale.speed*dt);
     const count=Math.max(1,Math.ceil(move/4));
-    shot.tail.unshift({x:shot.x,y:shot.y});
-    shot.tail.length=Math.min(shot.tail.length,7);
+    shot.trailDistance+=move;
+    if(shot.trailDistance>=13){
+      shot.tailIndex=(shot.tailIndex+1)%shot.tail.length;
+      Object.assign(shot.tail[shot.tailIndex],{x:shot.x,y:shot.y});
+      shot.tailCount=Math.min(shot.tailCount+1,shot.tail.length);
+      shot.trailDistance%=13;
+    }
     const stride=move/count;
     for(let i=0;i<count&&shot.range>0;i++){
       shot.x+=shot.face.x*stride;shot.y+=shot.face.y*stride*.72;
@@ -193,11 +198,12 @@ function fly(f,dt){
       const foe=nearer(shot,alive(f).filter(body=>metric(shot,body)<body.radius+8));
       if(foe){
         hitFoe(f,foe,damage(f.hero.attack+groveSkills.gale.bonus,groveEnemies[foe.id].defense));
+        shot.impact=true;
         shot.range=0;
       }
     }
     shot.range=Math.max(0,shot.range-move);
-    if(!shot.range)effect(f,'gale-end',shot,{face:shot.face});
+    if(!shot.range)effect(f,'gale-end',shot,{face:shot.face,impact:shot.impact});
   }
   f.projectiles=f.projectiles.filter(shot=>shot.range>0);
 }

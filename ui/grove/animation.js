@@ -36,7 +36,7 @@ export function heroCombatCel(hero,time,outcome,engaged=false){
   return action.id==='gale'?cel('',3):cel('-spells',action.id==='frost'?3:2);
 }
 
-export function foeCombatCel(foe,time){
+export function foeCombatCel(foe,time,gait=foe.gait){
   if(!foe.hp)return {motion:false,frame:1};
   if(foe.wind&&foe.wind.interruptible===false)return {motion:false,frame:2};
   if(foe.hit>time||statusTime(foe,'stun',time))return {motion:false,frame:1};
@@ -45,5 +45,5 @@ export function foeCombatCel(foe,time){
     return phase<.22?{motion:true,frame:0}:{motion:false,frame:2};
   }
   if(foe.lunge>time)return {motion:false,frame:3};
-  return {motion:true,frame:foe.move?1+Math.floor(foe.gait)%2:0};
+  return {motion:true,frame:foe.move?1+Math.floor(gait)%2:0};
 }

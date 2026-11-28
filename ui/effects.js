@@ -12,6 +12,7 @@ export function applyGraphics(prefs) {
   const root=document.documentElement;
   const weak=(navigator.hardwareConcurrency>0&&navigator.hardwareConcurrency<=4)||
     (navigator.deviceMemory>0&&navigator.deviceMemory<=4)||navigator.connection?.saveData;
+  root.dataset.combatShake=String(prefs.combatShake!==false);
   root.dataset.moving=String(prefs.motion!=='reduced'&&!systemMotion?.matches);
   root.dataset.detail=prefs.detail==='auto'?(weak?'light':'full'):prefs.detail;
   root.dataset.hidden=String(document.hidden);

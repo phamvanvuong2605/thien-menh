@@ -3,6 +3,7 @@
 ## 0.3.5c · Combat Feel, Animation and Visual Polish
 
 - Cố định bước mô phỏng, nội suy vị trí, sửa ngắm Kiếm Khí, thêm đệm và cửa sổ né. Kiếm kích có khung thu kiếm riêng cho ba thế. Hit-stop chỉ giữ tư thế khi chạm.
+- Quái có khung di chuyển riêng. Bảy võ học có hiệu ứng theo chức năng và vùng chạm. Camera theo mối đe dọa gần, có nút tắt rung.
 
 ## 0.3.5b · Fortune & Inheritance
 

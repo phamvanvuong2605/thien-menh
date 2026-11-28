@@ -476,3 +476,46 @@ test('chiêu trả phí chờ xác nhận, đồng hồ và AI tiếp tục, th�
   assert.equal(f.hero.spirit,stats.spirit-2);
   assert.equal(takeGroveEvents(f).filter(event=>event.kind==='cast').length,1);
 });
+
+test('gait quái tách khỏi trúng đòn, ưu tiên báo thủ lĩnh cần né',async()=>{
+  const {foeCombatCel}=await import('../ui/grove/animation.js');
+  for(const kind of ['patrol','elite','king']){
+    const f=createGroveFight(stats,kind);
+    for(const foe of f.foes){
+      assert.deepEqual(foeCombatCel(foe,f.time),{motion:true,frame:0});
+      foe.move=true;
+      assert.deepEqual(foeCombatCel(foe,f.time,.7),{motion:true,frame:1});
+      assert.deepEqual(foeCombatCel(foe,f.time,1.7),{motion:true,frame:2});
+      foe.hit=f.time+.2;
+      assert.deepEqual(foeCombatCel(foe,f.time),{motion:false,frame:1});
+      foe.wind={interruptible:false};
+      assert.deepEqual(foeCombatCel(foe,f.time),{motion:false,frame:2});
+    }
+  }
+});
+
+test('hiệu ứng chiến đấu giữ ngân sách và tái dùng ô sạch',async()=>{
+  const {createCombatEffects}=await import('../ui/grove/fx-pool.js');
+  const pool=createCombatEffects();
+  for(let i=0;i<120;i++)pool.add({kind:'hit',id:String(i),amount:i},0);
+  assert.equal(pool.active.length,72);
+  assert.equal(pool.active[0].id,'48');
+  pool.expire(1);
+  assert.equal(pool.active.length,0);
+  pool.add({kind:'phase',x:1,y:1},1);
+  assert.equal(pool.active[0].amount,undefined);
+});
+
+test('camera giữ cả khu vực vật lý khi thêm tâm theo dõi đối thủ',async()=>{
+  const {combatFocus}=await import('../ui/grove/framing.js');
+  const {groveCamera}=await import('../ui/grove/paint.js');
+  const f=createGroveFight(stats,'king');
+  const foe=f.foes[0];
+  Object.assign(foe,{x:f.hero.x+212,y:f.hero.y-37,wind:{shape:'ring'}});
+  const focus=combatFocus(f,f.hero);
+  assert.ok(focus.x>f.hero.x&&focus.x<foe.x);
+  const cam=groveCamera(390,640,focus,0,1,.59);
+  assert.ok(cam.left<=0&&cam.top<=0);
+  assert.ok(cam.left+f.hero.x*cam.scale>50);
+  assert.ok(cam.left+foe.x*cam.scale<390);
+});
