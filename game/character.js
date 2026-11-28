@@ -1,3 +1,4 @@
+import {wardInheritanceBonus} from './inheritance.js';
 import {realmStats} from './realms.js';
 import {fields,items} from './content.js';
 import {grantsAttribute,taskGrant,totals} from './economy.js';
@@ -20,6 +21,7 @@ export function character(s) {
     hp:26+(level-1)*5+(attributes['Thể chất']-1)*2+realm.hp,
     attack:5+(level-1)*3+Math.floor((attributes['Năng lực']+attributes['Ý chí']-2)/2)+bonus('Công kích'),
     defense:2+(level-1)+Math.floor((attributes['Thể chất']-1)/2)+bonus('Phòng ngự')+realm.defense,
+    wardBonus:wardInheritanceBonus(s),
     speed:5+level+Math.floor((attributes['Ý chí']-1)/2),
     xpInLevel:level===100?75:resources.xp%75
   };

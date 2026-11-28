@@ -27,3 +27,9 @@ Công pháp, các đạo tu luyện và nghề nghiệp có thể dùng điều 
 - `game/trail-layout.js` đặt mốc chân, bề rộng đường, bờ suối, phần cầu đi được và chỗ đặt cảnh vật theo ảnh nền. `game/trail-movement.js` dùng cùng hình học liên tục để kiểm tra bước chân, đoạn thẳng và đường tự tìm. Các đoạn cắt góc phải qua được với toàn bộ dấu chân nhân vật.
 - `ui/grove/walk.js` kế thừa nhịp bước 120 Hz và nội suy Canvas từ làng. `ui/grove/trail-paint.js` vẽ nền, lớp sương nước và cảnh vật theo chiều sâu. Bãi giao chiến tiếp tục dùng hình học `grove-map.js`.
 - Tọa độ địa điểm là dữ liệu bản đồ. Bản lưu dùng ID kỳ ngộ và lịch sử lựa chọn nên đọc được trạng thái cũ ở các vị trí mới.
+
+## 0.3.5 · Từ manh mối sang võ học
+
+- Kết quả ba kỳ ngộ được đọc tiếp qua cùng ID. Lời ước hoặc chuyện người sửa máng kết hợp với dấu chân bên suối và một dấu trưởng thành để An mở cuộc trao đổi. Phiến đá dùng lối dạo 0.3.4a.
+- Nhánh đọc và nhánh thử sức tạo hai nút kết quả của cùng kỳ ngộ. `game/inheritance.js` đọc phần thưởng từ nút đã ghi. Hộ Thể dùng thông số Thủy Tức qua `character`. Tiến độ chiến đấu và điều tra cùng phản ánh trong Thiên Địa Ký.
+- `game/grove-threat.js` mô tả vùng báo đòn chung cho AI, tự chiến và Canvas. Sổ thưởng kiểm tra đối thủ thuộc đúng lượt trước khi ghi. ID vật phẩm, cảnh giới và nhiệm vụ tiếp tục dùng định dạng bản lưu v2.

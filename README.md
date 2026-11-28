@@ -75,3 +75,9 @@ Trong **Sổ hành trình → Nhiệm vụ tuần**, chọn tuần rồi bấm *
 Trong **Dài hạn**, chọn khung thời gian và các cột mốc. Ví dụ, tạo mục tiêu năm **100 giờ**, tạo nhiệm vụ tuần **10 giờ** góp vào mục tiêu năm, rồi tạo nhiệm vụ hôm nay **60 phút** góp vào tuần. Chọn **Góp theo tiến độ cùng đơn vị** ở hai liên kết. Khi ghi 60 phút vào nhiệm vụ hôm nay, mỗi đích nhận một giờ. Có thể ghi qua Bế quan nếu liên kết phiên với nhiệm vụ thời gian.
 
 **Cài đặt → Tải bản trước nâng cấp Sổ** xuất bản sao được giữ trước lần đầu lưu dữ liệu kế hoạch mới, khi còn đủ dung lượng cục bộ. Mốc mã nguồn trước bản này là `pre-v0.3.3b`.
+
+## Kiểm tra phiên 0.3.5
+
+- **Giao chiến**. Hoàn thành một mục tiêu, trang bị Mộc Kiếm, vào **Cổng làng → Vào bãi giao chiến**. Sau khi hạ Thanh Lang và Trúc Lâm Yêu, mở **Thử thách ở bãi trúc** để gặp Tinh Anh. Hạ Tinh Anh mở Thanh Lang Vương. Né ra ngang khỏi đường lao màu đỏ. Đến giai đoạn II, đứng sát tâm hoặc xa khỏi Vòng Chấn Sơn khi thấy vành vàng.
+- **Truyền thừa**. Ghé bờ suối và hoàn thành câu chuyện bia đá. Có thể dùng một mục tiêu đã hoàn thành, 10 phút tập trung đã xác nhận hoặc cảnh giới Luyện Khí làm dấu trưởng thành. Mở **Nhật ký → Thiên Địa Ký → Đang theo dấu**, gặp Trưởng làng An và theo manh mối tới phiến đá cạnh cầu. Chọn đọc rãnh hoặc thử sức với Tinh Anh. Xem **Truyền thừa đã nhận** và dùng Hộ Thể để kiểm tra thời gian mới.
+- **Dữ liệu cũ**. Bạn có thể tiếp tục bằng hồ sơ đang chơi. Mốc mã đã kiểm tra trước thay đổi là `pre-v0.3.5`. Dùng hồ sơ trình duyệt thử riêng nếu muốn xem cả hai kết quả.

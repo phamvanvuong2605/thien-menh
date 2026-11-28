@@ -106,3 +106,9 @@
 .martial-loadout fieldset{display:flex;gap:.45rem 1rem;flex-wrap:wrap;margin:.7rem 0;border:1px solid #72856682;border-radius:5px}
 .martial-loadout .martial-check{display:flex;align-items:center;gap:.35rem}
 .grove-rank{display:block;color:#ead3a6!important}
+
+.grove-challenges {margin-top:.65rem}
+.grove-challenges summary {min-height:30px;cursor:pointer;color:#f0d6a2}
+.grove-challenges p {font-size:.9rem}
+.grove-roster [data-grove-tell] {display:block;min-height:1.05rem;color:#f2cf9d;line-height:1.15}
+.grove-roster button:only-child {grid-column:1/-1}

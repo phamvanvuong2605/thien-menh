@@ -144,3 +144,10 @@
 @media (pointer:coarse) {
   .trail-interaction {max-width:calc(100% - 154px)}
 }
+
+
+.clue-note summary {color:#e8d6b0;font-weight:650;cursor:pointer;padding:.36rem 0}
+.clue-note p {margin:.3rem 0 .55rem;color:#ccdfcc}
+.inheritance-award {margin:.65rem 0;padding:.55rem .72rem;border-left-color:#d7bd79;color:#fae4b5}
+.inheritance-award p {margin:.22rem 0;color:#d4e8d9}
+html[data-moving=true] .inheritance-award {animation:encounter-beam 650ms ease-out both}

@@ -228,3 +228,11 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Tái kiểm tra sát thương, bảy võ học, trạng thái quái, thanh đòn và giao dịch linh lực. Đã chỉnh ngắm kiếm khí, hồi thân sau vung kiếm, né phản công, camera và dừng tự chiến ở sinh mệnh thấp. Đòn báo trước có hình tròn, đường lao và vành với tâm an toàn.
 - Tinh Anh và Thanh Lang Vương dùng cùng bãi, lượt riêng. Sprite bốn tư thế, đòn lao và giai đoạn II có kiểm thử. Phần thưởng dùng Ngọc Trúc và Áo Huyền Lâm hiện có.
 - 111 bài đạt trước khi chuyển sang cơ duyên, gồm mô phỏng thắng Tinh Anh và Thanh Lang Vương bằng điều khiển chủ động với chỉ số đầu game.
+
+## Phiên 0.3.5b · Cơ duyên, bản dựng và kiểm thử
+
+- Ba kỳ ngộ 0.3.4 tiếp tục bằng đúng dữ liệu trước khi nâng cấp. Dùng cả phiên bản mã ở mốc `pre-v0.3.5` để sinh hồ sơ thử với ba lựa chọn đã hoàn thành. Bản mới đọc được và lĩnh ngộ Thủy Tức, giữ nguyên các lựa chọn, mục tiêu và khoản thưởng trước đó.
+- Người giữ nước nối dấu chân bên suối và ghi chép ở bia qua Trưởng làng An tới phiến đá bên cầu. Có thể đọc rãnh hoặc thử sức với Tinh Anh. Cả hai tăng Hộ Thể lên 1,80 giây và ghi câu chuyện riêng. Đã xác minh nhánh chiến đấu có thể quay về đúng phiến đá. Khi rời bãi chưa thắng, người chơi vẫn chọn được nhánh đọc.
+- Thiên Địa Ký chỉ ra chuyện đang theo dấu, hướng điều tra, truyền thừa đã nhận và NPC có thể trao đổi. Sáu nhánh đạo là phân loại nội dung. Các cơ duyên dài hạn khác ở trong lộ trình.
+- 115 bài kiểm thử đạt ở múi giờ mặc định và Asia/Bangkok. Có kiểm thử lưu và tải lại, nhấn lặp, đánh thường, bảy võ học, tự chiến, thất bại, phần thưởng và cả hai giai đoạn Boss. Đã kiểm tra DOM và Canvas raster cho hồ sơ thử, điều khiển, cảnh báo đòn ở khung ngang/dọc và lối trở về. `npm run build` hoàn tất, nền lối dạo giống từng byte với 0.3.4a.
+- Relay xem trước của Sites hết thời gian chờ trên cổng 4173. Chưa xác minh thao tác bằng trình duyệt thật và thiết bị cảm ứng thật. Có tuyến kiểm tra thủ công trong README.

@@ -34,6 +34,10 @@ export function residentGreeting(state,id){
   const record=state.chronicle?.npcs[id];
   if(id==='hermit')return record?.moments['village-return']?lines.later:lines.first;
   if(!record)return lines.first;
+  if(id==='elder'&&record.moments['steward-current'])
+    return 'Sáng nay nước đã đến ruộng mới gieo sớm hơn một lượt. Ta chép Cách mở máng của ngươi ngay dưới lời ước cũ.';
+  if(id==='elder'&&record.moments['guardian-current'])
+    return 'Dân thôn đã đi lại qua bãi trúc. Ta ghi thêm vào sổ rằng người canh lối cũng có phần trong việc giữ dòng.';
   if(id==='elder'&&(record.moments['water-record']||record.moments['water-memory']))
     return 'Ta đã chừa một dòng dưới chuyện tấm bia. Hôm nào có thêm tên người sửa máng, ta sẽ ghi vào đó.';
   if(id==='market'&&record.moments['seed-keeping'])

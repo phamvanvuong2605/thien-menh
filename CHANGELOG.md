@@ -1,5 +1,10 @@
 # Lịch sử cập nhật
 
+## 0.3.5b · Fortune & Inheritance
+
+- Mở chuỗi Người giữ nước bằng manh mối đã ghi, với lối đọc rãnh và lối thử sức ở bãi trúc. Cả hai trao Thủy Tức kéo dài Linh Khí Hộ Thể.
+- Thiên Địa Ký phân biệt dấu đang theo, manh mối có hướng điều tra, kỳ ngộ đã khép lại và truyền thừa đã nhận. Hai nhánh có phản hồi riêng của Trưởng làng An.
+
 ## 0.3.5a · Combat Depth
 
 - Chỉnh nhịp đánh, ngắm kiếm khí, né phản công, camera và tự chiến. Thanh Lang và Trúc Lâm Yêu có tuần tra và đòn riêng.

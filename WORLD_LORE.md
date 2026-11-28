@@ -8,3 +8,9 @@ Thôn Khởi Nguyên nằm phía dưới một dòng nước từ Tây Lĩnh. Ng
 - **Hõm Tĩnh Vân** ở khoảng đất kín gió sau vạt cây. Người tìm được lối có thể ngồi xuống và mở một phiên tập trung.
 
 Nguồn gốc đầy đủ của người sửa máng và vai trò về sau của bản đồ Tạ Vân thuộc lộ trình. Bản hiện tại ghi lại được lời ước chia nước hoặc lời kể của Trưởng làng.
+
+## Người giữ nước và thú canh lối
+
+An giữ sổ chia nước qua hai xóm. Phiến đá thấp gần cầu giúp người coi máng đếm từng lượt mở. Rãnh đầu dành cho ruộng vừa gieo. Khi quan sát nước lên tới vạch, lữ khách học cách giữ một nhịp thở nữa trước khi buông Hộ Thể.
+
+Thanh Lang Tinh Anh quen tuần theo mé bãi. Những người mở máng từng để dấu vải đồng ở lối này. Thanh Lang Vương trú ở bãi trúc, bờm bạc và đá ngọc bám thành từng phiến. Khi nó giậm đất, chấn động chạy thành một vòng quanh thân và để yên khoảng tâm.

@@ -1,4 +1,5 @@
-import {groveCombo,groveSkills} from '../../game/content.js';
+import {wardInheritanceBonus} from '../../game/inheritance.js';
+import {cultivationPaths,groveCombo,groveSkills} from '../../game/content.js';
 import {autoModes} from '../../game/grove-auto.js';
 import {defaultGroveAuto,fixedMartialSlot,knowsMartial,martialOf,martialUnlocks} from '../../game/martial.js';
 import {icon} from '../art.js';
@@ -27,6 +28,7 @@ function effect(id,skill){
   return 'Công kích +'+skill.bonus;
 }
 export function martial(s){
+  const wardBonus=wardInheritanceBonus(s);
   const {slots,auto=defaultGroveAuto}=martialOf(s);
   const options=Object.entries(groveSkills).filter(([id])=>!['strike','dash'].includes(id)&&knowsMartial(s,id));
   const controls=slots.map((id,index)=>{
@@ -38,10 +40,11 @@ export function martial(s){
   const cards=Object.entries(groveSkills).map(([id,skill])=>{
     const learned=knowsMartial(s,id),unlock=martialUnlocks[id];
     const ready=unlock?.check(s);
-    return '<article class="panel martial-card"><header>'+icon(skill.icon)+'<h2>'+skill.name+'</h2></header><p>'+skillDescriptions[id]+'</p>'+
+    return '<article class="panel martial-card"><header>'+icon(skill.icon)+'<h2>'+skill.name+'</h2></header><p>'+skillDescriptions[id]+
+      (id==='ward'&&wardBonus?' Thủy Tức tăng thời gian hiệu lực lên '+seconds(skill.duration+wardBonus)+'.':'')+'</p>'+
       '<dl><div><dt>Tầm</dt><dd>'+reach(id,skill)+'</dd></div><div><dt>Hiệu quả</dt><dd>'+effect(id,skill)+'</dd></div>'+
       '<div><dt>Linh lực</dt><dd>'+(skill.cost??0)+'</dd></div><div><dt>Hồi chiêu</dt><dd>'+(id==='strike'?'Theo nhịp chém':seconds(skill.cooldown))+'</dd></div></dl>'+
-      '<p class="detail">'+(unlock?.text??'Võ học khởi đầu')+'</p>'+
+      '<p class="detail">'+cultivationPaths[skill.path]+' · '+(unlock?.text??'Võ học khởi đầu')+'</p>'+
       (learned?'<strong class="martial-learned">'+icon('check')+' Đã học</strong>':
         button(ready?'Lĩnh ngộ':'Chưa mở','martialLearn','data-id="'+id+'" '+(ready?'class="primary"':'disabled')))+
       '</article>';

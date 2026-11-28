@@ -1,11 +1,14 @@
+import {chronicleOf,eventRecord} from './exploration.js';
 import {knowsMartial} from './martial.js';
 import {groveEncounters,groveEnemies,groveSkills} from './content.js';
 import {character,inventory} from './character.js';
 import {today} from './tasks.js';
 
 export const groveKind=s=>s.groveBattle?.kind??'patrol';
+const canTrialFromSluice=s=>!!chronicleOf(s).places.sluice&&eventRecord(s,'inheritance')?.node==='seal';
 export const canChallengeGrove=(s,kind)=>kind==='patrol'||
-  kind==='elite'&&!!s.grants['grove:wolf']&&!!s.grants['grove:wraith']||
+  kind==='elite'&&(!!s.grants['grove:wolf']&&!!s.grants['grove:wraith']||
+    canTrialFromSluice(s))||
   kind==='king'&&!!s.grants['grove:elite'];
 export const groveActions=new Set(['groveEnter','groveSpend','groveDefeat','groveLeave']);
 export function applyGrove(s,action,d,id){
@@ -13,13 +16,16 @@ export function applyGrove(s,action,d,id){
     if(s.battle||!inventory(s).includes(s.equipped.weapon))throw Error('Kết thúc ải theo lượt và trang bị kiếm trước khi vào Thanh Trúc Lâm.');
     const kind=action.kind??'patrol';
     if(!canChallengeGrove(s,kind))throw Error('Hãy hoàn thành thử thách trước ở bãi trúc.');
-    s.groveBattle={id:id(),...(kind==='patrol'?{}:{kind})};
+    const fromSluice=action.origin==='sluice';
+    if(fromSluice&&(kind!=='elite'||!canTrialFromSluice(s)))throw Error('Hãy đọc dấu bên phiến đá trước.');
+    s.groveBattle={id:id(),...(kind==='patrol'?{}:{kind}),...(fromSluice?{origin:'sluice'}:{})};
     return 'Đã vào Thanh Trúc Lâm · '+groveEncounters[kind].name+'.';
   }
   if(!s.groveBattle||s.groveBattle.id!==action.id)return null;
   if(action.type==='groveLeave'){
+    const returnToSluice=s.groveBattle.origin==='sluice';
     delete s.groveBattle;
-    return 'Đã trở về Thôn Khởi Nguyên.';
+    return returnToSluice?'Đã trở về phiến đá giữ dòng.':'Đã trở về Thôn Khởi Nguyên.';
   }
   if(s.battle)throw Error('Một trận theo lượt đang diễn ra.');
   if(action.type==='groveSpend'){

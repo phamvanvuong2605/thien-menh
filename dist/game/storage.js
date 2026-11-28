@@ -3,7 +3,7 @@ import {validRealm} from './realms.js';
 import {validMartial} from './martial.js';
 import {validFocusGrant,validateFocus} from './focus-save.js';
 import {canWear} from './identity.js';
-import {avatars,enemies,fields,groveEnemies,items} from './content.js';
+import {avatars,enemies,fields,groveEncounters,groveEnemies,items} from './content.js';
 import {fresh} from './engine.js';
 import {inventory} from './character.js';
 import {safeId,validDay} from './tasks.js';
@@ -54,7 +54,7 @@ export function decode(raw) {
     if(g.type==='focus')requireValid(/^focus:[A-Za-z0-9_-]+$/.test(key)&&g.loot===undefined&&validFocusGrant(g));
     if(g.type==='grove'){
       const enemy=key.startsWith('grove:')&&Object.hasOwn(groveEnemies,key.slice(6))?groveEnemies[key.slice(6)]:null;
-      requireValid(enemy&&g.spirit===0&&g.loot===undefined);
+      requireValid(enemy&&g.spirit===0&&g.loot===enemy.loot);
     }
     if (g.type==='battle') {
       const match=/^battle:([0-3])$/.exec(key);
@@ -67,7 +67,8 @@ export function decode(raw) {
   requireValid(validChronicle(s));
   for (const [slot,item] of Object.entries(s.equipped)) requireValid(inventory(s).includes(item) && items[item].slot===slot);
   validateFocus(s,requireValid);
-  requireValid(s.groveBattle===undefined||(s.profile&&object(s.groveBattle)&&id(s.groveBattle.id)));
+  requireValid(s.groveBattle===undefined||(s.profile&&object(s.groveBattle)&&id(s.groveBattle.id)&&(s.groveBattle.kind===undefined||Object.hasOwn(groveEncounters,s.groveBattle.kind))&&
+    (s.groveBattle.origin===undefined||s.groveBattle.origin==='sluice'&&s.groveBattle.kind==='elite')));
   requireValid(s.battle===null || (object(s.battle) && int(s.battle.i,0,enemies.length-1) &&
     int(s.battle.hp,1) && int(s.battle.enemyHp,1,enemies[s.battle.i].hp) && int(s.battle.attack,1) &&
     int(s.battle.defense) && int(s.battle.turn) && str(s.battle.message,300)));

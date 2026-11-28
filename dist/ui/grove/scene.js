@@ -16,8 +16,8 @@ function setPressed(node,value){
 }
 
 export function mountGrove(root,options){
-  const {stats,martial,style,outfit,blocked,onGesture,onSpend,onDefeat,onLeave,onCue}=options;
-  const f=createGroveFight(stats);
+  const {stats,kind,martial,style,outfit,blocked,onGesture,onSpend,onDefeat,onLeave,onCue}=options;
+  const f=createGroveFight(stats,kind);
   const skillKeys=Object.fromEntries((martial?.slots??baseSlots).map((id,index)=>[String(index+1),id]));
   skillKeys[' ']='dash';
   const settings=martial?.auto??defaultGroveAuto;
@@ -30,7 +30,7 @@ export function mountGrove(root,options){
   const result=display('result'),outcome=display('outcome'),resultBody=display('result-body'),status=display('status');
   const keys=new Set(),pointers=new Map(),fx=[];
   const unrecorded=new Set(),awards=new Map();
-  let last=null,raf=0,clock=0,autoUntil=0,freeze=0,camera,aim=null,action=null,leaving=false,destroyed=false;
+  let last=null,raf=0,clock=0,autoUntil=0,freeze=0,camera,follow,aim=null,action=null,leaving=false,destroyed=false;
   const say=message=>setText(status,message);
   const paused=()=>document.hidden||blocked();
   const movement=()=>{
@@ -120,7 +120,7 @@ export function mountGrove(root,options){
     const bounds=canvas.getBoundingClientRect();
     const x=(event.clientX-bounds.left-camera.left)/camera.scale;
     const y=(event.clientY-bounds.top-camera.top)/camera.scale;
-    const foe=f.foes.filter(unit=>unit.hp&&Math.abs(x-unit.x)<(unit.id==='wolf'?57:67)&&y<unit.y+18&&y>unit.y-(unit.id==='wolf'?94:127)).sort((a,b)=>b.y-a.y)[0];
+    const foe=f.foes.filter(unit=>unit.hp&&Math.abs(x-unit.x)<(unit.id==='wraith'||unit.id==='king'?72:58)&&y<unit.y+18&&y>unit.y-(unit.id==='wraith'||unit.id==='king'?127:94)).sort((a,b)=>b.y-a.y)[0];
     aim=foe?null:{x,y};
     if(foe)targetGrove(f,foe.id);
   }
@@ -140,13 +140,15 @@ export function mountGrove(root,options){
     setText(spirit,f.hero.spirit);
     setPressed(auto,f.auto);
     setText(auto.querySelector('span'),f.auto?' Bật':' Tắt');
-    auto.disabled=!!f.outcome;
+    auto.disabled=!!f.outcome||f.hero.hp/f.hero.maxHp<=.23;
     for(const button of targets){
       const foe=f.foes.find(row=>row.id===button.dataset.groveTarget);
       button.querySelector('progress').value=foe.hp;
       button.disabled=!foe.hp||!!f.outcome;
       setPressed(button,f.target===foe.id);
       updateStatuses(button,foe);
+      setText(button.querySelector('[data-grove-tell]'),foe.wind?.name??
+        (foe.exposed>f.time?'Hở thế':foe.id==='king'&&foe.phase===2?'Giai đoạn II':''));
     }
     for(const button of buttons){
       const id=button.dataset.groveSkill;
@@ -164,10 +166,15 @@ export function mountGrove(root,options){
       if(cue)onCue(cue);
       const {moving,detail}=document.documentElement.dataset;
       if(event.kind==='hit'&&event.heavy&&moving!=='false'&&detail!=='light')freeze=.036;
+      if(event.kind==='counter-open')say('Đã né · Kiếm kích hoặc Lạc Diệp Trảm để phản công.');
+      if(event.kind==='counter')say('Phản công trúng · +4 sát thương.');
+      if(event.kind==='interrupt')say('Đã cắt đòn chuẩn bị.');
+      if(event.kind==='phase')say('Giai đoạn II · Vòng Chấn Sơn để hở tâm vòng.');
+      if(event.kind==='auto-low')say('Đã dừng tự chiến vì sinh mệnh thấp.');
       if(event.kind==='defeat')void saveDefeat(event.id);
       if(!['victory','fallen'].includes(event.kind))continue;
       outcome.textContent=f.outcome==='victory'?'Bãi trúc đã yên':'Cần dưỡng sức';
-      resultBody.textContent=f.outcome==='victory'?'Đã hạ cả hai đối thủ. Trở về cổng làng để tiếp tục hành trình.':'Trở về làng để hồi sinh mệnh. Phần thưởng đã ghi vẫn được giữ.';
+      resultBody.textContent=f.outcome==='victory'?'Đã vượt qua lượt thách đấu. Hãy trở về để tiếp tục hành trình.':'Rời bãi để hồi sinh mệnh. Phần thưởng đã ghi vẫn được giữ.';
       result.hidden=false;
       result.querySelector('button').focus({preventScroll:true});
     }
@@ -199,14 +206,18 @@ export function mountGrove(root,options){
           ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
           const impact=full&&animated&&fx.find(event=>['hit','hurt'].includes(event.kind)&&event.heavy&&clock-event.stamp<.20);
           const kick=impact?Math.sin((clock-impact.stamp)*85)*3*(1-(clock-impact.stamp)/.20):0;
-          camera=groveCamera(width,height,f.hero,kick);
+          follow??={x:f.hero.x,y:f.hero.y};
+          const smoothing=animated?1-Math.exp(-dt*13):1;
+          follow.x+=(f.hero.x-follow.x)*smoothing;
+          follow.y+=(f.hero.y-follow.y)*smoothing;
+          camera=groveCamera(width,height,follow,kick);
           drawGrove(ctx,width,height,camera,f,{style,outfit},fx,clock,{full,animated,aim});
         }
       }
     }else clearInput();
     raf=requestAnimationFrame(frame);
   }
-  warmGrove(style,outfit);
+  warmGrove(style,outfit,false,f.kind);
   root.addEventListener('click',click);
   root.addEventListener('pointerdown',pointerdown);
   root.addEventListener('lostpointercapture',pointerend);

@@ -12,7 +12,7 @@ export function createGroveFight(stats,kind='patrol'){
   return {
     kind,time:0,outcome:'',target:'',auto:false,projectiles:[],events:[],
     hero:{...groveStart,hp:stats.hp,maxHp:stats.hp,attack:stats.attack,defense:stats.defense,speed:stats.speed,
-      radius:13,spirit:stats.spirit,face:vector(1,-1),move:false,gait:0,action:null,hit:0,status:{},dash:null,chain:null,buffered:false,
+      radius:13,spirit:stats.spirit,wardBonus:stats.wardBonus??0,face:vector(1,-1),move:false,gait:0,action:null,hit:0,status:{},dash:null,chain:null,buffered:false,
       cooldown:{strike:0,gale:0,ward:0,dash:0}},
     foes:groveEncounters[kind].foes.map(id=>{
       const details=groveEnemies[id];
@@ -77,7 +77,7 @@ export function useGrove(f,id,input=calm,aim){
     h.action=null;h.dash={ends:f.time+skill.duration,face,trail:f.time+.045};
     h.face=face;effect(f,'dash',h);
   }else if(id==='ward'){
-    applyStatus(h,'ward',f.time,skill.duration);effect(f,'ward',h);
+    applyStatus(h,'ward',f.time,skill.duration+h.wardBonus);effect(f,'ward',h);
   }else{
     const point=groveCastPoint(f,id,aim);
     const manualGale=id==='gale'&&Number.isFinite(aim?.x)&&Number.isFinite(aim?.y)&&metric(h,aim)>.01;

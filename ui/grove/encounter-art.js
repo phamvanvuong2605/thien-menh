@@ -18,13 +18,15 @@ function reserveSign(ctx){
   ctx.strokeStyle='#756244';ctx.lineWidth=1;ctx.strokeRect(9,-27,20,11);
 }
 export function drawEncounter(ctx,spot,near,clock,{full,animated}){
+  const sluice=spot.id==='sluice';
   const bank=spot.id==='stream', emptyBank=bank&&spot.node==='helped';
   const quiet=spot.id==='quiet', herbs=spot.id==='herbs', picked=spot.node==='harvested';
   const img=emptyBank||quiet?scenery('rock'):cinematic(spot.art);
-  const height=bank?emptyBank?30:67:herbs?picked?24:38:quiet?32:86;
+  const height=bank?emptyBank?30:67:herbs?picked?24:38:quiet?32:sluice?49:86;
   if(full){
     if(herbs&&!picked)pool(ctx,0,-14,36,22,'#b8d98f',.22);
     if(spot.id==='stele')pool(ctx,-4,-55,39,62,'#ffe2a0',.15);
+    if(sluice)pool(ctx,0,-12,36,18,'#9bdccc',.17);
     if(quiet)pool(ctx,-14,-3,42,15,'#e6dfac',.18);
   }
   if(ready(img)){
@@ -34,6 +36,11 @@ export function drawEncounter(ctx,spot,near,clock,{full,animated}){
   }
   if(herbs&&!picked&&full)planted(ctx,clock,animated);
   if(spot.node==='reserved')reserveSign(ctx);
+  if(sluice&&near){
+    const wave=animated?Math.sin(clock*2)*3:0;
+    ctx.strokeStyle='#a4d6bbad';ctx.lineWidth=1.2;ctx.beginPath();
+    ctx.ellipse(12,0,21+wave,5,0,.1,Math.PI*.87);ctx.stroke();
+  }
   if(near){
     const pulse=full&&animated?.12*Math.sin(clock*3):0;
     ctx.strokeStyle=spot.known?'#9bd6b9':'#f0ce8e';ctx.lineWidth=1.55;

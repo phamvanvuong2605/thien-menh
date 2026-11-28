@@ -1,5 +1,6 @@
+import {inheritanceOf} from '../game/inheritance.js';
 import {encounterClues,encounters,explorationPlaces,encounterResidents,relationshipMoments} from '../game/content.js';
-import {chronicleOf,eventNode,knownClues} from '../game/exploration.js';
+import {availableOffer,chronicleOf,eventNode,knownClues,pendingWith} from '../game/exploration.js';
 import {relationshipRank} from '../game/relationships.js';
 import {groveSize} from '../game/grove-map.js';
 import {trailEntry} from '../game/trail-layout.js';
@@ -52,9 +53,9 @@ export function explorationJournal(state){
     const place=explorationPlaces[id];
     return '<li><b>'+place.name+'</b> <time datetime="'+at+'">'+time(at)+'</time><p>'+place.detail+'</p></li>';
   }).join('');
-  const traveled=ordered(events).map(([id,{trail}])=>{
+  const renderEvents=rows=>rows.map(([id,{trail}])=>{
     const event=encounters[id],node=eventNode(state,id),waiting=node.choices;
-    const summary=waiting?(node.away??'Cuộc gặp còn dang dở. Có thể quay lại địa điểm.'):'Đã ghi lại kết quả.';
+    const summary=waiting?(node.lead??node.away??'Cuộc gặp còn dang dở. Có thể quay lại địa điểm.'):'Đã ghi lại kết quả.';
     const choices=trail.map(step=>{
       const choice=event.nodes[step.node].choices[step.choice];
       return '<li><b>'+choice.label+'</b><p>'+choice.world+'</p></li>';
@@ -62,7 +63,30 @@ export function explorationJournal(state){
     return '<li><b>'+event.name+'</b><small class="chronicle-status">'+(waiting?'Đang dang dở':'Đã khép lại')+'</small><p>'+summary+'</p>'+
       (choices?'<ol class="chronicle-choices">'+choices+'</ol>':'')+'</li>';
   }).join('');
-  const notes=[...knownClues(state)].map(id=>'<li><b>'+encounterClues[id].title+'</b><p>'+encounterClues[id].text+'</p></li>').join('');
+  const rows=ordered(events);
+  const ongoing=renderEvents(rows.filter(([id])=>!!eventNode(state,id).choices));
+  const completed=renderEvents(rows.filter(([id])=>!eventNode(state,id).choices));
+  const discoveredClues=knownClues(state);
+  const av=availableOffer(state,'inheritance');
+  const canPrepare=!events.inheritance&&places.stream&&['water-oath','lost-keeper'].some(id=>discoveredClues.has(id));
+  const invitation=av||canPrepare?'<li><b>Dấu vết người giữ nước</b><p>'+
+    (av?'Đưa ghi chép ở bia và chuyện bên suối cho Trưởng làng An.':'An có thể đối chiếu khi bạn đã ghi một mục tiêu hoàn thành, xác nhận 10 phút tập trung hoặc bước vào Luyện Khí.')+
+    '</p></li>':'';
+  const gifts=inheritanceOf(state).map(gift=>'<li><b>'+gift.name+'</b><p>'+gift.effect+'</p></li>').join('');
+  const traced={
+    'water-path':'Theo dấu của Tạ Vân lên triền có bia. Hỏi Trưởng làng An nếu văn tự khó đọc.',
+    'safe-crossing':'Qua cầu đá, tìm dấu vết cũ quanh dòng nước rồi đối chiếu với bia.',
+    'water-oath':'Gặp Trưởng làng An sau khi đã ghé bờ suối. Ông còn giữ sổ chia lượt.',
+    'lost-keeper':'Đưa lời kể và những gì đã thấy bên suối cho Trưởng làng An.',
+    'water-measure':'Từ cầu đá, nhìn về bờ phía ngã rẽ. Chú ý phiến đá thấp bên lối đi.'
+  };
+  const resolvedWater=!!eventNode(state,'inheritance').inheritance;
+  const notes=[...discoveredClues].map(id=>{
+    const clue=encounterClues[id],lead=traced[id];
+    if(!lead)return '<li><b>'+clue.title+'</b><p>'+clue.text+'</p></li>';
+    return '<li><details class="clue-note"><summary>'+clue.title+'</summary><p>'+clue.text+
+      '</p><p>'+ (resolvedWater?'Đã đối chiếu trong chuỗi Người giữ nước.':lead)+'</p></details></li>';
+  }).join('');
   const people=ordered(npcs).map(([id,record])=>{
     const person=encounterResidents[id];
     const moments=ordered(record.moments).map(([key,at])=>
@@ -70,9 +94,11 @@ export function explorationJournal(state){
     return '<li class="chronicle-person"><img src="/assets/cinematic/'+person.portrait+'-portrait.webp" width="56" height="68" alt="" loading="lazy">'+
       '<div><b>'+person.name+'</b><small class="chronicle-status">'+relationshipRank(record)+'</small><p>'+person.role+
       '<br>Gặp lần đầu <time datetime="'+record.first+'">'+time(record.first)+'</time></p>'+
+      (pendingWith(state,id).length?'<small class="chronicle-status">Có chuyện để trao đổi</small>':'')+
       (moments?'<ul>'+moments+'</ul>':'')+'</div></li>';
   }).join('');
   return '<section class="panel block chronicle" aria-labelledby="chronicle-heading"><h2 id="chronicle-heading">Thiên Địa Ký</h2>'+
-    (visited||people?'<div class="chronicle-pages">'+list('Kỳ ngộ',traveled)+list('Manh mối',notes)+list('Dấu chân',visited)+list('Nhân duyên',people)+'</div>':
+    (visited||people?'<div class="chronicle-pages">'+list('Đang theo dấu',invitation+ongoing)+list('Truyền thừa đã nhận',gifts)+
+      list('Manh mối và hướng điều tra',notes)+list('Kỳ ngộ đã khép lại',completed)+list('Dấu chân',visited)+list('Nhân duyên',people)+'</div>':
       prose('Trang đầu','Ghé cổng làng và chọn Dạo Thanh Trúc Lâm để ghi lại những dấu chân đầu tiên.'))+'</section>';
 }

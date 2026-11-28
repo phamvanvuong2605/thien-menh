@@ -1,9 +1,9 @@
 import {groveAtlas} from './exploration-map.js';
 import {trailEntry} from '../game/trail-layout.js';
-import {character} from '../game/character.js';
+import {character,inventory} from '../game/character.js';
 import {realmRank} from '../game/realms.js';
 import {outfitOf} from '../game/identity.js';
-import {encounterClues,encounterResidents,encounters,explorationPlaces} from '../game/content.js';
+import {encounterClues,encounterResidents,encounters,explorationPlaces,inheritances} from '../game/content.js';
 import {canDiscover,chronicleOf,eventNode,eventRecord,meetsCondition} from '../game/exploration.js';
 import {art,heroSrc,icon} from './art.js';
 import {bar,button,esc} from './markup.js';
@@ -46,17 +46,25 @@ export function encounterDialog(state,id,site='forest',{found=false,resolved=fal
       (allowed?'': ' disabled')+(choice.hint?' title="'+esc(choice.hint)+'"':''))+
       (choice.hint&&!allowed?'<small>'+esc(choice.hint)+'</small>':'');
   }).join(''):'';
+  const words=node.variants?.find(variant=>meetsCondition(state,variant.when))?.text??node.text;
   const step=current.trail.at(-1);
   const outcome=step?event.nodes[step.node].choices[step.choice]:null;
   const clues=outcome?.clues??[];
+  const learned=node.inheritance?inheritances[node.inheritance]:null;
+  const trial=site==='forest'&&node.challenge&&!state.grants['grove:'+node.challenge];
+  const equipped=inventory(state).includes(state.equipped.weapon);
+  const trialButton=trial?button('Đến bãi trúc thử sức với Tinh Anh','grove-inheritance',equipped?'':'disabled'):'';
+  const trialHint=trial&&!equipped?'<small>Có thể đọc rãnh ngay. Hãy trang bị kiếm nếu muốn thử sức.</small>':'';
   const receipt=resolved&&outcome?.reward?.spirit?'<p class="encounter-receipt">'+icon('spirit')+'<b>+'+outcome.reward.spirit+' linh lực</b></p>':'';
+  const inheritanceNote=learned?'<aside class="encounter-discovery inheritance-award">'+icon('crest')+
+    '<div><b>Đã lĩnh ngộ '+learned.name+'</b><p>'+learned.effect+'</p></div></aside>':'';
   return '<article class="encounter-dialog" data-scene-event="'+id+'" data-scene-site="'+site+'" data-scene-node="'+current.node+
     '" aria-labelledby="encounter-heading">'+portrait+'<div><span class="eyebrow">'+event.kind+'</span>'+
     (found?'<p class="encounter-recorded">'+icon('pin')+'<span>Đã ghi vào Thiên Địa Ký</span></p>':'')+
     '<h2 id="encounter-heading" tabindex="-1">'+event.name+'</h2>'+(speaker?'<p class="speaker">'+speaker.name+' <span>· '+speaker.role+'</span></p>':'')+
-    '<p>'+esc((node.at??'forest')===site||!node.away?node.text:node.away)+'</p>'+receipt+
+    '<p>'+esc((node.at??'forest')===site||!node.away?words:node.away)+'</p>'+receipt+inheritanceNote+
     (clues.length?'<aside class="encounter-discovery">'+icon('pin')+'<div>'+clues.map(clue=>'<p><b>'+encounterClues[clue].title+'</b><br>'+encounterClues[clue].text+'</p>').join('')+'</div></aside>':'')+
-    '<div class="encounter-choices">'+options+button(options?'Rời đi, có thể quay lại':'Tiếp tục','close')+'</div></div></article>';
+    '<div class="encounter-choices">'+options+trialButton+trialHint+button(options?'Rời đi, có thể quay lại':'Tiếp tục','close')+'</div></div></article>';
 }
 
 export function visibleSpots(state){

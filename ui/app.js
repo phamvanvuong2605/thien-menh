@@ -243,7 +243,8 @@ function mountExploreView(){
   }
 }
 function mountGroveView(){
-  const id=state.groveBattle.id;
+  const {id,origin}=state.groveBattle;
+  const leaveTo=origin==='sluice'?'explore':'home';
   groveId=id;
   const record=action=>atomically(()=>{
     const saved=read(localStorage);
@@ -260,7 +261,7 @@ function mountGroveView(){
       onGesture:()=>sound(true),onCue:cue,
       onSpend:async skill=>character((await record({type:'groveSpend',skill})).state).spirit,
       onDefeat:async enemy=>(await record({type:'groveDefeat',enemy})).message,
-      onLeave:()=>dispatch({type:'groveLeave',id},'home')
+      onLeave:()=>dispatch({type:'groveLeave',id},leaveTo)
     });
     window.scrollTo(0,0);
     const heading=main.querySelector('h1');
@@ -470,7 +471,15 @@ document.addEventListener('click',async event=>{
       return navigate('martial');
     case 'martialLearn': return dispatch({type:action,id});
     case 'resident-event':
-      if(dialog.open&&screen==='home'&&pendingWith(state,target).includes(id))showEncounter(id,target);
+      if(!dialog.open||screen!=='home'||!pendingWith(state,target).includes(id))return;
+      if(!eventRecord(state,id)&&!await dispatch({type:'encounterOpen',id,site:target}))return;
+      if(dialog.open&&eventRecord(state,id))showEncounter(id,target);
+      return;
+    case 'grove-inheritance':
+      if(!dialog.open||screen!=='explore'||button.disabled)return;
+      button.disabled=true;
+      if(await dispatch({type:'groveEnter',kind:'elite',origin:'sluice'},'grove'))dialog.close();
+      else button.disabled=false;
       return;
     case 'trail-atlas':
       if(screen==='explore')modal(explorationAtlas(state,walkPosition??trailEntry)+

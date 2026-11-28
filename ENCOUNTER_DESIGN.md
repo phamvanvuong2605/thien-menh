@@ -24,3 +24,20 @@ Mã xử lý so trạng thái gặp hiện tại với nút từ giao diện tr�
 - Cho cư dân có quan điểm riêng, chuyện đời và những thay đổi có thể ghi nhớ qua mỗi lần gặp. [Stardew Valley](https://www.stardewvalley.net/about/).
 - Dùng hậu quả quan sát được và nội dung tiếp nối cho từng lựa chọn chính. [Baldur’s Gate 3](https://baldursgate3.game/news/community-update-25-ain-t-no-party-like-a-withers-party_100).
 - Thay lời chào dựa trên điều người chơi đã làm và những cuộc đối thoại đã diễn ra. [Hades](https://www.supergiantgames.com/blog/hades-updates/).
+
+## 0.3.5b · Truyền thừa của Người giữ nước
+
+Tiểu cơ duyên gồm những cuộc gặp và phần thưởng ngắn đã có. Trung cơ duyên Người giữ nước dùng một chuỗi điều tra với kết quả bền vững. Đại cơ duyên mở hướng phát triển và truyền thừa dài hạn thuộc lộ trình.
+
+Đã ghé bờ suối và có **Lời ước chia nước** hoặc lời kể **Người sửa máng vô danh** thì có thể đưa ghi chép cho Trưởng làng An, sau một mục tiêu có ghi nhận, 10 phút tập trung đã xác nhận hoặc Luyện Khí. An dùng lời thoại riêng nếu đã hỏi Tạ Vân về đường giữ nước hoặc biết lối nước cạn. Chỉ dấu tiếp theo được đánh dấu trong Thiên Địa Ký. Có thể điều tra ngay với những lựa chọn đã lưu của phiên trước, kể cả đã rời bờ suối.
+
+| Cách giải quyết | Kết quả |
+| --- | --- |
+| Đọc rãnh | Ghi thứ tự mở máng theo lời ước và dẫn lượt đầu cho ruộng mới gieo. An ghi lại cách mở máng. |
+| Thử sức | Vào bãi trúc từ phiến đá, vượt Tinh Anh rồi trở lại ghi chứng tích. Chiến thắng Tinh Anh đã ghi cũng đủ bằng chứng. An ghi chuyện người canh lối. |
+
+Cả hai mở cùng **Thủy Tức**, một truyền thừa Thể đạo tăng Hộ Thể từ 1,35 lên 1,80 giây. Mỗi lựa chọn tặng một manh mối và mốc gặp gỡ khác nhau. Chọn đọc rãnh đủ để lĩnh ngộ. Lượt chiến đấu đóng theo cơ chế cũ và giữ vị trí khi quay về phiến đá trong phiên chơi hiện tại.
+
+Dữ liệu hội thoại có bậc cơ duyên, nơi bắt đầu, điều kiện, các bước, kết quả và khóa truyền thừa. Có thể đọc lại kết quả đã ghi. Nút lựa chọn và phần thưởng dùng ID ổn định, nên việc tải lại hay bấm lặp không phát thêm thưởng.
+
+Tham khảo cách gắn cơ duyên với lựa chọn trên đường tu luyện và cho nhiều hệ thống cùng đóng góp vào căn cơ. [Tale of Immortal](https://store.steampowered.com/app/1468810/Tale_of_Immortal/) · [Amazing Cultivation Simulator](https://store.steampowered.com/app/955900/Amazing_Cultivation_Simulator/)

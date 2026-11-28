@@ -124,3 +124,10 @@ Tạ Vân, bia cổ và vạt cây có kết quả lưu theo lựa chọn. Giúp
 Từ cổng làng, lối dạo đi qua sườn đất hẹp đến một ngã rẽ. Nhánh tây qua cầu đá tới bờ suối dưới cây cổ thụ. Nhánh bắc men vách đến nền di tích và bia. Nhánh đông luồn qua trúc tới vạt linh thảo và chỗ nghỉ kín gió. Cổng làng có lối vào bãi giao chiến với nhãn cảnh báo riêng.
 
 Đi bộ bằng bàn phím hoặc bấm vào đường để tự tìm lối. Khi tới đủ gần và có đường tiếp cận, nút tương tác xuất hiện. Lần phát hiện đầu tiên hiện dấu ghi vào Thiên Địa Ký. Sổ hành trình, Tập trung, Nhật ký và bản đồ mở ngay trên lối dạo, giữ nhân vật ở chỗ đang đứng.
+
+## Phiên 0.3.5 · Chiều sâu trong hai khu vực
+
+Bãi giao chiến có tuần rừng, lượt Tinh Anh và Thanh Lang Vương. Đọc hình báo đòn là cơ sở để chọn né, Hộ Thể hay khống chế. Người chơi đã có thành quả thực tế và mở khám phá có thể học Thủy Tức qua câu chuyện bên dòng nước. Kỹ năng làm dày thêm lựa chọn chiến đấu mà vẫn giữ được giá trị của điều tra và nhân duyên.
+
+- [Thiết kế chiến đấu](COMBAT_DESIGN.md)
+- [Thiết kế cơ duyên](ENCOUNTER_DESIGN.md)

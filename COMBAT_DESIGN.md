@@ -19,3 +19,10 @@ Kiếm kích có ba nhịp ra đòn, cửa sổ giữ chuỗi và đệm lượt
 Thanh Lang tuần tra và dạt sườn khi vồ hụt. Trúc Lâm Yêu di chuyển chậm, xen Quật Rễ quanh thân. Tinh Anh vận dụng Rượt Trúc, báo một đường lao, rồi để hở thế. Thanh Lang Vương đổi giai đoạn ở nửa sinh mệnh. Vòng Chấn Sơn báo hình vành, cho phép đứng sát tâm hoặc chạy ra ngoài. Viền vàng cho biết đòn này không bị ngắt bằng choáng. Tự chiến giữ lựa chọn chiêu đã lưu, dừng dưới 23% sinh mệnh, khi mất tiêu điểm hoặc khi người chơi giành lại điều khiển.
 
 Thắng Tinh Anh trao Ngọc Trúc, thắng Thanh Lang Vương trao Áo Huyền Lâm, đều là trang bị đã có công dụng. Tiến độ tuần rừng cũ mở lượt Tinh Anh. Mỗi lượt ghi EXP, linh thạch và trang bị một lần. Thua hoặc rời trận có thể thử lại và giữ thành tựu ngoài trận.
+
+## Tham khảo nguyên lý
+
+- Đọc hình báo, nhịp phản công và chức năng khống chế để tạo quyết định trong trận. [Lost Ark Academy](https://www.playlostark.com/en-us/news/articles/lost-ark-academy-etiquette)
+- Tách bản sắc quái và phản hồi sát thương bằng chuyển động, âm thanh và dấu hiệu dễ đọc. [Diablo IV](https://news.blizzard.com/en-us/article/23189677/diablo-iv-feature-overview)
+- Tạo nhiều tình huống từ một nhóm kỹ năng nhỏ. [Hades](https://www.supergiantgames.com/blog/hades-faq/)
+- Dùng chuyển giai đoạn và vị trí an toàn để thử kỹ năng. [Path of Exile 2](https://store.steampowered.com/app/2694490/Path_of_Exile_2/)

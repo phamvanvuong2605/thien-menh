@@ -31,6 +31,7 @@ const effectTag=id=>{
 export function grove(s){
   const c=character(s),martial=martialOf(s);
   const kind=groveKind(s);
+  const returnText=s.groveBattle?.origin==='sluice'?'Về phiến đá':'Về làng';
   const roster=groveEncounters[kind].foes.map(key=>{
     const v=groveEnemies[key];
     return '<button type="button" data-grove-target="'+key+'" aria-pressed="false"><span>'+v.name+'</span><progress aria-label="Sinh mệnh '+v.name+'" value="'+v.hp+'" max="'+v.hp+'"></progress>'+effectTag('stun')+effectTag('slow')+'<small data-grove-tell></small></button>';
@@ -51,11 +52,11 @@ export function grove(s){
     '<div><strong>'+esc(s.profile.name)+'</strong><div class="grove-hp"><progress data-grove-hp value="'+c.hp+'" max="'+c.hp+'" aria-label="Sinh mệnh"></progress><span data-grove-health>'+c.hp+' / '+c.hp+'</span></div>'+
     '<small>Linh lực <b data-grove-spirit>'+c.spirit+'</b><span> · Cấp '+c.level+'</span></small><small class="grove-rank">'+realmRank(s)+'</small><div data-grove-hero-effects>'+effectTag('ward')+'</div></div></div>'+
     '<div class="grove-roster" aria-label="Chọn mục tiêu">'+roster+'</div></div>'+
-    '<div class="grove-utility"><button type="button" data-grove-auto title="'+autoModes[(martial.auto??defaultGroveAuto).mode]+'" aria-pressed="false" >Tự chiến<span> Tắt</span></button><button type="button" data-grove-back>Về làng</button></div>'+
+    '<div class="grove-utility"><button type="button" data-grove-auto title="'+autoModes[(martial.auto??defaultGroveAuto).mode]+'" aria-pressed="false" >Tự chiến<span> Tắt</span></button><button type="button" data-grove-back>'+returnText+'</button></div>'+
     '<div class="grove-touch" aria-label="Điều khiển di chuyển">'+
     [['up','lên','↑'],['left','trái','←'],['down','xuống','↓'],['right','phải','→']].map(([id,label,mark])=>
       '<button type="button" data-grove-dir="'+id+'" aria-label="Di chuyển '+label+'">'+mark+'</button>').join('')+'</div>'+
-    '<div class="grove-result panel" data-grove-result hidden><h2 data-grove-outcome></h2><p data-grove-result-body></p><button type="button" class="primary" data-grove-back>Về Thôn Khởi Nguyên</button></div>'+
+    '<div class="grove-result panel" data-grove-result hidden><h2 data-grove-outcome></h2><p data-grove-result-body></p><button type="button" class="primary" data-grove-back>'+returnText+'</button></div>'+
     '</div><div class="grove-controls"><div class="grove-skills" aria-label="Kỹ năng chiến đấu">'+actions+'</div>'+
     '<p class="grove-hint">WASD hoặc phím mũi tên để di chuyển. Bấm liên tiếp Kiếm kích để nối ba đòn. Chọn đối thủ hoặc chọn điểm đất để nhắm pháp thuật. Rời vùng đỏ hoặc dùng Thanh Vân Bộ để né. Di chuyển hoặc ra chiêu để giành lại điều khiển từ tự chiến.</p>'+
     '<p class="grove-status" data-grove-status role="status"></p></div></section>';

@@ -72,3 +72,13 @@ Mô phỏng dùng giao dịch thêm và hoàn thành mục tiêu, đồng hồ t
 - Thưởng cột mốc là chênh lệch giữa các phần ngân sách đã làm tròn xuống. Trần thưởng ngày và giảm dần mục tiêu nhỏ giữ nguyên. Những mốc rất nhỏ có thể làm tròn về 0 ở một hoặc nhiều tài nguyên. Sổ hiển thị dự kiến và phần đã nhận.
 - Hoàn tác thu hồi đóng góp và mốc rơi xuống dưới chỉ tiêu. Thời lượng Bế quan đã xác nhận và linh lực đã sử dụng vẫn được ghi. Với một khoản cố định chỉ góp khi hoàn thành, thu hồi bất kỳ phần nào làm công việc chưa hoàn thành sẽ hủy lượng góp đã chốt. Sổ giữ lịch sử hoàn tác.
 - Chuyển phần còn lại sang tuần sau tạo kế hoạch mới với tiến độ ban đầu bằng 0. Tuần đã kết thúc giữ số đã làm và khoản thưởng hiện có. Phần còn lại của chỉ tiêu phần trăm được lập lại theo điểm phần trăm.
+
+## 0.3.5 · Bãi trúc và Thủy Tức
+
+| Lượt | Phần thưởng lần đầu | Đặc điểm |
+| --- | --- | --- |
+| Tinh Anh | 18 EXP, 8 linh thạch, Ngọc Trúc | Đòn lao theo đường, hở thế 1,08 giây sau đòn. |
+| Thanh Lang Vương | 30 EXP, 13 linh thạch, Áo Huyền Lâm | Đổi giai đoạn ở 50%, hở thế 1,45 giây sau Vòng Chấn Sơn. |
+| Người giữ nước | Thủy Tức qua một trong hai nhánh | +0,45 giây Hộ Thể. Mỗi nhánh có lời kể và nhân duyên riêng. |
+
+Né đúng báo đòn cho 1,15 giây phản công. Cú Kiếm kích hoặc Lạc Diệp Trảm trúng đầu tiên cộng 4 sát thương vào một đối thủ. Hở thế của Tinh Anh và thủ lĩnh cộng thêm 2 sát thương vào đòn trúng. Tự chiến dừng ở 23% sinh mệnh hoặc thấp hơn. Liên kích và đạn kiếm khí vẫn dùng công thức công kích trừ phòng ngự. Phần thưởng giao chiến lặp lại không cấp thêm tài nguyên.

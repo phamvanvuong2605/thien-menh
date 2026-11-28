@@ -174,7 +174,7 @@ export function mountGrove(root,options){
       if(event.kind==='defeat')void saveDefeat(event.id);
       if(!['victory','fallen'].includes(event.kind))continue;
       outcome.textContent=f.outcome==='victory'?'Bãi trúc đã yên':'Cần dưỡng sức';
-      resultBody.textContent=f.outcome==='victory'?'Đã vượt qua lượt thách đấu. Trở về cổng làng để tiếp tục hành trình.':'Trở về làng để hồi sinh mệnh. Phần thưởng đã ghi vẫn được giữ.';
+      resultBody.textContent=f.outcome==='victory'?'Đã vượt qua lượt thách đấu. Hãy trở về để tiếp tục hành trình.':'Rời bãi để hồi sinh mệnh. Phần thưởng đã ghi vẫn được giữ.';
       result.hidden=false;
       result.querySelector('button').focus({preventScroll:true});
     }

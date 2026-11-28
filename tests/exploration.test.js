@@ -154,3 +154,74 @@ test('bản lưu cũ đang giữ mã trận thời gian thực vẫn dùng đư�
   assert.deepEqual(found.groveBattle,previous.groveBattle);
   assert.deepEqual(found.grants,previous.grants);
 });
+
+function oldChronicle(){
+  const review=focusAtReview(traveler(),15);
+  let s=focusAction(review,'focusConfirm',{id:review.timer.id},new Date(+date+900001));
+  s=choose(discover(s,'stream'),'stream','bank','decline');
+  s=choose(discover(s,'stele'),'stele','inscription','ask');
+  s=choose(s,'stele','question','listen','elder');
+  return choose(discover(s,'herbs'),'herbs','dew','harvest');
+}
+const openInheritance=(s,site='elder')=>apply(s,{type:'encounterOpen',id:'inheritance',site},date).state;
+const chooseInheritance=(s,node,choice,site)=>choose(s,'inheritance',node,choice,site);
+
+test('bản lưu hoàn thành cả ba kỳ ngộ nối được truyền thừa, kể cả khi đã từ chối ở suối',async()=>{
+  const {inheritanceOf}=await import('../game/inheritance.js');
+  const {character}=await import('../game/character.js');
+  const {createGroveFight,useGrove,stepGroveFight}=await import('../game/grove.js');
+  const {statusTime}=await import('../game/grove-status.js');
+  const old=oldChronicle();
+  let s=decode(JSON.stringify(old));
+  assert.deepEqual([...knownClues(s)],['lost-keeper']);
+  assert.equal(openInheritance(s,'market'),s);
+  assert.equal(discover(s,'sluice'),s);
+  const ungrown={...s,seconds:0};
+  assert.equal(openInheritance(ungrown),ungrown);
+  s=openInheritance(s);
+  assert.deepEqual(decode(JSON.stringify(s)),s);
+  s=chooseInheritance(s,'council','correlate','elder');
+  assert.ok(knownClues(s).has('water-measure'));
+  assert.equal(chooseInheritance(s,'seal','read'),s,'Không được nhận kết quả từ xa trước khi khám phá.');
+  s=discover(s,'sluice');
+  assert.equal(chooseInheritance(s,'seal','prove'),s);
+  s=chooseInheritance(s,'seal','read');
+  s=chooseInheritance(s,'channel','release');
+  s=decode(JSON.stringify(s));
+  assert.deepEqual(s.grants,old.grants);
+  for(const id of ['stream','stele','herbs'])assert.deepEqual(s.chronicle.events[id],old.chronicle.events[id]);
+  assert.deepEqual(inheritanceOf(s).map(g=>g.name),['Thủy Tức']);
+  assert.equal(chooseInheritance(s,'channel','release'),s);
+  assert.match(residentGreeting(s,'elder'),/ruộng mới gieo/);
+  const f=createGroveFight(character(s));
+  assert.ok(useGrove(f,'ward'));
+  stepGroveFight(f,.1);
+  assert.ok(statusTime(f.hero,'ward',f.time)>1.68);
+  assert.equal(f.hero.spirit,character(s).spirit);
+  assert.match(inheritanceOf(s)[0].effect,/1,80 giây/);
+});
+
+test('đường thử sức dùng lượt Tinh Anh, bảo toàn bằng chứng và ghi lựa chọn một lần',async()=>{
+  const {inheritanceOf}=await import('../game/inheritance.js');
+  let s=oldChronicle();
+  s=apply(s,{type:'add',data:{title:'Đọc một bài',field:'Học tập',period:'daily',priority:'Vừa',difficulty:1}},date,()=> 'book').state;
+  s=apply(s,{type:'complete',id:'book'},date).state;
+  s=apply(s,{type:'equip',id:'sword'},date).state;
+  assert.throws(()=>apply(s,{type:'groveEnter',kind:'elite',origin:'sluice'},date),/thử thách/);
+  s=discover(chooseInheritance(openInheritance(s),'council','correlate','elder'),'sluice');
+  s=apply(s,{type:'groveEnter',kind:'elite',origin:'sluice'},date,()=> 'trial').state;
+  assert.equal(decode(JSON.stringify(s)).groveBattle.origin,'sluice');
+  const match=s.groveBattle.id;
+  assert.equal(chooseInheritance(s,'seal','prove'),s);
+  s=apply(s,{type:'groveDefeat',id:match,enemy:'elite'},date).state;
+  s=apply(s,{type:'groveLeave',id:match},date).state;
+  s=chooseInheritance(s,'seal','prove');
+  assert.ok(knownClues(s).has('water-guardian'));
+  assert.match(residentGreeting(s,'elder'),/người canh lối/);
+  assert.equal(inheritanceOf(s)[0].wardBonus,.45);
+  assert.deepEqual(decode(JSON.stringify(s)),s);
+  assert.equal(chooseInheritance(s,'seal','prove'),s);
+  const missing=structuredClone(s);
+  delete missing.grants['grove:elite'];
+  assert.throws(()=>decode(JSON.stringify(missing)),/không hợp lệ/);
+});

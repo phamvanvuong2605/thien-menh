@@ -1,13 +1,19 @@
 import {groveEnemies} from './content.js';
-import {direction,metric} from './grove-map.js';
+import {direction,metric,walkableGrove} from './grove-map.js';
 
 export function prepareThreat(foe,hero,time){
   const enemy=groveEnemies[foe.id];
   const turn=foe.attacks++;
   const line=length=>{
     const face=direction(foe,hero);
-    return {shape:'line',origin:{x:foe.x,y:foe.y},face,
-      point:{x:foe.x+face.x*length,y:foe.y+face.y*length*.72},radius:24,
+    const origin={x:foe.x,y:foe.y};
+    let point=origin;
+    for(let distance=6;distance<=length;distance+=6){
+      const next={x:foe.x+face.x*distance,y:foe.y+face.y*distance*.72};
+      if(!walkableGrove(next,3))break;
+      point=next;
+    }
+    return {shape:'line',origin,face,point,radius:24,
       ends:time+.76,name:'Rượt Trúc',heavy:true};
   };
   const circle={shape:'circle',point:{x:hero.x,y:hero.y},radius:enemy.hitRadius,

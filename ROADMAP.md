@@ -1,21 +1,17 @@
-# Lộ trình
+# Lộ trình Thiên Mệnh
 
-Đã phát triển tới 0.3.3 với Thanh Trúc Lâm, Võ học, Phàm Nhân, Luyện Khí và Dấu mạch Bạch Hoa.
+Trước mắt, chiều sâu tập trung vào **Thôn Khởi Nguyên** và **Thanh Trúc Lâm**. Tiến trình ngoài đời, tập trung, tu luyện, khám phá và nhân duyên tiếp tục mở các cơ hội khác nhau trong hai khu vực này.
 
-1. **Khởi đầu (khoảng tuần đầu)**. Thôn Khởi Nguyên có vòng lặp mục tiêu, trang bị, giao chiến và Pomodoro. Động phủ thuộc đợt tiếp theo.
-2. **Ngày 8–30**. Thanh Trúc Lâm và Vân Hải Sơn. Chế tạo, cây kỹ năng, linh thú đầu tiên, tiêu linh thạch và cân bằng tiến độ với nhiều lĩnh vực đời sống.
-3. **Ngày 31–90**. Nguyệt Ảnh Thành và Huyền Băng Cốc. Tuyến NPC, Boss nâng cao, xây dựng động phủ và thống kê mục tiêu.
-4. **Ngày 91–180**. Vạn Kiếm Sơn, Thiên Vân Đảo và Vô Tận Hải. Đột phá cảnh giới, bộ trang bị và pháp bảo.
-5. **Ngày 181–365 trở lên**. Thái Cổ Thần Vực và Thiên Mệnh Chi Địa. Thành tựu, danh hiệu, thử thách chuyên sâu và di sản.
+## Đã triển khai
 
-Các mốc là khung thiết kế nội dung. Điều kiện mở vùng dựa vào mục tiêu thực tế và tiến độ khám phá. Mỗi vùng trong lộ trình bổ sung bản sắc đồ họa, NPC, Boss, chiến lợi phẩm, điều kiện mở và bí mật riêng.
+- **0.3.4a** hoàn thiện lối dạo phân nhánh, cảnh quan, gợi ý và ba kỳ ngộ đầu.
+- **0.3.5a** hoàn thiện nhịp đánh, AI, Tinh Anh và Thanh Lang Vương trong bãi giao chiến.
+- **0.3.5b** nối manh mối cũ vào Truyền thừa của Người giữ nước và Thiên Địa Ký, với hai đường lĩnh ngộ Thủy Tức.
 
-## Cảnh giới dài hạn
+## Hướng tiếp theo trong hai khu vực
 
-Phàm Nhân và Luyện Khí đã triển khai. Các cảnh giới sau thuộc thiết kế tương lai gồm Trúc Cơ, Kim Đan, Nguyên Anh, Hóa Thần, Luyện Hư, Hợp Thể, Đại Thừa, Độ Kiếp và Phi Thăng. Mỗi lần mở cảnh giới sẽ cần thêm một cơ chế, mối liên hệ với thế giới và lựa chọn phù hợp. Công pháp, truyền thừa, nghề nghiệp và tông môn là hướng tích hợp sau.
+1. Mở các câu chuyện tiếp nối dựa trên manh mối, quan hệ và kết quả đã ghi. Cơ duyên lâu dài có thể cần nhiều lần trở lại cùng nơi khi người chơi đủ căn cơ.
+2. Xây dựng công pháp theo nhánh có hiệu quả cụ thể. Kiếm đạo, Pháp đạo, Thể đạo, Hồn đạo, Trận đạo và Ngự thú đạo là cách phân loại. Cơ hội học đến từ hành trình, có thể kết hợp nhiều đạo.
+3. Từng bước phát triển các hướng Kiếm đạo truyền thừa, Vô danh cổ kinh, Linh thú hữu duyên, Cao nhân chỉ điểm và Bản mệnh pháp bảo. Vật phẩm hoặc năng lực quan trọng cần có hệ quả đủ rõ để người chơi còn nhớ sau nhiều tháng.
 
-## Mốc 0.3.4
-
-Đã có lối dạo, ba kỳ ngộ, Hõm Tĩnh Vân, lần tái ngộ Tạ Vân, đối thoại theo tiến trình và Thiên Địa Ký. Cảnh giới, mục tiêu, thời gian tập trung và những cư dân hiện tại nối vào hành trình này.
-
-Các câu chuyện tiếp theo có thể dùng dấu vết công pháp, nhân duyên đã hình thành và khu vực có sẵn. Truyền thừa mở rộng, đồng hành, nghề nghiệp và tông môn nằm trong lộ trình.
+Động phủ, bản đồ mới và các cảnh giới ngoài Phàm Nhân, Luyện Khí thuộc giai đoạn sau của lộ trình.
