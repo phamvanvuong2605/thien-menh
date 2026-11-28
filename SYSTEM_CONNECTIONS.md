@@ -21,3 +21,9 @@ Công pháp, các đạo tu luyện và nghề nghiệp có thể dùng điều 
 - Mục tiêu, Tập trung, Cảnh giới → điều kiện xuất hiện và lựa chọn. Ba nguồn dùng trạng thái đã ghi. Hõm Tĩnh Vân → màn hình Tập trung hiện có. Khi xác nhận thời gian, Tập trung tiếp tục ghi theo giao dịch cũ.
 - Lựa chọn → nhánh sau, manh mối, mốc gặp gỡ và phần thưởng nếu có. Bản lưu v2 thêm chronicle tùy chọn. Bản lưu cũ không cần chuyển đổi riêng. Phần thưởng linh thảo dùng một khóa `encounter:herbs` trong sổ tài nguyên.
 - Giao dịch trên trình duyệt có Web Locks lấy lại trạng thái mới nhất bên trong khóa. Mã cuộc gặp và mã nút chặn chọn lại từ một ảnh giao diện cũ. Ở trình duyệt thiếu Web Locks, đường lưu dùng cơ chế đồng bộ cục bộ sẵn có.
+
+## Địa hình lối dạo 0.3.4a
+
+- `game/trail-layout.js` đặt mốc chân, bề rộng đường, bờ suối, phần cầu đi được và chỗ đặt cảnh vật theo ảnh nền. `game/trail-movement.js` dùng cùng hình học liên tục để kiểm tra bước chân, đoạn thẳng và đường tự tìm. Các đoạn cắt góc phải qua được với toàn bộ dấu chân nhân vật.
+- `ui/grove/walk.js` kế thừa nhịp bước 120 Hz và nội suy Canvas từ làng. `ui/grove/trail-paint.js` vẽ nền, lớp sương nước và cảnh vật theo chiều sâu. Bãi giao chiến tiếp tục dùng hình học `grove-map.js`.
+- Tọa độ địa điểm là dữ liệu bản đồ. Bản lưu dùng ID kỳ ngộ và lịch sử lựa chọn nên đọc được trạng thái cũ ở các vị trí mới.

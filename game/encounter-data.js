@@ -1,13 +1,15 @@
+import {trailWaypoints} from './trail-layout.js';
+
 // Canonical IDs are part of the save format. Keep old choices readable when extending the story.
 export const explorationPlaces={
-  stream:{name:'Suối Thanh Trúc',x:377,y:446,hint:'Theo tiếng nước về phía tây bãi trúc.',
+  stream:{name:'Suối Thanh Trúc',...trailWaypoints.bank,hint:'Theo tiếng nước qua lối đá phía tây.',
     detail:'Nước từ Tây Lĩnh đổ qua một doi đá cạnh lối rừng.',event:'stream',art:'hermit-bank'},
-  stele:{name:'Di tích bia vô danh',x:681,y:318,hint:'Xem triền phía bắc, nơi dấu nước cũ khuất nắng.',rumor:'water-path',
-    detail:'Một tấm bia và nền máng xây thấp còn sót lại ở triền phía bắc.',event:'stele',art:'stele'},
-  herbs:{name:'Vạt Linh Thảo',x:829,y:497,hint:'Sương đọng dọc mé đông của bãi trúc.',
+  stele:{name:'Di tích bia vô danh',...trailWaypoints.stele,hint:'Xem triền phía bắc, nơi dấu nước cũ khuất nắng.',rumor:'water-path',
+    detail:'Một tấm bia và nền máng xây thấp còn sót lại dưới vách đá phía bắc.',event:'stele',art:'stele'},
+  herbs:{name:'Vạt Linh Thảo',...trailWaypoints.herbs,hint:'Sương đọng dọc mé đông của bãi trúc.',
     detail:'Cụm cây kết nụ trong bóng trúc ở mé đông.',event:'herbs',art:'mist-herbs',
     when:[{focus:900},{milestone:true},{realm:'qi'}]},
-  quiet:{name:'Hõm Tĩnh Vân',x:892,y:408,hint:'Một hõm đất kín gió phía sau vạt thảo mộc.',rumor:'quiet-niche',
+  quiet:{name:'Hõm Tĩnh Vân',...trailWaypoints.quiet,hint:'Một hõm đất kín gió phía sau vạt thảo mộc.',rumor:'quiet-niche',
     detail:'Tiếng nước dịu lại sau vách đá. Có thể ngồi xuống dành một phiên tập trung.',
     when:[{clue:'quiet-niche'}],art:'quiet'}
 };

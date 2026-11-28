@@ -1,8 +1,3 @@
-.exploration-controls {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;padding:.65rem 1rem}
-.exploration-controls p {margin:0}
-.exploration-controls .grove-hint {flex-basis:100%}
-.exploration-controls button.primary {background:#d8bc82;color:#18241e}
-.exploration-world .grove-utility .glyph {width:1.1rem;height:1.1rem;vertical-align:middle;margin-right:.38rem}
 .encounter-dialog {display:grid;grid-template-columns:minmax(80px,134px) minmax(0,1fr);gap:1rem}
 .encounter-dialog:not(:has(img)) {grid-template-columns:1fr}
 .encounter-portrait {width:100%;height:auto;align-self:start;border:1px solid #a88c577a;border-radius:6px;background:#273a2f}
@@ -19,9 +14,8 @@
   .encounter-choices {grid-column:1/-1}
 }
 
-.walk-atlas {position:absolute;top:.85rem;right:1rem;width:clamp(105px,21vw,230px);border:1px solid #baab7269;pointer-events:none}
-.grove-atlas {position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1280/824;
-  background:linear-gradient(#1c302c60,#15262354),url('/assets/grove/forest.webp') center/100% 100%;border-radius:5px}
+.grove-atlas {display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1280/824;
+  background:linear-gradient(#1c302c60,#15262354),url('/assets/grove/trail.webp') center/100% 100%;border-radius:5px}
 .atlas-veil {position:absolute;inset:0;background:radial-gradient(ellipse at 51% 59%,#20434400 17%,#101d22c9 67%,#0e1e24 91%)}
 .atlas-sign,.key-sign {display:inline-block;width:.64rem;height:.64rem;border:1px solid #152822;background:#e6d087}
 .atlas-sign {position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #19302c88}
@@ -50,7 +44,6 @@
 .encounter-portrait.object {padding:.4rem;max-height:160px;object-fit:contain}
 .resident-title {color:#c9d6bf}
 @media (max-width:550px) {
-  .walk-atlas {top:.5rem;right:.5rem}
   .trail-columns,.chronicle-pages {grid-template-columns:1fr}
 }
 
@@ -69,13 +62,13 @@
 .encounter-choices button:disabled {opacity:.70}
 .encounter-receipt,.encounter-recorded {display:flex;align-items:center;gap:.45rem;color:#f0dba4}
 .encounter-recorded {margin:.28rem 0;font-size:.8rem;color:#b6ddca}
-.encounter-receipt .glyph,.encounter-recorded .glyph,.exploration-controls .glyph {width:1rem;height:1rem;flex:none}
+.encounter-receipt .glyph,.encounter-recorded .glyph,.exploration-controls .glyph,.trail-interaction .glyph {width:1rem;height:1rem;flex:none}
 .exploration-controls button {display:inline-flex;align-items:center;justify-content:center;gap:.42rem}
-.exploration-controls button[hidden] {display:none}
-.exploration-controls kbd {border:1px solid #443b326e;border-radius:3px;padding:0 .28rem}
+.trail-interaction button[hidden] {display:none}
+.trail-interaction kbd {border:1px solid #443b326e;border-radius:3px;padding:0 .28rem}
 .exploration-world .atlas-sign.player {width:.72rem;height:.72rem}
 @media (max-width:700px),(pointer:coarse) {
-  .exploration-controls kbd {display:none}
+  .trail-interaction kbd {display:none}
 }
 @media (max-width:520px) {
   .encounter-dialog:has(.encounter-portrait) {display:block}
@@ -91,3 +84,63 @@
 }
 @keyframes encounter-fade {from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @keyframes encounter-beam {from{opacity:.28;filter:brightness(1.6)}to{opacity:1;filter:brightness(1)}}
+
+.at-trail .mast {display:none}
+.at-trail .layout.solo {width:min(calc(100% - 1rem),1440px);margin:.5rem auto}
+.exploration-world .grove-stage {height:clamp(385px,calc(100dvh - 104px),900px);
+  background:#14271e url('/assets/grove/trail.webp') center/cover}
+.trail-profile,.trail-map-head {position:absolute;z-index:1;top:.8rem}
+.trail-profile {left:.8rem;display:grid;grid-template-columns:52px minmax(90px,1fr);align-items:start;gap:.65rem;
+  width:min(218px,54%);padding:.56rem .65rem;background:#112822e8;border:1px solid #bd9e656f;
+  border-radius:7px;box-shadow:0 3px 18px #0a1612aa}
+.trail-portrait {object-fit:cover;border-radius:50%;border:1px solid #c3a16b;background:#243931}
+.trail-summary {min-width:0}
+.trail-summary strong,.trail-summary small {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trail-summary strong {color:#f4dfae;font-size:.9rem}
+.trail-summary small {color:#c4dac8;font-size:.74rem}
+.trail-summary progress {margin:.35rem 0 .24rem}
+.trail-resources {display:flex;flex-wrap:wrap;gap:.15rem .65rem}
+.trail-resources span {display:flex;align-items:center;gap:.2rem;color:#e2e9d9;font-size:.74rem}
+.trail-resource-icon {width:18px;height:18px;object-fit:contain}
+.trail-map-head {right:.8rem;width:clamp(108px,16vw,188px);text-align:right;color:#f0e4c6;text-shadow:0 1px 5px #091610}
+.trail-map-head h1 {margin:.3rem 0 0;font-family:var(--title,serif);font-size:clamp(.92rem,2.6vw,1.16rem);
+  line-height:1.14;white-space:nowrap}
+.trail-map-head>span {font-size:.76rem;color:#e2edd8}
+.trail-map-head .walk-atlas {display:block;width:100%;padding:3px;border-color:#bca37689;background:#152e27e8;box-shadow:0 4px 17px #07151095}
+.walk-atlas>span {display:block}
+.walk-atlas:hover {border-color:#e4c98b}
+.trail-interaction {position:absolute;right:.8rem;bottom:1rem;max-width:calc(100% - 1.6rem)}
+.trail-interaction button.primary {display:inline-flex;align-items:center;gap:.43rem;min-height:44px;
+  padding:.45rem .68rem;background:#ecd397;color:#192820;border-color:#fff0bd;box-shadow:0 4px 15px #112319a6}
+.trail-interaction button[hidden] {display:none}
+.exploration-controls {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.25rem .8rem;padding:.5rem .8rem}
+.exploration-controls p {margin:0}
+.exploration-controls .grove-hint {grid-column:1/-1}
+.trail-location {font-size:.88rem;color:#cce0cc}
+.exploration-world .trail-dock {position:static;display:flex;gap:.25rem}
+.trail-dock button {display:inline-flex;align-items:center;justify-content:center;gap:.3rem;white-space:nowrap;color:#efdfbd}
+.trail-dock button:hover:not(:disabled) {border-color:#d5b47c;background:#263f32}
+.grove-danger {margin-top:.9rem;border-left:2px solid #a77858;padding:.42rem .7rem;background:#201d18b0}
+.grove-danger strong {color:#f2c39f}
+.grove-danger p {margin:.28rem 0 .46rem}
+.grove-entrance {background-image:linear-gradient(90deg,#14251bf7 4%,#14251bd9 43%,#18251b30 92%),url('/assets/grove/trail.webp')}
+#dialog:has(.trail-atlas) {width:min(695px,calc(100% - 1rem))}
+#dialog .trail-atlas {padding:.4rem .2rem;border:0;background:transparent}
+
+@media (max-width:650px) {
+  .at-trail .layout.solo {width:100%;margin:0}
+  .exploration-world .grove-stage {height:clamp(350px,calc(100dvh - 123px),760px)}
+  .trail-profile,.trail-map-head {top:.45rem}
+  .trail-profile {left:.45rem;width:min(185px,53%);grid-template-columns:37px minmax(0,1fr);gap:.36rem;padding:.42rem}
+  .trail-portrait {width:37px;height:37px}
+  .trail-map-head {right:.45rem}
+  .exploration-controls {grid-template-columns:1fr;padding:.45rem .5rem}
+  .exploration-world .trail-dock {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .trail-dock button {flex-direction:column;gap:.12rem;font-size:.75rem;padding:.23rem .12rem}
+  .trail-dock .glyph {width:1.05rem;height:1.05rem}
+  .trail-interaction {right:.48rem;bottom:.55rem;max-width:calc(100% - 148px)}
+  .trail-interaction button.primary {padding:.33rem .43rem;text-align:left;font-size:.78rem}
+}
+@media (pointer:coarse) {
+  .trail-interaction {max-width:calc(100% - 154px)}
+}

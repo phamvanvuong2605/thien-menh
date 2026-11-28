@@ -1,8 +1,8 @@
-import {groveAtlas,locateTraveler} from './exploration-map.js';
-import {groveStart} from '../game/grove-map.js';
+import {explorationAtlas,groveAtlas,locateTraveler} from './exploration-map.js';
+import {trailEntry} from '../game/trail-layout.js';
 import {returnedHermit} from '../game/relationships.js';
 import {explorationGuest} from './world/layout.js';
-import {encounterDialog,quietDialog,visibleSpots} from './exploration.js';
+import {encounterDialog,quietDialog,trailVitals,visibleSpots} from './exploration.js';
 import {chronicleOf,eventRecord,pendingWith} from '../game/exploration.js';
 import {explorationPlaces} from '../game/content.js';
 import {mountGroveWalk} from './grove/walk.js';
@@ -55,8 +55,11 @@ function notify(message) {
 }
 function render() {
   if(walk&&screen==='explore'&&!failed&&state.profile&&!state.battle){
-    walk.update(visibleSpots(state));
-    main.querySelector('[data-walk-atlas]').innerHTML=groveAtlas(state,walkPosition??groveStart);
+    walk.update(visibleSpots(state),cultivating());
+    main.querySelector('[data-trail-vitals]').innerHTML=trailVitals(state);
+    main.querySelector('[data-walk-atlas]').innerHTML=groveAtlas(state,walkPosition??trailEntry);
+    if(worldDialog.open&&openPanel)drawWorldPanel();
+    updateClock();
     return;
   }
   walk?.destroy();
@@ -83,6 +86,7 @@ function render() {
   document.querySelector('.layout').classList.toggle('solo',!state.profile||screen==='grove'||screen==='explore');
   document.querySelector('#resources').innerHTML=header.resources;
   const view=state.profile?screen:'welcome';
+  document.body.classList.toggle('at-trail',view==='explore'&&!failed);
   document.body.classList.toggle('at-village',view==='home'&&!failed);
   document.body.classList.toggle('at-grove',(view==='grove'||view==='explore')&&!failed);
   main.removeAttribute('data-enter');
@@ -215,9 +219,9 @@ function showEncounter(id,site,flags){
 }
 function mountExploreView(){
   try {
-    locateTraveler(main.querySelector('[data-explore-position]'),walkPosition??groveStart);
+    locateTraveler(main.querySelector('[data-explore-position]'),walkPosition??trailEntry);
     walk=mountGroveWalk(main.querySelector('.exploration-world'),{
-      position:walkPosition,appearance:{style:avatars.indexOf(state.profile.avatar),outfit:outfitOf(state.profile)},
+      position:walkPosition,meditating:cultivating(),appearance:{style:avatars.indexOf(state.profile.avatar),outfit:outfitOf(state.profile)},
       spots:visibleSpots(state),blocked:()=>dialog.open||worldDialog.open,onGesture:()=>sound(true),
       onMove:position=>{
         walkPosition=position;
@@ -347,7 +351,7 @@ function drawWorldPanel(resetScroll=false) {
   const slot=[...worldDialog.querySelectorAll('.equipment-slot[open]')].map(entry=>entry.dataset.slot);
   const column=worldDialog.querySelector('.character-content');
   const scroll=resetScroll?0:column?.scrollTop??0;
-  worldDialog.innerHTML=characterOpen?characterPanel(state,profileUI):panelMarkup(openPanel,state,prefs,journeyTab,focusUI,planning);
+  worldDialog.innerHTML=characterOpen?characterPanel(state,profileUI):panelMarkup(openPanel,state,prefs,journeyTab,focusUI,planning,screen==='explore');
   for(const detail of worldDialog.querySelectorAll('.equipment-slot[data-slot]')){
     detail.open=slot.includes(detail.dataset.slot);
   }
@@ -380,8 +384,9 @@ function openTaskForm(task,field){
   modal(taskForm(task??defaults,state));
   updateTaskForm(dialog.querySelector('[data-form="task"]'));
 }
+const trailPanel=next=>['tasks','focus','log'].includes(next);
 function showWorldPanel(next) {
-  if(!state.profile||realmRitual||next!=='character'&&!inWorldPanel(next))return;
+  if(!state.profile||realmRitual||next!=='character'&&!inWorldPanel(next)&&!(screen==='explore'&&trailPanel(next)))return;
   if(dialog.open)dialog.close();
   if(worldDialog.open&&openPanel===next)return;
   if(next==='character'&&openPanel!=='character')profileUI=profileSelection(state.profile);
@@ -426,7 +431,7 @@ function download(raw,name) {
 function navigate(next) {
   if(next==='grove'||screen==='grove'||!Object.hasOwn(views,next))return;
   if(next!=='focus')focusUI.rite=false;
-  if(screen==='home'&&state.profile&&inWorldPanel(next)) return showWorldPanel(next);
+  if(state.profile&&(screen==='home'&&inWorldPanel(next)||screen==='explore'&&trailPanel(next)))return showWorldPanel(next);
   if(worldDialog.open) worldDialog.close();
   openPanel='';
   if(next==='home')walkPosition=undefined;
@@ -466,10 +471,14 @@ document.addEventListener('click',async event=>{
     case 'resident-event':
       if(dialog.open&&screen==='home'&&pendingWith(state,target).includes(id))showEncounter(id,target);
       return;
+    case 'trail-atlas':
+      if(screen==='explore')modal(explorationAtlas(state,walkPosition??trailEntry)+
+        '<button type="button" data-action="close">Về lối dạo</button>');
+      return;
     case 'explore-focus':
       if(!dialog.open||screen!=='explore')return;
-      dialog.close();
-      return navigate('focus');
+      focusUI.rite=false;
+      return showWorldPanel('focus');
     case 'encounter-choice': {
       const encounter=button.closest('[data-scene-event]');
       if(!dialog.open||!dialog.contains(encounter)||button.disabled||encounter.hasAttribute('aria-busy'))return;
@@ -664,11 +673,12 @@ document.addEventListener('submit',async event=>{
       if(data.period==='weekly')planning.week=data.weekStart??null;
       if(data.period==='long')planning.filter='all';
     }
-    const next=type==='realm-breakthrough'?'home':type==='task'&&screen!=='home'?'tasks':null;
+    const inScene=screen==='home'||screen==='explore';
+    const next=type==='realm-breakthrough'?'home':type==='task'&&!inScene?'tasks':null;
     if (await dispatch(action,next)) {
       const wasOpen=dialog.open;
       if (wasOpen) dialog.close();
-      if(type==='task'&&screen==='home'&&(!worldDialog.open||focusUI.practice))showWorldPanel('tasks');
+      if(type==='task'&&inScene&&(!worldDialog.open||focusUI.practice))showWorldPanel('tasks');
     }
   } finally { delete form.dataset.pending; }
 });

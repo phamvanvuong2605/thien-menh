@@ -10,9 +10,13 @@ import {button,esc} from '../markup.js';
 
 export function groveEntrance(s){
   const equipped=inventory(s).includes(s.equipped.weapon);
-  return '<article class="grove-entrance panel"><div><span class="eyebrow">LỐI RA TỪ CỔNG LÀNG</span><h2>Thanh Trúc Lâm</h2><p>Thanh Lang và Trúc Lâm Yêu tuần tra bãi đất bên suối. Mỗi đối thủ có thưởng EXP và linh thạch cho lần đầu đánh bại.</p>'+
-    (equipped?'':'<p>Trang bị Mộc Kiếm nếu muốn giao chiến.</p>')+
-    '<div class="row-actions">'+button('Dạo Thanh Trúc Lâm','nav','class="primary" data-target="explore"')+button('Vào Thanh Trúc Lâm để giao chiến','grove-enter',equipped?'':'disabled')+button('Võ học','nav','data-target="martial"')+'</div></div></article>';
+  return '<article class="grove-entrance panel"><div><span class="eyebrow">LỐI RA TỪ CỔNG LÀNG</span><h2>Thanh Trúc Lâm</h2>'+
+    '<p>Qua lối mòn, theo suối và tìm dấu tích trong rừng. Lối dạo an toàn mở cả khi chưa có kiếm.</p>'+
+    button('Dạo Thanh Trúc Lâm','nav','class="primary" data-target="explore"')+
+    '<div class="grove-danger"><strong>Khu giao chiến</strong><p>Thanh Lang và Trúc Lâm Yêu tuần tra bãi đất riêng.'+
+    (equipped?'':' Cần trang bị Mộc Kiếm để vào.')+'</p><div class="row-actions">'+
+    button('Vào bãi giao chiến','grove-enter',equipped?'':'disabled')+button('Võ học','nav','data-target="martial"')+
+    '</div></div></div></article>';
 }
 
 const effectTag=id=>{
@@ -34,7 +38,7 @@ export function grove(s){
   }).join('');
   return '<section class="grove-world" aria-labelledby="grove-heading"><div class="grove-stage">'+
     '<canvas data-grove-canvas aria-label="Bãi đất chiến đấu giữa rừng trúc, cạnh một dòng suối"></canvas>'+
-    '<header class="grove-title"><span class="eyebrow">TÂY LĨNH · NGOẠI VI THÔN</span><h1 id="grove-heading">Thanh Trúc Lâm</h1></header>'+
+    '<header class="grove-title"><span class="eyebrow">THANH TRÚC LÂM · KHU NGUY HIỂM</span><h1 id="grove-heading">Thanh Trúc Lâm</h1></header>'+
     '<div class="grove-top"><div class="grove-vitals"><img src="'+heroSrc(s.profile.avatar,'portrait',outfitOf(s.profile))+'" width="52" height="52" alt="">'+
     '<div><strong>'+esc(s.profile.name)+'</strong><div class="grove-hp"><progress data-grove-hp value="'+c.hp+'" max="'+c.hp+'" aria-label="Sinh mệnh"></progress><span data-grove-health>'+c.hp+' / '+c.hp+'</span></div>'+
     '<small>Linh lực <b data-grove-spirit>'+c.spirit+'</b><span> · Cấp '+c.level+'</span></small><small class="grove-rank">'+realmRank(s)+'</small><div data-grove-hero-effects>'+effectTag('ward')+'</div></div></div>'+

@@ -1,7 +1,8 @@
 import {encounterClues,encounters,explorationPlaces,encounterResidents,relationshipMoments} from '../game/content.js';
 import {chronicleOf,eventNode,knownClues} from '../game/exploration.js';
 import {relationshipRank} from '../game/relationships.js';
-import {groveSize,groveStart} from '../game/grove-map.js';
+import {groveSize} from '../game/grove-map.js';
+import {trailEntry} from '../game/trail-layout.js';
 import {icon} from './art.js';
 import {button} from './markup.js';
 
@@ -17,15 +18,15 @@ export function groveAtlas(state,player){
     if(place.rumor&&clues.has(place.rumor))return marker(encounterClues[place.rumor].title,'rumor',{x:place.x+36,y:place.y-22});
     return [];
   }).join('');
-  return '<div class="grove-atlas" role="img" aria-label="Sơ đồ lối dạo Thanh Trúc Lâm">'+
-    '<i class="atlas-veil" aria-hidden="true"></i>'+marker('Cổng làng','gate',groveStart)+markers+
-    (player?'<span class="atlas-sign player" data-explore-position style="'+position(player)+'" title="Vị trí của bạn"></span>':'')+'</div>';
+  return '<span class="grove-atlas" role="img" aria-label="Sơ đồ lối dạo Thanh Trúc Lâm">'+
+    '<i class="atlas-veil" aria-hidden="true"></i>'+marker('Cổng làng','gate',trailEntry)+markers+
+    (player?'<span class="atlas-sign player" data-explore-position style="'+position(player)+'" title="Vị trí của bạn"></span>':'')+'</span>';
 }
 export function locateTraveler(map,player){
   map.style.left=coord(player.x,groveSize.width);
   map.style.top=coord(player.y,groveSize.height);
 }
-export function explorationAtlas(state){
+export function explorationAtlas(state,player){
   const {places}=chronicleOf(state);
   const clues=knownClues(state);
   const rows=Object.entries(explorationPlaces).flatMap(([id,place])=>{
@@ -34,10 +35,10 @@ export function explorationAtlas(state){
     return [];
   }).join('');
   return '<section class="panel block trail-atlas"><header><span class="eyebrow">BẢN ĐỒ LỐI DẠO</span><h2>Thanh Trúc Lâm</h2></header>'+
-    '<div class="trail-columns">'+groveAtlas(state)+'<div><ul class="map-key">'+
+    '<div class="trail-columns">'+groveAtlas(state,player)+'<div><ul class="map-key">'+
     '<li><i class="key-sign gate"></i><span>Cổng làng</span></li>'+rows+
     (Object.keys(places).length<Object.keys(explorationPlaces).length?'<li><i class="key-sign veil"></i><span>Vùng chưa biết</span></li>':'')+
-    '</ul>'+(!rows?'<p>Theo tiếng nước về phía tây bãi trúc.</p>':'')+
+    '</ul>'+(!rows?'<p>Theo tiếng nước qua lối đá phía tây.</p>':'')+
     button('Mở Thiên Địa Ký','nav','data-target="log"')+'</div></div></section>';
 }
 

@@ -118,3 +118,9 @@ Nhiệm vụ định lượng nhận đóng góp theo kiểu đo tương thích.
 Từ Cổng làng, **Dạo Thanh Trúc Lâm** mở lối đi tự do trên địa hình hiện có. Người chơi theo tiếng suối, tìm dấu vết hoặc quay về thôn qua nút **Về làng**. Bản đồ lối dạo chỉ hiện tên địa điểm khi đã quan sát và ghi vào Thiên Địa Ký. Manh mối cho một vùng tìm kiếm gần đúng.
 
 Tạ Vân, bia cổ và vạt cây có kết quả lưu theo lựa chọn. Giúp Tạ Vân mang lại một lần gặp mới ở làng. Bia mở thêm đối thoại với An. Thảo mộc nối với Hõm Tĩnh Vân, nguồn linh lực nhỏ hoặc câu chuyện giữ giống của Lâm. Xem [Kỳ ngộ](ENCOUNTER_DESIGN.md), [Nhân duyên](RELATIONSHIP_DESIGN.md) và [Bối cảnh Tây Lĩnh](WORLD_LORE.md).
+
+## Phiên 0.3.4a · Ba nhánh Thanh Trúc Lâm
+
+Từ cổng làng, lối dạo đi qua sườn đất hẹp đến một ngã rẽ. Nhánh tây qua cầu đá tới bờ suối dưới cây cổ thụ. Nhánh bắc men vách đến nền di tích và bia. Nhánh đông luồn qua trúc tới vạt linh thảo và chỗ nghỉ kín gió. Cổng làng có lối vào bãi giao chiến với nhãn cảnh báo riêng.
+
+Đi bộ bằng bàn phím hoặc bấm vào đường để tự tìm lối. Khi tới đủ gần và có đường tiếp cận, nút tương tác xuất hiện. Lần phát hiện đầu tiên hiện dấu ghi vào Thiên Địa Ký. Sổ hành trình, Tập trung, Nhật ký và bản đồ mở ngay trên lối dạo, giữ nhân vật ở chỗ đang đứng.

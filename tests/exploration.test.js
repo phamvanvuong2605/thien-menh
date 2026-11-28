@@ -5,7 +5,8 @@ import {chronicleOf,eventRecord,knownClues} from '../game/exploration.js';
 import {decode,PRE_EXPLORATION_BACKUP,SAVE_KEY,write} from '../game/storage.js';
 import {relationshipRank,residentGreeting,returnedHermit} from '../game/relationships.js';
 import {explorationPlaces} from '../game/content.js';
-import {clearGroveLine,groveStart,walkableGrove} from '../game/grove-map.js';
+import {trailEntry} from '../game/trail-layout.js';
+import {routeTrail,walkableTrail} from '../game/trail-movement.js';
 
 const date=new Date('2026-11-29T03:00:00.000Z');
 const traveler=()=>apply(fresh(),{type:'create',name:'Thanh',avatar:'Thanh Vân'},date).state;
@@ -28,8 +29,8 @@ test('bản 0.3.3b nạp được và bản trước Thiên Địa Ký được 
 test('lữ khách có thể dừng giữa cuộc gặp, chọn một kết quả và đọc lại sau khi tải',()=>{
   const old=traveler();
   const found=discover(old,'stream');
-  assert.ok(walkableGrove(explorationPlaces.stream));
-  assert.ok(clearGroveLine(groveStart,explorationPlaces.stream,13));
+  assert.ok(walkableTrail(explorationPlaces.stream));
+  assert.ok(routeTrail(trailEntry,explorationPlaces.stream).length);
   assert.equal(discover(found,'stream'),found);
   assert.deepEqual(eventRecord(decode(JSON.stringify(found)),'stream'),{node:'bank',trail:[]});
   assert.equal(choose(old,'stream','bank','help'),old);
@@ -141,8 +142,8 @@ test('bia có đường tự đọc nhờ căn cơ và hai cuộc trao đổi kh
   assert.ok(heard.chronicle.npcs.elder.moments['water-memory']);
   assert.deepEqual(heard.grants,old.grants);
   for(const place of Object.values(explorationPlaces)){
-    assert.ok(walkableGrove(place));
-    assert.ok(clearGroveLine(groveStart,place,13));
+    assert.ok(walkableTrail(place));
+    assert.ok(routeTrail(trailEntry,place).length);
   }
 });
 

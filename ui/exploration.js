@@ -1,22 +1,39 @@
 import {groveAtlas} from './exploration-map.js';
-import {groveStart} from '../game/grove-map.js';
+import {trailEntry} from '../game/trail-layout.js';
+import {character} from '../game/character.js';
+import {realmRank} from '../game/realms.js';
+import {outfitOf} from '../game/identity.js';
 import {encounterClues,encounterResidents,encounters,explorationPlaces} from '../game/content.js';
 import {canDiscover,chronicleOf,eventNode,eventRecord,meetsCondition} from '../game/exploration.js';
-import {icon} from './art.js';
-import {button,esc} from './markup.js';
+import {art,heroSrc,icon} from './art.js';
+import {bar,button,esc} from './markup.js';
 
 const touch=[['up','lên','↑'],['left','trái','←'],['down','xuống','↓'],['right','phải','→']];
-export const explore=state=>'<section class="grove-world exploration-world" aria-labelledby="explore-heading"><div class="grove-stage">'+
-  '<canvas data-explore-canvas aria-label="Lối dạo Thanh Trúc Lâm"></canvas>'+
-  '<header class="grove-title"><span class="eyebrow">TÂY LĨNH · LỐI DẠO</span><h1 id="explore-heading">Thanh Trúc Lâm</h1></header>'+
-  '<aside class="walk-atlas" data-walk-atlas>'+groveAtlas(state,groveStart)+'</aside>'+
-  '<div class="grove-utility">'+button(icon('log')+'<span>Nhật ký</span>','nav','data-target="log"')+
-  button('Về làng','nav','data-target="home"')+'</div>'+
+export function trailVitals(state){
+  const stats=character(state),{profile}=state;
+  const currency=(id,name,value)=>'<span data-reward="'+id+'" title="'+name+'">'+
+    art(id,'trail-resource-icon','width="20" height="20"')+'<b aria-label="'+value+' '+name+'">'+value+'</b></span>';
+  return '<img class="trail-portrait" src="'+heroSrc(profile.avatar,'portrait',outfitOf(profile))+'" width="52" height="52" alt="">'+
+    '<div class="trail-summary"><strong>'+esc(profile.name)+'</strong><small>'+realmRank(state)+'</small>'+
+    bar(stats.hp,stats.hp,'Sinh mệnh')+'<div class="trail-resources">'+currency('stone','Linh thạch',stats.stone)+
+    currency('spirit','Linh lực',stats.spirit)+'</div></div>';
+}
+const trailButton=(glyph,label,target)=>button(icon(glyph)+'<span>'+label+'</span>','nav',
+  'data-target="'+target+'" title="'+label+'"');
+export const explore=state=>'<section class="grove-world exploration-world" aria-labelledby="explore-heading">'+
+  '<div class="grove-stage"><canvas data-explore-canvas aria-label="Lối dạo Thanh Trúc Lâm" aria-describedby="trail-help"></canvas>'+
+  '<div class="trail-profile" data-trail-vitals>'+trailVitals(state)+'</div>'+
+  '<header class="trail-map-head">'+button('<span data-walk-atlas>'+groveAtlas(state,trailEntry)+'</span>','trail-atlas',
+    'class="walk-atlas" aria-label="Mở bản đồ lối dạo" title="Mở bản đồ lối dạo"')+
+  '<h1 id="explore-heading">Thanh Trúc Lâm</h1><span>Lối dạo an toàn</span></header>'+
   '<div class="grove-touch" aria-label="Điều khiển di chuyển">'+touch.map(([id,label,mark])=>
     '<button type="button" data-explore-dir="'+id+'" aria-label="Di chuyển '+label+'">'+mark+'</button>').join('')+'</div>'+
-  '</div><div class="grove-controls exploration-controls"><p data-explore-direction role="status">Theo lối đất đến bờ suối phía tây.</p>'+
-  '<button type="button" class="primary" data-explore-interact hidden>'+icon('pin')+'<span></span><kbd>E</kbd></button>'+
-  '<p class="grove-hint">Bấm xuống đất, dùng WASD hoặc phím mũi tên để đi. Nhấn E hoặc chạm nút tương tác khi đến gần.</p></div></section>';
+  '<div class="trail-interaction"><button type="button" class="primary" data-explore-interact hidden>'+
+  icon('pin')+'<span></span><kbd aria-hidden="true">E</kbd></button></div>'+
+  '</div><div class="grove-controls exploration-controls"><p class="trail-location" data-explore-direction role="status">Theo lối đất về phía ngã rẽ.</p>'+
+  '<nav class="grove-utility trail-dock" aria-label="Hành trang lối dạo">'+trailButton('tasks','Sổ hành trình','tasks')+
+  trailButton('focus','Tập trung','focus')+trailButton('log','Nhật ký','log')+trailButton('home','Về làng','home')+'</nav>'+
+  '<p class="grove-hint" id="trail-help">Chạm đường mòn hoặc dùng WASD, phím mũi tên · Shift để chạy · E để tương tác</p></div></section>';
 
 export function encounterDialog(state,id,site='forest',{found=false,resolved=false}={}){
   const event=encounters[id],node=eventNode(state,id);

@@ -7,10 +7,10 @@ import {residentLine} from './routines.js';
 import {icon} from '../art.js';
 import {esc,renderView} from '../views.js';
 
-const titles={tasks:'Bảng nhiệm vụ',bag:'Trang bị',focus:'Tu luyện'};
-export const inWorldPanel=screen=>Object.hasOwn(titles,screen);
-export function panelMarkup(screen,state,prefs,journeyTab,focusUI,planning) {
-  return '<div class="world-panel-bar"><span>'+icon(screen)+' '+titles[screen]+'</span><button type="button" data-action="close-world">Quay lại làng</button></div>'+
+const titles={tasks:'Bảng nhiệm vụ',bag:'Trang bị',focus:'Tu luyện',log:'Thiên Địa Ký'};
+export const inWorldPanel=screen=>screen!=='log'&&Object.hasOwn(titles,screen);
+export function panelMarkup(screen,state,prefs,journeyTab,focusUI,planning,onTrail=false) {
+  return '<div class="world-panel-bar"><span>'+icon(screen)+' '+(screen==='tasks'&&onTrail?'Sổ hành trình':titles[screen])+'</span><button type="button" data-action="close-world">'+(onTrail?'Về lối dạo':'Quay lại làng')+'</button></div>'+
     renderView(screen,state,{prefs,journeyTab,focusUI,planning});
 }
 export function placeMarkup(place,unlocked,climate,state) {

@@ -213,3 +213,11 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - 104 bài kiểm thử đạt ở múi giờ mặc định và Asia/Bangkok. Các luồng tích hợp gồm đi dạo từ cổng không trang bị kiếm, dừng giữa cuộc thoại, Tạ Vân tái ngộ ở làng sau khi giúp, mở lại dữ liệu, chạm vào bia và nối chuyện với An, vào Tập trung từ Hõm Tĩnh Vân. Bài kiểm thử hai tab mô phỏng Web Locks và sự kiện storage, xác nhận khoản 3 linh lực và lựa chọn chỉ ghi một lần.
 - Hồi quy chạy cùng bộ kiểm thử hiện có cho Bảng nhiệm vụ, Sổ tuần, mục tiêu dài hạn, Bế quan, chiến đấu, cảnh giới, camera, đường đi và bản lưu cũ. Canvas raster ở khổ ngang và dọc đã kiểm tra tài sản, thay đổi khung khi Tạ Vân rời đi, hiệu ứng linh thảo và giảm chuyển động.
 - `npm run build` đã tạo gói Web 0.3.4. Relay quản lý của Sites quá hạn ở cổng 4173. Trình duyệt thật và thiết bị cảm ứng thật chưa được xác minh trong phiên này.
+
+## Phiên 0.3.4a · Hoàn thiện bản đồ khám phá
+
+- Mốc khôi phục `pre-v0.3.4a` trỏ tới `88b0228`. Cả 104 bài kiểm thử của mốc này đã đạt trước khi chỉnh sửa.
+- Lối dạo tách bố cục khỏi mặt đất bãi giao chiến. Bố cục mới có đường uốn chia ba nhánh, lối đá qua suối, bờ dưới cổ thụ, di tích sát vách và vạt cây ở phía đông. Các lớp trúc che nhân vật được làm mờ theo vị trí. Ánh nước và sương dùng cài đặt hiệu ứng hiện có.
+- Va chạm liên tục dùng cùng bán kính chân khi chạy phím, tìm đường và đến tương tác. Các tuyến tính từ cổng tới bốn điểm đều dưới bảy giây ở tốc độ đi thường trong kiểm thử. HUD dùng chân dung, cảnh giới và tài nguyên hiện có. Sổ hành trình, Tập trung, Nhật ký và bản đồ mở tại chỗ.
+- 107 bài đạt ở múi giờ mặc định và Asia/Bangkok. Đã xác minh đi qua cầu, chặn lòng suối và dốc đá, hủy đường tự đi bằng phím, tạo mục tiêu và bắt đầu Bế quan ở ngã rẽ, trở lại đúng vị trí, gặp Tạ Vân rồi tải lại, mở nhánh bia ở làng và giữ phần thưởng linh thảo một lần. Bản dựng sản xuất đã tạo thành công.
+- Đã đối chiếu tâm lối và vùng cầu với nền vẽ. Canvas raster ở 800 × 515 và 390 × 640 cho thấy đủ ba địa điểm, kiểm tra hiệu ứng thường và giảm chuyển động. Relay Sites hết thời gian chờ trên cổng 4173, nên giao diện trên trình duyệt và thiết bị cảm ứng thật chưa được xác minh trong phiên này.

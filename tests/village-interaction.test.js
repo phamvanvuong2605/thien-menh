@@ -1,5 +1,7 @@
 import {explorationPlaces} from '../game/content.js';
-import {groveStart} from '../game/grove-map.js';
+import {groveSize,metric} from '../game/grove-map.js';
+import {trailEntry,trailWaypoints} from '../game/trail-layout.js';
+import {walkableTrail} from '../game/trail-movement.js';
 import {groveCamera} from '../ui/grove/paint.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -104,7 +106,7 @@ async function mount(storage){
   const click=(selector,props)=>dispatch(query(selector),'click',props);
   const panel=query('#village-panel');
   return {
-    query,dispatch,click,panel,dialog:query('#dialog'),modalCount,
+    query,queryAll:selector=>document.querySelectorAll(selector),dispatch,click,panel,dialog:query('#dialog'),modalCount,
     key:(key,props={},target=window)=>dispatch(target,'keydown',{key,...props}),
     release:key=>dispatch(window,'keyup',{key}),
     sync:()=>dispatch(window,'storage',{key:SAVE_KEY}),
@@ -388,7 +390,9 @@ test('rời cổng làng không mang kiếm, đi tới suối và giữ lựa ch
   ui.click('[data-target="explore"]');
   ui.tick(2);
   assert.equal(ui.query('[data-explore-interact]').hidden,true);
-  ui.key('a');ui.key('w');ui.tick(39);ui.release('w');ui.tick(13);ui.release('a');ui.tick();
+  ui.key('w');ui.tick(11);ui.release('w');ui.tick(3);
+  assert.ok(trailPosition(ui).y<trailEntry.y);
+  approachSpot(ui,'stream','mouse',false);
   assert.match(ui.query('[data-explore-interact]').textContent,/Dấu vết lạ/);
   ui.key('e');
   await settle();
@@ -423,13 +427,20 @@ test('rời cổng làng không mang kiếm, đi tới suối và giữ lựa ch
 });
 
 
-function approachSpot(ui,id,pointerType='mouse',from=groveStart){
+function trailPosition(ui){
+  const dot=ui.query('.walk-atlas [data-explore-position]');
+  return {x:parseFloat(dot.style.left)*groveSize.width/100,y:parseFloat(dot.style.top)*groveSize.height/100};
+}
+function clickTrail(ui,point,pointerType='mouse'){
   const canvas=ui.query('[data-explore-canvas]'),{width,height}=canvas.getBoundingClientRect();
-  const camera=groveCamera(width,height,from);
-  const point=explorationPlaces[id];
+  const camera=groveCamera(width,height,trailPosition(ui));
   ui.dispatch(canvas,'pointerdown',{button:0,pointerId:1,pointerType,
-    clientX:camera.left+point.x*camera.scale,clientY:camera.top+(point.y-12)*camera.scale});
-  ui.tick(100);
+    clientX:camera.left+point.x*camera.scale,clientY:camera.top+point.y*camera.scale});
+}
+function approachSpot(ui,id,pointerType='mouse',inspect=true){
+  clickTrail(ui,explorationPlaces[id],pointerType);
+  ui.tick(205);
+  if(inspect)ui.key('e');
 }
 
 test('bản đồ giấu bia, dấu chân xuất hiện trên lối dạo và nhánh bia tiếp tục qua Trưởng làng',async()=>{
@@ -454,6 +465,7 @@ test('bản đồ giấu bia, dấu chân xuất hiện trên lối dạo và nh
   ui.click('.grove-utility [data-target="log"]');
   assert.match(ui.query('.chronicle').textContent,/Đang dang dở.*Sao lại những nét/);
   assert.doesNotMatch(ui.query('.chronicle').textContent,/Lời ước chia nước|Linh thảo trong sương/);
+  ui.click('#village-panel [data-action="close-world"]');
   ui.click('[data-target="home"]');
   ui.tick(3);
   ui.key('e');
@@ -518,6 +530,59 @@ test('lối tĩnh tu sau khi giữ cây mở màn hình tập trung đang có',a
   assert.match(ui.dialog.textContent,/Hõm Tĩnh Vân/);
   ui.click('[data-action="explore-focus"]');
   assert.equal(ui.dialog.open,false);
-  assert.ok(ui.query('form[data-form="focus"]'));
+  assert.ok(ui.panel.querySelector('form[data-form="focus"]'));
+  assert.match(ui.panel.textContent,/Về lối dạo/);
+  assert.ok(ui.query('[data-explore-canvas]'));
   assert.ok(read(saved.storage).chronicle.places.quiet);
+});
+
+
+test('Sổ hành trình, Tập trung và bản đồ phủ trên lối dạo rồi trả lại điều khiển',async()=>{
+  const saved=fixture(places.find(place=>place.id==='gate'));
+  const ui=await mount(saved.storage);
+  ui.tick(4);ui.key('e');
+  assert.match(ui.query('.grove-danger').textContent,/Khu giao chiến/);
+  assert.ok(ui.query('[data-action="grove-enter"]').disabled);
+  ui.click('[data-target="explore"]');ui.tick(3);
+  assert.match(ui.query('[data-trail-vitals]').textContent,/Lữ khách thử.*Phàm Nhân/);
+  assert.equal(ui.query('[data-trail-vitals] progress').getAttribute('aria-label'),'Sinh mệnh');
+  assert.equal(ui.queryAll('.walk-atlas .atlas-sign.found').length,0);
+  clickTrail(ui,trailWaypoints.fork);ui.tick(115);
+  const junction=trailPosition(ui);
+  assert.ok(metric(junction,trailWaypoints.fork)<2);
+  const canvas=ui.query('[data-explore-canvas]');
+  for(const [target,selector] of [['tasks','.journey-page'],['focus','[data-form="focus"]']]){
+    ui.click('.trail-dock [data-target="'+target+'"]');
+    assert.equal(ui.panel.open,true);
+    assert.ok(ui.panel.querySelector(selector));
+    if(target==='tasks'){
+      ui.click('#village-panel [data-action="add"]');
+      const title=ui.query('#dialog [name="title"]');
+      title.value='Việc ghi từ lối dạo';
+      ui.dispatch(ui.query('#dialog form'),'submit');
+      await settle();
+      expectJourney(ui,title.value);
+    }else{
+      ui.dispatch(ui.panel.querySelector('form[data-form="focus"]'),'submit');
+      await settle();
+      assert.equal(read(saved.storage).timer?.phase,'focus');
+      assert.ok(ui.panel.querySelector('#clock'));
+    }
+    ui.key('w');ui.tick(20);ui.release('w');
+    assert.deepEqual(trailPosition(ui),junction);
+    ui.click('#village-panel [data-action="close-world"]');
+    await settle();
+    assert.equal(ui.query('[data-explore-canvas]'),canvas);
+  }
+  ui.click('[data-action="trail-atlas"]');
+  assert.ok(ui.dialog.querySelector('.trail-atlas [data-explore-position]'));
+  assert.doesNotMatch(ui.dialog.textContent,/Di tích bia vô danh|Vạt Linh Thảo/);
+  ui.click('#dialog [data-action="close"]');
+  clickTrail(ui,trailWaypoints.stele);
+  ui.tick(14);
+  ui.key('s');ui.tick(6);ui.release('s');
+  const stopped=trailPosition(ui);
+  assert.ok(walkableTrail(stopped));
+  ui.tick(60);
+  assert.deepEqual(trailPosition(ui),stopped);
 });

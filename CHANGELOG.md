@@ -1,5 +1,11 @@
 # Lịch sử cập nhật
 
+## 0.3.4a · Địa hình Thanh Trúc Lâm
+
+- Lối dạo có ba nhánh, cầu đá qua suối, bậc dốc lên di tích và vạt linh thảo phía đông. Tìm đường, bước chân và cầu dùng cùng vùng va chạm.
+- HUD lối dạo thêm chân dung, sinh mệnh, cảnh giới, tài nguyên và bản đồ có thể mở rộng. Sổ hành trình và Tập trung mở tại chỗ.
+- Cổng làng phân biệt lối dạo an toàn và bãi giao chiến. Ba kỳ ngộ cũ tiếp tục theo lựa chọn đã lưu.
+
 ## 0.3.4 · Phiêu lưu và nhân duyên
 
 - Cổng làng mở lối dạo Thanh Trúc Lâm. Thêm kỳ ngộ Gặp gỡ bên dòng suối với bốn lựa chọn và bản sao tiến trình trước lần ghi Thiên Địa Ký đầu tiên.

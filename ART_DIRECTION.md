@@ -82,3 +82,12 @@ Thiết lập Nhẹ bỏ lớp sương động và một số ánh sáng phụ. 
 ## Võ học 0.3.1
 
 Đánh thường có ba silhouette và nhịp riêng. Đòn kết thúc dùng vàng ấm, cung Lạc Diệp dùng ngọc sáng. Thiên Lôi có nhánh tím trắng đi từ trên xuống, Hàn Băng mọc tinh thể từ nền. Vòng xác định vùng nằm dưới diễn viên. Tàn ảnh dùng tư thế lướt thật. Chế độ nhẹ giữ vùng báo đòn, viền khiên, đường kiếm và tinh thể đại diện.
+
+## Thanh Trúc Lâm 0.3.4a · Lối dạo
+
+Bố cục cũ có một bãi đất rộng, phù hợp để đọc tín hiệu chiến đấu. Bố cục lối dạo mới dùng địa hình và màu sắc để phân biệt ba nhánh.
+
+- **Bờ suối** dùng sắc ngọc lam lạnh, đá ẩm, rễ cổ thụ và cầu đá thấp. Những vệt phản chiếu nhẹ nằm trong lòng nước.
+- **Di tích** có dốc, tường nền đổ thấp, rêu và vách tối, với một vùng sáng để đọc được hình bia.
+- **Vạt linh thảo** dùng đốm nắng ấm, bụi trúc dày xen mảng thưa, ánh xanh dịu và một lớp sương thấp phía sau cây. Hõm Tĩnh Vân nằm sau đoạn uốn cuối.
+- Các cụm trúc và đá có chiều sâu được xếp cùng nhân vật theo chân đế. Tán che lữ khách mờ đi khi nhân vật bước sau chúng. Thanh HUD dùng tông ngọc và viền vàng của làng. Chế độ nhẹ giảm hiệu ứng môi trường và chế độ giảm chuyển động dừng luồng hiệu ứng và làm camera theo thẳng.

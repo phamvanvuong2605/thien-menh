@@ -63,3 +63,7 @@
 - `assets/cinematic/hermit.webp` và `hermit-portrait.webp` được tạo bằng OpenAI Image Generation cho dự án. Nhân vật Tạ Vân là thiết kế gốc, bản chân dung cắt từ cùng hình. Không dùng ảnh tham chiếu của trò chơi thương mại.
 - `assets/cinematic/stele.webp` và `mist-herbs.webp` là hai tài sản gốc tạo bằng OpenAI Image Generation. Tách hai hình từ cùng tấm gốc, cắt viền alpha và đóng gói WebP trong dự án.
 - `assets/cinematic/hermit-bank.webp` là tư thế bị thương tạo bằng OpenAI Image Generation, sử dụng hình Tạ Vân gốc của dự án làm ảnh tham chiếu. Bản làng dùng sprite đứng, bóng tiếp đất và chiếu sáng của hệ thống nhân vật hiện có.
+
+## 0.3.4a · Địa hình lối dạo
+
+- `assets/grove/trail.webp` là nền địa hình gốc tạo bằng OpenAI Image Generation cho Thiên Mệnh. Ảnh tham chiếu là `assets/grove/forest.webp` của dự án. Nền đóng gói WebP 1536 × 989. Các sprite nhân vật, cây, đá và đạo cụ kỳ ngộ dùng từ tài sản đã ghi nguồn.

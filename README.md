@@ -46,13 +46,13 @@ Mở **Tập trung** trên HUD để bắt đầu Bế quan ngay từ cấp 1. C
 
 ## Dạo Thanh Trúc Lâm
 
-Đến **Cổng làng → Dạo Thanh Trúc Lâm**, đi theo tiếng nước về phía tây, rồi nhấn **E** hoặc chạm **Tương tác** khi thấy dấu vết. Có thể dùng WASD, phím mũi tên hoặc chạm vào đất. Lối dạo mở từ cấp 1, kể cả khi chưa có kiếm.
+Đến **Cổng làng → Dạo Thanh Trúc Lâm**, rẽ trái ở ngã rẽ và qua cầu đá về phía bờ suối, rồi nhấn **E** hoặc chạm **Tương tác** khi thấy dấu vết. Dùng WASD, phím mũi tên hoặc chạm vào đường để tự tìm lối. Giữ **Shift** để chạy. Có thể mở **Sổ hành trình**, **Tập trung**, **Nhật ký** và bản đồ nhỏ ngay trong rừng. Lối dạo mở từ cấp 1, kể cả khi chưa có kiếm.
 
 **Nhật ký → Thiên Địa Ký** giữ địa điểm đã ghi, manh mối, các lựa chọn và câu chuyện còn dang dở. **Cài đặt → Tải bản trước Thiên Địa Ký** tải bản sao trước lần ghi đầu tiên nếu có đủ dung lượng khi nâng cấp. Mốc mã trước phiên này là `pre-v0.3.4`.
 
 ## Giao chiến ở Thanh Trúc Lâm
 
-Hoàn thành một mục tiêu, đeo **Mộc Kiếm** trong **Túi đồ**, rồi đến **Cổng làng → Vào Thanh Trúc Lâm để giao chiến**. Bạn cũng có thể mở từ bảng **Khám phá**.
+Hoàn thành một mục tiêu, đeo **Mộc Kiếm** trong **Túi đồ**, rồi đến **Cổng làng → Vào bãi giao chiến**. Bạn cũng có thể mở từ bảng **Khám phá**.
 
 - **WASD / phím mũi tên** di chuyển. Bấm đối thủ hoặc tên đối thủ để chọn.
 - **1** dùng Kiếm kích. **2** phóng Thanh Phong Kiếm Khí. **3** bật Linh Khí Hộ Thể. **Space / 4** dùng Bộ Pháp theo hướng đang di chuyển hoặc hướng nhìn.
