@@ -78,3 +78,5 @@ export const places=[
   {id:'gate',name:'Cổng làng',x:12,y:17.7,panel:'map'},
   {id:'square',name:'Quảng trường',x:11.3,y:11.7,panel:'square'}
 ];
+
+export const explorationGuest={id:'hermit',name:'Tạ Vân',npc:'Tạ Vân',style:7,panel:'resident',x:13.25,y:15.4};

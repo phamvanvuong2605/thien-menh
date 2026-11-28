@@ -1,3 +1,5 @@
+import {returnedHermit} from '../game/relationships.js';
+import {explorationGuest} from './world/layout.js';
 import {encounterDialog,visibleSpots} from './exploration.js';
 import {eventRecord} from '../game/exploration.js';
 import {explorationPlaces} from '../game/content.js';
@@ -144,6 +146,7 @@ async function dispatch(action,next,origin) {
       const important=task&&(task.priority==='Cao'||task.difficulty>=3)&&!current(original,task)&&current(result.state,task);
       return {...result,reward:rewardChanges(original,result.state),evolution:progressionChanges(original,result.state),important};
     });
+    if(action.type==='meetResident'&&!result.message)return true;
     const beforeMeters=Array.from(document.querySelectorAll('[data-reward="xp"] progress,.hud-profile .hp progress'),bar=>bar.value);
     state=result.state;
     const breakthrough=action.type==='realmBreakthrough'&&!!result.message;
@@ -272,7 +275,7 @@ function mountVillage(zoom) {
   const identity=positionIdentity(state.profile);
   try {
     village=createVillage(canvas,{
-      location:readPosition(localStorage,identity),
+      location:readPosition(localStorage,identity),guest:returnedHermit(state)?explorationGuest:null,
       realm:state.realm?.id==='qi',ritual:realmRitual,onRitual:ritualFrame,
       view:cameraView,zoom,onLeaveScenic:()=>toggleScenic(),
       style:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:outfitOf(state.profile),
@@ -380,6 +383,7 @@ function goToPlace(place) {
     modal(placeMarkup(place,true,null,state));
   } else if(place.npc || place.panel==='square'){
     modal(placeMarkup(place,true,climate(prefs),state));
+    if(place.npc)void dispatch({type:'meetResident',id:place.id});
   } else if(place.panel==='character') showWorldPanel('character');
   else navigate(place.panel);
 }

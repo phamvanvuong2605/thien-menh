@@ -28,6 +28,7 @@ function walkTo(from,to){
   return [to];
 }
 export function updateResident(n,dt,phase,weather) {
+  if(!Object.hasOwn(shifts,n.id)){n.phase+=dt*2;return;}
   const wet=weather==='rain',shift=wet?'shelter':phase;
   const visits=wet?[sheltered[n.id]]:shifts[n.id][phase];
   if(n.shift!==shift){n.shift=shift;n.stop=0;n.wait=0;n.path=[];n.settled=false;}

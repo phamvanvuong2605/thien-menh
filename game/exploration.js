@@ -1,5 +1,6 @@
 import {encounterClues,encounterResidents,encounters,explorationPlaces} from './content.js';
 import {today} from './tasks.js';
+import {markMeeting,meetInVillage,returnedHermit} from './relationships.js';
 
 const empty={places:{},events:{},npcs:{}};
 export const chronicleOf=state=>state.chronicle??empty;
@@ -41,23 +42,12 @@ export function canDiscover(state,id){
 }
 export const explorationActions=new Set(['exploreDiscover','encounterChoose','meetResident']);
 
-function recordMeeting(chronicle,id,at,moment){
-  const encounters=chronicle.npcs[id]??(chronicle.npcs[id]={first:at,moments:{}});
-  if(moment)encounters.moments[moment]??=at;
-}
-
 export function applyExploration(state,action,date){
   const {type,id}=action;
   if(state.battle||state.groveBattle)throw Error('Hãy trở về an toàn trước khi khám phá.');
   const chronicle=state.chronicle??=structuredClone(empty);
   const at=date.toISOString();
-  if(type==='meetResident'){
-    const resident=value(encounterResidents,id);
-    if(!resident||!meetsCondition(state,resident.when))return null;
-    if(Object.hasOwn(chronicle.npcs,id))return null;
-    recordMeeting(chronicle,id,at);
-    return 'Đã gặp '+resident.name+'.';
-  }
+  if(type==='meetResident')return meetInVillage(state,chronicle,id,at);
   if(type==='exploreDiscover'){
     const place=placeOf(id);
     if(!place||!canDiscover(state,id)||Object.hasOwn(chronicle.places,id))return null;
@@ -66,7 +56,7 @@ export function applyExploration(state,action,date){
       const {start,nodes}=encounters[place.event];
       chronicle.events[place.event]={node:start,trail:[]};
       const speaker=nodes[start].speaker;
-      if(speaker)recordMeeting(chronicle,speaker,at);
+      if(speaker)markMeeting(chronicle,speaker,at);
     }
     return 'Đã ghi '+place.name+' vào Thiên Địa Ký.';
   }
@@ -78,7 +68,7 @@ export function applyExploration(state,action,date){
   if(!choice||(node.at??'forest')!==action.site||!meetsCondition(state,choice.when))return null;
   record.trail.push({node:record.node,choice:action.choice,at});
   record.node=choice.next;
-  if(choice.bond)recordMeeting(chronicle,choice.bond[0],at,choice.bond[1]);
+  if(choice.bond)markMeeting(chronicle,choice.bond[0],at,choice.bond[1]);
   if(choice.reward)state.grants['encounter:'+id]??={type:'encounter',day:today(date),xp:0,stone:0,spirit:0,...choice.reward};
   return event.name+' · '+choice.world;
 }
@@ -114,8 +104,10 @@ export function validChronicle(state){
     }
     if(record.node!==current)return false;
   }
+  const visit=npcs.hermit?.moments?.['village-return'];
+  if(visit!==undefined&&(!returnedHermit(state)||!stamp(visit)))return false;
   return Object.entries(npcs).every(([id,entry])=>Object.hasOwn(encounterResidents,id)&&recordObject(entry)&&stamp(entry.first)&&
-    recordObject(entry.moments)&&Object.entries(entry.moments).every(([key,at])=>authoredMoments.has(id+'/'+key)&&stamp(at)))&&
+    recordObject(entry.moments)&&Object.entries(entry.moments).every(([key,at])=>(authoredMoments.has(id+'/'+key)||id==='hermit'&&key==='village-return')&&stamp(at)))&&
     grants.length===Object.keys(rewards).length&&grants.every(([key,grant])=>Object.hasOwn(rewards,key)&&grant.loot===undefined&&
       ['xp','stone','spirit'].every(resource=>grant[resource]===(rewards[key][resource]??0)));
 }

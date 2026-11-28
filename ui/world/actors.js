@@ -3,7 +3,7 @@ import {phases,skies} from './climate.js';
 import {pool,shadow} from './lighting.js';
 
 const heroes=['teal','ink','amber'];
-const villagers=['elder','merchant','keeper','smith'];
+const villagers=['elder','merchant','keeper','smith','hermit'];
 const size={w:280,h:364};
 const cycle=Math.PI*2;
 const layerWidth=500,layerHeight=360;
@@ -31,7 +31,7 @@ export function loadActors(style,outfit){
   const name=heroes[style];
   for(const pose of ['idle','back','meditate','walk-a','walk-b'])heroImage(name,pose,outfit);
   for(const pose of ['walk','run','greet'])heroImage(name,pose,outfit,true);
-  for(const npc of villagers) {
+  for(const npc of villagers.slice(0,4)) {
     cinematic(npc);
     atlas(npc,'routine');
   }
@@ -67,9 +67,9 @@ function heroFrame(name,pose,direction,progress,outfit){
   return ready(img)?{...first(img),height:96,quiet:pose==='idle'}:null;
 }
 function residentFrame(name,pose,progress){
-  const img=atlas(name,'routine');
+  const img=name==='hermit'?null:atlas(name,'routine');
   const acting=pose==='work'||pose==='read'||pose==='meditate';
-  if(ready(img) && (pose==='walk'||acting)){
+  if(img&&ready(img) && (pose==='walk'||acting)){
     const frame=acting?4:Math.floor(strideFrame(progress)/2);
     return {img,x:size.w*frame,y:0,...size,height:pose==='meditate'?57:75};
   }

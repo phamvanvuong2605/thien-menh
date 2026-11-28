@@ -112,6 +112,7 @@ async function mount(storage){
         for(const [id,fn] of [...queue]){queue.delete(id);fn(time);}
       }
     },
+    dot:i=>dots.at(i),
     tapDot(id){click('.village-canvas',dots[places.findIndex(place=>place.id===id)]);},
     pendingFrames:()=>queue.size,
     label:name=>labels.get(name),
@@ -400,9 +401,19 @@ test('rời cổng làng không mang kiếm, đi tới suối và giữ lựa ch
   ui.click('#dialog [data-action="close"]');
   ui.click('.grove-utility [data-target="home"]');
   assert.ok(ui.query('.village-canvas'));
+  ui.tick(5);
+  ui.dispatch(ui.query('.village-canvas'),'click',ui.dot(-1));
+  ui.tick(65);
+  await settle();
+  assert.match(ui.dialog.textContent,/Tạ Vân.*Tu sĩ du phương/);
+  assert.match(ui.dialog.textContent,/đến trước ta/);
   const loaded=await mount(saved.storage);
-  assert.ok(loaded.query('.village-canvas'));
+  loaded.tick(5);
+  assert.match(loaded.query('[data-world-interact]').textContent,/Tạ Vân/);
+  loaded.key('e');
+  assert.match(loaded.dialog.textContent,/Mép bản đồ/);
   const state=read(saved.storage);
+  assert.ok(state.chronicle.npcs.hermit.moments['village-return']);
   assert.equal(state.chronicle.events.stream.node,'helped');
   assert.equal(state.chronicle.events.stream.trail.length,1);
   assert.deepEqual(state.equipped,{});

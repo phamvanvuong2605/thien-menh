@@ -194,3 +194,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Cổng làng có lối dạo dùng địa hình và camera Thanh Trúc Lâm hiện có. Lối dạo mở từ cấp 1, không cần trang bị. Gặp Tạ Vân ở bờ suối có bốn kết quả được lưu theo nhánh hội thoại. Có thể đóng hộp thoại rồi quay lại trước khi chốt lựa chọn.
 - Thiên Địa Ký dùng một phần tùy chọn trong bản lưu v2. Lần ghi đầu tiên giữ bản sao trước thay đổi nếu còn dung lượng. Kiểm tra dữ liệu đối chiếu từng bước của nhánh và tài nguyên với nội dung đã định nghĩa.
 - 96 bài đạt. Kiểm thử tích hợp đi từ cổng tới bờ suối, nhấn E, đóng và mở lại bằng nút, chọn giúp Tạ Vân rồi về làng và tải lại. Nhóm tiếp theo bổ sung lần gặp lại trong làng.
+
+## Phiên 0.3.4 · Nhóm 2 · Nhân duyên và lần gặp lại
+
+- Giúp Tạ Vân bên suối khiến ông xuất hiện gần Linh Thụ Bạch Hoa. Lần tái ngộ và lời chào về sau được ghi riêng. Lựa chọn từ chối, hỏi chuyện hoặc chỉ đường có kết quả khác.
+- Trưởng làng An và Thương nhân Lâm có chuyện riêng, lời chào khi đã quen và phản hồi theo Luyện Khí hoặc cột mốc dài hạn. Các nút Sổ hành trình và Túi đồ vẫn ở đúng cuộc thoại hiện có.
+- 98 bài đạt. Luồng tích hợp từ cổng làng đến bờ suối rồi trở về đã thấy Tạ Vân trong cảnh làng, đến gần để nói chuyện và nghe lời chào mới sau khi tải lại. Kiểm tra logic xác nhận từ chối không làm Tạ Vân chuyển về thôn.

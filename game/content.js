@@ -75,4 +75,4 @@ export const realmInsights={
   harmony:{name:'Hòa hợp',line:'Ta muốn học cách sống cùng vạn vật quanh ta.'}
 };
 
-export {encounterClues,encounterResidents,encounters,explorationPlaces} from './encounter-data.js';
+export {encounterClues,encounterResidents,encounters,explorationPlaces,relationshipMoments} from './encounter-data.js';

@@ -102,7 +102,7 @@ function dampGround(ctx,img,o,h,phase,wet) {
   ctx.globalAlpha=.12*wet;
   ctx.scale(1,-.26);ctx.drawImage(propImage(img,phase),-o.width/2,-h,o.width,h);ctx.restore();
 }
-function paintMinimap(canvas,pos) {
+function paintMinimap(canvas,pos,landmarks) {
   if(!canvas) return;
   const ctx=canvas.getContext('2d');
   const w=canvas.width,h=canvas.height;
@@ -117,10 +117,10 @@ function paintMinimap(canvas,pos) {
     ctx.arc(w/2+p.x*(w-10)/(2*SIZE*SX),9+p.y*(h-18)/(2*SIZE*SY),r,0,Math.PI*2);
     ctx.fillStyle=color;ctx.fill();
   };
-  for(const place of places)pin(place,2.3,'#d0a86a');
+  for(const place of landmarks)pin(place,2.3,'#d0a86a');
   pin(pos,5,'#172827');pin(pos,3.4,'#f9f4cd');
 }
-export function createVillage(canvas,{location,style,outfit,onMove,onInteract,onNearby,blocked,minimap,onLeaveScenic,realm=false,ritual,onRitual,view:initialView,zoom:initialZoom}) {
+export function createVillage(canvas,{location,style,outfit,onMove,onInteract,onNearby,blocked,minimap,onLeaveScenic,realm=false,ritual,onRitual,view:initialView,zoom:initialZoom,guest}) {
   const ctx=canvas.getContext('2d',{alpha:false});
   if(!ctx) throw Error('Trình duyệt chưa hỗ trợ Canvas 2D.');
   const ctl=new AbortController();
@@ -135,7 +135,8 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
   const viewZoom={normal:1.30,close:2.08,scenic:.62};
   desiredZoom=initialZoom??viewZoom[view];zoom=desiredZoom;
   const keys=new Set();
-  const npcs=places.filter(p=>p.npc).map(newResident);
+  const landmarks=guest?[...places,guest]:places;
+  const npcs=landmarks.filter(p=>p.npc).map(newResident);
   const objectList=props.map(o=>{
     const foot=project(o.x,o.y);
     return {...o,p:{x:foot.x+(o.offsetX??0),y:foot.y},opacity:1};
@@ -294,13 +295,13 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
     if(active)fireflies(ctx,light,weather,time);
     ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
     drawAir(ctx,width,height,light,weather,time,{reduced:!movingCss(),light:lightFx});
-    if(!ritual&&view!=='scenic')for(const place of places){
+    if(!ritual&&view!=='scenic')for(const place of landmarks){
       const {x,y}=markerPoint(actual(place),place);
       marker(ctx,place,{x:x*zoom+dx,y:y*zoom+dy},place===nearby||place===hovered);
     }
     flash=Math.max(0,flash-dt);
     levelFlash=Math.max(0,levelFlash-dt);
-    if(stateTime-lastMini>.11){paintMinimap(minimap,pos);lastMini=stateTime;}
+    if(stateTime-lastMini>.11){paintMinimap(minimap,pos,landmarks);lastMini=stateTime;}
   }
   function frame(ms) {
     const timing=movementFrame(last,ms,carry);
@@ -326,7 +327,7 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
       if(movingCss()&&!blocked())for(const npc of npcs){
         if(target?.id!==npc.id)updateResident(npc,dt,light,weather);
       }
-      const closest=places.filter(p=>distance(pos,actual(p))<interactionRadius)
+      const closest=landmarks.filter(p=>distance(pos,actual(p))<interactionRadius)
         .sort((a,b)=>distance(pos,actual(a))-distance(pos,actual(b)))[0]||null;
       if(nearby!==closest){nearby=closest;onNearby(nearby);}
       if(ritual){
@@ -356,7 +357,7 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
     const sx=event.clientX-r.left,sy=event.clientY-r.top;
     const ox=width/2-camera.x*zoom,oy=height*.52-camera.y*zoom;
     let hit=null, best=Infinity;
-    if(view!=='scenic')for(const place of places){
+    if(view!=='scenic')for(const place of landmarks){
       const p=markerPoint(actual(place),place);
       const radius=place===nearby||place===hovered?Math.max(24,place.name.length*4.1):17;
       const x=p.x*zoom+ox-sx,y=p.y*zoom+oy-sy;
@@ -415,7 +416,7 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
       if(!Object.hasOwn(viewZoom,next))return;
       view=next;hovered=null;desiredZoom=viewZoom[next];
     },
-    travel:id=>{const place=places.find(p=>p.id===id);if(place)travel(place);},
+    travel:id=>{const place=landmarks.find(p=>p.id===id);if(place)travel(place);},
     interact:()=>interact(nearby),
     zoomSetting:()=>desiredZoom,
     setPose:pose=>{talkTime=0;mode=pose;cancelMovement();},
