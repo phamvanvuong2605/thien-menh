@@ -13,9 +13,12 @@ const cell={hero:[280,364,106],wolf:[320,303,98],wraith:[320,303,134]};
 const heroAtlas=(style,outfit,set='')=>asset(heroNames[style]+set+(outfit==='cultivator'?'-cultivator':''));
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 
-export function warmGrove(style,outfit){
-  asset('forest');asset('wolf');asset('wraith');
-  heroAtlas(style,outfit);heroAtlas(style,outfit,'-defense');heroAtlas(style,outfit,'-combo');heroAtlas(style,outfit,'-spells');
+export function warmGrove(style,outfit,peaceful=false){
+  asset('forest');
+  if(!peaceful){
+    asset('wolf');asset('wraith');
+    heroAtlas(style,outfit);heroAtlas(style,outfit,'-defense');heroAtlas(style,outfit,'-combo');heroAtlas(style,outfit,'-spells');
+  }
   loadActors(style,outfit);
   for(const prop of groveTrees)scenery(prop.art);
 }
@@ -48,7 +51,7 @@ function actor(ctx,entity,f,appearance,clock,animated){
     const base=a?(a.resolved?(a.id==='gale'?3:2):1):!entity.move&&f.target?0:null;
     const attack=spell?(a.id==='leaf'?Number(a.resolved):a.resolved?(a.id==='frost'?3:2):0):combo?(a.index-1)*2+Number(a.resolved):base;
     const frame=defense??attack;
-    const img=heroAtlas(style,outfit,defense!==null?'-defense':combo?'-combo':spell?'-spells':'');
+    const img=frame===null?null:heroAtlas(style,outfit,defense!==null?'-defense':combo?'-combo':spell?'-spells':'');
     if(frame!==null&&f.outcome!=='victory'&&ready(img)){
       shadow(ctx,27,7,.82);
       pose(ctx,img,'hero',frame,entity.face.x<0);
@@ -93,8 +96,7 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
     pool(ctx,906,259,218,105,'#ffeabc',.12);
     pool(ctx,298+(detail.animated?Math.sin(clock*.47)*26:0),314,286,57,'#b0d5c6',.17);
   }
-  groundMarks(ctx,f);
-  spellMarks(ctx,f,detail.aim);
+  if(!detail.spots){groundMarks(ctx,f);spellMarks(ctx,f,detail.aim);}
   if(detail.full&&detail.animated){
     for(const ghost of vfx.filter(v=>v.kind==='afterimage')){
       ctx.save();ctx.translate(ghost.x,ghost.y);
@@ -103,19 +105,33 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
       ctx.restore();
     }
   }
-  const units=[...groveTrees,...f.foes.filter(foe=>foe.hp||vfx.some(v=>v.kind==='defeat'&&v.id===foe.id)),f.hero];
+  const units=[...groveTrees,...(detail.spots??[]),...f.foes.filter(foe=>foe.hp||vfx.some(v=>v.kind==='defeat'&&v.id===foe.id)),f.hero];
   for(const entity of units.sort((a,b)=>a.y-b.y)){
     ctx.save();ctx.translate(entity.x,entity.y);
-    if(entity.art)prop(ctx,entity,f.hero);
+    if(entity.event){
+      if(entity.node!=='helped'){
+        const img=picture('/assets/cinematic/'+entity.art+'.webp');
+        if(ready(img)){
+          const h=82,w=h*img.naturalWidth/img.naturalHeight;
+          shadow(ctx,23,6,.6);
+          ctx.drawImage(img,-w/2,-h,w,h);
+        }
+      }
+      if(metric(entity,f.hero)<100){
+        ctx.strokeStyle='#e7c98b';ctx.lineWidth=1.6;
+        ctx.beginPath();ctx.ellipse(0,0,22,8,0,0,Math.PI*2);ctx.stroke();
+      }
+    }
+    else if(entity.art)prop(ctx,entity,f.hero);
     else{
       if (!entity.hp&&entity!==f.hero)ctx.globalAlpha=Math.max(.12,.85-(clock-vfx.find(v=>v.kind==='defeat'&&v.id===entity.id).stamp)*1.5);
       actor(ctx,entity,f,appearance,clock,detail.animated);
     }
     ctx.restore();
   }
-  rootedMarks(ctx,f,detail.animated?clock:0);
+  if(!detail.spots)rootedMarks(ctx,f,detail.animated?clock:0);
   for(const foe of f.foes)if(foe.hp)enemyHealth(ctx,foe,f);
-  combatEffects(ctx,f,vfx,clock,detail);
+  if(!detail.spots)combatEffects(ctx,f,vfx,clock,detail);
   ctx.restore();
   const vignette=ctx.createRadialGradient(width*.50,height*.46,Math.min(width,height)*.30,width*.50,height*.46,Math.max(width,height)*.68);
   vignette.addColorStop(0,'#111d1600');vignette.addColorStop(1,'#0b1a16ad');

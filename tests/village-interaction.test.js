@@ -374,3 +374,36 @@ test('đổi đích bằng chạm và phím ngắt đường tự đi',async()=>
   ui.tick(40);
   assert.deepEqual(saved.position(),stopped);
 });
+
+test('rời cổng làng không mang kiếm, đi tới suối và giữ lựa chọn sau khi tải lại',async()=>{
+  const saved=fixture(places.find(place=>place.id==='gate'));
+  const ui=await mount(saved.storage);
+  ui.tick(4);
+  ui.key('e');
+  assert.ok(ui.query('[data-target="explore"]'));
+  ui.click('[data-target="explore"]');
+  ui.tick(2);
+  assert.equal(ui.query('[data-explore-interact]').hidden,true);
+  ui.key('a');ui.key('w');ui.tick(39);ui.release('a');ui.release('w');ui.tick();
+  assert.match(ui.query('[data-explore-interact]').textContent,/Dấu vết lạ/);
+  ui.key('e');
+  await settle();
+  assert.match(ui.dialog.textContent,/Gặp gỡ bên dòng suối/);
+  ui.click('#dialog [data-action="close"]');
+  await settle();
+  ui.click('[data-explore-interact]');
+  await settle();
+  assert.ok(ui.dialog.querySelector('[data-move="help"]'));
+  ui.click('#dialog [data-move="help"]');
+  await settle();
+  assert.match(ui.dialog.textContent,/Linh Thụ/);
+  ui.click('#dialog [data-action="close"]');
+  ui.click('.grove-utility [data-target="home"]');
+  assert.ok(ui.query('.village-canvas'));
+  const loaded=await mount(saved.storage);
+  assert.ok(loaded.query('.village-canvas'));
+  const state=read(saved.storage);
+  assert.equal(state.chronicle.events.stream.node,'helped');
+  assert.equal(state.chronicle.events.stream.trail.length,1);
+  assert.deepEqual(state.equipped,{});
+});

@@ -1,3 +1,7 @@
+import {encounterDialog,visibleSpots} from './exploration.js';
+import {eventRecord} from '../game/exploration.js';
+import {explorationPlaces} from '../game/content.js';
+import {mountGroveWalk} from './grove/walk.js';
 import {realmRank} from '../game/realms.js';
 import {realmReel,realmRite} from './realms.js';
 import {martialOf} from '../game/martial.js';
@@ -13,7 +17,7 @@ import {outfitOf,positionIdentity} from '../game/identity.js';
 import {profileSelection} from './profile.js';
 import {climate} from './world/climate.js';
 import {apply,fresh} from '../game/engine.js';
-import {LEGACY_BACKUP,PRE_GROVE_BACKUP,PRE_PLANS_BACKUP,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
+import {LEGACY_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PLANS_BACKUP,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
 import {today} from '../game/tasks.js';
 import {characterPanel,esc,renderView,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
@@ -31,7 +35,7 @@ let profileUI, journeyTab='today';
 const planning={week:null,filter:'all'};
 const focusUI={client:crypto.randomUUID(),task:'',quiet:false,result:''};
 const cultivating=()=>state.timer?.phase==='focus'&&focusRunning(state.timer);
-let village, grove, groveId, realmRitual, openPanel='', trackerOpen=true, cameraView='normal', returnView='normal';
+let village, grove, groveId, walk, walkPosition, realmRitual, openPanel='', trackerOpen=true, cameraView='normal', returnView='normal';
 const toast=document.querySelector('#toast');
 const picker=document.querySelector('#import');
 let state=fresh(), screen='home', failed=false, localDay=today(), toastTimeout, ticking=false, clockDirty=false;
@@ -46,6 +50,13 @@ function notify(message) {
   toastTimeout=setTimeout(()=>{toast.textContent='';},4400);
 }
 function render() {
+  if(walk&&screen==='explore'&&!failed&&state.profile&&!state.battle&&!state.groveBattle){
+    walk.update(visibleSpots(state));
+    return;
+  }
+  walk?.destroy();
+  walk=null;
+  if(screen==='explore'&&(state.battle||state.groveBattle))screen='map';
   if(grove && screen==='grove' && !failed && state.groveBattle?.id===groveId && !state.battle && inventory(state).includes(state.equipped.weapon)){
     grove.spirit(character(state).spirit);
     return;
@@ -64,11 +75,11 @@ function render() {
   village=null;
   const header=shell(state,screen);
   document.querySelector('#sidebar').innerHTML=header.sidebar;
-  document.querySelector('.layout').classList.toggle('solo',!state.profile||screen==='grove');
+  document.querySelector('.layout').classList.toggle('solo',!state.profile||screen==='grove'||screen==='explore');
   document.querySelector('#resources').innerHTML=header.resources;
   const view=state.profile?screen:'welcome';
   document.body.classList.toggle('at-village',view==='home'&&!failed);
-  document.body.classList.toggle('at-grove',view==='grove'&&!failed);
+  document.body.classList.toggle('at-grove',(view==='grove'||view==='explore')&&!failed);
   main.removeAttribute('data-enter');
   const transitioning=animationScreen!==view;
   animationScreen=view;
@@ -87,6 +98,7 @@ function render() {
     main.querySelector('[data-tracker]').open=trackerOpen;
     if(realmRitual)main.querySelector('[data-action="realm-skip"]').focus({preventScroll:true});
   }
+  if(view==='explore'&&!failed)mountExploreView();
   if(view==='grove'&&!failed){
     mountGroveView();
     return;
@@ -181,6 +193,25 @@ async function dispatch(action,next,origin) {
 function modal(content) {
   dialog.innerHTML=content+'<p class="inline-error" data-error role="alert"></p>';
   if (!dialog.open) dialog.showModal();
+}
+function mountExploreView(){
+  try {
+    walk=mountGroveWalk(main.querySelector('.exploration-world'),{
+      position:walkPosition,appearance:{style:avatars.indexOf(state.profile.avatar),outfit:outfitOf(state.profile)},
+      spots:visibleSpots(state),blocked:()=>dialog.open||worldDialog.open,onGesture:()=>sound(true),
+      onMove:position=>{walkPosition=position;},
+      onInteract:async id=>{
+        const {event}=explorationPlaces[id];
+        if(await dispatch({type:'exploreDiscover',id})&&screen==='explore'&&eventRecord(state,event)){
+          modal(encounterDialog(state,event));
+          cue('landmark');
+        }
+      }
+    });
+  }catch(error){
+    notify(errorMessage(error));
+    navigate('map');
+  }
 }
 function mountGroveView(){
   const id=state.groveBattle.id;
@@ -406,6 +437,15 @@ document.addEventListener('click',async event=>{
       if(dialog.open)dialog.close();
       return navigate('martial');
     case 'martialLearn': return dispatch({type:action,id});
+    case 'encounter-choice':
+      if(!dialog.open||button.disabled)return;
+      button.disabled=true;
+      if(await dispatch({type:'encounterChoose',id,node:button.dataset.node,choice:move,site:target},undefined,origin)&&dialog.open){
+        modal(encounterDialog(state,id,target));
+        dialog.querySelector('[data-action="close"]')?.focus({preventScroll:true});
+      }else button.disabled=false;
+      return;
+    case 'exploration-backup': return download(localStorage.getItem(PRE_EXPLORATION_BACKUP),'thien-menh-truoc-0.3.4.json');
     case 'plans-backup': return download(localStorage.getItem(PRE_PLANS_BACKUP),'thien-menh-truoc-0.3.3b.json');
     case 'grove-backup': return download(localStorage.getItem(PRE_GROVE_BACKUP),'thien-menh-truoc-thanh-truc-lam.json');
     case 'nav': return navigate(target);

@@ -1,5 +1,9 @@
 # Lịch sử cập nhật
 
+## 0.3.4 · Phiêu lưu và nhân duyên
+
+- Cổng làng mở lối dạo Thanh Trúc Lâm. Thêm kỳ ngộ Gặp gỡ bên dòng suối với bốn lựa chọn và bản sao tiến trình trước lần ghi Thiên Địa Ký đầu tiên.
+
 ## 0.3.3b · Sổ hành trình và chuyển động
 
 - Tab Tuần có nút tạo riêng, lịch theo tuần, lịch sử, bản sao và chuyển phần công việc còn lại. Tab Dài hạn có bộ lọc, lý do, phút hoặc giờ, cột mốc và trang chi tiết.

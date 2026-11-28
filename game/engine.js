@@ -1,3 +1,4 @@
+import {applyExploration,explorationActions} from './exploration.js';
 import {applyRealm,realmActions} from './realms.js';
 import {applyMartial,martialActions} from './martial.js';
 import {applyGrove,groveActions} from './grove-ledger.js';
@@ -39,10 +40,11 @@ export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
     if(message)journal(s,d,message);
     return {state:s,message};
   }
-  if(realmActions.has(type)||groveActions.has(type)||martialActions.has(type)){
+  if(realmActions.has(type)||groveActions.has(type)||martialActions.has(type)||explorationActions.has(type)){
     if(realmActions.has(type))message=applyRealm(s,action,d);
     else if(martialActions.has(type))message=applyMartial(s,action);
-    else message=applyGrove(s,action,d,id);
+    else if(groveActions.has(type))message=applyGrove(s,action,d,id);
+    else message=applyExploration(s,action,d);
     if(message===null)return {state:original,message:''};
     if(message)journal(s,d,message);
     return {state:s,message};

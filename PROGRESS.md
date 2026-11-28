@@ -187,3 +187,10 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Trước khi sửa, delta time bị cắt ở 40 ms và đường click đi qua các tâm ô. Cập nhật lên bước cố định 120 Hz, nội suy khi vẽ, giới hạn khoảng ngắt, quét va chạm và làm gọn đường sau tìm đường. Đo lại điểm chân trên sáu atlas đi và chạy, kiểm tra alpha của hai phục trang và bù độ lệch tối đa 4 pixel gốc ở những khung cần chỉnh.
 - 92 bài kiểm thử. Kiểm thử tích hợp mở Sổ trong làng, tạo 100 giờ → 10 giờ → 60 phút, ghi tiến độ và xem lịch sử. Các kiểm tra khác gồm Bế quan, hoàn tác, đổi liên kết, chuyển tuần, bản sao, 15–144 FPS mô phỏng, qua cầu, va chạm, đổi đích và dừng khi thả phím. Smoke DOM với Canvas raster kiểm tra Bảng nhiệm vụ, Võ học và Ngộ Linh.
 - Relay của Sites hết thời gian chờ trên cổng 4173. Kết quả mô phỏng và kiểm thử DOM/Canvas chưa xác nhận chất lượng hiển thị trên trình duyệt hoặc thao tác của thiết bị cảm ứng thật.
+
+## Phiên 0.3.4 · Nhóm 1 · Lối dạo và kỳ ngộ bên suối
+
+- 92 kiểm thử của 0.3.3b đạt trước thay đổi. Mốc `pre-v0.3.4` trỏ tới `e6248e4`. Sổ tuần, mục tiêu dài hạn và di chuyển đã có kiểm thử hồi quy trên mốc này.
+- Cổng làng có lối dạo dùng địa hình và camera Thanh Trúc Lâm hiện có. Lối dạo mở từ cấp 1, không cần trang bị. Gặp Tạ Vân ở bờ suối có bốn kết quả được lưu theo nhánh hội thoại. Có thể đóng hộp thoại rồi quay lại trước khi chốt lựa chọn.
+- Thiên Địa Ký dùng một phần tùy chọn trong bản lưu v2. Lần ghi đầu tiên giữ bản sao trước thay đổi nếu còn dung lượng. Kiểm tra dữ liệu đối chiếu từng bước của nhánh và tài nguyên với nội dung đã định nghĩa.
+- 96 bài đạt. Kiểm thử tích hợp đi từ cổng tới bờ suối, nhấn E, đóng và mở lại bằng nút, chọn giúp Tạ Vân rồi về làng và tải lại. Nhóm tiếp theo bổ sung lần gặp lại trong làng.

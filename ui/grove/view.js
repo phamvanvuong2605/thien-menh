@@ -11,8 +11,8 @@ import {button,esc} from '../markup.js';
 export function groveEntrance(s){
   const equipped=inventory(s).includes(s.equipped.weapon);
   return '<article class="grove-entrance panel"><div><span class="eyebrow">LỐI RA TỪ CỔNG LÀNG</span><h2>Thanh Trúc Lâm</h2><p>Thanh Lang và Trúc Lâm Yêu tuần tra bãi đất bên suối. Mỗi đối thủ có thưởng EXP và linh thạch cho lần đầu đánh bại.</p>'+
-    (equipped?'':'<p>Hoàn thành một mục tiêu và trang bị Mộc Kiếm trong Túi đồ để vào rừng.</p>')+
-    '<div class="row-actions">'+button('Vào Thanh Trúc Lâm','grove-enter','class="primary" '+(equipped?'':'disabled'))+button('Võ học','nav','data-target="martial"')+'</div></div></article>';
+    (equipped?'':'<p>Trang bị Mộc Kiếm nếu muốn giao chiến.</p>')+
+    '<div class="row-actions">'+button('Dạo Thanh Trúc Lâm','nav','class="primary" data-target="explore"')+button('Vào Thanh Trúc Lâm để giao chiến','grove-enter',''+(equipped?'':'disabled'))+button('Võ học','nav','data-target="martial"')+'</div></div></article>';
 }
 
 const effectTag=id=>{

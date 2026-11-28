@@ -1,0 +1,20 @@
+.exploration-controls {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;padding:.65rem 1rem}
+.exploration-controls p {margin:0}
+.exploration-controls .grove-hint {flex-basis:100%}
+.exploration-controls button.primary {background:#d8bc82;color:#18241e}
+.exploration-world .grove-utility .glyph {width:1.1rem;height:1.1rem;vertical-align:middle;margin-right:.38rem}
+.encounter-dialog {display:grid;grid-template-columns:minmax(80px,134px) minmax(0,1fr);gap:1rem}
+.encounter-dialog:not(:has(img)) {grid-template-columns:1fr}
+.encounter-portrait {width:100%;height:auto;align-self:start;border:1px solid #a88c577a;border-radius:6px;background:#273a2f}
+.encounter-dialog h2 {margin:.25rem 0;color:#f2d5a0}
+.encounter-dialog .speaker {color:#e3c897;font-weight:600;margin:.35rem 0}
+.encounter-dialog .speaker span {color:#b9cebc;font-weight:normal}
+.encounter-choices {display:grid;justify-items:start;gap:.45rem;margin-top:1rem}
+.encounter-choices button {text-align:left}
+.encounter-choices small {color:#c0cabd}
+.encounter-discovery {display:flex;align-items:baseline;gap:.6rem;border-left:2px solid #abcbb2;padding:0 .7rem;background:#2b473638;color:#d2e8d6}
+.encounter-discovery .glyph {width:1rem;height:1rem;flex:none}
+@media (max-width:520px){
+  .encounter-dialog {grid-template-columns:66px minmax(0,1fr);gap:.65rem}
+  .encounter-choices {grid-column:1/-1}
+}

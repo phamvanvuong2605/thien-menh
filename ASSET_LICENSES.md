@@ -57,3 +57,7 @@
 ## Ngộ Linh 0.3.3
 
 - Nghi thức dùng lại Canvas Thôn Khởi Nguyên, Linh Thụ Bạch Hoa và sprite thiền của từng ngoại hình. Cánh hoa, pháp trận, linh khí và ánh sáng được tạo bằng mã. Chuông và gió tạo bằng Web Audio.
+
+## 0.3.4 · Kỳ ngộ Thanh Trúc Lâm
+
+- `assets/cinematic/hermit.webp` và `hermit-portrait.webp` được tạo bằng OpenAI Image Generation cho dự án. Nhân vật Tạ Vân là thiết kế gốc, bản chân dung cắt từ cùng hình. Không dùng ảnh tham chiếu của trò chơi thương mại.
