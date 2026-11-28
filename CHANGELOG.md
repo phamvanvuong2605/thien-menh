@@ -1,5 +1,9 @@
 # Lịch sử cập nhật
 
+## 0.3.5c · Combat Feel, Animation and Visual Polish
+
+- Cố định bước mô phỏng, nội suy vị trí, sửa ngắm Kiếm Khí, thêm đệm và cửa sổ né. Kiếm kích có khung thu kiếm riêng cho ba thế. Hit-stop chỉ giữ tư thế khi chạm.
+
 ## 0.3.5b · Fortune & Inheritance
 
 - Mở chuỗi Người giữ nước bằng manh mối đã ghi, với lối đọc rãnh và lối thử sức ở bãi trúc. Cả hai trao Thủy Tức kéo dài Linh Khí Hộ Thể.

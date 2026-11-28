@@ -12,7 +12,7 @@ export function createGroveFight(stats,kind='patrol'){
   return {
     kind,time:0,outcome:'',target:'',auto:false,projectiles:[],events:[],
     hero:{...groveStart,hp:stats.hp,maxHp:stats.hp,attack:stats.attack,defense:stats.defense,speed:stats.speed,
-      radius:13,spirit:stats.spirit,wardBonus:stats.wardBonus??0,face:vector(1,-1),move:false,gait:0,action:null,hit:0,status:{},dash:null,chain:null,buffered:false,
+      radius:13,spirit:stats.spirit,wardBonus:stats.wardBonus??0,face:vector(1,-1),move:false,running:false,gait:0,action:null,hit:0,status:{},dash:null,chain:null,buffered:false,
       cooldown:{strike:0,gale:0,ward:0,dash:0}},
     foes:groveEncounters[kind].foes.map(id=>{
       const details=groveEnemies[id];
@@ -23,7 +23,15 @@ export function createGroveFight(stats,kind='patrol'){
   };
 }
 export function targetGrove(f,id){
-  if(f.foes.some(foe=>foe.id===id&&foe.hp>0))f.target=id;
+  if(!f.foes.some(foe=>foe.id===id&&foe.hp>0))return false;
+  f.target=id;
+  return true;
+}
+export function cycleGroveTarget(f){
+  const order=alive(f).filter(foe=>metric(f.hero,foe)<510&&clearGroveLine(f.hero,foe))
+    .sort((a,b)=>metric(f.hero,a)-metric(f.hero,b));
+  if(!order.length)return false;
+  return targetGrove(f,order[(order.findIndex(foe=>foe.id===f.target)+1)%order.length].id);
 }
 function effect(f,kind,where,more={}){
   f.events.push({kind,x:where.x,y:where.y,...more});
@@ -33,7 +41,8 @@ function hitFoe(f,foe,power,heavy=false){
   power+=foe.exposed>f.time?2:0;
   foe.hp=Math.max(0,foe.hp-power);
   foe.hit=f.time+.20;
-  effect(f,'hit',foe,{amount:power,heavy});
+  foe.recoil={at:f.time,face:direction(f.hero,foe),force:heavy?5:2.5};
+  effect(f,'hit',foe,{id:foe.id,amount:power,heavy,face:foe.recoil.face});
   if(!foe.hp){
     effect(f,'defeat',foe,{id:foe.id});
     foe.wind=null;
@@ -50,10 +59,23 @@ export function groveCastPoint(f,id,aim){
     metric(f.hero,target)>skill.range||!walkableGrove(target,3)||!clearGroveLine(f.hero,target,3))return null;
   return {x:target.x,y:target.y};
 }
+function dashOpensAt(a){
+  return a.impact+.052;
+}
+function canCancelForDash(h,time){
+  const a=h.action;
+  return !h.dash&&(!a||a.id==='strike'&&time-a.start<.055||a.resolved&&time>=dashOpensAt(a));
+}
+export function canBufferGrove(f,id){
+  const h=f.hero,a=h.action;
+  if(!a||f.outcome)return false;
+  if(id==='dash')return h.cooldown.dash<=f.time+.22&&dashOpensAt(a)-f.time<=.22;
+  return id!=='ward'&&a.end-f.time<=.22&&(h.cooldown[id]??0)<=a.end+.10;
+}
 export function canUseGrove(f,id,aim){
   const h=f.hero,skill=Object.hasOwn(groveSkills,id)?groveSkills[id]:null;
   return Boolean(skill&&!f.outcome&&(h.cooldown[id]??0)<=f.time&&
-    (!skill.windup||!h.action&&!h.dash)&&h.spirit>=(skill.cost??0)&&
+    (id!=='dash'||canCancelForDash(h,f.time))&&(!skill.windup||!h.action&&!h.dash)&&h.spirit>=(skill.cost??0)&&
     (skill.target!=='ground'||groveCastPoint(f,id,aim)));
 }
 export function nextGroveStrike(f){
@@ -62,12 +84,12 @@ export function nextGroveStrike(f){
 }
 export function queueGroveStrike(f){
   const h=f.hero,a=h.action;
-  if(a?.id!=='strike'||f.outcome||!a.resolved||a.end-f.time>.18)return false;
+  if(a?.id!=='strike'||f.outcome||!a.resolved||a.end-f.time>.215)return false;
   h.buffered=true;
   return true;
 }
 const breakChain=h=>{h.chain=null;h.buffered=false;};
-export function useGrove(f,id,input=calm,aim){
+export function useGrove(f,id,input=calm,aim,{pending=false}={}){
   if(!canUseGrove(f,id,aim))return false;
   const h=f.hero,skill=groveSkills[id],target=selected(f)??nearer(h,alive(f));
   if(id!=='strike')breakChain(h);
@@ -89,7 +111,7 @@ export function useGrove(f,id,input=calm,aim){
     const {windup}=variant;
     const recovery=id==='strike'?Math.max(.20,variant.recover-(h.speed-6)*.012):(variant.recover??.30);
     effect(f,'ready-hit',h,{id});
-    h.action={id,index,point,start:f.time,impact:f.time+windup,resolved:false,end:f.time+windup+recovery};
+    h.action={id,index,point,pending,previousCooldown:h.cooldown[id]??0,start:f.time,impact:f.time+windup,resolved:false,end:f.time+windup+recovery};
     if(id==='strike'){
       h.chain={index,ends:f.time+windup+groveComboWindow};
       h.buffered=false;
@@ -99,6 +121,19 @@ export function useGrove(f,id,input=calm,aim){
   }
   h.cooldown[id]=f.time+skill.cooldown;
   return true;
+}
+export function settleGroveCast(f,cast,spirit){
+  const h=f.hero;
+  if(h.action!==cast||!cast.pending)return;
+  if(spirit===null){
+    h.spirit+=groveSkills[cast.id].cost;
+    h.cooldown[cast.id]=cast.previousCooldown;
+    h.action=null;
+  }else{
+    h.spirit=spirit;
+    cast.pending=false;
+    cast.end=Math.max(cast.end,f.time+(groveSkills[cast.id].recover??.30));
+  }
 }
 function inSwordArc(h,body,swing){
   const heading=direction(h,body);
@@ -134,7 +169,7 @@ function groundImpact(f,a){
 function resolveAttack(f){
   const h=f.hero,a=h.action;
   if(!a)return;
-  if(!a.resolved&&f.time>=a.impact){
+  if(!a.resolved&&!a.pending&&f.time>=a.impact){
     a.resolved=true;
     if(a.id==='strike'||a.id==='leaf')swordImpact(f,a);
     else if(a.point)groundImpact(f,a);
@@ -143,7 +178,7 @@ function resolveAttack(f){
       effect(f,'cast',h,{face:h.face});
     }
   }
-  if(f.time>=a.end)h.action=null;
+  if(a.resolved&&f.time>=a.end)h.action=null;
 }
 function fly(f,dt){
   for(const shot of f.projectiles){
@@ -194,7 +229,9 @@ function frame(f,dt,input){
     heading=h.dash.face;
     if(f.time>=h.dash.trail){effect(f,'afterimage',h,{face:h.face});h.dash.trail+=.045;}
   }
-  const stride=dt*(h.dash?groveSkills.dash.speed:h.action?(h.action.resolved?103:63):160+Math.min(36,h.speed*2));
+  h.running=!!input.run&&!h.action&&!h.dash;
+  const stride=dt*(h.dash?groveSkills.dash.speed:h.action?(h.action.resolved?103:63):
+    (h.running?196:160)+Math.min(36,h.speed*2));
   if((heading.x||heading.y)&&!h.action)h.face=heading;
   const next=stepGrove(h,heading,stride,h.radius,bodies);
   const distance=metric(next,h);

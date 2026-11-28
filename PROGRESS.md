@@ -236,3 +236,10 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Thiên Địa Ký chỉ ra chuyện đang theo dấu, hướng điều tra, truyền thừa đã nhận và NPC có thể trao đổi. Sáu nhánh đạo là phân loại nội dung. Các cơ duyên dài hạn khác ở trong lộ trình.
 - 115 bài kiểm thử đạt ở múi giờ mặc định và Asia/Bangkok. Có kiểm thử lưu và tải lại, nhấn lặp, đánh thường, bảy võ học, tự chiến, thất bại, phần thưởng và cả hai giai đoạn Boss. Đã kiểm tra DOM và Canvas raster cho hồ sơ thử, điều khiển, cảnh báo đòn ở khung ngang/dọc và lối trở về. `npm run build` hoàn tất, nền lối dạo giống từng byte với 0.3.4a.
 - Relay xem trước của Sites hết thời gian chờ trên cổng 4173. Chưa xác minh thao tác bằng trình duyệt thật và thiết bị cảm ứng thật. Có tuyến kiểm tra thủ công trong README.
+
+## 0.3.5c · Mốc 1 · Điều khiển và liên kích
+
+- Tag `pre-v0.3.5c` lưu Web 0.3.5 ở `6e27cbf`. 115 bài hồi quy đã qua trước khi sửa.
+- Chẩn đoán thấy nhịp bước và HUD bám vào delta khung hình, hit-stop trừ thời gian mô phỏng, giao dịch linh lực giữ lại cả vòng lặp, chọn quái bằng chuột chưa luôn tắt tự chiến và tọa độ ngắm tay bị bỏ khi gửi Kiếm Khí trả phí.
+- Trình diễn dùng bước cố định 120 Hz và nội suy vị trí. Giao dịch bắt đầu tư thế ngay, chỉ chờ xác nhận trước lúc gây sát thương. Hệ thống đệm thao tác gần cuối đòn, khóa hủy né trong khoảng chạm, tách hit-stop thị giác khỏi đồng hồ hồi chiêu, hỗ trợ Q và chạy bằng Shift.
+- Kiếm kích dùng thêm ba tư thế thu đòn mỗi ngoại hình, kèm phong cách Lam Ngọc Pháp Y. 118 bài đạt, gồm các mức nhịp mô phỏng 15–144 và trạng thái trả giao dịch.

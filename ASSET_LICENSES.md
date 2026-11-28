@@ -71,3 +71,7 @@
 ## 0.3.5a · Thanh Lang
 
 - `assets/grove/elite.webp` và `assets/grove/king.webp` dùng tài sản gốc tạo bằng OpenAI Image Generation, tham chiếu atlas Thanh Lang do dự án sở hữu. Mỗi atlas có bốn tư thế tách riêng và căn chung điểm chân. Tinh Anh đeo vòng trúc buộc đồng, Thanh Lang Vương có bờm bạc và phiến đá ngọc. Hiệu ứng vùng báo đòn là Canvas.
+
+## 0.3.5c · Hoạt ảnh và chiến trường
+
+- `teal-follow.webp`, `ink-follow.webp`, `amber-follow.webp` và các biến thể `-cultivator` trong `assets/grove` dùng tư thế mới tạo bằng OpenAI Image Generation, tham chiếu sprite nguyên gốc của dự án. Cắt thành ba ô, căn chân và nhuộm phục trang theo bảng màu sẵn có.

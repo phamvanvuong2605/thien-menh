@@ -412,3 +412,67 @@ test('dừng tự chiến ở ngưỡng sinh mệnh thấp',()=>{
   assert.equal(f.auto,false);
   assert.ok(takeGroveEvents(f).some(event=>event.kind==='auto-low'));
 });
+
+test('bước đồng hồ trận cố định qua các tốc độ màn hình và không chạy bù khi chuyển tab',async()=>{
+  const {createCombatClock}=await import('../ui/grove/combat-clock.js');
+  function run(fps){
+    const f=createGroveFight(stats);
+    f.foes.forEach(foe=>{foe.ready=100;});
+    const clock=createCombatClock(f);
+    const step=dt=>stepGroveFight(f,dt,{x:1,y:0});
+    for(let i=0;i<=fps;i++)clock.advance(i*1000/fps,step);
+    const time=f.time,sample=clock.sample(f.hero);
+    assert.ok(sample.x<=f.hero.x&&f.hero.x-sample.x<2);
+    clock.advance(4000,step);
+    assert.equal(f.time,time);
+    return {time,x:f.hero.x};
+  }
+  const expected=run(60);
+  for(const fps of [15,30,90,144]){
+    const actual=run(fps);
+    assert.ok(Math.abs(actual.time-expected.time)<1e-6);
+    assert.ok(Math.abs(actual.x-expected.x)<.001);
+  }
+});
+
+test('Kiếm kích có cels riêng ở điểm chạm, ngắt bằng lướt sau cửa sổ chạm',async()=>{
+  const {heroCombatCel}=await import('../ui/grove/animation.js');
+  const {canBufferGrove}=await import('../game/grove.js');
+  const f=createGroveFight(stats);
+  f.foes.forEach(foe=>{foe.ready=100;});
+  assert.ok(useGrove(f,'strike'));
+  assert.deepEqual(heroCombatCel(f.hero,f.time,f.outcome),{atlas:'',frame:0});
+  ticks(f,.125);
+  assert.equal(canUseGrove(f,'dash'),false);
+  assert.equal(canBufferGrove(f,'dash'),true);
+  assert.deepEqual(heroCombatCel(f.hero,f.time,f.outcome),{atlas:'',frame:1});
+  ticks(f,.061);
+  assert.deepEqual(heroCombatCel(f.hero,f.time,f.outcome),{atlas:'',frame:2});
+  ticks(f,.084);
+  assert.deepEqual(heroCombatCel(f.hero,f.time,f.outcome),{atlas:'-follow',frame:0});
+  assert.ok(useGrove(f,'dash',{x:0,y:1}));
+  assert.equal(f.hero.action,null);
+});
+
+test('chiêu trả phí chờ xác nhận, đồng hồ và AI tiếp tục, thất bại trả lại chi phí xem trước',async()=>{
+  const {settleGroveCast}=await import('../game/grove.js');
+  const f=createGroveFight(stats);
+  const aim={x:f.hero.x,y:f.hero.y-105};
+  const earliest=f.hero.cooldown.gale;
+  assert.ok(useGrove(f,'gale',{},aim,{pending:true}));
+  assert.equal(f.hero.face.y,-1);
+  const first=f.hero.action;
+  ticks(f,.30);
+  assert.ok(f.time>=.29);
+  assert.equal(f.projectiles.length,0);
+  assert.equal(f.hero.action,first);
+  settleGroveCast(f,first,null);
+  assert.equal(f.hero.spirit,stats.spirit);
+  assert.equal(f.hero.cooldown.gale,earliest);
+  assert.ok(useGrove(f,'gale',{},aim,{pending:true}));
+  const accepted=f.hero.action;
+  settleGroveCast(f,accepted,stats.spirit-2);
+  ticks(f,.23);
+  assert.equal(f.hero.spirit,stats.spirit-2);
+  assert.equal(takeGroveEvents(f).filter(event=>event.kind==='cast').length,1);
+});
