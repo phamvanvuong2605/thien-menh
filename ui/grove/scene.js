@@ -20,7 +20,7 @@ function setPressed(node,value){
 }
 
 export function mountGrove(root,options){
-  const {stats,kind,martial,style,outfit,blocked,onGesture,onSpend,onDefeat,onLeave,onCue}=options;
+  const {stats,kind,practice,martial,style,outfit,blocked,onGesture,onSpend,onDefeat,onLeave,onCue}=options;
   const f=createGroveFight(stats,kind);
   const skillKeys=Object.fromEntries((martial?.slots??baseSlots).map((id,index)=>[String(index+1),id]));
   skillKeys[' ']='dash';
@@ -38,7 +38,7 @@ export function mountGrove(root,options){
   }));
   const heroEffects=effectFields(display('hero-effects'));
   const auto=display('auto'),hp=display('hp'),health=display('health'),spirit=display('spirit');
-  const spiritBar=display('spirit-bar'),autoLabel=auto.querySelector('span');
+  const spiritBar=display('spirit-bar'),autoLabel=auto.querySelector('span'),help=root.querySelector('.arena-help');
   const result=display('result'),outcome=display('outcome'),resultBody=display('result-body'),status=display('status');
   const timing=createCombatClock(f),stops=new Map();
   const keys=new Set(),pointers=new Map(),effects=createCombatEffects();
@@ -52,7 +52,15 @@ export function mountGrove(root,options){
     lastSound.set(id,clock);
     onCue(id);
   }
-  const paused=()=>document.hidden||blocked();
+  const paused=()=>document.hidden||blocked()||help?.open;
+  function updateAuto(){
+    setPressed(auto,f.auto);
+    setText(autoLabel,f.auto?' Bật':' Tắt');
+    auto.disabled=!!f.outcome||f.hero.hp/f.hero.maxHp<=.23;
+  }
+  function takeControl(){
+    if(f.auto){f.auto=false;updateAuto();}
+  }
   const movement=()=>{
     const held=new Set(pointers.values());
     for(const key of keys)if(moveKeys[key])held.add(moveKeys[key]);
@@ -66,17 +74,17 @@ export function mountGrove(root,options){
     if(!Object.hasOwn(moveKeys,key)&&!Object.hasOwn(skillKeys,key)&&!['q','shift'].includes(key)||
        key===' '&&event.target.closest?.('button,a,summary'))return;
     event.preventDefault();
-    if(moveKeys[key]||key==='shift'){f.auto=false;keys.add(key);}
-    else if(!event.repeat&&key==='q'){f.auto=false;aim=null;cycleGroveTarget(f);}
+    if(moveKeys[key]||key==='shift'){takeControl();keys.add(key);}
+    else if(!event.repeat&&key==='q'){takeControl();aim=null;cycleGroveTarget(f);}
     else if(!event.repeat&&skillKeys[key])void skill(skillKeys[key]);
   }
   function keyup(event){keys.delete(event.key.toLowerCase());}
   function clearInput(){keys.clear();pointers.clear();intent=null;f.hero.buffered=false;}
-  function resetClock(){clearInput();timing.reset();f.auto=false;stops.clear();}
+  function resetClock(){clearInput();timing.reset();takeControl();stops.clear();}
   async function skill(id,automatic=false,buffered=null){
     if(paused()||leaving||f.outcome)return;
     const heading=buffered?.heading??movement();
-    if(!automatic&&!buffered){f.auto=false;onGesture();}
+    if(!automatic&&!buffered){takeControl();onGesture();}
     const destination=buffered?.destination??(automatic?null:aim);
     const move=groveSkills[id];
     if(action&&move.cost||!canUseGrove(f,id,destination)){
@@ -87,7 +95,7 @@ export function mountGrove(root,options){
       }
       return;
     }
-    if(!move.cost){useGrove(f,id,heading,destination);return;}
+    if(!move.cost||practice){useGrove(f,id,heading,destination);return;}
     const point=move.target==='ground'?groveCastPoint(f,id,destination):destination;
     if(!useGrove(f,id,heading,point,{pending:true}))return;
     const cast=f.hero.action;
@@ -132,8 +140,8 @@ export function mountGrove(root,options){
     if(groveBack!==undefined){void leave();return;}
     if(paused()||leaving)return;
     if(groveSkill)void skill(groveSkill);
-    if(groveTarget){f.auto=false;aim=null;onGesture();targetGrove(f,groveTarget);}
-    if(groveAuto!==undefined){onGesture();f.auto=!f.auto;autoUntil=clock+autoLimit;updateHud();}
+    if(groveTarget){takeControl();aim=null;onGesture();targetGrove(f,groveTarget);}
+    if(groveAuto!==undefined){onGesture();f.auto=!f.auto;autoUntil=clock+autoLimit;updateAuto();}
   }
   function pointerdown(event){
     if(paused()||leaving||event.button!==0)return;
@@ -141,7 +149,7 @@ export function mountGrove(root,options){
     if(way){
       event.preventDefault();
       onGesture();
-      f.auto=false;
+      takeControl();
       pointers.set(event.pointerId,way);
       event.target.setPointerCapture?.(event.pointerId);
       return;
@@ -152,7 +160,7 @@ export function mountGrove(root,options){
     const x=(event.clientX-bounds.left-camera.left)/camera.scale;
     const y=(event.clientY-bounds.top-camera.top)/camera.scale;
     const foe=f.foes.filter(unit=>unit.hp&&Math.abs(x-unit.x)<(unit.id==='wraith'||unit.id==='king'?72:58)&&y<unit.y+18&&y>unit.y-(unit.id==='wraith'||unit.id==='king'?127:94)).sort((a,b)=>b.y-a.y)[0];
-    f.auto=false;
+    takeControl();
     aim=foe?null:{x,y};
     if(foe)targetGrove(f,foe.id);
   }
@@ -172,9 +180,7 @@ export function mountGrove(root,options){
     setText(spirit,h.spirit);
     if(spiritBar.max<h.spirit)spiritBar.max=h.spirit;
     if(spiritBar.value!==h.spirit)spiritBar.value=h.spirit;
-    setPressed(auto,f.auto);
-    setText(autoLabel,f.auto?' Bật':' Tắt');
-    auto.disabled=!!f.outcome||h.hp/h.maxHp<=.23;
+    updateAuto();
     for(const {foe,button,bar,tell,effects:flags} of targets){
       if(bar.value!==foe.hp)bar.value=foe.hp;
       button.disabled=!foe.hp||!!f.outcome;
@@ -211,10 +217,10 @@ export function mountGrove(root,options){
       if(event.kind==='interrupt')say('Đã cắt đòn chuẩn bị.');
       if(event.kind==='phase')say('Giai đoạn II · Vòng Chấn Sơn để hở tâm vòng.');
       if(event.kind==='auto-low')say('Đã dừng tự chiến vì sinh mệnh thấp.');
-      if(event.kind==='defeat')void saveDefeat(event.id);
+      if(event.kind==='defeat'&&!practice)void saveDefeat(event.id);
       if(!['victory','fallen'].includes(event.kind))continue;
       outcome.textContent=f.outcome==='victory'?'Bãi trúc đã yên':'Cần dưỡng sức';
-      resultBody.textContent=f.outcome==='victory'?'Đã vượt qua lượt thách đấu. Hãy trở về để tiếp tục hành trình.':'Rời bãi để hồi sinh mệnh. Phần thưởng đã ghi vẫn được giữ.';
+      resultBody.textContent=practice?'Lượt tập dùng linh lực mượn. Bạn có thể rời bãi và thử lại.':f.outcome==='victory'?'Đã vượt qua lượt thách đấu. Hãy trở về để tiếp tục hành trình.':'Rời bãi để hồi sinh mệnh. Phần thưởng đã ghi vẫn được giữ.';
       result.hidden=false;
       result.querySelector('button').focus({preventScroll:true});
     }

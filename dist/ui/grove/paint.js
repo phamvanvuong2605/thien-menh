@@ -1,5 +1,6 @@
+import {arenaArt,drawArenaGround} from './arena-paint.js';
 import {drawEncounter} from './encounter-art.js';
-import {statusTime} from '../../game/grove-status.js';
+import {foeCombatCel,heroCombatCel} from './animation.js';
 import {groveEncounters,groveEnemies} from '../../game/content.js';
 import {groveSize,groveTrees,metric} from '../../game/grove-map.js';
 import {drawActor,loadActors} from '../world/actors.js';
@@ -15,19 +16,22 @@ const heroAtlas=(style,outfit,set='')=>asset(heroNames[style]+set+(outfit==='cul
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 
 export function warmGrove(style,outfit,peaceful=false,kind='patrol'){
-  asset('forest');
+  arenaArt(peaceful);
   if(!peaceful){
-    for(const id of groveEncounters[kind].foes)asset(groveEnemies[id].art);
-    heroAtlas(style,outfit);heroAtlas(style,outfit,'-defense');heroAtlas(style,outfit,'-combo');heroAtlas(style,outfit,'-spells');
+    for(const id of groveEncounters[kind].foes){
+      const name=groveEnemies[id].art;
+      asset(name);asset(name+'-stride');
+    }
+    heroAtlas(style,outfit);heroAtlas(style,outfit,'-defense');heroAtlas(style,outfit,'-combo');heroAtlas(style,outfit,'-spells');heroAtlas(style,outfit,'-follow');
   }
   loadActors(style,outfit);
   for(const prop of groveTrees)scenery(prop.art);
 }
-export function groveCamera(width,height,hero,kick=0){
+export function groveCamera(width,height,hero,kick=0,zoom=1,anchorY){
   const {width:w,height:h}=groveSize;
-  const scale=Math.max(width/w,height/h,Math.min(.74,width/670));
+  const scale=Math.max(width/w,height/h,Math.min(.74,width/670))*zoom;
   const left=clamp(width*.50-hero.x*scale,width-w*scale,0);
-  const horizon=width>height*1.8?.78:.65;
+  const horizon=anchorY??(width>height*1.8?.78:.65);
   const top=clamp(height*horizon-hero.y*scale,height-h*scale,0);
   return {scale,left:left+kick,top};
 }
@@ -41,29 +45,31 @@ function pose(ctx,img,type,frame,mirror){
   ctx.restore();
   return true;
 }
-function actor(ctx,entity,f,appearance,clock,animated){
+function actor(ctx,entity,f,appearance,clock,animated,time,sample){
   const hero=entity===f.hero;
   if(hero){
     const {style,outfit}=appearance;
-    const a=entity.action;
-    const defense=f.outcome==='defeat'?3:entity.dash?0:entity.hit>f.time?2:statusTime(entity,'ward',f.time)>0&&!a&&!entity.move?1:null;
-    const combo=a?.id==='strike'&&a.index>0&&defense===null;
-    const spell=defense===null&&(a?.id==='leaf'||a?.id==='thunder'||a?.id==='frost');
-    const base=a?(a.resolved?(a.id==='gale'?3:2):1):!entity.move&&f.target?0:null;
-    const attack=spell?(a.id==='leaf'?Number(a.resolved):a.resolved?(a.id==='frost'?3:2):0):combo?(a.index-1)*2+Number(a.resolved):base;
-    const frame=defense??attack;
-    const img=frame===null?null:heroAtlas(style,outfit,defense!==null?'-defense':combo?'-combo':spell?'-spells':'');
-    if(frame!==null&&f.outcome!=='victory'&&ready(img)){
+    const track=heroCombatCel(entity,time,f.outcome,!!f.target);
+    const img=track?heroAtlas(style,outfit,track.atlas):null;
+    if(img&&ready(img)){
       shadow(ctx,27,7,.82);
-      pose(ctx,img,'hero',frame,entity.face.x<0);
+      pose(ctx,img,'hero',track.frame,entity.face.x<0);
     }else{
-      const gait=f.outcome==='victory'?'meditate':entity.dash?'run':entity.move?'walk':'idle';
-      drawActor(ctx,style,entity.face,entity.move?entity.gait:animated?clock:0,gait,{outfit,localLight:.24});
+      const gait=f.outcome==='victory'?'meditate':entity.dash||entity.move&&entity.running?'run':entity.move?'walk':'idle';
+      drawActor(ctx,style,entity.face,entity.move?sample.gait:animated?clock:0,gait,{outfit,localLight:.24});
     }
   }else{
-    const img=asset(groveEnemies[entity.id].art);
+    const name=groveEnemies[entity.id].art;
+    const motion=foeCombatCel(entity,time,sample.gait);
+    const stride=motion.motion?asset(name+'-stride'):null;
+    const hasStride=stride&&ready(stride);
+    const img=hasStride?stride:asset(name);
     shadow(ctx,entity.radius*1.4,9,.84);
-    const frame=entity.hit>f.time?(!entity.hp?3:1):statusTime(entity,'stun',f.time)?1:entity.wind?2:entity.lunge>f.time?3:entity.move?Math.floor(entity.gait)%2:0;
+    const frame=hasStride?motion.frame:motion.motion?0:motion.frame;
+    if(animated&&entity.recoil){
+      const scale=Math.max(0,1-(f.time-entity.recoil.at)/.12)*entity.recoil.force;
+      ctx.translate(entity.recoil.face.x*scale,entity.recoil.face.y*scale*.72);
+    }
     pose(ctx,img,entity.id,frame,entity.face.x>0);
   }
 }
@@ -88,16 +94,10 @@ function enemyHealth(ctx,foe,f){
 }
 export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail){
   const {scale,left,top}=camera;
-  const {width:w,height:h}=groveSize;
   ctx.fillStyle='#132820';ctx.fillRect(0,0,width,height);
   ctx.save();ctx.translate(left,top);ctx.scale(scale,scale);
-  const forest=asset('forest');
-  if(ready(forest))ctx.drawImage(forest,0,0,w,h);
-  if(detail.full){
-    pool(ctx,906,259,218,105,'#ffeabc',.12);
-    pool(ctx,298+(detail.animated?Math.sin(clock*.47)*26:0),314,286,57,'#b0d5c6',.17);
-  }
-  if(!detail.spots){groundMarks(ctx,f);spellMarks(ctx,f,detail.aim);}
+  drawArenaGround(ctx,clock,detail);
+  if(!detail.spots){groundMarks(ctx,f);spellMarks(ctx,f,detail.aim,detail);}
   if(detail.full&&detail.animated){
     for(const ghost of vfx.filter(v=>v.kind==='afterimage')){
       ctx.save();ctx.translate(ghost.x,ghost.y);
@@ -107,13 +107,17 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
     }
   }
   const units=[...groveTrees,...(detail.spots??[]),...f.foes.filter(foe=>foe.hp||vfx.some(v=>v.kind==='defeat'&&v.id===foe.id)),f.hero];
-  for(const entity of units.sort((a,b)=>a.y-b.y)){
-    ctx.save();ctx.translate(entity.x,entity.y);
+  const sample=detail.sample??(entity=>entity);
+  const layers=units.map(entity=>({entity,position:sample(entity)}));
+  for(const {entity,position} of layers.sort((a,b)=>a.position.y-b.position.y)){
+    const groundX=position.x*scale+left,groundY=position.y*scale+top;
+    if(groundX<-260*scale||groundX>width+260*scale||groundY<0||groundY>height+280*scale)continue;
+    ctx.save();ctx.translate(position.x,position.y);
     if(typeof entity.known==='boolean')drawEncounter(ctx,entity,metric(entity,f.hero)<100,clock,detail);
     else if(entity.art)prop(ctx,entity,f.hero);
     else{
       if (!entity.hp&&entity!==f.hero)ctx.globalAlpha=Math.max(.12,.85-(clock-vfx.find(v=>v.kind==='defeat'&&v.id===entity.id).stamp)*1.5);
-      actor(ctx,entity,f,appearance,clock,detail.animated);
+      actor(ctx,entity,f,appearance,clock,detail.animated,detail.poseTime?.(entity)??f.time,position);
     }
     ctx.restore();
   }

@@ -10,7 +10,7 @@ function move(foe,heading,distance,field){
   const result=stepGrove(foe,heading,distance,foe.radius,bodies);
   const moved=metric(foe,result);
   Object.assign(foe,result);
-  foe.move=moved>.02;foe.gait+=moved*.12;
+  foe.move=moved>.02;foe.gait+=moved*.083;
   if(foe.move)foe.face=heading;
 }
 function resolve(field,foe,enemy){

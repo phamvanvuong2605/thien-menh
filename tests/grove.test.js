@@ -519,3 +519,23 @@ test('camera giữ cả khu vực vật lý khi thêm tâm theo dõi đối th�
   assert.ok(cam.left+f.hero.x*cam.scale>50);
   assert.ok(cam.left+foe.x*cam.scale<390);
 });
+
+test('lượt tập cấp 1 có 10 linh lực mượn, không ghi chi phí hay chiến lợi phẩm',async()=>{
+  const {grovePractice,groveStats}=await import('../game/grove-ledger.js');
+  const p=player();
+  const before=p.get();
+  assert.equal(before.equipped.weapon,undefined);
+  p.save('groveEnter',{practice:true});
+  const match=p.reload();
+  const {id}=match.groveBattle;
+  assert.equal(grovePractice(match),true);
+  assert.equal(groveStats(match).spirit,10);
+  assert.equal(groveStats(match).attack,character(match).attack+6);
+  assert.equal(p.save('groveSpend',{id,skill:'gale'}).state,match);
+  assert.equal(p.save('groveDefeat',{id,enemy:'wolf'}).state,match);
+  assert.throws(()=>p.save('groveEnter',{practice:true,kind:'king'}),/bãi tuần/);
+  p.save('groveLeave',{id});
+  const after=p.reload();
+  for(const key of ['profile','tasks','grants','spent','equipped','realm'])assert.deepEqual(before[key],after[key]);
+  assert.equal(after.groveBattle,undefined);
+});

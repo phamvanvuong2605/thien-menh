@@ -5,6 +5,7 @@
 - Cố định bước mô phỏng, nội suy vị trí, sửa ngắm Kiếm Khí, thêm đệm và cửa sổ né. Kiếm kích có khung thu kiếm riêng cho ba thế. Hit-stop chỉ giữ tư thế khi chạm.
 - Quái có khung di chuyển riêng. Bảy võ học có hiệu ứng theo chức năng và vùng chạm. Camera theo mối đe dọa gần, có nút tắt rung.
 - HUD chuyển thành thanh chiêu phủ trên bãi, với vòng hồi chiêu và thanh sinh mệnh thủ lĩnh. Bãi trúc có nền mới; thêm tiếng chân, lướt và khiên chạm đòn.
+- Lượt tập cho mượn kiếm và 10 linh lực để thử kỹ năng. Lượt tập không cấp chiến lợi phẩm hoặc trừ linh lực thật.
 
 ## 0.3.5b · Fortune & Inheritance
 

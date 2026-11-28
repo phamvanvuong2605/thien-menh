@@ -1,0 +1,31 @@
+import {between,movementFrame,villageStep} from '../world/movement.js';
+
+export function createCombatClock(fight){
+  const bodies=[fight.hero,...fight.foes];
+  const previous=new Map(bodies.map(body=>[body,{}]));
+  let last=null,carry=0;
+  const snap=()=>{
+    for(const body of bodies){
+      const point=previous.get(body);
+      point.x=body.x;point.y=body.y;point.gait=body.gait;
+    }
+  };
+  snap();
+  return {
+    reset(){last=null;carry=0;snap();},
+    advance(now,step){
+      const timing=movementFrame(last,now,carry);
+      last=now;
+      carry=timing.carry;
+      if(timing.reset)snap();
+      for(let i=0;i<timing.steps;i++){snap();step(villageStep);}
+      return timing;
+    },
+    sample(body){
+      const old=previous.get(body);
+      if(!old)return body;
+      const alpha=Math.min(1,carry/villageStep);
+      return {...between(old,body,alpha),gait:old.gait+(body.gait-old.gait)*alpha};
+    }
+  };
+}

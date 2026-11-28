@@ -1,9 +1,9 @@
-import {canChallengeGrove,groveKind} from '../../game/grove-ledger.js';
+import {canChallengeGrove,groveKind,grovePractice,groveStats} from '../../game/grove-ledger.js';
 import {realmRank} from '../../game/realms.js';
 import {autoModes} from '../../game/grove-auto.js';
 import {defaultGroveAuto,martialOf} from '../../game/martial.js';
 import {skillDescriptions} from './martial.js';
-import {character,inventory} from '../../game/character.js';
+import {inventory} from '../../game/character.js';
 import {groveEncounters,groveEnemies,groveSkills,groveStatuses} from '../../game/content.js';
 import {outfitOf} from '../../game/identity.js';
 import {heroSrc,icon} from '../art.js';
@@ -18,7 +18,7 @@ export function groveEntrance(s){
     button('Dạo Thanh Trúc Lâm','nav','class="primary" data-target="explore"')+
     '<div class="grove-danger"><strong>Khu giao chiến</strong><p>Thanh Lang và Trúc Lâm Yêu tuần tra bãi đất riêng.'+
     (equipped?'':' Cần trang bị Mộc Kiếm để vào.')+'</p><div class="row-actions">'+
-    button('Vào bãi giao chiến','grove-enter',equipped?'':'disabled')+button('Võ học','nav','data-target="martial"')+
+    button('Vào bãi giao chiến','grove-enter',equipped?'':'disabled')+button('Võ học','nav','data-target="martial"')+button('Luyện tập','grove-practice','title="Dùng kiếm và 10 linh lực mượn. Lượt tập không phát thưởng."')+
     '</div><details class="grove-challenges"><summary>Thử thách ở bãi trúc</summary>'+
     '<p>Hạ Thanh Lang và Trúc Lâm Yêu để mở Tinh Anh. Hạ Tinh Anh để gặp Thanh Lang Vương.</p><div class="row-actions">'+
     challenge('elite')+challenge('king')+'</div></details></div></div></article>';
@@ -29,9 +29,9 @@ const effectTag=id=>{
   return '<span class="grove-condition" title="'+label+'" data-grove-effect="'+id+'" hidden>'+icon(symbol)+'<span>'+label+'</span><small></small></span>';
 };
 export function grove(s){
-  const c=character(s),martial=martialOf(s);
+  const c=groveStats(s),martial=martialOf(s),practice=grovePractice(s);
   const kind=groveKind(s);
-  const returnText=s.groveBattle?.origin==='sluice'?'Về phiến đá':'Về làng';
+  const returnText=practice?'Rời lượt tập':s.groveBattle?.origin==='sluice'?'Về phiến đá':'Về làng';
   const roster=groveEncounters[kind].foes.map(key=>{
     const v=groveEnemies[key];
     return '<button type="button" data-grove-target="'+key+'" aria-pressed="false"><span>'+v.name+'</span>'+
@@ -52,9 +52,9 @@ export function grove(s){
   }).join('');
   return '<section class="grove-world grove-combat" aria-labelledby="grove-heading"><div class="grove-stage">'+
     '<canvas data-grove-canvas aria-label="Bãi giao chiến Thanh Trúc Lâm"></canvas>'+
-    '<header class="arena-player"><h1 id="grove-heading">'+(kind==='patrol'?'Thanh Trúc Lâm':groveEnemies[kind].name)+'</h1>'+
+    '<header class="arena-player"><h1 id="grove-heading">'+(practice?'Luyện tập':kind==='patrol'?'Thanh Trúc Lâm':groveEnemies[kind].name)+'</h1>'+
     '<div class="grove-vitals"><img src="'+heroSrc(s.profile.avatar,'portrait',outfitOf(s.profile))+'" width="52" height="52" alt="">'+
-    '<div><strong>'+esc(s.profile.name)+'</strong><small class="grove-rank">'+realmRank(s)+'</small>'+
+    '<div><strong>'+esc(s.profile.name)+'</strong><small class="grove-rank">'+(practice?'Linh lực mượn':realmRank(s))+'</small>'+
     '<div class="arena-meter"><progress data-grove-hp value="'+c.hp+'" max="'+c.hp+'" aria-label="Sinh mệnh"></progress>'+
     '<span data-grove-health>'+c.hp+' / '+c.hp+'</span></div>'+
     '<div class="arena-meter"><progress data-grove-spirit-bar value="'+c.spirit+'" max="'+Math.max(1,c.spirit)+'" aria-label="Linh lực"></progress>'+

@@ -255,3 +255,10 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - HUD đặt trực tiếp trên Canvas. Có thanh tài nguyên và sinh mệnh, chân dung, thanh thủ lĩnh, trạng thái, phím tắt, báo thiếu linh lực và mặt che hồi chiêu. Bảng trợ giúp có thể mở theo nhu cầu.
 - Bãi trúc có nền cỏ, đất và lối mòn mới, bóng tiếp xúc và vệt nước. Cây, đá và ranh đi được giữ tọa độ cũ. Lối dạo 0.3.4a vẫn dùng nền và hình học riêng.
 - Thêm tiếng chân, khiên trúng đòn và lướt bằng Web Audio, hạn chế tiếng lặp cùng loại. HUD lưu sẵn tham chiếu nút và ghi theo nhịp khoảng 50 ms.
+
+## 0.3.5c · Mốc 4 · Luyện tập, hồi quy và xem trực quan
+
+- Lượt tập bãi tuần rừng vào được ở cấp 1, mượn 10 linh lực và kiếm cơ bản nếu thiếu trang bị. Đã xác minh bằng giao diện để thi triển Kiếm Khí, giảm thanh mượn từ 10 xuống 8 và rời sân. Bản lưu giữ linh lực thật, trang bị và chiến lợi phẩm. Hạ đối thủ trong tập không ghi thưởng.
+- 125 bài kiểm thử đạt ở múi giờ mặc định và Asia/Bangkok. Hồ sơ thử tạo từ đúng mã 0.3.5 giữ ô Thiên Lôi, lựa chọn kỳ ngộ, trang bị và linh lực thật. Có kiểm thử các nhánh cũ, bảy chiêu, chế độ tự chiến, cấp 1, thủ lĩnh, va chạm, âm thanh và lưu trữ.
+- Đã raster hóa khung Canvas tại 1920 × 1080, 1366 × 768 và 390 × 844. Clip 8,2 giây chạy cùng thao tác trên mã cũ và mới, gồm liên kích, Kiếm Khí, lướt và vòng thủ lĩnh. Chạy thêm tích hợp DOM với Canvas cho ô chiêu, khóa phím trong hội thoại và lấy lại tự chiến.
+- Relay Sites hết thời gian chờ trên cổng 4173. Clip là mô phỏng Canvas, chưa phải video trình duyệt. Chưa xác nhận bố cục thực tế trên điện thoại hay FPS trên thiết bị.

@@ -1,4 +1,4 @@
-import {groveKind} from '../game/grove-ledger.js';
+import {groveKind,grovePractice,groveStats} from '../game/grove-ledger.js';
 import {explorationAtlas,groveAtlas,locateTraveler} from './exploration-map.js';
 import {trailEntry} from '../game/trail-layout.js';
 import {returnedHermit} from '../game/relationships.js';
@@ -54,6 +54,7 @@ function notify(message) {
   clearTimeout(toastTimeout);
   toastTimeout=setTimeout(()=>{toast.textContent='';},4400);
 }
+const canStayInGrove=()=>grovePractice(state)||inventory(state).includes(state.equipped.weapon);
 function render() {
   if(walk&&screen==='explore'&&!failed&&state.profile&&!state.battle){
     walk.update(visibleSpots(state),cultivating());
@@ -66,13 +67,13 @@ function render() {
   walk?.destroy();
   walk=null;
   if(screen==='explore'&&state.battle)screen='map';
-  if(grove && screen==='grove' && !failed && state.groveBattle?.id===groveId && !state.battle && inventory(state).includes(state.equipped.weapon)){
-    grove.spirit(character(state).spirit);
+  if(grove && screen==='grove' && !failed && state.groveBattle?.id===groveId && !state.battle && canStayInGrove()){
+    if(!grovePractice(state))grove.spirit(character(state).spirit);
     return;
   }
   grove?.destroy();
   grove=null;
-  if(screen==='grove'&&(failed||!state.profile||!state.groveBattle||state.battle||!inventory(state).includes(state.equipped.weapon)||groveId&&state.groveBattle.id!==groveId)){
+  if(screen==='grove'&&(failed||!state.profile||!state.groveBattle||state.battle||!canStayInGrove()||groveId&&state.groveBattle.id!==groveId)){
     screen='map';
     notify('Phiên chiến đấu đã thay đổi. Hãy vào rừng lại từ cổng làng.');
   }
@@ -244,7 +245,8 @@ function mountExploreView(){
 }
 function mountGroveView(){
   const {id,origin}=state.groveBattle;
-  const leaveTo=origin==='sluice'?'explore':'home';
+  const practice=grovePractice(state);
+  const leaveTo=practice?'map':origin==='sluice'?'explore':'home';
   groveId=id;
   const record=action=>atomically(()=>{
     const saved=read(localStorage);
@@ -256,7 +258,7 @@ function mountGroveView(){
   });
   try{
     grove=mountGrove(main.querySelector('.grove-world'),{
-      stats:character(state),kind:groveKind(state),martial:martialOf(state),style:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:outfitOf(state.profile),
+      stats:groveStats(state),practice,kind:groveKind(state),martial:martialOf(state),style:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:outfitOf(state.profile),
       blocked:()=>dialog.open||worldDialog.open,
       onGesture:()=>sound(true),onCue:cue,
       onSpend:async skill=>character((await record({type:'groveSpend',skill})).state).spirit,
@@ -508,11 +510,12 @@ document.addEventListener('click',async event=>{
     case 'plans-backup': return download(localStorage.getItem(PRE_PLANS_BACKUP),'thien-menh-truoc-0.3.3b.json');
     case 'grove-backup': return download(localStorage.getItem(PRE_GROVE_BACKUP),'thien-menh-truoc-thanh-truc-lam.json');
     case 'nav': return navigate(target);
+    case 'grove-practice':
     case 'grove-challenge':
     case 'grove-enter':
       if(screen!=='map'||button.disabled)return;
       button.disabled=true;
-      if(!await dispatch({type:'groveEnter',kind:id},'grove'))button.disabled=false;
+      if(!await dispatch({type:'groveEnter',kind:id,practice:action==='grove-practice'},'grove'))button.disabled=false;
       return;
     case 'place-panel': return showWorldPanel(target);
     case 'close-world': return worldDialog.close();

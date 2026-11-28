@@ -2,10 +2,13 @@ import {between,movementFrame,villageStep} from '../world/movement.js';
 
 export function createCombatClock(fight){
   const bodies=[fight.hero,...fight.foes];
-  const previous=new Map();
+  const previous=new Map(bodies.map(body=>[body,{}]));
   let last=null,carry=0;
   const snap=()=>{
-    for(const body of bodies)previous.set(body,{x:body.x,y:body.y,gait:body.gait});
+    for(const body of bodies){
+      const point=previous.get(body);
+      point.x=body.x;point.y=body.y;point.gait=body.gait;
+    }
   };
   snap();
   return {

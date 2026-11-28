@@ -13,7 +13,7 @@ export function sigil(ctx,point,radius,color,progress=1){
   }
   ctx.restore();
 }
-export function spellMarks(ctx,f,aim){
+export function spellMarks(ctx,f,aim,{full=true,animated=true}={}){
   const a=f.hero.action;
   if(aim){
     ctx.strokeStyle='#d1eeddc6';ctx.lineWidth=1.7;
@@ -21,8 +21,21 @@ export function spellMarks(ctx,f,aim){
     ctx.beginPath();ctx.moveTo(aim.x-16,aim.y);ctx.lineTo(aim.x-8,aim.y);ctx.moveTo(aim.x+8,aim.y);ctx.lineTo(aim.x+16,aim.y);ctx.stroke();
   }
   if(!a?.point||a.resolved)return;
-  const progress=Math.max(.06,(f.time-a.start)/(a.impact-a.start));
+  const progress=Math.min(1,Math.max(.06,(f.time-a.start)/(a.impact-a.start)));
   sigil(ctx,a.point,groveSkills[a.id].radius,a.id==='frost'?'#adf2ffa8':'#e0d4ffa8',progress);
+  if(!full||!animated)return;
+  const {x,y}=a.point;
+  if(a.id==='thunder'){
+    const crawl=28+progress*18;
+    ctx.save();ctx.lineWidth=1.5;ctx.strokeStyle='#d9c4ffa9';
+    for(let i=0;i<4;i++){
+      const a=f.time*4+i*Math.PI/2,dx=Math.cos(a)*crawl,dy=Math.sin(a)*crawl*.66;
+      ctx.beginPath();ctx.moveTo(x+dx,y+dy-14);ctx.lineTo(x+dx*.68,y+dy*.63-7);
+      ctx.lineTo(x+dx*.84,y+dy*.69+3);ctx.lineTo(x+dx*.34,y+dy*.35);ctx.stroke();
+    }
+    ctx.restore();
+  }else pool(ctx,x,y,groveSkills[a.id].radius*.74,29,'#b4e7ee',.17*progress);
+
 }
 function bolt(ctx,x,y,width,height){
   ctx.beginPath();ctx.moveTo(x+width,y-height);

@@ -50,9 +50,9 @@ export const groveEncounters={
 };
 export const groveSkills={
   strike:{path:'sword',name:'Kiếm kích',key:'1',icon:'slot-weapon',range:92,windup:.16,cooldown:.68},
-  gale:{path:'sword',name:'Thanh Phong Kiếm Khí',key:'2',icon:'slot-weapon',range:460,windup:.20,cooldown:2.25,cost:2,bonus:6,speed:610},
-  ward:{path:'body',name:'Linh Khí Hộ Thể',key:'3',icon:'slot-charm',cooldown:5.1,duration:1.35,multiplier:.42},
-  dash:{path:'body',name:'Thanh Vân Bộ',key:'Space / 4',icon:'zoom-in',cooldown:2.1,duration:.23,speed:590},
+  gale:{path:'sword',name:'Thanh Phong Kiếm Khí',key:'2',icon:'martial-gale',range:460,windup:.20,cooldown:2.25,cost:2,bonus:6,speed:610},
+  ward:{path:'body',name:'Linh Khí Hộ Thể',key:'3',icon:'martial-ward',cooldown:5.1,duration:1.35,multiplier:.42},
+  dash:{path:'body',name:'Thanh Vân Bộ',key:'Space / 4',icon:'martial-dash',cooldown:2.1,duration:.23,speed:590},
   leaf:{path:'sword',name:'Lạc Diệp Trảm',key:'5',icon:'martial-leaf',range:126,arc:-.12,windup:.27,recover:.34,cost:2,cooldown:3.8,bonus:4},
   thunder:{path:'spell',name:'Thiên Lôi Quyết',key:'6',icon:'martial-thunder',range:386,radius:82,windup:.44,recover:.32,cost:3,cooldown:7.6,bonus:5,stun:.94,target:'ground'},
   frost:{path:'spell',name:'Hàn Băng Quyết',key:'7',icon:'martial-frost',range:380,radius:98,windup:.34,recover:.29,cost:2,cooldown:6.2,bonus:1,slow:3.1,target:'ground'}

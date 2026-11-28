@@ -68,7 +68,7 @@ function canCancelForDash(h,time){
 }
 export function canBufferGrove(f,id){
   const h=f.hero,a=h.action;
-  if(!a||f.outcome)return false;
+  if(!a||f.outcome||!Object.hasOwn(groveSkills,id))return false;
   if(id==='dash')return h.cooldown.dash<=f.time+.22&&dashOpensAt(a)-f.time<=.22;
   return id!=='ward'&&a.end-f.time<=.22&&(h.cooldown[id]??0)<=a.end+.10;
 }

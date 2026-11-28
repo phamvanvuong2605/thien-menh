@@ -1,9 +1,10 @@
 import {phases,skies} from './world/climate.js';
 export const PREF_KEY='thien-menh.visual';
-const defaults={motion:'auto',detail:'auto',volume:55,ambience:'off',time:'local',weather:'clear',weatherFx:'full',soundWater:true,soundRain:true,soundWind:true,soundWildlife:true,soundBell:true};
+const defaults={combatShake:true,motion:'auto',detail:'auto',volume:55,ambience:'off',time:'local',weather:'clear',weatherFx:'full',soundWater:true,soundRain:true,soundWind:true,soundWildlife:true,soundBell:true};
 export function normalizePrefs(value) {
   const p=value && typeof value==='object'?value:{};
   return {
+    combatShake:p.combatShake!==false,
     soundWater:p.soundWater!==false,soundRain:p.soundRain!==false,soundWind:p.soundWind!==false,
     soundWildlife:p.soundWildlife!==false,soundBell:p.soundBell!==false,
     time:Object.hasOwn(phases,p.time)?p.time:'local',

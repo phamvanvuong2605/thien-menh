@@ -81,3 +81,9 @@ Trong **Dài hạn**, chọn khung thời gian và các cột mốc. Ví dụ, t
 - **Giao chiến**. Hoàn thành một mục tiêu, trang bị Mộc Kiếm, vào **Cổng làng → Vào bãi giao chiến**. Sau khi hạ Thanh Lang và Trúc Lâm Yêu, mở **Thử thách ở bãi trúc** để gặp Tinh Anh. Hạ Tinh Anh mở Thanh Lang Vương. Né ra ngang khỏi đường lao màu đỏ. Đến giai đoạn II, đứng sát tâm hoặc xa khỏi Vòng Chấn Sơn khi thấy vành vàng.
 - **Truyền thừa**. Ghé bờ suối và hoàn thành câu chuyện bia đá. Có thể dùng một mục tiêu đã hoàn thành, 10 phút tập trung đã xác nhận hoặc cảnh giới Luyện Khí làm dấu trưởng thành. Mở **Nhật ký → Thiên Địa Ký → Đang theo dấu**, gặp Trưởng làng An và theo manh mối tới phiến đá cạnh cầu. Chọn đọc rãnh hoặc thử sức với Tinh Anh. Xem **Truyền thừa đã nhận** và dùng Hộ Thể để kiểm tra thời gian mới.
 - **Dữ liệu cũ**. Bạn có thể tiếp tục bằng hồ sơ đang chơi. Mốc mã đã kiểm tra trước thay đổi là `pre-v0.3.5`. Dùng hồ sơ trình duyệt thử riêng nếu muốn xem cả hai kết quả.
+
+## Kiểm tra phiên 0.3.5c
+
+Vào **Cổng làng → Luyện tập** để thử bằng 10 linh lực mượn. Nhấn **1** ba lần theo nhịp sau khi kiếm chạm để xem đủ ba thế, **Q** để chọn mục tiêu, **Shift** để chạy và **Space** để lướt khỏi vùng báo đòn. Có thể dùng chuột hoặc chạm nút võ học trên màn hình. Một lần chạm mục tiêu lấy lại điều khiển từ tự chiến.
+
+Trong **Cài đặt → Đồ họa**, bỏ chọn **Rung camera chiến đấu** để giữ hiệu ứng kiếm mà tắt rung. **Giảm chuyển động** cũng giảm tàn ảnh phụ. Nếu thử trên điện thoại, mở trận và xác nhận thanh chiêu, nút lướt và nút trở về đều nằm trong màn hình.

@@ -82,3 +82,7 @@ Mô phỏng dùng giao dịch thêm và hoàn thành mục tiêu, đồng hồ t
 | Người giữ nước | Thủy Tức qua một trong hai nhánh | +0,45 giây Hộ Thể. Mỗi nhánh có lời kể và nhân duyên riêng. |
 
 Né đúng báo đòn cho 1,15 giây phản công. Cú Kiếm kích hoặc Lạc Diệp Trảm trúng đầu tiên cộng 4 sát thương vào một đối thủ. Hở thế của Tinh Anh và thủ lĩnh cộng thêm 2 sát thương vào đòn trúng. Tự chiến dừng ở 23% sinh mệnh hoặc thấp hơn. Liên kích và đạn kiếm khí vẫn dùng công thức công kích trừ phòng ngự. Phần thưởng giao chiến lặp lại không cấp thêm tài nguyên.
+
+## 0.3.5c · Tập và thử bộ chiêu
+
+Sát thương, hồi chiêu đã thiết kế, nguồn thu từ mục tiêu và thưởng lần đầu ở bãi giữ số cũ. Một nhân vật mở bãi từ mục tiêu đầu tiên có thể đánh thường, né và dùng Hộ Thể kể cả đã tiêu hết linh lực. Lượt tập cho 10 linh lực mượn, đủ năm lần Thanh Phong Kiếm Khí. Có thể phối hợp cả bộ chiêu đang sở hữu. Tập lại làm mới tài nguyên mượn và giữ tài nguyên thật.

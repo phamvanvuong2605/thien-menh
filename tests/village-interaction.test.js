@@ -689,11 +689,32 @@ test('HUD bãi trúc cập nhật võ học và Q trả quyền điều khiển 
   assert.ok(ui.query('[data-grove-spirit-bar]'));
   ui.click('[data-grove-auto]');
   assert.equal(ui.query('[data-grove-auto]').getAttribute('aria-pressed'),'true');
-  ui.key('q');ui.tick(3);
+  ui.key('q');
   assert.equal(ui.query('[data-grove-auto]').getAttribute('aria-pressed'),'false');
+  ui.tick(3);
   assert.ok(ui.query('[data-grove-target][aria-pressed="true"]'));
   ui.key('1');ui.tick(3);
   const attack=ui.query('[data-grove-skill="strike"]');
   assert.equal(attack.dataset.firing,'true');
   assert.notEqual(attack.style.getPropertyValue('--cool'),'0%');
+});
+
+test('cấp 1 chưa trang bị kiếm có thể luyện Kiếm Khí và rời bãi với toàn bộ linh lực thật',async()=>{
+  const saved=fixture(places.find(place=>place.id==='gate'));
+  const before=read(saved.storage);
+  const ui=await mount(saved.storage);
+  ui.tick(5);ui.key('e');
+  ui.click('[data-action="grove-practice"]');
+  await settle();ui.tick(3);
+  assert.match(ui.query('#grove-heading').textContent,/Luyện tập/);
+  assert.equal(ui.query('[data-grove-spirit]').textContent,'10');
+  ui.key('2');ui.tick(8);
+  assert.equal(ui.query('[data-grove-spirit]').textContent,'8');
+  assert.equal(read(saved.storage).spent,before.spent);
+  ui.click('[data-grove-back]');
+  await settle();
+  const after=read(saved.storage);
+  assert.ok(ui.query('[data-action="grove-practice"]'));
+  assert.deepEqual(after.grants,before.grants);
+  assert.deepEqual(after.equipped,before.equipped);
 });
