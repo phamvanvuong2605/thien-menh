@@ -1,3 +1,4 @@
+import {explorationAtlas,explorationJournal} from './exploration-map.js';
 import {explore} from './exploration.js';
 import {realmRank} from '../game/realms.js';
 import {martial} from './grove/martial.js';
@@ -24,7 +25,7 @@ const headings=(k,title,desc='')=>'<header class="section-title"><span class="ey
 const portrait=profile=>'<img class="portrait" src="'+heroSrc(profile.avatar,'portrait',outfitOf(profile))+'" alt="" width="64" height="64">';
 const options=(list,value)=>list.map(([key,label])=>'<option value="'+esc(key)+'" '+(String(value)===String(key)?'selected':'')+'>'+esc(label)+'</option>').join('');
 const time=d=>new Date(d).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});
-const grantType={task:'Mục tiêu',milestone:'Cột mốc',battle:'Chiến đấu',grove:'Thanh Trúc Lâm',focus:'Tập trung'};
+const grantType={task:'Mục tiêu',milestone:'Cột mốc',battle:'Chiến đấu',grove:'Thanh Trúc Lâm',focus:'Tập trung',encounter:'Kỳ ngộ'};
 const locations=['Cổng làng','Rặng trúc','Chân đền','Đỉnh đền'];
 const navigation=[['home','Thôn Khởi Nguyên'],['tasks','Mục tiêu'],['bag','Túi đồ'],['map','Khám phá'],['focus','Tập trung'],['log','Nhật ký'],['settings','Cài đặt']];
 
@@ -40,7 +41,6 @@ function profile(s,c,hud=false) {
 function menu(s,screen,hud=false) {
   const isUnlocked=key=>{
     if (key==='bag') return hud || inventory(s).length;
-    if (key==='log') return s.grants['battle:0']||s.grants['grove:wolf']||s.grants['grove:wraith']||s.realm;
     return true;
   };
   const links=navigation.filter(([key])=>(!hud||key!=='home')&&(isUnlocked(key)||screen===key)).map(([key,label])=>
@@ -118,7 +118,7 @@ export function map(s) {
   }
   const c=character(s);
   const atlas='<section class="atlas" aria-label="Bản đồ Thôn Khởi Nguyên"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18 76Q31 76 40 60T62 44 81 25"/></svg>'+locations.map((place,i)=>'<a class="map-pin" data-cleared="'+Boolean(s.grants['battle:'+i])+'" href="#encounter-'+i+'">'+icon(s.grants['battle:'+i]?'check':'pin')+'<span>'+place+'</span></a>').join('')+'</section>';
-  return headings('TÂY LĨNH','Khám phá Thôn Khởi Nguyên','Tìm lối ra cổng làng hoặc theo đường lên đền cổ.')+groveEntrance(s)+atlas+
+  return headings('TÂY LĨNH','Khám phá Thôn Khởi Nguyên','Tìm lối ra cổng làng hoặc theo đường lên đền cổ.')+groveEntrance(s)+explorationAtlas(s)+atlas+
     (!s.equipped.weapon&&!s.grants['battle:0']?'<p>Trang bị Mộc Kiếm để khiêu chiến tại cổng làng.</p>':'')+
     (s.result?'<p class="panel result" role="status">'+esc(s.result.message)+'</p>':'')+
     '<div class="cards">'+enemies.map((e,i)=>{
@@ -131,7 +131,7 @@ export function map(s) {
 }
 export function log(s) {
   const grants=Object.values(s.grants).reverse();
-  return headings('SỬ KÝ','Nhật ký')+
+  return headings('SỬ KÝ','Nhật ký')+explorationJournal(s)+
     '<section class="panel block"><h2>Hoạt động</h2><ul class="ledger">'+s.log.map(l=>'<li><span>'+esc(l.message)+'</span><time>'+esc(time(l.at))+'</time></li>').join('')+'</ul></section>'+
     '<section class="panel block"><h2>Phần thưởng hiện có</h2>'+(grants.length?'<ul class="ledger">'+grants.map(g=>'<li><span>'+grantType[g.type]+' · '+esc(g.day)+'</span><span>+'+g.xp+' EXP · +'+g.stone+' linh thạch · +'+g.spirit+' linh lực</span></li>').join('')+'</ul>':'<p>Chưa có phần thưởng.</p>')+'<p>Linh lực đã dùng trong chiến đấu · '+s.spent+'</p></section>';
 }

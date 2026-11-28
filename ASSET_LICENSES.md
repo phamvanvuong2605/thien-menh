@@ -61,3 +61,4 @@
 ## 0.3.4 · Kỳ ngộ Thanh Trúc Lâm
 
 - `assets/cinematic/hermit.webp` và `hermit-portrait.webp` được tạo bằng OpenAI Image Generation cho dự án. Nhân vật Tạ Vân là thiết kế gốc, bản chân dung cắt từ cùng hình. Không dùng ảnh tham chiếu của trò chơi thương mại.
+- `assets/cinematic/stele.webp` và `mist-herbs.webp` là hai tài sản gốc tạo bằng OpenAI Image Generation. Tách hai hình từ cùng tấm gốc, cắt viền alpha và đóng gói WebP trong dự án.

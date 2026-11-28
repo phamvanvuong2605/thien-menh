@@ -54,8 +54,8 @@
 .grove-status{min-height:1rem;color:#f4d79c}
 .grove-touch{position:absolute;bottom:.75rem;left:.7rem;display:none;grid-template-columns:repeat(3,44px);gap:3px;touch-action:none;user-select:none}
 .grove-touch button{padding:0;min-height:44px;font-size:1.3rem;touch-action:none}
-.grove-touch [data-grove-dir=up]{grid-column:2}
-.grove-touch [data-grove-dir=left]{grid-column:1}
+.grove-touch :is([data-grove-dir=up],[data-explore-dir=up]){grid-column:2}
+.grove-touch :is([data-grove-dir=left],[data-explore-dir=left]){grid-column:1}
 @media (max-width:650px){
   .at-grove .layout.solo{width:100%;margin:.35rem auto 0}
   .grove-world{border-right:0;border-left:0;border-radius:0}

@@ -200,3 +200,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Giúp Tạ Vân bên suối khiến ông xuất hiện gần Linh Thụ Bạch Hoa. Lần tái ngộ và lời chào về sau được ghi riêng. Lựa chọn từ chối, hỏi chuyện hoặc chỉ đường có kết quả khác.
 - Trưởng làng An và Thương nhân Lâm có chuyện riêng, lời chào khi đã quen và phản hồi theo Luyện Khí hoặc cột mốc dài hạn. Các nút Sổ hành trình và Túi đồ vẫn ở đúng cuộc thoại hiện có.
 - 98 bài đạt. Luồng tích hợp từ cổng làng đến bờ suối rồi trở về đã thấy Tạ Vân trong cảnh làng, đến gần để nói chuyện và nghe lời chào mới sau khi tải lại. Kiểm tra logic xác nhận từ chối không làm Tạ Vân chuyển về thôn.
+
+## Phiên 0.3.4 · Nhóm 3 · Bia, linh thảo và Thiên Địa Ký
+
+- Bia đá có nhánh tự đọc và hai hướng hỏi Trưởng làng An. Vạt Linh Thảo có nhánh hấp thu 3 linh lực một lần, đường tìm Hõm Tĩnh Vân và đường giữ giống cùng Thương nhân Lâm. Hõm dùng chức năng Tập trung hiện có.
+- Bản đồ theo dõi vị trí trên lối dạo, hiển thị dấu chân đã ghi và vùng có manh mối. Thiên Địa Ký giữ thời điểm khám phá, lựa chọn, việc còn dang dở và lịch sử nhân duyên. Tên những bí mật chưa biết được che.
+- 101 bài đạt. Kiểm thử tích hợp dùng đầu vào chạm mô phỏng để tới bia, thấy dấu vị trí thay đổi, sao văn tự, đọc việc còn dang dở rồi hoàn thành qua Trưởng làng. Các nhánh khác, tiến trình tập trung đã xác nhận và thưởng linh lực sau khi tải lại có kiểm thử logic.

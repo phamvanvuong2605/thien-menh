@@ -1,7 +1,15 @@
 // Canonical IDs are part of the save format. Keep old choices readable when extending the story.
 export const explorationPlaces={
   stream:{name:'Suối Thanh Trúc',x:451,y:475,hint:'Theo tiếng nước về phía tây bãi trúc.',
-    detail:'Nước từ Tây Lĩnh đổ qua một doi đá cạnh lối rừng.',event:'stream',art:'hermit'}
+    detail:'Nước từ Tây Lĩnh đổ qua một doi đá cạnh lối rừng.',event:'stream',art:'hermit'},
+  stele:{name:'Di tích bia vô danh',x:681,y:318,hint:'Xem triền phía bắc, nơi dấu nước cũ khuất nắng.',rumor:'water-path',
+    detail:'Một tấm bia và nền máng xây thấp còn sót lại ở triền phía bắc.',event:'stele',art:'stele'},
+  herbs:{name:'Vạt Linh Thảo',x:829,y:497,hint:'Sương đọng dọc mé đông của bãi trúc.',
+    detail:'Cụm cây kết nụ trong bóng trúc ở mé đông.',event:'herbs',art:'mist-herbs',
+    when:[{focus:900},{milestone:true},{realm:'qi'}]},
+  quiet:{name:'Hõm Tĩnh Vân',x:892,y:408,hint:'Một hõm đất kín gió phía sau vạt thảo mộc.',rumor:'quiet-niche',
+    detail:'Tiếng nước dịu lại sau vách đá. Có thể ngồi xuống dành một phiên tập trung.',
+    when:[{clue:'quiet-niche'}],art:'quiet'}
 };
 
 export const encounterResidents={
@@ -36,7 +44,11 @@ export const encounterResidents={
 
 export const encounterClues={
   'water-path':{title:'Đường người giữ nước',text:'Dọc triền trúc nhìn lên đồi có dấu tích một người giữ dòng nước cũ.'},
-  'safe-crossing':{title:'Lối qua nước cạn',text:'Giữ thượng nguồn bên tay trái và theo doi đá về cổng thôn.'}
+  'safe-crossing':{title:'Lối qua nước cạn',text:'Giữ thượng nguồn bên tay trái và theo doi đá về cổng thôn.'},
+  'water-oath':{title:'Lời ước chia nước',text:'Ba vạch khắc ghi ba lượt mở máng. Dòng cuối dành lượt đầu cho ruộng vừa gieo.'},
+  'lost-keeper':{title:'Người sửa máng vô danh',text:'Trưởng làng An nhớ người sửa máng theo cách họ để lại lượt nước cho xóm dưới. Tên người đã mất khỏi sổ.'},
+  'quiet-niche':{title:'Nơi sương ngừng trôi',text:'Sau vạt thảo mộc có một hõm đất khuất gió, nơi tiếng suối nghe nhỏ đến mức có thể tĩnh tu.'},
+  'seed-reserve':{title:'Giữ mùa giống ở bìa rừng',text:'Thương nhân Lâm để nguyên vạt cây và ghi nơi hái giống sau khi quả chín.'}
 };
 
 export const encounters={
@@ -53,6 +65,46 @@ export const encounters={
       heard:{speaker:'hermit',text:'“Người xưa đặt đá dọc dòng để nhớ cách chia nước. Lên triền trúc mà tìm, nhìn phía khuất nắng.”'},
       guided:{speaker:'hermit',text:'“Vệt nước cạn, rồi theo lối đất lên cổng. Được rồi. Chờ nước xuống, ta tự đi được.”'},
       left:{speaker:'hermit',text:'Tạ Vân gật nhẹ, kéo cuốn sổ lại gần. Bên doi đá chỉ còn tiếng nước.'}
+    }},
+  stele:{name:'Bia đá vô danh',kind:'Truyền thừa',start:'inscription',revisit:'read',
+    nodes:{
+      inscription:{art:'stele',text:'Dưới chân bia là đoạn máng vỡ. Trên mặt đá, ba gợn nước được khắc sâu hơn những chữ còn lại.',
+        choices:{
+          study:{label:'Nghiên cứu văn tự',next:'read',when:[{focus:600},{realm:'qi'},{wisdom:2}],
+            hint:'Cần 10 phút tập trung đã xác nhận, Luyện Khí hoặc Trí tuệ từ 2.',
+            clues:['water-oath'],world:'Đọc được lời ước khắc trên bia.'},
+          copy:{label:'Sao lại những nét còn rõ',next:'rubbing',world:'Giữ bản sao để đối chiếu với sổ của Trưởng làng An.'},
+          ask:{label:'Về làng hỏi Trưởng làng An',next:'question',world:'Ghi câu hỏi về máng nước và người dựng bia.'}
+        }},
+      rubbing:{at:'elder',speaker:'elder',label:'Đối chiếu bản sao bia đá',away:'Mực đã khô trên bản sao. Mang những nét này đến Trưởng làng An để đối chiếu sổ chia nước.',
+        text:'“Ba vạch này là ba lượt mở máng. Ta đã chép một vạch thành dấu ngắt câu. Đưa ta xem dòng cuối, lần này mình đọc cùng nhau.”',
+        choices:{compare:{label:'Cùng đối chiếu sổ chia nước',next:'read',clues:['water-oath'],bond:['elder','water-record'],
+          world:'Cùng Trưởng làng An khôi phục dòng cuối của lời ước.'}}},
+      question:{at:'elder',speaker:'elder',label:'Hỏi về người dựng bia',away:'Trưởng làng An có thể biết chuyện của người dựng bia và đoạn máng vỡ dưới chân đá.',
+        text:'“Người sửa máng đến trước mùa hạn. Khi người ấy đi, xóm dưới vẫn có nước. Ta còn nhớ các ruộng mình đã cứu. Tên thì ta tìm mãi chưa ra.”',
+        choices:{listen:{label:'Ghi lại chuyện người sửa máng',next:'history',clues:['lost-keeper'],bond:['elder','water-memory'],
+          world:'Ghi lại câu chuyện được Trưởng làng An kể.'}}},
+      read:{art:'stele',text:'Dòng cuối dành lượt nước sớm nhất cho ruộng mới gieo. Người khắc để phần dành cho mình trống.'},
+      history:{art:'stele',text:'Tên người sửa máng vẫn chưa tìm thấy. Lời kể đã được ghi vào Thiên Địa Ký.'}
+    }},
+  herbs:{name:'Linh thảo trong sương',kind:'Thiên địa cơ duyên',start:'dew',revisit:'read',
+    nodes:{
+      dew:{art:'mist-herbs',text:'Những giọt sương đọng yên trên đầu nụ dù gió làm trúc lay. Dưới cụm cây vẫn còn vài chồi chưa mở.',
+        choices:{
+          harvest:{label:'Thu hái một nhánh đã trưởng thành',next:'harvested',reward:{spirit:3},
+            world:'Thu một nhánh, hấp thu 3 linh lực và giữ nguyên các chồi non.'},
+          protect:{label:'Để cây sinh trưởng và quan sát quanh vạt cỏ',next:'sheltered',clues:['quiet-niche'],
+            world:'Giữ nguyên vạt thảo mộc và tìm ra lối tĩnh tu ở Hõm Tĩnh Vân.'},
+          report:{label:'Ghi đường đi rồi báo Thương nhân Lâm',next:'reporting',
+            world:'Sẽ kể cho Thương nhân Lâm về nơi tìm thấy vạt cây.'}
+        }},
+      reporting:{at:'market',speaker:'market',label:'Kể về vạt linh thảo',away:'Vạt cây vẫn nguyên. Đến sạp hàng và cho Thương nhân Lâm xem đường đi.',
+        text:'“Nụ còn ngậm sương thì quả chưa già. Để ta đánh dấu tới mùa thu giống. Ngươi có thể chỉ chỗ này trên bản đồ cho ta được chứ?”',
+        choices:{share:{label:'Chỉ lối và cùng ghi mùa lấy giống',next:'reserved',clues:['seed-reserve'],bond:['market','seed-keeping'],
+          world:'Đã lập dấu giữ giống với Thương nhân Lâm.'}}},
+      harvested:{art:'mist-herbs',text:'Một nhánh cho 3 linh lực. Gió đã hong khô vết ngắt, những chồi non vẫn nguyên.'},
+      sheltered:{art:'mist-herbs',text:'Khi dừng chân đủ lâu, ngươi nghe tiếng nước tắt dần sau mô đá. Có một chỗ ngồi khô ráo ngay bên kia.'},
+      reserved:{art:'mist-herbs',text:'Tấm dấu gỗ của Thương nhân Lâm ghi “Chờ quả chín”. Vạt cây được để lại cho mùa giống.'}
     }}
 };
 
@@ -60,5 +112,8 @@ export const encounters={
 export const relationshipMoments={
   'river-care':{label:'Dìu Tạ Vân khỏi mép nước',rank:'Quen biết'},
   'river-talk':{label:'Nghe Tạ Vân kể về người giữ nước',rank:'Sơ giao'},
-  'village-return':{label:'Gặp lại Tạ Vân cạnh Linh Thụ Bạch Hoa',rank:'Thiện hữu'}
+  'village-return':{label:'Gặp lại Tạ Vân cạnh Linh Thụ Bạch Hoa',rank:'Thiện hữu'},
+  'water-record':{label:'Đối chiếu lời ước chia nước với Trưởng làng An',rank:'Quen biết'},
+  'water-memory':{label:'Nghe Trưởng làng An kể về người sửa máng cũ',rank:'Quen biết'},
+  'seed-keeping':{label:'Ghi mùa lấy giống cùng Thương nhân Lâm',rank:'Quen biết'}
 };

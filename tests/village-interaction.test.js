@@ -1,3 +1,6 @@
+import {explorationPlaces} from '../game/content.js';
+import {groveStart} from '../game/grove-map.js';
+import {groveCamera} from '../ui/grove/paint.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -417,4 +420,53 @@ test('rời cổng làng không mang kiếm, đi tới suối và giữ lựa ch
   assert.equal(state.chronicle.events.stream.node,'helped');
   assert.equal(state.chronicle.events.stream.trail.length,1);
   assert.deepEqual(state.equipped,{});
+});
+
+
+function approachSpot(ui,id,pointerType='mouse',from=groveStart){
+  const canvas=ui.query('[data-explore-canvas]'),{width,height}=canvas.getBoundingClientRect();
+  const camera=groveCamera(width,height,from);
+  const point=explorationPlaces[id];
+  ui.dispatch(canvas,'pointerdown',{button:0,pointerId:1,pointerType,
+    clientX:camera.left+point.x*camera.scale,clientY:camera.top+(point.y-12)*camera.scale});
+  ui.tick(100);
+}
+
+test('bản đồ giấu bia, dấu chân xuất hiện trên lối dạo và nhánh bia tiếp tục qua Trưởng làng',async()=>{
+  const saved=fixture(places.find(place=>place.id==='elder'));
+  const ui=await mount(saved.storage);
+  ui.tick(3);
+  ui.click('[data-target="map"]');
+  assert.match(ui.query('.trail-atlas').textContent,/Vùng chưa biết/);
+  assert.doesNotMatch(ui.query('.trail-atlas').textContent,/Di tích bia vô danh|Linh Thảo/);
+  ui.click('[data-target="explore"]');
+  ui.tick(3);
+  const atGate=ui.query('[data-explore-position]').getAttribute('style');
+  approachSpot(ui,'stele','touch');
+  await settle();
+  assert.match(ui.dialog.textContent,/Bia đá vô danh/);
+  assert.equal(ui.dialog.querySelector('[data-move="study"]').disabled,true);
+  assert.notEqual(ui.query('[data-explore-position]').getAttribute('style'),atGate);
+  assert.ok(ui.query('.walk-atlas [title="Di tích bia vô danh"]'));
+  ui.click('#dialog [data-move="copy"]');
+  await settle();
+  ui.click('#dialog [data-action="close"]');
+  ui.click('.grove-utility [data-target="log"]');
+  assert.match(ui.query('.chronicle').textContent,/Đang dang dở.*Sao lại những nét/);
+  assert.doesNotMatch(ui.query('.chronicle').textContent,/Lời ước chia nước|Linh thảo trong sương/);
+  ui.click('[data-target="home"]');
+  ui.tick(3);
+  ui.key('e');
+  await settle();
+  assert.match(ui.dialog.textContent,/Đối chiếu bản sao bia đá/);
+  ui.click('#dialog [data-action="resident-event"]');
+  assert.match(ui.dialog.textContent,/Ba vạch này/);
+  ui.click('#dialog [data-move="compare"]');
+  await settle();
+  assert.match(ui.dialog.textContent,/Lời ước chia nước/);
+  ui.click('#dialog [data-action="close"]');
+  ui.click('[data-target="log"]');
+  assert.match(ui.query('.chronicle').textContent,/Đã khép lại/);
+  assert.match(ui.query('.chronicle').textContent,/Trưởng làng AnQuen biết/);
+  assert.ok(read(saved.storage).chronicle.places.stele);
 });

@@ -6,6 +6,8 @@
 
 - Tạ Vân chuyển đến gần Linh Thụ Bạch Hoa sau khi được giúp. Trưởng làng An và Thương nhân Lâm có chuyện riêng và đổi lời chào theo tiến trình.
 
+- Di tích bia vô danh và Vạt Linh Thảo có kết quả riêng, gồm hội thoại tiếp nối trong làng và lối tĩnh tu ở Hõm Tĩnh Vân. Thêm bản đồ lối dạo và Thiên Địa Ký trong Nhật ký.
+
 ## 0.3.3b · Sổ hành trình và chuyển động
 
 - Tab Tuần có nút tạo riêng, lịch theo tuần, lịch sử, bản sao và chuyển phần công việc còn lại. Tab Dài hạn có bộ lọc, lý do, phút hoặc giờ, cột mốc và trang chi tiết.

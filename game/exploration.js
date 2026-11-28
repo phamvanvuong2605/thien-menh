@@ -1,4 +1,5 @@
 import {encounterClues,encounterResidents,encounters,explorationPlaces} from './content.js';
+import {character} from './character.js';
 import {today} from './tasks.js';
 import {markMeeting,meetInVillage,returnedHermit} from './relationships.js';
 
@@ -14,6 +15,12 @@ export function eventNode(state,id){
   return event&&event.nodes[eventRecord(state,id)?.node??event.start];
 }
 
+export function pendingWith(state,resident){
+  return Object.keys(chronicleOf(state).events).filter(id=>{
+    const node=eventNode(state,id);
+    return node.at===resident&&Object.keys(node.choices??{}).length;
+  });
+}
 export function knownClues(state){
   const clues=new Set();
   for(const [id,record] of Object.entries(chronicleOf(state).events)){
@@ -27,9 +34,9 @@ export function knownClues(state){
 const predicates={
   focus:(state,seconds)=>state.seconds>=seconds,
   realm:(state,id)=>state.realm?.id===id,
+  wisdom:(state,rating)=>character(state).attributes['Trí tuệ']>=rating,
   milestone:state=>Object.values(state.grants).some(grant=>grant.type==='milestone'&&grant.xp>0),
-  clue:(state,id)=>knownClues(state).has(id),
-  choice:(state,[id,choice])=>eventRecord(state,id)?.trail.some(step=>step.choice===choice)
+  clue:(state,id)=>knownClues(state).has(id)
 };
 export function meetsCondition(state,condition){
   if(!condition)return true;
@@ -102,7 +109,7 @@ export function validChronicle(state){
       if(branch.bond&&npcs[branch.bond[0]]?.moments?.[branch.bond[1]]!==step.at)return false;
       if(branch.clues?.some(clue=>!Object.hasOwn(encounterClues,clue)))return false;
     }
-    if(record.node!==current)return false;
+    if(record.node!==current||!Object.hasOwn(event.nodes,current))return false;
   }
   const visit=npcs.hermit?.moments?.['village-return'];
   if(visit!==undefined&&(!returnedHermit(state)||!stamp(visit)))return false;

@@ -34,6 +34,10 @@ export function residentGreeting(state,id){
   const record=state.chronicle?.npcs[id];
   if(id==='hermit')return record?.moments['village-return']?lines.later:lines.first;
   if(!record)return lines.first;
+  if(id==='elder'&&(record.moments['water-record']||record.moments['water-memory']))
+    return 'Ta đã chừa một dòng dưới chuyện tấm bia. Hôm nào có thêm tên người sửa máng, ta sẽ ghi vào đó.';
+  if(id==='market'&&record.moments['seed-keeping'])
+    return 'Hôm qua ta treo dấu ở vạt cây. Tới khi quả chín, ta sẽ mang giống về thôn.';
   if(state.realm?.id==='qi')return lines.realm;
   if(Object.values(state.grants).some(grant=>grant.type==='milestone'&&grant.xp>0))return lines.milestone;
   return lines.later;

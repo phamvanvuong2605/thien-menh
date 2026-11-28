@@ -108,11 +108,11 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
   const units=[...groveTrees,...(detail.spots??[]),...f.foes.filter(foe=>foe.hp||vfx.some(v=>v.kind==='defeat'&&v.id===foe.id)),f.hero];
   for(const entity of units.sort((a,b)=>a.y-b.y)){
     ctx.save();ctx.translate(entity.x,entity.y);
-    if(entity.event){
-      if(entity.node!=='helped'){
+    if(entity.id&&typeof entity.known==='boolean'){
+      if(entity.node!=='helped'&&entity.art!=='quiet'){
         const img=picture('/assets/cinematic/'+entity.art+'.webp');
         if(ready(img)){
-          const h=82,w=h*img.naturalWidth/img.naturalHeight;
+          const h=entity.art==='mist-herbs'?entity.node==='harvested'?24:38:82,w=h*img.naturalWidth/img.naturalHeight;
           shadow(ctx,23,6,.6);
           ctx.drawImage(img,-w/2,-h,w,h);
         }

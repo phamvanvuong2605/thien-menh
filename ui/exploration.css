@@ -18,3 +18,38 @@
   .encounter-dialog {grid-template-columns:66px minmax(0,1fr);gap:.65rem}
   .encounter-choices {grid-column:1/-1}
 }
+
+.walk-atlas {position:absolute;top:.85rem;right:1rem;width:clamp(105px,21vw,230px);border:1px solid #baab7269;pointer-events:none}
+.grove-atlas {position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1280/824;
+  background:linear-gradient(#1c302c60,#15262354),url('/assets/grove/forest.webp') center/100% 100%;border-radius:5px}
+.atlas-veil {position:absolute;inset:0;background:radial-gradient(ellipse at 51% 59%,#20434400 17%,#101d22c9 67%,#0e1e24 91%)}
+.atlas-sign,.key-sign {display:inline-block;width:.64rem;height:.64rem;border:1px solid #152822;background:#e6d087}
+.atlas-sign {position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #19302c88}
+.atlas-sign.gate,.key-sign.gate {border-radius:2px;background:#e4bb7d}
+.atlas-sign.found,.key-sign.found {border-radius:50%;background:#89d3ac}
+.atlas-sign.rumor,.key-sign.rumor {transform:rotate(45deg);border:1px solid #f8dfa8;background:#b294527a}
+.atlas-sign.player {z-index:1;border-radius:50%;background:#fbf4de;border:2px solid #305e52;box-shadow:0 0 0 2px #f2ecd6b3}
+.key-sign.veil {border:1px solid #677e75;background:#22332f}
+.trail-atlas {margin-bottom:1.1rem}
+.trail-atlas header {margin-bottom:.6rem}
+.trail-atlas h2,.chronicle h2 {margin:.24rem 0 .65rem;color:#f2d5a2}
+.trail-columns {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;gap:1rem}
+.map-key,.chronicle ul {list-style:none;padding:0;margin:.35rem 0 .85rem}
+.map-key li {display:grid;grid-template-columns:1rem 1fr;align-items:baseline;gap:.5rem;margin:.6rem 0}
+.map-key li span {color:#d2e1d2}
+.chronicle {margin-bottom:1.2rem}
+.chronicle-pages {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem 1.5rem}
+.chronicle-pages section {border-top:1px solid #caae7645;padding-top:.6rem}
+.chronicle-pages p {margin:.28rem 0 .65rem}
+.chronicle-pages section>ul>li {margin:.64rem 0}
+.chronicle-status {display:inline-block;margin-left:.5rem;color:#afdbca;font-weight:500}
+.chronicle time {font-variant-numeric:tabular-nums;color:#b2c2b6;font-size:.85em}
+.chronicle-choices {padding-left:1.25rem}
+.chronicle-person {display:grid;grid-template-columns:56px 1fr;align-items:start;gap:.65rem}
+.chronicle-person img {object-fit:cover;border:1px solid #b79a6669;border-radius:5px;background:#23372e}
+.encounter-portrait.object {padding:.4rem;max-height:160px;object-fit:contain}
+.resident-title {color:#c9d6bf}
+@media (max-width:550px) {
+  .walk-atlas {top:.5rem;right:.5rem}
+  .trail-columns,.chronicle-pages {grid-template-columns:1fr}
+}

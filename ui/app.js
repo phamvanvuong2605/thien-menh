@@ -1,7 +1,9 @@
+import {groveAtlas,locateTraveler} from './exploration-map.js';
+import {groveStart} from '../game/grove-map.js';
 import {returnedHermit} from '../game/relationships.js';
 import {explorationGuest} from './world/layout.js';
-import {encounterDialog,visibleSpots} from './exploration.js';
-import {eventRecord} from '../game/exploration.js';
+import {encounterDialog,quietDialog,visibleSpots} from './exploration.js';
+import {chronicleOf,pendingWith} from '../game/exploration.js';
 import {explorationPlaces} from '../game/content.js';
 import {mountGroveWalk} from './grove/walk.js';
 import {realmRank} from '../game/realms.js';
@@ -54,6 +56,7 @@ function notify(message) {
 function render() {
   if(walk&&screen==='explore'&&!failed&&state.profile&&!state.battle&&!state.groveBattle){
     walk.update(visibleSpots(state));
+    main.querySelector('[data-walk-atlas]').innerHTML=groveAtlas(state,walkPosition??groveStart);
     return;
   }
   walk?.destroy();
@@ -199,14 +202,18 @@ function modal(content) {
 }
 function mountExploreView(){
   try {
+    locateTraveler(main.querySelector('[data-explore-position]'),walkPosition??groveStart);
     walk=mountGroveWalk(main.querySelector('.exploration-world'),{
       position:walkPosition,appearance:{style:avatars.indexOf(state.profile.avatar),outfit:outfitOf(state.profile)},
       spots:visibleSpots(state),blocked:()=>dialog.open||worldDialog.open,onGesture:()=>sound(true),
-      onMove:position=>{walkPosition=position;},
+      onMove:position=>{
+        walkPosition=position;
+        locateTraveler(main.querySelector('[data-explore-position]'),position);
+      },
       onInteract:async id=>{
-        const {event}=explorationPlaces[id];
-        if(await dispatch({type:'exploreDiscover',id})&&screen==='explore'&&eventRecord(state,event)){
-          modal(encounterDialog(state,event));
+        const place=explorationPlaces[id];
+        if(await dispatch({type:'exploreDiscover',id})&&screen==='explore'&&Object.hasOwn(chronicleOf(state).places,id)){
+          modal(place.event?encounterDialog(state,place.event):quietDialog(place));
           cue('landmark');
         }
       }
@@ -441,6 +448,13 @@ document.addEventListener('click',async event=>{
       if(dialog.open)dialog.close();
       return navigate('martial');
     case 'martialLearn': return dispatch({type:action,id});
+    case 'resident-event':
+      if(dialog.open&&screen==='home'&&pendingWith(state,target).includes(id))modal(encounterDialog(state,id,target));
+      return;
+    case 'explore-focus':
+      if(!dialog.open||screen!=='explore')return;
+      dialog.close();
+      return navigate('focus');
     case 'encounter-choice':
       if(!dialog.open||button.disabled)return;
       button.disabled=true;

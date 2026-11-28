@@ -81,3 +81,67 @@ test('An và Lâm có chuyện riêng, lời chào lần sau, cảnh giới và 
     assert.match(residentGreeting({...met,grants:{test:{type:'milestone',xp:10}}},id),/cột mốc|dài hơi/);
   }
 });
+
+const focusAction=(state,type,options={},at=date)=>apply(state,{type,client:'focus-tab',...options},at,()=> 'exploration-focus').state;
+function focusAtReview(state,minutes){
+  state=focusAction(state,'focusStart',{minutes});
+  for(let minute=1;minute<=minutes;minute++)state=focusAction(state,'tick',{id:state.timer.id},new Date(+date+60000*minute));
+  return state;
+}
+
+test('vạt cây chỉ mở theo tiến trình đã ghi và mỗi nhánh thay đổi thế giới khác nhau',()=>{
+  const old=traveler();
+  assert.equal(discover(old,'herbs'),old);
+  const review=focusAtReview(old,15);
+  assert.equal(discover(review,'herbs'),review);
+  const focused=focusAction(review,'focusConfirm',{id:review.timer.id},new Date(+date+900001));
+  const found=discover(focused,'herbs');
+  const gathered=choose(found,'herbs','dew','harvest');
+  assert.equal(gathered.grants['encounter:herbs'].spirit,3);
+  const reloaded=decode(JSON.stringify(gathered));
+  assert.equal(choose(reloaded,'herbs','dew','harvest'),reloaded);
+  assert.equal(choose(reloaded,'herbs','dew','protect'),reloaded);
+  assert.equal(reloaded.log.filter(step=>step.message.includes('hấp thu 3 linh lực')).length,1);
+  const kept=choose(found,'herbs','dew','protect');
+  assert.ok(knownClues(kept).has('quiet-niche'));
+  assert.ok(discover(kept,'quiet').chronicle.places.quiet);
+  assert.equal(discover(gathered,'quiet'),gathered);
+  assert.deepEqual(kept.grants,focused.grants);
+  const pending=choose(found,'herbs','dew','report');
+  assert.equal(choose(pending,'herbs','reporting','share'),pending);
+  const reported=choose(pending,'herbs','reporting','share','market');
+  assert.ok(reported.chronicle.npcs.market.moments['seed-keeping']);
+  assert.ok(knownClues(reported).has('seed-reserve'));
+  assert.notEqual(residentGreeting(reported,'market'),residentGreeting(focused,'market'));
+  assert.deepEqual(decode(JSON.stringify(reported)),reported);
+  assert.equal(discover({...old,seconds:899},'herbs').chronicle,undefined);
+  assert.ok(discover({...old,grants:{test:{type:'milestone',xp:10}}},'herbs').chronicle.places.herbs);
+  assert.ok(discover({...old,realm:{id:'qi'}},'herbs').chronicle.places.herbs);
+  const corrupted=structuredClone(reloaded);
+  corrupted.grants['encounter:herbs'].spirit=4;
+  assert.throws(()=>decode(JSON.stringify(corrupted)),/không hợp lệ/);
+});
+
+test('bia có đường tự đọc nhờ căn cơ và hai cuộc trao đổi khác nhau ở làng',()=>{
+  const old=traveler();
+  const found=discover(old,'stele');
+  assert.equal(choose(found,'stele','inscription','study'),found);
+  const review=focusAtReview(found,10);
+  const focused=focusAction(review,'focusConfirm',{id:review.timer.id},new Date(+date+600001));
+  const studied=choose(focused,'stele','inscription','study');
+  assert.ok(knownClues(studied).has('water-oath'));
+  const copied=choose(found,'stele','inscription','copy');
+  assert.equal(choose(copied,'stele','rubbing','compare','market'),copied);
+  const compared=choose(decode(JSON.stringify(copied)),'stele','rubbing','compare','elder');
+  assert.ok(knownClues(compared).has('water-oath'));
+  assert.ok(compared.chronicle.npcs.elder.moments['water-record']);
+  const asked=choose(found,'stele','inscription','ask');
+  const heard=choose(asked,'stele','question','listen','elder');
+  assert.ok(knownClues(heard).has('lost-keeper'));
+  assert.ok(heard.chronicle.npcs.elder.moments['water-memory']);
+  assert.deepEqual(heard.grants,old.grants);
+  for(const place of Object.values(explorationPlaces)){
+    assert.ok(walkableGrove(place));
+    assert.ok(clearGroveLine(groveStart,place,13));
+  }
+});
