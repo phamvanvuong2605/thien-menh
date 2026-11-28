@@ -64,3 +64,11 @@ Mô phỏng dùng giao dịch thêm và hoàn thành mục tiêu, đồng hồ t
 | Nhiều hoạt động | 2 việc độ khó 2 và 20 phút | Ngày hoạt động thứ 2 | 280 | 4 | 48 |
 
 Đây là kết quả của các kịch bản kiểm thử. Ngày hoạt động có thể cách nhau. Căn cơ đủ là điều kiện mở đột phá bất kể lịch đăng nhập.
+
+## Kế hoạch tuần và dài hạn 0.3.3b
+
+- Phiên bản lưu vẫn là v2. Tiến độ đo giờ được ghi bằng phút nguyên. Một lần ghi có nguồn và kỳ cố định, cùng danh sách các cấp đã nhận. Bế quan chỉ chuyển số phút đã xác nhận và còn thiếu trong công việc được liên kết.
+- Với tuyến liên kết mới, việc chuyển tiếp được ghi giữa Ngày, Tuần và Dài hạn. Một kỳ nguồn hoặc tuần trung gian đã chuyển công sức lên đích khác dùng mốc hoàn thành có giá trị tài nguyên bằng 0. Thưởng dựa vào đích cuối và cột mốc của đích. Tuần độc lập nhận ngân sách nhiệm vụ cũ khi đủ chỉ tiêu.
+- Thưởng cột mốc là chênh lệch giữa các phần ngân sách đã làm tròn xuống. Trần thưởng ngày và giảm dần mục tiêu nhỏ giữ nguyên. Những mốc rất nhỏ có thể làm tròn về 0 ở một hoặc nhiều tài nguyên. Sổ hiển thị dự kiến và phần đã nhận.
+- Hoàn tác thu hồi đóng góp và mốc rơi xuống dưới chỉ tiêu. Thời lượng Bế quan đã xác nhận và linh lực đã sử dụng vẫn được ghi. Với một khoản cố định chỉ góp khi hoàn thành, thu hồi bất kỳ phần nào làm công việc chưa hoàn thành sẽ hủy lượng góp đã chốt. Sổ giữ lịch sử hoàn tác.
+- Chuyển phần còn lại sang tuần sau tạo kế hoạch mới với tiến độ ban đầu bằng 0. Tuần đã kết thúc giữ số đã làm và khoản thưởng hiện có. Phần còn lại của chỉ tiêu phần trăm được lập lại theo điểm phần trăm.

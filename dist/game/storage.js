@@ -11,6 +11,9 @@ export const SAVE_KEY='thien-menh.save';
 const PREVIOUS=SAVE_KEY+'.previous';
 export const LEGACY_BACKUP=SAVE_KEY+'.v1';
 export const PRE_GROVE_BACKUP=SAVE_KEY+'.pre-grove';
+export const PRE_PLANS_BACKUP=SAVE_KEY+'.pre-plans';
+const hasPlanning=state=>state.journeyWork?.length||state.tasks.some(task=>
+  task.flow||task.weekStart||task.displayUnit||task.reason||['open','multi'].includes(task.horizon));
 const object=o=>o!==null && typeof o==='object' && !Array.isArray(o);
 const int=(n,min=0,max=1e9)=>Number.isSafeInteger(n) && n>=min && n<=max;
 const str=(s,max)=>typeof s==='string' && s.length<=max;
@@ -88,6 +91,14 @@ export function write(storage,state) {
     try {before=decode(raw);} catch {}
     if(before&&!before.groveBattle&&!Object.hasOwn(before.grants,'grove:wolf')&&!Object.hasOwn(before.grants,'grove:wraith')){
       storage.setItem(PRE_GROVE_BACKUP,raw);
+    }
+  }
+  if(raw!==null&&hasPlanning(state)&&storage.getItem(PRE_PLANS_BACKUP)===null){
+    let before;
+    try{before=decode(raw);}catch{}
+    if(before&&!hasPlanning(before)){
+      try{storage.setItem(PRE_PLANS_BACKUP,raw);}
+      catch(error){if(error.name!=='QuotaExceededError')throw error;}
     }
   }
   storage.setItem(SAVE_KEY,JSON.stringify(state));

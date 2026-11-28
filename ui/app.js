@@ -6,13 +6,14 @@ import {character,inventory} from '../game/character.js';
 import {CHECKPOINT_MS,MAX_GAP_MS,focusRunning,timerDisplay} from '../game/focus.js';
 import {clockText,updateFocusPreview} from './cultivation.js';
 import {journeyTabs} from './journey.js';
+import {enteredAmount,inHours,planDetails} from './journey-plans.js';
 import {groupForm,restForm,taskFormValues,updateTaskForm} from './journey-forms.js';
-import {current,modeOf} from '../game/tasks.js';
+import {current,horizons,modeOf,mondayOf,shiftDay} from '../game/tasks.js';
 import {outfitOf,positionIdentity} from '../game/identity.js';
 import {profileSelection} from './profile.js';
 import {climate} from './world/climate.js';
 import {apply,fresh} from '../game/engine.js';
-import {LEGACY_BACKUP,PRE_GROVE_BACKUP,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
+import {LEGACY_BACKUP,PRE_GROVE_BACKUP,PRE_PLANS_BACKUP,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
 import {today} from '../game/tasks.js';
 import {characterPanel,esc,renderView,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
@@ -27,6 +28,7 @@ const main=document.querySelector('#main');
 const dialog=document.querySelector('#dialog');
 const worldDialog=document.querySelector('#village-panel');
 let profileUI, journeyTab='today';
+const planning={week:null,filter:'all'};
 const focusUI={client:crypto.randomUUID(),task:'',quiet:false,result:''};
 const cultivating=()=>state.timer?.phase==='focus'&&focusRunning(state.timer);
 let village, grove, groveId, realmRitual, openPanel='', trackerOpen=true, cameraView='normal', returnView='normal';
@@ -70,7 +72,7 @@ function render() {
   main.removeAttribute('data-enter');
   const transitioning=animationScreen!==view;
   animationScreen=view;
-  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?renderView(screen,state,{prefs,journeyTab,focusUI}):welcome();
+  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?renderView(screen,state,{prefs,journeyTab,focusUI,planning}):welcome();
   setWorldTime(new Date(),prefs);
   if(realmRitual&&(view!=='home'||failed||state.realm?.at!==realmRitual.at))realmRitual=null;
   if (view==='home'&&!failed) {
@@ -290,7 +292,7 @@ function drawWorldPanel(resetScroll=false) {
   const slot=[...worldDialog.querySelectorAll('.equipment-slot[open]')].map(entry=>entry.dataset.slot);
   const column=worldDialog.querySelector('.character-content');
   const scroll=resetScroll?0:column?.scrollTop??0;
-  worldDialog.innerHTML=characterOpen?characterPanel(state,profileUI):panelMarkup(openPanel,state,prefs,journeyTab,focusUI);
+  worldDialog.innerHTML=characterOpen?characterPanel(state,profileUI):panelMarkup(openPanel,state,prefs,journeyTab,focusUI,planning);
   for(const detail of worldDialog.querySelectorAll('.equipment-slot[data-slot]')){
     detail.open=slot.includes(detail.dataset.slot);
   }
@@ -317,7 +319,9 @@ function switchJourney(tab){
 }
 function openTaskForm(task,field){
   focusUI.practice=Boolean(field);
-  const defaults=field?{field}:journeyTab==='goals'?{period:'long'}:journeyTab==='week'?{period:'weekly'}:{};
+  const week=planning.week??mondayOf(new Date());
+  const defaults=field?{field}:journeyTab==='goals'?{period:'long'}:journeyTab==='week'?
+    {period:'weekly',mode:'count',weekStart:week,start:week===mondayOf(new Date())?today():week,due:shiftDay(week,6),unit:'lần'}:{};
   modal(taskForm(task??defaults,state));
   updateTaskForm(dialog.querySelector('[data-form="task"]'));
 }
@@ -402,6 +406,7 @@ document.addEventListener('click',async event=>{
       if(dialog.open)dialog.close();
       return navigate('martial');
     case 'martialLearn': return dispatch({type:action,id});
+    case 'plans-backup': return download(localStorage.getItem(PRE_PLANS_BACKUP),'thien-menh-truoc-0.3.3b.json');
     case 'grove-backup': return download(localStorage.getItem(PRE_GROVE_BACKUP),'thien-menh-truoc-thanh-truc-lam.json');
     case 'nav': return navigate(target);
     case 'grove-enter':
@@ -456,6 +461,25 @@ document.addEventListener('click',async event=>{
     case 'focus-discard':
       return modal('<h2>Bỏ phiên này?</h2><p>Thời gian của phiên chưa được ghi vào tiến trình.</p><form data-form="focus-discard" data-id="'+esc(id)+'"><div class="row-actions"><button class="primary">Bỏ phiên</button><button type="button" data-action="close">Quay lại</button></div></form>');
     case 'journey-tab': return switchJourney(id);
+    case 'journey-week':
+      planning.week=i==='0'?null:shiftDay(planning.week??mondayOf(new Date()),7*Number(i));
+      return switchJourney('week');
+    case 'task-plan':
+      if(task)modal(planDetails(state,task,button.dataset.week));
+      return;
+    case 'undoWork':
+      if(await dispatch({type:action,id},null,origin)){
+        const viewed=state.tasks.find(t=>t.id===target);
+        if(viewed)modal(planDetails(state,viewed,button.dataset.week));
+      }
+      return;
+    case 'copyWeek':
+    case 'carryWeek':
+      if(await dispatch({type:action,id,week:button.dataset.week})){
+        planning.week=shiftDay(button.dataset.week,7);
+        switchJourney('week');
+      }
+      return;
     case 'plan-rest': return modal(restForm());
     case 'new-group': return modal(groupForm());
     case 'rest-remove': return dispatch({type:action,from:button.dataset.from,to:button.dataset.to});
@@ -473,8 +497,8 @@ document.addEventListener('click',async event=>{
     case 'decrease':
       if(!task)return;
       return modal('<h2>'+(action==='advance'?'Ghi tiến độ':'Giảm tiến độ')+'</h2><p>'+esc(task.title)+'</p><form data-form="'+action+'" data-id="'+esc(id)+'"><label>'+
-        (modeOf(task)==='percent'?'Số điểm phần trăm':task.unit?'Số '+esc(task.unit):'Số đơn vị')+
-        '<input name="amount" type="number" min="1" max="'+task.target+'" value="1" required></label><div class="row-actions"><button class="primary">Xác nhận</button><button type="button" data-action="close">Hủy</button></div></form>');
+        (modeOf(task)==='percent'?'Số điểm phần trăm':inHours(task)?'Số giờ':task.unit?'Số '+esc(task.unit):'Số đơn vị')+
+        '<input name="amount" type="number" min="'+(inHours(task)?'0.016666':'1')+'" step="'+(inHours(task)?'any':'1')+'" max="'+(inHours(task)?task.target/60:task.target)+'" value="'+(inHours(task)?Math.min(1,task.target/60):1)+'" required></label><div class="row-actions"><button class="primary">Xác nhận</button><button type="button" data-action="close">Hủy</button></div></form>');
     case 'import': return picker.click();
     case 'export': return download(JSON.stringify(state,null,2),'thien-menh-'+today()+'.json');
     case 'raw': return download(localStorage.getItem(SAVE_KEY),'thien-menh-du-lieu.json');
@@ -501,8 +525,15 @@ document.addEventListener('change',event=>{
     sound(true);
   }
   if(event.target.name==='task'&&event.target.closest('[data-form="focus"]'))updateClock();
+  if(event.target.hasAttribute('data-journey-filter')){
+    const value=event.target.value;
+    planning.filter=Object.hasOwn(horizons,value)?value:'all';
+    switchJourney('goals');
+    (worldDialog.open?worldDialog:main).querySelector('[data-journey-filter]')?.focus();
+    return;
+  }
   const taskEditor=event.target.closest('[data-form="task"]');
-  if(taskEditor&&['period','mode'].includes(event.target.name))updateTaskForm(taskEditor);
+  if(taskEditor&&['period','mode','displayUnit','flow','goal','start','horizon'].includes(event.target.name))updateTaskForm(taskEditor,event.target.name);
 });
 function updatePresets(input){
   for(const item of input.closest('form').querySelectorAll('[data-action="focus-preset"]')){
@@ -522,8 +553,8 @@ document.addEventListener('submit',async event=>{
   form.dataset.pending='true';
   try {
     const values=new FormData(form);
-    const data=type==='task'?taskFormValues(values):Object.fromEntries(values);
     const id=form.dataset.id;
+    const data=type==='task'?taskFormValues(values,!id):Object.fromEntries(values);
     if (type==='restore') {
       try {
         state=await atomically(()=>restore(localStorage,picker.pendingBackup));
@@ -536,18 +567,23 @@ document.addEventListener('submit',async event=>{
       } catch (error) { dialog.querySelector('[data-error]').textContent=errorMessage(error); }
       return;
     }
+    const amount=['advance','decrease'].includes(type)?enteredAmount(state.tasks.find(task=>task.id===id)??{},data.amount):undefined;
     const action=({
       'realm-breakthrough':{type:'realmBreakthrough',insight:data.insight},
       create:{type,...data}, task:{type:id?'edit':'add',id,data}, delete:{type,id},
-      advance:{type:'complete',id,amount:data.amount}, decrease:{type:'undo',id,amount:data.amount},
+      advance:{type:'complete',id,amount}, decrease:{type:'undo',id,amount},
       focus:{type:'focusStart',minutes:data.minutes,mode:data.mode,rest:data.rest,task:data.task},rest:{type,minutes:data.minutes},
       'focus-confirm':{type:'focusConfirm',id,extra:data.extra},'focus-discard':{type:'focusCancel',id},
       'focus-rest-adjust':{type:'focusRestAdjust',id,minutes:data.minutes},
       'martial-auto':{type:'martialAuto',mode:data.mode,allowed:values.getAll('allowed')},
       group:{type,...data},'rest-plan':{type,...data},diary:{type,...data}
     })[type];
-    if(type==='task'&&!id)journeyTab=data.period==='long'?'goals':data.period==='weekly'?'week':
-      ['weekdays','interval','monthly'].includes(data.period)?'habits':'today';
+    if(type==='task'&&!id){
+      journeyTab=data.period==='long'?'goals':data.period==='weekly'?'week':
+        ['weekdays','interval','monthly'].includes(data.period)?'habits':'today';
+      if(data.period==='weekly')planning.week=data.weekStart??null;
+      if(data.period==='long')planning.filter='all';
+    }
     const next=type==='realm-breakthrough'?'home':type==='task'&&screen!=='home'?'tasks':null;
     if (await dispatch(action,next)) {
       const wasOpen=dialog.open;

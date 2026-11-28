@@ -11,12 +11,15 @@ import {home} from '../ui/views.js';
 function travel(start,end) {
   const path=route(start,end);
   let pos={...start};
-  for(const point of path) for(let i=0;i<64;i++){
-    const d=distance(pos,point);
-    if(d<.05) break;
-    const factor=Math.min(1,.056/d);
-    pos=move(pos,(point.x-pos.x)*factor,(point.y-pos.y)*factor);
-    assert.ok(walkable(pos));
+  for(const point of path){
+    const limit=Math.ceil(distance(pos,point)/.056)+20;
+    for(let i=0;i<limit;i++){
+      const d=distance(pos,point);
+      if(d<.05)break;
+      const factor=Math.min(1,.056/d);
+      pos=move(pos,(point.x-pos.x)*factor,(point.y-pos.y)*factor);
+      assert.ok(walkable(pos));
+    }
   }
   return pos;
 }
@@ -109,4 +112,34 @@ test('linh thụ nằm trên lối đi và dùng các bảng đã mở trong ti�
   assert.match(placeMarkup(landmark,false),/data-target="tasks"/);
   assert.match(placeMarkup(landmark,true),/data-target="focus"/);
   assert.equal(walkable(props.find(p=>p.art==='spirit-tree')),false);
+});
+
+test('nhịp bước cố định giữ quãng đường ở 15 đến 144 FPS và bỏ khoảng nghỉ tab',async()=>{
+  const {movementFrame,villageStep,walkingSpeed}=await import('../ui/world/movement.js');
+  const stride=fps=>{
+    let last=0,carry=0,velocity=0,traveled=0;
+    for(let frame=1;frame<=fps*2;frame++){
+      const now=1000*frame/fps;
+      const timing=movementFrame(last,now,carry);
+      carry=timing.carry;last=now;
+      for(let step=0;step<timing.steps;step++){
+        velocity=walkingSpeed(velocity,3.15,villageStep);
+        traveled+=velocity*villageStep;
+      }
+    }
+    return traveled;
+  };
+  assert.ok([15,24,60,144].every(rate=>Math.abs(stride(rate)-stride(60))<1e-7));
+  assert.equal(walkingSpeed(3.15,0,villageStep),0);
+  assert.deepEqual(movementFrame(100,12000,.005),{dt:0,steps:0,reset:true,carry:0});
+  const diagonal=keyboardVector(new Set(['w','a']));
+  assert.ok(Math.abs(Math.hypot(diagonal.x,diagonal.y)-1)<1e-9);
+});
+test('đường click bỏ góc ô trên khoảng trống, giữ cầu và va chạm khi bước lớn',()=>{
+  const open=route({x:10.5,y:12.5},{x:12.5,y:12.5});
+  assert.deepEqual(open,[{x:12.5,y:12.5}]);
+  const water=move({x:4.45,y:10},-3.4,0);
+  assert.ok(water.x>3.6&&walkable(water));
+  const bridgeEnd=travel({x:5,y:14.52},{x:1.5,y:14.52});
+  assert.ok(distance(bridgeEnd,{x:1.5,y:14.52})<.1);
 });

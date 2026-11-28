@@ -105,7 +105,7 @@ function confirm(s,t,action){
   const whole=Math.floor(seconds/60);
   const before=totals(s);
   let applied=0;
-  if(t.linked?.minutes)applied=advanceFocusTask(s,t.linked,whole,dayDate(t.linked.day));
+  if(t.linked?.minutes)applied=advanceFocusTask(s,t.linked,whole,dayDate(t.linked.day),t.id);
   const next=totals(s);
   const day=today(new Date(t.finished));
   const freeMinutes=whole-applied;

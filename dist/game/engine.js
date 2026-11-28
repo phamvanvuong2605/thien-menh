@@ -22,7 +22,7 @@ export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
   if (!s.profile && type!=='create') throw Error('Hãy tạo nhân vật trước.');
   if(isJourneyAction(type)){
     message=journeyAction(s,action,d,id);
-    if(['complete','undo','step'].includes(type)){
+    if(['complete','undo','step','undoWork'].includes(type)){
       const before=totals(original),after=totals(s);
       const changes=[['xp','EXP'],['stone','linh thạch'],['spirit','linh lực']].map(([key,label])=>{
         const difference=after[key]-before[key];

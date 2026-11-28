@@ -102,3 +102,13 @@ Căn cơ dùng EXP từ công việc đã ghi nhận, số phút Bế quan xác 
 Người giữ đèn dẫn lữ khách đến Linh Thụ Bạch Hoa. Lời cảm ngộ ghi ý định Sức mạnh, Tri thức, Tự do hoặc Hòa hợp. Chọn chủ động đột phá khi đủ căn cơ luôn thành công. Cảnh giới, lựa chọn và số tu vi lúc nhập đạo được ghi trước khi chạy trình diễn. Bỏ qua, tải lại hoặc xác nhận trùng vẫn giữ một dấu mốc. Cảnh giới đã đạt được lưu kể cả khi hoàn tác mục tiêu về sau.
 
 Luyện Khí thêm sinh mệnh và phòng ngự, danh xưng, lớp linh khí, lời thoại và Dấu mạch Bạch Hoa. Dấu mạch cho phép ghi manh mối và tiếp cận Hàn Băng Quyết qua Võ học. Lối Tĩnh tu dẫn khí dùng chung tài nguyên và cách xác nhận của Bế quan. Bốn giai đoạn Luyện Khí biểu thị các mốc tu vi. Trúc Cơ về sau sẽ cần một trải nghiệm riêng.
+
+## Phiên 0.3.3b · Lịch Tuần và mục tiêu dài hạn
+
+Từ **Nhiệm vụ tuần**, lữ khách tạo chỉ tiêu trong tuần đang xem. Ngày bắt đầu và hạn nằm trong tuần đã chọn. Các lịch tuần lặp từ bản cũ vẫn có kỳ riêng. Khi xem tuần đã qua, tiến độ và khoản ghi vẫn hiển thị. Sao chép lập một kỳ mới, còn chuyển phần việc chưa làm lập chỉ tiêu bằng phần còn lại hoặc chỉ giữ những bước chưa đánh dấu. Cả hai bắt đầu ở 0.
+
+Từ **Dài hạn**, lữ khách chọn tháng, quý, năm, nhiều năm, hạn tùy chỉnh hoặc không thời hạn. Khi tạo mới, có thể nhập cột mốc hoặc dùng các mức 25%, 50%, 75% và đích. Mỗi mốc có ngân sách theo công thức đang dùng. Màn chi tiết hiển thị lý do, ghi chú, tiến độ, nguồn góp và khoản đã nhận.
+
+Nhiệm vụ định lượng nhận đóng góp theo kiểu đo tương thích. Giờ và phút quy về phút trong bản lưu. Công việc ngày có thể góp một số đơn vị cố định khi hoàn thành hoặc chuyển số đo thực tế theo từng lần ghi. Tuần chuyển tiến độ cùng đơn vị lên Dài hạn. Nhiệm vụ có các bước vẫn ghi bằng đánh dấu từng bước. Mỗi nguồn có một tuyến đi lên. Đổi liên kết áp dụng cho lần ghi mới. Sổ giữ các tuyến cũ để xem và hoàn tác đúng nguồn.
+
+Ở Thôn Khởi Nguyên, mô phỏng chuyển động chạy bước 1/120 giây và dựng khung hình nội suy. Gia tốc ngắn vào tốc độ đi hoặc chạy. Thả phím dừng ngay. Chạm địa điểm làm mới đường, phím điều hướng ngắt đường tự đi và khoảng ngắt tab được bỏ khỏi chuyển động. Đường đi ưu tiên đoạn thẳng khi kiểm tra được toàn bộ đường tránh vật cản.

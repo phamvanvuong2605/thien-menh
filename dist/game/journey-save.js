@@ -1,6 +1,7 @@
 import {fields} from './content.js';
+import {validateWork} from './journey-work.js';
 import {milestoneKey,milestonesOf} from './journey.js';
-import {cycle,dayDate,daysBetween,progressOf,recurring,safeId,smallText,taskInput,validDay} from './tasks.js';
+import {canPlanLink,cycle,dayDate,daysBetween,mondayOf,progressOf,recurring,safeId,smallText,taskInput,validDay} from './tasks.js';
 
 const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const integer=(value,min,max)=>Number.isSafeInteger(value)&&value>=min&&value<=max;
@@ -41,13 +42,16 @@ export function validateJourney(s,check){
   for(const [day,text] of Object.entries(s.diary))check(validDay(day)&&smallText(text,1400));
   check(Array.isArray(s.tasks)&&new Set(s.tasks.map(t=>t?.id)).size===s.tasks.length);
   const known=new Map(s.tasks.map(t=>[t?.id,t]));
+  validateWork(s,check,known);
   for(const t of s.tasks){
     check(record(t)&&safeId(t.id)&&(t.created===''||validDay(t.created)));
     const parsed=taskInput(t);
     check(Object.keys(parsed).every(k=>JSON.stringify(t[k])===JSON.stringify(parsed[k])));
     check(integer(t.progress,0,t.target)&&(!recurring(t)||t.progress===0));
     check(!t.group||groupIds.has(t.group));
-    check(!t.goal||(known.get(t.goal)?.period==='long'&&known.get(t.goal).mode!=='steps'));
+    check(!t.goal||canPlanLink(t,known.get(t.goal)));
+    check(t.weekCopy===undefined||record(t.weekCopy)&&t.period==='weekly'&&safeId(t.weekCopy.task)&&
+      validDay(t.weekCopy.week)&&mondayOf(dayDate(t.weekCopy.week))===t.weekCopy.week);
     check(t.period!=='interval'||Boolean(t.start||t.created));
     check(t.skips===undefined||(Array.isArray(t.skips)&&t.skips.length<=2000&&t.skips.every(validDay)&&new Set(t.skips).size===t.skips.length));
     check(t.pauses===undefined||(Array.isArray(t.pauses)&&t.pauses.length<=730&&t.pauses.every((p,i)=>
@@ -60,7 +64,7 @@ export function validateJourney(s,check){
       check(recurring(t)&&record(t.entries));
       for(const [id,e] of Object.entries(t.entries)){
         check(validDay(id)&&cycle(t,dayDate(id))===id&&record(e)&&integer(e.value,1,t.target)&&steps(e.steps,e.value));
-        check(Boolean(s.grants[t.id+':'+id])===(e.value===t.target));
+        check(Boolean(s.grants[t.id+':'+id])===(progressOf(s,t,dayDate(id))===t.target));
       }
     }
     if(!recurring(t)){

@@ -61,3 +61,11 @@ Chọn **Khám phá → Võ học** để xem điều kiện học, hoán đổi
 ## Nhập Luyện Khí
 
 Mở **Nhân vật → Cảnh giới** để theo dõi căn cơ và các đường nhập đạo. Khi đã đủ điều kiện, chọn **Gặp Người giữ đèn** hoặc nói chuyện tại **Linh Thụ Bạch Hoa**. Chọn một lời cảm ngộ và bấm **Chủ động đột phá**. Bạn có thể xem nghi thức hoặc bấm **Bỏ qua hoạt ảnh**. Mở lại tab Cảnh giới để thấy danh xưng và xem **Dấu mạch Bạch Hoa**.
+
+## Lập kế hoạch tuần và dài hạn
+
+Trong **Sổ hành trình → Nhiệm vụ tuần**, chọn tuần rồi bấm **Thêm nhiệm vụ tuần**. Dùng **Chi tiết** để xem nguồn đóng góp. Từ tuần đã qua, có thể sao chép cả kế hoạch hoặc chuyển phần còn lại sang tuần sau.
+
+Trong **Dài hạn**, chọn khung thời gian và các cột mốc. Ví dụ, tạo mục tiêu năm **100 giờ**, tạo nhiệm vụ tuần **10 giờ** góp vào mục tiêu năm, rồi tạo nhiệm vụ hôm nay **60 phút** góp vào tuần. Chọn **Góp theo tiến độ cùng đơn vị** ở hai liên kết. Khi ghi 60 phút vào nhiệm vụ hôm nay, mỗi đích nhận một giờ. Có thể ghi qua Bế quan nếu liên kết phiên với nhiệm vụ thời gian.
+
+**Cài đặt → Tải bản trước nâng cấp Sổ** xuất bản sao được giữ trước lần đầu lưu dữ liệu kế hoạch mới, khi còn đủ dung lượng cục bộ. Mốc mã nguồn trước bản này là `pre-v0.3.3b`.

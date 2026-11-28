@@ -106,3 +106,17 @@
  .journey-recap{grid-template-columns:1fr}
  .recap-art img{height:160px}
 }
+
+.plan-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.55rem;padding:.65rem .8rem;margin:.62rem 0;background:#152a22;border:1px solid #576c56;border-radius:5px}
+.plan-toolbar>div:last-child{display:flex;flex-wrap:wrap;gap:.3rem}
+.plan-toolbar label{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.plan-toolbar .glyph{flex:none}
+.journey-empty p{margin-top:0;color:#d8e3d4}
+.plan-detail h2,.plan-detail h3{color:#ecd5a6}
+.plan-detail h3{margin-top:1rem}
+.plan-timeline,.plan-history{list-style:none;padding:0;display:grid;gap:.42rem}
+.plan-timeline li,.plan-history li{padding:.5rem .65rem;background:#14261e;border:1px solid #4d6553;border-radius:5px;font-size:.88rem}
+.plan-timeline li[data-met=true]{border-inline-start:3px solid #b4d79b}
+.plan-history li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem}
+.plan-history button,.plan-toolbar button{padding:.35rem .55rem}
+.plan-notes{white-space:pre-wrap}

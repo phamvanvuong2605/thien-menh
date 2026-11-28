@@ -1,5 +1,11 @@
 # Lịch sử cập nhật
 
+## 0.3.3b · Sổ hành trình và chuyển động
+
+- Tab Tuần có nút tạo riêng, lịch theo tuần, lịch sử, bản sao và chuyển phần công việc còn lại. Tab Dài hạn có bộ lọc, lý do, phút hoặc giờ, cột mốc và trang chi tiết.
+- Tiến độ và thời gian xác nhận có thể đi qua liên kết Ngày → Tuần → Dài hạn. Sổ giữ dấu nguồn và cho hoàn tác khoản đã ghi. Phần thưởng được ghi ở đích nhận hoạt động.
+- Chuyển động trong làng dùng bước cố định, nội suy và chỉnh điểm chân theo atlas hiện có. Đường click bỏ các góc thừa qua đoạn mặt đất an toàn.
+
 ## 0.3.3a · Sửa tương tác trong làng
 
 - Khôi phục Sổ hành trình từ Bảng nhiệm vụ, HUD, bảng Mục tiêu hôm nay và lời thoại của Trưởng làng.

@@ -1,6 +1,6 @@
 import {drawRealmAura,drawRiteAir,drawRiteFloor,riteFade,ritualDuration,ritualSpot,riteTitle} from './realm-effects.js';
 import {SIZE,SPAWN,SX,SY,places,project,props,unproject} from './layout.js';
-import {distance,keyboardVector,move,panCamera,recoverPosition,route} from './movement.js';
+import {between,distance,keyboardVector,move,movementFrame,panCamera,recoverPosition,route,villageStep,walkingSpeed} from './movement.js';
 import {drawBridge,drawTerrain,mapTerrain,terrain} from './terrain.js';
 import {drawActor,loadActors} from './actors.js';
 import {ready,scenery} from './artwork.js';
@@ -128,7 +128,7 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
   let pos=recoverPosition(location), facing={x:1,y:1}, phase=0, mode='idle', flash=0;
   let camera=project(pos.x,pos.y), zoom=1.30, desiredZoom=1.30, width=1,height=1,pixelRatio=1;
   let hovered=null, view=initialView??'normal';
-  let last=0, raf, target=null, path=[], nearby=null, lastSave=0, lastMini=-1, lastPaint=0, retried=false;
+  let last=null,carry=0, speedNow=0,previous=pos,visiblePos=pos, raf, target=null, path=[], nearby=null, lastSave=0, lastMini=-1, lastPaint=0, retried=false;
   let stateTime=0,talkTime=0,gait=0,levelFlash=0;
   const world=canvas.closest('[data-world]');
   const minimumZoom=()=>Math.max(view==='scenic'?.54:.95,width/2530,height/1510);
@@ -155,13 +155,16 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
   const observer=new ResizeObserver(resize);
   observer.observe(canvas);resize();
   const actual=place=>npcs.find(n=>n.id===place.id)?.pos||place;
+  function cancelMovement(){
+    keys.clear();target=null;path=[];speedNow=0;previous=visiblePos=pos;
+  }
   function interact(place) {
     if(!place||blocked())return false;
     const spot=actual(place);
     if(distance(spot,pos)>=interactionRadius)return false;
     const look=project(spot.x-pos.x,spot.y-pos.y);
     facing={x:Math.abs(look.x)>.5?Math.sign(look.x):facing.x,y:Math.sign(look.y)};
-    mode='talk';phase=0;talkTime=.72;target=null;path=[];keys.clear();
+    mode='talk';phase=0;talkTime=.72;cancelMovement();
     onInteract(place);
     return true;
   }
@@ -172,32 +175,41 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
   function advance(dt) {
     const v=keyboardVector(keys);
     if(v.x||v.y){target=null;path=[];}
-    let dx=v.x,dy=v.y;
-    const speed=keys.has('shift')?4.5:3.15;
     if(target&&interact(target))return;
-    while(path.length&&distance(pos,path[0])<.05)path.shift();
-    let step=speed*dt;
-    if(path.length){
-      const dest=path[0],d=distance(pos,dest);
-      dx=(dest.x-pos.x)/d;dy=(dest.y-pos.y)/d;
-      step=Math.min(step,d);
-    } else if(target){
-      if (!retried&&target.npc){path=route(pos,actual(target));retried=true;}
+    while(path.length&&distance(pos,path[0])<.00001)path.shift();
+    if(!path.length&&target){
+      if(!retried&&target.npc){path=route(pos,actual(target));retried=true;}
       else target=null;
     }
-    if (!(dx||dy)){
+    let dx=v.x,dy=v.y;
+    const running=keys.has('shift');
+    const requested=running?4.5:3.15;
+    let remaining=Infinity;
+    if(path.length){
+      const dest=path[0];
+      remaining=distance(pos,dest);
+      dx=(dest.x-pos.x)/remaining;dy=(dest.y-pos.y)/remaining;
+    }
+    speedNow=walkingSpeed(speedNow,dx||dy?requested:0,dt);
+    if(!speedNow){
       if(mode==='walk'||mode==='run')mode='idle';
       phase+=dt*2;
       return;
     }
-    const next=move(pos,dx*step,dy*step);
-    if(distance(next,pos)<.0001) {path=[];target=null;mode='idle';return;}
+    const length=Math.min(speedNow*dt,remaining);
+    const next=move(pos,dx*length,dy*length);
+    const traveled=distance(next,pos);
+    if(traveled<.00001){
+      speedNow=0;
+      if(path.length){path=[];target=null;}
+      mode='idle';
+      return;
+    }
     const delta=project(next.x-pos.x,next.y-pos.y);
-    facing={x:Math.abs(delta.x)>.02?Math.sign(delta.x):facing.x,
-      y:Math.abs(delta.y)>.01?Math.sign(delta.y):facing.y};
-    if(mode!=='walk'&&mode!=='run')gait=0;
-    mode=keys.has('shift')?'run':'walk';
-    gait=(gait+distance(pos,next)*Math.PI*2/(mode==='run'?1.62:1.20))%(Math.PI*2);
+    facing={x:Math.abs(delta.x)>.08?Math.sign(delta.x):facing.x,
+      y:Math.abs(delta.y)>.08?Math.sign(delta.y):facing.y};
+    mode=running?'run':'walk';
+    gait=(gait+traveled*Math.PI*2/(running?1.62:1.20))%(Math.PI*2);
     pos=next;
     if(stateTime-lastSave>.55){onMove(pos);lastSave=stateTime;}
   }
@@ -232,7 +244,7 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
         ctx.restore();
       }
     }
-    const spot=ritual?ritualSpot:pos;
+    const spot=ritual?ritualSpot:visiblePos;
     const feet=project(spot.x,spot.y);
     const riteTime=movingCss()?ritual?.elapsed:4.30;
     if(ritual){
@@ -291,8 +303,11 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
     if(stateTime-lastMini>.11){paintMinimap(minimap,pos);lastMini=stateTime;}
   }
   function frame(ms) {
-    const dt=Math.min(.04,last?(ms-last)/1000:0);
+    const timing=movementFrame(last,ms,carry);
+    const {dt}=timing;
+    carry=timing.carry;
     last=ms;
+    if(timing.reset)cancelMovement();
     if(!document.hidden){
       stateTime+=dt;
       const light=Object.hasOwn(phases,world.dataset.light)?world.dataset.light:'day';
@@ -301,8 +316,12 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
         talkTime=Math.max(0,talkTime-dt);phase+=dt*3;
         if(!talkTime&&mode==='talk')mode='idle';
       }
-      if(!blocked()&&!talkTime)advance(dt);
-      if(ctl.signal.aborted)return;
+      for(let i=0;i<timing.steps;i++){
+        previous=pos;
+        if(!blocked()&&!talkTime)advance(villageStep);
+        if(ctl.signal.aborted)return;
+      }
+      visiblePos=between(previous,pos,carry/villageStep);
       if(blocked()&&(mode==='walk'||mode==='run'))mode='idle';
       if(movingCss()&&!blocked())for(const npc of npcs){
         if(target?.id!==npc.id)updateResident(npc,dt,light,weather);
@@ -318,7 +337,7 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
       }
       const z=Math.max(ritual?1.54+riteFade(movingCss()?ritual.elapsed:4.3)*.42:desiredZoom,minimumZoom());
       zoom=movingCss()?z+(zoom-z)*Math.exp(-dt*9):z;
-      const location=ritual?ritualSpot:pos;
+      const location=ritual?ritualSpot:visiblePos;
       const focus=project(location.x,location.y);
       const scenic=view==='scenic',close=view==='close';
       const drift=Math.min(Math.abs(focus.x)*.55,width*.25/zoom)*Math.sign(focus.x);
@@ -367,17 +386,26 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
     if(blocked()||event.defaultPrevented||event.isComposing||event.ctrlKey||event.metaKey||event.altKey||event.target?.closest?.('input,select,textarea,[contenteditable]'))return;
     const key=event.key.toLowerCase();
     if(allMovement.includes(key)||key==='shift'){
-      if(key!=='shift')event.preventDefault();
+      if(key!=='shift'){event.preventDefault();target=null;path=[];}
       keys.add(key);
     }
     if(key==='e'&&!event.repeat&&interact(nearby))event.preventDefault();
     if(key==='escape'){
       if(view==='scenic'){onLeaveScenic?.();return;}
-      target=null;path=[];keys.clear();if(mode!=='meditate')mode='idle';
+      cancelMovement();if(mode!=='meditate')mode='idle';
     }
   },events);
-  window.addEventListener('keyup',e=>{keys.delete(e.key.toLowerCase());if(!keys.size)onMove(pos);},events);
-  window.addEventListener('blur',()=>{keys.clear();onMove(pos);},events);
+  window.addEventListener('keyup',e=>{
+    keys.delete(e.key.toLowerCase());
+    if(!allMovement.some(key=>keys.has(key))&&!path.length){
+      speedNow=0;previous=visiblePos=pos;onMove(pos);
+    }
+  },events);
+  function suspendMotion(){
+    last=null;carry=0;cancelMovement();onMove(pos);
+  }
+  window.addEventListener('blur',suspendMotion,events);
+  document.addEventListener('visibilitychange',suspendMotion,events);
   window.addEventListener('pagehide',()=>onMove(pos),events);
   function changeZoom(delta){desiredZoom=Math.min(Math.max(2.15,minimumZoom()),Math.max(minimumZoom(),Math.max(desiredZoom,minimumZoom())+delta*.17));}
   raf=requestAnimationFrame(frame);
@@ -390,7 +418,7 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
     travel:id=>{const place=places.find(p=>p.id===id);if(place)travel(place);},
     interact:()=>interact(nearby),
     zoomSetting:()=>desiredZoom,
-    setPose:pose=>{talkTime=0;mode=pose;keys.clear();path=[];target=null;},
+    setPose:pose=>{talkTime=0;mode=pose;cancelMovement();},
     endRitual:()=>{ritual=null;},
     reward:level=>{flash=level?0:.65;levelFlash=level?1.25:0;},
     dismissReward:()=>{flash=0;levelFlash=0;},

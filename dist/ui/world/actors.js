@@ -7,6 +7,13 @@ const villagers=['elder','merchant','keeper','smith'];
 const size={w:280,h:364};
 const cycle=Math.PI*2;
 const layerWidth=500,layerHeight=360;
+// Pixel offsets sampled at the feet of the existing front/rear walk and run cells.
+// Both outfits retain the same alpha masks.
+const footOffsets={
+  teal:{walk:{11:2,15:2},run:{0:-1,1:-1}},
+  ink:{walk:{1:3,3:-4,5:3,7:-2,11:1,15:2},run:{1:2,5:-1,8:-1,9:-1}},
+  amber:{walk:{1:1,3:1,5:2,7:1,11:1},run:{1:1,3:1,5:2}}
+};
 const atlas=(name,pose)=>picture('/assets/motion/'+name+'-'+pose+'.webp');
 const tailored=(name,pose)=>picture('/assets/cultivator/'+name+'-'+pose+'.webp');
 const heroImage=(name,pose,outfit,motion=false)=>{
@@ -46,9 +53,11 @@ function heroFrame(name,pose,direction,progress,outfit){
     if(ready(img))return {img,x:0,y:rear?size.h:0,...size,height:98};
   }
   if(pose==='walk'||pose==='run'){
-    let sheet=heroImage(name,pose,outfit,true);
-    if(!ready(sheet)) sheet=heroImage(name,'walk',outfit,true);
-    if(ready(sheet))return {img:sheet,x:strideFrame(progress)*size.w,y:rear?size.h:0,...size,height:98};
+    let atlasPose=pose,sheet=heroImage(name,pose,outfit,true);
+    if(!ready(sheet)){atlasPose='walk';sheet=heroImage(name,atlasPose,outfit,true);}
+    const frame=strideFrame(progress);
+    const foot=footOffsets[name][atlasPose][frame+(rear?8:0)]??0;
+    if(ready(sheet))return {img:sheet,x:frame*size.w,y:rear?size.h:0,...size,height:98,foot};
     if(!rear){
       const fallback=heroImage(name,strideFrame(progress)<4?'walk-a':'walk-b',outfit);
       if(ready(fallback))return {...first(fallback),height:96};
@@ -96,7 +105,7 @@ function colorFrame(ctx,w,h,phase,weather,localLight){
 }
 
 function drawFrame(ctx,sprite,mirror,progress,phase,weather,localLight,inspection) {
-  const {img,x,y,w,h,height,quiet}=sprite;
+  const {img,x,y,w,h,height,quiet,foot=0}=sprite;
   const density=Math.min(inspection?3.55:2.5,layerWidth*h/(height*w));
   const dh=Math.round(height*density),dw=Math.min(layerWidth,Math.round(dh*w/h));
   if(!layer){
@@ -117,7 +126,7 @@ function drawFrame(ctx,sprite,mirror,progress,phase,weather,localLight,inspectio
   c.restore();
   colorFrame(c,dw,dh,phase,weather,localLight);
   const width=height*w/h;
-  ctx.drawImage(layer,0,0,dw,dh,-width/2,-height,width,height);
+  ctx.drawImage(layer,0,0,dw,dh,-width/2,-height+foot*height/h,width,height);
 }
 
 export function drawActor(ctx,style,direction,progress,pose='idle',options={}){

@@ -18,14 +18,14 @@ export function shiftDay(day,count){
 export const mondayOf=(d=new Date())=>shiftDay(today(d),-(d.getDay()+6)%7);
 export const recurring=task=>!['long','once'].includes(task.period);
 export const modes={check:'Đánh dấu hoàn thành',count:'Theo số lượng',minutes:'Theo số phút',percent:'Theo tỷ lệ',steps:'Theo các bước'};
-export const horizons={week:'Tuần',month:'Tháng',quarter:'Quý',year:'Năm',custom:'Tự chọn'};
+export const horizons={week:'Tuần',month:'Tháng',quarter:'Quý',year:'Năm',multi:'Nhiều năm',open:'Không thời hạn',custom:'Tự chọn'};
 export function horizonEnd(horizon,day){
-  if(horizon==='custom'||!day)return '';
+  if(horizon==='custom'||horizon==='open'||!day)return '';
   const d=dayDate(day), y=d.getFullYear(),m=d.getMonth();
   if(horizon==='week')return shiftDay(mondayOf(d),6);
   if(horizon==='month')return today(new Date(y,m+1,0,12));
   if(horizon==='quarter')return today(new Date(y,m-m%3+3,0,12));
-  return today(new Date(y,11,31,12));
+  return today(new Date(y+(horizon==='multi'?2:0),11,31,12));
 }
 export function cycle(task,d=new Date()){
   if(!recurring(task))return 'all';
@@ -41,6 +41,7 @@ export const paused=task=>Boolean(task.pauses?.length&&!task.pauses.at(-1).to);
 export function available(task,d=new Date(),s){
   const day=today(d);
   if((task.start&&task.start>day)||pausedAt(task,day)||task.skips?.includes(day))return false;
+  if(task.weekStart&&(mondayOf(d)!==task.weekStart||task.due&&day>task.due))return false;
   if(recurring(task)&&isRest(s,day))return false;
   if(task.period==='weekdays')return task.weekdays.includes(d.getDay());
   if(task.period==='interval'){
@@ -57,14 +58,29 @@ export function entryOf(task,d){
   if(!recurring(task))return {value:task.progress??0,steps:task.checked??[]};
   return task.entries?.[cycle(task,d)]??{value:0,steps:[]};
 }
-export function linkedProgress(state,goal){
-  return Object.values(state.grants).reduce((sum,g)=>sum+(g.goal===goal.id?(g.contribution??0):0),0);
+export const creditedPart=(receipt,link)=>receipt.retracted?0:Math.floor(link.amount*receipt.remaining/receipt.amount);
+export function linkedProgress(state,goal,d=new Date()){
+  const period=cycle(goal,d);
+  const older=goal.period==='long'?Object.values(state.grants).reduce((sum,g)=>sum+(g.goal===goal.id?(g.contribution??0):0),0):0;
+  return (state.journeyWork??[]).reduce((sum,row)=>{
+    const link=row.links.find(link=>link.task===goal.id&&link.cycle===period);
+    return sum+(link?creditedPart(row,link):0);
+  },older);
 }
 export function progressOf(state,task,d){
   const {value}=entryOf(task,d);
-  if(task.period==='long')return Math.min(task.target,value+linkedProgress(state,task));
   if(modeOf(task)==='check')return current(state,task,d)?1:0;
+  if(task.period==='long'||task.period==='weekly')return Math.min(task.target,value+linkedProgress(state,task,d));
   return value;
+}
+export function canPlanLink(source,target){
+  if(!target||source.id===target.id||source.period==='long'||!['long','weekly'].includes(target.period)||
+    source.period==='weekly'&&target.period==='weekly'||['check','steps'].includes(modeOf(target)))return false;
+  if(!source.flow)return target.period==='long';
+  if(source.flow==='fixed')return source.period!=='weekly';
+  const mode=modeOf(source);
+  return mode===modeOf(target)&&['minutes','count','percent'].includes(mode)&&
+    (mode!=='count'||source.unit.trim().toLocaleLowerCase('vi')===target.unit.trim().toLocaleLowerCase('vi'));
 }
 export const countsToday=task=>['daily','weekdays','once','interval'].includes(task.period);
 export function dailyProgress(s,d=new Date()){
@@ -83,7 +99,7 @@ export function taskInput(raw){
   const steps=mode==='steps'?(Array.isArray(raw.steps)?raw.steps:String(raw.steps??'').split(/\r?\n/))
     .map(step=>typeof step==='string'?step.trim():null).filter(step=>step!==''):[];
   const target=mode==='steps'?steps.length:mode==='percent'?100:mode==='check'?1:Number(raw.target);
-  const start=raw.start||'',due=raw.due||'';
+  const start=raw.start||'',due=period==='long'&&raw.horizon==='open'?'':raw.due||'';
   const minutes=Number(raw.minutes||0);
   const weekdays=period==='weekdays'?[...new Set((Array.isArray(raw.weekdays)?raw.weekdays:[]).map(Number))].sort((a,b)=>a-b):[];
   const repeatEvery=period==='interval'?Number(raw.repeatEvery):1;
@@ -93,6 +109,10 @@ export function taskInput(raw){
   const goal=period!=='long'?(raw.goal||''):'';
   const contribution=goal?Number(raw.contribution||1):0;
   const group=raw.group||'';
+  const flow=goal&&raw.flow||'';
+  const reason=String(raw.reason??'').trim();
+  const hour=mode==='minutes'&&raw.displayUnit==='hours';
+  const weekStart=raw.weekStart||'';
   const validInt=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
   if(!title||title.length>100||notes.length>1000||description.length>1000||unit.length>20||
     !Object.hasOwn(fields,field)||!Object.hasOwn(periods,period)||!priorities.includes(priority)||
@@ -102,8 +122,12 @@ export function taskInput(raw){
     (period==='long'&&mode==='check')||!Object.hasOwn(horizons,horizon)||
     steps.length>30||steps.some(step=>!smallText(step,100))||
     milestones.length>25||milestones.some((v,i)=>!validInt(v,1,target)||v===milestones[i-1])||
+    reason.length>400||(flow&&!['actual','fixed'].includes(flow))||
+    (weekStart&&(period!=='weekly'||!validDay(weekStart)||weekStart!==mondayOf(dayDate(weekStart))||
+      [start,due].some(value=>value&&(!validDay(value)||mondayOf(dayDate(value))!==weekStart))))||
     (goal&&(!safeId(goal)||!validInt(contribution,1,600000)))||(group&&!safeId(group))||
     (start&&!validDay(start))||(due&&!validDay(due))||(start&&due&&start>due))
     throw Error('Kiểm tra tên, lịch, kiểu hoàn thành và chỉ tiêu của mục tiêu.');
-  return {title,notes,description,field,group,period,priority,difficulty,mode,target,unit,start,due,minutes,steps,weekdays,repeatEvery,horizon,milestones,goal,contribution};
+  return {title,notes,description,field,group,period,priority,difficulty,mode,target,unit,start,due,minutes,steps,weekdays,repeatEvery,horizon,milestones,goal,contribution,
+    ...(flow?{flow}:{}),...(hour?{displayUnit:'hours'}:{}),...(reason?{reason}:{}),...(weekStart?{weekStart}:{})};
 }

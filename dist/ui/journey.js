@@ -1,16 +1,15 @@
 import {difficulties,periods,priorities} from '../game/content.js';
 import {character,inventory} from '../game/character.js';
-import {available,countsToday,current,entryOf,horizons,isRest,key,modeOf,paused,progressOf,recurring,today} from '../game/tasks.js';
+import {available,countsToday,current,entryOf,horizons,isRest,key,linkedProgress,modeOf,mondayOf,paused,progressOf,recurring,today} from '../game/tasks.js';
 import {milestoneKey,milestonesOf} from '../game/journey.js';
 import {dailySummary,history,weeklySummary} from '../game/journey-stats.js';
 import {heroSrc,icon} from './art.js';
 import {outfitOf} from '../game/identity.js';
 import {bar,button,esc} from './markup.js';
+import {displayNumber,formatDate,isPlan,planHint,units,weekContains,weekDate,weekLabel} from './journey-plans.js';
 
-export const journeyTabs={today:'Hôm nay',habits:'Thói quen',week:'Nhiệm vụ tuần',goals:'Dài hạn',done:'Đã hoàn thành',journal:'Nhật ký hành trình'};
 const number=new Intl.NumberFormat('vi-VN');
-const formatDate=day=>day?day.split('-').reverse().join('/'):'';
-const units=task=>task.unit||(modeOf(task)==='steps'?'bước':'đơn vị');
+export const journeyTabs={today:'Hôm nay',habits:'Thói quen',week:'Nhiệm vụ tuần',goals:'Dài hạn',done:'Đã hoàn thành',journal:'Nhật ký hành trình'};
 
 function titleOfGroup(state,task){
   return state.groups.find(group=>group.id===task.group)?.name??task.field;
@@ -35,41 +34,46 @@ function stepsMarkup(task,checked,disabled){
     return '<li>'+button(icon(done?'check':'crest')+' '+esc(step),'step',id+' data-i="'+i+'" aria-pressed="'+done+'"'+(disabled?' disabled':''))+'</li>';
   }).join('')+'</ul>';
 }
-function taskRow(s,t,d){
-  const grant=current(s,t,d),ready=available(t,d,s);
+function taskRow(s,t,d,week,now){
+  const past=week&&week!==mondayOf(now);
+  const grant=current(s,t,d),ready=!past&&available(t,d,s);
   const id='data-id="'+esc(t.id)+'"';
   const mode=modeOf(t),value=progressOf(s,t,d),progress=entryOf(t,d);
   const linked=s.tasks.find(candidate=>candidate.id===t.goal);
   const points=milestonesOf(t);
   const due=t.due?(t.due<today(d)&&!grant?'Quá hạn ':'Hạn ')+formatDate(t.due):'';
-  const label=grant?'Đã hoàn thành':ready?'Trong lịch':disabledReason(s,t,d);
+  const label=grant?'Đã hoàn thành':past?'Ngoài tuần hiện tại':ready?'Trong lịch':disabledReason(s,t,d);
   const metadata=[scheduleLabel(t),due,t.minutes?t.minutes+' phút dự kiến':''].filter(Boolean).map(esc);
-  const primary=grant?button('Hoàn tác','undo',id):!ready||mode==='steps'?'':mode==='check'?
+  const primary=past||grant&&t.period==='weekly'&&grant.previousProgress===undefined&&linkedProgress(s,t,d)>0?'':grant?button('Hoàn tác','undo',id):!ready||mode==='steps'?'':mode==='check'?
     button('Hoàn thành','complete',id+' class="primary"'):button('Ghi tiến độ','advance',id+' class="primary"');
-  const toggleSkip=recurring(t)&&!grant&&(ready||t.skips?.includes(today(d)))?
+  const toggleSkip=!past&&recurring(t)&&!grant&&(ready||t.skips?.includes(today(d)))?
     button(t.skips?.includes(today(d))?'Khôi phục hôm nay':'Bỏ qua hôm nay','skip',id):'';
-  const reduce=mode!=='check'&&mode!=='steps'&&!grant&&progress.value>0?button('Giảm tiến độ','decrease',id):'';
+  const reduce=!past&&mode!=='check'&&mode!=='steps'&&!grant&&progress.value>0?button('Giảm tiến độ','decrease',id):'';
   return '<article class="task journey-task'+(grant?' task-done':'')+'" data-task-row="'+esc(t.id)+'">'+
     '<div class="task-mark">'+icon(grant?'check':'crest')+'</div><div class="task-text">'+
     '<p class="journey-tags">'+esc(titleOfGroup(s,t))+' · '+esc(t.priority)+' · '+esc(difficulties[t.difficulty])+'</p><h3>'+esc(t.title)+'</h3>'+
     '<p class="journey-meta">'+metadata.join(' · ')+'</p>'+
     (t.description?'<p class="journey-description">'+esc(t.description)+'</p>':'')+
     '<p class="journey-state" data-complete="'+Boolean(grant)+'">'+label+(grant?.xp?' · +'+grant.xp+' EXP':'')+'</p>'+
-    (mode!=='check'?bar(value,t.target,'Tiến độ '+esc(t.title))+'<p class="journey-meta">'+number.format(value)+' / '+number.format(t.target)+' '+esc(units(t))+'</p>':'')+
+    (mode!=='check'?bar(value,t.target,'Tiến độ '+esc(t.title))+'<p class="journey-meta">'+displayNumber(t,value)+' / '+displayNumber(t,t.target)+' '+esc(units(t))+'</p>':'')+
     (mode==='steps'?stepsMarkup(t,progress.steps,Boolean(grant)||!ready):'')+
     (points.length?'<ol class="quest-milestones">'+points.map(point=>'<li data-done="'+Boolean(s.grants[milestoneKey(t,point)])+'">'+
-      icon(s.grants[milestoneKey(t,point)]?'check':'crest')+' '+number.format(point)+' '+esc(units(t))+'</li>').join('')+'</ol>':'')+
-    (linked?'<p class="journey-meta">Đóng góp '+number.format(t.contribution)+' '+esc(units(linked))+' → '+esc(linked.title)+'</p>':'')+
+      icon(s.grants[milestoneKey(t,point)]?'check':'crest')+' '+displayNumber(t,point)+' '+esc(units(t))+'</li>').join('')+'</ol>':'')+
+    (linked?'<p class="journey-meta">'+(t.flow==='actual'?'Góp theo tiến độ':'Góp '+displayNumber(linked,t.contribution)+' '+esc(units(linked))+' khi hoàn thành')+' → '+esc(linked.title)+'</p>':'')+
+    (isPlan(t)?planHint(s,t,d):'')+
     (t.notes?'<details class="journey-note"><summary>Ghi chú</summary><p>'+esc(t.notes)+'</p></details>':'')+
-    '</div><div class="journey-row-actions">'+primary+'<details class="quest-more"><summary aria-label="Thao tác với '+esc(t.title)+'">Thao tác</summary><div>'+
-    (ready&&!grant?button('Bế quan cho việc này','focus-for',id):'')+button('Sửa','edit',id)+button('Sao chép','copy',id)+button(paused(t)?'Tiếp tục':'Tạm dừng','pause',id)+toggleSkip+reduce+
+    '</div><div class="journey-row-actions">'+primary+
+    (isPlan(t)?button('Chi tiết','task-plan',id+' data-week="'+esc(week??'')+'"'):'')+'<details class="quest-more"><summary aria-label="Thao tác với '+esc(t.title)+'">Thao tác</summary><div>'+
+    (ready&&!grant?button('Bế quan cho việc này','focus-for',id):'')+button('Sửa','edit',id)+(week?button('Sao chép sang tuần sau','copyWeek',id+' data-week="'+esc(week)+'"')+
+      (past&&week<mondayOf(now)&&!grant?button('Chuyển phần còn lại','carryWeek',id+' data-week="'+esc(week)+'"'):''):button('Sao chép','copy',id))+
+      button(paused(t)?'Tiếp tục':'Tạm dừng','pause',id)+toggleSkip+reduce+
     button('Xóa','delete',id+' class="quiet"')+'</div></details></div></article>';
 }
-function taskList(s,list,d,empty){
+function taskList(s,list,d,empty,week,now=d){
   const sorted=[...list].sort((a,b)=>Number(Boolean(current(s,a,d)))-Number(Boolean(current(s,b,d)))||
     Number(!available(a,d,s))-Number(!available(b,d,s))||
     priorities.indexOf(b.priority)-priorities.indexOf(a.priority)||(a.due||'9999').localeCompare(b.due||'9999')||a.title.localeCompare(b.title,'vi'));
-  return sorted.length?'<div class="journey-list">'+sorted.map(t=>taskRow(s,t,d)).join('')+'</div>':'<p class="journey-empty">'+empty+'</p>';
+  return sorted.length?'<div class="journey-list">'+sorted.map(t=>taskRow(s,t,d,week,now)).join('')+'</div>':'<div class="journey-empty">'+empty+'</div>';
 }
 function restList(state,d){
   const ranges=state.rest.filter(r=>r.to>=today(d)).sort((a,b)=>a.from.localeCompare(b.from));
@@ -123,13 +127,21 @@ function journal(s,d){
     '<details class="panel journey-stats"><summary>Lịch sử hoạt động</summary><ul>'+s.log.slice(0,30).map(item=>
       '<li><time>'+esc(new Date(item.at).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'}))+'</time> '+esc(item.message)+'</li>').join('')+'</ul></details>';
 }
-export function tasks(s,tab='today',d=new Date()){
+export function tasks(s,tab='today',d=new Date(),planning={}){
   const active=Object.hasOwn(journeyTabs,tab)?tab:'today';
+  const week=planning.week??mondayOf(d),filter=planning.filter??'all';
+  const add=active==='week'?'Thêm nhiệm vụ tuần':active==='goals'?'Thêm mục tiêu dài hạn':'Thêm mục tiêu';
+  const toolbar=active==='week'?'<div class="plan-toolbar"><div><strong>'+weekLabel(week,d)+'</strong></div><div>'+
+    button('Tuần trước','journey-week','data-i="-1"')+button('Tuần này','journey-week','data-i="0"')+
+    button('Tuần sau','journey-week','data-i="1"')+'</div></div>':active==='goals'?
+    '<div class="plan-toolbar"><label>Khung thời gian <select data-journey-filter>'+
+    Object.entries({all:'Tất cả',...horizons}).map(([key,label])=>'<option value="'+key+'" '+(filter===key?'selected':'')+'>'+label+'</option>').join('')+
+    '</select></label></div>':'';
   const filters={
     today:t=>{const grant=current(s,t,d);return grant?grant.day===today(d):(countsToday(t)&&(t.period==='once'||available(t,d,s)))||Boolean(t.due&&t.due<=today(d));},
     habits:t=>['daily','weekdays','monthly','interval'].includes(t.period),
-    week:t=>t.period==='weekly'||t.horizon==='week',
-    goals:t=>t.period==='long'
+    week:t=>weekContains(t,week),
+    goals:t=>t.period==='long'&&(filter==='all'||t.horizon===filter)
   };
   const day=today(d);
   const doneToday=Object.values(s.grants).filter(g=>g.type==='task'&&g.day===day).length;
@@ -138,10 +150,13 @@ export function tasks(s,tab='today',d=new Date()){
     '<p class="journey-guide">Mộc Kiếm đã vào túi. '+button('Mở túi đồ','nav','data-target="bag"')+'</p>':'';
   return '<section class="journey-book" data-journey-tab="'+active+'"><header class="journey-header"><div>'+
     '<span class="eyebrow">'+formatDate(day)+'</span><h1>Sổ hành trình</h1><p>'+motto+'</p></div><div class="journey-header-actions">'+
-    button('Thêm mục tiêu','add','class="primary"')+button('Lịch nghỉ','plan-rest')+button('Thêm nhóm','new-group')+'</div></header>'+
+    button(add,'add','class="primary"')+button('Lịch nghỉ','plan-rest')+button('Thêm nhóm','new-group')+'</div></header>'+
     '<nav class="journey-tabs" aria-label="Trang sổ hành trình">'+Object.entries(journeyTabs).map(([id,label])=>
-      button(label,'journey-tab','data-id="'+id+'" aria-pressed="'+(active===id)+'"')).join('')+'</nav>'+
+      button(label,'journey-tab','data-id="'+id+'" aria-pressed="'+(active===id)+'"')).join('')+'</nav>'+toolbar+
     '<div class="journey-page">'+guide+(active==='today'||active==='habits'?restList(s,d):'')+
     (active==='done'?historyList(s,d):active==='journal'?journal(s,d):
-      taskList(s,s.tasks.filter(filters[active]),d,active==='today'?'Chưa có mục tiêu nào cần ghi hôm nay.':'Trang sổ này đang trống.'))+'</div></section>';
+      taskList(s,s.tasks.filter(filters[active]),active==='week'?weekDate(week,d):d,
+        active==='today'?'Chưa có mục tiêu nào cần ghi hôm nay.':active==='week'||active==='goals'?
+          '<p>'+(active==='week'?'Đặt một chỉ tiêu vừa sức cho tuần đã chọn. Bạn có thể góp từng ngày hoặc ghi trực tiếp.':'Chọn một mục tiêu và chia thành các mốc có thể theo dõi.')+'</p>'+
+          button(add,'add','class="primary"'):'Trang sổ này đang trống.',active==='week'?week:null,d))+'</div></section>';
 }

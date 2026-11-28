@@ -282,3 +282,95 @@ test('chạm dấu Cổng làng từ xa chạy đến bản đồ và dừng vò
   assert.equal(ui.query('main h1')?.textContent,'Sổ hành trình');
   assert.equal(ui.query('main [data-task-row] h3')?.textContent,'Đọc 10 trang sách');
 });
+
+test('Sổ hành trình tạo Tuần và Dài hạn từ tab rồi ghi một lần ở cả ba cấp',async()=>{
+  const saved=fixture({x:9.4,y:9.7});
+  const ui=await mount(saved.storage);
+  ui.tick(5);
+  ui.key('e');
+  const clickTab=id=>ui.click('#village-panel [data-action="journey-tab"][data-id="'+id+'"]');
+  const field=(name,value)=>{
+    const el=ui.query('#dialog [name="'+name+'"]');
+    assert.ok(el,name);
+    if(el.localName==='select')for(const option of el.options)option.toggleAttribute('selected',option.value===value);
+    else el.value=value;
+    ui.dispatch(el,'change');
+  };
+  async function submit(){
+    ui.dispatch(ui.query('#dialog form'),'submit');
+    await settle();
+    assert.equal(ui.dialog.open,false,ui.query('#dialog [data-error]')?.textContent);
+  }
+  function openCreate(){
+    ui.click('#village-panel .journey-header-actions [data-action="add"]');
+    assert.equal(ui.dialog.open,true);
+  }
+  clickTab('goals');
+  openCreate();
+  assert.equal(ui.query('#dialog h2').textContent,'Thêm mục tiêu dài hạn');
+  field('title','Học 100 giờ năm nay');
+  field('mode','minutes');
+  field('displayUnit','hours');
+  field('target','100');
+  field('milestones','10, 25, 50, 75, 100');
+  await submit();
+  const annual=read(saved.storage).tasks.at(-1);
+  assert.equal(annual.target,6000);
+  clickTab('week');
+  openCreate();
+  assert.equal(ui.query('#dialog h2').textContent,'Thêm nhiệm vụ tuần');
+  field('title','Học 10 giờ tuần này');
+  field('mode','minutes');
+  field('displayUnit','hours');
+  field('target','10');
+  field('goal',annual.id);
+  await submit();
+  const weekly=read(saved.storage).tasks.at(-1);
+  assert.equal(weekly.goal,annual.id);
+  assert.equal(weekly.target,600);
+  clickTab('today');
+  openCreate();
+  field('title','Học 60 phút hôm nay');
+  field('mode','minutes');
+  field('target','60');
+  field('goal',weekly.id);
+  field('flow','actual');
+  await submit();
+  const daily=read(saved.storage).tasks.at(-1);
+  assert.equal(daily.goal,weekly.id);
+  ui.click('[data-action="advance"][data-id="'+daily.id+'"]');
+  field('amount','60');
+  await submit();
+  clickTab('week');
+  assert.match(ui.query('[data-task-row="'+weekly.id+'"]').textContent,/1 \/ 10 giờ/);
+  ui.click('[data-action="task-plan"][data-id="'+weekly.id+'"]');
+  assert.match(ui.dialog.textContent,/Học 60 phút hôm nay/);
+  assert.match(ui.dialog.textContent,/Lịch sử đóng góp/);
+  ui.click('#dialog [data-action="close"]');
+  clickTab('goals');
+  assert.match(ui.query('[data-task-row="'+annual.id+'"]').textContent,/1 \/ 100 giờ/);
+  ui.click('[data-action="advance"][data-id="'+annual.id+'"]');
+  field('amount','0.5');
+  await submit();
+  assert.match(ui.query('[data-task-row="'+annual.id+'"]').textContent,/1,5 \/ 100 giờ/);
+});
+
+test('đổi đích bằng chạm và phím ngắt đường tự đi',async()=>{
+  const saved=fixture({x:12,y:16.25});
+  const ui=await mount(saved.storage);
+  ui.tick(5);
+  ui.tapDot('gate');
+  ui.tick(2);
+  ui.tapDot('board');
+  ui.tick(120);
+  expectJourney(ui);
+  ui.click('[data-action="close-world"]');
+  await settle();
+  ui.tick(5);
+  const before=saved.position();
+  ui.key('s');ui.tick(6);ui.release('s');
+  const stopped=saved.position();
+  assert.notDeepEqual(stopped,before);
+  ui.tick(40);
+  assert.deepEqual(saved.position(),stopped);
+});
