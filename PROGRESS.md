@@ -297,3 +297,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Thay chuyển vận tốc tức thời bằng điều chỉnh vận tốc có giới hạn. Quét đĩa chân theo đoạn ngắn, chiếu phần vận tốc hướng vào vật cản lên tiếp tuyến và neo chân lúc chuẩn bị. Sói chậm dần khi vào tầm, có ngưỡng vào/ra khác nhau, giữ hướng vòng khi thực sự bị cản.
 - Thanh Vân có tám tư thế vẽ riêng cho hai hướng vung kiếm, căn theo độ cao dáng đi. Thanh Lang có bốn tư thế chạy nhìn trước và bốn nhìn sau. Tư thế ra đòn, va chạm và thu thế bám thời gian mô phỏng. Phản ứng trúng dùng tư thế và dừng riêng đối tượng.
 - Số đo cùng chuỗi phím ở 120 Hz cho thấy bước đổi vận tốc lớn nhất từ 243,24 xuống 36,67 đơn vị/giây. Bước đầu phản hồi 21,67 đơn vị/giây và phanh sau khi nhả phím thêm 2,68 đơn vị. Hai bản đều không có đĩa chân chồng ở kịch bản mẫu.
+
+## 0.3.5e · Mốc C · Cảnh chiến đấu thử
+
+- Cảnh mới dùng biên hoạt động của bãi hiện tại, đường phân nhánh, suối và bờ dốc thay cho bãi đất vòng. Cây, trúc và đá có atlas riêng, xếp lớp và bóng theo chân. Đã xem cả ảnh toàn cảnh và khung dọc.
+- Clip Canvas `work/v035e-doi-chieu.mp4` ghi cùng kịch bản ở hai phiên bản. Có đổi hướng, sói tiếp cận và vồ, lướt né, ba thế kiếm, phản ứng trúng, hai đối thủ và toàn cảnh cuối clip. Đây là kết xuất ngoại tuyến.

@@ -81,3 +81,7 @@
 ## 0.3.5d · Đòn đánh và thất bại
 
 - Bốn atlas `assets/grove/*-attacks.webp`, hai atlas `*-life.webp` của Thanh Lang và Trúc Lâm Yêu, cùng ba atlas `*-fall.webp` được tạo bằng ImageGen riêng cho Thiên Mệnh, dùng dàn quái cũ của dự án làm mẫu. Từng tư thế được tách alpha, căn chân, chuẩn hóa tỷ lệ và nén WebP. Nét báo đòn, bụi và lá là hiệu ứng Canvas viết cho trò chơi.
+
+## 0.3.5e · Mỹ thuật của bãi thử
+
+- `teal-benchmark.webp`, `wolf-benchmark.webp`, `arena-benchmark.webp` và `arena-props.webp` do ImageGen tạo riêng cho Thiên Mệnh. Hai atlas động tác theo mẫu Thanh Vân, Thanh Lang trong bản 0.3.5d. Bố cục nền tham chiếu sơ đồ biên va chạm từ mã nguồn. Atlas cây đá dùng nền mới làm mẫu ánh sáng và bảng màu. Ảnh alpha được tách ô theo neo chân và nén WebP.

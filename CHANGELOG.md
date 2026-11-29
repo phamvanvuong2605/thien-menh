@@ -1,5 +1,11 @@
 # Lịch sử cập nhật
 
+## 0.3.5e · Bãi thử chiến đấu
+
+- Bãi thử có đối chứng 0.3.5d, nguyên mẫu Thanh Vân–Thanh Lang, chạy mẫu, toàn cảnh và tình huống hai đối thủ. Có thể mở từ cổng làng.
+- Nguyên mẫu điều chỉnh vận tốc, quét đĩa chân, giảm giật khi đổi hướng, dùng tư thế ra đòn riêng và căn vùng kiếm theo tầm tiếp xúc.
+- Cảnh thử có đường mòn phân nhánh, suối và atlas vật cản riêng. Kết quả thử nằm trong bộ nhớ. Nghiệm thu tương tác trực tiếp mở đường cho tích hợp vào trận chính.
+
 ## 0.3.5d · Chuyển động và đòn đánh của quái
 
 - Thanh Lang có hai đòn cắn và vồ với khung chuẩn bị, ra đòn, tiếp xúc và thu thế.

@@ -95,3 +95,9 @@ Bố cục cũ có một bãi đất rộng, phù hợp để đọc tín hiệu
 ## 0.3.5e · Chọn phương pháp làm hoạt ảnh
 
 Blender 4.3.2 chạy được trong môi trường. Dự án hiện có atlas WebP theo ô và bộ tư thế phân hướng, chưa tìm thấy rig, mô hình ký kết quyền tái sử dụng hoặc nguồn nhân vật phân lớp. Vì vậy nguyên mẫu thử các khung vẽ riêng cùng neo chân và đồng hồ dùng chung. Chuyển xương 2D cần vẽ lại tay, thân, tóc và trang phục theo lớp. Kết xuất 3D khả thi về công cụ, nhưng cần dựng và duyệt rig theo đúng hai thiết kế hiện tại trước khi có thể so sánh chất lượng.
+
+### Bãi thử Thanh Trúc Lâm
+
+Giữ biên va chạm của bãi hiện tại làm hướng dẫn bố cục. Đường đất đi từ cửa nam lên giữa, rẽ theo bờ suối ở phía tây và ra khoảng rừng phía đông. Cỏ thấp, sỏi và lá rụng tạo mặt nền đi được, còn rễ lớn và thảm trúc tập trung quanh biên. Ánh sáng xiên từ trên trái giúp phân mảng đường, sương nhẹ đặt dọc bờ và rìa rừng.
+
+Atlas cây đá được vẽ cùng ánh sáng với nền và đặt bằng các tọa độ va chạm sẵn có. Mỗi vật thể neo tại chân, đổ bóng theo mặt đất và được xếp lớp với nhân vật. Tán che nhân vật được hạ độ đục. Chế độ **Toàn cảnh** mở đủ đường, bờ nước, khoảng trống né và rìa rừng để đối chiếu trực quan.

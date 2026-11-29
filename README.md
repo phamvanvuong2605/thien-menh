@@ -93,3 +93,11 @@ Trong **Cài đặt → Đồ họa**, bỏ chọn **Rung camera chiến đấu*
 Trong **Cổng làng → Luyện tập**, nhấn **Q** hoặc chạm tên quái để xem loại, cấp và HP. Quan sát Thanh Lang hạ thân rồi vồ, và Trúc Lâm Yêu giơ tay trước khi đập. Rời vùng báo, dùng **Space** để lướt hoặc **3** để dựng Hộ Thể. Nhấn **1** để đánh thường.
 
 Trong **Cổng làng → Thử thách ở bãi trúc**, Tinh Anh và Vương mở theo chiến thắng đã lưu. Đánh lúc hiện **Hở thế** hoặc đánh sau lưng khi đối thủ đang thủ thế. Khi Vương gầm và đổi giai đoạn, đứng giữa tâm hoặc ra ngoài vành vàng của Vòng Chấn Sơn.
+
+## Bãi thử chiến đấu 0.3.5e
+
+Chọn **Cổng làng → Mở bãi thử chiến đấu** hoặc mở trực tiếp `/combat-sandbox.html`. Chọn **0.3.5d** hay **Nguyên mẫu** rồi dùng **Chạy mẫu** để xem cùng một kịch bản. **Toàn cảnh** cho xem đường, bờ suối và vật cản. Bật **Hai đối thủ** để thử tình huống Thanh Lang và Trúc Lâm Yêu cùng áp sát.
+
+Đi bằng **WASD**, phím mũi tên hoặc chạm đất. **1** ra đòn và nối kiếm, **Space** cộng phím hướng để né. Bảng **Điều khiển và số đo** hiển thị FPS, p95 khoảng khung, p95 thời gian gửi lệnh vẽ Canvas và khoảng cách đĩa chân nhỏ nhất trong lượt mở hiện tại. Số đo phụ thuộc thiết bị và tần số màn hình.
+
+Để chạy từ thư mục dự án bằng Node, dùng `npm run dev` rồi mở `http://127.0.0.1:4173/combat-sandbox.html`. Bãi thử dùng một trạng thái trong bộ nhớ và có nút về trang game.

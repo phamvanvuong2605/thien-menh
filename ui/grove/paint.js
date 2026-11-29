@@ -1,4 +1,4 @@
-import {arenaArt,drawArenaGround} from './arena-paint.js';
+import {arenaArt,depthProp,drawArenaGround,warmReconstructionArt} from './arena-paint.js';
 import {drawEncounter} from './encounter-art.js';
 import {foeCombatCel,heroCombatCel,reconstructedHeroCel} from './animation.js';
 import {groveEncounters,groveEnemies} from '../../game/content.js';
@@ -18,7 +18,7 @@ const vignettes=new WeakMap();
 
 export function warmGrove(style,outfit,peaceful=false,kind='patrol',benchmark=false){
   arenaArt(peaceful,benchmark);
-  if(benchmark){heroAtlas(0,'traveler','-benchmark');asset('wolf-benchmark');}
+  if(benchmark){heroAtlas(0,'traveler','-benchmark');asset('wolf-benchmark');warmReconstructionArt();}
   if(!peaceful){
     for(const id of groveEncounters[kind].foes){
       const name=groveEnemies[id].art;
@@ -128,7 +128,10 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
     if(groundX<-260*scale||groundX>width+260*scale||groundY<0||groundY>height+280*scale)continue;
     ctx.save();ctx.translate(position.x,position.y);
     if(typeof entity.known==='boolean')drawEncounter(ctx,entity,metric(entity,f.hero)<100,clock,detail);
-    else if(entity.art)prop(ctx,entity,heroFoot??f.hero);
+    else if(entity.art){
+      const ground=heroFoot??f.hero;
+      if(!detail.reconstruction||!depthProp(ctx,entity,ground))prop(ctx,entity,ground);
+    }
     else{
       const fall=!entity.hp&&entity!==f.hero?vfx.find(v=>v.kind==='defeat'&&v.id===entity.id):null;
       const fallAge=fall?clock-fall.stamp:undefined;
