@@ -18,16 +18,16 @@ const attributeInfo={
   'Tâm cảnh':'Điểm từ mục tiêu Tinh thần và Quan hệ xã hội góp tu vi. Chỉ số này thuộc về nhân vật trong game.',
   'Tài phú':'Ghi nhận mục tiêu Tài chính. Đây là thuộc tính hành trình, tách khỏi linh thạch và chưa có hiệu ứng gameplay.'
 };
-const tracking=new Set(['Trí tuệ','Tài phú','Tốc độ']);
+const tracking=new Set(['Trí tuệ','Tài phú']);
 export const profileSelection=profile=>({tab:'overview',avatar:profile.avatar,outfit:outfitOf(profile),pose:'idle'});
 
 function attributes(state,c){
   const rows=[
-    ['Sinh mệnh',(state.battle?.hp??c.hp)+' / '+c.hp,'Sinh mệnh hiện tại và tối đa. Cấp độ và Thể chất tăng mức tối đa.'],
+    ['Sinh mệnh',(state.battle?.hp??c.currentHp)+' / '+c.hp,'Sinh mệnh hiện tại và tối đa. Cấp độ và Thể chất tăng mức tối đa.'],
     ['Linh lực',c.spirit,'Kiếm từ mục tiêu và tĩnh tu. Dùng để vào trận và thi triển Kiếm Khí.'],
     ['Công kích',c.attack,'Tính từ cấp độ, Năng lực, Ý chí và vũ khí đang dùng.'],
     ['Phòng ngự',c.defense,'Tính từ cấp độ, Thể chất và trang bị phòng ngự.'],
-    ['Tốc độ',c.speed,'Tính từ cấp độ và Ý chí. Hồ sơ ghi nhận tốc độ, lượt đánh dùng thứ tự cố định.'],
+    ['Tốc độ',c.speed,'Tính từ cấp độ và Ý chí. Tác động đến bước đi và thời gian thu kiếm ở Thanh Trúc Lâm.'],
     ...Object.entries(c.attributes).map(([label,value])=>[label,value,attributeInfo[label]])
   ];
   return '<section class="profile-sheet"><h3>Thuộc tính</h3><div class="profile-stats">'+rows.map(([label,value,help])=>
@@ -74,6 +74,7 @@ export function characterPanel(state,p=profileSelection(state.profile)){
     '<p class="character-rank">'+realmRank(state)+' · Cấp '+c.level+'</p><dl><div><dt>Ngoại hình</dt><dd>'+state.profile.avatar+'</dd></div>'+
     '<div><dt>Trang phục đang mặc</dt><dd>'+outfits[outfitOf(state.profile)].name+'</dd></div></dl>'+
     '<p class="character-story">'+appearance[state.profile.avatar].story+'</p>'+
+    (!state.battle&&c.currentHp<c.hp?button('Dưỡng thương tại làng','grove-rest'):'')+
     '<p class="character-weapon">'+(currentWeapon?art(currentWeapon,'character-weapon-art'):'')+
       '<span>Vũ khí đang trang bị<strong>'+ (currentWeapon?items[currentWeapon].name:'Tay không')+'</strong></span></p></section>'+
     '<figure class="character-stage" data-pose="'+p.pose+'" data-outfit="'+p.outfit+'"><div class="character-platform"></div>'+

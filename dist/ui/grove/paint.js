@@ -8,6 +8,7 @@ import {picture,ready,scenery} from '../world/artwork.js';
 import {pool,shadow} from '../world/lighting.js';
 import {rootedMarks,spellMarks} from './spell-vfx.js';
 import {combatEffects,groundMarks} from './vfx.js';
+import {drawDuelActor,duelCel,warmDuelArt} from './duel-paint.js';
 
 const heroNames=['teal','ink','amber'];
 const asset=name=>picture('/assets/grove/'+name+'.webp');
@@ -16,8 +17,12 @@ const heroAtlas=(style,outfit,set='')=>asset(heroNames[style]+set+(outfit==='cul
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const vignettes=new WeakMap();
 
-export function warmGrove(style,outfit,peaceful=false,kind='patrol',benchmark=false){
+export function warmGrove(style,outfit,peaceful=false,kind='patrol',benchmark=false,integrated=false){
   arenaArt(peaceful,benchmark);
+  if(integrated){
+    warmDuelArt();
+    asset('wolf-benchmark');asset('teal-benchmark');
+  }
   if(benchmark){heroAtlas(0,'traveler','-benchmark');asset('wolf-benchmark');warmReconstructionArt();}
   if(!peaceful){
     for(const id of groveEncounters[kind].foes){
@@ -56,6 +61,14 @@ function actor(ctx,entity,f,appearance,clock,animated,time,sample,fallAge){
   const hero=entity===f.hero;
   if(hero){
     const {style,outfit}=appearance;
+    if(f.integrated&&style===0&&outfit==='traveler'&&(entity.action?.spec||entity.dash||entity.hitUntil>time||!entity.hp)){
+      if(entity.action?.resolved)time=Math.max(time,entity.action.impact);
+      const authored=duelCel(entity,time,sample,true);
+      if(authored.name&&ready(asset(authored.name))){
+        drawDuelActor(ctx,entity,f,appearance,clock,animated,time,sample);
+        return;
+      }
+    }
     let track=f.reconstruct&&style===0&&outfit==='traveler'
       ?reconstructedHeroCel(entity,time,f.outcome,!!f.target):heroCombatCel(entity,time,f.outcome,!!f.target);
     let img=track?heroAtlas(style,outfit,track.atlas):null;
@@ -72,18 +85,25 @@ function actor(ctx,entity,f,appearance,clock,animated,time,sample,fallAge){
     }
   }else{
     const name=groveEnemies[entity.id].art;
-    const motion=foeCombatCel(entity,time,sample.gait,fallAge,animated,f.reconstruct);
-    const suffix=motion.run?'-benchmark':motion.attack?'-attacks':motion.life?'-life':motion.fall?'-fall':motion.motion?'-stride':'';
+    const motion=foeCombatCel(entity,time,sample.gait,fallAge,animated,f.reconstruct||f.integrated);
+    if(f.integrated&&entity.id==='wraith'&&motion.life&&entity.move&&ready(asset('wraith-polish-stride'))){
+      shadow(ctx,entity.radius*.90,entity.radius*.23,.76);
+      const frame=(entity.rear?4:0)+Math.floor(sample.gait/(Math.PI/2))%4;
+      pose(ctx,asset('wraith-polish-stride'),entity.id,frame,entity.mirror,121,true);
+      return;
+    }
+    const rear=f.integrated&&motion.attack&&entity.rear&&['wolf','wraith'].includes(entity.id)&&ready(asset(name+'-rear-attacks'));
+    const suffix=motion.run?'-benchmark':motion.attack?rear?'-rear-attacks':'-attacks':motion.life?'-life':motion.fall?'-fall':motion.motion?'-stride':'';
     const cel=asset(name+suffix);
     const hasCel=ready(cel);
     const img=hasCel?cel:asset(name);
     shadow(ctx,entity.radius*1.4,9,.84);
     const frame=hasCel?motion.frame:entity.wind?2:!entity.hp||entity.hit>time?1:0;
-    if(!f.reconstruct&&animated&&entity.recoil){
+    if(!f.reconstruct&&!f.integrated&&animated&&entity.recoil){
       const scale=Math.max(0,1-(f.time-entity.recoil.at)/.12)*entity.recoil.force;
       ctx.translate(entity.recoil.face.x*scale,entity.recoil.face.y*scale*.72);
     }
-    pose(ctx,img,entity.id,frame,entity.mirror??(entity.face.x>0));
+    pose(ctx,img,entity.id,frame,entity.mirror??(entity.face.x>0),undefined,hasCel&&rear);
   }
 }
 function prop(ctx,entity,hero){

@@ -7,9 +7,10 @@ import {heroSrc,icon} from './art.js';
 import {outfitOf} from '../game/identity.js';
 import {bar,button,esc} from './markup.js';
 import {displayNumber,formatDate,isPlan,planHint,units,weekContains,weekDate,weekLabel} from './journey-plans.js';
+import {groveQuestPanel} from './grove/progression.js';
 
 const number=new Intl.NumberFormat('vi-VN');
-export const journeyTabs={today:'Hôm nay',habits:'Thói quen',week:'Nhiệm vụ tuần',goals:'Dài hạn',done:'Đã hoàn thành',journal:'Nhật ký hành trình'};
+export const journeyTabs={today:'Hôm nay',habits:'Thói quen',week:'Nhiệm vụ tuần',goals:'Dài hạn',done:'Đã hoàn thành',journal:'Nhật ký hành trình',roleplay:'Nhập vai'};
 
 function titleOfGroup(state,task){
   return state.groups.find(group=>group.id===task.group)?.name??task.field;
@@ -145,16 +146,17 @@ export function tasks(s,tab='today',d=new Date(),planning={}){
   };
   const day=today(d);
   const doneToday=Object.values(s.grants).filter(g=>g.type==='task'&&g.day===day).length;
-  const motto=isRest(s,day)?'Hôm nay có lịch nghỉ. Thành quả đã ghi vẫn được giữ.':doneToday+' mục tiêu đã hoàn thành hôm nay';
+  const motto=active==='roleplay'?'Tiến độ trong thế giới Thiên Mệnh.':
+    isRest(s,day)?'Hôm nay có lịch nghỉ. Thành quả đã ghi vẫn được giữ.':doneToday+' mục tiêu đã hoàn thành hôm nay';
   const guide=active==='today'&&!s.grants['battle:0']&&inventory(s).includes('sword')&&!s.equipped.weapon?
     '<p class="journey-guide">Mộc Kiếm đã vào túi. '+button('Mở túi đồ','nav','data-target="bag"')+'</p>':'';
   return '<section class="journey-book" data-journey-tab="'+active+'"><header class="journey-header"><div>'+
     '<span class="eyebrow">'+formatDate(day)+'</span><h1>Sổ hành trình</h1><p>'+motto+'</p></div><div class="journey-header-actions">'+
-    button(add,'add','class="primary"')+button('Lịch nghỉ','plan-rest')+button('Thêm nhóm','new-group')+'</div></header>'+
+    (active==='roleplay'?'':button(add,'add','class="primary"')+button('Lịch nghỉ','plan-rest')+button('Thêm nhóm','new-group'))+'</div></header>'+
     '<nav class="journey-tabs" aria-label="Trang sổ hành trình">'+Object.entries(journeyTabs).map(([id,label])=>
       button(label,'journey-tab','data-id="'+id+'" aria-pressed="'+(active===id)+'"')).join('')+'</nav>'+toolbar+
     '<div class="journey-page">'+guide+(active==='today'||active==='habits'?restList(s,d):'')+
-    (active==='done'?historyList(s,d):active==='journal'?journal(s,d):
+    (active==='roleplay'?groveQuestPanel(s):active==='done'?historyList(s,d):active==='journal'?journal(s,d):
       taskList(s,s.tasks.filter(filters[active]),active==='week'?weekDate(week,d):d,
         active==='today'?'Chưa có mục tiêu nào cần ghi hôm nay.':active==='week'||active==='goals'?
           '<p>'+(active==='week'?'Đặt một chỉ tiêu vừa sức cho tuần đã chọn. Bạn có thể góp từng ngày hoặc ghi trực tiếp.':'Chọn một mục tiêu và chia thành các mốc có thể theo dõi.')+'</p>'+

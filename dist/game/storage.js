@@ -3,7 +3,8 @@ import {validRealm} from './realms.js';
 import {validMartial} from './martial.js';
 import {validFocusGrant,validateFocus} from './focus-save.js';
 import {canWear} from './identity.js';
-import {avatars,enemies,fields,groveEncounters,groveEnemies,items} from './content.js';
+import {avatars,enemies,fields,groveEncounters,groveEnemies,groveHarvest,items} from './content.js';
+import {groveSupplies} from './grove-ledger.js';
 import {fresh} from './engine.js';
 import {inventory} from './character.js';
 import {safeId,validDay} from './tasks.js';
@@ -14,6 +15,7 @@ export const LEGACY_BACKUP=SAVE_KEY+'.v1';
 export const PRE_GROVE_BACKUP=SAVE_KEY+'.pre-grove';
 export const PRE_PLANS_BACKUP=SAVE_KEY+'.pre-plans';
 export const PRE_EXPLORATION_BACKUP=SAVE_KEY+'.pre-exploration';
+export const PRE_COMBAT_BACKUP=SAVE_KEY+'.pre-combat-integration';
 const hasPlanning=state=>state.journeyWork?.length||state.tasks.some(task=>
   task.flow||task.weekStart||task.displayUnit||task.reason||['open','multi'].includes(task.horizon));
 const object=o=>o!==null && typeof o==='object' && !Array.isArray(o);
@@ -37,8 +39,9 @@ export function decode(raw) {
     requireValid(s.profile.outfit===undefined||canWear(s,s.profile.outfit));
   }
   for (const [key,g] of Object.entries(s.grants)) {
-    requireValid(object(g) && ['task','milestone','battle','focus','grove','encounter'].includes(g.type) &&
+    requireValid(object(g) && ['task','milestone','battle','focus','grove','grove-haul','encounter'].includes(g.type) &&
       validDay(g.day) && int(g.xp,0,240) && int(g.stone,0,40) && int(g.spirit,0,g.type==='focus'?16:14));
+    requireValid(g.material===undefined||g.type==='grove'||g.type==='grove-haul');
     if(g.type==='task'||g.type==='milestone'){
       const match=/^([A-Za-z0-9_-]+):(all|\d{4}-\d{2}-\d{2})$/.exec(key);
       const milestone=/^milestone:([A-Za-z0-9_-]+):([1-9][0-9]*)$/.exec(key);
@@ -54,7 +57,13 @@ export function decode(raw) {
     if(g.type==='focus')requireValid(/^focus:[A-Za-z0-9_-]+$/.test(key)&&g.loot===undefined&&validFocusGrant(g));
     if(g.type==='grove'){
       const enemy=key.startsWith('grove:')&&Object.hasOwn(groveEnemies,key.slice(6))?groveEnemies[key.slice(6)]:null;
-      requireValid(enemy&&g.spirit===0&&g.loot===enemy.loot);
+      requireValid(enemy&&g.spirit===0&&g.loot===enemy.loot&&(g.material===undefined||g.material===groveHarvest[key.slice(6)]));
+    }
+    if(g.type==='grove-haul'){
+      const match=/^grove-haul:(wolf|wraith):(\d{4}-\d{2}-\d{2})$/.exec(key);
+      const first=match&&s.grants['grove:'+match[1]];
+      requireValid(match&&match[2]===g.day&&g.material===groveHarvest[match[1]]&&!g.xp&&!g.stone&&!g.spirit&&
+        g.loot===undefined&&first?.type==='grove'&&!(first.day===g.day&&first.material));
     }
     if (g.type==='battle') {
       const match=/^battle:([0-3])$/.exec(key);
@@ -68,9 +77,15 @@ export function decode(raw) {
   for (const [slot,item] of Object.entries(s.equipped)) requireValid(inventory(s).includes(item) && items[item].slot===slot);
   validateFocus(s,requireValid);
   requireValid(s.groveBattle===undefined||(s.profile&&object(s.groveBattle)&&id(s.groveBattle.id)&&(s.groveBattle.kind===undefined||Object.hasOwn(groveEncounters,s.groveBattle.kind))&&
-    (s.groveBattle.origin===undefined||s.groveBattle.origin==='sluice'&&s.groveBattle.kind==='elite')&&
+    (s.groveBattle.origin===undefined||s.groveBattle.origin==='sluice'&&s.groveBattle.kind==='elite'||
+      s.groveBattle.origin==='trail'&&s.groveBattle.expedition===true&&s.groveBattle.kind===undefined)&&
     (s.groveBattle.practice===undefined||s.groveBattle.practice===true&&
-      (s.groveBattle.kind===undefined||s.groveBattle.kind==='patrol')&&!s.groveBattle.origin)));
+      (s.groveBattle.kind===undefined||s.groveBattle.kind==='patrol')&&!s.groveBattle.origin)&&
+    (s.groveBattle.expedition===undefined?s.groveBattle.checkpoint===undefined&&s.groveBattle.outcome===undefined:
+      s.groveBattle.expedition===true&&!s.groveBattle.practice&&int(s.groveBattle.checkpoint)&&
+      (s.groveBattle.outcome===undefined||['defeat','victory'].includes(s.groveBattle.outcome)))));
+  requireValid(s.groveProgress===undefined||(s.profile&&object(s.groveProgress)&&int(s.groveProgress.injury)&&
+    int(s.groveProgress.remedies)&&Object.values(groveSupplies(s).available).every(count=>count>=0)));
   requireValid(s.battle===null || (object(s.battle) && int(s.battle.i,0,enemies.length-1) &&
     int(s.battle.hp,1) && int(s.battle.enemyHp,1,enemies[s.battle.i].hp) && int(s.battle.attack,1) &&
     int(s.battle.defense) && int(s.battle.turn) && str(s.battle.message,300)));
@@ -112,6 +127,14 @@ export function write(storage,state) {
     try{before=decode(raw);}catch{}
     if(before&&!before.chronicle){
       try{storage.setItem(PRE_EXPLORATION_BACKUP,raw);}
+      catch(error){if(error.name!=='QuotaExceededError')throw error;}
+    }
+  }
+  if(raw!==null&&state.groveBattle?.expedition&&storage.getItem(PRE_COMBAT_BACKUP)===null){
+    let before;
+    try{before=decode(raw);}catch{}
+    if(before&&!before.groveBattle?.expedition&&!before.groveProgress){
+      try{storage.setItem(PRE_COMBAT_BACKUP,raw);}
       catch(error){if(error.name!=='QuotaExceededError')throw error;}
     }
   }

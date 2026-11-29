@@ -1,5 +1,6 @@
 import {direction,metric,vector} from './grove-map.js';
 import {sweepGrove} from './grove-kinematics.js';
+import {duelDodge} from './content.js';
 
 export const calm={x:0,y:0};
 const tau=Math.PI*2;
@@ -27,6 +28,20 @@ export function walkPlan(unit,heading,speed,dt,running){
 export function playerWalkPlan(heading,speed,dt,running,remaining=Infinity){
   return {heading,distance:Math.min(speed*dt,remaining),walk:true,running,
     kind:speed?'locomotion':'stop'};
+}
+export function duelDashPlan(dash,previous,time){
+  const interval=t=>1-(1-clamp((t-dash.start)/duelDodge.duration))**1.5;
+  return {heading:dash.face,distance:duelDodge.distance*(interval(time)-interval(previous)),lock:true,kind:'dodge'};
+}
+export function duelAttackPlan(action,previous,time){
+  const {spec,release,impact,face}=action;
+  const span=impact-release;
+  const stride=(spec.advance??action.travel??0)*(eased((time-release)/span)-eased((previous-release)/span));
+  return {heading:face,distance:stride,lock:true,kind:'attack'};
+}
+export function duelInvulnerable(dash,time){
+  const age=time-(dash?.start??-Infinity);
+  return age>=duelDodge.iframesFrom&&age<=duelDodge.iframesUntil;
 }
 
 function faceFromTravel(unit,actual){

@@ -42,6 +42,7 @@
 .arena-dock{position:absolute;z-index:2;left:50%;bottom:max(.72rem,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 12px);text-align:center}
 .arena-dock .grove-status{display:inline-block;margin:0 auto .4rem;max-width:min(78vw,33rem);padding:.23rem .54rem;line-height:1.25;background:#14251ee8;border-radius:4px;min-height:auto;color:#f5dca9;pointer-events:none}
 .arena-dock .grove-status:empty{display:none}
+.arena-dock [data-grove-remedy]{display:block;margin:0 auto .32rem;padding:.28rem .6rem;background:#182f25eb;font-size:.78rem}
 .grove-combat .arena-skills{display:grid;grid-template-columns:repeat(7,clamp(46px,5.3vw,68px));gap:.28rem;padding:.33rem;border:1px solid #b399645e;border-radius:8px;background:linear-gradient(#23392de8,#13251dec);box-shadow:0 5px 27px #0b1712af}
 .grove-combat .arena-skills .arena-slot{position:relative;display:grid;place-items:center;padding:0;min-height:0;aspect-ratio:1;isolation:isolate;border:1px solid #bd9f667c;border-radius:5px;background:radial-gradient(ellipse at 34% 22%,#39554c,#1e3228 71%);color:#f8dfac;touch-action:manipulation}
 .arena-skill-art{display:grid;place-items:center;width:100%;height:100%}

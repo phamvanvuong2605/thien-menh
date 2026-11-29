@@ -54,11 +54,14 @@ Mở **Tập trung** trên HUD để bắt đầu Bế quan ngay từ cấp 1. C
 
 Hoàn thành một mục tiêu, đeo **Mộc Kiếm** trong **Túi đồ**, rồi đến **Cổng làng → Vào bãi giao chiến**. Bạn cũng có thể mở từ bảng **Khám phá**.
 
-- **WASD / phím mũi tên** di chuyển. Bấm đối thủ hoặc tên đối thủ để chọn.
+- **WASD / phím mũi tên** hoặc chạm đất để di chuyển. Bấm đối thủ hoặc tên đối thủ để chọn.
 - **1** dùng Kiếm kích. **2** phóng Thanh Phong Kiếm Khí. **3** bật Linh Khí Hộ Thể. **Space / 4** dùng Bộ Pháp theo hướng đang di chuyển hoặc hướng nhìn.
 - Trên điện thoại, giữ nút mũi tên và bấm các nút kỹ năng. **Tự chiến** hỗ trợ áp sát và đánh thường.
-- Khi vùng đỏ xuất hiện, di chuyển ra ngoài, né bằng Bộ Pháp hoặc dùng Hộ Thể để giảm sát thương. Bạn có thể chọn **Về làng** bất cứ lúc nào.
-- Trò chơi giữ phần thưởng lần đầu và linh lực đã chi khi tải lại. **Cài đặt → Tải bản trước khi vào rừng** xuất snapshot tạo ở lần đầu vào rừng. Mã phiên bản trước ở tag Git `pre-v0.3.0`. Nếu quay lại mã 0.2.8, dùng bản sao từ trước khi vào rừng.
+- Khi vùng đỏ xuất hiện, bước ra ngoài, dùng Bộ Pháp hoặc bật Hộ Thể. Đối thủ đánh trượt có thể hở thế để bạn đánh trả. Chọn **Về làng** hoặc **Về lối dạo** để rút lui.
+- Thắng lượt tuần rừng lần đầu nhận EXP, linh thạch, **Nanh Thanh Lang** và **Mộc tinh**. Các lượt thắng sau có thể đem về một phần nguyên liệu mỗi ngày. Dùng một nanh và một Mộc tinh trong **Túi đồ** hoặc trên thanh chiến đấu để hồi tối đa 12 sinh mệnh.
+- Khi trở về hoặc tải lại, vết thương và linh lực đã dùng vẫn được ghi. Chọn **Nhân vật → Dưỡng thương tại làng** để hồi sinh mệnh. Hoàn thành mục tiêu hoặc xác nhận phiên tập trung để tích lũy linh lực.
+- **Sổ hành trình → Nhập vai** hiện tiến độ từ khám phá, chiến đấu, thu hoạch, dùng thuốc và nhập Luyện Khí.
+- **Cài đặt → Tải bản trước chiến đấu 0.3.6** xuất bản sao trước lần đầu ghi phiên mới nếu bộ nhớ đủ chỗ. Mốc mã khôi phục là `pre-v0.3.6`.
 
 ### Võ học
 

@@ -1,9 +1,9 @@
-import {canChallengeGrove,groveKind,grovePractice,groveStats} from '../../game/grove-ledger.js';
+import {canChallengeGrove,groveExpedition,groveKind,grovePractice,groveStats,groveSupplies} from '../../game/grove-ledger.js';
 import {realmRank} from '../../game/realms.js';
 import {autoModes} from '../../game/grove-auto.js';
 import {defaultGroveAuto,martialOf} from '../../game/martial.js';
 import {skillDescriptions} from './martial.js';
-import {inventory} from '../../game/character.js';
+import {character,inventory} from '../../game/character.js';
 import {groveEncounters,groveEnemies,groveSkills,groveStatuses} from '../../game/content.js';
 import {outfitOf} from '../../game/identity.js';
 import {heroSrc,icon} from '../art.js';
@@ -11,14 +11,18 @@ import {button,esc} from '../markup.js';
 
 export function groveEntrance(s){
   const equipped=inventory(s).includes(s.equipped.weapon);
+  const {currentHp,hp}=character(s);
+  const ready=equipped&&currentHp>0;
   const challenge=kind=>button(groveEncounters[kind].name,'grove-challenge',
-    'data-id="'+kind+'" '+(equipped&&canChallengeGrove(s,kind)?'':'disabled'));
+    'data-id="'+kind+'" '+(ready&&canChallengeGrove(s,kind)?'':'disabled'));
   return '<article class="grove-entrance panel"><div><span class="eyebrow">LỐI RA TỪ CỔNG LÀNG</span><h2>Thanh Trúc Lâm</h2>'+
     '<p>Qua lối mòn, theo suối và tìm dấu tích trong rừng. Lối dạo an toàn mở cả khi chưa có kiếm.</p>'+
     button('Dạo Thanh Trúc Lâm','nav','class="primary" data-target="explore"')+
     '<div class="grove-danger"><strong>Khu giao chiến</strong><p>Thanh Lang và Trúc Lâm Yêu tuần tra bãi đất riêng.'+
-    (equipped?'':' Cần trang bị Mộc Kiếm để vào.')+'</p><div class="row-actions">'+
-    button('Vào bãi giao chiến','grove-enter',equipped?'':'disabled')+button('Võ học','nav','data-target="martial"')+button('Luyện tập','grove-practice','title="Dùng kiếm và 10 linh lực mượn. Lượt tập không phát thưởng."')+
+    (equipped?'':' Cần trang bị Mộc Kiếm để vào.')+'</p><p>Sinh mệnh '+currentHp+' / '+hp+'</p><div class="row-actions">'+
+    button('Vào bãi giao chiến','grove-enter',ready?'':'disabled')+
+    (currentHp<hp?button('Dưỡng thương tại làng','grove-rest'):'')+
+    button('Võ học','nav','data-target="martial"')+button('Luyện tập','grove-practice','title="Dùng kiếm và 10 linh lực mượn. Lượt tập không phát thưởng."')+
     '</div><details class="grove-challenges"><summary>Thử thách ở bãi trúc</summary>'+
     '<p>Hạ Thanh Lang và Trúc Lâm Yêu để mở Tinh Anh. Hạ Tinh Anh để gặp Thanh Lang Vương.</p><div class="row-actions">'+
     challenge('elite')+challenge('king')+'</div></details>'+
@@ -32,7 +36,10 @@ const effectTag=id=>{
 export function grove(s){
   const c=groveStats(s),martial=martialOf(s),practice=grovePractice(s);
   const kind=groveKind(s);
-  const returnText=practice?'Rời lượt tập':s.groveBattle?.origin==='sluice'?'Về phiến đá':'Về làng';
+  const origin=s.groveBattle?.origin;
+  const returnText=practice?'Rời lượt tập':origin==='sluice'?'Về phiến đá':origin==='trail'?'Về lối dạo':'Về làng';
+  const {available}=groveSupplies(s);
+  const remedyCount=Math.min(available.fang,available.wood);
   const roster=groveEncounters[kind].foes.map(key=>{
     const v=groveEnemies[key];
     return '<button type="button" data-grove-target="'+key+'" aria-pressed="false"><span>'+v.name+'</span>'+
@@ -53,23 +60,25 @@ export function grove(s){
       '<span data-grove-cooldown aria-hidden="true"></span></button>';
   }).join('');
   return '<section class="grove-world grove-combat" aria-labelledby="grove-heading"><div class="grove-stage">'+
-    '<canvas data-grove-canvas aria-label="Bãi giao chiến Thanh Trúc Lâm"></canvas>'+
+    '<canvas data-grove-canvas tabindex="0" aria-label="Bãi giao chiến Thanh Trúc Lâm"></canvas>'+
     '<header class="arena-player"><h1 id="grove-heading">'+(practice?'Luyện tập':kind==='patrol'?'Thanh Trúc Lâm':groveEnemies[kind].name)+'</h1>'+
     '<div class="grove-vitals"><img src="'+heroSrc(s.profile.avatar,'portrait',outfitOf(s.profile))+'" width="52" height="52" alt="">'+
     '<div><strong>'+esc(s.profile.name)+'</strong><small class="grove-rank">'+(practice?'Linh lực mượn':realmRank(s))+'</small>'+
-    '<div class="arena-meter"><progress data-grove-hp value="'+c.hp+'" max="'+c.hp+'" aria-label="Sinh mệnh"></progress>'+
-    '<span data-grove-health>'+c.hp+' / '+c.hp+'</span></div>'+
-    '<div class="arena-meter"><progress data-grove-spirit-bar value="'+c.spirit+'" max="'+Math.max(1,c.spirit)+'" aria-label="Linh lực"></progress>'+
+    '<div class="arena-meter"><progress data-grove-hp value="'+c.currentHp+'" max="'+c.hp+'" aria-label="Sinh mệnh"></progress>'+
+    '<span data-grove-health>'+c.currentHp+' / '+c.hp+'</span></div>'+
+    '<div class="arena-meter"><progress data-grove-spirit-bar value="'+c.spirit+'" max="'+Math.max(1,c.maxSpirit)+'" aria-label="Linh lực"></progress>'+
     '<span data-grove-spirit>'+c.spirit+'</span></div><div data-grove-hero-effects>'+effectTag('ward')+'</div></div></div></header>'+
     '<div class="grove-roster arena-foes" aria-label="Chọn mục tiêu" data-arena-kind="'+kind+'">'+roster+'</div>'+
     '<div class="grove-utility arena-utility"><button type="button" data-grove-auto title="'+autoModes[(martial.auto??defaultGroveAuto).mode]+
     '" aria-pressed="false"><i></i>Tự chiến<span> Tắt</span></button><button type="button" data-grove-back>'+returnText+'</button>'+
-    '<details class="arena-help"><summary aria-label="Cách điều khiển">?</summary><p>WASD để đi, Shift để chạy. Chạm đối thủ hoặc nhấn Q để đổi mục tiêu. '+
-    'Bấm số để ra chiêu, Space để né. Luôn rời dấu báo đòn.</p></details></div>'+
+    '<details class="arena-help"><summary aria-label="Cách điều khiển">?</summary><p>WASD hoặc chạm đất để đi, Shift để chạy. Chạm đối thủ hoặc nhấn Q để đổi mục tiêu. '+
+    'Bấm số để ra chiêu, Space để né. Rời dấu báo đòn rồi đánh khi đối thủ hở thế.</p></details></div>'+
     '<div class="grove-touch arena-touch" aria-label="Điều khiển di chuyển">'+
     [['up','lên','↑'],['left','trái','←'],['down','xuống','↓'],['right','phải','→']].map(([id,label,mark])=>
       '<button type="button" data-grove-dir="'+id+'" aria-label="Di chuyển '+label+'">'+mark+'</button>').join('')+'</div>'+
     '<div class="arena-dock"><p class="grove-status" data-grove-status role="status"></p>'+
+    (groveExpedition(s)&&remedyCount>0?'<button type="button" data-grove-remedy '+(c.currentHp===c.hp?'disabled':'')+
+      '>Thuốc dưỡng thương ×'+remedyCount+'</button>':'')+
     '<div class="grove-skills arena-skills" aria-label="Thanh võ học">'+actions+'</div></div>'+
     '<div class="grove-result panel" data-grove-result hidden><h2 data-grove-outcome></h2><p data-grove-result-body></p>'+
     '<button type="button" class="primary" data-grove-back>'+returnText+'</button></div>'+

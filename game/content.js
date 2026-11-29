@@ -140,3 +140,22 @@ export const duelSword=[
 export const duelPolish={
   groupContactGap:.60,groupTellGap:.20,openingGrace:.18,stepCounterBonus:2
 };
+export const duelDodge={duration:.245,iframesFrom:.025,iframesUntil:.216,cooldown:1.95,distance:103};
+export const groveMaterials={
+  fang:{name:'Nanh Thanh Lang',type:'Nguyên liệu',description:'Một phần của thang thuốc dưỡng thương.',source:'Thanh Lang'},
+  wood:{name:'Mộc tinh',type:'Nguyên liệu',description:'Linh mộc dùng để điều hòa thang thuốc dưỡng thương.',source:'Trúc Lâm Yêu'}
+};
+export const groveHarvest={wolf:'fang',wraith:'wood'};
+export const groveRemedy={name:'Thuốc dưỡng thương',heal:12};
+export const groveQuestSpecs=[
+  {name:'Chuyến đi đầu tiên',steps:{
+    place:'Phát hiện một địa điểm trên lối dạo Thanh Trúc Lâm',
+    wolf:'Hạ Thanh Lang trong lượt tuần rừng',
+    wraith:'Hạ Trúc Lâm Yêu trong lượt tuần rừng'
+  }},
+  {name:'Chuẩn bị đường dài',steps:{
+    harvest:'Thu thập Nanh Thanh Lang và Mộc tinh',
+    remedy:'Dùng thuốc dưỡng thương',
+    realm:'Nhập cảnh giới Luyện Khí'
+  }}
+];

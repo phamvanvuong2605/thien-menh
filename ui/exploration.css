@@ -136,7 +136,9 @@
   .trail-map-head {right:.45rem}
   .exploration-controls {grid-template-columns:1fr;padding:.45rem .5rem}
   .exploration-world .trail-dock {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .exploration-world .trail-dock:has([data-action="grove-enter"]) {grid-template-columns:repeat(5,minmax(0,1fr))}
   .trail-dock button {flex-direction:column;gap:.12rem;font-size:.75rem;padding:.23rem .12rem}
+  .trail-dock button[data-action="grove-enter"] {white-space:normal}
   .trail-dock .glyph {width:1.05rem;height:1.05rem}
   .trail-interaction {right:.48rem;bottom:.55rem;max-width:calc(100% - 148px)}
   .trail-interaction button.primary {padding:.33rem .43rem;text-align:left;font-size:.78rem}

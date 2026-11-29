@@ -145,3 +145,11 @@ Lượt hai đối thủ gây áp lực cao hơn trong chuỗi mẫu, còn thờ
 Giữ chỉ số từ 0.3.5g cho HP, công kích, phòng ngự, tốc độ, vùng chạm, khoảng lấy đà và thu thế. Thanh Lang cắn nhanh và lùi chéo sau khi ra đòn. Trúc Lâm Yêu lấy đà lâu hơn, có vùng quét rộng và hở thế lâu hơn. Thanh Vân Bộ giữ 1,95 giây hồi và 191 ms miễn sát thương. Bãi thử thử hai hành động vật lý ở 0 linh lực.
 
 Khi hai đối thủ cùng còn sống, mốc tiếp xúc cách nhau tối thiểu 600 ms giữa hai nguồn. Trong phép thử đứng giữa hai quái 20 giây với HP tăng riêng cho dụng cụ đo, khe nhỏ nhất từ 37 ms ở 0.3.5g lên 602 ms ở 0.3.5h, với số mốc tiếp xúc từ 20 xuống 18. Cả hai quái vẫn tham gia. Mẫu đánh trả tiêu chuẩn đến đích sau 3,01 / 5,28 / 5,96 giây ở trận sói, yêu và hai quái, tương ứng còn 26 / 26 / 18 HP ở hai phiên bản. Số đo lấy ở mô phỏng 120 Hz.
+
+## 0.3.6 · Lượt chính thức
+
+Tuần rừng giữ chỉ số cơ bản của Thanh Lang và Trúc Lâm Yêu từ 0.3.5d, với vùng chạm và nhịp chuẩn bị của 0.3.5h. Thanh Vân Bộ đi tối đa 103 đơn vị trong 245 ms, hồi 1,95 giây và tránh sát thương trong 191 ms giữa động tác. Quái cùng sống giữ khoảng tiếp xúc tối thiểu 600 ms giữa hai nguồn. Kiếm kích dùng cùng vùng lưỡi kiếm với bãi thử và thời gian thu kiếm theo Tốc độ. Bước né đúng vùng mở thêm 2 sát thương cho cú đánh đầu trong lúc hở thế. Né thành công bằng Bộ Pháp mở thêm 4 trên đối thủ vừa né.
+
+Nhân vật cấp 1 với Mộc Kiếm và 0 linh lực thắng lượt tuần rừng trong mô phỏng có kịch bản. Tự chiến hoàn thành sau khoảng 6,16 giây và còn 20/26 HP. Điều khiển mô phỏng né hoặc hộ thể hoàn thành sau khoảng 6,97 giây và còn 26/26 HP. Các thời lượng trên lấy từ bước 120 Hz.
+
+Thưởng EXP và linh thạch theo mốc thắng đầu của từng đối thủ. Mỗi loại nguyên liệu chỉ được ghi một lần trong ngày theo giờ địa phương. Hai nguyên liệu pha một thang hồi tối đa 12 HP. Dưỡng thương tại làng hồi đầy HP. Linh lực tích lũy qua mục tiêu, Bế quan và các nguồn đã có.

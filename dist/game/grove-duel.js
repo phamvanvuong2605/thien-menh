@@ -1,13 +1,11 @@
-import {duelAttacks,duelFoes,duelSword,duelPolish} from './content.js';
+import {duelAttacks,duelFoes,duelSword,duelPolish,duelDodge as dodge} from './content.js';
 import {clearGroveLine,direction,metric,vector,walkableGrove} from './grove-map.js';
-import {sweepGrove} from './grove-kinematics.js';
-import {duelContact,duelShapes,project,rotate} from './grove-duel-geometry.js';
-import {calm,clamp,duelFace,eased,moveDuelUnit,playerWalkPlan,stopDuelUnit,walkPlan} from './grove-duel-motion.js';
+import {duelContact,duelShapes,prepareDuelContact,project,rotate} from './grove-duel-geometry.js';
+import {calm,clamp,duelAttackPlan,duelDashPlan,duelFace,duelInvulnerable,moveDuelUnit,playerWalkPlan,stopDuelUnit,walkPlan} from './grove-duel-motion.js';
 import {stableEnemyPlan,trackDuelNav} from './grove-duel-ai.js';
 
 const faces={hero:{x:1,y:0},foe:{x:-1,y:0}};
 const spawns={hero:{x:570,y:548},wolf:{x:757,y:516},wraith:{x:769,y:415}};
-const dodge={duration:.245,iframesFrom:.025,iframesUntil:.216,cooldown:1.95,distance:103};
 const living=fight=>fight.foes.filter(foe=>foe.hp);
 const active=(action,time)=>action&&time<action.end;
 const phase=(action,time,contactHold)=>time<action.release?'windup':time<action.impact?'release':
@@ -105,11 +103,7 @@ export function duelInput(fight,id,heading=calm){
 }
 
 function actionPlan(unit,previous,time){
-  const action=unit.action;
-  const {spec,release,impact,face}=action;
-  const span=impact-release;
-  const stride=(spec.advance??action.travel??0)*(eased((time-release)/span)-eased((previous-release)/span));
-  return {heading:face,distance:stride,lock:true,kind:'attack'};
+  return duelAttackPlan(unit.action,previous,time);
 }
 function reactionPlan(unit,time,dt){
   const {push,hitUntil}=unit;
@@ -117,11 +111,7 @@ function reactionPlan(unit,time,dt){
 }
 function heroPlan(fight,input,dt){
   const {time,hero}=fight;
-  if(hero.dash){
-    const {face,start}=hero.dash;
-    const interval=t=>1-(1-clamp((t-start)/dodge.duration))**1.5;
-    return {heading:face,distance:dodge.distance*(interval(time)-interval(time-dt)),lock:true,kind:'dodge'};
-  }
+  if(hero.dash)return duelDashPlan(hero.dash,time-dt,time);
   if(hero.hitUntil>time&&!hero.action)return reactionPlan(hero,time,dt);
   if(hero.action&&time<hero.action.impact+.085)return actionPlan(hero,time-dt,time);
   const heading=vector(input.x,input.y);
@@ -133,12 +123,7 @@ function heroPlan(fight,input,dt){
 function beginEnemy(fight,foe,spec){
   const face=direction(foe,fight.hero);
   const action=track(fight,foe,spec,face);
-  if(spec.travel){
-    const reach=Math.min(spec.travel,Math.max(0,metric(foe,fight.hero)-foe.radius-fight.hero.radius-5));
-    action.travel=lockedReach(action.origin,face,reach,foe.radius);
-    action.landing=project(action.origin,face,action.travel);
-  }
-  action.shapes=duelShapes(action);
+  prepareDuelContact(action,foe,fight.hero);
   foe.action=action;
   foe.wind={name:spec.name,ends:action.impact,start:action.start,shapes:action.shapes};
   foe.ready=action.end+spec.pause;
@@ -146,17 +131,6 @@ function beginEnemy(fight,foe,spec){
   foe.stateFor=0;
   stopDuelUnit(foe);
   event(fight,'warning',foe,{id:foe.id,pattern:spec.id});
-}
-function lockedReach(origin,face,reach,radius){
-  const clear=distance=>metric(sweepGrove(origin,face,distance,radius),project(origin,face,distance))<.16;
-  if(clear(reach))return reach;
-  let low=0,high=reach;
-  for(let i=0;i<8;i++){
-    const middle=(low+high)/2;
-    if(clear(middle))low=middle;
-    else high=middle;
-  }
-  return low;
 }
 function choice(foe,distance){
   const spec=duelFoes[foe.id];
@@ -263,8 +237,7 @@ function impact(fight,unit){
   }
   const reached=!action.landing||metric(unit,action.landing)<17;
   const point=reached?duelContact(unit,action.shapes,hero):null;
-  const age=hero.dash?time-hero.dash.start:Infinity;
-  const invulnerable=age>=dodge.iframesFrom&&age<=dodge.iframesUntil;
+  const invulnerable=duelInvulnerable(hero.dash,time);
   const leftTooSoon=hero.lastDash?.start>=action.start&&hero.lastDash.start<=action.impact&&
     duelContact(unit,action.shapes,{...hero,...hero.lastDash.origin});
   event(fight,'enemy-contact',action.shapes[0].point,{id:unit.id,pattern:spec.id,part:0,heavy:spec.heavy,

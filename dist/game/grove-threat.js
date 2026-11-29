@@ -1,5 +1,6 @@
 import {groveAttackPatterns,groveEnemies} from './content.js';
 import {direction,metric,walkableGrove} from './grove-map.js';
+import {duelContact} from './grove-duel-geometry.js';
 
 export function nextPatternId(foe){
   const enemy=groveEnemies[foe.id];
@@ -33,7 +34,17 @@ export function preparePattern(foe,hero,time,id){
 }
 
 export function inThreat(wind,hero){
+  if(wind.shapes)return !!duelContact(wind.origin,wind.shapes,hero);
   const {point,radius,inner,shape,origin,face}=wind;
+  if(wind.authored){
+    if(shape==='ring'){
+      const distance=metric(point,hero),hurt=hero.hurt;
+      return distance<radius+hurt&&distance>inner-hurt;
+    }
+    const region=shape==='line'?{shape,point:origin,radius,face,length:metric(origin,point)}:
+      {shape,point,radius,face,half:wind.half};
+    return !!duelContact(origin,[region],hero);
+  }
   if(shape==='line'){
     const length=metric(origin,point);
     const x=hero.x-origin.x,y=(hero.y-origin.y)/.72;

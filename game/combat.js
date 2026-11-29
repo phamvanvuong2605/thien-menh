@@ -8,9 +8,10 @@ export function encounter(s,i) {
   if (s.battle || (!Object.values(s.grants).some(g=>g.type==='battle') &&
       !inventory(s).includes(s.equipped.weapon))) throw Error('Hãy trang bị vũ khí trước.');
   if (hero.level<enemy.level || (i>0 && !s.grants['battle:'+ (i-1)])) throw Error('Vượt qua ải trước và đạt đủ cấp.');
+  if (!hero.currentHp) throw Error('Hãy dưỡng thương tại Thôn Khởi Nguyên trước khi khiêu chiến.');
   if (hero.spirit<enemy.cost) throw Error('Cần thêm linh lực từ mục tiêu thực tế.');
   s.spent+=enemy.cost;
-  s.battle={i,hp:hero.hp,enemyHp:enemy.hp,attack:hero.attack,defense:hero.defense,turn:0,message:'Hắc Vụ đang tụ lại.'};
+  s.battle={i,hp:hero.currentHp,enemyHp:enemy.hp,attack:hero.attack,defense:hero.defense,turn:0,message:'Hắc Vụ đang tụ lại.'};
   s.result=null;
 }
 export function turn(s,move,d) {

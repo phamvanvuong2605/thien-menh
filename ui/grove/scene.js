@@ -6,12 +6,13 @@ import {canBufferGrove,canUseGrove,createGroveFight,cycleGroveTarget,groveCastPo
 import {drawGrove,groveCamera,warmGrove} from './paint.js';
 import {createCombatEffects} from './fx-pool.js';
 import {combatFocus} from './framing.js';
+import {createSandboxInput, sandboxDirection} from './sandbox-input.js';
+import {walkableGrove} from '../../game/grove-map.js';
 
-const editable='input,select,textarea,[contenteditable],dialog[open]';
+const editable='input,select,textarea,[contenteditable],dialog[open],button,a,summary';
 const sounds={slash:'swing',cleave:'swing',thunder:'thunder',frost:'frost',cast:'gale',hit:'impact',
   hurt:'hurt',ward:'ward','ward-hit':'ward-impact',warning:'threat',phase:'threat',victory:'victory',dash:'dash'};
-const directions={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
-const moveKeys={w:'up',a:'left',s:'down',d:'right',arrowup:'up',arrowdown:'down',arrowleft:'left',arrowright:'right'};
+const keyId=event=>event.code&&event.code!=='Unidentified'?event.code:event.key?.toLowerCase();
 import {baseSlots,defaultGroveAuto} from '../../game/martial.js';
 const escapeText=error=>String(error?.message??error);
 function setText(node,text){if(node.textContent!==String(text))node.textContent=text;}
@@ -33,7 +34,8 @@ function foeTell(foe,time){
 }
 
 export function mountGrove(root,options){
-  const {stats,kind,practice,martial,style,outfit,blocked,onGesture,onSpend,onDefeat,onLeave,onCue}=options;
+  const {stats,kind,practice,expedition,martial,style,outfit,blocked,onGesture,onSpend,onDefeat,onLeave,onCue,
+    onWound,onFinish,onRemedy}=options;
   const f=createGroveFight(stats,kind);
   const skillKeys=Object.fromEntries((martial?.slots??baseSlots).map((id,index)=>[String(index+1),id]));
   skillKeys[' ']='dash';
@@ -54,9 +56,12 @@ export function mountGrove(root,options){
   const spiritBar=display('spirit-bar'),autoLabel=auto.querySelector('span'),help=root.querySelector('.arena-help');
   const result=display('result'),outcome=display('outcome'),resultBody=display('result-body'),status=display('status');
   const timing=createCombatClock(f),stops=new Map();
-  const keys=new Set(),pointers=new Map(),effects=createCombatEffects();
+  const input=createSandboxInput(),effects=createCombatEffects();
   const fx=effects.active;
   const unrecorded=new Set(),awards=new Map(),lastSound=new Map();
+  const wounds=[];
+  const remedyButton=display('remedy');
+  let remedies=options.remedies??0,woundSequence=0,writing,finished=false,healing=false,saveBlocked=false,outcomeAt=0,lastFrame;
   let lastHud=-1,stepMark=-1;
   let raf=0,clock=0,autoUntil=0,camera,follow,aim=null,action=null,intent=null,leaving=false,destroyed=false,wasPaused=false;
   const say=message=>setText(status,message);
@@ -69,35 +74,35 @@ export function mountGrove(root,options){
   function updateAuto(){
     setPressed(auto,f.auto);
     setText(autoLabel,f.auto?' Bật':' Tắt');
-    auto.disabled=!!f.outcome||f.hero.hp/f.hero.maxHp<=.23;
+    auto.disabled=saveBlocked||!!f.outcome||f.hero.hp/f.hero.maxHp<=.23;
   }
   function takeControl(){
     if(f.auto){f.auto=false;updateAuto();}
   }
-  const movement=()=>{
-    const held=new Set(pointers.values());
-    for(const key of keys)if(moveKeys[key])held.add(moveKeys[key]);
-    const heading={x:0,y:0,run:keys.has('shift')};
-    for(const way of held){heading.x+=directions[way][0];heading.y+=directions[way][1];}
-    return heading;
-  };
   function keydown(event){
-    const key=event.key.toLowerCase();
+    const key=event.key?.toLowerCase();
     if(paused()||leaving||event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.isComposing||event.target.closest?.(editable))return;
-    if(!Object.hasOwn(moveKeys,key)&&!Object.hasOwn(skillKeys,key)&&!['q','shift'].includes(key)||
-       key===' '&&event.target.closest?.('button,a,summary'))return;
+    if(!sandboxDirection(key)&&!Object.hasOwn(skillKeys,key)&&!['q','shift'].includes(key))return;
     event.preventDefault();
-    if(moveKeys[key]||key==='shift'){takeControl();keys.add(key);}
-    else if(!event.repeat&&key==='q'){takeControl();aim=null;cycleGroveTarget(f);}
+    if(sandboxDirection(key)||key==='shift'){
+      if(input.keyDown(keyId(event),key,event.repeat)){
+        if(sandboxDirection(key))aim=null;
+        takeControl();
+      }
+    }else if(!event.repeat&&key==='q'){takeControl();input.manualAction('target');aim=null;cycleGroveTarget(f);}
     else if(!event.repeat&&skillKeys[key])void skill(skillKeys[key]);
   }
-  function keyup(event){keys.delete(event.key.toLowerCase());}
-  function clearInput(){keys.clear();pointers.clear();intent=null;f.hero.buffered=false;}
-  function resetClock(){clearInput();timing.reset();takeControl();stops.clear();}
+  function keyup(event){input.keyUp(keyId(event));}
+  function clearInput(){input.cancel('clear');intent=null;f.hero.buffered=false;aim=null;}
+  function resetClock(){clearInput();timing.reset();takeControl();stops.clear();lastFrame=undefined;}
+  function outside(event){if(!root.contains(event.target))resetClock();}
+  function focusout(event){
+    if(!root.contains(event.relatedTarget))resetClock();
+  }
   async function skill(id,automatic=false,buffered=null){
-    if(paused()||leaving||f.outcome)return;
-    const heading=buffered?.heading??movement();
-    if(!automatic&&!buffered){takeControl();onGesture();}
+    if(paused()||leaving||healing||saveBlocked||f.outcome)return;
+    const heading=buffered?.heading??input.read(f.hero);
+    if(!automatic&&!buffered){takeControl();input.manualAction(id);onGesture();}
     const destination=buffered?.destination??(automatic?null:aim);
     const move=groveSkills[id];
     if(action&&move.cost||!canUseGrove(f,id,destination)){
@@ -136,48 +141,96 @@ export function mountGrove(root,options){
     awards.set(id,pending);
     return pending;
   }
+  function recordExpedition(){
+    if(writing)return writing;
+    writing=(async()=>{
+      while(wounds.length){
+        await onWound(wounds[0]);
+        wounds.shift();
+      }
+      if(f.outcome&&!finished){
+        const message=await onFinish(f.outcome,f.foes.filter(foe=>!foe.hp).map(foe=>foe.id));
+        finished=true;
+        if(message)say(message);
+      }
+      return true;
+    })().catch(error=>{
+      saveBlocked=true;
+      resetClock();
+      say('Chưa lưu được tiến trình. Hãy thử về làng để lưu lại. '+escapeText(error));
+      return false;
+    })
+      .finally(()=>{writing=null;});
+    return writing;
+  }
+  async function useRemedy(){
+    if(!expedition||healing||leaving||paused()||f.outcome||!remedies||f.hero.hp>=f.hero.maxHp)return;
+    healing=true;
+    resetClock();
+    try{
+      if(action)await action;
+      if(!await recordExpedition())return;
+      const next=await onRemedy();
+      f.hero.hp=Math.min(f.hero.maxHp,next.hp);
+      remedies=next.remedies;
+      say('Đã dùng thuốc dưỡng thương.');
+    }catch(error){say(escapeText(error));}
+    finally{healing=false;}
+  }
   async function leave(){
-    if(leaving)return;
+    if(leaving||healing)return;
     leaving=true;
     clearInput();
     if(action)await action;
-    const saved=await Promise.all([...unrecorded].map(saveDefeat));
-    if(saved.includes(false)){leaving=false;return;}
-    try{if(!await onLeave())leaving=false;}
+    const saved=expedition?await recordExpedition():!(await Promise.all([...unrecorded].map(saveDefeat))).includes(false);
+    if(!saved){leaving=false;return;}
+    try{if(!await onLeave(f.outcome))leaving=false;}
     catch(error){leaving=false;say(escapeText(error));}
   }
   function click(event){
     const button=event.target.closest('button');
     if(!button)return;
-    const {groveSkill,groveTarget,groveAuto,groveBack}=button.dataset;
+    const {groveSkill,groveTarget,groveAuto,groveBack,groveRemedy}=button.dataset;
     if(groveBack!==undefined){void leave();return;}
-    if(paused()||leaving)return;
+    if(paused()||leaving||healing||saveBlocked)return;
     if(groveSkill)void skill(groveSkill);
-    if(groveTarget){takeControl();aim=null;onGesture();targetGrove(f,groveTarget);}
-    if(groveAuto!==undefined){onGesture();f.auto=!f.auto;autoUntil=clock+autoLimit;updateAuto();}
+    if(groveTarget){clearInput();takeControl();onGesture();targetGrove(f,groveTarget);}
+    if(groveAuto!==undefined){
+      clearInput();onGesture();f.auto=!f.auto;
+      if(f.auto)input.auto();
+      autoUntil=clock+autoLimit;updateAuto();
+    }
+    if(groveRemedy!==undefined)void useRemedy();
+    if(groveSkill||groveTarget||groveAuto!==undefined||groveRemedy!==undefined)canvas.focus({preventScroll:true});
   }
   function pointerdown(event){
-    if(paused()||leaving||event.button!==0)return;
+    if(paused()||leaving||healing||event.button!==0)return;
     const way=event.target.closest('[data-grove-dir]')?.dataset.groveDir;
     if(way){
       event.preventDefault();
       onGesture();
       takeControl();
-      pointers.set(event.pointerId,way);
+      input.press(event.pointerId,way);
       event.target.setPointerCapture?.(event.pointerId);
+      canvas.focus({preventScroll:true});
       return;
     }
     if(!camera||event.target!==canvas)return;
     onGesture();
+    canvas.focus({preventScroll:true});
     const bounds=canvas.getBoundingClientRect();
     const x=(event.clientX-bounds.left-camera.left)/camera.scale;
     const y=(event.clientY-bounds.top-camera.top)/camera.scale;
-    const foe=f.foes.filter(unit=>unit.hp&&Math.abs(x-unit.x)<(unit.id==='wraith'||unit.id==='king'?72:58)&&y<unit.y+18&&y>unit.y-(unit.id==='wraith'||unit.id==='king'?127:94)).sort((a,b)=>b.y-a.y)[0];
+    const foe=f.foes.filter(unit=>unit.hp).map(unit=>({unit,position:timing.sample(unit)}))
+      .filter(({unit,position:p})=>Math.abs(x-p.x)<(unit.id==='wraith'||unit.id==='king'?62:48)&&
+        y<p.y+12&&y>p.y-(unit.id==='wraith'||unit.id==='king'?126:88)).sort((a,b)=>b.position.y-a.position.y)[0];
     takeControl();
     aim=foe?null:{x,y};
-    if(foe)targetGrove(f,foe.id);
+    if(foe){input.cancel('target');targetGrove(f,foe.unit.id);}
+    else if(walkableGrove(aim,f.hero.radius))input.point(aim);
+    else input.cancel('blocked-goal');
   }
-  function pointerend(event){pointers.delete(event.pointerId);}
+  function pointerend(event){input.release(event.pointerId,event.type);}
   function updateStatuses(fields,unit){
     for(const {tag,label,id} of fields){
       const time=f.outcome||unit.hp===0?0:statusTime(unit,id,f.time);
@@ -191,8 +244,12 @@ export function mountGrove(root,options){
     if(hp.value!==h.hp)hp.value=h.hp;
     setText(health,h.hp+' / '+h.maxHp);
     setText(spirit,h.spirit);
-    if(spiritBar.max<h.spirit)spiritBar.max=h.spirit;
+    spiritBar.max=Math.max(1,h.maxSpirit,h.spirit);
     if(spiritBar.value!==h.spirit)spiritBar.value=h.spirit;
+    if(remedyButton){
+      remedyButton.disabled=!remedies||h.hp>=h.maxHp||!h.hp||!!f.outcome||healing;
+      setText(remedyButton,'Thuốc dưỡng thương ×'+remedies);
+    }
     updateAuto();
     for(const {foe,button,bar,hp:enemyHp,tell,effects:flags} of targets){
       if(bar.value!==foe.hp)bar.value=foe.hp;
@@ -216,6 +273,7 @@ export function mountGrove(root,options){
     }
   }
   function readEvents(){
+    let progressChanged=false;
     for(const event of takeGroveEvents(f)){
       effects.add(event,clock);
       const sound=sounds[event.kind];
@@ -227,23 +285,40 @@ export function mountGrove(root,options){
         stops.set(event.id,stop);
       }
       if(event.kind==='counter-open')say('Đã né · Kiếm kích hoặc Lạc Diệp Trảm để phản công.');
-      if(event.kind==='counter')say('Phản công trúng · +4 sát thương.');
+      if(event.kind==='counter')say('Phản công trúng · +'+(event.amount??4)+' sát thương.');
       if(event.kind==='interrupt')say('Đã cắt đòn chuẩn bị.');
       if(event.kind==='phase')say('Giai đoạn II · Vòng Chấn Sơn để hở tâm vòng.');
       if(event.kind==='auto-low')say('Đã dừng tự chiến vì sinh mệnh thấp.');
-      if(event.kind==='defeat'&&!practice)void saveDefeat(event.id);
+      if(event.kind==='hurt'&&expedition){wounds.push({sequence:++woundSequence,amount:event.amount});progressChanged=true;}
+      if(event.kind==='defeat'&&!practice&&!expedition)void saveDefeat(event.id);
       if(!['victory','fallen'].includes(event.kind))continue;
+      outcomeAt=clock;
+      progressChanged=true;
       outcome.textContent=f.outcome==='victory'?'Bãi trúc đã yên':'Cần dưỡng sức';
-      resultBody.textContent=practice?'Lượt tập dùng linh lực mượn. Bạn có thể rời bãi và thử lại.':f.outcome==='victory'?'Đã vượt qua lượt thách đấu. Hãy trở về để tiếp tục hành trình.':'Rời bãi để hồi sinh mệnh. Phần thưởng đã ghi vẫn được giữ.';
+      resultBody.textContent=practice?'Lượt tập dùng linh lực mượn. Bạn có thể rời bãi và thử lại.':f.outcome==='victory'?
+        'Đã vượt qua lượt thách đấu. Sinh mệnh và linh lực còn lại theo bạn về làng.':
+        'Về Thôn Khởi Nguyên và chọn Dưỡng thương để hồi sinh mệnh.';
       result.hidden=false;
-      result.querySelector('button').focus({preventScroll:true});
+      const back=result.querySelector('button');
+      if(f.outcome==='defeat'&&!practice){
+        for(const exit of root.querySelectorAll('[data-grove-back]'))setText(exit,'Về làng');
+      }
+      back.focus({preventScroll:true});
     }
+    if(expedition&&progressChanged)void recordExpedition();
   }
   function frame(now){
     if(!paused()){
       if(wasPaused){timing.reset();wasPaused=false;}
+      if(lastFrame!==undefined&&now-lastFrame>150){
+        clearInput();
+        timing.reset();
+        stops.clear();
+        if(f.auto)input.auto();
+      }
+      lastFrame=now;
       const {dt}=timing.advance(now,step=>{
-        if(leaving)return;
+        if(leaving||healing||saveBlocked)return;
         if(intent&&intent.expires<f.time)intent=null;
         if(intent&&!action&&canUseGrove(f,intent.id,intent.destination)){
           const queued=intent;intent=null;
@@ -253,7 +328,8 @@ export function mountGrove(root,options){
           const planned=planGroveSkill(f,settings,id=>canUseGrove(f,id));
           if(planned)void skill(planned,true);
         }
-        stepGroveFight(f,step,movement());
+        stepGroveFight(f,step,input.read(f.hero));
+        input.afterStep(f.hero,step);
       });
       clock+=dt;
       if(f.auto&&clock>=autoUntil){f.auto=false;say('Tự chiến đã dừng. Bấm Tự chiến để tiếp tục.');}
@@ -285,39 +361,46 @@ export function mountGrove(root,options){
           follow.y+=(focus.y-follow.y)*smoothing;
           const zoom=f.kind==='king'||width<700?1:1.09;
           camera=groveCamera(width,height,follow,kick,zoom,.59);
-          drawGrove(ctx,width,height,camera,f,{style,outfit},fx,clock,{full,animated,aim,
+          drawGrove(ctx,width,height,camera,f,{style,outfit},fx,clock,{full,animated,aim,restrained:f.integrated,
             sample:entity=>timing.sample(entity),
-            poseTime:entity=>{const stop=stops.get(entity.id??null);return stop&&clock<stop.until?stop.time:f.time;}
+            poseTime:entity=>{const stop=stops.get(entity===f.hero?null:entity.id);
+              return stop&&clock<stop.until?stop.time:f.outcome?f.time+clock-outcomeAt:timing.time();}
           });
         }
       }
     }else if(!wasPaused){resetClock();wasPaused=true;}
     raf=requestAnimationFrame(frame);
   }
-  warmGrove(style,outfit,false,f.kind);
+  warmGrove(style,outfit,false,f.kind,false,f.integrated);
   root.addEventListener('click',click);
   root.addEventListener('pointerdown',pointerdown);
   root.addEventListener('lostpointercapture',pointerend);
+  root.addEventListener('focusout',focusout);
+  document.addEventListener('pointerdown',outside,true);
   window.addEventListener('pointerup',pointerend);
   window.addEventListener('pointercancel',pointerend);
   window.addEventListener('keydown',keydown);
   window.addEventListener('keyup',keyup);
   window.addEventListener('blur',resetClock);
+  window.addEventListener('pagehide',resetClock);
   document.addEventListener('visibilitychange',resetClock);
   raf=requestAnimationFrame(frame);
   return {
-    spirit:value=>{if(!action)f.hero.spirit=value;},
+    spirit:(value,max)=>{if(!action){f.hero.spirit=value;f.hero.maxSpirit=max;}},
     destroy(){
       destroyed=true;
       cancelAnimationFrame(raf);
       root.removeEventListener('click',click);
       root.removeEventListener('pointerdown',pointerdown);
       root.removeEventListener('lostpointercapture',pointerend);
+      root.removeEventListener('focusout',focusout);
+      document.removeEventListener('pointerdown',outside,true);
       window.removeEventListener('pointerup',pointerend);
       window.removeEventListener('pointercancel',pointerend);
       window.removeEventListener('keydown',keydown);
       window.removeEventListener('keyup',keyup);
       window.removeEventListener('blur',resetClock);
+      window.removeEventListener('pagehide',resetClock);
       document.removeEventListener('visibilitychange',resetClock);
       clearInput();
     }

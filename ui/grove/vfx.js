@@ -3,6 +3,17 @@ import {frostBloom,lightning} from './spell-vfx.js';
 import {statusTime} from '../../game/grove-status.js';
 import {pool} from '../world/lighting.js';
 const angle=face=>Math.atan2(face.y*.72,face.x);
+export function duelFootprint(ctx,shape){
+  ctx.translate(shape.point.x,shape.point.y);ctx.scale(1,.72);
+  if(shape.face)ctx.rotate(Math.atan2(shape.face.y,shape.face.x));
+  const r=shape.radius;
+  ctx.beginPath();
+  if(shape.shape==='line')ctx.roundRect(-r,-r,shape.length+r*2,r*2,r);
+  else if(shape.shape==='circle')ctx.arc(0,0,r,0,Math.PI*2);
+  else{
+    ctx.moveTo(0,0);ctx.arc(0,0,r,-shape.half,shape.half);ctx.closePath();
+  }
+}
 
 export function groundMarks(ctx,f,sample=foe=>foe){
   for(const foe of f.foes){
@@ -16,6 +27,17 @@ export function groundMarks(ctx,f,sample=foe=>foe){
     const wind=foe.wind,{point,origin,radius,inner,shape}=wind;
     const start=wind.index?wind.start+wind.marks[wind.index-1]:wind.start;
     const progress=Math.max(0,Math.min(1,(f.time-start)/(wind.ends-start)));
+    if(wind.shapes){
+      for(const authored of wind.shapes){
+        ctx.save();
+        duelFootprint(ctx,authored);
+        ctx.fillStyle='rgba(174,63,42,'+(.15+.20*progress)+')';
+        ctx.strokeStyle='#ffd2a3';ctx.lineWidth=2+progress;
+        ctx.fill();ctx.stroke();
+        ctx.restore();
+      }
+      continue;
+    }
     ctx.save();
     ctx.fillStyle='#bf403c'+Math.round(76+progress*78).toString(16);
     ctx.strokeStyle=wind.interruptible?'#ffb39c':'#ffdb92';ctx.lineWidth=2.6;

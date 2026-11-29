@@ -15,7 +15,7 @@ export function trailVitals(state){
     art(id,'trail-resource-icon','width="20" height="20"')+'<b aria-label="'+value+' '+name+'">'+value+'</b></span>';
   return '<img class="trail-portrait" src="'+heroSrc(profile.avatar,'portrait',outfitOf(profile))+'" width="52" height="52" alt="">'+
     '<div class="trail-summary"><strong>'+esc(profile.name)+'</strong><small>'+realmRank(state)+'</small>'+
-    bar(stats.hp,stats.hp,'Sinh mệnh')+'<div class="trail-resources">'+currency('stone','Linh thạch',stats.stone)+
+    bar(stats.currentHp,stats.hp,'Sinh mệnh')+'<div class="trail-resources">'+currency('stone','Linh thạch',stats.stone)+
     currency('spirit','Linh lực',stats.spirit)+'</div></div>';
 }
 const trailButton=(glyph,label,target)=>button(icon(glyph)+'<span>'+label+'</span>','nav',
@@ -32,7 +32,9 @@ export const explore=state=>'<section class="grove-world exploration-world" aria
   icon('pin')+'<span></span><kbd aria-hidden="true">E</kbd></button></div>'+
   '</div><div class="grove-controls exploration-controls"><p class="trail-location" data-explore-direction role="status">Theo lối đất về phía ngã rẽ.</p>'+
   '<nav class="grove-utility trail-dock" aria-label="Hành trang lối dạo">'+trailButton('tasks','Sổ hành trình','tasks')+
-  trailButton('focus','Tập trung','focus')+trailButton('log','Nhật ký','log')+trailButton('home','Về làng','home')+'</nav>'+
+  trailButton('focus','Tập trung','focus')+trailButton('log','Nhật ký','log')+
+  (inventory(state).includes(state.equipped.weapon)&&character(state).currentHp>0?button(icon('slot-weapon')+'<span>Bãi giao chiến</span>','grove-enter'):'')+
+  trailButton('home','Về làng','home')+'</nav>'+
   '<p class="grove-hint" id="trail-help">Chạm đường mòn hoặc dùng WASD, phím mũi tên · Shift để chạy · E để tương tác</p></div></section>';
 
 export function encounterDialog(state,id,site='forest',{found=false,resolved=false}={}){

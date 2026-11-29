@@ -81,9 +81,10 @@ function patrol(fight,foe,spec,dt){
   }
   if(nav.state==='idle'&&time<nav.wait)return standing;
   enter(fight,foe,'patrol');
-  const goal=routes[foe.id][nav.index];
+  const route=foe.route??routes[foe.id];
+  const goal=route[nav.index];
   if(metric(foe,goal)<5.5){
-    nav.index=(nav.index+1)%routes[foe.id].length;
+    nav.index=(nav.index+1)%route.length;
     nav.wait=time+(foe.id==='wolf'?.39:.64);
     enter(fight,foe,'idle');
     return standing;
@@ -105,7 +106,8 @@ export function stableEnemyPlan(fight,foe,dt,moves){
     return moves.reaction();
   }
   const distance=metric(foe,hero);
-  if(fight.scenario==='patrol'||distance>spec.aggro+(nav.alert?45:0)){
+  if(fight.scenario==='patrol'||distance>spec.aggro+(nav.alert?45:0)||
+      foe.home&&metric(foe,foe.home)>spec.aggro&&distance>130){
     nav.alert=false;nav.after=0;
     return patrol(fight,foe,spec,dt);
   }

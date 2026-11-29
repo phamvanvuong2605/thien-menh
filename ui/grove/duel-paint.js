@@ -2,6 +2,7 @@ import {duelPhase} from '../../game/grove-duel.js';
 import {drawActor} from '../world/actors.js';
 import {picture,ready} from '../world/artwork.js';
 import {pool,shadow} from '../world/lighting.js';
+import {duelFootprint} from './vfx.js';
 
 const imgFor=key=>picture('/assets/grove/'+key+'.webp');
 const look={style:0,outfit:'traveler'};
@@ -113,17 +114,6 @@ export function drawDuelActor(ctx,unit,f,appearance,clock,animated,time,point){
   ctx.restore();
 }
 
-function footprint(ctx,shape){
-  ctx.translate(shape.point.x,shape.point.y);ctx.scale(1,.72);
-  if(shape.face)ctx.rotate(Math.atan2(shape.face.y,shape.face.x));
-  const r=shape.radius;
-  ctx.beginPath();
-  if(shape.shape==='line')ctx.roundRect(-r,-r,shape.length+r*2,r*2,r);
-  else if(shape.shape==='circle')ctx.arc(0,0,r,0,Math.PI*2);
-  else{
-    ctx.moveTo(0,0);ctx.arc(0,0,r,-shape.half,shape.half);ctx.closePath();
-  }
-}
 export function drawDuelMarks(ctx,f,sample,time){
   for(const enemy of f.foes){
     if(!enemy.hp)continue;
@@ -136,7 +126,7 @@ export function drawDuelMarks(ctx,f,sample,time){
     if(!wind)continue;
     for(const shape of wind.shapes){
       ctx.save();
-      footprint(ctx,shape);
+      duelFootprint(ctx,shape);
       const level=amount((time-wind.start)/(wind.ends-wind.start));
       ctx.fillStyle='rgba(174,63,42,'+(f.polish?.15+.20*level:.20+.28*level)+')';
       ctx.strokeStyle=f.polish?'#ffd2a3':'#f7b589';ctx.lineWidth=2+level;

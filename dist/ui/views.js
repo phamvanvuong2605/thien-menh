@@ -3,6 +3,7 @@ import {explore} from './exploration.js';
 import {realmRank} from '../game/realms.js';
 import {martial} from './grove/martial.js';
 import {grove,groveEntrance} from './grove/view.js';
+import {groveMaterialsPanel} from './grove/progression.js';
 import {focus} from './cultivation.js';
 export {focus} from './cultivation.js';
 import {tasks} from './journey.js';
@@ -25,7 +26,7 @@ const headings=(k,title,desc='')=>'<header class="section-title"><span class="ey
 const portrait=profile=>'<img class="portrait" src="'+heroSrc(profile.avatar,'portrait',outfitOf(profile))+'" alt="" width="64" height="64">';
 const options=(list,value)=>list.map(([key,label])=>'<option value="'+esc(key)+'" '+(String(value)===String(key)?'selected':'')+'>'+esc(label)+'</option>').join('');
 const time=d=>new Date(d).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});
-const grantType={task:'Mục tiêu',milestone:'Cột mốc',battle:'Chiến đấu',grove:'Thanh Trúc Lâm',focus:'Tập trung',encounter:'Kỳ ngộ'};
+const grantType={task:'Mục tiêu',milestone:'Cột mốc',battle:'Chiến đấu',grove:'Thanh Trúc Lâm','grove-haul':'Thu hoạch Thanh Trúc Lâm',focus:'Tập trung',encounter:'Kỳ ngộ'};
 const locations=['Cổng làng','Rặng trúc','Chân đền','Đỉnh đền'];
 const navigation=[['home','Thôn Khởi Nguyên'],['tasks','Mục tiêu'],['bag','Túi đồ'],['map','Khám phá'],['focus','Tập trung'],['log','Nhật ký'],['settings','Cài đặt']];
 
@@ -33,7 +34,7 @@ function resources(c) {
   return '<span class="currency" data-reward="stone">'+art('stone','currency-icon','width="30" height="30"')+'<span>Linh thạch<b>'+c.stone+'</b></span></span><span class="currency" data-reward="spirit">'+art('spirit','currency-icon','width="30" height="30"')+'<span>Linh lực<b>'+c.spirit+'</b></span></span>';
 }
 function profile(s,c,hud=false) {
-  const hp=s.battle?.hp??c.hp;
+  const hp=s.battle?.hp??c.currentHp;
   return '<section class="profile panel">'+(hud?'<div class="hud-portrait-frame">'+portrait(s.profile)+'</div>':portrait(s.profile))+'<div><strong>'+esc(s.profile.name)+'</strong><small>'+realmRank(s)+' · Cấp '+c.level+'</small></div>'+
     (hud?'<div class="hp"><div class="xp-label"><b>Sinh mệnh</b><small>'+hp+' / '+c.hp+'</small></div>'+bar(hp,c.hp,'Sinh mệnh')+'</div>':'')+
     '<div class="xp" data-reward="xp"><div class="xp-label"><b>'+ (hud?'EXP':'Cấp '+c.level)+'</b><small>'+c.xpInLevel+' / 75 EXP</small></div>'+bar(c.xpInLevel,75,'Kinh nghiệm')+'</div></section>';
@@ -107,7 +108,7 @@ export function bag(s) {
   return headings('HÀNH TRANG','Túi đồ','Trang bị vật phẩm để thay đổi chỉ số chiến đấu.')+
     (owned.length?'<div class="cards">'+owned.map(id=>itemCard(s,id)).join('')+'</div>'+qualityLegend():
       '<section class="panel block"><p>Hoàn thành mục tiêu đầu tiên để nhận Mộc Kiếm.</p>'+button('Xem mục tiêu','nav','data-target="tasks"')+'</section>')+
-    (s.equipped.weapon&&!s.grants['battle:0']?'<p>'+button('Đến cổng làng','nav','class="primary" data-target="map"')+'</p>':'');
+    groveMaterialsPanel(s)+(s.equipped.weapon&&!s.grants['battle:0']?'<p>'+button('Đến cổng làng','nav','class="primary" data-target="map"')+'</p>':'');
 }
 export function map(s) {
   if (s.battle) {
@@ -136,8 +137,8 @@ export function log(s) {
     '<section class="panel block"><h2>Phần thưởng hiện có</h2>'+(grants.length?'<ul class="ledger">'+grants.map(g=>'<li><span>'+grantType[g.type]+' · '+esc(g.day)+'</span><span>+'+g.xp+' EXP · +'+g.stone+' linh thạch · +'+g.spirit+' linh lực</span></li>').join('')+'</ul>':'<p>Chưa có phần thưởng.</p>')+'<p>Linh lực đã dùng trong chiến đấu · '+s.spent+'</p></section>';
 }
 export function settings(s,p=normalizePrefs()) {
-  return headings('DỮ LIỆU CỤC BỘ','Cài đặt')+
-    '<section class="panel block"><h2>Sao lưu tiến trình</h2><p>Tải tệp JSON để giữ một bản sao. Khi khôi phục, trò chơi giữ lại dữ liệu ngay trước lần nhập gần nhất.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Nhập bản sao','import')+button('Tải bản trước lần nhập','previous')+button('Tải bản trước chuyển đổi v2','legacy-backup')+button('Tải bản trước khi vào rừng','grove-backup')+button('Tải bản trước nâng cấp Sổ','plans-backup')+button('Tải bản trước Thiên Địa Ký','exploration-backup')+'</div></section>'+
+  return headings('DỮ LIỆU CỤC BỘ','Cài đặt','Thiên Mệnh 0.3.6')+
+    '<section class="panel block"><h2>Sao lưu tiến trình</h2><p>Tải tệp JSON để giữ một bản sao. Khi khôi phục, trò chơi giữ lại dữ liệu ngay trước lần nhập gần nhất.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Nhập bản sao','import')+button('Tải bản trước lần nhập','previous')+button('Tải bản trước chuyển đổi v2','legacy-backup')+button('Tải bản trước khi vào rừng','grove-backup')+button('Tải bản trước nâng cấp Sổ','plans-backup')+button('Tải bản trước Thiên Địa Ký','exploration-backup')+button('Tải bản trước chiến đấu 0.3.6','combat-backup')+'</div></section>'+
     '<section class="panel block"><h2>Âm thanh</h2><div class="setting-grid"><label>Âm lượng <input data-pref="volume" type="range" min="0" max="100" value="'+p.volume+'"></label><label>Nền âm thanh<select data-pref="ambience">'+options([['off','Tắt'],['forest','Gió, suối và rừng'],['music','Nhạc nền'],['both','Thiên nhiên và nhạc nền']],p.ambience)+'</select></label></div>'+button(s.muted?'Bật âm thanh':'Tắt âm thanh','sound','aria-pressed="'+!s.muted+'"')+'</section>'+
     '<section class="panel block"><h2>Thôn Khởi Nguyên</h2>'+landscapeOptions(p)+'</section>'+
     '<section class="panel block"><h2>Đồ họa</h2><div class="setting-grid"><label>Chuyển động<select data-pref="motion">'+options([['auto','Theo thiết bị'],['reduced','Giảm chuyển động']],p.motion)+'</select></label><label>Hiệu ứng đồ họa<select data-pref="detail">'+options([['auto','Tự động'],['light','Nhẹ'],['full','Đầy đủ']],p.detail)+'</select></label><label><input type="checkbox" data-pref="combatShake" '+(p.combatShake?'checked':'')+'> Rung camera chiến đấu</label></div></section>';

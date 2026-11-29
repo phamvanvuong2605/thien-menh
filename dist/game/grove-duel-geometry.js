@@ -1,4 +1,5 @@
 import {clearGroveLine,metric} from './grove-map.js';
+import {sweepGrove} from './grove-kinematics.js';
 
 export const project=(point,face,length)=>({x:point.x+face.x*length,y:point.y+face.y*length*.72});
 export function rotate(face,radians){
@@ -45,4 +46,24 @@ export function duelShapes(action,unit=action.origin){
     shape.radius=spec.width;
   }
   return [shape];
+}
+export function prepareDuelContact(action,foe,hero){
+  const {spec,origin,face}=action;
+  if(spec.travel){
+    const reach=Math.min(spec.travel,Math.max(0,metric(foe,hero)-foe.radius-hero.radius-5));
+    const clear=distance=>metric(sweepGrove(origin,face,distance,foe.radius),project(origin,face,distance))<.16;
+    let distance=reach;
+    if(!clear(reach)){
+      let low=0,high=reach;
+      for(let i=0;i<8;i++){
+        const middle=(low+high)/2;
+        if(clear(middle))low=middle;
+        else high=middle;
+      }
+      distance=low;
+    }
+    action.travel=distance;
+    action.landing=project(origin,face,distance);
+  }
+  action.shapes=duelShapes(action);
 }

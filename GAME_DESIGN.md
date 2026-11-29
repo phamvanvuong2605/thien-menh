@@ -131,3 +131,11 @@ Bãi giao chiến có tuần rừng, lượt Tinh Anh và Thanh Lang Vương. Đ
 
 - [Thiết kế chiến đấu](COMBAT_DESIGN.md)
 - [Thiết kế cơ duyên](ENCOUNTER_DESIGN.md)
+
+## Phiên 0.3.6 · Chuyến đi và trưởng thành
+
+Mục tiêu nhân sinh và thời gian tập trung tiếp tục cung cấp nền sức mạnh. Vào rừng bằng lối dạo an toàn để mở địa điểm và kỳ ngộ. Người chơi tự chọn vào bãi giao chiến từ lối dạo hoặc cổng làng. Các đối thủ tuần tra từ điểm xuất phát của bãi và chỉ xuất hiện lại khi vào một lượt mới.
+
+Vượt cả lượt mới ghi chiến lợi phẩm. Thanh Lang cho Nanh Thanh Lang và Trúc Lâm Yêu cho Mộc tinh. Hai nguyên liệu pha thuốc hồi tối đa 12 sinh mệnh tại chỗ. Người chơi cũng có thể về làng dưỡng thương. Vết thương và linh lực tiêu hao đi theo nhân vật khi rút lui, thất bại hoặc tải lại. Lần đầu thắng vẫn là nguồn EXP, linh thạch và trang bị theo từng đối thủ.
+
+Sổ hành trình có mục Nhập vai riêng. Chuyến đi đầu tiên lấy tình trạng từ Thiên Địa Ký và mốc thắng Thanh Lang, Trúc Lâm Yêu. Chuẩn bị đường dài lấy từ nguyên liệu từng thu, lần dùng thuốc và đột phá Luyện Khí. Trang này chỉ đọc dấu mốc phát sinh từ hành động trong game.

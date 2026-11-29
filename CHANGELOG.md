@@ -1,5 +1,11 @@
 # Lịch sử cập nhật
 
+## 0.3.6 · Chiến đấu và tiến trình nhân vật
+
+- Tích hợp bộ điều khiển, va chạm, vùng chạm, hoạt ảnh và nhịp giao chiến 0.3.5h vào Thanh Trúc Lâm. Võ học, tự chiến, Tinh Anh và Vương dùng chỉ số nhân vật và giao dịch chính thức.
+- Vết thương và linh lực đã dùng theo nhân vật khi rút lui hoặc tải lại. Dưỡng thương tại làng hồi sinh mệnh. Nanh Thanh Lang và Mộc tinh dùng để pha một thang thuốc dưỡng thương.
+- Thưởng lần đầu theo đối thủ, nguyên liệu mỗi ngày và kết quả lượt được ghi theo giao dịch. Thêm mục **Nhập vai** trong Sổ hành trình và lối vào bãi từ đường dạo.
+
 ## 0.3.5h · Nhịp giao chiến trong bãi thử
 
 - Giãn thời điểm chạm của đòn đến từ hai đối thủ. Bước ra khỏi vùng quét hoặc né đúng lúc mở cơ hội phản công lên chính đối thủ vừa đánh trượt.

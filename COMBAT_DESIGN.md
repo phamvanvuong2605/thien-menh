@@ -106,3 +106,11 @@ Trong bãi thử 0.3.5h, đối thủ vẫn giữ tuyến áp sát và lùi sau 
 Nếu vùng báo từng bao phủ nhân vật, đối thủ đánh trượt sẽ hiện **Hở thế** trong phần thu thế và thêm 180 ms. Kiếm kích trúng trong cửa sổ này cộng 2 sát thương. Né thành công bằng Thanh Vân Bộ vẫn mở cơ hội cộng 4 sát thương trong 1,08 giây và chỉ thưởng khi đánh đúng đối thủ vừa né. Đòn đầu hưởng một mức thưởng và tiêu thụ cửa sổ tương ứng.
 
 Tư thế chạm của 0.3.5h được giữ 94 ms ở lớp vẽ. Va chạm và sát thương tiếp tục xảy ra tại một bước mô phỏng duy nhất. Đổi hướng ưu tiên tư thế mới ngay. Pha đi, đứng và lên thế cùng hướng ghép ngắn quanh neo chân. Pha né, trúng và gục của Thanh Vân dùng các khung riêng. Trúc Lâm Yêu có bốn tư thế đi ở mỗi góc nhìn ba phần tư.
+
+## 0.3.6 · Tích hợp vào lượt chính thức
+
+`game/grove.js` dùng cùng phép quét thân, cửa sổ né, vùng kiếm, điều khiển theo nguồn và đồng hồ 120 Hz cho giao chiến chính thức. Tuần rừng dùng AI của 0.3.5h trên đường tuần tra và điểm xuất phát của bản chính. Tinh Anh và Vương dùng thế đánh, thủ thế, choáng, chậm và hai giai đoạn hiện có. Đòn đã báo giữ vùng chạm đến lúc giải đòn. Vị trí chủ động dừng ở bước tiếp theo khi xóa lệnh. Chuyển tab, mất focus hoặc nhấn ngoài bãi xóa lệnh. Một khung chậm khi tab vẫn mở xóa phím và đích cũ nhưng giữ lựa chọn tự chiến đã bật.
+
+Giao dịch bãi chính lưu vết thương theo số thứ tự, linh lực qua giao dịch thi triển và kết quả một lần theo ID lượt. Khi trở lại từ tải trang, nhân vật bắt đầu ở làng với vết thương đã ghi. Trạng thái đối thủ và vị trí giữa lượt sống trong bộ nhớ. Lượt tập mượn sinh mệnh và 10 linh lực. Bãi thử độc lập tiếp tục giữ các lựa chọn 0.3.5d–h.
+
+0.3.5h cung cấp tư thế né, trúng và gục mới cho Thanh Vân mặc Lữ khách. Hai ngoại hình còn lại và Lam Ngọc Pháp Y dùng atlas tương ứng hiện có để giữ đúng trang phục. Tuần rừng dùng khung bước và góc sau của quái do các phiên trước tạo. Địa hình giữ bố cục bản chính.

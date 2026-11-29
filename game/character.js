@@ -17,8 +17,9 @@ export function character(s) {
   const owned=inventory(s);
   const equipped=Object.values(s.equipped).filter(id=>owned.includes(id)).map(id=>items[id]);
   const bonus=stat=>equipped.filter(item=>item.stat===stat).reduce((sum,item)=>sum+item.power,0);
+  const hp=26+(level-1)*5+(attributes['Thể chất']-1)*2+realm.hp;
   return { ...resources, spirit:Math.max(0,resources.spirit), level, attributes,
-    hp:26+(level-1)*5+(attributes['Thể chất']-1)*2+realm.hp,
+    hp,currentHp:Math.max(0,hp-(s.groveProgress?.injury??0)),maxSpirit:resources.spirit+s.spent,
     attack:5+(level-1)*3+Math.floor((attributes['Năng lực']+attributes['Ý chí']-2)/2)+bonus('Công kích'),
     defense:2+(level-1)+Math.floor((attributes['Thể chất']-1)/2)+bonus('Phòng ngự')+realm.defense,
     wardBonus:wardInheritanceBonus(s),

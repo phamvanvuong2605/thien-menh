@@ -4,6 +4,8 @@ import {expireStatuses,movementFactor,statusTime} from './grove-status.js';
 import {inThreat,nextPatternId,preparePattern} from './grove-threat.js';
 import {paceGroveFoe,seekGroveFoe} from './grove-pursuit.js';
 import {plantGrove} from './grove-kinematics.js';
+import {duelInvulnerable} from './grove-duel-motion.js';
+import {patrolFoe} from './grove-patrol.js';
 
 const tell=(field,kind,at,more)=>field.events.push({kind,x:at.x,y:at.y,...more});
 const patrolOffsets={wolf:[30,-22],wraith:[36,17],elite:[24,13],king:[0,0]};
@@ -36,16 +38,18 @@ function pursue(field,foe,enemy,dt,speed){
   const {side}=foe.detour;
   move(foe,vector(direct.x-side*direct.y*1.25,direct.y+side*direct.x*1.25),stride,field);
 }
-function contact(field,foe,enemy,wind,bonus){
+function contact(field,foe,enemy,wind,bonus,reached=true){
   const {hero,time}=field;
   const reachable=wind.shape==='ring'||clearGroveLine(foe,hero);
-  const arrived=!wind.mouth||metric(foe,wind.landing)<21;
+  const arrived=reached&&(!wind.mouth||metric(foe,wind.landing)<21);
   // A dash that left the marked area also counts when its invulnerability just expired.
   const threatHits=reachable&&arrived&&inThreat(wind,hero);
-  if(!threatHits||hero.dash){
+  const dodging=field.integrated?duelInvulnerable(hero.dash,time):hero.dash;
+  if(!threatHits||dodging){
     const dodge=hero.lastDash;
-    if(dodge&&dodge.time>=wind.start&&((hero.dash&&threatHits)||reachable&&arrived&&inThreat(wind,dodge.origin))){
-      hero.counter=time+1.15;
+    if(dodge&&dodge.time>=wind.start&&((dodging&&threatHits)||!threatHits&&reachable&&arrived&&inThreat(wind,dodge.origin))){
+      hero.counter=time+(field.integrated?1.08:1.15);
+      if(field.integrated)hero.counterTarget=foe.id;
       tell(field,'counter-open',hero);
     }
     if(foe.id==='wolf'||foe.id==='elite')foe.strafe=time+.36;
@@ -55,9 +59,10 @@ function contact(field,foe,enemy,wind,bonus){
   const power=Math.max(1,Math.round(enemy.attack+bonus-hero.defense));
   const amount=Math.max(1,Math.ceil(power*(guarded?groveSkills.ward.multiplier:1)));
   hero.hp=Math.max(0,hero.hp-amount);hero.hit=time+.17;
+  if(field.integrated)hero.hitUntil=time+.17;
   tell(field,'hurt',hero,{amount,heavy:wind.heavy&&!guarded});
   if(guarded)tell(field,'ward-hit',hero,{amount:power-amount});
-  if(!hero.hp){field.outcome='defeat';tell(field,'fallen',hero);}
+  if(!hero.hp){hero.fallenAt=time;field.outcome='defeat';tell(field,'fallen',hero);}
   return true;
 }
 
@@ -99,6 +104,7 @@ function advancePattern(field,foe,enemy,dt,speed){
 function beginAttack(field,foe,enemy,pattern){
   face(foe,direction(foe,field.hero));
   foe.wind=preparePattern(foe,field.hero,field.time,pattern);
+  if(field.integrated)foe.wind.authored=true;
   foe.attackPose=foe.wind;
   tell(field,'warning',foe,{name:foe.wind.name,enemy:enemy.name});
 }
@@ -108,6 +114,10 @@ export function enemyTurn(field,foe,dt){
   const enemy=groveEnemies[foe.id],{hero,time}=field,distance=metric(hero,foe);
   foe.move=false;foe.running=false;
   expireStatuses(foe,time);
+  if(field.integrated&&(foe.id==='wolf'||foe.id==='wraith')){
+    patrolFoe(field,foe,dt,contact,tell);
+    return;
+  }
   if(statusTime(foe,'stun',time)&&foe.wind?.interruptible!==false){
     if(field.reconstruct)plantGrove(foe);
     return;
