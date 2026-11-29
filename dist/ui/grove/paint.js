@@ -21,6 +21,9 @@ export function warmGrove(style,outfit,peaceful=false,kind='patrol'){
     for(const id of groveEncounters[kind].foes){
       const name=groveEnemies[id].art;
       asset(name);asset(name+'-stride');
+      asset(name+'-attacks');
+      if(id==='wolf'||id==='wraith')asset(name+'-life');
+      if(id!=='wolf')asset(name+'-fall');
     }
     heroAtlas(style,outfit);heroAtlas(style,outfit,'-defense');heroAtlas(style,outfit,'-combo');heroAtlas(style,outfit,'-spells');heroAtlas(style,outfit,'-follow');
   }
@@ -45,7 +48,7 @@ function pose(ctx,img,type,frame,mirror){
   ctx.restore();
   return true;
 }
-function actor(ctx,entity,f,appearance,clock,animated,time,sample){
+function actor(ctx,entity,f,appearance,clock,animated,time,sample,fallAge){
   const hero=entity===f.hero;
   if(hero){
     const {style,outfit}=appearance;
@@ -60,17 +63,18 @@ function actor(ctx,entity,f,appearance,clock,animated,time,sample){
     }
   }else{
     const name=groveEnemies[entity.id].art;
-    const motion=foeCombatCel(entity,time,sample.gait);
-    const stride=motion.motion?asset(name+'-stride'):null;
-    const hasStride=stride&&ready(stride);
-    const img=hasStride?stride:asset(name);
+    const motion=foeCombatCel(entity,time,sample.gait,fallAge,animated);
+    const suffix=motion.attack?'-attacks':motion.life?'-life':motion.fall?'-fall':motion.motion?'-stride':'';
+    const cel=asset(name+suffix);
+    const hasCel=ready(cel);
+    const img=hasCel?cel:asset(name);
     shadow(ctx,entity.radius*1.4,9,.84);
-    const frame=hasStride?motion.frame:motion.motion?0:motion.frame;
+    const frame=hasCel?motion.frame:entity.wind?2:!entity.hp||entity.hit>time?1:0;
     if(animated&&entity.recoil){
       const scale=Math.max(0,1-(f.time-entity.recoil.at)/.12)*entity.recoil.force;
       ctx.translate(entity.recoil.face.x*scale,entity.recoil.face.y*scale*.72);
     }
-    pose(ctx,img,entity.id,frame,entity.face.x>0);
+    pose(ctx,img,entity.id,frame,entity.mirror??(entity.face.x>0));
   }
 }
 function prop(ctx,entity,hero){
@@ -81,23 +85,24 @@ function prop(ctx,entity,hero){
   if(entity.y>hero.y&&Math.abs(hero.x-entity.x)<entity.w*.35&&entity.y-hero.y<h*.79)ctx.globalAlpha=.40;
   ctx.drawImage(img,-entity.w/2,-h,entity.w,h);
 }
-function enemyHealth(ctx,foe,f){
+function enemyHealth(ctx,foe,f,position){
   const w=foe.radius<30?60:76;
-  const y=foe.y-(cell[foe.id][2]-12);
+  const y=position.y-(cell[foe.id][2]-12);
   const selected=f.target===foe.id;
   if (!selected&&!foe.wind&&foe.hp===foe.maxHp&&metric(foe,f.hero)>168)return;
   ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.textBaseline='bottom';
-  ctx.strokeStyle='#14201b';ctx.lineWidth=3;ctx.strokeText(groveEnemies[foe.id].name,foe.x,y);
-  ctx.fillStyle=selected?'#f6e1a5':'#f8f4de';ctx.fillText(groveEnemies[foe.id].name,foe.x,y);
-  ctx.fillStyle='#191e18';ctx.fillRect(foe.x-w/2,y+4,w,5);
-  ctx.fillStyle=selected?'#f39269':'#ca756c';ctx.fillRect(foe.x-w/2+1,y+5,(w-2)*foe.hp/foe.maxHp,3);
+  ctx.strokeStyle='#14201b';ctx.lineWidth=3;ctx.strokeText(groveEnemies[foe.id].name,position.x,y);
+  ctx.fillStyle=selected?'#f6e1a5':'#f8f4de';ctx.fillText(groveEnemies[foe.id].name,position.x,y);
+  ctx.fillStyle='#191e18';ctx.fillRect(position.x-w/2,y+4,w,5);
+  ctx.fillStyle=selected?'#f39269':'#ca756c';ctx.fillRect(position.x-w/2+1,y+5,(w-2)*foe.hp/foe.maxHp,3);
 }
 export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail){
   const {scale,left,top}=camera;
   ctx.fillStyle='#132820';ctx.fillRect(0,0,width,height);
   ctx.save();ctx.translate(left,top);ctx.scale(scale,scale);
+  const sample=detail.sample??(entity=>entity);
   drawArenaGround(ctx,clock,detail);
-  if(!detail.spots){groundMarks(ctx,f);spellMarks(ctx,f,detail.aim,detail);}
+  if(!detail.spots){groundMarks(ctx,f,sample);spellMarks(ctx,f,detail.aim,detail);}
   if(detail.full&&detail.animated){
     for(const ghost of vfx.filter(v=>v.kind==='afterimage')){
       ctx.save();ctx.translate(ghost.x,ghost.y);
@@ -107,7 +112,6 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
     }
   }
   const units=[...groveTrees,...(detail.spots??[]),...f.foes.filter(foe=>foe.hp||vfx.some(v=>v.kind==='defeat'&&v.id===foe.id)),f.hero];
-  const sample=detail.sample??(entity=>entity);
   const layers=units.map(entity=>({entity,position:sample(entity)}));
   for(const {entity,position} of layers.sort((a,b)=>a.position.y-b.position.y)){
     const groundX=position.x*scale+left,groundY=position.y*scale+top;
@@ -116,13 +120,15 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
     if(typeof entity.known==='boolean')drawEncounter(ctx,entity,metric(entity,f.hero)<100,clock,detail);
     else if(entity.art)prop(ctx,entity,f.hero);
     else{
-      if (!entity.hp&&entity!==f.hero)ctx.globalAlpha=Math.max(.12,.85-(clock-vfx.find(v=>v.kind==='defeat'&&v.id===entity.id).stamp)*1.5);
-      actor(ctx,entity,f,appearance,clock,detail.animated,detail.poseTime?.(entity)??f.time,position);
+      const fall=!entity.hp&&entity!==f.hero?vfx.find(v=>v.kind==='defeat'&&v.id===entity.id):null;
+      const fallAge=fall?clock-fall.stamp:undefined;
+      if(fall)ctx.globalAlpha=Math.min(1,Math.max(.08,(.92-fallAge)*2.5));
+      actor(ctx,entity,f,appearance,clock,detail.animated,detail.poseTime?.(entity)??f.time,position,fallAge);
     }
     ctx.restore();
   }
-  if(!detail.spots)rootedMarks(ctx,f,detail.animated?clock:0);
-  for(const foe of f.foes)if(foe.hp)enemyHealth(ctx,foe,f);
+  if(!detail.spots)rootedMarks(ctx,f,detail.animated?clock:0,sample);
+  for(const foe of f.foes)if(foe.hp)enemyHealth(ctx,foe,f,sample(foe));
   if(!detail.spots)combatEffects(ctx,f,vfx,clock,detail);
   ctx.restore();
   const vignette=ctx.createRadialGradient(width*.50,height*.46,Math.min(width,height)*.30,width*.50,height*.46,Math.max(width,height)*.68);

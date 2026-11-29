@@ -1,5 +1,5 @@
 import {enemyTurn} from './grove-ai.js';
-import {applyStatus,expireStatuses} from './grove-status.js';
+import {applyStatus,expireStatuses,statusTime} from './grove-status.js';
 import {groveCombo,groveComboWindow,groveEncounters,groveEnemies,groveSkills} from './content.js';
 import {clearGroveLine,direction,groveStart,metric,stepGrove,vector,walkableGrove} from './grove-map.js';
 
@@ -18,7 +18,7 @@ export function createGroveFight(stats,kind='patrol'){
       const details=groveEnemies[id];
       return {
       id,...details.start,hp:details.hp,maxHp:details.hp,radius:details.radius,face:{x:-1,y:1},
-      wind:null,lunge:0,hop:0,ready:0,status:{},hit:0,move:false,gait:0,phase:1,attacks:0,strafe:0,exposed:0};
+      wind:null,ready:0,status:{},hit:0,move:false,gait:0,phase:1,attacks:0,strafe:0,exposed:0};
     })
   };
 }
@@ -36,16 +36,23 @@ export function cycleGroveTarget(f){
 function effect(f,kind,where,more={}){
   f.events.push({kind,x:where.x,y:where.y,...more});
 }
-function hitFoe(f,foe,power,heavy=false){
+export const groveExposed=(foe,time)=>time>=foe.opens&&foe.exposed>time;
+export const groveGuarded=(foe,time)=>!!groveEnemies[foe.id].guard&&!groveExposed(foe,time)&&
+  !statusTime(foe,'stun',time);
+function hitFoe(f,foe,power,heavy=false,counter=false){
   if(foe.hp<=0)return;
-  power+=foe.exposed>f.time?2:0;
+  const bearing=direction(foe,f.hero);
+  const guarded=groveGuarded(foe,f.time)&&!counter&&bearing.x*foe.face.x+bearing.y*foe.face.y>-.16;
+  if(guarded)power=Math.max(1,Math.round(power*groveEnemies[foe.id].guard));
+  if(groveExposed(foe,f.time))power+=2;
   foe.hp=Math.max(0,foe.hp-power);
   foe.hit=f.time+.20;
   foe.recoil={at:f.time,face:direction(f.hero,foe),force:heavy?5:2.5};
-  effect(f,'hit',foe,{id:foe.id,amount:power,heavy,face:foe.recoil.face});
+  effect(f,'hit',foe,{id:foe.id,amount:power,heavy,guarded,face:foe.recoil.face});
   if(!foe.hp){
     effect(f,'defeat',foe,{id:foe.id});
     foe.wind=null;
+    foe.attackPose=null;foe.fallenAt=f.time;
     foe.move=false;
     if(f.target===foe.id)f.target='';
     if(!alive(f).length){f.outcome='victory';effect(f,'victory',f.hero);}
@@ -148,7 +155,7 @@ function swordImpact(f,a){
   const counter=hits.length&&h.counter>f.time;
   if(counter){h.counter=0;effect(f,'counter',hits[0]);}
   for(const [index,foe] of hits.entries()){
-    hitFoe(f,foe,damage(h.attack+swing.bonus+(counter&&index===0?4:0),groveEnemies[foe.id].defense),cleave||a.index===2||!!counter);
+    hitFoe(f,foe,damage(h.attack+swing.bonus+(counter&&index===0?4:0),groveEnemies[foe.id].defense),cleave||a.index===2||!!counter,!!counter&&index===0);
   }
 }
 function groundImpact(f,a){
@@ -156,14 +163,15 @@ function groundImpact(f,a){
   effect(f,a.id,point,{radius:skill.radius,heavy:true});
   for(const foe of alive(f)){
     if(metric(point,foe)>skill.radius+foe.radius*.20||!clearGroveLine(point,foe))continue;
+    const enemy=groveEnemies[foe.id];
     if(skill.stun&&foe.wind?.interruptible!==false){
-      const end=applyStatus(foe,'stun',f.time,skill.stun);
+      const end=applyStatus(foe,'stun',f.time,skill.stun*enemy.stunScale);
       if(foe.wind)effect(f,'interrupt',foe);
-      foe.wind=null;foe.hop=0;foe.lunge=0;foe.move=false;
+      foe.wind=null;foe.attackPose=null;foe.retreatUntil=0;foe.move=false;
       foe.ready=Math.max(foe.ready,end+.18);
     }
-    if(skill.slow)applyStatus(foe,'slow',f.time,skill.slow);
-    hitFoe(f,foe,damage(f.hero.attack+skill.bonus,groveEnemies[foe.id].defense),a.id==='thunder');
+    if(skill.slow)applyStatus(foe,'slow',f.time,skill.slow*enemy.slowScale);
+    hitFoe(f,foe,damage(f.hero.attack+skill.bonus,enemy.defense),a.id==='thunder');
   }
 }
 function resolveAttack(f){

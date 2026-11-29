@@ -4,16 +4,18 @@ import {statusTime} from '../../game/grove-status.js';
 import {pool} from '../world/lighting.js';
 const angle=face=>Math.atan2(face.y*.72,face.x);
 
-export function groundMarks(ctx,f){
+export function groundMarks(ctx,f,sample=foe=>foe){
   for(const foe of f.foes){
     if(!foe.hp)continue;
     if(f.target===foe.id){
-      ctx.beginPath();ctx.ellipse(foe.x,foe.y,foe.radius+9,foe.radius*.40,0,0,Math.PI*2);
+      const {x,y}=sample(foe);
+      ctx.beginPath();ctx.ellipse(x,y,foe.radius+9,foe.radius*.40,0,0,Math.PI*2);
       ctx.strokeStyle='#f5d899';ctx.lineWidth=2;ctx.stroke();
     }
     if(!foe.wind)continue;
     const wind=foe.wind,{point,origin,radius,inner,shape}=wind;
-    const progress=Math.min(1,(f.time-wind.start)/(wind.ends-wind.start));
+    const start=wind.index?wind.start+wind.marks[wind.index-1]:wind.start;
+    const progress=Math.max(0,Math.min(1,(f.time-start)/(wind.ends-start)));
     ctx.save();
     ctx.fillStyle='#bf403c'+Math.round(76+progress*78).toString(16);
     ctx.strokeStyle=wind.interruptible?'#ffb39c':'#ffdb92';ctx.lineWidth=2.6;
@@ -25,6 +27,11 @@ export function groundMarks(ctx,f){
       ctx.roundRect(-radius,-radius,length+2*radius,2*radius,radius);
       ctx.fill();ctx.stroke();
       ctx.strokeStyle='#fff0b0';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(length*progress,0);ctx.stroke();
+    }else if(shape==='arc'){
+      ctx.translate(point.x,point.y);ctx.scale(1,.72);
+      ctx.rotate(Math.atan2(wind.face.y,wind.face.x));
+      ctx.moveTo(0,0);ctx.arc(0,0,radius,-wind.half,wind.half);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.strokeStyle='#fff0b0';ctx.beginPath();ctx.arc(0,0,radius-4,-wind.half,-wind.half+2*wind.half*progress);ctx.stroke();
     }else{
       ctx.ellipse(point.x,point.y,radius,radius*.72,0,0,Math.PI*2);
       if(inner){
@@ -83,11 +90,31 @@ function ring(ctx,x,y,r,alpha,color){
   ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=2;
   ctx.beginPath();ctx.ellipse(x,y,r,r*.55,0,0,Math.PI*2);ctx.stroke();ctx.restore();
 }
+function enemyImpact(ctx,event,p,alpha,{animated,full}){
+  const {x,y,radius,impact}=event;
+  if(!impact)return;
+  const earth=impact==='earth',spread=animated?.30+p*.70:.75;
+  if(impact!=='sweep')ring(ctx,x,y,radius*spread,.70*alpha,'#f3bd87');
+  if(!full)return;
+  if(earth)pool(ctx,x,y,radius*spread,radius*.48*spread,'#d19e6b',.33*alpha);
+  if(!animated)return;
+  ctx.save();ctx.globalAlpha=.65*alpha;
+  for(let i=0;i<(earth?12:5);i++){
+    const a=i*2.399+event.part;
+    const r=radius*spread*(.45+(i%4)*.16);
+    const hor=Math.cos(a)*r,ver=Math.sin(a)*r*.60;
+    ctx.fillStyle=i%2?'#cbae78':'#77995d';
+    ctx.beginPath();ctx.ellipse(x+hor,y+ver-(5+i%5)*Math.sin(p*Math.PI),2+i%3,1.4,a,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
+}
 export function effectDuration(kind){
   if(kind==='afterimage')return .24;
   if(kind==='thunder')return .54;
   if(kind==='frost')return .74;
-  return ['hit','hurt','defeat'].includes(kind)?.64:.32;
+  if(kind==='defeat')return .92;
+  if(kind==='enemy-contact')return .43;
+  return ['hit','hurt'].includes(kind)?.64:.32;
 }
 export function combatEffects(ctx,f,events,clock,{animated,full}){
   const h=f.hero;
@@ -130,11 +157,12 @@ export function combatEffects(ctx,f,events,clock,{animated,full}){
     if(kind==='ready-hit'&&full&&event.id==='strike')ring(ctx,x,y-19,24,.37*alpha,'#f0e2b3');
     if(kind==='cast'&&full)pool(ctx,x,y-43,65,48,'#a4fce3',.50*alpha);
     if(kind==='dash'&&animated&&full)pool(ctx,x,y-4,53+34*p,10+8*p,'#e2c99a',.35*alpha);
-    if(kind==='enemy-swipe'&&full)pool(ctx,x,y,event.heavy?80:53,event.heavy?57:33,'#f18b64',.52*alpha);
+    if(kind==='enemy-contact')enemyImpact(ctx,event,p,alpha,{animated,full});
     if(kind!=='hit'&&kind!=='hurt')continue;
-    const hue=kind==='hurt'?'#ff9b7f':'#fbdfa1';
+    const hue=kind==='hurt'?'#ff9b7f':event.guarded?'#d2ded5':'#fbdfa1';
     if(full)pool(ctx,x,y-37,event.heavy?48:37,event.heavy?33:27,hue,(event.heavy?.64:.50)*alpha);
-    if(event.heavy)ring(ctx,x,y-6,animated?22+46*p:41,.65*alpha,'#e8d0a0');
+    if(event.guarded)ring(ctx,x,y-22,21,.82*alpha,'#a8c5bb');
+    if(event.heavy&&!event.guarded)ring(ctx,x,y-6,animated?22+46*p:41,.65*alpha,'#e8d0a0');
     ctx.save();ctx.globalAlpha=Math.min(1,alpha*1.7);
     if(animated&&full){
       ctx.strokeStyle=hue;ctx.lineWidth=2;

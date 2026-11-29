@@ -37,7 +37,7 @@ function simulate(stats,enemy,style){
     const {[0]:foe}=f.foes.filter(unit=>unit.hp).sort((a,b)=>metric(a,f.hero)-metric(b,f.hero));
     const to=direction(f.hero,foe),distance=metric(f.hero,foe);
     let move=calm;
-    if(!f.auto){
+    if(style!=='auto'){
       targetGrove(f,foe.id);
       const threat=f.foes.find(unit=>unit.wind&&unit.wind.ends-f.time<.18&&inThreat(unit.wind,f.hero));
       if(threat){

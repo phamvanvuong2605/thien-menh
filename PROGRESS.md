@@ -279,3 +279,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Đã kiểm tra từng atlas trên nền rừng và dựng clip Canvas bốn đối thủ. Trận thử có bước đi, lấy đà, đòn va chạm, khoảnh khắc né, thu thế và thất bại. Cảnh quay dùng tình huống dàn dựng để thấy đủ 11 đòn và giai đoạn II.
 - Relay Sites hết thời gian chờ trên cổng 4173. Đã dùng bộ kiểm thử logic, tích hợp DOM và kết xuất Canvas ngoại tuyến. Chưa xác minh bố cục, độ mượt hay thao tác trên trình duyệt thật.
 - 133 kiểm thử đạt ở múi giờ mặc định và Asia/Bangkok. Sát thương thực nhận của Phàm Nhân cấp 3 khớp các dải thử. Lượt tuần cấp 1 thắng với 0 linh lực bằng tay và tự chiến. Thời lượng tối ưu ngắn hơn dải thiết kế, kết quả chi tiết nằm trong BALANCE.md.
+
+## 0.3.5d · Mốc 4 · Bản dựng
+
+- Bản dựng tĩnh hoàn thành. Tích hợp DOM và Canvas chạy qua chọn mục tiêu, phím võ học, chặn phím trong cửa sổ nhập, điều khiển thủ công, thưởng và về làng.
+- Clip ngoại tuyến dài 23,8 giây lưu tại `work/v035d-bon-doi-thu.mp4`. Đã kết xuất thêm ảnh dọc 390 × 844. Sai khác giữa mô phỏng và thao tác trực tiếp vẫn cần số liệu trình duyệt có quyền.
