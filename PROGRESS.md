@@ -290,3 +290,10 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Mốc khôi phục `pre-v0.3.5e` tại `a11aad0`. Đọc các mô-đun vòng lặp, điều khiển, AI, va chạm, kỹ năng, tài sản, camera và giao diện. 133 bài đối chứng đạt.
 - Xác định các đường mã chuyển vận tốc tức thời, trượt theo trục, ghép tư thế 98/106 px, recoil lệch điểm chân và camera lấy đe dọa ở thời điểm khác với chân. Bảng kiểm toán trong COMBAT_DESIGN.md.
 - Xác nhận có Blender 4.3.2 và dữ liệu hiện có là sprite. Sites relay cổng 4173 vẫn hết thời gian chờ.
+
+## 0.3.5e · Mốc B · Trận thử Thanh Vân và Thanh Lang
+
+- Bãi thử độc lập có hai chế độ dùng cùng Thanh Vân cấp 1, Mộc Kiếm, điểm bắt đầu và đòn vồ của Thanh Lang. Có chạy mẫu, nút thử lại, chạm để đi hoặc chọn mục tiêu, và phép thử với hai đối thủ. Kết quả chỉ giữ trong bộ nhớ.
+- Thay chuyển vận tốc tức thời bằng điều chỉnh vận tốc có giới hạn. Quét đĩa chân theo đoạn ngắn, chiếu phần vận tốc hướng vào vật cản lên tiếp tuyến và neo chân lúc chuẩn bị. Sói chậm dần khi vào tầm, có ngưỡng vào/ra khác nhau, giữ hướng vòng khi thực sự bị cản.
+- Thanh Vân có tám tư thế vẽ riêng cho hai hướng vung kiếm, căn theo độ cao dáng đi. Thanh Lang có bốn tư thế chạy nhìn trước và bốn nhìn sau. Tư thế ra đòn, va chạm và thu thế bám thời gian mô phỏng. Phản ứng trúng dùng tư thế và dừng riêng đối tượng.
+- Số đo cùng chuỗi phím ở 120 Hz cho thấy bước đổi vận tốc lớn nhất từ 243,24 xuống 36,67 đơn vị/giây. Bước đầu phản hồi 21,67 đơn vị/giây và phanh sau khi nhả phím thêm 2,68 đơn vị. Hai bản đều không có đĩa chân chồng ở kịch bản mẫu.

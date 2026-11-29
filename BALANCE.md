@@ -116,3 +116,9 @@ Sát thương quái lấy `max(1, round(công kích + hệ số đòn − phòng
 | Phàm Nhân 3, chờ khe phản công | 1,9 s | 4,1 s | 7,5 s | 11,8 s | 4,9 s |
 
 Mô phỏng tự chiến thường cấp 1 thắng lượt tuần với 16/26 HP và 0 linh lực, cấp 2 thua Vương khi đứng trong nhiều đòn. Luyện Khí cấp 3 phối hợp Kiếm Khí và kiếm thường thắng lượt tuần với 40/40 HP và dùng 4 linh lực. Thời lượng đo được vẫn ngắn hơn các dải tham chiếu 5–10 / 8–15 / 15–30 / 30–60 giây. Dữ liệu này đo kịch bản định sẵn trên vòng lặp 60 Hz. Khả năng đọc hình báo, tỷ lệ trúng và thời lượng của người chơi thật chưa có số đo.
+
+## 0.3.5e · Cân bằng ở nguyên mẫu
+
+Bãi thử dùng Phàm Nhân cấp 1 với 26 HP, 11 công kích, 2 phòng ngự và 0 linh lực. Hai chế độ dùng cùng 25 HP của Thanh Lang và 40 HP của Trúc Lâm Yêu trong phép thử hai đối thủ. Giảm tầm ba thế kiếm nguyên mẫu xuống 66 / 72 / 79 đơn vị trước khi tính bán kính thân đích. Tư thế đánh có bước tiến ngắn. Đòn thứ ba hoặc phản công đúng lúc có thể cắt pha chuẩn bị của Thanh Lang.
+
+Chạy `node tools/grove-benchmark.js` để đối chiếu cùng kịch bản. Lượt một đối thủ kết thúc sau 3,23 giây ở đối chứng và 3,41 giây ở nguyên mẫu, cả hai còn 21/26 HP. Lượt hai đối thủ kết thúc sau 6,65 và 6,88 giây, cả hai còn 15/26 HP. Đây là thời lượng của kịch bản thử cố định, chưa phải phân bố thời lượng người chơi.

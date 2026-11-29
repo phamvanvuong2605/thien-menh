@@ -70,3 +70,9 @@ Tinh Anh và Vương thủ thế ở phía trước. Đánh sau lưng, phản c�
 | Tư thế và va chạm | Nhân vật chuyển từ ô đi 98 px sang ô đánh 106 px. Thanh Lang chạy luân phiên hai tư thế, đòn có bốn tư thế riêng. Mốc chạm đòn đã đi riêng với FPS. Tầm kiếm hiện lấy từ cung đất 92–112 đơn vị. Recoil dịch ảnh thêm vài px sau khi đã nội suy điểm chân. |
 | Dựng cảnh, chiều sâu và HUD | `paint.js` vẽ Canvas theo vị trí chân, còn đòn báo và HUD DOM tách riêng. Cảnh chiến đấu là một ảnh nền có bãi tròn với bảy vật cản sprite. Lối dạo có nền, dấu khám phá và hình học riêng. Đổi cảnh chơi giữ qua vòng đời đã có trong `app.js`. |
 | Input và hiệu năng | Scene tách sự kiện DOM và frame nhưng đọc kích thước khung mỗi lần vẽ, tạo vignette mỗi frame và chọn mục tiêu chuột theo vị trí mô phỏng mới nhất. `fx-pool.js` có giới hạn hiệu ứng. Kiểm tra các chi phí này trên khung thử trước khi đổi các scene thật. |
+
+### Bãi thử 0.3.5e
+
+`benchmarkFight` tạo hai tình huống cùng đầu vào từ trạng thái mới, rồi bật cờ `reconstruct` chỉ cho nguyên mẫu. Trang bãi thử không nạp vòng đời App hoặc mô-đun giao dịch. Bản đối chứng giữ vận tốc, tầm kiếm và tư thế 0.3.5d trong cùng tình huống.
+
+Nguyên mẫu dùng vận tốc chuẩn hóa theo tỷ lệ isometric. Quét đĩa chân xử lý mép bãi, đá, cây và thân sống. Khi vướng, chiếu bước lên tiếp tuyến, dùng đoạn ngắn hợp lệ nếu không trượt được. AI phân biệt đuổi, giảm tốc vào tầm, thủ thế và quay về. Đòn cận chiến xác nhận hướng, tầm và đường nhìn tại mốc chạm. Kiếm thường bước vào trong lúc ra đòn; nhận đòn mạnh có thể ngắt Thanh Lang đang lấy đà. Camera dùng cùng thời điểm lấy mẫu với chân. Hit-stop giữ riêng tư thế Thanh Vân trong 42 ms.

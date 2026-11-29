@@ -21,7 +21,8 @@ export function groveEntrance(s){
     button('Vào bãi giao chiến','grove-enter',equipped?'':'disabled')+button('Võ học','nav','data-target="martial"')+button('Luyện tập','grove-practice','title="Dùng kiếm và 10 linh lực mượn. Lượt tập không phát thưởng."')+
     '</div><details class="grove-challenges"><summary>Thử thách ở bãi trúc</summary>'+
     '<p>Hạ Thanh Lang và Trúc Lâm Yêu để mở Tinh Anh. Hạ Tinh Anh để gặp Thanh Lang Vương.</p><div class="row-actions">'+
-    challenge('elite')+challenge('king')+'</div></details></div></div></article>';
+    challenge('elite')+challenge('king')+'</div></details>'+
+    '<p><a href="/combat-sandbox.html">Mở bãi thử chiến đấu</a></p></div></div></article>';
 }
 
 const effectTag=id=>{

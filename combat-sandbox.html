@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101f1a">
+<title>Bãi thử chiến đấu · Thiên Mệnh</title>
+<link rel="icon" href="/assets/crest.svg">
+<link rel="stylesheet" href="/ui/grove/sandbox.css">
+</head>
+<body>
+<main id="sandbox">
+  <header class="bench-header">
+    <a href="/" class="bench-home">Thiên Mệnh</a>
+    <h1>Bãi thử chiến đấu</h1>
+    <div class="bench-controls" role="group" aria-label="Phiên bản so sánh">
+      <button type="button" data-version="old" aria-pressed="false">0.3.5d</button>
+      <button type="button" data-version="new" aria-pressed="true">Nguyên mẫu</button>
+    </div>
+  </header>
+  <div class="bench-stage">
+    <canvas tabindex="0" aria-label="Bãi chiến đấu Thanh Trúc Lâm. WASD để di chuyển, 1 để đánh và Space để né."></canvas>
+    <div class="bench-vitals">
+      <div>
+        <b>Thanh Vân</b>
+        <small>Mộc Kiếm</small>
+        <progress data-player-hp aria-label="Sinh mệnh Thanh Vân" value="26" max="26"></progress>
+        <span data-player-health>26 / 26</span>
+      </div>
+      <div>
+        <b data-enemy-name>Thanh Lang</b>
+        <small data-enemy-tell>Phàm Nhân · Lượt thử</small>
+        <progress data-enemy-hp aria-label="Sinh mệnh đối thủ" value="25" max="25"></progress>
+        <span data-enemy-health>25 / 25</span>
+      </div>
+    </div>
+    <p class="bench-status" data-status role="status" hidden></p>
+    <div class="bench-actions">
+      <div class="bench-direction" aria-label="Hướng di chuyển">
+        <button type="button" data-dir="up" aria-label="Đi lên">↑</button>
+        <button type="button" data-dir="left" aria-label="Đi trái">←</button>
+        <button type="button" data-dir="down" aria-label="Đi xuống">↓</button>
+        <button type="button" data-dir="right" aria-label="Đi phải">→</button>
+      </div>
+      <div class="bench-skills">
+        <button type="button" data-skill="strike"><svg aria-hidden="true"><use href="/assets/glyphs.svg#slot-weapon"></use></svg><span>Kiếm kích</span><kbd>1</kbd></button>
+        <button type="button" data-skill="dash"><svg aria-hidden="true"><use href="/assets/glyphs.svg#martial-dash"></use></svg><span>Thanh Vân Bộ</span><kbd>Space</kbd></button>
+      </div>
+    </div>
+  </div>
+  <footer class="bench-footer">
+    <div class="bench-controls">
+      <button type="button" data-control="reset">Thử lại</button>
+      <button type="button" data-control="demo">Chạy mẫu</button>
+      <button type="button" data-control="overview" aria-pressed="false">Toàn cảnh</button>
+      <label><input type="checkbox" data-duo> Hai đối thủ</label>
+    </div>
+    <details>
+      <summary>Điều khiển và số đo</summary>
+      <p>WASD hoặc chạm đất để đi. Chạm quái để chọn. Bấm 1 tiếp khi kiếm đã chạm để nối đòn. Dùng Space và phím hướng để rời dấu đỏ. Hai phiên bản khởi đầu cùng vị trí và chỉ số.</p>
+      <dl class="bench-metrics">
+        <div><dt>Khung hình</dt><dd data-fps>—</dd></div>
+        <div><dt>Khoảng khung p95</dt><dd data-interval>—</dd></div>
+        <div><dt>Vẽ Canvas p95</dt><dd data-paint>—</dd></div>
+        <div><dt>Khe chân nhỏ nhất</dt><dd data-gap>—</dd></div>
+      </dl>
+      <p>Đây là lượt thử. Sinh mệnh, chiêu và kết quả chỉ tồn tại trong lần mở trang.</p>
+    </details>
+  </footer>
+</main>
+<script type="module" src="/ui/grove/sandbox.js"></script>
+</body>
+</html>
