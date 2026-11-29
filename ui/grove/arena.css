@@ -29,6 +29,11 @@
 .arena-foes button[aria-pressed=true]{background:#2f3d2de9;border-color:#e9cd8e}
 .arena-foes button:disabled{opacity:.48}
 .arena-foes button>span{font-size:.84rem;color:#f5e0b9;font-weight:600;margin:0 0 .24rem}
+.arena-foes button>.arena-enemy-meta{display:flex;justify-content:space-between;gap:.55rem;font-size:.72rem;color:#b7d2bf;margin:.22rem 0 0;font-weight:400}
+.arena-foes[data-arena-kind=elite] button{border-color:#b99f69}
+.arena-foes[data-arena-kind=king] button{border-color:#d79d72}
+.arena-foes[data-arena-kind=elite] .arena-enemy-meta{color:#ecce8f}
+.arena-foes[data-arena-kind=king] .arena-enemy-meta{color:#f5c99f}
 .arena-foes [data-grove-tell]{font-size:.71rem;min-height:.78rem;line-height:1.12;margin:.21rem 0 0}
 .arena-foes[data-arena-kind=king]{width:min(40vw,550px)}
 .arena-foes[data-arena-kind=king] button{padding:.45rem .82rem;text-align:center}

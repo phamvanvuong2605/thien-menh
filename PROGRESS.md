@@ -265,8 +265,17 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 ## 0.3.5d · Mốc 1 · Chẩn đoán và chuyển động
 
-- Mốc Thanh Lang — 128 kiểm thử đạt. Đã kiểm tra tám khung trên nền rừng, sát thương tại mốc chạm và bước né khỏi dấu vồ.
-
 - Mốc khôi phục `pre-v0.3.5d` trỏ tới `b4aa775`. 125 bài kiểm thử 0.3.5c đã qua trước khi thay đổi.
 - Chẩn đoán thấy đuổi quái thử lại góc né từng bước, viền chọn và thanh máu theo bước vật lý trong khi sprite đã nội suy, và đòn vồ cũ kiểm tra sát thương trước khi thân bắt đầu lao.
 - Bước đi ưu tiên véc-tơ thẳng và chỉ trượt dọc mép khi vướng. Khi hai quái áp sát, mỗi con chọn một sườn. Hướng đi né được giữ ngắn thay vì đổi liên tiếp. Neo chân, chỉ dấu và trạng thái dùng cùng tọa độ trình diễn. 127 bài đạt, gồm kiểm tra hai quái không xuyên bán kính.
+
+## 0.3.5d · Mốc 2 · Thanh Lang
+
+- Tám khung cắn và vồ đã được ghép lên nền rừng để kiểm tra bóng dáng và neo chân. 128 kiểm thử đạt trước khi áp dụng lịch đòn sang ba đối thủ khác, gồm xác nhận sát thương ở mốc chạm và bước né khỏi dấu vồ.
+
+## 0.3.5d · Mốc 3 · Bộ đòn, trạng thái và cân bằng
+
+- Triển khai cấu hình riêng cho 11 đòn, bảng sát thương cấp 1–3, kháng hiệu ứng, thủ thế và cửa sổ sơ hở của Tinh Anh và Vương. Bản lưu, tiến độ mở thử thách và phần thưởng dùng cùng dữ liệu hiện hành.
+- Đã kiểm tra từng atlas trên nền rừng và dựng clip Canvas bốn đối thủ. Trận thử có bước đi, lấy đà, đòn va chạm, khoảnh khắc né, thu thế và thất bại. Cảnh quay dùng tình huống dàn dựng để thấy đủ 11 đòn và giai đoạn II.
+- Relay Sites hết thời gian chờ trên cổng 4173. Đã dùng bộ kiểm thử logic, tích hợp DOM và kết xuất Canvas ngoại tuyến. Chưa xác minh bố cục, độ mượt hay thao tác trên trình duyệt thật.
+- 133 kiểm thử đạt ở múi giờ mặc định và Asia/Bangkok. Sát thương thực nhận của Phàm Nhân cấp 3 khớp các dải thử. Lượt tuần cấp 1 thắng với 0 linh lực bằng tay và tự chiến. Thời lượng tối ưu ngắn hơn dải thiết kế, kết quả chi tiết nằm trong BALANCE.md.

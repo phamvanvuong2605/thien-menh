@@ -687,6 +687,9 @@ test('HUD bãi trúc cập nhật võ học và Q trả quyền điều khiển 
   assert.equal(ui.queryAll('.arena-slot').length,7);
   assert.ok(ui.query('[data-grove-hp]'));
   assert.ok(ui.query('[data-grove-spirit-bar]'));
+  const wolf=ui.query('[data-grove-target="wolf"]');
+  assert.match(wolf.textContent,/Thanh Lang.*Thường · Cấp 1/);
+  assert.equal(wolf.querySelector('[data-grove-foe-health]').textContent,'25 / 25 HP');
   ui.click('[data-grove-auto]');
   assert.equal(ui.query('[data-grove-auto]').getAttribute('aria-pressed'),'true');
   ui.key('q');

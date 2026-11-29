@@ -2,7 +2,7 @@ import {createCombatClock} from './combat-clock.js';
 import {autoLimit,planGroveSkill} from '../../game/grove-auto.js';
 import {statusTime} from '../../game/grove-status.js';
 import {groveEnemies,groveSkills} from '../../game/content.js';
-import {canBufferGrove,canUseGrove,createGroveFight,cycleGroveTarget,groveCastPoint,queueGroveStrike,settleGroveCast,stepGroveFight,takeGroveEvents,targetGrove,useGrove} from '../../game/grove.js';
+import {canBufferGrove,canUseGrove,createGroveFight,cycleGroveTarget,groveCastPoint,groveExposed,groveGuarded,queueGroveStrike,settleGroveCast,stepGroveFight,takeGroveEvents,targetGrove,useGrove} from '../../game/grove.js';
 import {drawGrove,groveCamera,warmGrove} from './paint.js';
 import {createCombatEffects} from './fx-pool.js';
 import {combatFocus} from './framing.js';
@@ -17,6 +17,19 @@ const escapeText=error=>String(error?.message??error);
 function setText(node,text){if(node.textContent!==String(text))node.textContent=text;}
 function setPressed(node,value){
   if(node.getAttribute('aria-pressed')!==String(value))node.setAttribute('aria-pressed',String(value));
+}
+
+function foeTell(foe,time){
+  if(!foe.hp)return '';
+  const wind=foe.wind;
+  if(wind){
+    const count=wind.marks.length;
+    return wind.name+(count>1?' · '+(wind.index+1)+'/'+count:'');
+  }
+  if(foe.phasePoseUntil>time)return 'Giai đoạn II';
+  if(groveExposed(foe,time))return 'Hở thế';
+  if(groveGuarded(foe,time))return 'Thủ thế';
+  return foe.phase===2?'Giai đoạn II':'';
 }
 
 export function mountGrove(root,options){
@@ -34,7 +47,7 @@ export function mountGrove(root,options){
     ({button,id:button.dataset.groveSkill,label:button.querySelector('[data-grove-cooldown]')}));
   const targets=Array.from(root.querySelectorAll('[data-grove-target]'),button=>({
     button,foe:f.foes.find(foe=>foe.id===button.dataset.groveTarget),bar:button.querySelector('progress'),
-    tell:button.querySelector('[data-grove-tell]'),effects:effectFields(button)
+    hp:button.querySelector('[data-grove-foe-health]'),tell:button.querySelector('[data-grove-tell]'),effects:effectFields(button)
   }));
   const heroEffects=effectFields(display('hero-effects'));
   const auto=display('auto'),hp=display('hp'),health=display('health'),spirit=display('spirit');
@@ -181,12 +194,13 @@ export function mountGrove(root,options){
     if(spiritBar.max<h.spirit)spiritBar.max=h.spirit;
     if(spiritBar.value!==h.spirit)spiritBar.value=h.spirit;
     updateAuto();
-    for(const {foe,button,bar,tell,effects:flags} of targets){
+    for(const {foe,button,bar,hp:enemyHp,tell,effects:flags} of targets){
       if(bar.value!==foe.hp)bar.value=foe.hp;
+      setText(enemyHp,foe.hp+' / '+foe.maxHp+' HP');
       button.disabled=!foe.hp||!!f.outcome;
       setPressed(button,f.target===foe.id);
       updateStatuses(flags,foe);
-      setText(tell,foe.wind?.name??(foe.exposed>f.time?'Hở thế':foe.id==='king'&&foe.phase===2?'Giai đoạn II':''));
+      setText(tell,foeTell(foe,f.time));
     }
     for(const {button,id,label} of buttons){
       const remaining=Math.max(0,(h.cooldown[id]??0)-f.time),move=groveSkills[id];

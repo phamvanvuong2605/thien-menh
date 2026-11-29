@@ -42,3 +42,18 @@ Lạc Diệp Trảm vẽ cung trên đất theo cùng góc tấn công, còn tia
 HUD là một lớp trên Canvas với phím trong từng ô chiêu. Q chuyển mục tiêu, Shift chạy. Chọn đối thủ hoặc nhập di chuyển đặt lại tự chiến. Camera kéo nhẹ về mối đe dọa hiện diện. Cảnh người chơi và mối nguy dùng cùng phép chiếu với vùng va chạm.
 
 Lượt tập ở Cổng làng dùng bãi tuần rừng và bảy võ học theo trang bị chiêu đã có. Có thể mượn một thanh kiếm cơ bản và 10 linh lực mỗi lượt. Lượt tập lưu sự kiện vào và ra. Chi phí và chiến lợi phẩm trong lượt tập chỉ nằm trong trạng thái của bãi.
+
+## 0.3.5d · Diễn tiến đòn của đối thủ
+
+Mỗi đòn dùng dữ liệu `groveAttackPatterns` cho tầm bắt đầu, hình báo, thời gian lấy đà, mốc chạm, thu thế và hồi chiêu. AI khóa hướng và vùng báo khi bắt đầu. Bước vật lý tối đa 1/60 giây kiểm tra tâm chân của người chơi ở từng mốc. Hoạt ảnh chọn khung tương ứng với cùng đồng hồ, từ lấy đà, ra đòn, chạm đất đến thu thế. Đòn liên kích kiểm tra hai lần và có thể trượt ở một hoặc cả hai lần.
+
+| Đối thủ | Nhịp và cơ hội đối phó |
+| --- | --- |
+| Thanh Lang | Cắn theo cung ở 450 ms và vồ tới điểm đã đánh dấu ở 620 ms. Rời cung hoặc bước ngang khỏi điểm tiếp đất. |
+| Trúc Lâm Yêu | Quét trước mặt ở 650 ms hoặc giơ hai tay rồi đập quanh thân ở 970 ms. Dấu đỏ báo vùng rễ, bụi và lá xuất hiện khi tay chạm đất. |
+| Thanh Lang Tinh Anh | Vồ nhanh theo đường thẳng ở 740 ms, cắn ở 440 ms và cắn liên hoàn ở 510 và 890 ms. Tinh Anh nhảy lùi khi thu thế. |
+| Thanh Lang Vương | Vồ ở 830 ms, lao Xé Rừng ở 860 ms và cắn Liên Nha ở 630 và 1.050 ms. Sau khi xuống nửa sinh mệnh, Vương gầm và bắt đầu chuỗi mới với Vòng Chấn Sơn ở 1.140 ms. Tâm vòng và phía ngoài vành là hai vùng an toàn. |
+
+Đường lao cắt theo bán kính thân quái tại vật cản. Vồ chỉ gây sát thương nếu thân đã tới gần điểm đáp. Lượt đập còn kiểm tra vật cản giữa hai cơ thể, riêng Vòng Chấn Sơn tác động trên vành. Học cách bước ra vùng báo giúp dành Thanh Vân Bộ cho lúc bị dồn. Né đúng bằng Thanh Vân Bộ vẫn mở cửa sổ phản công 1,15 giây.
+
+Tinh Anh và Vương thủ thế ở phía trước. Đánh sau lưng, phản công sau né hoặc đánh lúc quái choáng vượt qua thủ thế. Đòn hở thế được báo trên khung mục tiêu và cộng 2 sát thương. Thiên Lôi có thể cắt đòn đang chuẩn bị, riêng Vòng Chấn Sơn mang viền vàng và giữ nguyên đòn khi trúng sét. Khung mục tiêu ghi cấp đề xuất, HP hiện tại/tối đa và khống chế đang có hiệu lực.

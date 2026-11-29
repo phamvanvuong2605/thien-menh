@@ -37,18 +37,40 @@ export const groveEnemies={
   wolf:{name:'Thanh Lang',hp:25,attack:6,defense:2,speed:151,aggro:298,
     patterns:['wolfBite','wolfPounce'],lane:-1,stunScale:1,slowScale:1,grade:'Thường · Cấp 1',
     radius:25,art:'wolf',start:{x:475,y:397},xp:35,stone:11},
-  wraith:{name:'Trúc Lâm Yêu',hp:62,attack:13,defense:4,speed:74,aggro:301,reach:109,windup:.82,
-    recovery:1.27,radius:30,art:"wraith",hitRadius:62,start:{x:847,y:342},xp:55,stone:18},
-  elite:{name:'Thanh Lang Tinh Anh',hp:63,attack:12,defense:3,speed:123,aggro:340,reach:90,windup:.52,
-    recovery:1.04,radius:26,hitRadius:43,art:'elite',start:{x:590,y:361},xp:18,stone:8,loot:'charm'},
-  king:{name:'Thanh Lang Vương',hp:119,attack:16,defense:4,speed:112,aggro:384,reach:104,windup:.59,
-    recovery:1.13,radius:34,hitRadius:48,art:'king',start:{x:665,y:345},xp:30,stone:13,loot:'armor'}
+  wraith:{name:'Trúc Lâm Yêu',hp:40,attack:8,defense:4,speed:72,aggro:301,
+    patterns:['wraithSweep','wraithSlam'],lane:1,stunScale:.9,slowScale:.91,grade:'Thường · Cấp 2',
+    radius:30,art:'wraith',start:{x:847,y:342},xp:55,stone:18},
+  elite:{name:'Thanh Lang Tinh Anh',hp:70,attack:10,defense:4,speed:170,aggro:340,
+    patterns:['elitePounce','eliteBite','eliteDouble'],lane:-1,stunScale:.82,slowScale:.80,grade:'Tinh anh · Cấp 3',
+    radius:26,guard:.48,art:'elite',start:{x:590,y:361},xp:18,stone:8,loot:'charm'},
+  king:{name:'Thanh Lang Vương',hp:140,attack:12,defense:6,speed:124,aggro:384,
+    patterns:['kingCharge','kingPounce','kingDouble'],phaseTwo:['kingRing','kingDouble','kingCharge','kingPounce'],
+    lane:-1,stunScale:.68,slowScale:.70,grade:'Thủ lĩnh · Cấp 4',
+    radius:34,guard:.18,art:'king',start:{x:665,y:345},xp:30,stone:13,loot:'armor'}
 };
 // Contact times are measured from the first pose, independent of render rate.
 export const groveAttackPatterns={
   wolfBite:{name:'Cắn',shape:'arc',reach:62,radius:71,half:1.00,windup:.29,marks:[.45],recovery:.35,cooldown:.68,row:0},
   wolfPounce:{name:'Vồ',shape:'circle',reach:119,radius:35,travel:83,mouth:36,windup:.37,marks:[.62],
-    recovery:.42,cooldown:.57,row:1,bonus:1,heavy:true,impact:'landing'}
+    recovery:.42,cooldown:.57,row:1,bonus:1,heavy:true,impact:'landing'},
+  wraithSweep:{name:'Quét tay',shape:'arc',reach:104,radius:111,half:1.25,windup:.47,marks:[.65],
+    recovery:.59,cooldown:1.18,row:0,impact:'sweep'},
+  wraithSlam:{name:'Đập đất',shape:'circle',reach:102,radius:110,windup:.71,marks:[.97],
+    recovery:.68,cooldown:.85,row:1,bonus:2,heavy:true,impact:'earth'},
+  elitePounce:{name:'Vồ nhanh',shape:'line',reach:134,radius:26,travel:154,windup:.45,marks:[.74],
+    recovery:.43,cooldown:.62,row:1,bonus:1,retreat:.51,exposure:.49,heavy:true,impact:'landing'},
+  eliteBite:{name:'Cắn',shape:'arc',reach:72,radius:79,half:1.00,windup:.28,marks:[.44],
+    recovery:.45,cooldown:.71,row:0,retreat:.24},
+  eliteDouble:{name:'Cắn liên hoàn',shape:'arc',reach:81,radius:89,half:1.25,windup:.34,marks:[.51,.89],
+    recovery:.52,cooldown:.73,row:0,bonus:[-1,2],impact:'sweep',retreat:.49,exposure:.61},
+  kingPounce:{name:'Vồ mạnh',shape:'circle',reach:142,radius:47,travel:98,mouth:47,windup:.51,marks:[.83],
+    recovery:.68,cooldown:.92,row:0,bonus:1,heavy:true,exposure:.66,impact:'landing'},
+  kingCharge:{name:'Xé Rừng',shape:'line',reach:157,radius:31,travel:192,windup:.49,marks:[.86],
+    recovery:.68,cooldown:.75,row:1,heavy:true,exposure:.74,impact:'landing'},
+  kingDouble:{name:'Liên Nha',shape:'arc',reach:97,radius:108,half:1.33,windup:.43,marks:[.63,1.05],
+    recovery:.64,cooldown:.89,row:2,bonus:[-2,0],exposure:.47,impact:'sweep'},
+  kingRing:{name:'Vòng Chấn Sơn',shape:'ring',reach:168,radius:165,inner:61,windup:.78,marks:[1.14],
+    recovery:.83,cooldown:1.02,row:3,bonus:4,heavy:true,interruptible:false,exposure:.96,impact:'earth'}
 };
 export const groveEncounters={
   patrol:{name:'Tuần rừng',foes:['wolf','wraith']},

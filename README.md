@@ -87,3 +87,9 @@ Trong **Dài hạn**, chọn khung thời gian và các cột mốc. Ví dụ, t
 Vào **Cổng làng → Luyện tập** để thử bằng 10 linh lực mượn. Nhấn **1** ba lần theo nhịp sau khi kiếm chạm để xem đủ ba thế, **Q** để chọn mục tiêu, **Shift** để chạy và **Space** để lướt khỏi vùng báo đòn. Có thể dùng chuột hoặc chạm nút võ học trên màn hình. Một lần chạm mục tiêu lấy lại điều khiển từ tự chiến.
 
 Trong **Cài đặt → Đồ họa**, bỏ chọn **Rung camera chiến đấu** để giữ hiệu ứng kiếm mà tắt rung. **Giảm chuyển động** cũng giảm tàn ảnh phụ. Nếu thử trên điện thoại, mở trận và xác nhận thanh chiêu, nút lướt và nút trở về đều nằm trong màn hình.
+
+## Kiểm tra phiên 0.3.5d
+
+Trong **Cổng làng → Luyện tập**, nhấn **Q** hoặc chạm tên quái để xem loại, cấp và HP. Quan sát Thanh Lang hạ thân rồi vồ, và Trúc Lâm Yêu giơ tay trước khi đập. Rời vùng báo, dùng **Space** để lướt hoặc **3** để dựng Hộ Thể. Nhấn **1** để đánh thường.
+
+Trong **Cổng làng → Thử thách ở bãi trúc**, Tinh Anh và Vương mở theo chiến thắng đã lưu. Đánh lúc hiện **Hở thế** hoặc đánh sau lưng khi đối thủ đang thủ thế. Khi Vương gầm và đổi giai đoạn, đứng giữa tâm hoặc ra ngoài vành vàng của Vòng Chấn Sơn.

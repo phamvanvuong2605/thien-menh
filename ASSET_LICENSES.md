@@ -77,3 +77,7 @@
 - `teal-follow.webp`, `ink-follow.webp`, `amber-follow.webp` và các biến thể `-cultivator` trong `assets/grove` dùng tư thế mới tạo bằng OpenAI Image Generation, tham chiếu sprite nguyên gốc của dự án. Cắt thành ba ô, căn chân và nhuộm phục trang theo bảng màu sẵn có.
 - `wolf-stride.webp`, `wraith-stride.webp`, `elite-stride.webp` và `king-stride.webp` trong `assets/grove` là các tư thế đứng và hai chân tiếp đất mới. Tạo bằng OpenAI Image Generation từ sprite đối thủ có sẵn của dự án, đóng atlas 320 × 303 mỗi ô.
 - `assets/grove/arena.webp` là tranh nền tạo bằng OpenAI Image Generation từ nền bãi trúc và phong cách lối dạo sẵn có. Cỏ, rêu và lối mòn là chi tiết bề mặt, tọa độ vật cản dùng bản cũ. Biểu tượng Kiếm Khí, Hộ Thể, Thanh Vân Bộ và ô khóa được vẽ trong `assets/glyphs.svg`. Âm thanh va chạm và bước đất tổng hợp tại chỗ bằng Web Audio.
+
+## 0.3.5d · Đòn đánh và thất bại
+
+- Bốn atlas `assets/grove/*-attacks.webp`, hai atlas `*-life.webp` của Thanh Lang và Trúc Lâm Yêu, cùng ba atlas `*-fall.webp` được tạo bằng ImageGen riêng cho Thiên Mệnh, dùng dàn quái cũ của dự án làm mẫu. Từng tư thế được tách alpha, căn chân, chuẩn hóa tỷ lệ và nén WebP. Nét báo đòn, bụi và lá là hiệu ứng Canvas viết cho trò chơi.

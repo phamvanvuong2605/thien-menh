@@ -1,7 +1,7 @@
-import {groveEnemies,groveSkills} from './content.js';
+import {groveAttackPatterns,groveEnemies,groveSkills} from './content.js';
 import {clearGroveLine,direction,metric,stepGrove,vector} from './grove-map.js';
 import {expireStatuses,movementFactor,statusTime} from './grove-status.js';
-import {inThreat,nextPattern,preparePattern,prepareThreat} from './grove-threat.js';
+import {inThreat,nextPatternId,preparePattern} from './grove-threat.js';
 
 const tell=(field,kind,at,more)=>field.events.push({kind,x:at.x,y:at.y,...more});
 const patrolOffsets={wolf:[30,-22],wraith:[36,17],elite:[24,13],king:[0,0]};
@@ -20,7 +20,7 @@ function move(foe,heading,distance,field,look=true){
 }
 function pursue(field,foe,enemy,dt,speed){
   const hero=field.hero;
-  const lane=enemy.lane??(foe.id==='wraith'?1:-1);
+  const lane=enemy.lane;
   const peer=field.foes.find(other=>other!==foe&&other.hp&&metric(hero,other)<180);
   const goal=peer&&metric(hero,foe)<190
     ?{x:hero.x+lane*46,y:hero.y+lane*11}
@@ -34,26 +34,15 @@ function pursue(field,foe,enemy,dt,speed){
   const {side}=foe.detour;
   move(foe,vector(direct.x-side*direct.y*1.25,direct.y+side*direct.x*1.25),stride,field);
 }
-function resolve(field,foe,enemy){
-  const {wind}=foe,{hero,time}=field;
-  foe.wind=null;foe.ready=time+enemy.recovery;foe.lunge=time+.28;
-  if(wind.shape==='line'||foe.id==='wolf'){
-    foe.hop=wind.shape==='line'?Math.min(95,metric(foe,wind.point)):Math.min(52,metric(foe,wind.point));
-    face(foe,wind.face??direction(foe,wind.point));
-  }
-  if(foe.id==='elite'||foe.id==='king')foe.exposed=time+(wind.shape==='ring'?1.45:1.08);
-  tell(field,'enemy-swipe',wind.point,{heavy:wind.heavy});
-  contact(field,foe,enemy,wind,wind.shape==='ring'?3:0);
-}
 function contact(field,foe,enemy,wind,bonus){
   const {hero,time}=field;
-  const reachable=!wind.pattern||wind.shape==='ring'||clearGroveLine(foe,hero);
+  const reachable=wind.shape==='ring'||clearGroveLine(foe,hero);
   const arrived=!wind.mouth||metric(foe,wind.landing)<21;
   // A dash that left the marked area also counts when its invulnerability just expired.
   const threatHits=reachable&&arrived&&inThreat(wind,hero);
   if(!threatHits||hero.dash){
     const dodge=hero.lastDash;
-    if(dodge&&dodge.time>=wind.start&&((hero.dash&&threatHits)||reachable&&arrived&&inThreat(wind,dodge.origin,wind.pattern?0:hero.radius))){
+    if(dodge&&dodge.time>=wind.start&&((hero.dash&&threatHits)||reachable&&arrived&&inThreat(wind,dodge.origin))){
       hero.counter=time+1.15;
       tell(field,'counter-open',hero);
     }
@@ -92,20 +81,25 @@ function advancePattern(field,foe,enemy,dt,speed){
   }
   foe.wind=null;
   foe.ready=wind.end+wind.cooldown;
-  if(wind.exposure)foe.exposed=wind.end+wind.exposure;
-  if(wind.retreat)foe.retreatUntil=wind.end+wind.retreat;
+  if(wind.exposure){
+    foe.opens=wind.end-.11;
+    foe.exposed=wind.end+wind.exposure;
+  }
+  if(wind.retreat){
+    foe.retreatStart=wind.end;
+    foe.retreatUntil=wind.end+wind.retreat;
+  }
 }
 
 export function enemyTurn(field,foe,dt){
   if(!foe.hp||field.outcome)return;
   const enemy=groveEnemies[foe.id],{hero,time}=field,distance=metric(hero,foe);
-  foe.move=false;
+  foe.move=false;foe.running=false;
   expireStatuses(foe,time);
   if(statusTime(foe,'stun',time)&&foe.wind?.interruptible!==false)return;
   const speed=movementFactor(foe,time);
   if(foe.wind){
-    if(foe.wind.pattern)advancePattern(field,foe,enemy,dt,speed);
-    else if(time>=foe.wind.ends)resolve(field,foe,enemy);
+    advancePattern(field,foe,enemy,dt,speed);
     return;
   }
   if(foe.attackPose?.end>time)return;
@@ -114,14 +108,8 @@ export function enemyTurn(field,foe,dt){
     return;
   }
   if(foe.id==='king'&&foe.phase===1&&foe.hp<=foe.maxHp*.5){
-    foe.phase=2;foe.attacks=0;foe.ready=time+.36;foe.hop=0;
+    foe.phase=2;foe.attacks=0;foe.ready=time+.44;foe.phasePoseUntil=foe.ready;
     tell(field,'phase',foe);
-    return;
-  }
-  if(foe.hop){
-    const hop=Math.min(foe.hop,dt*365*speed);
-    move(foe,foe.face,hop,field);
-    foe.hop-=hop;
     return;
   }
   if(time<foe.strafe){
@@ -130,8 +118,8 @@ export function enemyTurn(field,foe,dt){
     return;
   }
   if(time<foe.ready)return;
-  const pattern=nextPattern(foe);
-  const range=pattern?.reach??(foe.id==='elite'||foe.id==='king'?enemy.reach+48:enemy.reach);
+  const pattern=nextPatternId(foe);
+  const range=groveAttackPatterns[pattern].reach;
   if(distance>enemy.aggro||distance>range+48&&metric(foe,enemy.start)>enemy.aggro*1.08){
     const [x,y]=patrolOffsets[foe.id];
     const point={x:enemy.start.x+x*Math.sin(time*.66),y:enemy.start.y+y*Math.sin(time*.66)};
@@ -140,10 +128,11 @@ export function enemyTurn(field,foe,dt){
   }
   if(distance<=range&&clearGroveLine(foe,hero)){
     face(foe,direction(foe,hero));
-    foe.wind=pattern?preparePattern(foe,hero,time,pattern):prepareThreat(foe,hero,time);
-    if(pattern)foe.attackPose=foe.wind;
+    foe.wind=preparePattern(foe,hero,time,pattern);
+    foe.attackPose=foe.wind;
     tell(field,'warning',foe,{name:foe.wind.name,enemy:enemy.name});
     return;
   }
+  foe.running=true;
   pursue(field,foe,enemy,dt,speed);
 }

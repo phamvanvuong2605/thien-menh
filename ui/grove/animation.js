@@ -49,15 +49,30 @@ function attackCel(pose,time){
   else if(Number.isFinite(previous))frame=3;
   return {attack:true,frame:pose.row*4+frame};
 }
-export function foeCombatCel(foe,time,gait=foe.gait){
-  if(!foe.hp)return {motion:false,frame:1};
-  if(foe.attackPose?.end>time)return attackCel(foe.attackPose,time);
-  if(foe.wind&&foe.wind.interruptible===false)return {motion:false,frame:2};
-  if(foe.hit>time||statusTime(foe,'stun',time))return {motion:false,frame:1};
-  if(foe.wind){
-    const phase=(time-foe.wind.start)/(foe.wind.ends-foe.wind.start);
-    return phase<.22?{motion:true,frame:0}:{motion:false,frame:2};
+export function foeCombatCel(foe,time,gait=foe.gait,fallAge=time-foe.fallenAt,animated=true){
+  if(!foe.hp){
+    if(foe.id==='wolf')return {life:true,frame:fallAge<.19?6:7};
+    if(Number.isFinite(fallAge))return {fall:true,frame:fallAge<.19?0:1};
+    return {motion:false,frame:1};
   }
-  if(foe.lunge>time)return {motion:false,frame:3};
+  if(foe.phasePoseUntil>time)return {attack:true,frame:12};
+  if(foe.attackPose?.end>time)return attackCel(foe.attackPose,time);
+  if(foe.wind?.interruptible===false)return {motion:false,frame:2};
+  const stunned=statusTime(foe,'stun',time)>0;
+  if(foe.id==='wolf'){
+    if(stunned||foe.hit>time)return {life:true,frame:stunned?5:4};
+    if(!foe.move)return {life:true,frame:animated?Math.floor(time/1.12)%2:0};
+    if(!foe.running)return {life:true,frame:2+Math.floor(gait)%2};
+  }
+  if(foe.id==='wraith'){
+    if(stunned||foe.hit>time)return {life:true,frame:stunned?5:4};
+    if(!foe.move)return {life:true,frame:animated&&Math.floor(time/1.35)%2?6:0};
+    return {life:true,frame:2+Math.floor(gait*.71)%2};
+  }
+  if(stunned||foe.hit>time)return {motion:false,frame:1};
+  if(foe.id==='elite'&&foe.retreatUntil>time){
+    const lifted=time-foe.retreatStart>.07&&foe.retreatUntil-time>.11;
+    return {attack:true,frame:lifted?7:0};
+  }
   return {motion:true,frame:foe.move?1+Math.floor(gait)%2:0};
 }

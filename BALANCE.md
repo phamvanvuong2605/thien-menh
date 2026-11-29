@@ -86,3 +86,33 @@ Né đúng báo đòn cho 1,15 giây phản công. Cú Kiếm kích hoặc Lạc
 ## 0.3.5c · Tập và thử bộ chiêu
 
 Sát thương, hồi chiêu đã thiết kế, nguồn thu từ mục tiêu và thưởng lần đầu ở bãi giữ số cũ. Một nhân vật mở bãi từ mục tiêu đầu tiên có thể đánh thường, né và dùng Hộ Thể kể cả đã tiêu hết linh lực. Lượt tập cho 10 linh lực mượn, đủ năm lần Thanh Phong Kiếm Khí. Có thể phối hợp cả bộ chiêu đang sở hữu. Tập lại làm mới tài nguyên mượn và giữ tài nguyên thật.
+
+## 0.3.5d · Bốn đối thủ của Thanh Trúc Lâm
+
+Nhân vật trang bị Mộc Kiếm, tăng cấp qua mục tiêu Học tập. Hàng Luyện Khí dùng hành động đột phá thực tế. Cấp 3 Luyện Khí mặc đủ Ngọc Trúc và Áo Huyền Lâm có 11 phòng ngự, tương ứng +2 và +4 từ hai món. Mỗi điểm tốc độ trên 6 giảm 12 ms thu kiếm, với giới hạn 200 ms. Hộ Thể và Bộ Pháp miễn linh lực. Thủy Tức tăng 0,45 giây Hộ Thể; sinh mệnh phục hồi khi rời bãi và bắt đầu lượt khác.
+
+| Nhân vật | HP | Công kích | Phòng ngự | Tốc độ | DPS chuỗi kiếm trên Thanh Lang¹ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Phàm Nhân 1 | 26 | 11 | 2 | 6 | 21,9 |
+| Phàm Nhân 2 | 31 | 14 | 3 | 7 | 28,4 |
+| Phàm Nhân 3 | 36 | 17 | 4 | 8 | 35,2 |
+| Luyện Khí 3 | 40 | 17 | 5 | 8 | 35,2 |
+
+¹ DPS lý thuyết của ba thế trong tầm theo thời gian ra đòn và thu kiếm. Chạy `node tools/grove-balance.js` để thấy cả DPS mô phỏng, thời lượng và tiêu hao ở từng đối thủ.
+
+| Đối thủ | HP | Công kích thô | Phòng ngự | Tốc độ | Phát hiện | Đòn trúng Phàm Nhân 3 |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Thanh Lang | 25 | 6 | 2 | 151 | 298 | 2–3 |
+| Trúc Lâm Yêu | 40 | 8 | 4 | 72 | 301 | 4–6 |
+| Thanh Lang Tinh Anh | 70 | 10 | 4 | 170 | 340 | 5–8 mỗi nhịp |
+| Thanh Lang Vương | 140 | 12 | 6 | 124 | 384 | 6–9 mỗi nhịp thường, 12 với Vòng Chấn Sơn |
+
+Sát thương quái lấy `max(1, round(công kích + hệ số đòn − phòng ngự nhân vật))`. Hộ Thể nhân tiếp 0,42 và làm tròn lên. Kháng choáng và kháng làm chậm giảm thời lượng lần lượt bằng hệ số 1/1, 0,90/0,91, 0,82/0,80 và 0,68/0,70 theo thứ tự bảng. Hệ số sát thương trực diện khi thủ thế là 0,48 với Tinh Anh, 0,18 với Vương. HP cố định theo loại quái.
+
+| Kịch bản mô phỏng | Sói | Yêu | Tinh Anh | Vương | Cả lượt tuần |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Phàm Nhân 1, Mộc Kiếm, 0 linh lực, ra đòn sớm | 2,5 s | 4,3 s | 7,6 s | 17,7 s | 5,3 s |
+| Phàm Nhân 1, chờ khe phản công | 3,3 s | 6,1 s | 11,6 s | 19,8 s | 7,6 s |
+| Phàm Nhân 3, chờ khe phản công | 1,9 s | 4,1 s | 7,5 s | 11,8 s | 4,9 s |
+
+Mô phỏng tự chiến thường cấp 1 thắng lượt tuần với 16/26 HP và 0 linh lực, cấp 2 thua Vương khi đứng trong nhiều đòn. Luyện Khí cấp 3 phối hợp Kiếm Khí và kiếm thường thắng lượt tuần với 40/40 HP và dùng 4 linh lực. Thời lượng đo được vẫn ngắn hơn các dải tham chiếu 5–10 / 8–15 / 15–30 / 30–60 giây. Dữ liệu này đo kịch bản định sẵn trên vòng lặp 60 Hz. Khả năng đọc hình báo, tỷ lệ trúng và thời lượng của người chơi thật chưa có số đo.

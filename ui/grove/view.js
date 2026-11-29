@@ -36,6 +36,7 @@ export function grove(s){
     const v=groveEnemies[key];
     return '<button type="button" data-grove-target="'+key+'" aria-pressed="false"><span>'+v.name+'</span>'+
       '<progress aria-label="Sinh mệnh '+v.name+'" value="'+v.hp+'" max="'+v.hp+'"></progress>'+
+      '<span class="arena-enemy-meta"><span>'+v.grade+'</span><span data-grove-foe-health>'+v.hp+' / '+v.hp+' HP</span></span>'+
       '<small data-grove-tell></small><span class="arena-enemy-effects">'+effectTag('stun')+effectTag('slow')+'</span></button>';
   }).join('');
   const actions=martial.slots.map((id,index)=>{
