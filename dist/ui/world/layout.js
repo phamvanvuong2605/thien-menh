@@ -67,7 +67,7 @@ export const places=[
     text:'Mỗi vết xước trên kiếm đều có chuyện riêng. Đưa ta xem trang bị của ngươi trước khi qua cổng làng.',panel:'bag',cta:'Xem trang bị'},
   {id:'market',name:'Sạp hàng',x:8.65,y:14.5,npc:'Thương nhân Lâm',style:4,
     patrol:[{x:8.65,y:14.5},{x:8.75,y:15.9}],
-    text:'Đồ ta thu gom đều có dấu vết của Hắc Vụ. Rèn kiếm trước khi ra cổng. Hiện ta có thể giúp ngươi kiểm tra vật phẩm đang mang.',panel:'bag',cta:'Xem túi đồ'},
+    text:'Ta còn Thanh Y lót vải cho lữ khách vào rừng. Nếu đã có đồ mang theo, ngươi có thể mở túi để đối chiếu.',panel:'bag',cta:'Xem túi đồ'},
   {id:'elder',name:'Trưởng làng',x:11.5,y:8.7,npc:'Trưởng làng An',style:3,
     patrol:[{x:11.5,y:8.7},{x:12.8,y:8.5}],
     text:'Ngọn đèn của thôn sáng trở lại nhờ từng việc ngươi làm ngoài đời. Hãy ghi việc tiếp theo lên bảng nhiệm vụ.',panel:'tasks',cta:'Mở bảng nhiệm vụ'},

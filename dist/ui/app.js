@@ -13,6 +13,7 @@ import {martialOf} from '../game/martial.js';
 import {mountGrove} from './grove/scene.js';
 import {activeWeapon,character} from '../game/character.js';
 import {bagKinds,bagSorts} from './bag.js';
+import {gearTrader} from './gear-trader.js';
 import {CHECKPOINT_MS,MAX_GAP_MS,focusRunning,timerDisplay} from '../game/focus.js';
 import {clockText,updateFocusPreview} from './cultivation.js';
 import {journeyTabs} from './journey.js';
@@ -23,7 +24,7 @@ import {outfitOf,positionIdentity} from '../game/identity.js';
 import {profileSelection} from './profile.js';
 import {climate} from './world/climate.js';
 import {apply,fresh} from '../game/engine.js';
-import {LEGACY_BACKUP,PRE_COMBAT_BACKUP,PRE_DESTINY_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PLANS_BACKUP,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
+import {LEGACY_BACKUP,PRE_COMBAT_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PLANS_BACKUP,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
 import {today} from '../game/tasks.js';
 import {characterPanel,esc,renderView,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
@@ -223,6 +224,10 @@ function modal(content) {
 function showEncounter(id,site,flags){
   modal(encounterDialog(state,id,site,flags));
   dialog.querySelector('#encounter-heading')?.focus({preventScroll:true});
+}
+function showGearTrader(site,id){
+  modal(gearTrader(state,site,id));
+  dialog.querySelector('#gear-trader-title').focus({preventScroll:true});
 }
 function mountExploreView(){
   try {
@@ -470,6 +475,32 @@ document.addEventListener('click',async event=>{
   const origin={x:rect.left+rect.width/2,y:rect.top+rect.height/2};
   const task=state.tasks.find(t=>t.id===id);
   switch(action) {
+    case 'equip':
+      if(button.disabled||screen==='grove')return;
+      button.disabled=true;
+      if(!await dispatch({type:'equip',id,wear:button.dataset.wear==='true'}))button.disabled=false;
+      return;
+    case 'gear-leave-grove': {
+      if(screen==='grove'||button.disabled||!state.groveBattle)return;
+      const site=button.closest('.gear-trader')?.dataset.gearSite;
+      button.disabled=true;
+      if(await dispatch({type:'groveLeave',id:state.groveBattle.id})){
+        if(site&&dialog.open&&button.isConnected)showGearTrader(site);
+      }else button.disabled=false;
+      return;
+    }
+    case 'gear-trader':
+    case 'gear-select':
+    case 'gear-confirm': {
+      const trader=button.closest('[data-gear-site]');
+      if(screen!=='home'||button.disabled||!dialog.open||!dialog.contains(trader)||trader.dataset.gearSite!==target)return;
+      if(action!=='gear-confirm')return showGearTrader(target,id);
+      button.disabled=true;
+      if(await dispatch({type:'gearAcquire',id,site:target},undefined,origin)){
+        if(dialog.open&&trader.isConnected)showGearTrader(target);
+      }else button.disabled=false;
+      return;
+    }
     case 'realm-skip': return finishRitual();
     case 'realm-visit':
       if(screen==='grove')return;
@@ -530,6 +561,7 @@ document.addEventListener('click',async event=>{
     }
     case 'destinyUse': return screen!=='grove'&&dispatch({type:action,id});
     case 'destiny-backup': return download(localStorage.getItem(PRE_DESTINY_BACKUP),'thien-menh-truoc-0.3.7.json');
+    case 'equipment-backup': return download(localStorage.getItem(PRE_EQUIPMENT_BACKUP),'thien-menh-truoc-0.3.8.json');
     case 'exploration-backup': return download(localStorage.getItem(PRE_EXPLORATION_BACKUP),'thien-menh-truoc-0.3.4.json');
     case 'plans-backup': return download(localStorage.getItem(PRE_PLANS_BACKUP),'thien-menh-truoc-0.3.3b.json');
     case 'grove-backup': return download(localStorage.getItem(PRE_GROVE_BACKUP),'thien-menh-truoc-thanh-truc-lam.json');

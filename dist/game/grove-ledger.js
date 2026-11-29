@@ -2,6 +2,7 @@ import {chronicleOf,eventRecord} from './exploration.js';
 import {knowsMartial,martialOf} from './martial.js';
 import {groveEncounters,groveEnemies,groveHarvest,groveMaterials,groveRemedy,groveSkills,items} from './content.js';
 import {activeWeapon,character} from './character.js';
+import {equipmentExpenses} from './equipment-stock.js';
 import {today} from './tasks.js';
 
 export const groveKind=s=>s.groveBattle?.kind??'patrol';
@@ -13,7 +14,8 @@ export const groveSupplies=s=>{
   for(const grant of Object.values(s.grants)){
     if(Object.hasOwn(collected,grant.material))collected[grant.material]++;
   }
-  return {collected,used,available:Object.fromEntries(Object.entries(collected).map(([id,n])=>[id,n-used*groveRemedy.ingredients[id]]))};
+  const {materials}=equipmentExpenses(s);
+  return {collected,used,available:Object.fromEntries(Object.entries(collected).map(([id,n])=>[id,n-used*groveRemedy.ingredients[id]-(materials[id]??0)]))};
 };
 export function canUseGroveRemedy(s){
   const {currentHp,hp}=character(s);

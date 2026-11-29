@@ -1,5 +1,11 @@
 # Lịch sử cập nhật
 
+## 0.3.8 · Trang bị, pháp bảo và lối chơi
+
+- Thêm Hắc Thiết Kiếm, Thanh Y, Thanh Trúc Ngoa và Tĩnh Vân Ngọc. Thêm giao dịch một lần với Đào, Lâm và Người giữ đèn.
+- Thêm ô giày và điều kiện mở ô pháp bảo. So sánh tính theo chỉ số thực và thời gian thu Kiếm kích, hồ sơ hiện võ học đang gắn.
+- Giữ sinh mệnh hiện tại khi tăng giới hạn. Dùng chung nguyên liệu cho thuốc và chế tác. Thêm mốc trang bị vào Sổ hành trình và bản sao trước lần giao dịch mới đầu tiên.
+
 ## 0.3.7 · Cơ duyên, nhân quả và trang bị
 
 - Thêm tám cơ duyên ở làng và lối dạo. Có hai tuyến tiếp nối qua Thợ rèn Đào hoặc Trưởng làng An và một điểm hái theo ngày.

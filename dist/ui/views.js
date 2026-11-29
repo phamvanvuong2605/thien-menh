@@ -65,7 +65,7 @@ export function welcome() {
 }
 function tutorial(s) {
   if (s.grants['battle:0']) return ['Ánh đèn ở cổng làng đã sáng trở lại.','Tiếp tục khám phá','map'];
-  if (s.equipped.weapon) return ['Mộc Kiếm đã sẵn sàng. Tìm Vụ Hồ ở cổng làng.','Đến cổng làng','map'];
+  if (s.equipped.weapon) return ['Kiếm đã sẵn sàng. Tìm Vụ Hồ ở cổng làng.','Đến cổng làng','map'];
   if (inventory(s).includes('sword')) return ['Người giữ đèn gửi bạn Mộc Kiếm. Hãy trang bị nó trong túi đồ.','Mở túi đồ','bag'];
   if (s.tasks.length) return ['Hoàn thành mục tiêu ngoài đời rồi ghi nhận để nhận kinh nghiệm và Mộc Kiếm.','Xem mục tiêu','tasks'];
   return ['Ghi một việc bạn muốn làm ngoài đời. Nó sẽ trở thành mục tiêu đầu tiên của lữ khách.','Tạo mục tiêu đầu tiên','add'];
@@ -133,9 +133,10 @@ export function log(s) {
     '<section class="panel block"><h2>Phần thưởng hiện có</h2>'+(grants.length?'<ul class="ledger">'+grants.map(g=>'<li><span>'+grantType[g.type]+' · '+esc(g.day)+'</span><span>+'+g.xp+' EXP · +'+g.stone+' linh thạch · +'+g.spirit+' linh lực</span></li>').join('')+'</ul>':'<p>Chưa có phần thưởng.</p>')+'<p>Linh lực đã dùng trong chiến đấu · '+s.spent+'</p></section>';
 }
 export function settings(s,p=normalizePrefs()) {
-  return headings('DỮ LIỆU CỤC BỘ','Cài đặt','Thiên Mệnh 0.3.7')+
+  return headings('DỮ LIỆU CỤC BỘ','Cài đặt','Thiên Mệnh 0.3.8')+
     '<section class="panel block"><h2>Sao lưu tiến trình</h2><p>Tải tệp JSON để giữ một bản sao. Khi khôi phục, trò chơi giữ lại dữ liệu ngay trước lần nhập gần nhất.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Nhập bản sao','import')+button('Tải bản trước lần nhập','previous')+button('Tải bản trước chuyển đổi v2','legacy-backup')+button('Tải bản trước khi vào rừng','grove-backup')+button('Tải bản trước nâng cấp Sổ','plans-backup')+button('Tải bản trước Thiên Địa Ký','exploration-backup')+button('Tải bản trước chiến đấu 0.3.6','combat-backup')+'</div></section>'+
-    '<p>'+button('Tải bản trước cơ duyên 0.3.7','destiny-backup')+'</p>'+
+    '<div class="row-actions">'+button('Tải bản trước cơ duyên 0.3.7','destiny-backup')+
+    button('Tải bản trước trang bị 0.3.8','equipment-backup')+'</div>'+
     '<section class="panel block"><h2>Âm thanh</h2><div class="setting-grid"><label>Âm lượng <input data-pref="volume" type="range" min="0" max="100" value="'+p.volume+'"></label><label>Nền âm thanh<select data-pref="ambience">'+options([['off','Tắt'],['forest','Gió, suối và rừng'],['music','Nhạc nền'],['both','Thiên nhiên và nhạc nền']],p.ambience)+'</select></label></div>'+button(s.muted?'Bật âm thanh':'Tắt âm thanh','sound','aria-pressed="'+!s.muted+'"')+'</section>'+
     '<section class="panel block"><h2>Thôn Khởi Nguyên</h2>'+landscapeOptions(p)+'</section>'+
     '<section class="panel block"><h2>Đồ họa</h2><div class="setting-grid"><label>Chuyển động<select data-pref="motion">'+options([['auto','Theo thiết bị'],['reduced','Giảm chuyển động']],p.motion)+'</select></label><label>Hiệu ứng đồ họa<select data-pref="detail">'+options([['auto','Tự động'],['light','Nhẹ'],['full','Đầy đủ']],p.detail)+'</select></label><label><input type="checkbox" data-pref="combatShake" '+(p.combatShake?'checked':'')+'> Rung camera chiến đấu</label></div></section>';

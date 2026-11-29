@@ -14,12 +14,13 @@ const selected=f=>f.foes.find(foe=>foe.id===f.target&&foe.hp>0);
 const damage=(attack,defense)=>Math.max(1,Math.round(attack-defense));
 const reconstructionCombo=groveCombo.map((swing,i)=>({...swing,range:[66,72,79][i]}));
 const strikeSet=f=>f.reconstruct?reconstructionCombo:groveCombo;
+export const groveStrikeRecovery=(recovery,speed,modifier=0)=>Math.max(.20,recovery-modifier-(speed-6)*.012);
 export function createGroveFight(stats,kind='patrol'){
   const integrated=stats.groveIntegrated===true;
   return {
     kind,integrated,stability:integrated,polish:integrated,time:0,outcome:'',target:'',auto:false,projectiles:[],events:[],footfalls:[],
     hero:{id:'hero',...groveStart,hp:integrated?(stats.currentHp??stats.hp):stats.hp,maxHp:stats.hp,attack:stats.attack,defense:stats.defense,speed:stats.speed,
-      maxSpirit:stats.maxSpirit??stats.spirit,skills:stats.skills,strikeRecovery:stats.strikeRecovery??0,stride:[78,108],hurt:11,
+      maxSpirit:stats.maxSpirit??stats.spirit,skills:stats.skills,strikeRecovery:stats.strikeRecovery??0,moveBonus:stats.moveBonus??0,stride:[78,108],hurt:11,
       radius:13,spirit:stats.spirit,wardBonus:stats.wardBonus??0,face:vector(1,-1),move:false,running:false,gait:0,action:null,hit:0,status:{},dash:null,chain:null,buffered:false,
       cooldown:{strike:0,gale:0,ward:0,dash:0}},
     foes:groveEncounters[kind].foes.map(id=>{
@@ -140,7 +141,7 @@ export function useGrove(f,id,input=calm,aim,{pending=false}={}){
     const spec=f.integrated&&id==='strike'?duelSword[index]:null;
     const variant=id==='strike'?strikeSet(f)[index]:skill;
     const windup=spec?.contact??variant.windup;
-    const recovery=id==='strike'?Math.max(.20,(spec?spec.end-spec.contact-h.strikeRecovery:variant.recover)-(h.speed-6)*.012):(variant.recover??.30);
+    const recovery=id==='strike'?groveStrikeRecovery(spec?spec.end-spec.contact:variant.recover,h.speed,spec?h.strikeRecovery:0):(variant.recover??.30);
     effect(f,'ready-hit',h,{id});
     h.action={id,index,point,pending,previousCooldown:h.cooldown[id]??0,start:f.time,impact:f.time+windup,resolved:false,end:f.time+windup+recovery};
     if(spec){
@@ -288,7 +289,7 @@ function frame(f,dt,input){
   h.running=!!input.run&&!h.action&&!h.dash;
   if((heading.x||heading.y)&&!h.action&&!f.integrated)h.face=f.reconstruct?stableFacing(h,heading):heading;
   if(f.integrated){
-    const speed=(heading.x||heading.y)?h.action?102:(h.running?196:160)+Math.min(36,h.speed*2):0;
+    const speed=(heading.x||heading.y)?h.action?102:(h.running?196:160)+Math.min(36,h.speed*2)+h.moveBonus:0;
     const walking=playerWalkPlan(heading,speed,dt,h.running,input.remaining);
     const plan=h.dash?duelDashPlan(h.dash,f.time-dt,f.time):h.hitUntil>f.time&&!h.action?
       playerWalkPlan(calm,0,dt,false):h.action?.spec&&f.time<h.action.impact+.085?

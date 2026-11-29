@@ -3,6 +3,7 @@ import {encounterResidents} from '../../game/content.js';
 import {residentGreeting} from '../../game/relationships.js';
 import {realmProgress} from '../../game/realms.js';
 import {button} from '../markup.js';
+import {gearTraderLink} from '../gear-trader.js';
 import {residentLine} from './routines.js';
 import {icon} from '../art.js';
 import {esc,renderView} from '../views.js';
@@ -31,6 +32,6 @@ export function placeMarkup(place,unlocked,climate,state) {
   if(place.id==='shrine'&&progress?.record)dialogue='Linh khí đã theo nhịp thở của ngươi, lữ khách Luyện Khí. Khi Bạch Hoa rụng, hãy lắng nghe dưới rễ cây.';
   const follow=state?pendingWith(state,place.id).map(id=>
     button(eventNode(state,id).label,'resident-event','data-id="'+id+'" data-target="'+place.id+'"')).join(''):'';
-  return '<article class="place-dialog">'+portrait+'<div><h2>'+esc(place.npc)+'</h2><small class="resident-title">'+resident.role+'</small><p>'+esc(dialogue)+'</p>'+
-    '<div class="row-actions">'+follow+cta+(place.id==='shrine'?rite:'')+'<button type="button" data-action="close">Rời đi</button></div></div></article>';
+  return '<article class="place-dialog" data-gear-site="'+place.id+'">'+portrait+'<div><h2>'+esc(place.npc)+'</h2><small class="resident-title">'+resident.role+'</small><p>'+esc(dialogue)+'</p>'+
+    '<div class="row-actions">'+follow+(state?gearTraderLink(place.id):'')+cta+(place.id==='shrine'?rite:'')+'<button type="button" data-action="close">Rời đi</button></div></div></article>';
 }

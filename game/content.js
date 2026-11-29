@@ -1,3 +1,6 @@
+import {newEquipment} from './equipment-content.js';
+export {equipmentOffers} from './equipment-content.js';
+
 export const fields = {
   'Học tập':'Trí tuệ', 'Công việc':'Năng lực', 'Sức khỏe':'Thể chất',
   'Tài chính':'Tài phú', 'Kỷ luật':'Ý chí', 'Tinh thần':'Tâm cảnh',
@@ -18,7 +21,8 @@ export const items = {
     description:'Lưỡi kiếm từ đỉnh đền được khắc theo vệt sương sớm.'},
   reedIron:{name:'Kiếm Sắt Thanh Khê',slot:'weapon',stat:'Công kích',power:5,quality:'Tinh phẩm',value:9,
     level:2,strikeRecovery:.055,source:'Cơ duyên Ba nét lửa ở lò rèn',
-    description:'Thanh kiếm nhẹ tay do Đào phục hồi. Thu kiếm nhanh hơn 55 ms ở Thanh Trúc Lâm, tới giới hạn thu kiếm.'}
+    description:'Thanh kiếm nhẹ tay do Đào phục hồi. Thu kiếm nhanh hơn 55 ms ở Thanh Trúc Lâm, tới giới hạn thu kiếm.'},
+  ...newEquipment
 };
 export const enemies = [
   {name:'Vụ Hồ',detail:'Linh hồ bị Hắc Vụ lôi kéo quanh cổng làng.',icon:'fox',hp:22,attack:5,defense:1,cost:3,level:1,xp:20,stone:8},
@@ -150,8 +154,8 @@ export const duelPolish={
 };
 export const duelDodge={duration:.245,iframesFrom:.025,iframesUntil:.216,cooldown:1.95,distance:103};
 export const groveMaterials={
-  fang:{name:'Nanh Thanh Lang',type:'Nguyên liệu',description:'Một phần của thang thuốc dưỡng thương.',source:'Thanh Lang'},
-  wood:{name:'Mộc tinh',type:'Nguyên liệu',description:'Linh mộc dùng để điều hòa thang thuốc dưỡng thương.',source:'Trúc Lâm Yêu'}
+  fang:{name:'Nanh Thanh Lang',type:'Nguyên liệu',description:'Dùng pha thuốc dưỡng thương hoặc chế tác Thanh Trúc Ngoa.',source:'Thanh Lang'},
+  wood:{name:'Mộc tinh',type:'Nguyên liệu',description:'Dùng pha thuốc dưỡng thương hoặc chế tác Thanh Trúc Ngoa.',source:'Trúc Lâm Yêu'}
 };
 export const groveHarvest={wolf:'fang',wraith:'wood'};
 export const groveRemedy={name:'Thuốc dưỡng thương',heal:12,ingredients:{fang:1,wood:1},quantity:1,source:'Túi đồ'};
@@ -165,5 +169,10 @@ export const groveQuestSpecs=[
     harvest:'Thu thập Nanh Thanh Lang và Mộc tinh',
     remedy:'Dùng thuốc dưỡng thương',
     realm:'Nhập cảnh giới Luyện Khí'
+  }},
+  {name:'Đồ nghề lữ khách',steps:{
+    purchased:'Mua trang bị từ Đào hoặc Lâm',
+    repaired:'Phục hồi Kiếm Sắt Thanh Khê qua cơ duyên ở lò rèn',
+    madeBoots:'Chế tác Thanh Trúc Ngoa từ nguyên liệu bãi trúc'
   }}
 ];

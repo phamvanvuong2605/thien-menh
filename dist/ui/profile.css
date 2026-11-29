@@ -92,6 +92,17 @@
 .character-progress b{color:#e8d09c;font-variant-numeric:tabular-nums}
 .character-progress small{color:var(--room-muted)}
 .equipment-slots{display:grid;gap:.35rem}
+.gear-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.32rem;margin:0 0 .65rem}
+.gear-summary>div{padding:.42rem;text-align:center;background:#102326;border:1px solid #6e82754f;border-radius:4px}
+.gear-summary dt{font-size:.76rem;color:#c5d4c9}
+.gear-summary dd{margin:.16rem 0 0;color:#f1dbad;font-weight:650}
+.gear-offers{display:grid;gap:.7rem;margin:.7rem 0}
+.gear-offer{display:grid;grid-template-columns:clamp(68px,18vw,112px) minmax(0,1fr);gap:.8rem;padding:.7rem;
+  border:1px solid #acb1a05f;border-top:2px solid var(--tier);border-radius:6px;background:#152924}
+.gear-offer .item-frame{align-self:start;padding:0;line-height:0}
+.gear-offer .item-icon{width:100%;height:auto;object-fit:contain}
+.gear-offer button,.gear-resume button{min-height:44px}
+.gear-resume{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
 .equipment-slot{display:block;border:1px solid #6e82754f;border-radius:4px;background:#102326;padding:.33rem .5rem}
 .equipment-slot summary{display:grid;cursor:pointer;list-style:none;min-height:34px;align-content:center}
 .equipment-slot summary::-webkit-details-marker{display:none}

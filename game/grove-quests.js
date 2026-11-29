@@ -10,7 +10,10 @@ export function groveQuests(state){
     wraith:Boolean(state.grants['grove:wraith']),
     harvest:collected.fang>0&&collected.wood>0,
     remedy:used>0,
-    realm:Boolean(state.realm?.at)
+    realm:Boolean(state.realm?.at),
+    purchased:Boolean(state.equipmentOrders?.trailRobe||state.equipmentOrders?.darkIron),
+    repaired:state.grants['encounter:ironforge']?.loot==='reedIron',
+    madeBoots:Boolean(state.equipmentOrders?.bambooBoots)
   };
   return groveQuestSpecs.map(({name,steps})=>({name,steps:Object.entries(steps).map(([id,label])=>[label,complete[id]])}));
 }

@@ -147,3 +147,9 @@ Các cuộc gặp tiếp tục đi qua cùng dữ liệu địa điểm, lựa c
 Mỗi lần sửa, nhặt hoặc dùng vật phẩm cập nhật một giao dịch. Khoản chi sửa kiếm trừ từ linh thạch đã ghi. Hoàn tác một mục tiêu đã tài trợ việc sửa không thu hồi kiếm. Số linh thạch dùng được tính từ tổng thu sau chi phí và không xuống âm. Nanh, Mộc tinh và thuốc dưỡng thương tiếp tục dùng công thức hiện có.
 
 Lá Ngưng Lộ chia số lượng giữa hai mục đích là dưỡng thương và giúp Thanh Lang. Người đã ghi dấu kiếm cần một thanh kiếm đang dùng, cùng mười phút tập trung hoặc chiến thắng Thanh Lang để thực hành. Lạc Diệp Trảm tiếp tục học và gắn từ bảng Võ học. Nhịp Tĩnh Vân dùng mốc tu vi hiện có.
+
+## Phiên 0.3.8 · Trang bị và pháp bảo
+
+Vũ khí cho lựa chọn giữa lực đòn và thời gian thu thế. Y phục có thể tăng phòng ngự hoặc giới hạn sinh mệnh. Giày tác động bước thường ở bãi trúc. Ngọc bội và pháp bảo có ô riêng. Ô pháp bảo xuất hiện khi nhập Luyện Khí. Điều kiện nhận Tĩnh Vân Ngọc nối lời chỉ của An, Nhịp Tĩnh Vân và phiên tập trung đã xác nhận với Hộ Thể.
+
+Sạp của Lâm bán Thanh Y, Đào rèn Hắc Thiết và dùng nguyên liệu tuần rừng làm giày. Người chơi chọn dùng nanh và Mộc tinh cho hồi phục tức thời hay chế tác để sử dụng lâu dài. Khi một giao dịch hoàn tất, túi đồ và Sổ hành trình đọc từ cùng dữ liệu đã lưu. Các chương về trang bị trong [báo cáo 0.3.8](RELEASE_0.3.8.md) ghi nguồn từng món và điều kiện sử dụng.

@@ -1,11 +1,12 @@
 import {validChronicle} from './exploration.js';
-import {validRealm} from './realms.js';
+import {foundationOf,validRealm} from './realms.js';
 import {validMartial} from './martial.js';
 import {validFocusGrant,validateFocus} from './focus-save.js';
 import {canWear} from './identity.js';
 import {avatars,encounters,enemies,fields,groveEncounters,groveEnemies,groveHarvest,items} from './content.js';
 import {groveSupplies} from './grove-ledger.js';
 import {destinyStock,validDewHaul} from './destiny-stock.js';
+import {validEquipmentOrders} from './equipment-stock.js';
 import {fresh} from './engine.js';
 import {inventory} from './character.js';
 import {safeId,validDay} from './tasks.js';
@@ -18,6 +19,7 @@ export const PRE_PLANS_BACKUP=SAVE_KEY+'.pre-plans';
 export const PRE_EXPLORATION_BACKUP=SAVE_KEY+'.pre-exploration';
 export const PRE_COMBAT_BACKUP=SAVE_KEY+'.pre-combat-integration';
 export const PRE_DESTINY_BACKUP=SAVE_KEY+'.pre-destiny';
+export const PRE_EQUIPMENT_BACKUP=SAVE_KEY+'.pre-equipment';
 const hasPlanning=state=>state.journeyWork?.length||state.tasks.some(task=>
   task.flow||task.weekStart||task.displayUnit||task.reason||['open','multi'].includes(task.horizon));
 const object=o=>o!==null && typeof o==='object' && !Array.isArray(o);
@@ -35,7 +37,7 @@ export function decode(raw) {
   while (s.version<currentVersion && migrations[s.version]) s=migrations[s.version](s);
   if (s.version!==currentVersion) throw Error('Phiên bản cấu trúc dữ liệu chưa được hỗ trợ.');
   requireValid(s.profile===null || (object(s.profile) && str(s.profile.name,24) && s.profile.name.trim() && avatars.includes(s.profile.avatar)));
-  requireValid(object(s.grants) && object(s.equipped) && int(s.spent) && int(s.seconds) && typeof s.muted==='boolean');
+  requireValid(object(s.grants) && object(s.equipped) && int(s.spent) && int(s.seconds) && typeof s.muted==='boolean' && validEquipmentOrders(s));
   if(s.profile){
     requireValid(s.profile.originAvatar===undefined||avatars.includes(s.profile.originAvatar));
     requireValid(s.profile.outfit===undefined||canWear(s,s.profile.outfit));
@@ -78,6 +80,7 @@ export function decode(raw) {
   requireValid(s.realm===undefined||(s.profile&&validRealm(s.realm)));
   validateJourney(s,requireValid);
   requireValid(validChronicle(s));
+  requireValid(!s.equipmentOrders?.calmJade||s.realm?.id==='qi'&&foundationOf(s).insight);
   requireValid((s.destinyUses===undefined||s.profile&&int(s.destinyUses))&&
     Object.values(destinyStock(s).stock).every(count=>count>=0));
   for (const [slot,item] of Object.entries(s.equipped)) requireValid(inventory(s).includes(item) && items[item].slot===slot);
@@ -150,6 +153,14 @@ export function write(storage,state) {
     try{before=decode(raw);}catch{}
     if(before&&!Object.keys(before.chronicle?.events??{}).some(id=>encounters[id]?.release==='0.3.7')){
       try{storage.setItem(PRE_DESTINY_BACKUP,raw);}
+      catch(error){if(error.name!=='QuotaExceededError')throw error;}
+    }
+  }
+  if(raw!==null&&state.equipmentOrders&&storage.getItem(PRE_EQUIPMENT_BACKUP)===null){
+    let before;
+    try{before=decode(raw);}catch{}
+    if(before?.profile&&!before.equipmentOrders){
+      try{storage.setItem(PRE_EQUIPMENT_BACKUP,raw);}
       catch(error){if(error.name!=='QuotaExceededError')throw error;}
     }
   }

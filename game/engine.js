@@ -3,11 +3,11 @@ import {applyRealm,realmActions} from './realms.js';
 import {applyMartial,martialActions} from './martial.js';
 import {applyGrove,groveActions} from './grove-ledger.js';
 import {outfitOf,selectAppearance} from './identity.js';
-import {avatars,items} from './content.js';
+import {avatars} from './content.js';
+import {acquireEquipment,equipItem} from './equipment.js';
 import {totals} from './economy.js';
 import {applyFocus,focusActions} from './focus.js';
 import {isJourneyAction,journeyAction} from './journey.js';
-import {character,equipmentReady,inventory} from './character.js';
 import {encounter,turn} from './combat.js';
 
 export const fresh = () => ({version:2,profile:null,tasks:[],grants:{},groups:[],rest:[],diary:{},spent:0,equipped:{},battle:null,result:null,
@@ -62,19 +62,14 @@ export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
       selectAppearance(s,action.avatar,action.outfit);
       message='Đã đổi ngoại hình.';
       break;
-    case 'equip': {
-      const item=items[action.id];
-      if (s.battle || !inventory(s).includes(action.id)) throw Error('Chỉ đổi trang bị sở hữu khi ở ngoài trận đấu.');
-      if (s.equipped[item.slot]===action.id) {
-        delete s.equipped[item.slot];
-        message='Đã tháo '+item.name;
-      } else {
-        if(!equipmentReady(character(s).level,item))throw Error(item.name+' cần cấp '+item.level+'.');
-        s.equipped[item.slot]=action.id;
-        message='Đã trang bị '+item.name;
-      }
+    case 'equip':
+      message=equipItem(s,action.id,action.wear);
+      if(message===null)return {state:original,message:''};
       break;
-    }
+    case 'gearAcquire':
+      message=acquireEquipment(s,action.id,action.site,d);
+      if(message===null)return {state:original,message:''};
+      break;
     case 'encounter':
       encounter(s,action.i);
       message='Tiến vào trận đấu.';

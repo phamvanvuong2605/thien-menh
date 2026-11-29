@@ -98,3 +98,8 @@
 
 - `assets/art/oldIron.webp`, `assets/art/reedIron.webp`, `assets/art/dewLeaf.webp` và `assets/art/tornPage.webp` là bốn hình tạo bằng OpenAI Image Generation riêng cho Thiên Mệnh. Tham chiếu chất liệu từ `assets/art/blade.webp` của dự án. Đã làm sạch alpha và đóng WebP 320 × 320. Điều khoản sử dụng ảnh tạo sinh theo [OpenAI Terms of Use](https://openai.com/policies/terms-of-use/).
 - Thanh Lang bị thương dùng tư thế nằm từ `assets/grove/wolf-life.webp`. Dấu kiếm, bia đá và ghế đá dùng tài sản môi trường đã có.
+
+## 0.3.8 · Trang bị và pháp bảo
+
+- `assets/art/darkIron.webp`, `bambooBoots.webp`, `trailRobe.webp` và `calmJade.webp` là bốn minh họa do OpenAI Image Generation tạo riêng cho dự án. Tách từ một atlas bốn ô và đóng WebP alpha 320 × 320. [Điều khoản sử dụng ảnh tạo sinh](https://openai.com/policies/terms-of-use/)
+- Các ký hiệu giày, nanh và Mộc tinh được vẽ trong bộ biểu tượng SVG của dự án.

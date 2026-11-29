@@ -63,9 +63,10 @@ test('hồ sơ dựng đủ tiến trình, ô trang bị và bản xem thử ngo
   assert.match(overview,/Mốc 30 phút tập trung/);
   const gear=characterPanel(s,{...p,tab:'gear'});
   assert.match(gear,/Pháp bảo/);
-  assert.doesNotMatch(gear,/Giày/);
+  assert.match(gear,/Giày/);
+  assert.match(gear,/Ô Pháp bảo mở khi nhập Luyện Khí/);
   assert.doesNotMatch(gear,/Chưa có cơ chế/);
-  assert.equal((gear.match(/Ô trống/g)??[]).length,3);
+  assert.equal((gear.match(/Ô trống/g)??[]).length,4);
   assert.match(gear,/Thần phẩm/);
   const preview=characterPanel(s,{...p,tab:'looks',outfit:'cultivator',avatar:'Mặc Vũ',pose:'meditate'});
   assert.match(preview,/ink-meditate.webp/);

@@ -132,3 +132,11 @@ Chọn **Bản đồ → Dạo Thanh Trúc Lâm**. Đi lên từ cổng, tìm V�
 **Mục tiêu → Nhập vai** ghi tóm tắt các cơ duyên đã gặp. **Nhật ký → Thiên Địa Ký** lưu lựa chọn và chỉ dẫn đã biết. **Cài đặt → Tải bản trước cơ duyên 0.3.7** lấy bản trước lần ghi nội dung mới nếu bản sao được tạo thành công.
 
 [Danh sách sự kiện và cách nghiệm thu](RELEASE_0.3.7.md) · [Tổng quan các hệ thống](SYSTEMS.md)
+
+## Trang bị và pháp bảo 0.3.8
+
+Tới **Sạp hàng** để mua Thanh Y hoặc **Lò rèn** để mua Hắc Thiết Kiếm và chế Thanh Trúc Ngoa. Giày cần một Nanh Thanh Lang, một Mộc tinh và bảy linh thạch. Hắc Thiết gây nhiều sát thương hơn và thu thế lâu hơn Thanh Khê. Xem chênh lệch từ **Túi đồ** hoặc **Nhân vật → Trang bị**. Lượt luyện ở bãi trúc dùng linh lực mượn để bạn thử cả hai kiếm.
+
+**Khu tu luyện** có Tĩnh Vân Ngọc cho nhân vật đã nhập Luyện Khí và ổn định Nhịp Tĩnh Vân bên cầu. Ngọc kéo dài Linh Khí Hộ Thể. **Cài đặt → Tải bản trước trang bị 0.3.8** lấy bản trước giao dịch trang bị mới đầu tiên nếu trình duyệt đã lưu được bản sao.
+
+[Trang bị, kiểm thử và cách nghiệm thu 0.3.8](RELEASE_0.3.8.md)

@@ -159,3 +159,7 @@ Thưởng EXP và linh thạch theo mốc thắng đầu của từng đối th�
 Lá Ngưng Lộ hồi tối đa sáu HP và thu hoạch một lá mỗi ngày địa phương. Thuốc dưỡng thương tiếp tục hồi tối đa 12 HP từ nanh và Mộc tinh. Hồi phục bằng lá cần còn sinh mệnh và đang mang vết thương. Dưỡng thương bằng lá và giúp Thanh Lang dùng chung số lượng Lá Ngưng Lộ.
 
 Kiếm Sắt Thanh Khê cần cấp 2 và phí sửa sáu linh thạch. Thanh Khê có 5 công kích và giảm tối đa 55 ms thu Kiếm kích ở bãi trúc. Mộc Kiếm có 6 công kích. Giới hạn thu thế là 200 ms. EXP và linh thạch từ lần thắng đầu và giới hạn nguyên liệu chiến đấu theo ngày tiếp tục dùng dữ liệu 0.3.6.
+
+## 0.3.8 · Lực đòn, thân pháp và phòng hộ
+
+Hắc Thiết cần cấp 2 và giá 14 linh thạch, +9 công kích và thu Kiếm kích chậm hơn tối đa 80 ms so với kiếm không đổi thu thế. Trong phép thử cố định cấp 2, thu thế đòn đầu Thanh Khê 217 ms và Hắc Thiết 352 ms. Sát thương lên Thanh Lang lần lượt 11 và 15. Thanh Y giá 7, +4 HP tối đa. Mặc hoặc tháo giữ HP hiện tại trong giới hạn mới. Thanh Trúc Ngoa giá 7 và một nguyên liệu mỗi loại, tăng 12 đơn vị/giây cho bước đi và chạy tự do ở bãi trúc. Tĩnh Vân Ngọc có +0,25 giây Hộ Thể ở Luyện Khí. Hai món giày và ngọc lấy hiệu ứng từ cùng chỉ số mà giao diện so sánh đọc.

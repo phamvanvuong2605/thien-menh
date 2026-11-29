@@ -1,11 +1,12 @@
 import {realmRank} from '../game/realms.js';
 import {realmSheet} from './realms.js';
-import {avatars,items} from '../game/content.js';
+import {avatars,groveSkills,items} from '../game/content.js';
 import {activeWeapon,character} from '../game/character.js';
 import {appearance,canWear,identityProgress,milestones,outfitOf,outfits} from '../game/identity.js';
 import {art,heroSrc,icon} from './art.js';
 import {bar,button,esc} from './markup.js';
 import {equipmentSlots,qualityLegend} from './equipment.js';
+import {martialOf} from '../game/martial.js';
 
 const journeys=new Intl.NumberFormat('vi-VN');
 const tabs={overview:'Hồ sơ',looks:'Ngoại hình',gear:'Trang bị',milestones:'Dấu mốc',realm:'Cảnh giới'};
@@ -24,7 +25,7 @@ export const profileSelection=profile=>({tab:'overview',avatar:profile.avatar,ou
 function attributes(state,c){
   const rows=[
     ['Sinh mệnh',(state.battle?.hp??c.currentHp)+' / '+c.hp,'Sinh mệnh hiện tại và tối đa. Cấp độ và Thể chất tăng mức tối đa.'],
-    ['Linh lực',c.spirit,'Kiếm từ mục tiêu và tĩnh tu. Dùng để vào trận và thi triển Kiếm Khí.'],
+    ['Linh lực',c.spirit+' / '+c.maxSpirit,'Kiếm từ mục tiêu và tĩnh tu. Dùng để vào trận và thi triển Kiếm Khí.'],
     ['Công kích',c.attack,'Tính từ cấp độ, Năng lực, Ý chí và vũ khí đang dùng.'],
     ['Phòng ngự',c.defense,'Tính từ cấp độ, Thể chất và trang bị phòng ngự.'],
     ['Tốc độ',c.speed,'Tính từ cấp độ và Ý chí. Tác động đến bước đi và thời gian thu kiếm ở Thanh Trúc Lâm.'],
@@ -62,8 +63,10 @@ export function characterPanel(state,p=profileSelection(state.profile)){
   const c=character(state),journey=identityProgress(state);
   const currentWeapon=activeWeapon(state);
   const pending=p.avatar!==state.profile.avatar||p.outfit!==outfitOf(state.profile);
+  const skills=martialOf(state).slots.filter(Boolean).map(id=>groveSkills[id].name);
   const view=p.tab==='looks'?wardrobe(state,p):p.tab==='gear'?
-    '<section class="profile-sheet"><h3>Ô trang bị</h3>'+equipmentSlots(state)+qualityLegend()+'</section>':
+    '<section class="profile-sheet"><h3>Ô trang bị</h3><dl class="gear-summary"><div><dt>Công kích</dt><dd>'+c.attack+'</dd></div><div><dt>Phòng ngự</dt><dd>'+c.defense+'</dd></div><div><dt>Sinh mệnh</dt><dd>'+c.currentHp+' / '+c.hp+'</dd></div></dl>'+equipmentSlots(state)+
+    '<p class="detail">Võ học đang gắn · '+skills.join(' · ')+'</p>'+qualityLegend()+'</section>':
     p.tab==='milestones'?achievements(state):p.tab==='realm'?realmSheet(state):attributes(state,c);
   return '<section class="character-room" data-room-tab="'+p.tab+'" aria-label="Hồ sơ nhân vật">'+
     '<header class="character-header"><div>'+icon('portrait')+'<h2 id="character-title">Hồ sơ nhân vật</h2></div>'+
