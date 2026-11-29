@@ -115,3 +115,9 @@ Vào **Cổng làng → Mở bãi thử chiến đấu → 0.3.5g**. Chọn **Ch
 Bật **Gỡ lỗi chuyển động** để xem phím giữ, nguồn điều khiển, vận tốc, tọa độ, FPS và các đĩa va chạm. Thử bấm đất rồi gõ một phím hướng thật nhanh. Nguồn chuột phải chuyển về dừng sau khi nhả phím. Tiếp theo giữ phím trong 5 giây, thả, giữ lại và chuyển tab. Khi quay lại, đợi một nhịp trước khi nhấn phím mới. Tọa độ mô phỏng phải giữ nguyên khi không có lệnh hoặc hiệu ứng chiến đấu.
 
 Khi gặp bất thường, chọn **Đánh dấu và tải nhật ký** để lưu JSON của phiên hiện tại. **Ghi clip** tạo WebM từ Canvas trên trình duyệt hỗ trợ. Nhật ký ghi thời gian giữa sự kiện và lần vẽ đầu tiên đứng yên khi có lần dừng đủ điều kiện. Để chạy bản cục bộ, dùng `npm run dev` rồi mở `http://127.0.0.1:4173/combat-sandbox.html`.
+
+## Bãi thử 0.3.5h
+
+Vào **Cổng làng → Mở bãi thử chiến đấu** và chọn **0.3.5h**. Thử lần lượt **Thanh Lang**, **Trúc Lâm Yêu** và **Hai đối thủ**. Rời dấu báo bằng phím hướng hoặc dùng **Space**. Khi đối thủ hiện **Hở thế**, áp sát và dùng **1** để phản công. Chọn **0.3.5g** và **Chạy mẫu** để đối chiếu cùng tình huống.
+
+Dùng **Chạy qua đá** và **Gỡ lỗi chuyển động** để kiểm tra đổi nguồn điều khiển. Bấm đất, nhấn một phím hướng rồi nhả. Giữ phím khi chuyển tab và kiểm tra nhân vật đứng yên khi quay lại. Bãi thử dùng phiên riêng trong bộ nhớ. Trận Thanh Trúc Lâm trong hành trình vẫn dùng máy chiến đấu 0.3.5d.

@@ -137,3 +137,6 @@ export const duelSword=[
   {id:'strike',shape:'blades',reach:68,width:9,angles:[-.58,-.20,.31,.58],release:.105,contact:.215,end:.49,advance:10,bonus:2,row:1},
   {id:'strike',shape:'blades',reach:76,width:9,angles:[-.39,0,.27],release:.17,contact:.294,end:.62,advance:11,bonus:4,row:2,heavy:true}
 ];
+export const duelPolish={
+  groupContactGap:.60,groupTellGap:.20,openingGrace:.18,stepCounterBonus:2
+};

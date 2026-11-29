@@ -139,3 +139,9 @@ Thanh Vân giữ 26 HP, 11 công kích và 2 phòng ngự. Thanh Lang gây 5 khi
 | Hai đối thủ | 6,88 s · 15 HP còn lại | 5,93 s · 8 HP còn lại |
 
 Lượt hai đối thủ gây áp lực cao hơn trong chuỗi mẫu, còn thời lượng ngắn hơn do khoảng cách giao chiến và nhịp đòn khác. Chỉ số trên dành cho các kịch bản trong bộ nhớ. Cần quan sát người chơi thật trước khi quyết định nhịp nào phù hợp.
+
+## 0.3.5h · Nhịp và khoảng phản công trong bãi thử
+
+Giữ chỉ số từ 0.3.5g cho HP, công kích, phòng ngự, tốc độ, vùng chạm, khoảng lấy đà và thu thế. Thanh Lang cắn nhanh và lùi chéo sau khi ra đòn. Trúc Lâm Yêu lấy đà lâu hơn, có vùng quét rộng và hở thế lâu hơn. Thanh Vân Bộ giữ 1,95 giây hồi và 191 ms miễn sát thương. Bãi thử thử hai hành động vật lý ở 0 linh lực.
+
+Khi hai đối thủ cùng còn sống, mốc tiếp xúc cách nhau tối thiểu 600 ms giữa hai nguồn. Trong phép thử đứng giữa hai quái 20 giây với HP tăng riêng cho dụng cụ đo, khe nhỏ nhất từ 37 ms ở 0.3.5g lên 602 ms ở 0.3.5h, với số mốc tiếp xúc từ 20 xuống 18. Cả hai quái vẫn tham gia. Mẫu đánh trả tiêu chuẩn đến đích sau 3,01 / 5,28 / 5,96 giây ở trận sói, yêu và hai quái, tương ứng còn 26 / 26 / 18 HP ở hai phiên bản. Số đo lấy ở mô phỏng 120 Hz.

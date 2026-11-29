@@ -98,3 +98,11 @@ Trong 0.3.5g, chuyển động chủ động chuẩn hóa hướng và dừng �
 AI giữ các trạng thái Nghỉ, Tuần tra, Đuổi, Vào tầm, Tấn công, Thu thế và Đổi vị trí. Vào tầm dùng dải thoát rộng hơn dải vào, đòi thời gian ổn định trước khi chốt đòn, còn sau thu thế dùng một điểm lùi đã chọn. Hướng/điểm đến được làm mới theo chu kỳ 160 ms với Thanh Lang, 220 ms với Trúc Lâm Yêu trong cùng trạng thái. Khi bị cản, một hướng tránh được giữ ngắn trước lần đánh giá tiếp theo. Hướng vẽ của quái lấy từ chuyển động thực được lọc. Thanh Lang và Trúc Lâm Yêu có tuyến tuần tra và thời gian nghỉ riêng.
 
 Bảng gỡ lỗi phân biệt lệnh, vận tốc đích, vận tốc thực, tọa độ mô phỏng và tọa độ hiển thị. Chỉ số dừng từ sự kiện tới lần gửi khung Canvas đứng yên, khi nhân vật đang di chuyển chủ động. Nhật ký giữ tối đa 640 mốc điều khiển, trạng thái và điểm đánh dấu, gồm lý do hủy, khoảng gián đoạn và lần đổi hướng vì vật cản.
+
+## 0.3.5h · Nhịp ra đòn và phản công
+
+Trong bãi thử 0.3.5h, đối thủ vẫn giữ tuyến áp sát và lùi sau đòn như 0.3.5g. Khi cả hai còn sống, quái chỉ chốt đòn nếu khoảng cách giữa hai mốc chạm đạt ít nhất 0,60 giây. Khi đối thủ còn đang ra đòn, mốc bắt đầu hai cảnh báo cách nhau ít nhất 0,20 giây. Điều kiện dùng mốc chạm đã lên lịch hoặc vừa xảy ra. Hình báo đã xuất hiện tiếp tục bám vùng gây đòn ban đầu.
+
+Nếu vùng báo từng bao phủ nhân vật, đối thủ đánh trượt sẽ hiện **Hở thế** trong phần thu thế và thêm 180 ms. Kiếm kích trúng trong cửa sổ này cộng 2 sát thương. Né thành công bằng Thanh Vân Bộ vẫn mở cơ hội cộng 4 sát thương trong 1,08 giây và chỉ thưởng khi đánh đúng đối thủ vừa né. Đòn đầu hưởng một mức thưởng và tiêu thụ cửa sổ tương ứng.
+
+Tư thế chạm của 0.3.5h được giữ 94 ms ở lớp vẽ. Va chạm và sát thương tiếp tục xảy ra tại một bước mô phỏng duy nhất. Đổi hướng ưu tiên tư thế mới ngay. Pha đi, đứng và lên thế cùng hướng ghép ngắn quanh neo chân. Pha né, trúng và gục của Thanh Vân dùng các khung riêng. Trúc Lâm Yêu có bốn tư thế đi ở mỗi góc nhìn ba phần tư.

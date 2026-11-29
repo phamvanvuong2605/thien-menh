@@ -1,5 +1,11 @@
 # Lịch sử cập nhật
 
+## 0.3.5h · Nhịp giao chiến trong bãi thử
+
+- Giãn thời điểm chạm của đòn đến từ hai đối thủ. Bước ra khỏi vùng quét hoặc né đúng lúc mở cơ hội phản công lên chính đối thủ vừa đánh trượt.
+- Thêm tư thế né, trúng đòn và gục cho Thanh Vân. Trúc Lâm Yêu có bốn khung bước mỗi góc nhìn. Tinh chỉnh bóng tiếp xúc, vệt kiếm và độ sáng của dấu báo đòn.
+- 0.3.5h là lựa chọn mặc định trong bãi thử. Các lựa chọn đối chứng 0.3.5d–g và bảng **Gỡ lỗi chuyển động** tiếp tục dùng được.
+
 ## 0.3.5g · Ổn định bãi thử
 
 - Hợp nhất lệnh phím, chuột, nút hướng và chạy mẫu. Nhả phím hủy ngay trục đi. Mất focus hoặc gián đoạn khung xóa lệnh tồn đọng.

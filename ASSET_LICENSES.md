@@ -89,3 +89,7 @@
 ## 0.3.5f · Hướng đánh của bãi thử
 
 - `teal-rear-benchmark.webp`, `wolf-rear-attacks.webp` và `wraith-rear-attacks.webp` do ImageGen tạo riêng cho Thiên Mệnh từ tư thế Thanh Vân và hai quái đã có. Từng hình được xử lý alpha, cân tỷ lệ và căn theo chân. Cảnh, cây đá, nhạc và hiệu ứng dùng nguồn của các phiên trước.
+
+## 0.3.5h · Khung bước và phản ứng
+
+- `assets/grove/teal-polish.webp` và `assets/grove/wraith-polish-stride.webp` do OpenAI Image Generation tạo cho Thiên Mệnh từ atlas Thanh Vân và Trúc Lâm Yêu của dự án. Hai atlas có tám ô mỗi bộ, được làm sạch alpha, cân tỷ lệ, căn neo chân và nén WebP. Điều khoản sử dụng ảnh tạo sinh áp dụng theo [OpenAI Terms of Use](https://openai.com/policies/terms-of-use/).

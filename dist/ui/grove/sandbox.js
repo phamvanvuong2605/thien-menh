@@ -27,7 +27,7 @@ export function mountCombatSandbox(root){
   const intervals=[],paints=[],journal=movementJournal();
   const abort=new AbortController();
   let frameId,fight,timing,rules,effects,camera,follow,intent,hold;
-  let version='stable',overview=false,clock=0,previousFrame,lastHud=0,gap=Infinity,hidden=false;
+  let version='polished',overview=false,clock=0,previousFrame,lastHud=0,gap=Infinity,hidden=false;
   let debug=false,command,waitingStop,stopMs;
   let width=0,height=0;
   const input=createSandboxInput((kind,detail,state)=>{
@@ -202,7 +202,8 @@ export function mountCombatSandbox(root){
     if(enemy){
       label('[data-enemy-name]',groveEnemies[enemy.id].name);
       const recovery=enemy.attackPose?.end>fight.time||enemy.action?.end>fight.time;
-      label('[data-enemy-tell]',enemy.wind?.name??(recovery?'Thu thế':enemy.behavior?.mode==='settle'?'Lấy vị trí':'Phàm Nhân · Lượt thử'));
+      label('[data-enemy-tell]',enemy.wind?.name??(enemy.openUntil>fight.time?'Hở thế':
+        recovery?'Thu thế':enemy.behavior?.mode==='settle'?'Lấy vị trí':'Phàm Nhân · Lượt thử'));
     }
     for(const node of root.querySelectorAll('[data-skill]')){
       const skill=node.dataset.skill;
@@ -257,7 +258,7 @@ export function mountCombatSandbox(root){
       marks:(ctx,field,sample)=>drawDuelMarks(ctx,field,sample,timing.time())
     }:{};
     drawGrove(ctx,width,height,camera,fight,{style:0,outfit:'traveler'},effects.active,clock,{
-      ...presentation,full:width>=440,animated:!lowMotion.matches,reconstruction:variant,overview,
+      ...presentation,full:width>=440,animated:!lowMotion.matches,reconstruction:variant,overview,restrained:fight.polish,
       sample:timing.sample,
       debug:debug?(c,field,sample)=>drawMovementDebug(c,field,input.state(),sample):null,
       poseTime:unit=>hold&&unit===fight.hero&&clock<hold.until?hold.time:variant?timing.time():fight.time

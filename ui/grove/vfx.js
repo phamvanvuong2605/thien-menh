@@ -90,13 +90,13 @@ function ring(ctx,x,y,r,alpha,color){
   ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=2;
   ctx.beginPath();ctx.ellipse(x,y,r,r*.55,0,0,Math.PI*2);ctx.stroke();ctx.restore();
 }
-function enemyImpact(ctx,event,p,alpha,{animated,full}){
+function enemyImpact(ctx,event,p,alpha,{animated,full,restrained}){
   const {x,y,radius,impact}=event;
   if(!impact)return;
   const earth=impact==='earth',spread=animated?.30+p*.70:.75;
   if(impact!=='sweep')ring(ctx,x,y,radius*spread,.70*alpha,'#f3bd87');
   if(!full)return;
-  if(earth)pool(ctx,x,y,radius*spread,radius*.48*spread,'#d19e6b',.33*alpha);
+  if(earth)pool(ctx,x,y,radius*spread,radius*.48*spread,'#d19e6b',(restrained?.20:.33)*alpha);
   if(!animated)return;
   ctx.save();ctx.globalAlpha=.65*alpha;
   for(let i=0;i<(earth?12:5);i++){
@@ -116,7 +116,7 @@ export function effectDuration(kind){
   if(kind==='enemy-contact')return .43;
   return ['hit','hurt'].includes(kind)?.64:.32;
 }
-export function combatEffects(ctx,f,events,clock,{animated,full}){
+export function combatEffects(ctx,f,events,clock,{animated,full,restrained}){
   const h=f.hero;
   if(statusTime(h,'ward',f.time)){
     if(full){
@@ -152,22 +152,25 @@ export function combatEffects(ctx,f,events,clock,{animated,full}){
     if(kind==='ward-end')ring(ctx,x,y-17,animated?44+25*p:48,.6*alpha,'#83d8bd');
     if(kind==='defeat'&&full)ring(ctx,x,y,animated?12+44*p:28,.55*alpha,'#ffe7ae');
     if(kind==='counter')ring(ctx,x,y-17,animated?23+22*p:35,.95*alpha,'#f6d89e');
+    if(kind==='opening')ring(ctx,x,y,animated?12+20*p:24,.67*alpha,'#e8d8a2');
     if(kind==='interrupt')ring(ctx,x,y-35,27,.8*alpha,'#d7c5ff');
     if(kind==='phase'&&full)pool(ctx,x,y-29,80,45,'#eec789',.28*alpha);
     if(kind==='ready-hit'&&full&&event.id==='strike')ring(ctx,x,y-19,24,.37*alpha,'#f0e2b3');
     if(kind==='cast'&&full)pool(ctx,x,y-43,65,48,'#a4fce3',.50*alpha);
     if(kind==='dash'&&animated&&full)pool(ctx,x,y-4,53+34*p,10+8*p,'#e2c99a',.35*alpha);
-    if(kind==='enemy-contact')enemyImpact(ctx,event,p,alpha,{animated,full});
+    if(kind==='enemy-contact')enemyImpact(ctx,event,p,alpha,{animated,full,restrained});
     if(kind!=='hit'&&kind!=='hurt')continue;
     const hue=kind==='hurt'?'#ff9b7f':event.guarded?'#d2ded5':'#fbdfa1';
-    if(full)pool(ctx,x,y-37,event.heavy?48:37,event.heavy?33:27,hue,(event.heavy?.64:.50)*alpha);
+    if(full)pool(ctx,x,y-37,event.heavy?48:37,event.heavy?33:27,hue,
+      (restrained?(event.heavy?.42:.28):(event.heavy?.64:.50))*alpha);
     if(event.guarded)ring(ctx,x,y-22,21,.82*alpha,'#a8c5bb');
     if(event.heavy&&!event.guarded)ring(ctx,x,y-6,animated?22+46*p:41,.65*alpha,'#e8d0a0');
     ctx.save();ctx.globalAlpha=Math.min(1,alpha*1.7);
     if(animated&&full){
       ctx.strokeStyle=hue;ctx.lineWidth=2;
-      for(let index=0;index<6;index++){
-        const a=index*Math.PI/3+p*.4;
+      const sparks=restrained?(event.heavy?5:3):6;
+      for(let index=0;index<sparks;index++){
+        const a=index*Math.PI*2/sparks+p*.4;
         const px=Math.cos(a),py=Math.sin(a);
         ctx.beginPath();ctx.moveTo(x+px*(12+p*20),y-38+py*(8+p*13));
         ctx.lineTo(x+px*(25+p*29),y-38+py*(18+p*23));ctx.stroke();

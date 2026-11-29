@@ -8,8 +8,9 @@ import {duelContact} from './grove-duel-geometry.js';
 const still={x:0,y:0};
 const waypoints=[{x:865,y:526},{x:907,y:515},{x:954,y:517},{x:966,y:537},{x:944,y:514},
   {x:874,y:510},{x:839,y:551},{x:820,y:597}];
-export const sandboxVersions={old:'0.3.5d',previous:'0.3.5e',new:'0.3.5f',stable:'0.3.5g'};
+export const sandboxVersions={old:'0.3.5d',previous:'0.3.5e',new:'0.3.5f',stable:'0.3.5g',polished:'0.3.5h'};
 export function sandboxFight(version,scenario){
+  if(version==='polished')return createDuel(scenario,true,true);
   if(version==='stable')return createDuel(scenario,true);
   if(version==='new')return createDuel(scenario);
   const more=['wraith','duo','fall','patrol'].includes(scenario);

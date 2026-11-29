@@ -1,4 +1,4 @@
-import {duelAttacks,duelFoes} from './content.js';
+import {duelAttacks,duelFoes,duelPolish} from './content.js';
 import {clearGroveLine,direction,metric,walkableGrove} from './grove-map.js';
 import {project,rotate} from './grove-duel-geometry.js';
 import {calm,duelFace,walkPlan} from './grove-duel-motion.js';
@@ -47,6 +47,18 @@ function targetAttack(foe,distance){
   const spec=duelFoes[foe.id];
   const next=duelAttacks[spec.attacks[foe.turn%spec.attacks.length]];
   return next.minRange&&distance<next.minRange?duelAttacks.wolfBite:next;
+}
+function hasAttackSpace(fight,foe,attack){
+  if(!fight.polish)return true;
+  const peer=fight.foes.find(other=>other!==foe&&other.hp);
+  if(!peer)return true;
+  const {time}=fight,{groupContactGap,groupTellGap}=duelPolish;
+  const contact=time+attack.contact;
+  const previous=fight.lastEnemyContact;
+  if(previous?.id===peer.id&&contact-previous.time<groupContactGap)return false;
+  const pending=peer.action;
+  return !pending||pending.done||
+    (time-pending.start>=groupTellGap&&Math.abs(contact-pending.impact)>=groupContactGap);
 }
 function formationGoal(fight,foe,spec){
   const peer=fight.foes.find(other=>other!==foe&&other.hp);
@@ -123,7 +135,7 @@ export function stableEnemyPlan(fight,foe,dt,moves){
     if(distance<=attack.startRange&&!crowded){
       // Rotate once for a meaningful aim change, never for a tiny collision correction.
       if(dot(foe.face,to)<.75)duelFace(foe,to);
-      if(time>=foe.ready&&time-nav.since>.092){
+      if(time>=foe.ready&&time-nav.since>.092&&hasAttackSpace(fight,foe,attack)){
         moves.begin(attack);
         enter(fight,foe,'attack');
       }

@@ -31,6 +31,7 @@ test('trang bãi thử chuyển đối chứng, chạy mẫu và xem cập nhậ
   window.matchMedia=()=>({matches:false});
   const unmount=mountCombatSandbox(root);
   const click=selector=>root.querySelector(selector).dispatchEvent(new window.Event('click',{bubbles:true}));
+  assert.equal(root.querySelector('[data-version="polished"]').getAttribute('aria-pressed'),'true');
   const tick=(count,frameMs=1000/60)=>{
     for(let i=0;i<count;i++){
       now+=frameMs;
@@ -63,6 +64,8 @@ test('trang bãi thử chuyển đối chứng, chạy mẫu và xem cập nhậ
   assert.equal(root.querySelector('[data-enemy-health]').textContent,'43 / 43');
 
   click('[data-version="stable"]');
+  assert.equal(root.querySelector('[data-version="stable"]').getAttribute('aria-pressed'),'true');
+  click('[data-version="polished"]');
   for(const item of scenario.options)item.toggleAttribute('selected',item.value==='course');
   scenario.dispatchEvent(new window.Event('change',{bubbles:true}));
   click('[data-control="debug"]');

@@ -1,4 +1,4 @@
-import {duelAttacks,duelFoes,duelSword} from './content.js';
+import {duelAttacks,duelFoes,duelSword,duelPolish} from './content.js';
 import {clearGroveLine,direction,metric,vector,walkableGrove} from './grove-map.js';
 import {sweepGrove} from './grove-kinematics.js';
 import {duelContact,duelShapes,project,rotate} from './grove-duel-geometry.js';
@@ -10,10 +10,11 @@ const spawns={hero:{x:570,y:548},wolf:{x:757,y:516},wraith:{x:769,y:415}};
 const dodge={duration:.245,iframesFrom:.025,iframesUntil:.216,cooldown:1.95,distance:103};
 const living=fight=>fight.foes.filter(foe=>foe.hp);
 const active=(action,time)=>action&&time<action.end;
-const phase=(action,time)=>time<action.release?'windup':time<action.impact?'release':time<action.impact+.078?'contact':'recovery';
+const phase=(action,time,contactHold)=>time<action.release?'windup':time<action.impact?'release':
+  time<action.impact+contactHold?'contact':'recovery';
 const event=(fight,kind,at,info={})=>fight.events.push({kind,x:at.x,y:at.y,time:fight.time,...info});
 
-export function createDuel(scenario='wolf',stability=false){
+export function createDuel(scenario='wolf',stability=false,polish=false){
   const hero={
     id:'hero',...spawns.hero,hp:26,maxHp:26,attack:11,defense:2,radius:18,hurt:12,
     status:{},stride:[78,108],face:faces.hero,velocity:calm,gait:0,cooldown:{strike:0,dash:0}
@@ -28,7 +29,7 @@ export function createDuel(scenario='wolf',stability=false){
       status:{},face:faces.foe,velocity:calm,gait:0,ready:0,turn:0,mode:'chase',stateFor:0,lane:spec.side};
   });
   return {
-    duel:true,reconstruct:true,stability,scenario,kind:'patrol',hero,foes,target:foes[0]?.id??'',time:0,
+    duel:true,reconstruct:true,stability,polish,scenario,kind:'patrol',hero,foes,target:foes[0]?.id??'',time:0,
     events:[],footfalls:[],outcome:'',projectiles:[],sequence:0
   };
 }
@@ -39,10 +40,10 @@ function track(fight,unit,spec,face){
   return {id:spec.id,spec,face,origin,start,release:start+spec.release,impact:start+spec.contact,
     end:start+spec.end,index:spec.row,serial:++fight.sequence,done:false};
 }
-export function duelPhase(unit,time){
+export function duelPhase(unit,time,contactHold=.078){
   if(!unit.hp)return 'fallen';
   if(active(unit.dash,time))return 'dodge';
-  if(active(unit.action,time)&&unit.action.start<=time)return phase(unit.action,time);
+  if(active(unit.action,time)&&unit.action.start<=time)return phase(unit.action,time,contactHold);
   if(unit.hitUntil>time)return 'hurt';
   if(unit.move)return unit.running?'run':'walk';
   if(unit.gaitLive>time)return unit.gaitRun?'run':'walk';
@@ -215,14 +216,20 @@ function enemyMove(fight,foe,dt){
 function strikeDamage(fight,unit,target,action,point){
   const {spec}=action,{time}=fight;
   const hero=unit===fight.hero;
-  const counter=hero&&unit.counterUntil>time;
-  if(counter){unit.counterUntil=0;event(fight,'counter',point);}
-  const damage=Math.max(1,unit.attack+spec.bonus-target.defense+(counter?4:0));
+  const dodgeCounter=hero&&unit.counterUntil>time&&(!fight.polish||unit.counterTarget===target.id);
+  const stepCounter=hero&&fight.polish&&target.openUntil>time;
+  const bonus=dodgeCounter?4:stepCounter?duelPolish.stepCounterBonus:0;
+  if(bonus){
+    if(dodgeCounter)unit.counterUntil=0;
+    if(fight.polish)target.openUntil=0;
+    event(fight,'counter',point,fight.polish?{id:target.id,amount:bonus}:undefined);
+  }
+  const damage=Math.max(1,unit.attack+spec.bonus-target.defense+bonus);
   target.hp=Math.max(0,target.hp-damage);
-  const heavy=spec.heavy||counter;
+  const heavy=spec.heavy||dodgeCounter;
   const length=heavy?.195:.135;
   const targetAction=target.action;
-  const interrupt=targetAction&&time<targetAction.release&&heavy&&(target.id!=='wraith'||counter);
+  const interrupt=targetAction&&time<targetAction.release&&heavy&&(target.id!=='wraith'||dodgeCounter);
   if(interrupt){
     target.action=null;target.wind=null;target.buffered=null;
     if(target===fight.hero)target.cooldown.strike=time+.18;
@@ -262,10 +269,18 @@ function impact(fight,unit){
     duelContact(unit,action.shapes,{...hero,...hero.lastDash.origin});
   event(fight,'enemy-contact',action.shapes[0].point,{id:unit.id,pattern:spec.id,part:0,heavy:spec.heavy,
     impact:spec.impact,radius:spec.reach,contact:action.impact,hit:!!point&&!invulnerable});
+  if(fight.polish)fight.lastEnemyContact={id:unit.id,time:action.impact};
   if(point&&!invulnerable)strikeDamage(fight,unit,hero,action,point);
-  else if(reached&&(point||leftTooSoon)){
-    hero.counterUntil=time+1.08;
-    event(fight,'counter-open',hero);
+  else if(reached){
+    if(point||leftTooSoon){
+      hero.counterUntil=time+1.08;
+      if(fight.polish)hero.counterTarget=unit.id;
+      event(fight,'counter-open',hero);
+    }
+    if(fight.polish&&(action.threatened||point||leftTooSoon)){
+      unit.openUntil=action.end+duelPolish.openingGrace;
+      event(fight,'opening',unit,{id:unit.id,until:unit.openUntil});
+    }
   }
 }
 export function stepDuel(fight,dt,input=calm){
@@ -293,6 +308,10 @@ export function stepDuel(fight,dt,input=calm){
       });
       const {moved,attempt}=moveDuelUnit(fight,foe,plan,dt);
       trackDuelNav(foe,moved,attempt,dt);
+      const action=foe.action;
+      if(fight.polish&&action&&!action.threatened&&time<action.impact){
+        action.threatened=!!duelContact(foe,action.shapes,hero);
+      }
       continue;
     }
     const {moved,attempt}=moveDuelUnit(fight,foe,enemyMove(fight,foe,dt),dt);
