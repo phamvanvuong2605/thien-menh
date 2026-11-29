@@ -19,7 +19,7 @@ export function createGroveFight(stats,kind='patrol'){
   return {
     kind,integrated,stability:integrated,polish:integrated,time:0,outcome:'',target:'',auto:false,projectiles:[],events:[],footfalls:[],
     hero:{id:'hero',...groveStart,hp:integrated?(stats.currentHp??stats.hp):stats.hp,maxHp:stats.hp,attack:stats.attack,defense:stats.defense,speed:stats.speed,
-      maxSpirit:stats.maxSpirit??stats.spirit,skills:stats.skills,stride:[78,108],hurt:11,
+      maxSpirit:stats.maxSpirit??stats.spirit,skills:stats.skills,strikeRecovery:stats.strikeRecovery??0,stride:[78,108],hurt:11,
       radius:13,spirit:stats.spirit,wardBonus:stats.wardBonus??0,face:vector(1,-1),move:false,running:false,gait:0,action:null,hit:0,status:{},dash:null,chain:null,buffered:false,
       cooldown:{strike:0,gale:0,ward:0,dash:0}},
     foes:groveEncounters[kind].foes.map(id=>{
@@ -140,7 +140,7 @@ export function useGrove(f,id,input=calm,aim,{pending=false}={}){
     const spec=f.integrated&&id==='strike'?duelSword[index]:null;
     const variant=id==='strike'?strikeSet(f)[index]:skill;
     const windup=spec?.contact??variant.windup;
-    const recovery=id==='strike'?Math.max(.20,(spec?spec.end-spec.contact:variant.recover)-(h.speed-6)*.012):(variant.recover??.30);
+    const recovery=id==='strike'?Math.max(.20,(spec?spec.end-spec.contact-h.strikeRecovery:variant.recover)-(h.speed-6)*.012):(variant.recover??.30);
     effect(f,'ready-hit',h,{id});
     h.action={id,index,point,pending,previousCooldown:h.cooldown[id]??0,start:f.time,impact:f.time+windup,resolved:false,end:f.time+windup+recovery};
     if(spec){

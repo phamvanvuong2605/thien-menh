@@ -124,3 +124,11 @@ Khi gặp bất thường, chọn **Đánh dấu và tải nhật ký** để l�
 Vào **Cổng làng → Mở bãi thử chiến đấu** và chọn **0.3.5h**. Thử lần lượt **Thanh Lang**, **Trúc Lâm Yêu** và **Hai đối thủ**. Rời dấu báo bằng phím hướng hoặc dùng **Space**. Khi đối thủ hiện **Hở thế**, áp sát và dùng **1** để phản công. Chọn **0.3.5g** và **Chạy mẫu** để đối chiếu cùng tình huống.
 
 Dùng **Chạy qua đá** và **Gỡ lỗi chuyển động** để kiểm tra đổi nguồn điều khiển. Bấm đất, nhấn một phím hướng rồi nhả. Giữ phím khi chuyển tab và kiểm tra nhân vật đứng yên khi quay lại. Bãi thử dùng phiên riêng trong bộ nhớ. Trận Thanh Trúc Lâm trong hành trình vẫn dùng máy chiến đấu 0.3.5d.
+
+## Cơ duyên 0.3.7
+
+Chọn **Bản đồ → Dạo Thanh Trúc Lâm**. Đi lên từ cổng, tìm Vạt Ngưng Lộ và gốc trúc bật rễ ở dốc nam. Dùng **E** hoặc nút **Tương tác**. Kiếm nhặt tại gốc có thể đem tới Thợ rèn Đào. Lò rèn thu sáu linh thạch. Kiếm Sắt Thanh Khê có thể trang bị từ cấp 2.
+
+**Mục tiêu → Nhập vai** ghi tóm tắt các cơ duyên đã gặp. **Nhật ký → Thiên Địa Ký** lưu lựa chọn và chỉ dẫn đã biết. **Cài đặt → Tải bản trước cơ duyên 0.3.7** lấy bản trước lần ghi nội dung mới nếu bản sao được tạo thành công.
+
+[Danh sách sự kiện và cách nghiệm thu](RELEASE_0.3.7.md) · [Tổng quan các hệ thống](SYSTEMS.md)

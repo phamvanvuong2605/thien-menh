@@ -13,7 +13,8 @@ export function realmSheet(s,actions=true){
   const realmLabel=p.name+(p.stage?' · '+p.stage:'');
   const header='<header class="realm-heading"><div>'+icon('crest')+'</div><span class="eyebrow">ĐƯỜNG TU HÀNH</span><h3>'+realmLabel+'</h3></header>';
   const origin='<p>Tu vi đến từ việc đã ghi nhận và phút tập trung. Cấp độ theo EXP tổng. Linh lực là tài nguyên thi triển.</p>'+
-    '<p class="detail">'+numeral.format(f.goalXp)+' EXP mục tiêu · '+numeral.format(f.minutes)+' phút tập trung · +'+f.composureBonus+' từ Tâm cảnh</p>';
+    '<p class="detail">'+numeral.format(f.goalXp)+' EXP mục tiêu · '+numeral.format(f.minutes)+' phút tập trung · +'+f.composureBonus+' từ Tâm cảnh'+
+    (f.insight?' · +'+f.insight+' từ Nhịp Tĩnh Vân':'')+'</p>';
   if(p.record){
     const tuvi=Math.max(f.tuvi,p.record.foundation.tuvi);
     const next=realms.qi.stages.find(([limit])=>limit>tuvi);

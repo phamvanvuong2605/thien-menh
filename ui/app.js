@@ -11,7 +11,8 @@ import {realmRank} from '../game/realms.js';
 import {realmReel,realmRite} from './realms.js';
 import {martialOf} from '../game/martial.js';
 import {mountGrove} from './grove/scene.js';
-import {character,inventory} from '../game/character.js';
+import {activeWeapon,character} from '../game/character.js';
+import {bagKinds,bagSorts} from './bag.js';
 import {CHECKPOINT_MS,MAX_GAP_MS,focusRunning,timerDisplay} from '../game/focus.js';
 import {clockText,updateFocusPreview} from './cultivation.js';
 import {journeyTabs} from './journey.js';
@@ -22,7 +23,7 @@ import {outfitOf,positionIdentity} from '../game/identity.js';
 import {profileSelection} from './profile.js';
 import {climate} from './world/climate.js';
 import {apply,fresh} from '../game/engine.js';
-import {LEGACY_BACKUP,PRE_COMBAT_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PLANS_BACKUP,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
+import {LEGACY_BACKUP,PRE_COMBAT_BACKUP,PRE_DESTINY_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PLANS_BACKUP,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
 import {today} from '../game/tasks.js';
 import {characterPanel,esc,renderView,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
@@ -38,6 +39,7 @@ const dialog=document.querySelector('#dialog');
 const worldDialog=document.querySelector('#village-panel');
 let profileUI, journeyTab='today';
 const planning={week:null,filter:'all'};
+const bagFilters={kind:'all',sort:'name'};
 const focusUI={client:crypto.randomUUID(),task:'',quiet:false,result:''};
 const cultivating=()=>state.timer?.phase==='focus'&&focusRunning(state.timer);
 let village, grove, groveId, walk, walkPosition, realmRitual, openPanel='', trackerOpen=true, cameraView='normal', returnView='normal';
@@ -54,7 +56,7 @@ function notify(message) {
   clearTimeout(toastTimeout);
   toastTimeout=setTimeout(()=>{toast.textContent='';},4400);
 }
-const canStayInGrove=()=>grovePractice(state)||inventory(state).includes(state.equipped.weapon);
+const canStayInGrove=()=>grovePractice(state)||!!activeWeapon(state);
 function render() {
   if(walk&&screen==='explore'&&!failed&&state.profile&&!state.battle){
     walk.update(visibleSpots(state),cultivating());
@@ -97,7 +99,7 @@ function render() {
   main.removeAttribute('data-enter');
   const transitioning=animationScreen!==view;
   animationScreen=view;
-  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?renderView(screen,state,{prefs,journeyTab,focusUI,planning}):welcome();
+  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?renderView(screen,state,{prefs,journeyTab,focusUI,planning,bagFilters}):welcome();
   setWorldTime(new Date(),prefs);
   if(realmRitual&&(view!=='home'||failed||state.realm?.at!==realmRitual.at))realmRitual=null;
   if (view==='home'&&!failed) {
@@ -367,7 +369,7 @@ function drawWorldPanel(resetScroll=false) {
   const slot=[...worldDialog.querySelectorAll('.equipment-slot[open]')].map(entry=>entry.dataset.slot);
   const column=worldDialog.querySelector('.character-content');
   const scroll=resetScroll?0:column?.scrollTop??0;
-  worldDialog.innerHTML=characterOpen?characterPanel(state,profileUI):panelMarkup(openPanel,state,prefs,journeyTab,focusUI,planning,screen==='explore');
+  worldDialog.innerHTML=characterOpen?characterPanel(state,profileUI):panelMarkup(openPanel,state,prefs,journeyTab,focusUI,planning,screen==='explore',bagFilters);
   for(const detail of worldDialog.querySelectorAll('.equipment-slot[data-slot]')){
     detail.open=slot.includes(detail.dataset.slot);
   }
@@ -518,6 +520,16 @@ document.addEventListener('click',async event=>{
       }
       return;
     }
+    case 'destiny-refresh':
+    case 'destinyGather': {
+      if(!dialog.open||screen!=='explore'||dialog.querySelector('[data-scene-event]')?.dataset.sceneEvent!==id)return;
+      button.disabled=true;
+      if(action==='destiny-refresh'||await dispatch({type:action,id,site:'forest'}))showEncounter(id,'forest');
+      else button.disabled=false;
+      return;
+    }
+    case 'destinyUse': return screen!=='grove'&&dispatch({type:action,id});
+    case 'destiny-backup': return download(localStorage.getItem(PRE_DESTINY_BACKUP),'thien-menh-truoc-0.3.7.json');
     case 'exploration-backup': return download(localStorage.getItem(PRE_EXPLORATION_BACKUP),'thien-menh-truoc-0.3.4.json');
     case 'plans-backup': return download(localStorage.getItem(PRE_PLANS_BACKUP),'thien-menh-truoc-0.3.3b.json');
     case 'grove-backup': return download(localStorage.getItem(PRE_GROVE_BACKUP),'thien-menh-truoc-thanh-truc-lam.json');
@@ -627,7 +639,18 @@ document.addEventListener('click',async event=>{
   }
 });
 document.addEventListener('change',event=>{
-  const {pref,martialSlot}=event.target.dataset;
+  const {pref,martialSlot,bagKind,bagSort}=event.target.dataset;
+  if(bagKind!==undefined||bagSort!==undefined){
+    const key=bagKind!==undefined?'kind':'sort';
+    const choices=key==='kind'?bagKinds:bagSorts;
+    if(!Object.hasOwn(choices,event.target.value))return;
+    bagFilters[key]=event.target.value;
+    const area=worldDialog.open?worldDialog:main;
+    if(worldDialog.open&&openPanel==='bag')drawWorldPanel();
+    else if(screen==='bag')render();
+    area.querySelector('[data-bag-'+key+']')?.focus({preventScroll:true});
+    return;
+  }
   if(martialSlot!==undefined&&screen==='martial'){
     const slot=Number(martialSlot),id=event.target.value;
     void dispatch({type:'martialSlot',slot,id}).then(()=>{

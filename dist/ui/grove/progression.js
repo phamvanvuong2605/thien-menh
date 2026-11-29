@@ -2,6 +2,7 @@ import {groveMaterials,groveRemedy} from '../../game/content.js';
 import {canUseGroveRemedy,groveSupplies} from '../../game/grove-ledger.js';
 import {groveQuests} from '../../game/grove-quests.js';
 import {button} from '../markup.js';
+import {destinyJournalSummary} from '../exploration-map.js';
 
 export function groveMaterialsPanel(state){
   const {available,collected}=groveSupplies(state);
@@ -18,5 +19,5 @@ export function groveQuestPanel(state){
       const done=quest.steps.filter(([,complete])=>complete).length;
       return '<h3>'+quest.name+' <small>'+done+' / '+quest.steps.length+'</small></h3><ul class="ledger">'+
         quest.steps.map(([goal,complete])=>'<li><span>'+goal+'</span><small>'+(complete?'Đã ghi':'Đang theo dõi')+'</small></li>').join('')+'</ul>';
-    }).join('')+'</section>';
+    }).join('')+'</section>'+destinyJournalSummary(state);
 }

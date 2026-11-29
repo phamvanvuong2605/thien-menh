@@ -1,6 +1,6 @@
 import {inheritanceOf} from '../game/inheritance.js';
 import {encounterClues,encounters,explorationPlaces,encounterResidents,relationshipMoments} from '../game/content.js';
-import {availableOffer,chronicleOf,eventNode,knownClues,pendingWith} from '../game/exploration.js';
+import {availableOffer,chronicleOf,encounterStatus,eventNode,knownClues,pendingWith} from '../game/exploration.js';
 import {relationshipRank} from '../game/relationships.js';
 import {groveSize} from '../game/grove-map.js';
 import {trailEntry} from '../game/trail-layout.js';
@@ -44,6 +44,15 @@ export function explorationAtlas(state,player){
 }
 
 const time=at=>new Date(at).toLocaleDateString('vi-VN',{dateStyle:'medium'});
+const labels={missed:'Đã bỏ lỡ',renewable:'Có thể quay lại',resolved:'Đã khép lại',pending:'Đang dang dở',
+  waiting:'Chờ đủ điều kiện',discovered:'Đã phát hiện'};
+export function destinyJournalSummary(state){
+  const ids=Object.keys(chronicleOf(state).events).filter(id=>encounters[id].release);
+  if(!ids.length)return '';
+  return '<section class="panel block"><h2>Cơ duyên đã gặp</h2><ul class="ledger">'+ids.toReversed().map(id=>
+    '<li><span>'+encounters[id].name+'</span><small>'+labels[encounterStatus(state,id)]+'</small></li>').join('')+
+    '</ul>'+button('Xem lựa chọn và nhân duyên','nav','data-target="log"')+'</section>';
+}
 export function explorationJournal(state){
   const {places,events,npcs}=chronicleOf(state);
   const ordered=record=>Object.entries(record).reverse();
@@ -55,17 +64,20 @@ export function explorationJournal(state){
   }).join('');
   const renderEvents=rows=>rows.map(([id,{trail}])=>{
     const event=encounters[id],node=eventNode(state,id),waiting=node.choices;
-    const summary=waiting?(node.lead??node.away??'Cuộc gặp còn dang dở. Có thể quay lại địa điểm.'):'Đã ghi lại kết quả.';
+    const status=event.release?labels[encounterStatus(state,id)]:(waiting?'Đang dang dở':'Đã khép lại');
+    const summary=node.harvest?'Có thể trở lại vạt cây vào ngày khác.':node.missed?'Khoảnh khắc đã qua.':
+      waiting?(node.lead??node.away??'Cuộc gặp còn dang dở. Có thể quay lại địa điểm.'):'Đã ghi lại kết quả.';
     const choices=trail.map(step=>{
       const choice=event.nodes[step.node].choices[step.choice];
       return '<li><b>'+choice.label+'</b><p>'+choice.world+'</p></li>';
     }).join('');
-    return '<li><b>'+event.name+'</b><small class="chronicle-status">'+(waiting?'Đang dang dở':'Đã khép lại')+'</small><p>'+summary+'</p>'+
+    return '<li><b>'+event.name+'</b><small class="chronicle-status">'+status+'</small><p>'+summary+'</p>'+
       (choices?'<ol class="chronicle-choices">'+choices+'</ol>':'')+'</li>';
   }).join('');
   const rows=ordered(events);
-  const ongoing=renderEvents(rows.filter(([id])=>!!eventNode(state,id).choices));
-  const completed=renderEvents(rows.filter(([id])=>!eventNode(state,id).choices));
+  const canReturn=id=>{const node=eventNode(state,id);return node.choices||node.harvest;};
+  const ongoing=renderEvents(rows.filter(([id])=>canReturn(id)));
+  const completed=renderEvents(rows.filter(([id])=>!canReturn(id)));
   const discoveredClues=knownClues(state);
   const av=availableOffer(state,'inheritance');
   const canPrepare=!events.inheritance&&places.stream&&['water-oath','lost-keeper'].some(id=>discoveredClues.has(id));

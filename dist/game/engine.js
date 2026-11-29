@@ -7,7 +7,7 @@ import {avatars,items} from './content.js';
 import {totals} from './economy.js';
 import {applyFocus,focusActions} from './focus.js';
 import {isJourneyAction,journeyAction} from './journey.js';
-import {inventory} from './character.js';
+import {character,equipmentReady,inventory} from './character.js';
 import {encounter,turn} from './combat.js';
 
 export const fresh = () => ({version:2,profile:null,tasks:[],grants:{},groups:[],rest:[],diary:{},spent:0,equipped:{},battle:null,result:null,
@@ -69,6 +69,7 @@ export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
         delete s.equipped[item.slot];
         message='Đã tháo '+item.name;
       } else {
+        if(!equipmentReady(character(s).level,item))throw Error(item.name+' cần cấp '+item.level+'.');
         s.equipped[item.slot]=action.id;
         message='Đã trang bị '+item.name;
       }

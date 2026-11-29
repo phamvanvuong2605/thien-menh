@@ -1,12 +1,12 @@
 import {enemies} from './content.js';
-import {character,inventory} from './character.js';
+import {activeWeapon,character} from './character.js';
 import {today} from './tasks.js';
 export function encounter(s,i) {
   const enemy=enemies[i];
   if (!enemy) throw Error('Không tìm thấy đối thủ.');
   const hero=character(s);
   if (s.battle || (!Object.values(s.grants).some(g=>g.type==='battle') &&
-      !inventory(s).includes(s.equipped.weapon))) throw Error('Hãy trang bị vũ khí trước.');
+      !activeWeapon(s))) throw Error('Hãy trang bị vũ khí trước.');
   if (hero.level<enemy.level || (i>0 && !s.grants['battle:'+ (i-1)])) throw Error('Vượt qua ải trước và đạt đủ cấp.');
   if (!hero.currentHp) throw Error('Hãy dưỡng thương tại Thôn Khởi Nguyên trước khi khiêu chiến.');
   if (hero.spirit<enemy.cost) throw Error('Cần thêm linh lực từ mục tiêu thực tế.');

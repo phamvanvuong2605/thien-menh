@@ -3,14 +3,14 @@ import {realmRank} from '../../game/realms.js';
 import {autoModes} from '../../game/grove-auto.js';
 import {defaultGroveAuto,martialOf} from '../../game/martial.js';
 import {skillDescriptions} from './martial.js';
-import {character,inventory} from '../../game/character.js';
+import {activeWeapon,character} from '../../game/character.js';
 import {groveEncounters,groveEnemies,groveSkills,groveStatuses} from '../../game/content.js';
 import {outfitOf} from '../../game/identity.js';
 import {heroSrc,icon} from '../art.js';
 import {button,esc} from '../markup.js';
 
 export function groveEntrance(s){
-  const equipped=inventory(s).includes(s.equipped.weapon);
+  const equipped=activeWeapon(s);
   const {currentHp,hp}=character(s);
   const ready=equipped&&currentHp>0;
   const challenge=kind=>button(groveEncounters[kind].name,'grove-challenge',

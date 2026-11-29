@@ -29,6 +29,11 @@ export function relationshipRank(record){
 }
 
 export function residentGreeting(state,id){
+  const story=state.chronicle?.events;
+  if(id==='forge'&&story?.ironforge?.node==='repaired')return 'Lưỡi Thanh Khê đã bén. Đừng siết tay khi thu kiếm. Cứ mang về đây nếu muốn hỏi chuyện người đã dùng nó.';
+  if(id==='forge'&&story?.rootblade?.node==='carried')return 'Khoan đặt kiếm xuống. Cho ta xem ba dấu lửa trên chuôi trước đã.';
+  if(id==='elder'&&story?.bridgeguide?.node==='spoken')return 'Hãy ghé ghế đá khi thấy mình cần nghỉ. Người đi xa đâu nhất thiết phải đi liền một mạch.';
+  if(id==='elder'&&story?.injured?.node==='aided')return 'Ta đã thấy vết chân con sói vòng khỏi đường. Nó vẫn còn sức đi, kể ta nghe ngươi đã để lại thứ gì.';
   const lines=Object.hasOwn(encounterResidents,id)&&encounterResidents[id].village;
   if(!lines)return '';
   const record=state.chronicle?.npcs[id];

@@ -1,4 +1,4 @@
-import {cinematic,ready,scenery} from '../world/artwork.js';
+import {cinematic,picture,ready,scenery} from '../world/artwork.js';
 import {pool,shadow} from '../world/lighting.js';
 
 function planted(ctx,clock,animated){
@@ -20,19 +20,24 @@ function reserveSign(ctx){
 export function drawEncounter(ctx,spot,near,clock,{full,animated}){
   const sluice=spot.id==='sluice';
   const bank=spot.id==='stream', emptyBank=bank&&spot.node==='helped';
-  const quiet=spot.id==='quiet', herbs=spot.id==='herbs', picked=spot.node==='harvested';
-  const img=emptyBank||quiet?scenery('rock'):cinematic(spot.art);
-  const height=bank?emptyBank?30:67:herbs?picked?24:38:quiet?32:sluice?49:86;
+  const quiet=spot.art==='quiet',herbs=spot.id==='herbs',picked=spot.node==='harvested';
+  const item=['dewLeaf','oldIron','tornPage'].includes(spot.art),wolf=spot.art==='wolf';
+  const removed=wolf&&['aided','traced','missed'].includes(spot.node)||spot.id==='rootblade'&&spot.node==='carried'||
+    spot.id==='oldpage'&&spot.node==='carried';
+  const img=wolf?picture('/assets/grove/wolf-life.webp'):item?picture('/assets/art/'+spot.art+'.webp'):
+    emptyBank||quiet?scenery('rock'):cinematic(spot.art);
+  const height=bank?emptyBank?30:67:herbs?picked?24:38:quiet?32:sluice?49:item?31:wolf?55:86;
   if(full){
     if(herbs&&!picked)pool(ctx,0,-14,36,22,'#b8d98f',.22);
     if(spot.id==='stele')pool(ctx,-4,-55,39,62,'#ffe2a0',.15);
     if(sluice)pool(ctx,0,-12,36,18,'#9bdccc',.17);
     if(quiet)pool(ctx,-14,-3,42,15,'#e6dfac',.18);
   }
-  if(ready(img)){
-    const width=height*img.naturalWidth/img.naturalHeight;
+  if(!removed&&ready(img)){
+    const width=wolf?height*320/303:height*img.naturalWidth/img.naturalHeight;
     shadow(ctx,Math.max(16,width*.36),6,.62);
-    ctx.drawImage(img,-width/2,-height,width,height);
+    if(wolf)ctx.drawImage(img,320*5,0,320,303,-width/2,-height,width,height);
+    else ctx.drawImage(img,-width/2,-height,width,height);
   }
   if(herbs&&!picked&&full)planted(ctx,clock,animated);
   if(spot.node==='reserved')reserveSign(ctx);

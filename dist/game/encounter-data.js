@@ -1,7 +1,9 @@
 import {trailWaypoints} from './trail-layout.js';
+import {destinyClues,destinyEncounters,destinyMoments,destinyPlaces} from './destiny-content.js';
 
 // Canonical IDs are part of the save format. Keep old choices readable when extending the story.
 export const explorationPlaces={
+  ...destinyPlaces,
   stream:{name:'Suối Thanh Trúc',...trailWaypoints.bank,hint:'Theo tiếng nước qua lối đá phía tây.',
     detail:'Nước từ Tây Lĩnh đổ qua một doi đá cạnh lối rừng.',event:'stream',art:'hermit-bank'},
   stele:{name:'Di tích bia vô danh',...trailWaypoints.stele,hint:'Xem triền phía bắc, nơi dấu nước cũ khuất nắng.',rumor:'water-path',
@@ -48,6 +50,7 @@ export const encounterResidents={
 };
 
 export const encounterClues={
+  ...destinyClues,
   'water-path':{title:'Đường người giữ nước',text:'Dọc triền trúc nhìn lên đồi có dấu tích một người giữ dòng nước cũ.'},
   'safe-crossing':{title:'Lối qua nước cạn',text:'Giữ thượng nguồn bên tay trái và theo doi đá về cổng thôn.'},
   'water-oath':{title:'Lời ước chia nước',text:'Ba vạch khắc ghi ba lượt mở máng. Dòng cuối dành lượt đầu cho ruộng vừa gieo.'},
@@ -60,6 +63,7 @@ export const encounterClues={
 };
 
 export const encounters={
+  ...destinyEncounters,
   stream:{name:'Gặp gỡ bên dòng suối',kind:'Nhân duyên',tier:'small',start:'bank',revisit:'read',
     nodes:{
       bank:{speaker:'hermit',text:'Có người ngồi sát mép nước, tay ép lên vết thương, cuốn sổ đặt trên tảng đá. “Ngươi đứng đó được rồi. Tảng đá dưới chân ta trơn lắm.”',
@@ -149,6 +153,7 @@ export const encounters={
 
 
 export const relationshipMoments={
+  ...destinyMoments,
   'river-care':{label:'Dìu Tạ Vân khỏi mép nước',rank:'Quen biết'},
   'river-talk':{label:'Nghe Tạ Vân kể về người giữ nước',rank:'Sơ giao'},
   'village-return':{label:'Gặp lại Tạ Vân cạnh Linh Thụ Bạch Hoa',rank:'Thiện hữu'},

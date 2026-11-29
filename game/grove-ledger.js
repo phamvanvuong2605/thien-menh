@@ -1,7 +1,7 @@
 import {chronicleOf,eventRecord} from './exploration.js';
 import {knowsMartial,martialOf} from './martial.js';
 import {groveEncounters,groveEnemies,groveHarvest,groveMaterials,groveRemedy,groveSkills,items} from './content.js';
-import {character,inventory} from './character.js';
+import {activeWeapon,character} from './character.js';
 import {today} from './tasks.js';
 
 export const groveKind=s=>s.groveBattle?.kind??'patrol';
@@ -13,7 +13,7 @@ export const groveSupplies=s=>{
   for(const grant of Object.values(s.grants)){
     if(Object.hasOwn(collected,grant.material))collected[grant.material]++;
   }
-  return {collected,used,available:Object.fromEntries(Object.entries(collected).map(([id,n])=>[id,n-used]))};
+  return {collected,used,available:Object.fromEntries(Object.entries(collected).map(([id,n])=>[id,n-used*groveRemedy.ingredients[id]]))};
 };
 export function canUseGroveRemedy(s){
   const {currentHp,hp}=character(s);
@@ -24,7 +24,7 @@ export function groveStats(s){
   stats.groveIntegrated=true;
   stats.skills=martialOf(s).slots.filter(Boolean);
   if(!grovePractice(s))return stats;
-  const borrowedSword=inventory(s).includes(s.equipped.weapon)?0:items.sword.power;
+  const borrowedSword=activeWeapon(s)?0:items.sword.power;
   return {...stats,attack:stats.attack+borrowedSword,currentHp:stats.hp,spirit:10,maxSpirit:10};
 }
 const canTrialFromSluice=s=>!!chronicleOf(s).places.sluice&&eventRecord(s,'inheritance')?.node==='seal';
@@ -75,7 +75,7 @@ export function applyGrove(s,action,d,id){
   if(action.type==='groveEnter'){
     const practice=action.practice===true,kind=action.kind??'patrol';
     const expedition=action.expedition===true&&!practice;
-    if(s.battle||!practice&&!inventory(s).includes(s.equipped.weapon))
+    if(s.battle||!practice&&!activeWeapon(s))
       throw Error('Kết thúc ải theo lượt và trang bị kiếm trước khi vào Thanh Trúc Lâm.');
     if(practice&&(kind!=='patrol'||action.origin))throw Error('Lượt tập dùng bãi tuần rừng.');
 

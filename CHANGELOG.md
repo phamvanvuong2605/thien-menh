@@ -1,5 +1,12 @@
 # Lịch sử cập nhật
 
+## 0.3.7 · Cơ duyên, nhân quả và trang bị
+
+- Thêm tám cơ duyên ở làng và lối dạo. Có hai tuyến tiếp nối qua Thợ rèn Đào hoặc Trưởng làng An và một điểm hái theo ngày.
+- Đưa Kiếm Sắt Thanh Khê vào trận chính với yêu cầu cấp, công kích và thời gian thu kiếm riêng. Thêm lọc, sắp xếp, so sánh trang bị và Lá Ngưng Lộ vào túi.
+- Nối dấu kiếm với Lạc Diệp Trảm và Nhịp Tĩnh Vân với căn cơ. Sổ hành trình hiện cơ duyên đã gặp, còn Thiên Địa Ký lưu các lựa chọn và nhân duyên.
+- Thêm bản sao trước cơ duyên và xác minh việc lưu, tải lại, tiêu hao nguyên liệu và chống nhận trùng.
+
 ## 0.3.6 · Chiến đấu và tiến trình nhân vật
 
 - Tích hợp bộ điều khiển, va chạm, vùng chạm, hoạt ảnh và nhịp giao chiến 0.3.5h vào Thanh Trúc Lâm. Võ học, tự chiến, Tinh Anh và Vương dùng chỉ số nhân vật và giao dịch chính thức.

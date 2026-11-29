@@ -1,11 +1,16 @@
 import {priorities} from './content.js';
 import {lookupField,today} from './tasks.js';
+import {destinyStock} from './destiny-stock.js';
 
 const baseXp=[10,25,50,100,200];
 export const taskLimits={xp:750,stone:130,spirit:135,attributes:12};
-export const totals=s=>Object.values(s.grants).reduce((sum,g)=>({
-  xp:sum.xp+g.xp,stone:sum.stone+g.stone,spirit:sum.spirit+g.spirit
-}),{xp:0,stone:0,spirit:-s.spent});
+export function totals(s){
+  const total=Object.values(s.grants).reduce((sum,g)=>({
+    xp:sum.xp+g.xp,stone:sum.stone+g.stone,spirit:sum.spirit+g.spirit
+  }),{xp:0,stone:0,spirit:-s.spent});
+  total.stone=Math.max(0,total.stone-destinyStock(s).spent.stone);
+  return total;
+}
 export const taskGrant=g=>g.type==='task'||g.type==='milestone';
 export const grantsAttribute=g=>taskGrant(g)&&g.attribute!==false;
 export function nominalTaskReward(task){

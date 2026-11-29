@@ -8,10 +8,17 @@ export const priorities = ['Thấp','Vừa','Cao'];
 export const periods = {daily:'Hằng ngày', weekdays:'Theo thứ trong tuần', weekly:'Hằng tuần', monthly:'Hằng tháng', interval:'Mỗi N ngày', long:'Dài hạn', once:'Một lần'};
 export const avatars = ['Thanh Vân','Mặc Vũ','Kim Diệp'];
 export const items = {
-  sword:{name:'Mộc Kiếm',slot:'weapon',stat:'Công kích',power:6,quality:'Phàm phẩm',source:'Mục tiêu đầu tiên'},
-  charm:{name:'Ngọc Trúc',slot:'charm',stat:'Phòng ngự',power:2,quality:'Phàm phẩm',source:'Ảnh Nha hoặc Thanh Lang Tinh Anh'},
-  armor:{name:'Áo Huyền Lâm',slot:'armor',stat:'Phòng ngự',power:4,quality:'Linh phẩm',source:'Thạch Vệ hoặc Thanh Lang Vương'},
-  blade:{name:'Kiếm Trấn Vụ',slot:'weapon',stat:'Công kích',power:12,quality:'Linh phẩm',source:'Vụ Linh'}
+  sword:{name:'Mộc Kiếm',slot:'weapon',stat:'Công kích',power:6,quality:'Phàm phẩm',value:3,source:'Mục tiêu đầu tiên',
+    description:'Kiếm gỗ đầu tiên được người giữ đèn trao cho lữ khách.'},
+  charm:{name:'Ngọc Trúc',slot:'charm',stat:'Phòng ngự',power:2,quality:'Phàm phẩm',value:8,source:'Ảnh Nha hoặc Thanh Lang Tinh Anh',
+    description:'Miếng ngọc xanh giúp lữ khách vững thế phòng ngự.'},
+  armor:{name:'Áo Huyền Lâm',slot:'armor',stat:'Phòng ngự',power:4,quality:'Linh phẩm',value:14,source:'Thạch Vệ hoặc Thanh Lang Vương',
+    description:'Áo bảo hộ dệt sợi xanh đậm, bền khi cọ qua cành rừng.'},
+  blade:{name:'Kiếm Trấn Vụ',slot:'weapon',stat:'Công kích',power:12,quality:'Linh phẩm',value:22,source:'Vụ Linh',
+    description:'Lưỡi kiếm từ đỉnh đền được khắc theo vệt sương sớm.'},
+  reedIron:{name:'Kiếm Sắt Thanh Khê',slot:'weapon',stat:'Công kích',power:5,quality:'Tinh phẩm',value:9,
+    level:2,strikeRecovery:.055,source:'Cơ duyên Ba nét lửa ở lò rèn',
+    description:'Thanh kiếm nhẹ tay do Đào phục hồi. Thu kiếm nhanh hơn 55 ms ở Thanh Trúc Lâm, tới giới hạn thu kiếm.'}
 };
 export const enemies = [
   {name:'Vụ Hồ',detail:'Linh hồ bị Hắc Vụ lôi kéo quanh cổng làng.',icon:'fox',hp:22,attack:5,defense:1,cost:3,level:1,xp:20,stone:8},
@@ -114,6 +121,7 @@ export const realmInsights={
 };
 
 export {cultivationPaths,encounterClues,encounterResidents,encounters,explorationPlaces,inheritances,relationshipMoments} from './encounter-data.js';
+export {destinyItems,ironRepair} from './destiny-content.js';
 
 // In-memory sandbox 0.3.5f. Contact values are seconds from the start of the pose.
 export const duelFoes={
@@ -146,7 +154,7 @@ export const groveMaterials={
   wood:{name:'Mộc tinh',type:'Nguyên liệu',description:'Linh mộc dùng để điều hòa thang thuốc dưỡng thương.',source:'Trúc Lâm Yêu'}
 };
 export const groveHarvest={wolf:'fang',wraith:'wood'};
-export const groveRemedy={name:'Thuốc dưỡng thương',heal:12};
+export const groveRemedy={name:'Thuốc dưỡng thương',heal:12,ingredients:{fang:1,wood:1},quantity:1,source:'Túi đồ'};
 export const groveQuestSpecs=[
   {name:'Chuyến đi đầu tiên',steps:{
     place:'Phát hiện một địa điểm trên lối dạo Thanh Trúc Lâm',

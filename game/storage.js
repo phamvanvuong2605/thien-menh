@@ -3,8 +3,9 @@ import {validRealm} from './realms.js';
 import {validMartial} from './martial.js';
 import {validFocusGrant,validateFocus} from './focus-save.js';
 import {canWear} from './identity.js';
-import {avatars,enemies,fields,groveEncounters,groveEnemies,groveHarvest,items} from './content.js';
+import {avatars,encounters,enemies,fields,groveEncounters,groveEnemies,groveHarvest,items} from './content.js';
 import {groveSupplies} from './grove-ledger.js';
+import {destinyStock,validDewHaul} from './destiny-stock.js';
 import {fresh} from './engine.js';
 import {inventory} from './character.js';
 import {safeId,validDay} from './tasks.js';
@@ -16,6 +17,7 @@ export const PRE_GROVE_BACKUP=SAVE_KEY+'.pre-grove';
 export const PRE_PLANS_BACKUP=SAVE_KEY+'.pre-plans';
 export const PRE_EXPLORATION_BACKUP=SAVE_KEY+'.pre-exploration';
 export const PRE_COMBAT_BACKUP=SAVE_KEY+'.pre-combat-integration';
+export const PRE_DESTINY_BACKUP=SAVE_KEY+'.pre-destiny';
 const hasPlanning=state=>state.journeyWork?.length||state.tasks.some(task=>
   task.flow||task.weekStart||task.displayUnit||task.reason||['open','multi'].includes(task.horizon));
 const object=o=>o!==null && typeof o==='object' && !Array.isArray(o);
@@ -39,9 +41,11 @@ export function decode(raw) {
     requireValid(s.profile.outfit===undefined||canWear(s,s.profile.outfit));
   }
   for (const [key,g] of Object.entries(s.grants)) {
-    requireValid(object(g) && ['task','milestone','battle','focus','grove','grove-haul','encounter'].includes(g.type) &&
+    requireValid(object(g) && ['task','milestone','battle','focus','grove','grove-haul','encounter','destiny-haul'].includes(g.type) &&
       validDay(g.day) && int(g.xp,0,240) && int(g.stone,0,40) && int(g.spirit,0,g.type==='focus'?16:14));
     requireValid(g.material===undefined||g.type==='grove'||g.type==='grove-haul');
+    requireValid(g.find===undefined||g.type==='encounter'||g.type==='destiny-haul');
+    if(g.type==='destiny-haul')requireValid(validDewHaul(s,key,g));
     if(g.type==='task'||g.type==='milestone'){
       const match=/^([A-Za-z0-9_-]+):(all|\d{4}-\d{2}-\d{2})$/.exec(key);
       const milestone=/^milestone:([A-Za-z0-9_-]+):([1-9][0-9]*)$/.exec(key);
@@ -74,6 +78,8 @@ export function decode(raw) {
   requireValid(s.realm===undefined||(s.profile&&validRealm(s.realm)));
   validateJourney(s,requireValid);
   requireValid(validChronicle(s));
+  requireValid((s.destinyUses===undefined||s.profile&&int(s.destinyUses))&&
+    Object.values(destinyStock(s).stock).every(count=>count>=0));
   for (const [slot,item] of Object.entries(s.equipped)) requireValid(inventory(s).includes(item) && items[item].slot===slot);
   validateFocus(s,requireValid);
   requireValid(s.groveBattle===undefined||(s.profile&&object(s.groveBattle)&&id(s.groveBattle.id)&&(s.groveBattle.kind===undefined||Object.hasOwn(groveEncounters,s.groveBattle.kind))&&
@@ -135,6 +141,15 @@ export function write(storage,state) {
     try{before=decode(raw);}catch{}
     if(before&&!before.groveBattle?.expedition&&!before.groveProgress){
       try{storage.setItem(PRE_COMBAT_BACKUP,raw);}
+      catch(error){if(error.name!=='QuotaExceededError')throw error;}
+    }
+  }
+  const newChronicle=Object.keys(state.chronicle?.events??{}).some(id=>encounters[id]?.release==='0.3.7');
+  if(raw!==null&&newChronicle&&storage.getItem(PRE_DESTINY_BACKUP)===null){
+    let before;
+    try{before=decode(raw);}catch{}
+    if(before&&!Object.keys(before.chronicle?.events??{}).some(id=>encounters[id]?.release==='0.3.7')){
+      try{storage.setItem(PRE_DESTINY_BACKUP,raw);}
       catch(error){if(error.name!=='QuotaExceededError')throw error;}
     }
   }

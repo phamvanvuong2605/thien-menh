@@ -153,3 +153,9 @@ Tuần rừng giữ chỉ số cơ bản của Thanh Lang và Trúc Lâm Yêu t�
 Nhân vật cấp 1 với Mộc Kiếm và 0 linh lực thắng lượt tuần rừng trong mô phỏng có kịch bản. Tự chiến hoàn thành sau khoảng 6,16 giây và còn 20/26 HP. Điều khiển mô phỏng né hoặc hộ thể hoàn thành sau khoảng 6,97 giây và còn 26/26 HP. Các thời lượng trên lấy từ bước 120 Hz.
 
 Thưởng EXP và linh thạch theo mốc thắng đầu của từng đối thủ. Mỗi loại nguyên liệu chỉ được ghi một lần trong ngày theo giờ địa phương. Hai nguyên liệu pha một thang hồi tối đa 12 HP. Dưỡng thương tại làng hồi đầy HP. Linh lực tích lũy qua mục tiêu, Bế quan và các nguồn đã có.
+
+## 0.3.7 · Kỳ ngộ và nhịp thu kiếm
+
+Lá Ngưng Lộ hồi tối đa sáu HP và thu hoạch một lá mỗi ngày địa phương. Thuốc dưỡng thương tiếp tục hồi tối đa 12 HP từ nanh và Mộc tinh. Hồi phục bằng lá cần còn sinh mệnh và đang mang vết thương. Dưỡng thương bằng lá và giúp Thanh Lang dùng chung số lượng Lá Ngưng Lộ.
+
+Kiếm Sắt Thanh Khê cần cấp 2 và phí sửa sáu linh thạch. Thanh Khê có 5 công kích và giảm tối đa 55 ms thu Kiếm kích ở bãi trúc. Mộc Kiếm có 6 công kích. Giới hạn thu thế là 200 ms. EXP và linh thạch từ lần thắng đầu và giới hạn nguyên liệu chiến đấu theo ngày tiếp tục dùng dữ liệu 0.3.6.

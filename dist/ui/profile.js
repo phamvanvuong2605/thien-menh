@@ -1,7 +1,7 @@
 import {realmRank} from '../game/realms.js';
 import {realmSheet} from './realms.js';
 import {avatars,items} from '../game/content.js';
-import {character} from '../game/character.js';
+import {activeWeapon,character} from '../game/character.js';
 import {appearance,canWear,identityProgress,milestones,outfitOf,outfits} from '../game/identity.js';
 import {art,heroSrc,icon} from './art.js';
 import {bar,button,esc} from './markup.js';
@@ -60,7 +60,7 @@ function achievements(state){
 }
 export function characterPanel(state,p=profileSelection(state.profile)){
   const c=character(state),journey=identityProgress(state);
-  const currentWeapon=state.equipped.weapon;
+  const currentWeapon=activeWeapon(state);
   const pending=p.avatar!==state.profile.avatar||p.outfit!==outfitOf(state.profile);
   const view=p.tab==='looks'?wardrobe(state,p):p.tab==='gear'?
     '<section class="profile-sheet"><h3>Ô trang bị</h3>'+equipmentSlots(state)+qualityLegend()+'</section>':

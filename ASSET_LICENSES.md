@@ -93,3 +93,8 @@
 ## 0.3.5h · Khung bước và phản ứng
 
 - `assets/grove/teal-polish.webp` và `assets/grove/wraith-polish-stride.webp` do OpenAI Image Generation tạo cho Thiên Mệnh từ atlas Thanh Vân và Trúc Lâm Yêu của dự án. Hai atlas có tám ô mỗi bộ, được làm sạch alpha, cân tỷ lệ, căn neo chân và nén WebP. Điều khoản sử dụng ảnh tạo sinh áp dụng theo [OpenAI Terms of Use](https://openai.com/policies/terms-of-use/).
+
+## 0.3.7 · Vật phẩm cơ duyên
+
+- `assets/art/oldIron.webp`, `assets/art/reedIron.webp`, `assets/art/dewLeaf.webp` và `assets/art/tornPage.webp` là bốn hình tạo bằng OpenAI Image Generation riêng cho Thiên Mệnh. Tham chiếu chất liệu từ `assets/art/blade.webp` của dự án. Đã làm sạch alpha và đóng WebP 320 × 320. Điều khoản sử dụng ảnh tạo sinh theo [OpenAI Terms of Use](https://openai.com/policies/terms-of-use/).
+- Thanh Lang bị thương dùng tư thế nằm từ `assets/grove/wolf-life.webp`. Dấu kiếm, bia đá và ghế đá dùng tài sản môi trường đã có.

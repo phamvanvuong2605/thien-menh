@@ -6,7 +6,8 @@ import {taskGrant} from './economy.js';
 export const baseSlots=['strike','gale','ward','dash','','',''];
 export const fixedMartialSlot=index=>index===0||index===3;
 export const martialUnlocks={
-  leaf:{text:'Cấp 2 hoặc 15 phút tập trung đã xác nhận',check:s=>character(s).level>=2||s.seconds>=900},
+  leaf:{text:'Cấp 2, 15 phút tập trung đã xác nhận hoặc lĩnh ngộ dấu kiếm trên vách đá',
+    check:s=>character(s).level>=2||s.seconds>=900||s.chronicle?.events.bladecliff?.node==='understood'},
   thunder:{text:'Hạ Thanh Lang lần đầu hoặc 30 phút tập trung đã xác nhận',check:s=>!!s.grants['grove:wolf']||s.seconds>=1800},
   frost:{text:'Ba khoản ghi nhận từ mục tiêu thực tế hoặc Dấu mạch Bạch Hoa',check:s=>!!s.realm?.traceAt||Object.values(s.grants).filter(g=>taskGrant(g)&&(g.xp>0||g.attribute===true)).length>=3}
 };

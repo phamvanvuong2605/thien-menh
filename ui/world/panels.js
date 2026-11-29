@@ -9,9 +9,9 @@ import {esc,renderView} from '../views.js';
 
 const titles={tasks:'Bảng nhiệm vụ',bag:'Trang bị',focus:'Tu luyện',log:'Thiên Địa Ký'};
 export const inWorldPanel=screen=>screen!=='log'&&Object.hasOwn(titles,screen);
-export function panelMarkup(screen,state,prefs,journeyTab,focusUI,planning,onTrail=false) {
+export function panelMarkup(screen,state,prefs,journeyTab,focusUI,planning,onTrail=false,bagFilters) {
   return '<div class="world-panel-bar"><span>'+icon(screen)+' '+(screen==='tasks'&&onTrail?'Sổ hành trình':titles[screen])+'</span><button type="button" data-action="close-world">'+(onTrail?'Về lối dạo':'Quay lại làng')+'</button></div>'+
-    renderView(screen,state,{prefs,journeyTab,focusUI,planning});
+    renderView(screen,state,{prefs,journeyTab,focusUI,planning,bagFilters});
 }
 export function placeMarkup(place,unlocked,climate,state) {
   const progress=state?realmProgress(state):null;

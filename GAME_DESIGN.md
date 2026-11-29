@@ -139,3 +139,11 @@ Mục tiêu nhân sinh và thời gian tập trung tiếp tục cung cấp nền
 Vượt cả lượt mới ghi chiến lợi phẩm. Thanh Lang cho Nanh Thanh Lang và Trúc Lâm Yêu cho Mộc tinh. Hai nguyên liệu pha thuốc hồi tối đa 12 sinh mệnh tại chỗ. Người chơi cũng có thể về làng dưỡng thương. Vết thương và linh lực tiêu hao đi theo nhân vật khi rút lui, thất bại hoặc tải lại. Lần đầu thắng vẫn là nguồn EXP, linh thạch và trang bị theo từng đối thủ.
 
 Sổ hành trình có mục Nhập vai riêng. Chuyến đi đầu tiên lấy tình trạng từ Thiên Địa Ký và mốc thắng Thanh Lang, Trúc Lâm Yêu. Chuẩn bị đường dài lấy từ nguyên liệu từng thu, lần dùng thuốc và đột phá Luyện Khí. Trang này chỉ đọc dấu mốc phát sinh từ hành động trong game.
+
+## Phiên 0.3.7 · Cơ duyên và nhân quả
+
+Các cuộc gặp tiếp tục đi qua cùng dữ liệu địa điểm, lựa chọn và Thiên Địa Ký. Địa điểm gần nhân vật mở hội thoại. Một lựa chọn có thể ghi vật phẩm, ký ức, manh mối, điều kiện quay lại hoặc rời đi. Các nhánh dùng dấu mốc cụ thể như kiếm đã nhặt và Thanh Lang đã được giúp. Nhân vật có thể về làng, tải lại, rồi tiếp tục từ đúng bước hội thoại.
+
+Mỗi lần sửa, nhặt hoặc dùng vật phẩm cập nhật một giao dịch. Khoản chi sửa kiếm trừ từ linh thạch đã ghi. Hoàn tác một mục tiêu đã tài trợ việc sửa không thu hồi kiếm. Số linh thạch dùng được tính từ tổng thu sau chi phí và không xuống âm. Nanh, Mộc tinh và thuốc dưỡng thương tiếp tục dùng công thức hiện có.
+
+Lá Ngưng Lộ chia số lượng giữa hai mục đích là dưỡng thương và giúp Thanh Lang. Người đã ghi dấu kiếm cần một thanh kiếm đang dùng, cùng mười phút tập trung hoặc chiến thắng Thanh Lang để thực hành. Lạc Diệp Trảm tiếp tục học và gắn từ bảng Võ học. Nhịp Tĩnh Vân dùng mốc tu vi hiện có.

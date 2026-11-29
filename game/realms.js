@@ -11,7 +11,8 @@ export function foundationOf(s){
   const goalXp=awards.reduce((sum,g)=>sum+g.xp,0);
   const composure=awards.filter(g=>grantsAttribute(g)&&g.field==='Tâm cảnh').length;
   const composureBonus=Math.min(18,composure*3);
-  return {tuvi:goalXp+2*minutes+composureBonus,goals:awards.length,minutes,goalXp,composureBonus};
+  const insight=minutes>=10&&s.chronicle?.events.stillbridge?.node==='settled'?6:0;
+  return {tuvi:goalXp+2*minutes+composureBonus+insight,goals:awards.length,minutes,goalXp,composureBonus,...(insight?{insight}:{})};
 }
 export function readyFoundation(record){
   const t=realmThresholds;
