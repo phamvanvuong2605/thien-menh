@@ -1,4 +1,4 @@
-import {groveEnemies} from './content.js';
+import {groveAttackPatterns,groveEnemies} from './content.js';
 import {direction,metric,walkableGrove} from './grove-map.js';
 
 export function prepareThreat(foe,hero,time){
@@ -29,7 +29,38 @@ export function prepareThreat(foe,hero,time){
   return {start:time,interruptible:true,...pattern};
 }
 
-export function inThreat(wind,hero,padding=hero.radius??0){
+export function nextPattern(foe){
+  const enemy=groveEnemies[foe.id];
+  const pattern=foe.phase===2?enemy.phaseTwo??enemy.patterns:enemy.patterns;
+  const id=pattern?.[foe.attacks%pattern.length];
+  return id?{id,...groveAttackPatterns[id]}:null;
+}
+const offset=(from,face,distance)=>({x:from.x+face.x*distance,y:from.y+face.y*distance*.72});
+function travelEnd(origin,face,length,radius){
+  let last=origin;
+  const count=Math.max(1,Math.ceil(length/4));
+  for(let i=1;i<=count;i++){
+    const candidate=offset(origin,face,length*i/count);
+    if(!walkableGrove(candidate,radius))break;
+    last=candidate;
+  }
+  return last;
+}
+export function preparePattern(foe,hero,time,pattern){
+  const origin={x:foe.x,y:foe.y},face=direction(foe,hero);
+  const distance=metric(foe,hero);
+  const free=Math.max(0,distance-foe.radius-hero.radius-2);
+  const length=pattern.shape==='line'?(pattern.travel??0):Math.min(free,pattern.travel??0);
+  const landing=travelEnd(origin,face,length,foe.radius);
+  const point=pattern.shape==='line'?landing:
+    pattern.mouth?offset(landing,face,Math.min(pattern.mouth,distance)):origin;
+  foe.attacks++;
+  return {...pattern,pattern:pattern.id,origin,face,landing,point,start:time,index:0,
+    ends:time+pattern.marks[0],end:time+pattern.marks.at(-1)+pattern.recovery,
+    interruptible:pattern.interruptible!==false};
+}
+
+export function inThreat(wind,hero,padding=wind.pattern?0:hero.radius??0){
   const {point,radius,inner,shape,origin,face}=wind;
   if(shape==='line'){
     const length=metric(origin,point);
@@ -39,5 +70,9 @@ export function inThreat(wind,hero,padding=hero.radius??0){
       y-face.y*Math.max(0,Math.min(length,projected)))<radius+padding;
   }
   const distance=metric(point,hero);
+  if(shape==='arc'&&distance>0){
+    const heading=direction(point,hero);
+    if(heading.x*face.x+heading.y*face.y<Math.cos(wind.half))return false;
+  }
   return distance<radius+padding&&(!inner||distance>inner-padding);
 }

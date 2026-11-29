@@ -46,6 +46,7 @@ function hitFoe(f,foe,power,heavy=false){
   if(!foe.hp){
     effect(f,'defeat',foe,{id:foe.id});
     foe.wind=null;
+    foe.attackPose=null;
     foe.move=false;
     if(f.target===foe.id)f.target='';
     if(!alive(f).length){f.outcome='victory';effect(f,'victory',f.hero);}
@@ -159,7 +160,7 @@ function groundImpact(f,a){
     if(skill.stun&&foe.wind?.interruptible!==false){
       const end=applyStatus(foe,'stun',f.time,skill.stun);
       if(foe.wind)effect(f,'interrupt',foe);
-      foe.wind=null;foe.hop=0;foe.lunge=0;foe.move=false;
+      foe.wind=null;foe.attackPose=null;foe.hop=0;foe.lunge=0;foe.move=false;
       foe.ready=Math.max(foe.ready,end+.18);
     }
     if(skill.slow)applyStatus(foe,'slow',f.time,skill.slow);

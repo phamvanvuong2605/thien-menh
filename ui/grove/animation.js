@@ -36,8 +36,22 @@ export function heroCombatCel(hero,time,outcome,engaged=false){
   return action.id==='gale'?cel('',3):cel('-spells',action.id==='frost'?3:2);
 }
 
+function attackCel(pose,time){
+  const elapsed=time-pose.start;
+  let previous=-Infinity,next=Infinity;
+  for(const at of pose.marks){
+    if(at<=elapsed+1e-6)previous=at;
+    else{next=at;break;}
+  }
+  let frame=0;
+  if(elapsed-previous<.10)frame=2;
+  else if(elapsed>=pose.windup&&next-elapsed<.23)frame=1;
+  else if(Number.isFinite(previous))frame=3;
+  return {attack:true,frame:pose.row*4+frame};
+}
 export function foeCombatCel(foe,time,gait=foe.gait){
   if(!foe.hp)return {motion:false,frame:1};
+  if(foe.attackPose?.end>time)return attackCel(foe.attackPose,time);
   if(foe.wind&&foe.wind.interruptible===false)return {motion:false,frame:2};
   if(foe.hit>time||statusTime(foe,'stun',time))return {motion:false,frame:1};
   if(foe.wind){

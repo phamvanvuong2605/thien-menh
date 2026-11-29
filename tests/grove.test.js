@@ -171,22 +171,22 @@ test('liên kích đổi thời điểm trúng, giữ nhịp đệm và bị h�
   targetGrove(f,'wolf');
   assert.ok(useGrove(f,'strike'));
   ticks(f,.12);
-  assert.equal(wolf.hp,37);
+  assert.equal(wolf.hp,wolf.maxHp);
   assert.equal(queueGroveStrike(f),false);
   ticks(f,.20);
-  assert.equal(wolf.hp,28);
+  assert.equal(wolf.hp,wolf.maxHp-9);
   assert.ok(queueGroveStrike(f));
   ticks(f,.16);
   assert.equal(f.hero.action.index,1);
-  assert.equal(wolf.hp,28);
+  assert.equal(wolf.hp,wolf.maxHp-9);
   ticks(f,.22);
-  assert.equal(wolf.hp,17);
+  assert.equal(wolf.hp,wolf.maxHp-20);
   ticks(f,.28);
   assert.ok(useGrove(f,'strike'));
   assert.equal(f.hero.action.index,2);
   assert.ok(useGrove(f,'dash',{x:1,y:0}));
   ticks(f,.40);
-  assert.equal(wolf.hp,17);
+  assert.equal(wolf.hp,wolf.maxHp-20);
   assert.equal(nextGroveStrike(f),0);
 });
 
@@ -200,7 +200,7 @@ test('Lạc Diệp Trảm quét hai đối thủ phía trước và trừ đúng
   ticks(f,.25);
   assert.equal(wolf.hp,wolf.maxHp);
   ticks(f,.04);
-  assert.equal(wolf.hp,24);
+  assert.equal(wolf.hp,wolf.maxHp-13);
   assert.equal(wraith.hp,51);
   assert.equal(f.hero.spirit,3);
   assert.equal(useGrove(f,'leaf'),false);
@@ -239,7 +239,7 @@ test('Hàn Băng Quyết làm chậm bước chạy, không cộng chồng và h
   Object.assign(other,{x:760,y:380,ready:5});
   assert.ok(useGrove(f,'frost',undefined,wolf));
   ticks(f,.39);
-  assert.equal(wolf.hp,27);
+  assert.equal(wolf.hp,wolf.maxHp-10);
   assert.equal(other.hp,62);
   assert.equal(f.hero.spirit,3);
   const previous=statusTime(wolf,'slow',f.time);
@@ -249,7 +249,7 @@ test('Hàn Băng Quyết làm chậm bước chạy, không cộng chồng và h
   wolf.ready=0;
   const start={x:wolf.x,y:wolf.y};
   ticks(f,.2);
-  assert.ok(metric(start,wolf)<143*.2*.55);
+  assert.ok(metric(start,wolf)<groveEnemies.wolf.speed*.2*.55);
   assert.ok(metric(start,wolf)>10);
   wolf.ready=6;
   ticks(f,3.15);
@@ -558,4 +558,38 @@ test('đi chéo trên mặt phẳng giữ hướng, trượt dọc mép không �
   const next=stepGrove(start,{x:.6,y:.8},60,13,[{x:691,y:577,radius:30}]);
   assert.ok(next.x>=start.x&&next.y>=start.y);
   assert.ok(metric(next,{x:691,y:577})>=43);
+});
+
+test('Thanh Lang có bốn khung cắn, vồ di chuyển trước khi chạm và cho né ra ngoài dấu',async()=>{
+  const {foeCombatCel}=await import('../ui/grove/animation.js');
+  const {inThreat}=await import('../game/grove-threat.js');
+  function run(turn,avoid=false){
+    const f=createGroveFight(stats),[wolf,wraith]=f.foes;
+    wraith.hp=0;
+    Object.assign(f.hero,{x:640,y:540});
+    Object.assign(wolf,{x:640+(turn?104:59),y:540,attacks:turn});
+    const start=wolf.x;
+    ticks(f,1/60);
+    const wind=wolf.wind;
+    assert.equal(wind.pattern,turn?'wolfPounce':'wolfBite');
+    assert.deepEqual(foeCombatCel(wolf,f.time),{attack:true,frame:turn*4});
+    assert.ok(inThreat(wind,f.hero));
+    while(f.time<wind.ends-.09)ticks(f,1/60);
+    assert.ok(f.time<wind.ends);
+    assert.deepEqual(foeCombatCel(wolf,f.time),{attack:true,frame:turn*4+1});
+    assert.equal(f.hero.hp,stats.hp);
+    assert.equal(takeGroveEvents(f).some(event=>event.kind==='enemy-contact'),false);
+    if(turn)assert.ok(wolf.x<start-16);
+    if(avoid){
+      f.hero.y+=33;
+      assert.equal(inThreat(wind,f.hero),false);
+    }
+    while(f.time<wind.ends)ticks(f,1/60);
+    assert.equal(f.hero.hp,stats.hp-(avoid?0:4+turn));
+    assert.deepEqual(foeCombatCel(wolf,f.time),{attack:true,frame:turn*4+2});
+    ticks(f,.14);
+    assert.deepEqual(foeCombatCel(wolf,f.time),{attack:true,frame:turn*4+3});
+    assert.equal(takeGroveEvents(f).filter(event=>event.kind==='enemy-contact').length,1);
+  }
+  run(0);run(1);run(1,true);
 });

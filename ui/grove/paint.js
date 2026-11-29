@@ -21,6 +21,7 @@ export function warmGrove(style,outfit,peaceful=false,kind='patrol'){
     for(const id of groveEncounters[kind].foes){
       const name=groveEnemies[id].art;
       asset(name);asset(name+'-stride');
+      if(groveEnemies[id].patterns)asset(name+'-attacks');
     }
     heroAtlas(style,outfit);heroAtlas(style,outfit,'-defense');heroAtlas(style,outfit,'-combo');heroAtlas(style,outfit,'-spells');heroAtlas(style,outfit,'-follow');
   }
@@ -63,9 +64,11 @@ function actor(ctx,entity,f,appearance,clock,animated,time,sample){
     const motion=foeCombatCel(entity,time,sample.gait);
     const stride=motion.motion?asset(name+'-stride'):null;
     const hasStride=stride&&ready(stride);
-    const img=hasStride?stride:asset(name);
+    const attack=motion.attack?asset(name+'-attacks'):null;
+    const hasAttack=attack&&ready(attack);
+    const img=hasAttack?attack:hasStride?stride:asset(name);
     shadow(ctx,entity.radius*1.4,9,.84);
-    const frame=hasStride?motion.frame:motion.motion?0:motion.frame;
+    const frame=hasAttack||hasStride?motion.frame:motion.attack?(entity.wind?2:1):motion.motion?0:motion.frame;
     if(animated&&entity.recoil){
       const scale=Math.max(0,1-(f.time-entity.recoil.at)/.12)*entity.recoil.force;
       ctx.translate(entity.recoil.face.x*scale,entity.recoil.face.y*scale*.72);

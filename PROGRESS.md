@@ -265,6 +265,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 ## 0.3.5d · Mốc 1 · Chẩn đoán và chuyển động
 
+- Mốc Thanh Lang — 128 kiểm thử đạt. Đã kiểm tra tám khung trên nền rừng, sát thương tại mốc chạm và bước né khỏi dấu vồ.
+
 - Mốc khôi phục `pre-v0.3.5d` trỏ tới `b4aa775`. 125 bài kiểm thử 0.3.5c đã qua trước khi thay đổi.
 - Chẩn đoán thấy đuổi quái thử lại góc né từng bước, viền chọn và thanh máu theo bước vật lý trong khi sprite đã nội suy, và đòn vồ cũ kiểm tra sát thương trước khi thân bắt đầu lao.
 - Bước đi ưu tiên véc-tơ thẳng và chỉ trượt dọc mép khi vướng. Khi hai quái áp sát, mỗi con chọn một sườn. Hướng đi né được giữ ngắn thay vì đổi liên tiếp. Neo chân, chỉ dấu và trạng thái dùng cùng tọa độ trình diễn. 127 bài đạt, gồm kiểm tra hai quái không xuyên bán kính.

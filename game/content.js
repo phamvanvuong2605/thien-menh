@@ -34,14 +34,21 @@ export const focusMilestones=[
 ];
 
 export const groveEnemies={
-  wolf:{name:'Thanh Lang',hp:37,attack:8,defense:2,speed:143,aggro:298,reach:74,windup:.43,
-    recovery:.86,radius:25,art:"wolf",hitRadius:42,start:{x:475,y:397},xp:35,stone:11},
+  wolf:{name:'Thanh Lang',hp:25,attack:6,defense:2,speed:151,aggro:298,
+    patterns:['wolfBite','wolfPounce'],lane:-1,stunScale:1,slowScale:1,grade:'Thường · Cấp 1',
+    radius:25,art:'wolf',start:{x:475,y:397},xp:35,stone:11},
   wraith:{name:'Trúc Lâm Yêu',hp:62,attack:13,defense:4,speed:74,aggro:301,reach:109,windup:.82,
     recovery:1.27,radius:30,art:"wraith",hitRadius:62,start:{x:847,y:342},xp:55,stone:18},
   elite:{name:'Thanh Lang Tinh Anh',hp:63,attack:12,defense:3,speed:123,aggro:340,reach:90,windup:.52,
     recovery:1.04,radius:26,hitRadius:43,art:'elite',start:{x:590,y:361},xp:18,stone:8,loot:'charm'},
   king:{name:'Thanh Lang Vương',hp:119,attack:16,defense:4,speed:112,aggro:384,reach:104,windup:.59,
     recovery:1.13,radius:34,hitRadius:48,art:'king',start:{x:665,y:345},xp:30,stone:13,loot:'armor'}
+};
+// Contact times are measured from the first pose, independent of render rate.
+export const groveAttackPatterns={
+  wolfBite:{name:'Cắn',shape:'arc',reach:62,radius:71,half:1.00,windup:.29,marks:[.45],recovery:.35,cooldown:.68,row:0},
+  wolfPounce:{name:'Vồ',shape:'circle',reach:119,radius:35,travel:83,mouth:36,windup:.37,marks:[.62],
+    recovery:.42,cooldown:.57,row:1,bonus:1,heavy:true,impact:'landing'}
 };
 export const groveEncounters={
   patrol:{name:'Tuần rừng',foes:['wolf','wraith']},

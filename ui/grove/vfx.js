@@ -26,6 +26,11 @@ export function groundMarks(ctx,f,sample=foe=>foe){
       ctx.roundRect(-radius,-radius,length+2*radius,2*radius,radius);
       ctx.fill();ctx.stroke();
       ctx.strokeStyle='#fff0b0';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(length*progress,0);ctx.stroke();
+    }else if(shape==='arc'){
+      ctx.translate(point.x,point.y);ctx.scale(1,.72);
+      ctx.rotate(Math.atan2(wind.face.y,wind.face.x));
+      ctx.moveTo(0,0);ctx.arc(0,0,radius,-wind.half,wind.half);ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.strokeStyle='#fff0b0';ctx.beginPath();ctx.arc(0,0,radius-4,-wind.half,-wind.half+2*wind.half*progress);ctx.stroke();
     }else{
       ctx.ellipse(point.x,point.y,radius,radius*.72,0,0,Math.PI*2);
       if(inner){

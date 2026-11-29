@@ -2,6 +2,8 @@
 
 ## 0.3.5d · Chuyển động và đòn đánh của quái
 
+- Thanh Lang có hai đòn cắn và vồ với khung chuẩn bị, ra đòn, tiếp xúc và thu thế.
+
 - Giữ hướng vòng vật cản và chia sườn áp sát. Neo chân, chỉ dấu chọn và thanh máu dùng cùng tọa độ nội suy.
 
 ## 0.3.5c · Combat Feel, Animation and Visual Polish
