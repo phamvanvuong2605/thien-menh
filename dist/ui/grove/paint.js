@@ -154,6 +154,7 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
     detail.duelEffects?.(ctx,f,vfx,clock,sample,detail.animated,detail.full);
     combatEffects(ctx,f,vfx,clock,detail);
   }
+  detail.debug?.(ctx,f,sample);
   ctx.restore();
   if(!detail.overview){
     let cached=f.reconstruct?vignettes.get(ctx):null;

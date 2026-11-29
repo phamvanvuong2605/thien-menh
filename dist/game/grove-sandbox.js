@@ -8,15 +8,17 @@ import {duelContact} from './grove-duel-geometry.js';
 const still={x:0,y:0};
 const waypoints=[{x:865,y:526},{x:907,y:515},{x:954,y:517},{x:966,y:537},{x:944,y:514},
   {x:874,y:510},{x:839,y:551},{x:820,y:597}];
-export const sandboxVersions={old:'0.3.5d',previous:'0.3.5e',new:'0.3.5f'};
+export const sandboxVersions={old:'0.3.5d',previous:'0.3.5e',new:'0.3.5f',stable:'0.3.5g'};
 export function sandboxFight(version,scenario){
+  if(version==='stable')return createDuel(scenario,true);
   if(version==='new')return createDuel(scenario);
-  const more=['wraith','duo','fall'].includes(scenario);
+  const more=['wraith','duo','fall','patrol'].includes(scenario);
   const field=benchmarkFight(version==='previous',more);
   field.scenario=scenario;
   if(scenario==='course'){field.foes=[];field.target='';Object.assign(field.hero,{x:816,y:562});}
   if(scenario==='fall')field.hero.hp=10;
   if(scenario==='wraith'||scenario==='fall'){field.foes.shift();field.target='wraith';}
+  if(scenario==='patrol')Object.assign(field.hero,{x:629,y:710});
   return field;
 }
 export function sandboxSkills(fight){
@@ -45,6 +47,7 @@ export function sandboxDemo(fight,rules=sandboxSkills(fight)){
   const {scenario,hero,time}=fight;
   if(fight.outcome)return still;
   if(scenario==='course')return course(fight);
+  if(scenario==='patrol')return still;
   if(scenario==='fall'){
     const enemy=fight.foes[0];
     return metric(hero,enemy)>79&&!enemy.wind?direction(hero,enemy):still;

@@ -316,3 +316,13 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Kiểm tra Thanh Lang, Trúc Lâm Yêu, hai đối thủ, vòng đá, đòn trượt, né, phản công, trúng đòn và gục. Ảnh khung và clip so sánh 0.3.5e–0.3.5f được dựng từ Canvas ngoại tuyến ở `work/v035f-doi-chieu.mp4`.
 - Cầu nối Sites 4173 hết thời gian chờ. Chromium CLI dừng vì cấu hình sandbox của máy. Chrome kiểm thử mở URL chính thức đến màn hình yêu cầu đăng nhập. Chưa có video gameplay đo trên trình duyệt thực hoặc kết quả FPS thiết bị. Bãi thử có nút ghi Canvas qua MediaRecorder cho người chơi đang đăng nhập.
 - 143 kiểm thử đạt ở múi giờ mặc định và Asia/Bangkok, gồm chuyển phiên bản, chọn tình huống, mốc va chạm, né, phản công và giao diện thu WebM với MediaRecorder giả lập. Bản dựng tĩnh khớp nguồn. Kết quả kiểm tra cân bằng của trận chính khớp từng dòng với mốc khôi phục.
+
+## 0.3.5g · Ổn định điều khiển và chuyển động
+
+- Mốc `pre-v0.3.5g` tại `33f3374`. Tái hiện trường hợp nhấn/thả trước bước mô phỏng khiến mục tiêu chuột 0.3.5f còn sống. Quán tính sau khi nhả và tự chạy mẫu còn bật sau mất focus là hai nguồn di chuyển riêng.
+- Đã thử lệnh từng phím, giữ 5 giây, đảo hướng, đường chéo, chuột ↔ phím, hai ngón trên nút hướng, mất capture và đóng lệnh khi mất focus. Kiểm thử DOM phát sự kiện đổi tab, click ngoài sân, blur, focusout và gián đoạn khung. Kiểm thử tổ hợp cũng chạy quanh đá, tuần tra 34 giây, truy đuổi vào tầm và giao chiến một/hai đối thủ.
+- Trong 30 vị trí nhả phím theo đồng hồ giả lập ở 60 FPS, lần đứng yên đầu tiên tới sau tối đa 16,111 ms ở 0.3.5g so với 49,444 ms ở 0.3.5f. Dịch thêm sau khi nhả từ tối đa 2,5 xuống 0 đơn vị. Đã chạy ở 30, 60, 120, 144 FPS mô phỏng. Đây là số đo theo khung giả lập, chưa tính đường vào của hệ điều hành, độ trễ kết xuất thật hoặc màn hình.
+- Kịch bản hai quái giữ khe chân tối thiểu 0,160 đơn vị sau khi trừ tổng bán kính. Va chạm, sát thương và chỉ số 0.3.5f tiếp tục dùng trong bãi thử. Kết quả cân bằng của bản chính khớp với trước thay đổi.
+- Nhật ký chạy lại bằng `node tools/grove-movement-benchmark.js`. Bằng chứng phiên này nằm ở `work/v035g-nhat-ky.json` và video Canvas `work/v035g-doi-chieu.mp4`.
+- Sites relay 4173 hết thời gian chờ. Tab Chrome của trang chính thức hiển thị yêu cầu đăng nhập. Kiểm tra quyền sandbox của Chromium cục bộ cũng bị chặn. Chưa nghiệm thu bàn phím, focus, mốc dừng 50 ms hoặc video ở trình duyệt thật. Bãi thử có bảng gỡ lỗi, đánh dấu nhật ký và tùy chọn ghi WebM để đo trực tiếp.
+- Toàn bộ 151 kiểm thử đạt với múi giờ mặc định và Asia/Bangkok. Bản dựng tĩnh khớp thư mục mã nguồn và tài sản. Clip Canvas dài 48 giây, có đối chiếu nhả phím, vòng đá, giao chiến hai quái và một đoạn tuần tra liên tục 34 giây.

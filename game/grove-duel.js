@@ -2,7 +2,8 @@ import {duelAttacks,duelFoes,duelSword} from './content.js';
 import {clearGroveLine,direction,metric,vector,walkableGrove} from './grove-map.js';
 import {sweepGrove} from './grove-kinematics.js';
 import {duelContact,duelShapes,project,rotate} from './grove-duel-geometry.js';
-import {calm,clamp,duelFace,eased,moveDuelUnit,stopDuelUnit,walkPlan} from './grove-duel-motion.js';
+import {calm,clamp,duelFace,eased,moveDuelUnit,playerWalkPlan,stopDuelUnit,walkPlan} from './grove-duel-motion.js';
+import {stableEnemyPlan,trackDuelNav} from './grove-duel-ai.js';
 
 const faces={hero:{x:1,y:0},foe:{x:-1,y:0}};
 const spawns={hero:{x:570,y:548},wolf:{x:757,y:516},wraith:{x:769,y:415}};
@@ -12,21 +13,22 @@ const active=(action,time)=>action&&time<action.end;
 const phase=(action,time)=>time<action.release?'windup':time<action.impact?'release':time<action.impact+.078?'contact':'recovery';
 const event=(fight,kind,at,info={})=>fight.events.push({kind,x:at.x,y:at.y,time:fight.time,...info});
 
-export function createDuel(scenario='wolf'){
+export function createDuel(scenario='wolf',stability=false){
   const hero={
     id:'hero',...spawns.hero,hp:26,maxHp:26,attack:11,defense:2,radius:18,hurt:12,
     status:{},stride:[78,108],face:faces.hero,velocity:calm,gait:0,cooldown:{strike:0,dash:0}
   };
   if(scenario==='course')Object.assign(hero,{x:816,y:562});
+  if(scenario==='patrol')Object.assign(hero,{x:629,y:710});
   if(scenario==='fall')hero.hp=10;
-  const ids=scenario==='course'?[]:scenario==='duo'?['wolf','wraith']:[scenario==='wolf'?'wolf':'wraith'];
+  const ids=scenario==='course'?[]:['duo','patrol'].includes(scenario)?['wolf','wraith']:[scenario==='wolf'?'wolf':'wraith'];
   const foes=ids.map(id=>{
     const spec=duelFoes[id];
     return {id,...spawns[id],maxHp:spec.hp,hp:spec.hp,attack:spec.attack,defense:spec.defense,radius:spec.radius,hurt:spec.hurt,stride:spec.foot,
       status:{},face:faces.foe,velocity:calm,gait:0,ready:0,turn:0,mode:'chase',stateFor:0,lane:spec.side};
   });
   return {
-    duel:true,reconstruct:true,scenario,kind:'patrol',hero,foes,target:foes[0]?.id??'',time:0,
+    duel:true,reconstruct:true,stability,scenario,kind:'patrol',hero,foes,target:foes[0]?.id??'',time:0,
     events:[],footfalls:[],outcome:'',projectiles:[],sequence:0
   };
 }
@@ -43,6 +45,7 @@ export function duelPhase(unit,time){
   if(active(unit.action,time)&&unit.action.start<=time)return phase(unit.action,time);
   if(unit.hitUntil>time)return 'hurt';
   if(unit.move)return unit.running?'run':'walk';
+  if(unit.gaitLive>time)return unit.gaitRun?'run':'walk';
   return 'idle';
 }
 
@@ -105,26 +108,26 @@ function actionPlan(unit,previous,time){
   const {spec,release,impact,face}=action;
   const span=impact-release;
   const stride=(spec.advance??action.travel??0)*(eased((time-release)/span)-eased((previous-release)/span));
-  return {heading:face,distance:stride,lock:true};
+  return {heading:face,distance:stride,lock:true,kind:'attack'};
 }
 function reactionPlan(unit,time,dt){
   const {push,hitUntil}=unit;
-  return {heading:push?.face??calm,distance:push?push.speed*dt*clamp((hitUntil-time)/push.length):0,lock:true};
+  return {heading:push?.face??calm,distance:push?push.speed*dt*clamp((hitUntil-time)/push.length):0,lock:true,kind:'reaction'};
 }
 function heroPlan(fight,input,dt){
   const {time,hero}=fight;
   if(hero.dash){
     const {face,start}=hero.dash;
     const interval=t=>1-(1-clamp((t-start)/dodge.duration))**1.5;
-    return {heading:face,distance:dodge.distance*(interval(time)-interval(time-dt)),lock:true};
+    return {heading:face,distance:dodge.distance*(interval(time)-interval(time-dt)),lock:true,kind:'dodge'};
   }
   if(hero.hitUntil>time&&!hero.action)return reactionPlan(hero,time,dt);
-  if(hero.action){
-    if(time<hero.action.impact+.085)return actionPlan(hero,time-dt,time);
-    return walkPlan(hero,vector(input.x,input.y),input.x||input.y?96:0,dt,false);
-  }
+  if(hero.action&&time<hero.action.impact+.085)return actionPlan(hero,time-dt,time);
   const heading=vector(input.x,input.y);
-  return walkPlan(hero,heading,heading.x||heading.y?(input.run?221:175):0,dt,!!input.run);
+  const running=!hero.action&&!!input.run;
+  const speed=heading.x||heading.y?hero.action?96:running?221:175:0;
+  if(fight.stability)return playerWalkPlan(heading,speed,dt,running,input.remaining);
+  return walkPlan(hero,heading,speed,dt,running);
 }
 function beginEnemy(fight,foe,spec){
   const face=direction(foe,fight.hero);
@@ -282,6 +285,16 @@ export function stepDuel(fight,dt,input=calm){
   }
   moveDuelUnit(fight,hero,heroPlan(fight,input,dt),dt);
   for(const foe of foes){
+    if(fight.stability){
+      const plan=stableEnemyPlan(fight,foe,dt,{
+        begin:spec=>beginEnemy(fight,foe,spec),
+        action:()=>actionPlan(foe,time-dt,time),
+        reaction:()=>reactionPlan(foe,time,dt)
+      });
+      const {moved,attempt}=moveDuelUnit(fight,foe,plan,dt);
+      trackDuelNav(foe,moved,attempt,dt);
+      continue;
+    }
     const {moved,attempt}=moveDuelUnit(fight,foe,enemyMove(fight,foe,dt),dt);
     // Commit briefly to an alternate route, rather than trying a different tangent each tick.
     foe.blockedFor=foe.mode==='chase'&&attempt>0&&moved<attempt*.64?(foe.blockedFor??0)+dt:0;

@@ -1,5 +1,11 @@
 # Lịch sử cập nhật
 
+## 0.3.5g · Ổn định bãi thử
+
+- Hợp nhất lệnh phím, chuột, nút hướng và chạy mẫu. Nhả phím hủy ngay trục đi. Mất focus hoặc gián đoạn khung xóa lệnh tồn đọng.
+- Tách giới hạn vận động chủ động khỏi lướt, bước kiếm và phản lực. Thanh Lang và Trúc Lâm Yêu theo trạng thái tuần tra, đuổi, vào tầm, đánh và thu thế rõ ràng.
+- Có bảng gỡ lỗi chuyển động, đĩa va chạm, đếm lần đổi trạng thái và tính hướng, đo lần dừng và xuất nhật ký JSON.
+
 ## 0.3.5f · Tái cấu trúc bãi thử
 
 - Bãi thử có máy trạng thái riêng cho vận động, dừng chân, va chạm, vùng nhận đòn và thời điểm chạm của kiếm. Đĩa chân và hướng đòn dùng dữ liệu mô phỏng.

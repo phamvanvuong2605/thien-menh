@@ -107,3 +107,11 @@ Chọn **Cổng làng → Mở bãi thử chiến đấu** hoặc mở trực ti
 Mở **Cổng làng → Mở bãi thử chiến đấu**. Chọn **0.3.5e** hoặc **0.3.5f**, chọn tình huống rồi dùng **Chạy mẫu** trên mỗi bản. Có thể chơi tay bằng **WASD**, giữ **Shift** để chạy, **1** để nối kiếm và **Space** kết hợp hướng để né. **Điều khiển và số đo** hiện FPS, p95 khoảng khung, thời gian vẽ và khe chân.
 
 Trên trình duyệt hỗ trợ ghi WebM, bấm **Ghi clip**, chạy lần lượt hai phiên bản rồi bấm **Dừng ghi → Tải clip**. Clip chỉ ghi Canvas trò chơi, ghi tên phiên bản và tình huống ở góc. Dữ liệu lượt thử và video lưu theo phiên hiện tại.
+
+## Bãi thử 0.3.5g
+
+Vào **Cổng làng → Mở bãi thử chiến đấu → 0.3.5g**. Chọn **Chạy qua đá** để thử hướng và nhả phím, hoặc **Quan sát tuần tra** để xem Thanh Lang và Trúc Lâm Yêu trong cùng bãi. **Chạy mẫu** chạy tình huống đã chọn. Dùng **0.3.5f** để đối chiếu chuyển động cũ.
+
+Bật **Gỡ lỗi chuyển động** để xem phím giữ, nguồn điều khiển, vận tốc, tọa độ, FPS và các đĩa va chạm. Thử bấm đất rồi gõ một phím hướng thật nhanh. Nguồn chuột phải chuyển về dừng sau khi nhả phím. Tiếp theo giữ phím trong 5 giây, thả, giữ lại và chuyển tab. Khi quay lại, đợi một nhịp trước khi nhấn phím mới. Tọa độ mô phỏng phải giữ nguyên khi không có lệnh hoặc hiệu ứng chiến đấu.
+
+Khi gặp bất thường, chọn **Đánh dấu và tải nhật ký** để lưu JSON của phiên hiện tại. **Ghi clip** tạo WebM từ Canvas trên trình duyệt hỗ trợ. Nhật ký ghi thời gian giữa sự kiện và lần vẽ đầu tiên đứng yên khi có lần dừng đủ điều kiện. Để chạy bản cục bộ, dùng `npm run dev` rồi mở `http://127.0.0.1:4173/combat-sandbox.html`.

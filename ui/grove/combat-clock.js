@@ -23,6 +23,10 @@ export function createCombatClock(fight){
       return timing;
     },
     time(){return previousTime+(fight.time-previousTime)*Math.min(1,carry/villageStep);},
+    stationary(body){
+      const old=previous.get(body);
+      return !old||old.x===body.x&&old.y===body.y;
+    },
     sample(body){
       const old=previous.get(body);
       if(!old)return body;

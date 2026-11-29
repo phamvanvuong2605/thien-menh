@@ -30,7 +30,7 @@ test('ghi Canvas lấy clip WebM, ngăn mở ghi mới khi đang hoàn tất và
     assert.equal(ends,1);
     assert.equal(button.disabled,false);
     assert.equal(link.hidden,false);
-    assert.equal(link.download,'Thien-Menh-035f-doi-chieu.webm');
+    assert.equal(link.download,'Thien-Menh-bai-thu-doi-chieu.webm');
     assert.equal((await fetch(link.href)).headers.get('content-type'),'video/webm');
     assert.deepEqual(messages,[]);
   }finally{

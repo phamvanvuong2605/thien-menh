@@ -35,7 +35,7 @@ export function sandboxRecording(canvas,button,link,notify){
         if(failed||!chunks.length)return;
         if(clipUrl)URL.revokeObjectURL(clipUrl);
         clipUrl=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));
-        link.href=clipUrl;link.download='Thien-Menh-035f-doi-chieu.webm';link.hidden=false;
+        link.href=clipUrl;link.download='Thien-Menh-bai-thu-doi-chieu.webm';link.hidden=false;
       };
       recorder.start();
       link.hidden=true;

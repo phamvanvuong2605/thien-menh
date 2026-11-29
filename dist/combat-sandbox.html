@@ -16,7 +16,8 @@
     <div class="bench-controls" role="group" aria-label="Phiên bản so sánh">
       <button type="button" data-version="old" aria-pressed="false">0.3.5d</button>
       <button type="button" data-version="previous" aria-pressed="false">0.3.5e</button>
-      <button type="button" data-version="new" aria-pressed="true">0.3.5f</button>
+      <button type="button" data-version="new" aria-pressed="false">0.3.5f</button>
+      <button type="button" data-version="stable" aria-pressed="true">0.3.5g</button>
     </div>
   </header>
   <div class="bench-stage">
@@ -60,14 +61,16 @@
         <option value="wraith">Trúc Lâm Yêu</option>
         <option value="duo">Hai đối thủ</option>
         <option value="course">Chạy qua đá</option>
+        <option value="patrol">Quan sát tuần tra</option>
         <option value="fall">Trúng đòn và gục</option>
       </select>
       <button type="button" data-control="record" hidden>Ghi clip</button>
       <a data-clip hidden download>Tải clip</a>
+      <button type="button" data-control="debug" aria-pressed="false">Gỡ lỗi chuyển động</button>
     </div>
     <details>
       <summary>Điều khiển và số đo</summary>
-      <p>WASD hoặc chạm đất để đi. Chạm quái để chọn. Bấm 1 tiếp khi kiếm đã chạm để nối đòn. Dùng Space và phím hướng để rời dấu đỏ. Chọn 0.3.5e hoặc 0.3.5f rồi bấm Chạy mẫu để so sánh cùng tình huống.</p>
+      <p>Dùng WASD, phím mũi tên hoặc chạm đất để đi. Chạm quái để chọn. Bấm 1 tiếp khi kiếm đã chạm để nối đòn. Dùng Space và phím hướng để rời dấu đỏ. Chọn 0.3.5f hoặc 0.3.5g rồi bấm Chạy mẫu để so sánh cùng tình huống.</p>
       <dl class="bench-metrics">
         <div><dt>Khung hình</dt><dd data-fps>—</dd></div>
         <div><dt>Khoảng khung p95</dt><dd data-interval>—</dd></div>
@@ -78,6 +81,11 @@
       <p>Đây là lượt thử. Sinh mệnh, chiêu và kết quả chỉ tồn tại trong lần mở trang.</p>
     </details>
   </footer>
+  <section class="bench-debug" data-movement-panel aria-label="Gỡ lỗi chuyển động" hidden>
+    <pre data-movement-readout></pre>
+    <p>Vòng liền là đĩa va chạm. Vòng nét đứt là vị trí hiển thị. Tính hướng đếm lượt làm mới hướng và điểm đến của quái.</p>
+    <button type="button" data-control="log">Đánh dấu và tải nhật ký</button>
+  </section>
 </main>
 <script type="module" src="/ui/grove/sandbox.js"></script>
 </body>

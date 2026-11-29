@@ -86,3 +86,15 @@ Nguyên mẫu dùng vận tốc chuẩn hóa theo tỷ lệ isometric. Quét đ�
 Gait tăng theo độ dài đường chân thực tế. Né, bước tiến khi đánh và phản lực có hành trình riêng, gọi cùng phép quét đĩa và giữ nhịp bước chân. Thanh Lang hạ thân, lao, lùi chéo khi thu thế và chuyển sang cắn ở tầm gần. Trúc Lâm Yêu đi chậm, quét và đập có khoảng báo rõ, giữ trụ khi đang ra đòn. Khi hai con áp sát, vị trí sườn được giữ qua các bước và một con có thể dạt để tránh cùng ép một hướng.
 
 Khung hình ra đòn và VFX cục bộ dùng cùng thời gian tiếp xúc. Cách này giữ vị trí camera ổn định. Phản lực di chuyển qua va chạm thay vì dịch riêng sprite. Bãi thử có tình huống một đối thủ, hai đối thủ, chạy quanh đá và trúng đòn rồi gục. Có thể chuyển giữa dữ liệu 0.3.5d, 0.3.5e và máy thử 0.3.5f.
+
+## 0.3.5g · Điều khiển và chuyển động của bãi thử
+
+Trong 0.3.5f, đích chuột chỉ bị hủy khi bước mô phỏng thấy phím hướng đang giữ. Một lần nhấn rồi nhả giữa hai bước bỏ qua việc hủy. Đổi nguồn có thể để phím cũ sống lại, còn vận tốc sau khi nhả giảm dần theo quán tính. Mất focus xóa phím và đích nhưng để chế độ chạy mẫu tiếp tục. Hướng truy đuổi và hướng sprite có thể đổi theo từng điều chỉnh nhỏ của khoảng cách hoặc va chạm.
+
+Bãi thử dùng một bộ giữ lệnh cho bàn phím, đích chuột, nút hướng và chạy mẫu. Nguồn mới thay lệnh dịch chuyển của nguồn trước ngay tại sự kiện nhận lệnh. Nhả phím bỏ trục tương ứng. Mất focus sân hoặc cửa sổ, chuyển tab, nhấn ngoài sân và gián đoạn khung dài hơn 150 ms xóa lệnh tới phiên tiếp theo. Sự kiện lặp phím không mở lại lệnh vừa hủy. Đích chuột tự xóa khi đến nơi hoặc sau khoảng 230 ms không tiến gần. Một lần nhấn/thả ngay giữa hai bước vẫn hủy đích chuột.
+
+Trong 0.3.5g, chuyển động chủ động chuẩn hóa hướng và dừng ở bước 120 Hz tiếp theo. Bộ quét đĩa chân từ 0.3.5f quyết định tọa độ cuối cùng. Bước tiến của đòn, lướt và phản lực có nguồn chuyển động riêng. Hiển thị nội suy hai tọa độ đã giải va chạm. Nhịp hoạt ảnh lấy từ quãng đường đã đi.
+
+AI giữ các trạng thái Nghỉ, Tuần tra, Đuổi, Vào tầm, Tấn công, Thu thế và Đổi vị trí. Vào tầm dùng dải thoát rộng hơn dải vào, đòi thời gian ổn định trước khi chốt đòn, còn sau thu thế dùng một điểm lùi đã chọn. Hướng/điểm đến được làm mới theo chu kỳ 160 ms với Thanh Lang, 220 ms với Trúc Lâm Yêu trong cùng trạng thái. Khi bị cản, một hướng tránh được giữ ngắn trước lần đánh giá tiếp theo. Hướng vẽ của quái lấy từ chuyển động thực được lọc. Thanh Lang và Trúc Lâm Yêu có tuyến tuần tra và thời gian nghỉ riêng.
+
+Bảng gỡ lỗi phân biệt lệnh, vận tốc đích, vận tốc thực, tọa độ mô phỏng và tọa độ hiển thị. Chỉ số dừng từ sự kiện tới lần gửi khung Canvas đứng yên, khi nhân vật đang di chuyển chủ động. Nhật ký giữ tối đa 640 mốc điều khiển, trạng thái và điểm đánh dấu, gồm lý do hủy, khoảng gián đoạn và lần đổi hướng vì vật cản.

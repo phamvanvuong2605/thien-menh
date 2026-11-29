@@ -57,6 +57,9 @@ progress::-moz-progress-bar{background:#db9378}
   .bench-footer details{margin-top:.34rem;max-width:100%}
   .bench-footer button,.bench-controls label{min-height:35px;padding:.28rem .43rem;font-size:.79rem}
 }
+.bench-debug{padding:.7rem .8rem 1rem;border:1px solid var(--line);background:#13261e;color:#e6e4d0}
+.bench-debug pre{margin:0;white-space:pre-wrap;font:400 .82rem/1.5 system-ui;font-variant-numeric:tabular-nums}
+.bench-debug p{font-size:.79rem;color:#becfbc;margin:.45rem 0}
 @media(max-height:535px) and (min-width:641px){.bench-header{min-height:46px}.bench-stage{height:calc(100dvh - 99px);min-height:200px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important}}
 
