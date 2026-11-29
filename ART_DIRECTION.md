@@ -91,3 +91,7 @@ Bố cục cũ có một bãi đất rộng, phù hợp để đọc tín hiệu
 - **Di tích** có dốc, tường nền đổ thấp, rêu và vách tối, với một vùng sáng để đọc được hình bia.
 - **Vạt linh thảo** dùng đốm nắng ấm, bụi trúc dày xen mảng thưa, ánh xanh dịu và một lớp sương thấp phía sau cây. Hõm Tĩnh Vân nằm sau đoạn uốn cuối.
 - Các cụm trúc và đá có chiều sâu được xếp cùng nhân vật theo chân đế. Tán che lữ khách mờ đi khi nhân vật bước sau chúng. Thanh HUD dùng tông ngọc và viền vàng của làng. Chế độ nhẹ giảm hiệu ứng môi trường và chế độ giảm chuyển động dừng luồng hiệu ứng và làm camera theo thẳng.
+
+## 0.3.5e · Chọn phương pháp làm hoạt ảnh
+
+Blender 4.3.2 chạy được trong môi trường. Dự án hiện có atlas WebP theo ô và bộ tư thế phân hướng, chưa tìm thấy rig, mô hình ký kết quyền tái sử dụng hoặc nguồn nhân vật phân lớp. Vì vậy nguyên mẫu thử các khung vẽ riêng cùng neo chân và đồng hồ dùng chung. Chuyển xương 2D cần vẽ lại tay, thân, tóc và trang phục theo lớp. Kết xuất 3D khả thi về công cụ, nhưng cần dựng và duyệt rig theo đúng hai thiết kế hiện tại trước khi có thể so sánh chất lượng.

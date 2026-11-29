@@ -284,3 +284,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 - Bản dựng tĩnh hoàn thành. Tích hợp DOM và Canvas chạy qua chọn mục tiêu, phím võ học, chặn phím trong cửa sổ nhập, điều khiển thủ công, thưởng và về làng.
 - Clip ngoại tuyến dài 23,8 giây lưu tại `work/v035d-bon-doi-thu.mp4`. Đã kết xuất thêm ảnh dọc 390 × 844. Sai khác giữa mô phỏng và thao tác trực tiếp vẫn cần số liệu trình duyệt có quyền.
+
+## 0.3.5e · Mốc A · Kiểm toán
+
+- Mốc khôi phục `pre-v0.3.5e` tại `a11aad0`. Đọc các mô-đun vòng lặp, điều khiển, AI, va chạm, kỹ năng, tài sản, camera và giao diện. 133 bài đối chứng đạt.
+- Xác định các đường mã chuyển vận tốc tức thời, trượt theo trục, ghép tư thế 98/106 px, recoil lệch điểm chân và camera lấy đe dọa ở thời điểm khác với chân. Bảng kiểm toán trong COMBAT_DESIGN.md.
+- Xác nhận có Blender 4.3.2 và dữ liệu hiện có là sprite. Sites relay cổng 4173 vẫn hết thời gian chờ.

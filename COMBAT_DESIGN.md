@@ -57,3 +57,16 @@ Mỗi đòn dùng dữ liệu `groveAttackPatterns` cho tầm bắt đầu, hìn
 Đường lao cắt theo bán kính thân quái tại vật cản. Vồ chỉ gây sát thương nếu thân đã tới gần điểm đáp. Lượt đập còn kiểm tra vật cản giữa hai cơ thể, riêng Vòng Chấn Sơn tác động trên vành. Học cách bước ra vùng báo giúp dành Thanh Vân Bộ cho lúc bị dồn. Né đúng bằng Thanh Vân Bộ vẫn mở cửa sổ phản công 1,15 giây.
 
 Tinh Anh và Vương thủ thế ở phía trước. Đánh sau lưng, phản công sau né hoặc đánh lúc quái choáng vượt qua thủ thế. Đòn hở thế được báo trên khung mục tiêu và cộng 2 sát thương. Thiên Lôi có thể cắt đòn đang chuẩn bị, riêng Vòng Chấn Sơn mang viền vàng và giữ nguyên đòn khi trúng sét. Khung mục tiêu ghi cấp đề xuất, HP hiện tại/tối đa và khống chế đang có hiệu lực.
+
+## 0.3.5e · Kiểm toán nền chiến đấu
+
+Đối chứng là `a11aad0` (`pre-v0.3.5e`). Sites đã ghi phiên bản 19. Cổng xem trước phiên này vẫn hết thời gian chờ trên 4173. Bộ 133 bài hồi quy trên mã đối chứng đạt. Các bài đó xác nhận luật chơi và dữ liệu, còn cảm giác chuyển động cần đo và xem riêng.
+
+| Thành phần | Dấu vết trong mã và hệ quả |
+| --- | --- |
+| Vòng lặp và tọa độ | `createCombatClock` tái sử dụng bước 120 Hz và nội suy chân. `scene.js` lấy mẫu vị trí nhân vật nhưng thời điểm tư thế và tâm đe dọa lấy từ bước mới nhất. Bật hoặc tắt đe dọa đổi tâm camera ngay cả khi hai chân chưa đổi hướng. |
+| Điều khiển và va chạm | `game/grove.js` đổi vận tốc ngay khi đổi phím, vào đòn hoặc kết thúc né. `stepGrove` thử từng trục khi vướng, khiến hướng trượt phụ thuộc trục tọa độ. Làng và lối dạo có đơn vị bản đồ và luật tìm đường riêng. |
+| AI | `enemyTurn` dùng các mốc thời gian tấn công đúng chức năng nhưng từng bước lại đặt `move/running` về false. `pursue` nhắm đích cạnh người chơi khi có bạn và kích hoạt né theo việc bước đó có dịch chuyển hay không. Về tầm và dừng dùng cùng ngưỡng. |
+| Tư thế và va chạm | Nhân vật chuyển từ ô đi 98 px sang ô đánh 106 px. Thanh Lang chạy luân phiên hai tư thế, đòn có bốn tư thế riêng. Mốc chạm đòn đã đi riêng với FPS. Tầm kiếm hiện lấy từ cung đất 92–112 đơn vị. Recoil dịch ảnh thêm vài px sau khi đã nội suy điểm chân. |
+| Dựng cảnh, chiều sâu và HUD | `paint.js` vẽ Canvas theo vị trí chân, còn đòn báo và HUD DOM tách riêng. Cảnh chiến đấu là một ảnh nền có bãi tròn với bảy vật cản sprite. Lối dạo có nền, dấu khám phá và hình học riêng. Đổi cảnh chơi giữ qua vòng đời đã có trong `app.js`. |
+| Input và hiệu năng | Scene tách sự kiện DOM và frame nhưng đọc kích thước khung mỗi lần vẽ, tạo vignette mỗi frame và chọn mục tiêu chuột theo vị trí mô phỏng mới nhất. `fx-pool.js` có giới hạn hiệu ứng. Kiểm tra các chi phí này trên khung thử trước khi đổi các scene thật. |
