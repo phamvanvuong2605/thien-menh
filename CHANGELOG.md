@@ -1,5 +1,9 @@
 # Lịch sử cập nhật
 
+## 0.3.5d · Chuyển động và đòn đánh của quái
+
+- Giữ hướng vòng vật cản và chia sườn áp sát. Neo chân, chỉ dấu chọn và thanh máu dùng cùng tọa độ nội suy.
+
 ## 0.3.5c · Combat Feel, Animation and Visual Polish
 
 - Cố định bước mô phỏng, nội suy vị trí, sửa ngắm Kiếm Khí, thêm đệm và cửa sổ né. Kiếm kích có khung thu kiếm riêng cho ba thế. Hit-stop chỉ giữ tư thế khi chạm.

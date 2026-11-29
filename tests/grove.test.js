@@ -539,3 +539,23 @@ test('lượt tập cấp 1 có 10 linh lực mượn, không ghi chi phí hay c
   for(const key of ['profile','tasks','grants','spent','equipped','realm'])assert.deepEqual(before[key],after[key]);
   assert.equal(after.groveBattle,undefined);
 });
+
+test('hai quái tiếp cận cùng lúc qua các sườn riêng, chân không xuyên bán kính va chạm',()=>{
+  const f=createGroveFight({hp:180,attack:10,defense:4,speed:8,spirit:0});
+  Object.assign(f.hero,{x:640,y:478});
+  Object.assign(f.foes[0],{x:554,y:383});
+  Object.assign(f.foes[1],{x:576,y:334});
+  for(let i=0;i<340;i++){
+    stepGroveFight(f,1/120,{x:0,y:0});
+    for(const foe of f.foes)assert.ok(metric(foe,f.hero)>=foe.radius+f.hero.radius-.0001);
+    assert.ok(metric(...f.foes)>=f.foes[0].radius+f.foes[1].radius-.0001);
+  }
+  assert.ok(f.foes.every(foe=>foe.attacks>0));
+});
+
+test('đi chéo trên mặt phẳng giữ hướng, trượt dọc mép không đẩy ngược thân khác',()=>{
+  const start={x:645,y:539};
+  const next=stepGrove(start,{x:.6,y:.8},60,13,[{x:691,y:577,radius:30}]);
+  assert.ok(next.x>=start.x&&next.y>=start.y);
+  assert.ok(metric(next,{x:691,y:577})>=43);
+});

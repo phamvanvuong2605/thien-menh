@@ -85,18 +85,19 @@ export function frostBloom(ctx,event,progress,alpha,{full,animated}){
     iceShard(ctx,x+Math.cos(angle)*distance,y+Math.sin(angle)*distance*.63,5+i%3,height,.88*alpha);
   }
 }
-export function rootedMarks(ctx,f,time){
+export function rootedMarks(ctx,f,time,sample=foe=>foe){
   for(const foe of f.foes){
     if(!foe.hp)continue;
+    const point=sample(foe);
     if((foe.status.slow??0)>f.time){
-      for(const [dx,dy] of [[-21,0],[19,3],[-4,6]])iceShard(ctx,foe.x+dx,foe.y+dy,3.7,13,.76);
+      for(const [dx,dy] of [[-21,0],[19,3],[-4,6]])iceShard(ctx,point.x+dx,point.y+dy,3.7,13,.76);
     }
     if((foe.status.stun??0)<=f.time)continue;
-    const y=foe.y-(foe.id==='wolf'?64:104);
+    const y=point.y-(foe.id==='wolf'?64:104);
     ctx.save();ctx.strokeStyle='#f0dcff';ctx.lineWidth=1.7;
     for(let i=0;i<3;i++){
       const angle=time*2.7+i*2.094;
-      const x=foe.x+22*Math.cos(angle),z=y+8*Math.sin(angle);
+      const x=point.x+22*Math.cos(angle),z=y+8*Math.sin(angle);
       ctx.beginPath();ctx.moveTo(x-3,z);ctx.lineTo(x+3,z);ctx.moveTo(x,z-3);ctx.lineTo(x,z+3);ctx.stroke();
     }
     ctx.restore();

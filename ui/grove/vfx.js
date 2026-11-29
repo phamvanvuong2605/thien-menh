@@ -4,11 +4,12 @@ import {statusTime} from '../../game/grove-status.js';
 import {pool} from '../world/lighting.js';
 const angle=face=>Math.atan2(face.y*.72,face.x);
 
-export function groundMarks(ctx,f){
+export function groundMarks(ctx,f,sample=foe=>foe){
   for(const foe of f.foes){
     if(!foe.hp)continue;
     if(f.target===foe.id){
-      ctx.beginPath();ctx.ellipse(foe.x,foe.y,foe.radius+9,foe.radius*.40,0,0,Math.PI*2);
+      const {x,y}=sample(foe);
+      ctx.beginPath();ctx.ellipse(x,y,foe.radius+9,foe.radius*.40,0,0,Math.PI*2);
       ctx.strokeStyle='#f5d899';ctx.lineWidth=2;ctx.stroke();
     }
     if(!foe.wind)continue;

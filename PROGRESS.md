@@ -262,3 +262,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - 125 bài kiểm thử đạt ở múi giờ mặc định và Asia/Bangkok. Hồ sơ thử tạo từ đúng mã 0.3.5 giữ ô Thiên Lôi, lựa chọn kỳ ngộ, trang bị và linh lực thật. Có kiểm thử các nhánh cũ, bảy chiêu, chế độ tự chiến, cấp 1, thủ lĩnh, va chạm, âm thanh và lưu trữ.
 - Đã raster hóa khung Canvas tại 1920 × 1080, 1366 × 768 và 390 × 844. Clip 8,2 giây chạy cùng thao tác trên mã cũ và mới, gồm liên kích, Kiếm Khí, lướt và vòng thủ lĩnh. Chạy thêm tích hợp DOM với Canvas cho ô chiêu, khóa phím trong hội thoại và lấy lại tự chiến.
 - Relay Sites hết thời gian chờ trên cổng 4173. Clip là mô phỏng Canvas, chưa phải video trình duyệt. Chưa xác nhận bố cục thực tế trên điện thoại hay FPS trên thiết bị.
+
+## 0.3.5d · Mốc 1 · Chẩn đoán và chuyển động
+
+- Mốc khôi phục `pre-v0.3.5d` trỏ tới `b4aa775`. 125 bài kiểm thử 0.3.5c đã qua trước khi thay đổi.
+- Chẩn đoán thấy đuổi quái thử lại góc né từng bước, viền chọn và thanh máu theo bước vật lý trong khi sprite đã nội suy, và đòn vồ cũ kiểm tra sát thương trước khi thân bắt đầu lao.
+- Bước đi ưu tiên véc-tơ thẳng và chỉ trượt dọc mép khi vướng. Khi hai quái áp sát, mỗi con chọn một sườn. Hướng đi né được giữ ngắn thay vì đổi liên tiếp. Neo chân, chỉ dấu và trạng thái dùng cùng tọa độ trình diễn. 127 bài đạt, gồm kiểm tra hai quái không xuyên bán kính.

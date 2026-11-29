@@ -5,20 +5,41 @@ import {inThreat,prepareThreat} from './grove-threat.js';
 
 const tell=(field,kind,at,more)=>field.events.push({kind,x:at.x,y:at.y,...more});
 const patrolOffsets={wolf:[30,-22],wraith:[36,17],elite:[24,13],king:[0,0]};
-function move(foe,heading,distance,field){
+function face(foe,heading){
+  foe.face=heading;
+  if(Math.abs(heading.x)>.20)foe.mirror=heading.x>0;
+}
+function move(foe,heading,distance,field,look=true){
   const bodies=[field.hero,...field.foes.filter(other=>other!==foe&&other.hp)];
   const result=stepGrove(foe,heading,distance,foe.radius,bodies);
   const moved=metric(foe,result);
-  Object.assign(foe,result);
-  foe.move=moved>.02;foe.gait+=moved*.083;
-  if(foe.move)foe.face=heading;
+  if(moved>.002&&look)face(foe,direction(foe,result));
+  foe.x=result.x;foe.y=result.y;
+  foe.move=moved>.002;foe.gait+=moved*.083;
+  return moved;
+}
+function pursue(field,foe,enemy,dt,speed){
+  const hero=field.hero;
+  const lane=enemy.lane??(foe.id==='wraith'?1:-1);
+  const peer=field.foes.find(other=>other!==foe&&other.hp&&metric(hero,other)<180);
+  const goal=peer&&metric(hero,foe)<190
+    ?{x:hero.x+lane*46,y:hero.y+lane*11}
+    :hero;
+  const direct=direction(foe,goal);
+  const stride=dt*enemy.speed*speed;
+  if(!foe.detour||foe.detour.until<=field.time){
+    if(move(foe,direct,stride,field))return;
+    foe.detour={side:foe.detour?-foe.detour.side:lane,until:field.time+.36};
+  }
+  const {side}=foe.detour;
+  move(foe,vector(direct.x-side*direct.y*1.25,direct.y+side*direct.x*1.25),stride,field);
 }
 function resolve(field,foe,enemy){
   const {wind}=foe,{hero,time}=field;
   foe.wind=null;foe.ready=time+enemy.recovery;foe.lunge=time+.28;
   if(wind.shape==='line'||foe.id==='wolf'){
     foe.hop=wind.shape==='line'?Math.min(95,metric(foe,wind.point)):Math.min(52,metric(foe,wind.point));
-    foe.face=wind.face??direction(foe,wind.point);
+    face(foe,wind.face??direction(foe,wind.point));
   }
   if(foe.id==='elite'||foe.id==='king')foe.exposed=time+(wind.shape==='ring'?1.45:1.08);
   tell(field,'enemy-swipe',wind.point,{heavy:wind.heavy});
@@ -78,12 +99,10 @@ export function enemyTurn(field,foe,dt){
   }
   const range=foe.id==='elite'||foe.id==='king'?enemy.reach+48:enemy.reach;
   if(distance<=range&&clearGroveLine(foe,hero)){
-    foe.face=direction(foe,hero);
+    face(foe,direction(foe,hero));
     foe.wind=prepareThreat(foe,hero,time);
     tell(field,'warning',foe,{name:foe.wind.name,enemy:enemy.name});
     return;
   }
-  const heading=direction(foe,hero);
-  move(foe,heading,dt*enemy.speed*speed,field);
-  if(!foe.move)move(foe,vector(heading.x-heading.y*.8,heading.y+heading.x*.8),dt*enemy.speed*speed,field);
+  pursue(field,foe,enemy,dt,speed);
 }

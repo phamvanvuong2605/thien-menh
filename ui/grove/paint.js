@@ -70,7 +70,7 @@ function actor(ctx,entity,f,appearance,clock,animated,time,sample){
       const scale=Math.max(0,1-(f.time-entity.recoil.at)/.12)*entity.recoil.force;
       ctx.translate(entity.recoil.face.x*scale,entity.recoil.face.y*scale*.72);
     }
-    pose(ctx,img,entity.id,frame,entity.face.x>0);
+    pose(ctx,img,entity.id,frame,entity.mirror??(entity.face.x>0));
   }
 }
 function prop(ctx,entity,hero){
@@ -81,23 +81,24 @@ function prop(ctx,entity,hero){
   if(entity.y>hero.y&&Math.abs(hero.x-entity.x)<entity.w*.35&&entity.y-hero.y<h*.79)ctx.globalAlpha=.40;
   ctx.drawImage(img,-entity.w/2,-h,entity.w,h);
 }
-function enemyHealth(ctx,foe,f){
+function enemyHealth(ctx,foe,f,position){
   const w=foe.radius<30?60:76;
-  const y=foe.y-(cell[foe.id][2]-12);
+  const y=position.y-(cell[foe.id][2]-12);
   const selected=f.target===foe.id;
   if (!selected&&!foe.wind&&foe.hp===foe.maxHp&&metric(foe,f.hero)>168)return;
   ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.textBaseline='bottom';
-  ctx.strokeStyle='#14201b';ctx.lineWidth=3;ctx.strokeText(groveEnemies[foe.id].name,foe.x,y);
-  ctx.fillStyle=selected?'#f6e1a5':'#f8f4de';ctx.fillText(groveEnemies[foe.id].name,foe.x,y);
-  ctx.fillStyle='#191e18';ctx.fillRect(foe.x-w/2,y+4,w,5);
-  ctx.fillStyle=selected?'#f39269':'#ca756c';ctx.fillRect(foe.x-w/2+1,y+5,(w-2)*foe.hp/foe.maxHp,3);
+  ctx.strokeStyle='#14201b';ctx.lineWidth=3;ctx.strokeText(groveEnemies[foe.id].name,position.x,y);
+  ctx.fillStyle=selected?'#f6e1a5':'#f8f4de';ctx.fillText(groveEnemies[foe.id].name,position.x,y);
+  ctx.fillStyle='#191e18';ctx.fillRect(position.x-w/2,y+4,w,5);
+  ctx.fillStyle=selected?'#f39269':'#ca756c';ctx.fillRect(position.x-w/2+1,y+5,(w-2)*foe.hp/foe.maxHp,3);
 }
 export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail){
   const {scale,left,top}=camera;
   ctx.fillStyle='#132820';ctx.fillRect(0,0,width,height);
   ctx.save();ctx.translate(left,top);ctx.scale(scale,scale);
+  const sample=detail.sample??(entity=>entity);
   drawArenaGround(ctx,clock,detail);
-  if(!detail.spots){groundMarks(ctx,f);spellMarks(ctx,f,detail.aim,detail);}
+  if(!detail.spots){groundMarks(ctx,f,sample);spellMarks(ctx,f,detail.aim,detail);}
   if(detail.full&&detail.animated){
     for(const ghost of vfx.filter(v=>v.kind==='afterimage')){
       ctx.save();ctx.translate(ghost.x,ghost.y);
@@ -107,7 +108,6 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
     }
   }
   const units=[...groveTrees,...(detail.spots??[]),...f.foes.filter(foe=>foe.hp||vfx.some(v=>v.kind==='defeat'&&v.id===foe.id)),f.hero];
-  const sample=detail.sample??(entity=>entity);
   const layers=units.map(entity=>({entity,position:sample(entity)}));
   for(const {entity,position} of layers.sort((a,b)=>a.position.y-b.position.y)){
     const groundX=position.x*scale+left,groundY=position.y*scale+top;
@@ -121,8 +121,8 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
     }
     ctx.restore();
   }
-  if(!detail.spots)rootedMarks(ctx,f,detail.animated?clock:0);
-  for(const foe of f.foes)if(foe.hp)enemyHealth(ctx,foe,f);
+  if(!detail.spots)rootedMarks(ctx,f,detail.animated?clock:0,sample);
+  for(const foe of f.foes)if(foe.hp)enemyHealth(ctx,foe,f,sample(foe));
   if(!detail.spots)combatEffects(ctx,f,vfx,clock,detail);
   ctx.restore();
   const vignette=ctx.createRadialGradient(width*.50,height*.46,Math.min(width,height)*.30,width*.50,height*.46,Math.max(width,height)*.68);
