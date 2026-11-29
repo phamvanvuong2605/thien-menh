@@ -49,7 +49,7 @@ function attackCel(pose,time){
   else if(Number.isFinite(previous))frame=3;
   return {attack:true,frame:pose.row*4+frame};
 }
-export function foeCombatCel(foe,time,gait=foe.gait,fallAge=time-foe.fallenAt,animated=true){
+export function foeCombatCel(foe,time,gait=foe.gait,fallAge=time-foe.fallenAt,animated=true,reconstruct=false){
   if(!foe.hp){
     if(foe.id==='wolf')return {life:true,frame:fallAge<.19?6:7};
     if(Number.isFinite(fallAge))return {fall:true,frame:fallAge<.19?0:1};
@@ -63,6 +63,7 @@ export function foeCombatCel(foe,time,gait=foe.gait,fallAge=time-foe.fallenAt,an
     if(stunned||foe.hit>time)return {life:true,frame:stunned?5:4};
     if(!foe.move)return {life:true,frame:animated?Math.floor(time/1.12)%2:0};
     if(!foe.running)return {life:true,frame:2+Math.floor(gait)%2};
+    if(reconstruct)return {run:true,frame:(foe.rear?4:0)+Math.floor(gait/(Math.PI/2))%4};
   }
   if(foe.id==='wraith'){
     if(stunned||foe.hit>time)return {life:true,frame:stunned?5:4};
@@ -75,4 +76,16 @@ export function foeCombatCel(foe,time,gait=foe.gait,fallAge=time-foe.fallenAt,an
     return {attack:true,frame:lifted?7:0};
   }
   return {motion:true,frame:foe.move?1+Math.floor(gait)%2:0};
+}
+
+export function reconstructedHeroCel(hero,time,outcome,engaged){
+  const action=hero.action;
+  if(action?.id!=='strike'||hero.dash||hero.hit>time||outcome)return heroCombatCel(hero,time,outcome,engaged);
+  const row=action.index===0?0:4;
+  const before=(time-action.start)/(action.impact-action.start);
+  const recover=(time-action.impact)/(action.end-action.impact);
+  if(!action.resolved||time<action.impact)return cel('-benchmark',row+(before<.57?0:1));
+  if(recover<.28)return cel('-benchmark',row+2);
+  if(recover<.80)return cel('-benchmark',row+3);
+  return hero.move?null:ready;
 }

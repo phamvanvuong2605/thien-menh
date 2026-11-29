@@ -95,7 +95,7 @@ export function mountCombatSandbox(root){
   });
   listen(window,'keyup',event=>keys.delete(event.key.toLowerCase()));
   function clear(){
-    keys.clear();pointers.clear();intent=null;previousFrame=undefined;
+    keys.clear();pointers.clear();destination=intent=null;previousFrame=undefined;
     timing.reset();
   }
   listen(window,'blur',clear);

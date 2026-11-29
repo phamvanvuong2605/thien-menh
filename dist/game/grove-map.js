@@ -9,7 +9,7 @@ export const groveTrees=[
   {id:'right-stone',art:'rock',x:930,y:567,r:32,w:111},
   {id:'entry-bamboo',art:'bamboo',x:871,y:674,r:22,w:147}
 ];
-const boundary=[
+export const groveBoundary=[
   [326,335],[420,230],[694,198],[955,254],[1030,398],[980,576],[850,636],
   [730,645],[715,745],[567,745],[553,646],[390,619],[305,520]
 ];
@@ -19,17 +19,17 @@ export function vector(x,y){
   return magnitude>0.00001?{x:x/magnitude,y:y/magnitude}:{x:0,y:0};
 }
 export const direction=(from,to)=>vector(to.x-from.x,(to.y-from.y)/.72);
-function inside(x,y){
+export function insideGrove(x,y){
   let yes=false;
-  for(let index=0,previous=boundary.length-1;index<boundary.length;previous=index++){
-    const [ax,ay]=boundary[index],[bx,by]=boundary[previous];
+  for(let index=0,previous=groveBoundary.length-1;index<groveBoundary.length;previous=index++){
+    const [ax,ay]=groveBoundary[index],[bx,by]=groveBoundary[previous];
     if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)yes=!yes;
   }
   return yes;
 }
 export function walkableGrove(point,r=13){
   const {x,y}=point;
-  return inside(x,y)&&inside(x+r,y)&&inside(x-r,y)&&inside(x,y+r*.72)&&inside(x,y-r*.72)&&
+  return insideGrove(x,y)&&insideGrove(x+r,y)&&insideGrove(x-r,y)&&insideGrove(x,y+r*.72)&&insideGrove(x,y-r*.72)&&
     groveTrees.every(tree=>metric(point,tree)>tree.r+r);
 }
 export function stepGrove(point,heading,distance,r=13,solid=[]){

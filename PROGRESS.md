@@ -302,3 +302,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 - Cảnh mới dùng biên hoạt động của bãi hiện tại, đường phân nhánh, suối và bờ dốc thay cho bãi đất vòng. Cây, trúc và đá có atlas riêng, xếp lớp và bóng theo chân. Đã xem cả ảnh toàn cảnh và khung dọc.
 - Clip Canvas `work/v035e-doi-chieu.mp4` ghi cùng kịch bản ở hai phiên bản. Có đổi hướng, sói tiếp cận và vồ, lướt né, ba thế kiếm, phản ứng trúng, hai đối thủ và toàn cảnh cuối clip. Đây là kết xuất ngoại tuyến.
+
+## 0.3.5e · Mốc E · Hồi quy cho bản thử
+
+- Đạt 138 kiểm thử ở múi giờ mặc định và Asia/Bangkok. Bộ mới xác nhận lần vồ, mốc kiếm, né, va chạm hai thân, bước 120 Hz dưới ba tốc độ kết xuất, chuyển bản trong DOM và thao tác phím 1. Bài DOM đặt bộ lưu ở chế độ báo lỗi khi đọc hoặc ghi, bãi thử vẫn chạy hết lượt.
+- Kết quả `node tools/grove-balance.js` của các lượt chính khớp từng dòng với mã đối chứng. Đã đối chiếu tệp tập trung, nhiệm vụ, bản lưu, giao dịch trận, cảnh làng và lối dạo với mốc khôi phục. Bản dựng tĩnh chứa trang bãi thử và bản sao tương ứng của tệp ứng dụng.
+- Mốc D chờ nghiệm thu trực tiếp. Trình duyệt kiểm thử chưa đo được FPS thực tế vì lỗi mở relay. Các số đo hiển thị trong bãi thử dành cho trình duyệt của người chơi. Mọi thay đổi điều khiển và mỹ thuật mới chạy trên ngả nguyên mẫu. Bản phát hành này là bãi thử, còn trận chính tiếp tục dùng 0.3.5d.

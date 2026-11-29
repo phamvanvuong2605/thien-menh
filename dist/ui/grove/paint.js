@@ -1,6 +1,6 @@
-import {arenaArt,drawArenaGround} from './arena-paint.js';
+import {arenaArt,depthProp,drawArenaGround,warmReconstructionArt} from './arena-paint.js';
 import {drawEncounter} from './encounter-art.js';
-import {foeCombatCel,heroCombatCel} from './animation.js';
+import {foeCombatCel,heroCombatCel,reconstructedHeroCel} from './animation.js';
 import {groveEncounters,groveEnemies} from '../../game/content.js';
 import {groveSize,groveTrees,metric} from '../../game/grove-map.js';
 import {drawActor,loadActors} from '../world/actors.js';
@@ -14,9 +14,11 @@ const asset=name=>picture('/assets/grove/'+name+'.webp');
 const cell={hero:[280,364,106],wolf:[320,303,98],wraith:[320,303,134],elite:[320,303,104],king:[320,303,130]};
 const heroAtlas=(style,outfit,set='')=>asset(heroNames[style]+set+(outfit==='cultivator'?'-cultivator':''));
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+const vignettes=new WeakMap();
 
-export function warmGrove(style,outfit,peaceful=false,kind='patrol'){
-  arenaArt(peaceful);
+export function warmGrove(style,outfit,peaceful=false,kind='patrol',benchmark=false){
+  arenaArt(peaceful,benchmark);
+  if(benchmark){heroAtlas(0,'traveler','-benchmark');asset('wolf-benchmark');warmReconstructionArt();}
   if(!peaceful){
     for(const id of groveEncounters[kind].foes){
       const name=groveEnemies[id].art;
@@ -38,9 +40,11 @@ export function groveCamera(width,height,hero,kick=0,zoom=1,anchorY){
   const top=clamp(height*horizon-hero.y*scale,height-h*scale,0);
   return {scale,left:left+kick,top};
 }
-function pose(ctx,img,type,frame,mirror){
+function pose(ctx,img,type,frame,mirror,height,largeCell=false){
   if(!ready(img))return false;
-  const [w,h,high]=cell[type];
+  const [narrow,h,defaultHeight]=cell[type];
+  const w=largeCell?400:narrow;
+  const high=height??defaultHeight;
   const wide=high*w/h;
   ctx.save();
   if(mirror)ctx.scale(-1,1);
@@ -52,25 +56,30 @@ function actor(ctx,entity,f,appearance,clock,animated,time,sample,fallAge){
   const hero=entity===f.hero;
   if(hero){
     const {style,outfit}=appearance;
-    const track=heroCombatCel(entity,time,f.outcome,!!f.target);
-    const img=track?heroAtlas(style,outfit,track.atlas):null;
+    let track=f.reconstruct&&style===0&&outfit==='traveler'
+      ?reconstructedHeroCel(entity,time,f.outcome,!!f.target):heroCombatCel(entity,time,f.outcome,!!f.target);
+    let img=track?heroAtlas(style,outfit,track.atlas):null;
+    if(track?.atlas==='-benchmark'&&!ready(img)){
+      track=heroCombatCel(entity,time,f.outcome,!!f.target);
+      img=track?heroAtlas(style,outfit,track.atlas):null;
+    }
     if(img&&ready(img)){
       shadow(ctx,27,7,.82);
-      pose(ctx,img,'hero',track.frame,entity.face.x<0);
+      pose(ctx,img,'hero',track.frame,entity.face.x<0,f.reconstruct?98:undefined,track.atlas==='-benchmark');
     }else{
       const gait=f.outcome==='victory'?'meditate':entity.dash||entity.move&&entity.running?'run':entity.move?'walk':'idle';
       drawActor(ctx,style,entity.face,entity.move?sample.gait:animated?clock:0,gait,{outfit,localLight:.24});
     }
   }else{
     const name=groveEnemies[entity.id].art;
-    const motion=foeCombatCel(entity,time,sample.gait,fallAge,animated);
-    const suffix=motion.attack?'-attacks':motion.life?'-life':motion.fall?'-fall':motion.motion?'-stride':'';
+    const motion=foeCombatCel(entity,time,sample.gait,fallAge,animated,f.reconstruct);
+    const suffix=motion.run?'-benchmark':motion.attack?'-attacks':motion.life?'-life':motion.fall?'-fall':motion.motion?'-stride':'';
     const cel=asset(name+suffix);
     const hasCel=ready(cel);
     const img=hasCel?cel:asset(name);
     shadow(ctx,entity.radius*1.4,9,.84);
     const frame=hasCel?motion.frame:entity.wind?2:!entity.hp||entity.hit>time?1:0;
-    if(animated&&entity.recoil){
+    if(!f.reconstruct&&animated&&entity.recoil){
       const scale=Math.max(0,1-(f.time-entity.recoil.at)/.12)*entity.recoil.force;
       ctx.translate(entity.recoil.face.x*scale,entity.recoil.face.y*scale*.72);
     }
@@ -111,6 +120,7 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
       ctx.restore();
     }
   }
+  const heroFoot=f.reconstruct?sample(f.hero):null;
   const units=[...groveTrees,...(detail.spots??[]),...f.foes.filter(foe=>foe.hp||vfx.some(v=>v.kind==='defeat'&&v.id===foe.id)),f.hero];
   const layers=units.map(entity=>({entity,position:sample(entity)}));
   for(const {entity,position} of layers.sort((a,b)=>a.position.y-b.position.y)){
@@ -118,11 +128,17 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
     if(groundX<-260*scale||groundX>width+260*scale||groundY<0||groundY>height+280*scale)continue;
     ctx.save();ctx.translate(position.x,position.y);
     if(typeof entity.known==='boolean')drawEncounter(ctx,entity,metric(entity,f.hero)<100,clock,detail);
-    else if(entity.art)prop(ctx,entity,f.hero);
+    else if(entity.art){
+      const ground=heroFoot??f.hero;
+      if(!detail.reconstruction||!depthProp(ctx,entity,ground))prop(ctx,entity,ground);
+    }
     else{
       const fall=!entity.hp&&entity!==f.hero?vfx.find(v=>v.kind==='defeat'&&v.id===entity.id):null;
       const fallAge=fall?clock-fall.stamp:undefined;
       if(fall)ctx.globalAlpha=Math.min(1,Math.max(.08,(.92-fallAge)*2.5));
+      if(heroFoot&&entity!==f.hero&&position.y>heroFoot.y&&position.y-heroFoot.y<45&&Math.abs(position.x-heroFoot.x)<36){
+        ctx.globalAlpha*=.70;
+      }
       actor(ctx,entity,f,appearance,clock,detail.animated,detail.poseTime?.(entity)??f.time,position,fallAge);
     }
     ctx.restore();
@@ -131,7 +147,15 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
   for(const foe of f.foes)if(foe.hp)enemyHealth(ctx,foe,f,sample(foe));
   if(!detail.spots)combatEffects(ctx,f,vfx,clock,detail);
   ctx.restore();
-  const vignette=ctx.createRadialGradient(width*.50,height*.46,Math.min(width,height)*.30,width*.50,height*.46,Math.max(width,height)*.68);
-  vignette.addColorStop(0,'#111d1600');vignette.addColorStop(1,'#0b1a16ad');
-  ctx.fillStyle=vignette;ctx.fillRect(0,0,width,height);
+  if(!detail.overview){
+    let cached=f.reconstruct?vignettes.get(ctx):null;
+    const vw=Math.round(width),vh=Math.round(height);
+    if(!cached||cached.vw!==vw||cached.vh!==vh){
+      const gradient=ctx.createRadialGradient(width*.50,height*.46,Math.min(width,height)*.30,width*.50,height*.46,Math.max(width,height)*.68);
+      gradient.addColorStop(0,'#111d1600');gradient.addColorStop(1,'#0b1a16ad');
+      cached={vw,vh,gradient};
+      if(f.reconstruct)vignettes.set(ctx,cached);
+    }
+    ctx.fillStyle=cached.gradient;ctx.fillRect(0,0,width,height);
+  }
 }

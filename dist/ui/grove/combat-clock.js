@@ -3,8 +3,9 @@ import {between,movementFrame,villageStep} from '../world/movement.js';
 export function createCombatClock(fight){
   const bodies=[fight.hero,...fight.foes];
   const previous=new Map(bodies.map(body=>[body,{}]));
-  let last=null,carry=0;
+  let last=null,carry=0,previousTime=fight.time;
   const snap=()=>{
+    previousTime=fight.time;
     for(const body of bodies){
       const point=previous.get(body);
       point.x=body.x;point.y=body.y;point.gait=body.gait;
@@ -21,6 +22,7 @@ export function createCombatClock(fight){
       for(let i=0;i<timing.steps;i++){snap();step(villageStep);}
       return timing;
     },
+    time(){return previousTime+(fight.time-previousTime)*Math.min(1,carry/villageStep);},
     sample(body){
       const old=previous.get(body);
       if(!old)return body;

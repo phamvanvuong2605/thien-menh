@@ -45,6 +45,11 @@ test('trang bãi thử chuyển đối chứng, chạy mẫu và xem cập nhậ
   click('[data-version="new"]');
   assert.equal(root.querySelector('[data-enemy-health]').textContent,'25 / 25');
   assert.equal(root.querySelector('[data-status]').hidden,true);
+  const key=new window.Event('keydown',{bubbles:true,cancelable:true});
+  key.key='1';
+  window.dispatchEvent(key);
+  tick(12);
+  assert.match(root.querySelector('[data-skill="strike"] kbd').textContent,/ s$/);
   click('[data-control="overview"]');
   assert.equal(root.querySelector('[data-control="overview"]').getAttribute('aria-pressed'),'true');
   unmount();

@@ -2,6 +2,8 @@ import {groveAttackPatterns,groveEnemies,groveSkills} from './content.js';
 import {clearGroveLine,direction,metric,stepGrove,vector} from './grove-map.js';
 import {expireStatuses,movementFactor,statusTime} from './grove-status.js';
 import {inThreat,nextPatternId,preparePattern} from './grove-threat.js';
+import {paceGroveFoe,seekGroveFoe} from './grove-pursuit.js';
+import {plantGrove} from './grove-kinematics.js';
 
 const tell=(field,kind,at,more)=>field.events.push({kind,x:at.x,y:at.y,...more});
 const patrolOffsets={wolf:[30,-22],wraith:[36,17],elite:[24,13],king:[0,0]};
@@ -66,9 +68,12 @@ function advancePattern(field,foe,enemy,dt,speed){
     const progress=Math.min(1,(since-wind.windup)/(wind.marks[0]-wind.windup));
     const goal={x:wind.origin.x+(wind.landing.x-wind.origin.x)*progress,
       y:wind.origin.y+(wind.landing.y-wind.origin.y)*progress};
-    move(foe,direction(foe,goal),Math.min(metric(foe,goal),dt*640*speed),field,false);
+    const heading=direction(foe,goal);
+    const distance=Math.min(metric(foe,goal),dt*640*speed);
+    if(field.reconstruct)paceGroveFoe(field,foe,heading,distance/dt,dt,false,true);
+    else move(foe,heading,distance,field,false);
   }
-  if(time<wind.ends)return;
+  if(time+(field.reconstruct?1e-8:0)<wind.ends)return;
   const part=wind.index++;
   tell(field,'enemy-contact',wind.shape==='line'?foe:wind.point,{
     id:foe.id,pattern:wind.pattern,part,heavy:wind.heavy,impact:wind.impact,radius:wind.radius
@@ -91,20 +96,35 @@ function advancePattern(field,foe,enemy,dt,speed){
   }
 }
 
+function beginAttack(field,foe,enemy,pattern){
+  face(foe,direction(foe,field.hero));
+  foe.wind=preparePattern(foe,field.hero,field.time,pattern);
+  foe.attackPose=foe.wind;
+  tell(field,'warning',foe,{name:foe.wind.name,enemy:enemy.name});
+}
+
 export function enemyTurn(field,foe,dt){
   if(!foe.hp||field.outcome)return;
   const enemy=groveEnemies[foe.id],{hero,time}=field,distance=metric(hero,foe);
   foe.move=false;foe.running=false;
   expireStatuses(foe,time);
-  if(statusTime(foe,'stun',time)&&foe.wind?.interruptible!==false)return;
+  if(statusTime(foe,'stun',time)&&foe.wind?.interruptible!==false){
+    if(field.reconstruct)plantGrove(foe);
+    return;
+  }
   const speed=movementFactor(foe,time);
+  if(field.reconstruct&&foe.hitUntil>time&&!foe.wind){plantGrove(foe);return;}
   if(foe.wind){
     advancePattern(field,foe,enemy,dt,speed);
     return;
   }
-  if(foe.attackPose?.end>time)return;
+  if(foe.attackPose?.end>time){
+    if(field.reconstruct)plantGrove(foe);
+    return;
+  }
   if(foe.retreatUntil>time){
-    move(foe,direction(hero,foe),dt*enemy.speed*.70*speed,field,false);
+    if(field.reconstruct)paceGroveFoe(field,foe,direction(hero,foe),enemy.speed*.70*speed,dt,false);
+    else move(foe,direction(hero,foe),dt*enemy.speed*.70*speed,field,false);
     return;
   }
   if(foe.id==='king'&&foe.phase===1&&foe.hp<=foe.maxHp*.5){
@@ -114,12 +134,17 @@ export function enemyTurn(field,foe,dt){
   }
   if(time<foe.strafe){
     const {x,y}=direction(foe,hero);
-    move(foe,vector(-y,x),dt*60*speed,field);
+    if(field.reconstruct)paceGroveFoe(field,foe,vector(-y,x),60*speed,dt);
+    else move(foe,vector(-y,x),dt*60*speed,field);
+    return;
+  }
+  const pattern=foe.benchmarkPattern??nextPatternId(foe);
+  const range=groveAttackPatterns[pattern].reach;
+  if(field.reconstruct){
+    if(seekGroveFoe(field,foe,enemy,dt,speed,range))beginAttack(field,foe,enemy,pattern);
     return;
   }
   if(time<foe.ready)return;
-  const pattern=nextPatternId(foe);
-  const range=groveAttackPatterns[pattern].reach;
   if(distance>enemy.aggro||distance>range+48&&metric(foe,enemy.start)>enemy.aggro*1.08){
     const [x,y]=patrolOffsets[foe.id];
     const point={x:enemy.start.x+x*Math.sin(time*.66),y:enemy.start.y+y*Math.sin(time*.66)};
@@ -127,10 +152,7 @@ export function enemyTurn(field,foe,dt){
     return;
   }
   if(distance<=range&&clearGroveLine(foe,hero)){
-    face(foe,direction(foe,hero));
-    foe.wind=preparePattern(foe,hero,time,pattern);
-    foe.attackPose=foe.wind;
-    tell(field,'warning',foe,{name:foe.wind.name,enemy:enemy.name});
+    beginAttack(field,foe,enemy,pattern);
     return;
   }
   foe.running=true;
