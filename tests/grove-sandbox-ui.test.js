@@ -42,8 +42,10 @@ test('trang bãi thử chuyển đối chứng, chạy mẫu và xem cập nhậ
   tick(240);
   assert.match(root.querySelector('[data-status]').textContent,/Đã hạ đối thủ/);
   assert.equal(root.querySelector('[data-enemy-health]').textContent,'0 / 25');
-  click('[data-version="new"]');
+  click('[data-version="previous"]');
   assert.equal(root.querySelector('[data-enemy-health]').textContent,'25 / 25');
+  click('[data-version="new"]');
+  assert.equal(root.querySelector('[data-enemy-health]').textContent,'28 / 28');
   assert.equal(root.querySelector('[data-status]').hidden,true);
   const key=new window.Event('keydown',{bubbles:true,cancelable:true});
   key.key='1';
@@ -52,6 +54,12 @@ test('trang bãi thử chuyển đối chứng, chạy mẫu và xem cập nhậ
   assert.match(root.querySelector('[data-skill="strike"] kbd').textContent,/ s$/);
   click('[data-control="overview"]');
   assert.equal(root.querySelector('[data-control="overview"]').getAttribute('aria-pressed'),'true');
+  const scenario=root.querySelector('[data-scenario]');
+  const option=scenario.querySelector('option[value="wraith"]');
+  for(const item of scenario.options)item.toggleAttribute('selected',item===option);
+  scenario.dispatchEvent(new window.Event('change',{bubbles:true}));
+  assert.equal(root.querySelector('[data-enemy-name]').textContent,'Trúc Lâm Yêu');
+  assert.equal(root.querySelector('[data-enemy-health]').textContent,'43 / 43');
   unmount();
   assert.equal(pending.size,0);
 });

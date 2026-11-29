@@ -85,3 +85,7 @@
 ## 0.3.5e · Mỹ thuật của bãi thử
 
 - `teal-benchmark.webp`, `wolf-benchmark.webp`, `arena-benchmark.webp` và `arena-props.webp` do ImageGen tạo riêng cho Thiên Mệnh. Hai atlas động tác theo mẫu Thanh Vân, Thanh Lang trong bản 0.3.5d. Bố cục nền tham chiếu sơ đồ biên va chạm từ mã nguồn. Atlas cây đá dùng nền mới làm mẫu ánh sáng và bảng màu. Ảnh alpha được tách ô theo neo chân và nén WebP.
+
+## 0.3.5f · Hướng đánh của bãi thử
+
+- `teal-rear-benchmark.webp`, `wolf-rear-attacks.webp` và `wraith-rear-attacks.webp` do ImageGen tạo riêng cho Thiên Mệnh từ tư thế Thanh Vân và hai quái đã có. Từng hình được xử lý alpha, cân tỷ lệ và căn theo chân. Cảnh, cây đá, nhạc và hiệu ứng dùng nguồn của các phiên trước.

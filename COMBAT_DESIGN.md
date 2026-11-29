@@ -76,3 +76,13 @@ Tinh Anh và Vương thủ thế ở phía trước. Đánh sau lưng, phản c�
 `benchmarkFight` tạo hai tình huống cùng đầu vào từ trạng thái mới, rồi bật cờ `reconstruct` chỉ cho nguyên mẫu. Trang bãi thử không nạp vòng đời App hoặc mô-đun giao dịch. Bản đối chứng giữ vận tốc, tầm kiếm và tư thế 0.3.5d trong cùng tình huống.
 
 Nguyên mẫu dùng vận tốc chuẩn hóa theo tỷ lệ isometric. Quét đĩa chân xử lý mép bãi, đá, cây và thân sống. Khi vướng, chiếu bước lên tiếp tuyến, dùng đoạn ngắn hợp lệ nếu không trượt được. AI phân biệt đuổi, giảm tốc vào tầm, thủ thế và quay về. Đòn cận chiến xác nhận hướng, tầm và đường nhìn tại mốc chạm. Kiếm thường bước vào trong lúc ra đòn; nhận đòn mạnh có thể ngắt Thanh Lang đang lấy đà. Camera dùng cùng thời điểm lấy mẫu với chân. Hit-stop giữ riêng tư thế Thanh Vân trong 42 ms.
+
+## 0.3.5f · Vận động, đòn đánh và tiếp xúc trong bãi thử
+
+Ở 0.3.5e, tầm đòn chi phối cả lúc dừng chân lẫn lúc trúng đòn. Pha kiếm dùng cung rộng trên mặt đất; hình vũ khí và điểm nhận sát thương chưa cùng được mô tả. Đòn vồ bị khóa trong kịch bản mẫu nên khác biệt với cắn ở cự ly gần khó đánh giá. Phiên 0.3.5f chạy máy trạng thái riêng trong `game/grove-duel.js`; bố cục, tài sản cảnh và đồng hồ 120 Hz được dùng lại.
+
+Đĩa chân ngăn thân sống chồng lên, nhận lực đẩy và trượt theo vật cản. Vùng nhận đòn có hình học riêng. Thanh Lang dùng hai đĩa ở thân trước và sau. Kiếm vạch các đoạn lưỡi trong hướng đã chọn, cắn theo một đoạn, quét tay theo cung, vồ và đập đất theo vùng tròn. Cảnh báo và phép chạm quái dùng cùng hình. Kiểm tra chạm còn xác nhận đường tới thân; vồ cần tới điểm đáp và đường lao dừng trước vật cản. Mỗi hành động tiêu thụ một mốc chạm. Pha giơ vũ khí, ra đòn, chạm, thu thế và trả điều khiển có cửa sổ riêng.
+
+Gait tăng theo độ dài đường chân thực tế. Né, bước tiến khi đánh và phản lực có hành trình riêng, gọi cùng phép quét đĩa và giữ nhịp bước chân. Thanh Lang hạ thân, lao, lùi chéo khi thu thế và chuyển sang cắn ở tầm gần. Trúc Lâm Yêu đi chậm, quét và đập có khoảng báo rõ, giữ trụ khi đang ra đòn. Khi hai con áp sát, vị trí sườn được giữ qua các bước và một con có thể dạt để tránh cùng ép một hướng.
+
+Khung hình ra đòn và VFX cục bộ dùng cùng thời gian tiếp xúc. Cách này giữ vị trí camera ổn định. Phản lực di chuyển qua va chạm thay vì dịch riêng sprite. Bãi thử có tình huống một đối thủ, hai đối thủ, chạy quanh đá và trúng đòn rồi gục. Có thể chuyển giữa dữ liệu 0.3.5d, 0.3.5e và máy thử 0.3.5f.

@@ -122,3 +122,20 @@ Mô phỏng tự chiến thường cấp 1 thắng lượt tuần với 16/26 HP
 Bãi thử dùng Phàm Nhân cấp 1 với 26 HP, 11 công kích, 2 phòng ngự và 0 linh lực. Hai chế độ dùng cùng 25 HP của Thanh Lang và 40 HP của Trúc Lâm Yêu trong phép thử hai đối thủ. Giảm tầm ba thế kiếm nguyên mẫu xuống 66 / 72 / 79 đơn vị trước khi tính bán kính thân đích. Tư thế đánh có bước tiến ngắn. Đòn thứ ba hoặc phản công đúng lúc có thể cắt pha chuẩn bị của Thanh Lang.
 
 Chạy `node tools/grove-benchmark.js` để đối chiếu cùng kịch bản. Lượt một đối thủ kết thúc sau 3,23 giây ở đối chứng và 3,41 giây ở nguyên mẫu, cả hai còn 21/26 HP. Lượt hai đối thủ kết thúc sau 6,65 và 6,88 giây, cả hai còn 15/26 HP. Đây là thời lượng của kịch bản thử cố định, chưa phải phân bố thời lượng người chơi.
+
+## 0.3.5f · Điều chỉnh riêng cho bãi thử
+
+| Đối thủ | HP | Công kích | Phòng ngự | Tốc độ đi/chạy | Đòn và mốc chạm |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Thanh Lang | 28 | 7 | 2 | 82 / 169 | Vồ 700 ms, cắn 470 ms |
+| Trúc Lâm Yêu | 43 | 10 | 4 | 71 / 91 | Quét 810 ms, đập 1.030 ms |
+
+Thanh Vân giữ 26 HP, 11 công kích và 2 phòng ngự. Thanh Lang gây 5 khi cắn và 6 khi vồ. Trúc Lâm Yêu gây 8 khi quét và 10 khi đập. Hộp nhận đòn và đĩa chân tách riêng, thời điểm va chạm vẫn do máy mô phỏng quyết định. Chạy `node tools/grove-duel-benchmark.js` để lặp lại các tình huống.
+
+| Kịch bản mẫu | 0.3.5e | 0.3.5f |
+| --- | --- | --- |
+| Thanh Lang | 3,41 s · 21 HP còn lại | 3,23 s · 26 HP còn lại |
+| Trúc Lâm Yêu | 5,49 s · 26 HP còn lại | 5,34 s · 26 HP còn lại |
+| Hai đối thủ | 6,88 s · 15 HP còn lại | 5,93 s · 8 HP còn lại |
+
+Lượt hai đối thủ gây áp lực cao hơn trong chuỗi mẫu, còn thời lượng ngắn hơn do khoảng cách giao chiến và nhịp đòn khác. Chỉ số trên dành cho các kịch bản trong bộ nhớ. Cần quan sát người chơi thật trước khi quyết định nhịp nào phù hợp.

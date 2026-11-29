@@ -114,3 +114,26 @@ export const realmInsights={
 };
 
 export {cultivationPaths,encounterClues,encounterResidents,encounters,explorationPlaces,inheritances,relationshipMoments} from './encounter-data.js';
+
+// In-memory sandbox 0.3.5f. Contact values are seconds from the start of the pose.
+export const duelFoes={
+  wolf:{hp:28,attack:7,defense:2,radius:31,hurt:13,walk:82,run:169,close:71,aggro:305,side:-1,
+    attacks:['wolfPounce','wolfBite'],foot:[79,99]},
+  wraith:{hp:43,attack:10,defense:4,radius:36,hurt:23,walk:71,run:91,close:93,aggro:325,side:1,
+    attacks:['wraithSweep','wraithSlam'],foot:[76,88]}
+};
+export const duelAttacks={
+  wolfBite:{id:'wolfBite',name:'Cắn',shape:'line',reach:64,width:11,startRange:76,release:.32,contact:.47,end:.79,
+    pause:.64,row:0,bonus:0},
+  wolfPounce:{id:'wolfPounce',name:'Vồ',shape:'circle',reach:30,startRange:142,minRange:79,release:.43,contact:.70,end:1.12,
+    pause:.79,travel:98,row:1,bonus:1,heavy:true,impact:'landing'},
+  wraithSweep:{id:'wraithSweep',name:'Quét tay',shape:'arc',reach:84,half:1.12,startRange:97,release:.57,contact:.81,end:1.32,
+    pause:1.11,row:0,bonus:0,heavy:true,impact:'sweep'},
+  wraithSlam:{id:'wraithSlam',name:'Đập đất',shape:'circle',reach:89,startRange:109,release:.72,contact:1.03,end:1.58,
+    pause:1.04,row:1,bonus:2,heavy:true,impact:'earth'}
+};
+export const duelSword=[
+  {id:'strike',shape:'blades',reach:60,width:8,angles:[-.49,-.14,.25],release:.115,contact:.226,end:.51,advance:9,bonus:0,row:0},
+  {id:'strike',shape:'blades',reach:68,width:9,angles:[-.58,-.20,.31,.58],release:.105,contact:.215,end:.49,advance:10,bonus:2,row:1},
+  {id:'strike',shape:'blades',reach:76,width:9,angles:[-.39,0,.27],release:.17,contact:.294,end:.62,advance:11,bonus:4,row:2,heavy:true}
+];

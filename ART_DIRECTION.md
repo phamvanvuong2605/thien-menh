@@ -101,3 +101,9 @@ Blender 4.3.2 chạy được trong môi trường. Dự án hiện có atlas We
 Giữ biên va chạm của bãi hiện tại làm hướng dẫn bố cục. Đường đất đi từ cửa nam lên giữa, rẽ theo bờ suối ở phía tây và ra khoảng rừng phía đông. Cỏ thấp, sỏi và lá rụng tạo mặt nền đi được, còn rễ lớn và thảm trúc tập trung quanh biên. Ánh sáng xiên từ trên trái giúp phân mảng đường, sương nhẹ đặt dọc bờ và rìa rừng.
 
 Atlas cây đá được vẽ cùng ánh sáng với nền và đặt bằng các tọa độ va chạm sẵn có. Mỗi vật thể neo tại chân, đổ bóng theo mặt đất và được xếp lớp với nhân vật. Tán che nhân vật được hạ độ đục. Chế độ **Toàn cảnh** mở đủ đường, bờ nước, khoảng trống né và rìa rừng để đối chiếu trực quan.
+
+## 0.3.5f · Tư thế và tiếp xúc mặt đất
+
+Cảnh thử dùng địa hình 0.3.5e. Kích thước Thanh Vân, Thanh Lang và Trúc Lâm Yêu được căn theo cùng mặt đất. Đổi dáng đi và đứng có hòa hình ngắn, còn khung chạm lên trực tiếp để chủ động đọc đòn. Dấu bụi nhẹ phát theo nửa chu kỳ chân khi nhân vật thực sự bước. Bóng tiếp xúc ngắn, bóng tán lệch theo ánh sáng trên mặt bãi. Hiệu ứng lưỡi kiếm dùng vệt ngắn và không làm rung camera bãi thử.
+
+Ba atlas nhìn chéo từ sau được tách theo neo chân. Hệ thống vẫn là sprite góc cố định. Khi hướng đánh nằm giữa các góc vẽ, phần mặt đất theo hướng thực, còn hình nhân vật dùng góc gần nhất.

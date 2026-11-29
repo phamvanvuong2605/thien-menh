@@ -1,5 +1,11 @@
 # Lịch sử cập nhật
 
+## 0.3.5f · Tái cấu trúc bãi thử
+
+- Bãi thử có máy trạng thái riêng cho vận động, dừng chân, va chạm, vùng nhận đòn và thời điểm chạm của kiếm. Đĩa chân và hướng đòn dùng dữ liệu mô phỏng.
+- Thanh Lang đổi giữa vồ và cắn. Trúc Lâm Yêu lấy đà quét tay hoặc đập đất. Hai quái dạt sườn khi cùng truy đuổi.
+- Bổ sung đối chứng 0.3.5e, tình huống riêng cho từng quái, chạy vòng đá, trúng đòn và gục. Nút ghi WebM dùng Canvas trên trình duyệt hỗ trợ.
+
 ## 0.3.5e · Bãi thử chiến đấu
 
 - Bãi thử có đối chứng 0.3.5d, nguyên mẫu Thanh Vân–Thanh Lang, chạy mẫu, toàn cảnh và tình huống hai đối thủ. Có thể mở từ cổng làng.

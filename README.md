@@ -101,3 +101,9 @@ Chọn **Cổng làng → Mở bãi thử chiến đấu** hoặc mở trực ti
 Đi bằng **WASD**, phím mũi tên hoặc chạm đất. **1** ra đòn và nối kiếm, **Space** cộng phím hướng để né. Bảng **Điều khiển và số đo** hiển thị FPS, p95 khoảng khung, p95 thời gian gửi lệnh vẽ Canvas và khoảng cách đĩa chân nhỏ nhất trong lượt mở hiện tại. Số đo phụ thuộc thiết bị và tần số màn hình.
 
 Để chạy từ thư mục dự án bằng Node, dùng `npm run dev` rồi mở `http://127.0.0.1:4173/combat-sandbox.html`. Bãi thử dùng một trạng thái trong bộ nhớ và có nút về trang game.
+
+## Bãi thử chiến đấu 0.3.5f
+
+Mở **Cổng làng → Mở bãi thử chiến đấu**. Chọn **0.3.5e** hoặc **0.3.5f**, chọn tình huống rồi dùng **Chạy mẫu** trên mỗi bản. Có thể chơi tay bằng **WASD**, giữ **Shift** để chạy, **1** để nối kiếm và **Space** kết hợp hướng để né. **Điều khiển và số đo** hiện FPS, p95 khoảng khung, thời gian vẽ và khe chân.
+
+Trên trình duyệt hỗ trợ ghi WebM, bấm **Ghi clip**, chạy lần lượt hai phiên bản rồi bấm **Dừng ghi → Tải clip**. Clip chỉ ghi Canvas trò chơi, ghi tên phiên bản và tình huống ở góc. Dữ liệu lượt thử và video lưu theo phiên hiện tại.

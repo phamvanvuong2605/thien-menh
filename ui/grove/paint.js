@@ -111,7 +111,10 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
   ctx.save();ctx.translate(left,top);ctx.scale(scale,scale);
   const sample=detail.sample??(entity=>entity);
   drawArenaGround(ctx,clock,detail);
-  if(!detail.spots){groundMarks(ctx,f,sample);spellMarks(ctx,f,detail.aim,detail);}
+  if(!detail.spots){
+    if(detail.marks)detail.marks(ctx,f,sample);
+    else {groundMarks(ctx,f,sample);spellMarks(ctx,f,detail.aim,detail);}
+  }
   if(detail.full&&detail.animated){
     for(const ghost of vfx.filter(v=>v.kind==='afterimage')){
       ctx.save();ctx.translate(ghost.x,ghost.y);
@@ -121,7 +124,8 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
     }
   }
   const heroFoot=f.reconstruct?sample(f.hero):null;
-  const units=[...groveTrees,...(detail.spots??[]),...f.foes.filter(foe=>foe.hp||vfx.some(v=>v.kind==='defeat'&&v.id===foe.id)),f.hero];
+  const corpses=foe=>f.duel?f.time-foe.fallenAt<1.32:vfx.some(v=>v.kind==='defeat'&&v.id===foe.id);
+  const units=[...groveTrees,...(detail.spots??[]),...f.foes.filter(foe=>foe.hp||corpses(foe)),f.hero];
   const layers=units.map(entity=>({entity,position:sample(entity)}));
   for(const {entity,position} of layers.sort((a,b)=>a.position.y-b.position.y)){
     const groundX=position.x*scale+left,groundY=position.y*scale+top;
@@ -135,17 +139,21 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
     else{
       const fall=!entity.hp&&entity!==f.hero?vfx.find(v=>v.kind==='defeat'&&v.id===entity.id):null;
       const fallAge=fall?clock-fall.stamp:undefined;
-      if(fall)ctx.globalAlpha=Math.min(1,Math.max(.08,(.92-fallAge)*2.5));
+      if(fall&&!f.duel)ctx.globalAlpha=Math.min(1,Math.max(.08,(.92-fallAge)*2.5));
+      if(f.duel&&!entity.hp&&entity!==f.hero)ctx.globalAlpha=clamp((1.32-f.time+entity.fallenAt)/.32,0,1);
       if(heroFoot&&entity!==f.hero&&position.y>heroFoot.y&&position.y-heroFoot.y<45&&Math.abs(position.x-heroFoot.x)<36){
         ctx.globalAlpha*=.70;
       }
-      actor(ctx,entity,f,appearance,clock,detail.animated,detail.poseTime?.(entity)??f.time,position,fallAge);
+      (detail.actor??actor)(ctx,entity,f,appearance,clock,detail.animated,detail.poseTime?.(entity)??f.time,position,fallAge);
     }
     ctx.restore();
   }
   if(!detail.spots)rootedMarks(ctx,f,detail.animated?clock:0,sample);
   for(const foe of f.foes)if(foe.hp)enemyHealth(ctx,foe,f,sample(foe));
-  if(!detail.spots)combatEffects(ctx,f,vfx,clock,detail);
+  if(!detail.spots){
+    detail.duelEffects?.(ctx,f,vfx,clock,sample,detail.animated,detail.full);
+    combatEffects(ctx,f,vfx,clock,detail);
+  }
   ctx.restore();
   if(!detail.overview){
     let cached=f.reconstruct?vignettes.get(ctx):null;

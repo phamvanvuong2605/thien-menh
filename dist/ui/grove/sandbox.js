@@ -1,6 +1,7 @@
-import {benchmarkFight,benchmarkInput} from '../../game/grove-benchmark.js';
+import {sandboxFight,sandboxSkills,sandboxDemo,sandboxVersions} from '../../game/grove-sandbox.js';
 import {groveEnemies} from '../../game/content.js';
-import {canBufferGrove,canUseGrove,cycleGroveTarget,queueGroveStrike,stepGroveFight,takeGroveEvents,targetGrove,useGrove} from '../../game/grove.js';
+import {drawDuelActor,drawDuelEffects,drawDuelMarks,warmDuelArt} from './duel-paint.js';
+import {sandboxRecording} from './sandbox-recording.js';
 import {direction,groveSize,metric,vector} from '../../game/grove-map.js';
 import {createCombatClock} from './combat-clock.js';
 import {combatFocus} from './framing.js';
@@ -22,12 +23,12 @@ export function mountCombatSandbox(root){
   const query=selector=>root.querySelector(selector);
   const canvas=query('canvas'),ctx=canvas.getContext('2d');
   const bounds=query('.bench-stage');
-  const duo=query('[data-duo]'),status=query('[data-status]');
+  const scenario=query('[data-scenario]'),status=query('[data-status]');
   const lowMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const keys=new Set(),pointers=new Map(),intervals=[],paints=[];
   const abort=new AbortController();
-  let frameId,fight,timing,effects,camera,follow,destination,intent,hold;
-  let variant=true,demo=false,overview=false,clock=0,previousFrame,lastHud=0,gap=Infinity,hidden=false;
+  let frameId,fight,timing,rules,effects,camera,follow,destination,intent,hold;
+  let version='new',demo=false,overview=false,clock=0,previousFrame,lastHud=0,gap=Infinity,hidden=false;
   let width=0,height=0;
 
   function size(){
@@ -46,7 +47,8 @@ export function mountCombatSandbox(root){
     label('[data-status]',message);
   };
   function reset(autoplay=false){
-    fight=benchmarkFight(variant,duo.checked);
+    fight=sandboxFight(version,scenario.value||'wolf');
+    rules=sandboxSkills(fight);
     timing=createCombatClock(fight);
     effects=createCombatEffects();
     demo=autoplay;clock=0;lastHud=-1;gap=Infinity;
@@ -54,7 +56,7 @@ export function mountCombatSandbox(root){
     follow=destination=intent=hold=null;previousFrame=undefined;
     camera=null;
     for(const button of root.querySelectorAll('[data-version]')){
-      button.setAttribute('aria-pressed',String((button.dataset.version==='new')===variant));
+      button.setAttribute('aria-pressed',String(button.dataset.version===version));
     }
     show();
     syncHud();
@@ -74,23 +76,22 @@ export function mountCombatSandbox(root){
   function act(skill){
     demo=false;
     const heading=movement();
-    if(useGrove(fight,skill,heading)){
+    if(rules.act(fight,skill,heading)){
       if(skill==='dash')destination=null;
       return;
     }
-    if(skill==='strike'&&queueGroveStrike(fight))return;
-    if(canBufferGrove(fight,skill))intent={skill,heading,expires:fight.time+.22};
+    if(!fight.duel&&rules.buffer(fight,skill))intent={skill,heading,expires:fight.time+.22};
   }
   function listen(target,event,fn){
     target.addEventListener(event,fn,{signal:abort.signal});
   }
   listen(window,'keydown',event=>{
     const key=event.key.toLowerCase();
-    if(event.altKey||event.ctrlKey||event.metaKey||event.isComposing||event.target.closest?.('input,button,a,summary'))return;
+    if(event.altKey||event.ctrlKey||event.metaKey||event.isComposing||event.target.closest?.('input,button,a,select,summary'))return;
     if(!buttons[key]&&![' ','1','shift','q'].includes(key))return;
     event.preventDefault();
     if(buttons[key]||key==='shift'){demo=false;keys.add(key);}
-    else if(key==='q'&&!event.repeat){demo=false;cycleGroveTarget(fight);}
+    else if(key==='q'&&!event.repeat){demo=false;rules.cycle(fight);}
     else if(!event.repeat)act(key==='1'?'strike':'dash');
   });
   listen(window,'keyup',event=>keys.delete(event.key.toLowerCase()));
@@ -122,39 +123,47 @@ export function mountCombatSandbox(root){
       const p=timing.sample(foe);
       return foe.hp&&Math.abs(p.x-x)<39&&y<p.y+10&&y>p.y-(foe.id==='wraith'?115:76);
     }).sort((a,b)=>b.y-a.y)[0];
-    if(selected){destination=null;targetGrove(fight,selected.id);}
+    if(selected){destination=null;rules.select(fight,selected.id);}
     else destination={x,y};
   });
+  const recording=sandboxRecording(canvas,query('[data-control="record"]'),query('[data-clip]'),show);
   listen(root,'click',event=>{
     const button=event.target.closest('button');
     if(!button)return;
-    const {version,skill,control}=button.dataset;
-    if(version){variant=version==='new';reset();}
+    const {version:selected,skill,control}=button.dataset;
+    if(selected){version=selected;reset();}
     if(skill)act(skill);
     if(control==='reset'||control==='demo')reset(control==='demo');
     if(control==='overview'){
       overview=!overview;
       button.setAttribute('aria-pressed',String(overview));
     }
-    if(version||skill||control)canvas.focus({preventScroll:true});
+    if(control==='record')recording.toggle();
+    if(selected||skill||control)canvas.focus({preventScroll:true});
   });
-  listen(duo,'change',()=>{reset();canvas.focus({preventScroll:true});});
+  listen(scenario,'change',()=>{reset();canvas.focus({preventScroll:true});});
 
   function syncHud(){
     const h=fight.hero;
     const enemy=fight.foes.find(foe=>foe.id===fight.target)??fight.foes.find(foe=>foe.hp)??fight.foes[0];
-    for(const [key,unit] of [['player',h],['enemy',enemy]]){
+    const bars=[['player',h]];
+    if(enemy)bars.push(['enemy',enemy]);
+    query('[data-enemy-name]').parentElement.hidden=!enemy;
+    for(const [key,unit] of bars){
       const progress=query('[data-'+key+'-hp]');
       progress.max=unit.maxHp;
       progress.value=unit.hp;
       label('[data-'+key+'-health]',unit.hp+' / '+unit.maxHp);
     }
-    label('[data-enemy-name]',groveEnemies[enemy.id].name);
-    label('[data-enemy-tell]',enemy.wind?.name??(enemy.attackPose?.end>fight.time?'Thu thế':enemy.behavior?.mode==='settle'?'Lấy vị trí':'Phàm Nhân · Lượt thử'));
+    if(enemy){
+      label('[data-enemy-name]',groveEnemies[enemy.id].name);
+      const recovery=enemy.attackPose?.end>fight.time||enemy.action?.end>fight.time;
+      label('[data-enemy-tell]',enemy.wind?.name??(recovery?'Thu thế':enemy.behavior?.mode==='settle'?'Lấy vị trí':'Phàm Nhân · Lượt thử'));
+    }
     for(const node of root.querySelectorAll('[data-skill]')){
       const skill=node.dataset.skill;
       const left=Math.max(0,(h.cooldown[skill]??0)-fight.time);
-      node.setAttribute('aria-disabled',String(!canUseGrove(fight,skill)&&!canBufferGrove(fight,skill)));
+      node.setAttribute('aria-disabled',String(!rules.ready(fight,skill)&&!rules.buffer(fight,skill)));
       node.querySelector('kbd').textContent=left>.12?left.toFixed(1)+' s':skill==='strike'?'1':'Space';
     }
     const mean=intervals.length?intervals.reduce((a,b)=>a+b,0)/intervals.length:0;
@@ -165,11 +174,11 @@ export function mountCombatSandbox(root){
   }
   function step(dt){
     if(intent&&intent.expires<fight.time)intent=null;
-    if(intent&&useGrove(fight,intent.skill,intent.heading)){
+    if(intent&&rules.act(fight,intent.skill,intent.heading)){
       if(intent.skill==='dash')destination=null;
       intent=null;
     }
-    stepGroveFight(fight,dt,demo?benchmarkInput(fight):movement());
+    rules.step(fight,dt,demo?sandboxDemo(fight,rules):movement());
     const alive=[fight.hero,...fight.foes].filter(unit=>unit.hp);
     for(let i=0;i<alive.length;i++)for(let j=i+1;j<alive.length;j++){
       gap=Math.min(gap,metric(alive[i],alive[j])-alive[i].radius-alive[j].radius);
@@ -182,6 +191,7 @@ export function mountCombatSandbox(root){
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
     ctx.setTransform(w/width,0,0,h/height,0,0);
     const hero=timing.sample(fight.hero);
+    const variant=version!=='old';
     const target=combatFocus(fight,hero,variant?timing.sample:undefined);
     follow??={...target};
     const mix=lowMotion.matches?1:1-Math.exp(-dt*(variant?10:13));
@@ -192,11 +202,20 @@ export function mountCombatSandbox(root){
       camera={scale,left:(width-groveSize.width*scale)/2,top:(height-groveSize.height*scale)/2};
     }else camera=current;
     const start=performance.now();
+    const presentation=fight.duel?{
+      actor:drawDuelActor,duelEffects:drawDuelEffects,
+      marks:(ctx,field,sample)=>drawDuelMarks(ctx,field,sample,timing.time())
+    }:{};
     drawGrove(ctx,width,height,camera,fight,{style:0,outfit:'traveler'},effects.active,clock,{
-      full:width>=440,animated:!lowMotion.matches,reconstruction:variant,overview,
+      ...presentation,full:width>=440,animated:!lowMotion.matches,reconstruction:variant,overview,
       sample:timing.sample,
       poseTime:unit=>hold&&unit===fight.hero&&clock<hold.until?hold.time:variant?timing.time():fight.time
     });
+    if(recording.active){
+      const title=sandboxVersions[version]+' · '+scenario.options[scenario.selectedIndex]?.textContent;
+      ctx.fillStyle='#18271deb';ctx.fillRect(12,height-39,Math.min(width-24,280),27);
+      ctx.font='600 15px system-ui';ctx.fillStyle='#f4dfb3';ctx.fillText(title,20,height-21);
+    }
     remember(paints,performance.now()-start);
   }
   function frame(now){
@@ -208,9 +227,9 @@ export function mountCombatSandbox(root){
       previousFrame=now;
       const {dt}=timing.advance(now,step);
       clock+=dt;
-      for(const event of takeGroveEvents(fight)){
+      for(const event of rules.drain(fight)){
         effects.add(event,clock);
-        if(event.kind==='hit'&&event.heavy&&!lowMotion.matches){
+        if(!fight.duel&&event.kind==='hit'&&event.heavy&&!lowMotion.matches){
           hold={time:fight.time,until:clock+.042};
         }
         if(event.kind==='victory')show('Đã hạ đối thủ · Bấm Thử lại để luyện tiếp.');
@@ -224,9 +243,10 @@ export function mountCombatSandbox(root){
   }
   warmGrove(0,'traveler');
   warmGrove(0,'traveler',false,'patrol',true);
+  warmDuelArt();
   reset();
   frameId=requestAnimationFrame(frame);
-  return ()=>{abort.abort();observe.disconnect();cancelAnimationFrame(frameId);};
+  return ()=>{recording.destroy();abort.abort();observe.disconnect();cancelAnimationFrame(frameId);};
 }
 
 const page=typeof document!=='undefined'?document.querySelector('#sandbox'):null;

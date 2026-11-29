@@ -15,7 +15,8 @@
     <h1>Bãi thử chiến đấu</h1>
     <div class="bench-controls" role="group" aria-label="Phiên bản so sánh">
       <button type="button" data-version="old" aria-pressed="false">0.3.5d</button>
-      <button type="button" data-version="new" aria-pressed="true">Nguyên mẫu</button>
+      <button type="button" data-version="previous" aria-pressed="false">0.3.5e</button>
+      <button type="button" data-version="new" aria-pressed="true">0.3.5f</button>
     </div>
   </header>
   <div class="bench-stage">
@@ -53,17 +54,27 @@
       <button type="button" data-control="reset">Thử lại</button>
       <button type="button" data-control="demo">Chạy mẫu</button>
       <button type="button" data-control="overview" aria-pressed="false">Toàn cảnh</button>
-      <label><input type="checkbox" data-duo> Hai đối thủ</label>
+      <label for="bench-scenario">Tình huống</label>
+      <select id="bench-scenario" data-scenario>
+        <option value="wolf">Thanh Lang</option>
+        <option value="wraith">Trúc Lâm Yêu</option>
+        <option value="duo">Hai đối thủ</option>
+        <option value="course">Chạy qua đá</option>
+        <option value="fall">Trúng đòn và gục</option>
+      </select>
+      <button type="button" data-control="record" hidden>Ghi clip</button>
+      <a data-clip hidden download>Tải clip</a>
     </div>
     <details>
       <summary>Điều khiển và số đo</summary>
-      <p>WASD hoặc chạm đất để đi. Chạm quái để chọn. Bấm 1 tiếp khi kiếm đã chạm để nối đòn. Dùng Space và phím hướng để rời dấu đỏ. Hai phiên bản khởi đầu cùng vị trí và chỉ số.</p>
+      <p>WASD hoặc chạm đất để đi. Chạm quái để chọn. Bấm 1 tiếp khi kiếm đã chạm để nối đòn. Dùng Space và phím hướng để rời dấu đỏ. Chọn 0.3.5e hoặc 0.3.5f rồi bấm Chạy mẫu để so sánh cùng tình huống.</p>
       <dl class="bench-metrics">
         <div><dt>Khung hình</dt><dd data-fps>—</dd></div>
         <div><dt>Khoảng khung p95</dt><dd data-interval>—</dd></div>
         <div><dt>Vẽ Canvas p95</dt><dd data-paint>—</dd></div>
         <div><dt>Khe chân nhỏ nhất</dt><dd data-gap>—</dd></div>
       </dl>
+      <p>Bấm Ghi clip rồi chạy mẫu ở từng phiên bản, sau đó bấm Dừng ghi để tải WebM.</p>
       <p>Đây là lượt thử. Sinh mệnh, chiêu và kết quả chỉ tồn tại trong lần mở trang.</p>
     </details>
   </footer>

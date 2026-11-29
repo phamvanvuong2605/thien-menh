@@ -308,3 +308,11 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Đạt 138 kiểm thử ở múi giờ mặc định và Asia/Bangkok. Bộ mới xác nhận lần vồ, mốc kiếm, né, va chạm hai thân, bước 120 Hz dưới ba tốc độ kết xuất, chuyển bản trong DOM và thao tác phím 1. Bài DOM đặt bộ lưu ở chế độ báo lỗi khi đọc hoặc ghi, bãi thử vẫn chạy hết lượt.
 - Kết quả `node tools/grove-balance.js` của các lượt chính khớp từng dòng với mã đối chứng. Đã đối chiếu tệp tập trung, nhiệm vụ, bản lưu, giao dịch trận, cảnh làng và lối dạo với mốc khôi phục. Bản dựng tĩnh chứa trang bãi thử và bản sao tương ứng của tệp ứng dụng.
 - Mốc D chờ nghiệm thu trực tiếp. Trình duyệt kiểm thử chưa đo được FPS thực tế vì lỗi mở relay. Các số đo hiển thị trong bãi thử dành cho trình duyệt của người chơi. Mọi thay đổi điều khiển và mỹ thuật mới chạy trên ngả nguyên mẫu. Bản phát hành này là bãi thử, còn trận chính tiếp tục dùng 0.3.5d.
+
+## 0.3.5f · Bãi thử độc lập
+
+- Mốc khôi phục `pre-v0.3.5f` tại `f7f621b`. Mã tiến trình và điều khiển trận chính tiếp tục dùng 0.3.5d.
+- Tách bộ giải đĩa chân và vùng nhận đòn, chạy 120 Hz. Đã kiểm tra cùng đường chạy ở 30, 60, 120 và 144 FPS mô phỏng. Kịch bản hai đối thủ không chồng đĩa chân sống; khe nhỏ nhất đo được 0,081 đơn vị sau khi trừ tổng bán kính.
+- Kiểm tra Thanh Lang, Trúc Lâm Yêu, hai đối thủ, vòng đá, đòn trượt, né, phản công, trúng đòn và gục. Ảnh khung và clip so sánh 0.3.5e–0.3.5f được dựng từ Canvas ngoại tuyến ở `work/v035f-doi-chieu.mp4`.
+- Cầu nối Sites 4173 hết thời gian chờ. Chromium CLI dừng vì cấu hình sandbox của máy. Chrome kiểm thử mở URL chính thức đến màn hình yêu cầu đăng nhập. Chưa có video gameplay đo trên trình duyệt thực hoặc kết quả FPS thiết bị. Bãi thử có nút ghi Canvas qua MediaRecorder cho người chơi đang đăng nhập.
+- 143 kiểm thử đạt ở múi giờ mặc định và Asia/Bangkok, gồm chuyển phiên bản, chọn tình huống, mốc va chạm, né, phản công và giao diện thu WebM với MediaRecorder giả lập. Bản dựng tĩnh khớp nguồn. Kết quả kiểm tra cân bằng của trận chính khớp từng dòng với mốc khôi phục.
