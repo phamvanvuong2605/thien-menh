@@ -6,6 +6,7 @@
 - Đưa Kiếm Sắt Thanh Khê vào trận chính với yêu cầu cấp, công kích và thời gian thu kiếm riêng. Thêm lọc, sắp xếp, so sánh trang bị và Lá Ngưng Lộ vào túi.
 - Nối dấu kiếm với Lạc Diệp Trảm và Nhịp Tĩnh Vân với căn cơ. Sổ hành trình hiện cơ duyên đã gặp, còn Thiên Địa Ký lưu các lựa chọn và nhân duyên.
 - Thêm bản sao trước cơ duyên và xác minh việc lưu, tải lại, tiêu hao nguyên liệu và chống nhận trùng.
+- Sửa nhãn điều hướng bị cắt ở lối dạo Thanh Trúc Lâm. Nhãn dài có thể xuống dòng khi màn hình hẹp.
 
 ## 0.3.6 · Chiến đấu và tiến trình nhân vật
 
