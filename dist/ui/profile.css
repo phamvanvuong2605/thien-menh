@@ -103,6 +103,18 @@
 .gear-offer .item-icon{width:100%;height:auto;object-fit:contain}
 .gear-offer button,.gear-resume button{min-height:44px}
 .gear-resume{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.dao-sheet h3:not(:first-child){margin-top:1.05rem}
+.dao-sheet h4{margin:.55rem 0 .25rem;font:600 1.03rem var(--title);color:#e9d5a8}
+.dao-methods{display:grid;gap:.5rem;margin-block:.65rem}
+.dao-method,.dao-mastery{border:1px solid #6f8d784d;border-radius:5px;padding:.58rem .68rem;background:#112925}
+.dao-method[data-active=true]{border-color:#b5b471;background:#1a332a}
+.dao-method header{display:flex;gap:.45rem;align-items:center;color:#cbd19a}
+.dao-method header .glyph{width:1.5rem;height:1.5rem}
+.dao-method header h4,.dao-method p,.dao-mastery p{margin:.25rem 0}
+.dao-method small,.dao-mastery small{color:#b7cfc5}
+.dao-method button,.dao-sheet>button{margin-top:.5rem;min-height:44px}
+.dao-active,.dao-mastery strong{color:#bde3bb}
+.martial-card .dao-mastery{margin-top:.6rem;font-size:.9rem}
 .equipment-slot{display:block;border:1px solid #6e82754f;border-radius:4px;background:#102326;padding:.33rem .5rem}
 .equipment-slot summary{display:grid;cursor:pointer;list-style:none;min-height:34px;align-content:center}
 .equipment-slot summary::-webkit-details-marker{display:none}

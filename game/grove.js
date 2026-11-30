@@ -18,10 +18,11 @@ export const groveStrikeRecovery=(recovery,speed,modifier=0)=>Math.max(.20,recov
 export function createGroveFight(stats,kind='patrol'){
   const integrated=stats.groveIntegrated===true;
   return {
-    kind,integrated,stability:integrated,polish:integrated,time:0,outcome:'',target:'',auto:false,projectiles:[],events:[],footfalls:[],
+    kind,integrated,stability:integrated,polish:integrated,time:0,outcome:'',target:'',auto:false,projectiles:[],events:[],footfalls:[],masteryProofs:new Set(),
     hero:{id:'hero',...groveStart,hp:integrated?(stats.currentHp??stats.hp):stats.hp,maxHp:stats.hp,attack:stats.attack,defense:stats.defense,speed:stats.speed,
       maxSpirit:stats.maxSpirit??stats.spirit,skills:stats.skills,strikeRecovery:stats.strikeRecovery??0,moveBonus:stats.moveBonus??0,stride:[78,108],hurt:11,
-      radius:13,spirit:stats.spirit,wardBonus:stats.wardBonus??0,face:vector(1,-1),move:false,running:false,gait:0,action:null,hit:0,status:{},dash:null,chain:null,buffered:false,
+      radius:13,spirit:stats.spirit,wardBonus:(stats.wardBonus??0)+(stats.martialBenefits?.wardDuration??0),martialBenefits:stats.martialBenefits,
+      face:vector(1,-1),move:false,running:false,gait:0,action:null,hit:0,status:{},dash:null,chain:null,buffered:false,
       cooldown:{strike:0,gale:0,ward:0,dash:0}},
     foes:groveEncounters[kind].foes.map(id=>{
       const details=groveEnemies[id];
@@ -117,6 +118,7 @@ export function queueGroveStrike(f){
   return true;
 }
 const breakChain=h=>{h.chain=null;h.buffered=false;};
+const skillRecovery=(hero,id)=>(groveSkills[id].recover??.30)-(id==='leaf'?(hero.martialBenefits?.leafRecovery??0):0);
 export function useGrove(f,id,input=calm,aim,{pending=false}={}){
   if(!canUseGrove(f,id,aim))return false;
   const h=f.hero,skill=groveSkills[id],target=selected(f)??nearer(h,alive(f));
@@ -141,7 +143,7 @@ export function useGrove(f,id,input=calm,aim,{pending=false}={}){
     const spec=f.integrated&&id==='strike'?duelSword[index]:null;
     const variant=id==='strike'?strikeSet(f)[index]:skill;
     const windup=spec?.contact??variant.windup;
-    const recovery=id==='strike'?groveStrikeRecovery(spec?spec.end-spec.contact:variant.recover,h.speed,spec?h.strikeRecovery:0):(variant.recover??.30);
+    const recovery=id==='strike'?groveStrikeRecovery(spec?spec.end-spec.contact:variant.recover,h.speed,spec?h.strikeRecovery:0):skillRecovery(h,id);
     effect(f,'ready-hit',h,{id});
     h.action={id,index,point,pending,previousCooldown:h.cooldown[id]??0,start:f.time,impact:f.time+windup,resolved:false,end:f.time+windup+recovery};
     if(spec){
@@ -155,7 +157,7 @@ export function useGrove(f,id,input=calm,aim,{pending=false}={}){
       return true;
     }
   }
-  h.cooldown[id]=f.time+(f.integrated&&id==='dash'?duelDodge.cooldown:skill.cooldown);
+  h.cooldown[id]=f.time+(f.integrated&&id==='dash'?duelDodge.cooldown-(h.martialBenefits?.dashCooldown??0):skill.cooldown);
   return true;
 }
 export function settleGroveCast(f,cast,spirit){
@@ -168,7 +170,7 @@ export function settleGroveCast(f,cast,spirit){
   }else{
     h.spirit=spirit;
     cast.pending=false;
-    cast.end=Math.max(cast.end,f.time+(groveSkills[cast.id].recover??.30));
+    cast.end=Math.max(cast.end,f.time+skillRecovery(h,cast.id));
   }
 }
 function inSwordArc(h,body,swing,authored){
@@ -183,6 +185,7 @@ function swordImpact(f,a){
     arc:a.spec?Math.cos(Math.max(...a.spec.angles.map(Math.abs))):swing.arc});
   const targets=alive(f).filter(body=>shapes?duelContact(h,shapes,body):inSwordArc(h,body,swing,f.reconstruct));
   const hits=cleave?targets:[targets.find(foe=>foe.id===f.target)??nearer(h,targets)].filter(Boolean);
+  if(f.integrated&&cleave&&hits.length)f.masteryProofs.add('leaf');
   for(const [index,foe] of hits.entries()){
     const counter=h.counter>f.time&&(f.integrated?h.counterTarget===foe.id:index===0);
     if(counter){h.counter=0;effect(f,'counter',foe,{amount:4});}

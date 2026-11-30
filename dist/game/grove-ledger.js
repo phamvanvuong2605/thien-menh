@@ -1,6 +1,7 @@
 import {chronicleOf,eventRecord} from './exploration.js';
-import {knowsMartial,martialOf} from './martial.js';
+import {knowsMartial,martialBenefits,martialOf} from './martial.js';
 import {groveEncounters,groveEnemies,groveHarvest,groveMaterials,groveRemedy,groveSkills,items} from './content.js';
+import {recordMastery} from './dao.js';
 import {activeWeapon,character} from './character.js';
 import {equipmentExpenses} from './equipment-stock.js';
 import {today} from './tasks.js';
@@ -25,6 +26,7 @@ export function groveStats(s){
   const stats=character(s);
   stats.groveIntegrated=true;
   stats.skills=martialOf(s).slots.filter(Boolean);
+  stats.martialBenefits=martialBenefits(s);
   if(!grovePractice(s))return stats;
   const borrowedSword=activeWeapon(s)?0:items.sword.power;
   return {...stats,attack:stats.attack+borrowedSword,currentHp:stats.hp,spirit:10,maxSpirit:10};
@@ -69,7 +71,7 @@ export function applyGrove(s,action,d,id){
       throw Error('Hiện chưa thể dùng thuốc dưỡng thương.');
     if(!canUseGroveRemedy(s))throw Error('Cần sinh mệnh trên 0, có vết thương, một nanh và một Mộc tinh.');
     const progress=condition(s);
-    progress.injury=Math.max(0,progress.injury-groveRemedy.heal);
+    progress.injury=Math.max(0,progress.injury-groveRemedy.heal-character(s).healingBonus);
     progress.remedies++;
     if(!action.id)delete s.groveBattle;
     return 'Đã dùng '+groveRemedy.name.toLowerCase()+'.';
@@ -103,7 +105,27 @@ export function applyGrove(s,action,d,id){
     return returnToSluice&&session.outcome!=='defeat'?'Đã trở về phiến đá giữ dòng.':'Đã trở về Thôn Khởi Nguyên.';
   }
   if(s.battle)throw Error('Một trận theo lượt đang diễn ra.');
-  if(grovePractice(s)||session.outcome)return null;
+  const practice=grovePractice(s);
+  if(action.type==='groveFinish'&&(session.expedition||practice)){
+    if(session.outcome||session.practiceRecorded)return null;
+    if(action.outcome==='defeat'&&session.checkpoint>0){
+      session.outcome='defeat';
+      return 'Thất bại ở Thanh Trúc Lâm. Hãy về làng dưỡng thương.';
+    }
+    if(practice&&action.outcome!=='victory')return null;
+    const kind=groveKind(s),enemies=groveEncounters[kind].foes;
+    if(action.outcome!=='victory'||(!practice&&!character(s).currentHp)||!Array.isArray(action.enemies)||
+        action.enemies.length!==enemies.length||!enemies.every(enemy=>action.enemies.includes(enemy)))
+      throw Error('Kết quả lượt thách đấu chưa hợp lệ.');
+    const day=today(d),mastery=recordMastery(s,action.proofs,day,key=>knowsMartial(s,key));
+    if(practice){
+      session.practiceRecorded=true;
+      return mastery;
+    }
+    session.outcome='victory';
+    return [victory(s,kind,day),mastery].filter(Boolean).join(' ');
+  }
+  if(practice||session.outcome)return null;
   if(action.type==='groveWound'){
     if(!session.expedition||action.sequence<=session.checkpoint)return null;
     if(action.sequence!==session.checkpoint+1||!Number.isSafeInteger(action.amount)||action.amount<1||action.amount>1e6)
@@ -113,19 +135,7 @@ export function applyGrove(s,action,d,id){
     session.checkpoint=action.sequence;
     return '';
   }
-  if(action.type==='groveFinish'){
-    if(!session.expedition)return null;
-    if(action.outcome==='defeat'&&session.checkpoint>0){
-      session.outcome='defeat';
-      return 'Thất bại ở Thanh Trúc Lâm. Hãy về làng dưỡng thương.';
-    }
-    const kind=groveKind(s),enemies=groveEncounters[kind].foes;
-    if(action.outcome!=='victory'||!character(s).currentHp||!Array.isArray(action.enemies)||
-        action.enemies.length!==enemies.length||!enemies.every(enemy=>action.enemies.includes(enemy)))
-      throw Error('Kết quả lượt thách đấu chưa hợp lệ.');
-    session.outcome='victory';
-    return victory(s,kind,today(d));
-  }
+  if(action.type==='groveFinish')return null;
   if(action.type==='groveSpend'){
     const key=action.skill??'gale';
     const skill=Object.hasOwn(groveSkills,key)?groveSkills[key]:null;

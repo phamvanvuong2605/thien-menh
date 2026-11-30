@@ -1,5 +1,5 @@
-import {realmInsights,realms} from '../game/content.js';
-import {realmProgress,realmThresholds} from '../game/realms.js';
+import {realmInsights} from '../game/content.js';
+import {realmProgress,realmStats,realmThresholds} from '../game/realms.js';
 import {icon} from './art.js';
 import {bar,button} from './markup.js';
 
@@ -7,6 +7,7 @@ const numeral=new Intl.NumberFormat('vi-VN');
 const localDate=iso=>new Date(iso).toLocaleDateString('vi-VN',{dateStyle:'long'});
 const rule=(label,amount,done)=>'<li data-met="'+done+'">'+icon(done?'check':'lock')+
   '<div><strong>'+label+'</strong><small>'+amount+'</small></div></li>';
+const checks=next=>'<ul class="realm-rules">'+next.checks.map(([label,met])=>rule(label,met?'Đã đạt':'Chưa đạt',met)).join('')+'</ul>';
 
 export function realmSheet(s,actions=true){
   const p=realmProgress(s),f=p.foundation,t=realmThresholds;
@@ -14,16 +15,17 @@ export function realmSheet(s,actions=true){
   const header='<header class="realm-heading"><div>'+icon('crest')+'</div><span class="eyebrow">ĐƯỜNG TU HÀNH</span><h3>'+realmLabel+'</h3></header>';
   const origin='<p>Tu vi đến từ việc đã ghi nhận và phút tập trung. Cấp độ theo EXP tổng. Linh lực là tài nguyên thi triển.</p>'+
     '<p class="detail">'+numeral.format(f.goalXp)+' EXP mục tiêu · '+numeral.format(f.minutes)+' phút tập trung · +'+f.composureBonus+' từ Tâm cảnh'+
-    (f.insight?' · +'+f.insight+' từ Nhịp Tĩnh Vân':'')+'</p>';
+    (f.insight?' · +'+f.insight+' từ Nhịp Tĩnh Vân':'')+(f.methodBonus?' · +'+f.methodBonus+' từ Dẫn Khí Quyết':'')+'</p>';
   if(p.record){
-    const tuvi=Math.max(f.tuvi,p.record.foundation.tuvi);
-    const next=realms.qi.stages.find(([limit])=>limit>tuvi);
+    const next=p.next,stats=realmStats(s);
     return '<section class="profile-sheet realm-sheet">'+header+
       '<p>Căn cơ hiện tại <strong>'+numeral.format(f.tuvi)+' tu vi</strong></p>'+origin+
-      (next?'<p class="detail">Mốc '+next[1]+' · '+numeral.format(next[0])+' tu vi</p>':'<p class="detail">Đã đạt mốc Viên mãn của Luyện Khí.</p>')+
+      (next?'<h4>Khai Mạch · '+next.name+'</h4>'+bar(Math.min(f.tuvi,next.threshold),next.threshold,'Tu vi đến '+next.name)+checks(next)+
+        '<p class="detail">Khi thành công '+next.bonus+'.</p>'+(actions?button('Mở nghi thức Khai Mạch','realm-stage-visit','class="primary"'):''):
+        '<p class="detail">Đã đạt Viên mãn của Luyện Khí.</p>')+
       '<h4>Ngộ Linh · Phàm Nhân Nhập Đạo</h4><p>'+localDate(p.record.at)+' · Cảm ngộ '+realmInsights[p.record.insight].name+
-      '</p><p>+4 sinh mệnh tối đa · +1 phòng ngự</p><p>Trúc Cơ nằm trong lộ trình.</p>'+
-      (actions?button(p.record.traceAt?'Xem lại Dấu mạch Bạch Hoa':'Nghe mạch linh khí','realm-visit','class="primary"'):'')+'</section>';
+      '</p><p>+'+stats.hp+' sinh mệnh tối đa · +'+stats.defense+' phòng ngự'+(stats.attack?' · +'+stats.attack+' công kích':'')+'</p>'+
+      (actions?button(p.record.traceAt?'Xem lại Dấu mạch Bạch Hoa':'Nghe mạch linh khí','realm-visit'):'')+'</section>';
   }
   return '<section class="profile-sheet realm-sheet">'+header+'<p><strong>'+numeral.format(f.tuvi)+' / '+t.tuvi+
     '</strong> tu vi để bước vào Luyện Khí</p>'+bar(Math.min(f.tuvi,t.tuvi),t.tuvi,'Căn cơ nhập đạo')+origin+
@@ -35,8 +37,17 @@ export function realmSheet(s,actions=true){
     (actions?button('Gặp Người giữ đèn','realm-visit','class="primary"'):'')+'</section>';
 }
 
-export function realmRite(s){
+export function realmRite(s,opening=false){
   const p=realmProgress(s);
+  if(opening&&p.record&&p.next){
+    const next=p.next;
+    const busy=s.battle||s.groveBattle;
+    return '<section class="realm-dialog"><span class="eyebrow">LINH THỤ BẠCH HOA</span><h2>Khai Mạch · '+next.name+'</h2>'+
+      '<p>Người giữ đèn để một chén nước bên rễ cây. “Hãy giữ nhịp của công pháp đã chọn cho đến khi mặt nước yên.”</p>'+
+      checks(next)+'<p>'+next.bonus+'</p>'+(busy?'<p class="detail">Hãy rời trận trước khi khai mạch.</p>':'')+
+      '<div class="row-actions">'+button('Chủ động khai mạch','realmAdvance','class="primary" data-i="'+next.stage+'" '+(next.eligible&&!busy?'':'disabled'))+
+      button('Để lần sau','close')+'</div></section>';
+  }
   if(p.record){
     const learned=!!p.record.traceAt;
     return '<section class="realm-dialog"><span class="eyebrow">LINH THỤ BẠCH HOA</span><h2>Dấu mạch Bạch Hoa</h2>'+
@@ -60,8 +71,8 @@ export function realmRite(s){
       realmSheet(s,false)+button('Rời gốc cây','close'))+'</section>';
 }
 
-export function realmReel(){
-  return '<section class="realm-reel" aria-label="Nghi thức đột phá"><div><span class="eyebrow">NGỘ LINH</span>'+
+export function realmReel(kind='Ngộ Linh'){
+  return '<section class="realm-reel" aria-label="Nghi thức đột phá"><div><span class="eyebrow">'+kind.toLocaleUpperCase('vi')+'</span>'+
     '<p data-rite-caption role="status">Lắng nghe dưới tán Bạch Hoa</p></div>'+
     '<button type="button" data-action="realm-skip">Bỏ qua hoạt ảnh</button></section>';
 }

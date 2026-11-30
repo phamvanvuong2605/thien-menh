@@ -50,6 +50,7 @@ function contact(field,foe,enemy,wind,bonus,reached=true){
     if(dodge&&dodge.time>=wind.start&&((dodging&&threatHits)||!threatHits&&reachable&&arrived&&inThreat(wind,dodge.origin))){
       hero.counter=time+(field.integrated?1.08:1.15);
       if(field.integrated)hero.counterTarget=foe.id;
+      if(field.integrated)field.masteryProofs?.add('dash');
       tell(field,'counter-open',hero);
     }
     if(foe.id==='wolf'||foe.id==='elite')foe.strafe=time+.36;
@@ -62,6 +63,7 @@ function contact(field,foe,enemy,wind,bonus,reached=true){
   if(field.integrated)hero.hitUntil=time+.17;
   tell(field,'hurt',hero,{amount,heavy:wind.heavy&&!guarded});
   if(guarded)tell(field,'ward-hit',hero,{amount:power-amount});
+  if(field.integrated&&guarded&&power>amount)field.masteryProofs?.add('ward');
   if(!hero.hp){hero.fallenAt=time;field.outcome='defeat';tell(field,'fallen',hero);}
   return true;
 }

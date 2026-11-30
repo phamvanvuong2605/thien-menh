@@ -24,7 +24,7 @@ import {outfitOf,positionIdentity} from '../game/identity.js';
 import {profileSelection} from './profile.js';
 import {climate} from './world/climate.js';
 import {apply,fresh} from '../game/engine.js';
-import {LEGACY_BACKUP,PRE_COMBAT_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PLANS_BACKUP,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
+import {LEGACY_BACKUP,PRE_COMBAT_BACKUP,PRE_DAO_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PLANS_BACKUP,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
 import {today} from '../game/tasks.js';
 import {characterPanel,esc,renderView,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
@@ -108,7 +108,7 @@ function render() {
       const world=main.querySelector('.village-world');
       world.dataset.rite='running';
       world.querySelector('.village-hud').inert=true;
-      world.insertAdjacentHTML('beforeend',realmReel());
+      world.insertAdjacentHTML('beforeend',realmReel(realmRitual.kind));
     }
     mountVillage(oldVillageZoom);
     applyCameraView();
@@ -173,11 +173,12 @@ async function dispatch(action,next,origin) {
     if(action.type==='meetResident'&&!result.message)return true;
     const beforeMeters=Array.from(document.querySelectorAll('[data-reward="xp"] progress,.hud-profile .hp progress'),bar=>bar.value);
     state=result.state;
-    const breakthrough=action.type==='realmBreakthrough'&&!!result.message;
+    const breakthrough=['realmBreakthrough','realmAdvance'].includes(action.type)&&!!result.message;
     if(breakthrough){
       if(dialog.open)dialog.close();
       if(worldDialog.open)worldDialog.close();
-      realmRitual={at:state.realm.at,rank:realmRank(state),elapsed:0,message:result.message};
+      realmRitual={at:state.realm.at,rank:realmRank(state),elapsed:0,message:result.message,
+        kind:action.type==='realmAdvance'?'Khai Mạch':'Ngộ Linh'};
     }
     if(action.type==='focusStart'||action.type==='rest'){focusUI.result='';focusUI.quiet=false;}
     if(action.type==='focusConfirm'&&result.message){focusUI.result='focus:'+action.id;focusUI.quiet=false;}
@@ -279,7 +280,7 @@ function mountGroveView(){
       onSpend:async skill=>character((await record({type:'groveSpend',skill})).state).spirit,
       onDefeat:async enemy=>(await record({type:'groveDefeat',enemy})).message,
       onWound:wound=>record({type:'groveWound',...wound}),
-      onFinish:async (outcome,enemies)=>(await record({type:'groveFinish',outcome,enemies})).message,
+      onFinish:async (outcome,enemies,proofs)=>(await record({type:'groveFinish',outcome,enemies,proofs})).message,
       onRemedy:async ()=>{
         const next=(await record({type:'groveRemedy'})).state;
         return {hp:character(next).currentHp,remedies:remedyCount(next)};
@@ -408,11 +409,12 @@ function openTaskForm(task,field){
   updateTaskForm(dialog.querySelector('[data-form="task"]'));
 }
 const trailPanel=next=>['tasks','focus','log'].includes(next);
-function showWorldPanel(next) {
+function showWorldPanel(next,characterTab) {
   if(!state.profile||realmRitual||next!=='character'&&!inWorldPanel(next)&&!(screen==='explore'&&trailPanel(next)))return;
   if(dialog.open)dialog.close();
-  if(worldDialog.open&&openPanel===next)return;
+  if(worldDialog.open&&openPanel===next&&!characterTab)return;
   if(next==='character'&&openPanel!=='character')profileUI=profileSelection(state.profile);
+  if(characterTab)profileUI.tab=characterTab;
   openPanel=next;
   drawWorldPanel();
   if(!worldDialog.open) worldDialog.showModal();
@@ -475,6 +477,18 @@ document.addEventListener('click',async event=>{
   const origin={x:rect.left+rect.width/2,y:rect.top+rect.height/2};
   const task=state.tasks.find(t=>t.id===id);
   switch(action) {
+    case 'dao-visit':
+      if(screen==='grove')return;
+      if(['forge','shrine'].includes(target)&&button.closest('[data-gear-site]')?.dataset.gearSite===target){
+        await dispatch({type:'meetResident',id:target});
+      }
+      return showWorldPanel('character','dao');
+    case 'daoLearn':
+    case 'daoSet':
+      if(button.disabled||!worldDialog.open||openPanel!=='character')return;
+      button.disabled=true;
+      if(!await dispatch({type:action,id:id??''}))button.disabled=false;
+      return;
     case 'equip':
       if(button.disabled||screen==='grove')return;
       button.disabled=true;
@@ -502,6 +516,15 @@ document.addEventListener('click',async event=>{
       return;
     }
     case 'realm-skip': return finishRitual();
+    case 'realm-stage-visit':
+      if(screen==='grove')return;
+      if(worldDialog.open)worldDialog.close();
+      return modal(realmRite(state,true));
+    case 'realmAdvance':
+      if(button.disabled||!dialog.open||screen==='grove')return;
+      button.disabled=true;
+      if(!await dispatch({type:action,stage:Number(i)},'home'))button.disabled=false;
+      return;
     case 'realm-visit':
       if(screen==='grove')return;
       if(worldDialog.open)worldDialog.close();
@@ -562,6 +585,7 @@ document.addEventListener('click',async event=>{
     case 'destinyUse': return screen!=='grove'&&dispatch({type:action,id});
     case 'destiny-backup': return download(localStorage.getItem(PRE_DESTINY_BACKUP),'thien-menh-truoc-0.3.7.json');
     case 'equipment-backup': return download(localStorage.getItem(PRE_EQUIPMENT_BACKUP),'thien-menh-truoc-0.3.8.json');
+    case 'dao-backup': return download(localStorage.getItem(PRE_DAO_BACKUP),'thien-menh-truoc-0.3.9.json');
     case 'exploration-backup': return download(localStorage.getItem(PRE_EXPLORATION_BACKUP),'thien-menh-truoc-0.3.4.json');
     case 'plans-backup': return download(localStorage.getItem(PRE_PLANS_BACKUP),'thien-menh-truoc-0.3.3b.json');
     case 'grove-backup': return download(localStorage.getItem(PRE_GROVE_BACKUP),'thien-menh-truoc-thanh-truc-lam.json');

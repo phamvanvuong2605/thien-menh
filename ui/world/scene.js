@@ -333,7 +333,7 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
       if(ritual){
         ritual.elapsed+=dt;
         const reduced=!movingCss();
-        const caption=riteTitle(reduced?4.30:ritual.elapsed,ritual.rank);
+        const caption=riteTitle(reduced?4.30:ritual.elapsed,ritual.rank,ritual.kind);
         onRitual?.(caption,ritual.elapsed>=(reduced?1.45:ritualDuration));
       }
       const z=Math.max(ritual?1.54+riteFade(movingCss()?ritual.elapsed:4.3)*.42:desiredZoom,minimumZoom());

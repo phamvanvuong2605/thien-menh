@@ -1,4 +1,5 @@
-import {cultivationMethods,focusMilestones,focusPresets} from '../game/content.js';
+import {cultivationMethods,daoMethods,focusMilestones,focusPresets} from '../game/content.js';
+import {activeMethod} from '../game/dao-state.js';
 import {canLinkFocus,checkedMilliseconds,focusPlan,focusReward,timerDisplay} from '../game/focus.js';
 import {outfitOf} from '../game/identity.js';
 import {dailySummary} from '../game/journey-stats.js';
@@ -95,6 +96,7 @@ export function focus(s,prefs={},ui={}){
   const title=t?.phase==='rest'?'Tĩnh dưỡng':ui.rite&&s.realm?.traceAt?'Dẫn khí Bạch Hoa':'Bế quan';
   const source=heroSrc(s.profile.avatar,'meditate',outfitOf(s.profile));
   const quiet=Boolean(ui.quiet&&t?.status==='running');
+  const method=t?t.method:activeMethod(s);
   const motes='<div class="focus-glints" aria-hidden="true">'+Array.from({length:7},(_,i)=>'<i style="--x:'+(18+i*11)+'%;--shift:'+(i%2?1:-1)+';--delay:-'+(i*1.2)+'s"></i>').join('')+'</div>';
   return '<section class="focus cultivation" data-world data-quiet="'+quiet+'" data-active="'+(t?.status==='running')+ '">'+environment()+motes+
     '<header class="cultivation-header"><div><p class="eyebrow">Thôn Khởi Nguyên</p><h1>'+title+'</h1></div>'+
@@ -105,10 +107,11 @@ export function focus(s,prefs={},ui={}){
     (t?.linked?'<h2>'+esc(t.linked.title)+'</h2>':'')+
     '<div id="clock" class="clock" role="timer" aria-label="'+(t?.mode==='continuous'||t?.status==='review'?'Thời gian đã ghi':'Thời gian còn lại')+'">'+clockText(seconds)+'</div>'+
     '<p class="cultivation-today">Hôm nay · '+(daily.estimated?'≥ ':'')+durationText(daily.focusSeconds)+'</p>'+
+    (method?'<p class="detail">'+(t?'Công pháp phiên này':'Công pháp phiên kế tiếp')+' · '+daoMethods[method].name+'</p>':'')+
     (t?.phase==='rest'?'':'<p class="focus-preview" data-focus-preview>'+preview(s,minutes)+
       (t?.linked?.minutes?' · Chia theo phần thời gian ghi vào nhiệm vụ':'')+'</p>')+
     '</div></div>'+
-    '<div class="cultivation-controls">'+(t?controls(s,t,ui.client):plan(s,ui))+latest(s,ui.result)+'<p class="inline-error" data-focus-error role="alert"></p></div>'+
+    '<div class="cultivation-controls">'+(t?controls(s,t,ui.client):plan(s,ui))+latest(s,ui.result)+button('Xem công pháp','dao-visit')+'<p class="inline-error" data-focus-error role="alert"></p></div>'+
     archive(s)+'</section>';
 }
 export function updateFocusPreview(s,minutes){

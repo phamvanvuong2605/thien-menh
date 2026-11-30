@@ -68,6 +68,7 @@ export function encounterDialog(state,id,site='forest',{found=false,resolved=fal
     node.harvest?(canGatherDew(state,date)?button('Hái Lá Ngưng Lộ hôm nay','destinyGather','data-id="'+id+'"'):
       '<p class="detail">Vạt cây nghỉ đến ngày địa phương tiếp theo.</p>'):'',
     node.focus?button('Bắt đầu một phiên tập trung','explore-focus'):'',
+    id==='stillbridge'&&node.focus?button('Xem Thanh Mộc Dưỡng Khí Quyết','dao-visit'):'',
     node.martial?button('Mở Võ học','realm-martial'):'',
     readyAt>+date?'<small>Có thể hái từ '+new Date(readyAt).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+
       '.</small>'+button('Kiểm tra lại','destiny-refresh','data-id="'+id+'"'):''

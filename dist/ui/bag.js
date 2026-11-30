@@ -6,6 +6,7 @@ import {gearBattleNotice,itemCard,qualityLegend} from './equipment.js';
 import {groveMaterialsPanel} from './grove/progression.js';
 import {art} from './art.js';
 import {button} from './markup.js';
+import {methodHealing} from '../game/dao-state.js';
 
 export const bagKinds={all:'Tất cả',equipment:'Trang bị',material:'Nguyên liệu',remedy:'Thuốc dưỡng thương',herb:'Linh dược',story:'Vật phẩm cơ duyên',artifact:'Pháp bảo'};
 export const bagSorts={name:'Tên',value:'Giá trị tham chiếu'};
@@ -27,7 +28,8 @@ export function bagContents(state,{kind='all',sort='name'}={}){
     '<article class="item equipment-card panel block"><div class="item-frame">'+art(item.art,'item-icon','width="168" height="168"')+
     '</div><div><span class="item-grade">'+item.kind+' · ×'+stash[item.id]+'</span><h3>'+item.name+'</h3><p>'+item.description+
     '</p><p class="detail">Nguồn · '+item.source+'</p>'+
-    (item.heal?button('Dùng '+item.name,'destinyUse','data-id="'+item.id+'" '+(!state.battle&&currentHp>0&&currentHp<hp?'':'disabled')):'')+
+    (item.heal?(methodHealing(state)?'<p class="detail">Công pháp đang vận chuyển nâng mức hồi lên '+(item.heal+methodHealing(state))+' sinh mệnh.</p>':'')+
+      button('Dùng '+item.name,'destinyUse','data-id="'+item.id+'" '+(!state.battle&&currentHp>0&&currentHp<hp?'':'disabled')):'')+
     '</div></article>').join('')+'</div>':'';
   return gearBattleNotice(state)+'<div class="bag-filters row-actions"><label>Loại vật phẩm '+select(bagKinds,'kind',kind)+'</label>'+
     '<label>Sắp xếp '+select(bagSorts,'sort',sort)+'</label></div>'+

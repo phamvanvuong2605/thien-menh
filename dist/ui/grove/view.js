@@ -22,7 +22,7 @@ export function groveEntrance(s){
     (equipped?'':' Cần trang bị Mộc Kiếm để vào.')+'</p><p>Sinh mệnh '+currentHp+' / '+hp+'</p><div class="row-actions">'+
     button('Vào bãi giao chiến','grove-enter',ready?'':'disabled')+
     (currentHp<hp?button('Dưỡng thương tại làng','grove-rest'):'')+
-    button('Võ học','nav','data-target="martial"')+button('Luyện tập','grove-practice','title="Dùng kiếm và 10 linh lực mượn. Lượt tập không phát thưởng."')+
+    button('Võ học','nav','data-target="martial"')+button('Luyện tập','grove-practice','title="Dùng kiếm và 10 linh lực mượn. Lượt thắng có thể ghi dấu luyện võ."')+
     '</div><details class="grove-challenges"><summary>Thử thách ở bãi trúc</summary>'+
     '<p>Hạ Thanh Lang và Trúc Lâm Yêu để mở Tinh Anh. Hạ Tinh Anh để gặp Thanh Lang Vương.</p><div class="row-actions">'+
     challenge('elite')+challenge('king')+'</div></details>'+

@@ -100,7 +100,7 @@ export function applyExploration(state,action,date){
     if(id!=='dewLeaf'||!destinyStock(state).stock.dewLeaf)return null;
     const {currentHp,hp}=character(state);
     if(!currentHp||currentHp===hp)throw Error('Lá Ngưng Lộ cần người còn sinh mệnh và đang bị thương.');
-    state.groveProgress.injury=Math.max(0,state.groveProgress.injury-destinyItems.dewLeaf.heal);
+    state.groveProgress.injury=Math.max(0,state.groveProgress.injury-destinyItems.dewLeaf.heal-character(state).healingBonus);
     state.destinyUses=(state.destinyUses??0)+1;
     delete state.groveBattle;
     return 'Đã dùng một Lá Ngưng Lộ để dưỡng thương.';

@@ -9,7 +9,7 @@ import {readFileSync} from 'node:fs';
 import {parseHTML} from 'linkedom';
 import {apply,fresh} from '../game/engine.js';
 import {positionIdentity} from '../game/identity.js';
-import {SAVE_KEY,read,write} from '../game/storage.js';
+import {PRE_DAO_BACKUP,SAVE_KEY,read,write} from '../game/storage.js';
 import {places} from '../ui/world/layout.js';
 
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
@@ -720,4 +720,74 @@ test('cấp 1 chưa trang bị kiếm có thể luyện Kiếm Khí và rời b�
   assert.ok(ui.query('[data-action="grove-practice"]'));
   assert.deepEqual(after.grants,before.grants);
   assert.deepEqual(after.equipped,before.equipped);
+});
+
+test('học công pháp từ Người giữ đèn, khai mạch và tải lại hồ sơ 0.3.8',async()=>{
+  const saved=fixture(places.find(place=>place.id==='shrine'));
+  let state=read(saved.storage);
+  const act=(type,options={})=>state=apply(state,{type,...options}).state;
+  for(let i=0;i<4;i++){
+    act('add',{data:{title:'Việc thử '+i,field:'Học tập',period:'once',priority:'Vừa',difficulty:2}});
+    act('complete',{id:state.tasks.at(-1).id});
+  }
+  act('equip',{id:'sword'});
+  act('martialLearn',{id:'leaf'});
+  act('martialSlot',{slot:1,id:'leaf'});
+  act('realmBreakthrough',{insight:'harmony'});
+  act('edit',{id:state.tasks[0].id,data:{...state.tasks[0],difficulty:2}});
+  delete state.realm.stage;
+  write(saved.storage,state);
+  const old=saved.storage.getItem(SAVE_KEY);
+  const ui=await mount(saved.storage);
+  ui.tick(6);ui.key('e');await settle();
+  ui.click('[data-action="dao-visit"][data-target="shrine"]');await settle();
+  assert.match(ui.panel.textContent,/Dẫn Khí Quyết/);
+  ui.click('[data-action="daoLearn"][data-id="guide"]');await settle();
+  ui.click('[data-action="daoSet"][data-id="guide"]');await settle();
+  assert.equal(ui.query('[data-method="guide"]').dataset.active,'true');
+  ui.click('[data-action="close-world"]');await settle();
+  ui.click('.hud-dock [data-target="tasks"]');
+  ui.click('[data-action="complete"][data-id="'+state.tasks[0].id+'"]');await settle();
+  ui.click('[data-action="close-world"]');await settle();
+  ui.click('.hud-dock [data-action="character"]');
+  ui.click('[data-action="profile-tab"][data-id="realm"]');
+  ui.click('[data-action="realm-visit"]');await settle();
+  ui.click('[data-action="realmTrace"]');await settle();
+  ui.click('#dialog [data-action="close"]');await settle();
+  ui.click('.hud-dock [data-action="character"]');
+  ui.click('[data-action="profile-tab"][data-id="realm"]');
+  ui.click('[data-action="realm-stage-visit"]');await settle();
+  assert.match(ui.dialog.textContent,/Khai Mạch · Trung kỳ/);
+  const advance=ui.query('[data-action="realmAdvance"]');
+  assert.equal(advance.disabled,false);
+  ui.dispatch(advance,'click');ui.dispatch(advance,'click');await settle();ui.tick(8);
+  assert.match(ui.query('.realm-reel')?.textContent??'',/KHAI MẠCH/);
+  ui.click('[data-action="realm-skip"]');
+  assert.match(ui.query('.hud-profile').textContent,/Trung kỳ/);
+  const reloaded=await mount(saved.storage);
+  assert.match(reloaded.query('.hud-profile').textContent,/Trung kỳ/);
+  const latest=read(saved.storage);
+  assert.equal(latest.realm.stage,1);
+  assert.equal(latest.equipped.weapon,'sword');
+  assert.equal(latest.martial.slots[1],'leaf');
+  assert.equal(latest.log.filter(entry=>entry.message.startsWith('Khai Mạch')).length,1);
+  assert.equal(saved.storage.getItem(PRE_DAO_BACKUP),old);
+});
+
+test('lượt luyện ghi dấu Hộ Thể khi hấp thụ sát thương rồi thắng, giữ linh lực thật',async()=>{
+  const saved=fixture(places.find(place=>place.id==='gate'));
+  let state=read(saved.storage);
+  state=apply(state,{type:'complete',id:state.tasks[0].id}).state;
+  state=apply(state,{type:'equip',id:'sword'}).state;
+  state=apply(state,{type:'martialAuto',mode:'defense',allowed:['ward']}).state;
+  write(saved.storage,state);
+  const ui=await mount(saved.storage);
+  ui.tick(6);ui.key('e');ui.click('[data-action="grove-practice"]');await settle();
+  ui.tick(5);ui.click('[data-grove-auto]');
+  ui.tick(260);await settle();
+  assert.match(ui.query('.grove-combat').textContent,/Bãi trúc đã yên/);
+  const after=read(saved.storage);
+  assert.equal(after.dao?.practice.ward?.length,1);
+  assert.equal(after.spent,state.spent);
+  assert.deepEqual(after.grants,state.grants);
 });

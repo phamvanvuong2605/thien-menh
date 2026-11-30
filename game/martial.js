@@ -1,6 +1,7 @@
 import {autoModes} from './grove-auto.js';
-import {character} from './character.js';
-import {groveSkills} from './content.js';
+import {activeWeapon,character} from './character.js';
+import {groveSkills,items,masterySpecs} from './content.js';
+import {masteryOf} from './dao-state.js';
 import {taskGrant} from './economy.js';
 
 export const baseSlots=['strike','gale','ward','dash','','',''];
@@ -14,6 +15,11 @@ export const martialUnlocks={
 export const defaultGroveAuto={mode:'normal',allowed:[]};
 export const martialOf=s=>s.martial??{learned:[],slots:[...baseSlots]};
 export const knowsMartial=(s,id)=>!!id&&(baseSlots.includes(id)||martialOf(s).learned.includes(id));
+export function martialBenefits(s){
+  const mastered=id=>masteryOf(s,id).rank*masterySpecs[id].step;
+  return {leafRecovery:mastered('leaf')+(items[activeWeapon(s)]?.leafRecovery??0),
+    wardDuration:mastered('ward'),dashCooldown:mastered('dash')};
+}
 export function validMartial(data){
   if(!data||!Array.isArray(data.learned)||!Array.isArray(data.slots))return false;
   const {learned,slots,auto}=data,filled=slots.filter(Boolean);

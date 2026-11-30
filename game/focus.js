@@ -1,4 +1,6 @@
 import {totals} from './economy.js';
+import {activeMethod,methodTuvi} from './dao-state.js';
+import {daoMethods} from './dao-content.js';
 import {advanceFocusTask} from './journey.js';
 import {available,current,cycle,dayDate,modeOf,safeId,today} from './tasks.js';
 
@@ -72,6 +74,7 @@ function start(s,action,d,id,phase){
     linked={id:task.id,title:task.title,day:today(d),cycle:cycle(task,d),minutes:modeOf(task)==='minutes'};
   }
   const t={id:id(),phase,duration,mode,elapsed:0,linked};
+  if(phase==='focus'&&activeMethod(s))t.method=activeMethod(s);
   resume(t,d.getTime(),action.client);
   s.timer=t;
   s.focusPlan={mode:phase==='rest'?p.mode:mode,rest};
@@ -110,13 +113,17 @@ function confirm(s,t,action){
   const day=today(new Date(t.finished));
   const freeMinutes=whole-applied;
   const reward=focusReward(s,freeMinutes,day);
+  const priorTuvi=t.method==='guide'?methodTuvi(s):0;
   s.seconds+=seconds;
   s.grants[id]={type:'focus',day,seconds,minutes:whole,freeMinutes,applied,extra,
+    ...(t.method?{method:t.method}:{}),
     mode:t.mode,stone:0,...reward,linkedXp:next.xp-before.xp,linkedSpirit:next.spirit-before.spirit,linkedStone:next.stone-before.stone,
     ...(t.linked?{task:t.linked.id,taskTitle:t.linked.title,timeTask:t.linked.minutes}:{})};
   s.timer=null;
+  const extraTuvi=t.method==='guide'?methodTuvi(s)-priorTuvi:0;
   return 'Đã ghi phiên Bế quan · '+whole+' phút'+(applied?' · +'+applied+' phút vào nhiệm vụ':'')+
-    ' · +'+(reward.xp+next.xp-before.xp)+' EXP · +'+(reward.spirit+next.spirit-before.spirit)+' linh lực.';
+    ' · +'+(reward.xp+next.xp-before.xp)+' EXP · +'+(reward.spirit+next.spirit-before.spirit)+' linh lực'+
+    (extraTuvi?' · +'+extraTuvi+' tu vi từ '+daoMethods.guide.name:'')+'.';
 }
 
 export function applyFocus(s,action,d,id){

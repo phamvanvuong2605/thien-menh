@@ -1,5 +1,12 @@
 # Lịch sử cập nhật
 
+## 0.3.9 · Công pháp, võ học và tu đạo
+
+- Thêm Dẫn Khí Quyết, Thanh Mộc Dưỡng Khí Quyết và Thiết Cốt Công. Nối việc học qua NPC, tàn quyển và tuần rừng. Bế quan ghi công pháp khi bắt đầu.
+- Lạc Diệp Trảm, Hộ Thể và Thanh Vân Bộ có năm bậc thuần thục. Ghi dấu giới hạn theo ngày từ đòn thực sự có tác dụng trong lượt thắng.
+- Thêm Khai Mạch cho ba bậc sau Sơ kỳ, ghi lại bậc đã mở ở bản 0.3.8 và thêm bản sao trước tu đạo.
+- Hồ sơ có tab Công pháp, Cảnh giới liệt kê điều kiện và Võ học hiện hiệu ứng từng bậc. Thêm tài liệu nguyên tắc và trạng thái dự án.
+
 ## 0.3.8 · Trang bị, pháp bảo và lối chơi
 
 - Thêm Hắc Thiết Kiếm, Thanh Y, Thanh Trúc Ngoa và Tĩnh Vân Ngọc. Thêm giao dịch một lần với Đào, Lâm và Người giữ đèn.

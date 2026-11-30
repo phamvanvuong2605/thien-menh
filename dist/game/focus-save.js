@@ -1,4 +1,5 @@
 import {safeId,smallText,validDay} from './tasks.js';
+import {learnedMethod} from './dao-state.js';
 
 const object=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
 const int=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
@@ -10,6 +11,7 @@ export function validateFocus(s,check){
   check(p===undefined||(object(p)&&mode(p.mode)&&int(p.rest,1,30)));
   if(t===null)return;
   check(object(t)&&safeId(t.id)&&['focus','rest'].includes(t.phase)&&timestamp(t.end)&&int(t.duration,1,t.phase==='focus'?120:30));
+  check(t.method===undefined||(t.phase==='focus'&&t.status!==undefined&&learnedMethod(s,t.method)));
   if(t.status===undefined)return; // Timer saved by 0.2.7. It migrates to a review, never to a grant.
   const limit=(t.phase==='focus'&&t.mode==='continuous'?120:t.duration)*60000;
   check(mode(t.mode)&&['running','paused','review'].includes(t.status)&&timestamp(t.at)&&int(t.elapsed,0,limit)&&

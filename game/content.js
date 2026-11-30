@@ -1,4 +1,5 @@
 import {newEquipment} from './equipment-content.js';
+export {daoMethods,masteryRanks,masterySpecs} from './dao-content.js';
 export {equipmentOffers} from './equipment-content.js';
 
 export const fields = {
@@ -20,8 +21,8 @@ export const items = {
   blade:{name:'Kiếm Trấn Vụ',slot:'weapon',stat:'Công kích',power:12,quality:'Linh phẩm',value:22,source:'Vụ Linh',
     description:'Lưỡi kiếm từ đỉnh đền được khắc theo vệt sương sớm.'},
   reedIron:{name:'Kiếm Sắt Thanh Khê',slot:'weapon',stat:'Công kích',power:5,quality:'Tinh phẩm',value:9,
-    level:2,strikeRecovery:.055,source:'Cơ duyên Ba nét lửa ở lò rèn',
-    description:'Thanh kiếm nhẹ tay do Đào phục hồi. Thu kiếm nhanh hơn 55 ms ở Thanh Trúc Lâm, tới giới hạn thu kiếm.'},
+    level:2,strikeRecovery:.055,leafRecovery:.04,source:'Cơ duyên Ba nét lửa ở lò rèn',
+    description:'Thanh kiếm nhẹ tay do Đào phục hồi. Giảm tối đa 55 ms thu Kiếm kích và giảm 40 ms thu Lạc Diệp Trảm ở bãi trúc.'},
   ...newEquipment
 };
 export const enemies = [
@@ -174,5 +175,10 @@ export const groveQuestSpecs=[
     purchased:'Mua trang bị từ Đào hoặc Lâm',
     repaired:'Phục hồi Kiếm Sắt Thanh Khê qua cơ duyên ở lò rèn',
     madeBoots:'Chế tác Thanh Trúc Ngoa từ nguyên liệu bãi trúc'
+  }},
+  {name:'Mở đường tu đạo',steps:{
+    daoLearned:'Lĩnh ngộ một công pháp',
+    daoPracticed:'Ghi một dấu luyện võ sau khi thắng lượt tập hoặc thực chiến',
+    daoOpened:'Khai Mạch tới Luyện Khí Trung kỳ'
   }}
 ];

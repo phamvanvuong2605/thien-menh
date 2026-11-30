@@ -1,34 +1,36 @@
 import {wardInheritanceBonus} from '../../game/inheritance.js';
-import {cultivationPaths,groveCombo,groveSkills} from '../../game/content.js';
+import {character} from '../../game/character.js';
+import {cultivationPaths,duelDodge,groveCombo,groveSkills} from '../../game/content.js';
 import {autoModes} from '../../game/grove-auto.js';
-import {defaultGroveAuto,fixedMartialSlot,knowsMartial,martialOf,martialUnlocks} from '../../game/martial.js';
+import {defaultGroveAuto,fixedMartialSlot,knowsMartial,martialBenefits,martialOf,martialUnlocks} from '../../game/martial.js';
+import {masteryLine} from '../dao.js';
 import {icon} from '../art.js';
 import {button} from '../markup.js';
 
 export const skillDescriptions={
   strike:'Chém nhanh, chém ngang rồi kết thúc bằng nhát kiếm nặng.',
   gale:'Phóng lưỡi kiếm khí bay đến đối thủ đầu tiên trên đường.',
-  ward:'Giảm sát thương sau khi tính phòng ngự trong 1,35 giây.',
+  ward:'Giảm sát thương sau khi tính phòng ngự.',
   dash:'Lướt theo hướng di chuyển hoặc hướng nhìn, tránh đòn trong lúc lướt.',
   leaf:'Quét tất cả đối thủ trong cung rộng phía trước.',
   thunder:'Khóa khu vực và gọi sét cắt đòn, choáng 0,94 giây.',
   frost:'Băng tinh làm giảm 46% tốc độ chạy trong 3,1 giây.'
 };
-const seconds=value=>value.toLocaleString('vi-VN')+' giây';
+const seconds=value=>value.toLocaleString('vi-VN',{maximumFractionDigits:2})+' giây';
 function reach(id,skill){
   if(id==='ward')return 'Bản thân';
-  if(id==='dash')return 'Lướt tối đa 136';
+  if(id==='dash')return 'Lướt tối đa '+duelDodge.distance;
   if(id==='strike')return '92 / 103 / 112';
   return skill.range+(skill.radius?' · Bán kính '+skill.radius:'');
 }
 function effect(id,skill){
   if(id==='strike')return groveCombo.map(s=>'+'+s.bonus).join(' / ')+' công kích';
   if(id==='ward')return 'Sát thương × 0,42';
-  if(id==='dash')return 'Né trong '+seconds(skill.duration);
+  if(id==='dash')return 'Né trong '+Math.round(1000*(duelDodge.iframesUntil-duelDodge.iframesFrom))+' ms';
   return 'Công kích +'+skill.bonus;
 }
 export function martial(s){
-  const wardBonus=wardInheritanceBonus(s);
+  const inherited=wardInheritanceBonus(s),benefits=martialBenefits(s),wardTime=groveSkills.ward.duration+character(s).wardBonus+benefits.wardDuration;
   const {slots,auto=defaultGroveAuto}=martialOf(s);
   const options=Object.entries(groveSkills).filter(([id])=>!['strike','dash'].includes(id)&&knowsMartial(s,id));
   const controls=slots.map((id,index)=>{
@@ -41,13 +43,14 @@ export function martial(s){
     const learned=knowsMartial(s,id),unlock=martialUnlocks[id];
     const ready=unlock?.check(s);
     return '<article class="panel martial-card"><header>'+icon(skill.icon)+'<h2>'+skill.name+'</h2></header><p>'+skillDescriptions[id]+
-      (id==='ward'&&wardBonus?' Thủy Tức tăng thời gian hiệu lực lên '+seconds(skill.duration+wardBonus)+'.':'')+'</p>'+
+      (id==='ward'?' Hiệu lực '+seconds(wardTime)+(inherited?' · Gồm '+seconds(inherited)+' từ Thủy Tức':'')+'.':'')+
+      (id==='leaf'&&learned?' Thu chiêu hiện tại '+Math.round(1000*(skill.recover-benefits.leafRecovery))+' ms.':'')+'</p>'+
       '<dl><div><dt>Tầm</dt><dd>'+reach(id,skill)+'</dd></div><div><dt>Hiệu quả</dt><dd>'+effect(id,skill)+'</dd></div>'+
-      '<div><dt>Linh lực</dt><dd>'+(skill.cost??0)+'</dd></div><div><dt>Hồi chiêu</dt><dd>'+(id==='strike'?'Theo nhịp chém':seconds(skill.cooldown))+'</dd></div></dl>'+
+      '<div><dt>Linh lực</dt><dd>'+(skill.cost??0)+'</dd></div><div><dt>Hồi chiêu</dt><dd>'+(id==='strike'?'Theo nhịp chém':seconds(id==='dash'?duelDodge.cooldown-benefits.dashCooldown:skill.cooldown))+'</dd></div></dl>'+
       '<p class="detail">'+cultivationPaths[skill.path]+' · '+(unlock?.text??'Võ học khởi đầu')+'</p>'+
       (learned?'<strong class="martial-learned">'+icon('check')+' Đã học</strong>':
         button(ready?'Lĩnh ngộ':'Chưa mở','martialLearn','data-id="'+id+'" '+(ready?'class="primary"':'disabled')))+
-      '</article>';
+      masteryLine(s,id)+'</article>';
   }).join('');
   const permit=slots.filter(id=>id&&!['strike','dash'].includes(id)).map(id=>
     '<label class="martial-check"><input type="checkbox" name="allowed" value="'+id+'" '+(auto.allowed.includes(id)?'checked':'')+'> '+groveSkills[id].name+'</label>').join('');

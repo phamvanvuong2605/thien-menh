@@ -1,5 +1,6 @@
 import {applyExploration,explorationActions} from './exploration.js';
-import {applyRealm,realmActions} from './realms.js';
+import {applyRealm,pinLegacyStage,realmActions} from './realms.js';
+import {applyDao,daoActions} from './dao.js';
 import {applyMartial,martialActions} from './martial.js';
 import {applyGrove,groveActions} from './grove-ledger.js';
 import {outfitOf,selectAppearance} from './identity.js';
@@ -18,6 +19,7 @@ function journal(s,d,message) {
 }
 export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
   const s=structuredClone(original);
+  pinLegacyStage(s);
   const {type}=action;
   let message='';
   if (!s.profile && type!=='create') throw Error('Hãy tạo nhân vật trước.');
@@ -40,10 +42,11 @@ export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
     if(message)journal(s,d,message);
     return {state:s,message};
   }
-  if(realmActions.has(type)||groveActions.has(type)||martialActions.has(type)||explorationActions.has(type)){
+  if(realmActions.has(type)||groveActions.has(type)||martialActions.has(type)||explorationActions.has(type)||daoActions.has(type)){
     if(realmActions.has(type))message=applyRealm(s,action,d);
     else if(martialActions.has(type))message=applyMartial(s,action);
     else if(groveActions.has(type))message=applyGrove(s,action,d,id);
+    else if(daoActions.has(type))message=applyDao(s,action);
     else message=applyExploration(s,action,d);
     if(message===null)return {state:original,message:''};
     if(message)journal(s,d,message);

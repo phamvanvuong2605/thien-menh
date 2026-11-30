@@ -1,0 +1,24 @@
+# Trạng thái dự án Thiên Mệnh 0.3.9
+
+## Kiến trúc hiện tại
+
+Ứng dụng web JavaScript thuần. `game/` chứa nội dung, giao dịch và công thức. `ui/` chứa DOM, Canvas và điều khiển. Tài sản do `assets/` quản lý. `npm run build` đồng bộ code và tài sản vào `dist/`. Tiến trình v2 lưu cục bộ, có bản sao trước các lần nâng cấp quan trọng. Bản phát hành dùng Sites và duy trì cùng địa chỉ trò chơi.
+
+## Hệ thống đang hoạt động
+
+| Hệ thống | Trạng thái |
+| --- | --- |
+| Nhân sinh | Mục tiêu ngày, tuần, dài hạn, mục tiêu liên kết, Bế quan và nhật ký. Tập trung ghi công pháp đã chọn khi khởi động. |
+| Thế giới | Thôn Khởi Nguyên và Thanh Trúc Lâm. Kỳ ngộ, lựa chọn, nhân duyên và manh mối dùng chung Thiên Địa Ký. |
+| Chiến đấu | Tuần rừng, Tinh Anh, Vương, trận theo lượt và luyện tập. Bãi thử dùng hồ sơ riêng trong bộ nhớ. |
+| Trang bị | Chín món, năm ô, vũ khí nhanh hoặc nặng, giày, y phục và Tĩnh Vân Ngọc. Lò rèn, sạp và Khu tu luyện nối với vật phẩm thật. |
+| Tu đạo | Phân biệt EXP, tu vi và linh lực. Ba công pháp, ba võ học có độ thuần thục và ba nghi thức Khai Mạch sau Ngộ Linh. Sổ hành trình ghi mốc. |
+| Dữ liệu | Bản lưu 0.3.8 đọc trực tiếp. Bậc Luyện Khí đã hiện trong 0.3.8 được ghi lại trước khi áp dụng cách đột phá mới. |
+
+## Việc còn theo dõi
+
+- Atlas vũ khí chiến đấu vẫn dùng chung. Ngoại hình và trang phục có độ phủ hoạt ảnh khác nhau.
+- Hồi quy chiến đấu kiểm soát nhịp bước cố định và va chạm. Cảm giác điều khiển tay, cảm ứng và hiệu năng trên điện thoại thật cần thêm nghiệm thu.
+- Trúc Cơ thuộc lộ trình. Giai đoạn 0.3.10 nên ưu tiên nối nguyên liệu, luyện đan và luyện khí với các công pháp đang hoạt động.
+
+[Nguyên tắc phát triển](PROJECT_RULES.md) · [Bảng tổng quan hệ thống](SYSTEMS.md) · [Lộ trình](ROADMAP.md) · [Lịch sử cập nhật](CHANGELOG.md)

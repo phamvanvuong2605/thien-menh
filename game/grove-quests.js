@@ -13,7 +13,10 @@ export function groveQuests(state){
     realm:Boolean(state.realm?.at),
     purchased:Boolean(state.equipmentOrders?.trailRobe||state.equipmentOrders?.darkIron),
     repaired:state.grants['encounter:ironforge']?.loot==='reedIron',
-    madeBoots:Boolean(state.equipmentOrders?.bambooBoots)
+    madeBoots:Boolean(state.equipmentOrders?.bambooBoots),
+    daoLearned:Boolean(state.dao?.learned.length),
+    daoPracticed:Object.values(state.dao?.practice??{}).some(days=>days.length),
+    daoOpened:(state.realm?.stage??0)>=1
   };
   return groveQuestSpecs.map(({name,steps})=>({name,steps:Object.entries(steps).map(([id,label])=>[label,complete[id]])}));
 }

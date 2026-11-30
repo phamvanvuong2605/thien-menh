@@ -1,5 +1,7 @@
 # Làm việc với dự án Thiên Mệnh
 
+- Đọc [PROJECT_RULES.md](PROJECT_RULES.md) và [PROJECT_STATE.md](PROJECT_STATE.md) để nắm quyết định hiện hành. Cập nhật phần liên quan khi thay đổi kiến trúc hoặc tiêu chuẩn nghiệm thu.
+
 - Đọc README.md, GAME_DESIGN.md, BALANCE.md và PROGRESS.md trước khi sửa hệ thống.
 - Giữ vòng lặp mục tiêu thực tế dẫn tới sức mạnh nhân vật. Dùng tiếng Việt đầy đủ cho giao diện và hướng dẫn người chơi.
 - Đặt nội dung tĩnh trong `game/content.js`. Giữ quy tắc game độc lập với DOM và lưu thông qua `game/storage.js`.

@@ -163,3 +163,9 @@ Kiếm Sắt Thanh Khê cần cấp 2 và phí sửa sáu linh thạch. Thanh Kh
 ## 0.3.8 · Lực đòn, thân pháp và phòng hộ
 
 Hắc Thiết cần cấp 2 và giá 14 linh thạch, +9 công kích và thu Kiếm kích chậm hơn tối đa 80 ms so với kiếm không đổi thu thế. Trong phép thử cố định cấp 2, thu thế đòn đầu Thanh Khê 217 ms và Hắc Thiết 352 ms. Sát thương lên Thanh Lang lần lượt 11 và 15. Thanh Y giá 7, +4 HP tối đa. Mặc hoặc tháo giữ HP hiện tại trong giới hạn mới. Thanh Trúc Ngoa giá 7 và một nguyên liệu mỗi loại, tăng 12 đơn vị/giây cho bước đi và chạy tự do ở bãi trúc. Tĩnh Vân Ngọc có +0,25 giây Hộ Thể ở Luyện Khí. Hai món giày và ngọc lấy hiệu ứng từ cùng chỉ số mà giao diện so sánh đọc.
+
+## 0.3.9 · Tu vi, công pháp và Khai Mạch
+
+Dẫn Khí cộng `min(6, floor(phút Dẫn Khí / 5))` cho từng ngày xác nhận. Thanh Mộc nâng Lá Ngưng Lộ từ 6 lên 8–9 HP và thuốc từ 12 lên 14–15 HP. Thiết Cốt cộng 1–2 phòng ngự. Mốc thứ hai của Thanh Mộc và Thiết Cốt cần 20 phút Bế quan với công pháp tương ứng.
+
+Mỗi bậc thuần thục giảm 25 ms thu Lạc Diệp, cộng 120 ms Hộ Thể hoặc giảm 100 ms hồi Thanh Vân Bộ. Thanh Khê giảm thêm 40 ms thu Lạc Diệp. Dấu tính theo lượt thắng và ngày, số dấu cần cho bốn mốc tiếp theo là 1, 2, 4, 6. Khai Mạch tăng 1 phòng ngự mỗi bậc từ Trung kỳ. Hậu kỳ và Viên mãn mỗi bậc cộng thêm 1 công kích. Tác dụng trên bãi thử riêng tiếp tục dùng các kịch bản đối chứng đã có.

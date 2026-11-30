@@ -153,3 +153,9 @@ Lá Ngưng Lộ chia số lượng giữa hai mục đích là dưỡng thương
 Vũ khí cho lựa chọn giữa lực đòn và thời gian thu thế. Y phục có thể tăng phòng ngự hoặc giới hạn sinh mệnh. Giày tác động bước thường ở bãi trúc. Ngọc bội và pháp bảo có ô riêng. Ô pháp bảo xuất hiện khi nhập Luyện Khí. Điều kiện nhận Tĩnh Vân Ngọc nối lời chỉ của An, Nhịp Tĩnh Vân và phiên tập trung đã xác nhận với Hộ Thể.
 
 Sạp của Lâm bán Thanh Y, Đào rèn Hắc Thiết và dùng nguyên liệu tuần rừng làm giày. Người chơi chọn dùng nanh và Mộc tinh cho hồi phục tức thời hay chế tác để sử dụng lâu dài. Khi một giao dịch hoàn tất, túi đồ và Sổ hành trình đọc từ cùng dữ liệu đã lưu. Các chương về trang bị trong [báo cáo 0.3.8](RELEASE_0.3.8.md) ghi nguồn từng món và điều kiện sử dụng.
+
+## Phiên 0.3.9 · Tu đạo
+
+Công pháp thay đổi cách nhân vật vận dụng thành quả đang có. Dẫn Khí hỗ trợ căn cơ, Thanh Mộc tận dụng vật phẩm hồi phục và Thiết Cốt hỗ trợ chịu đòn. NPC và tàn quyển mở đường học, hồ sơ cho chọn một công pháp. Bế quan khóa lựa chọn từ đầu phiên và ghi tu vi khi thời gian được xác nhận. Người chơi giữ tu vi đã ghi khi đổi sang lối khác.
+
+Luyện võ đòi hỏi hành động có tác dụng trong tình huống chiến đấu. Dấu luyện theo ngày và dấu cảm ngộ khóa vào dữ liệu chiến thắng hoặc kỳ ngộ. Khai Mạch xét công pháp, Dấu mạch, tu vi và các bậc thuần thục theo giai đoạn. Bậc đã đạt lưu riêng với chỉ số căn cơ hiện tại. [Báo cáo 0.3.9](RELEASE_0.3.9.md)

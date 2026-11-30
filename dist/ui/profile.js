@@ -7,9 +7,10 @@ import {art,heroSrc,icon} from './art.js';
 import {bar,button,esc} from './markup.js';
 import {equipmentSlots,qualityLegend} from './equipment.js';
 import {martialOf} from '../game/martial.js';
+import {daoPanel} from './dao.js';
 
 const journeys=new Intl.NumberFormat('vi-VN');
-const tabs={overview:'Hồ sơ',looks:'Ngoại hình',gear:'Trang bị',milestones:'Dấu mốc',realm:'Cảnh giới'};
+const tabs={overview:'Hồ sơ',looks:'Ngoại hình',gear:'Trang bị',milestones:'Dấu mốc',realm:'Cảnh giới',dao:'Công pháp'};
 const poses={idle:'Đứng',back:'Quay lưng',meditate:'Thiền'};
 const attributeInfo={
   'Thể chất':'Mục tiêu Sức khỏe tăng sinh mệnh tối đa và phòng ngự.',
@@ -67,7 +68,7 @@ export function characterPanel(state,p=profileSelection(state.profile)){
   const view=p.tab==='looks'?wardrobe(state,p):p.tab==='gear'?
     '<section class="profile-sheet"><h3>Ô trang bị</h3><dl class="gear-summary"><div><dt>Công kích</dt><dd>'+c.attack+'</dd></div><div><dt>Phòng ngự</dt><dd>'+c.defense+'</dd></div><div><dt>Sinh mệnh</dt><dd>'+c.currentHp+' / '+c.hp+'</dd></div></dl>'+equipmentSlots(state)+
     '<p class="detail">Võ học đang gắn · '+skills.join(' · ')+'</p>'+qualityLegend()+'</section>':
-    p.tab==='milestones'?achievements(state):p.tab==='realm'?realmSheet(state):attributes(state,c);
+    p.tab==='milestones'?achievements(state):p.tab==='realm'?realmSheet(state):p.tab==='dao'?daoPanel(state):attributes(state,c);
   return '<section class="character-room" data-room-tab="'+p.tab+'" aria-label="Hồ sơ nhân vật">'+
     '<header class="character-header"><div>'+icon('portrait')+'<h2 id="character-title">Hồ sơ nhân vật</h2></div>'+
     button('Đóng','close-world','class="character-close" autofocus')+'</header>'+

@@ -149,7 +149,7 @@ export function mountGrove(root,options){
         wounds.shift();
       }
       if(f.outcome&&!finished){
-        const message=await onFinish(f.outcome,f.foes.filter(foe=>!foe.hp).map(foe=>foe.id));
+        const message=await onFinish(f.outcome,f.foes.filter(foe=>!foe.hp).map(foe=>foe.id),[...f.masteryProofs]);
         finished=true;
         if(message)say(message);
       }
@@ -182,7 +182,7 @@ export function mountGrove(root,options){
     leaving=true;
     clearInput();
     if(action)await action;
-    const saved=expedition?await recordExpedition():!(await Promise.all([...unrecorded].map(saveDefeat))).includes(false);
+    const saved=expedition||practice&&f.outcome==='victory'?await recordExpedition():!(await Promise.all([...unrecorded].map(saveDefeat))).includes(false);
     if(!saved){leaving=false;return;}
     try{if(!await onLeave(f.outcome))leaving=false;}
     catch(error){leaving=false;say(escapeText(error));}
@@ -295,7 +295,7 @@ export function mountGrove(root,options){
       outcomeAt=clock;
       progressChanged=true;
       outcome.textContent=f.outcome==='victory'?'Bãi trúc đã yên':'Cần dưỡng sức';
-      resultBody.textContent=practice?'Lượt tập dùng linh lực mượn. Bạn có thể rời bãi và thử lại.':f.outcome==='victory'?
+      resultBody.textContent=practice?'Lượt tập dùng linh lực mượn. Dấu luyện võ đủ điều kiện được ghi khi thắng.':f.outcome==='victory'?
         'Đã vượt qua lượt thách đấu. Sinh mệnh và linh lực còn lại theo bạn về làng.':
         'Về Thôn Khởi Nguyên và chọn Dưỡng thương để hồi sinh mệnh.';
       result.hidden=false;
@@ -305,7 +305,7 @@ export function mountGrove(root,options){
       }
       back.focus({preventScroll:true});
     }
-    if(expedition&&progressChanged)void recordExpedition();
+    if(progressChanged&&(expedition||practice&&f.outcome==='victory'))void recordExpedition();
   }
   function frame(now){
     if(!paused()){

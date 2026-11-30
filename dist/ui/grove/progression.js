@@ -3,6 +3,7 @@ import {canUseGroveRemedy,groveSupplies} from '../../game/grove-ledger.js';
 import {groveQuests} from '../../game/grove-quests.js';
 import {button} from '../markup.js';
 import {icon} from '../art.js';
+import {methodHealing} from '../../game/dao-state.js';
 import {destinyJournalSummary} from '../exploration-map.js';
 
 export function groveMaterialsPanel(state,kind='all'){
@@ -11,7 +12,7 @@ export function groveMaterialsPanel(state,kind='all'){
   const materials='<h2>Nguyên liệu Thanh Trúc Lâm</h2><ul class="ledger">'+
     Object.entries(groveMaterials).map(([id,item])=>'<li><div><strong>'+icon('material-'+id)+' '+item.name+'</strong><p>'+item.description+
       '</p><small>'+item.type+' · Thu từ '+item.source+'</small></div><b>×'+available[id]+'</b></li>').join('')+'</ul>';
-  const remedy='<h2>Thuốc dưỡng thương</h2><p>Dùng một nanh và một Mộc tinh để pha và hồi tối đa '+groveRemedy.heal+' sinh mệnh ngay.</p>'+
+  const remedy='<h2>Thuốc dưỡng thương</h2><p>Dùng một nanh và một Mộc tinh để pha và hồi tối đa '+(groveRemedy.heal+methodHealing(state))+' sinh mệnh ngay.</p>'+
     button('Dùng thuốc dưỡng thương','grove-remedy',!state.battle&&canUseGroveRemedy(state)?'':'disabled');
   return '<section class="panel block">'+(kind==='remedy'?'':materials)+(kind==='material'?'':remedy)+'</section>';
 }

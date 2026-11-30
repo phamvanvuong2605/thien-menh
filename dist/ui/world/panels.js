@@ -32,6 +32,8 @@ export function placeMarkup(place,unlocked,climate,state) {
   if(place.id==='shrine'&&progress?.record)dialogue='Linh khí đã theo nhịp thở của ngươi, lữ khách Luyện Khí. Khi Bạch Hoa rụng, hãy lắng nghe dưới rễ cây.';
   const follow=state?pendingWith(state,place.id).map(id=>
     button(eventNode(state,id).label,'resident-event','data-id="'+id+'" data-target="'+place.id+'"')).join(''):'';
+  const lesson=state&&place.id==='shrine'?button('Hỏi về Dẫn Khí Quyết','dao-visit','data-target="shrine"'):
+    state&&place.id==='forge'?button('Hỏi về Thiết Cốt Công','dao-visit','data-target="forge"'):'';
   return '<article class="place-dialog" data-gear-site="'+place.id+'">'+portrait+'<div><h2>'+esc(place.npc)+'</h2><small class="resident-title">'+resident.role+'</small><p>'+esc(dialogue)+'</p>'+
-    '<div class="row-actions">'+follow+(state?gearTraderLink(place.id):'')+cta+(place.id==='shrine'?rite:'')+'<button type="button" data-action="close">Rời đi</button></div></div></article>';
+    '<div class="row-actions">'+follow+lesson+(state?gearTraderLink(place.id):'')+cta+(place.id==='shrine'?rite:'')+'<button type="button" data-action="close">Rời đi</button></div></div></article>';
 }

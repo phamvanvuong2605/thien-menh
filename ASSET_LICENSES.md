@@ -103,3 +103,7 @@
 
 - `assets/art/darkIron.webp`, `bambooBoots.webp`, `trailRobe.webp` và `calmJade.webp` là bốn minh họa do OpenAI Image Generation tạo riêng cho dự án. Tách từ một atlas bốn ô và đóng WebP alpha 320 × 320. [Điều khoản sử dụng ảnh tạo sinh](https://openai.com/policies/terms-of-use/)
 - Các ký hiệu giày, nanh và Mộc tinh được vẽ trong bộ biểu tượng SVG của dự án.
+
+## 0.3.9 · Công pháp
+
+- Ba biểu tượng Dẫn Khí, Thanh Mộc và Thiết Cốt được vẽ riêng bằng SVG trong `assets/glyphs.svg`. Nghi thức Khai Mạch dùng lại cảnh Bạch Hoa và hiệu ứng từ Ngộ Linh.

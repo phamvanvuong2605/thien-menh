@@ -4,10 +4,10 @@ export const ritualSpot={x:13.65,y:15.2};
 export const ritualDuration=5.85;
 const step=(time,start,end)=>Math.max(0,Math.min(1,(time-start)/(end-start)));
 export const riteFade=time=>step(time,.10,1.75)*(1-step(time,4.75,5.85));
-export function riteTitle(time,rank){
+export function riteTitle(time,rank,kind='Ngộ Linh'){
   if(time<1.45)return 'Lắng nghe dưới tán Bạch Hoa';
   if(time<3.52)return 'Linh khí hội tụ';
-  if(time<4.25)return 'Ngộ Linh';
+  if(time<4.25)return kind;
   return rank;
 }
 function ellipse(ctx,rx,ry,color,width){

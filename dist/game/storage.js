@@ -1,6 +1,7 @@
 import {validChronicle} from './exploration.js';
-import {foundationOf,validRealm} from './realms.js';
-import {validMartial} from './martial.js';
+import {foundationOf,pinLegacyStage,validRealm} from './realms.js';
+import {knowsMartial,validMartial} from './martial.js';
+import {learnedMethod,validDao} from './dao-state.js';
 import {validFocusGrant,validateFocus} from './focus-save.js';
 import {canWear} from './identity.js';
 import {avatars,encounters,enemies,fields,groveEncounters,groveEnemies,groveHarvest,items} from './content.js';
@@ -20,6 +21,7 @@ export const PRE_EXPLORATION_BACKUP=SAVE_KEY+'.pre-exploration';
 export const PRE_COMBAT_BACKUP=SAVE_KEY+'.pre-combat-integration';
 export const PRE_DESTINY_BACKUP=SAVE_KEY+'.pre-destiny';
 export const PRE_EQUIPMENT_BACKUP=SAVE_KEY+'.pre-equipment';
+export const PRE_DAO_BACKUP=SAVE_KEY+'.pre-dao';
 const hasPlanning=state=>state.journeyWork?.length||state.tasks.some(task=>
   task.flow||task.weekStart||task.displayUnit||task.reason||['open','multi'].includes(task.horizon));
 const object=o=>o!==null && typeof o==='object' && !Array.isArray(o);
@@ -47,6 +49,7 @@ export function decode(raw) {
       validDay(g.day) && int(g.xp,0,240) && int(g.stone,0,40) && int(g.spirit,0,g.type==='focus'?16:14));
     requireValid(g.material===undefined||g.type==='grove'||g.type==='grove-haul');
     requireValid(g.find===undefined||g.type==='encounter'||g.type==='destiny-haul');
+    requireValid(g.method===undefined||g.type==='focus'&&g.seconds!==undefined&&learnedMethod(s,g.method));
     if(g.type==='destiny-haul')requireValid(validDewHaul(s,key,g));
     if(g.type==='task'||g.type==='milestone'){
       const match=/^([A-Za-z0-9_-]+):(all|\d{4}-\d{2}-\d{2})$/.exec(key);
@@ -80,6 +83,7 @@ export function decode(raw) {
   requireValid(s.realm===undefined||(s.profile&&validRealm(s.realm)));
   validateJourney(s,requireValid);
   requireValid(validChronicle(s));
+  requireValid(validDao(s)&&Object.keys(s.dao?.practice??{}).every(id=>knowsMartial(s,id)));
   requireValid(!s.equipmentOrders?.calmJade||s.realm?.id==='qi'&&foundationOf(s).insight);
   requireValid((s.destinyUses===undefined||s.profile&&int(s.destinyUses))&&
     Object.values(destinyStock(s).stock).every(count=>count>=0));
@@ -90,6 +94,7 @@ export function decode(raw) {
       s.groveBattle.origin==='trail'&&s.groveBattle.expedition===true&&s.groveBattle.kind===undefined)&&
     (s.groveBattle.practice===undefined||s.groveBattle.practice===true&&
       (s.groveBattle.kind===undefined||s.groveBattle.kind==='patrol')&&!s.groveBattle.origin)&&
+    (s.groveBattle.practiceRecorded===undefined||s.groveBattle.practice===true&&s.groveBattle.practiceRecorded===true)&&
     (s.groveBattle.expedition===undefined?s.groveBattle.checkpoint===undefined&&s.groveBattle.outcome===undefined:
       s.groveBattle.expedition===true&&!s.groveBattle.practice&&int(s.groveBattle.checkpoint)&&
       (s.groveBattle.outcome===undefined||['defeat','victory'].includes(s.groveBattle.outcome)))));
@@ -102,6 +107,7 @@ export function decode(raw) {
     typeof s.result.win==='boolean' && str(s.result.message,300)));
   requireValid(Array.isArray(s.log) && s.log.length<=300 && s.log.every(l=>object(l) && date(l.at) && str(l.message,300)));
   requireValid(s.profile || (!s.tasks.length && !Object.keys(s.grants).length && !s.spent && !s.seconds && !s.timer && !s.battle && !s.result && !s.log.length && !s.groups.length && !s.rest.length && !Object.keys(s.diary).length));
+  pinLegacyStage(s);
   return s;
 }
 export function read(storage) {
@@ -161,6 +167,14 @@ export function write(storage,state) {
     try{before=decode(raw);}catch{}
     if(before?.profile&&!before.equipmentOrders){
       try{storage.setItem(PRE_EQUIPMENT_BACKUP,raw);}
+      catch(error){if(error.name!=='QuotaExceededError')throw error;}
+    }
+  }
+  if(raw!==null&&(state.dao||state.realm?.stage!==undefined)&&storage.getItem(PRE_DAO_BACKUP)===null){
+    let before;
+    try{before=JSON.parse(raw);decode(raw);}catch{before=null;}
+    if(before?.profile&&!before.dao&&before.realm?.stage===undefined){
+      try{storage.setItem(PRE_DAO_BACKUP,raw);}
       catch(error){if(error.name!=='QuotaExceededError')throw error;}
     }
   }

@@ -140,3 +140,9 @@ Tới **Sạp hàng** để mua Thanh Y hoặc **Lò rèn** để mua Hắc Thi�
 **Khu tu luyện** có Tĩnh Vân Ngọc cho nhân vật đã nhập Luyện Khí và ổn định Nhịp Tĩnh Vân bên cầu. Ngọc kéo dài Linh Khí Hộ Thể. **Cài đặt → Tải bản trước trang bị 0.3.8** lấy bản trước giao dịch trang bị mới đầu tiên nếu trình duyệt đã lưu được bản sao.
 
 [Trang bị, kiểm thử và cách nghiệm thu 0.3.8](RELEASE_0.3.8.md)
+
+## Tu đạo 0.3.9
+
+Mở **Nhân vật → Công pháp**, hoặc hỏi Người giữ đèn về Dẫn Khí Quyết. Đọc điều kiện học, chọn công pháp rồi vận chuyển trước khi Bế quan hoặc xuất phát. **Võ học** hiện dấu luyện và hiệu ứng từng bậc. Sau Ngộ Linh, mở **Cảnh giới → Mở nghi thức Khai Mạch** để xem điều kiện bậc tiếp theo.
+
+[Cách chơi và nghiệm thu 0.3.9](RELEASE_0.3.9.md) · [Nguyên tắc dự án](PROJECT_RULES.md) · [Trạng thái dự án](PROJECT_STATE.md)
