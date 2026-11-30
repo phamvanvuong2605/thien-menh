@@ -1,0 +1,110 @@
+{
+  "weldedCopy": [
+    {
+      "distance": 1e-06,
+      "vertices": 165011,
+      "faces": 225000,
+      "components": 261,
+      "largestComponents": [
+        163970,
+        14,
+        9,
+        9,
+        8,
+        7,
+        7,
+        7
+      ],
+      "boundaryEdges": 145700,
+      "overconnectedEdges": 0
+    },
+    {
+      "distance": 1e-05,
+      "vertices": 146005,
+      "faces": 225000,
+      "components": 52,
+      "largestComponents": [
+        145810,
+        9,
+        7,
+        6,
+        6,
+        5,
+        5,
+        5
+      ],
+      "boundaryEdges": 101234,
+      "overconnectedEdges": 0
+    },
+    {
+      "distance": 0.0001,
+      "vertices": 117403,
+      "faces": 224991,
+      "components": 1,
+      "largestComponents": [
+        117403
+      ],
+      "boundaryEdges": 18462,
+      "overconnectedEdges": 111
+    }
+  ],
+  "rig": {
+    "blender": "4.3.2",
+    "blendBytes": 43025195,
+    "bones": 53,
+    "weaponSocket": "hand_r",
+    "testedWristAnglesDegrees": [
+      -40.11,
+      -20.05,
+      20.05,
+      40.11
+    ],
+    "weaponLocalMatrixMaxError": 2.3096799850463867e-07,
+    "packedTextures": [
+      "brown_eye.png.001",
+      "eyebrow001.png",
+      "eyelashes01.png",
+      "long01_diffuse.png",
+      "quatrefoil_jacquard_fabric_disp_1k.jpg",
+      "quatrefoil_jacquard_fabric_rough_1k.jpg",
+      "terlenka_diff_1k.jpg",
+      "terlenka_nor_gl_1k.jpg",
+      "texture_pbr_20250901",
+      "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+      "texture_pbr_20250901_normal",
+      "young_lightskinned_male_diffuse3.png"
+    ],
+    "meshObjects": 71,
+    "animationClips": 0
+  },
+  "donorSections": [
+    {
+      "part": "G1b · Mặt, tai và UV Fab",
+      "triangles": 12378,
+      "vertices": 8491,
+      "uv": 1,
+      "maxWeightError": 2.9802322387695312e-08,
+      "drivenBy": "head",
+      "angleDegrees": 15.47,
+      "verticesMoved": 8470,
+      "maxMovementM": 0.031715
+    },
+    {
+      "part": "G1b · Tà lót và nếp vải Fab",
+      "triangles": 42873,
+      "vertices": 27910,
+      "uv": 1,
+      "maxWeightError": 4.470348358154297e-08,
+      "drivenBy": "thigh_l",
+      "angleDegrees": 15.47,
+      "verticesMoved": 17241,
+      "maxMovementM": 0.1083
+    }
+  ],
+  "gameRegression": {
+    "tests": 189,
+    "pass": 189,
+    "fail": 0
+  },
+  "artGate": "Chưa đạt chuẩn tạo hình để sản xuất hoạt ảnh."
+}

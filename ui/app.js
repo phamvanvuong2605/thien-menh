@@ -12,7 +12,7 @@ import {explorationPlaces} from '../game/content.js';
 import {mountGroveWalk} from './grove/walk.js';
 import {realmRank} from '../game/realms.js';
 import {realmReel,realmRite} from './realms.js';
-import {groveRemedyCount,groveSetup} from './grove/setup.js';
+import {graphicsTrialEnabled,groveRemedyCount,groveSetup} from './grove/setup.js';
 import {mountGrove} from './grove/scene.js';
 import {activeWeapon,character} from '../game/character.js';
 import {bagKinds,bagSorts} from './bag.js';
@@ -286,9 +286,14 @@ function mountGroveView(){
   try{
     grove=mountGrove(main.querySelector('.grove-world'),{
       ...setup,...persistence,
-      style:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:outfitOf(state.profile),
+      style:setup.graphics?0:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:setup.graphics?'swordrobe':outfitOf(state.profile),
       blocked:()=>dialog.open||worldDialog.open,
       onGesture:()=>sound(true),onCue:cue,
+      onRepeat:setup.graphics?()=>{
+        pathTrial={...trial,id:crypto.randomUUID()};
+        groveId=null;
+        render();
+      }:undefined,
       onLeave:trial?leavePathTrial:outcome=>dispatch({type:'groveLeave',id},!practice&&outcome==='defeat'?'home':leaveTo)
     });
     window.scrollTo(0,0);
@@ -299,8 +304,8 @@ function mountGroveView(){
     else void dispatch({type:'groveLeave',id},'map');
   }
 }
-function enterPathTrial(path,kind,lesson=false){
-  pathTrial={id:crypto.randomUUID(),path,kind,returnTo:screen,lesson};
+function enterPathTrial(path,kind,lesson=false,graphics){
+  pathTrial={id:crypto.randomUUID(),path,kind,returnTo:screen,lesson,graphics};
   if(dialog.open)dialog.close();
   if(worldDialog.open)worldDialog.close();
   openPanel='';
@@ -549,6 +554,10 @@ document.addEventListener('click',async event=>{
         state.battle||state.groveBattle||!Object.hasOwn(cultivationTracks,id))return;
       if(!Object.hasOwn(groveEncounters,profileUI.arena))return;
       return enterPathTrial(id,profileUI.arena);
+    case 'path-trial-gr':
+      if(!graphicsTrialEnabled()||button.disabled||screen==='grove'||!worldDialog.open||openPanel!=='character'||
+        state.battle||state.groveBattle)return;
+      return enterPathTrial('sword','patrol',false,{mode:'gr',zoom:'duel'});
     case 'dao-visit':
       if(screen==='grove')return;
       if(['forge','shrine'].includes(target)&&button.closest('[data-gear-site]')?.dataset.gearSite===target){

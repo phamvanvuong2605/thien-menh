@@ -1,0 +1,104 @@
+{
+  "file": "tj.glb",
+  "blender": "4.3.2",
+  "bytes": 37018624,
+  "sha256": "1d701d6a6b8ac2a5e52ef8ac1ba93a82c1f0af8548f0c0e56f7a6104c1884ad4",
+  "meshObjects": 1,
+  "triangles": 225000,
+  "referenceBoneCount": 53,
+  "meshes": [
+    {
+      "name": "node_0",
+      "dimensionsM": [
+        0.9916527271270752,
+        1.1646366119384766,
+        0.21995718777179718
+      ],
+      "vertices": 225052,
+      "faces": 225000,
+      "triangles": 225000,
+      "quadFaces": 0,
+      "topology": {
+        "components": 14684,
+        "largestComponents": [
+          3469,
+          2799,
+          2765,
+          2669,
+          2520,
+          2499,
+          2402,
+          2006,
+          1857,
+          1790,
+          1730,
+          1625
+        ],
+        "boundaryEdges": 199956,
+        "overconnectedEdges": 0,
+        "looseVertices": 0
+      },
+      "uvLayers": [
+        "UVMap"
+      ],
+      "materials": [
+        "Material.002"
+      ],
+      "rigBindings": [],
+      "boneParent": null,
+      "deformGroups": 0,
+      "weightedVertices": 0,
+      "nonNormalizedWeightedVertices": 0,
+      "maxInfluences": 0
+    }
+  ],
+  "rigs": [],
+  "materials": [
+    {
+      "name": "Material.002",
+      "principledInputs": {
+        "Principled BSDF": [
+          "Base Color",
+          "Metallic",
+          "Roughness",
+          "Normal"
+        ]
+      },
+      "images": [
+        "texture_pbr_20250901",
+        "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+        "texture_pbr_20250901_normal"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "texture_pbr_20250901",
+      "size": [
+        4096,
+        4096
+      ],
+      "colorSpace": "sRGB",
+      "packed": true
+    },
+    {
+      "name": "texture_pbr_20250901_metallic-texture_pbr_20250901_roughness",
+      "size": [
+        4096,
+        4096
+      ],
+      "colorSpace": "Non-Color",
+      "packed": true
+    },
+    {
+      "name": "texture_pbr_20250901_normal",
+      "size": [
+        4096,
+        4096
+      ],
+      "colorSpace": "Non-Color",
+      "packed": true
+    }
+  ],
+  "animationActions": []
+}

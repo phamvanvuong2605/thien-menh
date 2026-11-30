@@ -1,0 +1,113 @@
+import {picture} from '../world/artwork.js';
+import {swordArt,swordCell} from '../world/sword-art.js';
+import {paintedBlades} from './gr-blades.js';
+
+const grArt=name=>picture('/assets/sword/gr-'+name+'.webp');
+export const warmGraphicsRobe=()=>Object.keys(paintedBlades).map(grArt);
+const cel=(sheet,index,blade,attach=false)=>({sheet,index,blade,attach});
+const authored=(name,index)=>cel(name,index,paintedBlades[name][index]);
+const oldCombat=(index,blade)=>cel('combat',index,blade);
+const frontGuard=authored('move',0), rearGuard=authored('move',3);
+const guard=[frontGuard,rearGuard];
+const run=[
+  [cel('world',5,[176,193,72,236],true),authored('move',1),cel('world',6,[172,183,57,226],true),authored('move',2)],
+  [cel('motion',4,[205,169,90,215],true),authored('move',4),cel('motion',5,[197,164,79,209],true),authored('move',5)],
+];
+const frontSweep=authored('action',0), frontHit=authored('action',1), frontCut=authored('action',2);
+const rearDraw=authored('rear',0), rearHit=authored('rear',1), rearHigh=authored('rear',2);
+const rearCut=authored('rear',3), rearRecover=authored('rear',5);
+const strikes=[
+  [
+    [oldCombat(1,[163,192,86,214]),frontSweep,frontHit,oldCombat(3,[257,248,364,322]),frontGuard],
+    [oldCombat(4,[205,115,330,82]),frontSweep,oldCombat(5,[317,141,419,138]),frontCut,oldCombat(6,[227,150,327,143])],
+    [oldCombat(7,[289,70,150,16]),frontSweep,frontCut,oldCombat(8,[286,239,392,318]),oldCombat(9,[222,163,347,119])],
+  ],
+  [
+    [rearDraw,rearRecover,rearHit,rearCut,rearGuard],
+    [rearRecover,rearDraw,rearHit,rearCut,rearRecover],
+    [rearHigh,rearRecover,rearCut,rearHit,rearGuard],
+  ],
+];
+const dodge=[
+  [authored('action',3),authored('action',4),cel('motion',1),authored('action',5)],
+  [rearDraw,authored('rear',4),authored('rear',4),rearRecover],
+];
+const clamp=value=>Math.min(1,Math.max(0,value));
+
+export function graphicsRobeCel(hero,time,outcome,engaged,sample=hero){
+  if(outcome||hero.hit>time&&!hero.action&&!hero.dash)return null;
+  const facing=hero.rear??(hero.face.y<0);
+  const side=Number(facing);
+  if(hero.dash){
+    const progress=clamp((time-hero.dash.start)/(hero.dash.end-hero.dash.start));
+    return {frame:dodge[side][progress<.17?0:progress<.52?1:progress<.73?2:3],dodge:true};
+  }
+  const action=hero.action;
+  if(action){
+    if(action.id!=='strike')return null;
+    const frames=strikes[side][action.index];
+    const wind=clamp((time-action.start)/(action.impact-action.start));
+    const recovery=clamp((time-action.impact)/(action.end-action.impact));
+    const phase=action.resolved?(recovery<.22?2:recovery<.66?3:4):wind<.58?0:1;
+    return {frame:frames[phase],trail:phase===1&&wind>.70?[frames[0],frames[1],wind]:
+      phase===2?[frames[1],frames[2],1-recovery/.33]:phase===3&&recovery<.38?[frames[2],frames[3],1-recovery/.44]:null};
+  }
+  if(hero.move&&hero.running){
+    const frame=Math.floor((sample.gait??hero.gait)/(Math.PI/4))%4;
+    return {frame:run[side][frame]};
+  }
+  if(engaged&&!hero.move)return {frame:guard[side]};
+  return null;
+}
+
+export const graphicsHeroHeight=101;
+const factor=graphicsHeroHeight/swordCell.h;
+const point=(x,y)=>[(x-swordCell.w/2)*factor,(y-(swordCell.h-6))*factor];
+function edge(frame){
+  const [hx,hy,tx,ty]=frame.blade;
+  return {hand:point(hx,hy),tip:point(tx,ty)};
+}
+function jian(ctx,frame){
+  const {hand:[hx,hy],tip:[tx,ty]}=edge(frame);
+  const angle=Math.atan2(ty-hy,tx-hx),length=Math.hypot(tx-hx,ty-hy);
+  ctx.save();ctx.translate(hx,hy);ctx.rotate(angle);
+  const steel=ctx.createLinearGradient(0,-1.5,0,1.5);
+  steel.addColorStop(0,'#eff8ee');steel.addColorStop(.54,'#a5b5aa');steel.addColorStop(1,'#556454');
+  ctx.fillStyle=steel;ctx.beginPath();ctx.moveTo(3,-1.15);ctx.lineTo(length-3,-.6);ctx.lineTo(length,0);
+  ctx.lineTo(length-3,.62);ctx.lineTo(3,1.15);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#d3ac6a';ctx.fillRect(1.8,-2.9,1.65,5.8);
+  ctx.fillStyle='#3b4235';ctx.fillRect(-4,-.9,5.8,1.8);
+  ctx.restore();
+}
+
+export function drawBladeTrail(ctx,trail,full){
+  if(!trail||!trail[0].blade||!trail[1].blade)return;
+  const [a,b,opacity]=trail;
+  const {hand:ah,tip:at}=edge(a),{hand:bh,tip:bt}=edge(b);
+  const mx=(at[0]+bt[0])*.5+(bt[0]-bh[0])*.16,my=(at[1]+bt[1])*.5+(bt[1]-bh[1])*.16;
+  ctx.save();ctx.globalAlpha*=Math.max(0,opacity)*.72;
+  if(full){
+    const jade=ctx.createLinearGradient(...bh,...bt);
+    jade.addColorStop(0,'#719b8300');jade.addColorStop(.65,'#a3e3c441');jade.addColorStop(1,'#deefd1a5');
+    ctx.fillStyle=jade;ctx.beginPath();ctx.moveTo(...at);ctx.quadraticCurveTo(mx,my,...bt);
+    ctx.lineTo(bh[0]+(bt[0]-bh[0])*.48,bh[1]+(bt[1]-bh[1])*.48);
+    ctx.quadraticCurveTo((ah[0]+bh[0])*.5,(ah[1]+bh[1])*.5,...at);ctx.fill();
+  }
+  ctx.strokeStyle='#e7f9d9';ctx.lineWidth=.92;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(...at);ctx.quadraticCurveTo(mx,my,...bt);ctx.stroke();ctx.restore();
+}
+
+export function drawGraphicsRobe(ctx,{frame,trail},mirror,{animated,full},ghost=false){
+  const art=Object.hasOwn(paintedBlades,frame.sheet)?grArt(frame.sheet):swordArt(frame.sheet);
+  const {w,h}=swordCell,columns=frame.sheet==='combat'?4:3;
+  ctx.save();if(mirror)ctx.scale(-1,1);
+  if(!ghost&&animated)drawBladeTrail(ctx,trail,full);
+  if(frame.attach)jian(ctx,frame);
+  ctx.drawImage(art,frame.index%columns*w,Math.floor(frame.index/columns)*h,w,h,
+    -w/2*factor,-(h-6)*factor,w*factor,h*factor);
+  ctx.restore();
+}
+
+export function graphicsGhost(face){
+  return {frame:dodge[Number(face.y<-.28)][1]};
+}

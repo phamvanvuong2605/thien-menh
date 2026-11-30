@@ -1,0 +1,102 @@
+{
+  "blender": "4.3.2",
+  "blendBytes": 9830623,
+  "bones": 53,
+  "weaponSocket": "hand_r",
+  "testedWristAnglesDegrees": [
+    -40.11,
+    -20.05,
+    20.05,
+    40.11
+  ],
+  "weaponLocalMatrixMaxError": 9.685754776000977e-08,
+  "packedTextures": [
+    "brown_eye.png.001",
+    "eyebrow001.png",
+    "eyelashes01.png",
+    "long01_diffuse.png",
+    "young_lightskinned_male_diffuse3.png"
+  ],
+  "meshObjects": 51,
+  "animationClips": 0,
+  "visuals": {
+    "back.png": {
+      "size": [
+        640,
+        800
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        640,
+        800
+      ],
+      "bytes": 795502
+    },
+    "front.png": {
+      "size": [
+        640,
+        800
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        640,
+        800
+      ],
+      "bytes": 829800
+    },
+    "portrait.png": {
+      "size": [
+        640,
+        800
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        640,
+        800
+      ],
+      "bytes": 828236
+    },
+    "sprite-rear.png": {
+      "size": [
+        384,
+        384
+      ],
+      "alphaBounds": [
+        117,
+        15,
+        251,
+        328
+      ],
+      "bytes": 133004
+    },
+    "sprite.png": {
+      "size": [
+        384,
+        384
+      ],
+      "alphaBounds": [
+        133,
+        20,
+        267,
+        355
+      ],
+      "bytes": 143926
+    },
+    "three-quarter.png": {
+      "size": [
+        640,
+        800
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        640,
+        800
+      ],
+      "bytes": 826804
+    }
+  }
+}

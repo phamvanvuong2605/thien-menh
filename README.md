@@ -160,3 +160,15 @@ Bãi trúc chờ tải nền và hoạt ảnh rồi mới nhận điều khiển
 ## Kiếm đạo 0.4.1
 
 Vào **Hồ sơ nhân vật → Vấn Đạo → Kiếm đạo** để thử năm võ học. Chọn **Xem Thanh Phong Kiếm Bào** để xem ngoại trang Thanh Vân. [Phím điều khiển, truyền thừa và nghiệm thu](RELEASE_0.4.1.md)
+
+## Xưởng hoạt ảnh độc lập
+
+Nguyên mẫu Blender đối chiếu atlas Canvas 2D với GLB trên Babylon.js. [Mở hướng dẫn xưởng hoạt ảnh](toolchain/README.md)
+
+Mẫu duyệt Thanh Vân 0.4.1-G1 có tệp Blender và ảnh đối chiếu ở nhiều góc. [Xem mốc tạo hình Thanh Vân](toolchain/THANH_VAN_G1.md)
+
+[Bãi thử G1c có điều khiển trong Thanh Trúc Lâm](toolchain/THANH_VAN_G1C.md) đối chiếu cùng một rig và bốn động tác ở ba mức camera.
+
+## Bản thử đồ họa 0.4.1-GR
+
+Chạy `npm run dev -- --port 4197`, mở [bản thử cục bộ](http://127.0.0.1:4197/?gr=1), vào **Nhân vật → Vấn Đạo → Kiếm đạo → So sánh đồ họa GR**. [Hướng dẫn, ảnh và gameplay](GRAPHICS_RENAISSANCE.md)

@@ -1,0 +1,21 @@
+{
+  "name": "thien-menh-toolchain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assets": "python3 pipeline/build.py",
+    "build": "node lab/build.mjs",
+    "preview": "node lab/serve.mjs",
+    "test": "node lab/verify.mjs",
+    "build:g1c": "node g1c/build.mjs",
+    "preview:g1c": "node g1c/serve.mjs",
+    "test:g1c": "node g1c/verify.mjs"
+  },
+  "dependencies": {
+    "@babylonjs/core": "9.38.0",
+    "@babylonjs/loaders": "9.38.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.65.1"
+  }
+}

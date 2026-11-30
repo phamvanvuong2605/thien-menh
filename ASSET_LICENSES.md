@@ -120,3 +120,29 @@
 
 - `assets/sword/teal-*.webp` và `assets/grove/teal-flash.webp` do OpenAI Image Generation tạo cho dự án từ hình Thanh Vân đã có. Các atlas được đóng WebP và căn theo chân. [Điều khoản sử dụng ảnh tạo sinh](https://openai.com/policies/terms-of-use/)
 - Biểu tượng Kiếm kích và Kinh Hồng được vẽ cho bộ SVG của dự án. Âm Kinh Hồng được tổng hợp qua Web Audio.
+
+## Xưởng hoạt ảnh độc lập
+
+- RobotExpressive và các clip gốc dùng trong xưởng có giấy phép CC0. Tác giả là Tomás Laulhé (Quaternius), có chỉnh sửa của Don McCurdy. Phần kiếm và các hiệu chỉnh động tác được thực hiện cho nguyên mẫu Thiên Mệnh. [Tệp nguồn, mã băm và quyền sử dụng](toolchain/asset-library/catalog.json)
+
+## Thanh Vân 0.4.1-G1
+
+- Cơ thể, morph và rig `game_engine` từ MPFB 2.0.18. Da, mắt, tóc, lông mày và lông mi từ MakeHuman System Assets. Các nguồn đã dùng mang giấy phép CC0. Kiếm bào, đường viền, giày, đai, trâm và trường kiếm là phần làm cho mẫu Thiên Mệnh. [Nguồn và mã băm](toolchain/asset-library/catalog.json)
+
+## Thanh Vân 0.4.1-G1a
+
+- Bốn bản đồ vải 1K từ Terlenka và Quatrefoil Jacquard Fabric dùng trong mẫu Blender G1a. Ảnh do colormass thực hiện, xử lý bởi Rico Cilliers. Poly Haven phát hành theo CC0. [Terlenka](https://polyhaven.com/a/terlenka) · [Quatrefoil Jacquard Fabric](https://polyhaven.com/a/quatrefoil_jacquard_fabric) · [Mã băm tệp nguồn](toolchain/asset-library/catalog.json)
+
+## Thanh Vân 0.4.1-G1b
+
+- **Ancient Chinese Scholar Male Character** của WANG MING artModels. Fab ghi giấy phép Creative Commons Attribution (CC BY) trong cả trang tài sản và hộp tải. Mẫu G1b cắt vùng mặt và tà lót từ GLB gốc, chỉnh tỷ lệ và tông vải, giữ UV rồi gắn trọng số vào rig Thanh Vân. [Tài sản gốc](https://www.fab.com/listings/2549154a-a3dc-444a-89e7-125157b58980) · [Điều khoản giấy phép](https://creativecommons.org/licenses/#licenses-40) · [Mã băm tệp](toolchain/asset-library/catalog.json)
+
+## 0.4.1-G1c · Bãi thử chuyển động
+
+- **Low-Poly Samurai – Trial Pack v1.1.1** của Oedo TIME! cung cấp nhân vật, y phục, rig, katana, texture và hoạt ảnh chạy. Điều khoản đóng trong ZIP cho phép chỉnh sửa và sử dụng trong game. Tệp mô hình gốc và đã sửa được lưu riêng theo hạn chế phát tán của tác giả. [Trang tải và giấy phép](https://oedo-time.itch.io/free-3d-model-low-poly-samurai-trial-pack-with-run-animation)
+- **Universal Animation Library** và **Universal Animation Library 2**, bản Standard của Quaternius, cung cấp `Sword_Idle`, `Sword_Attack` và `Sword_Dash`. Cả hai tải từ trang tác giả theo CC0 1.0. [UAL 1](https://quaternius.com/packs/universalanimationlibrary.html) · [UAL 2](https://quaternius.com/packs/universalanimationlibrary2.html) · [Mã băm và đường dẫn](toolchain/asset-library/catalog.json)
+
+## 0.4.1-GR · Thanh Phong Kiếm Bào
+
+- `assets/sword/gr-move.webp`, `gr-action.webp` và `gr-rear.webp` được đóng từ ba bảng tư thế tạo cho dự án, tham chiếu trực tiếp sprite Thanh Phong Kiếm Bào 0.4.1 của dự án. Bản nguồn RGBA và mã đóng gói được lưu cùng workspace. [Nguồn ảnh](design/gr/source/) · [Mã tạo atlas](tools/gr-atlas.py)
+- Hình vẽ động của Kiếm Khí, vệt kiếm, lớp ánh sáng và âm thanh GR được làm bằng Canvas và Web Audio trong dự án. Bản thử dùng lại cảnh quan, Thanh Lang và giao diện 0.4.1 theo nguồn đã ghi trước đó.

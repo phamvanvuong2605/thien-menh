@@ -1,0 +1,175 @@
+{
+  "size": 256,
+  "sourceFps": 24,
+  "spriteFps": 12,
+  "anchor": [
+    128.0,
+    201.91
+  ],
+  "camera": {
+    "position": [
+      -6.5,
+      7.2,
+      9.5
+    ],
+    "target": [
+      0,
+      2.1,
+      0
+    ],
+    "scale": 6.65
+  },
+  "hand": "Palm2.R",
+  "clips": {
+    "idle": {
+      "frames": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42,
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64,
+        66,
+        68,
+        70,
+        72,
+        74,
+        76,
+        78
+      ],
+      "endFrame": 80,
+      "loop": true,
+      "swordTravel": 0.07742,
+      "firstCell": 0,
+      "length": 40
+    },
+    "walk": {
+      "frames": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22
+      ],
+      "endFrame": 23,
+      "loop": true,
+      "swordTravel": 1.20914,
+      "firstCell": 40,
+      "length": 12
+    },
+    "run": {
+      "frames": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22
+      ],
+      "endFrame": 23,
+      "loop": true,
+      "swordTravel": 4.11695,
+      "firstCell": 52,
+      "length": 12
+    },
+    "slash": {
+      "frames": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "endFrame": 20,
+      "loop": false,
+      "swordTravel": 2.49445,
+      "firstCell": 64,
+      "length": 11
+    },
+    "dodge": {
+      "frames": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        17
+      ],
+      "endFrame": 17,
+      "loop": false,
+      "swordTravel": 2.82674,
+      "firstCell": 75,
+      "length": 10
+    }
+  },
+  "socketDrift": 1e-08,
+  "glb": {
+    "animations": [
+      "dodge",
+      "idle",
+      "run",
+      "slash",
+      "walk"
+    ],
+    "joints": 43,
+    "swordParent": "Palm2.R",
+    "bytes": 548456
+  },
+  "atlas": {
+    "columns": 8,
+    "frames": 85,
+    "width": 2048,
+    "height": 2816,
+    "bytes": 524096
+  }
+}

@@ -10,11 +10,14 @@ import {createCombatEffects} from './fx-pool.js';
 import {combatFocus} from './framing.js';
 import {createSandboxInput, sandboxDirection} from './sandbox-input.js';
 import {imageStatus,retryPictures} from '../world/artwork.js';
-import {walkableGrove} from '../../game/grove-map.js';
+import {metric,walkableGrove} from '../../game/grove-map.js';
+import {warmGraphicsRobe} from './gr-motion.js';
+import {groveRoster} from './setup.js';
 
 const editable='input,select,textarea,[contenteditable],dialog[open],button,a,summary';
 const sounds={slash:'swing',cleave:'swing',thunder:'thunder',frost:'frost',cast:'gale',hit:'impact',
   hurt:'hurt',ward:'ward','ward-hit':'ward-impact',warning:'threat',phase:'threat',victory:'victory',dash:'dash'};
+const graphicsSounds={slash:'gr-swing',hit:'gr-contact',cast:'gr-wave','flash-focus':'gr-focus',dash:'gr-dash'};
 const keyId=event=>event.code&&event.code!=='Unidentified'?event.code:event.key?.toLowerCase();
 import {baseSlots,defaultGroveAuto} from '../../game/martial.js';
 const escapeText=error=>String(error?.message??error);
@@ -38,8 +41,14 @@ function foeTell(foe,time){
 
 export function mountGrove(root,options){
   const {stats,kind,practice,expedition,isolatedTrial,martial,style,outfit,blocked,onGesture,onSpend,onDefeat,onLeave,onCue,
-    onWound,onFinish,onRemedy}=options;
+    onWound,onFinish,onRemedy,graphics,onRepeat}=options;
   const f=createGroveFight(stats,kind);
+  const roster=groveRoster(kind,graphics);
+  if(graphics){
+    f.foes=f.foes.filter(foe=>roster.includes(foe.id));
+    targetGrove(f,'wolf');
+    root.dataset.graphics=graphics.mode;
+  }
   const skillKeys=Object.fromEntries((martial?.slots??baseSlots).map((id,index)=>[String(index+1),id]).filter(([,id])=>id));
   skillKeys[' ']='dash';
   const settings=martial?.auto??defaultGroveAuto;
@@ -68,6 +77,7 @@ export function mountGrove(root,options){
   const input=createSandboxInput(),effects=createCombatEffects();
   const fx=effects.active;
   const unrecorded=new Set(),awards=new Map(),lastSound=new Map();
+  const audibleSwings=new WeakSet();
   const wounds=[];
   const remedyButton=display('remedy');
   let remedies=options.remedies??0,woundSequence=0,writing,finished=false,healing=false,saveBlocked=false,outcomeAt=0,lastFrame;
@@ -75,7 +85,8 @@ export function mountGrove(root,options){
   let artState='loading',startedLoading,pictures;
   function loadArt(failed=[]){
     retryPictures(failed);
-    pictures=warmGrove(style,outfit,false,kind,false,f.integrated,f.path?.id==='sword');
+    pictures=warmGrove(style,outfit,false,kind,false,f.integrated,f.path?.id==='sword',roster);
+    if(graphics)pictures.push(...warmGraphicsRobe());
     startedLoading=undefined;
     artState=root.dataset.art='loading';
     loadProgress.max=pictures.length;
@@ -227,13 +238,29 @@ export function mountGrove(root,options){
   function click(event){
     const button=event.target.closest('button');
     if(!button)return;
-    const {groveSkill,groveTarget,groveAuto,groveBack,groveRemedy}=button.dataset;
+    const {groveSkill,groveTarget,groveAuto,groveBack,groveRemedy,groveGraphics,groveZoom,groveRepeat}=button.dataset;
     if(groveBack!==undefined){void leave();return;}
     if(button===retry&&artState==='failed'){
       loadArt(pictures.filter(image=>imageStatus(image)!=='ready'));
       return;
     }
     if(paused()||leaving||healing||saveBlocked)return;
+    if(graphics){
+      if(groveRepeat!==undefined&&f.outcome){onRepeat();return;}
+      if(groveGraphics==='legacy'||groveGraphics==='gr'){
+        graphics.mode=root.dataset.graphics=groveGraphics;
+        for(const choice of root.querySelectorAll('[data-grove-graphics]'))setPressed(choice,choice===button);
+        canvas.focus({preventScroll:true});
+        return;
+      }
+      if(groveZoom!==undefined){
+        graphics.zoom=graphics.zoom==='duel'?'wide':'duel';
+        setPressed(button,graphics.zoom==='duel');
+        setText(button,graphics.zoom==='duel'?'Góc giao chiến':'Góc rộng');
+        canvas.focus({preventScroll:true});
+        return;
+      }
+    }
     if(groveSkill)void skill(groveSkill);
     if(groveTarget){clearInput();takeControl();onGesture();targetGrove(f,groveTarget);}
     if(groveAuto!==undefined){
@@ -338,6 +365,12 @@ export function mountGrove(root,options){
   }
   function readEvents(){
     let progressChanged=false,pathHint='';
+    const renewed=graphics?.mode==='gr',swing=f.hero.action;
+    if(renewed&&swing?.id==='strike'&&!swing.resolved&&!audibleSwings.has(swing)&&
+      f.time>=swing.start+(swing.impact-swing.start)*.70){
+      audibleSwings.add(swing);
+      play('gr-swing');
+    }
     for(const event of takeGroveEvents(f)){
       effects.add(event,clock);
       if(lessonCount){
@@ -348,8 +381,8 @@ export function mountGrove(root,options){
           setText(lessonCount,passed.size+' / '+swordExercises.length);
         }
       }
-      const sound=sounds[event.kind];
-      if(sound)play(sound,sound==='threat'?.42:undefined);
+      const sound=(renewed&&graphicsSounds[event.kind])||sounds[event.kind];
+      if(sound&&!(sound==='gr-swing'&&swing&&audibleSwings.has(swing)))play(sound,sound==='threat'?.42:undefined);
       const {moving,detail}=document.documentElement.dataset;
       if(event.kind==='hit'&&event.heavy&&moving!=='false'&&detail!=='light'){
         const stop={time:f.time,until:clock+.045};
@@ -364,7 +397,7 @@ export function mountGrove(root,options){
         if(target)pathHint='Đã chặn '+event.prevented+' · '+track.cue+' · Kiếm kích '+target.name+'.';
         else{
           pathHint=track.cue+' · '+track.follow;
-          play('gale',.25);
+          play(renewed?'gr-focus':'gale',.25);
         }
       }
       if(event.kind==='sword-miss')pathHint='Kiếm kích đánh hụt. Mất một nhịp Kiếm Thế nếu đang có.';
@@ -438,17 +471,24 @@ export function mountGrove(root,options){
         if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
         if(canvas.width&&canvas.height){
           ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
+          const renewed=graphics?.mode==='gr';
           const impact=full&&animated&&combatShake!=='false'&&fx.find(event=>['hit','hurt'].includes(event.kind)&&event.heavy&&clock-event.stamp<.20);
-          const kick=impact?Math.sin((clock-impact.stamp)*85)*3*(1-(clock-impact.stamp)/.20):0;
+          const kick=impact?Math.sin((clock-impact.stamp)*85)*(renewed?1.25:3)*(1-(clock-impact.stamp)/.20):0;
           const hero=timing.sample(f.hero);
           const focus=animated?combatFocus(f,hero):hero;
+          if(graphics&&width<560&&f.foes[0]?.hp){
+            const wolf=timing.sample(f.foes[0]);
+            if(metric(hero,wolf)<390){
+              focus.x=hero.x+(wolf.x-hero.x)*.46;
+            }
+          }
           follow??=focus;
           const smoothing=animated?1-Math.exp(-dt*13):1;
           follow.x+=(focus.x-follow.x)*smoothing;
           follow.y+=(focus.y-follow.y)*smoothing;
-          const zoom=f.kind==='king'||width<700?1:1.09;
+          const zoom=graphics?.zoom==='duel'?(width<560?1.04:width<900?1.28:1.54):f.kind==='king'||width<700?1:1.09;
           camera=groveCamera(width,height,follow,kick,zoom,.59);
-          drawGrove(ctx,width,height,camera,f,{style,outfit},fx,clock,{full,animated,aim,restrained:f.integrated,
+          drawGrove(ctx,width,height,camera,f,{style,outfit},fx,clock,{full,animated,aim,graphics:renewed,restrained:f.integrated,
             sample:entity=>timing.sample(entity),
             poseTime:entity=>{const stop=stops.get(entity===f.hero?null:entity.id);
               return stop&&clock<stop.until?stop.time:f.outcome?f.time+clock-outcomeAt:timing.time();}

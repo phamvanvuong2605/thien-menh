@@ -1,0 +1,7 @@
+.blender-config/
+preview/
+preview-g1c/
+__pycache__/
+asset-library/source/private/
+.venv/
+.npm-cache/

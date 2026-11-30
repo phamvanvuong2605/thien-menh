@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thử chuyển động · Thanh Trúc Lâm</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="edition">Thiên Mệnh · Xưởng hoạt ảnh G1c</p>
+      <h1>Thử chuyển động</h1>
+    </div>
+    <p class="model">Mẫu thử samurai của Oedo TIME!</p>
+  </header>
+  <div class="tools">
+    <div class="options" role="group" aria-label="Trình kết xuất">
+      <button type="button" data-view="canvas" aria-pressed="true">Canvas 2.5D</button>
+      <button type="button" data-view="babylon" aria-pressed="false" disabled>Babylon.js 3D</button>
+    </div>
+    <div class="options" role="group" aria-label="Camera tại 1280 pixel">
+      <button type="button" data-height="92" aria-pressed="false">Rộng · 92 px</button>
+      <button type="button" data-height="132" aria-pressed="true">Vừa · 132 px</button>
+      <button type="button" data-height="168" aria-pressed="false">Gần · 168 px</button>
+    </div>
+  </div>
+  <section class="viewport" aria-label="Thanh Trúc Lâm">
+    <canvas id="grove" width="1280" height="720" aria-label="Bãi thử Thanh Trúc Lâm"></canvas>
+    <span class="place">Thanh Trúc Lâm</span>
+    <span id="action" class="action" aria-live="polite">Đang nạp</span>
+  </section>
+  <p id="notice" role="status">Đang nạp nhân vật và cảnh…</p>
+  <div class="controls" aria-label="Điều khiển">
+    <span class="keyboard"><kbd>WASD</kbd> hoặc <kbd>↑ ↓ ← →</kbd> chạy</span>
+    <div class="options directions" role="group" aria-label="Chạy">
+      <button type="button" data-key="ArrowLeft" aria-label="Trái">←</button>
+      <button type="button" data-key="ArrowUp" aria-label="Lên">↑</button>
+      <button type="button" data-key="ArrowDown" aria-label="Xuống">↓</button>
+      <button type="button" data-key="ArrowRight" aria-label="Phải">→</button>
+    </div>
+    <button type="button" data-move="slash">Chém <kbd>J</kbd></button>
+    <button type="button" data-move="dodge">Né <kbd>Space</kbd></button>
+    <button type="button" id="reset">Về điểm đầu</button>
+  </div>
+  <p class="legend">Vùng tô đỏ là tầm đòn mẫu của Thanh Lang để đối chiếu không gian né.</p>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

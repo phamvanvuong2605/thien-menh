@@ -428,3 +428,36 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Thanh Phong Kiếm Truyền mở công pháp mới sau lĩnh ngộ. Kiếm Quyết kéo dài hạn Kiếm Thế và tiến triển bằng Bế quan đã xác nhận. Đã kiểm tra mở khóa, thay ngoại hình, đổi đạo, giữ dữ liệu, điều kiện trận và trả về đúng vách đá sau lượt mượn.
 - `npm run build` thành công. Cả 189 kiểm thử đạt ở múi giờ mặc định và Asia/Bangkok. Hai hồ sơ mô phỏng Phàm Nhân và Luyện Khí vượt qua ba lượt thử ở mức linh lực thường và 0. Đối chứng chuyển động khớp 0.4.0a. [Hướng dẫn và số đo 0.4.1](RELEASE_0.4.1.md)
 - Relay Sites Preview vẫn hết thời gian chờ ở cổng 4173. Cảm giác điều khiển, hiệu năng thiết bị thật và bản quay gameplay còn chờ nghiệm thu trên trình duyệt.
+
+## Xưởng hoạt ảnh độc lập
+
+- Dựng thư viện nguồn, bản Blender chỉnh sửa được và bản xuất cho game. Hai phương án thử dùng cùng rig 43 khớp, kiếm ở khớp `Palm2.R` và năm clip. Đã tái tạo GLB và atlas WebP 85 khung từ CLI Blender.
+- Chromium WebGL 2 qua SwiftShader đã tải trang cục bộ, chạy cả hai bản dựng, kiểm tra pha chuyển, điểm nắm kiếm, điều khiển và bố cục 390 px. Cần thêm kiểm tra GPU và điện thoại thật trước khi tích hợp. [Báo cáo và bằng chứng](toolchain/REPORT.md)
+
+## 0.4.1-G1 · Thanh Vân, mốc A
+
+- Đã đối chiếu nguồn Sketchfab, Fab và MPFB. Dựng mẫu Blender từ lưới người và rig MakeHuman CC0 với gương mặt tùy chỉnh, tóc, kiếm bào và trường kiếm riêng. Lưu tệp nguồn tự chứa texture, mã dựng lại, ảnh cận mặt, ba góc toàn thân và hai góc sprite tĩnh.
+- Đã mở lại tệp không cần MPFB và thử đổi bốn góc cổ tay. Kiếm giữ nguyên điểm gắn `hand_r`. Bộ 189 kiểm thử hồi quy của bản game đạt. Mốc A còn thiếu độ giống Thanh Vân, dáng vai và độ rủ vải so với mẫu 0.4.1. Chưa sản xuất clip hoặc tích hợp. [Ảnh và điểm tiếp tục](toolchain/THANH_VAN_G1.md)
+
+## 0.4.1-G1a · Tạo hình và nguồn tài sản
+
+- Refitting từ G1 cho ra mẫu Blender riêng với gương mặt chỉnh bằng shape key, búi tóc, tà áo lệch vai và bốn bản đồ vải 1K CC0 của Poly Haven. Đã đối chiếu tĩnh bằng Canvas Thanh Trúc Lâm ở camera chuẩn và ×1,5. Bộ 189 kiểm thử hồi quy của 0.4.1 đạt.
+- Giữ mốc A vì mặt, tóc và đường áo vẫn thiếu chất lượng để sản xuất. Đã lưu URL, hình xem trước, giá và điều kiện tải của các nguồn xem xét. Mẫu GLB công khai của TRELLIS.2 đã nhập Blender và xác nhận cần retopology, tách lớp, rig và skin để áp dụng kiểu quy trình đó cho Thanh Vân. [Tài sản, ảnh và điều kiện tiếp tục](toolchain/THANH_VAN_G1A.md)
+
+## 0.4.1-G1b · Tiếp nhận mẫu thư sinh
+
+- Đã tải `tj.glb` gốc sau xác nhận của người dùng. Blender và Babylon.js cùng đọc 225.000 tam giác, một đối tượng lưới, 0 rig và 0 hoạt ảnh. Tóc, mũ, thân và y phục không có đối tượng tách riêng. [Trang tài sản CC BY](https://www.fab.com/listings/2549154a-a3dc-444a-89e7-125157b58980)
+- Đã thử cắt vùng mặt và tà lót sang tệp G1b riêng, giữ UV và gắn vào rig 53 khớp. Trọng số và điểm gắn kiếm đã qua kiểm tra theo khớp. Đã đối chiếu bốn mẫu ở 85 và 128 px. Mốc tạo hình còn vướng đường nối gáy/cổ, vai và phom tay áo. Chưa phát triển bộ động tác. [Báo cáo, ảnh và tệp Blender](toolchain/THANH_VAN_G1B.md)
+
+## 0.4.1-G1c · Bãi thử hoạt ảnh có điều khiển
+
+- Rà lại Hanfu Hero và bộ áo MetaHuman từ G1b. Dùng mẫu Oedo TIME! hoàn chỉnh và ba clip Quaternius CC0 để xác nhận quy trình miễn phí. Đã xem bốn động tác trong Blender, thay bản lộn thử bằng lướt né để giảm sai khác độ cao khi retarget.
+- Bãi thử dùng cùng một nhân vật, bốn clip, va chạm và cùng renderer cảnh Thanh Trúc Lâm. Có Canvas 2.5D, Babylon.js và ba mức camera. Tài sản mô hình lưu riêng. Trình duyệt so sánh ở địa chỉ loopback. [Báo cáo G1c](toolchain/THANH_VAN_G1C.md)
+- Đã kiểm chứng Chromium ở 92, 132 và 168 px, điều khiển, bốn động tác, nút cảm ứng và so sánh cùng khung giữa Canvas/Babylon. Hồi quy đạt 189/189 và Xưởng cũ đạt kiểm thử riêng. Mẫu chibi được lưu làm đối chứng kỹ thuật. Đã ghi ba lựa chọn bán hiện thực, ưu tiên DiziA và chờ người dùng chọn nguồn. [Danh sách và bằng chứng](toolchain/THANH_VAN_G1C.md#danh-sách-chọn-mô-hình-thanh-vân)
+
+## 0.4.1-GR · Mỹ thuật dẫn dắt công nghệ
+
+- **A.** Chốt Thanh Vân, Thanh Phong Kiếm Bào, Thanh Lang, cảnh Thanh Trúc Lâm và HUD 0.4.1 làm chuẩn. Kế thừa cách so sánh camera, điểm gắn kiếm và phép thử của Xưởng G1c. Tạo ba bảng tư thế từ hình tham chiếu dự án và lưu bản nguồn.
+- **B.** Dựng dáng thủ, chu kỳ chạy trước/sau, ba thức Kiếm kích và né từ atlas bổ sung. Vệt kiếm theo nắm tay và đầu lưỡi, điểm chạm lấy từ engine. Thêm ánh sáng nền, bóng tiếp xúc, Kiếm Khí, tàn ảnh và phản hồi âm thanh riêng cho GR.
+- **C.** Nối nguyên mẫu vào Thử Kiếm đạo với Thanh Vân và một Thanh Lang. Có chuyển 0.4.1/GR trong trận, camera dùng chung và Đấu lại. Lượt thử chỉ dùng bộ nhớ tạm. [Bản thử và cách mở](GRAPHICS_RENAISSANCE.md)
+- **D.** Chromium đã thắng Thanh Lang, đổi 0.4.1/GR trong trận, đấu lại và giữ nguyên bản lưu. Cùng camera thủ kiếm 132,47 px, góc rộng 93,76 px. Hồi quy 189/189. Đầu ra đối chứng chuyển động trùng 0.4.1. [Ảnh và video 35 giây](GRAPHICS_RENAISSANCE.md#c-và-d--bài-thử-chơi-được-và-đối-chiếu)

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Xưởng hoạt ảnh · Thiên Mệnh</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <p class="brand">THIÊN MỆNH</p>
+      <h1>Xưởng hoạt ảnh</h1>
+      <p class="intro">So sánh cùng một nhân vật, thanh kiếm và bộ động tác trên Canvas 2D và Babylon.js.</p>
+    </header>
+    <section class="stage" aria-label="Đối chiếu hình ảnh">
+      <figure>
+        <figcaption><span>Sprite kết xuất</span><small>CANVAS 2D</small></figcaption>
+        <div class="viewport"><canvas id="sprite" width="256" height="256" aria-label="Sprite 2D đang mô phỏng động tác"></canvas></div>
+        <p class="state" id="sprite-state">Đang giải mã atlas</p>
+      </figure>
+      <figure>
+        <figcaption><span>Mô hình thời gian thực</span><small>BABYLON.JS</small></figcaption>
+        <div class="viewport"><canvas id="model" aria-label="Mô hình 3D đang mô phỏng động tác"></canvas></div>
+        <p class="state" id="model-state">Đang giải mã GLB</p>
+      </figure>
+    </section>
+    <section class="transport" aria-label="Phát hoạt ảnh">
+      <div class="motions" role="group" aria-label="Động tác">
+        <button type="button" data-action="idle" aria-pressed="true"><kbd>1</kbd> Đứng</button>
+        <button type="button" data-action="walk" aria-pressed="false"><kbd>2</kbd> Đi bộ</button>
+        <button type="button" data-action="run" aria-pressed="false"><kbd>3</kbd> Chạy</button>
+        <button type="button" data-action="slash" aria-pressed="false"><kbd>4</kbd> Chém</button>
+        <button type="button" data-action="dodge" aria-pressed="false"><kbd>5</kbd> Né</button>
+      </div>
+      <button type="button" id="pause" aria-keyshortcuts="Space">Tạm dừng</button>
+      <label class="timing"><span id="now">Đứng</span><progress id="progress" max="1" value="0" aria-label="Tiến độ động tác"></progress></label>
+      <p id="notice" role="status">Phím 1–5 đổi động tác. Space dừng hoặc tiếp tục.</p>
+    </section>
+  </main>
+</body>
+</html>

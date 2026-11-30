@@ -1,0 +1,188 @@
+{
+  "size": 256,
+  "sourceFps": 24,
+  "hand": "hand.r",
+  "clips": {
+    "idle": {
+      "source": "Sword_Idle",
+      "endFrame": 40,
+      "loop": true,
+      "spriteFps": 6,
+      "floorCorrectionM": [
+        -0.020877,
+        -0.018262
+      ],
+      "frames": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        32,
+        36
+      ],
+      "cell": [
+        54,
+        66,
+        149,
+        133
+      ],
+      "atlas": {
+        "width": 1490,
+        "height": 1064,
+        "bytes": 282608
+      }
+    },
+    "run": {
+      "source": "Samurai_Run",
+      "endFrame": 16,
+      "loop": true,
+      "spriteFps": 12,
+      "floorCorrectionM": [
+        0,
+        0.014447
+      ],
+      "frames": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "cell": [
+        68,
+        52,
+        121,
+        144
+      ],
+      "atlas": {
+        "width": 968,
+        "height": 1152,
+        "bytes": 223568
+      }
+    },
+    "slash": {
+      "source": "Sword_Attack",
+      "endFrame": 37,
+      "loop": false,
+      "spriteFps": 12,
+      "floorCorrectionM": [
+        -0.030004,
+        0.04445
+      ],
+      "frames": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        37
+      ],
+      "cell": [
+        35,
+        47,
+        186,
+        183
+      ],
+      "atlas": {
+        "width": 3720,
+        "height": 1464,
+        "bytes": 565564
+      }
+    },
+    "dodge": {
+      "source": "Sword_Dash",
+      "endFrame": 38,
+      "loop": false,
+      "spriteFps": 12,
+      "floorCorrectionM": [
+        -0.036622,
+        0.069367
+      ],
+      "frames": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38
+      ],
+      "cell": [
+        31,
+        49,
+        193,
+        162
+      ],
+      "atlas": {
+        "width": 3860,
+        "height": 1296,
+        "bytes": 552712
+      }
+    }
+  },
+  "camera": {
+    "position": [
+      0,
+      6.55,
+      5.6
+    ],
+    "target": [
+      0,
+      0.75,
+      0
+    ],
+    "scale": 2.85,
+    "lightLevels": [
+      0.77,
+      1.38,
+      0.52
+    ]
+  },
+  "anchor": [
+    128.0,
+    174.79370880126953
+  ],
+  "joints": 56,
+  "triangles": 3890,
+  "gripDriftM": 1.3801182473333704e-07,
+  "directions": 8,
+  "referencePixels": 126,
+  "glbBytes": 808784,
+  "frames": 464,
+  "atlasBytes": 1624452,
+  "atlasDecodedBytesRGBA": 52596544
+}

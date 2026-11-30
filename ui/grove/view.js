@@ -1,5 +1,5 @@
 import {swordExercises} from '../../game/sword-lesson.js';
-import {groveSetup} from './setup.js';
+import {groveRoster,groveSetup} from './setup.js';
 import {canChallengeGrove} from '../../game/grove-ledger.js';
 import {realmRank} from '../../game/realms.js';
 import {autoModes} from '../../game/grove-auto.js';
@@ -36,13 +36,13 @@ const effectTag=id=>{
   return '<span class="grove-condition" title="'+label+'" data-grove-effect="'+id+'" hidden>'+icon(symbol)+'<span data-grove-effect-name>'+label+'</span><small></small></span>';
 };
 export function grove(s,trial){
-  const {stats:c,martial,practice,kind,remedies}=groveSetup(s,trial);
+  const {stats:c,martial,practice,kind,remedies,graphics}=groveSetup(s,trial);
   const path=cultivationTracks[c.path],origin=s.groveBattle?.origin;
   const returnText=trial?'Về Vấn Đạo':practice?'Rời lượt tập':origin==='sluice'?'Về phiến đá':origin==='trail'?'Về lối dạo':'Về làng';
   const lesson=trial&&c.path==='sword'?'<details class="arena-help arena-sword-lesson"><summary aria-label="Bài luyện kiếm">'+
     '<b data-grove-lesson-count>0 / '+swordExercises.length+'</b></summary><ul>'+
     swordExercises.map(({id,text})=>'<li data-sword-exercise="'+id+'">'+text+'</li>').join('')+'</ul></details>':'';
-  const roster=groveEncounters[kind].foes.map(key=>{
+  const roster=groveRoster(kind,graphics).map(key=>{
     const v=groveEnemies[key];
     return '<button type="button" data-grove-target="'+key+'" aria-pressed="false"><span>'+v.name+'</span>'+
       '<progress aria-label="Sinh mệnh '+v.name+'" value="'+v.hp+'" max="'+v.hp+'"></progress>'+
@@ -61,17 +61,22 @@ export function grove(s,trial){
       '<kbd>'+key+'</kbd>'+(cost?'<small class="arena-cost" aria-hidden="true">'+cost+'</small>':'')+
       '<span data-grove-cooldown aria-hidden="true"></span></button>';
   }).join('');
-  return '<section class="grove-world grove-combat" '+(c.path==='sword'?'data-sword ':'')+'data-art="loading" aria-labelledby="grove-heading"><div class="grove-stage">'+
+  const compare=graphics?'<div class="arena-gr" aria-label="Đối chiếu đồ họa"><div role="group" aria-label="Phiên bản đồ họa">'+
+    '<button type="button" data-grove-graphics="legacy" aria-pressed="'+(graphics.mode==='legacy')+'">0.4.1</button>'+
+    '<button type="button" data-grove-graphics="gr" aria-pressed="'+(graphics.mode==='gr')+'">GR</button></div>'+
+    '<button type="button" data-grove-zoom aria-pressed="'+(graphics.zoom==='duel')+'">'+
+    (graphics.zoom==='duel'?'Góc giao chiến':'Góc rộng')+'</button></div>':'';
+  return '<section class="grove-world grove-combat" '+(c.path==='sword'?'data-sword ':'')+(graphics?'data-gr-trial ':'')+'data-art="loading" aria-labelledby="grove-heading"><div class="grove-stage">'+
     '<canvas data-grove-canvas aria-busy="true" tabindex="0" aria-label="Bãi giao chiến Thanh Trúc Lâm"></canvas>'+
     '<header class="arena-player"><h1 id="grove-heading">'+(trial?'Thử '+path.name:practice?'Luyện tập':kind==='patrol'?'Thanh Trúc Lâm':groveEnemies[kind].name)+'</h1>'+
-    '<div class="grove-vitals"><img src="'+heroSrc(s.profile.avatar,'portrait',outfitOf(s.profile))+'" width="52" height="52" alt="">'+
-    '<div><strong>'+esc(s.profile.name)+'</strong><small class="grove-rank">'+(trial?'Lượt thử · Đồ mượn':practice?'Linh lực mượn':realmRank(s))+'</small>'+
+    '<div class="grove-vitals"><img src="'+heroSrc(graphics?'Thanh Vân':s.profile.avatar,'portrait',graphics?'swordrobe':outfitOf(s.profile))+'" width="52" height="52" alt="">'+
+    '<div><strong>'+esc(graphics?'Thanh Vân':s.profile.name)+'</strong><small class="grove-rank">'+(trial?'Lượt thử · Đồ mượn':practice?'Linh lực mượn':realmRank(s))+'</small>'+
     '<div class="arena-meter"><progress data-grove-hp value="'+c.currentHp+'" max="'+c.hp+'" aria-label="Sinh mệnh"></progress>'+
     '<span data-grove-health>'+c.currentHp+' / '+c.hp+'</span></div>'+
     '<div class="arena-meter"><progress data-grove-spirit-bar value="'+c.spirit+'" max="'+Math.max(1,c.maxSpirit)+'" aria-label="Linh lực"></progress>'+
     '<span data-grove-spirit>'+c.spirit+'</span></div><div data-grove-hero-effects>'+effectTag('ward')+(path?'<small data-grove-path data-track="'+c.path+'" class="arena-path">'+path.name+'</small>':'')+
     (c.path==='sword'?'<small data-grove-chain class="arena-chain" title="Đòn kiếm trúng và đòn phản công tích Kiếm Thế"><span data-grove-chain-count>Kiếm Thế · 0 / 3</span><span aria-hidden="true"><i></i><i></i><i></i></span></small>':'')+'</div></div></div></header>'+
-    '<div class="grove-roster arena-foes" aria-label="Chọn mục tiêu" data-arena-kind="'+kind+'">'+roster+'</div>'+
+    '<div class="grove-roster arena-foes" aria-label="Chọn mục tiêu" data-arena-kind="'+kind+'">'+roster+'</div>'+compare+
     '<div class="grove-utility arena-utility"><button type="button" data-grove-auto title="'+autoModes[(martial.auto??defaultGroveAuto).mode]+
     '" aria-pressed="false"><i></i>Tự chiến<span> Tắt</span></button><button type="button" data-grove-back>'+returnText+'</button>'+
     '<details class="arena-help"><summary aria-label="Cách điều khiển">?</summary><p>WASD hoặc chạm đất để đi, Shift để chạy. Chạm đối thủ hoặc nhấn Q để đổi mục tiêu. '+
@@ -89,6 +94,7 @@ export function grove(s,trial){
     '<button type="button" data-grove-retry hidden>Thử tải lại</button>'+
     '<button type="button" data-grove-back>'+returnText+'</button></div></section></div>'+
     '<div class="grove-result panel" data-grove-result hidden><h2 data-grove-outcome></h2><p data-grove-result-body></p>'+
-    '<button type="button" class="primary" data-grove-back>'+returnText+'</button></div>'+
+    (graphics?'<div class="row-actions"><button type="button" class="primary" data-grove-repeat>Đấu lại</button>':'')+
+    '<button type="button" '+(graphics?'':'class="primary" ')+'data-grove-back>'+returnText+'</button>'+(graphics?'</div>':'')+'</div>'+
     '</div></section>';
 }

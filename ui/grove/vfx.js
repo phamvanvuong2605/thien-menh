@@ -2,6 +2,7 @@ import {metric} from '../../game/grove-map.js';
 import {frostBloom,lightning} from './spell-vfx.js';
 import {statusTime} from '../../game/grove-status.js';
 import {pool} from '../world/lighting.js';
+import {graphicsEvent,graphicsProjectile} from './gr-vfx.js';
 const angle=face=>Math.atan2(face.y*.72,face.x);
 export function duelFootprint(ctx,shape){
   ctx.translate(shape.point.x,shape.point.y);ctx.scale(1,.72);
@@ -192,7 +193,8 @@ export function effectDuration(kind){
   if(kind==='enemy-contact')return .43;
   return ['hit','hurt'].includes(kind)?.64:.32;
 }
-export function combatEffects(ctx,f,events,clock,{animated,full,restrained}){
+export function combatEffects(ctx,f,events,clock,detail){
+  const {animated,full,restrained,graphics}=detail;
   const h=f.hero;
   if(statusTime(h,'ward',f.time)){
     if(full){
@@ -204,6 +206,7 @@ export function combatEffects(ctx,f,events,clock,{animated,full,restrained}){
     ctx.beginPath();ctx.ellipse(h.x,h.y-34,35,48,0,-Math.PI*.9,Math.PI*.87);ctx.stroke();
   }
   for(const shot of f.projectiles){
+    if(graphics){graphicsProjectile(ctx,shot,detail);continue;}
     if(full)pool(ctx,shot.x,shot.y-30,54,23,'#7bffe7',.39);
     const heading=angle(shot.face);
     if(animated&&full)for(let i=shot.tailCount-1;i>=0;i--){
@@ -217,6 +220,8 @@ export function combatEffects(ctx,f,events,clock,{animated,full,restrained}){
     const {kind,x,y,amount,stamp,face}=event;
     const p=(clock-stamp)/effectDuration(kind);
     const alpha=Math.max(0,1-p);
+    const replaced=graphics&&graphicsEvent(ctx,event,p,alpha,detail);
+    if(replaced&&kind!=='hit')continue;
     if(kind==='slash'||kind==='cleave')swordArc(ctx,event,p,alpha,animated,full);
     if(kind==='flash-focus'||kind==='flash-cut')flashTrail(ctx,event,p,alpha,animated);
     if(kind==='thunder')lightning(ctx,event,p,alpha,{full,animated});
@@ -239,12 +244,12 @@ export function combatEffects(ctx,f,events,clock,{animated,full,restrained}){
     if(kind==='enemy-contact')enemyImpact(ctx,event,p,alpha,{animated,full,restrained});
     if(kind!=='hit'&&kind!=='hurt')continue;
     const hue=kind==='hurt'?'#ff9b7f':event.guarded?'#d2ded5':'#fbdfa1';
-    if(full)pool(ctx,x,y-37,event.heavy?48:37,event.heavy?33:27,hue,
+    if(full&&!replaced)pool(ctx,x,y-37,event.heavy?48:37,event.heavy?33:27,hue,
       (restrained?(event.heavy?.42:.28):(event.heavy?.64:.50))*alpha);
     if(event.guarded)ring(ctx,x,y-22,21,.82*alpha,'#a8c5bb');
-    if(event.heavy&&!event.guarded)ring(ctx,x,y-6,animated?22+46*p:41,.65*alpha,'#e8d0a0');
+    if(event.heavy&&!event.guarded&&!replaced)ring(ctx,x,y-6,animated?22+46*p:41,.65*alpha,'#e8d0a0');
     ctx.save();ctx.globalAlpha=Math.min(1,alpha*1.7);
-    if(animated&&full){
+    if(animated&&full&&!replaced){
       ctx.strokeStyle=hue;ctx.lineWidth=2;
       const sparks=restrained?(event.heavy?5:3):6;
       for(let index=0;index<sparks;index++){

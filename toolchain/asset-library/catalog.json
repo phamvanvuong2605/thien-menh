@@ -1,0 +1,196 @@
+{
+  "assets": [
+    {
+      "id": "robot-expressive",
+      "category": "models/characters",
+      "stage": "source",
+      "path": "source/models/characters/RobotExpressive.glb",
+      "author": "Tomás Laulhé (Quaternius), sửa bởi Don McCurdy",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "creditUrl": "https://github.com/mrdoob/three.js/blob/r180/examples/webgl_animation_skinning_morph.html",
+      "sourceUrl": "https://raw.githubusercontent.com/mrdoob/three.js/r180/examples/models/gltf/RobotExpressive/RobotExpressive.glb",
+      "sha256": "047f5e5fb3bb6d378bd1df16ca6137f2a596c99b3a1b5690b4020c05aaf6f319",
+      "usage": "Nguyên mẫu. Các chuyển động chém và né dẫn xuất từ Punch và Jump. Đứng, đi bộ và chạy căn từ Idle, Walking và Running."
+    },
+    {
+      "id": "swordsman-lab",
+      "derivedFrom": [
+        "robot-expressive"
+      ],
+      "stage": "processed",
+      "path": "processed/rigs/swordsman.blend",
+      "author": "Dự án Thiên Mệnh",
+      "license": "Mẫu nguồn CC0-1.0. Kiếm và các chỉnh sửa mới là tài sản của dự án Thiên Mệnh dùng trong nguyên mẫu.",
+      "changes": [
+        "Tông vật liệu ngọc",
+        "Kiếm và điểm nắm tay phải",
+        "Hiệu chỉnh dáng chém và né",
+        "Camera trực giao và đèn kết xuất"
+      ],
+      "exports": [
+        "game/models/swordsman.glb",
+        "game/sprites/atlas.webp",
+        "game/animations/motion.json"
+      ]
+    },
+    {
+      "id": "mpfb-g1",
+      "stage": "source",
+      "author": "MakeHuman Community",
+      "version": "2.0.18",
+      "license": "Dữ liệu cơ thể, morph và rig CC0-1.0. Mã add-on GPL-3.0-or-later chỉ chạy khi dựng tài sản.",
+      "licenseUrl": "https://github.com/makehumancommunity/mpfb2/blob/v2.0.18/LICENSE.md",
+      "sourceUrl": "https://codeload.github.com/makehumancommunity/mpfb2/tar.gz/refs/tags/v2.0.18",
+      "sha256": "2909fdf3de140d7ba13b024f3316e8c9862b312d80b39469dfeaba25af30d1c8",
+      "usage": "Cơ thể người, morph và rig game_engine. Tải gói khi cần tái tạo."
+    },
+    {
+      "id": "makehuman-system-g1",
+      "stage": "source",
+      "author": "MakeHuman Community, Data Collection AB, Joel Palmius, Jonas Hauquier",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "sourceUrl": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+      "sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
+      "usage": "Da young_asian_male, mắt high-poly nâu, tóc long01, lông mày eyebrow001, lông mi eyelashes01. Tải gói khi cần tái tạo."
+    },
+    {
+      "id": "thanh-van-g1-art",
+      "derivedFrom": [
+        "mpfb-g1",
+        "makehuman-system-g1"
+      ],
+      "stage": "processed",
+      "path": "processed/models/characters/thanh-van-g1.blend",
+      "author": "Dự án Thiên Mệnh",
+      "license": "Nguồn cơ thể và texture CC0-1.0. Phần thiết kế và chỉnh sửa mới thuộc dự án Thiên Mệnh.",
+      "changes": [
+        "Gương mặt tùy chỉnh",
+        "Kiếm bào nhiều lớp, ủng, đai và trâm",
+        "Trường kiếm đối chiếu",
+        "Thiết lập góc quay và ánh sáng"
+      ],
+      "usage": "Mốc tạo hình G1, duyệt riêng trước khi xuất tài sản dùng trong game."
+    },
+    {
+      "id": "poly-haven-terlenka",
+      "stage": "source",
+      "author": "colormass (ảnh), Rico Cilliers (xử lý)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/terlenka",
+      "files": {
+        "source/textures/terlenka/terlenka_diff_1k.jpg": "74c4333ed05e133928b0cf6d52e732135c8c0ce6dc8623efa590fb31b90f15c0",
+        "source/textures/terlenka/terlenka_nor_gl_1k.jpg": "05d7152ff680a6699018f5c37456a14e16eb1e70014a79d4d500dfd2e099c8f9"
+      },
+      "usage": "Bản đồ màu và normal cho thân áo và tay áo trắng ngà của mẫu G1a."
+    },
+    {
+      "id": "poly-haven-quatrefoil-jacquard",
+      "stage": "source",
+      "author": "colormass (ảnh), Rico Cilliers (xử lý)",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/quatrefoil_jacquard_fabric",
+      "files": {
+        "source/textures/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_disp_1k.jpg": "5634a20e69975c328b85346e96af2df90454b10759ec4463fbbc70836233345d",
+        "source/textures/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_rough_1k.jpg": "87f300df50b8819d067fe3dbd9c995b123b333b29f923fb1c5ad291e0d7fd395"
+      },
+      "usage": "Bản đồ độ cao và độ nhám cho gấm nhuộm xanh ngọc trên tà áo G1a."
+    },
+    {
+      "id": "thanh-van-g1a-art",
+      "derivedFrom": [
+        "thanh-van-g1-art",
+        "poly-haven-terlenka",
+        "poly-haven-quatrefoil-jacquard"
+      ],
+      "stage": "processed",
+      "path": "processed/models/characters/thanh-van-g1a.blend",
+      "author": "Dự án Thiên Mệnh",
+      "license": "Nguồn MPFB, MakeHuman System Assets và Poly Haven CC0-1.0. Phần thiết kế mới thuộc dự án Thiên Mệnh.",
+      "usage": "Bản đối chiếu mỹ thuật G1a, lưu riêng với G1 và bản phát hành."
+    },
+    {
+      "id": "fab-ancient-chinese-scholar",
+      "category": "models/characters",
+      "stage": "source",
+      "path": "source/private/fab-scholar/tj.glb",
+      "author": "WANG MING artModels",
+      "title": "Ancient Chinese Scholar Male Character",
+      "sourceUrl": "https://www.fab.com/listings/2549154a-a3dc-444a-89e7-125157b58980",
+      "license": "CC BY",
+      "licenseUrl": "https://creativecommons.org/licenses/#licenses-40",
+      "sha256": "1d701d6a6b8ac2a5e52ef8ac1ba93a82c1f0af8548f0c0e56f7a6104c1884ad4",
+      "usage": "Tệp GLB gốc lấy từ hộp tải Fab, tác giả đánh dấu Generated with AI. Dùng để đối chiếu và thử ghép, chưa đưa vào bản phát hành."
+    },
+    {
+      "id": "thanh-van-g1b-art",
+      "derivedFrom": [
+        "thanh-van-g1a-art",
+        "fab-ancient-chinese-scholar"
+      ],
+      "stage": "processed",
+      "path": "processed/models/characters/thanh-van-g1b.blend",
+      "author": "Dự án Thiên Mệnh và WANG MING artModels (hình học và texture phần ghép)",
+      "license": "Phần nguồn từ Fab mang CC BY. Thành phần G1a giữ thông tin giấy phép đã ghi tại mục G1a.",
+      "changes": [
+        "Cắt hai vùng mặt và tà lót",
+        "Chỉnh tỷ lệ và màu vải",
+        "Giữ UV và gắn trọng số vào rig G1a",
+        "Dùng mặt nạ để giữ khả năng khôi phục G1a"
+      ],
+      "usage": "Mẫu Blender tĩnh để duyệt, có thử biến dạng từng khớp trong Blender."
+    },
+    {
+      "id": "oedo-samurai-trial",
+      "category": "models/characters",
+      "stage": "source",
+      "path": "source/private/oedo-samurai/samurai.zip",
+      "author": "Oedo TIME!",
+      "version": "1.1.1",
+      "license": "Điều khoản riêng của Oedo TIME! cho phép sửa và dùng trong game. Hạn chế phát tán riêng tệp nguồn hoặc mô hình đã sửa.",
+      "sourceUrl": "https://oedo-time.itch.io/free-3d-model-low-poly-samurai-trial-pack-with-run-animation",
+      "sha256": "2fddb4e83ddfb0a72068f852be4d59cde4ec7ab021b312e87a1eaf1e198f2909",
+      "usage": "Mẫu chibi dùng riêng cục bộ cho G1c. Rig, bộ đồ và động tác chạy lấy từ gói tác giả, mẫu Draw Sword xác định cách nắm katana."
+    },
+    {
+      "id": "quaternius-ual1-standard",
+      "category": "animations",
+      "stage": "source",
+      "path": "source/animations/quaternius/UAL1_Standard.glb",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/universalanimationlibrary.html",
+      "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+      "usage": "Dùng Sword_Idle và Sword_Attack, đối chiếu Roll ở bản thử sớm."
+    },
+    {
+      "id": "quaternius-ual2-standard",
+      "category": "animations",
+      "stage": "source",
+      "path": "source/animations/quaternius/UAL2_Standard.glb",
+      "author": "Quaternius",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://quaternius.com/packs/universalanimationlibrary2.html",
+      "sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+      "usage": "Dùng Sword_Dash cho lướt né trong bản thử."
+    },
+    {
+      "id": "samurai-g1c",
+      "derivedFrom": [
+        "oedo-samurai-trial",
+        "quaternius-ual1-standard",
+        "quaternius-ual2-standard"
+      ],
+      "stage": "processed",
+      "path": "source/private/oedo-samurai/g1c",
+      "author": "Oedo TIME!, Quaternius và dự án Thiên Mệnh",
+      "license": "Điều khoản Oedo TIME! áp dụng cho mô hình, katana và xuất phẩm có sử dụng chúng. Clip nguồn Quaternius CC0.",
+      "usage": "Bài thử Canvas và Babylon.js độc lập qua loopback. Tệp kết xuất nằm trong thư mục riêng."
+    }
+  ]
+}

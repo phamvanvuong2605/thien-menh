@@ -1,0 +1,126 @@
+{
+  "chromium": "156.0.8078.79",
+  "viewport": [
+    1280,
+    720
+  ],
+  "model": {
+    "parent": "hand.r",
+    "activeMeshes": 3,
+    "handLocal": [
+      -3.743414644929999e-8,
+      1.2715168207222405e-7,
+      1.2392425752238978e-8
+    ],
+    "swordWorld": [
+      -0.258304625749588,
+      0.5874431133270264,
+      -0.3283419907093048
+    ],
+    "webgl": 2,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "animations": [
+      "idle",
+      "run",
+      "slash",
+      "dodge"
+    ]
+  },
+  "camera": [
+    {
+      "mode": "canvas",
+      "height": 92,
+      "measured": 92,
+      "viewWidth": 1280,
+      "viewDepth": 720
+    },
+    {
+      "mode": "canvas",
+      "height": 132,
+      "measured": 132,
+      "viewWidth": 892.121,
+      "viewDepth": 501.818
+    },
+    {
+      "mode": "canvas",
+      "height": 168,
+      "measured": 168,
+      "viewWidth": 700.952,
+      "viewDepth": 394.286
+    },
+    {
+      "mode": "babylon",
+      "height": 92,
+      "measured": 92.487,
+      "viewWidth": 1280,
+      "viewDepth": 720
+    },
+    {
+      "mode": "babylon",
+      "height": 132,
+      "measured": 132.698,
+      "viewWidth": 892.121,
+      "viewDepth": 501.818
+    },
+    {
+      "mode": "babylon",
+      "height": 168,
+      "measured": 168.889,
+      "viewWidth": 700.952,
+      "viewDepth": 394.286
+    }
+  ],
+  "tracks": [
+    {
+      "mode": "canvas",
+      "runTravel": 78.3,
+      "dodgeTravel": 95.845,
+      "slashFrames": 15,
+      "bladeTravelM": null,
+      "gripDriftM": null
+    },
+    {
+      "mode": "babylon",
+      "runTravel": 78.3,
+      "dodgeTravel": 95.845,
+      "slashFrames": 15,
+      "bladeTravelM": [
+        0.408,
+        0.89,
+        0.686
+      ],
+      "gripDriftM": 9.420650605202497e-8
+    }
+  ],
+  "timing": [
+    {
+      "mode": "canvas",
+      "samples": 24,
+      "medianMs": 183.3,
+      "p95Ms": 300,
+      "fps": 5.647
+    },
+    {
+      "mode": "babylon",
+      "samples": 18,
+      "medianMs": 216.7,
+      "p95Ms": 416.8,
+      "fps": 4.39
+    }
+  ],
+  "storage": {
+    "local": 0,
+    "session": 0
+  },
+  "assertions": [
+    "ports loopback",
+    "shares formation and camera",
+    "WASD and arrows",
+    "wall collision",
+    "blur releases keys",
+    "render mode and scale controls",
+    "slash and dodge replay",
+    "390 px touch UI",
+    "no external requests"
+  ]
+}

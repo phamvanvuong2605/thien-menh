@@ -21,5 +21,9 @@
 - Atlas vũ khí chiến đấu vẫn dùng hình trường kiếm chung. Thanh Phong Kiếm Bào ưu tiên Thanh Vân. Ngoại hình và trang phục có độ phủ hoạt ảnh khác nhau.
 - Hồi quy chiến đấu kiểm soát nhịp bước cố định và va chạm. Cảm giác điều khiển tay, cảm ứng và hiệu năng trên điện thoại thật cần thêm nghiệm thu.
 - Trúc Cơ thuộc lộ trình. Hồn đạo, Trận đạo, Ngự thú đạo và chuyên tinh đi theo lộ trình đường tu.
+- Xưởng độc lập có mẫu Thanh Vân G1b ghép thử mặt và tà lót từ Fab, đối chiếu Canvas với G1, G1a và sprite 0.4.1. Tạo hình vẫn ở mốc A. [Báo cáo và ảnh đối chiếu](toolchain/THANH_VAN_G1B.md)
+- Xưởng G1c có bãi thử điều khiển Canvas/Babylon trên Thanh Trúc Lâm, dùng mẫu cổ trang Oedo TIME! và bốn clip. Camera mặc định 132 px trong bãi thử. Mẫu Oedo phục vụ đối chứng kỹ thuật. Các nguồn được ghi lại làm khảo sát của G1c. [Báo cáo G1c](toolchain/THANH_VAN_G1C.md)
+
+- Bản thử GR tiếp tục từ sprite Thanh Vân 0.4.1 và nằm trong Thử Kiếm đạo. Đổi đồ họa tại cùng trận với một Thanh Lang. Tạo hình và chuyển động được nghiệm thu riêng trước khi áp dụng vào bản ổn định. [Mốc GR](GRAPHICS_RENAISSANCE.md)
 
 [Nguyên tắc phát triển](PROJECT_RULES.md) · [Bảng tổng quan hệ thống](SYSTEMS.md) · [Lộ trình](ROADMAP.md) · [Lịch sử cập nhật](CHANGELOG.md)

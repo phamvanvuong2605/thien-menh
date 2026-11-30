@@ -111,3 +111,15 @@ Ba atlas nhìn chéo từ sau được tách theo neo chân. Hệ thống vẫn 
 ## Thanh Trúc Lâm 0.4.0a · Khôi phục hình ảnh và tín hiệu
 
 Giữ lớp nền dựng sẵn, neo chân, thứ tự theo độ sâu và atlas của bản chính trong Thử đạo. Nét sáng ở ô kỹ năng báo Kiếm Thế, nhãn xanh bạc báo Choáng Băng Lôi và cung vàng dưới chân báo đối thủ của Hộ Thể Phản Kích. Tín hiệu có hình và chữ riêng để vẫn đọc được ở chế độ giảm chuyển động.
+
+## 0.4.1-G1c · Nhân vật Thanh Vân
+
+Thanh Vân dùng mỹ thuật tiên hiệp phương Đông bán hiện thực. Ưu tiên tỷ lệ nam trưởng thành tự nhiên, gương mặt có chiều sâu, tóc dài cổ trang, vải nhiều lớp có chất liệu và độ rủ. Trường kiếm giữ tỷ lệ với người và đọc được tư thế nắm khi chém. Đối chiếu nguồn mới với Thanh Vân 2D trong cảnh Thanh Trúc Lâm, ở camera chơi và trong chuyển động.
+
+Mẫu samurai chibi của Oedo TIME! phục vụ đối chứng rig, điều khiển, camera và trình kết xuất trong Xưởng. Tiêu chuẩn tài sản chính thức ưu tiên mẫu hoàn chỉnh có rig và vật liệu đồng bộ, cùng dáng người phù hợp với cảnh quan. [Đối chứng G1c và danh sách duyệt tài sản](toolchain/THANH_VAN_G1C.md)
+
+## 0.4.1-GR · Mỹ thuật dẫn dắt công nghệ
+
+Chốt Thanh Vân và Thanh Phong Kiếm Bào 0.4.1 làm chuẩn chính. Bổ sung tư thế dựa trên hình gốc, đối chiếu nhận diện ở camera chơi, và đặt nhịp vẽ theo hành động từ mô phỏng. Bãi Thanh Trúc Lâm giữ bố cục cũ. Dùng bóng chân, che khuất và lớp sáng dịu để nhân vật, quái và cảnh cùng đứng trên một mặt đất. Khi đối chiếu chuyển động, ưu tiên đọc tay cầm kiếm, trọng tâm, điểm chạm và dấu báo đòn trước trang sức hiệu ứng.
+
+Canvas, Blender và WebGL có thể dùng theo nhu cầu. Phiên này chọn sprite dưới renderer 2.5D hiện có. Nhân vật, ánh sáng và thương hiệu hình ảnh dẫn dắt lựa chọn đó. [Mốc GR và đối chiếu](GRAPHICS_RENAISSANCE.md)

@@ -1,0 +1,88 @@
+{
+  "model": {
+    "blender": "4.3.2",
+    "blendBytes": 13237035,
+    "bones": 53,
+    "weaponSocket": "hand_r",
+    "testedWristAnglesDegrees": [
+      -40.11,
+      -20.05,
+      20.05,
+      40.11
+    ],
+    "weaponLocalMatrixMaxError": 1.2665987014770508e-07,
+    "packedTextures": [
+      "brown_eye.png.001",
+      "eyebrow001.png",
+      "eyelashes01.png",
+      "long01_diffuse.png",
+      "quatrefoil_jacquard_fabric_disp_1k.jpg",
+      "quatrefoil_jacquard_fabric_rough_1k.jpg",
+      "terlenka_diff_1k.jpg",
+      "terlenka_nor_gl_1k.jpg",
+      "young_lightskinned_male_diffuse3.png"
+    ],
+    "meshObjects": 69,
+    "animationClips": 0
+  },
+  "baseMesh": {
+    "hash": "bb716b3d2cf54469986784d7e861dbdec96f2cfb8a49371f8cbb7f39f3686ef8",
+    "bodyVertices": 19158,
+    "bodyVerticesWithWeights": 19158,
+    "measuredGarmentObjects": 7,
+    "uvGarmentObjects": 0,
+    "garmentBaseTriangles": 5504,
+    "weaponParent": "hand_r",
+    "clips": 0
+  },
+  "refitMesh": {
+    "hash": "bb716b3d2cf54469986784d7e861dbdec96f2cfb8a49371f8cbb7f39f3686ef8",
+    "bodyVertices": 19158,
+    "bodyVerticesWithWeights": 19158,
+    "measuredGarmentObjects": 8,
+    "uvGarmentObjects": 8,
+    "garmentBaseTriangles": 7168,
+    "weaponParent": "hand_r",
+    "clips": 0
+  },
+  "spriteAlphaBounds": {
+    "sprite": [
+      139,
+      21,
+      261,
+      355
+    ],
+    "sprite-rear": [
+      123,
+      31,
+      245,
+      330
+    ]
+  },
+  "trellis2Sample": {
+    "meshObjects": 1,
+    "triangles": 978062,
+    "verticesAfterBlenderImport": 749855,
+    "uvLayers": 1,
+    "armatures": 0,
+    "vertexGroups": 0,
+    "materials": 1,
+    "images": [
+      [
+        4096,
+        4096
+      ],
+      [
+        4096,
+        4096
+      ]
+    ],
+    "source": "https://microsoft.github.io/TRELLIS.2/assets/generation/f5332118a0cda9cd13fe13d4be2b00437e702d1f9af51ebb6b75219a572a6ce9.glb",
+    "mode": "Public sample imported into Blender 4.3.2; no generation performed"
+  },
+  "regression": {
+    "passed": 189,
+    "failed": 0
+  },
+  "artGate": "Mốc A. Chưa đạt chuẩn hình ảnh 0.4.1."
+}

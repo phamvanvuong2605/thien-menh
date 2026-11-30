@@ -1,5 +1,15 @@
 # Lịch sử cập nhật
 
+## 0.4.1-GR · Bản thử đồ họa Kiếm đạo
+
+- Thêm đối chiếu 0.4.1/GR trong một trận Thử Kiếm đạo với Thanh Vân và một Thanh Lang. Có camera dùng chung và Đấu lại.
+- Bổ sung tư thế trước/sau, vệt kiếm theo lưỡi, bóng chân, ánh sáng và âm thanh GR. Bản thử mở từ mã nguồn với `?gr=1`.
+
+## 0.4.1-G1c · Xưởng hoạt ảnh độc lập
+
+- Dùng một nhân vật hoàn chỉnh với bốn động tác thủ kiếm, chạy, chém và lướt né để so sánh sprite Blender và GLB Babylon.js.
+- Thêm bãi thử dùng cảnh Thanh Trúc Lâm ở ba mức camera. Có đối chiếu giấy phép và tệp nguồn cho hai ứng viên Fab.
+
 ## 0.4.1 · Lấy kiếm chứng đạo
 
 - Tách cấu hình Kiếm đạo và giữ cấu hình chung khi đổi chủ tu.
