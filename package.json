@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "node tools/serve.js",
     "test": "node --test",
-    "build": "node tools/build.js"
+    "build": "node tools/build.js",
+    "check:build": "node tools/check-build.js",
+    "test:smoke": "node tools/browser-smoke.mjs"
   },
   "devDependencies": {
     "linkedom": "0.18.15"

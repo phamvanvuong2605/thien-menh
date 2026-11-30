@@ -1,8 +1,8 @@
 # Làm việc với dự án Thiên Mệnh
 
-- Đọc [PROJECT_RULES.md](PROJECT_RULES.md) và [PROJECT_STATE.md](PROJECT_STATE.md) để nắm quyết định hiện hành. Cập nhật phần liên quan khi thay đổi kiến trúc hoặc tiêu chuẩn nghiệm thu.
-
-- Đọc README.md, GAME_DESIGN.md, BALANCE.md và PROGRESS.md trước khi sửa hệ thống.
+- Đọc các phần liên quan trong [PROJECT_RULES.md](PROJECT_RULES.md) và [PROJECT_STATE.md](PROJECT_STATE.md) khi xác định phạm vi hoặc kiểm tra quyết định hiện hành. Cập nhật phần liên quan khi thay đổi kiến trúc hoặc tiêu chuẩn nghiệm thu.
+- Chọn tài liệu theo phạm vi. Dùng [README.md](README.md) cho lệnh chạy, [GAME_DESIGN.md](GAME_DESIGN.md) và [BALANCE.md](BALANCE.md) cho hệ thống liên quan, và mục tương ứng trong [PROGRESS.md](PROGRESS.md) để kế thừa kết quả.
+- Dùng Skill phù hợp với công việc [phát triển](.agents/skills/thien-menh-development/SKILL.md), [mỹ thuật](.agents/skills/thien-menh-art/SKILL.md) hoặc [kiểm thử](.agents/skills/thien-menh-qa/SKILL.md). Xem [quy trình phát triển](DEVELOPMENT_WORKFLOW.md) để chạy CI tương đương và bàn giao Pull Request.
 - Giữ vòng lặp mục tiêu thực tế dẫn tới sức mạnh nhân vật. Dùng tiếng Việt đầy đủ cho giao diện và hướng dẫn người chơi.
 - Đặt nội dung tĩnh trong `game/content.js`. Giữ quy tắc game độc lập với DOM và lưu thông qua `game/storage.js`.
 - Thay đổi bản lưu phải có kiểm tra dữ liệu và đường chuyển đổi cho phiên bản cũ. Giữ ID mục tiêu, kỳ thưởng và nguyên tắc ghi phần thưởng một lần.
