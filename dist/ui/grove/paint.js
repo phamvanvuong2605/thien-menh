@@ -3,7 +3,7 @@ import {drawEncounter} from './encounter-art.js';
 import {foeCombatCel,heroCombatCel,reconstructedHeroCel} from './animation.js';
 import {groveEncounters,groveEnemies} from '../../game/content.js';
 import {groveSize,groveTrees,metric} from '../../game/grove-map.js';
-import {drawActor,loadActors} from '../world/actors.js';
+import {combatMovementArt,drawActor,loadActors} from '../world/actors.js';
 import {picture,ready,scenery} from '../world/artwork.js';
 import {pool,shadow} from '../world/lighting.js';
 import {rootedMarks,spellMarks} from './spell-vfx.js';
@@ -18,24 +18,29 @@ const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const vignettes=new WeakMap();
 
 export function warmGrove(style,outfit,peaceful=false,kind='patrol',benchmark=false,integrated=false){
-  arenaArt(peaceful,benchmark);
+  const required=[arenaArt(peaceful,benchmark)];
+  const foes=groveEncounters[kind].foes;
   if(integrated){
-    warmDuelArt();
-    asset('wolf-benchmark');asset('teal-benchmark');
+    const hero=style===0&&outfit==='traveler';
+    const wolf=foes.includes('wolf');
+    required.push(...warmDuelArt({hero,wolf,wraith:foes.includes('wraith')}));
+    if(wolf)required.push(asset('wolf-benchmark'));
+    if(hero)required.push(asset('teal-benchmark'));
   }
   if(benchmark){heroAtlas(0,'traveler','-benchmark');asset('wolf-benchmark');warmReconstructionArt();}
   if(!peaceful){
-    for(const id of groveEncounters[kind].foes){
+    for(const id of foes){
       const name=groveEnemies[id].art;
-      asset(name);asset(name+'-stride');
-      asset(name+'-attacks');
-      if(id==='wolf'||id==='wraith')asset(name+'-life');
-      if(id!=='wolf')asset(name+'-fall');
+      required.push(asset(name),asset(name+'-stride'),asset(name+'-attacks'));
+      required.push(asset(name+(id==='wolf'?'-life':'-fall')));
+      if(id==='wraith')required.push(asset(name+'-life'));
     }
-    heroAtlas(style,outfit);heroAtlas(style,outfit,'-defense');heroAtlas(style,outfit,'-combo');heroAtlas(style,outfit,'-spells');heroAtlas(style,outfit,'-follow');
+    for(const suffix of ['','-defense','-combo','-spells','-follow'])required.push(heroAtlas(style,outfit,suffix));
   }
-  loadActors(style,outfit);
-  for(const prop of groveTrees)scenery(prop.art);
+  if(integrated)required.push(...combatMovementArt(style,outfit));
+  else loadActors(style,outfit);
+  for(const prop of groveTrees)required.push(scenery(prop.art));
+  return [...new Set(required)];
 }
 export function groveCamera(width,height,hero,kick=0,zoom=1,anchorY){
   const {width:w,height:h}=groveSize;

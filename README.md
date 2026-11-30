@@ -152,3 +152,7 @@ Mở **Nhân vật → Công pháp**, hoặc hỏi Người giữ đèn về D�
 Mở **Hồ sơ nhân vật → Vấn Đạo**. Có thể thử Kiếm đạo, Pháp đạo hoặc Thể đạo bằng đồ mượn ngay từ đầu. Theo manh mối của mỗi đạo để lĩnh ngộ, rồi chuyển chủ tu khi đã rời trận. Tiến trình tu luyện, công pháp và võ học đã học dùng tiếp từ bản lưu hiện tại.
 
 [Cách lĩnh ngộ, dùng chiêu và đối chiếu ba cấu hình](CULTIVATION_PATHS.md)
+
+## Bản vá 0.4.0a
+
+Bãi trúc chờ tải nền và hoạt ảnh rồi mới nhận điều khiển. Trong **Vấn Đạo**, chọn đối thủ thử từ các lượt có sẵn. [Các bước nghiệm thu và bảng cân bằng](CULTIVATION_PATHS.md#nghiệm-thu-040a)

@@ -1,12 +1,11 @@
-import {pathTrialStats,trialSlots} from '../../game/cultivation-paths.js';
-import {cultivationTracks} from '../../game/content.js';
-import {canChallengeGrove,groveExpedition,groveKind,grovePractice,groveStats,groveSupplies} from '../../game/grove-ledger.js';
+import {groveSetup} from './setup.js';
+import {canChallengeGrove} from '../../game/grove-ledger.js';
 import {realmRank} from '../../game/realms.js';
 import {autoModes} from '../../game/grove-auto.js';
-import {defaultGroveAuto,martialOf} from '../../game/martial.js';
+import {defaultGroveAuto} from '../../game/martial.js';
 import {skillDescriptions} from './martial.js';
 import {activeWeapon,character} from '../../game/character.js';
-import {groveEncounters,groveEnemies,groveSkills,groveStatuses} from '../../game/content.js';
+import {cultivationTracks,groveEncounters,groveEnemies,groveSkills,groveStatuses} from '../../game/content.js';
 import {outfitOf} from '../../game/identity.js';
 import {heroSrc,icon} from '../art.js';
 import {button,esc} from '../markup.js';
@@ -33,16 +32,12 @@ export function groveEntrance(s){
 
 const effectTag=id=>{
   const {label,icon:symbol}=groveStatuses[id];
-  return '<span class="grove-condition" title="'+label+'" data-grove-effect="'+id+'" hidden>'+icon(symbol)+'<span>'+label+'</span><small></small></span>';
+  return '<span class="grove-condition" title="'+label+'" data-grove-effect="'+id+'" hidden>'+icon(symbol)+'<span data-grove-effect-name>'+label+'</span><small></small></span>';
 };
 export function grove(s,trial){
-  const c=trial?pathTrialStats(trial.path):groveStats(s);
-  const martial=trial?{slots:trialSlots}:martialOf(s),practice=trial||grovePractice(s);
-  const kind=trial?'patrol':groveKind(s),path=cultivationTracks[c.path];
-  const origin=s.groveBattle?.origin;
+  const {stats:c,martial,practice,kind,remedies}=groveSetup(s,trial);
+  const path=cultivationTracks[c.path],origin=s.groveBattle?.origin;
   const returnText=trial?'Về Vấn Đạo':practice?'Rời lượt tập':origin==='sluice'?'Về phiến đá':origin==='trail'?'Về lối dạo':'Về làng';
-  const {available}=groveSupplies(s);
-  const remedyCount=Math.min(available.fang,available.wood);
   const roster=groveEncounters[kind].foes.map(key=>{
     const v=groveEnemies[key];
     return '<button type="button" data-grove-target="'+key+'" aria-pressed="false"><span>'+v.name+'</span>'+
@@ -56,21 +51,22 @@ export function grove(s,trial){
     if(!id)return '<div class="arena-slot arena-empty" aria-label="Ô '+binding+' chưa gắn võ học" title="Ô '+binding+' chưa gắn võ học">'+
       icon('martial-lock')+'<kbd>'+key+'</kbd></div>';
     const {name,icon:symbol,cost=0}=groveSkills[id];
-    const hint=name+' · '+binding+' · '+(cost?cost+' linh lực. ':'')+skillDescriptions[id];
+    const hint=name+' · '+binding+' · '+cost+' linh lực. '+skillDescriptions[id];
     return '<button type="button" class="arena-slot" data-grove-skill="'+id+'" title="'+hint+'" aria-label="'+hint+'">'+
       '<span class="arena-skill-art">'+icon(symbol)+'</span><span class="arena-cool" aria-hidden="true"></span>'+
       '<kbd>'+key+'</kbd>'+(cost?'<small class="arena-cost" aria-hidden="true">'+cost+'</small>':'')+
       '<span data-grove-cooldown aria-hidden="true"></span></button>';
   }).join('');
-  return '<section class="grove-world grove-combat" aria-labelledby="grove-heading"><div class="grove-stage">'+
-    '<canvas data-grove-canvas tabindex="0" aria-label="Bãi giao chiến Thanh Trúc Lâm"></canvas>'+
+  return '<section class="grove-world grove-combat" data-art="loading" aria-labelledby="grove-heading"><div class="grove-stage">'+
+    '<canvas data-grove-canvas aria-busy="true" tabindex="0" aria-label="Bãi giao chiến Thanh Trúc Lâm"></canvas>'+
     '<header class="arena-player"><h1 id="grove-heading">'+(trial?'Thử '+path.name:practice?'Luyện tập':kind==='patrol'?'Thanh Trúc Lâm':groveEnemies[kind].name)+'</h1>'+
     '<div class="grove-vitals"><img src="'+heroSrc(s.profile.avatar,'portrait',outfitOf(s.profile))+'" width="52" height="52" alt="">'+
     '<div><strong>'+esc(s.profile.name)+'</strong><small class="grove-rank">'+(trial?'Lượt thử · Đồ mượn':practice?'Linh lực mượn':realmRank(s))+'</small>'+
     '<div class="arena-meter"><progress data-grove-hp value="'+c.currentHp+'" max="'+c.hp+'" aria-label="Sinh mệnh"></progress>'+
     '<span data-grove-health>'+c.currentHp+' / '+c.hp+'</span></div>'+
     '<div class="arena-meter"><progress data-grove-spirit-bar value="'+c.spirit+'" max="'+Math.max(1,c.maxSpirit)+'" aria-label="Linh lực"></progress>'+
-    '<span data-grove-spirit>'+c.spirit+'</span></div><div data-grove-hero-effects>'+effectTag('ward')+(path?'<small data-grove-path data-track="'+c.path+'" class="arena-path">'+path.name+'</small>':'')+'</div></div></div></header>'+
+    '<span data-grove-spirit>'+c.spirit+'</span></div><div data-grove-hero-effects>'+effectTag('ward')+(path?'<small data-grove-path data-track="'+c.path+'" class="arena-path">'+path.name+'</small>':'')+
+    (c.path==='sword'?'<small data-grove-chain class="arena-chain" title="Ba Kiếm kích liên tiếp phải trúng"><span data-grove-chain-count>Liên kích · 0 / 3</span><span aria-hidden="true"><i></i><i></i><i></i></span></small>':'')+'</div></div></div></header>'+
     '<div class="grove-roster arena-foes" aria-label="Chọn mục tiêu" data-arena-kind="'+kind+'">'+roster+'</div>'+
     '<div class="grove-utility arena-utility"><button type="button" data-grove-auto title="'+autoModes[(martial.auto??defaultGroveAuto).mode]+
     '" aria-pressed="false"><i></i>Tự chiến<span> Tắt</span></button><button type="button" data-grove-back>'+returnText+'</button>'+
@@ -80,9 +76,14 @@ export function grove(s,trial){
     [['up','lên','↑'],['left','trái','←'],['down','xuống','↓'],['right','phải','→']].map(([id,label,mark])=>
       '<button type="button" data-grove-dir="'+id+'" aria-label="Di chuyển '+label+'">'+mark+'</button>').join('')+'</div>'+
     '<div class="arena-dock"><p class="grove-status" data-grove-status role="status">'+(trial?path.identity:'')+'</p>'+
-    (!trial&&groveExpedition(s)&&remedyCount>0?'<button type="button" data-grove-remedy '+(c.currentHp===c.hp?'disabled':'')+
-      '>Thuốc dưỡng thương ×'+remedyCount+'</button>':'')+
+    (remedies>0?'<button type="button" data-grove-remedy '+(c.currentHp===c.hp?'disabled':'')+
+      '>Thuốc dưỡng thương ×'+remedies+'</button>':'')+
     '<div class="grove-skills arena-skills" aria-label="Thanh võ học">'+actions+'</div></div>'+
+    '<div class="arena-loading" data-grove-loading><section class="panel" aria-label="Chuẩn bị bãi trúc">'+
+    '<h2>Chuẩn bị bãi trúc</h2><p data-grove-load-status role="status">Đang tải cảnh quan và hoạt ảnh…</p>'+
+    '<progress data-grove-load-progress aria-label="Tài sản chiến đấu đã tải"></progress><div class="row-actions">'+
+    '<button type="button" data-grove-retry hidden>Thử tải lại</button>'+
+    '<button type="button" data-grove-back>'+returnText+'</button></div></section></div>'+
     '<div class="grove-result panel" data-grove-result hidden><h2 data-grove-outcome></h2><p data-grove-result-body></p>'+
     '<button type="button" class="primary" data-grove-back>'+returnText+'</button></div>'+
     '</div></section>';

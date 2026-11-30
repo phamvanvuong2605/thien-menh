@@ -27,6 +27,12 @@ const heroImage=(name,pose,outfit,motion=false)=>{
 const first=(img)=>({img,x:0,y:0,w:img.naturalWidth,h:img.naturalHeight});
 let layer;
 
+export function combatMovementArt(style,outfit){
+  const name=heroes[style];
+  const portraits=['idle','back','meditate'].map(pose=>
+    outfit==='cultivator'?tailored(name,pose):cinematic(name+'-'+pose));
+  return [...portraits,...['walk','run'].map(pose=>outfit==='cultivator'?tailored(name,pose):atlas(name,pose))];
+}
 export function loadActors(style,outfit){
   const name=heroes[style];
   for(const pose of ['idle','back','meditate','walk-a','walk-b'])heroImage(name,pose,outfit);

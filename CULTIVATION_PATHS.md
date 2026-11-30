@@ -33,3 +33,29 @@ Chạy `node tools/path-benchmark.js` để xem 18 lượt ở 120 bước/giây
 ## Phạm vi tiếp theo
 
 Hồn đạo, Trận đạo và Ngự thú đạo thuộc lộ trình. Cấu hình hiện tại tách sổ lĩnh ngộ, công pháp, võ học, trang bị và quy tắc chạm trong trận để sau này thêm chuyên tinh, kiêm tu và truyền thừa. Chất lượng hoạt ảnh, bố cục trên điện thoại và cảm giác điều khiển cần nghiệm thu trực tiếp.
+
+## Nghiệm thu 0.4.0a
+
+Trong **Hồ sơ nhân vật → Vấn Đạo**, chọn một đạo và **Đối thủ thử đạo**. Tuần rừng, Tinh Anh và Vương dùng chung cảnh, hoạt ảnh, điều khiển và đánh dấu đòn với trận chính. Nếu tải ảnh chậm, chờ thanh chuẩn bị hoàn tất. Nếu có lỗi ứng dụng sẽ hiện **Thử tải lại** và nút quay về.
+
+1. Với Kiếm đạo, chọn **Tuần rừng**. Đánh trúng ba Kiếm kích liền mạch, hoặc né và đáp lại bằng Kiếm kích. Quan sát bộ đếm Kiếm Thế rồi dùng ô Lạc Diệp hoặc Kiếm Khí đang sáng.
+2. Với Pháp đạo, chọn **Tinh Anh**. Chọn đối thủ, dùng ô 7 để làm chậm rồi dùng ô 6. Quan sát Chậm chuyển sang **Choáng Băng Lôi** và linh lực mượn giảm từ 12 xuống 7.
+3. Với Thể đạo, chọn **Vương**. Bấm ô 3 gần thời điểm đòn chạm. Quan sát sát thương đã chặn và vạch vàng dưới chân kẻ tấn công. Chọn kẻ này, đánh trả bằng ô 1 trước khi hết giờ.
+4. Về Vấn Đạo. Kiểm tra đạo chủ tu và tài nguyên thật. Vào trận từ cổng làng, quay về và tải lại. Trong lần mở mới, kiểm tra mặt đất và hình thể quái đều xuất hiện trước khi điều khiển.
+
+### Cân bằng trong mô phỏng
+
+Mỗi ô theo thứ tự **giây / HP còn / linh lực đã dùng / DPS hiệu dụng / số lần dùng cơ chế thành công**. Ba cấu hình dùng cùng một bộ chỉ số. Kết quả 12 linh lực khớp số đo trước bản vá. Các giao dịch và thông số chiến đấu giữ nguyên.
+
+| Cảnh và linh lực ban đầu | Kiếm | Pháp | Thể |
+| --- | --- | --- | --- |
+| Tuần rừng · 12 | 5,15 / 36 / 2 / 12,62 / 1 | 4,63 / 36 / 5 / 14,05 / 1 | 5,58 / 36 / 0 / 11,66 / 1 |
+| Tinh Anh · 12 | 6,32 / 22 / 2 / 11,08 / 1 | 7,13 / 32 / 5 / 9,82 / 1 | 6,73 / 22 / 0 / 10,40 / 1 |
+| Vương · 12 | 16,87 / 26 / 6 / 8,30 / 3 | 18,81 / 30 / 10 / 7,44 / 2 | 17,08 / 18 / 0 / 8,20 / 2 |
+| Tuần rừng · 0 | 5,58 / 36 / 0 / 11,66 / 0 | 5,58 / 36 / 0 / 11,66 / 0 | 5,58 / 36 / 0 / 11,66 / 1 |
+| Tinh Anh · 0 | 6,73 / 22 / 0 / 10,40 / 0 | 6,73 / 22 / 0 / 10,40 / 0 | 6,73 / 22 / 0 / 10,40 / 1 |
+| Vương · 0 | 17,41 / 22 / 0 / 8,04 / 0 | 17,41 / 22 / 0 / 8,04 / 0 | 17,08 / 18 / 0 / 8,20 / 2 |
+
+Pháp hoàn thành lượt hai quái nhanh nhất khi có linh lực, còn Kiếm nhanh nhất với hai thủ lĩnh trong lần đo này. Thể vẫn mở được phản kích ở 0 linh lực và hoàn thành lượt Vương nhanh hơn hai cấu hình kia, với HP còn thấp hơn. Thiết kế Kiếm đòi hỏi nối nhịp và chọn chiêu tiêu thế. Pháp phải giữ hai phép đủ gần nhau, chi đúng 5 linh lực và chọn vị trí. Thể phải đọc đòn, bật Hộ Thể gần lúc chạm rồi chọn lại đúng kẻ tấn công. Độ khó khi điều khiển tay còn chờ nghiệm thu.
+
+Chạy `node tools/path-benchmark.js --json` và `node tools/path-benchmark.js --no-spirit --json` để lặp lại 36 lượt. Kết quả chỉ ghi mô phỏng engine, còn ảnh atlas là Canvas ngoại tuyến. Cổng xem trước không mở được cổng chuyển tiếp. Bản triển khai trên Chrome kiểm thử ở màn hình đăng nhập.

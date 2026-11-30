@@ -107,3 +107,7 @@ Atlas cây đá được vẽ cùng ánh sáng với nền và đặt bằng cá
 Cảnh thử dùng địa hình 0.3.5e. Kích thước Thanh Vân, Thanh Lang và Trúc Lâm Yêu được căn theo cùng mặt đất. Đổi dáng đi và đứng có hòa hình ngắn, còn khung chạm lên trực tiếp để chủ động đọc đòn. Dấu bụi nhẹ phát theo nửa chu kỳ chân khi nhân vật thực sự bước. Bóng tiếp xúc ngắn, bóng tán lệch theo ánh sáng trên mặt bãi. Hiệu ứng lưỡi kiếm dùng vệt ngắn và không làm rung camera bãi thử.
 
 Ba atlas nhìn chéo từ sau được tách theo neo chân. Hệ thống vẫn là sprite góc cố định. Khi hướng đánh nằm giữa các góc vẽ, phần mặt đất theo hướng thực, còn hình nhân vật dùng góc gần nhất.
+
+## Thanh Trúc Lâm 0.4.0a · Khôi phục hình ảnh và tín hiệu
+
+Giữ lớp nền dựng sẵn, neo chân, thứ tự theo độ sâu và atlas của bản chính trong Thử đạo. Nét sáng ở ô kỹ năng báo Kiếm Thế, nhãn xanh bạc báo Choáng Băng Lôi và cung vàng dưới chân báo đối thủ của Hộ Thể Phản Kích. Tín hiệu có hình và chữ riêng để vẫn đọc được ở chế độ giảm chuyển động.

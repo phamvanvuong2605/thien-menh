@@ -1,7 +1,7 @@
-import {pathProof,pathTrialStats,trialSlots} from '../game/cultivation-paths.js';
-import {cultivationTracks} from '../game/content.js';
+import {pathProof} from '../game/cultivation-paths.js';
+import {cultivationTracks,groveEncounters} from '../game/content.js';
 import {pathLesson} from './cultivation-paths.js';
-import {groveExpedition,groveKind,grovePractice,groveStats,groveSupplies} from '../game/grove-ledger.js';
+import {grovePractice} from '../game/grove-ledger.js';
 import {explorationAtlas,groveAtlas,locateTraveler} from './exploration-map.js';
 import {trailEntry} from '../game/trail-layout.js';
 import {returnedHermit} from '../game/relationships.js';
@@ -12,7 +12,7 @@ import {explorationPlaces} from '../game/content.js';
 import {mountGroveWalk} from './grove/walk.js';
 import {realmRank} from '../game/realms.js';
 import {realmReel,realmRite} from './realms.js';
-import {martialOf} from '../game/martial.js';
+import {groveRemedyCount,groveSetup} from './grove/setup.js';
 import {mountGrove} from './grove/scene.js';
 import {activeWeapon,character} from '../game/character.js';
 import {bagKinds,bagSorts} from './bag.js';
@@ -262,12 +262,8 @@ function mountExploreView(){
 }
 function mountGroveView(){
   const trial=pathTrial,{id,origin}=groveSession();
-  const practice=Boolean(trial)||grovePractice(state),expedition=!trial&&groveExpedition(state);
+  const setup=groveSetup(state,trial),{practice}=setup;
   const leaveTo=practice?'map':origin?'explore':'home';
-  const remedyCount=s=>{
-    const {fang,wood}=groveSupplies(s).available;
-    return Math.min(fang,wood);
-  };
   groveId=id;
   const record=action=>atomically(()=>{
     const saved=read(localStorage);
@@ -284,14 +280,12 @@ function mountGroveView(){
     onFinish:async (outcome,enemies,proofs)=>(await record({type:'groveFinish',outcome,enemies,proofs})).message,
     onRemedy:async ()=>{
       const next=(await record({type:'groveRemedy'})).state;
-      return {hp:character(next).currentHp,remedies:remedyCount(next)};
+      return {hp:character(next).currentHp,remedies:groveRemedyCount(next)};
     }
   };
   try{
     grove=mountGrove(main.querySelector('.grove-world'),{
-      ...persistence,stats:trial?pathTrialStats(trial.path):groveStats(state),
-      practice,expedition,isolatedTrial:Boolean(trial),remedies:expedition?remedyCount(state):0,
-      kind:trial?'patrol':groveKind(state),martial:trial?{slots:trialSlots}:martialOf(state),
+      ...setup,...persistence,
       style:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:outfitOf(state.profile),
       blocked:()=>dialog.open||worldDialog.open,
       onGesture:()=>sound(true),onCue:cue,
@@ -311,6 +305,7 @@ function leavePathTrial(){
   screen=trial.returnTo;
   render();
   showWorldPanel('character','paths');
+  profileUI.arena=trial.kind;
   changePreview('path',trial.path,'path-preview');
   return true;
 }
@@ -523,7 +518,8 @@ document.addEventListener('click',async event=>{
     case 'path-trial':
       if(button.disabled||screen==='grove'||!worldDialog.open||openPanel!=='character'||
         state.battle||state.groveBattle||!Object.hasOwn(cultivationTracks,id))return;
-      pathTrial={id:crypto.randomUUID(),path:id,returnTo:screen};
+      if(!Object.hasOwn(groveEncounters,profileUI.arena))return;
+      pathTrial={id:crypto.randomUUID(),path:id,kind:profileUI.arena,returnTo:screen};
       worldDialog.close();
       openPanel='';
       screen='grove';
@@ -747,6 +743,11 @@ document.addEventListener('click',async event=>{
   }
 });
 document.addEventListener('change',event=>{
+  const arena=event.target;
+  if(arena.matches?.('[data-path-arena]')&&worldDialog.open&&openPanel==='character'&&Object.hasOwn(groveEncounters,arena.value)){
+    profileUI.arena=arena.value;
+    return;
+  }
   const {pref,martialSlot,bagKind,bagSort}=event.target.dataset;
   if(bagKind!==undefined||bagSort!==undefined){
     const key=bagKind!==undefined?'kind':'sort';

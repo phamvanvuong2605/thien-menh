@@ -226,3 +226,7 @@
 .path-loadout{margin:.65rem 0;color:#dbe7d9;font-size:.85rem}
 .path-loadout p{margin:.2rem 0}
 .path-loadout small{color:#c8d8cd}
+.path-trial-actions{display:flex;flex-wrap:wrap;gap:.45rem;align-items:end;margin:.8rem 0}
+.path-trial-actions label{min-width:0;display:grid;gap:.24rem;font-size:.84rem;color:#dbe7d9}
+.path-trial-actions select{max-width:100%;min-height:42px}
+.path-trial-actions button{margin:0}

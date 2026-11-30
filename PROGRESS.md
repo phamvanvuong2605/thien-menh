@@ -408,3 +408,10 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 - Kiếm đạo có ba dấu liên kích, bộ đếm Kiếm Thế và viền kỹ năng có thể tiêu thế. Pháp đạo đổi nhãn sang Choáng Băng Lôi ngay trên mục tiêu khi cộng hưởng thành công. Thể đạo hiện sát thương đã chặn, đánh dấu kẻ tấn công trên đất và HUD, rồi báo khi trả đòn trúng.
 - Kiểm thử cơ chế đường tu và biểu tượng đạt. Phần hiệu ứng chỉ phản ánh các lần chạm đã được engine xác nhận. Ngưỡng sát thương, chi phí, thời điểm chạm và va chạm giữ các thông số 0.4.0.
+
+## Mốc D · Kiểm thử bản dựng và phát hành
+
+- `npm run build` thành công. Bộ 187 kiểm thử đạt ở múi giờ mặc định và Asia/Bangkok. Bao gồm mô phỏng tải lần đầu, thử lại ảnh lỗi, cảnh chung cho cả bốn quái trong trận chính và Thử đạo, phản hồi Băng Lôi và tải lại rồi đưa Pháp đạo đã chọn vào trận thật.
+- Canvas ngoại tuyến đọc từ `dist/`, giải mã 88 WebP cho ba ngoại hình, hai bộ đồ và ba lượt. Kiểm tra 28 ô atlas không rỗng, từ đứng, bước, lấy đà, chạm đòn, trúng đòn và thu thế đến gục của bốn đối thủ. Ảnh kiểm tra `work/v040a-atlas-qa.jpg`. Đây là hình dựng ở các tư thế kiểm thử, chưa đo FPS thiết bị thật.
+- Cả 36 lượt mô phỏng cân bằng đạt chiến thắng, gồm cặp đối chứng và cấu hình bật đạo ở 12 và 0 linh lực. Số đo 12 linh lực và đối chứng chuyển động khớp 0.4.0. [Bảng cân bằng và kịch bản nghiệm thu](CULTIVATION_PATHS.md#nghiệm-thu-040a)
+- Relay Sites Preview hết thời gian chờ ở 4173. Chrome vào được địa chỉ Thiên Mệnh và dừng ở màn hình đăng nhập của site riêng tư. Chưa chạy gameplay, xác minh nguyên nhân tải tài nguyên trên phiên trình duyệt người chơi hoặc quay video gameplay trên bản triển khai.

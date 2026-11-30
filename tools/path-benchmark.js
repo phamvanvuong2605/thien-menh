@@ -4,7 +4,7 @@ import {clearGroveLine,direction,metric,vector} from '../game/grove-map.js';
 import {statusTime} from '../game/grove-status.js';
 import {inThreat} from '../game/grove-threat.js';
 
-const dt=1/120,maxTime=100;
+const dt=1/120,maxTime=100,emptySpirit=process.argv.includes('--no-spirit');
 const idle={x:0,y:0};
 const round=n=>Number(n.toFixed(2));
 function decision(f,style){
@@ -38,6 +38,7 @@ function decision(f,style){
 
 function run(kind,style,enabled){
   const stats=pathTrialStats(style);
+  if(emptySpirit)stats.spirit=0;
   const f=createGroveFight({...stats,path:enabled?style:''},kind);
   const defeats={},effects={};
   const totalHp=f.foes.reduce((sum,foe)=>sum+foe.hp,0);

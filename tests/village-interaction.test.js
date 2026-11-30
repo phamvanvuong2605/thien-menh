@@ -883,6 +883,14 @@ test('Dấu mạch và đối thoại tại lò rèn tiếp nối thành bài l�
   assert.deepEqual(latest.paths,{learned:['body','spell'],active:'spell'});
   assert.equal(latest.equipped.weapon,'sword');
   assert.ok(latest.dao.learned.includes('iron'));
+  const reloaded=await mount(saved.storage);
+  reloaded.click('.hud-dock [data-target="map"]');
+  reloaded.click('[data-action="grove-enter"]');await settle();reloaded.tick(4);
+  assert.equal(reloaded.query('.grove-combat').dataset.art,'ready');
+  assert.equal(reloaded.query('[data-grove-path]').dataset.track,'spell');
+  reloaded.click('.arena-utility [data-grove-back]');await settle();
+  assert.ok(reloaded.query('.village-canvas'));
+  assert.equal(read(saved.storage).paths.active,'spell');
 });
 
 test('bãi trúc chờ nền và sprite, thử lại lỗi tải rồi mới mở các lệnh chiến đấu',async()=>{
@@ -968,4 +976,32 @@ test('cả bốn quái dùng cùng nền và sprite trong trận chính và Th�
     assert.equal(trial.query('[data-path-arena] option[selected]').value,kind);
     assert.equal(saved.storage.getItem(SAVE_KEY),raw);
   }
+});
+
+test('Pháp đạo hiện nhãn Choáng Băng Lôi khi cặp võ học trúng Tinh Anh',async()=>{
+  const saved=fixture(places.find(place=>place.id==='gate'));
+  const raw=saved.storage.getItem(SAVE_KEY);
+  const ui=await mount(saved.storage);
+  ui.click('.hud-dock [data-action="character"]');
+  ui.click('[data-action="profile-tab"][data-id="paths"]');
+  ui.click('[data-action="path-preview"][data-id="spell"]');
+  const select=ui.query('[data-path-arena]');
+  Object.defineProperty(select,'value',{value:'elite'});
+  ui.dispatch(select,'change');
+  ui.click('[data-action="path-trial"][data-id="spell"]');
+  ui.tick(3);
+  ui.click('[data-grove-target="elite"]');
+  ui.click('[data-grove-skill="frost"]');
+  ui.tick(20);
+  const slow=ui.query('[data-grove-target="elite"] [data-grove-effect="slow"]');
+  assert.equal(slow.hidden,false);
+  ui.click('[data-grove-skill="thunder"]');
+  ui.tick(14);
+  const stun=ui.query('[data-grove-target="elite"] [data-grove-effect="stun"]');
+  assert.equal(slow.hidden,true);
+  assert.equal(stun.hidden,false);
+  assert.match(stun.textContent,/Choáng Băng Lôi/);
+  assert.match(ui.query('[data-grove-status]').textContent,/Cộng Hưởng Băng Lôi/);
+  assert.equal(ui.query('[data-grove-spirit]').textContent,'7');
+  assert.equal(saved.storage.getItem(SAVE_KEY),raw);
 });
