@@ -2,7 +2,7 @@ import {character} from '../game/character.js';
 import {activePath,learnedPath,pathProof} from '../game/cultivation-paths.js';
 import {daoMethods} from '../game/dao-content.js';
 import {activeMethod} from '../game/dao-state.js';
-import {cultivationTracks,groveSkills} from '../game/content.js';
+import {cultivationTracks,groveEncounters,groveSkills} from '../game/content.js';
 import {martialOf} from '../game/martial.js';
 import {realmRank} from '../game/realms.js';
 import {icon} from './art.js';
@@ -21,7 +21,7 @@ export function pathLesson(id){
     button('Lĩnh ngộ '+path.name,'pathLearn','class="primary" data-id="'+id+'" data-target="'+path.site+'"')+
     button('Để lần sau','close')+'</div></article>';
 }
-export function cultivationPathPanel(state,preview){
+export function cultivationPathPanel(state,preview,arena='patrol'){
   const active=activePath(state),id=Object.hasOwn(cultivationTracks,preview)?preview:active||'sword';
   const current=cultivationTracks[active],path=cultivationTracks[id],learned=learnedPath(state,id);
   const c=character(state),busy=Boolean(state.battle||state.groveBattle);
@@ -30,6 +30,8 @@ export function cultivationPathPanel(state,preview){
     'data-id="'+key+'" aria-pressed="'+(id===key)+'"')).join('');
   const comparison=[['Sinh mệnh',c.hp],['Công kích',c.attack],['Phòng ngự',c.defense],['Tốc độ',c.speed],['Linh lực tối đa',c.maxSpirit]]
     .map(([name,value])=>'<div><dt>'+name+'</dt><dd>'+value+' → '+value+'</dd></div>').join('');
+  const options=Object.entries(groveEncounters).map(([key,encounter])=>'<option value="'+key+'"'+
+    (key===arena?' selected':'')+'>'+encounter.name+'</option>').join('');
   const assigned=martialOf(state).slots.filter(id=>path.skills.includes(id));
   const compatible=path.skills.map(key=>groveSkills[key].name).join(' · ');
   const change=learned?button(active===id?'Trở về lối tu tự do':'Chủ tu '+path.name,'pathSet',
@@ -44,6 +46,6 @@ export function cultivationPathPanel(state,preview){
     '<small>'+(assigned.length?'Đang gắn '+assigned.map(id=>groveSkills[id].name).join(' · '):'Chưa gắn võ học phối hợp.')+'</small></div>'+
     '<details class="path-comparison"><summary>So sánh với chủ tu hiện tại</summary><dl>'+comparison+'</dl>'+
     '<p>'+(id===active?'Đang vận dụng '+path.cue+'.':(current?'Ngừng '+current.cue+'. ':'')+'Kích hoạt '+path.cue+'.')+'</p></details>'+
-    change+'<div class="row-actions">'+button('Thử '+path.name,'path-trial','data-id="'+id+'"'+(busy?' disabled':''))+'</div>'+
+    change+'<div class="path-trial-actions"><label>Đối thủ thử đạo<select data-path-arena'+(busy?' disabled':'')+'>'+options+'</select></label>'+button('Thử '+path.name,'path-trial','data-id="'+id+'"'+(busy?' disabled':''))+'</div>'+
     '<p class="detail">'+(busy?'Hãy kết thúc trận đang lưu để đổi hoặc thử đạo.':'Thử với trang bị và linh lực mượn. Lượt thử chỉ dùng để thực hành.')+'</p></article></section>';
 }

@@ -1,12 +1,11 @@
-import {pathTrialStats,trialSlots} from '../../game/cultivation-paths.js';
-import {cultivationTracks} from '../../game/content.js';
-import {canChallengeGrove,groveExpedition,groveKind,grovePractice,groveStats,groveSupplies} from '../../game/grove-ledger.js';
+import {groveSetup} from './setup.js';
+import {canChallengeGrove} from '../../game/grove-ledger.js';
 import {realmRank} from '../../game/realms.js';
 import {autoModes} from '../../game/grove-auto.js';
-import {defaultGroveAuto,martialOf} from '../../game/martial.js';
+import {defaultGroveAuto} from '../../game/martial.js';
 import {skillDescriptions} from './martial.js';
 import {activeWeapon,character} from '../../game/character.js';
-import {groveEncounters,groveEnemies,groveSkills,groveStatuses} from '../../game/content.js';
+import {cultivationTracks,groveEncounters,groveEnemies,groveSkills,groveStatuses} from '../../game/content.js';
 import {outfitOf} from '../../game/identity.js';
 import {heroSrc,icon} from '../art.js';
 import {button,esc} from '../markup.js';
@@ -36,13 +35,9 @@ const effectTag=id=>{
   return '<span class="grove-condition" title="'+label+'" data-grove-effect="'+id+'" hidden>'+icon(symbol)+'<span>'+label+'</span><small></small></span>';
 };
 export function grove(s,trial){
-  const c=trial?pathTrialStats(trial.path):groveStats(s);
-  const martial=trial?{slots:trialSlots}:martialOf(s),practice=trial||grovePractice(s);
-  const kind=trial?'patrol':groveKind(s),path=cultivationTracks[c.path];
-  const origin=s.groveBattle?.origin;
+  const {stats:c,martial,practice,kind,remedies}=groveSetup(s,trial);
+  const path=cultivationTracks[c.path],origin=s.groveBattle?.origin;
   const returnText=trial?'Về Vấn Đạo':practice?'Rời lượt tập':origin==='sluice'?'Về phiến đá':origin==='trail'?'Về lối dạo':'Về làng';
-  const {available}=groveSupplies(s);
-  const remedyCount=Math.min(available.fang,available.wood);
   const roster=groveEncounters[kind].foes.map(key=>{
     const v=groveEnemies[key];
     return '<button type="button" data-grove-target="'+key+'" aria-pressed="false"><span>'+v.name+'</span>'+
@@ -80,8 +75,8 @@ export function grove(s,trial){
     [['up','lên','↑'],['left','trái','←'],['down','xuống','↓'],['right','phải','→']].map(([id,label,mark])=>
       '<button type="button" data-grove-dir="'+id+'" aria-label="Di chuyển '+label+'">'+mark+'</button>').join('')+'</div>'+
     '<div class="arena-dock"><p class="grove-status" data-grove-status role="status">'+(trial?path.identity:'')+'</p>'+
-    (!trial&&groveExpedition(s)&&remedyCount>0?'<button type="button" data-grove-remedy '+(c.currentHp===c.hp?'disabled':'')+
-      '>Thuốc dưỡng thương ×'+remedyCount+'</button>':'')+
+    (remedies>0?'<button type="button" data-grove-remedy '+(c.currentHp===c.hp?'disabled':'')+
+      '>Thuốc dưỡng thương ×'+remedies+'</button>':'')+
     '<div class="grove-skills arena-skills" aria-label="Thanh võ học">'+actions+'</div></div>'+
     '<div class="arena-loading" data-grove-loading><section class="panel" aria-label="Chuẩn bị bãi trúc">'+
     '<h2>Chuẩn bị bãi trúc</h2><p data-grove-load-status role="status">Đang tải cảnh quan và hoạt ảnh…</p>'+

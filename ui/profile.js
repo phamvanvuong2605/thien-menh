@@ -22,7 +22,7 @@ const attributeInfo={
   'Tài phú':'Ghi nhận mục tiêu Tài chính. Đây là thuộc tính hành trình, tách khỏi linh thạch và chưa có hiệu ứng gameplay.'
 };
 const tracking=new Set(['Trí tuệ','Tài phú']);
-export const profileSelection=profile=>({tab:'overview',avatar:profile.avatar,outfit:outfitOf(profile),pose:'idle'});
+export const profileSelection=profile=>({tab:'overview',avatar:profile.avatar,outfit:outfitOf(profile),pose:'idle',arena:'patrol'});
 
 function attributes(state,c){
   const rows=[
@@ -69,7 +69,7 @@ export function characterPanel(state,p=profileSelection(state.profile)){
   const view=p.tab==='looks'?wardrobe(state,p):p.tab==='gear'?
     '<section class="profile-sheet"><h3>Ô trang bị</h3><dl class="gear-summary"><div><dt>Công kích</dt><dd>'+c.attack+'</dd></div><div><dt>Phòng ngự</dt><dd>'+c.defense+'</dd></div><div><dt>Sinh mệnh</dt><dd>'+c.currentHp+' / '+c.hp+'</dd></div></dl>'+equipmentSlots(state)+
     '<p class="detail">Võ học đang gắn · '+skills.join(' · ')+'</p>'+qualityLegend()+'</section>':
-    p.tab==='milestones'?achievements(state):p.tab==='realm'?realmSheet(state):p.tab==='dao'?daoPanel(state):p.tab==='paths'?cultivationPathPanel(state,p.path):attributes(state,c);
+    p.tab==='milestones'?achievements(state):p.tab==='realm'?realmSheet(state):p.tab==='dao'?daoPanel(state):p.tab==='paths'?cultivationPathPanel(state,p.path,p.arena):attributes(state,c);
   return '<section class="character-room" data-room-tab="'+p.tab+'" aria-label="Hồ sơ nhân vật">'+
     '<header class="character-header"><div>'+icon('portrait')+'<h2 id="character-title">Hồ sơ nhân vật</h2></div>'+
     button('Đóng','close-world','class="character-close" autofocus')+'</header>'+

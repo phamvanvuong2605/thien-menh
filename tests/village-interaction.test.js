@@ -926,3 +926,46 @@ test('bãi trúc chờ nền và sprite, thử lại lỗi tải rồi mới m�
     imageStates.clear();
   }
 });
+
+test('cả bốn quái dùng cùng nền và sprite trong trận chính và Thử đạo',async()=>{
+  const saved=fixture(places.find(place=>place.id==='gate'));
+  let state=read(saved.storage),sequence=0;
+  const act=(type,options={})=>state=apply(state,{type,...options},new Date(),()=>String(++sequence)).state;
+  act('complete',{id:state.tasks[0].id});
+  act('equip',{id:'sword'});
+  for(const [kind,foes] of [['patrol',['wolf','wraith']],['elite',['elite']]]){
+    act('groveEnter',{kind});
+    const {id}=state.groveBattle;
+    for(const enemy of foes)act('groveDefeat',{id,enemy});
+    act('groveLeave',{id});
+  }
+  write(saved.storage,state);
+  const cases=[['patrol','sword',['wolf-life','wraith-life']],['elite','spell',['elite-stride']],['king','body',['king-stride']]];
+  const actual=await mount(saved.storage);
+  for(const [kind,,sprites] of cases){
+    actual.tick(5);actual.key('e');
+    actual.click(kind==='patrol'?'[data-action="grove-enter"]':'[data-action="grove-challenge"][data-id="'+kind+'"]');
+    await settle();actual.tick(2);
+    assert.equal(actual.query('.grove-combat').dataset.art,'ready');
+    assert.ok(actual.painted.includes('/assets/grove/arena.webp'));
+    for(const sprite of sprites)assert.ok(actual.painted.includes('/assets/grove/'+sprite+'.webp'));
+    actual.click('.arena-utility [data-grove-back]');await settle();
+    assert.ok(actual.query('.village-canvas'));
+  }
+  const raw=saved.storage.getItem(SAVE_KEY),trial=await mount(saved.storage);
+  trial.click('.hud-dock [data-action="character"]');
+  trial.click('[data-action="profile-tab"][data-id="paths"]');
+  for(const [kind,path,sprites] of cases){
+    trial.click('[data-action="path-preview"][data-id="'+path+'"]');
+    const select=trial.query('[data-path-arena]');
+    Object.defineProperty(select,'value',{value:kind});
+    trial.dispatch(select,'change');
+    trial.click('[data-action="path-trial"][data-id="'+path+'"]');trial.tick(2);
+    assert.equal(trial.query('.arena-foes').dataset.arenaKind,kind);
+    assert.ok(trial.painted.includes('/assets/grove/arena.webp'));
+    for(const sprite of sprites)assert.ok(trial.painted.includes('/assets/grove/'+sprite+'.webp'));
+    trial.click('.arena-utility [data-grove-back]');await settle();
+    assert.equal(trial.query('[data-path-arena] option[selected]').value,kind);
+    assert.equal(saved.storage.getItem(SAVE_KEY),raw);
+  }
+});

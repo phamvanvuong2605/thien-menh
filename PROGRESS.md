@@ -398,3 +398,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 - Mốc `pre-v0.4.0a` trỏ tới 0.4.0. Đối chiếu Git cho thấy nền bãi trúc và bốn bộ sprite WebP có mặt trong bản 0.3.9 và 0.4.0. Bộ nạp dùng ảnh ngay sau khi đặt đường dẫn, Canvas bỏ qua từng lớp chưa tải và phiên chiến đấu vẫn chạy. Ảnh tải lỗi bị giữ trong cache của trang. Ô số 7 trỏ tới ký hiệu `martial-frost` chưa tồn tại.
 - Cảnh chính giờ chờ giải mã nền, cảnh vật và atlas của trận, rồi vẽ được khung đầu mới nhận lệnh. Hiện tiến độ tải, lựa chọn thử lại khi lỗi và đường thoát. Đã vẽ biểu tượng Hàn Băng. Kiểm thử mô phỏng tài sản đến lệch thời điểm và lỗi ảnh xác nhận hồi phục, thứ tự vẽ và chỉ trừ linh lực sau khi sẵn sàng.
+
+## Mốc B · Chung cấu hình cảnh
+
+- HUD và bộ điều khiển dùng cùng thông số cấu hình trận. Thử đạo chọn lại Tuần rừng, Tinh Anh hoặc Vương ở Vấn Đạo và nhận chung cảnh đồ họa, bộ nạp, renderer, camera, AI, điều khiển và va chạm của trận chính.
+- Kiểm thử DOM và lệnh vẽ Canvas xác nhận nền và cả bốn quái đi qua đường vẽ chung. Kết thúc lượt chính về làng. Rời ba lượt thử giữ đối thủ đã chọn và bản lưu nguyên văn.
