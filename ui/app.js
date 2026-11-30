@@ -1,3 +1,6 @@
+import {pathProof,pathTrialStats,trialSlots} from '../game/cultivation-paths.js';
+import {cultivationTracks} from '../game/content.js';
+import {pathLesson} from './cultivation-paths.js';
 import {groveExpedition,groveKind,grovePractice,groveStats,groveSupplies} from '../game/grove-ledger.js';
 import {explorationAtlas,groveAtlas,locateTraveler} from './exploration-map.js';
 import {trailEntry} from '../game/trail-layout.js';
@@ -24,7 +27,7 @@ import {outfitOf,positionIdentity} from '../game/identity.js';
 import {profileSelection} from './profile.js';
 import {climate} from './world/climate.js';
 import {apply,fresh} from '../game/engine.js';
-import {LEGACY_BACKUP,PRE_COMBAT_BACKUP,PRE_DAO_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PLANS_BACKUP,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
+import {LEGACY_BACKUP,PRE_COMBAT_BACKUP,PRE_DAO_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PATHS_BACKUP,PRE_PLANS_BACKUP,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
 import {today} from '../game/tasks.js';
 import {characterPanel,esc,renderView,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
@@ -46,6 +49,8 @@ const cultivating=()=>state.timer?.phase==='focus'&&focusRunning(state.timer);
 let village, grove, groveId, walk, walkPosition, realmRitual, openPanel='', trackerOpen=true, cameraView='normal', returnView='normal';
 const toast=document.querySelector('#toast');
 const picker=document.querySelector('#import');
+let pathTrial;
+const groveSession=()=>pathTrial??state.groveBattle;
 let state=fresh(), screen='home', failed=false, localDay=today(), toastTimeout, ticking=false, clockDirty=false;
 let prefs=readPrefs(localStorage), animationScreen='', lastHour=-1, chestTimer;
 const sound=(gesture=false)=>configureAudio({...prefs,...climate(prefs),muted:state.muted,cultivating:cultivating()},gesture);
@@ -57,7 +62,7 @@ function notify(message) {
   clearTimeout(toastTimeout);
   toastTimeout=setTimeout(()=>{toast.textContent='';},4400);
 }
-const canStayInGrove=()=>grovePractice(state)||!!activeWeapon(state);
+const canStayInGrove=()=>pathTrial||grovePractice(state)||!!activeWeapon(state);
 function render() {
   if(walk&&screen==='explore'&&!failed&&state.profile&&!state.battle){
     walk.update(visibleSpots(state),cultivating());
@@ -70,8 +75,8 @@ function render() {
   walk?.destroy();
   walk=null;
   if(screen==='explore'&&state.battle)screen='map';
-  if(grove && screen==='grove' && !failed && state.groveBattle?.id===groveId && !state.battle && canStayInGrove()){
-    if(!grovePractice(state)){
+  if(grove && screen==='grove' && !failed && groveSession()?.id===groveId && !state.battle && canStayInGrove()){
+    if(!pathTrial&&!grovePractice(state)){
       const {spirit,maxSpirit}=character(state);
       grove.spirit(spirit,maxSpirit);
     }
@@ -79,7 +84,8 @@ function render() {
   }
   grove?.destroy();
   grove=null;
-  if(screen==='grove'&&(failed||!state.profile||!state.groveBattle||state.battle||!canStayInGrove()||groveId&&state.groveBattle.id!==groveId)){
+  if(screen==='grove'&&(failed||!state.profile||!groveSession()||state.battle||!canStayInGrove()||groveId&&groveSession().id!==groveId)){
+    pathTrial=undefined;
     screen='map';
     notify('Phiên chiến đấu đã thay đổi. Hãy vào rừng lại từ cổng làng.');
   }
@@ -100,7 +106,7 @@ function render() {
   main.removeAttribute('data-enter');
   const transitioning=animationScreen!==view;
   animationScreen=view;
-  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?renderView(screen,state,{prefs,journeyTab,focusUI,planning,bagFilters}):welcome();
+  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?renderView(screen,state,{prefs,journeyTab,focusUI,planning,bagFilters,pathTrial}):welcome();
   setWorldTime(new Date(),prefs);
   if(realmRitual&&(view!=='home'||failed||state.realm?.at!==realmRitual.at))realmRitual=null;
   if (view==='home'&&!failed) {
@@ -255,8 +261,8 @@ function mountExploreView(){
   }
 }
 function mountGroveView(){
-  const {id,origin}=state.groveBattle;
-  const practice=grovePractice(state),expedition=groveExpedition(state);
+  const trial=pathTrial,{id,origin}=groveSession();
+  const practice=Boolean(trial)||grovePractice(state),expedition=!trial&&groveExpedition(state);
   const leaveTo=practice?'map':origin?'explore':'home';
   const remedyCount=s=>{
     const {fang,wood}=groveSupplies(s).available;
@@ -273,8 +279,8 @@ function mountGroveView(){
   });
   try{
     grove=mountGrove(main.querySelector('.grove-world'),{
-      stats:groveStats(state),practice,expedition,remedies:expedition?remedyCount(state):0,
-      kind:groveKind(state),martial:martialOf(state),style:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:outfitOf(state.profile),
+      stats:trial?pathTrialStats(trial.path):groveStats(state),practice,expedition,isolatedTrial:Boolean(trial),remedies:expedition?remedyCount(state):0,
+      kind:trial?'patrol':groveKind(state),martial:trial?{slots:trialSlots}:martialOf(state),style:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:outfitOf(state.profile),
       blocked:()=>dialog.open||worldDialog.open,
       onGesture:()=>sound(true),onCue:cue,
       onSpend:async skill=>character((await record({type:'groveSpend',skill})).state).spirit,
@@ -285,14 +291,24 @@ function mountGroveView(){
         const next=(await record({type:'groveRemedy'})).state;
         return {hp:character(next).currentHp,remedies:remedyCount(next)};
       },
-      onLeave:outcome=>dispatch({type:'groveLeave',id},!practice&&outcome==='defeat'?'home':leaveTo)
+      onLeave:outcome=>trial?leavePathTrial():dispatch({type:'groveLeave',id},!practice&&outcome==='defeat'?'home':leaveTo)
     });
     window.scrollTo(0,0);
     main.querySelector('[data-grove-canvas]').focus({preventScroll:true});
   }catch(error){
     notify(errorMessage(error));
-    void dispatch({type:'groveLeave',id},'map');
+    if(trial)leavePathTrial();
+    else void dispatch({type:'groveLeave',id},'map');
   }
+}
+function leavePathTrial(){
+  const trial=pathTrial;
+  pathTrial=undefined;
+  screen=trial.returnTo;
+  render();
+  showWorldPanel('character','paths');
+  changePreview('path',trial.path,'path-preview');
+  return true;
 }
 function finishRitual(){
   if(!realmRitual)return;
@@ -477,6 +493,37 @@ document.addEventListener('click',async event=>{
   const origin={x:rect.left+rect.width/2,y:rect.top+rect.height/2};
   const task=state.tasks.find(t=>t.id===id);
   switch(action) {
+    case 'path-preview':
+      if(Object.hasOwn(cultivationTracks,id))changePreview('path',id,action);
+      return;
+    case 'path-lesson': {
+      const source=button.closest('[data-scene-event]');
+      if(!dialog.open||!dialog.contains(button)||!Object.hasOwn(cultivationTracks,id)||
+        target!==cultivationTracks[id].site||!pathProof(state,id)||
+        id==='sword'&&(screen!=='explore'||source?.dataset.sceneEvent!==target))return;
+      return modal(pathLesson(id));
+    }
+    case 'pathLearn':
+      if(button.disabled||screen==='grove'||!dialog.open||button.closest('[data-path-lesson]')?.dataset.pathLesson!==id)return;
+      button.disabled=true;
+      if(await dispatch({type:action,id,site:target})){
+        showWorldPanel('character','paths');
+        changePreview('path',id,'path-preview');
+      }else button.disabled=false;
+      return;
+    case 'pathSet':
+      if(button.disabled||screen==='grove'||!worldDialog.open||openPanel!=='character')return;
+      button.disabled=true;
+      if(!await dispatch({type:action,id:id??''}))button.disabled=false;
+      return;
+    case 'path-trial':
+      if(button.disabled||screen==='grove'||!worldDialog.open||openPanel!=='character'||
+        state.battle||state.groveBattle||!Object.hasOwn(cultivationTracks,id))return;
+      pathTrial={id:crypto.randomUUID(),path:id,returnTo:screen};
+      worldDialog.close();
+      openPanel='';
+      screen='grove';
+      return render();
     case 'dao-visit':
       if(screen==='grove')return;
       if(['forge','shrine'].includes(target)&&button.closest('[data-gear-site]')?.dataset.gearSite===target){
@@ -585,6 +632,7 @@ document.addEventListener('click',async event=>{
     case 'destinyUse': return screen!=='grove'&&dispatch({type:action,id});
     case 'destiny-backup': return download(localStorage.getItem(PRE_DESTINY_BACKUP),'thien-menh-truoc-0.3.7.json');
     case 'equipment-backup': return download(localStorage.getItem(PRE_EQUIPMENT_BACKUP),'thien-menh-truoc-0.3.8.json');
+    case 'paths-backup': return download(localStorage.getItem(PRE_PATHS_BACKUP),'thien-menh-truoc-0.4.0.json');
     case 'dao-backup': return download(localStorage.getItem(PRE_DAO_BACKUP),'thien-menh-truoc-0.3.9.json');
     case 'exploration-backup': return download(localStorage.getItem(PRE_EXPLORATION_BACKUP),'thien-menh-truoc-0.3.4.json');
     case 'plans-backup': return download(localStorage.getItem(PRE_PLANS_BACKUP),'thien-menh-truoc-0.3.3b.json');

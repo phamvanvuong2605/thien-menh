@@ -130,7 +130,30 @@ function enemyImpact(ctx,event,p,alpha,{animated,full,restrained}){
   }
   ctx.restore();
 }
+function pathMark(ctx,event,progress,alpha,animated){
+  const {id,x,y}=event;
+  const lift=animated?progress*10:0;
+  ctx.save();
+  ctx.translate(x,y-38-lift);
+  ctx.globalAlpha=alpha*.9;
+  ctx.strokeStyle=id==='spell'?'#c1d9ff':id==='body'?'#f1c78a':'#d2fff1';
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  if(id==='spell'){
+    ctx.moveTo(-21,8);ctx.lineTo(-11,-8);ctx.lineTo(0,8);ctx.lineTo(11,-8);ctx.lineTo(21,8);
+    ctx.moveTo(0,-13);ctx.lineTo(0,-6);
+  }else if(id==='body'){
+    ctx.moveTo(-25,-8);ctx.lineTo(-19,7);ctx.lineTo(0,17);ctx.lineTo(19,7);ctx.lineTo(25,-8);
+    ctx.moveTo(-16,1);ctx.lineTo(0,10);ctx.lineTo(16,1);
+  }else{
+    ctx.moveTo(-25,8);ctx.quadraticCurveTo(2,8,24,-11);
+    ctx.moveTo(-13,12);ctx.quadraticCurveTo(2,12,15,2);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
 export function effectDuration(kind){
+  if(kind==='path-ready'||kind==='path-hit')return .49;
   if(kind==='afterimage')return .24;
   if(kind==='thunder')return .54;
   if(kind==='frost')return .74;
@@ -175,6 +198,7 @@ export function combatEffects(ctx,f,events,clock,{animated,full,restrained}){
     if(kind==='defeat'&&full)ring(ctx,x,y,animated?12+44*p:28,.55*alpha,'#ffe7ae');
     if(kind==='counter')ring(ctx,x,y-17,animated?23+22*p:35,.95*alpha,'#f6d89e');
     if(kind==='opening')ring(ctx,x,y,animated?12+20*p:24,.67*alpha,'#e8d8a2');
+    if(kind==='path-ready'||kind==='path-hit')pathMark(ctx,event,p,alpha,animated);
     if(kind==='interrupt')ring(ctx,x,y-35,27,.8*alpha,'#d7c5ff');
     if(kind==='phase'&&full)pool(ctx,x,y-29,80,45,'#eec789',.28*alpha);
     if(kind==='ready-hit'&&full&&event.id==='strike')ring(ctx,x,y-19,24,.37*alpha,'#f0e2b3');

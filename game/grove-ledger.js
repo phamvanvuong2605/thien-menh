@@ -1,3 +1,4 @@
+import {activePath} from './cultivation-paths.js';
 import {chronicleOf,eventRecord} from './exploration.js';
 import {knowsMartial,martialBenefits,martialOf} from './martial.js';
 import {groveEncounters,groveEnemies,groveHarvest,groveMaterials,groveRemedy,groveSkills,items} from './content.js';
@@ -24,6 +25,7 @@ export function canUseGroveRemedy(s){
 }
 export function groveStats(s){
   const stats=character(s);
+  stats.path=activePath(s);
   stats.groveIntegrated=true;
   stats.skills=martialOf(s).slots.filter(Boolean);
   stats.martialBenefits=martialBenefits(s);

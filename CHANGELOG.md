@@ -1,5 +1,9 @@
 # Lịch sử cập nhật
 
+## 0.4.0 · Đường tu và xây dựng nhân vật
+
+- Thêm sổ lĩnh ngộ và chủ tu, bản sao trước Vấn Đạo và Kiếm Thế từ dấu kiếm trên vách đá.
+
 ## 0.3.9 · Công pháp, võ học và tu đạo
 
 - Thêm Dẫn Khí Quyết, Thanh Mộc Dưỡng Khí Quyết và Thiết Cốt Công. Nối việc học qua NPC, tàn quyển và tuần rừng. Bế quan ghi công pháp khi bắt đầu.

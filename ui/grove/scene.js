@@ -1,7 +1,7 @@
 import {createCombatClock} from './combat-clock.js';
 import {autoLimit,planGroveSkill} from '../../game/grove-auto.js';
 import {statusTime} from '../../game/grove-status.js';
-import {groveEnemies,groveSkills} from '../../game/content.js';
+import {cultivationTracks,groveEnemies,groveSkills} from '../../game/content.js';
 import {canBufferGrove,canUseGrove,createGroveFight,cycleGroveTarget,groveCastPoint,groveExposed,groveGuarded,queueGroveStrike,settleGroveCast,stepGroveFight,takeGroveEvents,targetGrove,useGrove} from '../../game/grove.js';
 import {drawGrove,groveCamera,warmGrove} from './paint.js';
 import {createCombatEffects} from './fx-pool.js';
@@ -34,7 +34,7 @@ function foeTell(foe,time){
 }
 
 export function mountGrove(root,options){
-  const {stats,kind,practice,expedition,martial,style,outfit,blocked,onGesture,onSpend,onDefeat,onLeave,onCue,
+  const {stats,kind,practice,expedition,isolatedTrial,martial,style,outfit,blocked,onGesture,onSpend,onDefeat,onLeave,onCue,
     onWound,onFinish,onRemedy}=options;
   const f=createGroveFight(stats,kind);
   const skillKeys=Object.fromEntries((martial?.slots??baseSlots).map((id,index)=>[String(index+1),id]));
@@ -52,6 +52,7 @@ export function mountGrove(root,options){
     hp:button.querySelector('[data-grove-foe-health]'),tell:button.querySelector('[data-grove-tell]'),effects:effectFields(button)
   }));
   const heroEffects=effectFields(display('hero-effects'));
+  const pathLabel=display('path'),track=cultivationTracks[f.path?.id];
   const auto=display('auto'),hp=display('hp'),health=display('health'),spirit=display('spirit');
   const spiritBar=display('spirit-bar'),autoLabel=auto.querySelector('span'),help=root.querySelector('.arena-help');
   const result=display('result'),outcome=display('outcome'),resultBody=display('result-body'),status=display('status');
@@ -142,6 +143,7 @@ export function mountGrove(root,options){
     return pending;
   }
   function recordExpedition(){
+    if(isolatedTrial)return Promise.resolve(true);
     if(writing)return writing;
     writing=(async()=>{
       while(wounds.length){
@@ -241,6 +243,11 @@ export function mountGrove(root,options){
   function updateHud(){
     const h=f.hero,ward=statusTime(h,'ward',f.time);
     updateStatuses(heroEffects,h);
+    if(pathLabel){
+      const remaining=f.outcome?0:Math.max(0,f.path.until-f.time);
+      pathLabel.dataset.ready=String(remaining>0);
+      setText(pathLabel,remaining?track.cue+' · '+(Math.ceil(remaining*10)/10).toFixed(1)+' s':track.name);
+    }
     if(hp.value!==h.hp)hp.value=h.hp;
     setText(health,h.hp+' / '+h.maxHp);
     setText(spirit,h.spirit);
@@ -286,6 +293,8 @@ export function mountGrove(root,options){
       }
       if(event.kind==='counter-open')say('Đã né · Kiếm kích hoặc Lạc Diệp Trảm để phản công.');
       if(event.kind==='counter')say('Phản công trúng · +'+(event.amount??4)+' sát thương.');
+      if(event.kind==='path-ready')say(track.cue+' · '+track.follow+' Điểm mở thế giữ trong '+track.duration.toLocaleString('vi')+' giây.');
+      if(event.kind==='path-hit')say(track.cue+' · '+track.confirm);
       if(event.kind==='interrupt')say('Đã cắt đòn chuẩn bị.');
       if(event.kind==='phase')say('Giai đoạn II · Vòng Chấn Sơn để hở tâm vòng.');
       if(event.kind==='auto-low')say('Đã dừng tự chiến vì sinh mệnh thấp.');
@@ -295,7 +304,7 @@ export function mountGrove(root,options){
       outcomeAt=clock;
       progressChanged=true;
       outcome.textContent=f.outcome==='victory'?'Bãi trúc đã yên':'Cần dưỡng sức';
-      resultBody.textContent=practice?'Lượt tập dùng linh lực mượn. Dấu luyện võ đủ điều kiện được ghi khi thắng.':f.outcome==='victory'?
+      resultBody.textContent=isolatedTrial?'Lượt thử đã kết thúc. Có thể trở về Vấn Đạo để thử lại.':practice?'Lượt tập dùng linh lực mượn. Dấu luyện võ đủ điều kiện được ghi khi thắng.':f.outcome==='victory'?
         'Đã vượt qua lượt thách đấu. Sinh mệnh và linh lực còn lại theo bạn về làng.':
         'Về Thôn Khởi Nguyên và chọn Dưỡng thương để hồi sinh mệnh.';
       result.hidden=false;

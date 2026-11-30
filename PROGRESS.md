@@ -371,3 +371,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Ba chiêu có dấu luyện khi hiệu quả được ghi nhận trong lượt thắng, tối đa mỗi chiêu một dấu mỗi ngày. Thêm Khai Mạch Trung kỳ, Hậu kỳ và Viên mãn cùng các điều kiện, hiệu ứng và tiến độ trong hồ sơ. Sổ hành trình ghi các mốc tu đạo.
 - Chrome desktop cục bộ đã dùng hồ sơ thử 0.3.8 để học cả ba công pháp, bắt đầu Bế quan với Dẫn Khí rồi đổi sang Thiết Cốt. Đồng hồ vẫn hiển thị Dẫn Khí cho phiên đang chạy. Đã ghi Dấu mạch và mở Khai Mạch Trung kỳ từ 251 tu vi. Phần xác nhận sau Bế quan, bấm đột phá lặp, tải lại và ghi dấu luyện được kiểm tra bằng logic và DOM có Canvas mô phỏng. Relay Sites cổng 4173 hết thời gian chờ khi nối phiên.
 - 175/175 kiểm thử ở múi giờ mặc định và Asia/Bangkok. Bản dựng tĩnh khớp mã nguồn và tài sản. Bãi thử đối chứng cho kết quả khớp 0.3.8. Hạn chế về atlas vũ khí và thiết bị thật được ghi cùng lộ trình. [Báo cáo 0.3.9](RELEASE_0.3.9.md) · [Trạng thái dự án](PROJECT_STATE.md)
+
+# Phiên 0.4.0 · Mốc A và B
+
+- Điểm khôi phục `pre-v0.4.0` trỏ tới 0.3.9. Toàn bộ 175 bài kiểm thử mốc gốc đạt.
+- Thêm sổ đạo tùy chọn vào bản lưu v2, tách khỏi công pháp và võ học. Giữ bản sao gốc trước lần ghi đạo đầu tiên.
+- Kiếm đạo nối dấu kiếm trên vách đá, chủ tu trong Vấn Đạo, Kiếm Thế tại đòn chạm thật và lượt thử với chỉ số mượn. Kiểm thử đòn thứ ba, một lần thưởng sát thương trên Lạc Diệp và giữ mốc cũ đạt. Pháp đạo và Thể đạo là bước tiếp theo của phiên.
