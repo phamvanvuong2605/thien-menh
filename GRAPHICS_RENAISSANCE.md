@@ -63,3 +63,7 @@ node tools/gr-browser.mjs --capture
 ```
 
 Bài kiểm thử trình duyệt dùng `playwright-core` có sẵn trong Xưởng và Chromium. Có thể dùng `CHROMIUM_PATH` và `GR_ORIGIN` để chỉ máy chạy riêng. Lệnh capture tạo WebM trong thư mục bằng chứng từ Canvas hiện của bãi thử, giữ cả âm thanh tổng hợp nếu đã bật. Bản MP4 xuất từ đó bằng FFmpeg.
+
+## Đối chiếu chuyển động tiếp theo
+
+Bãi thử GR giữ ở `?gr=1`. Bản GR2 có lối vào riêng ở `?gr=2`, thêm đối chiếu vận động ở cùng Thanh Trúc Lâm. [Hướng dẫn và bằng chứng GR2](GRAPHICS_RENAISSANCE_2.md)

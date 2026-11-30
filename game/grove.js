@@ -8,6 +8,7 @@ import {clearGroveLine,direction,groveStart,metric,stepGrove,vector,walkableGrov
 import {duelContact,duelShapes,hurtDiscs,project} from './grove-duel-geometry.js';
 import {duelAttackPlan,duelDashPlan,duelFace,moveDuelUnit,playerWalkPlan} from './grove-duel-motion.js';
 import {stopGroveAttack} from './grove-patrol.js';
+import {swordContactHold,swordMotionImpact} from './grove-gr2.js';
 
 const calm={x:0,y:0};
 const alive=field=>field.foes.filter(foe=>foe.hp>0);
@@ -54,7 +55,7 @@ function effect(f,kind,where,more={}){
 export const groveExposed=(foe,time)=>time>=foe.opens&&foe.exposed>time;
 export const groveGuarded=(foe,time)=>!!groveEnemies[foe.id].guard&&!groveExposed(foe,time)&&
   !statusTime(foe,'stun',time);
-function hitFoe(f,foe,power,heavy=false,counter=false){
+function hitFoe(f,foe,power,heavy=false,counter=false,contact){
   if(foe.hp<=0)return;
   const bearing=direction(foe,f.hero);
   const guarded=groveGuarded(foe,f.time)&&!counter&&bearing.x*foe.face.x+bearing.y*foe.face.y>-.16;
@@ -73,7 +74,7 @@ function hitFoe(f,foe,power,heavy=false,counter=false){
     }
     if(!foe.wind)foe.hitUntil=f.time+.15;
   }else foe.recoil={at:f.time,face:away,force:heavy?5:2.5};
-  effect(f,'hit',foe,{id:foe.id,amount:power,heavy,guarded,face:away});
+  effect(f,'hit',foe,{id:foe.id,amount:power,heavy,guarded,face:away,...contact});
   if(!foe.hp){
     effect(f,'defeat',foe,{id:foe.id});
     stopGroveAttack(foe);foe.fallenAt=f.time;
@@ -91,7 +92,7 @@ export function groveCastPoint(f,id,aim){
   return {x:target.x,y:target.y};
 }
 function dashOpensAt(a){
-  return a.impact+.052;
+  return a.impact+(a.swordMotion?swordContactHold(a):.052);
 }
 function canCancelForDash(h,time){
   const a=h.action;
@@ -105,7 +106,8 @@ function carriesGroveSkill(f,id){
 }
 export function canBufferGrove(f,id){
   const h=f.hero,a=h.action;
-  if(!a||f.outcome||!Object.hasOwn(groveSkills,id)||!carriesGroveSkill(f,id))return false;
+  if(f.outcome||!Object.hasOwn(groveSkills,id)||!carriesGroveSkill(f,id))return false;
+  if(!a)return Boolean(h.dash?.swordMotion&&id==='strike'&&h.dash.end-f.time<=.13&&h.cooldown.strike<=h.dash.end);
   if(id==='dash')return h.cooldown.dash<=f.time+.22&&dashOpensAt(a)-f.time<=.22;
   return id!=='ward'&&a.end-f.time<=.22&&(h.cooldown[id]??0)<=a.end+.10;
 }
@@ -122,7 +124,8 @@ export function nextGroveStrike(f){
 }
 export function queueGroveStrike(f,heading=calm){
   const h=f.hero,a=h.action;
-  if(a?.id!=='strike'||!carriesGroveSkill(f,'strike')||f.outcome||!a.resolved||a.end-f.time>.215)return false;
+  if(a?.id!=='strike'||!carriesGroveSkill(f,'strike')||f.outcome)return false;
+  if(a.swordMotion?f.time<a.release||a.end-f.time>.34:!a.resolved||a.end-f.time>.215)return false;
   h.buffered=f.path?.id==='sword'?{x:heading.x,y:heading.y}:true;
   return true;
 }
@@ -136,7 +139,10 @@ export function useGrove(f,id,input=calm,aim,{pending=false}={}){
     const face=input.x||input.y?vector(input.x,input.y):h.face;
     h.lastDash={time:f.time,origin:{x:h.x,y:h.y,hurt:h.hurt}};
     const end=f.time+(f.integrated?duelDodge.duration:skill.duration);
+    const swordMotion=f.swordMotion===true;
+    if(swordMotion&&h.action?.id==='strike')h.cooldown.strike=Math.min(h.cooldown.strike,end);
     h.action=null;h.dash={start:f.time,end,ends:end,face,trail:f.time+.045};
+    if(swordMotion)h.dash.swordMotion=true;
     if(f.integrated)duelFace(h,face);
     else h.face=face;
     effect(f,'dash',h);
@@ -167,6 +173,7 @@ export function useGrove(f,id,input=calm,aim,{pending=false}={}){
     if(spec){
       duelFace(h,h.face);
       Object.assign(h.action,{spec,face:h.face,release:f.time+spec.release});
+      if(f.swordMotion)Object.assign(h.action,{swordMotion:true,mirror:h.mirror??h.face.x<0,rear:h.rear??h.face.y<0});
     }
     if(id==='strike'){
       h.chain={index,ends:f.time+windup+groveComboWindow};
@@ -198,10 +205,12 @@ function inSwordArc(h,body,swing,authored){
 }
 function swordImpact(f,a){
   const h=f.hero,cleave=a.id==='leaf',swing=cleave?groveSkills.leaf:strikeSet(f)[a.index];
-  const shapes=a.spec?duelShapes(a,h):null;
+  const contact=a.swordMotion?swordMotionImpact(h,a,alive(f),f.target):null;
+  if(contact)a.blade=contact.blade;
+  const shapes=a.spec&&!contact?duelShapes(a,h):null;
   effect(f,cleave?'cleave':'slash',h,{face:h.face,index:a.index,range:a.spec?.reach??swing.range,
     arc:a.spec?Math.cos(Math.max(...a.spec.angles.map(Math.abs))):swing.arc});
-  const targets=alive(f).filter(body=>shapes?duelContact(h,shapes,body):inSwordArc(h,body,swing,f.reconstruct));
+  const targets=contact?[contact.foe].filter(Boolean):alive(f).filter(body=>shapes?duelContact(h,shapes,body):inSwordArc(h,body,swing,f.reconstruct));
   const hits=cleave?targets:[targets.find(foe=>foe.id===f.target)??nearer(h,targets)].filter(Boolean);
   if(f.integrated&&cleave&&hits.length)f.masteryProofs.add('leaf');
   let countered=false;
@@ -215,7 +224,8 @@ function swordImpact(f,a){
     }
     const stepBonus=exposed&&!groveEnemies[foe.id].guard&&!counter?duelPolish.stepCounterBonus:0;
     hitFoe(f,foe,damage(h.attack+(a.spec?.bonus??swing.bonus)+(counter?4:stepBonus)+pathDamage(f,foe,a.id),groveEnemies[foe.id].defense),
-      cleave||a.index===2||counter,counter);
+      cleave||a.index===2||counter,counter,contact?{swordContact:{x:contact.point.x,y:contact.point.y-contact.blade.lift},
+        stop:counter ? .037 : contact.stop}:undefined);
   }
   if(!cleave)pathSwordContact(f,hits[0],countered,a.index);
   else if(f.path?.id==='sword'&&hits.length>=2)effect(f,'sword-cleave',h);
@@ -330,7 +340,9 @@ function frame(f,dt,input){
   h.running=!!input.run&&!h.action&&!h.dash;
   if((heading.x||heading.y)&&!h.action&&!f.integrated)h.face=f.reconstruct?stableFacing(h,heading):heading;
   if(f.integrated){
-    const speed=(heading.x||heading.y)?h.action?.id==='flash'?0:h.action?102:(h.running?196:160)+Math.min(36,h.speed*2)+h.moveBonus:0;
+    const tempo=h.action?.swordMotion;
+    const canStep=!tempo||h.action.resolved&&f.time>=h.action.end-.082;
+    const speed=(heading.x||heading.y)&&canStep?h.action?.id==='flash'?0:h.action?102:(h.running?196:160)+Math.min(36,h.speed*2)+h.moveBonus:0;
     const walking=playerWalkPlan(heading,speed,dt,h.running,input.remaining);
     const plan=h.dash?duelDashPlan(h.dash,f.time-dt,f.time):h.hitUntil>f.time&&!h.action?
       playerWalkPlan(calm,0,dt,false):h.action?.spec&&f.time<h.action.impact+.085?

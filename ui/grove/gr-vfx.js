@@ -67,6 +67,19 @@ function branchRing(ctx,x,y,r,alpha,ink){
 export function graphicsEvent(ctx,event,p,alpha,{animated,full}){
   const {kind,x,y}=event;
   if(kind==='slash')return true;
+  if(kind==='hit'&&event.swordContact){
+    const {x,y}=event.swordContact;
+    if(!animated)return true;
+    const reach=4+14*p;
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.globalAlpha*=alpha*.78;
+    ctx.strokeStyle='#fff1c6';ctx.lineWidth=1.3;ctx.beginPath();
+    ctx.moveTo(-reach,-reach*.16);ctx.lineTo(reach,-reach*.45);
+    ctx.moveTo(-reach*.27,reach*.58);ctx.lineTo(reach*.28,-reach*.68);
+    ctx.stroke();ctx.restore();
+    return true;
+  }
   if(kind==='hit'){
     const hue=event.guarded?'#c2e0d7':'#ffedbc', age=animated?p:0;
     const spread=7+46*age;

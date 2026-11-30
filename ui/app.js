@@ -12,7 +12,7 @@ import {explorationPlaces} from '../game/content.js';
 import {mountGroveWalk} from './grove/walk.js';
 import {realmRank} from '../game/realms.js';
 import {realmReel,realmRite} from './realms.js';
-import {graphicsTrialEnabled,groveRemedyCount,groveSetup} from './grove/setup.js';
+import {graphicsTrialEnabled,graphicsTrialVersion,groveRemedyCount,groveSetup} from './grove/setup.js';
 import {mountGrove} from './grove/scene.js';
 import {activeWeapon,character} from '../game/character.js';
 import {bagKinds,bagSorts} from './bag.js';
@@ -557,7 +557,8 @@ document.addEventListener('click',async event=>{
     case 'path-trial-gr':
       if(!graphicsTrialEnabled()||button.disabled||screen==='grove'||!worldDialog.open||openPanel!=='character'||
         state.battle||state.groveBattle)return;
-      return enterPathTrial('sword','patrol',false,{mode:'gr',zoom:'duel'});
+      return enterPathTrial('sword','patrol',false,graphicsTrialVersion()==='2'?
+        {mode:'gr2',motion:true,zoom:'duel'}:{mode:'gr',zoom:'duel'});
     case 'dao-visit':
       if(screen==='grove')return;
       if(['forge','shrine'].includes(target)&&button.closest('[data-gear-site]')?.dataset.gearSite===target){

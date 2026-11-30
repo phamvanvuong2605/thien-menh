@@ -1,10 +1,15 @@
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {chromium} from '../toolchain/node_modules/playwright-core/index.mjs';
 
 const origin=process.env.GR_ORIGIN??'http://127.0.0.1:4197';
 const capture=process.argv.includes('--capture');
-const evidence=new URL('../toolchain/evidence/gr/',import.meta.url);
+const motion=process.argv.find(value=>value.startsWith('--motion='))?.slice(9);
+if(motion)assert.ok(['gr','gr2'].includes(motion),'Dùng --motion=gr hoặc --motion=gr2');
+const evidence=process.env.GR_EVIDENCE?pathToFileURL(resolve(process.env.GR_EVIDENCE)+'/'):
+  new URL('../toolchain/evidence/gr/',import.meta.url);
 await mkdir(evidence,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??'/usr/bin/chromium',args:['--disable-gpu']});
 const problems=[];
@@ -62,8 +67,8 @@ async function measureHeight(page,record){
 
 async function beginCapture(page){
   await page.evaluate(()=>{
-    const canvas=document.createElement('canvas');canvas.width=1280;canvas.height=748;
-    const ctx=canvas.getContext('2d');
+    const canvas=document.createElement('canvas');canvas.width=960;canvas.height=561;
+    const ctx=canvas.getContext('2d');ctx.scale(.75,.75);
     const stream=canvas.captureStream(24);
     for(const track of globalThis.__grAudio?.getAudioTracks()??[])stream.addTrack(track);
     const mime=stream.getAudioTracks().length?'video/webm;codecs=vp8,opus':'video/webm;codecs=vp8';
@@ -76,30 +81,165 @@ async function beginCapture(page){
         reader.readAsDataURL(new Blob(chunks,{type:mime}));
       };
     });
-    let pending;
-    function frame(){
+    let pending,last=-Infinity;
+    function frame(now){
+      pending=requestAnimationFrame(frame);
+      if(now-last<1000/24-1)return;
+      last=now;
       const game=document.querySelector('[data-grove-canvas]'),scene=game?.closest('[data-gr-trial]');
       if(game?.width&&scene?.dataset.art==='ready'){
         ctx.drawImage(game,0,28,1280,720);
         ctx.fillStyle='#142b22';ctx.fillRect(0,0,1280,28);
         ctx.fillStyle='#f1daa9';ctx.font='600 14px system-ui';
         const message=scene.querySelector('[data-grove-status]').textContent;
-        ctx.fillText('Thanh Trúc Lâm · '+(scene.dataset.graphics==='gr'?'GR':'0.4.1')+' · '+
+        ctx.fillText('Thanh Trúc Lâm · '+(scene.dataset.graphics==='legacy'?'0.4.1':scene.dataset.graphics.toUpperCase())+' · '+
           scene.querySelector('[data-grove-zoom]').textContent,15,19);
         ctx.textAlign='right';
         ctx.fillText('Thanh Vân '+scene.querySelector('[data-grove-health]').textContent+' HP   |   Thanh Lang '+
-          scene.querySelector('[data-grove-foe-health]').textContent,1263,19);
+          scene.querySelector('[data-grove-foe-health]').textContent+'   |   '+scene.querySelector('[data-grove-chain-count]').textContent,1263,19);
         ctx.textAlign='left';
+        if(globalThis.__motionChapter){
+          ctx.fillStyle='#15271ee8';ctx.fillRect(12,38,530,31);
+          ctx.fillStyle='#f4e4be';ctx.fillText(globalThis.__motionChapter,23,59);
+        }
         if(message){
           ctx.fillStyle='#14251fdd';ctx.fillRect(12,713,Math.min(720,ctx.measureText(message).width+24),29);
           ctx.fillStyle='#f1daa9';ctx.fillText(message,23,733);
         }
       }
-      pending=requestAnimationFrame(frame);
     }
-    frame();recorder.start(750);
+    pending=requestAnimationFrame(frame);recorder.start(750);
     globalThis.__grEnd=()=>{cancelAnimationFrame(pending);recorder.stop();};
   });
+}
+
+
+async function motionScenario(page,mode,originalSave){
+  const target=page.locator('[data-grove-foe-health]');
+  const tell=page.locator('[data-grove-tell]');
+  const status=page.locator('[data-grove-status]');
+  const saveVideo=async()=>{
+    const base64=await page.evaluate(()=>{__grEnd();return __grStop;});
+    const movie=Buffer.from(base64,'base64');
+    assert.equal(movie.subarray(0,4).toString('hex'),'1a45dfa3');
+    await writeFile(new URL('motion-'+mode+'.webm',evidence),movie);
+  };
+  const chapter=text=>page.evaluate(text=>{globalThis.__motionChapter=text;},text);
+  const position=()=>page.evaluate(()=>globalThis.__grArena.hero);
+  const moveUntil=async(keys,axis,limit,below)=>{
+    let failure;
+    for(let attempt=0;attempt<3;attempt++){
+      for(const key of keys)await page.keyboard.down(key);
+      try{
+        await page.waitForFunction(({axis,limit,below})=>below?__grArena.hero[axis]<limit:__grArena.hero[axis]>limit,
+          {axis,limit,below},{timeout:2600,polling:32});
+        return;
+      }catch(error){failure=error;}
+      finally{
+        for(const key of keys.toReversed())await page.keyboard.up(key);
+      }
+    }
+    throw new Error(keys.join('+')+' '+axis+' '+limit+' '+JSON.stringify(await page.evaluate(()=>__grArena)),{cause:failure});
+  };
+  assert.equal(await page.locator(stage).getAttribute('data-graphics'),mode);
+  assert.equal(await target.textContent(),'25 / 25 HP');
+  assert.equal(await page.locator('[data-grove-zoom]').getAttribute('aria-pressed'),'true');
+  assert.deepEqual(await page.locator('[data-grove-skill]').evaluateAll(nodes=>nodes.map(node=>node.dataset.groveSkill)),
+    ['strike','gale','leaf','dash','flash']);
+  const scale=(await drawStats(page)).at(-1).scale;
+  if(capture)await beginCapture(page);
+  await chapter('01  •  Thế thủ, chạy và đổi hướng');
+  await delay(725);
+  await move(page,['Shift','KeyA'],210);
+  await moveUntil(['Shift','KeyD'],'x',859,false);
+  await moveUntil(['KeyW'],'y',568,true);
+  await chapter('02  •  Chặn ở tảng đá, rồi vòng qua');
+  await move(page,['KeyD'],365);
+  const blocked=await position();
+  const stoneClearance=Math.hypot(blocked.x-930,(blocked.y-567)/.72);
+  assert.ok(stoneClearance>=40&&stoneClearance<59&&blocked.x<910,JSON.stringify(blocked));
+  await moveUntil(['KeyW'],'y',524,true);
+  await moveUntil(['Shift','KeyD'],'x',950,false);
+  const passed=await position();
+  assert.ok(passed.x>blocked.x+52&&passed.y<532,JSON.stringify({blocked,passed}));
+  await moveUntil(['Shift','KeyA'],'x',561,true);
+  await move(page,['KeyS'],95);
+  await page.waitForFunction(()=>document.querySelector('[data-grove-skill=strike]').getAttribute('aria-disabled')==='false');
+  await chapter('03  •  Hoành Trảm, Trực Thứ, Hồi Phong Trảm');
+  await drawStats(page);
+  const strikeAway=async()=>{
+    const {hero,wolf}=await page.evaluate(()=>globalThis.__grArena);
+    const key=wolf.x>hero.x?'KeyA':'KeyD';
+    await page.keyboard.down(key);
+    await page.keyboard.press('1');
+    await page.keyboard.up(key);
+  };
+  await strikeAway();
+  await delay(310);
+  await strikeAway();
+  await delay(452);
+  await strikeAway();
+  await delay(655);
+  const forms=await drawStats(page);
+  const frontContacts=[...new Set(forms.filter(row=>row.file.endsWith('gr2-contact.webp')).map(row=>row.cell[0]/436+3*row.cell[1]/364))];
+  if(mode==='gr2')assert.deepEqual(frontContacts,[0,1,2]);
+  assert.equal(await target.textContent(),'25 / 25 HP');
+  await chapter('04  •  Nhìn báo đòn, lướt né và phản công');
+
+  let avoided=false, countered=false;
+  const attempts=[];
+  for(let attempt=0;attempt<6&&!countered;attempt++){
+    await page.waitForFunction(()=>document.querySelector('[data-grove-skill=dash]').getAttribute('aria-disabled')==='false',
+      null,{timeout:5500});
+    await tell.getByText(/Cắn|Vồ/).waitFor({state:'hidden',timeout:3500});
+    await tell.getByText(/Cắn|Vồ/).waitFor({timeout:6500});
+    const attack=await tell.textContent();
+    await page.waitForFunction(()=>__grArena.wolf?.attack===1,null,{timeout:1250});
+    if(attack.includes('Vồ'))await delay(52);
+    const {hero,wolf}=await page.evaluate(()=>globalThis.__grArena);
+    const dx=wolf.x-hero.x,dy=(wolf.y-hero.y)/.72;
+    const keys=[];
+    if(Math.abs(dx)>.38*Math.abs(dy))keys.push(dx<0?'KeyA':'KeyD');
+    if(Math.abs(dy)>.38*Math.abs(dx))keys.push(dy<0?'KeyW':'KeyS');
+    for(const key of keys)await page.keyboard.down(key);
+    await page.keyboard.press('Space');
+    for(const key of keys.toReversed())await page.keyboard.up(key);
+    const dodged=await status.getByText(/Đã né/).waitFor({timeout:850}).then(()=>true,()=>false);
+    if(!dodged){
+      attempts.push({attack,dx,dy,result:await status.textContent(),hp:await target.textContent()});
+      continue;
+    }
+    avoided=true;
+    await page.waitForFunction(()=>document.querySelector('[data-grove-skill=strike]').getAttribute('aria-disabled')==='false',
+      null,{timeout:1800});
+    await page.keyboard.press('1');
+    countered=await status.getByText(/Phản công trúng/).waitFor({timeout:950}).then(()=>true,()=>false);
+    attempts.push({attack,dx,dy,dodged,countered,result:await status.textContent(),hp:await target.textContent()});
+    if(!countered&&parseInt(await target.textContent())<25)break;
+  }
+  assert.ok(avoided&&countered,'Không xác nhận được chuỗi né và phản công thật '+JSON.stringify(attempts));
+  const marks=await page.locator('[data-grove-chain-count]').textContent();
+  assert.match(marks,/2 \/ 3/);
+  for(let i=0;i<6&&await page.locator('[data-grove-result]').isHidden();i++){
+    await page.keyboard.press(i===0?'2':'1');
+    await delay(545);
+  }
+  await page.locator('[data-grove-result]').waitFor();
+  const outcome=await page.locator('[data-grove-outcome]').textContent();
+  assert.equal(outcome,'Bãi trúc đã yên');
+  await delay(900);
+  if(capture)await saveVideo();
+  if(mode==='gr2'){
+    for(const comparison of ['legacy','gr','gr2']){
+      await page.locator('[data-grove-graphics='+comparison+']').click();
+      assert.equal(await page.locator(stage).getAttribute('data-graphics'),comparison);
+    }
+  }
+  await page.locator('.arena-utility [data-grove-back]').click();
+  await page.locator('[data-action=path-trial-gr]').waitFor();
+  assert.equal(await store(page),originalSave);
+  return {mode,chromium:browser.version(),scale,stoneClearance,passed,frontContacts,avoided,countered,
+    dodgeAttempts:attempts.length,marks,outcome,saveUnchanged:true};
 }
 
 try{
@@ -108,8 +248,20 @@ try{
   await page.addInitScript(()=>{
     const c=CanvasRenderingContext2D.prototype,draw=c.drawImage;
     globalThis.__grFrames=[];
+    globalThis.__grArena={};
+    let camera;
     c.drawImage=function(image,...args){
       const file=image.currentSrc||image.src;
+      if(this.canvas.hasAttribute('data-grove-canvas')){
+        const {a,e,f}=this.getTransform();
+        if(file?.endsWith('/assets/grove/arena.webp'))camera={scale:a,x:e,y:f};
+        if(camera&&args.length===8&&this.globalAlpha>.45){
+          const hero=file?.includes('/assets/sword/')||image instanceof HTMLCanvasElement&&args[7]===99;
+          const unit=hero?'hero':file?.includes('/assets/grove/wolf-')?'wolf':null;
+          if(unit)__grArena[unit]={x:(e-camera.x)/camera.scale,y:(f-camera.y)/camera.scale,
+            attack:unit==='wolf'&&file.endsWith('-attacks.webp')?Math.floor(args[0]/args[2])%4:-1};
+        }
+      }
       if(args.length===8&&file?.includes('/assets/sword/')&&this.canvas.hasAttribute('data-grove-canvas')){
         const {a,b,e,f}=this.getTransform();
         const list=globalThis.__grFrames;
@@ -129,7 +281,7 @@ try{
       return connect.call(this,target,...args);
     };
   });
-  await page.goto(origin+'/?gr=1');
+  await page.goto(origin+(motion==='gr2'?'/?gr=2':'/?gr=1'));
   await createPlayer(page,'Nghiệm thu GR');
   if(capture){
     await page.locator('.hud-dock [data-target=settings]').click();
@@ -138,6 +290,12 @@ try{
   }
   const state=await store(page);
   await enter(page);
+  if(motion){
+    const output=await motionScenario(page,motion,state);
+    assert.deepEqual(problems,[]);
+    await writeFile(new URL('motion-'+motion+'.json',evidence),JSON.stringify(output,null,2)+'\n');
+    console.log(JSON.stringify(output));
+  }else{
   assert.equal(await page.locator('[data-grove-target]').count(),1);
   const opponents=await page.locator('[data-grove-target]').evaluateAll(nodes=>nodes.map(node=>node.dataset.groveTarget));
   assert.deepEqual(opponents,['wolf']);
@@ -264,4 +422,5 @@ try{
     wolfHp:health,result,replay:true,saveUnchanged:true,mobileWidth:390,gpu:'disabled',captured:capture};
   await writeFile(new URL('chromium.json',evidence),JSON.stringify(output,null,2)+'\n');
   console.log(JSON.stringify(output));
+  }
 }finally{await browser.close();}

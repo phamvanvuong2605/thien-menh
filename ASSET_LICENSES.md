@@ -146,3 +146,7 @@
 
 - `assets/sword/gr-move.webp`, `gr-action.webp` và `gr-rear.webp` được đóng từ ba bảng tư thế tạo cho dự án, tham chiếu trực tiếp sprite Thanh Phong Kiếm Bào 0.4.1 của dự án. Bản nguồn RGBA và mã đóng gói được lưu cùng workspace. [Nguồn ảnh](design/gr/source/) · [Mã tạo atlas](tools/gr-atlas.py)
 - Hình vẽ động của Kiếm Khí, vệt kiếm, lớp ánh sáng và âm thanh GR được làm bằng Canvas và Web Audio trong dự án. Bản thử dùng lại cảnh quan, Thanh Lang và giao diện 0.4.1 theo nguồn đã ghi trước đó.
+
+## 0.4.1-GR2 · Tư thế tiếp xúc
+
+- `assets/sword/gr2-contact.webp` là năm tư thế dẫn xuất từ atlas GR do dự án tạo và sprite Thanh Vân 0.4.1. Mặt nạ xóa riêng lưỡi kiếm để vẽ lại từ tâm bàn tay. Tệp nguồn và điều kiện sử dụng kế thừa các atlas gốc. Dựng lại bằng `python3 tools/gr-atlas.py --contact`. [Mã tạo atlas](tools/gr-atlas.py)

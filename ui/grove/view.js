@@ -61,9 +61,10 @@ export function grove(s,trial){
       '<kbd>'+key+'</kbd>'+(cost?'<small class="arena-cost" aria-hidden="true">'+cost+'</small>':'')+
       '<span data-grove-cooldown aria-hidden="true"></span></button>';
   }).join('');
-  const compare=graphics?'<div class="arena-gr" aria-label="Đối chiếu đồ họa"><div role="group" aria-label="Phiên bản đồ họa">'+
+  const compare=graphics?'<div class="arena-gr" aria-label="Đối chiếu phiên bản"><div role="group" aria-label="Phiên bản bãi thử">'+
     '<button type="button" data-grove-graphics="legacy" aria-pressed="'+(graphics.mode==='legacy')+'">0.4.1</button>'+
-    '<button type="button" data-grove-graphics="gr" aria-pressed="'+(graphics.mode==='gr')+'">GR</button></div>'+
+    '<button type="button" data-grove-graphics="gr" aria-pressed="'+(graphics.mode==='gr')+'">GR</button>'+
+    (graphics.motion?'<button type="button" data-grove-graphics="gr2" aria-pressed="'+(graphics.mode==='gr2')+'">GR2</button>':'')+'</div>'+
     '<button type="button" data-grove-zoom aria-pressed="'+(graphics.zoom==='duel')+'">'+
     (graphics.zoom==='duel'?'Góc giao chiến':'Góc rộng')+'</button></div>':'';
   return '<section class="grove-world grove-combat" '+(c.path==='sword'?'data-sword ':'')+(graphics?'data-gr-trial ':'')+'data-art="loading" aria-labelledby="grove-heading"><div class="grove-stage">'+

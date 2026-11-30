@@ -1,0 +1,18 @@
+{
+  "mode": "gr",
+  "chromium": "156.0.8078.79",
+  "scale": 1.5399999618530273,
+  "stoneClearance": 45.123310152713394,
+  "passed": {
+    "x": 956.6776123046875,
+    "y": 518.8179321289062,
+    "attack": -1
+  },
+  "frontContacts": [],
+  "avoided": true,
+  "countered": true,
+  "dodgeAttempts": 1,
+  "marks": "Kiếm Thế · 2 / 3",
+  "outcome": "Bãi trúc đã yên",
+  "saveUnchanged": true
+}

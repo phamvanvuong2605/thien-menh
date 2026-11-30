@@ -467,3 +467,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Chuẩn hóa ba Skill dự án, luồng Pull Request vào `develop` và GitHub Actions cho cài đặt, kiểm thử và bản dựng. Kiểm tra đường dẫn tài sản chạy riêng khi cần. [Quy trình phát triển](DEVELOPMENT_WORKFLOW.md)
 - Bản clone sạch trên Debian với Node.js 24 đạt 189/189 kiểm thử và dựng lại game từ nguồn. Đã kiểm tra 148 đường dẫn ở nguồn và bản dựng, gồm thử loại một atlas GR khỏi nguồn và một biểu tượng khỏi `dist/` để xác nhận phát hiện lỗi.
 - Chromium 156 đã thao tác trên bản dựng cục bộ với hồ sơ tạm. Luồng tạo hồ sơ, ghi mục tiêu, đi trong làng, né trong Thử Kiếm đạo, quay về và nạp lại đạt. Chưa kiểm tra thiết bị thật trong phiên hạ tầng.
+
+## 0.4.1-GR2 · Chuyển động và nhịp Kiếm đạo
+
+- GR2 mở ở `?gr=2`. Hoàn thiện chu kỳ bước, ba thức Kiếm Kích, Thanh Vân Bộ và phản hồi chạm ở Thanh Trúc Lâm. Bản GR ở `?gr=1` dùng làm đối chứng.
+- Chromium 156 quay hai lượt thử liên tục ở cùng camera và một Thanh Lang. Đã xác minh chạy, đảo hướng, chặn và vòng đá, nối ba thức, né, phản công lên 2/3 Kiếm Thế, thắng và giữ nguyên bản lưu. Thi triển Kinh Hồng đã qua mô phỏng với fixture nhiều HP hơn. Nghiệm thu thiết bị thật còn bỏ ngỏ. [Cách chơi thử, số liệu và video](GRAPHICS_RENAISSANCE_2.md)
+- Hồi quy Node đạt 194/194. Kết quả benchmark đối chứng trùng từng byte với mốc trước GR2.

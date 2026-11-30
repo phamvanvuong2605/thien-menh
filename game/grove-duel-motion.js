@@ -1,6 +1,7 @@
 import {direction,metric,vector} from './grove-map.js';
 import {sweepGrove} from './grove-kinematics.js';
 import {duelDodge} from './content.js';
+import {swordDashProgress} from './grove-gr2.js';
 
 export const calm={x:0,y:0};
 const tau=Math.PI*2;
@@ -30,7 +31,8 @@ export function playerWalkPlan(heading,speed,dt,running,remaining=Infinity){
     kind:speed?'locomotion':'stop'};
 }
 export function duelDashPlan(dash,previous,time){
-  const interval=t=>1-(1-clamp((t-dash.start)/duelDodge.duration))**1.5;
+  const interval=dash.swordMotion?t=>swordDashProgress(t-dash.start,duelDodge.duration):
+    t=>1-(1-clamp((t-dash.start)/duelDodge.duration))**1.5;
   return {heading:dash.face,distance:duelDodge.distance*(interval(time)-interval(previous)),lock:true,kind:'dodge'};
 }
 export function duelAttackPlan(action,previous,time){

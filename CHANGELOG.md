@@ -1,5 +1,10 @@
 # Lịch sử cập nhật
 
+## 0.4.1-GR2 · Chuyển động và nhịp Kiếm đạo
+
+- Thêm bản thử `?gr=2` với đối chiếu 0.4.1, GR và GR2 trên cùng camera và Thanh Lang.
+- Căn bước theo đường đi, đồng bộ khung và vùng chạm của ba thức Kiếm Kích, tinh chỉnh nhịp né và đệm phản công. [Cách chơi thử và video](GRAPHICS_RENAISSANCE_2.md)
+
 ## 0.4.1-GR · Bản thử đồ họa Kiếm đạo
 
 - Thêm đối chiếu 0.4.1/GR trong một trận Thử Kiếm đạo với Thanh Vân và một Thanh Lang. Có camera dùng chung và Đấu lại.

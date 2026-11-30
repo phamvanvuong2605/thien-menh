@@ -3,7 +3,8 @@ import {groveExpedition,groveKind,grovePractice,groveStats,groveSupplies} from '
 import {activeMartial} from '../../game/martial.js';
 import {groveEncounters} from '../../game/content.js';
 
-export const graphicsTrialEnabled=()=>new URLSearchParams(globalThis.location?.search).get('gr')==='1';
+export const graphicsTrialVersion=()=>new URLSearchParams(globalThis.location?.search).get('gr');
+export const graphicsTrialEnabled=()=>['1','2'].includes(graphicsTrialVersion());
 export const groveRoster=(kind,graphics)=>graphics?['wolf']:groveEncounters[kind].foes;
 
 export function groveSetup(state,trial){

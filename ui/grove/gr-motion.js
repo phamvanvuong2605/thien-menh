@@ -1,9 +1,11 @@
 import {picture} from '../world/artwork.js';
 import {swordArt,swordCell} from '../world/sword-art.js';
 import {paintedBlades} from './gr-blades.js';
+import {swordContactHold,swordPoseHeight} from '../../game/grove-gr2.js';
 
 const grArt=name=>picture('/assets/sword/gr-'+name+'.webp');
-export const warmGraphicsRobe=()=>Object.keys(paintedBlades).map(grArt);
+const contactArt=()=>picture('/assets/sword/gr2-contact.webp');
+export const warmGraphicsRobe=(motion=false)=>[...Object.keys(paintedBlades).map(grArt),...(motion?[contactArt()]:[])];
 const cel=(sheet,index,blade,attach=false)=>({sheet,index,blade,attach});
 const authored=(name,index)=>cel(name,index,paintedBlades[name][index]);
 const oldCombat=(index,blade)=>cel('combat',index,blade);
@@ -60,15 +62,18 @@ export function graphicsRobeCel(hero,time,outcome,engaged,sample=hero){
   return null;
 }
 
-export const graphicsHeroHeight=101;
+export const graphicsHeroHeight=swordPoseHeight;
 const factor=graphicsHeroHeight/swordCell.h;
 const point=(x,y)=>[(x-swordCell.w/2)*factor,(y-(swordCell.h-6))*factor];
 function edge(frame){
   const [hx,hy,tx,ty]=frame.blade;
   return {hand:point(hx,hy),tip:point(tx,ty)};
 }
-function jian(ctx,frame){
-  const {hand:[hx,hy],tip:[tx,ty]}=edge(frame);
+function jian(ctx,frame,blade,mirror){
+  const {hand:[hx,hy],tip:[tx,ty]}=blade?{
+    hand:[blade.grip.x*(mirror?-1:1),blade.grip.y],
+    tip:[(blade.grip.x+blade.face.x*blade.length)*(mirror?-1:1),blade.grip.y+blade.face.y*.72*blade.length]
+  }:edge(frame);
   const angle=Math.atan2(ty-hy,tx-hx),length=Math.hypot(tx-hx,ty-hy);
   ctx.save();ctx.translate(hx,hy);ctx.rotate(angle);
   const steel=ctx.createLinearGradient(0,-1.5,0,1.5);
@@ -97,17 +102,95 @@ export function drawBladeTrail(ctx,trail,full){
   ctx.beginPath();ctx.moveTo(...at);ctx.quadraticCurveTo(mx,my,...bt);ctx.stroke();ctx.restore();
 }
 
-export function drawGraphicsRobe(ctx,{frame,trail},mirror,{animated,full},ghost=false){
-  const art=Object.hasOwn(paintedBlades,frame.sheet)?grArt(frame.sheet):swordArt(frame.sheet);
+export function drawGraphicsRobe(ctx,{frame,trail,blade,shift},mirror,{animated,full},ghost=false){
+  const art=blade?contactArt():Object.hasOwn(paintedBlades,frame.sheet)?grArt(frame.sheet):swordArt(frame.sheet);
   const {w,h}=swordCell,columns=frame.sheet==='combat'?4:3;
-  ctx.save();if(mirror)ctx.scale(-1,1);
+  ctx.save();
+  if(shift)ctx.translate(shift.x,shift.y);
+  if(mirror)ctx.scale(-1,1);
   if(!ghost&&animated)drawBladeTrail(ctx,trail,full);
   if(frame.attach)jian(ctx,frame);
   ctx.drawImage(art,frame.index%columns*w,Math.floor(frame.index/columns)*h,w,h,
     -w/2*factor,-(h-6)*factor,w*factor,h*factor);
+  if(blade)jian(ctx,frame,blade,mirror);
   ctx.restore();
 }
 
 export function graphicsGhost(face){
   return {frame:dodge[Number(face.y<-.28)][1]};
+}
+
+
+const walk=[
+  [cel('world',3,[204,217,261,286],true),cel('world',4,[210,222,264,289],true)],
+  [cel('motion',2,[202,211,269,268],true),cel('motion',3,[205,221,264,277],true)],
+];
+const releaseCels=[
+  [frontSweep,oldCombat(2,[300,166,416,169]),frontCut],
+  [rearCut,rearHit,rearHigh]
+];
+
+export function createSwordMotionView(){
+  let last,plant,turnUntil=0;
+  function stop(){
+    last=null;
+    plant=null;
+    turnUntil=0;
+  }
+  return (hero,time,outcome,sample)=>{
+    const action=hero.action;
+    const side=Number(hero.rear??hero.face.y<0),mirror=hero.mirror??hero.face.x<0;
+    if(hero.dash){
+      stop();
+      const age=(time-hero.dash.start)/(hero.dash.end-hero.dash.start);
+      const poses=dodge[side];
+      return {frame:age<.21?poses[0]:age<.70?poses[1]:age<.91?poses[3]:guard[side]};
+    }
+    if(action?.swordMotion&&(outcome!=='defeat'&&time<action.end)){
+      const facing=Number(action.rear),frames=strikes[facing][action.index];
+      if(!action.resolved){
+        stop();
+        const frame=time<action.start+.045?guard[facing]:time<action.release?frames[0]:releaseCels[facing][action.index];
+        const wind=clamp((time-action.release)/(action.impact-action.release));
+        return {frame,trail:wind>.18?[frames[0],frame,wind*.64]:null};
+      }
+      const age=time-action.impact,recover=age/(action.end-action.impact);
+      if(action.blade&&age<swordContactHold(action)){
+        stop();
+        return {frame:cel('gr2-contact',action.blade.cell),blade:action.blade};
+      }
+      if(!hero.move||recover<.72){
+        stop();
+        return {frame:recover<.70?frames[3]:guard[facing]};
+      }
+    }else if(outcome||action||hero.hit>time){
+      stop();
+      return null;
+    }
+    if(!hero.move){
+      plant=null;
+      if(last&&time-last.time<.055)return {frame:last.frame};
+      last=null;
+      return {frame:guard[side]};
+    }
+    if(last&&(last.side!==side||last.mirror!==mirror)){
+      plant=null;
+      turnUntil=time+.046;
+    }
+    // Simulation advances gait by 2π per full stride using displacement after
+    // collision. Two stance cels alternate with their passing cels.
+    const frames=hero.running?run[side]:walk[side];
+    const phase=(sample.gait/(Math.PI*2)%1)*frames.length;
+    const index=Math.floor(phase),at=phase-index;
+    const frame=time<turnUntil?guard[side]:frames[index];
+    last={side,mirror,frame,time};
+    if(time<turnUntil||hero.running&&index%2!==0){
+      plant=null;
+      return {frame};
+    }
+    if(!plant||plant.frame!==frame)plant={frame,x:sample.x,y:sample.y};
+    const weight=1-clamp((at-.55)/.45);
+    return {frame,shift:{x:Math.max(-4,Math.min(4,plant.x-sample.x))*weight,
+      y:Math.max(-2.9,Math.min(2.9,plant.y-sample.y))*weight}};
+  };
 }

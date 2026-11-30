@@ -74,7 +74,8 @@ function actor(ctx,entity,f,appearance,clock,animated,time,sample,fallAge,detail
     const {style,outfit}=appearance;
     if(style===0&&outfit==='swordrobe'){
       if(detail.graphics){
-        const cel=graphicsRobeCel(entity,time,f.outcome,!!f.target,sample);
+        const cel=detail.motionView?detail.motionView(entity,time,f.outcome,sample):
+          graphicsRobeCel(entity,time,f.outcome,!!f.target,sample);
         if(cel){
           graphicsShadow(ctx,true,detail.full);
           drawGraphicsRobe(ctx,cel,entity.mirror??entity.face.x<0,detail);
