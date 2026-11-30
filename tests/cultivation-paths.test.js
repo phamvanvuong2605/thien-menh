@@ -193,3 +193,27 @@ test('Thể đạo phản đúng kẻ vừa chạm Hộ Thể, cả khi còn m�
   assert.equal(f.path.until,0);
   assert.ok(f.path.ready>f.time+3);
 });
+
+test('Kiếm kích đánh hụt không mở thế, Kiếm Khí trúng điểm va chạm chỉ kết thúc một lần',()=>{
+  const f=createGroveFight(pathTrialStats('sword'),'elite'),foe=f.foes[0];
+  Object.assign(f.hero,{x:590,y:584});
+  foe.hp=foe.maxHp=100;
+  const place=distance=>Object.assign(foe,{x:f.hero.x+distance,y:f.hero.y,ready:100});
+  const strike=(distance)=>{
+    place(distance);
+    assert.equal(useGrove(f,'strike'),true);
+    advance(f,f.hero.action.end-f.time+.01);
+  };
+  for(const distance of [48,162,48])strike(distance);
+  assert.ok(!takeGroveEvents(f).some(e=>e.kind==='path-ready'));
+  for(let i=0;i<3;i++)strike(48);
+  assert.ok(takeGroveEvents(f).some(e=>e.kind==='path-ready'));
+  place(120);
+  targetGrove(f,'elite');
+  assert.equal(useGrove(f,'gale'),true);
+  advance(f,.21);
+  assert.ok(!takeGroveEvents(f).some(e=>e.kind==='path-hit'));
+  advance(f,.28);
+  assert.equal(takeGroveEvents(f).filter(e=>e.kind==='path-hit').length,1);
+  assert.equal(f.path.until,0);
+});

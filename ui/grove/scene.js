@@ -243,8 +243,8 @@ export function mountGrove(root,options){
   function updateHud(){
     const h=f.hero,ward=statusTime(h,'ward',f.time);
     updateStatuses(heroEffects,h);
+    const remaining=pathLabel&&!f.outcome?Math.max(0,f.path.until-f.time):0;
     if(pathLabel){
-      const remaining=f.outcome?0:Math.max(0,f.path.until-f.time);
       pathLabel.dataset.ready=String(remaining>0);
       setText(pathLabel,remaining?track.cue+' · '+(Math.ceil(remaining*10)/10).toFixed(1)+' s':track.name);
     }
@@ -264,7 +264,10 @@ export function mountGrove(root,options){
       button.disabled=!foe.hp||!!f.outcome;
       setPressed(button,f.target===foe.id);
       updateStatuses(flags,foe);
-      setText(tell,foeTell(foe,f.time));
+      const marked=Boolean(remaining&&foe.id===f.path.target&&foe.hp);
+      if(button.dataset.pathTarget!==String(marked))button.dataset.pathTarget=String(marked);
+      const hint=foeTell(foe,f.time);
+      setText(tell,marked?['Có thể phản kích',hint].filter(Boolean).join(' · '):hint);
     }
     for(const {button,id,label} of buttons){
       const remaining=Math.max(0,(h.cooldown[id]??0)-f.time),move=groveSkills[id];
@@ -293,7 +296,10 @@ export function mountGrove(root,options){
       }
       if(event.kind==='counter-open')say('Đã né · Kiếm kích hoặc Lạc Diệp Trảm để phản công.');
       if(event.kind==='counter')say('Phản công trúng · +'+(event.amount??4)+' sát thương.');
-      if(event.kind==='path-ready')say(track.cue+' · '+track.follow+' Điểm mở thế giữ trong '+track.duration.toLocaleString('vi')+' giây.');
+      if(event.kind==='path-ready'){
+        const target=groveEnemies[f.path.target];
+        say(track.cue+' · '+(target?'Kiếm kích '+target.name+' trong '+track.duration.toLocaleString('vi')+' giây.':track.follow));
+      }
       if(event.kind==='path-hit')say(track.cue+' · '+track.confirm);
       if(event.kind==='interrupt')say('Đã cắt đòn chuẩn bị.');
       if(event.kind==='phase')say('Giai đoạn II · Vòng Chấn Sơn để hở tâm vòng.');

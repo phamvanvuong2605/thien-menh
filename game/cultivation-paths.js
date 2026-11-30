@@ -1,3 +1,4 @@
+import {learnedMethod} from './dao-state.js';
 import {cultivationTracks} from './path-content.js';
 
 export const activePath=s=>s.paths?.active??'';
@@ -6,7 +7,7 @@ export const pathActions=new Set(['pathLearn','pathSet']);
 export function pathProof(s,id){
   if(id==='sword')return s.chronicle?.events.bladecliff?.node==='understood';
   if(id==='spell')return Boolean(s.realm?.traceAt);
-  if(id==='body')return s.dao?.learned.includes('iron')??false;
+  if(id==='body')return learnedMethod(s,'iron');
   return false;
 }
 export function validPaths(s){

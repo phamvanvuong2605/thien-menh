@@ -2,7 +2,8 @@ import {character} from '../game/character.js';
 import {activePath,learnedPath,pathProof} from '../game/cultivation-paths.js';
 import {daoMethods} from '../game/dao-content.js';
 import {activeMethod} from '../game/dao-state.js';
-import {cultivationTracks} from '../game/content.js';
+import {cultivationTracks,groveSkills} from '../game/content.js';
+import {martialOf} from '../game/martial.js';
 import {realmRank} from '../game/realms.js';
 import {icon} from './art.js';
 import {button} from './markup.js';
@@ -29,6 +30,8 @@ export function cultivationPathPanel(state,preview){
     'data-id="'+key+'" aria-pressed="'+(id===key)+'"')).join('');
   const comparison=[['Sinh mệnh',c.hp],['Công kích',c.attack],['Phòng ngự',c.defense],['Tốc độ',c.speed],['Linh lực tối đa',c.maxSpirit]]
     .map(([name,value])=>'<div><dt>'+name+'</dt><dd>'+value+' → '+value+'</dd></div>').join('');
+  const assigned=martialOf(state).slots.filter(id=>path.skills.includes(id));
+  const compatible=path.skills.map(key=>groveSkills[key].name).join(' · ');
   const change=learned?button(active===id?'Trở về lối tu tự do':'Chủ tu '+path.name,'pathSet',
     'class="primary" data-id="'+(active===id?'':id)+'"'+(busy?' disabled':'')):
     '<p class="detail"><b>Cơ duyên · '+path.teacher+'</b><br>'+(pathProof(state,id)?'Đã đủ điều kiện. Trở lại địa điểm để lĩnh ngộ.':path.requirement)+'</p>';
@@ -37,6 +40,8 @@ export function cultivationPathPanel(state,preview){
     '<div class="path-picker" aria-label="Xem trước đường tu">'+choice+'</div><article class="path-detail" data-path="'+id+'">'+
     '<h4>'+icon(path.icon)+path.cue+'</h4><p>'+path.identity+'</p><p>'+path.tactic+'</p>'+
     '<p class="detail">'+path.tradeoff+'</p><p class="detail">'+path.equipment+'</p>'+
+    '<div class="path-loadout"><b>Võ học phối hợp</b><p>'+compatible+'</p>'+
+    '<small>'+(assigned.length?'Đang gắn '+assigned.map(id=>groveSkills[id].name).join(' · '):'Chưa gắn võ học phối hợp.')+'</small></div>'+
     '<details class="path-comparison"><summary>So sánh với chủ tu hiện tại</summary><dl>'+comparison+'</dl>'+
     '<p>'+(id===active?'Đang vận dụng '+path.cue+'.':(current?'Ngừng '+current.cue+'. ':'')+'Kích hoạt '+path.cue+'.')+'</p></details>'+
     change+'<div class="row-actions">'+button('Thử '+path.name,'path-trial','data-id="'+id+'"'+(busy?' disabled':''))+'</div>'+

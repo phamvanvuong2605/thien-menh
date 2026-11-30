@@ -382,3 +382,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 - Tiếp nối Dấu mạch Bạch Hoa bằng bài dẫn lôi và cuộc gặp Đào sau khi học Thiết Cốt Công bằng bài giữ thế. Cộng Hưởng Băng Lôi tiêu trạng thái làm chậm để gia hạn choáng theo kháng. Hộ Thể Phản Kích thưởng một lần lên đúng đối thủ.
 - Đã kiểm tra bằng logic và DOM/Canvas mô phỏng cả ba nguồn lĩnh ngộ, công pháp độc lập, chọn chủ tu, và bản lưu giữ nguyên sau khi dùng linh lực mượn, thắng lượt thử rồi trở về đúng chỗ.
+
+## Mốc D · Cấu hình và lượt thử độc lập
+
+- Vấn Đạo hiện cơ duyên, công pháp hiện tại, võ học phù hợp và đã gắn, chỉ số trước và sau cùng hiệu ứng đổi theo chủ tu. Nút đổi chỉ có hiệu lực ngoài trận. Lượt thử vào cùng bãi với 38 HP, 13 công kích, 4 phòng ngự, 8 tốc độ và 12 linh lực mượn cho cả ba cấu hình.
+- Tách toàn bộ thao tác ghi thưởng, tiêu hao và luyện võ khỏi lượt thử. Khi quay về sẽ mở Vấn Đạo tại vị trí cũ. Thanh đối thủ đánh dấu riêng kẻ có thể bị Hộ Thể Phản Kích.

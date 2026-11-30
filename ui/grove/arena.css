@@ -96,3 +96,5 @@
 .arena-path[data-ready="true"]{color:#fff0bb;font-weight:700}
 .arena-path[data-track="spell"]{color:#c3dcff}
 .arena-path[data-track="body"]{color:#efc88e}
+.arena-foes button[data-path-target="true"]{border-color:#edc382}
+.arena-foes button[data-path-target="true"] [data-grove-tell]{color:#ffdfa3}

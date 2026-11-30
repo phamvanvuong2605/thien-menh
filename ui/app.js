@@ -277,21 +277,25 @@ function mountGroveView(){
     state=result.state;
     return result;
   });
+  const persistence=trial?{}:{
+    onSpend:async skill=>character((await record({type:'groveSpend',skill})).state).spirit,
+    onDefeat:async enemy=>(await record({type:'groveDefeat',enemy})).message,
+    onWound:wound=>record({type:'groveWound',...wound}),
+    onFinish:async (outcome,enemies,proofs)=>(await record({type:'groveFinish',outcome,enemies,proofs})).message,
+    onRemedy:async ()=>{
+      const next=(await record({type:'groveRemedy'})).state;
+      return {hp:character(next).currentHp,remedies:remedyCount(next)};
+    }
+  };
   try{
     grove=mountGrove(main.querySelector('.grove-world'),{
-      stats:trial?pathTrialStats(trial.path):groveStats(state),practice,expedition,isolatedTrial:Boolean(trial),remedies:expedition?remedyCount(state):0,
-      kind:trial?'patrol':groveKind(state),martial:trial?{slots:trialSlots}:martialOf(state),style:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:outfitOf(state.profile),
+      ...persistence,stats:trial?pathTrialStats(trial.path):groveStats(state),
+      practice,expedition,isolatedTrial:Boolean(trial),remedies:expedition?remedyCount(state):0,
+      kind:trial?'patrol':groveKind(state),martial:trial?{slots:trialSlots}:martialOf(state),
+      style:Math.max(0,avatars.indexOf(state.profile.avatar)),outfit:outfitOf(state.profile),
       blocked:()=>dialog.open||worldDialog.open,
       onGesture:()=>sound(true),onCue:cue,
-      onSpend:async skill=>character((await record({type:'groveSpend',skill})).state).spirit,
-      onDefeat:async enemy=>(await record({type:'groveDefeat',enemy})).message,
-      onWound:wound=>record({type:'groveWound',...wound}),
-      onFinish:async (outcome,enemies,proofs)=>(await record({type:'groveFinish',outcome,enemies,proofs})).message,
-      onRemedy:async ()=>{
-        const next=(await record({type:'groveRemedy'})).state;
-        return {hp:character(next).currentHp,remedies:remedyCount(next)};
-      },
-      onLeave:outcome=>trial?leavePathTrial():dispatch({type:'groveLeave',id},!practice&&outcome==='defeat'?'home':leaveTo)
+      onLeave:trial?leavePathTrial:outcome=>dispatch({type:'groveLeave',id},!practice&&outcome==='defeat'?'home':leaveTo)
     });
     window.scrollTo(0,0);
     main.querySelector('[data-grove-canvas]').focus({preventScroll:true});

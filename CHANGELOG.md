@@ -4,6 +4,7 @@
 
 - Thêm sổ lĩnh ngộ và chủ tu, bản sao trước Vấn Đạo và Kiếm Thế từ dấu kiếm trên vách đá.
 - Mở Pháp đạo tại Linh Thụ Bạch Hoa và Thể đạo tại lò rèn. Băng Lôi đổi chậm lấy choáng, Hộ Thể Phản Kích yêu cầu canh đòn và đánh đúng kẻ tấn công.
+- Hồ sơ Vấn Đạo cho xem trước cấu hình và chuyển chủ tu ngoài trận. Thử đạo dùng bãi trúc với chỉ số mượn thống nhất, bên ngoài tiến trình nhân vật.
 
 ## 0.3.9 · Công pháp, võ học và tu đạo
 

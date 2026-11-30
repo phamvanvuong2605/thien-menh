@@ -223,3 +223,6 @@
 .path-comparison dl{margin:.4rem 0 0}
 .path-comparison dl div{display:flex;justify-content:space-between;gap:.75rem;padding:.12rem 0}
 .path-comparison dd{margin:0;font-variant-numeric:tabular-nums}
+.path-loadout{margin:.65rem 0;color:#dbe7d9;font-size:.85rem}
+.path-loadout p{margin:.2rem 0}
+.path-loadout small{color:#c8d8cd}
