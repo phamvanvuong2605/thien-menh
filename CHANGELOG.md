@@ -1,5 +1,10 @@
 # Lịch sử cập nhật
 
+## 0.4.1 · Lấy kiếm chứng đạo
+
+- Tách cấu hình Kiếm đạo và giữ cấu hình chung khi đổi chủ tu.
+- Kiếm Thế có ba nhịp, mở Kinh Hồng Nhất Kiếm. Thử đạo có bảy mục thực hành nhận biết hành động trúng đích.
+
 ## 0.4.0a · Khôi phục hình ảnh bãi trúc
 
 - Chờ tải và giải mã nền, vật thể và atlas chiến đấu trước khi nhận điều khiển. Có thể tải lại ảnh lỗi hoặc rời bãi. Bổ sung ký hiệu Hàn Băng cho ô số 7 và trạng thái Chậm.

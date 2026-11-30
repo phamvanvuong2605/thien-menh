@@ -6,7 +6,7 @@ import {appearance,canWear,identityProgress,milestones,outfitOf,outfits} from '.
 import {art,heroSrc,icon} from './art.js';
 import {bar,button,esc} from './markup.js';
 import {equipmentSlots,qualityLegend} from './equipment.js';
-import {martialOf} from '../game/martial.js';
+import {activeMartial} from '../game/martial.js';
 import {cultivationPathPanel} from './cultivation-paths.js';
 import {daoPanel} from './dao.js';
 
@@ -65,7 +65,7 @@ export function characterPanel(state,p=profileSelection(state.profile)){
   const c=character(state),journey=identityProgress(state);
   const currentWeapon=activeWeapon(state);
   const pending=p.avatar!==state.profile.avatar||p.outfit!==outfitOf(state.profile);
-  const skills=martialOf(state).slots.filter(Boolean).map(id=>groveSkills[id].name);
+  const skills=activeMartial(state).slots.filter(Boolean).map(id=>groveSkills[id].name);
   const view=p.tab==='looks'?wardrobe(state,p):p.tab==='gear'?
     '<section class="profile-sheet"><h3>Ô trang bị</h3><dl class="gear-summary"><div><dt>Công kích</dt><dd>'+c.attack+'</dd></div><div><dt>Phòng ngự</dt><dd>'+c.defense+'</dd></div><div><dt>Sinh mệnh</dt><dd>'+c.currentHp+' / '+c.hp+'</dd></div></dl>'+equipmentSlots(state)+
     '<p class="detail">Võ học đang gắn · '+skills.join(' · ')+'</p>'+qualityLegend()+'</section>':

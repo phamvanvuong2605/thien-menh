@@ -1,6 +1,6 @@
 import {applyExploration,explorationActions} from './exploration.js';
 import {applyRealm,pinLegacyStage,realmActions} from './realms.js';
-import {applyPath,pathActions} from './cultivation-paths.js';
+import {activePath,applyPath,pathActions} from './cultivation-paths.js';
 import {applyDao,daoActions} from './dao.js';
 import {applyMartial,martialActions} from './martial.js';
 import {applyGrove,groveActions} from './grove-ledger.js';
@@ -68,6 +68,7 @@ export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
       message='Đã đổi ngoại hình.';
       break;
     case 'equip':
+      if(activePath(s)==='sword'&&(s.battle||s.groveBattle))throw Error('Hãy rời trận trước khi đổi trang bị.');
       message=equipItem(s,action.id,action.wear);
       if(message===null)return {state:original,message:''};
       break;

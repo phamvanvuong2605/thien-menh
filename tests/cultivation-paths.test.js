@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {apply,fresh} from '../game/engine.js';
 import {eventRecord} from '../game/exploration.js';
 import {groveStats} from '../game/grove-ledger.js';
-import {createGroveFight,stepGroveFight,takeGroveEvents,targetGrove,useGrove} from '../game/grove.js';
+import {canBufferGrove,canUseGrove,createGroveFight,stepGroveFight,takeGroveEvents,targetGrove,useGrove} from '../game/grove.js';
+import {swordMarks} from '../game/grove-paths.js';
+import {activeMartial} from '../game/martial.js';
 import {pathTrialStats} from '../game/cultivation-paths.js';
 import {decode,PRE_PATHS_BACKUP,SAVE_KEY,write} from '../game/storage.js';
 import {encounterDialog} from '../ui/exploration.js';
@@ -57,7 +59,7 @@ test('Đọc dấu kiếm, lĩnh ngộ, chủ tu và đọc bản lưu 0.3.9 ở
   invalid.paths.learned.push('body');
   assert.throws(()=>decode(JSON.stringify(invalid)));
 });
-test('Kiếm Thế chỉ đến sau ba đòn thực sự trúng, tiêu một lần khi Lạc Diệp chạm',()=>{
+test('Kiếm Thế chỉ đến sau ba đòn thực sự trúng và Lạc Diệp không tiêu thế',()=>{
   for(const path of ['sword','']){
     const field=createGroveFight({...pathTrialStats('sword'),path,attack:10});
     const [wolf,wraith]=field.foes;
@@ -81,8 +83,8 @@ test('Kiếm Thế chỉ đến sau ba đòn thực sự trúng, tiêu một l�
     advance(field,.48);
     const resolved=takeGroveEvents(field);
     assert.equal(resolved.filter(e=>e.kind==='hit').length,2);
-    assert.equal(resolved.filter(e=>e.kind==='path-hit').length,path?1:0);
-    assert.equal(field.path?.until??0,0);
+    assert.equal(resolved.filter(e=>e.kind==='path-hit').length,0);
+    assert.equal(swordMarks(field),path?3:0);
   }
 });
 
@@ -194,7 +196,7 @@ test('Thể đạo phản đúng kẻ vừa chạm Hộ Thể, cả khi còn m�
   assert.ok(f.path.ready>f.time+3);
 });
 
-test('Kiếm kích đánh hụt không mở thế, Kiếm Khí trúng điểm va chạm chỉ kết thúc một lần',()=>{
+test('Đánh hụt làm mất nhịp, Kiếm Khí không tiêu thế và Kinh Hồng khớp thời điểm đâm',()=>{
   const f=createGroveFight(pathTrialStats('sword'),'elite'),foe=f.foes[0];
   Object.assign(f.hero,{x:590,y:584});
   foe.hp=foe.maxHp=100;
@@ -214,6 +216,57 @@ test('Kiếm kích đánh hụt không mở thế, Kiếm Khí trúng điểm va
   advance(f,.21);
   assert.ok(!takeGroveEvents(f).some(e=>e.kind==='path-hit'));
   advance(f,.28);
+  assert.equal(takeGroveEvents(f).filter(e=>e.kind==='path-hit').length,0);
+  assert.equal(swordMarks(f),3);
+  advance(f,.08);
+  const before=foe.hp;
+  assert.equal(useGrove(f,'flash'),true);
+  assert.equal(swordMarks(f),0);
+  advance(f,.30);
+  assert.equal(foe.hp,before);
+  advance(f,.11);
+  assert.ok(foe.hp<before);
   assert.equal(takeGroveEvents(f).filter(e=>e.kind==='path-hit').length,1);
-  assert.equal(f.path.until,0);
+  assert.equal(canUseGrove(f,'flash'),false);
+});
+
+test('Đổi Kiếm đạo dùng thanh riêng, chặn chiêu trái đạo kể cả lệnh bỏ qua HUD và giữ bản lưu cũ',()=>{
+  const t=traveler();
+  t.ready();t.blade();
+  t.act('martialLearn',{id:'leaf'});
+  t.act('martialSlot',{slot:1,id:'ward'});
+  t.act('martialAuto',{mode:'defense',allowed:['ward']});
+  const common=structuredClone(t.state.martial),earned=structuredClone(t.state.grants);
+  t.act('pathLearn',{id:'sword',site:'bladecliff'});
+  t.act('pathSet',{id:'sword'});
+  const expected=['strike','gale','leaf','dash','flash','',''];
+  assert.deepEqual(activeMartial(t.state).slots,expected);
+  assert.throws(()=>t.act('martialSlot',{slot:1,id:'ward'}),/hợp lệ/);
+  assert.throws(()=>t.act('martialAuto',{mode:'allowed',allowed:['ward']}),/hợp lệ/);
+  t.act('martialSlot',{slot:1,id:'flash'});
+  t.act('martialAuto',{mode:'allowed',allowed:['flash']});
+  assert.deepEqual(activeMartial(t.state).auto.allowed,['flash']);
+  t.act('groveEnter',{kind:'patrol'});
+  const id=t.state.groveBattle.id;
+  assert.throws(()=>t.act('groveSpend',{id,skill:'frost'}),/Chưa lĩnh ngộ/);
+  assert.throws(()=>t.act('pathSet',{id:''}),/kết thúc trận/);
+  assert.throws(()=>t.act('martialSlot',{slot:2,id:''}),/kết thúc trận/);
+  t.act('groveLeave',{id});
+  t.act('pathSet',{id:''});
+  const saved=decode(JSON.stringify(t.state));
+  const {sword,...retained}=saved.martial;
+  assert.deepEqual(retained,common);
+  assert.deepEqual(saved.grants,earned);
+  assert.equal(saved.equipped.weapon,'sword');
+  const returned=apply(saved,{type:'pathSet',id:'sword'},date).state;
+  assert.equal(activeMartial(returned).slots[1],'flash');
+  const illegal=structuredClone(saved);
+  illegal.martial.sword.slots[1]='frost';
+  assert.throws(()=>decode(JSON.stringify(illegal)));
+  const f=createGroveFight({...pathTrialStats('sword'),skills:undefined});
+  assert.equal(canUseGrove(f,'ward'),false);
+  assert.equal(useGrove(f,'frost'),false);
+  assert.equal(useGrove(f,'strike'),true);
+  assert.equal(canBufferGrove(f,'thunder'),false);
+  assert.equal(canUseGrove(createGroveFight({...pathTrialStats('sword'),weapon:''}),'strike'),false);
 });

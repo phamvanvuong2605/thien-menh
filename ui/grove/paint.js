@@ -1,6 +1,6 @@
 import {arenaArt,depthProp,drawArenaGround,warmReconstructionArt} from './arena-paint.js';
 import {drawEncounter} from './encounter-art.js';
-import {foeCombatCel,heroCombatCel,reconstructedHeroCel} from './animation.js';
+import {flashCel,foeCombatCel,heroCombatCel,reconstructedHeroCel} from './animation.js';
 import {groveEncounters,groveEnemies} from '../../game/content.js';
 import {groveSize,groveTrees,metric} from '../../game/grove-map.js';
 import {combatMovementArt,drawActor,loadActors} from '../world/actors.js';
@@ -17,7 +17,7 @@ const heroAtlas=(style,outfit,set='')=>asset(heroNames[style]+set+(outfit==='cul
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const vignettes=new WeakMap();
 
-export function warmGrove(style,outfit,peaceful=false,kind='patrol',benchmark=false,integrated=false){
+export function warmGrove(style,outfit,peaceful=false,kind='patrol',benchmark=false,integrated=false,sword=false){
   const required=[arenaArt(peaceful,benchmark)];
   const foes=groveEncounters[kind].foes;
   if(integrated){
@@ -26,6 +26,7 @@ export function warmGrove(style,outfit,peaceful=false,kind='patrol',benchmark=fa
     required.push(...warmDuelArt({hero,wolf,wraith:foes.includes('wraith')}));
     if(wolf)required.push(asset('wolf-benchmark'));
     if(hero)required.push(asset('teal-benchmark'));
+    if(hero&&sword)required.push(asset('teal-flash'));
   }
   if(benchmark){heroAtlas(0,'traveler','-benchmark');asset('wolf-benchmark');warmReconstructionArt();}
   if(!peaceful){
@@ -50,10 +51,10 @@ export function groveCamera(width,height,hero,kick=0,zoom=1,anchorY){
   const top=clamp(height*horizon-hero.y*scale,height-h*scale,0);
   return {scale,left:left+kick,top};
 }
-function pose(ctx,img,type,frame,mirror,height,largeCell=false){
+function pose(ctx,img,type,frame,mirror,height,cellWidth=0){
   if(!ready(img))return false;
   const [narrow,h,defaultHeight]=cell[type];
-  const w=largeCell?400:narrow;
+  const w=cellWidth||narrow;
   const high=height??defaultHeight;
   const wide=high*w/h;
   ctx.save();
@@ -66,6 +67,14 @@ function actor(ctx,entity,f,appearance,clock,animated,time,sample,fallAge){
   const hero=entity===f.hero;
   if(hero){
     const {style,outfit}=appearance;
+    if(entity.action?.id==='flash'&&style===0&&outfit==='traveler'){
+      const img=asset('teal-flash');
+      if(ready(img)){
+        shadow(ctx,27,7,.82);
+        pose(ctx,img,'hero',flashCel(entity.action,time),entity.mirror,101,436);
+        return;
+      }
+    }
     if(f.integrated&&style===0&&outfit==='traveler'&&(entity.action?.spec||entity.dash||entity.hitUntil>time||!entity.hp)){
       if(entity.action?.resolved)time=Math.max(time,entity.action.impact);
       const authored=duelCel(entity,time,sample,true);
@@ -83,7 +92,7 @@ function actor(ctx,entity,f,appearance,clock,animated,time,sample,fallAge){
     }
     if(img&&ready(img)){
       shadow(ctx,27,7,.82);
-      pose(ctx,img,'hero',track.frame,entity.face.x<0,f.reconstruct?98:undefined,track.atlas==='-benchmark');
+      pose(ctx,img,'hero',track.frame,entity.face.x<0,f.reconstruct?98:undefined,track.atlas==='-benchmark'?400:0);
     }else{
       const gait=f.outcome==='victory'?'meditate':entity.dash||entity.move&&entity.running?'run':entity.move?'walk':'idle';
       drawActor(ctx,style,entity.face,entity.move?sample.gait:animated?clock:0,gait,{outfit,localLight:.24});
@@ -94,7 +103,7 @@ function actor(ctx,entity,f,appearance,clock,animated,time,sample,fallAge){
     if(f.integrated&&entity.id==='wraith'&&motion.life&&entity.move&&ready(asset('wraith-polish-stride'))){
       shadow(ctx,entity.radius*.90,entity.radius*.23,.76);
       const frame=(entity.rear?4:0)+Math.floor(sample.gait/(Math.PI/2))%4;
-      pose(ctx,asset('wraith-polish-stride'),entity.id,frame,entity.mirror,121,true);
+      pose(ctx,asset('wraith-polish-stride'),entity.id,frame,entity.mirror,121,400);
       return;
     }
     const rear=f.integrated&&motion.attack&&entity.rear&&['wolf','wraith'].includes(entity.id)&&ready(asset(name+'-rear-attacks'));
@@ -108,7 +117,7 @@ function actor(ctx,entity,f,appearance,clock,animated,time,sample,fallAge){
       const scale=Math.max(0,1-(f.time-entity.recoil.at)/.12)*entity.recoil.force;
       ctx.translate(entity.recoil.face.x*scale,entity.recoil.face.y*scale*.72);
     }
-    pose(ctx,img,entity.id,frame,entity.mirror??(entity.face.x>0),undefined,hasCel&&rear);
+    pose(ctx,img,entity.id,frame,entity.mirror??(entity.face.x>0),undefined,hasCel&&rear?400:0);
   }
 }
 function prop(ctx,entity,hero){

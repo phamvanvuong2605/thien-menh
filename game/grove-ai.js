@@ -1,4 +1,4 @@
-import {pathWardContact} from './grove-paths.js';
+import {pathWardContact,resetSwordTempo} from './grove-paths.js';
 import {groveAttackPatterns,groveEnemies,groveSkills} from './content.js';
 import {clearGroveLine,direction,metric,stepGrove,vector} from './grove-map.js';
 import {expireStatuses,movementFactor,statusTime} from './grove-status.js';
@@ -52,7 +52,7 @@ function contact(field,foe,enemy,wind,bonus,reached=true){
       hero.counter=time+(field.integrated?1.08:1.15);
       if(field.integrated)hero.counterTarget=foe.id;
       if(field.integrated)field.masteryProofs?.add('dash');
-      tell(field,'counter-open',hero);
+      tell(field,'counter-open',hero,{id:foe.id});
     }
     if(foe.id==='wolf'||foe.id==='elite')foe.strafe=time+.36;
     return false;
@@ -60,6 +60,7 @@ function contact(field,foe,enemy,wind,bonus,reached=true){
   const guarded=statusTime(hero,'ward',time)>0;
   const power=Math.max(1,Math.round(enemy.attack+bonus-hero.defense));
   const amount=Math.max(1,Math.ceil(power*(guarded?groveSkills.ward.multiplier:1)));
+  resetSwordTempo(field,1);
   hero.hp=Math.max(0,hero.hp-amount);hero.hit=time+.17;
   if(field.integrated)hero.hitUntil=time+.17;
   tell(field,'hurt',hero,{amount,heavy:wind.heavy&&!guarded});

@@ -26,7 +26,7 @@ function decision(f,style){
     if(hero.spirit>=5&&(hero.cooldown.thunder??0)<=time+.7&&!statusTime(foe,'slow',time)&&use('frost',idle,foe))return idle;
     if(hero.spirit>=5&&distance<105&&(hero.cooldown.frost??0)<=time+.8&&(hero.cooldown.thunder??0)<=time+.8)return direction(foe,hero);
   }
-  if(style==='sword'&&f.path?.until>time&&(distance<119&&use('leaf')||distance>=119&&distance<340&&use('gale')))return idle;
+  if(style==='sword'&&distance<145&&(foe.exposed>time||f.path?.until-time<1||distance>78)&&use('flash'))return idle;
   const reaches=[64,69,74];
   if(distance<=reaches[nextGroveStrike(f)]&&clearGroveLine(hero,foe)&&use('strike'))return idle;
   if(!clearGroveLine(hero,foe)){
@@ -41,6 +41,7 @@ function run(kind,style,enabled){
   if(emptySpirit)stats.spirit=0;
   const f=createGroveFight({...stats,path:enabled?style:''},kind);
   const defeats={},effects={};
+  let parries=0;
   const totalHp=f.foes.reduce((sum,foe)=>sum+foe.hp,0);
   let damage=0,hurt=0,prevented=0,stun=0,slow=0,withoutAction=0,longestStun=0,minSpirit=f.hero.spirit;
   while(f.time<maxTime&&!f.outcome){
@@ -56,6 +57,7 @@ function run(kind,style,enabled){
     }
     minSpirit=Math.min(minSpirit,f.hero.spirit);
     for(const event of takeGroveEvents(f)){
+      if(event.kind==='counter-open')parries++;
       if(event.kind==='hit')damage+=event.amount;
       if(event.kind==='hurt')hurt+=event.amount;
       if(event.kind==='ward-hit')prevented+=event.amount;
@@ -65,7 +67,7 @@ function run(kind,style,enabled){
   }
   return {kind,style,enabled,outcome:f.outcome||'timeout',seconds:round(f.time),defeats,dps:round((totalHp-f.foes.reduce((sum,foe)=>sum+foe.hp,0))/f.time),
     damage,hp:f.hero.hp,hurt,prevented,spent:stats.spirit-f.hero.spirit,minSpirit,
-    stun:round(stun),slow:round(slow),longestStun:round(longestStun),effects};
+    stun:round(stun),slow:round(slow),longestStun:round(longestStun),dodges:parries,effects};
 }
 const runs=['patrol','elite','king'].flatMap(kind=>['sword','spell','body'].flatMap(style=>[false,true].map(enabled=>run(kind,style,enabled))));
 if(process.argv.includes('--json'))console.log(JSON.stringify(runs,null,2));

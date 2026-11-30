@@ -16,7 +16,7 @@ export function planGroveSkill(f,settings,ready){
   if(allowed.includes('ward')&&danger&&!h.dash&&!statusTime(h,'ward',f.time)&&ready('ward'))return 'ward';
   if(mode==='defense'||!target)return '';
   const nearby=foes.filter(foe=>metric(h,foe)<groveSkills.leaf.range).length;
-  for(const id of ['thunder','leaf','frost','gale']){
+  for(const id of ['flash','thunder','leaf','frost','gale']){
     if(!allowed.includes(id)||!ready(id))continue;
     const skill=groveSkills[id],distance=metric(h,target);
     if(distance>skill.range||mode==='reserve'&&h.spirit-skill.cost<spiritReserve)continue;

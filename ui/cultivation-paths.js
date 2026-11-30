@@ -3,7 +3,7 @@ import {activePath,learnedPath,pathProof} from '../game/cultivation-paths.js';
 import {daoMethods} from '../game/dao-content.js';
 import {activeMethod} from '../game/dao-state.js';
 import {cultivationTracks,groveEncounters,groveSkills} from '../game/content.js';
-import {martialOf} from '../game/martial.js';
+import {activeMartial} from '../game/martial.js';
 import {realmRank} from '../game/realms.js';
 import {icon} from './art.js';
 import {button} from './markup.js';
@@ -18,6 +18,7 @@ export function pathLesson(id){
   return '<article class="realm-dialog path-lesson" data-path-lesson="'+id+'">'+
     '<span class="eyebrow">'+path.teacher+'</span><h2>'+icon(path.icon)+path.name+'</h2><p>'+path.lesson+'</p>'+
     '<p class="detail">'+path.tactic+'</p><div class="row-actions">'+
+    (id==='sword'?button('Thử kiếm trước khi lĩnh ngộ','path-lesson-trial','data-id="sword"'):'')+
     button('Lĩnh ngộ '+path.name,'pathLearn','class="primary" data-id="'+id+'" data-target="'+path.site+'"')+
     button('Để lần sau','close')+'</div></article>';
 }
@@ -32,7 +33,7 @@ export function cultivationPathPanel(state,preview,arena='patrol'){
     .map(([name,value])=>'<div><dt>'+name+'</dt><dd>'+value+' → '+value+'</dd></div>').join('');
   const options=Object.entries(groveEncounters).map(([key,encounter])=>'<option value="'+key+'"'+
     (key===arena?' selected':'')+'>'+encounter.name+'</option>').join('');
-  const assigned=martialOf(state).slots.filter(id=>path.skills.includes(id));
+  const assigned=activeMartial(state).slots.filter(id=>path.skills.includes(id));
   const compatible=path.skills.map(key=>groveSkills[key].name).join(' · ');
   const change=learned?button(active===id?'Trở về lối tu tự do':'Chủ tu '+path.name,'pathSet',
     'class="primary" data-id="'+(active===id?'':id)+'"'+(busy?' disabled':'')):

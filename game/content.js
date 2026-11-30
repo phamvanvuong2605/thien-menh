@@ -1,3 +1,5 @@
+import {swordMartial} from './sword-content.js';
+export {swordMartial,swordMomentum} from './sword-content.js';
 import {newEquipment} from './equipment-content.js';
 export {daoMethods,masteryRanks,masterySpecs} from './dao-content.js';
 export {equipmentOffers} from './equipment-content.js';
@@ -90,6 +92,7 @@ export const groveEncounters={
   king:{name:'Thách đấu Thanh Lang Vương',foes:['king']}
 };
 export const groveSkills={
+  flash:swordMartial.flash,
   strike:{path:'sword',name:'Kiếm kích',key:'1',icon:'slot-weapon',range:92,windup:.16,cooldown:.68},
   gale:{path:'sword',name:'Thanh Phong Kiếm Khí',key:'2',icon:'martial-gale',range:460,windup:.20,cooldown:2.25,cost:2,bonus:6,speed:610},
   ward:{path:'body',name:'Linh Khí Hộ Thể',key:'3',icon:'martial-ward',cooldown:5.1,duration:1.35,multiplier:.42},

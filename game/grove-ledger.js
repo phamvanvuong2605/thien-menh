@@ -1,7 +1,8 @@
 import {activePath} from './cultivation-paths.js';
 import {chronicleOf,eventRecord} from './exploration.js';
-import {knowsMartial,martialBenefits,martialOf} from './martial.js';
+import {activeMartial,knowsActiveMartial,martialBenefits} from './martial.js';
 import {groveEncounters,groveEnemies,groveHarvest,groveMaterials,groveRemedy,groveSkills,items} from './content.js';
+import {swordMartial} from './sword-content.js';
 import {recordMastery} from './dao.js';
 import {activeWeapon,character} from './character.js';
 import {equipmentExpenses} from './equipment-stock.js';
@@ -27,11 +28,12 @@ export function groveStats(s){
   const stats=character(s);
   stats.path=activePath(s);
   stats.groveIntegrated=true;
-  stats.skills=martialOf(s).slots.filter(Boolean);
+  stats.skills=activeMartial(s).slots.filter(Boolean);
+  stats.weapon=activeWeapon(s);
   stats.martialBenefits=martialBenefits(s);
   if(!grovePractice(s))return stats;
   const borrowedSword=activeWeapon(s)?0:items.sword.power;
-  return {...stats,attack:stats.attack+borrowedSword,currentHp:stats.hp,spirit:10,maxSpirit:10};
+  return {...stats,weapon:stats.weapon??'sword',attack:stats.attack+borrowedSword,currentHp:stats.hp,spirit:10,maxSpirit:10};
 }
 const canTrialFromSluice=s=>!!chronicleOf(s).places.sluice&&eventRecord(s,'inheritance')?.node==='seal';
 export const canChallengeGrove=(s,kind)=>kind==='patrol'||
@@ -81,7 +83,7 @@ export function applyGrove(s,action,d,id){
   if(action.type==='groveEnter'){
     const practice=action.practice===true,kind=action.kind??'patrol';
     const expedition=action.expedition===true&&!practice;
-    if(s.battle||!practice&&!activeWeapon(s))
+    if(s.battle||!practice&&(!activeWeapon(s)||activePath(s)==='sword'&&!swordMartial.weapons.includes(activeWeapon(s))))
       throw Error('Kết thúc ải theo lượt và trang bị kiếm trước khi vào Thanh Trúc Lâm.');
     if(practice&&(kind!=='patrol'||action.origin))throw Error('Lượt tập dùng bãi tuần rừng.');
 
@@ -119,7 +121,7 @@ export function applyGrove(s,action,d,id){
     if(action.outcome!=='victory'||(!practice&&!character(s).currentHp)||!Array.isArray(action.enemies)||
         action.enemies.length!==enemies.length||!enemies.every(enemy=>action.enemies.includes(enemy)))
       throw Error('Kết quả lượt thách đấu chưa hợp lệ.');
-    const day=today(d),mastery=recordMastery(s,action.proofs,day,key=>knowsMartial(s,key));
+    const day=today(d),mastery=recordMastery(s,action.proofs,day,key=>knowsActiveMartial(s,key));
     if(practice){
       session.practiceRecorded=true;
       return mastery;
@@ -141,7 +143,8 @@ export function applyGrove(s,action,d,id){
   if(action.type==='groveSpend'){
     const key=action.skill??'gale';
     const skill=Object.hasOwn(groveSkills,key)?groveSkills[key]:null;
-    if(!knowsMartial(s,key))throw Error('Chưa lĩnh ngộ kỹ năng này.');
+    if(!knowsActiveMartial(s,key))throw Error('Chưa lĩnh ngộ kỹ năng này.');
+    if(activePath(s)==='sword'&&!activeMartial(s).slots.includes(key))throw Error('Võ học chưa gắn trên thanh Kiếm đạo.');
     if(!skill?.cost)throw Error('Kỹ năng này không cần giao dịch linh lực.');
     if(character(s).spirit<skill.cost)throw Error(skill.name+' cần '+skill.cost+' linh lực.');
     s.spent+=skill.cost;

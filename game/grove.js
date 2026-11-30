@@ -1,10 +1,11 @@
-import {pathDamage,pathRuntime,pathStorm,pathSwordContact} from './grove-paths.js';
+import {swordMartial,swordMomentum} from './sword-content.js';
+import {pathDamage,pathRuntime,pathStorm,pathSwordContact,resetSwordTempo,swordMarks,swordSelect} from './grove-paths.js';
 import {enemyTurn} from './grove-ai.js';
 import {driveGrove,plantGrove} from './grove-kinematics.js';
 import {applyStatus,expireStatuses,statusTime} from './grove-status.js';
 import {duelDodge,duelFoes,duelPolish,duelSword,groveCombo,groveComboWindow,groveEncounters,groveEnemies,groveSkills} from './content.js';
 import {clearGroveLine,direction,groveStart,metric,stepGrove,vector,walkableGrove} from './grove-map.js';
-import {duelContact,duelShapes,hurtDiscs} from './grove-duel-geometry.js';
+import {duelContact,duelShapes,hurtDiscs,project} from './grove-duel-geometry.js';
 import {duelAttackPlan,duelDashPlan,duelFace,moveDuelUnit,playerWalkPlan} from './grove-duel-motion.js';
 import {stopGroveAttack} from './grove-patrol.js';
 
@@ -21,10 +22,10 @@ export function createGroveFight(stats,kind='patrol'){
   return {
     kind,path:pathRuntime(stats.path),integrated,stability:integrated,polish:integrated,time:0,outcome:'',target:'',auto:false,projectiles:[],events:[],footfalls:[],masteryProofs:new Set(),
     hero:{id:'hero',...groveStart,hp:integrated?(stats.currentHp??stats.hp):stats.hp,maxHp:stats.hp,attack:stats.attack,defense:stats.defense,speed:stats.speed,
-      maxSpirit:stats.maxSpirit??stats.spirit,skills:stats.skills,strikeRecovery:stats.strikeRecovery??0,moveBonus:stats.moveBonus??0,stride:[78,108],hurt:11,
+      maxSpirit:stats.maxSpirit??stats.spirit,weapon:stats.weapon,skills:stats.skills,strikeRecovery:stats.strikeRecovery??0,moveBonus:stats.moveBonus??0,stride:[78,108],hurt:11,
       radius:13,spirit:stats.spirit,wardBonus:(stats.wardBonus??0)+(stats.martialBenefits?.wardDuration??0),martialBenefits:stats.martialBenefits,
       face:vector(1,-1),move:false,running:false,gait:0,action:null,hit:0,status:{},dash:null,chain:null,buffered:false,
-      cooldown:{strike:0,gale:0,ward:0,dash:0}},
+      tempoBonus:stats.tempoBonus??0,cooldown:{strike:0,gale:0,ward:0,dash:0}},
     foes:groveEncounters[kind].foes.map(id=>{
       const details=groveEnemies[id];
       const motion=duelFoes[id];
@@ -37,6 +38,7 @@ export function createGroveFight(stats,kind='patrol'){
 }
 export function targetGrove(f,id){
   if(!f.foes.some(foe=>foe.id===id&&foe.hp>0))return false;
+  swordSelect(f,id);
   f.target=id;
   return true;
 }
@@ -95,27 +97,33 @@ function canCancelForDash(h,time){
   const a=h.action;
   return !h.dash&&(!a||a.id==='strike'&&time-a.start<.055||a.resolved&&time>=dashOpensAt(a));
 }
+function carriesGroveSkill(f,id){
+  const sword=f.path?.id==='sword';
+  if(id==='flash'&&!sword)return false;
+  if(sword&&(!swordMartial.slots.includes(id)||!swordMartial.weapons.includes(f.hero.weapon)))return false;
+  return !f.hero.skills||f.hero.skills.includes(id);
+}
 export function canBufferGrove(f,id){
   const h=f.hero,a=h.action;
-  if(!a||f.outcome||!Object.hasOwn(groveSkills,id))return false;
+  if(!a||f.outcome||!Object.hasOwn(groveSkills,id)||!carriesGroveSkill(f,id))return false;
   if(id==='dash')return h.cooldown.dash<=f.time+.22&&dashOpensAt(a)-f.time<=.22;
   return id!=='ward'&&a.end-f.time<=.22&&(h.cooldown[id]??0)<=a.end+.10;
 }
 export function canUseGrove(f,id,aim){
   const h=f.hero,skill=Object.hasOwn(groveSkills,id)?groveSkills[id]:null;
-  return Boolean(skill&&(!h.skills||h.skills.includes(id))&&(!f.sandbox||id==='strike'||id==='dash')&&!f.outcome&&
+  return Boolean(skill&&carriesGroveSkill(f,id)&&(!f.sandbox||id==='strike'||id==='dash')&&!f.outcome&&
     (!f.integrated||!(h.hitUntil>f.time)||id==='ward')&&(h.cooldown[id]??0)<=f.time&&
-    (id!=='dash'||canCancelForDash(h,f.time))&&(!skill.windup||!h.action&&!h.dash)&&h.spirit>=(skill.cost??0)&&
+    (id!=='dash'||canCancelForDash(h,f.time))&&(!skill.windup||!h.action&&!h.dash)&&h.spirit>=(skill.cost??0)&&(id!=='flash'||swordMarks(f)===swordMomentum.max)&&
     (skill.target!=='ground'||groveCastPoint(f,id,aim)));
 }
 export function nextGroveStrike(f){
   const chain=f.hero.chain;
   return chain&&chain.ends>=f.time?(chain.index+1)%groveCombo.length:0;
 }
-export function queueGroveStrike(f){
+export function queueGroveStrike(f,heading=calm){
   const h=f.hero,a=h.action;
-  if(a?.id!=='strike'||f.outcome||!a.resolved||a.end-f.time>.215)return false;
-  h.buffered=true;
+  if(a?.id!=='strike'||!carriesGroveSkill(f,'strike')||f.outcome||!a.resolved||a.end-f.time>.215)return false;
+  h.buffered=f.path?.id==='sword'?{x:heading.x,y:heading.y}:true;
   return true;
 }
 const breakChain=h=>{h.chain=null;h.buffered=false;};
@@ -138,8 +146,16 @@ export function useGrove(f,id,input=calm,aim,{pending=false}={}){
   }else{
     const point=groveCastPoint(f,id,aim);
     const manualGale=id==='gale'&&Number.isFinite(aim?.x)&&Number.isFinite(aim?.y)&&metric(h,aim)>.01;
-    if(target&&!point)f.target=target.id;
-    if(point||target||manualGale)h.face=direction(h,manualGale?aim:point??target);
+    if(target&&!point)targetGrove(f,target.id);
+    const sword=f.path?.id==='sword';
+    const directed=sword&&(input.x||input.y)&&!manualGale?vector(input.x,input.y):null;
+    if(directed)h.face=directed;
+    else if(point||target||manualGale)h.face=direction(h,manualGale?aim:point??target);
+    if(id==='flash'){
+      if(f.integrated)duelFace(h,h.face);
+      resetSwordTempo(f);
+      effect(f,'flash-focus',h,{face:h.face});
+    }
     h.spirit-=skill.cost??0;
     const index=id==='strike'?nextGroveStrike(f):0;
     const spec=f.integrated&&id==='strike'?duelSword[index]:null;
@@ -147,7 +163,7 @@ export function useGrove(f,id,input=calm,aim,{pending=false}={}){
     const windup=spec?.contact??variant.windup;
     const recovery=id==='strike'?groveStrikeRecovery(spec?spec.end-spec.contact:variant.recover,h.speed,spec?h.strikeRecovery:0):skillRecovery(h,id);
     effect(f,'ready-hit',h,{id});
-    h.action={id,index,point,pending,previousCooldown:h.cooldown[id]??0,start:f.time,impact:f.time+windup,resolved:false,end:f.time+windup+recovery};
+    h.action={id,index,point,pending,previousCooldown:h.cooldown[id]??0,start:f.time,impact:f.time+windup,resolved:false,face:h.face,end:f.time+windup+recovery};
     if(spec){
       duelFace(h,h.face);
       Object.assign(h.action,{spec,face:h.face,release:f.time+spec.release});
@@ -201,7 +217,8 @@ function swordImpact(f,a){
     hitFoe(f,foe,damage(h.attack+(a.spec?.bonus??swing.bonus)+(counter?4:stepBonus)+pathDamage(f,foe,a.id),groveEnemies[foe.id].defense),
       cleave||a.index===2||counter,counter);
   }
-  if(!cleave)pathSwordContact(f,a.index,hits.length>0,countered);
+  if(!cleave)pathSwordContact(f,hits[0],countered,a.index);
+  else if(f.path?.id==='sword'&&hits.length>=2)effect(f,'sword-cleave',h);
 }
 function groundImpact(f,a){
   const skill=groveSkills[a.id],point=a.point;
@@ -221,16 +238,30 @@ function groundImpact(f,a){
     hitFoe(f,foe,damage(f.hero.attack+skill.bonus,enemy.defense),a.id==='thunder');
   }
 }
+function flashImpact(f,a){
+  const {hero}=f,{range,width,bonus,openingBonus}=groveSkills.flash;
+  const path={shape:'line',point:project(hero,a.face,16),face:a.face,length:range-16,radius:width};
+  const foe=nearer(hero,alive(f).filter(body=>duelContact(hero,[path],body)));
+  effect(f,'flash-cut',hero,{face:a.face,range,success:!!foe});
+  if(!foe){effect(f,'flash-miss',hero);return;}
+  const opening=groveExposed(foe,f.time);
+  const power=damage(hero.attack+bonus+(opening?openingBonus:0),groveEnemies[foe.id].defense);
+  effect(f,'path-hit',foe,{id:'sword',opening});
+  hitFoe(f,foe,power,true,opening);
+}
 function resolveAttack(f){
   const h=f.hero,a=h.action;
   if(!a)return;
   if(!a.resolved&&!a.pending&&f.time>=a.impact){
     a.resolved=true;
     if(a.id==='strike'||a.id==='leaf')swordImpact(f,a);
+    else if(a.id==='flash')flashImpact(f,a);
     else if(a.point)groundImpact(f,a);
     else{
-      f.projectiles.push({x:h.x,y:h.y,face:{...h.face},range:groveSkills.gale.range,tail:Array.from({length:7},()=>({x:h.x,y:h.y})),tailIndex:-1,tailCount:0,trailDistance:0});
-      effect(f,'cast',h,{face:h.face});
+      const nose=project(h,a.face,f.path?.id==='sword'?23:0);
+      const origin=clearGroveLine(h,nose)?nose:{x:h.x,y:h.y};
+      f.projectiles.push({...origin,face:a.face,range:groveSkills.gale.range,tail:Array.from({length:7},()=>({...origin})),tailIndex:-1,tailCount:0,trailDistance:0});
+      effect(f,'cast',origin,{face:a.face});
     }
   }
   if(a.resolved&&f.time>=a.end)h.action=null;
@@ -254,6 +285,7 @@ function fly(f,dt){
         hurtDiscs(body).some(disc=>metric(shot,disc)<disc.radius+8):metric(shot,body)<body.radius+8));
       if(foe){
         hitFoe(f,foe,damage(f.hero.attack+groveSkills.gale.bonus+pathDamage(f,foe,'gale'),groveEnemies[foe.id].defense));
+        if(f.path?.id==='sword')effect(f,'sword-gale',foe);
         shot.impact=true;
         shot.range=0;
       }
@@ -279,7 +311,7 @@ function frame(f,dt,input){
   let heading=vector(input.x,input.y);
   const bodies=alive(f);
   if(expireStatuses(h,f.time).includes('ward'))effect(f,'ward-end',h);
-  if(h.buffered&&!h.action)useGrove(f,'strike');
+  if(h.buffered&&!h.action)useGrove(f,'strike',h.buffered===true?calm:h.buffered);
   if(f.auto&&h.hp/h.maxHp<=.23){f.auto=false;effect(f,'auto-low',h);}
   const autoTarget=f.auto&&(selected(f)??nearer(h,bodies));
   if(autoTarget&&!heading.x&&!heading.y&&!h.action&&!h.dash){
@@ -298,7 +330,7 @@ function frame(f,dt,input){
   h.running=!!input.run&&!h.action&&!h.dash;
   if((heading.x||heading.y)&&!h.action&&!f.integrated)h.face=f.reconstruct?stableFacing(h,heading):heading;
   if(f.integrated){
-    const speed=(heading.x||heading.y)?h.action?102:(h.running?196:160)+Math.min(36,h.speed*2)+h.moveBonus:0;
+    const speed=(heading.x||heading.y)?h.action?.id==='flash'?0:h.action?102:(h.running?196:160)+Math.min(36,h.speed*2)+h.moveBonus:0;
     const walking=playerWalkPlan(heading,speed,dt,h.running,input.remaining);
     const plan=h.dash?duelDashPlan(h.dash,f.time-dt,f.time):h.hitUntil>f.time&&!h.action?
       playerWalkPlan(calm,0,dt,false):h.action?.spec&&f.time<h.action.impact+.085?

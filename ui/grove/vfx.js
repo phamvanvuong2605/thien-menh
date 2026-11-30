@@ -157,8 +157,34 @@ function pathMark(ctx,event,progress,alpha,animated){
   ctx.stroke();
   ctx.restore();
 }
+function flashTrail(ctx,event,progress,alpha,animated){
+  ctx.save();
+  ctx.translate(event.x,event.y-38);
+  ctx.rotate(angle(event.face));
+  const charging=event.kind==='flash-focus';
+  const spread=charging?(animated?18+18*progress:33):event.range;
+  ctx.globalAlpha=alpha*.83;
+  ctx.strokeStyle=charging?'#a9ebd6':'#fcf4cf';
+  ctx.lineWidth=charging?1.6:2.7;
+  ctx.beginPath();
+  ctx.moveTo(10,charging?18:0);
+  ctx.quadraticCurveTo(spread*.58,charging?23:-9,spread,charging?-12:0);
+  ctx.stroke();
+  if(!charging){
+    ctx.strokeStyle='#91d4bd';ctx.lineWidth=1.1;
+    for(const offset of [-1,1]){
+      ctx.beginPath();
+      ctx.moveTo(spread*.22,offset*9);
+      ctx.lineTo(spread*.93,offset*2);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
 export function effectDuration(kind){
   if(kind==='path-ready'||kind==='path-hit')return .49;
+  if(kind==='flash-focus')return .39;
+  if(kind==='flash-cut')return .36;
   if(kind==='afterimage')return .24;
   if(kind==='thunder')return .54;
   if(kind==='frost')return .74;
@@ -192,6 +218,7 @@ export function combatEffects(ctx,f,events,clock,{animated,full,restrained}){
     const p=(clock-stamp)/effectDuration(kind);
     const alpha=Math.max(0,1-p);
     if(kind==='slash'||kind==='cleave')swordArc(ctx,event,p,alpha,animated,full);
+    if(kind==='flash-focus'||kind==='flash-cut')flashTrail(ctx,event,p,alpha,animated);
     if(kind==='thunder')lightning(ctx,event,p,alpha,{full,animated});
     if(kind==='frost')frostBloom(ctx,event,p,alpha,{full,animated});
     if(kind==='gale-end'){

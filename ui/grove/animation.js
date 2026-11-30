@@ -7,6 +7,11 @@ const strikeCels=[
   {draw:cel('-combo',0),contact:cel('-combo',1),follow:cel('-follow',1)},
   {draw:cel('-combo',2),contact:cel('-combo',3),follow:cel('-follow',2)}
 ];
+export function flashCel(action,time){
+  if(!action.resolved)return (time-action.start)/(action.impact-action.start)<.55?0:1;
+  return time-action.impact<.125?2:3;
+}
+const flashFallback=[cel('-spells',0),cel('-combo',2),cel('-combo',3),cel('-follow',2)];
 export function heroCombatCel(hero,time,outcome,engaged=false){
   if(outcome==='victory')return null;
   if(outcome==='defeat')return cel('-defense',3);
@@ -17,6 +22,7 @@ export function heroCombatCel(hero,time,outcome,engaged=false){
     if(hero.move)return null;
     return statusTime(hero,'ward',time)>0?cel('-defense',1):engaged?ready:null;
   }
+  if(action.id==='flash')return flashFallback[flashCel(action,time)];
   const wind=Math.max(0,(time-action.start)/(action.impact-action.start));
   const recovery=Math.max(0,(time-action.impact)/(action.end-action.impact));
   if(action.id==='strike'){

@@ -299,11 +299,23 @@ function mountGroveView(){
     else void dispatch({type:'groveLeave',id},'map');
   }
 }
+function enterPathTrial(path,kind,lesson=false){
+  pathTrial={id:crypto.randomUUID(),path,kind,returnTo:screen,lesson};
+  if(dialog.open)dialog.close();
+  if(worldDialog.open)worldDialog.close();
+  openPanel='';
+  screen='grove';
+  render();
+}
 function leavePathTrial(){
   const trial=pathTrial;
   pathTrial=undefined;
   screen=trial.returnTo;
   render();
+  if(trial.lesson){
+    modal(pathLesson('sword'));
+    return true;
+  }
   showWorldPanel('character','paths');
   profileUI.arena=trial.kind;
   changePreview('path',trial.path,'path-preview');
@@ -502,6 +514,10 @@ document.addEventListener('click',async event=>{
         site!==target||target!==cultivationTracks[id].site||!pathProof(state,id))return;
       return modal(pathLesson(id));
     }
+    case 'path-lesson-trial':
+      if(!dialog.open||screen!=='explore'||state.battle||state.groveBattle||
+        button.closest('[data-path-lesson]')?.dataset.pathLesson!=='sword'||!pathProof(state,'sword'))return;
+      return enterPathTrial('sword','patrol',true);
     case 'pathLearn':
       if(button.disabled||screen==='grove'||!dialog.open||button.closest('[data-path-lesson]')?.dataset.pathLesson!==id)return;
       button.disabled=true;
@@ -519,11 +535,7 @@ document.addEventListener('click',async event=>{
       if(button.disabled||screen==='grove'||!worldDialog.open||openPanel!=='character'||
         state.battle||state.groveBattle||!Object.hasOwn(cultivationTracks,id))return;
       if(!Object.hasOwn(groveEncounters,profileUI.arena))return;
-      pathTrial={id:crypto.randomUUID(),path:id,kind:profileUI.arena,returnTo:screen};
-      worldDialog.close();
-      openPanel='';
-      screen='grove';
-      return render();
+      return enterPathTrial(id,profileUI.arena);
     case 'dao-visit':
       if(screen==='grove')return;
       if(['forge','shrine'].includes(target)&&button.closest('[data-gear-site]')?.dataset.gearSite===target){

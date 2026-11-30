@@ -415,3 +415,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Canvas ngoại tuyến đọc từ `dist/`, giải mã 88 WebP cho ba ngoại hình, hai bộ đồ và ba lượt. Kiểm tra 28 ô atlas không rỗng, từ đứng, bước, lấy đà, chạm đòn, trúng đòn và thu thế đến gục của bốn đối thủ. Ảnh kiểm tra `work/v040a-atlas-qa.jpg`. Đây là hình dựng ở các tư thế kiểm thử, chưa đo FPS thiết bị thật.
 - Cả 36 lượt mô phỏng cân bằng đạt chiến thắng, gồm cặp đối chứng và cấu hình bật đạo ở 12 và 0 linh lực. Số đo 12 linh lực và đối chứng chuyển động khớp 0.4.0. [Bảng cân bằng và kịch bản nghiệm thu](CULTIVATION_PATHS.md#nghiệm-thu-040a)
 - Relay Sites Preview hết thời gian chờ ở 4173. Chrome vào được địa chỉ Thiên Mệnh và dừng ở màn hình đăng nhập của site riêng tư. Chưa chạy gameplay, xác minh nguyên nhân tải tài nguyên trên phiên trình duyệt người chơi hoặc quay video gameplay trên bản triển khai.
+
+# Phiên 0.4.1 · Mốc A–C
+
+- Mốc `pre-v0.4.1` trỏ tới bản 0.4.0a với 187 kiểm thử gốc đạt. Kiếm đạo có thanh võ học và tự chiến riêng. Trận, lệnh gán và giao dịch chỉ chấp nhận bộ chiêu và kiếm tương thích. Cấu hình chung, võ học đã học và dấu luyện được giữ khi đổi đạo.
+- Kiếm kích trúng và phản công thật mở Kiếm Thế. Kinh Hồng tiêu thế khi bắt đầu và chỉ gây sát thương ở mốc chạm. Kiểm thử riêng đã xác nhận hướng, tác dụng, thời điểm và nạp lại cấu hình. Mô phỏng tuần rừng ghi một cú né và một Kinh Hồng trúng, hoàn thành trong 6,52 giây với chỉ số mượn.
+- Thử đạo có bảy mục thực hành dựa trên sự kiện chiến đấu. Bài học ở vách đá cho thử trước khi lĩnh ngộ. Người đã lĩnh ngộ vào Thử đạo từ Vấn Đạo.
