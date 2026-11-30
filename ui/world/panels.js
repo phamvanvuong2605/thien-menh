@@ -1,3 +1,4 @@
+import {pathLessonPrompt} from '../cultivation-paths.js';
 import {eventNode,pendingWith} from '../../game/exploration.js';
 import {encounterResidents} from '../../game/content.js';
 import {residentGreeting} from '../../game/relationships.js';
@@ -33,7 +34,7 @@ export function placeMarkup(place,unlocked,climate,state) {
   const follow=state?pendingWith(state,place.id).map(id=>
     button(eventNode(state,id).label,'resident-event','data-id="'+id+'" data-target="'+place.id+'"')).join(''):'';
   const lesson=state&&place.id==='shrine'?button('Hỏi về Dẫn Khí Quyết','dao-visit','data-target="shrine"'):
-    state&&place.id==='forge'?button('Hỏi về Thiết Cốt Công','dao-visit','data-target="forge"'):'';
+    state&&place.id==='forge'?button('Hỏi về Thiết Cốt Công','dao-visit','data-target="forge"')+pathLessonPrompt(state,'body'):'';
   return '<article class="place-dialog" data-gear-site="'+place.id+'">'+portrait+'<div><h2>'+esc(place.npc)+'</h2><small class="resident-title">'+resident.role+'</small><p>'+esc(dialogue)+'</p>'+
     '<div class="row-actions">'+follow+lesson+(state?gearTraderLink(place.id):'')+cta+(place.id==='shrine'?rite:'')+'<button type="button" data-action="close">Rời đi</button></div></div></article>';
 }

@@ -377,3 +377,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Điểm khôi phục `pre-v0.4.0` trỏ tới 0.3.9. Toàn bộ 175 bài kiểm thử mốc gốc đạt.
 - Thêm sổ đạo tùy chọn vào bản lưu v2, tách khỏi công pháp và võ học. Giữ bản sao gốc trước lần ghi đạo đầu tiên.
 - Kiếm đạo nối dấu kiếm trên vách đá, chủ tu trong Vấn Đạo, Kiếm Thế tại đòn chạm thật và lượt thử với chỉ số mượn. Kiểm thử đòn thứ ba, một lần thưởng sát thương trên Lạc Diệp và giữ mốc cũ đạt. Pháp đạo và Thể đạo là bước tiếp theo của phiên.
+
+## Mốc C · Pháp đạo và Thể đạo
+
+- Tiếp nối Dấu mạch Bạch Hoa bằng bài dẫn lôi và cuộc gặp Đào sau khi học Thiết Cốt Công bằng bài giữ thế. Cộng Hưởng Băng Lôi tiêu trạng thái làm chậm để gia hạn choáng theo kháng. Hộ Thể Phản Kích thưởng một lần lên đúng đối thủ.
+- Đã kiểm tra bằng logic và DOM/Canvas mô phỏng cả ba nguồn lĩnh ngộ, công pháp độc lập, chọn chủ tu, và bản lưu giữ nguyên sau khi dùng linh lực mượn, thắng lượt thử rồi trở về đúng chỗ.

@@ -1,3 +1,4 @@
+import {statusTime} from './grove-status.js';
 import {cultivationTracks} from './path-content.js';
 
 export function pathRuntime(id){
@@ -22,8 +23,26 @@ export function pathSwordContact(field,index,hit,counter){
 }
 export function pathDamage(field,foe,id){
   const p=field.path;
-  if(!p||p.until<=field.time||p.id!=='sword'||!['leaf','gale'].includes(id))return 0;
+  if(!p||p.until<=field.time)return 0;
+  const connects=p.id==='sword'&&(id==='leaf'||id==='gale')||
+    p.id==='body'&&id==='strike'&&p.target===foe.id;
+  if(!connects)return 0;
   p.until=0;
   signal(field,foe,'path-hit');
   return cultivationTracks[p.id].bonus;
+}
+
+export function pathWardContact(field,foe,prevented){
+  if(field.path?.id!=='body'||prevented<=0||!field.hero.hp)return;
+  const spec=cultivationTracks.body;
+  if(field.time-field.hero.wardCastAt<=spec.timing)prepare(field,foe.id);
+}
+export function pathStorm(field,foe,enemy){
+  if(field.path?.id!=='spell'||!enemy.stunScale||foe.pathStormReady>field.time||
+    !statusTime(foe,'slow',field.time))return 0;
+  const spec=cultivationTracks.spell;
+  delete foe.status.slow;
+  foe.pathStormReady=field.time+spec.cooldown;
+  signal(field,foe,'path-hit');
+  return spec.duration;
 }

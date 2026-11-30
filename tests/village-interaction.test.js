@@ -791,3 +791,89 @@ test('lượt luyện ghi dấu Hộ Thể khi hấp thụ sát thương rồi t
   assert.equal(after.spent,state.spent);
   assert.deepEqual(after.grants,state.grants);
 });
+
+test('đọc dấu kiếm trên lối dạo, bật Kiếm đạo, thử cả ba đạo và giữ nguyên bản lưu qua tải lại',async()=>{
+  const saved=fixture(places.find(place=>place.id==='gate'),{seconds:600});
+  let state=read(saved.storage);
+  state=apply(state,{type:'complete',id:state.tasks[0].id}).state;
+  state=apply(state,{type:'equip',id:'sword'}).state;
+  write(saved.storage,state);
+  const ui=await mount(saved.storage);
+  ui.tick(5);ui.key('e');
+  ui.click('[data-target="explore"]');ui.tick(5);
+  approachSpot(ui,'bladecliff');
+  await settle();
+  ui.click('#dialog [data-move="copy"]');await settle();
+  ui.click('#dialog [data-move="learn"]');await settle();
+  ui.click('#dialog [data-action="path-lesson"]');
+  assert.match(ui.dialog.textContent,/Nét cuối dừng ngay trước vệt rêu/);
+  ui.click('#dialog [data-action="pathLearn"]');await settle();
+  assert.match(ui.panel.textContent,/Vấn Đạo.*Kiếm Thế/);
+  ui.click('[data-action="pathSet"][data-id="sword"]');await settle();
+  const beforePosition=trailPosition(ui);
+  const raw=saved.storage.getItem(SAVE_KEY);
+  for(const [id,name] of [['sword','Kiếm đạo'],['spell','Pháp đạo'],['body','Thể đạo']]){
+    ui.click('[data-action="path-preview"][data-id="'+id+'"]');
+    ui.click('[data-action="path-trial"][data-id="'+id+'"]');
+    ui.tick(10);
+    assert.equal(ui.query('.arena-player h1').textContent,'Thử '+name);
+    assert.equal(ui.query('[data-grove-spirit]').textContent,'12');
+    ui.click('[data-grove-skill="gale"]');
+    ui.tick(34);
+    assert.equal(ui.query('[data-grove-spirit]').textContent,'10');
+    ui.click('[data-grove-auto]');
+    ui.tick(280);await settle();
+    assert.match(ui.query('[data-grove-result]').textContent,/Lượt thử đã kết thúc/);
+    ui.click('[data-grove-result] [data-grove-back]');await settle();
+    assert.ok(ui.panel.open);
+    assert.equal(ui.query('[data-action="path-preview"][aria-pressed="true"]').dataset.id,id);
+    assert.deepEqual(trailPosition(ui),beforePosition);
+    assert.equal(saved.storage.getItem(SAVE_KEY),raw);
+  }
+  const reloaded=await mount(saved.storage);
+  reloaded.click('.hud-dock [data-action="character"]');
+  reloaded.click('[data-action="profile-tab"][data-id="paths"]');
+  assert.match(reloaded.panel.textContent,/Kiếm đạoChủ tu/);
+  assert.equal(read(saved.storage).paths.active,'sword');
+  assert.equal(saved.storage.getItem(SAVE_KEY),raw);
+});
+
+test('Dấu mạch và đối thoại tại lò rèn tiếp nối thành bài lĩnh ngộ Pháp đạo và Thể đạo',async()=>{
+  const saved=fixture(places.find(place=>place.id==='forge'));
+  let state=read(saved.storage);
+  const act=(type,options={})=>state=apply(state,{type,...options}).state;
+  for(let i=0;i<4;i++){
+    act('add',{data:{title:'Việc thử '+i,field:'Học tập',period:'once',priority:'Vừa',difficulty:2}});
+    act('complete',{id:state.tasks.at(-1).id});
+  }
+  act('equip',{id:'sword'});
+  act('realmBreakthrough',{insight:'harmony'});
+  act('groveEnter',{kind:'patrol'});
+  const fight=state.groveBattle.id;
+  for(const enemy of ['wolf','wraith'])act('groveDefeat',{id:fight,enemy});
+  act('groveLeave',{id:fight});
+  write(saved.storage,state);
+  const ui=await mount(saved.storage);
+  ui.tick(5);ui.key('e');await settle();
+  assert.equal(ui.query('[data-action="path-lesson"]'),null);
+  ui.click('[data-action="dao-visit"][data-target="forge"]');await settle();
+  ui.click('[data-action="daoLearn"][data-id="iron"]');await settle();
+  ui.click('[data-action="close-world"]');await settle();
+  ui.tick(5);ui.key('e');
+  ui.click('[data-action="path-lesson"][data-id="body"]');
+  assert.match(ui.dialog.textContent,/Đào gõ búa xuống đe/);
+  ui.click('[data-action="pathLearn"]');await settle();
+  ui.click('[data-action="pathSet"][data-id="body"]');await settle();
+  ui.click('[data-action="profile-tab"][data-id="realm"]');
+  ui.click('[data-action="realm-visit"]');
+  ui.click('[data-action="realmTrace"]');await settle();
+  ui.click('[data-action="path-lesson"][data-id="spell"]');
+  assert.match(ui.dialog.textContent,/Sương giữ đường/);
+  ui.click('[data-action="pathLearn"]');await settle();
+  assert.match(ui.query('.path-comparison').textContent,/Ngừng Hộ Thể Phản Kích. Kích hoạt Cộng Hưởng Băng Lôi/);
+  ui.click('[data-action="pathSet"][data-id="spell"]');await settle();
+  const latest=read(saved.storage);
+  assert.deepEqual(latest.paths,{learned:['body','spell'],active:'spell'});
+  assert.equal(latest.equipped.weapon,'sword');
+  assert.ok(latest.dao.learned.includes('iron'));
+});

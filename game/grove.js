@@ -1,4 +1,4 @@
-import {pathDamage,pathRuntime,pathSwordContact} from './grove-paths.js';
+import {pathDamage,pathRuntime,pathStorm,pathSwordContact} from './grove-paths.js';
 import {enemyTurn} from './grove-ai.js';
 import {driveGrove,plantGrove} from './grove-kinematics.js';
 import {applyStatus,expireStatuses,statusTime} from './grove-status.js';
@@ -133,6 +133,7 @@ export function useGrove(f,id,input=calm,aim,{pending=false}={}){
     else h.face=face;
     effect(f,'dash',h);
   }else if(id==='ward'){
+    h.wardCastAt=f.time;
     applyStatus(h,'ward',f.time,skill.duration+h.wardBonus);effect(f,'ward',h);
   }else{
     const point=groveCastPoint(f,id,aim);
@@ -209,7 +210,7 @@ function groundImpact(f,a){
     if(metric(point,foe)>skill.radius+foe.radius*.20||!clearGroveLine(point,foe))continue;
     const enemy=groveEnemies[foe.id];
     if(skill.stun&&foe.wind?.interruptible!==false){
-      const end=applyStatus(foe,'stun',f.time,skill.stun*enemy.stunScale);
+      const end=applyStatus(foe,'stun',f.time,(skill.stun+pathStorm(f,foe,enemy))*enemy.stunScale);
       if(foe.wind)effect(f,'interrupt',foe);
       stopGroveAttack(foe);foe.retreatUntil=0;foe.move=false;
       foe.ready=Math.max(foe.ready,end+.18);

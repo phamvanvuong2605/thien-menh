@@ -4,7 +4,10 @@ export const activePath=s=>s.paths?.active??'';
 export const learnedPath=(s,id)=>s.paths?.learned.includes(id)??false;
 export const pathActions=new Set(['pathLearn','pathSet']);
 export function pathProof(s,id){
-  return id==='sword'&&s.chronicle?.events.bladecliff?.node==='understood';
+  if(id==='sword')return s.chronicle?.events.bladecliff?.node==='understood';
+  if(id==='spell')return Boolean(s.realm?.traceAt);
+  if(id==='body')return s.dao?.learned.includes('iron')??false;
+  return false;
 }
 export function validPaths(s){
   const p=s.paths;

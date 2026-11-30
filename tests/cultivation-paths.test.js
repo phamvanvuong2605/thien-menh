@@ -85,3 +85,111 @@ test('Kiếm Thế chỉ đến sau ba đòn thực sự trúng, tiêu một l�
     assert.equal(field.path?.until??0,0);
   }
 });
+
+test('Lĩnh ngộ ba đạo qua tiến độ cũ, chỉ một chủ tu và công pháp/võ học vẫn độc lập',()=>{
+  const t=traveler();
+  t.ready();t.blade();
+  for(let i=0;i<4;i++){
+    t.act('add',{data:{title:'Việc '+i,period:'once',field:'Công việc',difficulty:3,priority:'Vừa'}});
+    t.act('complete',{id:t.state.tasks.at(-1).id});
+  }
+  t.act('realmBreakthrough',{insight:'harmony'});
+  for(const [id,site] of [['spell','baihoa'],['body','forge']]){
+    assert.throws(()=>t.act('pathLearn',{id,site}));
+  }
+  t.act('realmTrace');
+  t.act('groveEnter',{kind:'patrol'});
+  const {id:fight}=t.state.groveBattle;
+  assert.throws(()=>t.act('pathLearn',{id:'sword',site:'bladecliff'}),/kết thúc trận/);
+  for(const enemy of ['wolf','wraith'])t.act('groveDefeat',{id:fight,enemy});
+  t.act('groveLeave',{id:fight});
+  t.act('meetResident',{id:'forge'});
+  t.act('daoLearn',{id:'iron'});
+  t.act('daoSet',{id:'iron'});
+  t.act('martialLearn',{id:'leaf'});
+  t.act('martialSlot',{slot:4,id:'leaf'});
+  const before=t.state;
+  assert.throws(()=>t.act('pathSet',{id:'spell'}),/lĩnh ngộ/);
+  const lessons={sword:'bladecliff',spell:'baihoa',body:'forge'};
+  for(const [id,site] of Object.entries(lessons)){
+    t.act('pathLearn',{id,site});
+    const last=t.state;
+    assert.equal(t.act('pathLearn',{id,site}),last);
+    t.act('pathSet',{id});
+    assert.equal(groveStats(t.state).path,id);
+    assert.equal(groveStats(t.state).defense,groveStats(before).defense);
+  }
+  const current=decode(JSON.stringify(t.state));
+  assert.deepEqual(current.paths,{learned:['sword','spell','body'],active:'body'});
+  for(const key of ['dao','martial','equipped','realm','grants','tasks','chronicle'])assert.deepEqual(current[key],before[key]);
+  t.act('groveEnter',{kind:'patrol'});
+  assert.throws(()=>t.act('pathSet',{id:'spell'}),/kết thúc trận/);
+  assert.throws(()=>decode(JSON.stringify({...current,paths:{...current.paths,active:'folk'}})));
+  assert.throws(()=>decode(JSON.stringify({...current,paths:{...current.paths,learned:['body','body']}})));
+});
+test('Băng Lôi dùng đúng 5 linh lực, tiêu chậm, choáng theo kháng và tôn trọng đòn không thể ngắt',()=>{
+  function castPair(path,immune=false){
+    const f=createGroveFight({...pathTrialStats('spell'),path},'king'),foe=f.foes[0];
+    Object.assign(f.hero,{x:630,y:574});
+    Object.assign(foe,{x:665,y:454,ready:100});
+    assert.equal(useGrove(f,'frost',undefined,foe),true);
+    advance(f,.65);
+    assert.ok(foe.status.slow>f.time);
+    if(immune){
+      // Start the real second-phase ring through enemy AI while Frost is still active.
+      Object.assign(f.hero,{x:625,y:568});
+      foe.phase=2;foe.attacks=0;foe.ready=0;
+      advance(f,.03);
+      assert.equal(foe.wind?.interruptible,false);
+    }
+    const cast=f.time;
+    assert.equal(useGrove(f,'thunder',undefined,foe),true);
+    advance(f,.46);
+    return {f,foe,cast,events:takeGroveEvents(f)};
+  }
+  const base=castPair(''),spell=castPair('spell');
+  assert.equal(spell.f.hero.spirit,7);
+  assert.equal(spell.foe.status.slow,undefined);
+  assert.ok(base.foe.status.slow>base.f.time);
+  assert.ok(Math.abs(spell.foe.status.stun-base.foe.status.stun-.26*.68)<.0001);
+  assert.equal(spell.events.filter(e=>e.kind==='path-hit').length,1);
+  assert.ok(spell.foe.pathStormReady-spell.f.time>5.9);
+  const ring=castPair('spell',true);
+  assert.ok(ring.foe.status.slow>ring.f.time);
+  assert.equal(ring.foe.status.stun,undefined);
+  assert.equal(ring.foe.wind?.interruptible,false);
+  assert.ok(!ring.events.some(e=>e.kind==='path-hit'));
+});
+test('Thể đạo phản đúng kẻ vừa chạm Hộ Thể, cả khi còn một địch khác',()=>{
+  function duel(path,late=false){
+    const f=createGroveFight({...pathTrialStats('body'),path});
+    const [wolf,wraith]=f.foes;
+    Object.assign(f.hero,{x:602,y:584});
+    Object.assign(wolf,{x:650,y:584,ready:late?.84:0});
+    Object.assign(wraith,{x:750,y:608,ready:100});
+    assert.equal(useGrove(f,'ward'),true);
+    for(let i=0;i<163&&f.hero.hp===f.hero.maxHp;i++)advance(f,1/120);
+    return {f,wolf,wraith,opening:takeGroveEvents(f)};
+  }
+  const {f,wolf,wraith,opening}=duel('body');
+  assert.ok(f.hero.hp<f.hero.maxHp);
+  assert.ok(opening.some(e=>e.kind==='ward-hit'&&e.amount>0));
+  assert.ok(opening.some(e=>e.kind==='path-ready'));
+  assert.equal(f.path.target,'wolf');
+  const late=duel('body',true);
+  assert.ok(late.opening.some(e=>e.kind==='ward-hit'&&e.amount>0));
+  assert.ok(!late.opening.some(e=>e.kind==='path-ready'));
+  advance(f,.18);
+  const cross=(foe,other)=>{
+    Object.assign(foe,{x:f.hero.x+47,y:f.hero.y,ready:100});
+    Object.assign(other,{x:f.hero.x+120,y:f.hero.y+50,ready:100});
+    targetGrove(f,foe.id);
+    assert.equal(useGrove(f,'strike'),true);
+    advance(f,f.hero.action.end-f.time+.01);
+    return takeGroveEvents(f);
+  };
+  assert.ok(!cross(wraith,wolf).some(e=>e.kind==='path-hit'));
+  assert.ok(cross(wolf,wraith).some(e=>e.kind==='path-hit'));
+  assert.equal(f.path.until,0);
+  assert.ok(f.path.ready>f.time+3);
+});

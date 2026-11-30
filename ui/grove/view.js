@@ -70,12 +70,12 @@ export function grove(s,trial){
     '<div class="arena-meter"><progress data-grove-hp value="'+c.currentHp+'" max="'+c.hp+'" aria-label="Sinh mệnh"></progress>'+
     '<span data-grove-health>'+c.currentHp+' / '+c.hp+'</span></div>'+
     '<div class="arena-meter"><progress data-grove-spirit-bar value="'+c.spirit+'" max="'+Math.max(1,c.maxSpirit)+'" aria-label="Linh lực"></progress>'+
-    '<span data-grove-spirit>'+c.spirit+'</span></div><div data-grove-hero-effects>'+effectTag('ward')+(path?'<small data-grove-path class="arena-path">'+path.name+'</small>':'')+'</div></div></div></header>'+
+    '<span data-grove-spirit>'+c.spirit+'</span></div><div data-grove-hero-effects>'+effectTag('ward')+(path?'<small data-grove-path data-track="'+c.path+'" class="arena-path">'+path.name+'</small>':'')+'</div></div></div></header>'+
     '<div class="grove-roster arena-foes" aria-label="Chọn mục tiêu" data-arena-kind="'+kind+'">'+roster+'</div>'+
     '<div class="grove-utility arena-utility"><button type="button" data-grove-auto title="'+autoModes[(martial.auto??defaultGroveAuto).mode]+
     '" aria-pressed="false"><i></i>Tự chiến<span> Tắt</span></button><button type="button" data-grove-back>'+returnText+'</button>'+
     '<details class="arena-help"><summary aria-label="Cách điều khiển">?</summary><p>WASD hoặc chạm đất để đi, Shift để chạy. Chạm đối thủ hoặc nhấn Q để đổi mục tiêu. '+
-    'Bấm số để ra chiêu, Space để né. Rời dấu báo đòn rồi đánh khi đối thủ hở thế.</p>'+(trial?'<p>'+path.tactic+'</p>':'')+'</details></div>'+
+    'Bấm số để ra chiêu, Space để né. Rời dấu báo đòn rồi đánh khi đối thủ hở thế.'+(trial?'<br><br>'+path.tactic:'')+'</p></details></div>'+
     '<div class="grove-touch arena-touch" aria-label="Điều khiển di chuyển">'+
     [['up','lên','↑'],['left','trái','←'],['down','xuống','↓'],['right','phải','→']].map(([id,label,mark])=>
       '<button type="button" data-grove-dir="'+id+'" aria-label="Di chuyển '+label+'">'+mark+'</button>').join('')+'</div>'+

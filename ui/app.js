@@ -497,10 +497,10 @@ document.addEventListener('click',async event=>{
       if(Object.hasOwn(cultivationTracks,id))changePreview('path',id,action);
       return;
     case 'path-lesson': {
-      const source=button.closest('[data-scene-event]');
+      const {dataset}=button.closest('[data-scene-event],[data-path-site],[data-gear-site]')??{};
+      const site=screen==='explore'?dataset?.sceneEvent:screen==='home'?dataset?.pathSite??dataset?.gearSite:'';
       if(!dialog.open||!dialog.contains(button)||!Object.hasOwn(cultivationTracks,id)||
-        target!==cultivationTracks[id].site||!pathProof(state,id)||
-        id==='sword'&&(screen!=='explore'||source?.dataset.sceneEvent!==target))return;
+        site!==target||target!==cultivationTracks[id].site||!pathProof(state,id))return;
       return modal(pathLesson(id));
     }
     case 'pathLearn':
