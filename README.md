@@ -22,6 +22,8 @@ Dự án có sẵn toàn bộ tài sản và chạy ngoại tuyến qua máy ch�
 
 Cài gói kiểm thử bằng `npm ci` rồi chạy `npm test`. Xem [thiết kế](GAME_DESIGN.md), [tiến độ](PROGRESS.md) và [lộ trình](ROADMAP.md).
 
+Xem [quy trình phát triển và kiểm thử](DEVELOPMENT_WORKFLOW.md) để dựng game, chạy CI tương đương, kiểm thử Chromium và bàn giao Pull Request.
+
 ## Giao diện Phiên 2
 
 Mở [Thiên Mệnh trên Sites](https://thien-menh-hanh-trinh.bolddragonfly2.chatgpt.site) và đăng nhập bằng tài khoản ChatGPT có quyền truy cập trang riêng tư. Trong **Cài đặt**, bật âm thanh trước khi chọn nhạc nền hoặc tiếng thiên nhiên. **Đồ họa → Nhẹ** giảm tải hiệu ứng môi trường. **Giảm chuyển động** tắt các hiệu ứng bay và chuyển cảnh.
