@@ -156,3 +156,7 @@ Mở **Hồ sơ nhân vật → Vấn Đạo**. Có thể thử Kiếm đạo, P
 ## Bản vá 0.4.0a
 
 Bãi trúc chờ tải nền và hoạt ảnh rồi mới nhận điều khiển. Trong **Vấn Đạo**, chọn đối thủ thử từ các lượt có sẵn. [Các bước nghiệm thu và bảng cân bằng](CULTIVATION_PATHS.md#nghiệm-thu-040a)
+
+## Kiếm đạo 0.4.1
+
+Vào **Hồ sơ nhân vật → Vấn Đạo → Kiếm đạo** để thử năm võ học. Chọn **Xem Thanh Phong Kiếm Bào** để xem ngoại trang Thanh Vân. [Phím điều khiển, truyền thừa và nghiệm thu](RELEASE_0.4.1.md)

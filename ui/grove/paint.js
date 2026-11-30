@@ -1,6 +1,7 @@
+import {swordArt,swordCell} from '../world/sword-art.js';
 import {arenaArt,depthProp,drawArenaGround,warmReconstructionArt} from './arena-paint.js';
 import {drawEncounter} from './encounter-art.js';
-import {flashCel,foeCombatCel,heroCombatCel,reconstructedHeroCel} from './animation.js';
+import {flashCel,foeCombatCel,heroCombatCel,reconstructedHeroCel,swordRobeCel} from './animation.js';
 import {groveEncounters,groveEnemies} from '../../game/content.js';
 import {groveSize,groveTrees,metric} from '../../game/grove-map.js';
 import {combatMovementArt,drawActor,loadActors} from '../world/actors.js';
@@ -36,7 +37,8 @@ export function warmGrove(style,outfit,peaceful=false,kind='patrol',benchmark=fa
       required.push(asset(name+(id==='wolf'?'-life':'-fall')));
       if(id==='wraith')required.push(asset(name+'-life'));
     }
-    for(const suffix of ['','-defense','-combo','-spells','-follow'])required.push(heroAtlas(style,outfit,suffix));
+    if(style===0&&outfit==='swordrobe')required.push(swordArt('combat'),swordArt('flash'));
+    else for(const suffix of ['','-defense','-combo','-spells','-follow'])required.push(heroAtlas(style,outfit,suffix));
   }
   if(integrated)required.push(...combatMovementArt(style,outfit));
   else loadActors(style,outfit);
@@ -51,7 +53,7 @@ export function groveCamera(width,height,hero,kick=0,zoom=1,anchorY){
   const top=clamp(height*horizon-hero.y*scale,height-h*scale,0);
   return {scale,left:left+kick,top};
 }
-function pose(ctx,img,type,frame,mirror,height,cellWidth=0){
+function pose(ctx,img,type,frame,mirror,height,cellWidth=0,columns=Infinity){
   if(!ready(img))return false;
   const [narrow,h,defaultHeight]=cell[type];
   const w=cellWidth||narrow;
@@ -59,7 +61,7 @@ function pose(ctx,img,type,frame,mirror,height,cellWidth=0){
   const wide=high*w/h;
   ctx.save();
   if(mirror)ctx.scale(-1,1);
-  ctx.drawImage(img,w*frame,0,w,h,-wide/2,-high+high*6/h,wide,high);
+  ctx.drawImage(img,w*(frame%columns),Math.floor(frame/columns)*h,w,h,-wide/2,-high+high*6/h,wide,high);
   ctx.restore();
   return true;
 }
@@ -67,6 +69,17 @@ function actor(ctx,entity,f,appearance,clock,animated,time,sample,fallAge){
   const hero=entity===f.hero;
   if(hero){
     const {style,outfit}=appearance;
+    if(style===0&&outfit==='swordrobe'){
+      const cel=swordRobeCel(entity,time,f.outcome,!!f.target);
+      if(cel){
+        shadow(ctx,27,7,.82);
+        pose(ctx,swordArt(cel.atlas),'hero',cel.frame,entity.mirror??(entity.face.x<0),101,swordCell.w,['world','motion'].includes(cel.atlas)?3:4);
+      }else{
+        const gait=f.outcome==='victory'?'meditate':entity.move?entity.running?'run':'walk':'idle';
+        drawActor(ctx,style,entity.face,entity.move?sample.gait:animated?clock:0,gait,{outfit,localLight:.24});
+      }
+      return;
+    }
     if(entity.action?.id==='flash'&&style===0&&outfit==='traveler'){
       const img=asset('teal-flash');
       if(ready(img)){
@@ -153,7 +166,8 @@ export function drawGrove(ctx,width,height,camera,f,appearance,vfx,clock,detail)
     for(const ghost of vfx.filter(v=>v.kind==='afterimage')){
       ctx.save();ctx.translate(ghost.x,ghost.y);
       ctx.globalAlpha=.24*Math.max(0,1-(clock-ghost.stamp)/.24);
-      pose(ctx,heroAtlas(appearance.style,appearance.outfit,'-defense'),'hero',0,ghost.face.x<0);
+      if(appearance.outfit==='swordrobe')pose(ctx,swordArt('world'),'hero',7,ghost.face.x<0,101,swordCell.w,3);
+      else pose(ctx,heroAtlas(appearance.style,appearance.outfit,'-defense'),'hero',0,ghost.face.x<0);
       ctx.restore();
     }
   }

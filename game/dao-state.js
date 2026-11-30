@@ -8,6 +8,7 @@ const proofLimit=masteryRanks.at(-1)[0];
 
 export function methodRequirement(state,id){
   const story=state.chronicle?.events,met=state.chronicle?.npcs;
+  if(id==='sword'&&!state.paths?.learned.includes('sword'))return 'Lĩnh ngộ Kiếm đạo tại vách đá Thanh Trúc Lâm.';
   if(id==='guide'&&!met?.shrine)return 'Gặp Người giữ đèn tại Khu tu luyện.';
   if(id==='verdant'){
     if(!['copied','carried'].includes(story?.oldpage?.node))return 'Tìm tàn quyển trong khe đá phía đông Thanh Trúc Lâm.';
@@ -24,6 +25,7 @@ export function methodMinutes(state,id){
   return Object.values(state.grants).reduce((sum,g)=>sum+(g.type==='focus'&&g.method===id?g.minutes:0),0);
 }
 const methodRankBonus=(state,id)=>Number(methodMinutes(state,id)>=methodProficiencyMinutes);
+export const methodTempo=state=>activeMethod(state)==='sword'?.40+.35*methodRankBonus(state,'sword'):0;
 export const methodDefense=state=>activeMethod(state)==='iron'?1+methodRankBonus(state,'iron'):0;
 export const methodHealing=state=>activeMethod(state)==='verdant'?2+methodRankBonus(state,'verdant'):0;
 export function methodTuvi(state){

@@ -4,6 +4,7 @@
 
 - Tách cấu hình Kiếm đạo và giữ cấu hình chung khi đổi chủ tu.
 - Kiếm Thế có ba nhịp, mở Kinh Hồng Nhất Kiếm. Thử đạo có bảy mục thực hành nhận biết hành động trúng đích.
+- Thêm Thanh Phong Kiếm Bào cho Thanh Vân, Thanh Phong Kiếm Truyền tại vách đá và công pháp kéo dài cửa sổ Kiếm Thế.
 
 ## 0.4.0a · Khôi phục hình ảnh bãi trúc
 

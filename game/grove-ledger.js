@@ -3,6 +3,7 @@ import {chronicleOf,eventRecord} from './exploration.js';
 import {activeMartial,knowsActiveMartial,martialBenefits} from './martial.js';
 import {groveEncounters,groveEnemies,groveHarvest,groveMaterials,groveRemedy,groveSkills,items} from './content.js';
 import {swordMartial} from './sword-content.js';
+import {methodTempo} from './dao-state.js';
 import {recordMastery} from './dao.js';
 import {activeWeapon,character} from './character.js';
 import {equipmentExpenses} from './equipment-stock.js';
@@ -30,6 +31,7 @@ export function groveStats(s){
   stats.groveIntegrated=true;
   stats.skills=activeMartial(s).slots.filter(Boolean);
   stats.weapon=activeWeapon(s);
+  if(stats.path==='sword')stats.tempoBonus=methodTempo(s);
   stats.martialBenefits=martialBenefits(s);
   if(!grovePractice(s))return stats;
   const borrowedSword=activeWeapon(s)?0:items.sword.power;

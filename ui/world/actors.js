@@ -1,3 +1,4 @@
+import {swordArt,swordWorldFrame} from './sword-art.js';
 import {cinematic,picture,ready} from './artwork.js';
 import {phases,skies} from './climate.js';
 import {pool,shadow} from './lighting.js';
@@ -28,6 +29,7 @@ const first=(img)=>({img,x:0,y:0,w:img.naturalWidth,h:img.naturalHeight});
 let layer;
 
 export function combatMovementArt(style,outfit){
+  if(style===0&&outfit==='swordrobe')return [swordArt('world'),swordArt('motion')];
   const name=heroes[style];
   const portraits=['idle','back','meditate'].map(pose=>
     outfit==='cultivator'?tailored(name,pose):cinematic(name+'-'+pose));
@@ -35,8 +37,11 @@ export function combatMovementArt(style,outfit){
 }
 export function loadActors(style,outfit){
   const name=heroes[style];
-  for(const pose of ['idle','back','meditate','walk-a','walk-b'])heroImage(name,pose,outfit);
-  for(const pose of ['walk','run','greet'])heroImage(name,pose,outfit,true);
+  if(style===0&&outfit==='swordrobe')combatMovementArt(style,outfit);
+  else{
+    for(const pose of ['idle','back','meditate','walk-a','walk-b'])heroImage(name,pose,outfit);
+    for(const pose of ['walk','run','greet'])heroImage(name,pose,outfit,true);
+  }
   for(const npc of villagers.slice(0,4)) {
     cinematic(npc);
     atlas(npc,'routine');
@@ -47,6 +52,7 @@ export function strideFrame(progress){
   return Math.floor((revolution-Math.floor(revolution))*8);
 }
 function heroFrame(name,pose,direction,progress,outfit){
+  if(name==='teal'&&outfit==='swordrobe')return swordWorldFrame(pose,direction,progress);
   const rear=direction.y<0;
   const idle=heroImage(name,rear?'back':'idle',outfit);
   const front=heroImage(name,'idle',outfit);

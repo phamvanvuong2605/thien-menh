@@ -1,3 +1,4 @@
+import {learnedPath} from './cultivation-paths.js';
 import {avatars,focusMilestones} from './content.js';
 
 export const appearance={
@@ -7,11 +8,16 @@ export const appearance={
 };
 export const outfits={
   traveler:{name:'Lữ phục',description:'Áo đường xa và đai vải của người mới đến Tây Lĩnh.',focusMinutes:0},
-  cultivator:{name:'Lam Ngọc Pháp Y',description:'Lụa lam ngọc với nếp áo ánh bạc. Bộ pháp y giữ dáng và dấu hiệu riêng của từng lữ khách.',focusMinutes:30}
+  cultivator:{name:'Lam Ngọc Pháp Y',description:'Lụa lam ngọc với nếp áo ánh bạc. Bộ pháp y giữ dáng và dấu hiệu riêng của từng lữ khách.',focusMinutes:30},
+  swordrobe:{name:'Thanh Phong Kiếm Bào',description:'Kiếm bào ngà ôm gọn, choàng ngọc bất đối xứng, hộ cổ tay bạc và vỏ kiếm. Ngoại trang của Thanh Vân sau khi lĩnh ngộ Kiếm đạo.'}
 };
 export const outfitOf=profile=>profile.outfit??'traveler';
 export const positionIdentity=profile=>encodeURIComponent(profile.name+':'+(profile.originAvatar??profile.avatar));
-export const canWear=(state,id)=>Object.hasOwn(outfits,id)&&state.seconds>=outfits[id].focusMinutes*60;
+export const outfitFits=(id,avatar)=>id!=='swordrobe'||avatar==='Thanh Vân';
+export function canWear(state,id,avatar=state.profile?.avatar){
+  if(!Object.hasOwn(outfits,id)||!outfitFits(id,avatar))return false;
+  return id==='swordrobe'?learnedPath(state,'sword'):state.seconds>=outfits[id].focusMinutes*60;
+}
 
 export const milestones={
   first:{name:'Bước đầu',detail:'Hoàn thành mục tiêu đầu tiên.'},
@@ -31,7 +37,7 @@ export function identityProgress(state){
   return {title,achieved,minutes:Math.floor(state.seconds/60)};
 }
 export function selectAppearance(state,avatar,outfit){
-  if(!avatars.includes(avatar)||!canWear(state,outfit))throw Error('Ngoại hình hoặc trang phục chưa được mở khóa.');
+  if(!avatars.includes(avatar)||!canWear(state,outfit,avatar))throw Error('Ngoại hình hoặc trang phục chưa được mở khóa.');
   if(avatar!==state.profile.avatar){
     state.profile.originAvatar??=state.profile.avatar;
     state.profile.avatar=avatar;

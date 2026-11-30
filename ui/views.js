@@ -133,7 +133,7 @@ export function log(s) {
     '<section class="panel block"><h2>Phần thưởng hiện có</h2>'+(grants.length?'<ul class="ledger">'+grants.map(g=>'<li><span>'+grantType[g.type]+' · '+esc(g.day)+'</span><span>+'+g.xp+' EXP · +'+g.stone+' linh thạch · +'+g.spirit+' linh lực</span></li>').join('')+'</ul>':'<p>Chưa có phần thưởng.</p>')+'<p>Linh lực đã dùng trong chiến đấu · '+s.spent+'</p></section>';
 }
 export function settings(s,p=normalizePrefs()) {
-  return headings('DỮ LIỆU CỤC BỘ','Cài đặt','Thiên Mệnh 0.4.0a')+
+  return headings('DỮ LIỆU CỤC BỘ','Cài đặt','Thiên Mệnh 0.4.1')+
     '<section class="panel block"><h2>Sao lưu tiến trình</h2><p>Tải tệp JSON để giữ một bản sao. Khi khôi phục, trò chơi giữ lại dữ liệu ngay trước lần nhập gần nhất.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Nhập bản sao','import')+button('Tải bản trước lần nhập','previous')+button('Tải bản trước chuyển đổi v2','legacy-backup')+button('Tải bản trước khi vào rừng','grove-backup')+button('Tải bản trước nâng cấp Sổ','plans-backup')+button('Tải bản trước Thiên Địa Ký','exploration-backup')+button('Tải bản trước chiến đấu 0.3.6','combat-backup')+'</div></section>'+
     '<div class="row-actions">'+button('Tải bản trước cơ duyên 0.3.7','destiny-backup')+
     button('Tải bản trước trang bị 0.3.8','equipment-backup')+button('Tải bản trước tu đạo 0.3.9','dao-backup')+button('Tải bản trước Vấn Đạo 0.4.0','paths-backup')+'</div>'+

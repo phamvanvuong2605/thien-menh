@@ -1,4 +1,4 @@
-import {pathProof} from '../game/cultivation-paths.js';
+import {learnedPath,pathProof} from '../game/cultivation-paths.js';
 import {cultivationTracks,groveEncounters} from '../game/content.js';
 import {pathLesson} from './cultivation-paths.js';
 import {grovePractice} from '../game/grove-ledger.js';
@@ -23,7 +23,7 @@ import {journeyTabs} from './journey.js';
 import {enteredAmount,inHours,planDetails} from './journey-plans.js';
 import {groupForm,restForm,taskFormValues,updateTaskForm} from './journey-forms.js';
 import {current,horizons,modeOf,mondayOf,shiftDay} from '../game/tasks.js';
-import {outfitOf,positionIdentity} from '../game/identity.js';
+import {outfitFits,outfitOf,positionIdentity} from '../game/identity.js';
 import {profileSelection} from './profile.js';
 import {climate} from './world/climate.js';
 import {apply,fresh} from '../game/engine.js';
@@ -451,6 +451,7 @@ function showWorldPanel(next,characterTab) {
 function changePreview(key,value,trigger){
   if(openPanel!=='character')return;
   profileUI[key]=value;
+  if(key==='avatar'&&!outfitFits(profileUI.outfit,value))profileUI.outfit='traveler';
   drawWorldPanel(key==='tab');
   worldDialog.querySelector('[data-action="'+trigger+'"][data-id="'+CSS.escape(value)+'"]')?.focus({preventScroll:true});
 }
@@ -504,6 +505,10 @@ document.addEventListener('click',async event=>{
   const origin={x:rect.left+rect.width/2,y:rect.top+rect.height/2};
   const task=state.tasks.find(t=>t.id===id);
   switch(action) {
+    case 'sword-robe-preview':
+      if(!worldDialog.open||openPanel!=='character')return;
+      Object.assign(profileUI,{avatar:'Thanh Vân',outfit:'swordrobe'});
+      return changePreview('tab','looks','profile-tab');
     case 'path-preview':
       if(Object.hasOwn(cultivationTracks,id))changePreview('path',id,action);
       return;
@@ -514,6 +519,14 @@ document.addEventListener('click',async event=>{
         site!==target||target!==cultivationTracks[id].site||!pathProof(state,id))return;
       return modal(pathLesson(id));
     }
+    case 'sword-transmission':
+      if(!dialog.open||screen!=='explore'||!learnedPath(state,'sword')||
+        button.closest('[data-scene-event]')?.dataset.sceneEvent!=='bladecliff')return;
+      return modal('<article class="realm-dialog"><span class="eyebrow">DẤU KIẾM TRÊN VÁCH ĐÁ</span>'+
+        '<h2>Thanh Phong Kiếm Truyền</h2><p>Ở dưới nét kiếm thứ ba có hàng chữ nhỏ. Người đi tuần qua bãi trúc để lại lời này cho đệ tử sau cùng.</p>'+
+        '<p>“Thế kiếm còn khi người biết thu tay. Hãy giữ một hơi thở giữa hai nhịp. Có chỗ hở mới dốc cả đường kiếm.”</p>'+
+        '<div class="row-actions"><button type="button" data-action="dao-visit">Vận khí theo Thanh Phong Kiếm Quyết</button>'+
+        '<button type="button" data-action="close">Rời vách đá</button></div></article>');
     case 'path-lesson-trial':
       if(!dialog.open||screen!=='explore'||state.battle||state.groveBattle||
         button.closest('[data-path-lesson]')?.dataset.pathLesson!=='sword'||!pathProof(state,'sword'))return;

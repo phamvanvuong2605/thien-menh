@@ -1,10 +1,11 @@
 import {phases,localPhase} from './world/climate.js';
-import {appearance} from '../game/identity.js';
+import {appearance,outfitFits} from '../game/identity.js';
 
 export const icon = name => '<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/glyphs.svg#'+name+'"></use></svg>';
 export const art = (name, css, dimensions = '') =>
   '<img class="'+css+'" src="/assets/art/'+name+'.webp" alt="" '+dimensions+' decoding="async">';
 export function heroSrc(avatar,pose='idle',outfit='traveler'){
+  if(outfit==='swordrobe'&&outfitFits(outfit,avatar))return '/assets/sword/teal-'+pose+'.webp';
   return '/assets/'+(outfit==='cultivator'?'cultivator':'cinematic')+'/'+appearance[avatar].art+'-'+pose+'.webp';
 }
 export const heroArt=(avatar,outfit,css)=>

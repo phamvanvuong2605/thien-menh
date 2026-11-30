@@ -1,7 +1,7 @@
 import {activePath} from '../../game/cultivation-paths.js';
 import {wardInheritanceBonus} from '../../game/inheritance.js';
 import {character} from '../../game/character.js';
-import {cultivationPaths,duelDodge,groveCombo,groveSkills} from '../../game/content.js';
+import {cultivationPaths,duelDodge,duelSword,groveSkills} from '../../game/content.js';
 import {autoModes} from '../../game/grove-auto.js';
 import {activeMartial,defaultGroveAuto,fixedMartialSlot,knowsActiveMartial,martialBenefits,martialUnlocks} from '../../game/martial.js';
 import {masteryLine} from '../dao.js';
@@ -10,7 +10,7 @@ import {button} from '../markup.js';
 
 export const skillDescriptions={
   flash:'Dồn ba nhịp Kiếm Thế, đâm một đường hẹp và mạnh hơn khi đối thủ hở thế.',
-  strike:'Chém nhanh, chém ngang rồi kết thúc bằng nhát kiếm nặng.',
+  strike:'Chém mở, nối kiếm theo hướng ngắm rồi thu thế sau nhát kiếm nặng.',
   gale:'Phóng lưỡi kiếm khí bay đến đối thủ đầu tiên trên đường.',
   ward:'Giảm sát thương sau khi tính phòng ngự.',
   dash:'Lướt theo hướng di chuyển hoặc hướng nhìn, tránh đòn trong lúc lướt.',
@@ -22,11 +22,11 @@ const seconds=value=>value.toLocaleString('vi-VN',{maximumFractionDigits:2})+' g
 function reach(id,skill){
   if(id==='ward')return 'Bản thân';
   if(id==='dash')return 'Lướt tối đa '+duelDodge.distance;
-  if(id==='strike')return '92 / 103 / 112';
+  if(id==='strike')return duelSword.map(phase=>phase.reach).join(' / ');
   return skill.range+(skill.radius?' · Bán kính '+skill.radius:'');
 }
 function effect(id,skill){
-  if(id==='strike')return groveCombo.map(s=>'+'+s.bonus).join(' / ')+' công kích';
+  if(id==='strike')return duelSword.map(s=>'+'+s.bonus).join(' / ')+' công kích';
   if(id==='ward')return 'Sát thương × 0,42';
   if(id==='dash')return 'Né trong '+Math.round(1000*(duelDodge.iframesUntil-duelDodge.iframesFrom))+' ms';
   return 'Công kích +'+skill.bonus;
@@ -58,8 +58,9 @@ export function martial(s){
   const permit=slots.filter(id=>id&&!['strike','dash'].includes(id)).map(id=>
     '<label class="martial-check"><input type="checkbox" name="allowed" value="'+id+'" '+(auto.allowed.includes(id)?'checked':'')+'> '+groveSkills[id].name+'</label>').join('');
   const policy='<form class="panel martial-loadout" data-form="martial-auto"><h2>Tự chiến</h2><label>Cách chiến đấu<select name="mode">'+
-    Object.entries(autoModes).map(([id,label])=>'<option value="'+id+'" '+(auto.mode===id?'selected':'')+'>'+label+'</option>').join('')+
-    '</select></label><p>Chỉ dùng các chiêu đã cho phép. Tiết kiệm giữ lại 4 linh lực. Phòng thủ chỉ dùng Hộ Thể khi sắp trúng đòn.</p>'+
+    Object.entries(autoModes).filter(([id])=>!sword||id!=='defense').map(([id,label])=>'<option value="'+id+'" '+(auto.mode===id?'selected':'')+'>'+label+'</option>').join('')+
+    '</select></label><p>Chỉ dùng các chiêu đã cho phép. Tiết kiệm giữ lại 4 linh lực. '+
+    (sword?'Kinh Hồng cần đủ Kiếm Thế. Hãy tự né để mở phản công.':'Phòng thủ chỉ dùng Hộ Thể khi sắp trúng đòn.')+'</p>'+
     '<fieldset><legend>Chiêu cho phép</legend>'+permit+'</fieldset><button class="primary">Lưu tự chiến</button></form>';
   return '<section class="martial-room"><header class="section-title"><span class="eyebrow">THIÊN MỆNH</span><h1>Võ học</h1>'+
     (sword?'<p>Thanh võ học riêng của Kiếm đạo. Đổi chủ tu để dùng lại cấu hình chung.</p>':'<p>Lĩnh ngộ bí quyết, rồi gắn các chiêu đã học vào ô chiến đấu.</p>')+button('Về bản đồ','nav','data-target="map"')+'</header>'+

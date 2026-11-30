@@ -421,3 +421,10 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Mốc `pre-v0.4.1` trỏ tới bản 0.4.0a với 187 kiểm thử gốc đạt. Kiếm đạo có thanh võ học và tự chiến riêng. Trận, lệnh gán và giao dịch chỉ chấp nhận bộ chiêu và kiếm tương thích. Cấu hình chung, võ học đã học và dấu luyện được giữ khi đổi đạo.
 - Kiếm kích trúng và phản công thật mở Kiếm Thế. Kinh Hồng tiêu thế khi bắt đầu và chỉ gây sát thương ở mốc chạm. Kiểm thử riêng đã xác nhận hướng, tác dụng, thời điểm và nạp lại cấu hình. Mô phỏng tuần rừng ghi một cú né và một Kinh Hồng trúng, hoàn thành trong 6,52 giây với chỉ số mượn.
 - Thử đạo có bảy mục thực hành dựa trên sự kiện chiến đấu. Bài học ở vách đá cho thử trước khi lĩnh ngộ. Người đã lĩnh ngộ vào Thử đạo từ Vấn Đạo.
+
+## Mốc D–E · Ngoại hình, truyền thừa và nghiệm thu
+
+- Hoàn thiện Thanh Phong Kiếm Bào của Thanh Vân, nối chân dung, cảnh làng, thiền, trận và hai góc di chuyển. Bản dựng đã giải mã và kiểm tra 31 ô WebP của ngoại trang. Khung chạm Kinh Hồng được kiểm tra trong Canvas Thanh Trúc Lâm. Hình dựng ngoại tuyến nằm ở `work/v041-kiem-bao.jpg` và `work/v041-kinh-hong.jpg`.
+- Thanh Phong Kiếm Truyền mở công pháp mới sau lĩnh ngộ. Kiếm Quyết kéo dài hạn Kiếm Thế và tiến triển bằng Bế quan đã xác nhận. Đã kiểm tra mở khóa, thay ngoại hình, đổi đạo, giữ dữ liệu, điều kiện trận và trả về đúng vách đá sau lượt mượn.
+- `npm run build` thành công. Cả 189 kiểm thử đạt ở múi giờ mặc định và Asia/Bangkok. Hai hồ sơ mô phỏng Phàm Nhân và Luyện Khí vượt qua ba lượt thử ở mức linh lực thường và 0. Đối chứng chuyển động khớp 0.4.0a. [Hướng dẫn và số đo 0.4.1](RELEASE_0.4.1.md)
+- Relay Sites Preview vẫn hết thời gian chờ ở cổng 4173. Cảm giác điều khiển, hiệu năng thiết bị thật và bản quay gameplay còn chờ nghiệm thu trên trình duyệt.

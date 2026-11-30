@@ -2,7 +2,7 @@ import {realmRank} from '../game/realms.js';
 import {realmSheet} from './realms.js';
 import {avatars,groveSkills,items} from '../game/content.js';
 import {activeWeapon,character} from '../game/character.js';
-import {appearance,canWear,identityProgress,milestones,outfitOf,outfits} from '../game/identity.js';
+import {appearance,canWear,identityProgress,milestones,outfitFits,outfitOf,outfits} from '../game/identity.js';
 import {art,heroSrc,icon} from './art.js';
 import {bar,button,esc} from './markup.js';
 import {equipmentSlots,qualityLegend} from './equipment.js';
@@ -40,17 +40,18 @@ function attributes(state,c){
 }
 function wardrobe(state,p){
   const dirty=p.avatar!==state.profile.avatar||p.outfit!==outfitOf(state.profile);
-  const confirm=dirty&&canWear(state,p.outfit);
+  const unlock=id=>id==='swordrobe'?'Lĩnh ngộ Kiếm đạo':'Tập trung '+outfits[id].focusMinutes+' phút';
+  const confirm=dirty&&canWear(state,p.outfit,p.avatar);
   return '<section class="profile-sheet"><h3>Dáng lữ khách</h3><div class="wardrobe-faces">'+avatars.map(avatar=>
     button('<img src="'+heroSrc(avatar,'portrait',p.outfit)+'" width="66" height="76" alt=""><span>'+avatar+'</span>',
       'profile-avatar','data-id="'+avatar+'" aria-pressed="'+(avatar===p.avatar)+'" title="'+appearance[avatar].style+'"')).join('')+
     '</div><p class="detail">'+appearance[p.avatar].style+'</p><h3>Trang phục</h3><div class="wardrobe-outfits">'+
-    Object.entries(outfits).map(([id,outfit])=>button('<strong>'+outfit.name+'</strong><small>'+
-      (canWear(state,id)?(id===outfitOf(state.profile)?'Đang mặc':'Đã mở khóa'):'Cần '+outfit.focusMinutes+' phút tập trung')+
+    Object.entries(outfits).filter(([id])=>outfitFits(id,p.avatar)).map(([id,outfit])=>button('<strong>'+outfit.name+'</strong><small>'+
+      (canWear(state,id,p.avatar)?(id===outfitOf(state.profile)?'Đang mặc':'Đã mở khóa'):unlock(id))+
       '</small>','profile-outfit','data-id="'+id+'" aria-pressed="'+(p.outfit===id)+'"')).join('')+'</div>'+
     '<p>'+outfits[p.outfit].description+' Trang phục chỉ đổi diện mạo.</p>'+
     button('Áp dụng ngoại hình','profile-apply','class="primary" '+(confirm?'':'disabled'))+
-    (!canWear(state,p.outfit)?'<p class="detail">Đang xem thử · '+Math.floor(state.seconds/60)+' / '+outfits[p.outfit].focusMinutes+' phút</p>':'')+'</section>';
+    (!canWear(state,p.outfit,p.avatar)?'<p class="detail">Đang xem thử · '+unlock(p.outfit)+'</p>':'')+'</section>';
 }
 function achievements(state){
   const progress=identityProgress(state);

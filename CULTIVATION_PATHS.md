@@ -1,5 +1,7 @@
 # Vấn Đạo trong Thiên Mệnh 0.4.0
 
+Kiếm đạo dùng cơ chế và thanh võ học mới kể từ 0.4.1. [Hướng dẫn Kiếm đạo hiện tại](RELEASE_0.4.1.md)
+
 Vào Hồ sơ nhân vật và mở **Vấn Đạo**. Ba nút đầu bảng cho xem trước mỗi cơ chế. Chọn **Thử** để vào cùng bãi trúc và thử cả võ học chưa lĩnh ngộ. Sau khi học qua cơ duyên, có thể chọn chủ tu hoặc trở về lối tu tự do từ bảng này khi đã rời trận.
 
 | Đạo | Nguồn lĩnh ngộ | Cách chơi tại bãi trúc | Đánh đổi |

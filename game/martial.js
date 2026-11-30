@@ -31,7 +31,7 @@ const distinctSlots=slots=>{
 };
 function validSwordLoadout(data){
   const {slots,auto}=data??{};
-  return Array.isArray(slots)&&distinctSlots(slots)&&validAuto(auto,slots)&&slots.every((id,index)=>
+  return Array.isArray(slots)&&distinctSlots(slots)&&auto?.mode!=='defense'&&validAuto(auto,slots)&&slots.every((id,index)=>
     fixedMartialSlot(index)?id===baseSlots[index]:index>=5?id==='':id===''||['gale','leaf','flash'].includes(id));
 }
 export function validMartial(data){
@@ -64,6 +64,7 @@ export function applyMartial(s,action){
   if(sword&&(s.groveBattle||s.battle))throw Error('Hãy kết thúc trận trước khi đổi võ học Kiếm đạo.');
   const loadout=sword?data.sword??={slots:[...swordMartial.slots]}:data;
   if(action.type==='martialAuto'){
+    if(sword&&action.mode==='defense')throw Error('Chọn cách tự chiến cho Kiếm đạo.');
     loadout.auto={mode:action.mode,allowed:action.allowed};
     if(!validMartial(data))throw Error('Chọn các chiêu đang gắn và cách tự chiến hợp lệ.');
     s.martial=data;

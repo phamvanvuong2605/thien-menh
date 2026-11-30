@@ -119,3 +119,6 @@
 .arena-sword-lesson ul{position:absolute;right:0;top:100%;width:min(72vw,275px);margin:.28rem 0;padding:.58rem .67rem .58rem 1.6rem;background:#19312aee;border:1px solid #a38a546e;border-radius:6px;color:#e4ead9;font-size:.78rem}
 .arena-sword-lesson li{margin:.22rem 0}
 .arena-sword-lesson li[data-passed=true]{color:#b6ffd1;text-decoration:line-through}
+@media(max-width:440px){
+  .grove-combat[data-sword] .arena-utility{display:grid;grid-template-columns:auto auto;justify-items:end;gap:.16rem}
+}

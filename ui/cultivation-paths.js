@@ -43,6 +43,7 @@ export function cultivationPathPanel(state,preview,arena='patrol'){
     '<div class="path-picker" aria-label="Xem trước đường tu">'+choice+'</div><article class="path-detail" data-path="'+id+'">'+
     '<h4>'+icon(path.icon)+path.cue+'</h4><p>'+path.identity+'</p><p>'+path.tactic+'</p>'+
     '<p class="detail">'+path.tradeoff+'</p><p class="detail">'+path.equipment+'</p>'+
+    (id==='sword'?button('Xem Thanh Phong Kiếm Bào','sword-robe-preview'):'')+
     '<div class="path-loadout"><b>Võ học phối hợp</b><p>'+compatible+'</p>'+
     '<small>'+(assigned.length?'Đang gắn '+assigned.map(id=>groveSkills[id].name).join(' · '):'Chưa gắn võ học phối hợp.')+'</small></div>'+
     '<details class="path-comparison"><summary>So sánh với chủ tu hiện tại</summary><dl>'+comparison+'</dl>'+

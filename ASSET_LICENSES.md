@@ -115,3 +115,8 @@
 ## 0.4.0a · Hàn Băng
 
 - Ký hiệu `martial-frost` trong `assets/glyphs.svg` được vẽ cho dự án và dùng chung cho võ học và trạng thái Chậm.
+
+## 0.4.1 · Kiếm đạo
+
+- `assets/sword/teal-*.webp` và `assets/grove/teal-flash.webp` do OpenAI Image Generation tạo cho dự án từ hình Thanh Vân đã có. Các atlas được đóng WebP và căn theo chân. [Điều khoản sử dụng ảnh tạo sinh](https://openai.com/policies/terms-of-use/)
+- Biểu tượng Kiếm kích và Kinh Hồng được vẽ cho bộ SVG của dự án. Âm Kinh Hồng được tổng hợp qua Web Audio.

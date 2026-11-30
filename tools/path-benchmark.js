@@ -1,3 +1,5 @@
+import {apply,fresh} from '../game/engine.js';
+import {groveStats} from '../game/grove-ledger.js';
 import {pathTrialStats} from '../game/cultivation-paths.js';
 import {canUseGrove,createGroveFight,nextGroveStrike,stepGroveFight,takeGroveEvents,targetGrove,useGrove} from '../game/grove.js';
 import {clearGroveLine,direction,metric,vector} from '../game/grove-map.js';
@@ -36,8 +38,30 @@ function decision(f,style){
   return toward;
 }
 
-function run(kind,style,enabled){
-  const stats=pathTrialStats(style);
+function swordTier(tier){
+  const date=new Date(2026,10,30,9);
+  let s=fresh(),sequence=0;
+  const act=(type,fields={},at=date)=>s=apply(s,{type,...fields},at,()=>String(++sequence)).state;
+  act('create',{name:'Lữ khách đối chứng',avatar:'Thanh Vân'});
+  const count=tier==='qi'?5:1;
+  for(let i=0;i<count;i++){
+    act('add',{data:{title:'Nhịp kiếm '+i,period:'once',field:'Công việc',difficulty:tier==='qi'?3:1,priority:'Vừa'}});
+    act('complete',{id:s.tasks.at(-1).id});
+  }
+  act('equip',{id:'sword'});
+  const id=act('focusStart',{minutes:10,client:'qa'}).timer.id;
+  for(let i=1;i<=10;i++)act('tick',{id,client:'qa'},new Date(+date+i*60000));
+  act('focusConfirm',{id,client:'qa'},new Date(+date+600000));
+  if(tier==='qi')act('realmBreakthrough',{insight:'harmony'});
+  act('exploreDiscover',{id:'bladecliff'});
+  act('encounterChoose',{id:'bladecliff',node:'inspect',choice:'copy',site:'forest'});
+  act('encounterChoose',{id:'bladecliff',node:'practice',choice:'learn',site:'forest'});
+  act('pathLearn',{id:'sword',site:'bladecliff'});
+  act('pathSet',{id:'sword'});
+  return groveStats(s);
+}
+function run(kind,style,enabled,tier='trial'){
+  const stats=tier==='trial'?pathTrialStats(style):swordTier(tier);
   if(emptySpirit)stats.spirit=0;
   const f=createGroveFight({...stats,path:enabled?style:''},kind);
   const defeats={},effects={};
@@ -65,11 +89,14 @@ function run(kind,style,enabled){
       if(event.kind==='path-hit'||event.kind==='path-ready')effects[event.kind]=(effects[event.kind]??0)+1;
     }
   }
-  return {kind,style,enabled,outcome:f.outcome||'timeout',seconds:round(f.time),defeats,dps:round((totalHp-f.foes.reduce((sum,foe)=>sum+foe.hp,0))/f.time),
+  return {kind,style,enabled,tier,initialHp:stats.hp,attack:stats.attack,defense:stats.defense,initialSpirit:stats.spirit,outcome:f.outcome||'timeout',seconds:round(f.time),defeats,dps:round((totalHp-f.foes.reduce((sum,foe)=>sum+foe.hp,0))/f.time),
     damage,hp:f.hero.hp,hurt,prevented,spent:stats.spirit-f.hero.spirit,minSpirit,
     stun:round(stun),slow:round(slow),longestStun:round(longestStun),dodges:parries,effects};
 }
-const runs=['patrol','elite','king'].flatMap(kind=>['sword','spell','body'].flatMap(style=>[false,true].map(enabled=>run(kind,style,enabled))));
+const arenas=['patrol','elite','king'];
+const runs=process.argv.includes('--sword-tiers')?
+  ['mortal','qi'].flatMap(tier=>arenas.map(kind=>run(kind,'sword',true,tier))):
+  arenas.flatMap(kind=>['sword','spell','body'].flatMap(style=>[false,true].map(enabled=>run(kind,style,enabled))));
 if(process.argv.includes('--json'))console.log(JSON.stringify(runs,null,2));
 else console.table(runs.map(row=>({...row,defeats:Object.entries(row.defeats).map(entry=>entry.join(' ')).join(', '),
   effects:(row.effects['path-ready']??0)+' / '+(row.effects['path-hit']??0)})));

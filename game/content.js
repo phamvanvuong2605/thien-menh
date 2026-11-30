@@ -93,7 +93,7 @@ export const groveEncounters={
 };
 export const groveSkills={
   flash:swordMartial.flash,
-  strike:{path:'sword',name:'Kiếm kích',key:'1',icon:'slot-weapon',range:92,windup:.16,cooldown:.68},
+  strike:{path:'sword',name:'Kiếm kích',key:'1',icon:'martial-strike',range:92,windup:.16,cooldown:.68},
   gale:{path:'sword',name:'Thanh Phong Kiếm Khí',key:'2',icon:'martial-gale',range:460,windup:.20,cooldown:2.25,cost:2,bonus:6,speed:610},
   ward:{path:'body',name:'Linh Khí Hộ Thể',key:'3',icon:'martial-ward',cooldown:5.1,duration:1.35,multiplier:.42},
   dash:{path:'body',name:'Thanh Vân Bộ',key:'Space / 4',icon:'martial-dash',cooldown:2.1,duration:.23,speed:590},

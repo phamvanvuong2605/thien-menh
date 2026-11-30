@@ -270,3 +270,29 @@ test('Đổi Kiếm đạo dùng thanh riêng, chặn chiêu trái đạo kể c
   assert.equal(canBufferGrove(f,'thunder'),false);
   assert.equal(canUseGrove(createGroveFight({...pathTrialStats('sword'),weapon:''}),'strike'),false);
 });
+
+test('Kiếm bào là ngoại trang Thanh Vân và Kiếm Quyết giữ thế qua Bế quan đã xác nhận',()=>{
+  const t=traveler();
+  t.ready();t.blade();
+  assert.throws(()=>t.act('appearance',{avatar:'Thanh Vân',outfit:'swordrobe'}),/chưa được mở/);
+  assert.throws(()=>t.act('daoLearn',{id:'sword'}),/Lĩnh ngộ Kiếm đạo/);
+  t.act('pathLearn',{id:'sword',site:'bladecliff'});
+  t.act('pathSet',{id:'sword'});
+  t.act('appearance',{avatar:'Thanh Vân',outfit:'swordrobe'});
+  assert.equal(t.state.profile.outfit,'swordrobe');
+  assert.throws(()=>t.act('appearance',{avatar:'Mặc Vũ',outfit:'swordrobe'}));
+  assert.equal(groveStats(t.state).tempoBonus,0);
+  t.act('daoLearn',{id:'sword'});
+  t.act('daoSet',{id:'sword'});
+  assert.equal(groveStats(t.state).tempoBonus,.4);
+  let saved=t.state,sequence=20;
+  const start=new Date(+date+36e5);
+  saved=apply(saved,{type:'focusStart',minutes:20,client:'training'},start,()=>String(++sequence)).state;
+  const id=saved.timer.id;
+  for(let i=1;i<=20;i++)saved=apply(saved,{type:'tick',id,client:'training'},new Date(+start+i*60000)).state;
+  saved=apply(saved,{type:'focusConfirm',id,client:'training'},new Date(+start+1201000)).state;
+  assert.equal(groveStats(decode(JSON.stringify(saved))).tempoBonus,.75);
+  saved=apply(saved,{type:'pathSet',id:''},new Date(+start+1202000)).state;
+  assert.equal(groveStats(saved).tempoBonus,undefined);
+  assert.equal(saved.profile.outfit,'swordrobe');
+});

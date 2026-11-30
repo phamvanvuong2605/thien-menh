@@ -173,3 +173,7 @@ Mỗi bậc thuần thục giảm 25 ms thu Lạc Diệp, cộng 120 ms Hộ Th�
 ## Đường tu 0.4.0
 
 Thước đo chính là số lần thiết lập và tận dụng cửa sổ chiến thuật. Kiếm Thế chỉ cộng vào một điểm chạm. Băng Lôi dựa vào cùng đối thủ và tính kháng sau khi cộng thời lượng, đổi phần làm chậm còn lại lấy một lần choáng dài hơn. Hộ Thể Phản Kích chỉ mở khi hấp thụ sát thương đúng nhịp và chỉ trả lên đối thủ đó. Cả ba dùng chi phí võ học sẵn có. [Quy tắc và số đo 18 lượt](CULTIVATION_PATHS.md)
+
+## Kiếm đạo 0.4.1
+
+Kiếm Thế tích từ chạm kiếm hoặc phản công sau né, giữ tối đa ba nhịp. Kinh Hồng dùng hết thế khi bắt đầu, chạm sau 390 ms, có 540 ms thu đòn và hồi tối thiểu 2,8 giây. Đòn hẹp ưu tiên đúng hướng và thưởng thêm khi đối thủ hở thế. Cấu hình Phàm Nhân và Luyện Khí cùng dùng Mộc Kiếm, kiểm tra ở cả mức 0 linh lực. [Số đo từng trận](RELEASE_0.4.1.md#mô-phỏng-và-cách-xác-minh)

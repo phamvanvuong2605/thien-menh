@@ -40,7 +40,7 @@ export function mountGrove(root,options){
   const {stats,kind,practice,expedition,isolatedTrial,martial,style,outfit,blocked,onGesture,onSpend,onDefeat,onLeave,onCue,
     onWound,onFinish,onRemedy}=options;
   const f=createGroveFight(stats,kind);
-  const skillKeys=Object.fromEntries((martial?.slots??baseSlots).map((id,index)=>[String(index+1),id]));
+  const skillKeys=Object.fromEntries((martial?.slots??baseSlots).map((id,index)=>[String(index+1),id]).filter(([,id])=>id));
   skillKeys[' ']='dash';
   const settings=martial?.auto??defaultGroveAuto;
   const display=selector=>root.querySelector('[data-grove-'+selector+']');
@@ -144,7 +144,8 @@ export function mountGrove(root,options){
       if(!automatic&&!buffered){
         if(id==='strike'&&queueGroveStrike(f,heading))return;
         if(canBufferGrove(f,id)){intent={id,heading,destination,expires:f.time+.25};return;}
-        if(f.hero.spirit<(move.cost??0))say(move.name+' cần '+move.cost+' linh lực.');
+        if(id==='flash'&&swordMarks(f)<3)say('Kinh Hồng cần đủ ba nhịp Kiếm Thế.');
+        else if(f.hero.spirit<(move.cost??0))say(move.name+' cần '+move.cost+' linh lực.');
       }
       return;
     }
@@ -355,7 +356,8 @@ export function mountGrove(root,options){
         stops.set(null,stop);
         stops.set(event.id,stop);
       }
-      if(event.kind==='counter-open')say('Đã né · Kiếm kích hoặc Lạc Diệp Trảm để phản công.');
+      if(event.kind==='counter-open')say(f.path?.id==='sword'?'Đã né · Kiếm kích đúng kẻ vừa đánh để tích hai nhịp.':
+        'Đã né · Kiếm kích hoặc Lạc Diệp Trảm để phản công.');
       if(event.kind==='counter')say('Phản công trúng · +'+(event.amount??4)+' sát thương.');
       if(event.kind==='path-ready'){
         const target=groveEnemies[event.target];
@@ -367,7 +369,7 @@ export function mountGrove(root,options){
       }
       if(event.kind==='sword-miss')pathHint='Kiếm kích đánh hụt. Mất một nhịp Kiếm Thế nếu đang có.';
       if(event.kind==='flash-miss')pathHint='Kinh Hồng đánh hụt. Kiếm Thế đã tiêu.';
-      if(event.kind==='flash-cut')play('swing',.12);
+      if(event.kind==='flash-cut')play('flash',.12);
       if(event.kind==='path-hit')pathHint=track.cue+' · '+track.confirm;
       if(event.kind==='interrupt')say('Đã cắt đòn chuẩn bị.');
       if(event.kind==='phase')say('Giai đoạn II · Vòng Chấn Sơn để hở tâm vòng.');
