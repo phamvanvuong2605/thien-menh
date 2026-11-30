@@ -1,5 +1,7 @@
+import {swordExercise,swordExercises} from '../../game/sword-lesson.js';
 import {createCombatClock} from './combat-clock.js';
 import {autoLimit,planGroveSkill} from '../../game/grove-auto.js';
+import {swordMarks} from '../../game/grove-paths.js';
 import {statusTime} from '../../game/grove-status.js';
 import {cultivationTracks,groveEnemies,groveSkills,groveStatuses} from '../../game/content.js';
 import {canBufferGrove,canUseGrove,createGroveFight,cycleGroveTarget,groveCastPoint,groveExposed,groveGuarded,queueGroveStrike,settleGroveCast,stepGroveFight,takeGroveEvents,targetGrove,useGrove} from '../../game/grove.js';
@@ -38,7 +40,7 @@ export function mountGrove(root,options){
   const {stats,kind,practice,expedition,isolatedTrial,martial,style,outfit,blocked,onGesture,onSpend,onDefeat,onLeave,onCue,
     onWound,onFinish,onRemedy}=options;
   const f=createGroveFight(stats,kind);
-  const skillKeys=Object.fromEntries((martial?.slots??baseSlots).map((id,index)=>[String(index+1),id]));
+  const skillKeys=Object.fromEntries((martial?.slots??baseSlots).map((id,index)=>[String(index+1),id]).filter(([,id])=>id));
   skillKeys[' ']='dash';
   const settings=martial?.auto??defaultGroveAuto;
   const display=selector=>root.querySelector('[data-grove-'+selector+']');
@@ -54,10 +56,13 @@ export function mountGrove(root,options){
   }));
   const loading=display('loading'),loadStatus=display('load-status'),loadProgress=display('load-progress'),retry=display('retry');
   const heroEffects=effectFields(display('hero-effects'));
+  const lessonCount=display('lesson-count');
+  const exerciseFields=new Map([...root.querySelectorAll('[data-sword-exercise]')].map(item=>[item.dataset.swordExercise,item]));
+  const passed=new Set();
   const chain=display('chain'),chainCount=display('chain-count');
   const pathLabel=display('path'),track=cultivationTracks[f.path?.id];
   const auto=display('auto'),hp=display('hp'),health=display('health'),spirit=display('spirit');
-  const spiritBar=display('spirit-bar'),autoLabel=auto.querySelector('span'),help=root.querySelector('.arena-help');
+  const spiritBar=display('spirit-bar'),autoLabel=auto.querySelector('span'),help=root.querySelector('.arena-help:not(.arena-sword-lesson)');
   const result=display('result'),outcome=display('outcome'),resultBody=display('result-body'),status=display('status');
   const timing=createCombatClock(f),stops=new Map();
   const input=createSandboxInput(),effects=createCombatEffects();
@@ -70,7 +75,7 @@ export function mountGrove(root,options){
   let artState='loading',startedLoading,pictures;
   function loadArt(failed=[]){
     retryPictures(failed);
-    pictures=warmGrove(style,outfit,false,kind,false,f.integrated);
+    pictures=warmGrove(style,outfit,false,kind,false,f.integrated,f.path?.id==='sword');
     startedLoading=undefined;
     artState=root.dataset.art='loading';
     loadProgress.max=pictures.length;
@@ -137,9 +142,10 @@ export function mountGrove(root,options){
     const move=groveSkills[id];
     if(action&&move.cost||!canUseGrove(f,id,destination)){
       if(!automatic&&!buffered){
-        if(id==='strike'&&queueGroveStrike(f))return;
+        if(id==='strike'&&queueGroveStrike(f,heading))return;
         if(canBufferGrove(f,id)){intent={id,heading,destination,expires:f.time+.25};return;}
-        if(f.hero.spirit<(move.cost??0))say(move.name+' cần '+move.cost+' linh lực.');
+        if(id==='flash'&&swordMarks(f)<3)say('Kinh Hồng cần đủ ba nhịp Kiếm Thế.');
+        else if(f.hero.spirit<(move.cost??0))say(move.name+' cần '+move.cost+' linh lực.');
       }
       return;
     }
@@ -281,16 +287,16 @@ export function mountGrove(root,options){
   function updateHud(){
     const h=f.hero,ward=statusTime(h,'ward',f.time);
     updateStatuses(heroEffects,h);
-    const remaining=pathLabel&&!f.outcome?Math.max(0,f.path.until-f.time):0;
+    const marks=swordMarks(f);
+    const remaining=pathLabel&&!f.outcome&&(f.path.id!=='sword'||marks===3)?Math.max(0,f.path.until-f.time):0;
     if(pathLabel){
       if(pathLabel.dataset.ready!==String(remaining>0))pathLabel.dataset.ready=String(remaining>0);
       setText(pathLabel,remaining?track.cue+' · '+(Math.ceil(remaining*10)/10).toFixed(1)+' s':track.name);
     }
     if(chain){
-      const newChain=h.action?.id==='strike'&&h.action.index===0&&!h.action.resolved;
-      const hits=!f.outcome&&!newChain&&h.chain?.ends>=f.time?f.path.chain:0;
+      const hits=f.outcome?0:marks;
       if(chain.dataset.hits!==String(hits))chain.dataset.hits=String(hits);
-      setText(chainCount,'Liên kích · '+hits+' / 3');
+      setText(chainCount,'Kiếm Thế · '+hits+' / 3');
     }
     if(hp.value!==h.hp)hp.value=h.hp;
     setText(health,h.hp+' / '+h.maxHp);
@@ -313,7 +319,7 @@ export function mountGrove(root,options){
       const hint=foeTell(foe,f.time);
       setText(tell,marked?['Có thể phản kích',hint].filter(Boolean).join(' · '):hint);
     }
-    const primed=f.path?.id==='sword'&&remaining?['leaf','gale']:
+    const primed=f.path?.id==='sword'&&remaining?['flash']:
       f.path?.id==='body'&&remaining&&f.target===f.path.target?['strike']:[];
     for(const {button,id,label} of buttons){
       const enhanced=String(primed.includes(id));
@@ -334,6 +340,14 @@ export function mountGrove(root,options){
     let progressChanged=false,pathHint='';
     for(const event of takeGroveEvents(f)){
       effects.add(event,clock);
+      if(lessonCount){
+        const id=swordExercise(event),item=exerciseFields.get(id);
+        if(item&&!passed.has(id)){
+          passed.add(id);
+          item.dataset.passed='true';
+          setText(lessonCount,passed.size+' / '+swordExercises.length);
+        }
+      }
       const sound=sounds[event.kind];
       if(sound)play(sound,sound==='threat'?.42:undefined);
       const {moving,detail}=document.documentElement.dataset;
@@ -342,7 +356,8 @@ export function mountGrove(root,options){
         stops.set(null,stop);
         stops.set(event.id,stop);
       }
-      if(event.kind==='counter-open')say('Đã né · Kiếm kích hoặc Lạc Diệp Trảm để phản công.');
+      if(event.kind==='counter-open')say(f.path?.id==='sword'?'Đã né · Kiếm kích đúng kẻ vừa đánh để tích hai nhịp.':
+        'Đã né · Kiếm kích hoặc Lạc Diệp Trảm để phản công.');
       if(event.kind==='counter')say('Phản công trúng · +'+(event.amount??4)+' sát thương.');
       if(event.kind==='path-ready'){
         const target=groveEnemies[event.target];
@@ -352,6 +367,9 @@ export function mountGrove(root,options){
           play('gale',.25);
         }
       }
+      if(event.kind==='sword-miss')pathHint='Kiếm kích đánh hụt. Mất một nhịp Kiếm Thế nếu đang có.';
+      if(event.kind==='flash-miss')pathHint='Kinh Hồng đánh hụt. Kiếm Thế đã tiêu.';
+      if(event.kind==='flash-cut')play('flash',.12);
       if(event.kind==='path-hit')pathHint=track.cue+' · '+track.confirm;
       if(event.kind==='interrupt')say('Đã cắt đòn chuẩn bị.');
       if(event.kind==='phase')say('Giai đoạn II · Vòng Chấn Sơn để hở tâm vòng.');

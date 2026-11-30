@@ -1,8 +1,9 @@
+import {swordMomentum} from './sword-content.js';
 import {statusTime} from './grove-status.js';
 import {cultivationTracks} from './path-content.js';
 
 export function pathRuntime(id){
-  return Object.hasOwn(cultivationTracks,id)?{id,until:0,ready:0,target:'',chain:0}:null;
+  return Object.hasOwn(cultivationTracks,id)?{id,until:0,ready:0,target:'',marks:0,combo:0}:null;
 }
 function signal(field,actor,kind){
   field.events.push({kind,x:actor.x,y:actor.y,id:field.path.id});
@@ -15,21 +16,47 @@ function prepare(field,target,prevented=0){
   p.target=target;
   field.events.push({kind:'path-ready',x:field.hero.x,y:field.hero.y,id:p.id,target,prevented});
 }
-export function pathSwordContact(field,index,hit,counter){
+export function swordMarks(field){
+  const p=field.path;
+  return p?.id==='sword'&&p.until>field.time?p.marks:0;
+}
+export function resetSwordTempo(field,loss=swordMomentum.max){
   const p=field.path;
   if(p?.id!=='sword')return;
-  p.chain=hit&&(index===0||p.chain===index)?index+1:0;
-  if(hit&&(counter||p.chain===3))prepare(field,'');
+  p.marks=Math.max(0,swordMarks(field)-loss);
+  if(!p.marks){p.until=0;p.target='';}
+  p.combo=0;
+}
+export function swordSelect(field,target){
+  const p=field.path;
+  if(p?.id==='sword'&&p.target&&p.target!==target&&swordMarks(field)<swordMomentum.max)resetSwordTempo(field);
+}
+export function pathSwordContact(field,foe,counter,index){
+  const p=field.path;
+  if(p?.id!=='sword')return;
+  if(!foe){
+    resetSwordTempo(field,1);
+    signal(field,field.hero,'sword-miss');
+    return;
+  }
+  swordSelect(field,foe.id);
+  p.combo=index===0||p.combo===index?index+1:0;
+  if(p.combo===3)signal(field,foe,'sword-chain');
+  if(counter)signal(field,foe,'sword-counter');
+  const before=swordMarks(field);
+  if(before===swordMomentum.max)return;
+  p.marks=Math.min(swordMomentum.max,before+(counter?2:1));
+  p.target=foe.id;
+  const full=p.marks===swordMomentum.max;
+  p.until=field.time+(full?swordMomentum.ready:swordMomentum.partial)+(field.hero.tempoBonus??0);
+  signal(field,field.hero,full?'path-ready':'sword-gain');
 }
 export function pathDamage(field,foe,id){
   const p=field.path;
-  if(!p||p.until<=field.time)return 0;
-  const connects=p.id==='sword'&&(id==='leaf'||id==='gale')||
-    p.id==='body'&&id==='strike'&&p.target===foe.id;
-  if(!connects)return 0;
+  if(p?.id!=='body'||p.until<=field.time||id!=='strike'||p.target!==foe.id)return 0;
   p.until=0;
   signal(field,foe,'path-hit');
-  return cultivationTracks[p.id].bonus;
+  return cultivationTracks.body.bonus;
 }
 
 export function pathWardContact(field,foe,prevented){

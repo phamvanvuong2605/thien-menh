@@ -7,6 +7,11 @@ const strikeCels=[
   {draw:cel('-combo',0),contact:cel('-combo',1),follow:cel('-follow',1)},
   {draw:cel('-combo',2),contact:cel('-combo',3),follow:cel('-follow',2)}
 ];
+export function flashCel(action,time){
+  if(!action.resolved)return (time-action.start)/(action.impact-action.start)<.55?0:1;
+  return time-action.impact<.125?2:3;
+}
+const flashFallback=[cel('-spells',0),cel('-combo',2),cel('-combo',3),cel('-follow',2)];
 export function heroCombatCel(hero,time,outcome,engaged=false){
   if(outcome==='victory')return null;
   if(outcome==='defeat')return cel('-defense',3);
@@ -17,6 +22,7 @@ export function heroCombatCel(hero,time,outcome,engaged=false){
     if(hero.move)return null;
     return statusTime(hero,'ward',time)>0?cel('-defense',1):engaged?ready:null;
   }
+  if(action.id==='flash')return flashFallback[flashCel(action,time)];
   const wind=Math.max(0,(time-action.start)/(action.impact-action.start));
   const recovery=Math.max(0,(time-action.impact)/(action.end-action.impact));
   if(action.id==='strike'){
@@ -88,4 +94,22 @@ export function reconstructedHeroCel(hero,time,outcome,engaged){
   if(recover<.28)return cel('-benchmark',row+2);
   if(recover<.80)return cel('-benchmark',row+3);
   return hero.move?null:ready;
+}
+
+const robeStrikes=[[1,2,3],[4,5,6],[7,8,9]];
+export function swordRobeCel(hero,time,outcome,engaged){
+  const a=hero.action;
+  if(outcome==='defeat')return cel('world',8);
+  if(hero.hit>time&&!a)return cel('motion',0);
+  if(hero.dash)return time-hero.dash.start<(hero.dash.end-hero.dash.start)*.52?cel('world',7):cel('motion',1);
+  if(outcome==='victory'||!a&&(hero.move||!engaged&&!statusTime(hero,'ward',time)))return null;
+  if(!a)return cel('combat',0);
+  if(a.id==='flash')return cel('flash',flashCel(a,time));
+  const recovery=(time-a.impact)/(a.end-a.impact);
+  if(a.id==='strike'){
+    const frames=robeStrikes[a.index];
+    return cel('combat',!a.resolved?frames[0]:recovery<.32?frames[1]:frames[2]);
+  }
+  const special=a.id==='leaf'?11:a.id==='gale'?10:5;
+  return cel('combat',!a.resolved?(a.id==='leaf'?7:4):recovery<.52?special:6);
 }

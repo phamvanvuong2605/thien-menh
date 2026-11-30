@@ -1,3 +1,5 @@
+import {activePath} from './cultivation-paths.js';
+import {swordMartial} from './sword-content.js';
 import {enemies} from './content.js';
 import {activeWeapon,character} from './character.js';
 import {today} from './tasks.js';
@@ -5,6 +7,7 @@ export function encounter(s,i) {
   const enemy=enemies[i];
   if (!enemy) throw Error('Không tìm thấy đối thủ.');
   const hero=character(s);
+  if(activePath(s)==='sword'&&!swordMartial.weapons.includes(activeWeapon(s)))throw Error('Kiếm đạo cần trang bị kiếm.');
   if (s.battle || (!Object.values(s.grants).some(g=>g.type==='battle') &&
       !activeWeapon(s))) throw Error('Hãy trang bị vũ khí trước.');
   if (hero.level<enemy.level || (i>0 && !s.grants['battle:'+ (i-1)])) throw Error('Vượt qua ải trước và đạt đủ cấp.');

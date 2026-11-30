@@ -1,4 +1,5 @@
 import {learnedMethod} from './dao-state.js';
+import {swordMartial} from './sword-content.js';
 import {cultivationTracks} from './path-content.js';
 
 export const activePath=s=>s.paths?.active??'';
@@ -41,7 +42,8 @@ export function applyPath(s,{type,id,site}){
 }
 
 export const trialSlots=Object.freeze(['strike','gale','ward','dash','leaf','thunder','frost']);
+export const trialMartial=id=>id==='sword'?swordMartial.slots:trialSlots;
 export function pathTrialStats(id){
   if(!Object.hasOwn(cultivationTracks,id))throw Error('Đường tu không hợp lệ.');
-  return {path:id,groveIntegrated:true,hp:38,currentHp:38,attack:13,defense:4,speed:8,spirit:12,maxSpirit:12,skills:trialSlots};
+  return {path:id,groveIntegrated:true,hp:38,currentHp:38,attack:13,defense:4,speed:8,spirit:12,maxSpirit:12,weapon:'sword',skills:trialMartial(id)};
 }

@@ -1,3 +1,4 @@
+import {learnedPath} from '../game/cultivation-paths.js';
 import {pathLessonPrompt} from './cultivation-paths.js';
 import {groveAtlas} from './exploration-map.js';
 import {trailEntry} from '../game/trail-layout.js';
@@ -70,7 +71,7 @@ export function encounterDialog(state,id,site='forest',{found=false,resolved=fal
       '<p class="detail">Vạt cây nghỉ đến ngày địa phương tiếp theo.</p>'):'',
     node.focus?button('Bắt đầu một phiên tập trung','explore-focus'):'',
     id==='stillbridge'&&node.focus?button('Xem Thanh Mộc Dưỡng Khí Quyết','dao-visit'):'',
-    id==='bladecliff'?pathLessonPrompt(state,'sword'):'',
+    id==='bladecliff'?(learnedPath(state,'sword')?button('Đọc Thanh Phong Kiếm Truyền','sword-transmission'):pathLessonPrompt(state,'sword')):'',
     node.martial?button('Mở Võ học','realm-martial'):'',
     readyAt>+date?'<small>Có thể hái từ '+new Date(readyAt).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+
       '.</small>'+button('Kiểm tra lại','destiny-refresh','data-id="'+id+'"'):''

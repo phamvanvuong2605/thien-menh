@@ -1,3 +1,5 @@
+import {activePath,learnedPath} from './cultivation-paths.js';
+import {swordMartial} from './sword-content.js';
 import {autoModes} from './grove-auto.js';
 import {activeWeapon,character} from './character.js';
 import {groveSkills,items,masterySpecs} from './content.js';
@@ -20,15 +22,32 @@ export function martialBenefits(s){
   return {leafRecovery:mastered('leaf')+(items[activeWeapon(s)]?.leafRecovery??0),
     wardDuration:mastered('ward'),dashCooldown:mastered('dash')};
 }
+const validAuto=(auto,slots)=>auto===undefined||Boolean(auto&&Object.hasOwn(autoModes,auto.mode)&&
+  Array.isArray(auto.allowed)&&new Set(auto.allowed).size===auto.allowed.length&&
+  auto.allowed.every(id=>id&&slots.includes(id)&&!['strike','dash'].includes(id)));
+const distinctSlots=slots=>{
+  const filled=slots.filter(Boolean);
+  return slots.length===baseSlots.length&&new Set(filled).size===filled.length;
+};
+function validSwordLoadout(data){
+  const {slots,auto}=data??{};
+  return Array.isArray(slots)&&distinctSlots(slots)&&auto?.mode!=='defense'&&validAuto(auto,slots)&&slots.every((id,index)=>
+    fixedMartialSlot(index)?id===baseSlots[index]:index>=5?id==='':id===''||['gale','leaf','flash'].includes(id));
+}
 export function validMartial(data){
   if(!data||!Array.isArray(data.learned)||!Array.isArray(data.slots))return false;
-  const {learned,slots,auto}=data,filled=slots.filter(Boolean);
-  if(auto!==undefined&&(!auto||!Object.hasOwn(autoModes,auto.mode)||!Array.isArray(auto.allowed)||
-    new Set(auto.allowed).size!==auto.allowed.length||auto.allowed.some(id=>!id||!slots.includes(id)||['strike','dash'].includes(id))))return false;
-  return new Set(learned).size===learned.length&&learned.every(id=>Object.hasOwn(martialUnlocks,id))&&
-    slots.length===baseSlots.length&&new Set(filled).size===filled.length&&
-    slots.every((id,index)=>fixedMartialSlot(index)?id===baseSlots[index]:id===''||knowsMartial({martial:data},id));
+  const {learned,slots,auto,sword}=data;
+  return validAuto(auto,slots)&&distinctSlots(slots)&&
+    new Set(learned).size===learned.length&&learned.every(id=>Object.hasOwn(martialUnlocks,id))&&
+    slots.every((id,index)=>fixedMartialSlot(index)?id===baseSlots[index]:id===''||knowsMartial({martial:data},id))&&
+    (sword===undefined||validSwordLoadout(sword));
 }
+export function activeMartial(s){
+  const common=martialOf(s);
+  return activePath(s)==='sword'?common.sword??{slots:[...swordMartial.slots]}:common;
+}
+export const knowsActiveMartial=(s,id)=>activePath(s)==='sword'?
+  Boolean(id&&learnedPath(s,'sword')&&swordMartial.slots.includes(id)):knowsMartial(s,id);
 export const martialActions=new Set(['martialLearn','martialSlot','martialAuto']);
 export function applyMartial(s,action){
   const data=martialOf(s);
@@ -41,21 +60,25 @@ export function applyMartial(s,action){
     s.martial=data;
     return 'Đã học '+groveSkills[id].name+'. Chọn ô để gắn chiêu vào thanh.';
   }
+  const sword=activePath(s)==='sword';
+  if(sword&&(s.groveBattle||s.battle))throw Error('Hãy kết thúc trận trước khi đổi võ học Kiếm đạo.');
+  const loadout=sword?data.sword??={slots:[...swordMartial.slots]}:data;
   if(action.type==='martialAuto'){
-    data.auto={mode:action.mode,allowed:action.allowed};
+    if(sword&&action.mode==='defense')throw Error('Chọn cách tự chiến cho Kiếm đạo.');
+    loadout.auto={mode:action.mode,allowed:action.allowed};
     if(!validMartial(data))throw Error('Chọn các chiêu đang gắn và cách tự chiến hợp lệ.');
     s.martial=data;
     return 'Đã lưu tùy chọn tự chiến.';
   }
   const slot=action.slot,id=action.id;
-  if(!Number.isInteger(slot)||slot<0||slot>=baseSlots.length||fixedMartialSlot(slot)||id!==''&&!knowsMartial(s,id)||['strike','dash'].includes(id)){
+  if(!Number.isInteger(slot)||slot<0||slot>=baseSlots.length||fixedMartialSlot(slot)||id!==''&&!knowsActiveMartial(s,id)||sword&&slot>=5||['strike','dash'].includes(id)){
     throw Error('Ô hoặc kỹ năng chưa hợp lệ.');
   }
-  if(data.slots[slot]===id)return null;
-  const old=id?data.slots.indexOf(id):-1;
-  if(old>=0)data.slots[old]=data.slots[slot];
-  data.slots[slot]=id;
-  if(data.auto)data.auto.allowed=data.auto.allowed.filter(id=>data.slots.includes(id));
+  if(loadout.slots[slot]===id)return null;
+  const old=id?loadout.slots.indexOf(id):-1;
+  if(old>=0)loadout.slots[old]=loadout.slots[slot];
+  loadout.slots[slot]=id;
+  if(loadout.auto)loadout.auto.allowed=loadout.auto.allowed.filter(id=>loadout.slots.includes(id));
   s.martial=data;
   return 'Đã lưu thanh kỹ năng.';
 }

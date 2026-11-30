@@ -3,6 +3,8 @@ export const daoMethods={
     description:'Vận khí theo hơi thở khi Bế quan. Mỗi 5 phút đã xác nhận thêm 1 tu vi, tối đa 6 tu vi mỗi ngày.'},
   verdant:{name:'Thanh Mộc Dưỡng Khí Quyết',icon:'dao-verdant',source:'Tàn quyển, Trưởng làng An và ghế đá bên cầu',
     description:'Lá Ngưng Lộ và thuốc dưỡng thương hồi thêm 2 sinh mệnh. Đạt 20 phút Bế quan với công pháp để tăng lên 3.'},
+  sword:{name:'Thanh Phong Kiếm Quyết',icon:'path-sword',source:'Thanh Phong Kiếm Truyền ở vách đá',
+    description:'Giữ Kiếm Thế thêm 0,4 giây khi chủ tu Kiếm đạo. Sau 20 phút Bế quan đã xác nhận với công pháp này, tăng lên 0,75 giây.'},
   iron:{name:'Thiết Cốt Công',icon:'dao-iron',source:'Thợ rèn Đào tại Lò rèn',
     description:'Thế đứng vững tăng 1 phòng ngự. Đạt 20 phút Bế quan với công pháp để tăng lên 2.'}
 };

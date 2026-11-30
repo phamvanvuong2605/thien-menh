@@ -1,4 +1,4 @@
-import {validPaths} from './cultivation-paths.js';
+import {learnedPath,validPaths} from './cultivation-paths.js';
 import {validChronicle} from './exploration.js';
 import {foundationOf,pinLegacyStage,validRealm} from './realms.js';
 import {knowsMartial,validMartial} from './martial.js';
@@ -85,8 +85,8 @@ export function decode(raw) {
   requireValid(s.realm===undefined||(s.profile&&validRealm(s.realm)));
   validateJourney(s,requireValid);
   requireValid(validChronicle(s));
-  requireValid(validPaths(s));
-  requireValid(validDao(s)&&Object.keys(s.dao?.practice??{}).every(id=>knowsMartial(s,id)));
+  requireValid(validPaths(s)&&(!s.martial?.sword||learnedPath(s,'sword')));
+  requireValid(validDao(s)&&Object.keys(s.dao?.practice??{}).every(id=>knowsMartial(s,id)||id==='leaf'&&learnedPath(s,'sword')));
   requireValid(!s.equipmentOrders?.calmJade||s.realm?.id==='qi'&&foundationOf(s).insight);
   requireValid((s.destinyUses===undefined||s.profile&&int(s.destinyUses))&&
     Object.values(destinyStock(s).stock).every(count=>count>=0));
