@@ -67,7 +67,7 @@ function hitFoe(f,foe,power,heavy=false,counter=false,contact){
   if((f.reconstruct||f.integrated)&&foe.hp){
     const wind=foe.wind;
     // Light contact reads in the sprite. A heavy strike can stop a wolf before release.
-    if(heavy&&foe.id==='wolf'&&wind?.interruptible&&f.time<wind.start+wind.windup){
+    if((heavy||f.swordBenchmark&&contact)&&foe.id==='wolf'&&wind?.interruptible&&f.time<wind.start+wind.windup){
       stopGroveAttack(foe);foe.ready=f.time+.34;
       plantGrove(foe);
       effect(f,'interrupt',foe);
@@ -119,6 +119,7 @@ export function canUseGrove(f,id,aim){
     (skill.target!=='ground'||groveCastPoint(f,id,aim)));
 }
 export function nextGroveStrike(f){
+  if(f.swordBenchmark)return 0;
   const chain=f.hero.chain;
   return chain&&chain.ends>=f.time?(chain.index+1)%groveCombo.length:0;
 }

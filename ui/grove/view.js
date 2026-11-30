@@ -52,6 +52,7 @@ export function grove(s,trial){
   const actions=(c.path==='sword'?martial.slots.slice(0,5):martial.slots).map((id,index)=>{
     const binding=index===3?'4 / Space':String(index+1);
     const key=index===3?'Space':binding;
+    if(!id&&graphics?.benchmark)return '';
     if(!id)return '<div class="arena-slot arena-empty" aria-label="Ô '+binding+' chưa gắn võ học" title="Ô '+binding+' chưa gắn võ học">'+
       icon('martial-lock')+'<kbd>'+key+'</kbd></div>';
     const {name,icon:symbol,cost=0}=groveSkills[id];
@@ -64,7 +65,8 @@ export function grove(s,trial){
   const compare=graphics?'<div class="arena-gr" aria-label="Đối chiếu phiên bản"><div role="group" aria-label="Phiên bản bãi thử">'+
     '<button type="button" data-grove-graphics="legacy" aria-pressed="'+(graphics.mode==='legacy')+'">0.4.1</button>'+
     '<button type="button" data-grove-graphics="gr" aria-pressed="'+(graphics.mode==='gr')+'">GR</button>'+
-    (graphics.motion?'<button type="button" data-grove-graphics="gr2" aria-pressed="'+(graphics.mode==='gr2')+'">GR2</button>':'')+'</div>'+
+    (graphics.benchmark?'<button type="button" data-grove-graphics="quality" aria-pressed="'+(graphics.mode==='quality')+'">GR2</button>':
+      graphics.motion?'<button type="button" data-grove-graphics="gr2" aria-pressed="'+(graphics.mode==='gr2')+'">GR2</button>':'')+'</div>'+
     '<button type="button" data-grove-zoom aria-pressed="'+(graphics.zoom==='duel')+'">'+
     (graphics.zoom==='duel'?'Góc giao chiến':'Góc rộng')+'</button></div>':'';
   return '<section class="grove-world grove-combat" '+(c.path==='sword'?'data-sword ':'')+(graphics?'data-gr-trial ':'')+'data-art="loading" aria-labelledby="grove-heading"><div class="grove-stage">'+

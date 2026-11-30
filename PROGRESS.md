@@ -473,3 +473,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - GR2 mở ở `?gr=2`. Hoàn thiện chu kỳ bước, ba thức Kiếm Kích, Thanh Vân Bộ và phản hồi chạm ở Thanh Trúc Lâm. Bản GR ở `?gr=1` dùng làm đối chứng.
 - Chromium 156 quay hai lượt thử liên tục ở cùng camera và một Thanh Lang. Đã xác minh chạy, đảo hướng, chặn và vòng đá, nối ba thức, né, phản công lên 2/3 Kiếm Thế, thắng và giữ nguyên bản lưu. Thi triển Kinh Hồng đã qua mô phỏng với fixture nhiều HP hơn. Nghiệm thu thiết bị thật còn bỏ ngỏ. [Cách chơi thử, số liệu và video](GRAPHICS_RENAISSANCE_2.md)
 - Hồi quy Node đạt 194/194. Kết quả benchmark đối chứng trùng từng byte với mốc trước GR2.
+
+## 0.4.1-GR2 · Benchmark Hoành Trảm
+
+- Lát cắt `?gr=3` giới hạn Hoành Trảm và Thanh Vân Bộ. Atlas nội suy toàn thân theo mốc, lưỡi kiếm theo nắm tay và đoạn va chạm, kiểm tra trên một Thanh Lang. [Cách mở và video](GR2_QUALITY_BENCHMARK.md)
+- Chromium đối chiếu 0.4.1, GR và GR2. Mỗi lượt gây 11 sát thương, né và giữ nguyên bản lưu. Hồi quy đạt 195/195, benchmark đối chứng trùng đầu ra cũ. Còn chờ nghiệm thu điều khiển trên thiết bị thật.

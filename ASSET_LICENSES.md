@@ -150,3 +150,5 @@
 ## 0.4.1-GR2 · Tư thế tiếp xúc
 
 - `assets/sword/gr2-contact.webp` là năm tư thế dẫn xuất từ atlas GR do dự án tạo và sprite Thanh Vân 0.4.1. Mặt nạ xóa riêng lưỡi kiếm để vẽ lại từ tâm bàn tay. Tệp nguồn và điều kiện sử dụng kế thừa các atlas gốc. Dựng lại bằng `python3 tools/gr-atlas.py --contact`. [Mã tạo atlas](tools/gr-atlas.py)
+
+- `assets/sword/gr2-strike.webp` dẫn xuất từ hai ô Thanh Vân trong `gr2-contact.webp`. Điều kiện sử dụng kế thừa atlas GR2 của dự án. [Mã dựng lại](tools/gr2-strike-atlas.py)

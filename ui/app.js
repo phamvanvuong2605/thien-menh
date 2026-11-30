@@ -557,6 +557,8 @@ document.addEventListener('click',async event=>{
     case 'path-trial-gr':
       if(!graphicsTrialEnabled()||button.disabled||screen==='grove'||!worldDialog.open||openPanel!=='character'||
         state.battle||state.groveBattle)return;
+      if(graphicsTrialVersion()==='3')return enterPathTrial('sword','patrol',false,
+        {mode:'quality',motion:true,benchmark:true,zoom:'duel'});
       return enterPathTrial('sword','patrol',false,graphicsTrialVersion()==='2'?
         {mode:'gr2',motion:true,zoom:'duel'}:{mode:'gr',zoom:'duel'});
     case 'dao-visit':

@@ -1,3 +1,5 @@
+import {rotate} from '../../game/grove-duel-geometry.js';
+import {strikeHands} from './gr2-strike-hands.js';
 import {picture} from '../world/artwork.js';
 import {swordArt,swordCell} from '../world/sword-art.js';
 import {paintedBlades} from './gr-blades.js';
@@ -5,7 +7,10 @@ import {swordContactHold,swordPoseHeight} from '../../game/grove-gr2.js';
 
 const grArt=name=>picture('/assets/sword/gr-'+name+'.webp');
 const contactArt=()=>picture('/assets/sword/gr2-contact.webp');
-export const warmGraphicsRobe=(motion=false)=>[...Object.keys(paintedBlades).map(grArt),...(motion?[contactArt()]:[])];
+const strikeArt=()=>picture('/assets/sword/gr2-strike.webp');
+export const warmGraphicsRobe=(motion=false,benchmark=false)=>[
+  ...Object.keys(paintedBlades).map(grArt),...(motion?[contactArt()]:[]),...(benchmark?[strikeArt()]:[])
+];
 const cel=(sheet,index,blade,attach=false)=>({sheet,index,blade,attach});
 const authored=(name,index)=>cel(name,index,paintedBlades[name][index]);
 const oldCombat=(index,blade)=>cel('combat',index,blade);
@@ -103,8 +108,8 @@ export function drawBladeTrail(ctx,trail,full){
 }
 
 export function drawGraphicsRobe(ctx,{frame,trail,blade,shift},mirror,{animated,full},ghost=false){
-  const art=blade?contactArt():Object.hasOwn(paintedBlades,frame.sheet)?grArt(frame.sheet):swordArt(frame.sheet);
-  const {w,h}=swordCell,columns=frame.sheet==='combat'?4:3;
+  const art=frame.sheet==='gr2-strike'?strikeArt():blade?contactArt():Object.hasOwn(paintedBlades,frame.sheet)?grArt(frame.sheet):swordArt(frame.sheet);
+  const {w,h}=swordCell,columns=frame.sheet==='gr2-strike'?6:frame.sheet==='combat'?4:3;
   ctx.save();
   if(shift)ctx.translate(shift.x,shift.y);
   if(mirror)ctx.scale(-1,1);
@@ -130,7 +135,24 @@ const releaseCels=[
   [rearCut,rearHit,rearHigh]
 ];
 
-export function createSwordMotionView(){
+function benchmarkStrike(hero,time,side,mirror,action){
+  const age=action?time-action.impact:0;
+  const wind=action?clamp((time-action.start)/(action.impact-action.start)):0;
+  const recovery=action?clamp((age-.035)/(action.end-action.impact-.035)):0;
+  const frame=action?.resolved?9+Math.floor(recovery*7):Math.min(8,Math.floor(wind*9));
+  const [x,y]=strikeHands[side][frame];
+  const settled=action?.resolved?recovery:wind;
+  const turn=action?.resolved?Math.sin(recovery*Math.PI)*.89-recovery*.57:
+    -(1-wind)*.57-Math.sin(wind*Math.PI)*.96;
+  const heading=action?.face??hero.face;
+  const contact=action?.blade?.face??heading;
+  const correction=Math.atan2(heading.x*contact.y-heading.y*contact.x,heading.x*contact.x+heading.y*contact.y);
+  const face=rotate(heading,correction*(1-recovery)+turn*(mirror?-1:1));
+  const length=action?.resolved?45+((action.blade?.length??45)-45)*(1-settled):45;
+  return {frame:cel('gr2-strike',side*18+frame),blade:{face,length,grip:{x:(x-218)*factor*(mirror?-1:1),y:(y-358)*factor}}};
+}
+
+export function createSwordMotionView(benchmark=false){
   let last,plant,turnUntil=0;
   function stop(){
     last=null;
@@ -144,9 +166,11 @@ export function createSwordMotionView(){
       stop();
       const age=(time-hero.dash.start)/(hero.dash.end-hero.dash.start);
       const poses=dodge[side];
+      if(benchmark&&age>=.91)return benchmarkStrike(hero,time,side,mirror);
       return {frame:age<.21?poses[0]:age<.70?poses[1]:age<.91?poses[3]:guard[side]};
     }
     if(action?.swordMotion&&(outcome!=='defeat'&&time<action.end)){
+      if(benchmark)return benchmarkStrike(hero,time,Number(action.rear),action.mirror,action);
       const facing=Number(action.rear),frames=strikes[facing][action.index];
       if(!action.resolved){
         stop();
@@ -171,11 +195,11 @@ export function createSwordMotionView(){
       plant=null;
       if(last&&time-last.time<.055)return {frame:last.frame};
       last=null;
-      return {frame:guard[side]};
+      return benchmark?benchmarkStrike(hero,time,side,mirror):{frame:guard[side]};
     }
     if(last&&(last.side!==side||last.mirror!==mirror)){
       plant=null;
-      turnUntil=time+.046;
+      turnUntil=benchmark?0:time+.046;
     }
     // Simulation advances gait by 2π per full stride using displacement after
     // collision. Two stance cels alternate with their passing cels.

@@ -124,3 +124,26 @@ test('GR2 locomotion and impact are consistent at display steps of 30, 60 and 12
   assert.deepEqual(sample(30),sample(120));
   assert.deepEqual(sample(60),sample(120));
 });
+
+test('the quality trial repeats Hoành Trảm and draws the resolved blade from its contact grip',()=>{
+  const {field,hero,wolf}=fight();
+  field.swordBenchmark=true;
+  hero.chain={index:0,ends:3};
+  const view=createSwordMotionView(true);
+  assert.equal(useGrove(field,'strike',east),true);
+  const action=hero.action;
+  assert.equal(action.index,0);
+  const winding=new Set();
+  for(let index=0;index<9;index++){
+    winding.add(view(hero,action.start+(action.impact-action.start)*(index+.1)/9,'',hero).frame.index);
+  }
+  assert.equal(winding.size,9);
+  until(field,action.impact+fixed);
+  assert.ok(wolf.hp<100);
+  const pose=view(hero,field.time,'',hero);
+  assert.equal(pose.frame.index,9);
+  assert.deepEqual(pose.blade.grip,{x:action.blade.grip.x,y:action.blade.grip.y});
+  assert.equal(pose.blade.length,action.blade.length);
+  assert.ok(Math.hypot(pose.blade.face.x-action.blade.face.x,pose.blade.face.y-action.blade.face.y)<1e-10);
+  assert.ok(metric(hero,wolf)>=hero.radius+wolf.radius);
+});

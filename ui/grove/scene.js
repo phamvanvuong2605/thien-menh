@@ -48,7 +48,8 @@ export function mountGrove(root,options){
     f.foes=f.foes.filter(foe=>roster.includes(foe.id));
     targetGrove(f,'wolf');
     root.dataset.graphics=graphics.mode;
-    f.swordMotion=graphics.mode==='gr2';
+    f.swordBenchmark=graphics.benchmark===true;
+    f.swordMotion=graphics.mode==='gr2'||graphics.mode==='quality';
   }
   const skillKeys=Object.fromEntries((martial?.slots??baseSlots).map((id,index)=>[String(index+1),id]).filter(([,id])=>id));
   skillKeys[' ']='dash';
@@ -79,7 +80,7 @@ export function mountGrove(root,options){
   const fx=effects.active;
   const unrecorded=new Set(),awards=new Map(),lastSound=new Map();
   const audibleSwings=new WeakSet();
-  let motionView=graphics?.motion?createSwordMotionView():undefined,freezeUntil=0,pendingGraphics;
+  let motionView=graphics?.motion?createSwordMotionView(graphics.mode==='quality'):undefined,freezeUntil=0,pendingGraphics;
   const wounds=[];
   const remedyButton=display('remedy');
   let remedies=options.remedies??0,woundSequence=0,writing,finished=false,healing=false,saveBlocked=false,outcomeAt=0,lastFrame;
@@ -88,7 +89,7 @@ export function mountGrove(root,options){
   function loadArt(failed=[]){
     retryPictures(failed);
     pictures=warmGrove(style,outfit,false,kind,false,f.integrated,f.path?.id==='sword',roster);
-    if(graphics)pictures.push(...warmGraphicsRobe(graphics.motion));
+    if(graphics)pictures.push(...warmGraphicsRobe(graphics.motion,graphics.benchmark));
     startedLoading=undefined;
     artState=root.dataset.art='loading';
     loadProgress.max=pictures.length;
@@ -244,8 +245,8 @@ export function mountGrove(root,options){
   function applyGraphics(mode){
     pendingGraphics=undefined;
     graphics.mode=root.dataset.graphics=mode;
-    f.swordMotion=mode==='gr2';
-    if(graphics.motion)motionView=createSwordMotionView();
+    f.swordMotion=mode==='gr2'||mode==='quality';
+    if(graphics.motion)motionView=createSwordMotionView(mode==='quality');
     for(const choice of root.querySelectorAll('[data-grove-graphics]'))setPressed(choice,choice.dataset.groveGraphics===mode);
   }
   function click(event){
@@ -260,8 +261,8 @@ export function mountGrove(root,options){
     if(paused()||leaving||healing||saveBlocked)return;
     if(graphics){
       if(groveRepeat!==undefined&&f.outcome){onRepeat();return;}
-      if(groveGraphics==='legacy'||groveGraphics==='gr'||graphics.motion&&groveGraphics==='gr2'){
-        const changesTiming=f.swordMotion!==(groveGraphics==='gr2');
+      if(groveGraphics==='legacy'||groveGraphics==='gr'||graphics.motion&&groveGraphics==='gr2'||graphics.benchmark&&groveGraphics==='quality'){
+        const changesTiming=f.swordMotion!==(groveGraphics==='gr2'||groveGraphics==='quality');
         if(changesTiming&&!f.outcome&&(f.hero.action||f.hero.dash))pendingGraphics=groveGraphics;
         else applyGraphics(groveGraphics);
         canvas.focus({preventScroll:true});

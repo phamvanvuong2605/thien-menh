@@ -50,6 +50,6 @@ export function cultivationPathPanel(state,preview,arena='patrol'){
     '<details class="path-comparison"><summary>So sánh với chủ tu hiện tại</summary><dl>'+comparison+'</dl>'+
     '<p>'+(id===active?'Đang vận dụng '+path.cue+'.':(current?'Ngừng '+current.cue+'. ':'')+'Kích hoạt '+path.cue+'.')+'</p></details>'+
     change+'<div class="path-trial-actions"><label>Đối thủ thử đạo<select data-path-arena'+(busy?' disabled':'')+'>'+options+'</select></label>'+button('Thử '+path.name,'path-trial','data-id="'+id+'"'+(busy?' disabled':''))+'</div>'+
-    (id==='sword'&&graphicsTrialEnabled()?button(graphicsTrialVersion()==='2'?'So sánh Kiếm đạo GR2':'So sánh đồ họa GR','path-trial-gr',busy?'disabled':''):'')+
+    (id==='sword'&&graphicsTrialEnabled()?button(graphicsTrialVersion()==='3'?'Thử Hoành Trảm GR2':graphicsTrialVersion()==='2'?'So sánh Kiếm đạo GR2':'So sánh đồ họa GR','path-trial-gr',busy?'disabled':''):'')+
     '<p class="detail">'+(busy?'Hãy kết thúc trận đang lưu để đổi hoặc thử đạo.':'Thử với trang bị và linh lực mượn. Lượt thử chỉ dùng để thực hành.')+'</p></article></section>';
 }

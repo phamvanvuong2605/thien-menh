@@ -4,12 +4,15 @@ import {activeMartial} from '../../game/martial.js';
 import {groveEncounters} from '../../game/content.js';
 
 export const graphicsTrialVersion=()=>new URLSearchParams(globalThis.location?.search).get('gr');
-export const graphicsTrialEnabled=()=>['1','2'].includes(graphicsTrialVersion());
+export const graphicsTrialEnabled=()=>['1','2','3'].includes(graphicsTrialVersion());
 export const groveRoster=(kind,graphics)=>graphics?['wolf']:groveEncounters[kind].foes;
 
 export function groveSetup(state,trial){
   if(trial){
-    return {kind:trial.kind,stats:pathTrialStats(trial.path),martial:{slots:trialMartial(trial.path)},
+    const benchmark=trial.graphics?.benchmark;
+    const stats=pathTrialStats(trial.path);
+    if(benchmark)stats.skills=['strike','dash'];
+    return {kind:trial.kind,stats,martial:{slots:benchmark?['strike',null,null,'dash']:trialMartial(trial.path)},
       practice:true,isolatedTrial:true,expedition:false,remedies:0,graphics:trial.graphics};
   }
   const expedition=groveExpedition(state);

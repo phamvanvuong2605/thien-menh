@@ -6,6 +6,8 @@ import {chromium} from '../toolchain/node_modules/playwright-core/index.mjs';
 
 const origin=process.env.GR_ORIGIN??'http://127.0.0.1:4197';
 const capture=process.argv.includes('--capture');
+const quality=process.argv.find(value=>value.startsWith('--quality='))?.slice(10);
+if(quality)assert.ok(['legacy','gr','quality'].includes(quality));
 const motion=process.argv.find(value=>value.startsWith('--motion='))?.slice(9);
 if(motion)assert.ok(['gr','gr2'].includes(motion),'Dùng --motion=gr hoặc --motion=gr2');
 const evidence=process.env.GR_EVIDENCE?pathToFileURL(resolve(process.env.GR_EVIDENCE)+'/'):
@@ -92,7 +94,7 @@ async function beginCapture(page){
         ctx.fillStyle='#142b22';ctx.fillRect(0,0,1280,28);
         ctx.fillStyle='#f1daa9';ctx.font='600 14px system-ui';
         const message=scene.querySelector('[data-grove-status]').textContent;
-        ctx.fillText('Thanh Trúc Lâm · '+(scene.dataset.graphics==='legacy'?'0.4.1':scene.dataset.graphics.toUpperCase())+' · '+
+        ctx.fillText('Thanh Trúc Lâm · '+(scene.dataset.graphics==='legacy'?'0.4.1':scene.dataset.graphics==='quality'?'GR2':scene.dataset.graphics.toUpperCase())+' · '+
           scene.querySelector('[data-grove-zoom]').textContent,15,19);
         ctx.textAlign='right';
         ctx.fillText('Thanh Vân '+scene.querySelector('[data-grove-health]').textContent+' HP   |   Thanh Lang '+
@@ -242,6 +244,57 @@ async function motionScenario(page,mode,originalSave){
     dodgeAttempts:attempts.length,marks,outcome,saveUnchanged:true};
 }
 
+async function qualityScenario(page,originalSave){
+  await page.locator('[data-grove-graphics='+quality+']').click();
+  await waitFrames(page);
+  assert.equal(await page.locator(stage).getAttribute('data-graphics'),quality);
+  const hp=page.locator('[data-grove-foe-health]');
+  assert.equal(await hp.textContent(),'25 / 25 HP');
+  assert.deepEqual(await page.locator('[data-grove-skill]').evaluateAll(nodes=>nodes.map(node=>node.dataset.groveSkill)),
+    ['strike','dash']);
+  const scale=(await drawStats(page)).at(-1).scale;
+  if(capture)await beginCapture(page);
+  await delay(450);
+  await move(page,['Shift','KeyD'],280);
+  await move(page,['Shift','KeyA'],480);
+  const approach=async()=>{
+    for(let i=0;i<10;i++){
+      const {hero,wolf}=await page.evaluate(()=>__grArena);
+      const dx=wolf.x-hero.x,dy=(wolf.y-hero.y)/.72;
+      if(Math.hypot(dx,dy)<63)return;
+      const keys=[];
+      if(Math.abs(dx)>.4*Math.abs(dy))keys.push(dx<0?'KeyA':'KeyD');
+      if(Math.abs(dy)>.4*Math.abs(dx))keys.push(dy<0?'KeyW':'KeyS');
+      await move(page,keys,170);
+    }
+  };
+  await approach();
+  await drawStats(page);
+  for(let i=0;i<4&&parseInt(await hp.textContent())===25;i++){
+    await page.keyboard.press('1');
+    await delay(595);
+    if(parseInt(await hp.textContent())===25)await approach();
+  }
+  const remaining=parseInt(await hp.textContent());
+  assert.ok(remaining<25);
+  const strikes=await drawStats(page);
+  const cels=new Set(strikes.filter(row=>row.file.endsWith('gr2-strike.webp')).map(row=>row.cell.slice(0,2).join(':')));
+  if(quality==='quality')assert.ok(cels.size>=9, 'Thiếu các tư thế của Hoành Trảm');
+  await page.keyboard.down('KeyS');
+  await page.keyboard.press('Space');
+  await page.keyboard.up('KeyS');
+  await page.locator('[data-grove-skill=dash] [data-grove-cooldown]').getByText(/[1-9]/).waitFor();
+  await delay(890);
+  if(capture){
+    const base64=await page.evaluate(()=>{__grEnd();return __grStop;});
+    await writeFile(new URL('quality-'+quality+'.webm',evidence),Buffer.from(base64,'base64'));
+  }
+  await page.locator('.arena-utility [data-grove-back]').click();
+  await page.locator('[data-action=path-trial-gr]').waitFor();
+  assert.equal(await store(page),originalSave);
+  return {mode:quality,scale,wolfHp:remaining,hoanhTramCels:cels.size,dash:true,saveUnchanged:true};
+}
+
 try{
   const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
   watch(page);
@@ -281,7 +334,7 @@ try{
       return connect.call(this,target,...args);
     };
   });
-  await page.goto(origin+(motion==='gr2'?'/?gr=2':'/?gr=1'));
+  await page.goto(origin+(quality?'/?gr=3':motion==='gr2'?'/?gr=2':'/?gr=1'));
   await createPlayer(page,'Nghiệm thu GR');
   if(capture){
     await page.locator('.hud-dock [data-target=settings]').click();
@@ -290,7 +343,12 @@ try{
   }
   const state=await store(page);
   await enter(page);
-  if(motion){
+  if(quality){
+    const output=await qualityScenario(page,state);
+    assert.deepEqual(problems,[]);
+    await writeFile(new URL('quality-'+quality+'.json',evidence),JSON.stringify(output,null,2)+'\n');
+    console.log(JSON.stringify(output));
+  }else if(motion){
     const output=await motionScenario(page,motion,state);
     assert.deepEqual(problems,[]);
     await writeFile(new URL('motion-'+motion+'.json',evidence),JSON.stringify(output,null,2)+'\n');
