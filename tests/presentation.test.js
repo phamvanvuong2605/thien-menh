@@ -99,3 +99,12 @@ test('cho phép tắt riêng rung camera trong cấu hình cũ',()=>{
   assert.equal(normalizePrefs({combatShake:false}).combatShake,false);
   assert.equal(normalizePrefs({motion:'reduced'}).combatShake,true);
 });
+
+test('mọi biểu tượng võ học và trạng thái chiến đấu trỏ tới ký hiệu SVG có nét vẽ',async()=>{
+  const {groveSkills,groveStatuses}=await import('../game/content.js');
+  const sprite=await readFile(new URL('../assets/glyphs.svg',import.meta.url),'utf8');
+  for(const {icon} of [...Object.values(groveSkills),...Object.values(groveStatuses)]){
+    const markup=sprite.match(new RegExp('<symbol id="'+icon+'"[^>]*>([\\s\\S]*?)</symbol>'));
+    assert.match(markup?.[1]??'',/<(?:path|circle|ellipse|rect|polygon|polyline|line)\b/,icon);
+  }
+});

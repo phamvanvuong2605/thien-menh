@@ -15,6 +15,7 @@ import {places} from '../ui/world/layout.js';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 let mounts=0;
+const imageStates=new Map();
 
 function fixture(location,extras={}){
   const values=new Map();
@@ -42,7 +43,7 @@ class FormValues {
 // while the game's scene, camera, keyboard, and hit detection run on their normal code paths.
 async function mount(storage){
   const {document,window}=parseHTML(html);
-  const labels=new Map(),dots=[];
+  const labels=new Map(),dots=[],painted=[];
   const noop=()=>{};
   const gradient={addColorStop:noop};
   const context=new Proxy({
@@ -52,6 +53,7 @@ async function mount(storage){
     measureText:text=>({width:text.length*7}),
     fillText:(text,x,y)=>labels.set(text,{clientX:x,clientY:y}),
     arc:(x,y,r)=>{if(r===3.3)dots.push({clientX:x,clientY:y});},
+    drawImage:image=>{if(image.src)painted.push(image.src.split('?')[0]);},
     createLinearGradient:()=>gradient,
     createRadialGradient:()=>gradient
   },{get:(obj,key)=>obj[key]??noop});
@@ -89,7 +91,11 @@ async function mount(storage){
     document,window,localStorage:storage,FormData:FormValues,CSS:{escape:String},devicePixelRatio:1,
     requestAnimationFrame:fn=>{queue.set(++id,fn);return id;},cancelAnimationFrame:id=>queue.delete(id),
     ResizeObserver:class {observe(){} disconnect(){}},
-    Image:class {complete=false;}
+    Image:class {
+      get complete(){return imageStates.get(this.src)!=='loading';}
+      get naturalWidth(){return this.complete&&imageStates.get(this.src)!=='failed'?1280:0;}
+      get naturalHeight(){return this.naturalWidth?824:0;}
+    }
   });
   const beginInterval=globalThis.setInterval;
   globalThis.setInterval=()=>0;
@@ -106,13 +112,14 @@ async function mount(storage){
   const click=(selector,props)=>dispatch(query(selector),'click',props);
   const panel=query('#village-panel');
   return {
-    query,queryAll:selector=>document.querySelectorAll(selector),dispatch,click,panel,dialog:query('#dialog'),modalCount,
+    query,painted,queryAll:selector=>document.querySelectorAll(selector),dispatch,click,panel,dialog:query('#dialog'),modalCount,
     key:(key,props={},target=window)=>dispatch(target,'keydown',{key,...props}),
     release:key=>dispatch(window,'keyup',{key}),
     sync:()=>dispatch(window,'storage',{key:SAVE_KEY}),
     tick(count=1){
       for(let i=0;i<count;i++){
         dots.length=0;
+        painted.length=0;
         time+=35;
         for(const [id,fn] of [...queue]){queue.delete(id);fn(time);}
       }
@@ -876,4 +883,46 @@ test('Dấu mạch và đối thoại tại lò rèn tiếp nối thành bài l�
   assert.deepEqual(latest.paths,{learned:['body','spell'],active:'spell'});
   assert.equal(latest.equipped.weapon,'sword');
   assert.ok(latest.dao.learned.includes('iron'));
+});
+
+test('bãi trúc chờ nền và sprite, thử lại lỗi tải rồi mới mở các lệnh chiến đấu',async()=>{
+  const saved=fixture(places.find(place=>place.id==='gate'));
+  const ground='/assets/grove/arena.webp',wolf='/assets/grove/wolf-life.webp',wraith='/assets/grove/wraith-life.webp';
+  imageStates.set(ground,'loading');
+  imageStates.set(wolf,'loading');
+  try{
+    const ui=await mount(saved.storage);
+    ui.click('.hud-dock [data-action="character"]');
+    ui.click('[data-action="profile-tab"][data-id="paths"]');
+    ui.click('[data-action="path-trial"][data-id="sword"]');
+    const arena=ui.query('.grove-combat');
+    ui.tick(20);
+    assert.equal(arena.dataset.art,'loading');
+    assert.equal(ui.query('[data-grove-canvas]').getAttribute('aria-busy'),'true');
+    assert.ok(!ui.painted.includes(ground));
+    ui.click('[data-grove-skill="gale"]');
+    ui.click('[data-grove-auto]');
+    ui.tick(50);
+    assert.equal(ui.query('[data-grove-spirit]').textContent,'12');
+    assert.equal(ui.query('[data-grove-auto]').getAttribute('aria-pressed'),'false');
+    imageStates.delete(ground);
+    imageStates.set(wolf,'failed');
+    ui.tick();
+    assert.equal(arena.dataset.art,'failed');
+    assert.equal(ui.query('[data-grove-retry]').hidden,false);
+    ui.click('[data-grove-retry]');
+    ui.tick(3);
+    assert.equal(arena.dataset.art,'ready');
+    assert.equal(ui.query('[data-grove-canvas]').hasAttribute('aria-busy'),false);
+    const layer=(file)=>ui.painted.indexOf(file);
+    assert.ok(layer(ground)>=0);
+    for(const image of [wolf,wraith,'/assets/world/rock.webp','/assets/world/bamboo.webp']){
+      assert.ok(layer(image)>layer(ground),image+' được vẽ sau lớp nền');
+    }
+    ui.click('[data-grove-skill="gale"]');
+    ui.tick(20);
+    assert.equal(ui.query('[data-grove-spirit]').textContent,'10');
+  }finally{
+    imageStates.clear();
+  }
 });

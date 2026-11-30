@@ -111,3 +111,7 @@
 ## 0.4.0 · Vấn Đạo
 
 - Ba huy hiệu đường tu được vẽ riêng trong `assets/glyphs.svg`. Vệt kiếm, nét băng lôi và dấu hộ thể dùng nét Canvas tự tạo. Cảnh và động tác nền dùng tài sản của những phiên trước.
+
+## 0.4.0a · Hàn Băng
+
+- Ký hiệu `martial-frost` trong `assets/glyphs.svg` được vẽ cho dự án và dùng chung cho võ học và trạng thái Chậm.

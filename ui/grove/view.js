@@ -62,8 +62,8 @@ export function grove(s,trial){
       '<kbd>'+key+'</kbd>'+(cost?'<small class="arena-cost" aria-hidden="true">'+cost+'</small>':'')+
       '<span data-grove-cooldown aria-hidden="true"></span></button>';
   }).join('');
-  return '<section class="grove-world grove-combat" aria-labelledby="grove-heading"><div class="grove-stage">'+
-    '<canvas data-grove-canvas tabindex="0" aria-label="Bãi giao chiến Thanh Trúc Lâm"></canvas>'+
+  return '<section class="grove-world grove-combat" data-art="loading" aria-labelledby="grove-heading"><div class="grove-stage">'+
+    '<canvas data-grove-canvas aria-busy="true" tabindex="0" aria-label="Bãi giao chiến Thanh Trúc Lâm"></canvas>'+
     '<header class="arena-player"><h1 id="grove-heading">'+(trial?'Thử '+path.name:practice?'Luyện tập':kind==='patrol'?'Thanh Trúc Lâm':groveEnemies[kind].name)+'</h1>'+
     '<div class="grove-vitals"><img src="'+heroSrc(s.profile.avatar,'portrait',outfitOf(s.profile))+'" width="52" height="52" alt="">'+
     '<div><strong>'+esc(s.profile.name)+'</strong><small class="grove-rank">'+(trial?'Lượt thử · Đồ mượn':practice?'Linh lực mượn':realmRank(s))+'</small>'+
@@ -83,6 +83,11 @@ export function grove(s,trial){
     (!trial&&groveExpedition(s)&&remedyCount>0?'<button type="button" data-grove-remedy '+(c.currentHp===c.hp?'disabled':'')+
       '>Thuốc dưỡng thương ×'+remedyCount+'</button>':'')+
     '<div class="grove-skills arena-skills" aria-label="Thanh võ học">'+actions+'</div></div>'+
+    '<div class="arena-loading" data-grove-loading><section class="panel" aria-label="Chuẩn bị bãi trúc">'+
+    '<h2>Chuẩn bị bãi trúc</h2><p data-grove-load-status role="status">Đang tải cảnh quan và hoạt ảnh…</p>'+
+    '<progress data-grove-load-progress aria-label="Tài sản chiến đấu đã tải"></progress><div class="row-actions">'+
+    '<button type="button" data-grove-retry hidden>Thử tải lại</button>'+
+    '<button type="button" data-grove-back>'+returnText+'</button></div></section></div>'+
     '<div class="grove-result panel" data-grove-result hidden><h2 data-grove-outcome></h2><p data-grove-result-body></p>'+
     '<button type="button" class="primary" data-grove-back>'+returnText+'</button></div>'+
     '</div></section>';

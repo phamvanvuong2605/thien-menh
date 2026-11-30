@@ -98,3 +98,10 @@
 .arena-path[data-track="body"]{color:#efc88e}
 .arena-foes button[data-path-target="true"]{border-color:#edc382}
 .arena-foes button[data-path-target="true"] [data-grove-tell]{color:#ffdfa3}
+
+.arena-loading{position:absolute;z-index:5;inset:0;display:grid;place-items:center;padding:1rem;background:#11221ee8}
+.arena-loading .panel{width:min(100%,370px);padding:1.1rem 1.35rem}
+.arena-loading h2{margin:0;color:#f4e0af;font-family:var(--title)}
+.arena-loading progress{width:100%;height:.65rem}
+.arena-loading .row-actions{margin-top:.8rem}
+.grove-combat:not([data-art="ready"]) :is(.arena-player,.arena-foes,.arena-utility,.arena-touch,.arena-dock){visibility:hidden}

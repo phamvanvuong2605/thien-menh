@@ -9,8 +9,13 @@ const look={style:0,outfit:'traveler'};
 const views=new WeakMap();
 const amount=(n,lo=0,hi=1)=>Math.max(lo,Math.min(hi,n));
 const posePhase=(unit,time,polish)=>duelPhase(unit,time,polish?.094:.078);
-export function warmDuelArt(){
-  for(const name of ['teal-rear-benchmark','wolf-rear-attacks','wraith-rear-attacks','teal-polish','wraith-polish-stride'])imgFor(name);
+export function warmDuelArt({hero=true,wolf=true,wraith=true}={}){
+  const names=[
+    ...(hero?['teal-rear-benchmark','teal-polish']:[]),
+    ...(wolf?['wolf-rear-attacks']:[]),
+    ...(wraith?['wraith-rear-attacks','wraith-polish-stride']:[])
+  ];
+  return names.map(imgFor);
 }
 function cel(name,frame,w,h,height,mirror){
   return {name,frame,w,h,height,mirror};

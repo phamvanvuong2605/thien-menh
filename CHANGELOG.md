@@ -1,5 +1,9 @@
 # Lịch sử cập nhật
 
+## 0.4.0a · Khôi phục hình ảnh bãi trúc
+
+- Chờ tải và giải mã nền, vật thể và atlas chiến đấu trước khi nhận điều khiển. Có thể tải lại ảnh lỗi hoặc rời bãi. Bổ sung ký hiệu Hàn Băng cho ô số 7 và trạng thái Chậm.
+
 ## 0.4.0 · Đường tu và xây dựng nhân vật
 
 - Thêm sổ lĩnh ngộ và chủ tu, bản sao trước Vấn Đạo và Kiếm Thế từ dấu kiếm trên vách đá.

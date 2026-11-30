@@ -393,3 +393,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Cả 183 bài kiểm thử đạt với múi giờ mặc định và Asia/Bangkok. Bộ mới kiểm tra điều kiện học từ cơ duyên, đổi chủ tu sau tải lại, điểm chạm thật, kết thúc lượt thử và đối chiếu nguyên văn bản lưu trước và sau.
 - Mô phỏng 18 lượt với cùng ngân sách, ba chiến thuật và đối chứng tắt chủ tu. Các lượt dùng Tuần rừng, Tinh Anh và Vương. Bản đối chứng chuyển động `node tools/grove-benchmark.js` cho kết quả trùng bản 0.3.9. [Số đo và hướng dẫn chạy lại](CULTIVATION_PATHS.md)
 - `npm run build` thành công. Sites Preview hết thời gian chờ mở cổng chuyển tiếp 4173. Chưa xác minh bố cục, hoạt ảnh hoặc điều khiển tay trên Chrome hay điện thoại thật.
+
+# Phiên 0.4.0a · Mốc A
+
+- Mốc `pre-v0.4.0a` trỏ tới 0.4.0. Đối chiếu Git cho thấy nền bãi trúc và bốn bộ sprite WebP có mặt trong bản 0.3.9 và 0.4.0. Bộ nạp dùng ảnh ngay sau khi đặt đường dẫn, Canvas bỏ qua từng lớp chưa tải và phiên chiến đấu vẫn chạy. Ảnh tải lỗi bị giữ trong cache của trang. Ô số 7 trỏ tới ký hiệu `martial-frost` chưa tồn tại.
+- Cảnh chính giờ chờ giải mã nền, cảnh vật và atlas của trận, rồi vẽ được khung đầu mới nhận lệnh. Hiện tiến độ tải, lựa chọn thử lại khi lỗi và đường thoát. Đã vẽ biểu tượng Hàn Băng. Kiểm thử mô phỏng tài sản đến lệch thời điểm và lỗi ảnh xác nhận hồi phục, thứ tự vẽ và chỉ trừ linh lực sau khi sẵn sàng.

@@ -7,6 +7,7 @@ import {drawGrove,groveCamera,warmGrove} from './paint.js';
 import {createCombatEffects} from './fx-pool.js';
 import {combatFocus} from './framing.js';
 import {createSandboxInput, sandboxDirection} from './sandbox-input.js';
+import {imageStatus,retryPictures} from '../world/artwork.js';
 import {walkableGrove} from '../../game/grove-map.js';
 
 const editable='input,select,textarea,[contenteditable],dialog[open],button,a,summary';
@@ -51,6 +52,7 @@ export function mountGrove(root,options){
     button,foe:f.foes.find(foe=>foe.id===button.dataset.groveTarget),bar:button.querySelector('progress'),
     hp:button.querySelector('[data-grove-foe-health]'),tell:button.querySelector('[data-grove-tell]'),effects:effectFields(button)
   }));
+  const loading=display('loading'),loadStatus=display('load-status'),loadProgress=display('load-progress'),retry=display('retry');
   const heroEffects=effectFields(display('hero-effects'));
   const pathLabel=display('path'),track=cultivationTracks[f.path?.id];
   const auto=display('auto'),hp=display('hp'),health=display('health'),spirit=display('spirit');
@@ -64,6 +66,32 @@ export function mountGrove(root,options){
   const remedyButton=display('remedy');
   let remedies=options.remedies??0,woundSequence=0,writing,finished=false,healing=false,saveBlocked=false,outcomeAt=0,lastFrame;
   let lastHud=-1,stepMark=-1;
+  let artState='loading',startedLoading,pictures;
+  function loadArt(failed=[]){
+    retryPictures(failed);
+    pictures=warmGrove(style,outfit,false,kind,false,f.integrated);
+    startedLoading=undefined;
+    artState=root.dataset.art='loading';
+    loadProgress.max=pictures.length;
+    loadProgress.value=0;
+    retry.hidden=true;
+    setText(loadStatus,'Đang tải cảnh quan và hoạt ảnh…');
+  }
+  function pollArt(now){
+    startedLoading??=now;
+    const states=pictures.map(imageStatus);
+    const loaded=states.filter(state=>state==='ready').length;
+    if(loadProgress.value!==loaded)loadProgress.value=loaded;
+    if(loaded===pictures.length){
+      artState='ready';
+      return;
+    }
+    if(states.includes('failed')||now-startedLoading>=15000){
+      artState=root.dataset.art='failed';
+      retry.hidden=false;
+      setText(loadStatus,'Chưa tải đủ cảnh quan hoặc hoạt ảnh. Hãy thử lại hoặc rời bãi.');
+    }
+  }
   let raf=0,clock=0,autoUntil=0,camera,follow,aim=null,action=null,intent=null,leaving=false,destroyed=false,wasPaused=false;
   const say=message=>setText(status,message);
   function play(id,gap=.075){
@@ -71,7 +99,7 @@ export function mountGrove(root,options){
     lastSound.set(id,clock);
     onCue(id);
   }
-  const paused=()=>document.hidden||blocked()||help?.open;
+  const paused=()=>artState!=='ready'||!loading.hidden||document.hidden||blocked()||help?.open;
   function updateAuto(){
     setPressed(auto,f.auto);
     setText(autoLabel,f.auto?' Bật':' Tắt');
@@ -194,6 +222,10 @@ export function mountGrove(root,options){
     if(!button)return;
     const {groveSkill,groveTarget,groveAuto,groveBack,groveRemedy}=button.dataset;
     if(groveBack!==undefined){void leave();return;}
+    if(button===retry&&artState==='failed'){
+      loadArt(pictures.filter(image=>imageStatus(image)!=='ready'));
+      return;
+    }
     if(paused()||leaving||healing||saveBlocked)return;
     if(groveSkill)void skill(groveSkill);
     if(groveTarget){clearInput();takeControl();onGesture();targetGrove(f,groveTarget);}
@@ -323,7 +355,8 @@ export function mountGrove(root,options){
     if(progressChanged&&(expedition||practice&&f.outcome==='victory'))void recordExpedition();
   }
   function frame(now){
-    if(!paused()){
+    if(artState==='loading')pollArt(now);
+    if(artState==='ready'&&!document.hidden&&!blocked()&&!help?.open){
       if(wasPaused){timing.reset();wasPaused=false;}
       if(lastFrame!==undefined&&now-lastFrame>150){
         clearInput();
@@ -333,7 +366,7 @@ export function mountGrove(root,options){
       }
       lastFrame=now;
       const {dt}=timing.advance(now,step=>{
-        if(leaving||healing||saveBlocked)return;
+        if(!loading.hidden||leaving||healing||saveBlocked)return;
         if(intent&&intent.expires<f.time)intent=null;
         if(intent&&!action&&canUseGrove(f,intent.id,intent.destination)){
           const queued=intent;intent=null;
@@ -381,12 +414,18 @@ export function mountGrove(root,options){
             poseTime:entity=>{const stop=stops.get(entity===f.hero?null:entity.id);
               return stop&&clock<stop.until?stop.time:f.outcome?f.time+clock-outcomeAt:timing.time();}
           });
+          if(!loading.hidden){
+            loading.hidden=true;
+            root.dataset.art='ready';
+            canvas.removeAttribute('aria-busy');
+            canvas.focus({preventScroll:true});
+          }
         }
       }
     }else if(!wasPaused){resetClock();wasPaused=true;}
     raf=requestAnimationFrame(frame);
   }
-  warmGrove(style,outfit,false,f.kind,false,f.integrated);
+  loadArt();
   root.addEventListener('click',click);
   root.addEventListener('pointerdown',pointerdown);
   root.addEventListener('lostpointercapture',pointerend);
