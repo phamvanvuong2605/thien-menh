@@ -169,3 +169,7 @@ Hắc Thiết cần cấp 2 và giá 14 linh thạch, +9 công kích và thu Ki�
 Dẫn Khí cộng `min(6, floor(phút Dẫn Khí / 5))` cho từng ngày xác nhận. Thanh Mộc nâng Lá Ngưng Lộ từ 6 lên 8–9 HP và thuốc từ 12 lên 14–15 HP. Thiết Cốt cộng 1–2 phòng ngự. Mốc thứ hai của Thanh Mộc và Thiết Cốt cần 20 phút Bế quan với công pháp tương ứng.
 
 Mỗi bậc thuần thục giảm 25 ms thu Lạc Diệp, cộng 120 ms Hộ Thể hoặc giảm 100 ms hồi Thanh Vân Bộ. Thanh Khê giảm thêm 40 ms thu Lạc Diệp. Dấu tính theo lượt thắng và ngày, số dấu cần cho bốn mốc tiếp theo là 1, 2, 4, 6. Khai Mạch tăng 1 phòng ngự mỗi bậc từ Trung kỳ. Hậu kỳ và Viên mãn mỗi bậc cộng thêm 1 công kích. Tác dụng trên bãi thử riêng tiếp tục dùng các kịch bản đối chứng đã có.
+
+## Đường tu 0.4.0
+
+Thước đo chính là số lần thiết lập và tận dụng cửa sổ chiến thuật. Kiếm Thế chỉ cộng vào một điểm chạm. Băng Lôi dựa vào cùng đối thủ và tính kháng sau khi cộng thời lượng, đổi phần làm chậm còn lại lấy một lần choáng dài hơn. Hộ Thể Phản Kích chỉ mở khi hấp thụ sát thương đúng nhịp và chỉ trả lên đối thủ đó. Cả ba dùng chi phí võ học sẵn có. [Quy tắc và số đo 18 lượt](CULTIVATION_PATHS.md)

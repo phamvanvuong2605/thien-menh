@@ -1,3 +1,4 @@
+import {validPaths} from './cultivation-paths.js';
 import {validChronicle} from './exploration.js';
 import {foundationOf,pinLegacyStage,validRealm} from './realms.js';
 import {knowsMartial,validMartial} from './martial.js';
@@ -22,6 +23,7 @@ export const PRE_COMBAT_BACKUP=SAVE_KEY+'.pre-combat-integration';
 export const PRE_DESTINY_BACKUP=SAVE_KEY+'.pre-destiny';
 export const PRE_EQUIPMENT_BACKUP=SAVE_KEY+'.pre-equipment';
 export const PRE_DAO_BACKUP=SAVE_KEY+'.pre-dao';
+export const PRE_PATHS_BACKUP=SAVE_KEY+'.pre-paths';
 const hasPlanning=state=>state.journeyWork?.length||state.tasks.some(task=>
   task.flow||task.weekStart||task.displayUnit||task.reason||['open','multi'].includes(task.horizon));
 const object=o=>o!==null && typeof o==='object' && !Array.isArray(o);
@@ -83,6 +85,7 @@ export function decode(raw) {
   requireValid(s.realm===undefined||(s.profile&&validRealm(s.realm)));
   validateJourney(s,requireValid);
   requireValid(validChronicle(s));
+  requireValid(validPaths(s));
   requireValid(validDao(s)&&Object.keys(s.dao?.practice??{}).every(id=>knowsMartial(s,id)));
   requireValid(!s.equipmentOrders?.calmJade||s.realm?.id==='qi'&&foundationOf(s).insight);
   requireValid((s.destinyUses===undefined||s.profile&&int(s.destinyUses))&&
@@ -175,6 +178,14 @@ export function write(storage,state) {
     try{before=JSON.parse(raw);decode(raw);}catch{before=null;}
     if(before?.profile&&!before.dao&&before.realm?.stage===undefined){
       try{storage.setItem(PRE_DAO_BACKUP,raw);}
+      catch(error){if(error.name!=='QuotaExceededError')throw error;}
+    }
+  }
+  if(raw!==null&&state.paths&&storage.getItem(PRE_PATHS_BACKUP)===null){
+    let before;
+    try{before=decode(raw);}catch{before=null;}
+    if(before?.profile&&!before.paths){
+      try{storage.setItem(PRE_PATHS_BACKUP,raw);}
       catch(error){if(error.name!=='QuotaExceededError')throw error;}
     }
   }

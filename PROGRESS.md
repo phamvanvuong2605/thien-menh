@@ -387,3 +387,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 - Vấn Đạo hiện cơ duyên, công pháp hiện tại, võ học phù hợp và đã gắn, chỉ số trước và sau cùng hiệu ứng đổi theo chủ tu. Nút đổi chỉ có hiệu lực ngoài trận. Lượt thử vào cùng bãi với 38 HP, 13 công kích, 4 phòng ngự, 8 tốc độ và 12 linh lực mượn cho cả ba cấu hình.
 - Tách toàn bộ thao tác ghi thưởng, tiêu hao và luyện võ khỏi lượt thử. Khi quay về sẽ mở Vấn Đạo tại vị trí cũ. Thanh đối thủ đánh dấu riêng kẻ có thể bị Hộ Thể Phản Kích.
+
+## Mốc E · Đối chiếu và phát hành
+
+- Cả 183 bài kiểm thử đạt với múi giờ mặc định và Asia/Bangkok. Bộ mới kiểm tra điều kiện học từ cơ duyên, đổi chủ tu sau tải lại, điểm chạm thật, kết thúc lượt thử và đối chiếu nguyên văn bản lưu trước và sau.
+- Mô phỏng 18 lượt với cùng ngân sách, ba chiến thuật và đối chứng tắt chủ tu. Các lượt dùng Tuần rừng, Tinh Anh và Vương. Bản đối chứng chuyển động `node tools/grove-benchmark.js` cho kết quả trùng bản 0.3.9. [Số đo và hướng dẫn chạy lại](CULTIVATION_PATHS.md)
+- `npm run build` thành công. Sites Preview hết thời gian chờ mở cổng chuyển tiếp 4173. Chưa xác minh bố cục, hoạt ảnh hoặc điều khiển tay trên Chrome hay điện thoại thật.

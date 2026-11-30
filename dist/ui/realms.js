@@ -1,3 +1,4 @@
+import {pathLessonPrompt} from './cultivation-paths.js';
 import {realmInsights} from '../game/content.js';
 import {realmProgress,realmStats,realmThresholds} from '../game/realms.js';
 import {icon} from './art.js';
@@ -50,12 +51,12 @@ export function realmRite(s,opening=false){
   }
   if(p.record){
     const learned=!!p.record.traceAt;
-    return '<section class="realm-dialog"><span class="eyebrow">LINH THỤ BẠCH HOA</span><h2>Dấu mạch Bạch Hoa</h2>'+
+    return '<section class="realm-dialog" data-path-site="baihoa"><span class="eyebrow">LINH THỤ BẠCH HOA</span><h2>Dấu mạch Bạch Hoa</h2>'+
       '<p>Người giữ đèn khẽ gạt cánh hoa trên bia đá. “Ngươi đã nghe được mạch khí dưới rễ. Hãy nhìn kỹ đường sương đọng.”</p>'+
       '<p>Vết sương chỉ về phía rặng trúc, nơi linh khí kết tinh vào rạng sáng. Ghi lại dấu mạch để có thể lĩnh ngộ Hàn Băng Quyết trong Võ học.</p>'+
       '<div class="row-actions">'+(learned?
         button('Tĩnh tu dẫn khí','realm-focus','class="primary"')+
-        button('Mở Võ học','realm-martial'):
+        button('Mở Võ học','realm-martial')+pathLessonPrompt(s,'spell'):
         button('Ghi dấu mạch','realmTrace','class="primary"'))+
       button('Rời gốc cây','close')+'</div></section>';
   }

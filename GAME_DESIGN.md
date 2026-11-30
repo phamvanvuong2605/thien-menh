@@ -159,3 +159,7 @@ Sạp của Lâm bán Thanh Y, Đào rèn Hắc Thiết và dùng nguyên liệu
 Công pháp thay đổi cách nhân vật vận dụng thành quả đang có. Dẫn Khí hỗ trợ căn cơ, Thanh Mộc tận dụng vật phẩm hồi phục và Thiết Cốt hỗ trợ chịu đòn. NPC và tàn quyển mở đường học, hồ sơ cho chọn một công pháp. Bế quan khóa lựa chọn từ đầu phiên và ghi tu vi khi thời gian được xác nhận. Người chơi giữ tu vi đã ghi khi đổi sang lối khác.
 
 Luyện võ đòi hỏi hành động có tác dụng trong tình huống chiến đấu. Dấu luyện theo ngày và dấu cảm ngộ khóa vào dữ liệu chiến thắng hoặc kỳ ngộ. Khai Mạch xét công pháp, Dấu mạch, tu vi và các bậc thuần thục theo giai đoạn. Bậc đã đạt lưu riêng với chỉ số căn cơ hiện tại. [Báo cáo 0.3.9](RELEASE_0.3.9.md)
+
+## Vấn Đạo 0.4.0
+
+Đường tu trưởng thành qua cơ duyên và được chọn trong hồ sơ sau khi lĩnh ngộ. Mỗi chủ tu đem một lựa chọn chiến thuật vào Thanh Trúc Lâm. Người chơi vẫn phối hợp công pháp, võ học và trang bị đã có. [Điều kiện và quy tắc ba đạo](CULTIVATION_PATHS.md)

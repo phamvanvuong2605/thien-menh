@@ -1,3 +1,4 @@
+import {pathWardContact} from './grove-paths.js';
 import {groveAttackPatterns,groveEnemies,groveSkills} from './content.js';
 import {clearGroveLine,direction,metric,stepGrove,vector} from './grove-map.js';
 import {expireStatuses,movementFactor,statusTime} from './grove-status.js';
@@ -62,7 +63,10 @@ function contact(field,foe,enemy,wind,bonus,reached=true){
   hero.hp=Math.max(0,hero.hp-amount);hero.hit=time+.17;
   if(field.integrated)hero.hitUntil=time+.17;
   tell(field,'hurt',hero,{amount,heavy:wind.heavy&&!guarded});
-  if(guarded)tell(field,'ward-hit',hero,{amount:power-amount});
+  if(guarded){
+    tell(field,'ward-hit',hero,{amount:power-amount});
+    pathWardContact(field,foe,power-amount);
+  }
   if(field.integrated&&guarded&&power>amount)field.masteryProofs?.add('ward');
   if(!hero.hp){hero.fallenAt=time;field.outcome='defeat';tell(field,'fallen',hero);}
   return true;

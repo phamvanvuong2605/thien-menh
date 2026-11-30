@@ -1,4 +1,4 @@
-# Tổng quan hệ thống Thiên Mệnh 0.3.9
+# Tổng quan hệ thống Thiên Mệnh 0.4.0
 
 | Hệ thống | Trạng thái | Chức năng đã hoạt động | Khoảng trống | Ưu tiên tiếp theo | Phụ thuộc |
 | --- | --- | --- | --- | --- | --- |
@@ -9,6 +9,7 @@
 | Túi đồ | Hoạt động ở phạm vi khởi nguyên | Lọc, sắp xếp, xem nguồn và chênh lệch. Tách nguyên liệu, thuốc, linh dược, đồ cơ duyên và pháp bảo | Kho và phân nhóm khi có thêm vật phẩm | Thấp | Phần thưởng, chế tác |
 | Võ học | Hoạt động | Bảy võ học, gán ô và năm bậc thuần thục cho Lạc Diệp, Hộ Thể, Thanh Vân Bộ | Nguồn rèn luyện theo các chiêu khác | Trung bình | Cơ duyên, tiến trình, chiến đấu |
 | Công pháp | Hoạt động ở phạm vi khởi nguyên | Dẫn Khí, Thanh Mộc và Thiết Cốt có nguồn học, lựa chọn vận chuyển và tác dụng riêng | Liên kết sâu với luyện đan và luyện khí | Cao | Thiên Địa Ký, tập trung, cảnh giới |
+| Đường tu | Hoạt động trong ba đạo | Kiếm Thế, Băng Lôi và Hộ Thể Phản Kích. Một đạo chủ tu, so sánh trước khi chọn và Thử đạo không ghi vào tiến trình | Chuyên tinh, kiêm tu nâng cao và ba đạo tiếp theo | Trung bình | Cơ duyên, công pháp, võ học, chiến đấu |
 | Chiến đấu | Hoạt động | Bãi trúc 120 Hz, ải theo lượt, tự chiến, lưu tiêu hao, vũ khí có nhịp riêng | Hoạt ảnh và số đo điện thoại | Trung bình | Trang bị, võ học, tài nguyên |
 | Khám phá | Hoạt động | Hai khu vực, va chạm, lối dạo an toàn, điểm mới theo đường hiện có | Chiều sâu tương tác ở các điểm cũ | Trung bình | Địa hình, Thiên Địa Ký |
 | Cơ duyên và nhân quả | Hoạt động ở phạm vi khởi nguyên | Tám sự kiện mới, lựa chọn, chờ, thu hoạch theo ngày, hai tuyến nhân quả có tiếp nối và Thủy Tức từ bản cũ | Theo dõi hậu quả dài hơn qua nhiều giai đoạn | Trung bình | Khám phá, NPC, lưu trữ |

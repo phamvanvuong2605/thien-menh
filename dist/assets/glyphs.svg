@@ -137,4 +137,24 @@
     <path d="M8 10V7a4 4 0 0 1 8 0v3m3 0v10H5V10Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <path d="M12 13v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
   </symbol>
+
+  <symbol id="path-sword" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 15 17 4l4-1-1 4L9 18m-5-5 7 7m-7 0 3-3M4 10l5-6m5 15 5-4"/>
+      <path d="m11 13 7-7M2 17l1 1m4 3 1 1" opacity=".55"/>
+    </g>
+  </symbol>
+  <symbol id="path-spell" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2 4 6v12l8 4 8-4V6z"/>
+      <path d="m13 5-5 8h4l-1 6 5-8h-4zM3 9h3M3 15h3m12-6h3m-3 6h3"/>
+    </g>
+  </symbol>
+  <symbol id="path-body" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3c3 2 5 3 8 3v7c0 4-4 7-8 9-4-2-8-5-8-9V6c3 0 5-1 8-3Z"/>
+      <path d="m7 11 5 4 5-4m-8-2 3 2 3-2m-3 6v4"/>
+      <path d="M2 8v4m20-4v4" opacity=".55"/>
+    </g>
+  </symbol>
 </svg>

@@ -1,5 +1,6 @@
 import {applyExploration,explorationActions} from './exploration.js';
 import {applyRealm,pinLegacyStage,realmActions} from './realms.js';
+import {applyPath,pathActions} from './cultivation-paths.js';
 import {applyDao,daoActions} from './dao.js';
 import {applyMartial,martialActions} from './martial.js';
 import {applyGrove,groveActions} from './grove-ledger.js';
@@ -42,11 +43,12 @@ export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
     if(message)journal(s,d,message);
     return {state:s,message};
   }
-  if(realmActions.has(type)||groveActions.has(type)||martialActions.has(type)||explorationActions.has(type)||daoActions.has(type)){
+  if(realmActions.has(type)||groveActions.has(type)||martialActions.has(type)||explorationActions.has(type)||daoActions.has(type)||pathActions.has(type)){
     if(realmActions.has(type))message=applyRealm(s,action,d);
     else if(martialActions.has(type))message=applyMartial(s,action);
     else if(groveActions.has(type))message=applyGrove(s,action,d,id);
     else if(daoActions.has(type))message=applyDao(s,action);
+    else if(pathActions.has(type))message=applyPath(s,action);
     else message=applyExploration(s,action,d);
     if(message===null)return {state:original,message:''};
     if(message)journal(s,d,message);

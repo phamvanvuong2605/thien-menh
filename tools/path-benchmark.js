@@ -1,0 +1,72 @@
+import {pathTrialStats} from '../game/cultivation-paths.js';
+import {canUseGrove,createGroveFight,nextGroveStrike,stepGroveFight,takeGroveEvents,targetGrove,useGrove} from '../game/grove.js';
+import {clearGroveLine,direction,metric,vector} from '../game/grove-map.js';
+import {statusTime} from '../game/grove-status.js';
+import {inThreat} from '../game/grove-threat.js';
+
+const dt=1/120,maxTime=100;
+const idle={x:0,y:0};
+const round=n=>Number(n.toFixed(2));
+function decision(f,style){
+  const {hero,time}=f;
+  const alive=f.foes.filter(foe=>foe.hp).sort((a,b)=>metric(a,hero)-metric(b,hero));
+  const foe=alive[0],distance=metric(hero,foe),toward=direction(hero,foe);
+  const danger=alive.find(e=>e.wind&&e.wind.start+e.wind.marks[e.wind.index]-time>=0&&
+    e.wind.start+e.wind.marks[e.wind.index]-time<.112&&
+    (inThreat(e.wind,hero)||e.wind.shape==='circle'&&metric(e.wind.landing??e,hero)<e.wind.radius+12));
+  targetGrove(f,foe.id);
+  const use=(id,heading,aim)=>canUseGrove(f,id,aim)&&useGrove(f,id,heading,aim);
+  if(danger){
+    if((style==='body'||!canUseGrove(f,'dash'))&&use('ward'))return idle;
+    if(!statusTime(hero,'ward',time)&&use('dash',direction(danger,hero)))return idle;
+  }
+  if(hero.action||hero.dash||hero.hitUntil>time)return idle;
+  if(style==='spell'&&clearGroveLine(hero,foe)&&distance<305){
+    if(statusTime(foe,'slow',time)&&foe.wind?.interruptible!==false&&use('thunder',idle,foe))return idle;
+    if(hero.spirit>=5&&(hero.cooldown.thunder??0)<=time+.7&&!statusTime(foe,'slow',time)&&use('frost',idle,foe))return idle;
+    if(hero.spirit>=5&&distance<105&&(hero.cooldown.frost??0)<=time+.8&&(hero.cooldown.thunder??0)<=time+.8)return direction(foe,hero);
+  }
+  if(style==='sword'&&f.path?.until>time&&(distance<119&&use('leaf')||distance>=119&&distance<340&&use('gale')))return idle;
+  const reaches=[64,69,74];
+  if(distance<=reaches[nextGroveStrike(f)]&&clearGroveLine(hero,foe)&&use('strike'))return idle;
+  if(!clearGroveLine(hero,foe)){
+    const side=hero.x<650?1:-1;
+    return vector(toward.x-side*toward.y*.85,toward.y+side*toward.x*.85);
+  }
+  return toward;
+}
+
+function run(kind,style,enabled){
+  const stats=pathTrialStats(style);
+  const f=createGroveFight({...stats,path:enabled?style:''},kind);
+  const defeats={},effects={};
+  const totalHp=f.foes.reduce((sum,foe)=>sum+foe.hp,0);
+  let damage=0,hurt=0,prevented=0,stun=0,slow=0,withoutAction=0,longestStun=0,minSpirit=f.hero.spirit;
+  while(f.time<maxTime&&!f.outcome){
+    const heading=decision(f,style);
+    stepGroveFight(f,dt,heading);
+    const hasStun=f.foes.some(foe=>foe.hp&&statusTime(foe,'stun',f.time));
+    withoutAction=hasStun?withoutAction+dt:0;
+    longestStun=Math.max(longestStun,withoutAction);
+    for(const foe of f.foes){
+      if(!foe.hp)continue;
+      if(statusTime(foe,'stun',f.time))stun+=dt;
+      if(statusTime(foe,'slow',f.time))slow+=dt;
+    }
+    minSpirit=Math.min(minSpirit,f.hero.spirit);
+    for(const event of takeGroveEvents(f)){
+      if(event.kind==='hit')damage+=event.amount;
+      if(event.kind==='hurt')hurt+=event.amount;
+      if(event.kind==='ward-hit')prevented+=event.amount;
+      if(event.kind==='defeat')defeats[event.id]=round(f.time);
+      if(event.kind==='path-hit'||event.kind==='path-ready')effects[event.kind]=(effects[event.kind]??0)+1;
+    }
+  }
+  return {kind,style,enabled,outcome:f.outcome||'timeout',seconds:round(f.time),defeats,dps:round((totalHp-f.foes.reduce((sum,foe)=>sum+foe.hp,0))/f.time),
+    damage,hp:f.hero.hp,hurt,prevented,spent:stats.spirit-f.hero.spirit,minSpirit,
+    stun:round(stun),slow:round(slow),longestStun:round(longestStun),effects};
+}
+const runs=['patrol','elite','king'].flatMap(kind=>['sword','spell','body'].flatMap(style=>[false,true].map(enabled=>run(kind,style,enabled))));
+if(process.argv.includes('--json'))console.log(JSON.stringify(runs,null,2));
+else console.table(runs.map(row=>({...row,defeats:Object.entries(row.defeats).map(entry=>entry.join(' ')).join(', '),
+  effects:(row.effects['path-ready']??0)+' / '+(row.effects['path-hit']??0)})));

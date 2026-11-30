@@ -107,3 +107,7 @@
 ## 0.3.9 · Công pháp
 
 - Ba biểu tượng Dẫn Khí, Thanh Mộc và Thiết Cốt được vẽ riêng bằng SVG trong `assets/glyphs.svg`. Nghi thức Khai Mạch dùng lại cảnh Bạch Hoa và hiệu ứng từ Ngộ Linh.
+
+## 0.4.0 · Vấn Đạo
+
+- Ba huy hiệu đường tu được vẽ riêng trong `assets/glyphs.svg`. Vệt kiếm, nét băng lôi và dấu hộ thể dùng nét Canvas tự tạo. Cảnh và động tác nền dùng tài sản của những phiên trước.

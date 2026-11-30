@@ -146,3 +146,9 @@ Tới **Sạp hàng** để mua Thanh Y hoặc **Lò rèn** để mua Hắc Thi�
 Mở **Nhân vật → Công pháp**, hoặc hỏi Người giữ đèn về Dẫn Khí Quyết. Đọc điều kiện học, chọn công pháp rồi vận chuyển trước khi Bế quan hoặc xuất phát. **Võ học** hiện dấu luyện và hiệu ứng từng bậc. Sau Ngộ Linh, mở **Cảnh giới → Mở nghi thức Khai Mạch** để xem điều kiện bậc tiếp theo.
 
 [Cách chơi và nghiệm thu 0.3.9](RELEASE_0.3.9.md) · [Nguyên tắc dự án](PROJECT_RULES.md) · [Trạng thái dự án](PROJECT_STATE.md)
+
+## Vấn Đạo 0.4.0
+
+Mở **Hồ sơ nhân vật → Vấn Đạo**. Có thể thử Kiếm đạo, Pháp đạo hoặc Thể đạo bằng đồ mượn ngay từ đầu. Theo manh mối của mỗi đạo để lĩnh ngộ, rồi chuyển chủ tu khi đã rời trận. Tiến trình tu luyện, công pháp và võ học đã học dùng tiếp từ bản lưu hiện tại.
+
+[Cách lĩnh ngộ, dùng chiêu và đối chiếu ba cấu hình](CULTIVATION_PATHS.md)

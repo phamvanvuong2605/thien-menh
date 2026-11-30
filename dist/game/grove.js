@@ -1,3 +1,4 @@
+import {pathDamage,pathRuntime,pathStorm,pathSwordContact} from './grove-paths.js';
 import {enemyTurn} from './grove-ai.js';
 import {driveGrove,plantGrove} from './grove-kinematics.js';
 import {applyStatus,expireStatuses,statusTime} from './grove-status.js';
@@ -18,7 +19,7 @@ export const groveStrikeRecovery=(recovery,speed,modifier=0)=>Math.max(.20,recov
 export function createGroveFight(stats,kind='patrol'){
   const integrated=stats.groveIntegrated===true;
   return {
-    kind,integrated,stability:integrated,polish:integrated,time:0,outcome:'',target:'',auto:false,projectiles:[],events:[],footfalls:[],masteryProofs:new Set(),
+    kind,path:pathRuntime(stats.path),integrated,stability:integrated,polish:integrated,time:0,outcome:'',target:'',auto:false,projectiles:[],events:[],footfalls:[],masteryProofs:new Set(),
     hero:{id:'hero',...groveStart,hp:integrated?(stats.currentHp??stats.hp):stats.hp,maxHp:stats.hp,attack:stats.attack,defense:stats.defense,speed:stats.speed,
       maxSpirit:stats.maxSpirit??stats.spirit,skills:stats.skills,strikeRecovery:stats.strikeRecovery??0,moveBonus:stats.moveBonus??0,stride:[78,108],hurt:11,
       radius:13,spirit:stats.spirit,wardBonus:(stats.wardBonus??0)+(stats.martialBenefits?.wardDuration??0),martialBenefits:stats.martialBenefits,
@@ -132,6 +133,7 @@ export function useGrove(f,id,input=calm,aim,{pending=false}={}){
     else h.face=face;
     effect(f,'dash',h);
   }else if(id==='ward'){
+    h.wardCastAt=f.time;
     applyStatus(h,'ward',f.time,skill.duration+h.wardBonus);effect(f,'ward',h);
   }else{
     const point=groveCastPoint(f,id,aim);
@@ -186,18 +188,20 @@ function swordImpact(f,a){
   const targets=alive(f).filter(body=>shapes?duelContact(h,shapes,body):inSwordArc(h,body,swing,f.reconstruct));
   const hits=cleave?targets:[targets.find(foe=>foe.id===f.target)??nearer(h,targets)].filter(Boolean);
   if(f.integrated&&cleave&&hits.length)f.masteryProofs.add('leaf');
+  let countered=false;
   for(const [index,foe] of hits.entries()){
     const counter=h.counter>f.time&&(f.integrated?h.counterTarget===foe.id:index===0);
-    if(counter){h.counter=0;effect(f,'counter',foe,{amount:4});}
+    if(counter){h.counter=0;countered=true;effect(f,'counter',foe,{amount:4});}
     const exposed=f.integrated&&groveExposed(foe,f.time);
     if(exposed&&!groveEnemies[foe.id].guard){
       foe.exposed=0;
       if(!counter)effect(f,'counter',foe,{amount:duelPolish.stepCounterBonus});
     }
     const stepBonus=exposed&&!groveEnemies[foe.id].guard&&!counter?duelPolish.stepCounterBonus:0;
-    hitFoe(f,foe,damage(h.attack+(a.spec?.bonus??swing.bonus)+(counter?4:stepBonus),groveEnemies[foe.id].defense),
+    hitFoe(f,foe,damage(h.attack+(a.spec?.bonus??swing.bonus)+(counter?4:stepBonus)+pathDamage(f,foe,a.id),groveEnemies[foe.id].defense),
       cleave||a.index===2||counter,counter);
   }
+  if(!cleave)pathSwordContact(f,a.index,hits.length>0,countered);
 }
 function groundImpact(f,a){
   const skill=groveSkills[a.id],point=a.point;
@@ -206,7 +210,7 @@ function groundImpact(f,a){
     if(metric(point,foe)>skill.radius+foe.radius*.20||!clearGroveLine(point,foe))continue;
     const enemy=groveEnemies[foe.id];
     if(skill.stun&&foe.wind?.interruptible!==false){
-      const end=applyStatus(foe,'stun',f.time,skill.stun*enemy.stunScale);
+      const end=applyStatus(foe,'stun',f.time,(skill.stun+pathStorm(f,foe,enemy))*enemy.stunScale);
       if(foe.wind)effect(f,'interrupt',foe);
       stopGroveAttack(foe);foe.retreatUntil=0;foe.move=false;
       foe.ready=Math.max(foe.ready,end+.18);
@@ -247,7 +251,7 @@ function fly(f,dt){
       const foe=nearer(shot,alive(f).filter(body=>f.integrated?
         hurtDiscs(body).some(disc=>metric(shot,disc)<disc.radius+8):metric(shot,body)<body.radius+8));
       if(foe){
-        hitFoe(f,foe,damage(f.hero.attack+groveSkills.gale.bonus,groveEnemies[foe.id].defense));
+        hitFoe(f,foe,damage(f.hero.attack+groveSkills.gale.bonus+pathDamage(f,foe,'gale'),groveEnemies[foe.id].defense));
         shot.impact=true;
         shot.range=0;
       }

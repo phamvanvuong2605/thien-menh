@@ -1,4 +1,4 @@
-# Trạng thái dự án Thiên Mệnh 0.3.9
+# Trạng thái dự án Thiên Mệnh 0.4.0
 
 ## Kiến trúc hiện tại
 
@@ -13,12 +13,13 @@
 | Chiến đấu | Tuần rừng, Tinh Anh, Vương, trận theo lượt và luyện tập. Bãi thử dùng hồ sơ riêng trong bộ nhớ. |
 | Trang bị | Chín món, năm ô, vũ khí nhanh hoặc nặng, giày, y phục và Tĩnh Vân Ngọc. Lò rèn, sạp và Khu tu luyện nối với vật phẩm thật. |
 | Tu đạo | Phân biệt EXP, tu vi và linh lực. Ba công pháp, ba võ học có độ thuần thục và ba nghi thức Khai Mạch sau Ngộ Linh. Sổ hành trình ghi mốc. |
-| Dữ liệu | Bản lưu 0.3.8 đọc trực tiếp. Bậc Luyện Khí đã hiện trong 0.3.8 được ghi lại trước khi áp dụng cách đột phá mới. |
+| Đường tu | Kiếm, Pháp, Thể có nguồn lĩnh ngộ, một đạo chủ tu, võ học và trang bị tương thích. Vấn Đạo có xem trước và lượt thử cùng chỉ số mượn. |
+| Dữ liệu | Bản lưu 0.3.9 đọc trực tiếp, có bản sao trước lần lĩnh ngộ đạo đầu tiên. Bậc Luyện Khí đã hiện trong 0.3.8 được ghi lại trước khi áp dụng cách đột phá mới. |
 
 ## Việc còn theo dõi
 
 - Atlas vũ khí chiến đấu vẫn dùng chung. Ngoại hình và trang phục có độ phủ hoạt ảnh khác nhau.
 - Hồi quy chiến đấu kiểm soát nhịp bước cố định và va chạm. Cảm giác điều khiển tay, cảm ứng và hiệu năng trên điện thoại thật cần thêm nghiệm thu.
-- Trúc Cơ thuộc lộ trình. Giai đoạn 0.3.10 nên ưu tiên nối nguyên liệu, luyện đan và luyện khí với các công pháp đang hoạt động.
+- Trúc Cơ thuộc lộ trình. Hồn đạo, Trận đạo, Ngự thú đạo và chuyên tinh đi theo lộ trình đường tu.
 
 [Nguyên tắc phát triển](PROJECT_RULES.md) · [Bảng tổng quan hệ thống](SYSTEMS.md) · [Lộ trình](ROADMAP.md) · [Lịch sử cập nhật](CHANGELOG.md)
