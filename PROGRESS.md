@@ -464,6 +464,6 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 ## Development Infrastructure 1.0
 
-- Chuẩn hóa ba Skill dự án, luồng Pull Request vào `develop` và GitHub Actions cho kiểm thử, bản dựng và đường dẫn tài sản. [Quy trình phát triển](DEVELOPMENT_WORKFLOW.md)
+- Chuẩn hóa ba Skill dự án, luồng Pull Request vào `develop` và GitHub Actions cho cài đặt, kiểm thử và bản dựng. Kiểm tra đường dẫn tài sản chạy riêng khi cần. [Quy trình phát triển](DEVELOPMENT_WORKFLOW.md)
 - Bản clone sạch trên Debian với Node.js 24 đạt 189/189 kiểm thử và dựng lại game từ nguồn. Đã kiểm tra 148 đường dẫn ở nguồn và bản dựng, gồm thử loại một atlas GR khỏi nguồn và một biểu tượng khỏi `dist/` để xác nhận phát hiện lỗi.
 - Chromium 156 đã thao tác trên bản dựng cục bộ với hồ sơ tạm. Luồng tạo hồ sơ, ghi mục tiêu, đi trong làng, né trong Thử Kiếm đạo, quay về và nạp lại đạt. Chưa kiểm tra thiết bị thật trong phiên hạ tầng.
