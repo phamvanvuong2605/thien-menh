@@ -403,3 +403,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 - HUD và bộ điều khiển dùng cùng thông số cấu hình trận. Thử đạo chọn lại Tuần rừng, Tinh Anh hoặc Vương ở Vấn Đạo và nhận chung cảnh đồ họa, bộ nạp, renderer, camera, AI, điều khiển và va chạm của trận chính.
 - Kiểm thử DOM và lệnh vẽ Canvas xác nhận nền và cả bốn quái đi qua đường vẽ chung. Kết thúc lượt chính về làng. Rời ba lượt thử giữ đối thủ đã chọn và bản lưu nguyên văn.
+
+## Mốc C · Tín hiệu chiến đấu
+
+- Kiếm đạo có ba dấu liên kích, bộ đếm Kiếm Thế và viền kỹ năng có thể tiêu thế. Pháp đạo đổi nhãn sang Choáng Băng Lôi ngay trên mục tiêu khi cộng hưởng thành công. Thể đạo hiện sát thương đã chặn, đánh dấu kẻ tấn công trên đất và HUD, rồi báo khi trả đòn trúng.
+- Kiểm thử cơ chế đường tu và biểu tượng đạt. Phần hiệu ứng chỉ phản ánh các lần chạm đã được engine xác nhận. Ngưỡng sát thương, chi phí, thời điểm chạm và va chạm giữ các thông số 0.4.0.

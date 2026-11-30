@@ -18,6 +18,11 @@ export function duelFootprint(ctx,shape){
 export function groundMarks(ctx,f,sample=foe=>foe){
   for(const foe of f.foes){
     if(!foe.hp)continue;
+    if(f.path?.id==='body'&&f.path.until>f.time&&f.path.target===foe.id){
+      const {x,y}=sample(foe),radius=foe.radius+15;
+      ctx.beginPath();ctx.ellipse(x,y,radius,radius*.43,0,.15,Math.PI-.15);
+      ctx.strokeStyle='#ebc486';ctx.lineWidth=2.6;ctx.stroke();
+    }
     if(f.target===foe.id){
       const {x,y}=sample(foe);
       ctx.beginPath();ctx.ellipse(x,y,foe.radius+9,foe.radius*.40,0,0,Math.PI*2);

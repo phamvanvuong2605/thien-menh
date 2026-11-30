@@ -210,7 +210,9 @@ function groundImpact(f,a){
     if(metric(point,foe)>skill.radius+foe.radius*.20||!clearGroveLine(point,foe))continue;
     const enemy=groveEnemies[foe.id];
     if(skill.stun&&foe.wind?.interruptible!==false){
-      const end=applyStatus(foe,'stun',f.time,(skill.stun+pathStorm(f,foe,enemy))*enemy.stunScale);
+      const resonance=pathStorm(f,foe,enemy);
+      const end=applyStatus(foe,'stun',f.time,(skill.stun+resonance)*enemy.stunScale);
+      if(resonance)foe.pathStunUntil=end;
       if(foe.wind)effect(f,'interrupt',foe);
       stopGroveAttack(foe);foe.retreatUntil=0;foe.move=false;
       foe.ready=Math.max(foe.ready,end+.18);

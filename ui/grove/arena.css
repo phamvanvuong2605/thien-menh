@@ -105,3 +105,12 @@
 .arena-loading progress{width:100%;height:.65rem}
 .arena-loading .row-actions{margin-top:.8rem}
 .grove-combat:not([data-art="ready"]) :is(.arena-player,.arena-foes,.arena-utility,.arena-touch,.arena-dock){visibility:hidden}
+
+.arena-chain{display:flex;align-items:center;gap:.32rem;color:#d4e4da;font-size:.66rem;white-space:nowrap}
+.arena-chain span[aria-hidden]{display:flex;gap:2px}
+.arena-chain i{display:block;width:.34rem;height:.18rem;border-radius:4px;background:#aec7bc55}
+.arena-chain:is([data-hits="1"],[data-hits="2"],[data-hits="3"]) i:first-child,
+.arena-chain:is([data-hits="2"],[data-hits="3"]) i:nth-child(2),
+.arena-chain[data-hits="3"] i:last-child{background:#ceffe7}
+.arena-skills .arena-slot[data-path-primed="true"]{border-color:#eace94;box-shadow:inset 0 0 0 1px #eace9475}
+.grove-world .grove-condition[data-resonance="true"]{color:#c5e4ff}

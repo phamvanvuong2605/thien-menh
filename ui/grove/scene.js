@@ -1,7 +1,7 @@
 import {createCombatClock} from './combat-clock.js';
 import {autoLimit,planGroveSkill} from '../../game/grove-auto.js';
 import {statusTime} from '../../game/grove-status.js';
-import {cultivationTracks,groveEnemies,groveSkills} from '../../game/content.js';
+import {cultivationTracks,groveEnemies,groveSkills,groveStatuses} from '../../game/content.js';
 import {canBufferGrove,canUseGrove,createGroveFight,cycleGroveTarget,groveCastPoint,groveExposed,groveGuarded,queueGroveStrike,settleGroveCast,stepGroveFight,takeGroveEvents,targetGrove,useGrove} from '../../game/grove.js';
 import {drawGrove,groveCamera,warmGrove} from './paint.js';
 import {createCombatEffects} from './fx-pool.js';
@@ -45,7 +45,7 @@ export function mountGrove(root,options){
   const canvas=display('canvas'),ctx=canvas.getContext('2d');
   if(!ctx)throw Error('Trình duyệt chưa mở được khung chiến đấu Canvas.');
   const effectFields=area=>Array.from(area.querySelectorAll('[data-grove-effect]'),tag=>
-    ({tag,label:tag.querySelector('small'),id:tag.dataset.groveEffect}));
+    ({tag,label:tag.querySelector('small'),name:tag.querySelector('[data-grove-effect-name]'),id:tag.dataset.groveEffect}));
   const buttons=Array.from(root.querySelectorAll('[data-grove-skill]'),button=>
     ({button,id:button.dataset.groveSkill,label:button.querySelector('[data-grove-cooldown]')}));
   const targets=Array.from(root.querySelectorAll('[data-grove-target]'),button=>({
@@ -54,6 +54,7 @@ export function mountGrove(root,options){
   }));
   const loading=display('loading'),loadStatus=display('load-status'),loadProgress=display('load-progress'),retry=display('retry');
   const heroEffects=effectFields(display('hero-effects'));
+  const chain=display('chain'),chainCount=display('chain-count');
   const pathLabel=display('path'),track=cultivationTracks[f.path?.id];
   const auto=display('auto'),hp=display('hp'),health=display('health'),spirit=display('spirit');
   const spiritBar=display('spirit-bar'),autoLabel=auto.querySelector('span'),help=root.querySelector('.arena-help');
@@ -266,10 +267,15 @@ export function mountGrove(root,options){
   }
   function pointerend(event){input.release(event.pointerId,event.type);}
   function updateStatuses(fields,unit){
-    for(const {tag,label,id} of fields){
+    for(const {tag,label,name,id} of fields){
       const time=f.outcome||unit.hp===0?0:statusTime(unit,id,f.time);
       if(tag.hidden!==!time)tag.hidden=!time;
-      if(time)setText(label,time.toFixed(1)+' s');
+      if(time){
+        const resonating=id==='stun'&&unit.pathStunUntil>f.time;
+        if(id==='stun'&&tag.dataset.resonance!==String(resonating))tag.dataset.resonance=String(resonating);
+        setText(name,resonating?'Choáng Băng Lôi':groveStatuses[id].label);
+        setText(label,time.toFixed(1)+' s');
+      }
     }
   }
   function updateHud(){
@@ -277,8 +283,14 @@ export function mountGrove(root,options){
     updateStatuses(heroEffects,h);
     const remaining=pathLabel&&!f.outcome?Math.max(0,f.path.until-f.time):0;
     if(pathLabel){
-      pathLabel.dataset.ready=String(remaining>0);
+      if(pathLabel.dataset.ready!==String(remaining>0))pathLabel.dataset.ready=String(remaining>0);
       setText(pathLabel,remaining?track.cue+' · '+(Math.ceil(remaining*10)/10).toFixed(1)+' s':track.name);
+    }
+    if(chain){
+      const newChain=h.action?.id==='strike'&&h.action.index===0&&!h.action.resolved;
+      const hits=!f.outcome&&!newChain&&h.chain?.ends>=f.time?f.path.chain:0;
+      if(chain.dataset.hits!==String(hits))chain.dataset.hits=String(hits);
+      setText(chainCount,'Liên kích · '+hits+' / 3');
     }
     if(hp.value!==h.hp)hp.value=h.hp;
     setText(health,h.hp+' / '+h.maxHp);
@@ -301,7 +313,11 @@ export function mountGrove(root,options){
       const hint=foeTell(foe,f.time);
       setText(tell,marked?['Có thể phản kích',hint].filter(Boolean).join(' · '):hint);
     }
+    const primed=f.path?.id==='sword'&&remaining?['leaf','gale']:
+      f.path?.id==='body'&&remaining&&f.target===f.path.target?['strike']:[];
     for(const {button,id,label} of buttons){
+      const enhanced=String(primed.includes(id));
+      if(button.dataset.pathPrimed!==enhanced)button.dataset.pathPrimed=enhanced;
       const remaining=Math.max(0,(h.cooldown[id]??0)-f.time),move=groveSkills[id];
       const span=(id==='strike'&&h.action?.id==='strike'?h.action.end-h.action.start:move.cooldown)||1;
       const fill=Math.min(1,remaining/span);
@@ -315,7 +331,7 @@ export function mountGrove(root,options){
     }
   }
   function readEvents(){
-    let progressChanged=false;
+    let progressChanged=false,pathHint='';
     for(const event of takeGroveEvents(f)){
       effects.add(event,clock);
       const sound=sounds[event.kind];
@@ -329,10 +345,14 @@ export function mountGrove(root,options){
       if(event.kind==='counter-open')say('Đã né · Kiếm kích hoặc Lạc Diệp Trảm để phản công.');
       if(event.kind==='counter')say('Phản công trúng · +'+(event.amount??4)+' sát thương.');
       if(event.kind==='path-ready'){
-        const target=groveEnemies[f.path.target];
-        say(track.cue+' · '+(target?'Kiếm kích '+target.name+' trong '+track.duration.toLocaleString('vi')+' giây.':track.follow));
+        const target=groveEnemies[event.target];
+        if(target)pathHint='Đã chặn '+event.prevented+' · '+track.cue+' · Kiếm kích '+target.name+'.';
+        else{
+          pathHint=track.cue+' · '+track.follow;
+          play('gale',.25);
+        }
       }
-      if(event.kind==='path-hit')say(track.cue+' · '+track.confirm);
+      if(event.kind==='path-hit')pathHint=track.cue+' · '+track.confirm;
       if(event.kind==='interrupt')say('Đã cắt đòn chuẩn bị.');
       if(event.kind==='phase')say('Giai đoạn II · Vòng Chấn Sơn để hở tâm vòng.');
       if(event.kind==='auto-low')say('Đã dừng tự chiến vì sinh mệnh thấp.');
@@ -352,6 +372,7 @@ export function mountGrove(root,options){
       }
       back.focus({preventScroll:true});
     }
+    if(pathHint&&!f.outcome)say(pathHint);
     if(progressChanged&&(expedition||practice&&f.outcome==='victory'))void recordExpedition();
   }
   function frame(now){

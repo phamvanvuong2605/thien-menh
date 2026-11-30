@@ -4,6 +4,7 @@
 
 - Chờ tải và giải mã nền, vật thể và atlas chiến đấu trước khi nhận điều khiển. Có thể tải lại ảnh lỗi hoặc rời bãi. Bổ sung ký hiệu Hàn Băng cho ô số 7 và trạng thái Chậm.
 - Vấn Đạo cho chọn các lượt chiến đấu hiện có để thử ba đạo. HUD, bộ nạp và điều khiển dùng cấu hình chung với trận chính.
+- Hiện liên kích và đòn tiêu Kiếm Thế, nhãn Choáng Băng Lôi và đối thủ có thể bị Hộ Thể Phản Kích.
 
 ## 0.4.0 · Đường tu và xây dựng nhân vật
 

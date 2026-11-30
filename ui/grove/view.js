@@ -32,7 +32,7 @@ export function groveEntrance(s){
 
 const effectTag=id=>{
   const {label,icon:symbol}=groveStatuses[id];
-  return '<span class="grove-condition" title="'+label+'" data-grove-effect="'+id+'" hidden>'+icon(symbol)+'<span>'+label+'</span><small></small></span>';
+  return '<span class="grove-condition" title="'+label+'" data-grove-effect="'+id+'" hidden>'+icon(symbol)+'<span data-grove-effect-name>'+label+'</span><small></small></span>';
 };
 export function grove(s,trial){
   const {stats:c,martial,practice,kind,remedies}=groveSetup(s,trial);
@@ -51,7 +51,7 @@ export function grove(s,trial){
     if(!id)return '<div class="arena-slot arena-empty" aria-label="Ô '+binding+' chưa gắn võ học" title="Ô '+binding+' chưa gắn võ học">'+
       icon('martial-lock')+'<kbd>'+key+'</kbd></div>';
     const {name,icon:symbol,cost=0}=groveSkills[id];
-    const hint=name+' · '+binding+' · '+(cost?cost+' linh lực. ':'')+skillDescriptions[id];
+    const hint=name+' · '+binding+' · '+cost+' linh lực. '+skillDescriptions[id];
     return '<button type="button" class="arena-slot" data-grove-skill="'+id+'" title="'+hint+'" aria-label="'+hint+'">'+
       '<span class="arena-skill-art">'+icon(symbol)+'</span><span class="arena-cool" aria-hidden="true"></span>'+
       '<kbd>'+key+'</kbd>'+(cost?'<small class="arena-cost" aria-hidden="true">'+cost+'</small>':'')+
@@ -65,7 +65,8 @@ export function grove(s,trial){
     '<div class="arena-meter"><progress data-grove-hp value="'+c.currentHp+'" max="'+c.hp+'" aria-label="Sinh mệnh"></progress>'+
     '<span data-grove-health>'+c.currentHp+' / '+c.hp+'</span></div>'+
     '<div class="arena-meter"><progress data-grove-spirit-bar value="'+c.spirit+'" max="'+Math.max(1,c.maxSpirit)+'" aria-label="Linh lực"></progress>'+
-    '<span data-grove-spirit>'+c.spirit+'</span></div><div data-grove-hero-effects>'+effectTag('ward')+(path?'<small data-grove-path data-track="'+c.path+'" class="arena-path">'+path.name+'</small>':'')+'</div></div></div></header>'+
+    '<span data-grove-spirit>'+c.spirit+'</span></div><div data-grove-hero-effects>'+effectTag('ward')+(path?'<small data-grove-path data-track="'+c.path+'" class="arena-path">'+path.name+'</small>':'')+
+    (c.path==='sword'?'<small data-grove-chain class="arena-chain" title="Ba Kiếm kích liên tiếp phải trúng"><span data-grove-chain-count>Liên kích · 0 / 3</span><span aria-hidden="true"><i></i><i></i><i></i></span></small>':'')+'</div></div></div></header>'+
     '<div class="grove-roster arena-foes" aria-label="Chọn mục tiêu" data-arena-kind="'+kind+'">'+roster+'</div>'+
     '<div class="grove-utility arena-utility"><button type="button" data-grove-auto title="'+autoModes[(martial.auto??defaultGroveAuto).mode]+
     '" aria-pressed="false"><i></i>Tự chiến<span> Tắt</span></button><button type="button" data-grove-back>'+returnText+'</button>'+
