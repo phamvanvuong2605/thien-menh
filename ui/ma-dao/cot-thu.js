@@ -157,7 +157,7 @@ export function createCotThu({fxp,flashes,reduced,onShake,onHitstop}){
       ctx.save();ctx.globalAlpha=0.3*fade;ctx.fillStyle='#141a10';ctx.beginPath();ctx.ellipse(gx-6,gy+1,14,3,0,0,7);ctx.fill();ctx.restore();
       drawSpike(ctx,gx-Math.cos(a)*L*0.22,gy-Math.sin(a)*L*0.22,a,L,{cut:0.72,alpha:fade,spin:s.seed,ash:s.age>1.2?1:0});
     }
-    for(const b of sim.bolts){
+    for(const b of sim.bolts){if(b.ct)continue;
       let v=vis.get(b.id);if(!v)vis.set(b.id,v={trail:[],start:null,spin:hash(b.id)*6,born:sim.t});
       const p=boltScreen(b,v,sim),ang=Math.atan2(b.dy,b.dx);
       v.trail.push({x:p.x,y:p.y});if(v.trail.length>12)v.trail.shift();
@@ -175,7 +175,7 @@ export function createCotThu({fxp,flashes,reduced,onShake,onHitstop}){
         ctx.strokeStyle=`rgba(${j===3?'235,255,245':'110,245,195'},${(1-k)*0.85})`;ctx.lineWidth=j===3?2:1.2;ctx.beginPath();ctx.moveTo(Math.cos(a)*r0,Math.sin(a)*r0);ctx.lineTo(Math.cos(a)*r1,Math.sin(a)*r1);ctx.stroke();}
       ctx.scale(0.5,1);ctx.beginPath();ctx.arc(0,0,6+k*20,0,7);ctx.strokeStyle=`rgba(160,255,220,${(1-k)*0.6})`;ctx.lineWidth=1.5;ctx.stroke();
       ctx.restore();}
-    for(const b of sim.bolts){const v=vis.get(b.id);if(!v||v.trail.length<2)continue;
+    for(const b of sim.bolts){if(b.ct)continue;const v=vis.get(b.id);if(!v||v.trail.length<2)continue;
       const tr=v.trail,ang=Math.atan2(b.dy,b.dx),nx=-Math.sin(ang),ny=Math.cos(ang);
       // dải hồn khí thuôn, lõi trắng
       for(const [wid,col] of [[5,'rgba(70,220,160,'],[2,'rgba(230,255,245,']]){

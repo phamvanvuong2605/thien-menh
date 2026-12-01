@@ -166,6 +166,20 @@ Khớp xương game đang dùng (theo khung tranh nguồn 770 × 672, Claude s�
 1. **Tư thế P11 "Phóng Thứ"** (nên có): khung 1254 × 1254 như P1. Tay trái vung thẳng về phía trước bên phải màn hình, ngang vai, các ngón xòe, cổ tay bật. Thân xoay theo, tà áo hất ra sau, kiếm thấp ở tay phải. Không lửa, không mũi xương. P6 hiện dùng tạm có lòng bàn tay ngửa, đọc thành "dâng" hơn là "phóng".
 2. **Mũi Cốt Thứ** (tùy chọn): `cot-thu/mui.png` 512 × 96, mũi quay phải, tâm tại (256, 48). Xương ngà, 3–4 gai ngược so le, đuôi tước xơ. Sáng đối xứng theo trục vì mũi xoay tự do. Nền trong suốt, không lửa. Kèm `cot-thu/mui-gay.png` gồm 6 mảnh vỡ, mỗi mảnh ô 96 × 96. Game sẽ thay hình thủ tục và giữ nguyên quỹ đạo và hiệu ứng.
 
+### I.5 Cốt Thứ: tài sản chuyên biệt cho Hư Không Ngự Cốt (MD2a.1)
+
+MD2a.1 không dùng P5/P6/P11 cho Cốt Thứ; Đạo Nhân giữ P1. Mọi hình hiện là thủ tục. Nếu muốn thay bằng hình vẽ tay, cần các tấm sau (nền trong suốt, mũi quay phải, sáng từ trên phải như `bone-paint.js`, không vẽ lửa hay quầng sáng vì lớp hồn hỏa vẽ riêng):
+
+1. **Ba hình thái**, cùng tâm trục, chiều dài đúng tỉ lệ 40 : 82 : 122:
+   - `cot-thu/cham.png` 320 × 48: kim xương mảnh, một cặp gai nhỏ, đầu khớp tròn.
+   - `cot-thu/lao.png` 640 × 96: ba đốt sống nối nhau, sống xương, hai cặp ngạnh rõ, lưỡi dài.
+   - `cot-thu/menh.png` 960 × 144: đại cốt mâu. Lưỡi thon có một hốc xuyên, vương miện bốn vuốt ôm chân lưỡi, bốn đốt sống, chạc đuôi hai cựa. Có thêm `menh-van.png` cùng khung, chỉ chứa các vết nứt hồn văn trắng trên nền đen để game cộng màu ngọc.
+2. **Mảnh lắp ghép** `cot-thu/manh.png`, ô 96 × 96: 3 đốt sống, 4 móc vuốt, 2 mảnh lưỡi. Mỗi mảnh phải khớp đúng một chỗ trên `lao.png` hoặc `menh.png` để lúc ghép không bị hở.
+3. **Cốt Ấn** `cot-thu/an.png` 256 × 256, nhìn từ trên xuống: ba móc xương ngà xếp vòng, khoảng trống ở giữa. Game sẽ ép dẹt theo phối cảnh và tô viền hồn hỏa.
+4. **Gai Cốt Hoa** `cot-thu/gai-dat.png` 128 × 384: gai xương mọc từ đất, chân có đất vỡ. Cần 3 biến thể.
+
+Tiêu chí: ở 720p, ba hình thái phải phân biệt được bằng hình bóng ngay cả khi tô một màu.
+
 ## III. U Cốt Lâm
 
 ### III.1 Kích thước và bố cục

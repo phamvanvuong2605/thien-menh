@@ -620,3 +620,48 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Hiệu năng cùng kịch bản (F2 cùng hai F1, CPU, DPR 1): MD1e 25,9–27,9 ms, MD2a 27,4–30 ms, MD2a phóng liên tục 29 ms. Chênh lệch nằm trong biên dao động giữa các lượt đo.
 - Giới hạn: mũi xương là hình thủ tục nên nét gọn hơn chất sơn của bảng khái niệm. Mũi ghim lật theo hướng sói nhưng không bám theo khớp. Tư thế phóng mượn P6 (lòng bàn tay ngửa) thay vì động tác vung tay riêng.
 
+## MD2a.1 · Cốt Thứ — Hư Không Ngự Cốt
+
+- Nhánh `exp/md2a1-cot-thu-than-niem` (từ `exp/md2a-cot-thu`). Mở `?md=1`. Phím **V** hoặc nút góc "Cốt Thứ" chuyển giữa MD2a.1 và MD2a để đối chiếu, hoặc mở thẳng bản cũ bằng `?md=1&thu=md2a`.
+- **Phản biện MD2a:** thi pháp mượn P5/P6, nên mỗi lần tụ hay phóng lại chồng thêm một lớp hình nhân vật. Đạo Nhân đứng khựng khi phóng. Ba tầng chỉ khác nhau ở số mũi. Ngắm theo điểm thế giới lưu từ lúc rê chuột nên lệch khi camera trôi. Lệnh nhấn trong lúc hồi chiêu được giữ lại rồi tự phóng. Lực đẩy `knock` không bao giờ được xóa nên hiệu ứng làm chậm chỉ chạy ở lần trúng đầu.
+- **Triết lý mới:** Đạo Nhân giữ nguyên P1 và vẫn lướt. Một khe hư không mở ra ở **ngự vị**, cách thân 58, cao ngang vai, và lượn quanh người theo hướng ngắm. Mũi xương trồi ra từ khe về phía trước nên không đè lên nhân vật.
+- **Ba tầng tiến hóa hình thái** (`TUNING.ct`), cùng một phím, nhấn rồi giữ:
+  - **I · Cốt Châm** (nhấn, < 0,32 s): kim xương mảnh, phóng ngay khi nhả, bay 1500, sát thương 7, hồi 0,3 s. Ghim lại trên sói, làm chậm, **cắt thế vồ** khi sói đang lấy đà, thêm 1 tầng Cốt Ấn. Kim sau tự bẻ hướng nhẹ về mục tiêu đang mang ấn.
+  - **II · Cốt Lao** (0,32 s): ba đốt sống và hai ngạnh chui ra từ những khe nhỏ, lượn vào chỗ lắp rồi **khớp** (giật lùi, mảnh vụn bật, một đường sáng chạy dọc sống xương). Khi nhả, mũi co một phần vào khe 0,07 s rồi phóng. Bay 1180, sát thương 19, xuyên thấu, đẩy lùi 170, thêm 2 tầng ấn, hồi 0,75 s.
+  - **III · Cốt Mệnh** (0,88 s): đổi hình thể thành đại cốt mâu với lưỡi có hốc, vương miện vuốt, chạc đuôi. Hồn văn bừng trong thân, hồn hỏa đổi khí chất sang lõi trắng viền ngọc sẫm, ba **phụ thứ** quay quanh trục, mũi kéo căng dần khi giữ. Khi nhả, mũi co 0,13 s rồi phóng với tốc độ tăng dần từ 620 lên 1900, kéo theo một **vết phá không** đen viền ngọc và khép dần từ đuôi. Sát thương 32 (+4 cho mỗi tầng ấn có sẵn), choáng 0,55 s, xuyên thấu, cắm đất xa phía sau làm nứt đất, đặt **Cường Ấn**, hồi 1,9 s.
+  - Không có tự phóng: giữ bao lâu cũng được. Tầng thấp có giá trị riêng: Châm để phản đòn và nối ấn, Lao để giữ khoảng cách và xuyên.
+- **Cốt Ấn** (`target.status.cotAn`): trạng thái chung `{stacks, strong, t, dur}` có thể dùng lại cho các công pháp sau. Tối đa 3 tầng, kéo dài 6 s (Cường Ấn 7,5 s).
+  - Hiển thị dưới chân mục tiêu bằng ba móc xương ngà, móc đã nạp có viền hồn hỏa. Một cung mảnh cho biết thời gian còn lại và nhấp nháy khi sắp hết. Cường Ấn có thêm vòng hồn hỏa quay. Kim và ngạnh gãy cắm lại trên thân sói.
+  - **F2 chém trúng → Nổ Cốt:** gai xương bung ra từ thân, gây 8 sát thương mỗi tầng và choáng 0,35 / 0,6 / 0,85 s. Với Cường Ấn thì thành **Cốt Hoa**: thêm 24 sát thương, choáng 1,3 s, bảy đại gai đâm lên từ đất và đất nứt.
+  - **F1 chém trúng:** làm mới thời gian ấn và ghìm chân 0,9 s, không tiêu ấn. Nhờ vậy F1 giữ được thời cơ chờ F2 hồi chiêu.
+  - **Lựa chọn chiến thuật:** kích ngay để lấy choáng, hoặc tích lên Cường Ấn rồi mới kích (dùng Cốt Mệnh, chậm, dễ bị vồ).
+- **Điều khiển:**
+  - Hướng ngắm tính từ thân Đạo Nhân. Chuột được ưu tiên: điểm ngắm quy đổi lại theo camera ở từng bước, và con trỏ được hiểu là chỉ vào thân mục tiêu. Có chuột thì chỉ tự khóa khi sói nằm trong nón 0,26 rad quanh hướng ngắm. Không có chuột: đang lướt thì ngắm theo hướng lướt (nón 0,7), đứng yên thì nhắm sói trong tầm. Khóa có đón đầu theo tốc độ của tầng.
+  - Nhấn chỉ được đệm trong 0,14 s cuối của hồi chiêu; nhấn sớm hơn thì bỏ. Nhấn và nhả trong cùng một bước vẫn ra Cốt Châm.
+  - Khởi Cốt có ưu tiên: hủy mũi đang tụ (mũi tan về hư không) hoặc phóng ngay mũi đang co. Không tụ được trong lúc Khởi Cốt.
+  - Tụ lực giữ 85 % tốc độ lướt, lúc co mũi giữ 70 %.
+- **Một nguồn sự thật cho vị trí:** ngự vị, mũi bay (x, y, z) và điểm chạm `bx/by/bz` đều do logic tính. Đầu mũi là điểm va chạm, được quét theo đoạn 10 px để mũi nhanh không lọt qua thân sói. Lúc vừa phóng, logic quét cả đoạn từ thân Đạo Nhân tới đầu mũi để mục tiêu áp sát vẫn trúng. Cao độ hạ tuyến tính từ 122 xuống 46 (tầm thân sói) tại điểm ngắm. Qua điểm ngắm, Lao và Mệnh hạ chậm hơn nên xuyên thấu rồi cắm đất xa phía sau. Góc vẽ lấy theo vận tốc màn hình, có tính cả độ hạ.
+- **Va chạm theo tầng:**
+  - Châm: lỗ thủng nhỏ, có vòng sáng khi cắt thế vồ.
+  - Lao: tia lõi xuyên qua thân, vành xuyên vuông góc, vụn xương và hồn khí phụt ra sau lưng mục tiêu, ngưng hình 0,065 s.
+  - Mệnh: như Lao nhưng lớn gấp rưỡi, ngưng hình 0,1 s.
+  - Chớp trắng trên sói giảm còn 0,07–0,13 s.
+  - Mũi cắm đất nghiêng theo tầng, rung, hóa tro rồi vỡ. Cốt Mệnh để lại hồn khí bay lên.
+- Mã: logic `game/ma-dao/cot-thu-sim.js` (thuần, không DOM), tham số trong `TUNING.ct`, mỹ thuật `ui/ma-dao/cot-thu-than-niem.js`. Bản MD2a giữ nguyên trong `stepThu` và `cot-thu.js`, chỉ thêm bộ lọc `b.ct`. Đặc tả tài sản vẽ tay ở `DAC_TA_TAI_SAN.md` mục I.5.
+- **Kiểm thử Node 218/218.** Bài MD2a chạy ở chế độ `md2a`. Bài MD2a.1 kiểm tra:
+  - ngưỡng tầng, phóng tức thì, điểm chạm nằm trên mặt thân ở tầm cao thân;
+  - vẫn lướt khi tụ, Châm cắt thế vồ, Lao xuyên rồi cắm đất;
+  - Cường Ấn, nhấn sớm trong hồi chiêu không tự phóng, đệm cuối hồi chiêu;
+  - Khởi Cốt hủy mũi tụ, chuột không bị tự khóa kéo lệch;
+  - F1 làm mới ấn, Nổ Cốt và Cốt Hoa, chuỗi thật Cốt Mệnh → F2 → `ctBurst`, ấn hết hạn;
+  - trúng mục tiêu áp sát ở cự ly 26 và 60.
+- **Chromium:**
+  - Chụp cận từng nhịp tụ ba tầng, bay, chạm và Nổ Cốt.
+  - Chơi thật bằng chuột và phím: lướt khi giữ E, Space liên tục, F1 và F2. Thấy `ctBurst`, F1 giữ ấn (`ctMarkKeep`), hạ sói, Khởi Cốt P5–P7 vẫn chạy, bản lưu trống, không lỗi trang.
+  - iPhone 13: chạm nút ra Cốt Châm trúng trong 60 ms, giữ lên Cốt Mệnh, không cuộn ngang.
+- **Hiệu năng** (F2 và F1, phóng liên tục, CPU, DPR 1): thời gian vẽ khung MD2a 10,9–11,1 ms, MD2a.1 8,6–8,9 ms. MD2a.1 nhẹ hơn vì không trộn tư thế P5/P6.
+- **Giới hạn:**
+  - Hình xương vẫn là thủ tục nên nét gọn hơn chất sơn của bảng khái niệm.
+  - Khung `hurt` trong atlas Thanh Lang có màu sáng hơn, nên lúc choáng sói trông nhạt đi.
+  - Kim ghim chỉ lật theo hướng sói, chưa bám theo khớp.
+

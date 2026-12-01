@@ -171,7 +171,7 @@ test('MD1e: Cốt Tướng đặt chân không trượt, nhấc một chân mỗ
 test('MD2a: Cốt Thứ — nhấn ghim 1 mũi, giữ kết 3 mũi xuyên thấu, khóa mục tiêu, hồi chiêu, F2 kích nổ mũi ghim', async () => {
   const {thuTier}=await import('../game/ma-dao/md1-sim.js');
   assert.deepEqual([0.1,0.5,0.9].map(thuTier),[1,2,3]);
-  const sim=createSim(9);const w=sim.wolf;w.x=1000;w.y=580/0.62;w.state='prowl';w.appear=1;
+  const sim=createSim(9);sim.thuMode='md2a';const w=sim.wolf;w.x=1000;w.y=580/0.62;w.state='prowl';w.appear=1;
   const run=(n,inp={})=>{const ev=[];for(let i=0;i<n;i++){step(sim,inp);ev.push(...sim.events);sim.events.length=0;}return ev;};
   // nhấn nhanh: một mũi, tự khóa sói, ghim lại, làm chậm
   let ev=run(5,{thuDown:true});ev.push(...run(120));
@@ -195,4 +195,83 @@ test('MD2a: Cốt Thứ — nhấn ghim 1 mũi, giữ kết 3 mũi xuyên thấu
   castSummon(sim,'f2');ev=run(120*12);
   const burst=ev.find(e=>e.type==='thuBurst');
   assert.ok(burst&&burst.n>=1,'F2 kích nổ mũi ghim');
+});
+
+test('MD2a.1: Hư Không Ngự Cốt — ba tầng hình thái, đường bay khớp va chạm, Cốt Ấn và Nổ Cốt', async () => {
+  const {ctTier,boltZ}=await import('../game/ma-dao/cot-thu-sim.js');
+  const C=TUNING.ct;
+  assert.deepEqual([0,C.tier2-0.01,C.tier2,C.tier3].map(ctTier),[1,1,2,3]);
+  const sim=createSim(11);assert.equal(sim.thuMode,'md2a1');
+  const w=sim.wolf,h=sim.hero;
+  const place=(dx=280)=>{w.x=h.x+dx;w.y=h.y;w.state='prowl';w.st=0;w.appear=1;w.hp=999;w.push=null;w.status={};sim.bolts.length=0;h.ctCd=0;h.ct=null;};
+  const run=(n,inp={})=>{const ev=[];for(let i=0;i<n;i++){step(sim,inp);ev.push(...sim.events);sim.events.length=0;}return ev;};
+  const cast=(hold,extra={})=>{let ev=run(1,{ctPress:true,ctDown:hold>0,...extra});ev.push(...run(Math.round(hold*120),{ctDown:true,...extra}));ev.push(...run(150,extra));return ev;};
+  // nhấn rất nhanh (nhấn và nhả trong cùng một bước): Cốt Châm phóng ngay trong bước đó
+  place();let ev=run(1,{ctPress:true,ctDown:false});
+  assert.equal(ev.find(e=>e.type==='ctFire')?.tier,1,'Cốt Châm phóng tức thì');
+  ev.push(...run(150));
+  const hit1=ev.find(e=>e.type==='ctHit');assert.ok(hit1&&!hit1.pierce,'kim ghim lại');
+  assert.equal(w.status.cotAn.stacks,1);
+  // va chạm ở đầu mũi, ở độ cao thân sói, gần mặt trước của thân
+  assert.ok(hit1.bz>8&&hit1.bz<C.wolfTop,'chạm ở tầm thân: '+hit1.bz);
+  assert.ok(Math.hypot(hit1.bx-hit1.x,(hit1.by-hit1.y)*0.62)<=C.tiers[0].hitR+1,"điểm chạm nằm trên mặt thân");
+  // Đạo Nhân không vào tư thế thi pháp: không đứng khựng, vẫn lướt khi tụ
+  place();h.vx=0;const x0=h.x;run(1,{ctPress:true,ctDown:true});run(40,{ctDown:true,x:-1});
+  assert.ok(h.ct&&h.ct.phase==='charge');assert.ok(x0-h.x>20,'vẫn lướt khi tụ lực');
+  run(1,{});run(100);
+  // Cốt Châm cắt thế vồ
+  place(120);w.state='windup';w.st=0.1;h.ctCd=0;ev=run(1,{ctPress:true,ctDown:false});ev.push(...run(20));
+  assert.ok(ev.some(e=>e.type==='ctHit'&&e.interrupt),'ghim cắt thế vồ');assert.equal(w.state,'hurt');
+  // Cốt Lao: xuyên thấu, đẩy lùi, hai tầng ấn
+  place();ev=cast(C.tier2+0.05);
+  const f2=ev.find(e=>e.type==='ctFire');assert.equal(f2.tier,2);
+  const hit2=ev.find(e=>e.type==='ctHit');assert.ok(hit2.pierce,'xuyên thấu');
+  assert.ok(ev.findIndex(e=>e.type==='ctGround')>ev.findIndex(e=>e.type==='ctHit'),'xuyên rồi cắm đất phía sau');
+  assert.equal(w.status.cotAn.stacks,2);
+  // Cốt Mệnh: Cường Ấn, choáng, sát thương lớn nhất; ba tầng đều có giá trị riêng
+  place();ev=cast(C.tier3+0.05);
+  const hit3=ev.find(e=>e.type==='ctHit');assert.equal(hit3.tier,3);assert.ok(w.status.cotAn.strong,'Cường Ấn');
+  assert.ok(C.tiers[0].cd<C.tiers[1].cd&&C.tiers[1].cd<C.tiers[2].cd,'tầng thấp hồi nhanh hơn');
+  assert.ok(C.tiers[0].dmg<C.tiers[1].dmg&&C.tiers[1].dmg<C.tiers[2].dmg);
+  // đường cao độ: hạ dần từ ngự vị, đúng tầm thân ở điểm ngắm
+  assert.ok(Math.abs(boltZ({n:2,trav:200,aimD:200})-C.zHit)<1e-9);
+  // nhấn trong lúc hồi chiêu (sớm hơn cửa sổ đệm) thì bỏ, không tự phóng về sau
+  place();h.ctCd=0.6;ev=run(1,{ctPress:true,ctDown:false});ev.push(...run(150));
+  assert.ok(!ev.some(e=>e.type==='ctFire'),'không phóng ngoài ý muốn');
+  // nhấn trong cửa sổ đệm thì được ghi nhận
+  place();h.ctCd=0.05;ev=run(1,{ctPress:true,ctDown:false});ev.push(...run(40));
+  assert.ok(ev.some(e=>e.type==='ctFire'),'đệm lệnh sát cuối hồi chiêu');
+  // Khởi Cốt không chồng với Cốt Thứ đang tụ
+  place();run(1,{ctPress:true,ctDown:true});run(30,{ctDown:true});
+  ev=run(1,{ctDown:true,summon:true});
+  assert.ok(ev.some(e=>e.type==='ctCancel')&&h.cast&&!h.ct,'Khởi Cốt hủy mũi đang tụ');
+  ev=run(10,{ctPress:true,ctDown:true});assert.ok(!h.ct,'không tụ khi đang Khởi Cốt');
+  run(240);
+  // ngắm bằng chuột: hướng người chơi được ưu tiên, sói lệch xa thì không bị tự khóa
+  place();w.y=h.y+200/0.62;w.x=h.x+120;
+  ev=run(1,{ctPress:true,ctDown:false,aim:{x:h.x+300,y:h.y}});
+  const fa=ev.find(e=>e.type==='ctFire');assert.ok(!fa.lock&&Math.abs(fa.ang)<0.05,'bắn theo hướng chuột');
+  // F1 giữ ấn, F2 kích Nổ Cốt: Cường Ấn mạnh hơn và choáng lâu hơn
+  sim.soldiers.length=0;run(120);
+  place(70);w.status={};
+  const {addMark,f1OnMarked,f2OnMarked}=await import('../game/ma-dao/cot-thu-sim.js');
+  addMark(sim,w,2);w.status.cotAn.t=1;f1OnMarked(sim,w);assert.equal(w.status.cotAn.t,w.status.cotAn.dur,'F1 làm mới ấn');
+  const hp0=w.hp,b1=f2OnMarked(sim,w);assert.equal(b1.dmg,2*C.mark.burstPer);assert.equal(w.hp,hp0-b1.dmg);assert.equal(w.status.cotAn.stacks,0,'ấn bị tiêu');
+  addMark(sim,w,3,true);const b2=f2OnMarked(sim,w);assert.ok(b2.strong&&b2.dmg>b1.dmg&&b2.stun>b1.stun);
+  // chuỗi thật: Cốt Mệnh rồi F2 chém trúng -> ctBurst
+  place(90);cast(C.tier3+0.05);assert.ok(w.status.cotAn?.strong);w.hp=999;w.status.cotAn.t=99;
+  castSummon(sim,'f2');ev=[];for(let i=0;i<14&&!ev.some(e=>e.type==='ctBurst');i++)ev.push(...run(120));
+  assert.ok(ev.some(e=>e.type==='ctBurst'&&e.strong),'F2 kích Cốt Hoa');
+  // ấn hết hạn tự tan
+  sim.soldiers.length=0;place();addMark(sim,w,1);ev=run(Math.ceil(C.mark.dur*120)+2);assert.ok(ev.some(e=>e.type==='ctMarkEnd'));
+});
+
+test('MD2a.1: mục tiêu áp sát gần hơn chiều dài mũi vẫn trúng', () => {
+  const sim=createSim(5),w=sim.wolf,h=sim.hero;
+  for(const [hold,dx] of [[0,26],[TUNING.ct.tier3+0.05,26],[0,60]]){
+    w.x=h.x+dx;w.y=h.y;w.state='recover';w.st=0;w.appear=1;w.hp=999;w.status={};sim.bolts.length=0;h.ctCd=0;h.ct=null;
+    const ev=[];const go=(n,inp)=>{for(let i=0;i<n;i++){step(sim,inp);ev.push(...sim.events);sim.events.length=0;}};
+    go(1,{ctPress:true,ctDown:hold>0});go(Math.round(hold*120),{ctDown:true});go(40,{});
+    assert.ok(ev.some(e=>e.type==='ctHit'),`trúng ở cự ly ${dx} (giữ ${hold})`);
+  }
 });

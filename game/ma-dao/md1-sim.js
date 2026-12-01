@@ -2,6 +2,7 @@
 // Không đọc hay ghi bản lưu của Thiên Mệnh.
 import {K,poseJoints,piecesFrom,createGait,stepGait,assemblyPlan,assembledPieces,SUMMON,
   createRagdoll,stepRagdoll,ragdollPieces,clamp,hash,vec} from './bone-rig.js';
+import {stepCotThu,ctYield,stepStatus,clearStatus,f1OnMarked,f2OnMarked} from './cot-thu-sim.js';
 
 // Vùng đi được của U Cốt Lâm (tọa độ ảnh nền) và vật cản
 export const ARENA={
@@ -41,6 +42,18 @@ export const TUNING={
   // MD2a · Cốt Thứ: nhấn nhanh 1 mũi ghim; giữ để kết 2–3 mũi (mũi giữa xuyên thấu)
   thu:{tapMin:0.2,tier2:0.45,full:0.85,auto:1.6,speed:980,range:560,damage:12,damageEach:9,cooldown:0.85,cooldownFull:1.5,spread:0.12,z:62,hitR:30,
     slow:1.4,slowK:0.6,embedMax:3,burst:9,release:0.32,lockCone:0.62},
+  // MD2a.1 · Cốt Thứ — Hư Không Ngự Cốt. Ba tầng tiến hóa hình thái, mỗi tầng một vai trò.
+  ct:{tier2:0.32,tier3:0.88,buffer:0.14,orbitR:58,orbitRate:9,z:122,zHit:46,wolfTop:100,minAim:140,range:620,
+    lockCone:0.26,lockConeMove:0.7,moveCharge:0.85,moveLoose:0.7,
+    tiers:[
+      // Cốt Châm: nhanh, rẻ, ghim — cắt thế vồ, làm chậm, dẫn đường cho mũi sau
+      {name:'Cốt Châm',len:40,speed:1500,dmg:7,windback:0,cd:0.3,hitR:24,pierce:0,knock:25,slow:1.2,pin:0.32,mark:1,home:3.2,after:1},
+      // Cốt Lao: nén lực, xuyên thấu, đẩy lùi giữ khoảng cách, ấn hai tầng
+      {name:'Cốt Lao',len:82,speed:1180,dmg:19,windback:0.07,cd:0.75,hitR:30,pierce:1,drag:0.85,knock:170,slow:1.5,stagger:true,stun:0.05,mark:2,after:0.45},
+      // Cốt Mệnh: bạo phát, tăng tốc phá không, choáng, Cường Ấn
+      {name:'Cốt Mệnh',len:120,speed0:620,speed:1900,accel:5200,dmg:32,windback:0.13,cd:1.9,hitR:38,pierce:9,drag:0.92,knock:240,slow:2,stagger:true,stun:0.55,mark:3,strong:true,after:0.28},
+    ],
+    mark:{dur:6,strongDur:7.5,max:3,burstPer:8,burstStrong:24,stun:[0,0.35,0.6,0.85],strongStun:1.3,f1Slow:0.9,resonance:4}},
   wolf:{hp:120,speed:120,windup:0.48,leap:0.3,recover:0.55,damage:13,respawn:3.4},
 };
 
@@ -49,11 +62,12 @@ const angTo=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x);
 const turn=(cur,to,rate)=>{let d=((to-cur+Math.PI*3)%(Math.PI*2))-Math.PI;return cur+clamp(d,-rate,rate);};
 
 export function createSim(seed=1){
-  const hero={x:720,y:600/K,face:0,vx:0,vy:0,hp:TUNING.hero.hp,cast:null,cooldown:0,cooldown2:0,hurt:0,facing:-1,thu:null,thuCd:0};
-  return {t:0,seed,hero,soldiers:[],wolf:spawnWolf(1120,575),events:[],nextId:1,kills:0,summons:0,bolts:[]};
+  const hero={x:720,y:600/K,face:0,vx:0,vy:0,hp:TUNING.hero.hp,cast:null,cooldown:0,cooldown2:0,hurt:0,facing:-1,thu:null,thuCd:0,ct:null,ctCd:0,ctBuf:0,ctOrbit:null};
+  // thuMode: 'md2a1' (Hư Không Ngự Cốt) hoặc 'md2a' (bản đối chiếu)
+  return {t:0,seed,hero,soldiers:[],wolf:spawnWolf(1120,575),events:[],nextId:1,kills:0,summons:0,bolts:[],thuMode:'md2a1'};
 }
 function spawnWolf(x,y){
-  return {x,y:y/K,face:Math.PI,hp:TUNING.wolf.hp,embedded:[],slowT:0,vxs:0,vys:0,state:'guard',st:0,target:null,flash:0,dead:0,appear:0,hurtDir:0,lunge:null,gait:0};
+  return {x,y:y/K,face:Math.PI,hp:TUNING.wolf.hp,embedded:[],status:{},push:null,slowT:0,vxs:0,vys:0,state:'guard',st:0,target:null,flash:0,dead:0,appear:0,hurtDir:0,lunge:null,gait:0};
 }
 
 // Điểm triệu hồi: trước mặt Đạo Nhân, hướng về Thanh Lang
@@ -74,6 +88,8 @@ export function castSummon(sim,kind='f1'){
   if(h.cast)return false;
   if(kind==='f2'){if(h.cooldown2>0||aliveOf(sim,'f2')>=TUNING.f2.max)return false;}
   else if(h.cooldown>0||aliveOf(sim,'f1')>=T.max)return false;
+  // không chồng thi pháp: Khởi Cốt nhường chỗ bằng cách hủy/phóng Cốt Thứ đang dở
+  ctYield(sim);if(h.thu?.phase==='charge')h.thu=null;
   const p=summonPoint(sim,kind);
   h.cast={t:0,at:p,kind};
   if(kind==='f2')h.cooldown2=TUNING.f2.cooldown;else h.cooldown=T.cooldown;
@@ -144,7 +160,7 @@ export function step(sim,input={},dt=DT){
   let mx=input.x??0,my=input.y??0;
   if(input.goto){const dx=input.goto.x-h.x,dy=(input.goto.y-h.y)*K,d=Math.hypot(dx,dy);if(d>6){mx=dx/d;my=dy/d;}}
   const m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m;}
-  const slow=h.cast?0.25:h.thu?(h.thu.phase==='charge'?0.45:h.thu.rt<0.16?0.1:0.6):1;
+  const slow=h.cast?0.25:h.ct?(h.ct.phase==='charge'?T.ct.moveCharge:T.ct.moveLoose):h.thu?(h.thu.phase==='charge'?0.45:h.thu.rt<0.16?0.1:0.6):1;
   const tvx=mx*T.hero.speed*slow,tvy=my*T.hero.speed*slow/K;
   const acc=Math.min(1,dt*7);
   h.vx+=(tvx-h.vx)*acc;h.vy+=(tvy-h.vy)*acc;
@@ -157,7 +173,7 @@ export function step(sim,input={},dt=DT){
   if(input.summon)castSummon(sim);
   if(input.summon2)castSummon(sim,'f2');
   if(input.dismiss)dismissAll(sim);
-  stepThu(sim,input,dt);
+  if(sim.thuMode==='md2a')stepThu(sim,input,dt);else stepCotThu(sim,input,dt);
 
   // ---- Cốt binh
   const w=sim.wolf;
@@ -191,6 +207,7 @@ export function step(sim,input={},dt=DT){
             const dmg=A.damage;target.hp-=dmg;target.flash=0.16;target.hurtDir=angTo(s,target);
             if(target.state!=='leap'&&target.hp>0){target.state='hurt';target.st=0;}
             sim.events.push({type:'hit',x:target.x,y:target.y,from:s.id,dmg,dir:angTo(s,target)});
+            f1OnMarked(sim,target);
             if(target.hp<=0){target.state='dead';target.st=0;sim.kills++;sim.events.push({type:'wolfDown',x:target.x,y:target.y});}
           } else sim.events.push({type:'whiff',id:s.id});
         }
@@ -287,8 +304,11 @@ function stepWolf(sim,dt){
   } else if(w.state==='recover'){
     if(w.st>=T.recover){w.state='prowl';w.st=0;}
   }
-  if(w.hp<=0&&w.state!=='dead'){w.state='dead';w.st=0;}
-  w.slowT=Math.max(0,(w.slowT??0)-dt);if(w.slowT>0&&!w.knock){vx*=TUNING.thu.slowK;vy*=TUNING.thu.slowK;}
+  if(w.hp<=0&&w.state!=='dead'){w.state='dead';w.st=0;clearStatus(w);}
+  w.slowT=Math.max(0,(w.slowT??0)-dt);if(w.slowT>0){vx*=TUNING.thu.slowK;vy*=TUNING.thu.slowK;}
+  stepStatus(sim,w,dt);
+  // lực đẩy của Cốt Thứ: trượt lùi rồi tắt dần
+  if(w.push){vx+=w.push.vx;vy+=w.push.vy;const d=Math.exp(-dt*9);w.push.vx*=d;w.push.vy*=d;if(Math.hypot(w.push.vx,w.push.vy)<4)w.push=null;}
   for(const e of w.embedded??[])e.t+=dt;
   if(w.embedded?.length&&w.embedded[0].t>7){w.embedded.shift();sim.events.push({type:'thuFade',x:w.x,y:w.y});}
   const ox=w.x,oy=w.y;w.x+=vx*dt;w.y+=vy*dt;confine(w,ox,oy,16);
@@ -335,6 +355,7 @@ function stepGeneral(sim,s,dt){
           target.knock={vx:Math.cos(target.hurtDir)*T.knock,vy:Math.sin(target.hurtDir)*T.knock/K*0.7};
           if(target.hp>0){target.state='hurt';target.st=-0.3;}
           sim.events.push({type:'hit',x:target.x,y:target.y,from:s.id,dmg:T.damage,dir:target.hurtDir,big:true});
+          f2OnMarked(sim,target);
           if(target.embedded?.length){const n=target.embedded.length;target.hp-=n*TUNING.thu.burst;target.embedded=[];sim.events.push({type:'thuBurst',x:target.x,y:target.y,n,dmg:n*TUNING.thu.burst});}
           if(target.hp<=0){target.state='dead';target.st=0;sim.kills++;sim.events.push({type:'wolfDown',x:target.x,y:target.y});}
         }
@@ -390,7 +411,7 @@ function stepThu(sim,input,dt){
   }
   // mũi Cốt Thứ đang bay
   const w=sim.wolf;
-  for(const b of sim.bolts){
+  for(const b of sim.bolts){if(b.ct)continue;
     const sx=b.dx*U.speed*dt,sy=b.dy*U.speed*dt;
     b.x+=sx;b.y+=sy/K;b.trav+=U.speed*dt;b.age+=dt;
     if(w.state!=='dead'&&w.appear>=1&&!b.hit.has('w')){
