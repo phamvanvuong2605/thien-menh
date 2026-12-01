@@ -1,0 +1,92 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {BONES,poseJoints,piecesFrom,assemblyPlan,assembledPieces,SUMMON,createRagdoll,stepRagdoll,ragdollPieces,createGait,stepGait,vec} from '../game/ma-dao/bone-rig.js';
+import {createSim,step,castSummon,dismissAll,TUNING,SCALE,inside,DT} from '../game/ma-dao/md1-sim.js';
+
+const d=(a,b)=>vec.len(vec.sub(a,b));
+const pose=(extra={})=>poseJoints({x:700,y:900,theta:0.6,s:SCALE,...extra});
+
+test('IK giữ đúng độ dài xương đùi, ống chân và cánh tay', () => {
+  for(const hand of [{L:{x:-20,y:10,z:60},R:{x:22,y:-10,z:100}},{L:{x:-30,y:8,z:90},R:{x:-8,y:35,z:48}}]){
+    const j=pose({hand,crouch:0.3,lean:0.4});
+    assert.ok(Math.abs(d(j.hipL,j.kneeL)-BONES.thigh*SCALE)<0.05);
+    assert.ok(Math.abs(d(j.kneeR,j.ankR)-BONES.shin*SCALE)<0.05);
+    assert.ok(Math.abs(d(j.shR,j.elR)-BONES.upper*SCALE)<0.05);
+    assert.ok(Math.abs(d(j.elL,j.wrL)-BONES.fore*SCALE)<0.05);
+  }
+});
+
+test('Ngưng Cốt: mảnh xương nằm dưới đất lúc đầu và khớp đúng tư thế khi kết thúc', () => {
+  const target=piecesFrom(pose());
+  const plan=assemblyPlan({x:700,y:900},3);
+  assert.ok(assembledPieces(target,plan,0).every(p=>p.alpha===0&&p.stage==='buried'));
+  const mid=assembledPieces(target,plan,SUMMON.gather+SUMMON.erupt*0.9);
+  assert.ok(mid.some(p=>p.stage==='erupt'&&p.pts[0].z>0));
+  const done=assembledPieces(target,plan,SUMMON.total);
+  done.forEach((p,i)=>{assert.equal(p.stage,'set');p.pts.forEach((q,k)=>assert.ok(d(q,target[i].pts[k])<0.01,p.id));});
+  // sọ khớp sau cùng
+  const order=plan.map(p=>p.convergeAt);assert.equal(Math.max(...order),plan.find(p=>p.id==='skull').convergeAt);
+});
+
+test('Tán Cốt: ragdoll sụp, rời khớp và nằm yên trên mặt đất', () => {
+  const pieces=piecesFrom(pose());
+  const rd=createRagdoll(pieces,null,DT,vec.v(40,0,20),5);
+  for(let i=0;i<120*4;i++)stepRagdoll(rd,DT);
+  const out=ragdollPieces(rd);
+  assert.ok(out.every(p=>p.pts.every(q=>q.z>=0)));
+  assert.ok(rd.settled,'năng lượng '+rd.energy);
+  assert.ok(rd.links.every(l=>!l.alive));
+  const top=Math.max(...out.flatMap(p=>p.pts.map(q=>q.z)));
+  assert.ok(top<25,'xương đã đổ xuống: '+top);
+  // mảnh cứng giữ hình
+  rd.parts.forEach(pc=>pc.rigid.forEach(([a,b,rest])=>assert.ok(Math.abs(d(pc.pts[a].p,pc.pts[b].p)-rest)<0.5,pc.id)));
+});
+
+test('Bước chân chỉ nhấc một chân mỗi lần và theo kịp thân', () => {
+  const g=createGait(700,900,0,SCALE);let x=700;
+  for(let i=0;i<240;i++){x+=80*DT;stepGait(g,x,900,0,80,0,DT,SCALE);assert.ok(g.feet.filter(f=>f.t<1).length<=1);}
+  assert.ok(g.feet.every(f=>Math.abs(f.x-x)<40));
+});
+
+test('Chu trình đầy đủ: Khởi Cốt → Ngưng Cốt → Ngự Cốt hạ Thanh Lang → Tán Cốt', () => {
+  const sim=createSim(2);const seen=new Set();
+  assert.ok(castSummon(sim));
+  assert.equal(castSummon(sim),false,'đang thi pháp thì không chồng lệnh');
+  let downAt=null;
+  for(let i=0;i<120*40&&downAt===null;i++){
+    step(sim,{summon:i%(120*3)===0});
+    for(const e of sim.events){seen.add(e.type);if(e.type==='wolfDown')downAt=sim.t;}sim.events.length=0;
+  }
+  for(const t of ['cast','summon','erupt','lock','ignite','swing','hit','wolfDown'])assert.ok(seen.has(t),t);
+  assert.ok(downAt<40);
+  assert.ok(sim.soldiers.filter(s=>s.state!=='falling').length<=TUNING.hero.max);
+  assert.ok(dismissAll(sim)>0);
+  for(let i=0;i<120*5;i++){step(sim);sim.events.length=0;}
+  assert.equal(sim.soldiers.length,0);
+});
+
+test('Hết âm khí thì cốt binh tự tan rã', () => {
+  const sim=createSim(4);sim.wolf.x=-999;sim.wolf.state='dead';sim.wolf.st=-1e9;
+  castSummon(sim);
+  const types=[];
+  for(let i=0;i<120*(TUNING.soldier.life+10);i++){step(sim);for(const e of sim.events)types.push(e.type+':'+(e.why??''));sim.events.length=0;}
+  assert.ok(types.includes('collapse:spent'));
+  assert.equal(sim.soldiers.length,0);
+});
+
+test('Diễn viên luôn ở trong vùng đi được của U Cốt Lâm', () => {
+  const sim=createSim(1);
+  for(let i=0;i<120*6;i++)step(sim,{x:Math.cos(i/90),y:Math.sin(i/70)});
+  assert.ok(inside(sim.hero.x,sim.hero.y));
+});
+
+test('MD1 tách khỏi bản lưu và chỉ mở qua ?md=1', async () => {
+  for(const f of ['../game/ma-dao/bone-rig.js','../game/ma-dao/md1-sim.js','../ui/ma-dao/md1.js','../ui/ma-dao/bone-paint.js']){
+    const src=await readFile(new URL(f,import.meta.url),'utf8');
+    assert.ok(!/localStorage|storage\.js|indexedDB/.test(src),f);
+  }
+  const boot=await readFile(new URL('../ui/boot.js',import.meta.url),'utf8');
+  assert.match(boot,/get\('md'\)==='1'/);
+  assert.match(boot,/import\('\.\/app\.js'\)/);
+});

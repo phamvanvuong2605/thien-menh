@@ -152,3 +152,9 @@
 - `assets/sword/gr2-contact.webp` là năm tư thế dẫn xuất từ atlas GR do dự án tạo và sprite Thanh Vân 0.4.1. Mặt nạ xóa riêng lưỡi kiếm để vẽ lại từ tâm bàn tay. Tệp nguồn và điều kiện sử dụng kế thừa các atlas gốc. Dựng lại bằng `python3 tools/gr-atlas.py --contact`. [Mã tạo atlas](tools/gr-atlas.py)
 
 - `assets/sword/gr2-strike.webp` dẫn xuất từ hai ô Thanh Vân trong `gr2-contact.webp`. Điều kiện sử dụng kế thừa atlas GR2 của dự án. [Mã dựng lại](tools/gr2-strike-atlas.py)
+
+## MD1 · Ma đạo – Cốt đạo
+
+- `design/concepts/ma-dao/` gồm ba tranh khái niệm Cốt đạo do người dùng cung cấp cho dự án (Bạch Cốt Đạo Nhân, giao chiến với Thanh Lang, U Cốt Lâm). Đây là chuẩn thẩm mỹ của Ma đạo.
+- `assets/ma-dao/u-cot-lam.webp` (nền, đã xóa nhân vật vẽ sẵn ở tâm trận) và `assets/ma-dao/bach-cot-dao-nhan.webp` (nhân vật tách nền, bỏ kiếm) dẫn xuất từ hai tranh trên. Dựng lại bằng `python3 tools/md1-assets.py`. Điều kiện sử dụng kế thừa tranh gốc.
+- Bạch Cốt Binh, kiếm xương, giáp vai vuốt xương, vải, hồn hỏa, dấu triệu hồi và mọi hạt hiệu ứng được vẽ thủ tục bằng Canvas trong dự án. Thanh Lang dùng lại atlas `assets/grove/wolf-*.webp` theo nguồn đã ghi.

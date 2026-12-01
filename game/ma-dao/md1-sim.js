@@ -1,0 +1,282 @@
+// MD1 · Trận thử Bạch Cốt Khai Sinh. Logic thuần, chỉ dùng bộ nhớ.
+// Không đọc hay ghi bản lưu của Thiên Mệnh.
+import {K,poseJoints,piecesFrom,createGait,stepGait,assemblyPlan,assembledPieces,SUMMON,
+  createRagdoll,stepRagdoll,ragdollPieces,clamp,hash,vec} from './bone-rig.js';
+
+// Vùng đi được của U Cốt Lâm (tọa độ ảnh nền) và vật cản
+export const ARENA={
+  walk:[[350,470],[460,415],[640,392],[860,405],[1000,392],[1120,395],[1230,430],[1345,480],[1350,600],
+    [1240,650],[1080,680],[960,672],[780,690],[640,682],[520,660],[420,632],[340,585]],
+  blocks:[[1085,555,18],[1175,500,16],[1305,558,16],[592,705,26],[1020,712,40]],
+  fires:[[705,255,1],[918,258,1],[1135,212,1.3],[1172,276,1],[435,660,1],[592,700,1],[1020,698,1.25],[175,452,0.7]],
+  lanterns:[[958,170],[1307,196]],
+  ring:[720,590],
+};
+const toWorld=([x,y])=>({x,y:y/K});
+const WALK=ARENA.walk.map(toWorld);
+export function inside(x,y,poly=WALK){
+  let c=false;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const a=poly[i],b=poly[j];
+    if((a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)c=!c;
+  }
+  return c;
+}
+function confine(e,ox,oy,r=10){
+  for(const [bx,by,br] of ARENA.blocks){
+    const dx=e.x-bx,dy=(e.y-by/K)*K,d=Math.hypot(dx,dy),m=br+r*0.6;
+    if(d<m&&d>1e-6){e.x=bx+dx/d*m;e.y=(by+dy/d*m)/K;}
+  }
+  if(!inside(e.x,e.y)){
+    if(inside(e.x,oy))e.y=oy;else if(inside(ox,e.y))e.x=ox;else{e.x=ox;e.y=oy;}
+  }
+}
+
+export const SCALE=1.34;
+export const TUNING={
+  hero:{speed:150,hp:100,regen:3,castTime:0.55,cooldown:3.2,max:3},
+  soldier:{hp:46,life:16,speed:78,reach:58,damage:9,windup:0.36,strike:0.11,recover:0.52},
+  wolf:{hp:120,speed:120,windup:0.48,leap:0.3,recover:0.55,damage:13,respawn:3.4},
+};
+
+const dist=(a,b)=>Math.hypot(a.x-b.x,(a.y-b.y)*K);
+const angTo=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x);
+const turn=(cur,to,rate)=>{let d=((to-cur+Math.PI*3)%(Math.PI*2))-Math.PI;return cur+clamp(d,-rate,rate);};
+
+export function createSim(seed=1){
+  const hero={x:720,y:600/K,face:0,vx:0,vy:0,hp:TUNING.hero.hp,cast:null,cooldown:0,hurt:0,facing:-1};
+  return {t:0,seed,hero,soldiers:[],wolf:spawnWolf(1120,575),events:[],nextId:1,kills:0,summons:0};
+}
+function spawnWolf(x,y){
+  return {x,y:y/K,face:Math.PI,hp:TUNING.wolf.hp,state:'guard',st:0,target:null,flash:0,dead:0,appear:0,hurtDir:0,lunge:null,gait:0};
+}
+
+// Điểm triệu hồi: trước mặt Đạo Nhân, hướng về Thanh Lang
+export function summonPoint(sim){
+  const h=sim.hero,w=sim.wolf;
+  let ang=w&&w.state!=='dead'?angTo(h,w):(h.facing<0?Math.PI:0);
+  const n=sim.soldiers.filter(s=>s.state!=='gone').length;
+  ang+=[0,0.75,-0.75,0.4][n%4];
+  const p={x:h.x+Math.cos(ang)*92,y:h.y+Math.sin(ang)*92/K*0.8};
+  if(!inside(p.x,p.y))return {x:h.x,y:h.y+30};
+  return p;
+}
+
+export function castSummon(sim){
+  const h=sim.hero,T=TUNING.hero;
+  const alive=sim.soldiers.filter(s=>!['falling','gone'].includes(s.state)).length;
+  if(h.cast||h.cooldown>0||alive>=T.max)return false;
+  const p=summonPoint(sim);
+  h.cast={t:0,at:p};
+  h.cooldown=T.cooldown;
+  sim.events.push({type:'cast',x:h.x,y:h.y,at:p});
+  return true;
+}
+export function dismissAll(sim){
+  let n=0;
+  for(const s of sim.soldiers)if(s.state==='fight'||s.state==='rise'){collapse(sim,s,vec.v(0,0,30),'dismiss');n++;}
+  return n;
+}
+
+function makeSoldier(sim,p){
+  const id=sim.nextId++;
+  const theta=sim.wolf.state!=='dead'?angTo(p,sim.wolf):angTo(sim.hero,p);
+  const s={id,x:p.x,y:p.y,theta,state:'rise',age:0,hp:TUNING.soldier.hp,life:TUNING.soldier.life,
+    gait:createGait(p.x,p.y,theta,SCALE),plan:assemblyPlan(p,id*7+sim.seed),attack:null,hit:0,hitDir:vec.v(),
+    flare:0,pieces:null,prev:null,ragdoll:null,fade:0,vx:0,vy:0,breathe:0,set:new Set(),roar:0,
+    spring:{lean:0,lv:0},seed:id};
+  sim.soldiers.push(s);
+  sim.summons++;
+  return s;
+}
+
+function soldierPose(s,t){
+  const a=s.attack;
+  let hand={L:{x:-21,y:12,z:62},R:{x:20,y:16,z:58}},lean=0.2+s.spring.lean,twist=0,crouch=0.22,blade=null,jaw=0,tilt=0;
+  const sw=Math.sin(s.gait.phase);
+  const moving=Math.hypot(s.vx,s.vy)>8;
+  if(moving){hand.L.y+=sw*8;hand.R.y-=sw*6;lean+=0.08;}
+  hand.L.z+=Math.sin(t*2.1+s.id)*1.5;hand.R.z+=Math.sin(t*2.1+s.id+1)*1.2;
+  if(s.state==='rise'){
+    const r=clamp((s.age-SUMMON.total+0.5)/0.9,0,1),k=Math.sin(Math.PI*r);
+    hand.L={x:-30,y:8,z:70+k*22};hand.R={x:28,y:6,z:72+k*20};lean=0.2-k*0.36;tilt=-k*0.55;jaw=k*0.9;crouch=0.2+k*0.08;
+  }
+  if(a){
+    const T=TUNING.soldier;
+    if(a.t<T.windup){const e=a.t/T.windup,k=e*e*(3-2*e);
+      hand.R={x:22-k*4,y:15-k*28,z:60+k*40};blade={x:0,y:-0.3*k,z:1};twist=-0.5*k;lean=0.18;crouch=0.28;}
+    else if(a.t<T.windup+T.strike){const e=(a.t-T.windup)/T.strike;
+      hand.R={x:22-e*30,y:-13+e*48,z:100-e*52};twist=-0.5+e*1.05;lean=0.18+e*0.45;crouch=0.32;jaw=0.5;}
+    else {const e=clamp((a.t-T.windup-T.strike)/T.recover,0,1),k=1-(1-e)**2;
+      hand.R={x:-8+k*27,y:35-k*20,z:48+k*12};twist=0.55-k*0.55;lean=0.63-k*0.31;crouch=0.32-k*0.12;jaw=0.5*(1-k);}
+  }
+  if(s.hit>0){const k=s.hit/0.3;lean-=k*0.35;tilt+=-k*0.4;jaw=Math.max(jaw,k*0.6);}
+  const life=s.state==='fight'?clamp(s.life/3,0,1):1;
+  crouch+=(1-life)*0.2;lean+=(1-life)*0.2;
+  return {x:s.x,y:s.y,theta:s.theta,s:SCALE,crouch,lean,twist,bob:s.gait.bob,feet:s.gait.feet,hand,blade:blade?bladeDir(s,blade,twist):null,
+    head:{look:s.look??0,jaw,tilt},breathe:Math.sin(t*1.7+s.id)};
+}
+function bladeDir(s,b,twist){
+  const th=s.theta+twist,f={x:Math.cos(th),y:Math.sin(th)},r={x:-f.y,y:f.x};
+  return vec.v(r.x*b.x+f.x*b.y,r.y*b.x+f.y*b.y,b.z);
+}
+
+function collapse(sim,s,impulse,why){
+  s.state='falling';
+  s.ragdoll=createRagdoll(s.pieces,s.prev,1/120,impulse,s.seed);
+  s.fade=0;
+  sim.events.push({type:'collapse',id:s.id,x:s.x,y:s.y,why});
+}
+
+const DT=1/120;
+export function step(sim,input={},dt=DT){
+  sim.t+=dt;
+  const h=sim.hero,T=TUNING;
+  // ---- Đạo Nhân: lướt trên âm khí
+  let mx=input.x??0,my=input.y??0;
+  if(input.goto){const dx=input.goto.x-h.x,dy=(input.goto.y-h.y)*K,d=Math.hypot(dx,dy);if(d>6){mx=dx/d;my=dy/d;}}
+  const m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m;}
+  const slow=h.cast?0.25:1;
+  const tvx=mx*T.hero.speed*slow,tvy=my*T.hero.speed*slow/K;
+  const acc=Math.min(1,dt*7);
+  h.vx+=(tvx-h.vx)*acc;h.vy+=(tvy-h.vy)*acc;
+  const ox=h.x,oy=h.y;h.x+=h.vx*dt;h.y+=h.vy*dt;confine(h,ox,oy,14);
+  if(Math.abs(h.vx)>12)h.facing=h.vx<0?-1:1;
+  h.cooldown=Math.max(0,h.cooldown-dt);
+  h.hurt=Math.max(0,h.hurt-dt);
+  h.hp=Math.min(T.hero.hp,h.hp+T.hero.regen*dt);
+  if(h.cast){h.cast.t+=dt;if(h.cast.t>=T.hero.castTime){const s=makeSoldier(sim,h.cast.at);sim.events.push({type:'summon',id:s.id,x:s.x,y:s.y});h.cast=null;}}
+  if(input.summon)castSummon(sim);
+  if(input.dismiss)dismissAll(sim);
+
+  // ---- Cốt binh
+  const w=sim.wolf;
+  for(const s of sim.soldiers){
+    s.age+=dt;
+    if(s.state==='gone')continue;
+    if(s.state==='falling'){
+      stepRagdoll(s.ragdoll,dt);
+      if(s.ragdoll.settled||s.ragdoll.age>2.6)s.fade+=dt;
+      if(s.fade>1.9){s.state='gone';sim.events.push({type:'gone',id:s.id});}
+      s.pieces=ragdollPieces(s.ragdoll);
+      continue;
+    }
+    s.hit=Math.max(0,s.hit-dt);
+    s.spring.lv+=(-s.spring.lean*90-s.spring.lv*12)*dt;s.spring.lean+=s.spring.lv*dt;
+    let vx=0,vy=0;
+    if(s.state==='rise'&&s.age>=SUMMON.total+0.5){s.state='fight';}
+    if(s.state==='fight'){
+      s.life-=dt;
+      if(s.life<=0||s.hp<=0){
+        collapse(sim,s,s.hp<=0?vec.mul(s.hitDir,90):vec.v(0,0,10),s.hp<=0?'broken':'spent');continue;
+      }
+      const target=w.state!=='dead'&&w.appear>=1?w:null;
+      if(s.attack){
+        s.attack.t+=dt;
+        const A=T.soldier;
+        if(!s.attack.done&&s.attack.t>=A.windup+A.strike*0.4){
+          s.attack.done=true;
+          if(target&&dist(s,target)<A.reach+16){
+            const dmg=A.damage;target.hp-=dmg;target.flash=0.16;target.hurtDir=angTo(s,target);
+            if(target.state!=='leap'&&target.hp>0){target.state='hurt';target.st=0;}
+            sim.events.push({type:'hit',x:target.x,y:target.y,from:s.id,dmg,dir:angTo(s,target)});
+            if(target.hp<=0){target.state='dead';target.st=0;sim.kills++;sim.events.push({type:'wolfDown',x:target.x,y:target.y});}
+          } else sim.events.push({type:'whiff',id:s.id});
+        }
+        if(s.attack.t>=A.windup+A.strike+A.recover)s.attack=null;
+        else if(s.attack.t>A.windup&&s.attack.t<A.windup+A.strike){vx=Math.cos(s.theta)*95;vy=Math.sin(s.theta)*95/K*0.6;}
+      } else if(target){
+        const d=dist(s,target),want=angTo(s,target);
+        s.theta=turn(s.theta,want,dt*6);
+        if(d>T.soldier.reach){vx=Math.cos(s.theta)*T.soldier.speed;vy=Math.sin(s.theta)*T.soldier.speed;}
+        else if(Math.abs(((want-s.theta+Math.PI*3)%(Math.PI*2))-Math.PI)<0.4&&s.hit<=0){s.attack={t:0,done:false};sim.events.push({type:'swing',id:s.id});}
+      } else {
+        // không có địch: canh bên Đạo Nhân
+        const guard={x:h.x+Math.cos(s.id*2.1)*55,y:h.y+Math.sin(s.id*2.1)*40/K};
+        const d=dist(s,guard);
+        if(d>24){const a=angTo(s,guard);s.theta=turn(s.theta,a,dt*5);vx=Math.cos(s.theta)*T.soldier.speed*0.7;vy=Math.sin(s.theta)*T.soldier.speed*0.7;}
+        else s.theta=turn(s.theta,angTo(h,s)+Math.PI*0.0,dt*2);
+      }
+      // tách nhau
+      for(const o of sim.soldiers)if(o!==s&&o.state==='fight'){const d=dist(s,o);if(d<30&&d>0.1){vx+=(s.x-o.x)/d*40;vy+=(s.y-o.y)/d*40/K;}}
+    }
+    s.vx+=(vx-s.vx)*Math.min(1,dt*10);s.vy+=(vy-s.vy)*Math.min(1,dt*10);
+    const ox2=s.x,oy2=s.y;s.x+=s.vx*dt;s.y+=s.vy*dt;confine(s,ox2,oy2,10);
+    const landed=stepGait(s.gait,s.x,s.y,s.theta,s.vx,s.vy,dt,SCALE);
+    if(landed&&Math.hypot(s.vx,s.vy)>20)sim.events.push({type:'step',id:s.id,x:s.x,y:s.y});
+    s.gait.phase+=Math.hypot(s.vx,s.vy)*dt*0.09;
+    s.look=w&&w.state!=='dead'?clamp(((angTo(s,w)-s.theta+Math.PI*3)%(Math.PI*2))-Math.PI,-0.8,0.8):0;
+    const joints=poseJoints(soldierPose(s,sim.t));
+    const live=piecesFrom(joints);
+    s.joints=joints;
+    s.prev=s.pieces;
+    if(s.state==='rise'){
+      s.pieces=assembledPieces(live,s.plan,s.age);
+      s.pieces.forEach((pc,i)=>{
+        const key=pc.id;
+        if(pc.stage==='erupt'&&!s.set.has('e'+key)){s.set.add('e'+key);sim.events.push({type:'erupt',id:s.id,piece:key,x:s.plan[i].start.x,y:s.plan[i].start.y});}
+        if(pc.stage==='set'&&!s.set.has('s'+key)){s.set.add('s'+key);sim.events.push({type:'lock',id:s.id,piece:key,p:pc.pts[0]});}
+      });
+      if(s.age>=SUMMON.total-0.35&&!s.set.has('ignite')){s.set.add('ignite');sim.events.push({type:'ignite',id:s.id,p:joints.headTop});}
+    } else s.pieces=live;
+  }
+  sim.soldiers=sim.soldiers.filter(s=>s.state!=='gone'||s.age<0);
+
+  // ---- Thanh Lang
+  stepWolf(sim,dt);
+  return sim;
+}
+
+function stepWolf(sim,dt){
+  const w=sim.wolf,T=TUNING.wolf,h=sim.hero;
+  w.flash=Math.max(0,w.flash-dt);
+  w.st+=dt;
+  if(w.state==='dead'){
+    if(w.st>T.respawn){const n=sim.kills;const spots=[[1250,560],[1240,470],[470,470],[1000,640]];const [x,y]=spots[n%spots.length];
+      Object.assign(w,spawnWolf(x,y));sim.events.push({type:'wolfBack',x:w.x,y:w.y});}
+    return;
+  }
+  w.appear=Math.min(1,w.appear+dt*1.6);
+  // mục tiêu gần nhất: cốt binh đang chiến hoặc Đạo Nhân
+  const cands=[...sim.soldiers.filter(s=>s.state==='fight'),h];
+  let tg=cands[0],best=1e9;for(const c of cands){const d=dist(w,c)*(c===h?1.25:1);if(d<best){best=d;tg=c;}}
+  const d=dist(w,tg),want=angTo(w,tg);
+  let vx=0,vy=0;
+  if(w.state==='guard'){
+    w.face=turn(w.face,want,dt*2);
+    const fighting=sim.soldiers.some(s=>s.state==='fight');
+    if(fighting||dist(w,h)<170||w.hp<T.hp){w.state='prowl';w.st=0;sim.events.push({type:'growl',x:w.x,y:w.y});}
+  } else if(w.state==='hurt'){if(w.st>0.26){w.state='prowl';w.st=0;}vx=Math.cos(w.hurtDir)*40;vy=Math.sin(w.hurtDir)*40;}
+  else if(w.state==='prowl'){
+    w.face=turn(w.face,want,dt*5);
+    if(w.appear<1){}
+    else if(d>80){vx=Math.cos(w.face)*T.speed;vy=Math.sin(w.face)*T.speed;}
+    else if(d<55){vx=-Math.cos(w.face)*50;vy=-Math.sin(w.face)*50;}
+    else{const side=Math.sin(sim.t*0.9)>0?1:-1;vx=-Math.sin(w.face)*45*side;vy=Math.cos(w.face)*45*side;}
+    if(d<95&&w.st>0.8&&w.appear>=1){w.state='windup';w.st=0;w.target=tg;sim.events.push({type:'growl',x:w.x,y:w.y});}
+  } else if(w.state==='windup'){
+    w.face=turn(w.face,want,dt*4);
+    if(w.st>=T.windup){w.state='leap';w.st=0;w.lunge={ang:w.face,hit:false};}
+  } else if(w.state==='leap'){
+    const sp=300*(1-w.st/T.leap*0.5);vx=Math.cos(w.lunge.ang)*sp;vy=Math.sin(w.lunge.ang)*sp;
+    if(!w.lunge.hit){
+      for(const c of cands){
+        if(dist(w,c)<34){
+          w.lunge.hit=true;
+          if(c===h){h.hp=Math.max(1,h.hp-T.damage);h.hurt=0.35;sim.events.push({type:'bite',x:h.x,y:h.y,hero:true});}
+          else{c.hp-=T.damage;c.hit=0.3;c.hitDir=vec.v(Math.cos(w.lunge.ang),Math.sin(w.lunge.ang),0.4);c.spring.lv-=4;c.attack=null;
+            sim.events.push({type:'bite',x:c.x,y:c.y,id:c.id});}
+          break;
+        }
+      }
+    }
+    if(w.st>=T.leap){w.state='recover';w.st=0;}
+  } else if(w.state==='recover'){
+    if(w.st>=T.recover){w.state='prowl';w.st=0;}
+  }
+  if(w.hp<=0&&w.state!=='dead'){w.state='dead';w.st=0;}
+  const ox=w.x,oy=w.y;w.x+=vx*dt;w.y+=vy*dt;confine(w,ox,oy,16);
+  w.moving=Math.hypot(vx,vy*K);
+  w.gait+=w.moving*dt*0.055;
+}
+export {DT};

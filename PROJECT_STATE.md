@@ -25,5 +25,6 @@
 - Xưởng G1c có bãi thử điều khiển Canvas/Babylon trên Thanh Trúc Lâm, dùng mẫu cổ trang Oedo TIME! và bốn clip. Camera mặc định 132 px trong bãi thử. Mẫu Oedo phục vụ đối chứng kỹ thuật. Các nguồn được ghi lại làm khảo sát của G1c. [Báo cáo G1c](toolchain/THANH_VAN_G1C.md)
 
 - Bản thử GR tiếp tục từ sprite Thanh Vân 0.4.1 và nằm trong Thử Kiếm đạo. Đổi đồ họa tại cùng trận với một Thanh Lang. Tạo hình và chuyển động được nghiệm thu riêng trước khi áp dụng vào bản ổn định. [Mốc GR](GRAPHICS_RENAISSANCE.md)
+- Ma đạo – Cốt đạo bắt đầu từ MD1 (`?md=1`, nhánh `exp/md1-cot-dao`): bài thử độc lập trên U Cốt Lâm với Bạch Cốt Đạo Nhân, Khởi Cốt và Bạch Cốt Binh dựng bằng khung xương 3D chiếu 2.5D, lắp ghép, Ragdoll và chiếu sáng theo lớp. Kiếm đạo được bảo lưu. Chỉ dùng bộ nhớ. [Mục MD1](PROGRESS.md#md1--ma-đạo-bạch-cốt-khai-sinh)
 
 [Nguyên tắc phát triển](PROJECT_RULES.md) · [Bảng tổng quan hệ thống](SYSTEMS.md) · [Lộ trình](ROADMAP.md) · [Lịch sử cập nhật](CHANGELOG.md)
