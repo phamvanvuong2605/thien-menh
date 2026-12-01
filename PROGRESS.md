@@ -668,7 +668,7 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 ## MD2a.2 · Bạch Cốt Hóa Hình
 
 - Nhánh `exp/md2a2-bach-cot-hoa-hinh` (từ `ef606e3`). Phím **B**, nút góc "Mỹ thuật" hoặc `?art=thu` đối chiếu MD2a.2 (tranh kết hợp kết xuất động) với MD2a.1 (thủ tục). Gameplay, logic, va chạm và thời điểm không đổi.
-- Tài sản: năm tranh ChatGPT lưu ở `design/concepts/ma-dao/cot-thu/md2a2/`. `tools/md2a2-assets.py` dựng 31 tệp WebP (khoảng 1,1 MB) và `ui/ma-dao/cot-thu-art-manifest.js`.
+- Tài sản: năm tranh ChatGPT lưu ở `design/concepts/ma-dao/cot-thu/md2a2/`. `tools/md2a2-assets.py` dựng 31 tệp WebP (khoảng 0,5 MB) và `ui/ma-dao/cot-thu-art-manifest.js`.
   - Tách lớp xương (gỡ hồn hỏa vẽ sẵn, khử ám ngọc ở mép, bỏ khói mờ) và lớp hồn văn (chỉ phần ngọc nằm trong thân xương).
   - Xoay theo trục chính để mũi quay +x, cắt sát.
   - Cốt Mệnh tách đại mâu và ba phụ thứ thành ảnh riêng.
