@@ -506,3 +506,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Bãi thử `?gr=3` có thêm nhóm Kiếm thức. `game/` không đổi so với GR3b; cả ba kiếm thức dùng chung thời điểm, sát thương và vùng trúng của Hoành Trảm.
 - Kiểm thử Node 169/171 tệp đạt, hai tệp cần `linkedom` không chạy được. Kiểm thử mới xác nhận mỗi kiếm thức dùng ít nhất ba tư thế khóa khác nhau có tranh `teal-combat`; kiếm quang trùng trường kiếm; Trực Thích vươn xa hơn thế thủ trên 15 px; Tà Trảm kết thúc thấp hơn thế thủ trên 20 px.
 - Chromium 1280 × 720 (DPR 2): ghi lại ba kiếm thức khi chém vào chỗ trống, không lỗi trang. Chỉ làm một vòng, có một lần đổi tư thế khóa. Giới hạn còn lại: lưỡi kiếm cũ vẽ liền trong tranh đôi khi lộ cạnh trường kiếm GR3b (rõ nhất ở Tà Trảm). Chuyển giữa hai tư thế khóa là hòa hình, chưa có khung trung gian. Mặt sau (quay lưng) dùng chung tranh mặt bên.
+
+## GR3d · Sức sống khi đứng yên (nguyên mẫu)
+
+- Thêm `ui/grove/gr3d-idle.js`. Không biến dạng cả hình mà xử lý theo vùng: lưới biến dạng cho tóc, khăn và vạt áo theo trường gió; nhịp thở chỉ ở ngực và vai; một lớp chiếu sáng riêng gồm ánh sáng trên, tối dần ở chân, bóng phía khuất sáng và viền sáng; bóng tiếp xúc cho từng bàn chân. Chỉ áp dụng cho tranh thế thủ mặt bên `gr2-strike:0` khi đứng yên. `game/` không đổi.
+- Kiểm thử Node 169/171 tệp đạt, hai tệp cần `linkedom` không chạy được. Chromium 1280 × 720 (DPR 2): ghi lại 40 khung trong 3 giây cho GR3c và GR3d tại cùng vị trí, không lỗi trang. Thanh đối chiếu bị tràn ở 1280 px nên đã cho xuống dòng.
+- Giới hạn: vùng tóc và khăn được khoanh bằng công thức trên một bức tranh phẳng. Vì vậy phần thân nằm dưới mép tóc hoặc khăn cũng xê dịch nhẹ theo, và biên độ phải giữ thấp. Mặt sau và các kiếm thức chưa có hiệu ứng sống. Chưa đo chi phí vẽ trên máy yếu (khoảng 600 lần vẽ ô nhỏ cộng 1 bộ lọc mỗi khung).

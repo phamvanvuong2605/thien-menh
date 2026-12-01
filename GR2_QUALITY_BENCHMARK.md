@@ -44,3 +44,11 @@ Nhóm **Kiếm thức** trên thanh đối chiếu chọn đòn mà phím **1** 
 - Trực Thích: rút kiếm về trước ngực (`combat:6`), lao người với tay duỗi một nửa (`combat:2`), rồi duỗi hết tay khi đâm (`combat:5`), sau đó thu về thế thủ GR3b. Kiếm quang thành một đường đâm thẳng.
 - Tà Trảm: hai tay giơ kiếm cao qua đầu (`combat:7`), xoay vai chém xuống (`combat:9`), kết thúc thấp và chéo (`combat:8`). Kiếm quang thành một vệt chéo dài.
 - Đây là các tư thế khóa lấy từ tranh vẽ sẵn trong `teal-combat`. Bàn chân sau được căn theo thế thủ GR3b. Trường kiếm GR3b vẽ đè theo đường lưỡi kiếm đo được của từng tranh. Giữa hai tư thế khóa, kiếm xoay theo cung ngắn nhất và hình hòa dần.
+
+## GR3d · Sức sống khi đứng yên
+
+Nhóm **Đứng yên** trên thanh đối chiếu chuyển giữa **GR3c** và **GR3d · Sức sống**, mặc định là GR3d. Mở thẳng bằng `?gr=3&idle=gr3c|gr3d`. Thanh đối chiếu nay tự xuống dòng khi màn hình hẹp.
+
+- Tranh thế đứng là một lớp phẳng duy nhất, nên sức sống được thêm theo từng vùng chứ không biến dạng cả hình. Tóc, khăn choàng và vạt áo chuyển động trên một lưới biến dạng: gốc đứng yên, sóng gió lan từ gốc ra ngọn và có nhịp gió giật. Chỉ ngực và vai nâng lên theo nhịp thở (chu kỳ 3,4 giây). Chân giữ nguyên.
+- Nhân vật được chiếu sáng trên một lớp riêng: ánh sáng ấm từ trên, chân tối dần về phía đất, phía khuất sáng hơi lạnh, và một đường viền sáng mảnh tách hình khỏi nền cỏ. Mỗi bàn chân có bóng tiếp xúc riêng, nằm trên bóng chung.
+- Ảnh và video so sánh 3 giây nằm trong [toolchain/evidence/gr3d](toolchain/evidence/gr3d).

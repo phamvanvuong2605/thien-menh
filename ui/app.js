@@ -36,6 +36,7 @@ import {actionEffects,animateMeters,applyGraphics,chestContent,evolutionNotice,p
 import {swordLightStyle} from './grove/gr3-sword-light.js';
 import {kiemTheStyle} from './grove/gr3b-kiem-the.js';
 import {kiemThucStyle} from './grove/gr3c-kiem-thuc.js';
+import {idleStyle} from './grove/gr3d-idle.js';
 
 import {createVillage,readPosition} from './world/scene.js';
 import {inWorldPanel,panelMarkup,placeMarkup} from './world/panels.js';
@@ -563,7 +564,8 @@ document.addEventListener('click',async event=>{
       if(graphicsTrialVersion()==='3')return enterPathTrial('sword','patrol',false,
         {mode:'quality',motion:true,benchmark:true,zoom:'duel',light:swordLightStyle(new URLSearchParams(location.search).get('vfx')),
           pose:kiemTheStyle(new URLSearchParams(location.search).get('pose')),
-          move:kiemThucStyle(new URLSearchParams(location.search).get('move'))});
+          move:kiemThucStyle(new URLSearchParams(location.search).get('move')),
+          idle:idleStyle(new URLSearchParams(location.search).get('idle'))});
       return enterPathTrial('sword','patrol',false,graphicsTrialVersion()==='2'?
         {mode:'gr2',motion:true,zoom:'duel'}:{mode:'gr',zoom:'duel'});
     case 'dao-visit':

@@ -101,7 +101,7 @@ export function kiemThePose({hero,time,side,mirror,action,sampled,hold,hands,fac
   const resolved=action&&(sampled?action.resolved&&time>=action.impact:action.resolved);
   const frame=resolved?9+Math.floor(recovery*7):Math.min(8,Math.floor(wind*9));
   const [x,y]=hands[side][frame];
-  const body={lean:now.lean,shift:now.shift,sink:now.sink,pivot:(beltY-358)*factor};
+  const body={lean:now.lean,shift:now.shift,sink:now.sink,pivot:(beltY-358)*factor,idle:!action,time};
   // The fist rides on the bent torso, the lunge and the sink.
   let gx=(x-218)*factor,gy=(y-358)*factor;
   gx+=body.lean*(body.pivot-gy)+body.shift;

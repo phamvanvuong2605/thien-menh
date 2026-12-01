@@ -123,7 +123,7 @@
   .grove-combat[data-sword] .arena-utility{display:grid;grid-template-columns:auto auto;justify-items:end;gap:.16rem}
 }
 
-.arena-gr{position:absolute;z-index:2;top:5.6rem;left:50%;transform:translateX(-50%);display:flex;gap:.35rem;
+.arena-gr{position:absolute;z-index:2;top:5.6rem;left:50%;transform:translateX(-50%);display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 2rem);
   align-items:center;white-space:nowrap;border:1px solid #ae996980;border-radius:6px;padding:.22rem;
   background:#172b24ed;box-shadow:0 3px 14px #11241c66}
 .arena-gr>div{display:flex;gap:.16rem}

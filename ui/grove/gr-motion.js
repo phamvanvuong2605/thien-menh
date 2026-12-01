@@ -7,6 +7,7 @@ import {swordContactHold,swordPoseHeight} from '../../game/grove-gr2.js';
 import {drawSwordLight,swordLightAlive,swordLightTimeline} from './gr3-sword-light.js';
 import {drawCastShadow,drawJian,drawPosedCel,kiemThePose} from './gr3b-kiem-the.js';
 import {kiemThucPose} from './gr3c-kiem-thuc.js';
+import {drawFootContact,drawLivingIdle} from './gr3d-idle.js';
 
 const grArt=name=>picture('/assets/sword/gr-'+name+'.webp');
 const contactArt=()=>picture('/assets/sword/gr2-contact.webp');
@@ -286,11 +287,14 @@ function drawKiemThe(ctx,{frame,blade,lights,body,swing,blend},mirror,detail,sty
     return {image:cel.sheet==='gr2-strike'?strikeArt():swordArt(cel.sheet),source:[cel.index%columns*w,Math.floor(cel.index/columns)*h,w,h]};
   };
   const first=sheet(frame);
+  const living=detail.idle==='gr3d'&&body.idle&&frame.sheet==='gr2-strike'&&frame.index===0&&!blend;
   drawCastShadow(ctx,first.image,first.source,target,body,mirror,detail.full);
+  if(living)drawFootContact(ctx,factor,mirror);
   if(style)for(const light of lights)drawSwordLight(ctx,light,'back',style,detail);
   ctx.save();
   if(mirror)ctx.scale(-1,1);
-  drawPosedCel(ctx,first.image,first.source,target,body);
+  if(!living||!drawLivingIdle(ctx,first.image,first.source,target,body,body.time,detail.full))
+    drawPosedCel(ctx,first.image,first.source,target,body);
   if(blend){
     const second=sheet(blend.frame);
     ctx.globalAlpha*=blend.alpha;
