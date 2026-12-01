@@ -137,3 +137,15 @@ test('GR3c Trực Thích and Tà Trảm use their own painted keys and keep the 
     if(form==='ta')assert.ok(impactTip[1]>guardTip[1]+20,'diagonal cut ends low');
   }
 });
+
+test('GR3e manifest covers every cel the trial forms draw, with grounded feet and bounded grades',async()=>{
+  const {characterMeta}=await import('../ui/grove/gr3e-character.js');
+  for(const [sheet,index] of [['gr2-strike',0],['combat',2],['combat',5],['combat',6],['combat',7],['combat',8],['combat',9],['world',3],['move',1]]){
+    const meta=characterMeta(sheet,index);
+    assert.ok(meta,sheet+':'+index+' missing');
+    assert.ok(meta.feet.some(foot=>foot[2]===1),sheet+':'+index+' has no planted foot');
+    for(const value of meta.grade)assert.ok(value>=.8&&value<=1.25);
+  }
+  // The combat batch is painted about 17% more saturated than the GR2 guard.
+  assert.ok(characterMeta('combat',5).grade[1]<.9);
+});

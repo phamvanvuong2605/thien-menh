@@ -253,7 +253,7 @@ export function mountGrove(root,options){
   function click(event){
     const button=event.target.closest('button');
     if(!button)return;
-    const {groveSkill,groveTarget,groveAuto,groveBack,groveRemedy,groveGraphics,groveZoom,groveRepeat,groveLight,grovePose,groveMove,groveIdle}=button.dataset;
+    const {groveSkill,groveTarget,groveAuto,groveBack,groveRemedy,groveGraphics,groveZoom,groveRepeat,groveLight,grovePose,groveMove,groveIdle,groveCharacter}=button.dataset;
     if(groveBack!==undefined){void leave();return;}
     if(button===retry&&artState==='failed'){
       loadArt(pictures.filter(image=>imageStatus(image)!=='ready'));
@@ -266,6 +266,12 @@ export function mountGrove(root,options){
         const changesTiming=f.swordMotion!==(groveGraphics==='gr2'||groveGraphics==='quality');
         if(changesTiming&&!f.outcome&&(f.hero.action||f.hero.dash))pendingGraphics=groveGraphics;
         else applyGraphics(groveGraphics);
+        canvas.focus({preventScroll:true});
+        return;
+      }
+      if(groveCharacter&&graphics.benchmark){
+        graphics.character=groveCharacter;
+        for(const choice of root.querySelectorAll('[data-grove-character]'))setPressed(choice,choice.dataset.groveCharacter===groveCharacter);
         canvas.focus({preventScroll:true});
         return;
       }
@@ -535,6 +541,7 @@ export function mountGrove(root,options){
             motionView:f.hero.action?.swordMotion||f.hero.dash?.swordMotion||f.swordMotion?motionView:undefined,
             swordLight:graphics?.mode==='quality'?graphics.light:undefined,
             idle:graphics?.mode==='quality'?graphics.idle:undefined,
+            character:graphics?.mode==='quality'?graphics.character:undefined,
             sample:entity=>timing.sample(entity),
             poseTime:entity=>{const stop=stops.get(entity===f.hero?null:entity.id);
               return stop&&clock<stop.until?stop.time:f.outcome?f.time+clock-outcomeAt:timing.time();}

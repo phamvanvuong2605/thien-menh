@@ -52,3 +52,33 @@ Nhóm **Đứng yên** trên thanh đối chiếu chuyển giữa **GR3c** và *
 - Tranh thế đứng là một lớp phẳng duy nhất, nên sức sống được thêm theo từng vùng chứ không biến dạng cả hình. Tóc, khăn choàng và vạt áo chuyển động trên một lưới biến dạng: gốc đứng yên, sóng gió lan từ gốc ra ngọn và có nhịp gió giật. Chỉ ngực và vai nâng lên theo nhịp thở (chu kỳ 3,4 giây). Chân giữ nguyên.
 - Nhân vật được chiếu sáng trên một lớp riêng: ánh sáng ấm từ trên, chân tối dần về phía đất, phía khuất sáng hơi lạnh, và một đường viền sáng mảnh tách hình khỏi nền cỏ. Mỗi bàn chân có bóng tiếp xúc riêng, nằm trên bóng chung.
 - Ảnh và video so sánh 3 giây nằm trong [toolchain/evidence/gr3d](toolchain/evidence/gr3d).
+
+## GR3e · Nền tảng kết xuất nhân vật
+
+Nhóm **Nhân vật** trên thanh đối chiếu chuyển giữa **GR3d** và **GR3e · Thống nhất**, mặc định là GR3e. Mở thẳng bằng `?gr=3&character=gr3d|gr3e`.
+
+- `tools/gr3e-manifest.py` đo mọi khung của 7 atlas Kiếm Bào và ghi vào `ui/grove/gr3e-manifest.js`. Mỗi khung có khung bao, từng bàn chân chạm đất (chân đang đặt hay đang nhấc) và hệ số cân màu về thế thủ GR2 (`gr2-strike:0`). Kết quả đo: tranh `teal-combat` đậm màu hơn thế thủ GR2 khoảng 17%. Bàn chân trước cao hơn bàn chân sau 7–15 px do chiều sâu.
+- `ui/grove/gr3e-character.js` kết xuất mọi khung của Thanh Vân trong bãi thử theo cùng một cách, kể cả khi đi, chạy và né:
+  - cân màu theo manifest;
+  - chiếu sáng trên một lớp riêng (ánh sáng ấm từ trên, chân tối dần về phía đất, phía khuất sáng hơi lạnh, viền sáng);
+  - bóng tiếp xúc cho từng bàn chân, đậm khi chân đặt và nhạt khi chân nhấc.
+- Khi đổi giữa hai tư thế khóa của Trực Thích và Tà Trảm, hình cắt thẳng ở điểm giữa thay vì hòa vào nhau. Hòa hình làm lộ hai cặp chân.
+
+### Đặc tả tài sản mới cho Thanh Vân (đề nghị ChatGPT hỗ trợ)
+
+Mục tiêu: chấm dứt việc ghép nhiều đợt vẽ và khắc phục độ lệch góc nhìn, nguyên nhân gốc của cảm giác tranh dán.
+
+1. **Góc nhìn khớp sân đấu.** Sân ép trục sâu theo hệ số 0,72, tương đương camera nghiêng khoảng 45° từ trên xuống. Tranh hiện vẽ ngang tầm mắt. Tranh mới vẽ ở góc nâng khoảng 45°: thấy rõ mặt trên của vai và bàn chân, mặt đất dưới chân là elip tỉ lệ 0,72.
+2. **Hướng.** Năm hướng, lật gương thành tám: xuống (S), chéo xuống (SE), ngang (E), chéo lên (NE), lên (N).
+3. **Khung và mốc.** Ô 436 × 364, nền trong suốt, PNG hoặc WebP không nén mất dữ liệu. Gốc đặt chân là điểm giữa hai bàn chân trên mặt đất, tại (218, 358). Chiều cao từ gót đến đỉnh đầu khoảng 330 px khi đứng.
+4. **Ánh sáng.** Một nguồn sáng chính, mềm, ấm, từ trên-trái-trước. Không vẽ bóng đổ, không vẽ mặt đất, không vẽ viền sáng (bộ kết xuất tự thêm). Màu và độ bão hòa theo `gr2-strike:0`.
+5. **Không vẽ kiếm.** Kèm điểm nắm tay và hướng cổ tay cho từng khung (JSON hoặc một lớp đánh dấu riêng), để gắn trường kiếm GR3b và kiếm quang Ngọc Nguyệt.
+6. **Tách lớp** cho tóc (2–3 lọn), khăn choàng, vạt áo trước và sau, kèm điểm xoay ở gốc. Thân đã xóa các phần này và vẽ bù phần bị che.
+7. **Bộ động tác cho mỗi hướng, ưu tiên theo thứ tự:**
+   - Trực Thích 8 khung: thủ, rút kiếm, lao người, duỗi tay, chạm, giữ, thu 2 khung;
+   - Tà Trảm 8 khung: thủ, giơ cao, xoay vai, chém, chạm, theo đà, thu 2 khung;
+   - vòng chờ và thở 8 khung;
+   - đi 8 khung, chạy 8 khung;
+   - né 6 khung;
+   - trúng đòn 4 khung.
+8. **Sau khi nhận tài sản:** chạy `python tools/gr3e-manifest.py` để đo chân, khung bao và cân màu. Bộ kết xuất GR3e dùng được ngay mà không cần sửa mã.

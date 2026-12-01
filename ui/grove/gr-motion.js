@@ -8,6 +8,7 @@ import {drawSwordLight,swordLightAlive,swordLightTimeline} from './gr3-sword-lig
 import {drawCastShadow,drawJian,drawPosedCel,kiemThePose} from './gr3b-kiem-the.js';
 import {kiemThucPose} from './gr3c-kiem-thuc.js';
 import {drawFootContact,drawLivingIdle} from './gr3d-idle.js';
+import {characterMeta,drawCharacterCel,drawCharacterContacts} from './gr3e-character.js';
 
 const grArt=name=>picture('/assets/sword/gr-'+name+'.webp');
 const contactArt=()=>picture('/assets/sword/gr2-contact.webp');
@@ -121,13 +122,15 @@ export function drawGraphicsRobe(ctx,{frame,trail,blade,shift,lights,body,swing,
   if(lit)for(const light of lights)drawSwordLight(ctx,light,'back',style,detail);
   const art=frame.sheet==='gr2-strike'?strikeArt():blade?contactArt():Object.hasOwn(paintedBlades,frame.sheet)?grArt(frame.sheet):swordArt(frame.sheet);
   const {w,h}=swordCell,columns=frame.sheet==='gr2-strike'?6:frame.sheet==='combat'?4:3;
+  const meta=!ghost&&!blade&&detail.character==='gr3e'&&characterMeta(frame.sheet,frame.index);
   ctx.save();
   if(shift)ctx.translate(shift.x,shift.y);
+  if(meta)drawCharacterContacts(ctx,meta,null,mirror,factor);
   if(mirror)ctx.scale(-1,1);
   if(!ghost&&animated)drawBladeTrail(ctx,trail,full);
   if(frame.attach)jian(ctx,frame);
-  ctx.drawImage(art,frame.index%columns*w,Math.floor(frame.index/columns)*h,w,h,
-    -w/2*factor,-(h-6)*factor,w*factor,h*factor);
+  const source=[frame.index%columns*w,Math.floor(frame.index/columns)*h,w,h],target=[-w/2*factor,-(h-6)*factor,w*factor,h*factor];
+  if(!(meta&&drawCharacterCel(ctx,art,source,target,{meta,full})))ctx.drawImage(art,...source,...target);
   if(!lit){
     if(blade)jian(ctx,frame,blade,mirror);
     ctx.restore();
@@ -288,17 +291,23 @@ function drawKiemThe(ctx,{frame,blade,lights,body,swing,blend},mirror,detail,sty
   };
   const first=sheet(frame);
   const living=detail.idle==='gr3d'&&body.idle&&frame.sheet==='gr2-strike'&&frame.index===0&&!blend;
+  const unified=detail.character==='gr3e',meta=unified&&characterMeta(frame.sheet,frame.index);
   drawCastShadow(ctx,first.image,first.source,target,body,mirror,detail.full);
-  if(living)drawFootContact(ctx,factor,mirror);
+  if(meta)drawCharacterContacts(ctx,meta,body,mirror,factor);
+  else if(living)drawFootContact(ctx,factor,mirror);
   if(style)for(const light of lights)drawSwordLight(ctx,light,'back',style,detail);
   ctx.save();
   if(mirror)ctx.scale(-1,1);
-  if(!living||!drawLivingIdle(ctx,first.image,first.source,target,body,body.time,detail.full))
+  if(!(meta&&drawCharacterCel(ctx,first.image,first.source,target,{meta,body,living,full:detail.full}))&&
+    !(living&&drawLivingIdle(ctx,first.image,first.source,target,body,body.time,detail.full)))
     drawPosedCel(ctx,first.image,first.source,target,body);
-  if(blend){
-    const second=sheet(blend.frame);
+  // GR3e cuts between painted keys at the midpoint: a crossfade of two
+  // different stances shows two pairs of legs.
+  if(blend&&!unified){
+    const second=sheet(blend.frame),secondMeta=unified&&characterMeta(blend.frame.sheet,blend.frame.index);
     ctx.globalAlpha*=blend.alpha;
-    drawPosedCel(ctx,second.image,second.source,target,blend.body);
+    if(!(secondMeta&&drawCharacterCel(ctx,second.image,second.source,target,{meta:secondMeta,body:blend.body,full:detail.full})))
+      drawPosedCel(ctx,second.image,second.source,target,blend.body);
   }
   ctx.restore();
   if(style)for(const light of lights)drawSwordLight(ctx,light,'front',style,detail);

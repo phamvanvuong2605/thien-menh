@@ -45,30 +45,38 @@ function offset(tile,time){
 }
 
 let plate=null,plateContext=null,rigid=null;
+function rigidPath(){
+  if(rigid)return rigid;
+  rigid=new Path2D();
+  rigid.rect(0,0,W,H);
+  for(const tile of tiles)rigid.rect(tile.x,tile.y,TILE,TILE);
+  return rigid;
+}
 function surface(){
   if(plate)return plateContext;
   plate=globalThis.document?.createElement('canvas');
   if(!plate)return null;
   plate.width=W;plate.height=H;
   plateContext=plate.getContext('2d');
-  rigid=new Path2D();
-  rigid.rect(0,0,W,H);
-  for(const tile of tiles)rigid.rect(tile.x,tile.y,TILE,TILE);
   return plateContext;
+}
+// Draws the guard cel with moving hair, scarf, robe and chest into a context
+// in cel pixels. GR3e reuses it inside its own lit plate.
+export function drawLivingTiles(c,image,[sx,sy],time){
+  c.save();c.clip(rigidPath(),'evenodd');c.drawImage(image,sx,sy,W,H,0,0,W,H);c.restore();
+  for(const tile of tiles){
+    const [dx,dy]=offset(tile,time);
+    c.drawImage(image,sx+tile.x-1,sy+tile.y-1,TILE+2,TILE+2,tile.x-1+dx,tile.y-1+dy,TILE+2,TILE+2);
+  }
 }
 
 // Builds the living, lit figure on its plate in cel pixels.
 function paintPlate(image,source,time,full){
   const c=surface();
   if(!c)return false;
-  const [sx,sy]=source;
   c.globalCompositeOperation='source-over';
   c.clearRect(0,0,W,H);
-  c.save();c.clip(rigid,'evenodd');c.drawImage(image,sx,sy,W,H,0,0,W,H);c.restore();
-  for(const tile of tiles){
-    const [dx,dy]=offset(tile,time);
-    c.drawImage(image,sx+tile.x-1,sy+tile.y-1,TILE+2,TILE+2,tile.x-1+dx,tile.y-1+dy,TILE+2,TILE+2);
-  }
+  drawLivingTiles(c,image,source,time);
   if(full){
     c.globalCompositeOperation='source-atop';
     let g=c.createLinearGradient(0,60,0,210);
