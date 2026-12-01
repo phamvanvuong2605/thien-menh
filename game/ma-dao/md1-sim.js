@@ -315,7 +315,8 @@ function stepGeneral(sim,s,dt){
   let vx=0,vy=0;
   if(s.attack){
     const a=s.attack;a.t+=dt;
-    if(!a.done&&a.t>=T.windup+T.strike*0.55){
+    // MD1e: sát thương đúng lúc lưỡi kiếm chạm đất (cuối pha chém), đồng bộ với hoạt ảnh
+    if(!a.done&&a.t>=T.windup+T.strike){
       a.done=true;
       const ix=s.x+Math.cos(s.theta)*78,iy=s.y+Math.sin(s.theta)*78/K*0.6;
       sim.events.push({type:'slam',id:s.id,x:ix,y:iy,dir:s.theta});

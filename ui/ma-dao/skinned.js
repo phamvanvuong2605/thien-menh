@@ -6,7 +6,7 @@
 const VS=`attribute vec2 p;attribute vec2 uv;uniform vec4 box;varying vec2 v;varying vec2 q;
 void main(){v=uv;q=p;gl_Position=vec4((p.x-box.x)/box.z*2.0-1.0,1.0-(p.y-box.y)/box.w*2.0,0.0,1.0);}`;
 const FS=`precision mediump float;varying vec2 v;varying vec2 q;uniform sampler2D tex;
-uniform float reveal,spectral,flash,ash,vanish;uniform vec2 span;
+uniform float reveal,spectral,flash,ash,vanish,coreK,groundY,lit;uniform vec2 span;uniform vec3 sunL,core;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
@@ -24,6 +24,14 @@ void main(){vec4 c=texture2D(tex,v);
  float edgeV=(1.0-smoothstep(0.0,0.05,abs(dn-vanish)))*step(0.001,vanish);
  float a=c.a*r*k;
  vec3 col=c.rgb/max(c.a,0.001);
+ // chiếu sáng trong shader (MD1e): nắng, ánh hồn hỏa từ lõi ngực, đất tối dần dưới chân, hạt sơn
+ if(lit>0.5){
+  float sl=clamp(sunL.x*q.x+sunL.y*q.y+sunL.z,0.0,1.0);
+  col=col*(0.84+0.2*sl)+vec3(1.0,0.93,0.8)*0.06*sl;
+  float cd=length(q-core.xy)/core.z;col+=vec3(0.45,1.0,0.78)*0.13*coreK*max(0.0,1.0-cd*cd);
+  col*=1.0-0.36*smoothstep(groundY-110.0,groundY,q.y);
+  col*=1.0+(h(floor(q*1.3))-0.5)*0.07;
+ }
  float g=dot(col,vec3(0.3,0.55,0.15));
  col=mix(col,vec3(g*0.75,g*0.74,g*0.7),ash);
  col=mix(col,vec3(0.45,1.0,0.78)*(0.35+g),spectral);
@@ -83,7 +91,7 @@ export function createSkinned(image,rig,opts={}){
     return {tex,pb,ub,ib,count:idx.length,verts,n,bi,bw,cloth,pos:new Float32Array(n*2)};
   });
   const U=name=>gl.getUniformLocation(prog,name);
-  const u={box:U('box'),reveal:U('reveal'),spectral:U('spectral'),flash:U('flash'),ash:U('ash'),vanish:U('vanish'),span:U('span')};
+  const u={sunL:U('sunL'),core:U('core'),coreK:U('coreK'),groundY:U('groundY'),lit:U('lit'),box:U('box'),reveal:U('reveal'),spectral:U('spectral'),flash:U('flash'),ash:U('ash'),vanish:U('vanish'),span:U('span')};
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   const total=meshes.reduce((a,m)=>a+m.count/3,0),nv=meshes.reduce((a,m)=>a+m.n,0);
   const rest=bones.map(b=>Math.atan2(b.tail[1]-b.head[1],b.tail[0]-b.head[0]));
@@ -104,14 +112,32 @@ export function createSkinned(image,rig,opts={}){
   // điểm trên tranh (tọa độ ảnh) sau khi biến dạng theo một xương
   const follow=(sol,k,p)=>{const b=bones[k],o=sol[k],c=Math.cos(o.delta),s=Math.sin(o.delta),x=p[0]-b.head[0],y=p[1]-b.head[1];return [o.head[0]+x*c-y*s,o.head[1]+x*s+y*c];};
 
-  function render(pose,{box,scale=1,reveal=1,spectral=0,flash=0,ash=0,vanish=0,wind=0,t=0}={}){
+  // tight: khung kết xuất ôm sát dáng hiện tại (MD1e); light: {sun:[a,b,c],core:[x,y,r],coreK,groundY}
+  function render(pose,{box,scale=1,reveal=1,spectral=0,flash=0,ash=0,vanish=0,wind=0,t=0,tight=false,light=null}={}){
     const sol=solve(pose);
-    const [bx,by,bw2,bh]=box,Wp=Math.max(2,Math.round(bw2*scale)),Hp=Math.max(2,Math.round(bh*scale));
-    if(canvas.width!==Wp||canvas.height!==Hp){canvas.width=Wp;canvas.height=Hp;}
-    gl.viewport(0,0,Wp,Hp);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    for(const m of meshes)deform(m,sol,t,wind);
+    let bx,by,bw2,bh;
+    if(tight){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const m of meshes)for(let i=0;i<m.n;i++){const x=m.pos[i*2],y=m.pos[i*2+1];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+      bx=Math.floor(x0)-6;by=Math.floor(y0)-6;bw2=Math.ceil(x1-x0)+12;bh=Math.ceil(y1-y0)+12;}
+    else [bx,by,bw2,bh]=box;
+    const Wp=Math.max(2,Math.round(bw2*scale)),Hp=Math.max(2,Math.round(bh*scale));
+    if(tight){if(canvas.width<Wp||canvas.height<Hp){canvas.width=Math.max(canvas.width,Wp+64);canvas.height=Math.max(canvas.height,Hp+64);}}
+    else if(canvas.width!==Wp||canvas.height!==Hp){canvas.width=Wp;canvas.height=Hp;}
+    gl.viewport(0,canvas.height-Hp,Wp,Hp);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform4f(u.box,bx,by,bw2,bh);gl.uniform1f(u.reveal,reveal);gl.uniform1f(u.spectral,spectral);gl.uniform1f(u.flash,flash);
     gl.uniform1f(u.ash,ash);gl.uniform1f(u.vanish,vanish);gl.uniform2f(u.span,rig.span[0],rig.span[1]);
+    gl.uniform1f(u.lit,light?1:0);
+    if(light){gl.uniform3f(u.sunL,...light.sun);gl.uniform3f(u.core,...light.core);gl.uniform1f(u.coreK,light.coreK);gl.uniform1f(u.groundY,light.groundY);}
     for(const m of meshes){
+      gl.bindTexture(gl.TEXTURE_2D,m.tex);
+      gl.bindBuffer(gl.ARRAY_BUFFER,m.ub);gl.enableVertexAttribArray(uvLoc);gl.vertexAttribPointer(uvLoc,2,gl.FLOAT,false,0,0);
+      gl.bindBuffer(gl.ARRAY_BUFFER,m.pb);gl.bufferSubData(gl.ARRAY_BUFFER,0,m.pos);gl.enableVertexAttribArray(pLoc);gl.vertexAttribPointer(pLoc,2,gl.FLOAT,false,0,0);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);
+      gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_SHORT,0);
+    }
+    return {canvas,sol,follow:(k,p)=>follow(sol,k,p),rect:{sw:Wp,sh:Hp,x:bx,y:by,w:bw2,h:bh}};
+  }
+  function deform(m,sol,t,wind){
       const {verts,bi,bw,cloth,pos}=m;
       for(let i=0;i<m.n;i++){
         const p=verts[i];let x=0,y=0;
@@ -120,13 +146,6 @@ export function createSkinned(image,rig,opts={}){
         if(cloth[i]){const depth=Math.max(0,(p[1]-(rig.clothTop??0))/120);x+=cloth[i]*(Math.sin(t*1.7-p[1]*0.03)*4*depth+wind*depth*10);}
         pos[i*2]=x;pos[i*2+1]=y;
       }
-      gl.bindTexture(gl.TEXTURE_2D,m.tex);
-      gl.bindBuffer(gl.ARRAY_BUFFER,m.ub);gl.enableVertexAttribArray(uvLoc);gl.vertexAttribPointer(uvLoc,2,gl.FLOAT,false,0,0);
-      gl.bindBuffer(gl.ARRAY_BUFFER,m.pb);gl.bufferSubData(gl.ARRAY_BUFFER,0,pos);gl.enableVertexAttribArray(pLoc);gl.vertexAttribPointer(pLoc,2,gl.FLOAT,false,0,0);
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);
-      gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_SHORT,0);
-    }
-    return {canvas,sol,follow:(k,p)=>follow(sol,k,p)};
   }
   return {render,canvas,triangles:total,vertices:nv,bones,solve,follow};
 }

@@ -66,12 +66,13 @@ function mountUI(){
   const hud=document.createElement('div');hud.className='md-hud';
   hud.innerHTML=`
    <div class="md-title"><b>U Cốt Lâm · Bạch Cốt Khai Sinh</b><small>Bài thử Ma đạo MD1 · chỉ dùng bộ nhớ, không ghi vào tiến trình</small></div>
-   <div class="md-help" role="note">Lướt: WASD, phím mũi tên hoặc chạm vào mặt đất.<br>1: Khởi Cốt F1 (tối đa 3) · 3: Bạch Cốt Tướng F2 · 2: Tán Cốt<br>T: chậm ×0,25 · P: tạm dừng · H: đổi tạo hình · C: thi pháp mới/cũ<br><a href="/">Về Thiên Mệnh</a></div>
+   <div class="md-help" role="note">Lướt: WASD, phím mũi tên hoặc chạm vào mặt đất.<br>1: Khởi Cốt F1 (tối đa 3) · 3: Bạch Cốt Tướng F2 · 2: Tán Cốt<br>T: chậm ×0,25 · P: tạm dừng · H: đổi tạo hình · C: thi pháp mới/cũ · M: Cốt Tướng MD1e/MD1d<br><a href="/">Về Thiên Mệnh</a></div>
    <div class="md-phase" aria-live="polite"></div>
    <div class="md-vital"><span>Bạch Cốt Đạo Nhân</span><div class="md-bar"><i data-hp></i></div></div>
    <div class="md-skills">
      <button class="md-skill" data-act="summon"><kbd>1</kbd>Khởi Cốt<small data-count>Cốt binh 0/3</small><i class="cd"></i></button>
      <button class="md-skill md-f2" data-act="summon2"><kbd>3</kbd>Cốt Tướng<small data-count2>F2 0/1</small><i class="cd"></i></button>
+     <button class="md-skill" data-act="f2mode"><kbd>M</kbd>Cốt Tướng<small data-f2mode>MD1e</small></button>
      <button class="md-skill" data-act="dismiss"><kbd>2</kbd>Tán Cốt<small>Thu hồi âm khí</small></button>
      <button class="md-skill" data-act="slow"><kbd>T</kbd>Chậm<small data-slow>×1</small></button>
      <button class="md-skill" data-act="hero"><kbd>H</kbd>Tạo hình<small data-hero>P1</small></button>
@@ -118,7 +119,11 @@ export async function startMD1(){
   const heroLayer={c:document.createElement('canvas')};heroLayer.x=heroLayer.c.getContext('2d');
   const f2img=await load('/assets/ma-dao/f2/bach-cot-tuong.webp');
   const grain=(()=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');const d=x.createImageData(96,96);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}x.putImageData(d,0,0);return c;})();
-  const f2p=createF2Painter(f2img,grain);
+  let f2Mode=params.get('f2')==='md1d'?'md1d':'md1e';
+  const f2p=createF2Painter(f2img,grain,{noGL:params.get('gl')==='0',onLand:(e,s)=>{
+    if(f2Mode!=='md1e')return;
+    shake=Math.max(shake,reduced?0:e.heavy?2.6:1.1);
+    if(!reduced)for(let i=0;i<(e.heavy?5:2);i++)fxp.add({kind:'dust',x:e.x+(hash(i+e.x)-0.5)*16,y:e.y/K,z:1,vx:(hash(i*3+e.y)-0.5)*50,vy:0,life:0.7,size:e.heavy?12:8});}});
   const wolfWhite=[wolfRun,wolfAtk,wolfLife].map(img=>{const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d');x.drawImage(img,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#eafff4';x.fillRect(0,0,c.width,c.height);return c;});
 
   const sim=createSim(Number(params.get('seed')||1));
@@ -137,6 +142,7 @@ export async function startMD1(){
     if(k==='1'){pending.summon=true;}
     if(k==='2'){pending.dismiss=true;}
     if(k==='3'){pending.summon2=true;}
+    if(k==='m'){toggleF2();}
     if(k==='t'){toggleSlow();}
     if(k==='p'){paused=!paused;}
     if(k==='c'){toggleCast();}
@@ -145,9 +151,11 @@ export async function startMD1(){
   });
   addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
   addEventListener('blur',()=>keys.clear());
+  const toggleF2=()=>{f2Mode=f2Mode==='md1e'?'md1d':'md1e';hud.querySelector('[data-f2mode]').textContent=f2Mode==='md1e'?'MD1e':'MD1d';};
+  hud.querySelector('[data-f2mode]').textContent=f2Mode==='md1e'?'MD1e':'MD1d';
   const toggleSlow=()=>{timeScale=timeScale<1?1:0.25;hud.querySelector('[data-slow]').textContent=timeScale<1?'×0,25':'×1';};
   hud.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{
-    const a=b.dataset.act;if(a==='summon')pending.summon=true;if(a==='summon2')pending.summon2=true;if(a==='dismiss')pending.dismiss=true;if(a==='slow')toggleSlow();if(a==='castmode')toggleCast();if(a==='hero')setHero(HERO_ORDER[(HERO_ORDER.indexOf(heroKey)+1)%HERO_ORDER.length]);b.blur();}));
+    const a=b.dataset.act;if(a==='summon')pending.summon=true;if(a==='summon2')pending.summon2=true;if(a==='f2mode')toggleF2();if(a==='dismiss')pending.dismiss=true;if(a==='slow')toggleSlow();if(a==='castmode')toggleCast();if(a==='hero')setHero(HERO_ORDER[(HERO_ORDER.indexOf(heroKey)+1)%HERO_ORDER.length]);b.blur();}));
   canvas.addEventListener('pointerdown',e=>{
     const p=screenToWorld(e.clientX,e.clientY);goto=p;
     fxp.add({kind:'ping',x:p.x,y:p.y,z:0,life:0.6});
@@ -195,7 +203,7 @@ export async function startMD1(){
         break;
       case 'swing':break;
       case 'hit':{
-        hitstop=reduced?0:e.big?0.1:0.055;shake=Math.max(shake,reduced?0:e.big?5:2.4);
+        hitstop=e.big?0.1:(reduced?0:0.055);shake=Math.max(shake,reduced?0:e.big?5:2.4);
         const z=36;flashes.push({x:e.x,y:e.y,age:0,life:0.32,slash:e.dir,z});
         for(let i=0;i<(reduced?3:e.big?18:9);i++){const a=e.dir+(hash(i+sim.t*13)-0.5)*1.9;
           fxp.add({kind:'shard',x:e.x,y:e.y,z:z+hash(i)*20,vx:Math.cos(a)*(120+hash(i*7)*160),vy:Math.sin(a)*(120+hash(i*7)*160)/K,vz:60+hash(i*3)*140,rot:hash(i)*6,vr:(hash(i*9)-0.5)*30,life:0.9+hash(i)*0.4,size:4+hash(i*2)*4});}
@@ -218,13 +226,14 @@ export async function startMD1(){
       case 'wolfDown':for(let i=0;i<(reduced?4:18);i++){const a=hash(i)*Math.PI*2;fxp.add({kind:'wisp',x:e.x,y:e.y,z:30,vx:Math.cos(a)*30,vy:Math.sin(a)*30/K,vz:40+hash(i)*40,drag:1.5,life:1.4,size:1.6});}break;
       case 'wolfBack':for(let i=0;i<(reduced?4:16);i++)fxp.add({kind:'smoke',x:e.x+(hash(i)-0.5)*50,y:e.y+(hash(i+2)-0.5)*20/K,z:4,vx:0,vy:0,vz:24,drag:1,life:1.3,size:8});break;
       case 'slam':{
-        // đại cốt kiếm chạm đất: sóng xung kích, nứt đất, bụi, mảnh xương đá văng
+        // đại cốt kiếm chạm đất: sóng xung kích, nứt đất, bụi, mảnh xương đá văng (MD1e: tại mũi kiếm thật)
+        if(f2Mode==='md1e'&&sold?._tip){e={...e,x:sold._tip.x,y:sold._tip.y/K};hitstop=Math.max(hitstop,0.07);}
         flashes.push({x:e.x,y:e.y,age:0,life:0.55,ring:true});shake=Math.max(shake,reduced?0:4);
         cracks.push(makeCracks(e.x,e.y,(sim.t*97|0)+3,1.5,1.6));
         for(let i=0;i<(reduced?3:12);i++){const a=e.dir+(hash(i*7+sim.t)-0.5)*2.6;fxp.add({kind:'dust',x:e.x+Math.cos(a)*10,y:e.y+Math.sin(a)*6/K,z:2,vx:Math.cos(a)*60,vy:Math.sin(a)*30/K,life:0.9,size:9+hash(i)*7});}
         for(let i=0;i<(reduced?2:8);i++)fxp.add({kind:'dirt',x:e.x,y:e.y,z:2,vx:(hash(i+sim.t)-0.5)*160,vy:(hash(i*3+sim.t)-0.5)*120/K,vz:120+hash(i)*140,rot:0,vr:9,life:1,size:1+hash(i)*1.4});
         break;}
-      case 'stomp':shake=Math.max(shake,reduced?0:0.9);if(!reduced)for(let i=0;i<2;i++)fxp.add({kind:'dust',x:e.x+(i?18:-18),y:e.y,z:1,life:0.6,size:9});break;
+      case 'stomp':if(f2Mode==='md1e')break;shake=Math.max(shake,reduced?0:0.9);if(!reduced)for(let i=0;i<2;i++)fxp.add({kind:'dust',x:e.x+(i?18:-18),y:e.y,z:1,life:0.6,size:9});break;
       case 'f2Ready':break;
       case 'step':if(!reduced)fxp.add({kind:'dust',x:e.x,y:e.y,z:1,life:0.45,size:4});break;
     }
@@ -632,7 +641,7 @@ export async function startMD1(){
     const actors=[{y:sim.hero.y,draw:()=>drawHero(t)},{y:sim.wolf.y,draw:()=>drawWolf(t)}];
     const glows=[];
     for(const s of sim.soldiers)actors.push({y:s.y,draw:()=>{
-      if(s.kind==='f2'){paintBoneVortex(ctx,s,t,false);const info=f2p.draw(ctx,s,{t,zoom:cam.zoom,dpr,reduced});paintBoneVortex(ctx,s,t,true);f2Glows.push([s,info]);f2Phases(s);}
+      if(s.kind==='f2'){paintBoneVortex(ctx,s,t,false);const info=f2p.draw(ctx,s,{t,dt:timeScale*dt,zoom:cam.zoom,dpr,mode:f2Mode});paintBoneVortex(ctx,s,t,true);f2Glows.push([s,info]);f2Phases(s);}
       else glows.push([s,drawSoldierLit(s,t,dt)]);}});
     const f2Glows=[];
     drawParticles(t,'back');
@@ -689,7 +698,7 @@ export async function startMD1(){
   }
 
   // giao diện kiểm thử (Playwright)
-  globalThis.__md1={sim,stats,cam,f2:{triangles:f2p.triangles,vertices:f2p.vertices,ok:f2p.ok},summon:()=>{pending.summon=true;},summon2:()=>{pending.summon2=true;},dismiss:()=>{pending.dismiss=true;},
+  globalThis.__md1={sim,stats,cam,setF2Mode:m=>{f2Mode=m;hud.querySelector('[data-f2mode]').textContent=m==='md1e'?'MD1e':'MD1d';},f2:{triangles:f2p.triangles,vertices:f2p.vertices,ok:f2p.ok},summon:()=>{pending.summon=true;},summon2:()=>{pending.summon2=true;},dismiss:()=>{pending.dismiss=true;},
     setSlow:v=>{timeScale=v;},setHero:k=>setHero(k),setCast:m=>{castMode=m;hud.querySelector('[data-cast]').textContent=m==='moi'?'Mới':'Cũ';},castState:()=>castAnim&&{t:sim.t-castAnim.t0,phase:castPhase()},toScreen:(x,y,z=0)=>({x:(x-cam.x)*cam.zoom+innerWidth/2,y:(y*K-z*0.9-cam.y)*cam.zoom+innerHeight/2}),pause:v=>{paused=v;},move:p=>{goto=p;}};
   requestAnimationFrame(t=>{last=t;requestAnimationFrame(frame);});
 }

@@ -141,3 +141,29 @@ test('MD1d: Bạch Cốt Tướng F2 hiện thế, chém quét đánh văng Than
   for(let i=0;i<120*4;i++){step(sim);sim.events.length=0;}
   assert.equal(sim.soldiers.filter(s=>s.kind==='f2').length,0);
 });
+
+test('MD1e: Cốt Tướng đặt chân không trượt, nhấc một chân mỗi lần, bước lao chạm đất cùng lúc kiếm chém', async () => {
+  const {f2Motion}=await import('../ui/ma-dao/f2.js');
+  const sim=createSim(7);sim.wolf.x=1250;sim.wolf.y=470/0.62;
+  castSummon(sim,'f2');
+  let prev=null,slide=0,both=0,slamAt=null,heavyAt=null,steps=0;
+  for(let i=0;i<120*16;i++){
+    step(sim,i>120*5&&i<120*7?{x:-1}:{});
+    const g=sim.soldiers.find(s=>s.kind==='f2');
+    for(const e of sim.events)if(e.type==='slam'&&slamAt===null)slamAt=sim.t;
+    sim.events.length=0;
+    if(!g||g.state!=='fight')continue;
+    const {events,pose}=f2Motion(g,sim.t,DT);
+    for(const e of events){steps++;if(e.heavy&&heavyAt===null)heavyAt=sim.t;}
+    const feet=g._m.feet.map(f=>({x:f.x,y:f.y,sw:!!f.sw}));
+    if(feet.every(f=>f.sw))both++;
+    if(prev)feet.forEach((f,k)=>{if(!f.sw&&!prev[k].sw)slide=Math.max(slide,Math.hypot(f.x-prev[k].x,f.y-prev[k].y));});
+    prev=feet;
+    for(const v of Object.values(pose.rot))assert.ok(Number.isFinite(v));
+  }
+  assert.equal(slide,0,'bàn chân chạm đất không trượt');
+  assert.equal(both,0,'không bao giờ nhấc cả hai chân');
+  assert.ok(steps>=3,'có bước chân: '+steps);
+  assert.ok(slamAt!==null&&heavyAt!==null,'có đòn chém và bước lao');
+  assert.ok(Math.abs(slamAt-heavyAt)<=DT*2+1e-9,`bước lao ${heavyAt} trùng lúc chạm ${slamAt}`);
+});

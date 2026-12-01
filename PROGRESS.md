@@ -558,3 +558,35 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Hiệu năng (Chromium headless, WebGL và Canvas đều bằng CPU): cảnh trống khoảng 5,6 ms/khung, F2 cùng hai F1 khoảng 37 ms/khung. Chưa đo trên GPU và điện thoại thật.
 - Giới hạn: tranh nguồn là bảng trình bày 1536 × 1024 (hình chính cao khoảng 615 px, nền có khói), nên mép áo choàng tím bị cắt bớt, vải rách bên trái không còn, và tranh hơi mềm khi phóng to. Chỉ có góc trước 3/4 (lật cho hướng còn lại), không có mặt sau. Đòn chém dùng biến dạng lưới nên vùng vai co giãn khi giơ kiếm cao.
 
+## MD1e · Cốt Tướng: sinh động và uy lực
+
+- Phản biện MD1d: F2 cứng vì bốn lý do.
+  - Khớp chân xoay theo hàm sin trong khi thân trượt đều, nên bàn chân trượt.
+  - Trọng số trải rộng và vùng vải chồng lên chân, nên giáp và chân bị giãn khi gối gập.
+  - Đòn chém chỉ xoay cánh tay.
+  - Ánh sáng tô bằng 2D trên một lớp lớn mỗi khung.
+- Hướng lai (`ui/ma-dao/f2.js`, `f2Motion`): giữ tranh F2, đi theo cách F1.
+  - Bàn chân là xương riêng, đặt cố định trên đất, mỗi lần nhấc một chân.
+  - IK 2 đoạn trong mặt phẳng tranh giải hông, gối, cổ chân. Bàn chân phẳng khi chạm đất, mũi chúc khi nhấc.
+  - Thân nhún theo khoảng cách hai chân và nảy khi chân chạm đất. Thân nghiêng theo gia tốc.
+  - Tay cầm kiếm có lò xo quán tính, tay kia đánh ngược chân, đầu ổn định ngược chiều nghiêng thân.
+  - Khi quay người, bàn chân giữ nguyên chỗ, chỉ hoán đổi chân.
+  - Rig thêm hai bàn chân, khớp chân đo lại trên tranh. Cẳng chân, bàn chân và giáp vai gắn cứng, vải không còn phủ lên vùng chân.
+- Đại cốt kiếm có năm nhịp:
+  1. Tích lực: hạ trọng tâm 16 px làm gối gập qua IK, dồn về sau, ngả thân, giơ kiếm, run nhẹ ở đỉnh.
+  2. Chém: gia tốc dần, gập thân, chân trước lao bước.
+  3. Chạm: chân lao chạm đất đúng lúc lưỡi kiếm chạm đất. Sát thương trong sim dời về cuối pha chém. Sóng xung kích đặt tại mũi kiếm thật, ngưng hình 0,07–0,1 s vẫn giữ ở chế độ giảm chuyển động.
+  4. Dư lực: kiếm cắm đất 0,2 s, thân dội.
+  5. Thu thế, chân sau tự bước lấy lại thăng bằng.
+
+  Thanh Lang bị đánh văng ngay lúc chạm. Mỗi bước nặng có bụi và rung nhẹ.
+- Kết xuất (`ui/ma-dao/skinned.js`): ánh sáng chuyển vào shader (nắng, lõi hồn hỏa, đất tối dần, hạt sơn), khung kết xuất ôm sát dáng hiện tại, chỉ còn một lần chép sang Canvas. `?gl=0` (hoặc thiếu WebGL) vẽ tranh tĩnh dự phòng.
+- Đối chiếu: phím M, nút **Cốt Tướng** hoặc `?f2=md1d` dùng nguyên rig, chuyển động và đường kết xuất MD1d.
+- Kiểm thử Node 215/215 (thêm bài: không trượt, không nhấc hai chân cùng lúc, bước lao trùng lúc chạm). `check:build` đạt.
+- Chromium: bàn chân chạm đất trượt 0 px (90 khung, 5 bước). Chụp sáu nhịp đòn và chế độ không WebGL, không lỗi trang.
+- Hiệu năng cùng kịch bản, Chromium headless kết xuất bằng CPU, trung vị ms/khung, MD1d gốc → MD1e:
+  - F2 đơn lẻ: DPR 1 27,7 → 22,8; DPR 2 34,7 → 24,2.
+  - F2 cùng hai F1: DPR 1 30,3 → 26,9; DPR 2 46,6 → 39,6.
+  - Không WebGL: khoảng 7,3.
+- Giới hạn: vẫn là một tranh trước 3/4, nên khi giơ kiếm cao vùng vai dưới giáp vai co giãn, và đi về phía camera hay xa camera chỉ thể hiện bằng bước chân. Muốn hết hẳn co giãn cần tranh tách lớp (cánh tay cầm kiếm có vai vẽ đầy đủ, áo choàng sau thân).
+
