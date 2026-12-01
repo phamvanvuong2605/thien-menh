@@ -6,6 +6,12 @@ import {K,clamp,hash} from '../../game/ma-dao/bone-rig.js';
 import {TUNING} from '../../game/ma-dao/md1-sim.js';
 import {getStatus,boltZ} from '../../game/ma-dao/cot-thu-sim.js';
 
+import {paintSpear,paintMark,hoaPlan,paintHoaSpike,paintRubble} from './cot-thu-art.js';
+// MD2a.2: bộ tranh (null = mỹ thuật thủ tục MD2a.1)
+let ART=null;
+export function setCotThuArt(a){ART=a;}
+export function cotThuArtOn(){return !!(ART&&ART.on&&ART.ok);}
+const KEY=['cham','lao','menh'];
 const IV={hi:'#f8f1de',mid:'#dccfae',lo:'#a69373',deep:'#5a4e3e',line:'rgba(36,28,18,.9)'};
 const ASH={hi:'#b9b4a8',mid:'#8c877c',lo:'#6b665c',deep:'#45413a',line:'rgba(30,28,24,.8)'};
 const JADE='120,245,195',CORE='225,255,244',DEEP='40,190,140';
@@ -39,7 +45,23 @@ function boneGrad(ctx,W,ang,col){
   g.addColorStop(0,col.hi);g.addColorStop(0.42,col.mid);g.addColorStop(0.8,col.lo);g.addColorStop(1,col.deep);return g;
 }
 // Vẽ mũi xương tại (x,y) màn hình, hướng ang. roll: lăn quanh trục (gai một bên ngắn lại). cut: phần mũi đã ngập.
-export function drawBoneSpear(ctx,x,y,ang,F,{alpha=1,roll=0,cut=1,ash=false,hot=0}={}){
+export function drawBoneSpear(ctx,x,y,ang,F,o={}){
+  const {art,mu=1,van=0}=o;
+  if(art&&cotThuArtOn()){
+    const S=art==='phu'?ART.phu[(o.idx??0)%3]:ART.spear[art];
+    if(mu>=1){paintSpear(ctx,S,x,y,ang,F.L,{...o,van});return;}
+    // khóa hình: tranh hiện dần từ đuôi tới mũi, phần chưa khóa vẫn là hình thủ tục đang tiến hóa
+    paintSpear(ctx,S,x,y,ang,F.L,{...o,van,clipTo:mu});
+    ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.beginPath();ctx.rect(-F.L/2+F.L*mu,-F.L,F.L,F.L*2);ctx.clip();ctx.rotate(-ang);ctx.translate(-x,-y);
+    drawBoneSpearProc(ctx,x,y,ang,F,o);ctx.restore();
+    // vạch khóa: đường sáng tại ranh giới
+    ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.globalCompositeOperation='lighter';const bx=-F.L/2+F.L*mu;
+    ctx.strokeStyle=`rgba(${CORE},.8)`;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(bx,-F.W*2.4);ctx.lineTo(bx,F.W*2.4);ctx.stroke();ctx.restore();
+    return;
+  }
+  drawBoneSpearProc(ctx,x,y,ang,F,o);
+}
+function drawBoneSpearProc(ctx,x,y,ang,F,{alpha=1,roll=0,cut=1,ash=false,hot=0}={}){
   if(alpha<=0.01)return;
   const L=F.L,col=ash?ASH:IV,c=Math.cos(roll),S=28;
   ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.globalAlpha*=alpha;
@@ -138,6 +160,7 @@ export function createNguCot({fxp,flashes,reduced,onShake,onHitstop}){
   const embeds=[];       // mũi/ngạnh ghim trên Thanh Lang (tọa độ tương đối)
   const impacts=[];      // hiệu ứng va chạm theo tầng
   const rifts=[];        // vết phá không đang khép
+  const hoas=[];         // MD2a.2: Cốt Hoa vẽ tranh
   const blooms=[];       // Nổ Cốt: gai bung từ thân / từ đất
   const cracks=[];       // nứt đất
   let charge=null;       // thông tin vẽ lúc tụ lực {t0, snap, tier, frags}
@@ -209,7 +232,8 @@ export function createNguCot({fxp,flashes,reduced,onShake,onHitstop}){
         const m=reduced?4:4+e.stacks*3;
         for(let i=0;i<m;i++){const a=i/m*Math.PI*2+hash(i+e.x)*0.4;blooms.push({x:e.x,y:e.y,z:40+hash(i)*16,a,tilt:-0.2-hash(i*3)*0.6,len:22+hash(i*7)*18+(s?10:0),age:0,life:0.42,body:true,seed:i});}
         // Cường Ấn: Cốt Hoa — đại gai đâm lên từ lòng đất quanh mục tiêu
-        if(s){for(let i=0;i<(reduced?4:7);i++){const a=i/7*Math.PI*2+0.3,r=36+hash(i*5)*14;blooms.push({x:e.x+Math.cos(a)*r,y:e.y+Math.sin(a)*r/K*0.8,z:0,a,tilt:-1.38+hash(i)*0.2,len:44+hash(i*3)*22,age:-i*0.02,life:0.75,body:false,seed:i+20});}
+        if(s&&cotThuArtOn()){hoas.push({x:e.x,y:e.y,age:0,plan:hoaPlan(e.x,e.y,e.x|0).slice(0,reduced?5:99)});cracks.push({x:e.x,y:e.y,age:0,life:1.8,seed:e.x,r:80});}
+        else if(s){for(let i=0;i<(reduced?4:7);i++){const a=i/7*Math.PI*2+0.3,r=36+hash(i*5)*14;blooms.push({x:e.x+Math.cos(a)*r,y:e.y+Math.sin(a)*r/K*0.8,z:0,a,tilt:-1.38+hash(i)*0.2,len:44+hash(i*3)*22,age:-i*0.02,life:0.75,body:false,seed:i+20});}
           cracks.push({x:e.x,y:e.y,age:0,life:1.8,seed:e.x,r:70});}
         shardBurst(e.x,e.y,40,0,reduced?6:12+e.stacks*5,260,Math.PI*2,3.2,1);
         wispBurst(e.x,e.y,40,0,reduced?4:16,170,Math.PI*2,0.7);
@@ -259,7 +283,8 @@ export function createNguCot({fxp,flashes,reduced,onShake,onHitstop}){
     ctx.save();
     if(form<1||back>0){ctx.translate(tail.x,tail.y);ctx.rotate(sa);ctx.beginPath();ctx.rect(0,-80,400,160);ctx.clip();ctx.rotate(-sa);ctx.translate(-tail.x,-tail.y);}
     const emerge=(1-ease(form))*F.L;
-    drawBoneSpear(ctx,cx-dx*emerge,cy-dy*emerge,sa,F,{roll:Math.sin(t*2)*0.6,hot:tier===3?0:0});
+    const van=tier===3?0.15+0.4*clamp((ht-C.tier3)/0.6,0,1)*(0.75+0.25*Math.sin(t*14)):tier===2?0.15:0.05;
+    drawBoneSpear(ctx,cx-dx*emerge,cy-dy*emerge,sa,F,{roll:Math.sin(t*2)*0.6,hot:tier===3?0:0,art:KEY[tier-1],mu:tier===1?1:cs.mu,van:th.phase==='loose'?0.7:van});
     ctx.restore();
     if(sat>0)drawSatellites(ctx,cx,cy,sa,F,t,sat,1);
   }
@@ -267,7 +292,7 @@ export function createNguCot({fxp,flashes,reduced,onShake,onHitstop}){
     const dx=Math.cos(sa),dy=Math.sin(sa),nx=-dy,ny=dx;
     for(let i=0;i<3;i++){const ph=t*5+i*Math.PI*2/3,s=Math.sin(ph);if(Math.sign(s||1)!==side)continue;
       const r=(F.W*2.6+5)*k,o=Math.cos(ph)*r,u=-F.L*0.08+Math.sin(ph*0.5+i)*2;
-      drawBoneSpear(ctx,cx+dx*u+nx*o,cy+dy*u+ny*o-s*r*0.35,sa,FORM[0],{alpha:k*(side>0?1:0.75),roll:ph});}
+      drawBoneSpear(ctx,cx+dx*u+nx*o,cy+dy*u+ny*o-s*r*0.35,sa,cotThuArtOn()?{...FORM[0],L:30}:FORM[0],{alpha:k*(side>0?1:0.75),roll:ph,art:'phu',idx:i,van:0.4*k});}
   }
   // Mảnh xương chờ lắp: Lao cần 5 mảnh (3 đốt, 2 ngạnh), Mệnh cần 7 (lưỡi, vương miện, chạc, 3 phụ thứ)
   function drawFragments(ctx,cx,cy,sa,tier,ht,t,seed){
@@ -339,6 +364,7 @@ export function createNguCot({fxp,flashes,reduced,onShake,onHitstop}){
         for(let s=0;s<4;s++){a+=(hash(j*7+s+c.seed)-0.5)*0.9;r+=c.r*k*(0.15+hash(j+s*3)*0.18);x=Math.cos(a)*r;y=Math.sin(a)*r;ctx.lineTo(x,y);}
         ctx.strokeStyle=`rgba(14,18,12,${0.7*f})`;ctx.lineWidth=1.6;ctx.stroke();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(${JADE},${0.35*f*(1-c.age/c.life)})`;ctx.lineWidth=0.6;ctx.stroke();ctx.globalCompositeOperation='source-over';}
       ctx.restore();}
+    if(hoas.length)drawHoaGround(ctx);
     // Cốt Ấn: ấn xương trên mặt đất dưới Thanh Lang. Số móc sáng = số tầng ấn; vòng ngoài = thời gian còn lại.
     const w=sim.wolf,s=getStatus(w,'cotAn');
     if(s&&w.state!=='dead'){
@@ -352,7 +378,8 @@ export function createNguCot({fxp,flashes,reduced,onShake,onHitstop}){
       ctx.globalCompositeOperation='source-over';
       ctx.rotate(t*(s.strong?1.2:0.4));
       // móc xương ngà cắm trên đất, móc đã nạp ấn có viền hồn hỏa
-      for(let i=0;i<3;i++){const lit=i<s.stacks;ctx.save();ctx.rotate(i*Math.PI*2/3);
+      if(cotThuArtOn())paintMark(ctx,ART,R,s.stacks,s.strong,warn,0,markPulse);
+      else for(let i=0;i<3;i++){const lit=i<s.stacks;ctx.save();ctx.rotate(i*Math.PI*2/3);
         ctx.beginPath();ctx.moveTo(R,0);ctx.quadraticCurveTo(R-3,-11,R-16,-13);ctx.quadraticCurveTo(R-7,-6,R-3,3);ctx.closePath();
         ctx.fillStyle=lit?`rgba(232,222,196,${0.85*warn})`:'rgba(40,46,40,.25)';ctx.fill();
         if(lit){ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(${s.strong?CORE:JADE},${(s.strong?0.9:0.6)*warn})`;ctx.lineWidth=s.strong?1.6:1;ctx.stroke();}
@@ -375,7 +402,7 @@ export function createNguCot({fxp,flashes,reduced,onShake,onHitstop}){
       // bóng trên đất
       ctx.save();ctx.globalAlpha=0.24*clamp(1-b.z/180,0.3,1);ctx.fillStyle='#0c120e';ctx.translate(b.x-b.dx*F.L/2,b.y*K-b.dy*F.L/2*K);ctx.rotate(Math.atan2(b.dy*K,b.dx));ctx.beginPath();ctx.ellipse(0,0,F.L*0.45,1.4+F.W*0.3,0,0,7);ctx.fill();ctx.restore();
       if(b.n===3)drawSatellitesFlight(ctx,cx,cy,ang,F,t,b,-1);
-      drawBoneSpear(ctx,cx,cy,ang,F,{roll:v.roll+t*(b.n===1?0:b.n===2?16:8)});
+      drawBoneSpear(ctx,cx,cy,ang,F,{roll:v.roll+t*(b.n===1?0:b.n===2?16:8),art:KEY[b.n-1],van:b.n===3?0.55:b.n===2?0.2:0.08});
       if(b.n===3)drawSatellitesFlight(ctx,cx,cy,ang,F,t,b,1);
     }
     for(const id of [...vis.keys()])if(!sim.bolts.some(b=>b.id===id))vis.delete(id);
@@ -384,7 +411,7 @@ export function createNguCot({fxp,flashes,reduced,onShake,onHitstop}){
     const dx=Math.cos(ang),dy=Math.sin(ang),nx=-dy,ny=dx;
     for(let i=0;i<3;i++){const ph=b.age*24+i*Math.PI*2/3,s=Math.sin(ph);if(Math.sign(s||1)!==side)continue;
       const r=F.W*2.2+4,o=Math.cos(ph)*r;
-      drawBoneSpear(ctx,cx-dx*F.L*0.1+nx*o,cy-dy*F.L*0.1+ny*o-s*r*0.35,ang,FORM[0],{alpha:side>0?1:0.7,roll:ph});}
+      drawBoneSpear(ctx,cx-dx*F.L*0.1+nx*o,cy-dy*F.L*0.1+ny*o-s*r*0.35,ang,cotThuArtOn()?{...FORM[0],L:30}:FORM[0],{alpha:side>0?1:0.7,roll:ph,art:'phu',idx:i,van:0.5});}
   }
   // Mũi cắm đất: nghiêng theo góc rơi, rung khi vừa cắm, hóa tro rồi vỡ vụn
   function drawStuck(ctx,t,dt){
@@ -398,7 +425,7 @@ export function createNguCot({fxp,flashes,reduced,onShake,onHitstop}){
       const gx=s.x,gy=s.y*K,cut=s.tier===3?0.68:0.74;
       ctx.save();ctx.globalAlpha=0.3*fade;ctx.fillStyle='#0c120e';ctx.beginPath();ctx.ellipse(gx-Math.cos(a)*F.L*0.25,gy+1,F.L*0.22,2.5,0,0,7);ctx.fill();ctx.restore();
       const off=F.L*(cut-0.5);
-      drawBoneSpear(ctx,gx-Math.cos(a)*off,gy-Math.sin(a)*off,a,F,{cut,alpha:fade,roll:s.seed,ash:s.age>s.life-0.5});
+      drawBoneSpear(ctx,gx-Math.cos(a)*off,gy-Math.sin(a)*off,a,F,{cut,alpha:fade,roll:s.seed,ash:s.age>s.life-0.5,art:KEY[s.tier-1],van:s.tier===3?Math.max(0,0.8-s.age):0});
     }
   }
   // Gai Nổ Cốt
@@ -411,7 +438,7 @@ export function createNguCot({fxp,flashes,reduced,onShake,onHitstop}){
       const ex=Math.cos(b.a),ey=Math.sin(b.a)*K,up=Math.sin(-b.tilt);
       const ang=Math.atan2(ey*Math.cos(b.tilt)-up*0.9,ex*Math.cos(b.tilt));
       const L=b.len*grow,F={...FORM[b.body?0:1],L:Math.max(4,L),W:b.body?2.6:4.4};
-      drawBoneSpear(ctx,p.x+Math.cos(ang)*L*0.5,p.y+Math.sin(ang)*L*0.5,ang,F,{alpha:fade,cut:b.body?1:1});
+      drawBoneSpear(ctx,p.x+Math.cos(ang)*L*0.5,p.y+Math.sin(ang)*L*0.5,ang,F,{alpha:fade,art:b.body?'phu':'lao',idx:b.seed,van:0.6*fade});
     }
   }
   function drawVoid(ctx,dt){
@@ -428,7 +455,37 @@ export function createNguCot({fxp,flashes,reduced,onShake,onHitstop}){
       ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(${JADE},${0.55*(1-close)})`;ctx.lineWidth=0.7;ctx.stroke();ctx.restore();
     }
   }
-  function drawWorld(ctx,sim,t,dt){drawStuck(ctx,t,dt);drawVoid(ctx,dt);drawFlying(ctx,sim,t);drawBlooms(ctx,dt);}
+  function stepHoa(dt){
+    for(let i=hoas.length-1;i>=0;i--){const h=hoas[i];h.age+=dt;
+      for(const p of h.plan){const a=h.age-p.delay;
+        if(a>=0&&!p.up){p.up=1;add({kind:'dust',x:p.x,y:p.y,z:2,life:0.7,size:10+p.H*0.08});
+          for(let k=0;k<(reduced?1:3);k++)add({kind:'dirt',x:p.x,y:p.y,z:2,vx:(hash(k+p.x)-0.5)*120,vy:(hash(k*3+p.y)-0.5)*70/K,vz:90+hash(k)*120,rot:0,vr:9,life:0.9,size:1+hash(k)*1.4});
+          if(p.kind==='hoa0'){onShake(3.2);onHitstop(0.05);}}
+        if(a>=0.78&&!p.down){p.down=1;shardBurst(p.x,p.y,p.H*0.4,-Math.PI/2,reduced?1:4,70,2.6,2.6,0.7);}}
+      if(h.age>1.35)hoas.splice(i,1);}
+  }
+  function hoaSpike(ctx,h,p,t){
+    const a=h.age-p.delay;if(a<0)return;
+    const k=clamp(a/0.11,0,1),sink=ease(clamp((a-0.78)/0.3,0,1)),fade=1-clamp((a-0.95)/0.2,0,1);
+    // rung khi vừa đâm lên
+    const wob=Math.exp(-a*14)*Math.sin(a*70)*0.05;
+    const g=scr(p.x,p.y,0);
+    paintHoaSpike(ctx,ART,{...p,lean:p.lean+wob},g.x,g.y,k,sink,fade,0.55*(1-sink)+0.35*Math.exp(-a*6));
+  }
+  // Diễn viên Cốt Hoa: mỗi đại gai sắp theo chiều sâu cùng Đạo Nhân, sói, cốt binh
+  function actors(ctx,sim,t){
+    const out=[];
+    for(const h of hoas)for(const p of h.plan)out.push({y:p.y,draw:()=>hoaSpike(ctx,h,p,t)});
+    return out;
+  }
+  function drawHoaGround(ctx){
+    for(const h of hoas){const g=scr(h.x,h.y,0),k=clamp(h.age/0.08,0,1),s=0.55*(0.8+0.3*Math.sin(Math.min(1,k)*Math.PI*0.8)),f=1-clamp((h.age-1.0)/0.3,0,1);
+      paintRubble(ctx,ART,g.x,g.y+4,s*(1+0.2*k),f);
+      // hồn khí bốc lên từ khe nứt
+      ctx.save();ctx.globalCompositeOperation='lighter';const gr=ctx.createRadialGradient(g.x,g.y,0,g.x,g.y,70);gr.addColorStop(0,`rgba(${JADE},${0.35*f*k})`);gr.addColorStop(1,`rgba(${JADE},0)`);
+      ctx.fillStyle=gr;ctx.beginPath();ctx.ellipse(g.x,g.y,70,26,0,0,7);ctx.fill();ctx.restore();}
+  }
+  function drawWorld(ctx,sim,t,dt){stepHoa(dt);drawStuck(ctx,t,dt);drawVoid(ctx,dt);drawFlying(ctx,sim,t);drawBlooms(ctx,dt);}
 
   function drawAdd(ctx,sim,t,dt){
     ctx.save();ctx.globalCompositeOperation='lighter';
@@ -485,9 +542,9 @@ export function createNguCot({fxp,flashes,reduced,onShake,onHitstop}){
       const flip=g.mir!==mir,ox=flip?-g.ox:g.ox,ang0=flip?Math.PI-g.ang:g.ang;
       const ang=Math.atan2(Math.sin(ang0)*K+0.35,Math.cos(ang0));
       const x=w.x+ox,y=w.y*K-g.oz*0.9;
-      if(g.kind==='needle')drawBoneSpear(ctx,x-Math.cos(ang)*6,y-Math.sin(ang)*6,ang,FORM[0],{cut:0.6});
+      if(g.kind==='needle')drawBoneSpear(ctx,x-Math.cos(ang)*6,y-Math.sin(ang)*6,ang,FORM[0],{cut:0.6,art:'cham'});
       else drawBoneSpear(ctx,x-Math.cos(ang)*4,y-Math.sin(ang)*4,ang+0.5,{...FORM[0],L:16,W:3,barbs:[1,0,0]},{cut:0.7});
     }
   }
-  return {onEvent,drawGround,drawCharge,drawWorld,drawAdd,drawEmbedded,chargeAnchorY:sim=>sim.hero.ct?.ay??null};
+  return {onEvent,drawGround,drawCharge,drawWorld,drawAdd,drawEmbedded,actors,chargeAnchorY:sim=>sim.hero.ct?.ay??null};
 }

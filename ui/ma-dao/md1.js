@@ -2,7 +2,8 @@
 import {K,project,SUMMON,clamp,hash,vec,smooth} from '../../game/ma-dao/bone-rig.js';
 import {createSim,step,castSummon,dismissAll,summonPoint,aliveOf,ARENA,TUNING,DT} from '../../game/ma-dao/md1-sim.js';
 import {createCotThu} from './cot-thu.js';
-import {createNguCot} from './cot-thu-than-niem.js';
+import {createNguCot,setCotThuArt} from './cot-thu-than-niem.js';
+import {loadCotThuArt} from './cot-thu-art.js';
 import {createF2Painter,paintF2Glow,paintBoneVortex,paintSummonPillar} from './f2.js';
 import {paintSoldier,paintSoldierShadow,paintSoldierGlow,drawBoneBlade,palette,SHADOW} from './bone-paint.js';
 
@@ -82,6 +83,7 @@ function mountUI(){
      <button class="md-skill" data-act="dismiss"><kbd>2</kbd>Tán Cốt<small>Thu hồi âm khí</small></button>
    </div>
    <div class="md-dev" aria-label="Đối chiếu">
+     <button class="md-skill md-mini" data-act="art"><kbd>B</kbd>Mỹ thuật<small data-art>MD2a.2</small></button>
      <button class="md-skill md-mini" data-act="thumode"><kbd>V</kbd>Cốt Thứ<small data-thumode>MD2a.1</small></button>
      <button class="md-skill md-mini" data-act="f2mode"><kbd>M</kbd>Cốt Tướng<small data-f2mode>MD1e</small></button>
      <button class="md-skill md-mini" data-act="slow"><kbd>T</kbd>Chậm<small data-slow>×1</small></button>
@@ -142,6 +144,10 @@ export async function startMD1(){
   let heroHand=null,recoil=0;
   const fxHooks={fxp,flashes,reduced,onShake:v=>{shake=Math.max(shake,reduced?0:v);},onHitstop:v=>{hitstop=Math.max(hitstop,v);}};
   const thu=createCotThu(fxHooks),ngu=createNguCot(fxHooks);
+  // MD2a.2: tranh Cốt Thứ (B hoặc ?art=thu để về mỹ thuật thủ tục MD2a.1)
+  const ctArt=await loadCotThuArt();ctArt.on=params.get('art')!=='thu';setCotThuArt(ctArt);
+  const artLabel=()=>ctArt.on?'MD2a.2':'MD2a.1';
+  const toggleArt=()=>{ctArt.on=!ctArt.on;hud.querySelector('[data-art]').textContent=artLabel();};
   if(params.get('thu')==='md2a')sim.thuMode='md2a';
   let shake=0,hitstop=0,timeScale=Number(params.get('slow')||1),paused=false,phaseTimer=0;
   const cam={x:sim.hero.x,y:sim.hero.y*K-60,zoom:1};
@@ -158,6 +164,7 @@ export async function startMD1(){
     if(k==='3'){pending.summon2=true;}
     if(k==='e'||k===' '){if(!e.repeat){thuHeld=true;thuLatch=true;thuPress=true;}e.preventDefault();}
     if(k==='v'){toggleThu();}
+    if(k==='b'){toggleArt();}
     if(k==='m'){toggleF2();}
     if(k==='t'){toggleSlow();}
     if(k==='p'){paused=!paused;}
@@ -175,6 +182,7 @@ export async function startMD1(){
   const toggleThu=()=>{sim.thuMode=sim.thuMode==='md2a'?'md2a1':'md2a';sim.hero.thu=null;sim.hero.ct=null;sim.bolts.length=0;
     hud.querySelector('[data-thumode]').textContent=sim.thuMode==='md2a'?'MD2a':'MD2a.1';};
   hud.querySelector('[data-thumode]').textContent=sim.thuMode==='md2a'?'MD2a':'MD2a.1';
+  hud.querySelector('[data-art]').textContent=artLabel();
   canvas.addEventListener('pointerleave',()=>{aimAt=0;});
   const toggleF2=()=>{f2Mode=f2Mode==='md1e'?'md1d':'md1e';hud.querySelector('[data-f2mode]').textContent=f2Mode==='md1e'?'MD1e':'MD1d';};
   hud.querySelector('[data-f2mode]').textContent=f2Mode==='md1e'?'MD1e':'MD1d';
@@ -183,7 +191,7 @@ export async function startMD1(){
     tb.addEventListener('pointerdown',e=>{thuHeld=true;thuLatch=true;thuPress=true;try{tb.setPointerCapture?.(e.pointerId);}catch{}e.preventDefault();});
     for(const ev of ['pointerup','pointercancel','lostpointercapture'])tb.addEventListener(ev,()=>{thuHeld=false;});}
   hud.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{
-    const a=b.dataset.act;if(a==='summon')pending.summon=true;if(a==='summon2')pending.summon2=true;if(a==='f2mode')toggleF2();if(a==='dismiss')pending.dismiss=true;if(a==='slow')toggleSlow();if(a==='castmode')toggleCast();if(a==='thumode')toggleThu();if(a==='hero')setHero(HERO_ORDER[(HERO_ORDER.indexOf(heroKey)+1)%HERO_ORDER.length]);b.blur();}));
+    const a=b.dataset.act;if(a==='summon')pending.summon=true;if(a==='summon2')pending.summon2=true;if(a==='f2mode')toggleF2();if(a==='dismiss')pending.dismiss=true;if(a==='slow')toggleSlow();if(a==='castmode')toggleCast();if(a==='thumode')toggleThu();if(a==='art')toggleArt();if(a==='hero')setHero(HERO_ORDER[(HERO_ORDER.indexOf(heroKey)+1)%HERO_ORDER.length]);b.blur();}));
   canvas.addEventListener('pointerdown',e=>{
     const p=screenToWorld(e.clientX,e.clientY);goto=p;
     fxp.add({kind:'ping',x:p.x,y:p.y,z:0,life:0.6});
@@ -697,6 +705,7 @@ export async function startMD1(){
     // diễn viên theo chiều sâu
     const actors=[{y:sim.hero.y,draw:()=>drawHero(t)},{y:sim.wolf.y,draw:()=>{drawWolf(t);thu.drawEmbedded(ctx,sim,t);ngu.drawEmbedded(ctx,sim,t);}}];
     if(sim.hero.ct)actors.push({y:sim.hero.ct.ay+0.5,draw:()=>ngu.drawCharge(ctx,sim,t)});
+    for(const a of ngu.actors(ctx,sim,t))actors.push(a);
     const glows=[];
     for(const s of sim.soldiers)actors.push({y:s.y,draw:()=>{
       if(s.kind==='f2'){paintBoneVortex(ctx,s,t,false);const info=f2p.draw(ctx,s,{t,dt:timeScale*dt,zoom:cam.zoom,dpr,mode:f2Mode});paintBoneVortex(ctx,s,t,true);f2Glows.push([s,info]);f2Phases(s);}
@@ -765,7 +774,7 @@ export async function startMD1(){
   }
 
   // giao diện kiểm thử (Playwright)
-  globalThis.__md1={sim,stats,cam,thu:{press:()=>{thuHeld=true;thuLatch=true;thuPress=true;},release:()=>{thuHeld=false;},mode:m=>{if(m!==sim.thuMode)toggleThu();},aim:p=>{aimScreen=null;aimWorld=p;aimAt=p?performance.now()+1e9:0;}},setF2Mode:m=>{f2Mode=m;hud.querySelector('[data-f2mode]').textContent=m==='md1e'?'MD1e':'MD1d';},f2:{triangles:f2p.triangles,vertices:f2p.vertices,ok:f2p.ok},summon:()=>{pending.summon=true;},summon2:()=>{pending.summon2=true;},dismiss:()=>{pending.dismiss=true;},
+  globalThis.__md1={sim,stats,cam,ctEvent:e=>ngu.onEvent(e,sim),art:{set:on=>{if(ctArt.on!==on)toggleArt();},ok:ctArt.ok},thu:{press:()=>{thuHeld=true;thuLatch=true;thuPress=true;},release:()=>{thuHeld=false;},mode:m=>{if(m!==sim.thuMode)toggleThu();},aim:p=>{aimScreen=null;aimWorld=p;aimAt=p?performance.now()+1e9:0;}},setF2Mode:m=>{f2Mode=m;hud.querySelector('[data-f2mode]').textContent=m==='md1e'?'MD1e':'MD1d';},f2:{triangles:f2p.triangles,vertices:f2p.vertices,ok:f2p.ok},summon:()=>{pending.summon=true;},summon2:()=>{pending.summon2=true;},dismiss:()=>{pending.dismiss=true;},
     setSlow:v=>{timeScale=v;},setHero:k=>setHero(k),setCast:m=>{castMode=m;hud.querySelector('[data-cast]').textContent=m==='moi'?'Mới':'Cũ';},castState:()=>castAnim&&{t:sim.t-castAnim.t0,phase:castPhase()},toScreen:(x,y,z=0)=>({x:(x-cam.x)*cam.zoom+innerWidth/2,y:(y*K-z*0.9-cam.y)*cam.zoom+innerHeight/2}),pause:v=>{paused=v;},move:p=>{goto=p;}};
   requestAnimationFrame(t=>{last=t;requestAnimationFrame(frame);});
 }

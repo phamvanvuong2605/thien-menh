@@ -665,3 +665,32 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
   - Khung `hurt` trong atlas Thanh Lang có màu sáng hơn, nên lúc choáng sói trông nhạt đi.
   - Kim ghim chỉ lật theo hướng sói, chưa bám theo khớp.
 
+## MD2a.2 · Bạch Cốt Hóa Hình
+
+- Nhánh `exp/md2a2-bach-cot-hoa-hinh` (từ `ef606e3`). Phím **B**, nút góc "Mỹ thuật" hoặc `?art=thu` đối chiếu MD2a.2 (tranh kết hợp kết xuất động) với MD2a.1 (thủ tục). Gameplay, logic, va chạm và thời điểm không đổi.
+- Tài sản: năm tranh ChatGPT lưu ở `design/concepts/ma-dao/cot-thu/md2a2/`. `tools/md2a2-assets.py` dựng 31 tệp WebP (khoảng 1,1 MB) và `ui/ma-dao/cot-thu-art-manifest.js`.
+  - Tách lớp xương (gỡ hồn hỏa vẽ sẵn, khử ám ngọc ở mép, bỏ khói mờ) và lớp hồn văn (chỉ phần ngọc nằm trong thân xương).
+  - Xoay theo trục chính để mũi quay +x, cắt sát.
+  - Cốt Mệnh tách đại mâu và ba phụ thứ thành ảnh riêng.
+  - Cốt Ấn tách ba móc cùng khung quanh tâm xoáy.
+  - Cốt Hoa: cắt đại gai trung tâm và đại gai cong bằng đa giác tay, có điểm gốc. Lớp đá vụn tách riêng. Các gai khác trong tranh chồng lẫn nhau nên không tách sạch được; gai phụ dùng tranh Cốt Lao, Cốt Mệnh và phụ thứ.
+- Kết xuất (`ui/ma-dao/cot-thu-art.js`, nối vào `drawBoneSpear` của MD2a.1):
+  - Mũi bay, mũi tụ, mũi cắm đất, kim ghim và gai Nổ Cốt dùng tranh. Ảnh được kéo đúng chiều dài thân trong logic nên hình và điểm va chạm (đầu mũi) vẫn trùng nhau. Mũi lăn thì ảnh dẹt theo trục, mũi sắp vỡ dùng bản tro.
+  - **Khóa hình:** khi lên tầng, tranh tầng mới hiện từ đuôi tới mũi theo tiến độ khớp. Phần chưa khóa vẫn là hình thủ tục đang biến đổi, có vạch sáng tại ranh giới. Mảnh xương bay tới lắp và khe hư không giữ nguyên.
+  - Hồn văn là lớp cộng, sáng dần theo tụ lực Cốt Mệnh, bùng lúc nhả. Hồn hỏa, vệt bay, vết phá không và va chạm vẫn là hiệu ứng động của MD2a.1, nên không chồng hai lớp lửa.
+  - Phụ thứ Cốt Mệnh dùng ba ảnh phụ thứ thật, quay quanh trục, độc lập với thân.
+  - **Cốt Ấn:** ba móc tranh có nền tối mờ, móc chưa nạp mờ đi, móc đã nạp sáng hồn văn. Cường Ấn sáng đầy. Cung thời gian và vòng Cường Ấn giữ nguyên.
+  - **Cốt Hoa:** 11 gai, mỗi gai là một diễn viên riêng, sắp theo chiều sâu cùng sói và Đạo Nhân, nên có gai trước và gai sau mục tiêu.
+    - Đại gai cong hai bên đâm lên trước, đại gai trung tâm theo sau 0,06 s kèm rung và ngưng hình, rồi tám gai phụ lần lượt tỏa vòng.
+    - Mỗi gai trồi khỏi đất trong 0,11 s, được cắt tại mặt đất, rung khi vừa trồi, lún xuống từ 0,78 s, vỡ vụn và tan.
+    - Đá vụn tranh, bụi, đất bắn và hồn khí bốc từ khe nứt phản ứng theo nhịp.
+- Kiểm thử Node 219/219 (thêm bài tài sản: tệp, hướng mũi, gốc gai, gai trung tâm cao nhất, có gai trước và sau). `check:build` đạt 181 đường dẫn.
+- Chromium DPR 2: chụp tụ ba tầng (khóa hình, phụ thứ), bay, trúng, Cốt Ấn 2 tầng và Cường Ấn, bốn nhịp Cốt Hoa. Không lỗi trang. Chế độ giảm chuyển động và iPhone 13 không lỗi, không cuộn ngang, bản lưu trống.
+- Hiệu năng (F2 cùng F1, phóng liên tục và Cốt Hoa mỗi 2,3 s, CPU, DPR 1, hai lượt):
+  - MD2a.1: trung vị 27,2 và 28,1 ms, p90 29,5 và 29,1 ms.
+  - MD2a.2: trung vị 27,0 và 27,7 ms, p90 28,1 và 30,8 ms.
+- Giới hạn:
+  - Ở thu phóng chuẩn, Cốt Châm và Cốt Lao chỉ dài 40–82 px nên chi tiết tranh khó thấy hơn khi đứng yên.
+  - Gai cong tách từ tranh Cốt Hoa có vài vệt khói ngọc mờ còn dính ở mép.
+  - Cốt Hoa vẫn ghép từ hai đại gai và tranh mũi, chưa có bộ gai riêng.
+

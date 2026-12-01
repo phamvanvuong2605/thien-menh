@@ -275,3 +275,19 @@ test('MD2a.1: mục tiêu áp sát gần hơn chiều dài mũi vẫn trúng', (
     assert.ok(ev.some(e=>e.type==='ctHit'),`trúng ở cự ly ${dx} (giữ ${hold})`);
   }
 });
+
+test('MD2a.2: tài sản Cốt Thứ tồn tại, manifest khớp, gai Cốt Hoa có gốc nằm trong ảnh', async () => {
+  const {stat}=await import('node:fs/promises');
+  const {CT_ART}=await import('../ui/ma-dao/cot-thu-art-manifest.js');
+  const files=[CT_ART.cham,CT_ART.lao,CT_ART.menh,...CT_ART.menhPhu,...CT_ART.an.hooks,...CT_ART.hoa,CT_ART.hoaDa];
+  for(const f of files){
+    for(const n of [f.img,f.glow].filter(Boolean))assert.ok((await stat(new URL('../assets/ma-dao/cot-thu/'+n,import.meta.url))).size>500,n);
+    assert.ok(f.size[0]>8&&f.size[1]>8);
+  }
+  for(const k of ['cham','lao','menh'])assert.ok(CT_ART[k].size[0]>CT_ART[k].size[1]*2.5,`${k} nằm ngang, mũi +x`);
+  for(const g of CT_ART.hoa){assert.ok(g.root[0]>=0&&g.root[0]<=g.size[0]&&g.root[1]>=0&&g.root[1]<=g.size[1]+2);assert.ok(g.tip[1]<g.root[1],'mũi gai cao hơn gốc');}
+  const {hoaPlan}=await import('../ui/ma-dao/cot-thu-art.js');
+  const plan=hoaPlan(700,900,3);
+  assert.equal(plan[0].kind,'hoa0');assert.ok(plan[0].H>=Math.max(...plan.slice(1).map(p=>p.H)),'gai trung tâm cao nhất');
+  assert.ok(plan.some(p=>p.y<900)&&plan.some(p=>p.y>900),'có gai trước và sau mục tiêu');
+});

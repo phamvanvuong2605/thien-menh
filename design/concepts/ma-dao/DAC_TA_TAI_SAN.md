@@ -180,6 +180,14 @@ MD2a.1 không dùng P5/P6/P11 cho Cốt Thứ; Đạo Nhân giữ P1. Mọi hìn
 
 Tiêu chí: ở 720p, ba hình thái phải phân biệt được bằng hình bóng ngay cả khi tô một màu.
 
+### I.6 Cốt Hoa: bộ gai sản xuất (sau MD2a.2)
+
+Tranh Cốt Hoa hiện là một khối gai chồng lẫn nhau. Chỉ tách sạch được hai đại gai. Để mỗi gai chuyển động riêng cần một tờ **6–8 gai rời**:
+- Nền trong suốt, mỗi gai một ô 512 × 768, mũi hướng lên, gốc chạm cạnh dưới ô (gốc là chỗ đâm khỏi đất, có thể vỡ toác).
+- Các biến thể: thẳng cao, cong trái, cong phải, hai chạc, thấp to và móc.
+- Không khói ngọc ngoài thân. Hồn văn trong hốc xương được phép.
+- Kèm một ô 1024 × 384 đá vụn và khe nứt, nhìn từ góc 3/4.
+
 ## III. U Cốt Lâm
 
 ### III.1 Kích thước và bố cục
