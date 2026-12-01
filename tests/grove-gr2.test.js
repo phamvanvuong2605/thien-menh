@@ -147,3 +147,41 @@ test('the quality trial repeats Hoành Trảm and draws the resolved blade from 
   assert.ok(Math.hypot(pose.blade.face.x-action.blade.face.x,pose.blade.face.y-action.blade.face.y)<1e-10);
   assert.ok(metric(hero,wolf)>=hero.radius+wolf.radius);
 });
+
+test('GR2.1a steering after the contact hold compresses only the Hoành Trảm recovery',()=>{
+  const west={x:-1,y:0};
+  const {field,wolf,hero}=fight();
+  takeGroveEvents(field);
+  assert.equal(useGrove(field,'strike',east),true);
+  const a=hero.action,authored=a.end,cooldown=hero.cooldown.strike,opens=a.impact+.075;
+  // Input during wind-up and the contact hold leaves the strike untouched.
+  while(field.time+1e-8<opens-fixed)stepGroveFight(field,fixed,west);
+  assert.equal(a.end,authored);
+  assert.equal(hero.action,a);
+  const before=wolf.hp;
+  for(let i=0;i<60&&hero.action;i++)stepGroveFight(field,fixed,west);
+  assert.equal(hero.action,null);
+  assert.ok(field.time<=opens+.06+2*fixed&&field.time<authored-.08);
+  assert.equal(hero.cooldown.strike,cooldown);
+  assert.equal(wolf.hp,before);
+  assert.equal(takeGroveEvents(field).filter(event=>event.kind==='hit').length,1);
+  assert.equal(hero.mirror,true);
+  assert.equal(useGrove(field,'strike',west),false);
+  until(field,cooldown+fixed);
+  assert.equal(useGrove(field,'strike',west),true);
+});
+
+test('GR2.1a keeps the full recovery without steering and never drops a buffered strike',()=>{
+  const {field,hero}=fight();
+  assert.equal(useGrove(field,'strike',east),true);
+  const first=hero.action,authored=first.end;
+  until(field,first.impact+.09);
+  assert.equal(first.end,authored);
+  assert.equal(queueGroveStrike(field,east),true);
+  for(let i=0;i<12;i++)stepGroveFight(field,fixed,{x:-1,y:0});
+  assert.equal(first.end,authored);
+  until(field,authored+2*fixed);
+  assert.notEqual(hero.action,first);
+  assert.equal(hero.action?.id,'strike');
+  assert.equal(hero.buffered,false);
+});

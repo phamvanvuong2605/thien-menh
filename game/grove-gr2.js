@@ -10,6 +10,9 @@ const forms=[
   {rear:3, angles:[.24,0,-.30,.52,-.60], hold:.092, stop:.037}
 ];
 export const swordContactHold=action=>forms[action.index].hold;
+// Directional input after the contact hold compresses the remaining recovery
+// into this blend instead of cutting the pose. Cooldown keeps the full end.
+export const swordRecoveryBlend=.06;
 
 function gripFor(action){
   const form=forms[action.index],cell=action.rear?form.rear:action.index;

@@ -8,7 +8,7 @@ import {clearGroveLine,direction,groveStart,metric,stepGrove,vector,walkableGrov
 import {duelContact,duelShapes,hurtDiscs,project} from './grove-duel-geometry.js';
 import {duelAttackPlan,duelDashPlan,duelFace,moveDuelUnit,playerWalkPlan} from './grove-duel-motion.js';
 import {stopGroveAttack} from './grove-patrol.js';
-import {swordContactHold,swordMotionImpact} from './grove-gr2.js';
+import {swordContactHold,swordMotionImpact,swordRecoveryBlend} from './grove-gr2.js';
 
 const calm={x:0,y:0};
 const alive=field=>field.foes.filter(foe=>foe.hp>0);
@@ -341,8 +341,11 @@ function frame(f,dt,input){
   h.running=!!input.run&&!h.action&&!h.dash;
   if((heading.x||heading.y)&&!h.action&&!f.integrated)h.face=f.reconstruct?stableFacing(h,heading):heading;
   if(f.integrated){
-    const tempo=h.action?.swordMotion;
-    const canStep=!tempo||h.action.resolved&&f.time>=h.action.end-.082;
+    const a=h.action,tempo=a?.swordMotion;
+    const canStep=!tempo||a.resolved&&f.time>=dashOpensAt(a);
+    // Steering after the contact hold shortens only the pose. resolveAttack
+    // still ends the action, and cooldown.strike keeps the authored end.
+    if(tempo&&canStep&&(heading.x||heading.y)&&!h.buffered)a.end=Math.min(a.end,f.time+swordRecoveryBlend);
     const speed=(heading.x||heading.y)&&canStep?h.action?.id==='flash'?0:h.action?102:(h.running?196:160)+Math.min(36,h.speed*2)+h.moveBonus:0;
     const walking=playerWalkPlan(heading,speed,dt,h.running,input.remaining);
     const plan=h.dash?duelDashPlan(h.dash,f.time-dt,f.time):h.hitUntil>f.time&&!h.action?

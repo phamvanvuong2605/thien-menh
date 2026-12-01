@@ -478,3 +478,10 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 - Lát cắt `?gr=3` giới hạn Hoành Trảm và Thanh Vân Bộ. Atlas nội suy toàn thân theo mốc, lưỡi kiếm theo nắm tay và đoạn va chạm, kiểm tra trên một Thanh Lang. [Cách mở và video](GR2_QUALITY_BENCHMARK.md)
 - Chromium đối chiếu 0.4.1, GR và GR2. Mỗi lượt gây 11 sát thương, né và giữ nguyên bản lưu. Hồi quy đạt 195/195, benchmark đối chứng trùng đầu ra cũ. Còn chờ nghiệm thu điều khiển trên thiết bị thật.
+
+## 0.4.1-GR2.1a · Phục hồi điều khiển sau Hoành Trảm
+
+- Chỉ áp dụng khi đòn thuộc GR2 (`swordMotion`). Khi người chơi giữ hướng sau khoảng ngưng lúc chạm (cùng mốc cho phép Thanh Vân Bộ hủy đòn), phần thu kiếm còn lại được nén vào 0,06 s. Đòn vẫn kết thúc qua `resolveAttack`. Thời điểm và lượng sát thương, `cooldown.strike` và lệnh đệm giữ nguyên. Khi có lệnh đệm hoặc không giữ hướng, đòn diễn đủ. Hoạt ảnh, lưỡi kiếm, sprite, né và va chạm không đổi.
+- Logic, mô phỏng 120 Hz với nhát chém sang phải rồi giữ trái ngay, có và không có Thanh Lang, ở `?gr=2` và `?gr=3`: dịch 4 px theo hướng mới giảm từ 0,442 s xuống 0,350 s, lật hướng từ 0,408 s xuống 0,317 s, đòn kết thúc từ 0,492 s xuống 0,375 s. Sát thương ở 0,226 s, đúng 1 lần trúng, hồi chiêu 0,486 s và nhát chém kế tiếp sớm nhất ở 0,492 s đều giữ nguyên.
+- Hồi quy Node: 164/166 tệp đạt. Hai tệp cần `linkedom` (`grove-sandbox-ui`, `village-interaction`) lỗi giống hệt ở mốc `6924ced` vì môi trường chưa cài phụ thuộc. `grove-benchmark`, `grove-duel-benchmark` và `grove-movement-benchmark` trùng từng byte với mốc trước.
+- Chromium 1280 × 720 ở `?gr=3`, chém rồi giữ hướng: cả hai bản bàn giao cùng cặp tư thế từ ô thu kiếm cuối sang chu kỳ chạy. Bản mới bàn giao sớm hơn khoảng 100 ms, phát nhanh phần thu kiếm và bỏ qua một ô. Bước chuyển từ tư thế thu kiếm sang chạy là giới hạn có sẵn của GR2, không tăng thêm. Cảm giác tay trên thiết bị thật chờ người chơi nghiệm thu.
