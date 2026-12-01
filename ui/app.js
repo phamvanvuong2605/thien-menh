@@ -33,6 +33,7 @@ import {characterPanel,esc,renderView,shell,taskForm,views,welcome} from './view
 import {configureAudio,cue} from './audio.js';
 import {PREF_KEY,normalizePrefs,readPrefs} from './preferences.js';
 import {actionEffects,animateMeters,applyGraphics,chestContent,evolutionNotice,progressionChanges,rewardReceipt,rewardChanges,rewardEffects,setWorldTime,watchMotion} from './effects.js';
+import {swordLightStyle} from './grove/gr3-sword-light.js';
 
 import {createVillage,readPosition} from './world/scene.js';
 import {inWorldPanel,panelMarkup,placeMarkup} from './world/panels.js';
@@ -558,7 +559,7 @@ document.addEventListener('click',async event=>{
       if(!graphicsTrialEnabled()||button.disabled||screen==='grove'||!worldDialog.open||openPanel!=='character'||
         state.battle||state.groveBattle)return;
       if(graphicsTrialVersion()==='3')return enterPathTrial('sword','patrol',false,
-        {mode:'quality',motion:true,benchmark:true,zoom:'duel'});
+        {mode:'quality',motion:true,benchmark:true,zoom:'duel',light:swordLightStyle(new URLSearchParams(location.search).get('vfx'))});
       return enterPathTrial('sword','patrol',false,graphicsTrialVersion()==='2'?
         {mode:'gr2',motion:true,zoom:'duel'}:{mode:'gr',zoom:'duel'});
     case 'dao-visit':

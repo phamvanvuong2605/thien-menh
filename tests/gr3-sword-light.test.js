@@ -1,0 +1,94 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {pathTrialStats} from '../game/cultivation-paths.js';
+import {createGroveFight,stepGroveFight,useGrove} from '../game/grove.js';
+import {createSwordMotionView} from '../ui/grove/gr-motion.js';
+import {drawSwordLight,drawContactSpray,swordLightTimeline} from '../ui/grove/gr3-sword-light.js';
+
+const fixed=1/120;
+const east={x:1,y:0},west={x:-1,y:0};
+function fight(){
+  const field=createGroveFight(pathTrialStats('sword'));
+  field.foes=field.foes.filter(foe=>foe.id==='wolf');
+  Object.assign(field,{swordMotion:true,swordBenchmark:true,target:'wolf'});
+  const [wolf]=field.foes;
+  Object.assign(wolf,{x:702,y:591,hp:100,maxHp:100});
+  wolf.status.stun=99;
+  return {field,hero:field.hero};
+}
+function until(field,time,input){
+  while(field.time+1e-8<time)stepGroveFight(field,fixed,input);
+}
+function recorder(){
+  const calls={};
+  const ctx=new Proxy({},{get:(target,name)=>{
+    if(name in target)return target[name];
+    if(name==='createLinearGradient')return ()=>({addColorStop(){}});
+    return (...args)=>{calls[name]=(calls[name]??0)+1;};
+  },set:(target,name,value)=>{target[name]=value;return true;}});
+  return {ctx,calls};
+}
+const tipOf=blade=>[blade.grip.x+blade.face.x*blade.length,blade.grip.y+blade.face.y*.72*blade.length];
+
+test('GR3a light stays dark on the backswing and its head follows the visible blade',()=>{
+  const {field,hero}=fight();
+  const view=createSwordMotionView(true);
+  assert.equal(useGrove(field,'strike',east),true);
+  const a=hero.action,timeline=swordLightTimeline(a);
+  until(field,timeline.emitStart-2*fixed);
+  assert.equal(view(hero,field.time,'',hero).lights,undefined);
+  for(const at of [a.impact-.03,a.impact+.02,a.impact+.09]){
+    until(field,at);
+    const cel=view(hero,field.time,'',hero),[light]=cel.lights;
+    const head=light.poseAt(field.time).tip,drawn=tipOf(cel.blade);
+    assert.ok(Math.hypot(head[0]-drawn[0],head[1]-drawn[1])<1e-6,'ribbon head left the blade at '+at);
+  }
+  // The flare uses the blade the hit test chose.
+  const [light]=view(hero,field.time,'',hero).lights,contact=light.poseAt(a.impact);
+  assert.ok(Math.hypot(contact.face.x-a.blade.face.x,contact.face.y-a.blade.face.y)<1e-9);
+  assert.ok(Math.abs(Math.hypot(contact.tip[0]-contact.hand[0],contact.tip[1]-contact.hand[1])-
+    Math.hypot(a.blade.face.x*a.blade.length,a.blade.face.y*.72*a.blade.length))<1e-6);
+  assert.equal(a.connected,true);
+});
+
+test('GR3a light outlives a GR2.1a steer cancel in place and then expires',()=>{
+  const {field,hero}=fight();
+  const view=createSwordMotionView(true);
+  assert.equal(useGrove(field,'strike',east),true);
+  const a=hero.action,timeline=swordLightTimeline(a);
+  until(field,a.impact+.08);
+  view(hero,field.time,'',hero);
+  for(let i=0;i<60&&hero.action;i++)stepGroveFight(field,fixed,west);
+  assert.equal(hero.action,null);
+  until(field,timeline.emitEnd+.05,west);
+  const sample={x:hero.x,y:hero.y},[light]=view(hero,field.time,'',sample).lights;
+  assert.ok(light.offset.x>1,'the light stays where the cut happened');
+  until(field,timeline.emitEnd+.5,west);
+  assert.equal(view(hero,field.time,'',hero).lights,undefined);
+});
+
+test('GR3a styles paint every phase, and the original style paints nothing new',()=>{
+  const {field,hero}=fight();
+  const view=createSwordMotionView(true);
+  assert.equal(useGrove(field,'strike',east),true);
+  const a=hero.action,timeline=swordLightTimeline(a),detail={animated:true,full:true};
+  const phases=[a.release,a.impact+.01,timeline.emitEnd+.05,timeline.emitEnd+.2];
+  for(const style of ['a','b']){
+    const {field:other,hero:twin}=fight();
+    const look=createSwordMotionView(true);
+    useGrove(other,'strike',east);
+    for(const at of phases){
+      until(other,at);
+      const cel=look(twin,other.time,'',twin),{ctx,calls}=recorder();
+      for(const layer of ['back','front','top'])for(const light of cel.lights)drawSwordLight(ctx,light,layer,style,detail);
+      assert.ok((calls.fill??0)+(calls.stroke??0)>0,style+' painted nothing at '+at);
+    }
+    const {ctx,calls}=recorder();
+    drawContactSpray(ctx,{swordContact:{x:700,y:560},face:east},.2,style);
+    assert.ok((calls.fill??0)+(calls.stroke??0)>0);
+  }
+  until(field,a.impact+.01);
+  const {ctx,calls}=recorder();
+  for(const light of view(hero,field.time,'',hero).lights)drawSwordLight(ctx,light,'front','origin',detail);
+  assert.equal((calls.fill??0)+(calls.stroke??0),0);
+});

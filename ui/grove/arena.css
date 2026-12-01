@@ -129,6 +129,9 @@
 .arena-gr>div{display:flex;gap:.16rem}
 .arena-gr button{min-height:34px;padding:.28rem .57rem;font-size:.76rem;border-color:#ad97674a;color:#d8e4d9}
 .arena-gr button[aria-pressed=true]{color:#f1daa5;background:#345044;border-color:#bca574}
+.arena-gr [data-grove-light-group]{align-items:center;padding-left:.35rem;border-left:1px solid #ae996966}
+.arena-gr [data-grove-light-group][hidden]{display:none}
+.arena-gr-label{padding:0 .3rem;font-size:.7rem;color:#bfcdbf}
 .grove-combat:not([data-art="ready"]) .arena-gr{visibility:hidden}
 .grove-combat[data-gr-trial] .arena-foes{width:min(23vw,250px)}
 .grove-combat[data-gr-trial] .arena-dock{pointer-events:none}
@@ -137,7 +140,8 @@
   .grove-combat[data-gr-trial] .arena-foes{top:calc(6.55rem + env(safe-area-inset-top));right:.45rem;left:auto;
     width:calc(50% - .5rem);transform:none}
   .grove-combat[data-gr-trial] .arena-touch{bottom:calc(8.12rem + env(safe-area-inset-bottom))}
-  .arena-gr{top:calc(10.7rem + env(safe-area-inset-top));gap:.2rem}
+  .arena-gr{top:calc(10.7rem + env(safe-area-inset-top));gap:.2rem;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 1rem)}
+  .arena-gr [data-grove-light-group]{border-left:0;padding-left:0}
   .arena-gr button{min-height:40px}
 }
 @media(max-height:490px) and (orientation:landscape){

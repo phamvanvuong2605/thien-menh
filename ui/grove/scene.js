@@ -248,11 +248,13 @@ export function mountGrove(root,options){
     f.swordMotion=mode==='gr2'||mode==='quality';
     if(graphics.motion)motionView=createSwordMotionView(mode==='quality');
     for(const choice of root.querySelectorAll('[data-grove-graphics]'))setPressed(choice,choice.dataset.groveGraphics===mode);
+    const lights=root.querySelector('[data-grove-light-group]');
+    if(lights)lights.hidden=mode!=='quality';
   }
   function click(event){
     const button=event.target.closest('button');
     if(!button)return;
-    const {groveSkill,groveTarget,groveAuto,groveBack,groveRemedy,groveGraphics,groveZoom,groveRepeat}=button.dataset;
+    const {groveSkill,groveTarget,groveAuto,groveBack,groveRemedy,groveGraphics,groveZoom,groveRepeat,groveLight}=button.dataset;
     if(groveBack!==undefined){void leave();return;}
     if(button===retry&&artState==='failed'){
       loadArt(pictures.filter(image=>imageStatus(image)!=='ready'));
@@ -265,6 +267,12 @@ export function mountGrove(root,options){
         const changesTiming=f.swordMotion!==(groveGraphics==='gr2'||groveGraphics==='quality');
         if(changesTiming&&!f.outcome&&(f.hero.action||f.hero.dash))pendingGraphics=groveGraphics;
         else applyGraphics(groveGraphics);
+        canvas.focus({preventScroll:true});
+        return;
+      }
+      if(groveLight&&graphics.benchmark){
+        graphics.light=groveLight;
+        for(const choice of root.querySelectorAll('[data-grove-light]'))setPressed(choice,choice.dataset.groveLight===groveLight);
         canvas.focus({preventScroll:true});
         return;
       }
@@ -508,6 +516,7 @@ export function mountGrove(root,options){
           camera=groveCamera(width,height,follow,kick,zoom,.59);
           drawGrove(ctx,width,height,camera,f,{style,outfit},fx,clock,{full,animated,aim,graphics:renewed,restrained:f.integrated,
             motionView:f.hero.action?.swordMotion||f.hero.dash?.swordMotion||f.swordMotion?motionView:undefined,
+            swordLight:graphics?.mode==='quality'?graphics.light:undefined,
             sample:entity=>timing.sample(entity),
             poseTime:entity=>{const stop=stops.get(entity===f.hero?null:entity.id);
               return stop&&clock<stop.until?stop.time:f.outcome?f.time+clock-outcomeAt:timing.time();}

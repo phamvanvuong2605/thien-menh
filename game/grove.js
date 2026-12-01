@@ -207,7 +207,7 @@ function inSwordArc(h,body,swing,authored){
 function swordImpact(f,a){
   const h=f.hero,cleave=a.id==='leaf',swing=cleave?groveSkills.leaf:strikeSet(f)[a.index];
   const contact=a.swordMotion?swordMotionImpact(h,a,alive(f),f.target):null;
-  if(contact)a.blade=contact.blade;
+  if(contact){a.blade=contact.blade;a.connected=!!contact.foe;}
   const shapes=a.spec&&!contact?duelShapes(a,h):null;
   effect(f,cleave?'cleave':'slash',h,{face:h.face,index:a.index,range:a.spec?.reach??swing.range,
     arc:a.spec?Math.cos(Math.max(...a.spec.angles.map(Math.abs))):swing.arc});

@@ -4,6 +4,7 @@ import {picture} from '../world/artwork.js';
 import {swordArt,swordCell} from '../world/sword-art.js';
 import {paintedBlades} from './gr-blades.js';
 import {swordContactHold,swordPoseHeight} from '../../game/grove-gr2.js';
+import {drawSwordLight,swordLightAlive,swordLightTimeline} from './gr3-sword-light.js';
 
 const grArt=name=>picture('/assets/sword/gr-'+name+'.webp');
 const contactArt=()=>picture('/assets/sword/gr2-contact.webp');
@@ -107,7 +108,10 @@ export function drawBladeTrail(ctx,trail,full){
   ctx.beginPath();ctx.moveTo(...at);ctx.quadraticCurveTo(mx,my,...bt);ctx.stroke();ctx.restore();
 }
 
-export function drawGraphicsRobe(ctx,{frame,trail,blade,shift},mirror,{animated,full},ghost=false){
+export function drawGraphicsRobe(ctx,{frame,trail,blade,shift,lights},mirror,detail,ghost=false){
+  const {animated,full}=detail,style=detail.swordLight;
+  const lit=!ghost&&lights&&style&&style!=='origin';
+  if(lit)for(const light of lights)drawSwordLight(ctx,light,'back',style,detail);
   const art=frame.sheet==='gr2-strike'?strikeArt():blade?contactArt():Object.hasOwn(paintedBlades,frame.sheet)?grArt(frame.sheet):swordArt(frame.sheet);
   const {w,h}=swordCell,columns=frame.sheet==='gr2-strike'?6:frame.sheet==='combat'?4:3;
   ctx.save();
@@ -117,8 +121,22 @@ export function drawGraphicsRobe(ctx,{frame,trail,blade,shift},mirror,{animated,
   if(frame.attach)jian(ctx,frame);
   ctx.drawImage(art,frame.index%columns*w,Math.floor(frame.index/columns)*h,w,h,
     -w/2*factor,-(h-6)*factor,w*factor,h*factor);
-  if(blade)jian(ctx,frame,blade,mirror);
+  if(!lit){
+    if(blade)jian(ctx,frame,blade,mirror);
+    ctx.restore();
+    return;
+  }
   ctx.restore();
+  // Near light sits over the body but under the steel, the contact flare on top.
+  for(const light of lights)drawSwordLight(ctx,light,'front',style,detail);
+  if(blade){
+    ctx.save();
+    if(shift)ctx.translate(shift.x,shift.y);
+    if(mirror)ctx.scale(-1,1);
+    jian(ctx,frame,blade,mirror);
+    ctx.restore();
+  }
+  for(const light of lights)drawSwordLight(ctx,light,'top',style,detail);
 }
 
 export function graphicsGhost(face){
@@ -135,21 +153,30 @@ const releaseCels=[
   [rearCut,rearHit,rearHigh]
 ];
 
-function benchmarkStrike(hero,time,side,mirror,action){
+// Sampled poses evaluate an earlier instant of the same strike. They treat the
+// action as resolved only after its impact and lead into the contact blade at
+// the end of the swing, so a light trail drawn later follows this blade.
+function benchmarkStrike(hero,time,side,mirror,action,sampled=false){
+  const resolved=sampled?!!action?.resolved&&time>=action.impact:!!action?.resolved;
   const age=action?time-action.impact:0;
   const wind=action?clamp((time-action.start)/(action.impact-action.start)):0;
   const recovery=action?clamp((age-.035)/(action.end-action.impact-.035)):0;
-  const frame=action?.resolved?9+Math.floor(recovery*7):Math.min(8,Math.floor(wind*9));
+  const frame=resolved?9+Math.floor(recovery*7):Math.min(8,Math.floor(wind*9));
   const [x,y]=strikeHands[side][frame];
-  const settled=action?.resolved?recovery:wind;
-  const turn=action?.resolved?Math.sin(recovery*Math.PI)*.89-recovery*.57:
+  const lead=resolved?1-recovery:sampled?smooth((wind-.55)/.45):1;
+  const turn=resolved?Math.sin(recovery*Math.PI)*.89-recovery*.57:
     -(1-wind)*.57-Math.sin(wind*Math.PI)*.96;
   const heading=action?.face??hero.face;
   const contact=action?.blade?.face??heading;
   const correction=Math.atan2(heading.x*contact.y-heading.y*contact.x,heading.x*contact.x+heading.y*contact.y);
-  const face=rotate(heading,correction*(1-recovery)+turn*(mirror?-1:1));
-  const length=action?.resolved?45+((action.blade?.length??45)-45)*(1-settled):45;
+  const face=rotate(heading,correction*lead+turn*(mirror?-1:1));
+  const length=45+((action?.blade?.length??45)-45)*lead;
   return {frame:cel('gr2-strike',side*18+frame),blade:{face,length,grip:{x:(x-218)*factor*(mirror?-1:1),y:(y-358)*factor}}};
+}
+const smooth=value=>{const t=clamp(value);return t*t*(3-2*t);};
+function bladeLine(blade){
+  const {grip,face,length}=blade;
+  return {hand:[grip.x,grip.y],tip:[grip.x+face.x*length,grip.y+face.y*.72*length],face};
 }
 
 export function createSwordMotionView(benchmark=false){
@@ -159,7 +186,7 @@ export function createSwordMotionView(benchmark=false){
     plant=null;
     turnUntil=0;
   }
-  return (hero,time,outcome,sample)=>{
+  const pose=(hero,time,outcome,sample)=>{
     const action=hero.action;
     const side=Number(hero.rear??hero.face.y<0),mirror=hero.mirror??hero.face.x<0;
     if(hero.dash){
@@ -216,5 +243,28 @@ export function createSwordMotionView(benchmark=false){
     const weight=1-clamp((at-.55)/.45);
     return {frame,shift:{x:Math.max(-4,Math.min(4,plant.x-sample.x))*weight,
       y:Math.max(-2.9,Math.min(2.9,plant.y-sample.y))*weight}};
+  };
+  if(!benchmark)return pose;
+  // Each lit strike keeps its own record so the light can finish dissipating
+  // after GR2.1a ends the action early or the hero walks away from the cut.
+  let lit=[];
+  return (hero,time,outcome,sample=hero)=>{
+    const cel=pose(hero,time,outcome,sample);
+    const action=hero.action;
+    if(action?.swordMotion&&action.id==='strike'){
+      let record=lit.find(entry=>entry.action===action);
+      if(!record){
+        record={action,side:Number(action.rear),mirror:action.mirror,anchor:{x:sample.x,y:sample.y}};
+        lit=[...lit.slice(-1),record];
+      }
+      record.anchor={x:sample.x,y:sample.y};
+    }
+    lit=lit.filter(entry=>swordLightAlive(entry.action,time));
+    if(!cel||outcome==='defeat')return cel;
+    const lights=lit.filter(entry=>time>=swordLightTimeline(entry.action).emitStart).map(entry=>({
+      action:entry.action,now:time,offset:{x:entry.anchor.x-sample.x,y:entry.anchor.y-sample.y},
+      poseAt:t=>bladeLine(benchmarkStrike(hero,t,entry.side,entry.mirror,entry.action,true).blade)
+    }));
+    return lights.length?{...cel,lights}:cel;
   };
 }

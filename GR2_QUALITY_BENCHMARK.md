@@ -17,3 +17,12 @@ Thanh Lang phản ứng khi trúng, kể cả khi đòn đến trước lúc nó
 - Lưới biến dạng 2D vẫn giới hạn góc xoay thân. Chạy và pha lướt tiếp tục dùng các tư thế đã có. Tay cầm đổi bên khi lật sprite. Chất lượng cảm giác tay trên thiết bị thật chờ người chơi nghiệm thu.
 
 Dựng lại atlas từ nguồn dự án bằng `python tools/gr2-strike-atlas.py` với Pillow, NumPy và SciPy. Dùng Chromium và Playwright hiện có để ghi lại với `tools/gr-browser.mjs --quality=legacy|gr|quality --capture`.
+
+## GR3a · Kiếm quang Hoành Trảm
+
+Trong chế độ **GR2**, thanh đối chiếu có thêm nhóm **Kiếm quang**: **Gốc** (GR2.1a), **A · Ngọc Nguyệt** và **B · Mặc Kiếm**. Có thể mở thẳng một kiểu bằng `?gr=3&vfx=origin|a|b`. Mặc định là A. Đổi kiểu không ảnh hưởng tới trận đang diễn ra.
+
+- Kiếm quang được lấy mẫu lại từ chính hàm vẽ lưỡi kiếm, nên đầu vệt luôn nằm trên mũi kiếm đang thấy. Vệt chỉ sáng ở pha chém tới, không sáng khi kéo kiếm về sau. Lúc chạm, vệt dừng ở đúng lưỡi kiếm mà phép kiểm tra trúng đã chọn.
+- Sau khoảnh khắc chạm, đường kiếm đọng lại tại chỗ đã chém rồi tan, trong khi lưỡi thép thu về. A tách thành sợi sáng và hạt ngọc. Nét mực của B khô, loang và nhạt dần. Phần vệt ở phía xa được vẽ sau thân nhân vật, phần ở phía gần vẽ trước thân, chớp sáng lúc chạm vẽ trên lưỡi thép.
+- Chạm trúng: A có chớp trắng dọc lưỡi kiếm, đốm sáng và tia lửa theo hướng chém. B có khe sáng trắng viền mực và vài giọt mực. Chém hụt chỉ có chớp sáng yếu.
+- Ảnh so sánh nằm trong [toolchain/evidence/gr3a](toolchain/evidence/gr3a).

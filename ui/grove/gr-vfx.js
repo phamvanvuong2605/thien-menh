@@ -1,4 +1,5 @@
 import {pool,shadow} from '../world/lighting.js';
+import {drawContactSpray} from './gr3-sword-light.js';
 import {groveSize} from '../../game/grove-map.js';
 
 const depthLayers=new Map();
@@ -64,10 +65,14 @@ function branchRing(ctx,x,y,r,alpha,ink){
   ctx.restore();
 }
 
-export function graphicsEvent(ctx,event,p,alpha,{animated,full}){
-  const {kind,x,y}=event;
+export function graphicsEvent(ctx,event,p,alpha,detail){
+  const {animated,full}=detail,{kind,x,y}=event;
   if(kind==='slash')return true;
   if(kind==='hit'&&event.swordContact){
+    if(detail.swordLight&&detail.swordLight!=='origin'){
+      if(animated)drawContactSpray(ctx,event,p,detail.swordLight);
+      return true;
+    }
     const {x,y}=event.swordContact;
     if(!animated)return true;
     const reach=4+14*p;

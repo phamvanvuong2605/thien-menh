@@ -1,5 +1,6 @@
 import {swordExercises} from '../../game/sword-lesson.js';
 import {groveRoster,groveSetup} from './setup.js';
+import {swordLightStyles} from './gr3-sword-light.js';
 import {canChallengeGrove} from '../../game/grove-ledger.js';
 import {realmRank} from '../../game/realms.js';
 import {autoModes} from '../../game/grove-auto.js';
@@ -67,6 +68,9 @@ export function grove(s,trial){
     '<button type="button" data-grove-graphics="gr" aria-pressed="'+(graphics.mode==='gr')+'">GR</button>'+
     (graphics.benchmark?'<button type="button" data-grove-graphics="quality" aria-pressed="'+(graphics.mode==='quality')+'">GR2</button>':
       graphics.motion?'<button type="button" data-grove-graphics="gr2" aria-pressed="'+(graphics.mode==='gr2')+'">GR2</button>':'')+'</div>'+
+    (graphics.benchmark?'<div role="group" aria-label="Kiếm quang Hoành Trảm" data-grove-light-group'+(graphics.mode==='quality'?'':' hidden')+'>'+
+      '<span class="arena-gr-label" aria-hidden="true">Kiếm quang</span>'+swordLightStyles.map(style=>
+        '<button type="button" data-grove-light="'+style.id+'" title="'+style.title+'" aria-pressed="'+(graphics.light===style.id)+'">'+style.label+'</button>').join('')+'</div>':'')+
     '<button type="button" data-grove-zoom aria-pressed="'+(graphics.zoom==='duel')+'">'+
     (graphics.zoom==='duel'?'Góc giao chiến':'Góc rộng')+'</button></div>':'';
   return '<section class="grove-world grove-combat" '+(c.path==='sword'?'data-sword ':'')+(graphics?'data-gr-trial ':'')+'data-art="loading" aria-labelledby="grove-heading"><div class="grove-stage">'+
