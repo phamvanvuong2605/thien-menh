@@ -130,8 +130,99 @@ def p1_hero():
     print('P1', size)
 
 
+
+CAST_SCALE = 0.98  # tờ M2 cao khoảng 709 px/nhân vật; khớp chiều cao P1 (1241 px x 0,56)
+
+
+def _key_white(rgb):
+    """Tách nền trắng đồng đều của tờ M2: loang từ biên, cộng các vùng nền kín lớn
+    (giữa tóc và tay áo), mép mềm theo khoảng cách màu, khử ám trắng ở mép."""
+    from collections import deque
+    H, W, _ = rgb.shape
+    bgval = np.median(rgb[:20].reshape(-1, 3), 0)
+    diff = np.abs(rgb - bgval).max(-1)
+    near = (diff < 16) & ((rgb.max(-1) - rgb.min(-1)) < 10)
+    bg = np.zeros((H, W), bool)
+    seen = np.zeros((H, W), bool)
+
+    def flood(seeds):
+        comp, q = [], deque(seeds)
+        for y, x in seeds:
+            seen[y, x] = True
+        while q:
+            y, x = q.popleft()
+            comp.append((y, x))
+            for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                yy, xx = y + dy, x + dx
+                if 0 <= yy < H and 0 <= xx < W and not seen[yy, xx] and near[yy, xx]:
+                    seen[yy, xx] = True
+                    q.append((yy, xx))
+        return comp
+
+    border = [(y, x) for x in range(W) for y in (0, H - 1) if near[y, x]] + [(y, x) for y in range(H) for x in (0, W - 1) if near[y, x]]
+    for comp in [flood(list(dict.fromkeys(border)))] + [flood([(y, x)]) for y, x in zip(*np.nonzero(near)) if not seen[y, x]]:
+        if comp and (len(comp) > 80 or comp[0] in border):
+            ys, xs = zip(*comp)
+            bg[list(ys), list(xs)] = True
+    A = np.where(bg, 0.0, 1.0)
+    bgimg = Image.fromarray((bg * 255).astype(np.uint8))
+    edge = np.asarray(bgimg.filter(ImageFilter.MaxFilter(5))).astype(bool) & ~bg
+    A[edge] = np.clip(diff[edge] / 40, 0, 1)
+    A = np.asarray(Image.fromarray((A * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6))).astype(np.float32) / 255
+    A[np.asarray(bgimg.filter(ImageFilter.MinFilter(5))) > 0] = 0
+    a = np.clip(A, 1e-3, 1)[..., None]
+    return np.clip((rgb - (1 - a) * bgval) / a, 0, 255), A
+
+
+def _match_tone(rgb, A, ref_rgb, ref_A, amount=0.55):
+    """Kéo trung bình và độ tương phản của tư thế về P1 (chỉ trên điểm ảnh đặc)."""
+    m, r = A > 0.9, ref_A > 0.9
+    out = rgb.copy()
+    for c in range(3):
+        mu, sd = rgb[..., c][m].mean(), rgb[..., c][m].std()
+        rmu, rsd = ref_rgb[..., c][r].mean(), ref_rgb[..., c][r].std()
+        matched = (rgb[..., c] - mu) * (rsd / sd) + rmu
+        out[..., c] = rgb[..., c] * (1 - amount) + matched * amount
+    return np.clip(out, 0, 255)
+
+
+def _feet(alpha):
+    """Điểm neo: giữa đáy hai cụm giày ở dải thấp nhất của hình."""
+    ys, xs = np.nonzero(alpha > 0.5)
+    bottom = ys.max()
+    band = alpha[bottom - 40:bottom + 1] > 0.5
+    cols = np.nonzero(band.any(0))[0]
+    groups = np.split(cols, np.nonzero(np.diff(cols) > 6)[0] + 1)
+    groups = sorted(groups, key=len)[-2:]
+    pts = []
+    for g in groups:
+        sub = alpha[:, g] > 0.5
+        low = max(np.nonzero(sub.any(1))[0])
+        pts.append((float(g.mean()), float(low)))
+    return pts
+
+
+def cast_poses():
+    """MD1b · P5 Tụ khí, P6 Dẫn Cốt, P7 Phát động từ cùng một tờ để giữ nhất quán."""
+    sheet = np.asarray(Image.open(SRC / 'chatgpt/2026-12-01b/P5-P7-to.png').convert('RGB')).astype(np.float32)
+    rgb, A = _key_white(sheet)
+    ref = np.asarray(Image.open(SRC / 'chatgpt/2026-12-01/P1.png').convert('RGBA')).astype(np.float32)
+    rgb = _match_tone(rgb, A, ref[..., :3], ref[..., 3] / 255)
+    cells = {'P5': (60, 700), 'P6': (700, 1450), 'P7': (1450, 2172)}
+    for name, (x0, x1) in cells.items():
+        cell = np.dstack([rgb[:, x0:x1], A[:, x0:x1] * 255]).astype(np.uint8)
+        img = Image.fromarray(cell)
+        img = img.resize((round(img.width * CAST_SCALE), round(img.height * CAST_SCALE)), Image.LANCZOS)
+        img.save(OUT / 'dao-nhan' / f'{name}.webp', quality=92, method=6)
+        feet = _feet(np.asarray(img)[..., 3].astype(np.float32) / 255)
+        ax = sum(x for x, _ in feet) / 2
+        ay = sum(y for _, y in feet) / 2
+        print(name, img.size, 'neo', (round(ax), round(ay)), 'chân', [(round(x), round(y)) for x, y in feet])
+
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     clean_arena()
     cut_hero()
     p1_hero()
+    cast_poses()

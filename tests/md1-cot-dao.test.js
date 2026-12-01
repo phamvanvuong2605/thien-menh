@@ -105,3 +105,14 @@ test('MD1a: mọi tạo hình Đạo Nhân đều có tệp ảnh và neo nằm 
   }
   assert.match(src,/HEROES\[params\.get\('hero'\)\]/);
 });
+
+test('MD1b: chuỗi thi pháp liền mạch và P7 chạm đất đúng lúc xương trồi', async () => {
+  const src=await readFile(new URL('../ui/ma-dao/md1.js',import.meta.url),'utf8');
+  const tl=JSON.parse(src.match(/const CAST_TL=(\[.*?\]\]);/)[1].replaceAll("'",'"'));
+  assert.equal(tl[0][0],0);assert.equal(tl[0][2],'P1');assert.equal(tl.at(-1)[3],'P1');
+  for(let i=1;i<tl.length;i++){assert.equal(tl[i][0],tl[i-1][1]);assert.equal(tl[i][2],tl[i-1][3]);}
+  assert.deepEqual(tl.map(s=>s[3]).filter((k,i,a)=>k!==a[i-1]),['P5','P6','P7','P1']);
+  const strike=tl.find(s=>s[2]==='P7'&&s[3]==='P7')[0];
+  assert.ok(Math.abs(strike-(TUNING.hero.castTime+SUMMON.gather))<1e-9,'P7 '+strike);
+  assert.equal(Number(src.match(/const CAST_END=([\d.]+);/)[1]),tl.at(-1)[1]);
+});

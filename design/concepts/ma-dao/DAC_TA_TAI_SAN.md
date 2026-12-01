@@ -52,6 +52,13 @@ P1 giao ở khung 1254 × 1254 và được chấp nhận. Mọi tư thế tiế
 - **Không vẽ lửa xanh hay khói ngọc.** P1 có lửa vẽ sẵn quanh kiếm, sau vai và quanh tay trái. Claude đã gỡ được bằng tách màu, nhưng phần nằm đè lên lưỡi kiếm chuyển thành sương xám. Lửa vẽ sẵn còn đứng yên và chồng lên lửa động của game (bản `?hero=p1-lua`). Tua ngọc ở thắt lưng là đồ thật, cứ giữ.
 - Kiếm cầm ở tay phải (bên trái màn hình), lòng bàn tay trái để trống như P1. Hồn hỏa của game đặt vào lòng bàn tay này.
 
+### I.1c Rút kinh nghiệm từ đợt P5–P7 (MD1b)
+
+- **Giao một tờ có nền trắng phẳng thì được.** Tờ `P5-P7-to.png` có nền 252 ± 2 nên Claude tách sạch. **Không dùng nền trong suốt do công cụ tự tách:** bản `Cot_dao_M2.1` có alpha nhòe thành khối, quầng trắng bao quanh, không ôm tóc và khe chân. Nếu đã có nền trong suốt sạch như P1 thì giao nguyên.
+- **Mọi tư thế của một chuỗi phải nằm trên cùng một tờ, vẽ trong cùng một lần.** P5 đơn lẻ (`P5-don.png`) đẹp và nét hơn, nhưng kiếm, tua ngọc và tà áo khác bộ P6–P7. Chuyển tư thế thì lộ ngay chỗ khác.
+- **Tông áo:** bộ P5–P7 ngả be xám, hoa văn dày hơn P1 (áo trắng, lớp đen tương phản mạnh, kiếm thẳng). Claude đã kéo tông về gần P1 khoảng 55%. Đợt sau hãy đính kèm P1 và yêu cầu rõ: cùng áo trắng ngà, cùng kiếm, cùng giáp vai và trâm như P1.
+- Hướng (mặc định quay phải, kiếm ở bên trái màn hình, tay thi pháp ở bên phải), tỉ lệ và chân chạm đất của bộ này đều đạt.
+
 ### I.2 Danh sách tư thế
 
 | Mã | Tư thế | Hướng | Mô tả hình thể | Bắt buộc |

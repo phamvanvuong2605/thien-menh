@@ -159,3 +159,4 @@
 - `assets/ma-dao/u-cot-lam.webp` (nền, đã xóa nhân vật vẽ sẵn ở tâm trận) và `assets/ma-dao/bach-cot-dao-nhan.webp` (nhân vật tách nền, bỏ kiếm) dẫn xuất từ hai tranh trên. Dựng lại bằng `python3 tools/md1-assets.py`. Điều kiện sử dụng kế thừa tranh gốc.
 - Bạch Cốt Binh, kiếm xương, giáp vai vuốt xương, vải, hồn hỏa, dấu triệu hồi và mọi hạt hiệu ứng được vẽ thủ tục bằng Canvas trong dự án. Thanh Lang dùng lại atlas `assets/grove/wolf-*.webp` theo nguồn đã ghi.
 - `design/concepts/ma-dao/chatgpt/2026-12-01/P1.png`: tư thế P1 của Bạch Cốt Đạo Nhân do ChatGPT tạo cho dự án theo đặc tả `DAC_TA_TAI_SAN.md`, người dùng cung cấp. `assets/ma-dao/dao-nhan/P1.webp` (đã gỡ lửa vẽ sẵn) và `P1-lua-goc.webp` dẫn xuất bằng `tools/md1-assets.py`.
+- `design/concepts/ma-dao/chatgpt/2026-12-01b/` (P5–P7 trên một tờ, P5 đơn lẻ) do ChatGPT tạo cho dự án, người dùng cung cấp. `assets/ma-dao/dao-nhan/P5.webp`, `P6.webp`, `P7.webp` dẫn xuất bằng `tools/md1-assets.py`.
