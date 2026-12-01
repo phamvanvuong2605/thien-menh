@@ -112,3 +112,28 @@ test('GR3b sweeps a wide cut, keeps the light on its blade and lands on the cont
   assert.ok(sweep>2,'cut sweep '+sweep);
   assert.ok(Math.hypot(contact.face.x-a.blade.face.x,contact.face.y-a.blade.face.y)<1e-6);
 });
+
+test('GR3c Trực Thích and Tà Trảm use their own painted keys and keep the light on the jian',()=>{
+  for(const form of ['thich','ta']){
+    const {field,hero}=fight();
+    const view=createSwordMotionView(true,()=>form);
+    assert.equal(useGrove(field,'strike',east),true);
+    const a=hero.action,cels=new Set();
+    let guardTip,impactTip;
+    for(const at of [a.start+.01,a.release,a.release+.05,a.impact+.01,a.impact+.12,a.end-.02]){
+      until(field,at);
+      const cel=view(hero,field.time,'',hero);
+      cels.add(cel.frame.sheet+':'+cel.frame.index);
+      if(cel.lights){
+        const head=cel.lights[0].poseAt(field.time).tip,drawn=tipOf(cel.blade);
+        assert.ok(Math.hypot(head[0]-drawn[0],head[1]-drawn[1])<1e-6,form+' light left the jian at '+at);
+      }
+      if(at===a.start+.01)guardTip=tipOf(cel.blade);
+      if(at===a.impact+.01)impactTip=tipOf(cel.blade);
+    }
+    assert.ok(cels.size>=3,form+' used '+[...cels]);
+    assert.ok([...cels].some(id=>id.startsWith('combat:')));
+    if(form==='thich')assert.ok(Math.abs(impactTip[0])-Math.abs(guardTip[0])>15,'thrust reach '+impactTip+' / '+guardTip);
+    if(form==='ta')assert.ok(impactTip[1]>guardTip[1]+20,'diagonal cut ends low');
+  }
+});

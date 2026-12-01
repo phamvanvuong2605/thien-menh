@@ -499,3 +499,10 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Thêm `ui/grove/gr3b-kiem-the.js`: biên đạo góc kiếm theo màn hình, uốn thân ở thắt lưng không đường nối, hạ trọng tâm, lao tới, trường kiếm mới có tua kiếm, bóng đổ theo hình. Không tạo tranh mới. `game/` không đổi so với GR3a, nên sát thương, hồi chiêu, di chuyển và va chạm giữ nguyên.
 - Kiểm thử Node 168/170 tệp đạt. Hai tệp cần `linkedom` không chạy được trong môi trường này. Kiểm thử mới xác nhận: cung quét giữa lúc tích lực và lúc chạm lớn hơn 2 rad; đầu kiếm quang trùng trường kiếm đang vẽ; lúc chạm dừng ở đúng lưỡi kiếm đã trúng.
 - Chromium 1280 × 720 (DPR 2), `?gr=3`, kiếm quang A: so sánh GR3a/GR3b khi chém vào chỗ trống và khi chém trúng Thanh Lang (11 sát thương ở cả hai, không lỗi trang). Chỉ chạy một vòng, không tinh chỉnh thêm. Chưa đo chi phí vẽ của bóng đổ có `filter` trên máy yếu.
+
+## GR3c · Kiếm thức Trực Thích và Tà Trảm (nguyên mẫu)
+
+- Phản biện: không thể biến dạng tranh Hoành Trảm thành một ngôn ngữ hình thể khác, vì dáng đứng của nó gần như cố định. Thay vào đó, dùng các tư thế khóa đã có sẵn trong `teal-combat` (đâm, giơ cao qua đầu, kết thúc thấp chéo) với `ui/grove/gr3c-kiem-thuc.js`: căn gót chân sau, vẽ đè trường kiếm GR3b theo đường lưỡi của tranh, nối các tư thế bằng xoay kiếm và hòa hình.
+- Bãi thử `?gr=3` có thêm nhóm Kiếm thức. `game/` không đổi so với GR3b; cả ba kiếm thức dùng chung thời điểm, sát thương và vùng trúng của Hoành Trảm.
+- Kiểm thử Node 168/170 tệp đạt, hai tệp cần `linkedom` không chạy được. Kiểm thử mới xác nhận mỗi kiếm thức dùng ít nhất ba tư thế khóa khác nhau có tranh `teal-combat`; kiếm quang trùng trường kiếm; Trực Thích vươn xa hơn thế thủ trên 15 px; Tà Trảm kết thúc thấp hơn thế thủ trên 20 px.
+- Chromium 1280 × 720 (DPR 2): ghi lại ba kiếm thức khi chém vào chỗ trống, không lỗi trang. Chỉ làm một vòng, có một lần đổi tư thế khóa. Giới hạn còn lại: lưỡi kiếm cũ vẽ liền trong tranh đôi khi lộ cạnh trường kiếm GR3b (rõ nhất ở Tà Trảm). Chuyển giữa hai tư thế khóa là hòa hình, chưa có khung trung gian. Mặt sau (quay lưng) dùng chung tranh mặt bên.

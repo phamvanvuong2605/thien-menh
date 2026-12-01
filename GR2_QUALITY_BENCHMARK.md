@@ -36,3 +36,11 @@ Nhóm **Kiếm thế** trên thanh đối chiếu chuyển giữa **GR3a** (tư 
 - Trường kiếm mới: lưỡi hai mặt sáng tối, sống kiếm sáng, mũi thon, chắn kiếm cong mạ vàng, chuôi quấn, núm chuôi, đốm sáng chạy dọc lưỡi và tua kiếm ngọc đung đưa theo đà vung.
 - Bóng đổ theo hình người lên mặt đất phía sau nhân vật.
 - Ảnh trước/sau nằm trong [toolchain/evidence/gr3b](toolchain/evidence/gr3b).
+
+## GR3c · Kiếm thức
+
+Nhóm **Kiếm thức** trên thanh đối chiếu chọn đòn mà phím **1** thể hiện: **Hoành Trảm** (GR3b), **Trực Thích** hoặc **Tà Trảm**. Mở thẳng bằng `?gr=3&move=hoanh|thich|ta`. Cả ba dùng chung thời điểm, sát thương và vùng trúng của Hoành Trảm; chỉ phần hình thể hiện khác nhau.
+
+- Trực Thích: rút kiếm về trước ngực (`combat:6`), lao người với tay duỗi một nửa (`combat:2`), rồi duỗi hết tay khi đâm (`combat:5`), sau đó thu về thế thủ GR3b. Kiếm quang thành một đường đâm thẳng.
+- Tà Trảm: hai tay giơ kiếm cao qua đầu (`combat:7`), xoay vai chém xuống (`combat:9`), kết thúc thấp và chéo (`combat:8`). Kiếm quang thành một vệt chéo dài.
+- Đây là các tư thế khóa lấy từ tranh vẽ sẵn trong `teal-combat`. Bàn chân sau được căn theo thế thủ GR3b. Trường kiếm GR3b vẽ đè theo đường lưỡi kiếm đo được của từng tranh. Giữa hai tư thế khóa, kiếm xoay theo cung ngắn nhất và hình hòa dần.

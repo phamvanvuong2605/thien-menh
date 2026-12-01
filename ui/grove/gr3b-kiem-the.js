@@ -115,7 +115,7 @@ export function kiemThePose({hero,time,side,mirror,action,sampled,hold,hands,fac
 export function drawPosedCel(ctx,image,source,target,body){
   const [sx,sy,sw,sh]=source,[dx,dy,dw,dh]=target,{lean,shift,sink,pivot}=body;
   ctx.save();
-  ctx.translate(shift,0);ctx.scale(1,sink);
+  ctx.translate(shift,body.lift??0);ctx.scale(1,sink);
   ctx.save();ctx.beginPath();ctx.rect(dx-20,pivot-.6,dw+40,dh);ctx.clip();
   ctx.drawImage(image,sx,sy,sw,sh,dx,dy,dw,dh);ctx.restore();
   ctx.save();ctx.beginPath();ctx.rect(dx-40,dy-20,dw+80,pivot-dy+20.6);ctx.clip();

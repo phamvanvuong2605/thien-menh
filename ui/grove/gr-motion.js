@@ -6,6 +6,7 @@ import {paintedBlades} from './gr-blades.js';
 import {swordContactHold,swordPoseHeight} from '../../game/grove-gr2.js';
 import {drawSwordLight,swordLightAlive,swordLightTimeline} from './gr3-sword-light.js';
 import {drawCastShadow,drawJian,drawPosedCel,kiemThePose} from './gr3b-kiem-the.js';
+import {kiemThucPose} from './gr3c-kiem-thuc.js';
 
 const grArt=name=>picture('/assets/sword/gr-'+name+'.webp');
 const contactArt=()=>picture('/assets/sword/gr2-contact.webp');
@@ -109,11 +110,11 @@ export function drawBladeTrail(ctx,trail,full){
   ctx.beginPath();ctx.moveTo(...at);ctx.quadraticCurveTo(mx,my,...bt);ctx.stroke();ctx.restore();
 }
 
-export function drawGraphicsRobe(ctx,{frame,trail,blade,shift,lights,body,swing},mirror,detail,ghost=false){
+export function drawGraphicsRobe(ctx,{frame,trail,blade,shift,lights,body,swing,blend},mirror,detail,ghost=false){
   const {animated,full}=detail,style=detail.swordLight;
   const lit=!ghost&&lights&&style&&style!=='origin';
-  if(body&&!ghost&&frame.sheet==='gr2-strike'){
-    drawKiemThe(ctx,{frame,blade,lights,body,swing},mirror,detail,lit?style:null);
+  if(body&&!ghost&&(frame.sheet==='gr2-strike'||frame.sheet==='combat')){
+    drawKiemThe(ctx,{frame,blade,lights,body,swing,blend},mirror,detail,lit?style:null);
     return;
   }
   if(lit)for(const light of lights)drawSwordLight(ctx,light,'back',style,detail);
@@ -162,6 +163,8 @@ const releaseCels=[
 // action as resolved only after its impact and lead into the contact blade at
 // the end of the swing, so a light trail drawn later follows this blade.
 function benchmarkStrike(hero,time,side,mirror,action,sampled=false,pose='gr3a'){
+  if((pose==='thich'||pose==='ta')&&action)return kiemThucPose(pose,{hero,time,side,mirror,action,sampled,hold:swordContactHold(action),hands:strikeHands,factor,cel});
+  if(pose==='thich'||pose==='ta')pose='gr3b';
   if(pose==='gr3b')return kiemThePose({hero,time,side,mirror,action,sampled,hold:action?swordContactHold(action):0,hands:strikeHands,factor,cel});
   const resolved=sampled?!!action?.resolved&&time>=action.impact:!!action?.resolved;
   const age=action?time-action.impact:0;
@@ -276,15 +279,23 @@ export function createSwordMotionView(benchmark=false,poseOf=()=>'gr3a'){
 }
 
 // GR3b: cast shadow, the bent figure, the near light, the new jian, the flare.
-function drawKiemThe(ctx,{frame,blade,lights,body,swing},mirror,detail,style){
-  const {w,h}=swordCell,image=strikeArt();
-  const source=[frame.index%6*w,Math.floor(frame.index/6)*h,w,h];
-  const target=[-w/2*factor,-(h-6)*factor,w*factor,h*factor];
-  drawCastShadow(ctx,image,source,target,body,mirror,detail.full);
+function drawKiemThe(ctx,{frame,blade,lights,body,swing,blend},mirror,detail,style){
+  const {w,h}=swordCell,target=[-w/2*factor,-(h-6)*factor,w*factor,h*factor];
+  const sheet=cel=>{
+    const columns=cel.sheet==='gr2-strike'?6:4;
+    return {image:cel.sheet==='gr2-strike'?strikeArt():swordArt(cel.sheet),source:[cel.index%columns*w,Math.floor(cel.index/columns)*h,w,h]};
+  };
+  const first=sheet(frame);
+  drawCastShadow(ctx,first.image,first.source,target,body,mirror,detail.full);
   if(style)for(const light of lights)drawSwordLight(ctx,light,'back',style,detail);
   ctx.save();
   if(mirror)ctx.scale(-1,1);
-  drawPosedCel(ctx,image,source,target,body);
+  drawPosedCel(ctx,first.image,first.source,target,body);
+  if(blend){
+    const second=sheet(blend.frame);
+    ctx.globalAlpha*=blend.alpha;
+    drawPosedCel(ctx,second.image,second.source,target,blend.body);
+  }
   ctx.restore();
   if(style)for(const light of lights)drawSwordLight(ctx,light,'front',style,detail);
   if(blade)drawJian(ctx,bladeLine(blade),swing,detail.full);

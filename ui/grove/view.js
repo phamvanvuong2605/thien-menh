@@ -2,6 +2,7 @@ import {swordExercises} from '../../game/sword-lesson.js';
 import {groveRoster,groveSetup} from './setup.js';
 import {swordLightStyles} from './gr3-sword-light.js';
 import {kiemTheStyles} from './gr3b-kiem-the.js';
+import {kiemThucStyles} from './gr3c-kiem-thuc.js';
 import {canChallengeGrove} from '../../game/grove-ledger.js';
 import {realmRank} from '../../game/realms.js';
 import {autoModes} from '../../game/grove-auto.js';
@@ -72,6 +73,9 @@ export function grove(s,trial){
     (graphics.benchmark?'<div role="group" aria-label="Kiếm quang Hoành Trảm" data-grove-light-group'+(graphics.mode==='quality'?'':' hidden')+'>'+
       '<span class="arena-gr-label" aria-hidden="true">Kiếm quang</span>'+swordLightStyles.map(style=>
         '<button type="button" data-grove-light="'+style.id+'" title="'+style.title+'" aria-pressed="'+(graphics.light===style.id)+'">'+style.label+'</button>').join('')+'</div>':'')+
+    (graphics.benchmark?'<div role="group" aria-label="Kiếm thức" data-grove-light-group'+(graphics.mode==='quality'?'':' hidden')+'>'+
+      '<span class="arena-gr-label" aria-hidden="true">Kiếm thức</span>'+kiemThucStyles.map(style=>
+        '<button type="button" data-grove-move="'+style.id+'" title="'+style.title+'" aria-pressed="'+(graphics.move===style.id)+'">'+style.label+'</button>').join('')+'</div>':'')+
     (graphics.benchmark?'<div role="group" aria-label="Kiếm thế Hoành Trảm" data-grove-light-group'+(graphics.mode==='quality'?'':' hidden')+'>'+
       '<span class="arena-gr-label" aria-hidden="true">Kiếm thế</span>'+kiemTheStyles.map(style=>
         '<button type="button" data-grove-pose="'+style.id+'" title="'+style.title+'" aria-pressed="'+(graphics.pose===style.id)+'">'+style.label+'</button>').join('')+'</div>':'')+
