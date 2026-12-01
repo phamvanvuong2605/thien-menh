@@ -161,3 +161,4 @@
 - `design/concepts/ma-dao/chatgpt/2026-12-01/P1.png`: tư thế P1 của Bạch Cốt Đạo Nhân do ChatGPT tạo cho dự án theo đặc tả `DAC_TA_TAI_SAN.md`, người dùng cung cấp. `assets/ma-dao/dao-nhan/P1.webp` (đã gỡ lửa vẽ sẵn) và `P1-lua-goc.webp` dẫn xuất bằng `tools/md1-assets.py`.
 - `design/concepts/ma-dao/chatgpt/2026-12-01b/` (P5–P7 trên một tờ, P5 đơn lẻ) do ChatGPT tạo cho dự án, người dùng cung cấp. `assets/ma-dao/dao-nhan/P5.webp`, `P6.webp`, `P7.webp` dẫn xuất bằng `tools/md1-assets.py`.
 - `design/concepts/ma-dao/f2/bach-cot-tuong-f2-concept.webp`: bảng khái niệm Bạch Cốt Tướng F2 do người dùng cung cấp (tạo cùng ChatGPT). `assets/ma-dao/f2/bach-cot-tuong.webp` dẫn xuất bằng `tools/md1-assets.py` (`f2_general`).
+- `design/concepts/ma-dao/cot-thu/bang-1..3.webp`: bảng khái niệm Cốt Thứ do người dùng cung cấp (tạo cùng ChatGPT). Mũi xương, hồn hỏa, vệt bay và va chạm trong `ui/ma-dao/cot-thu.js` được vẽ thủ tục.

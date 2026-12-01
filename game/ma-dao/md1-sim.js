@@ -38,6 +38,9 @@ export const TUNING={
   soldier:{hp:46,life:16,speed:78,reach:58,damage:9,windup:0.36,strike:0.11,recover:0.52},
   // F2 · Bạch Cốt Tướng: nặng, chậm, tầm xa, chém quét đánh văng, không bị ngắt đòn
   f2:{hp:260,life:26,speed:50,reach:92,arc:0.85,damage:30,windup:0.62,strike:0.16,recover:0.72,rise:3.9,cooldown:6,max:1,radius:24,knock:260},
+  // MD2a · Cốt Thứ: nhấn nhanh 1 mũi ghim; giữ để kết 2–3 mũi (mũi giữa xuyên thấu)
+  thu:{tapMin:0.2,tier2:0.45,full:0.85,auto:1.6,speed:980,range:560,damage:12,damageEach:9,cooldown:0.85,cooldownFull:1.5,spread:0.12,z:62,hitR:30,
+    slow:1.4,slowK:0.6,embedMax:3,burst:9,release:0.32,lockCone:0.62},
   wolf:{hp:120,speed:120,windup:0.48,leap:0.3,recover:0.55,damage:13,respawn:3.4},
 };
 
@@ -46,11 +49,11 @@ const angTo=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x);
 const turn=(cur,to,rate)=>{let d=((to-cur+Math.PI*3)%(Math.PI*2))-Math.PI;return cur+clamp(d,-rate,rate);};
 
 export function createSim(seed=1){
-  const hero={x:720,y:600/K,face:0,vx:0,vy:0,hp:TUNING.hero.hp,cast:null,cooldown:0,cooldown2:0,hurt:0,facing:-1};
-  return {t:0,seed,hero,soldiers:[],wolf:spawnWolf(1120,575),events:[],nextId:1,kills:0,summons:0};
+  const hero={x:720,y:600/K,face:0,vx:0,vy:0,hp:TUNING.hero.hp,cast:null,cooldown:0,cooldown2:0,hurt:0,facing:-1,thu:null,thuCd:0};
+  return {t:0,seed,hero,soldiers:[],wolf:spawnWolf(1120,575),events:[],nextId:1,kills:0,summons:0,bolts:[]};
 }
 function spawnWolf(x,y){
-  return {x,y:y/K,face:Math.PI,hp:TUNING.wolf.hp,state:'guard',st:0,target:null,flash:0,dead:0,appear:0,hurtDir:0,lunge:null,gait:0};
+  return {x,y:y/K,face:Math.PI,hp:TUNING.wolf.hp,embedded:[],slowT:0,vxs:0,vys:0,state:'guard',st:0,target:null,flash:0,dead:0,appear:0,hurtDir:0,lunge:null,gait:0};
 }
 
 // Điểm triệu hồi: trước mặt Đạo Nhân, hướng về Thanh Lang
@@ -141,7 +144,7 @@ export function step(sim,input={},dt=DT){
   let mx=input.x??0,my=input.y??0;
   if(input.goto){const dx=input.goto.x-h.x,dy=(input.goto.y-h.y)*K,d=Math.hypot(dx,dy);if(d>6){mx=dx/d;my=dy/d;}}
   const m=Math.hypot(mx,my);if(m>1){mx/=m;my/=m;}
-  const slow=h.cast?0.25:1;
+  const slow=h.cast?0.25:h.thu?(h.thu.phase==='charge'?0.45:h.thu.rt<0.16?0.1:0.6):1;
   const tvx=mx*T.hero.speed*slow,tvy=my*T.hero.speed*slow/K;
   const acc=Math.min(1,dt*7);
   h.vx+=(tvx-h.vx)*acc;h.vy+=(tvy-h.vy)*acc;
@@ -154,6 +157,7 @@ export function step(sim,input={},dt=DT){
   if(input.summon)castSummon(sim);
   if(input.summon2)castSummon(sim,'f2');
   if(input.dismiss)dismissAll(sim);
+  stepThu(sim,input,dt);
 
   // ---- Cốt binh
   const w=sim.wolf;
@@ -284,7 +288,11 @@ function stepWolf(sim,dt){
     if(w.st>=T.recover){w.state='prowl';w.st=0;}
   }
   if(w.hp<=0&&w.state!=='dead'){w.state='dead';w.st=0;}
+  w.slowT=Math.max(0,(w.slowT??0)-dt);if(w.slowT>0&&!w.knock){vx*=TUNING.thu.slowK;vy*=TUNING.thu.slowK;}
+  for(const e of w.embedded??[])e.t+=dt;
+  if(w.embedded?.length&&w.embedded[0].t>7){w.embedded.shift();sim.events.push({type:'thuFade',x:w.x,y:w.y});}
   const ox=w.x,oy=w.y;w.x+=vx*dt;w.y+=vy*dt;confine(w,ox,oy,16);
+  w.vxs=(w.x-ox)/dt;w.vys=(w.y-oy)/dt;
   w.moving=Math.hypot(vx,vy*K);
   w.gait+=w.moving*dt*0.055;
 }
@@ -327,6 +335,7 @@ function stepGeneral(sim,s,dt){
           target.knock={vx:Math.cos(target.hurtDir)*T.knock,vy:Math.sin(target.hurtDir)*T.knock/K*0.7};
           if(target.hp>0){target.state='hurt';target.st=-0.3;}
           sim.events.push({type:'hit',x:target.x,y:target.y,from:s.id,dmg:T.damage,dir:target.hurtDir,big:true});
+          if(target.embedded?.length){const n=target.embedded.length;target.hp-=n*TUNING.thu.burst;target.embedded=[];sim.events.push({type:'thuBurst',x:target.x,y:target.y,n,dmg:n*TUNING.thu.burst});}
           if(target.hp<=0){target.state='dead';target.st=0;sim.kills++;sim.events.push({type:'wolfDown',x:target.x,y:target.y});}
         }
       }
@@ -346,5 +355,75 @@ function stepGeneral(sim,s,dt){
   const ox=s.x,oy=s.y;s.x+=s.vx*dt;s.y+=s.vy*dt;confine(s,ox,oy,T.radius);
   const sp=Math.hypot(s.vx,s.vy*K);
   if(!s.attack){const before=Math.floor(s.walk/Math.PI);s.walk+=sp*dt*0.075;if(Math.floor(s.walk/Math.PI)!==before&&sp>12)sim.events.push({type:'stomp',id:s.id,x:s.x,y:s.y});}
+}
+
+// ---------- MD2a · Cốt Thứ ----------
+// Hướng ngắm: theo điểm ngắm (chuột) nếu có; tự khóa Thanh Lang trong nón 0,62 rad và tầm, có đón đầu.
+function thuAim(sim,aim){
+  const h=sim.hero,w=sim.wolf,U=TUNING.thu;
+  const alive=w.state!=='dead'&&w.appear>=1;
+  let ang=aim?Math.atan2((aim.y-h.y)*K,aim.x-h.x):alive?Math.atan2((w.y-h.y)*K,w.x-h.x):(h.facing<0?Math.PI:0);
+  let lock=false,tx=h.x+Math.cos(ang)*U.range,ty=h.y+Math.sin(ang)*U.range/K;
+  if(alive){
+    const d=dist(h,w),wa=Math.atan2((w.y-h.y)*K,w.x-h.x);
+    const off=Math.abs(((wa-ang+Math.PI*3)%(Math.PI*2))-Math.PI);
+    if(d<U.range*1.05&&off<U.lockCone){
+      const tf=d/U.speed,px=w.x+(w.vxs??0)*tf,py=w.y+(w.vys??0)*tf;
+      ang=Math.atan2((py-h.y)*K,px-h.x);lock=true;tx=px;ty=py;
+    }
+  }
+  return {ang,lock,tx,ty};
+}
+export function thuTier(t){const U=TUNING.thu;return t>=U.full?3:t>=U.tier2?2:1;}
+function stepThu(sim,input,dt){
+  const h=sim.hero,U=TUNING.thu;
+  h.thuCd=Math.max(0,h.thuCd-dt);
+  if(input.thuDown&&!h.thu&&h.thuCd<=0&&!h.cast){h.thu={phase:'charge',t:0,rt:0,released:false};sim.events.push({type:'thuStart',x:h.x,y:h.y});}
+  const th=h.thu;
+  if(th){
+    if(th.phase==='charge'){
+      th.t+=dt;if(!input.thuDown)th.released=true;
+      const a=thuAim(sim,input.aim);th.ang=a.ang;th.lock=a.lock;th.tx=a.tx;th.ty=a.ty;th.tier=thuTier(th.t);
+      if(Math.cos(a.ang)!==0)h.facing=Math.cos(a.ang)<0?-1:1;
+      if((th.released&&th.t>=U.tapMin)||th.t>=U.auto)fireThu(sim,th);
+    } else {th.rt+=dt;if(th.rt>=U.release)h.thu=null;}
+  }
+  // mũi Cốt Thứ đang bay
+  const w=sim.wolf;
+  for(const b of sim.bolts){
+    const sx=b.dx*U.speed*dt,sy=b.dy*U.speed*dt;
+    b.x+=sx;b.y+=sy/K;b.trav+=U.speed*dt;b.age+=dt;
+    if(w.state!=='dead'&&w.appear>=1&&!b.hit.has('w')){
+      const d=Math.hypot(b.x-w.x,(b.y-w.y)*K);
+      if(d<U.hitR){
+        b.hit.add('w');
+        w.hp-=b.dmg;w.flash=0.12;w.hurtDir=Math.atan2(b.dy,b.dx);w.slowT=U.slow;
+        w.knock={vx:b.dx*70,vy:b.dy*70/K};
+        if(w.hp>0&&w.state!=='leap'&&w.state!=='windup'){w.state='hurt';w.st=0.1;}
+        if(w.state==='guard'){w.state='prowl';w.st=0;}
+        const embed=!b.pierce;
+        sim.events.push({type:'thuHit',id:b.id,x:w.x,y:w.y,bx:b.x,by:b.y,dir:Math.atan2(b.dy,b.dx),dmg:b.dmg,embed,pierce:b.pierce});
+        if(embed){w.embedded.push({t:0,id:b.id});if(w.embedded.length>U.embedMax){w.embedded.shift();sim.events.push({type:'thuShatter',x:w.x,y:w.y});}b.done=true;}
+        if(w.hp<=0){w.state='dead';w.st=0;w.embedded=[];sim.kills++;sim.events.push({type:'wolfDown',x:w.x,y:w.y});}
+      }
+    }
+    if(!b.done&&(b.trav>U.range||!inside(b.x,b.y)||ARENA.blocks.some(([bx,by,br])=>Math.hypot(b.x-bx,b.y*K-by)<br))){
+      b.done=true;sim.events.push({type:'thuGround',id:b.id,x:b.x,y:b.y,dir:Math.atan2(b.dy,b.dx)});
+    }
+  }
+  sim.bolts=sim.bolts.filter(b=>!b.done);
+}
+function fireThu(sim,th){
+  const h=sim.hero,U=TUNING.thu,n=thuTier(th.t);
+  const offs=n===1?[0]:n===2?[-U.spread*0.55,U.spread*0.55]:[-U.spread,0,U.spread];
+  const ids=[];
+  offs.forEach((o,i)=>{
+    const a=th.ang+o,dx=Math.cos(a),dy=Math.sin(a),id=sim.nextId++;
+    sim.bolts.push({id,x:h.x+dx*30,y:h.y+dy*30/K,dx,dy,trav:30,age:0,dmg:n===1?U.damage:U.damageEach,pierce:n===3&&o===0,hit:new Set(),slot:i,n});
+    ids.push(id);
+  });
+  th.phase='release';th.rt=0;th.n=n;
+  h.thuCd=n===3?U.cooldownFull:U.cooldown;
+  sim.events.push({type:'thuFire',x:h.x,y:h.y,ang:th.ang,n,ids,lock:th.lock});
 }
 export {DT};

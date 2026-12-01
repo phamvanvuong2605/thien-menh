@@ -590,3 +590,33 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
   - Không WebGL: khoảng 7,3.
 - Giới hạn: vẫn là một tranh trước 3/4, nên khi giơ kiếm cao vùng vai dưới giáp vai co giãn, và đi về phía camera hay xa camera chỉ thể hiện bằng bước chân. Muốn hết hẳn co giãn cần tranh tách lớp (cánh tay cầm kiếm có vai vẽ đầy đủ, áo choàng sau thân).
 
+## MD2a · Cốt Thứ (骨刺)
+
+- Nhánh `exp/md2a-cot-thu` (từ MD1e). Công pháp chủ động của Đạo Nhân, phím **E** hoặc **Space**, hoặc giữ nút **Cốt Thứ**. Ba bảng khái niệm lưu ở `design/concepts/ma-dao/cot-thu/`.
+- Chọn hình thái: một nút, hai cách dùng, không thêm phím.
+  - **Nhấn nhanh:** Cốt Châm, một mũi ghim 12 sát thương, hồi 0,85 s.
+  - **Giữ:** kết Cốt Thứ Liên. 0,45 s thành 2 mũi, 0,85 s thành 3 mũi tỏa hẹp, mũi giữa là Cốt Lao xuyên thấu, hồi 1,5 s. Quá 1,6 s tự phóng.
+  - Không làm Cốt Thứ Địa và Cốt Vấn.
+- Ngắm: theo chuột nếu có. Không có chuột hoặc trên cảm ứng thì tự khóa Thanh Lang trong nón 0,62 rad và tầm 560, có đón đầu theo vận tốc sói. Khi tụ có vệt dẫn trên đất và vòng khóa mục tiêu.
+- Logic (`game/ma-dao/md1-sim.js`, `stepThu`):
+  - Mũi bay 980 px/s ở độ cao tay.
+  - Va chạm theo khoảng cách và chạm vật cản hoặc rìa vùng chơi thì cắm đất.
+  - Trúng thì làm chậm sói 1,4 s, đánh lùi nhẹ, sói giật mình (trừ khi đang vồ).
+  - Mũi ghim đọng trên sói tối đa 3, tan sau 7 s.
+  - **Phối hợp:** đòn đại cốt kiếm F2 trúng sói sẽ kích nổ mọi mũi ghim (9 sát thương mỗi mũi). F1 hưởng lợi từ hiệu ứng làm chậm.
+- Thi pháp bốn nhịp, dùng lại P1/P5/P6 đã nghiệm thu và mặt nạ hòa tan của MD1b:
+  - **Tụ Ý:** P1 → P5 trong 0,1 s, hồn hỏa trong tay.
+  - **Kết Thứ:** mảnh xương xoáy vào trước tay, thành mũi lớn dần. Tầng 2 và 3 thêm mũi, đủ lực thì mũi rung.
+  - **Phóng Thứ:** P5 → P6 trong 0,06 s, thân giật lùi, gió khí bật ngược. Mũi bay từ vị trí ngưng tụ về đường bay trong 0,07 s.
+  - **Dư Âm:** trúng có tia ngọc tỏa theo hướng xuyên, mảnh xương bắn, ngưng hình 0,025–0,04 s. Ghim thì mũi cắm lại trên sói và âm ỉ ngọc. Trượt thì cắm đất, rung, hóa tro, vỡ vụn.
+  - Toàn chuỗi 0,3–1 s, nhanh hơn Khởi Cốt (2,15 s). Đạo Nhân chậm lại khi tụ và gần như đứng yên lúc phóng.
+- Mỹ thuật (`ui/ma-dao/cot-thu.js`): mũi xương vẽ thủ tục gồm đuôi tước xơ, bụng phình, thân thuôn thành kim, bốn gai ngược so le, sống gờ sáng theo hướng nắng, vân xương. Thân xương, hồn hỏa quấn mũi, dải hồn khí và va chạm là các lớp riêng, vận động độc lập.
+- HUD: bốn nút chiến đấu ở giữa (Cốt Thứ hiện số tầng tụ ●●○ và trạng thái khóa), các nút đối chiếu thu nhỏ ở góc. Nhấn rất nhanh vẫn được ghi nhận.
+- Kiểm thử Node 216/216 (bài MD2a: tầng, khóa, ghim, hồi chiêu, xuyên thấu, F2 kích nổ). `check:build` đạt.
+- Chromium:
+  - Chụp từng nhịp ở ×0,15.
+  - Chơi thật: chuột ngắm, Space nhấn và E giữ, cùng F1 và F2, có `thuBurst`, hạ sói, bản lưu trống.
+  - iPhone 13: chạm nút phóng một mũi, không cuộn ngang. Không lỗi trang.
+- Hiệu năng cùng kịch bản (F2 cùng hai F1, CPU, DPR 1): MD1e 25,9–27,9 ms, MD2a 27,4–30 ms, MD2a phóng liên tục 29 ms. Chênh lệch nằm trong biên dao động giữa các lượt đo.
+- Giới hạn: mũi xương là hình thủ tục nên nét gọn hơn chất sơn của bảng khái niệm. Mũi ghim lật theo hướng sói nhưng không bám theo khớp. Tư thế phóng mượn P6 (lòng bàn tay ngửa) thay vì động tác vung tay riêng.
+

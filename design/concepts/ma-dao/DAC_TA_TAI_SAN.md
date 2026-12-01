@@ -161,6 +161,11 @@ Nguyên mẫu F2 dùng tranh tách từ bảng khái niệm. Tranh vẽ tay đư
 
 Khớp xương game đang dùng (theo khung tranh nguồn 770 × 672, Claude sẽ đo lại trên tranh mới): chậu (560, 300), ngực (555, 130), cổ (550, 125), vai trái (445, 165), khuỷu trái (398, 280), tay cầm kiếm (380, 345), vai phải (640, 170), hông trái và phải (505, 330) và (615, 330), gối (455, 470) và (650, 470), cổ chân (400, 610) và (652, 610).
 
+### I.4 Cốt Thứ: tài sản sản xuất (MD2a)
+
+1. **Tư thế P11 "Phóng Thứ"** (nên có): khung 1254 × 1254 như P1. Tay trái vung thẳng về phía trước bên phải màn hình, ngang vai, các ngón xòe, cổ tay bật. Thân xoay theo, tà áo hất ra sau, kiếm thấp ở tay phải. Không lửa, không mũi xương. P6 hiện dùng tạm có lòng bàn tay ngửa, đọc thành "dâng" hơn là "phóng".
+2. **Mũi Cốt Thứ** (tùy chọn): `cot-thu/mui.png` 512 × 96, mũi quay phải, tâm tại (256, 48). Xương ngà, 3–4 gai ngược so le, đuôi tước xơ. Sáng đối xứng theo trục vì mũi xoay tự do. Nền trong suốt, không lửa. Kèm `cot-thu/mui-gay.png` gồm 6 mảnh vỡ, mỗi mảnh ô 96 × 96. Game sẽ thay hình thủ tục và giữ nguyên quỹ đạo và hiệu ứng.
+
 ## III. U Cốt Lâm
 
 ### III.1 Kích thước và bố cục

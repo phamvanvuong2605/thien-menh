@@ -167,3 +167,32 @@ test('MD1e: Cốt Tướng đặt chân không trượt, nhấc một chân mỗ
   assert.ok(slamAt!==null&&heavyAt!==null,'có đòn chém và bước lao');
   assert.ok(Math.abs(slamAt-heavyAt)<=DT*2+1e-9,`bước lao ${heavyAt} trùng lúc chạm ${slamAt}`);
 });
+
+test('MD2a: Cốt Thứ — nhấn ghim 1 mũi, giữ kết 3 mũi xuyên thấu, khóa mục tiêu, hồi chiêu, F2 kích nổ mũi ghim', async () => {
+  const {thuTier}=await import('../game/ma-dao/md1-sim.js');
+  assert.deepEqual([0.1,0.5,0.9].map(thuTier),[1,2,3]);
+  const sim=createSim(9);const w=sim.wolf;w.x=1000;w.y=580/0.62;w.state='prowl';w.appear=1;
+  const run=(n,inp={})=>{const ev=[];for(let i=0;i<n;i++){step(sim,inp);ev.push(...sim.events);sim.events.length=0;}return ev;};
+  // nhấn nhanh: một mũi, tự khóa sói, ghim lại, làm chậm
+  let ev=run(5,{thuDown:true});ev.push(...run(120));
+  const fire=ev.find(e=>e.type==='thuFire');
+  assert.equal(fire.n,1);assert.ok(fire.lock,'tự khóa Thanh Lang');
+  const hit=ev.find(e=>e.type==='thuHit');
+  assert.ok(hit&&hit.embed,'mũi ghim vào sói');
+  assert.ok(ev.findIndex(e=>e.type==='thuHit')>ev.findIndex(e=>e.type==='thuFire'),'trúng sau khi phóng');
+  assert.equal(w.embedded.length,1);
+  // không spam: nhấn lại ngay trong hồi chiêu thì không phóng
+  sim.hero.thuCd=0.5;ev=run(30,{thuDown:true});assert.ok(!ev.some(e=>e.type==='thuFire'));
+  run(120);
+  // giữ đủ lâu: 3 mũi, mũi giữa xuyên thấu (không ghim)
+  w.x=sim.hero.x+250;w.y=sim.hero.y;w.state='prowl';w.hp=999;w.embedded=[];
+  ev=run(Math.ceil(TUNING.thu.full*120)+2,{thuDown:true});ev.push(...run(90));
+  const f3=ev.find(e=>e.type==='thuFire');assert.equal(f3.n,3);
+  assert.ok(ev.some(e=>e.type==='thuHit'&&e.pierce&&!e.embed),'mũi giữa xuyên thấu');
+  assert.ok(sim.hero.thuCd>0||ev.length);
+  // F2 chém kích nổ mũi ghim
+  w.embedded=[{t:-30,id:1},{t:-30,id:2}];w.hp=999;
+  castSummon(sim,'f2');ev=run(120*12);
+  const burst=ev.find(e=>e.type==='thuBurst');
+  assert.ok(burst&&burst.n>=1,'F2 kích nổ mũi ghim');
+});
