@@ -220,9 +220,66 @@ def cast_poses():
         print(name, img.size, 'neo', (round(ax), round(ay)), 'chân', [(round(x), round(y)) for x, y in feet])
 
 
+
+def f2_general():
+    """MD1d · Bạch Cốt Tướng F2 tách từ hình chính của bảng khái niệm (1536 × 1024).
+    Đa giác bao rộng + loang nền tối và khói ngọc từ ngoài vào, bỏ chữ và mảnh vụn.
+    Đây là tài sản nguyên mẫu: bảng có nền khói, chữ đè và độ phân giải thấp."""
+    from collections import deque
+    im=Image.open(SRC / 'f2/bach-cot-tuong-f2-concept.webp').convert('RGB').crop((0,0,770,672))
+    D=[(805,35),(830,60),(872,80),(890,140),(880,190),(940,150),(965,200),(1012,262),(1040,330),(1035,385),(1055,430),(1075,480),(1100,515),(1118,565),(1108,620),(1050,625),(1025,590),(1010,560),
+    (1040,650),(1070,740),(1100,830),(1075,870),(1095,925),(1095,980),(985,990),(895,975),(880,900),(840,860),(800,880),(760,900),(700,900),(660,990),(500,985),(490,925),(545,885),
+    (570,840),(585,760),(590,690),(560,640),(500,640),(420,700),(300,820),(170,920),(60,975),(35,965),(130,850),(250,730),(340,650),(380,580),(390,520),(450,500),(520,480),
+    (520,460),(480,420),(470,370),(505,320),(515,290),(540,225),(575,160),(600,110),(655,85),(700,120),(760,150),(790,95)]
+    poly=[(x/1.5,y/1.5) for x,y in D]
+    W,H=im.size
+    pm=Image.new('L',(W,H),0);ImageDraw.Draw(pm).polygon(poly,fill=255)
+    inside=np.asarray(pm)>0
+    core=np.asarray(pm.filter(ImageFilter.MinFilter(31)))>0
+    band=inside&~core
+    hsv=np.asarray(im.convert('HSV')).astype(np.float32)/255;h,s,v=hsv[...,0],hsv[...,1],hsv[...,2]
+    purple=(h>0.62)&(h<0.9)&(s>0.12)&(v>0.16)
+    teal=(h>0.36)&(h<0.56)&(s>0.18)
+    bgish=((v<0.22)&~purple)|(teal&(v<0.6))
+    bg=~inside.copy();q=deque(zip(*np.nonzero(~inside)))
+    seen=bg.copy()
+    while q:
+      y,x=q.popleft()
+      for dy,dx in ((1,0),(-1,0),(0,1),(0,-1)):
+        yy,xx=y+dy,x+dx
+        if 0<=yy<H and 0<=xx<W and not seen[yy,xx] and band[yy,xx] and bgish[yy,xx]:seen[yy,xx]=True;bg[yy,xx]=True;q.append((yy,xx))
+    smoke=teal&(v<0.5)&(s>0.22)|((v<0.2)&~purple&(h>0.3)&(h<0.6))
+    q=deque(zip(*np.nonzero(bg)))
+    while q:
+      y,x=q.popleft()
+      for dy,dx in ((1,0),(-1,0),(0,1),(0,-1)):
+        yy,xx=y+dy,x+dx
+        if 0<=yy<H and 0<=xx<W and not bg[yy,xx] and smoke[yy,xx]:bg[yy,xx]=True;q.append((yy,xx))
+    bg[651:]=True
+    fg=~bg;lab=np.zeros((H,W),np.int32);best=(0,0);n=0
+    for y0,x0 in zip(*np.nonzero(fg)):
+      if lab[y0,x0]:continue
+      n+=1;lab[y0,x0]=n;qq=deque([(y0,x0)]);c=0
+      while qq:
+        y,x=qq.popleft();c+=1
+        for dy,dx in ((1,0),(-1,0),(0,1),(0,-1)):
+          yy,xx=y+dy,x+dx
+          if 0<=yy<H and 0<=xx<W and fg[yy,xx] and not lab[yy,xx]:lab[yy,xx]=n;qq.append((yy,xx))
+      if c>best[0]:best=(c,n)
+    sizes=np.bincount(lab.ravel())
+    keep=np.isin(lab,[i for i in range(1,n+1) if sizes[i]>1500])
+    bg=~keep
+    A=np.where(bg,0,255).astype(np.uint8)
+    A=np.asarray(Image.fromarray(A).filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.GaussianBlur(0.6)))
+    o=im.convert('RGBA');o.putalpha(Image.fromarray(A));(OUT / 'f2').mkdir(parents=True, exist_ok=True)
+    o.save(OUT / 'f2' / 'bach-cot-tuong.webp', quality=92, method=6)
+    print('F2', o.size)
+
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     clean_arena()
     cut_hero()
     p1_hero()
     cast_poses()
+    f2_general()

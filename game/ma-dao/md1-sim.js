@@ -36,6 +36,8 @@ export const SCALE=1.34;
 export const TUNING={
   hero:{speed:150,hp:100,regen:3,castTime:0.55,cooldown:3.2,max:3},
   soldier:{hp:46,life:16,speed:78,reach:58,damage:9,windup:0.36,strike:0.11,recover:0.52},
+  // F2 · Bạch Cốt Tướng: nặng, chậm, tầm xa, chém quét đánh văng, không bị ngắt đòn
+  f2:{hp:260,life:26,speed:50,reach:92,arc:0.85,damage:30,windup:0.62,strike:0.16,recover:0.72,rise:3.9,cooldown:6,max:1,radius:24,knock:260},
   wolf:{hp:120,speed:120,windup:0.48,leap:0.3,recover:0.55,damage:13,respawn:3.4},
 };
 
@@ -44,7 +46,7 @@ const angTo=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x);
 const turn=(cur,to,rate)=>{let d=((to-cur+Math.PI*3)%(Math.PI*2))-Math.PI;return cur+clamp(d,-rate,rate);};
 
 export function createSim(seed=1){
-  const hero={x:720,y:600/K,face:0,vx:0,vy:0,hp:TUNING.hero.hp,cast:null,cooldown:0,hurt:0,facing:-1};
+  const hero={x:720,y:600/K,face:0,vx:0,vy:0,hp:TUNING.hero.hp,cast:null,cooldown:0,cooldown2:0,hurt:0,facing:-1};
   return {t:0,seed,hero,soldiers:[],wolf:spawnWolf(1120,575),events:[],nextId:1,kills:0,summons:0};
 }
 function spawnWolf(x,y){
@@ -52,36 +54,39 @@ function spawnWolf(x,y){
 }
 
 // Điểm triệu hồi: trước mặt Đạo Nhân, hướng về Thanh Lang
-export function summonPoint(sim){
+export function summonPoint(sim,kind='f1'){
   const h=sim.hero,w=sim.wolf;
   let ang=w&&w.state!=='dead'?angTo(h,w):(h.facing<0?Math.PI:0);
   const n=sim.soldiers.filter(s=>s.state!=='gone').length;
-  ang+=[0,0.75,-0.75,0.4][n%4];
-  const p={x:h.x+Math.cos(ang)*92,y:h.y+Math.sin(ang)*92/K*0.8};
+  if(kind!=='f2')ang+=[0,0.75,-0.75,0.4][n%4];
+  const r=kind==='f2'?112:92;
+  const p={x:h.x+Math.cos(ang)*r,y:h.y+Math.sin(ang)*r/K*0.8};
   if(!inside(p.x,p.y))return {x:h.x,y:h.y+30};
   return p;
 }
 
-export function castSummon(sim){
+export function aliveOf(sim,kind){return sim.soldiers.filter(s=>(s.kind??'f1')===kind&&!['falling','gone'].includes(s.state)).length;}
+export function castSummon(sim,kind='f1'){
   const h=sim.hero,T=TUNING.hero;
-  const alive=sim.soldiers.filter(s=>!['falling','gone'].includes(s.state)).length;
-  if(h.cast||h.cooldown>0||alive>=T.max)return false;
-  const p=summonPoint(sim);
-  h.cast={t:0,at:p};
-  h.cooldown=T.cooldown;
-  sim.events.push({type:'cast',x:h.x,y:h.y,at:p});
+  if(h.cast)return false;
+  if(kind==='f2'){if(h.cooldown2>0||aliveOf(sim,'f2')>=TUNING.f2.max)return false;}
+  else if(h.cooldown>0||aliveOf(sim,'f1')>=T.max)return false;
+  const p=summonPoint(sim,kind);
+  h.cast={t:0,at:p,kind};
+  if(kind==='f2')h.cooldown2=TUNING.f2.cooldown;else h.cooldown=T.cooldown;
+  sim.events.push({type:'cast',x:h.x,y:h.y,at:p,kind});
   return true;
 }
 export function dismissAll(sim){
   let n=0;
-  for(const s of sim.soldiers)if(s.state==='fight'||s.state==='rise'){collapse(sim,s,vec.v(0,0,30),'dismiss');n++;}
+  for(const s of sim.soldiers)if(s.state==='fight'||s.state==='rise'){if(s.kind==='f2')fallGeneral(sim,s,'dismiss');else collapse(sim,s,vec.v(0,0,30),'dismiss');n++;}
   return n;
 }
 
 function makeSoldier(sim,p){
   const id=sim.nextId++;
   const theta=sim.wolf.state!=='dead'?angTo(p,sim.wolf):angTo(sim.hero,p);
-  const s={id,x:p.x,y:p.y,theta,state:'rise',age:0,hp:TUNING.soldier.hp,life:TUNING.soldier.life,
+  const s={id,kind:'f1',x:p.x,y:p.y,theta,state:'rise',age:0,hp:TUNING.soldier.hp,life:TUNING.soldier.life,
     gait:createGait(p.x,p.y,theta,SCALE),plan:assemblyPlan(p,id*7+sim.seed),attack:null,hit:0,hitDir:vec.v(),
     flare:0,pieces:null,prev:null,ragdoll:null,fade:0,vx:0,vy:0,breathe:0,set:new Set(),roar:0,
     spring:{lean:0,lv:0},seed:id};
@@ -142,16 +147,18 @@ export function step(sim,input={},dt=DT){
   h.vx+=(tvx-h.vx)*acc;h.vy+=(tvy-h.vy)*acc;
   const ox=h.x,oy=h.y;h.x+=h.vx*dt;h.y+=h.vy*dt;confine(h,ox,oy,14);
   if(Math.abs(h.vx)>12)h.facing=h.vx<0?-1:1;
-  h.cooldown=Math.max(0,h.cooldown-dt);
+  h.cooldown=Math.max(0,h.cooldown-dt);h.cooldown2=Math.max(0,h.cooldown2-dt);
   h.hurt=Math.max(0,h.hurt-dt);
   h.hp=Math.min(T.hero.hp,h.hp+T.hero.regen*dt);
-  if(h.cast){h.cast.t+=dt;if(h.cast.t>=T.hero.castTime){const s=makeSoldier(sim,h.cast.at);sim.events.push({type:'summon',id:s.id,x:s.x,y:s.y});h.cast=null;}}
+  if(h.cast){h.cast.t+=dt;if(h.cast.t>=T.hero.castTime){const s=h.cast.kind==='f2'?makeGeneral(sim,h.cast.at):makeSoldier(sim,h.cast.at);sim.events.push({type:'summon',id:s.id,x:s.x,y:s.y,kind:s.kind});h.cast=null;}}
   if(input.summon)castSummon(sim);
+  if(input.summon2)castSummon(sim,'f2');
   if(input.dismiss)dismissAll(sim);
 
   // ---- Cốt binh
   const w=sim.wolf;
   for(const s of sim.soldiers){
+    if(s.kind==='f2'){stepGeneral(sim,s,dt);continue;}
     s.age+=dt;
     if(s.state==='gone')continue;
     if(s.state==='falling'){
@@ -239,6 +246,7 @@ function stepWolf(sim,dt){
   w.appear=Math.min(1,w.appear+dt*1.6);
   // mục tiêu gần nhất: cốt binh đang chiến hoặc Đạo Nhân
   const cands=[...sim.soldiers.filter(s=>s.state==='fight'),h];
+  if(w.state==='guard'&&sim.soldiers.some(s=>s.kind==='f2'&&s.state==='fight')){w.state='prowl';w.st=0;}
   let tg=cands[0],best=1e9;for(const c of cands){const d=dist(w,c)*(c===h?1.25:1);if(d<best){best=d;tg=c;}}
   const d=dist(w,tg),want=angTo(w,tg);
   let vx=0,vy=0;
@@ -261,9 +269,10 @@ function stepWolf(sim,dt){
     const sp=300*(1-w.st/T.leap*0.5);vx=Math.cos(w.lunge.ang)*sp;vy=Math.sin(w.lunge.ang)*sp;
     if(!w.lunge.hit){
       for(const c of cands){
-        if(dist(w,c)<34){
+        if(dist(w,c)<(c.kind==='f2'?TUNING.f2.radius+20:34)){
           w.lunge.hit=true;
           if(c===h){h.hp=Math.max(1,h.hp-T.damage);h.hurt=0.35;sim.events.push({type:'bite',x:h.x,y:h.y,hero:true});}
+          else if(c.kind==='f2'){c.hp-=T.damage;c.hit=0.25;sim.events.push({type:'bite',x:c.x,y:c.y,id:c.id,big:true});}
           else{c.hp-=T.damage;c.hit=0.3;c.hitDir=vec.v(Math.cos(w.lunge.ang),Math.sin(w.lunge.ang),0.4);c.spring.lv-=4;c.attack=null;
             sim.events.push({type:'bite',x:c.x,y:c.y,id:c.id});}
           break;
@@ -278,5 +287,63 @@ function stepWolf(sim,dt){
   const ox=w.x,oy=w.y;w.x+=vx*dt;w.y+=vy*dt;confine(w,ox,oy,16);
   w.moving=Math.hypot(vx,vy*K);
   w.gait+=w.moving*dt*0.055;
+}
+
+// ---------- F2 · Bạch Cốt Tướng ----------
+function makeGeneral(sim,p){
+  const id=sim.nextId++;
+  const w=sim.wolf;
+  const theta=w.state!=='dead'?angTo(p,w):angTo(sim.hero,p);
+  const s={id,kind:'f2',x:p.x,y:p.y,theta,state:'rise',age:0,hp:TUNING.f2.hp,life:TUNING.f2.life,attack:null,hit:0,vx:0,vy:0,walk:0,fall:0,seed:id,lastStep:0};
+  sim.soldiers.push(s);sim.summons++;
+  return s;
+}
+function fallGeneral(sim,s,why){
+  s.state='falling';s.fall=0;s.attack=null;
+  sim.events.push({type:'collapse',id:s.id,x:s.x,y:s.y,why,kind:'f2'});
+}
+function stepGeneral(sim,s,dt){
+  const T=TUNING.f2,h=sim.hero,w=sim.wolf;
+  s.age+=dt;
+  if(s.state==='gone')return;
+  if(s.state==='falling'){s.fall+=dt;if(s.fall>3.4){s.state='gone';sim.events.push({type:'gone',id:s.id});}return;}
+  s.hit=Math.max(0,s.hit-dt);
+  if(s.state==='rise'){if(s.age>=T.rise){s.state='fight';sim.events.push({type:'f2Ready',id:s.id,x:s.x,y:s.y});}return;}
+  s.life-=dt;
+  if(s.life<=0||s.hp<=0){fallGeneral(sim,s,s.hp<=0?'broken':'spent');return;}
+  const target=w.state!=='dead'&&w.appear>=1?w:null;
+  let vx=0,vy=0;
+  if(s.attack){
+    const a=s.attack;a.t+=dt;
+    if(!a.done&&a.t>=T.windup+T.strike*0.55){
+      a.done=true;
+      const ix=s.x+Math.cos(s.theta)*78,iy=s.y+Math.sin(s.theta)*78/K*0.6;
+      sim.events.push({type:'slam',id:s.id,x:ix,y:iy,dir:s.theta});
+      if(target){
+        const d=dist(s,target),off=Math.abs(((angTo(s,target)-s.theta+Math.PI*3)%(Math.PI*2))-Math.PI);
+        if(d<T.reach+30&&off<T.arc){
+          target.hp-=T.damage;target.flash=0.22;target.hurtDir=angTo(s,target);
+          target.knock={vx:Math.cos(target.hurtDir)*T.knock,vy:Math.sin(target.hurtDir)*T.knock/K*0.7};
+          if(target.hp>0){target.state='hurt';target.st=-0.3;}
+          sim.events.push({type:'hit',x:target.x,y:target.y,from:s.id,dmg:T.damage,dir:target.hurtDir,big:true});
+          if(target.hp<=0){target.state='dead';target.st=0;sim.kills++;sim.events.push({type:'wolfDown',x:target.x,y:target.y});}
+        }
+      }
+    }
+    if(a.t>T.windup&&a.t<T.windup+T.strike){vx=Math.cos(s.theta)*120;vy=Math.sin(s.theta)*120/K*0.6;}
+    if(a.t>=T.windup+T.strike+T.recover)s.attack=null;
+  } else if(target){
+    const d=dist(s,target),want=angTo(s,target);
+    s.theta=turn(s.theta,want,dt*2.6);
+    if(d>T.reach){vx=Math.cos(s.theta)*T.speed;vy=Math.sin(s.theta)*T.speed;}
+    else if(Math.abs(((want-s.theta+Math.PI*3)%(Math.PI*2))-Math.PI)<0.5){s.attack={t:0,done:false};sim.events.push({type:'swing',id:s.id,kind:'f2'});}
+  } else {
+    const guard={x:h.x-Math.cos(h.facing<0?Math.PI:0)*70,y:h.y-30};
+    if(dist(s,guard)>36){s.theta=turn(s.theta,angTo(s,guard),dt*2.6);vx=Math.cos(s.theta)*T.speed*0.8;vy=Math.sin(s.theta)*T.speed*0.8;}
+  }
+  s.vx+=(vx-s.vx)*Math.min(1,dt*6);s.vy+=(vy-s.vy)*Math.min(1,dt*6);
+  const ox=s.x,oy=s.y;s.x+=s.vx*dt;s.y+=s.vy*dt;confine(s,ox,oy,T.radius);
+  const sp=Math.hypot(s.vx,s.vy*K);
+  if(!s.attack){const before=Math.floor(s.walk/Math.PI);s.walk+=sp*dt*0.075;if(Math.floor(s.walk/Math.PI)!==before&&sp>12)sim.events.push({type:'stomp',id:s.id,x:s.x,y:s.y});}
 }
 export {DT};

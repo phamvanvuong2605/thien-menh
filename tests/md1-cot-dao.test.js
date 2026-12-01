@@ -116,3 +116,28 @@ test('MD1b: chuỗi thi pháp liền mạch và P7 chạm đất đúng lúc xư
   assert.ok(Math.abs(strike-(TUNING.hero.castTime+SUMMON.gather))<1e-9,'P7 '+strike);
   assert.equal(Number(src.match(/const CAST_END=([\d.]+);/)[1]),tl.at(-1)[1]);
 });
+
+test('MD1d: Bạch Cốt Tướng F2 hiện thế, chém quét đánh văng Thanh Lang, không bị ngắt đòn và tan rã', async () => {
+  const {aliveOf}=await import('../game/ma-dao/md1-sim.js');
+  const sim=createSim(5);
+  assert.ok(castSummon(sim,'f2'));
+  for(let i=0;i<120;i++){step(sim);sim.events.length=0;}
+  assert.equal(castSummon(sim,'f2'),false,'chỉ một Cốt Tướng');
+  assert.ok(castSummon(sim),'F1 vẫn triệu hồi được song song');
+  const seen=new Set();let knocked=false,f2Swing=0,interrupted=false;
+  for(let i=0;i<120*30;i++){
+    step(sim);
+    const g=sim.soldiers.find(s=>s.kind==='f2');
+    if(g?.attack)f2Swing=Math.max(f2Swing,g.attack.t);
+    for(const e of sim.events){seen.add(e.type+(e.big?':big':''));if(e.type==='bite'&&e.big&&g&&g.attack===null&&f2Swing>0&&f2Swing<TUNING.f2.windup)interrupted=true;}
+    if(sim.wolf.knock)knocked=true;
+    sim.events.length=0;
+  }
+  for(const t of ['f2Ready','slam','hit:big','wolfDown','stomp'])assert.ok(seen.has(t),t);
+  assert.ok(knocked,'đòn chém đánh văng sói');
+  assert.equal(interrupted,false);
+  assert.ok(aliveOf(sim,'f2')<=1);
+  dismissAll(sim);
+  for(let i=0;i<120*4;i++){step(sim);sim.events.length=0;}
+  assert.equal(sim.soldiers.filter(s=>s.kind==='f2').length,0);
+});

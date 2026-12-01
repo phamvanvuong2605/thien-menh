@@ -148,6 +148,19 @@ Cột "Lớp" chỉ vị trí so với thân khi cốt binh quay mặt về came
 - Đầu đốt sống liền một dải `cot-binh/cot-song.png` (512 × 96) để cong mượt hơn khi lao tới.
 - Biến thể thứ hai "Cốt Tướng": cùng bộ khớp, xương to hơn 15%, sừng trên sọ, giáp ngực. Chỉ đổi ảnh, giữ nguyên rig.
 
+### II.4 Bạch Cốt Tướng F2: tài sản sản xuất (MD1d)
+
+Nguyên mẫu F2 dùng tranh tách từ bảng khái niệm. Tranh vẽ tay được biến dạng theo khung xương nên **mỗi tư thế không cần vẽ lại**. Thứ cần là một bản sạch, nét hơn và tách lớp:
+
+1. **`f2/than_truoc34.png` (bắt buộc)**: đúng dáng hình chính của bảng (trước 3/4, quay trái, kiếm cầm thấp chéo xuống trước bên trái, tay kia thả). Khung 1536 × 1536, nền trong suốt sạch. Chiến tướng cao khoảng 1350 px, chân cách đáy ít nhất 60 px. Không khói, không chữ, không hào quang, không lửa ngọc bên ngoài thân. Lõi ngực và mắt có thể sáng nhẹ, game tự thêm lửa.
+2. **Tách lớp cùng khung và cùng vị trí với lớp thân:**
+   - `f2/kiem.png` (bắt buộc): chỉ đại cốt kiếm và bàn tay cầm. Lớp thân vẽ phần phía sau kiếm cho liền, gồm vải và đùi.
+   - `f2/ao-choang.png` (nên có): áo choàng tím rách phía sau thân, vẽ đầy đủ cả phần bị thân che.
+   - `f2/tay-phai.png` (nên có): cánh tay không cầm kiếm, vẽ cả vai và phần thân phía sau tay.
+3. **`f2/than_sau34.png` (MD2)**: góc sau 3/4, cùng tỉ lệ, cùng cách tách lớp.
+
+Khớp xương game đang dùng (theo khung tranh nguồn 770 × 672, Claude sẽ đo lại trên tranh mới): chậu (560, 300), ngực (555, 130), cổ (550, 125), vai trái (445, 165), khuỷu trái (398, 280), tay cầm kiếm (380, 345), vai phải (640, 170), hông trái và phải (505, 330) và (615, 330), gối (455, 470) và (650, 470), cổ chân (400, 610) và (652, 610).
+
 ## III. U Cốt Lâm
 
 ### III.1 Kích thước và bố cục

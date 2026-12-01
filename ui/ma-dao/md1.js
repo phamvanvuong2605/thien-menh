@@ -1,6 +1,7 @@
 // MD1 · Bạch Cốt Khai Sinh — bài thử độc lập tại ?md=1. Chỉ dùng bộ nhớ.
 import {K,project,SUMMON,clamp,hash,vec,smooth} from '../../game/ma-dao/bone-rig.js';
-import {createSim,step,castSummon,dismissAll,summonPoint,ARENA,TUNING,DT} from '../../game/ma-dao/md1-sim.js';
+import {createSim,step,castSummon,dismissAll,summonPoint,aliveOf,ARENA,TUNING,DT} from '../../game/ma-dao/md1-sim.js';
+import {createF2Painter,paintF2Glow,paintBoneVortex,paintSummonPillar} from './f2.js';
 import {paintSoldier,paintSoldierShadow,paintSoldierGlow,drawBoneBlade,palette,SHADOW} from './bone-paint.js';
 
 const params=new URLSearchParams(location.search);
@@ -52,11 +53,12 @@ function mountUI(){
   .md-skill kbd{position:absolute;right:7px;top:6px;font:600 11px system-ui;color:var(--gold)}
   .md-skill .cd{position:absolute;left:0;bottom:0;height:3px;background:var(--jade);width:0}
   .md-skill[aria-disabled=true]{opacity:.55}
+  .md-f2{border-color:rgba(150,240,200,.7)}
   .md-help{position:absolute;right:16px;top:14px;max-width:300px;padding:8px 12px;background:var(--fog);border-radius:4px;font-size:12px;line-height:1.55;color:#cbd8d1;pointer-events:auto}
   .md-help a{color:var(--gold)}
-  .md-phase{position:absolute;left:50%;top:18%;transform:translateX(-50%);font:600 28px 'Noto Serif MD',serif;letter-spacing:.3em;color:var(--bone);text-shadow:0 0 18px rgba(80,230,170,.65),0 2px 3px #000;opacity:0;transition:opacity .35s}
+  .md-phase{position:absolute;left:50%;top:18%;white-space:nowrap;transform:translateX(-50%);font:600 28px 'Noto Serif MD',serif;letter-spacing:.3em;color:var(--bone);text-shadow:0 0 18px rgba(80,230,170,.65),0 2px 3px #000;opacity:0;transition:opacity .35s}
   .md-load{position:fixed;inset:0;display:grid;place-items:center;font:600 18px 'Noto Serif MD',serif;color:var(--bone);background:var(--ink)}
-  @media (max-width:720px){.md-help{display:none}.md-title b{font-size:16px}.md-skill{min-width:96px;padding:8px 9px}.md-vital{width:150px;bottom:84px}}
+  @media (max-width:720px){.md-help{display:none}.md-title b{font-size:16px}.md-skills{flex-wrap:wrap;justify-content:center;width:calc(100vw - 32px);gap:6px}.md-skill{min-width:0;flex:1 1 30%;padding:7px 8px;font-size:13px}.md-vital{width:150px;bottom:132px}}
   `;
   document.head.append(style);
   const canvas=document.createElement('canvas');
@@ -64,11 +66,12 @@ function mountUI(){
   const hud=document.createElement('div');hud.className='md-hud';
   hud.innerHTML=`
    <div class="md-title"><b>U Cốt Lâm · Bạch Cốt Khai Sinh</b><small>Bài thử Ma đạo MD1 · chỉ dùng bộ nhớ, không ghi vào tiến trình</small></div>
-   <div class="md-help" role="note">Lướt: WASD, phím mũi tên hoặc chạm vào mặt đất.<br>1: Khởi Cốt (tối đa 3 cốt binh) · 2: Tán Cốt<br>T: chậm ×0,25 · P: tạm dừng · H: đổi tạo hình · C: thi pháp mới/cũ<br><a href="/">Về Thiên Mệnh</a></div>
+   <div class="md-help" role="note">Lướt: WASD, phím mũi tên hoặc chạm vào mặt đất.<br>1: Khởi Cốt F1 (tối đa 3) · 3: Bạch Cốt Tướng F2 · 2: Tán Cốt<br>T: chậm ×0,25 · P: tạm dừng · H: đổi tạo hình · C: thi pháp mới/cũ<br><a href="/">Về Thiên Mệnh</a></div>
    <div class="md-phase" aria-live="polite"></div>
    <div class="md-vital"><span>Bạch Cốt Đạo Nhân</span><div class="md-bar"><i data-hp></i></div></div>
    <div class="md-skills">
      <button class="md-skill" data-act="summon"><kbd>1</kbd>Khởi Cốt<small data-count>Cốt binh 0/3</small><i class="cd"></i></button>
+     <button class="md-skill md-f2" data-act="summon2"><kbd>3</kbd>Cốt Tướng<small data-count2>F2 0/1</small><i class="cd"></i></button>
      <button class="md-skill" data-act="dismiss"><kbd>2</kbd>Tán Cốt<small>Thu hồi âm khí</small></button>
      <button class="md-skill" data-act="slow"><kbd>T</kbd>Chậm<small data-slow>×1</small></button>
      <button class="md-skill" data-act="hero"><kbd>H</kbd>Tạo hình<small data-hero>P1</small></button>
@@ -113,7 +116,9 @@ export async function startMD1(){
   const setHero=k=>{heroKey=k;hud.querySelector('[data-hero]').textContent=HEROES[k].name;};
   setHero(heroKey);
   const heroLayer={c:document.createElement('canvas')};heroLayer.x=heroLayer.c.getContext('2d');
+  const f2img=await load('/assets/ma-dao/f2/bach-cot-tuong.webp');
   const grain=(()=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');const d=x.createImageData(96,96);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}x.putImageData(d,0,0);return c;})();
+  const f2p=createF2Painter(f2img,grain);
   const wolfWhite=[wolfRun,wolfAtk,wolfLife].map(img=>{const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d');x.drawImage(img,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#eafff4';x.fillRect(0,0,c.width,c.height);return c;});
 
   const sim=createSim(Number(params.get('seed')||1));
@@ -131,6 +136,7 @@ export async function startMD1(){
     if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){keys.add(k);goto=null;e.preventDefault();}
     if(k==='1'){pending.summon=true;}
     if(k==='2'){pending.dismiss=true;}
+    if(k==='3'){pending.summon2=true;}
     if(k==='t'){toggleSlow();}
     if(k==='p'){paused=!paused;}
     if(k==='c'){toggleCast();}
@@ -141,7 +147,7 @@ export async function startMD1(){
   addEventListener('blur',()=>keys.clear());
   const toggleSlow=()=>{timeScale=timeScale<1?1:0.25;hud.querySelector('[data-slow]').textContent=timeScale<1?'×0,25':'×1';};
   hud.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{
-    const a=b.dataset.act;if(a==='summon')pending.summon=true;if(a==='dismiss')pending.dismiss=true;if(a==='slow')toggleSlow();if(a==='castmode')toggleCast();if(a==='hero')setHero(HERO_ORDER[(HERO_ORDER.indexOf(heroKey)+1)%HERO_ORDER.length]);b.blur();}));
+    const a=b.dataset.act;if(a==='summon')pending.summon=true;if(a==='summon2')pending.summon2=true;if(a==='dismiss')pending.dismiss=true;if(a==='slow')toggleSlow();if(a==='castmode')toggleCast();if(a==='hero')setHero(HERO_ORDER[(HERO_ORDER.indexOf(heroKey)+1)%HERO_ORDER.length]);b.blur();}));
   canvas.addEventListener('pointerdown',e=>{
     const p=screenToWorld(e.clientX,e.clientY);goto=p;
     fxp.add({kind:'ping',x:p.x,y:p.y,z:0,life:0.6});
@@ -164,14 +170,14 @@ export async function startMD1(){
     switch(e.type){
       case 'cast':
         startCast(e);
-        seals.push({x:e.at.x,y:e.at.y,age:0,life:SUMMON.total+1.4,pending:true});
+        seals.push({x:e.at.x,y:e.at.y,age:0,life:e.kind==='f2'?TUNING.f2.rise+1.6:SUMMON.total+1.4,pending:true,big:e.kind==='f2'});
         for(let i=0;i<(reduced?6:22);i++){const a=hash(i*3+sim.t)*Math.PI*2;
           fxp.add({kind:'ink',x:sim.hero.x+Math.cos(a)*10,y:sim.hero.y+Math.sin(a)*6/K,z:40+hash(i)*60,tx:e.at.x,ty:e.at.y,life:0.55+hash(i+1)*0.35,seed:i+sim.t,from:{x:sim.hero.x,y:sim.hero.y}});}
         break;
-      case 'summon':showPhase('KHỞI CỐT');
+      case 'summon':showPhase(e.kind==='f2'?'KHỞI PHÁP':'KHỞI CỐT');
         for(let i=0;i<(reduced?10:40);i++){const a=hash(i+e.id*40)*Math.PI*2,r=60+hash(i*5)*70;
           fxp.add({kind:'gather',x:e.x+Math.cos(a)*r,y:e.y+Math.sin(a)*r/K*0.6,z:hash(i*2)*50,cx:e.x,cy:e.y,a,r,life:SUMMON.gather+0.15,seed:i});}
-        cracks.push(makeCracks(e.x,e.y,e.id));
+        cracks.push(makeCracks(e.x,e.y,e.id,e.kind==='f2'?1.9:1,e.kind==='f2'?TUNING.f2.rise+1.2:SUMMON.total+1.2));
         break;
       case 'erupt':
         if(!reduced)for(let i=0;i<3;i++)fxp.add({kind:'dirt',x:e.x,y:e.y,z:1,vx:(hash(i+e.x)-0.5)*90,vy:(hash(i+e.y)-0.5)*90/K,vz:90+hash(i*3+e.x)*110,rot:0,vr:8,life:1.1,size:0.9+hash(i)*1.2});
@@ -189,9 +195,9 @@ export async function startMD1(){
         break;
       case 'swing':break;
       case 'hit':{
-        hitstop=reduced?0:0.055;shake=Math.max(shake,reduced?0:2.4);
+        hitstop=reduced?0:e.big?0.1:0.055;shake=Math.max(shake,reduced?0:e.big?5:2.4);
         const z=36;flashes.push({x:e.x,y:e.y,age:0,life:0.32,slash:e.dir,z});
-        for(let i=0;i<(reduced?3:9);i++){const a=e.dir+(hash(i+sim.t*13)-0.5)*1.9;
+        for(let i=0;i<(reduced?3:e.big?18:9);i++){const a=e.dir+(hash(i+sim.t*13)-0.5)*1.9;
           fxp.add({kind:'shard',x:e.x,y:e.y,z:z+hash(i)*20,vx:Math.cos(a)*(120+hash(i*7)*160),vy:Math.sin(a)*(120+hash(i*7)*160)/K,vz:60+hash(i*3)*140,rot:hash(i)*6,vr:(hash(i*9)-0.5)*30,life:0.9+hash(i)*0.4,size:4+hash(i*2)*4});}
         for(let i=0;i<(reduced?3:12);i++){const a=e.dir+(hash(i*5+sim.t)-0.5)*2.4;fxp.add({kind:'wisp',x:e.x,y:e.y,z:z,vx:Math.cos(a)*130,vy:Math.sin(a)*130/K,vz:(hash(i)-0.3)*80,drag:4,life:0.5,size:1.4});}
         break;}
@@ -200,7 +206,8 @@ export async function startMD1(){
         for(let i=0;i<(reduced?2:7);i++)fxp.add({kind:'chip',x:e.x,y:e.y,z:50+hash(i)*20,vx:(hash(i+sim.t)-0.5)*160,vy:(hash(i*2+sim.t)-0.5)*160/K,vz:80+hash(i*3)*80,rot:0,vr:20,life:0.9,size:1.6});
         break;
       case 'collapse':{
-        if(e.why!=='dismiss')showPhase('TÁN CỐT');else showPhase('TÁN CỐT');
+        showPhase('TÁN CỐT');
+        if(e.kind==='f2'){souls.push({x:e.x,y:e.y,z:150,age:0,life:2.8,seed:e.id,big:true});break;}
         const s=sold;
         const head=s?.pieces?.find(p=>p.kind==='skull')?.pts[1]??{x:e.x,y:e.y,z:110};
         const core=s?.pieces?.find(p=>p.kind==='ribs')?.pts[0]??{x:e.x,y:e.y,z:90};
@@ -210,15 +217,24 @@ export async function startMD1(){
         break;}
       case 'wolfDown':for(let i=0;i<(reduced?4:18);i++){const a=hash(i)*Math.PI*2;fxp.add({kind:'wisp',x:e.x,y:e.y,z:30,vx:Math.cos(a)*30,vy:Math.sin(a)*30/K,vz:40+hash(i)*40,drag:1.5,life:1.4,size:1.6});}break;
       case 'wolfBack':for(let i=0;i<(reduced?4:16);i++)fxp.add({kind:'smoke',x:e.x+(hash(i)-0.5)*50,y:e.y+(hash(i+2)-0.5)*20/K,z:4,vx:0,vy:0,vz:24,drag:1,life:1.3,size:8});break;
+      case 'slam':{
+        // đại cốt kiếm chạm đất: sóng xung kích, nứt đất, bụi, mảnh xương đá văng
+        flashes.push({x:e.x,y:e.y,age:0,life:0.55,ring:true});shake=Math.max(shake,reduced?0:4);
+        cracks.push(makeCracks(e.x,e.y,(sim.t*97|0)+3,1.5,1.6));
+        for(let i=0;i<(reduced?3:12);i++){const a=e.dir+(hash(i*7+sim.t)-0.5)*2.6;fxp.add({kind:'dust',x:e.x+Math.cos(a)*10,y:e.y+Math.sin(a)*6/K,z:2,vx:Math.cos(a)*60,vy:Math.sin(a)*30/K,life:0.9,size:9+hash(i)*7});}
+        for(let i=0;i<(reduced?2:8);i++)fxp.add({kind:'dirt',x:e.x,y:e.y,z:2,vx:(hash(i+sim.t)-0.5)*160,vy:(hash(i*3+sim.t)-0.5)*120/K,vz:120+hash(i)*140,rot:0,vr:9,life:1,size:1+hash(i)*1.4});
+        break;}
+      case 'stomp':shake=Math.max(shake,reduced?0:0.9);if(!reduced)for(let i=0;i<2;i++)fxp.add({kind:'dust',x:e.x+(i?18:-18),y:e.y,z:1,life:0.6,size:9});break;
+      case 'f2Ready':break;
       case 'step':if(!reduced)fxp.add({kind:'dust',x:e.x,y:e.y,z:1,life:0.45,size:4});break;
     }
   }
-  function makeCracks(x,y,seed){
+  function makeCracks(x,y,seed,scale=1,life=SUMMON.total+1.2){
     const lines=[];
     for(let i=0;i<7;i++){const a=i/7*Math.PI*2+hash(seed+i)*0.5;let px=0,py=0;const pts=[[0,0]];const n=3+Math.floor(hash(seed*3+i)*3);
-      for(let k=0;k<n;k++){const aa=a+(hash(seed+i*7+k)-0.5)*0.9;const l=3+hash(seed+k+i)*5;px+=Math.cos(aa)*l;py+=Math.sin(aa)*l*0.55;pts.push([px,py]);}
+      for(let k=0;k<n;k++){const aa=a+(hash(seed+i*7+k)-0.5)*0.9;const l=(3+hash(seed+k+i)*5)*scale;px+=Math.cos(aa)*l;py+=Math.sin(aa)*l*0.55;pts.push([px,py]);}
       lines.push(pts);}
-    return {x,y,age:0,life:SUMMON.total+1.2,lines};
+    return {x,y,age:0,life,lines};
   }
 
   // ---------- Vẽ nền và ánh sáng ----------
@@ -239,7 +255,7 @@ export async function startMD1(){
     for(const s of seals){
       const k=clamp(s.age/0.5,0,1),fade=clamp((s.life-s.age)/0.8,0,1);
       const intensity=k*fade*(s.age<SUMMON.gather+0.6?1:0.7);
-      const R=48;
+      const R=s.big?86:48;
       ctx.save();ctx.translate(s.x,s.y*K);ctx.scale(1,K*0.95);
       ctx.globalCompositeOperation='source-over';
       // nền âm khí tối
@@ -552,6 +568,7 @@ export async function startMD1(){
         if(goto)input.goto=goto;
         if(pending.summon){input.summon=true;pending.summon=false;}
         if(pending.dismiss){input.dismiss=true;pending.dismiss=false;}
+        if(pending.summon2){input.summon2=true;pending.summon2=false;}
         step(sim,input);
         for(const e of sim.events)onEvent(e);sim.events.length=0;
         if(goto&&Math.hypot(goto.x-sim.hero.x,(goto.y-sim.hero.y)*K)<8)goto=null;
@@ -570,6 +587,19 @@ export async function startMD1(){
     requestAnimationFrame(frame);
   }
 
+  // các pha triệu hồi F2 và vỡ tan
+  function f2Phases(s){
+    const f=s._f??(s._f={});
+    if(s.state==='rise'){
+      for(const [at,key,text] of [[0.6,'tu','TỤ CỐT'],[1.8,'thanh','THÀNH HÌNH'],[2.5,'giap','NGƯNG GIÁP']])if(s.age>=at&&!f[key]){f[key]=1;showPhase(text);}
+      if(s.age>=2.55&&!f.sword){f.sword=1;for(let i=0;i<(reduced?4:18);i++){const a=hash(i*5+s.id)*Math.PI*2;fxp.add({kind:'wisp',x:s.x+Math.cos(a)*40,y:s.y+Math.sin(a)*20/K,z:60+hash(i)*120,vx:-Math.cos(a)*50,vy:-Math.sin(a)*25/K,vz:0,drag:2,life:0.6,size:1.6});}}
+      if(s.age>=3.2&&!f.hien){f.hien=1;showPhase('HIỆN THẾ');flashes.push({x:s.x,y:s.y,age:0,life:0.9,ring:true,big:true});shake=Math.max(shake,reduced?0:6);
+        for(let i=0;i<(reduced?4:16);i++){const a=i/16*Math.PI*2;fxp.add({kind:'dust',x:s.x+Math.cos(a)*30,y:s.y+Math.sin(a)*18/K,z:2,vx:Math.cos(a)*120,vy:Math.sin(a)*70/K,life:1.1,size:12});}}
+    }
+    if(s.state==='falling'&&s.fall>0.95&&!f.burst){f.burst=1;shake=Math.max(shake,reduced?0:3);
+      for(let i=0;i<(reduced?6:26);i++){const a=hash(i*3+s.id)*Math.PI*2;fxp.add({kind:'shard',x:s.x+Math.cos(a)*14,y:s.y+Math.sin(a)*8/K,z:40+hash(i)*90,vx:Math.cos(a)*(60+hash(i)*120),vy:Math.sin(a)*(60+hash(i)*120)/K,vz:40+hash(i*5)*120,rot:hash(i)*6,vr:(hash(i*9)-0.5)*20,life:1.8,size:5+hash(i*2)*5});}
+      for(let i=0;i<(reduced?3:10);i++)fxp.add({kind:'dust',x:s.x+(hash(i)-0.5)*70,y:s.y+(hash(i+1)-0.5)*40/K,z:2,life:1.2,size:14});}
+  }
   let dtFrame=1/60;
   function render(t,dt){
     dtFrame=dt;
@@ -601,12 +631,16 @@ export async function startMD1(){
     // diễn viên theo chiều sâu
     const actors=[{y:sim.hero.y,draw:()=>drawHero(t)},{y:sim.wolf.y,draw:()=>drawWolf(t)}];
     const glows=[];
-    for(const s of sim.soldiers)actors.push({y:s.y,draw:()=>{glows.push([s,drawSoldierLit(s,t,dt)]);}});
+    for(const s of sim.soldiers)actors.push({y:s.y,draw:()=>{
+      if(s.kind==='f2'){paintBoneVortex(ctx,s,t,false);const info=f2p.draw(ctx,s,{t,zoom:cam.zoom,dpr,reduced});paintBoneVortex(ctx,s,t,true);f2Glows.push([s,info]);f2Phases(s);}
+      else glows.push([s,drawSoldierLit(s,t,dt)]);}});
+    const f2Glows=[];
     drawParticles(t,'back');
     actors.sort((a,b)=>a.y-b.y).forEach(a=>a.draw());
     updateTrails();drawTrails();
     ctx.save();ctx.globalCompositeOperation='lighter';drawParticles(t,'add');ctx.restore();
     for(const [s,info] of glows)paintSoldierGlow(ctx,s,info,{t});
+    for(const [s,info] of f2Glows){paintSummonPillar(ctx,s,t);paintF2Glow(ctx,s,info,t);}
     // hồn hỏa thoát ra khi tan rã
     ctx.save();ctx.globalCompositeOperation='lighter';
     for(const so of souls){const k=so.age/so.life;const x=so.x+Math.sin(so.age*3+so.seed)*8,y=so.y*K-(so.z+so.age*46)*0.9;
@@ -617,7 +651,7 @@ export async function startMD1(){
     for(const f of flashes){const k=f.age/f.life;
       if(f.slash!==undefined){const x=f.x,y=f.y*K-f.z;ctx.save();ctx.translate(x,y);ctx.rotate(f.slash+Math.PI*0.5);ctx.globalAlpha=(1-k);
         ctx.beginPath();ctx.ellipse(0,0,30*(0.6+k*0.6),6*(1-k)+1,0,0,7);const g=ctx.createRadialGradient(0,0,0,0,0,30);g.addColorStop(0,'rgba(240,255,248,1)');g.addColorStop(0.5,'rgba(110,240,190,.6)');g.addColorStop(1,'rgba(60,200,150,0)');ctx.fillStyle=g;ctx.fill();ctx.restore();}
-      else{ctx.save();ctx.translate(f.x,f.y*K);ctx.scale(1,0.42);ctx.globalAlpha=(1-k)*0.9;ctx.strokeStyle='#a6f5d3';ctx.lineWidth=3*(1-k)+0.5;ctx.beginPath();ctx.arc(0,0,20+k*80,0,7);ctx.stroke();
+      else{const big=f.big?1.8:1;ctx.save();ctx.translate(f.x,f.y*K);ctx.scale(1,0.42);ctx.globalAlpha=(1-k)*0.9;ctx.strokeStyle='#a6f5d3';ctx.lineWidth=3*(1-k)+0.5;ctx.beginPath();ctx.arc(0,0,(20+k*80)*big,0,7);ctx.stroke();
         const g=ctx.createRadialGradient(0,0,0,0,0,70);g.addColorStop(0,`rgba(120,255,200,${0.4*(1-k)})`);g.addColorStop(1,'rgba(120,255,200,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,70,0,7);ctx.fill();ctx.restore();}}
     // hạt hồn trôi
     for(const m of motes){const y=((m.y-t*m.sp)%560+560)%560+300;const x=m.x+Math.sin(t*0.6+m.ph)*14;const a=0.35+0.35*Math.sin(t*2+m.ph);
@@ -642,17 +676,20 @@ export async function startMD1(){
   }
 
   const hpBar=hud.querySelector('[data-hp]'),countEl=hud.querySelector('[data-count]'),summonBtn=hud.querySelector('[data-act=summon]'),cd=summonBtn.querySelector('.cd');
+  const summon2=hud.querySelector('[data-act=summon2]'),count2=hud.querySelector('[data-count2]'),cd2=summon2.querySelector('.cd');
   function updateHUD(){
     const h=sim.hero;
     hpBar.style.width=(h.hp/TUNING.hero.hp*100).toFixed(1)+'%';
-    const alive=sim.soldiers.filter(s=>!['falling','gone'].includes(s.state)).length;
+    const alive=aliveOf(sim,'f1'),alive2=aliveOf(sim,'f2');
     countEl.textContent=`Cốt binh ${alive}/${TUNING.hero.max}`;
+    count2.textContent=`F2 ${alive2}/${TUNING.f2.max}`;cd2.style.width=(h.cooldown2/TUNING.f2.cooldown*100).toFixed(1)+'%';
+    summon2.setAttribute('aria-disabled',String(h.cooldown2>0||alive2>=TUNING.f2.max||!!h.cast));
     cd.style.width=(h.cooldown/TUNING.hero.cooldown*100).toFixed(1)+'%';
     summonBtn.setAttribute('aria-disabled',String(h.cooldown>0||alive>=TUNING.hero.max||!!h.cast));
   }
 
   // giao diện kiểm thử (Playwright)
-  globalThis.__md1={sim,stats,cam,summon:()=>{pending.summon=true;},dismiss:()=>{pending.dismiss=true;},
+  globalThis.__md1={sim,stats,cam,f2:{triangles:f2p.triangles,vertices:f2p.vertices,ok:f2p.ok},summon:()=>{pending.summon=true;},summon2:()=>{pending.summon2=true;},dismiss:()=>{pending.dismiss=true;},
     setSlow:v=>{timeScale=v;},setHero:k=>setHero(k),setCast:m=>{castMode=m;hud.querySelector('[data-cast]').textContent=m==='moi'?'Mới':'Cũ';},castState:()=>castAnim&&{t:sim.t-castAnim.t0,phase:castPhase()},toScreen:(x,y,z=0)=>({x:(x-cam.x)*cam.zoom+innerWidth/2,y:(y*K-z*0.9-cam.y)*cam.zoom+innerHeight/2}),pause:v=>{paused=v;},move:p=>{goto=p;}};
   requestAnimationFrame(t=>{last=t;requestAnimationFrame(frame);});
 }
