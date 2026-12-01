@@ -26,3 +26,13 @@ Trong chế độ **GR2**, thanh đối chiếu có thêm nhóm **Kiếm quang**
 - Sau khoảnh khắc chạm, đường kiếm đọng lại tại chỗ đã chém rồi tan, trong khi lưỡi thép thu về. A tách thành sợi sáng và hạt ngọc. Nét mực của B khô, loang và nhạt dần. Phần vệt ở phía xa được vẽ sau thân nhân vật, phần ở phía gần vẽ trước thân, chớp sáng lúc chạm vẽ trên lưỡi thép.
 - Chạm trúng: A có chớp trắng dọc lưỡi kiếm, đốm sáng và tia lửa theo hướng chém. B có khe sáng trắng viền mực và vài giọt mực. Chém hụt chỉ có chớp sáng yếu.
 - Ảnh so sánh nằm trong [toolchain/evidence/gr3a](toolchain/evidence/gr3a).
+
+## GR3b · Kiếm thế mới
+
+Nhóm **Kiếm thế** trên thanh đối chiếu chuyển giữa **GR3a** (tư thế cũ) và **GR3b · Kiếm thế mới**, mặc định là GR3b. Mở thẳng bằng `?gr=3&pose=gr3a|gr3b`, có thể kết hợp với `vfx=`.
+
+- Atlas Hoành Trảm chỉ có một dáng đứng gần như cố định, khác nhau ở nắm tay. GR3b dựng tư thế lúc vẽ ngay trên bức tranh đó: thân trên uốn ở thắt lưng bằng phép xô nghiêng liền mạch (không có đường nối), hạ trọng tâm và lùi khi tích lực, ngả tới và lao nhẹ khi xuất kiếm, rồi thu về.
+- Góc kiếm được biên đạo theo góc trên màn hình. Thế thủ nâng mũi kiếm. Khi tích lực, kiếm vòng ra sau vai. Khi xuất kiếm, kiếm quét một cung khoảng 135° có tăng tốc. Sau chạm có pha theo đà rồi về thế thủ với một nhịp vượt nhẹ. Lúc chạm, kiếm vẫn dừng ở lưỡi kiếm mà phép kiểm tra trúng đã chọn. Kiếm quang lấy mẫu từ cùng biên đạo, nên Ngọc Nguyệt thành một vòng cung thật.
+- Trường kiếm mới: lưỡi hai mặt sáng tối, sống kiếm sáng, mũi thon, chắn kiếm cong mạ vàng, chuôi quấn, núm chuôi, đốm sáng chạy dọc lưỡi và tua kiếm ngọc đung đưa theo đà vung.
+- Bóng đổ theo hình người lên mặt đất phía sau nhân vật.
+- Ảnh trước/sau nằm trong [toolchain/evidence/gr3b](toolchain/evidence/gr3b).

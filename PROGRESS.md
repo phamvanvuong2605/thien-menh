@@ -492,3 +492,10 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Logic chiến đấu chỉ thêm cờ hiển thị `action.connected` (có trúng hay không). Sát thương, hồi chiêu, di chuyển, né và va chạm không đổi. Ba benchmark đối chứng trùng từng byte với `0c327d0`.
 - Kiểm thử Node 167/169 tệp đạt. Hai tệp cần `linkedom` (`grove-sandbox-ui`, `village-interaction`) không chạy được trong môi trường này, giống các mốc trước. Ba kiểm thử mới xác nhận: không sáng ở pha kéo kiếm về; đầu vệt trùng lưỡi kiếm đang vẽ trước, trong và sau lúc chạm; chớp sáng dùng đúng lưỡi kiếm đã trúng; vệt còn lại tại chỗ sau khi GR2.1a rút ngắn đòn rồi biến mất; cả hai kiểu vẽ đủ mọi pha, còn bản Gốc không vẽ thêm gì.
 - Chromium 1280 × 720 (DPR 2), `?gr=3`: thử từng kiểu khi chém vào chỗ trống và khi chém trúng Thanh Lang (11 sát thương, không lỗi trang). Qua bốn vòng chỉnh, vệt chuyển từ dải dày (đọc thành lá cờ vì lưỡi kiếm chủ yếu trượt ngang) sang vệt liềm mảnh, đọng tại chỗ sau khi chạm. Chưa đo chi phí vẽ trên thiết bị thật. Cảm nhận thẩm mỹ chờ người chơi nghiệm thu.
+
+## GR3b · Kiếm thế mới (nguyên mẫu)
+
+- Nguyên nhân: 17 khung atlas Hoành Trảm giữ gần nguyên một dáng đứng, chỉ có nắm tay dịch chuyển. Vì vậy thân không có tích lực, không lao tới, còn lưỡi kiếm chỉ trượt ngang và kéo theo kiếm quang.
+- Thêm `ui/grove/gr3b-kiem-the.js`: biên đạo góc kiếm theo màn hình, uốn thân ở thắt lưng không đường nối, hạ trọng tâm, lao tới, trường kiếm mới có tua kiếm, bóng đổ theo hình. Không tạo tranh mới. `game/` không đổi so với GR3a, nên sát thương, hồi chiêu, di chuyển và va chạm giữ nguyên.
+- Kiểm thử Node 168/170 tệp đạt. Hai tệp cần `linkedom` không chạy được trong môi trường này. Kiểm thử mới xác nhận: cung quét giữa lúc tích lực và lúc chạm lớn hơn 2 rad; đầu kiếm quang trùng trường kiếm đang vẽ; lúc chạm dừng ở đúng lưỡi kiếm đã trúng.
+- Chromium 1280 × 720 (DPR 2), `?gr=3`, kiếm quang A: so sánh GR3a/GR3b khi chém vào chỗ trống và khi chém trúng Thanh Lang (11 sát thương ở cả hai, không lỗi trang). Chỉ chạy một vòng, không tinh chỉnh thêm. Chưa đo chi phí vẽ của bóng đổ có `filter` trên máy yếu.

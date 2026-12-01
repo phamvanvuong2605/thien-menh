@@ -5,6 +5,7 @@ import {swordArt,swordCell} from '../world/sword-art.js';
 import {paintedBlades} from './gr-blades.js';
 import {swordContactHold,swordPoseHeight} from '../../game/grove-gr2.js';
 import {drawSwordLight,swordLightAlive,swordLightTimeline} from './gr3-sword-light.js';
+import {drawCastShadow,drawJian,drawPosedCel,kiemThePose} from './gr3b-kiem-the.js';
 
 const grArt=name=>picture('/assets/sword/gr-'+name+'.webp');
 const contactArt=()=>picture('/assets/sword/gr2-contact.webp');
@@ -108,9 +109,13 @@ export function drawBladeTrail(ctx,trail,full){
   ctx.beginPath();ctx.moveTo(...at);ctx.quadraticCurveTo(mx,my,...bt);ctx.stroke();ctx.restore();
 }
 
-export function drawGraphicsRobe(ctx,{frame,trail,blade,shift,lights},mirror,detail,ghost=false){
+export function drawGraphicsRobe(ctx,{frame,trail,blade,shift,lights,body,swing},mirror,detail,ghost=false){
   const {animated,full}=detail,style=detail.swordLight;
   const lit=!ghost&&lights&&style&&style!=='origin';
+  if(body&&!ghost&&frame.sheet==='gr2-strike'){
+    drawKiemThe(ctx,{frame,blade,lights,body,swing},mirror,detail,lit?style:null);
+    return;
+  }
   if(lit)for(const light of lights)drawSwordLight(ctx,light,'back',style,detail);
   const art=frame.sheet==='gr2-strike'?strikeArt():blade?contactArt():Object.hasOwn(paintedBlades,frame.sheet)?grArt(frame.sheet):swordArt(frame.sheet);
   const {w,h}=swordCell,columns=frame.sheet==='gr2-strike'?6:frame.sheet==='combat'?4:3;
@@ -156,7 +161,8 @@ const releaseCels=[
 // Sampled poses evaluate an earlier instant of the same strike. They treat the
 // action as resolved only after its impact and lead into the contact blade at
 // the end of the swing, so a light trail drawn later follows this blade.
-function benchmarkStrike(hero,time,side,mirror,action,sampled=false){
+function benchmarkStrike(hero,time,side,mirror,action,sampled=false,pose='gr3a'){
+  if(pose==='gr3b')return kiemThePose({hero,time,side,mirror,action,sampled,hold:action?swordContactHold(action):0,hands:strikeHands,factor,cel});
   const resolved=sampled?!!action?.resolved&&time>=action.impact:!!action?.resolved;
   const age=action?time-action.impact:0;
   const wind=action?clamp((time-action.start)/(action.impact-action.start)):0;
@@ -179,7 +185,7 @@ function bladeLine(blade){
   return {hand:[grip.x,grip.y],tip:[grip.x+face.x*length,grip.y+face.y*.72*length],face};
 }
 
-export function createSwordMotionView(benchmark=false){
+export function createSwordMotionView(benchmark=false,poseOf=()=>'gr3a'){
   let last,plant,turnUntil=0;
   function stop(){
     last=null;
@@ -193,11 +199,11 @@ export function createSwordMotionView(benchmark=false){
       stop();
       const age=(time-hero.dash.start)/(hero.dash.end-hero.dash.start);
       const poses=dodge[side];
-      if(benchmark&&age>=.91)return benchmarkStrike(hero,time,side,mirror);
+      if(benchmark&&age>=.91)return benchmarkStrike(hero,time,side,mirror,undefined,false,poseOf());
       return {frame:age<.21?poses[0]:age<.70?poses[1]:age<.91?poses[3]:guard[side]};
     }
     if(action?.swordMotion&&(outcome!=='defeat'&&time<action.end)){
-      if(benchmark)return benchmarkStrike(hero,time,Number(action.rear),action.mirror,action);
+      if(benchmark)return benchmarkStrike(hero,time,Number(action.rear),action.mirror,action,false,poseOf());
       const facing=Number(action.rear),frames=strikes[facing][action.index];
       if(!action.resolved){
         stop();
@@ -222,7 +228,7 @@ export function createSwordMotionView(benchmark=false){
       plant=null;
       if(last&&time-last.time<.055)return {frame:last.frame};
       last=null;
-      return benchmark?benchmarkStrike(hero,time,side,mirror):{frame:guard[side]};
+      return benchmark?benchmarkStrike(hero,time,side,mirror,undefined,false,poseOf()):{frame:guard[side]};
     }
     if(last&&(last.side!==side||last.mirror!==mirror)){
       plant=null;
@@ -254,7 +260,7 @@ export function createSwordMotionView(benchmark=false){
     if(action?.swordMotion&&action.id==='strike'){
       let record=lit.find(entry=>entry.action===action);
       if(!record){
-        record={action,side:Number(action.rear),mirror:action.mirror,anchor:{x:sample.x,y:sample.y}};
+        record={action,side:Number(action.rear),mirror:action.mirror,pose:poseOf(),anchor:{x:sample.x,y:sample.y}};
         lit=[...lit.slice(-1),record];
       }
       record.anchor={x:sample.x,y:sample.y};
@@ -263,8 +269,24 @@ export function createSwordMotionView(benchmark=false){
     if(!cel||outcome==='defeat')return cel;
     const lights=lit.filter(entry=>time>=swordLightTimeline(entry.action).emitStart).map(entry=>({
       action:entry.action,now:time,offset:{x:entry.anchor.x-sample.x,y:entry.anchor.y-sample.y},
-      poseAt:t=>bladeLine(benchmarkStrike(hero,t,entry.side,entry.mirror,entry.action,true).blade)
+      poseAt:t=>bladeLine(benchmarkStrike(hero,t,entry.side,entry.mirror,entry.action,true,entry.pose).blade)
     }));
     return lights.length?{...cel,lights}:cel;
   };
+}
+
+// GR3b: cast shadow, the bent figure, the near light, the new jian, the flare.
+function drawKiemThe(ctx,{frame,blade,lights,body,swing},mirror,detail,style){
+  const {w,h}=swordCell,image=strikeArt();
+  const source=[frame.index%6*w,Math.floor(frame.index/6)*h,w,h];
+  const target=[-w/2*factor,-(h-6)*factor,w*factor,h*factor];
+  drawCastShadow(ctx,image,source,target,body,mirror,detail.full);
+  if(style)for(const light of lights)drawSwordLight(ctx,light,'back',style,detail);
+  ctx.save();
+  if(mirror)ctx.scale(-1,1);
+  drawPosedCel(ctx,image,source,target,body);
+  ctx.restore();
+  if(style)for(const light of lights)drawSwordLight(ctx,light,'front',style,detail);
+  if(blade)drawJian(ctx,bladeLine(blade),swing,detail.full);
+  if(style)for(const light of lights)drawSwordLight(ctx,light,'top',style,detail);
 }

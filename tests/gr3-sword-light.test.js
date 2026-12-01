@@ -92,3 +92,23 @@ test('GR3a styles paint every phase, and the original style paints nothing new',
   for(const light of view(hero,field.time,'',hero).lights)drawSwordLight(ctx,light,'front','origin',detail);
   assert.equal((calls.fill??0)+(calls.stroke??0),0);
 });
+
+test('GR3b sweeps a wide cut, keeps the light on its blade and lands on the contact blade',()=>{
+  const {field,hero}=fight();
+  const view=createSwordMotionView(true,()=>'gr3b');
+  assert.equal(useGrove(field,'strike',east),true);
+  const a=hero.action,angle=t=>{const {hand,tip}=view(hero,field.time,'',hero).lights?.[0]?.poseAt(t)??{};return Math.atan2(tip[1]-hand[1],tip[0]-hand[0]);};
+  until(field,a.release);
+  const coiled=angle(a.release);
+  for(const at of [a.release+.04,a.impact+.02,a.impact+.15]){
+    until(field,at);
+    const cel=view(hero,field.time,'',hero),[light]=cel.lights;
+    const head=light.poseAt(field.time).tip,drawn=tipOf(cel.blade);
+    assert.ok(Math.hypot(head[0]-drawn[0],head[1]-drawn[1])<1e-6,'GR3b light left the blade at '+at);
+    assert.ok(cel.body&&Number.isFinite(cel.body.lean));
+  }
+  const contact=view(hero,field.time,'',hero).lights[0].poseAt(a.impact);
+  const sweep=Math.abs(Math.atan2(Math.sin(coiled-angle(a.impact)),Math.cos(coiled-angle(a.impact))));
+  assert.ok(sweep>2,'cut sweep '+sweep);
+  assert.ok(Math.hypot(contact.face.x-a.blade.face.x,contact.face.y-a.blade.face.y)<1e-6);
+});

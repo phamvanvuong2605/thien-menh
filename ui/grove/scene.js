@@ -80,7 +80,7 @@ export function mountGrove(root,options){
   const fx=effects.active;
   const unrecorded=new Set(),awards=new Map(),lastSound=new Map();
   const audibleSwings=new WeakSet();
-  let motionView=graphics?.motion?createSwordMotionView(graphics.mode==='quality'):undefined,freezeUntil=0,pendingGraphics;
+  let motionView=graphics?.motion?createSwordMotionView(graphics.mode==='quality',()=>graphics.pose):undefined,freezeUntil=0,pendingGraphics;
   const wounds=[];
   const remedyButton=display('remedy');
   let remedies=options.remedies??0,woundSequence=0,writing,finished=false,healing=false,saveBlocked=false,outcomeAt=0,lastFrame;
@@ -246,15 +246,14 @@ export function mountGrove(root,options){
     pendingGraphics=undefined;
     graphics.mode=root.dataset.graphics=mode;
     f.swordMotion=mode==='gr2'||mode==='quality';
-    if(graphics.motion)motionView=createSwordMotionView(mode==='quality');
+    if(graphics.motion)motionView=createSwordMotionView(mode==='quality',()=>graphics.pose);
     for(const choice of root.querySelectorAll('[data-grove-graphics]'))setPressed(choice,choice.dataset.groveGraphics===mode);
-    const lights=root.querySelector('[data-grove-light-group]');
-    if(lights)lights.hidden=mode!=='quality';
+    for(const group of root.querySelectorAll('[data-grove-light-group]'))group.hidden=mode!=='quality';
   }
   function click(event){
     const button=event.target.closest('button');
     if(!button)return;
-    const {groveSkill,groveTarget,groveAuto,groveBack,groveRemedy,groveGraphics,groveZoom,groveRepeat,groveLight}=button.dataset;
+    const {groveSkill,groveTarget,groveAuto,groveBack,groveRemedy,groveGraphics,groveZoom,groveRepeat,groveLight,grovePose}=button.dataset;
     if(groveBack!==undefined){void leave();return;}
     if(button===retry&&artState==='failed'){
       loadArt(pictures.filter(image=>imageStatus(image)!=='ready'));
@@ -267,6 +266,12 @@ export function mountGrove(root,options){
         const changesTiming=f.swordMotion!==(groveGraphics==='gr2'||groveGraphics==='quality');
         if(changesTiming&&!f.outcome&&(f.hero.action||f.hero.dash))pendingGraphics=groveGraphics;
         else applyGraphics(groveGraphics);
+        canvas.focus({preventScroll:true});
+        return;
+      }
+      if(grovePose&&graphics.benchmark){
+        graphics.pose=grovePose;
+        for(const choice of root.querySelectorAll('[data-grove-pose]'))setPressed(choice,choice.dataset.grovePose===grovePose);
         canvas.focus({preventScroll:true});
         return;
       }
