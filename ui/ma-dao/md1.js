@@ -6,7 +6,13 @@ import {paintSoldier,paintSoldierShadow,paintSoldierGlow,drawBoneBlade,palette,S
 const params=new URLSearchParams(location.search);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BG={w:1448,h:1086};
-const HERO={img:'/assets/ma-dao/bach-cot-dao-nhan.webp',ax:137,ay:420,scale:0.36,hand:[51,212],off:[238,214]};
+// Tạo hình Đạo Nhân: neo chân (ax, ay), tay hồn hỏa (off), chân trước/sau (feet) theo px ảnh.
+const HEROES={
+  p1:{name:'P1',label:'P1 · gỡ lửa vẽ sẵn',img:'/assets/ma-dao/dao-nhan/P1.webp',ax:322,ay:651,scale:0.237,off:[489,386],feet:[[252,604],[392,697]],sword:false,boost:false},
+  'p1-lua':{name:'P1 lửa gốc',label:'P1 · giữ lửa vẽ sẵn',img:'/assets/ma-dao/dao-nhan/P1-lua-goc.webp',ax:322,ay:651,scale:0.237,off:[489,386],feet:[[252,604],[392,697]],sword:false,boost:false},
+  cu:{name:'Cũ',label:'Tạo hình cũ (tách từ tranh)',img:'/assets/ma-dao/bach-cot-dao-nhan.webp',ax:137,ay:420,scale:0.36,hand:[51,212],off:[238,214],feet:[[86,399],[187,439]],sword:true,boost:true},
+};
+const HERO_ORDER=['p1','p1-lua','cu'];
 const WOLF={frame:[320,303],ax:160,ay:286,scale:0.47};
 
 function load(src){return new Promise((ok,fail)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>fail(Error('Không tải được '+src));i.src=src;});}
@@ -48,13 +54,14 @@ function mountUI(){
   const hud=document.createElement('div');hud.className='md-hud';
   hud.innerHTML=`
    <div class="md-title"><b>U Cốt Lâm · Bạch Cốt Khai Sinh</b><small>Bài thử Ma đạo MD1 · chỉ dùng bộ nhớ, không ghi vào tiến trình</small></div>
-   <div class="md-help" role="note">Lướt: WASD, phím mũi tên hoặc chạm vào mặt đất.<br>1: Khởi Cốt (tối đa 3 cốt binh) · 2: Tán Cốt<br>T: chậm ×0,25 · P: tạm dừng<br><a href="/">Về Thiên Mệnh</a></div>
+   <div class="md-help" role="note">Lướt: WASD, phím mũi tên hoặc chạm vào mặt đất.<br>1: Khởi Cốt (tối đa 3 cốt binh) · 2: Tán Cốt<br>T: chậm ×0,25 · P: tạm dừng · H: đổi tạo hình<br><a href="/">Về Thiên Mệnh</a></div>
    <div class="md-phase" aria-live="polite"></div>
    <div class="md-vital"><span>Bạch Cốt Đạo Nhân</span><div class="md-bar"><i data-hp></i></div></div>
    <div class="md-skills">
      <button class="md-skill" data-act="summon"><kbd>1</kbd>Khởi Cốt<small data-count>Cốt binh 0/3</small><i class="cd"></i></button>
      <button class="md-skill" data-act="dismiss"><kbd>2</kbd>Tán Cốt<small>Thu hồi âm khí</small></button>
      <button class="md-skill" data-act="slow"><kbd>T</kbd>Chậm<small data-slow>×1</small></button>
+     <button class="md-skill" data-act="hero"><kbd>H</kbd>Tạo hình<small data-hero>P1</small></button>
    </div>`;
   const loading=document.createElement('div');loading.className='md-load';loading.textContent='Âm khí đang tụ…';
   document.body.append(canvas,hud,loading);
@@ -78,17 +85,20 @@ class Particles{
 export async function startMD1(){
   const {canvas,hud,loading}=mountUI();
   const ctx=canvas.getContext('2d');
-  const [bg,hero,wolfRun,wolfAtk,wolfLife]=await Promise.all([
-    load('/assets/ma-dao/u-cot-lam.webp'),load(HERO.img),
-    load('/assets/grove/wolf-benchmark.webp'),load('/assets/grove/wolf-attacks.webp'),load('/assets/grove/wolf-life.webp')]);
+  const [bg,wolfRun,wolfAtk,wolfLife,...heroImgs]=await Promise.all([
+    load('/assets/ma-dao/u-cot-lam.webp'),
+    load('/assets/grove/wolf-benchmark.webp'),load('/assets/grove/wolf-attacks.webp'),load('/assets/grove/wolf-life.webp'),...HERO_ORDER.map(k=>load(HEROES[k].img))]);
   loading.remove();
   // viền sáng ngọc cho Đạo Nhân (silhouette tô màu một lần)
   // thu nhỏ trước theo từng nửa để tránh răng cưa khi vẽ theo dải
   const PRE=0.8;
-  const heroImg=(()=>{let src=hero,w=hero.width,h=hero.height;while(w*0.5>hero.width*PRE){const c=document.createElement('canvas');c.width=Math.round(w*0.5);c.height=Math.round(h*0.5);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);src=c;w=c.width;h=c.height;}
-    const c=document.createElement('canvas');c.width=Math.round(hero.width*PRE);c.height=Math.round(hero.height*PRE);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);return c;})();
-  const rim=document.createElement('canvas');rim.width=heroImg.width;rim.height=heroImg.height;
-  {const c=rim.getContext('2d');c.drawImage(heroImg,0,0);c.globalCompositeOperation='source-in';c.fillStyle='#7cf0c4';c.fillRect(0,0,rim.width,rim.height);}
+  const prescale=hero=>{let src=hero,w=hero.width,h=hero.height;while(w*0.5>hero.width*PRE){const c=document.createElement('canvas');c.width=Math.round(w*0.5);c.height=Math.round(h*0.5);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);src=c;w=c.width;h=c.height;}
+    const c=document.createElement('canvas');c.width=Math.round(hero.width*PRE);c.height=Math.round(hero.height*PRE);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);return c;};
+  const silhouette=img=>{const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d');x.drawImage(img,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#7cf0c4';x.fillRect(0,0,c.width,c.height);return c;};
+  HERO_ORDER.forEach((k,i)=>{const V=HEROES[k];V.pre=prescale(heroImgs[i]);V.rim=silhouette(V.pre);});
+  let heroKey=HEROES[params.get('hero')]?params.get('hero'):'p1';
+  const setHero=k=>{heroKey=k;hud.querySelector('[data-hero]').textContent=HEROES[k].name;};
+  setHero(heroKey);
   const heroLayer={c:document.createElement('canvas')};heroLayer.x=heroLayer.c.getContext('2d');
   const grain=(()=>{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');const d=x.createImageData(96,96);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}x.putImageData(d,0,0);return c;})();
   const wolfWhite=[wolfRun,wolfAtk,wolfLife].map(img=>{const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d');x.drawImage(img,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#eafff4';x.fillRect(0,0,c.width,c.height);return c;});
@@ -110,13 +120,14 @@ export async function startMD1(){
     if(k==='2'){pending.dismiss=true;}
     if(k==='t'){toggleSlow();}
     if(k==='p'){paused=!paused;}
+    if(k==='h'){setHero(HERO_ORDER[(HERO_ORDER.indexOf(heroKey)+1)%HERO_ORDER.length]);}
     if(k==='escape'){location.href='/';}
   });
   addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
   addEventListener('blur',()=>keys.clear());
   const toggleSlow=()=>{timeScale=timeScale<1?1:0.25;hud.querySelector('[data-slow]').textContent=timeScale<1?'×0,25':'×1';};
   hud.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{
-    const a=b.dataset.act;if(a==='summon')pending.summon=true;if(a==='dismiss')pending.dismiss=true;if(a==='slow')toggleSlow();b.blur();}));
+    const a=b.dataset.act;if(a==='summon')pending.summon=true;if(a==='dismiss')pending.dismiss=true;if(a==='slow')toggleSlow();if(a==='hero')setHero(HERO_ORDER[(HERO_ORDER.indexOf(heroKey)+1)%HERO_ORDER.length]);b.blur();}));
   canvas.addEventListener('pointerdown',e=>{
     const p=screenToWorld(e.clientX,e.clientY);goto=p;
     fxp.add({kind:'ping',x:p.x,y:p.y,z:0,life:0.6});
@@ -262,11 +273,15 @@ export async function startMD1(){
     const h=sim.hero;
     const gx=h.x,gy=h.y*K;
     const hover=6+Math.sin(t*1.6)*2.4+(h.cast?6*Math.sin(Math.PI*clamp(h.cast.t/TUNING.hero.castTime,0,1)):0);
+    const HERO=HEROES[heroKey],heroImg=HERO.pre,rim=HERO.rim;
     const sc=HERO.scale,mirror=h.facing>0?-1:1;
     // bóng: lõi tiếp xúc + bóng đổ theo nắng
     ctx.save();
     const sg=(x,y,rx,ry,a)=>{ctx.save();ctx.translate(x,y);ctx.scale(1,ry/rx);const g=ctx.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,`rgba(20,27,18,${a})`);g.addColorStop(1,'rgba(20,27,18,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,rx,0,7);ctx.fill();ctx.restore();};
-    sg(gx-2,gy+1,36,10,0.42);sg(gx+SHADOW.x*60,gy+SHADOW.y*30,54,14,0.2);
+    // bóng tiếp xúc dưới từng bàn chân (mờ hơn khi lướt cao), bóng chung và bóng đổ theo nắng
+    const lift=clamp(1-(hover-4)/14,0.45,1);
+    for(const [fx,fy] of HERO.feet)sg(gx+(fx-HERO.ax)*sc*mirror,gy+(fy-HERO.ay)*sc+1,13,4.5,0.5*lift);
+    sg(gx-2,gy+1,34,10,0.3);sg(gx+SHADOW.x*60,gy+SHADOW.y*30,54,14,0.2);
     ctx.restore();
     // âm khí dưới chân
     ctx.save();ctx.globalCompositeOperation='lighter';
@@ -276,14 +291,14 @@ export async function startMD1(){
     const lean=clamp(-h.vx/TUNING.hero.speed,-1,1);
     const L=heroLayer;if(L.c.width!==W+M*2){L.c.width=W+M*2;L.c.height=H;}
     const lx=L.x;lx.setTransform(1,0,0,1,0,0);lx.globalCompositeOperation='source-over';lx.globalAlpha=1;lx.clearRect(0,0,W+M*2,H);
-    for(let pass=0;pass<2;pass++){lx.globalAlpha=pass?0.55:1;
+    for(let pass=0;pass<(HERO.boost?2:1);pass++){lx.globalAlpha=pass?0.55:1;
       for(let y0=0;y0<H;y0+=rows){
         const q=y0/H,low=clamp((q-0.45)/0.55,0,1),hair=clamp((0.42-q)/0.3,0,1)*clamp(q/0.08,0,1);
         const wind=Math.sin(t*1.5-q*4.2)*(low**1.6*9+hair*3)+Math.sin(t*2.7-q*7)*low**2*3;
         const drag=lean*mirror*(low**1.5*26+hair*10);
         const breathe=q<0.45?Math.sin(t*1.7)*0.6*(0.45-q):0;
         const hh=Math.min(rows,H-y0);
-        lx.drawImage(heroImg,0,y0,W,hh,M+(wind+drag)*PRE,y0-breathe*PRE,W,hh);
+        lx.drawImage(heroImg,0,y0,W,hh,M+(wind+drag)*PRE*0.36/sc,y0-breathe*PRE*0.36/sc,W,hh);
       }}
     lx.globalAlpha=1;lx.globalCompositeOperation='source-atop';
     // nắng ấm phía trên phải, ngọc hắt từ hồn hỏa tay trái, đất tối dần dưới chân
@@ -295,7 +310,8 @@ export async function startMD1(){
     ctx.save();ctx.translate(gx,gy-hover);ctx.scale(sc*mirror/PRE,sc/PRE);
     ctx.drawImage(L.c,-HERO.ax*PRE-M,-HERO.ay*PRE);
     ctx.restore();
-    // kiếm xương trong tay
+    // kiếm xương trong tay (chỉ khi tranh không có kiếm)
+    if(HERO.sword){
     const handX=gx+(HERO.hand[0]-HERO.ax)*sc*mirror,handY=gy-hover+(HERO.hand[1]-HERO.ay)*sc;
     let ang=mirror>0?2.35:0.79; // mũi kiếm chúc xuống trước
     let len=72;
@@ -303,6 +319,7 @@ export async function startMD1(){
     const tip={x:handX+Math.cos(ang)*len,y:handY+Math.sin(ang)*len};
     drawBoneBlade(ctx,{x:handX,y:handY},tip,5.2,palette(0,0.6),0.55+(h.cast?0.45:0),-mirror*0.5);
     heroSword.tip=tip;
+    }
     // ngọn hồn hỏa ở bàn tay kia
     const oX=gx+(HERO.off[0]-HERO.ax)*sc*mirror,oY=gy-hover+(HERO.off[1]-HERO.ay)*sc;
     ctx.save();ctx.globalCompositeOperation='lighter';
@@ -538,6 +555,6 @@ export async function startMD1(){
 
   // giao diện kiểm thử (Playwright)
   globalThis.__md1={sim,stats,cam,summon:()=>{pending.summon=true;},dismiss:()=>{pending.dismiss=true;},
-    setSlow:v=>{timeScale=v;},toScreen:(x,y,z=0)=>({x:(x-cam.x)*cam.zoom+innerWidth/2,y:(y*K-z*0.9-cam.y)*cam.zoom+innerHeight/2}),pause:v=>{paused=v;},move:p=>{goto=p;}};
+    setSlow:v=>{timeScale=v;},setHero:k=>setHero(k),toScreen:(x,y,z=0)=>({x:(x-cam.x)*cam.zoom+innerWidth/2,y:(y*K-z*0.9-cam.y)*cam.zoom+innerHeight/2}),pause:v=>{paused=v;},move:p=>{goto=p;}};
   requestAnimationFrame(t=>{last=t;requestAnimationFrame(frame);});
 }

@@ -42,6 +42,16 @@
   - vết đất nhìn xuyên qua áo bán trong. Áo bán trong thì để alpha bán phần, không tô nền vào.
 - **Vùng va chạm** do trò chơi định nghĩa, không vẽ ra. Đó là hình trụ bán kính 14 px nền quanh điểm neo chân (tương đương bán kính khoảng **50 px** ảnh nguồn), cao bằng nhân vật. Hai bàn chân cần nằm trong khoảng **±70 px** ngang quanh x = 512. Vạt áo và tay áo được phép tỏa rộng hơn.
 
+### I.1b Chuẩn khung theo P1 đã nghiệm thu (MD1a, áp dụng cho P2–P9)
+
+P1 giao ở khung 1254 × 1254 và được chấp nhận. Mọi tư thế tiếp theo **dùng đúng khung của P1** thay vì 1024, để giữ cùng tỉ lệ:
+
+- Khung **1254 × 1254**, nền trong suốt.
+- Nhân vật cao khoảng **1150–1200 px**, giữ đúng tỉ lệ đầu và thân như P1. Đặt P1 làm ảnh tham chiếu.
+- **Đế giày thấp nhất cách đáy ít nhất 60 px.** Ở P1, giày trước chỉ cách đáy 6 px, nên khi nhân vật nhún xuống là có nguy cơ bị cắt.
+- **Không vẽ lửa xanh hay khói ngọc.** P1 có lửa vẽ sẵn quanh kiếm, sau vai và quanh tay trái. Claude đã gỡ được bằng tách màu, nhưng phần nằm đè lên lưỡi kiếm chuyển thành sương xám. Lửa vẽ sẵn còn đứng yên và chồng lên lửa động của game (bản `?hero=p1-lua`). Tua ngọc ở thắt lưng là đồ thật, cứ giữ.
+- Kiếm cầm ở tay phải (bên trái màn hình), lòng bàn tay trái để trống như P1. Hồn hỏa của game đặt vào lòng bàn tay này.
+
 ### I.2 Danh sách tư thế
 
 | Mã | Tư thế | Hướng | Mô tả hình thể | Bắt buộc |

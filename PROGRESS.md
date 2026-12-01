@@ -530,3 +530,12 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Chromium (Playwright) 1280 × 720 và iPhone 13: điều khiển bằng phím và chạm, triệu hồi đủ 3, hạ Thanh Lang, Tán Cốt, không lỗi trang, `localStorage` vẫn trống. Trang chính `/` vẫn nạp ứng dụng. Chromium headless kết xuất bằng CPU: cảnh trống 3,3 ms/khung, ba cốt binh khoảng 20 ms/khung (khoảng 23 khung/giây). Chưa đo trên GPU và điện thoại thật.
 - Giới hạn: Đạo Nhân chỉ có một tư thế tranh (mặt trước, lật trái/phải). Thi pháp và lướt là biến dạng cộng ánh sáng, chưa có tư thế mới. Cốt binh là hình vẽ thủ tục nên nét gọn hơn chất sơn của tranh. Thanh Lang dùng atlas cũ.
 - Mốc proof of concept đã đạt. Bước tiếp theo là tài sản vẽ tay theo [Đặc tả tài sản Ma đạo](design/concepts/ma-dao/DAC_TA_TAI_SAN.md). Rig, lắp ghép và Ragdoll giữ nguyên.
+
+## MD1a · Bạch Cốt Đạo Nhân P1
+
+- P1 do ChatGPT tạo: khung 1254 × 1254 RGBA, alpha sạch (ngoài vùng trong suốt, phần mờ dưới 10 đã dọn). Tạo hình, y phục và chất sơn khớp tranh khái niệm. Phối cảnh trước 3/4 nhìn hơi từ trên, chân sau cao hơn chân trước 167 px nên đọc được chiều sâu. Lệch so với đặc tả: khung không phải 1024, đường chân không đặt ở y = 920, giày trước cách đáy 6 px, và có lửa hồn vẽ sẵn.
+- `tools/md1-assets.py` (`p1_hero`) gỡ lửa hồn theo sắc và độ bão hòa ngọc, giữ tua ngọc thật, thu ảnh về 702 px. Xuất `assets/ma-dao/dao-nhan/P1.webp` và bản giữ lửa gốc `P1-lua-goc.webp` để đối chiếu. Ảnh gốc lưu ở `design/concepts/ma-dao/chatgpt/2026-12-01/P1.png`.
+- `?md=1` dùng P1 mặc định: cao khoảng 165 px nền, neo giữa hai đế giày, có bóng tiếp xúc dưới từng chân. Hồn hỏa động đặt ở lòng bàn tay trái. Kiếm thủ tục chỉ còn dùng cho tạo hình cũ, nhiễu alpha của tạo hình cũ không còn áp lên P1. Phím H, nút **Tạo hình** hoặc `?hero=p1|p1-lua|cu` chuyển giữa P1, P1 giữ lửa và tạo hình cũ. Khởi Cốt, rig và Ragdoll không đổi.
+- Kiểm thử Node 212/212 (thêm kiểm tra tệp và neo của từng tạo hình). Chromium 1280 × 720 DPR 2: so ba tạo hình cùng vị trí, lướt sang phải (lật hướng), triệu hồi, không lỗi trang. Bản giữ lửa cho thấy lửa vẽ sẵn chồng lên hồn hỏa động và đứng yên, nên mặc định là bản đã gỡ.
+- Giới hạn: vẫn chỉ có một tư thế. Khi lật sang phải, kiếm đổi sang tay kia. Lửa vẽ sẵn đè trên lưỡi kiếm sau khi gỡ để lại lớp sương xám nhạt. Đạo Nhân giờ có chất sơn rõ hơn hẳn Cốt binh, nên bộ mảnh xương (mục II của đặc tả) trở thành giới hạn mỹ thuật chính.
+

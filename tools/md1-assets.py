@@ -99,7 +99,39 @@ def cut_hero():
     print('hero', hero.size, 'neo chân', ((783 - box[0]) * 3 / 4, (700 - box[1]) * 3 / 4))
 
 
+P1_SCALE = 0.56  # 1254 px -> 702 px; đủ nét ở thu phóng 1,9 với DPR 2
+
+
+def p1_hero():
+    """MD1a · P1 của ChatGPT. Giữ nguyên nét vẽ; chỉ gỡ lửa hồn vẽ sẵn (tĩnh, trùng
+    với lửa động của game), dọn alpha mờ dưới 10 và thu nhỏ. Xuất thêm bản giữ lửa
+    gốc để nghiệm thu đối chiếu."""
+    src = Image.open(SRC / 'chatgpt/2026-12-01/P1.png').convert('RGBA')
+    im = np.asarray(src).astype(np.float32)
+    r, g, b, a = [im[..., i] for i in range(4)]
+    hsv = np.asarray(src.convert('RGB').convert('HSV')).astype(np.float32) / 255
+    teal = np.clip(1 - np.abs(hsv[..., 0] - 0.45) / 0.1, 0, 1)
+    k = np.clip((hsv[..., 1] - 0.1) / 0.15, 0, 1) * np.clip(teal * 2, 0, 1)
+    H, W = a.shape
+    yy, xx = np.mgrid[0:H, 0:W]
+    k[((xx - 675) ** 2 / 45 ** 2 + (yy - 760) ** 2 / 70 ** 2) < 1] = 0  # tua ngọc ở thắt lưng là đồ thật
+    semi = np.clip((230 - a) / 120, 0, 1)
+    a_clean = a * (1 - k * (0.35 + 0.65 * semi))
+    lum = 0.3 * r + 0.55 * g + 0.15 * b
+    m = k[..., None]
+    rgb = np.stack([r, g, b], -1) * (1 - m) + np.stack([lum * 1.02, lum * 0.99, lum * 0.95], -1) * m
+    size = (round(W * P1_SCALE), round(H * P1_SCALE))
+    out = OUT / 'dao-nhan'
+    out.mkdir(parents=True, exist_ok=True)
+    for name, colour, alpha in [('P1.webp', rgb, a_clean), ('P1-lua-goc.webp', np.stack([r, g, b], -1), a)]:
+        alpha = np.where(alpha < 10, 0, alpha)
+        img = Image.fromarray(np.dstack([np.clip(colour, 0, 255), alpha]).astype(np.uint8))
+        img.resize(size, Image.LANCZOS).save(out / name, quality=92, method=6)
+    print('P1', size)
+
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     clean_arena()
     cut_hero()
+    p1_hero()

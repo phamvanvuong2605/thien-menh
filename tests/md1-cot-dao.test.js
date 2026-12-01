@@ -90,3 +90,18 @@ test('MD1 tách khỏi bản lưu và chỉ mở qua ?md=1', async () => {
   assert.match(boot,/get\('md'\)==='1'/);
   assert.match(boot,/import\('\.\/app\.js'\)/);
 });
+
+test('MD1a: mọi tạo hình Đạo Nhân đều có tệp ảnh và neo nằm trong ảnh', async () => {
+  const {stat}=await import('node:fs/promises');
+  const src=await readFile(new URL('../ui/ma-dao/md1.js',import.meta.url),'utf8');
+  const entries=[...src.matchAll(/img:'(\/assets\/ma-dao\/[^']+)',ax:(\d+),ay:(\d+)/g)];
+  assert.ok(entries.length>=3);
+  for(const [,path,ax,ay] of entries){
+    const file=new URL('..'+path,import.meta.url);
+    assert.ok((await stat(file)).size>10000,path);
+    const buf=await readFile(file);
+    const w=buf.readUIntLE(24,3)+1,h=buf.readUIntLE(27,3)+1; // VP8X canvas
+    assert.ok(+ax<w&&+ay<h,`${path} ${ax},${ay} trong ${w}×${h}`);
+  }
+  assert.match(src,/HEROES\[params\.get\('hero'\)\]/);
+});
