@@ -291,3 +291,36 @@ test('MD2a.2: tài sản Cốt Thứ tồn tại, manifest khớp, gai Cốt Hoa
   assert.equal(plan[0].kind,'hoa0');assert.ok(plan[0].H>=Math.max(...plan.slice(1).map(p=>p.H)),'gai trung tâm cao nhất');
   assert.ok(plan.some(p=>p.y<900)&&plan.some(p=>p.y>900),'có gai trước và sau mục tiêu');
 });
+
+test('MD2b: Bạch Cốt Trảo — địa chấn, né khi rình chậm, bắt khi sói lao tới, ấn che địa chấn và được bảo lưu, Cường Ấn nắm lâu', async () => {
+  const {castTrao}=await import('../game/ma-dao/cot-trao-sim.js');
+  const K=0.62;
+  const make=(prep)=>{const sim=createSim(3),w=sim.wolf;sim.hero.x=900;sim.hero.y=650/K;w.x=1250;w.y=640/K;w.appear=1;prep?.(sim,w);
+    for(let i=0;i<40;i++){step(sim);sim.events.length=0;}return sim;};
+  const play=(sim,aim,n=420)=>{const ev=[];for(let i=0;i<n;i++){step(sim,i===0?{traoPress:true,aim}:{});ev.push(...sim.events);sim.events.length=0;}return ev.map(e=>e.type);};
+  // sói đứng canh (chậm) ngay trên điểm phá thổ: cảm nhận địa chấn và né
+  let sim=make();let w=sim.wolf;let ev=play(sim,{x:w.x,y:w.y+1/K*0});
+  assert.ok(ev.includes('trSense')&&ev.includes('trMiss'),ev.join());
+  // sói đang lao tới, con trỏ lên thân: tự đón đầu và bắt được
+  sim=make((s,w)=>{w.state='prowl';});w=sim.wolf;const hp=w.hp;
+  ev=play(sim,{x:w.x,y:w.y});
+  assert.ok(ev.includes('trCatch')&&!ev.includes('trSense'),ev.join());
+  assert.ok(w.hp<hp);
+  // một lệnh = một diễn biến trọn vẹn; không chồng lệnh trong hồi chiêu
+  assert.equal(castTrao(sim,null),false);
+  // mang ấn: không cảm nhận được địa chấn, phá thổ sớm hơn, ấn được giữ
+  sim=make();w=sim.wolf;w.status={cotAn:{stacks:2,strong:false,t:2,dur:6}};
+  ev=play(sim,{x:w.x+3,y:w.y},60);
+  assert.ok(ev.includes('trErupt')&&!ev.includes('trSense'));
+  ev=play(sim,null,0);for(let i=0;i<200;i++){step(sim);ev.push(...sim.events.map(e=>e.type));sim.events.length=0;}
+  assert.ok(ev.includes('trCatch'));assert.ok(w.status.cotAn.t>0&&w.status.cotAn.stacks===2,'ấn được bảo lưu');
+  // Cường Ấn: nắm lâu hơn và siết nhiều nhịp hơn; F2 không cần có mặt
+  sim=make();w=sim.wolf;w.status={cotAn:{stacks:3,strong:true,t:7,dur:7.5}};
+  ev=play(sim,{x:w.x+3,y:w.y},600);
+  assert.ok(sim.soldiers.length===0);
+  assert.ok(ev.filter(t=>t==='trCrush').length>=5,'siết nhiều nhịp');
+  // nổ ấn qua cổng chung (chuẩn bị Bạo Cốt) phá tay đang nắm
+  const {detonateMark}=await import('../game/ma-dao/cot-thu-sim.js');
+  sim=make();w=sim.wolf;w.status={cotAn:{stacks:1,strong:false,t:5,dur:6}};w.held={by:'trao',ox:0,oy:0};
+  const b=detonateMark(sim,w,'bao-cot');assert.equal(b.source,'bao-cot');assert.equal(w.held,null);
+});

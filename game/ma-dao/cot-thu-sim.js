@@ -39,14 +39,17 @@ export function f1OnMarked(sim,e){
   sim.events.push({type:'ctMarkKeep',x:e.x,y:e.y,stacks:s.stacks,strong:s.strong});
 }
 // F2 chém mục tiêu mang Cốt Ấn: Nổ Cốt. Ấn càng sâu càng choáng lâu; Cường Ấn thành Cốt Hoa.
-export function f2OnMarked(sim,e){
+export function f2OnMarked(sim,e){return detonateMark(sim,e,'f2');}
+// Kích nổ Cốt Ấn (MD2b chuẩn bị cho Bạo Cốt): mọi nguồn chủ động đi qua đây; source ghi vào sự kiện.
+export function detonateMark(sim,e,source='f2'){
   const s=getStatus(e,'cotAn');if(!s)return null;
   const M=TUNING.ct.mark,n=s.stacks,strong=s.strong;
   const dmg=n*M.burstPer+(strong?M.burstStrong:0),stun=strong?M.strongStun:M.stun[n];
   e.hp-=dmg;e.flash=0.3;
   if(e.hp>0){e.state='hurt';e.st=-stun;e.lunge=null;}
   s.t=0;s.stacks=0;s.strong=false;
-  const ev={type:'ctBurst',x:e.x,y:e.y,stacks:n,strong,dmg,stun};
+  if(e.held)e.held=null; // nổ ấn phá vỡ tay đang nắm
+  const ev={type:'ctBurst',x:e.x,y:e.y,stacks:n,strong,dmg,stun,source};
   sim.events.push(ev);
   return ev;
 }

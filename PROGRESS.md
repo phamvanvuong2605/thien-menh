@@ -694,3 +694,44 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
   - Gai cong tách từ tranh Cốt Hoa có vài vệt khói ngọc mờ còn dính ở mép.
   - Cốt Hoa vẫn ghép từ hai đại gai và tranh mũi, chưa có bộ gai riêng.
 
+## MD2b · Bạch Cốt Trảo — Địa Cốt Phong Tỏa
+
+- Nhánh `exp/md2b-bach-cot-trao` (từ `9d88270`). Phím **R** (hoặc Q), hoặc nút **Cốt Trảo**. Bảng khái niệm lưu ở `design/concepts/ma-dao/cot-trao/concept.webp`.
+- **Bản sắc khác Cốt Thứ:** không tụ lực, không phóng vật, Đạo Nhân giữ P1 và vẫn lướt. Một lần nhấn tạo trọn diễn biến:
+  - địa chấn (vòng thần niệm co về tâm, vết nứt lan và phát ngọc, sỏi nảy, dây thần niệm từ Đạo Nhân);
+  - phá thổ (đá vụn tranh bật lên, rung máy);
+  - ngón mở rồi chụp;
+  - siết theo nhịp;
+  - thả, chìm, vỡ vụn.
+  Sức mạnh nằm ở **vị trí và thời cơ**.
+- **Luật của trảo** (`game/ma-dao/cot-trao-sim.js`, `TUNING.tr`):
+  - Đặt tại con trỏ, tầm 440. Trỏ lên thân sói (hoặc không có chuột) thì tự đón đầu theo vận tốc sói tại lúc chụp.
+  - Phá thổ sau 0,42 s (có ấn: 0,2 s). Ngón chụp xong sau thêm 0,38 s.
+  - Thanh Lang đang rình chậm (dưới 75 px/s) mà đứng ngay trên tâm (bán kính 38) trong lúc địa chấn sẽ **cảm nhận và nhảy né**. Sói đang lao chạy, lấy đà, vồ hoặc choáng thì không né, nên có thể chụp sói giữa không trung.
+  - Bắt được: 10 sát thương (+3 mỗi tầng ấn), siết 3 mỗi 0,5 s. Nắm 1,6 s (+0,35 mỗi tầng ấn). Sói bị ghì về lòng bàn tay, nhấc khỏi đất, không hành động. Hồi chiêu 5,5 s.
+  - **Cốt Ấn:**
+    - Che địa chấn (sói không né được) và rút ngắn thời gian phá thổ.
+    - Nới vòng bắt (48 → 56; Cường Ấn 68).
+    - **Ấn không bị tiêu**, thời gian ấn được giữ trong lúc nắm để dành cho Bạo Cốt.
+    - **Cường Ấn → Phong Tỏa:** nắm 3 s, siết mạnh hơn, bảy gai tranh Cốt Hoa đâm lên quanh mục tiêu thành lồng.
+  - Không cần F2. F1 và F2 vẫn đánh mục tiêu đang bị nắm như thường.
+- **Chuẩn bị Bạo Cốt:** `detonateMark(sim,e,source)` trong `cot-thu-sim.js` là cổng duy nhất để kích nổ ấn. F2 gọi với `source:'f2'`; sự kiện `ctBurst` mang `source`. Nổ ấn phá tay đang nắm.
+- **Hình thể** (`ui/ma-dao/cot-trao.js`): bàn tay là một cấu trúc khớp thật.
+  - Bốn ngón và ngón cái, mỗi ngón ba đốt, nối khớp trong không gian 3D chiếu theo góc U Cốt Lâm.
+  - Các tư thế búp, mở, khép, siết là góc khớp khác nhau của cùng các đốt.
+  - Mỗi đốt là một diễn viên sắp theo chiều sâu cùng sói, nên ngón phía trước che sói và ngón phía sau bị sói che.
+  - Phần dưới mặt đất được cắt theo hình học, nên ngón trồi lên và chìm xuống thật.
+  - Da tranh lấy từ MD2a.2: lõi xương thủ tục dưới chuỗi đốt sống Cốt Lao làm đốt ngón (có hồn văn), đại gai cong Cốt Hoa làm móng, lớp đá vụn Cốt Hoa. Không thêm tệp ảnh.
+  - Lòng bàn tay sát đất là hố tối, có xoáy hồn lực ở lớp cộng.
+- Kiểm thử Node 220/220. Bài MD2b gồm: né khi rình chậm, tự đón đầu bắt sói đang lao, chặn chồng lệnh, ấn che địa chấn và được bảo lưu, Cường Ấn siết nhiều nhịp mà không có F2, `detonateMark` với `source` phá tay nắm.
+- Chromium:
+  - Chụp DPR 2 các nhịp phá thổ, mở, chụp, nắm, thả, chìm, cùng lồng Phong Tỏa.
+  - Chơi thật: Space ghim ấn, R bắt, F1 tiếp tục giữ ấn.
+  - iPhone 13: chạm nút ra địa chấn, không cuộn ngang.
+  - Không lỗi trang.
+- Hiệu năng (F2 cùng F1, phóng Cốt Thứ liên tục; CPU, DPR 1; hai lượt): không có trảo 20,2 và 19,2 ms; có trảo mỗi 2,3 s 22,3 và 20,5 ms.
+- Giới hạn:
+  - Nhìn góc 3/4 thì ngón phía sau gập về phía camera nên khó thấy chuyển động khép. Ngón hai bên và ngón cái đọc rõ hơn.
+  - Đốt ngón ghép từ tranh Cốt Lao nên chưa có hốc lòng bàn tay và khớp như bảng khái niệm.
+  - Bảng khái niệm có nền giấy, không tách được. Đặc tả tài sản ở `DAC_TA_TAI_SAN.md` mục I.7.
+

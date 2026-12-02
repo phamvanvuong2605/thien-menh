@@ -2,6 +2,7 @@
 // Không đọc hay ghi bản lưu của Thiên Mệnh.
 import {K,poseJoints,piecesFrom,createGait,stepGait,assemblyPlan,assembledPieces,SUMMON,
   createRagdoll,stepRagdoll,ragdollPieces,clamp,hash,vec} from './bone-rig.js';
+import {stepTrao,wolfTraoState} from './cot-trao-sim.js';
 import {stepCotThu,ctYield,stepStatus,clearStatus,f1OnMarked,f2OnMarked} from './cot-thu-sim.js';
 
 // Vùng đi được của U Cốt Lâm (tọa độ ảnh nền) và vật cản
@@ -54,6 +55,9 @@ export const TUNING={
       {name:'Cốt Mệnh',len:120,speed0:620,speed:1900,accel:5200,dmg:32,windback:0.13,cd:1.9,hitR:38,pierce:9,drag:0.92,knock:240,slow:2,stagger:true,stun:0.55,mark:3,strong:true,after:0.28},
     ],
     mark:{dur:6,strongDur:7.5,max:3,burstPer:8,burstStrong:24,stun:[0,0.35,0.6,0.85],strongStun:1.3,f1Slow:0.9,resonance:4}},
+  // MD2b · Bạch Cốt Trảo
+  tr:{range:440,cd:5.5,snap:42,tremor:0.42,tremorMarked:0.2,rise:0.16,close:0.22,senseDelay:0.1,senseR:38,senseSpeed:75,evadeSpeed:300,evadeDur:0.26,
+    catchR:48,catchRMark:56,catchRStrong:68,hold:1.6,holdPer:0.35,holdStrong:3,dmg:10,dmgPer:3,crush:3,crushEvery:0.5,missLinger:0.3,release:0.48},
   wolf:{hp:120,speed:120,windup:0.48,leap:0.3,recover:0.55,damage:13,respawn:3.4},
 };
 
@@ -174,6 +178,7 @@ export function step(sim,input={},dt=DT){
   if(input.summon2)castSummon(sim,'f2');
   if(input.dismiss)dismissAll(sim);
   if(sim.thuMode==='md2a')stepThu(sim,input,dt);else stepCotThu(sim,input,dt);
+  stepTrao(sim,input,dt);
 
   // ---- Cốt binh
   const w=sim.wolf;
@@ -271,7 +276,9 @@ function stepWolf(sim,dt){
   let tg=cands[0],best=1e9;for(const c of cands){const d=dist(w,c)*(c===h?1.25:1);if(d<best){best=d;tg=c;}}
   const d=dist(w,tg),want=angTo(w,tg);
   let vx=0,vy=0;
-  if(w.state==='guard'){
+  const tro=wolfTraoState(sim,w,dt);
+  if(tro){vx=tro.vx;vy=tro.vy;if(w.held)w.push=null;}
+  else if(w.state==='guard'){
     w.face=turn(w.face,want,dt*2);
     const fighting=sim.soldiers.some(s=>s.state==='fight');
     if(fighting||dist(w,h)<170||w.hp<T.hp){w.state='prowl';w.st=0;sim.events.push({type:'growl',x:w.x,y:w.y});}
@@ -305,6 +312,7 @@ function stepWolf(sim,dt){
     if(w.st>=T.recover){w.state='prowl';w.st=0;}
   }
   if(w.hp<=0&&w.state!=='dead'){w.state='dead';w.st=0;clearStatus(w);}
+  if(w.held){vx=0;vy=0;}
   w.slowT=Math.max(0,(w.slowT??0)-dt);if(w.slowT>0){vx*=TUNING.thu.slowK;vy*=TUNING.thu.slowK;}
   stepStatus(sim,w,dt);
   // lực đẩy của Cốt Thứ: trượt lùi rồi tắt dần

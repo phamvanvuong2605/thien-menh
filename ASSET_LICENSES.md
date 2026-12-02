@@ -163,3 +163,4 @@
 - `design/concepts/ma-dao/f2/bach-cot-tuong-f2-concept.webp`: bảng khái niệm Bạch Cốt Tướng F2 do người dùng cung cấp (tạo cùng ChatGPT). `assets/ma-dao/f2/bach-cot-tuong.webp` dẫn xuất bằng `tools/md1-assets.py` (`f2_general`).
 - `design/concepts/ma-dao/cot-thu/bang-1..3.webp`: bảng khái niệm Cốt Thứ do người dùng cung cấp (tạo cùng ChatGPT). Mũi xương, hồn hỏa, vệt bay và va chạm trong `ui/ma-dao/cot-thu.js` được vẽ thủ tục.
 - `design/concepts/ma-dao/cot-thu/md2a2/` (Cốt Châm, Cốt Lao, Cốt Mệnh, Cốt Ấn, Cốt Hoa) do ChatGPT tạo cho dự án, người dùng cung cấp. `assets/ma-dao/cot-thu/` dẫn xuất bằng `tools/md2a2-assets.py`.
+- `design/concepts/ma-dao/cot-trao/concept.webp`: bảng khái niệm Bạch Cốt Trảo do người dùng cung cấp (tạo cùng ChatGPT). Bàn tay trong game dùng lại tài sản MD2a.2, không có tệp mới.
