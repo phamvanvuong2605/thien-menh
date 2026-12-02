@@ -723,3 +723,42 @@ Nhánh `exp/md2c1-cot-dao-stable`, tạo từ MD2a.2 (`9d88270`). Đây là bư�
   - Người chơi chưa nghiệm thu.
   - Không tạo ảnh hay video mới.
   - Chưa đo lại hiệu năng; phần kết xuất giống MD2c, đã đo ở PR #19.
+
+## MD3a · Cốt Đài (Khắc Cốt Bốc)
+
+Nhánh `exp/md3a-cot-dai`, tạo từ MD2c.1 (`694e591`). Đây là nguyên mẫu K1 theo đề xuất Cốt Đài và phản biện của ChatGPT trong PR #20. Mở bằng `/?khac=1`. U Cốt Lâm (`?md=1`) và game chính không đổi; `ui/boot.js` chỉ thêm đường vào.
+
+- **Vòng chơi:** bốn bước trên một mảnh xương bả vai mỗi ngày.
+  - **Gieo Cốt:** chạm chọn tối đa ba việc trong Sổ hôm nay. Mỗi việc khoét một cặp toản–chước ở mặt sau. Thời Triệu chọn giờ theo nấc 15 phút. Chướng Triệu chọn một trở ngại và một cách đáp. Mọi phần đều tùy chọn.
+  - **Luyện Cốt:** chạm lỗ rồi chọn thời lượng. Phiên chạy bằng đúng Bế quan của game; việc tính phút vẫn cộng vào nhiệm vụ. Lỗ và hốc than nóng dần theo phút.
+  - **Khai Cốt:** xác nhận phiên, xương lật sang mặt trước và nứt "Bốc!", kèm âm, rung và hạt. Hình vết nứt sinh từ khoản thưởng. Thân nứt dài theo căn bậc hai số phút, có trần. Cứ 15 phút thêm một nhánh. Bắt đầu đúng khung giờ thì có nhánh ngọc (Chân Thời). Buổi tối, một chạm đáp Chướng Triệu. Chọn "Đến, đã đáp" thì khắc Chân Văn. Không lựa chọn nào gây thiệt.
+  - **Hoán Cốt:** Căn cốt tính theo số ngày đã khắc, gồm sáu bậc từ Phàm Cốt đến Huyền Cốt. Không tính phút, không suy giảm. Hồn văn bằng số Chân Văn, tối đa hai mỗi ngày. Mỗi vết nứt hôm nay cho một Cốt Dư, tối đa hai, kèm xem trước tác dụng Cốt Lao. Việc nối vào trận để dành cho K2.
+  - **Giáp Cốt Lục:** bảy mảnh xương gần nhất. Ngày nghỉ có Vân Nghỉ. Ngày không làm gì để "xương lặng", không bị đánh dấu thất bại.
+- **Quyết định so với đề xuất:**
+  - **Không thêm `startedAt` vào bản lưu thật.** Giờ bắt đầu và ảnh chụp triệu lúc nung lưu ở khóa riêng, theo mã phiên. Phiên mở ngoài Cốt Đài không được xét Chân Thời; không suy đoán ngược.
+  - **Chống lạm dụng:** chỉ được Chân Thời khi đã gieo trước lúc nung. Đổi giờ đoán sau đó không viết lại vết nứt cũ. Phiên dưới 5 phút chỉ để lại vết xém: không nứt, không Cốt Dư, không tính ngày.
+  - **Không có sổ thưởng thứ hai:** Căn cốt, Hồn văn và Cốt Dư được tính lại từ khoản thưởng `focus:<id>` đã ghi một lần, cộng với khóa nghi thức. Mệnh từ đã Ứng (việc tích xong) cũng tính là ngày đã khắc.
+  - Lực Triệu và Tâm Triệu được bảo lưu như ChatGPT đề xuất, nên giao diện không có ô chết. Phong cách: ngà ấm, đài sen đá ngọc, hổ phách khi nung chuyển sang ngọc khi thành. Không dùng sọ hay máu.
+- **Ranh giới dữ liệu:**
+  - **Dữ liệu mẫu (mặc định):** bảy ngày dựng sẵn qua `engine.apply`. Toàn bộ khóa mang tiền tố `thien-menh.cot-dai.mau:`. Có nút dựng lại.
+  - **Sổ thật:** bật sau hộp thoại xác nhận. Gieo và đáp triệu chỉ ghi `thien-menh.cot-dai`. Nung, tạm dừng, kết thúc, Khai Cốt và bỏ phiên gọi `engine.apply` rồi `storage.write`, cùng khóa `navigator.locks` như ứng dụng chính. Khóa nghi thức hỏng được bỏ qua, và bản gốc được giữ ở `.hong` khi ghi lần sau.
+- **Ảnh bằng chứng:** `design/md3a/` (Gieo, Luyện, Khai, Hoán, Vân Nghỉ, iPhone 13).
+- **Mã:** `game/cot-dai.js` (logic, không DOM), `game/cot-dai-sample.js`, `ui/cot-dai/page.js`, `ui/cot-dai/altar.js` (Canvas thủ tục), `ui/cot-dai/cot-dai.css`, `tests/cot-dai.test.js`.
+- **Logic (Node, 234/234, thêm 13 bài):**
+  - Dữ liệu mẫu qua `decode`; kho mẫu không chạm `thien-menh.save`.
+  - Lỗ và phiên gắn đúng; phút cộng vào nhiệm vụ.
+  - Chân Thời đúng khung, kể cả khi gieo sau lúc nung hoặc phiên mở ngoài Cốt Đài.
+  - Vết xém dưới 5 phút. Căn cốt theo ngày, Cốt Dư ≤ 2, Hồn văn ≤ 2 mỗi ngày.
+  - Mệnh từ đã Ứng. Khoản thưởng ghi một lần.
+  - Giới hạn gieo và đáp triệu. Khóa nghi thức hỏng. Vết nứt tất định, có trần.
+  - `npm run build` và `npm run check:build` đạt (189 đường dẫn). Không commit `dist/`.
+- **Trình duyệt (Chromium, Playwright, đồng hồ giả):**
+  - 1440×900, dữ liệu mẫu: gieo → nung (lỗ hổ phách, đồng hồ chạy) → tua 30 phút (phiên chuyển sang chờ, xác nhận 25 phút chưa chắc chắn) → Khai Cốt (nứt 卜 có nhánh ngọc Chân Thời) → Hoán Cốt → tải lại vẫn giữ.
+  - Ngày nghỉ hiện Vân Nghỉ. Không có lỗi trang.
+  - Sổ thật: chuyển nguồn và gieo không đổi một byte bản lưu chính. Một phiên thêm đúng một khoản `focus:<id>` cùng cấu trúc, không thêm khóa cấp cao. Game chính mở và tải lại bình thường.
+  - iPhone 13: không cuộn ngang. Nút lật mặt xương chuyển xuống dưới tiêu đề. Chế độ giảm chuyển động bỏ rung, hạt và chữ "Bốc!".
+- **Chưa kiểm:**
+  - Người chơi chưa dùng 5–7 ngày thật, tiêu chí nghiệm thu K1.
+  - Chưa nghe thử âm thanh trên thiết bị.
+  - Chưa đo hiệu năng trên điện thoại thật.
+  - Mỹ thuật là thủ tục tạm, chờ người chơi chốt rồi mới mời ChatGPT làm tài sản (nền đài không chữ, xương hai mặt cùng điểm neo).
