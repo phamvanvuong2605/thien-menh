@@ -324,3 +324,27 @@ test('MD2b: Bạch Cốt Trảo — địa chấn, né khi rình chậm, bắt k
   sim=make();w=sim.wolf;w.status={cotAn:{stacks:1,strong:false,t:5,dur:6}};w.held={by:'trao',ox:0,oy:0};
   const b=detonateMark(sim,w,'bao-cot');assert.equal(b.source,'bao-cot');assert.equal(w.held,null);
 });
+
+test('MD2b.1: Địa Cốt Ma Trảo — quét khép móc sói đi qua vòng trong nhịp chụp, trước nhịp chụp thì không; khống chế chỉ bắt đầu khi khép xong', async () => {
+  const {castTrao}=await import('../game/ma-dao/cot-trao-sim.js');
+  const K=0.62,R=TUNING.tr;
+  const run=(atU)=>{const sim=createSim(3),w=sim.wolf;sim.hero.x=900;sim.hero.y=650/K;w.x=1100;w.y=650/K;w.appear=1;
+    for(let i=0;i<40;i++){step(sim);sim.events.length=0;}
+    sim.wolf.x=1100;sim.wolf.y=650/K;sim.wolf.state='windup';sim.wolf.st=0;
+    assert.ok(castTrao(sim,{x:1100,y:650/K}));const tr=sim.trao;const ev=[];let heldBefore=false;
+    // tua tới nhịp khép
+    while(tr.phase!=='close'){step(sim);ev.push(...sim.events.map(e=>e.type));sim.events.length=0;}
+    while(sim.trao&&sim.trao.phase==='close'){
+      // sói ở giữa vòng tại atU của nhịp khép, ngoài vòng ở các lúc khác
+      const u=tr.pt/R.close;const at=Math.abs(u-atU)<0.06;
+      w.state='windup';w.st=0;w.x=at?1100:1100+(R.catchR+30);w.y=650/K;
+      step(sim);ev.push(...sim.events.map(e=>e.type));sim.events.length=0;
+      if(sim.trao?.phase==='close'&&w.held)heldBefore=true;}
+    return {ev,heldBefore,w};};
+  const late=run(0.7);
+  assert.ok(late.ev.includes('trCatch'),'sói qua vòng ở nửa sau nhịp khép bị móc');
+  assert.equal(late.heldBefore,false,'không khống chế trước khi trảo khép xong');
+  assert.ok(late.w.held,'bị ghì vào lòng trảo');
+  const early=run(0.1);
+  assert.ok(early.ev.includes('trMiss')&&!early.ev.includes('trCatch'),'đi qua trước nhịp chụp thì thoát');
+});

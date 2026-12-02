@@ -735,3 +735,29 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
   - Đốt ngón ghép từ tranh Cốt Lao nên chưa có hốc lòng bàn tay và khớp như bảng khái niệm.
   - Bảng khái niệm có nền giấy, không tách được. Đặc tả tài sản ở `DAC_TA_TAI_SAN.md` mục I.7.
 
+
+## MD2b.1 · Địa Cốt Ma Trảo — Silhouette First
+
+- Nhánh `exp/md2b1-dia-cot-ma-trao` (từ `29f13ed`). PR nháp vào `exp/md2b-bach-cot-trao`, không merge. Bàn giao gốc: bình luận ChatGPT trên PR 16 (MD2b đạt 3/10 Khá, 7/10 Chưa đạt).
+- **Chẩn đoán MD2b:** ở thu phóng gameplay, bàn tay khớp 5 ngón × 3 đốt ghép từ đốt sống Cốt Lao đọc thành các cột sống dựng đứng có khớp cầu. Lỗi nằm ở phương pháp (giải phẫu trước, hình bóng sau), không ở tham số.
+- **Phương pháp mới:** chốt hình bóng bằng khung thử ở thu phóng chuẩn trước, rồi mới dựng renderer. Mọi trảo là cùng một cấu kiện (gai cong Cốt Hoa MD2a.2), xoay quanh gốc cố định. Trồi, mở, chụp, siết, thả, chìm chỉ khác nhau ở góc nghiêng và độ ngập.
+  - Hai **đại trảo** phá đất theo đường chéo: trảo trái ở sau sói, trảo phải ở trước sói. Lòng cong úp vào tâm (trảo phải lật gương). Trảo giữ thế mở nửa đầu nhịp khép rồi chụp gấp, mũi đan nhau trên lưng sói.
+  - **Cốt Ấn:** thêm hai phụ trảo thấp, mập ở hai đường chéo còn lại, khép trễ hơn một nhịp.
+  - **Cường Ấn · Phong Tỏa:** năm móng nhỏ cùng cấu kiện cắm vào khe giữa bốn trảo, phía trước thấp để không vùi mục tiêu. Bỏ lồng giáo Cốt Lao/Cốt Mệnh của MD2b.
+  - Lòng bàn tay ngầm là hố tối nghiêng nối hai gốc trảo. Hồn văn và quầng ngọc lúc nắm hạ khoảng một nửa để sói không bị phủ mờ.
+  - Không thêm tệp ảnh. Renderer `ui/ma-dao/cot-trao.js`. MD2b giữ ở `cot-trao-md2b.js`, đổi bằng **Y**, nút **Cốt Trảo** ở góc đối chiếu, hoặc `?trao=md2b`.
+- **Logic** (`cot-trao-sim.js`, `TUNING.tr`):
+  - **Quét khép:** từ 35% nhịp khép (`sweepFrom`), sói đi qua vòng bắt vẫn bị móc và ghì vào lòng trảo. Khống chế chỉ bắt đầu khi trảo khép xong. Sói đi qua trước nhịp chụp thì thoát.
+  - `snap` 42 → 60: con trỏ đặt trên thân sói dễ kích hoạt đón đầu hơn.
+  - Giữ nguyên địa chấn, né, sát thương, thời gian nắm, Cốt Ấn không bị tiêu và cổng `detonateMark`. Không đổi F1, F2, Cốt Thứ. Hành vi F2 cũ (F2 kích nổ ấn và phá tay đang nắm) vẫn còn.
+- Kiểm thử Node 221/221 (thêm bài MD2b.1: quét khép bắt ở 70% nhịp, không khống chế trước khi khép xong, đi qua ở 10% thì trượt). `check:build` đạt 184 đường dẫn.
+- Chromium:
+  - Khung thử DPR 1 ở thu phóng gameplay: 0 ấn, 1 tầng ấn, Cường Ấn, cùng MD2b đối chiếu. Ảnh ở `design/concepts/ma-dao/cot-trao/md2b1-doi-chieu.webp`.
+  - Chơi thật: Space ghim ấn ba lần, chuột lên sói, R bắt và siết, phím 1 trong lúc nắm, Y đổi về MD2b rồi R bắt lần hai. Không lỗi trang.
+  - iPhone 13: chạm nút ra địa chấn, không cuộn ngang.
+- Hiệu năng (F2 cùng F1, phóng Cốt Thứ liên tục, trảo mỗi 2,3 s; CPU, DPR 1; thời gian vẽ trung vị / p90; hai lượt): không trảo 22,8/25,8 và 24,1/25,6 ms; MD2b.1 22,6/24,6 và 23,6/25,4 ms; MD2b 22,1/25,6 và 23,2/24,7 ms. Chênh lệch nằm trong nhiễu.
+- Chưa làm và giới hạn:
+  - Chưa chỉnh lại độ dễ đọc của cú né. Cảm nhận địa chấn và nhảy né vẫn như MD2b.
+  - Nhịp trồi chỉ 0,16 s nên thế mở chủ yếu đọc được ở nửa đầu nhịp khép. Phụ trảo trồi trễ, gần như không thấy ở nhịp trồi.
+  - Gai Cốt Hoa còn vài vệt khói ngọc ở mép. Nếu cần sắc hơn, xem đặc tả `DAC_TA_TAI_SAN.md` mục I.7.
+  - Chưa có nghiệm thu trực quan của người chơi.

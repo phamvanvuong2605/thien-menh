@@ -69,12 +69,15 @@ export function stepTrao(sim,input,dt){
   tr.pt+=dt;
   if(tr.phase==='rise'){if(tr.pt>=R.rise){tr.phase='close';tr.pt=0;}return;}
   if(tr.phase==='close'){
+    // MD2b.1: trảo quét khép từ vòng mở vào tâm. Sói đi qua vòng bắt trong nhịp chụp (nửa sau) vẫn bị móc vào,
+    // nên điểm đặt đáng tin hơn với mục tiêu đang chạy; khống chế vẫn chỉ bắt đầu khi trảo khép xong.
+    if(alive(w)&&tr.pt>=R.close*R.sweepFrom)tr.minD=Math.min(tr.minD??Infinity,dist(w,tr));
     if(tr.pt<R.close)return;
     // ngón khép lại: bắt nếu sói ở trong lòng bàn tay (kể cả đang vồ giữa không)
     const s=alive(w)?getStatus(w,'cotAn'):null;
     if(s){tr.stacks=Math.max(tr.stacks,s.stacks);tr.strong=tr.strong||s.strong;}
     const r=tr.strong?R.catchRStrong:tr.stacks?R.catchRMark:R.catchR;
-    if(alive(w)&&dist(w,tr)<r&&!w.held){
+    if(alive(w)&&Math.min(dist(w,tr),tr.minD??Infinity)<r&&!w.held){
       tr.phase='hold';tr.pt=0;tr.held=true;
       tr.hold=tr.strong?R.holdStrong:R.hold+R.holdPer*tr.stacks;
       const dmg=R.dmg+R.dmgPer*tr.stacks;

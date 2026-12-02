@@ -56,7 +56,7 @@ export const TUNING={
     ],
     mark:{dur:6,strongDur:7.5,max:3,burstPer:8,burstStrong:24,stun:[0,0.35,0.6,0.85],strongStun:1.3,f1Slow:0.9,resonance:4}},
   // MD2b · Bạch Cốt Trảo
-  tr:{range:440,cd:5.5,snap:42,tremor:0.42,tremorMarked:0.2,rise:0.16,close:0.22,senseDelay:0.1,senseR:38,senseSpeed:75,evadeSpeed:300,evadeDur:0.26,
+  tr:{range:440,cd:5.5,snap:60,sweepFrom:0.35,tremor:0.42,tremorMarked:0.2,rise:0.16,close:0.22,senseDelay:0.1,senseR:38,senseSpeed:75,evadeSpeed:300,evadeDur:0.26,
     catchR:48,catchRMark:56,catchRStrong:68,hold:1.6,holdPer:0.35,holdStrong:3,dmg:10,dmgPer:3,crush:3,crushEvery:0.5,missLinger:0.3,release:0.48},
   wolf:{hp:120,speed:120,windup:0.48,leap:0.3,recover:0.55,damage:13,respawn:3.4},
 };
