@@ -762,3 +762,33 @@ Nhánh `exp/md3a-cot-dai`, tạo từ MD2c.1 (`694e591`). Đây là nguyên mẫ
   - Chưa nghe thử âm thanh trên thiết bị.
   - Chưa đo hiệu năng trên điện thoại thật.
   - Mỹ thuật là thủ tục tạm, chờ người chơi chốt rồi mới mời ChatGPT làm tài sản (nền đài không chữ, xương hai mặt cùng điểm neo).
+
+## MD3a.1 · Cốt Đài Linh Cảnh
+
+Nhánh `exp/md3a1-linh-canh`, tạo từ MD3a (`d41aec3`, PR #21). Mở bằng `/?khac=2`. MD3a (`?khac=1`) được giữ nguyên làm đối chứng; hai trang dùng chung `game/cot-dai.js` và cùng dữ liệu.
+
+- **Ý tưởng:** MD3a là biểu mẫu đặt cạnh một bức tranh. MD3a.1 biến cảnh thành nơi thao tác, còn Linh Quyển chỉ giữ phần chữ cần đọc.
+  - **Thiên Bàn:** một vòng đồng 24 giờ quanh mảnh xương, chia mười hai canh giờ (Tý… Hợi). Mặt trời hoặc trăng chạy theo giờ thật: nửa đêm ở đáy, chính ngọ ở đỉnh. Thời Triệu là chạm hoặc kéo Triệu tinh trên vành, khung Chân Thời hiện thành cung ngọc. Phiên Bế quan hôm nay là cung sáng theo giờ bắt đầu: ngà khi xong, ngọc khi Chân Thời, hổ phách khi đang nung kèm nét đứt tới mốc dự định. Người chơi nhìn thấy cách mình dùng thời gian trong ngày.
+  - **Xương có ánh sáng thật:** lỗ, vết nứt và Chân Văn được vẽ vào bản đồ độ cao. Shader WebGL2 chiếu sáng theo hướng mặt trời trên Thiên Bàn (trăng ở phía đối diện về đêm), nên rãnh khắc có bóng thật. Sáng sớm xương màu ngà lạnh, hoàng hôn ánh cam, đêm ánh trăng lam. Khi nung, lỗ phát sáng hổ phách xuyên qua thân xương. Khi nứt, ánh trắng lọt qua khe rồi tắt, nhánh ngọc phát sáng. Không có WebGL2 thì dùng họa sư 2D của MD3a.
+  - **Giáp Cốt Lục là chuông gió:** bảy mảnh xương treo trên xà, đung đưa. Chạm để xem ngày đó, mỗi ngày ngân một nốt ngũ cung.
+  - **Hoán Cốt kéo màn đêm:** trời tối lại để thấy chòm **Long Cốt**, ba mươi đốt sống rồng. Mỗi ngày đã khắc thắp một đốt, các mốc bậc (Khai, Ngưng, Ngọc, Linh, Huyền Cốt) là sao lớn có tên. Hồn văn là vảy ngọc và vàng quanh các đốt. Hai tinh thể Cốt Dư sáng bên đài.
+  - **Thiên Cơ:** ấn "卜" đầu Linh Quyển nói một câu về bước nên làm tiếp. Câu được suy từ phiên, giờ thật, Triệu tinh và Chướng Triệu còn nợ, và không bao giờ trách người chơi. Bước mở đầu của trang theo Thiên Cơ.
+  - **Nhập định:** ẩn Linh Quyển, chỉ còn cảnh và đồng hồ linh hỏa. Đỉnh lửa trước chân xương cháy lam ngọc khi chờ, bùng hổ phách khi nung. Âm thanh tổng hợp tại chỗ: nứt "bốc", lửa bùng, chuông xương. `?gio=19.5` xem trước cảnh ở giờ khác mà không đổi giờ ghi phiên.
+- **Dữ liệu (đáp phản biện của ChatGPT trên PR #21):**
+  - **Ấn ký, nghi thức v2:** thêm `marks: {ngày: 'c'|'t'|'g'}` chỉ thêm. `c` là ngày đã khắc, `t` là Chân Thời, `g` là Chân Chướng. Căn cốt và Hồn văn lấy hợp của dấu đang quan sát và Ấn ký, nên không giảm khi chi tiết bị cắt (120 ngày/400 phiên) hoặc việc gốc bị xóa. Ấn ký giữ tối đa 3660 ngày. Bản v1 được nâng lên v2 khi đọc (`migrated`), dấu được đóng lại từ dữ liệu còn giữ ở lần ghi đầu. Ấn ký sai định dạng bị coi là hỏng và bản gốc được giữ ở `.hong` như MD3a.
+  - **Chân Thời qua nửa đêm:** `trueTime` so khoảng cách vòng trên đồng hồ 24 giờ, khớp `windowLabel` (đoán 23h45, bắt đầu 00h20 vẫn là Chân Thời).
+  - **Ghi nghi thức giữa các tab:** Linh Cảnh ghi trong khóa Web Locks riêng (`<khóa bản lưu>:cot-dai`), đọc lại bản mới nhất rồi áp thay đổi (`noteStart`, gieo, đáp triệu, đóng Ấn ký). Trang MD3a giữ cách ghi cũ.
+  - Ranh giới không đổi. Dữ liệu mẫu là mặc định, ở tiền tố riêng. Sổ thật chỉ ghi Bế quan qua `engine.apply` + `storage.write`. Schema bản lưu chính không đổi.
+- **Mã:** `game/cot-dai-sky.js` (Thiên Bàn, cung phiên, Thiên Cơ; không DOM), `game/cot-dai.js` (v2, Ấn ký, Chân Thời vòng), `ui/cot-dai/linh-canh/` (`page.js`, `scene.js`, `maps.js`, `bone-gl.js`, `linh-canh.css`). `ui/boot.js` thêm `?khac=2`. `ui/cot-dai/altar.js` chỉ xuất thêm `OUTLINE`.
+- **Logic (Node, 238/238, thêm 4 bài):** Chân Thời qua nửa đêm. Nâng v1 lên v2, đóng Ấn ký, giữ Căn cốt và Hồn văn khi chi tiết và việc bị xóa, từ chối Ấn ký sai. Góc Thiên Bàn và canh giờ, cung phiên theo giờ bắt đầu. Thiên Cơ dẫn đúng bước. `npm run build` và `npm run check:build` đạt (195 đường dẫn). Không commit `dist/`.
+- **Trình duyệt (Chromium headless, Playwright, WebGL2 qua SwiftShader, đồng hồ giả):**
+  - 1440×900, dữ liệu mẫu, đi trọn vòng: chọn mệnh từ, đặt Triệu tinh (nút và chạm vành), gieo (lỗ khoét có bóng), nhóm lửa, tua 32 lần × 50 giây, Khai Cốt (nứt có nhánh ngọc, ấn 卜, cung ngọc trên Thiên Bàn), rồi Hoán Cốt (màn đêm, Long Cốt 5 đốt, bậc Ngưng Cốt). Chụp ở 07h20, 08h30, 14h20, 16h50, 18h40, 20h10 và 21h40 để xem ánh sáng đổi theo giờ.
+  - Sổ thật: bản lưu có nghi thức v1. Mở trang nâng lên v2 và đóng 5 Ấn ký. Mở trang và gieo không đổi một byte bản lưu chính. Một phiên thêm đúng một khoản `focus:<id>` và không thêm khóa cấp cao. Ấn ký hôm nay là `ct`. Game chính mở và tải lại bình thường.
+  - `?khac=1` (MD3a) mở với nghi thức v2 không lỗi. Chế độ giảm chuyển động không có rung, hạt và ấn. iPhone 13 (390×844) không cuộn ngang, Linh Quyển thành tấm dưới đáy. Không có lỗi trang.
+- **Ảnh:** `design/md3a1/` gồm Gieo lúc bình minh, Luyện về đêm, Khai lúc hoàng hôn, Hoán Long Cốt và iPhone 13.
+- **Chưa kiểm:**
+  - Người chơi chưa nghiệm thu, chưa dùng nhiều ngày thật.
+  - Chưa nghe âm thanh trên thiết bị.
+  - Chưa đo khung hình trên điện thoại thật; WebGL chỉ chạy bằng SwiftShader. Bản đồ xương chỉ dựng lại khi dữ liệu đổi, và ánh nung được lượng tử hóa theo 1/60.
+  - Kéo Triệu tinh bằng cảm ứng thật.
+  - Mỹ thuật cảnh vẫn là hình thủ tục tạm. Đặc tả tài sản cho ChatGPT ở `design/md3a1/DAC_TA_MY_THUAT.md`.

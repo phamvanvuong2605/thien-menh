@@ -173,7 +173,7 @@ test('Chướng Triệu chỉ đáp cho hôm nay hoặc hôm qua và cần đã 
 });
 
 test('khóa nghi thức hỏng không chặn trang và bị từ chối khi sai cấu trúc',()=>{
-  assert.deepEqual(CD.readRitual(null),{ritual:CD.freshRitual(),broken:false});
+  assert.deepEqual(CD.readRitual(null),{ritual:CD.freshRitual(),broken:false,migrated:false});
   assert.equal(CD.readRitual('{').broken,true);
   assert.equal(CD.readRitual(JSON.stringify({version:1,days:{'2026-13-40':{at:1,seeds:[]}},starts:{}})).broken,true);
   assert.equal(CD.readRitual(JSON.stringify({version:1,days:{},starts:{'a b':{at:1,day:'2026-12-02',hole:null}}})).broken,true);
@@ -192,4 +192,64 @@ test('hình vết nứt cố định theo dữ liệu, dài theo phút có trầ
   assert.equal(long.branches.filter(b=>b.jade).length,1);
   assert.equal(a.branches.some(b=>b.jade),false);
   assert.equal(CD.windowLabel(0),'23h45–00h45');
+});
+
+// --- MD3a.1 · Linh Cảnh ---
+import * as SKY from '../game/cot-dai-sky.js';
+
+test('Chân Thời khớp khung giờ qua nửa đêm giống windowLabel',()=>{
+  const start=(h,m,hour)=>({at:at(h,m).getTime(),hour,seededAt:at(h,m).getTime()-1});
+  assert.equal(CD.trueTime(start(0,20,23.75)),true,'23h45 đoán, bắt đầu 00h20');
+  assert.equal(CD.trueTime(start(23,50,0)),true,'00h00 đoán, bắt đầu 23h50');
+  assert.equal(CD.trueTime(start(1,0,23.75)),false);
+  assert.equal(CD.trueTime(start(19,0,19.25)),true);
+  assert.equal(CD.trueTime(start(18,59,19.25)),false);
+});
+
+test('nghi thức v1 được nâng lên v2, Ấn ký giữ Căn cốt khi chi tiết bị cắt hoặc việc bị xóa',()=>{
+  const w=world();
+  w.sow({tasks:['t-1'],hour:19,obstacle:'delay',answer:'five'},at(8));
+  w.session(30,at(19,5),'t-1');
+  w.r=CD.judge(w.r,'2026-12-02','met',at(21));
+  const v1={version:1,days:w.r.days,starts:w.r.starts};
+  const up=CD.readRitual(JSON.stringify(v1));
+  assert.equal(up.migrated,true);assert.equal(up.broken,false);
+  assert.equal(CD.validRitual(up.ritual),true);
+  const sealed=CD.sealMarks(up.ritual,w.s);
+  assert.deepEqual(sealed.marks,{'2026-12-02':'ctg'});
+  assert.equal(CD.sealMarks(sealed,w.s),sealed,'không có dấu mới thì giữ nguyên đối tượng');
+  // Cắt toàn bộ chi tiết nghi thức và bỏ khoản thưởng: Ấn ký vẫn giữ ngày và Chân Văn.
+  const bare={...sealed,days:{},starts:{}};
+  const empty={...w.s,grants:{},tasks:[]};
+  const g=CD.growthOf(empty,bare,at(22));
+  assert.equal(g.canCot,1);assert.equal(g.honVan,2);
+  assert.equal(CD.readRitual(JSON.stringify({...sealed,marks:{'2026-12-02':'x'}})).broken,true);
+  assert.equal(CD.readRitual(JSON.stringify({version:1,days:{},starts:{},marks:{}})).broken,true);
+});
+
+test('Thiên Bàn: góc và canh giờ, cung phiên theo giờ bắt đầu',()=>{
+  assert.equal(SKY.hourAt(SKY.dialAngle(19.25)),19.25);
+  assert.equal(SKY.hourAt(SKY.dialAngle(0)),0);
+  assert.ok(Math.abs(Math.sin(SKY.dialAngle(12))+1)<1e-9,'chính ngọ ở đỉnh');
+  assert.equal(SKY.shichenOf(23.5).name,'Tý');assert.equal(SKY.shichenOf(0.5).name,'Tý');
+  assert.equal(SKY.shichenOf(12).name,'Ngọ');assert.equal(SKY.shichenOf(18).name,'Dậu');
+  const w=world();
+  w.sow({tasks:['t-1'],hour:19},at(8));
+  w.session(30,at(19,5),'t-1');
+  const {arcs,unplaced}=SKY.daySessions(w.s,w.r,'2026-12-02',at(22));
+  assert.equal(unplaced,0);assert.equal(arcs.length,1);
+  assert.ok(Math.abs(arcs[0].from-(19+5/60))<1e-6);assert.ok(Math.abs(arcs[0].to-arcs[0].from-0.5)<1e-6);
+  assert.equal(arcs[0].trueTime,true);
+});
+
+test('Thiên Cơ dẫn đúng bước theo trạng thái',()=>{
+  const w=world();
+  assert.equal(SKY.guide(w.s,w.r,at(8)).step,'gieo');
+  w.sow({tasks:['t-1'],hour:19,obstacle:'tired',answer:'pause'},at(8));
+  assert.equal(SKY.guide(w.s,w.r,at(10)).step,'luyen');
+  assert.match(SKY.guide(w.s,w.r,at(19,10)).line,/Triệu tinh đang sáng/);
+  w.session(30,at(19,10),'t-1');
+  assert.equal(SKY.guide(w.s,w.r,at(20)).step,'khai','tối có Chướng Triệu chưa đáp');
+  w.r=CD.judge(w.r,'2026-12-02','calm',at(20));
+  assert.equal(SKY.guide(w.s,w.r,at(20)).step,'hoan');
 });

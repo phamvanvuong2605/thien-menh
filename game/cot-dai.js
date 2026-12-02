@@ -8,10 +8,13 @@
 import {available,current,dayDate,isRest,safeId,shiftDay,smallText,today,validDay} from './tasks.js';
 
 export const RITUAL_KEY='thien-menh.cot-dai';
-export const RITUAL_VERSION=1;
+export const RITUAL_VERSION=2;
 export const MAX_SEEDS=3;
 export const MAX_HOLES=6;
-const KEEP_DAYS=120,KEEP_STARTS=400;
+const KEEP_DAYS=120,KEEP_STARTS=400,KEEP_MARKS=3660;
+// Ấn ký (v2): sổ đóng dấu chỉ thêm, giữ ngày đã khắc và Chân Văn sau khi chi tiết cũ bị cắt tỉa
+// hoặc việc gốc bị xóa. 'c' = ngày đã khắc, 't' = Chân Thời, 'g' = Chân Chướng.
+const MARK=/^c?t?g?$/;
 // Chân Thời: bắt đầu từ 15 phút trước đến 45 phút sau giờ đã đoán.
 export const TIME_EARLY=15,TIME_LATE=45;
 
@@ -50,7 +53,7 @@ const int=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
 const timestamp=n=>int(n,1,8640000000000000);
 const hourValue=h=>h===null||(typeof h==='number'&&Number.isInteger(h*4)&&h>=0&&h<24);
 
-export const freshRitual=()=>({version:RITUAL_VERSION,days:{},starts:{}});
+export const freshRitual=()=>({version:RITUAL_VERSION,days:{},starts:{},marks:{}});
 
 function validSeedDay(day,row){
   return validDay(day)&&object(row)&&timestamp(row.at)&&
@@ -67,26 +70,36 @@ function validStart(id,row){
     (row.hole===null||safeId(row.hole))&&hourValue(row.hour??null)&&
     (row.seededAt===undefined||timestamp(row.seededAt));
 }
-export function validRitual(r){
-  return object(r)&&r.version===RITUAL_VERSION&&object(r.days)&&object(r.starts)&&
+function validBody(r){
+  return object(r.days)&&object(r.starts)&&
     Object.keys(r.days).length<=KEEP_DAYS+2&&Object.keys(r.starts).length<=KEEP_STARTS+2&&
     Object.entries(r.days).every(([day,row])=>validSeedDay(day,row))&&
     Object.entries(r.starts).every(([id,row])=>validStart(id,row));
 }
-// Đọc khóa riêng. Dữ liệu hỏng không chặn trang: trả nghi thức mới và báo `broken` để giữ bản gốc.
+const validMarks=m=>object(m)&&Object.keys(m).length<=KEEP_MARKS+2&&
+  Object.entries(m).every(([day,v])=>validDay(day)&&typeof v==='string'&&v.length>0&&MARK.test(v));
+export function validRitual(r){
+  return object(r)&&r.version===RITUAL_VERSION&&validBody(r)&&validMarks(r.marks);
+}
+// Đọc khóa riêng. Bản v1 (MD3a) được nâng lên v2 với sổ Ấn ký rỗng; dấu sẽ được đóng lại từ dữ liệu còn giữ.
+// Dữ liệu hỏng không chặn trang: trả nghi thức mới và báo `broken` để giữ bản gốc.
 export function readRitual(raw){
-  if(raw===null||raw===undefined)return {ritual:freshRitual(),broken:false};
+  if(raw===null||raw===undefined)return {ritual:freshRitual(),broken:false,migrated:false};
   try{
     const r=JSON.parse(raw);
-    if(validRitual(r))return {ritual:r,broken:false};
+    if(validRitual(r))return {ritual:r,broken:false,migrated:false};
+    if(object(r)&&r.version===1&&validBody(r)&&r.marks===undefined)
+      return {ritual:{version:RITUAL_VERSION,days:r.days,starts:r.starts,marks:{}},broken:false,migrated:true};
   }catch{}
-  return {ritual:freshRitual(),broken:true};
+  return {ritual:freshRitual(),broken:true,migrated:false};
 }
 function prune(r){
   const days=Object.keys(r.days).sort();
   for(const day of days.slice(0,Math.max(0,days.length-KEEP_DAYS)))delete r.days[day];
   const starts=Object.entries(r.starts).sort((a,b)=>a[1].at-b[1].at);
   for(const [id] of starts.slice(0,Math.max(0,starts.length-KEEP_STARTS)))delete r.starts[id];
+  const marks=Object.keys(r.marks??{}).sort();
+  for(const day of marks.slice(0,Math.max(0,marks.length-KEEP_MARKS)))delete r.marks[day];
   return r;
 }
 
@@ -138,7 +151,9 @@ export function judge(ritual,day,verdict,d=new Date()){
 export function trueTime(start){
   if(!start||start.hour===null||start.hour===undefined||!start.seededAt||start.seededAt>start.at)return false;
   const at=new Date(start.at),clock=at.getHours()*60+at.getMinutes(),target=start.hour*60;
-  return clock>=target-TIME_EARLY&&clock<=target+TIME_LATE;
+  // Khoảng cách vòng trên mặt đồng hồ 24 giờ, để khung giờ qua nửa đêm khớp với windowLabel.
+  const diff=((clock-target)%1440+2160)%1440-720;
+  return diff>=-TIME_EARLY&&diff<=TIME_LATE;
 }
 export const hourLabel=h=>String(Math.floor(h)).padStart(2,'0')+'h'+String(Math.round(h%1*60)).padStart(2,'0');
 export function windowLabel(h){
@@ -208,14 +223,43 @@ export function tierOf(days){
   return {index:i,...TIERS[i],next:TIERS[i+1]??null};
 }
 // Hoán Cốt: sức mạnh tích lũy suy ra từ dữ liệu, tính lại mỗi lần.
+// Dấu quan sát được từ dữ liệu đang còn: {ngày: 'c'|'ct'|...}.
+function observedMarks(s,ritual){
+  const out={};
+  const add=(day,flag)=>{if(!(out[day]??'').includes(flag))out[day]=order((out[day]??'')+flag);};
+  const live=carvedDays(s,ritual);
+  for(const day of live)add(day,'c');
+  for(const day of new Set([...live,...Object.keys(ritual.days)])){
+    const bone=boneOf(s,ritual,day);
+    if(bone.chanThoi)add(day,'t');
+    if(bone.chanChuong)add(day,'g');
+  }
+  return out;
+}
+const order=v=>['c','t','g'].filter(f=>v.includes(f)).join('');
+// Đóng Ấn ký: hợp dấu đang quan sát vào sổ chỉ thêm. Trả lại chính `ritual` nếu không có dấu mới.
+export function sealMarks(ritual,s){
+  const seen=observedMarks(s,ritual);
+  let next=null;
+  for(const [day,flags] of Object.entries(seen)){
+    const old=ritual.marks?.[day]??'',merged=order(old+flags);
+    if(merged===old)continue;
+    next??=structuredClone(ritual);
+    next.marks??={};
+    next.marks[day]=merged;
+  }
+  return next?prune(next):ritual;
+}
 export function growthOf(s,ritual,d=new Date()){
-  const days=[...carvedDays(s,ritual)].sort();
+  const seen=observedMarks(s,ritual);
+  const all={...ritual.marks};
+  for(const [day,flags] of Object.entries(seen))all[day]=order((all[day]??'')+flags);
+  const days=Object.keys(all).filter(day=>all[day].includes('c')).sort();
   let honVan=0;
   const lines=[];
-  for(const day of new Set([...days,...Object.keys(ritual.days)])){
-    const bone=boneOf(s,ritual,day);
-    if(bone.chanThoi){honVan++;lines.push({day,kind:'thoi'});}
-    if(bone.chanChuong){honVan++;lines.push({day,kind:'chuong'});}
+  for(const day of Object.keys(all).sort()){
+    if(all[day].includes('t')){honVan++;lines.push({day,kind:'thoi'});}
+    if(all[day].includes('g')){honVan++;lines.push({day,kind:'chuong'});}
   }
   lines.sort((a,b)=>a.day.localeCompare(b.day));
   const todayBone=boneOf(s,ritual,today(d));

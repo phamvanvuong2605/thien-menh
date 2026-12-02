@@ -5,7 +5,7 @@ import {crackShape,glyphStrokes,hash,random} from '../../game/cot-dai.js';
 // Đường viền xương bả vai đã gọt (tọa độ chuẩn hóa, cao 1): bản rộng phía trên, cổ xương ở dưới cắm vào đài sen.
 const RAW=[[-0.34,-0.43],[-0.19,-0.49],[0.0,-0.46],[0.19,-0.50],[0.35,-0.43],[0.40,-0.26],[0.36,-0.06],[0.30,0.12],[0.20,0.27],[0.11,0.36],[0.09,0.44],[0.12,0.50],[-0.12,0.50],[-0.09,0.44],[-0.11,0.36],[-0.22,0.25],[-0.32,0.08],[-0.38,-0.12],[-0.40,-0.30]];
 // Chia nhỏ và rung mép để thành mép xương mẻ tự nhiên (cố định, không đổi theo khung hình).
-const OUTLINE=(()=>{
+export const OUTLINE=(()=>{
   const rand=random(31),out=[];
   RAW.forEach((p,i)=>{
     const q=RAW[(i+1)%RAW.length];
