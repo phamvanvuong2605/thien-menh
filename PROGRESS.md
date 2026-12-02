@@ -694,3 +694,32 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
   - Gai cong tách từ tranh Cốt Hoa có vài vệt khói ngọc mờ còn dính ở mép.
   - Cốt Hoa vẫn ghép từ hai đại gai và tranh mũi, chưa có bộ gai riêng.
 
+
+## MD2c.1 · Củng cố nền Cốt đạo (Bạo Cốt ổn định)
+
+Nhánh `exp/md2c1-cot-dao-stable`, tạo từ MD2a.2 (`9d88270`). Đây là bước củng cố sau nghiệm thu MD2c (9/10; Trảo Bạo chưa đạt). Không cân bằng lại, không đổi mỹ thuật.
+
+- **Cách tích hợp:** chuyển chọn lọc theo tệp từ `b94b73e` thay vì cherry-pick, vì commit đó dựa trên MD2b.2 và mọi xung đột đều nằm ở phần Ma Trảo. Lấy nguyên `bao-cot-sim.js` và `bao-cot.js`, cùng `detonateMark` và `takeCotDu` trong `cot-thu-sim.js`. Hai tệp `md1-sim.js` và `md1.js` chỉ nhận các điểm nối của Bạo Cốt.
+- **Gỡ khỏi bản mặc định:**
+  - Ma Trảo: `cot-trao*`, `TUNING.tr`, `stepTrao`, nút R/Y, tư thế né và bị nắm của sói.
+  - Trảo Bạo: `traoMult`, `traoStun`, nhãn và hitstop riêng, điều kiện `w.held`.
+  - Nhánh `e.held` trong `detonateMark`.
+  - Nguyên mẫu đầy đủ vẫn ở PR #19.
+- **Giữ nguyên thông số:** Dẫn Bạo, Chân Bạo, Khiên Cốt, Hấp Cốt/Cốt Dư, F2 nén ấn và phím G đối chiếu giữ đúng thông số MD2c. F1, F2, Cốt Thứ, Khởi Cốt và bản đồ không đổi.
+- **Logic (Node, 221/221):**
+  - Đã chuyển bài kiểm thử MD2c sang, bỏ phần Trảo Bạo.
+  - Bài mới: vòng liên chiêu không có F2. E gieo ấn → F nổ → Cốt Dư → E phóng tầng ≥ 2 và gieo lại ấn. Sau đó F2 thật chém trúng chỉ nén ấn (`baoFeed`), không sinh `ctBurst`.
+  - `npm run build` và `npm run check:build` đạt.
+- **Trình duyệt (Chromium, 1280×760):**
+  - Không có nút Ma Trảo.
+  - E→F gây 8 sát thương, có Cốt Dư.
+  - Giữ F: sói ở trạng thái `dragged`, nhãn "Khiên Cốt · buông để nổ", bị kéo 138 px rồi nổ 55.
+  - Bấm F bằng bàn phím thật khi nút sáng "Cộng hưởng!": 5/5 lần ra Chân Bạo (26 = 16 × 1,6, lệch đỉnh nhịp ≤ 0,025 s).
+  - Cốt Dư 2 → Cốt Thứ phóng tầng 2.
+  - F2 thật nén ấn từ 1 lên 2.
+  - Không có lỗi trang.
+  - iPhone 13: nhãn "Chưa có ấn", không cuộn ngang.
+- **Chưa kiểm:**
+  - Người chơi chưa nghiệm thu.
+  - Không tạo ảnh hay video mới.
+  - Chưa đo lại hiệu năng; phần kết xuất giống MD2c, đã đo ở PR #19.

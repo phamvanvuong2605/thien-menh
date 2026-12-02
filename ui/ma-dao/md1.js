@@ -4,6 +4,9 @@ import {createSim,step,castSummon,dismissAll,summonPoint,aliveOf,ARENA,TUNING,DT
 import {createCotThu} from './cot-thu.js';
 import {createNguCot,setCotThuArt} from './cot-thu-than-niem.js';
 import {loadCotThuArt} from './cot-thu-art.js';
+import {createBao} from './bao-cot.js';
+import {baoReady,markResonance} from '../../game/ma-dao/bao-cot-sim.js';
+import {getStatus} from '../../game/ma-dao/cot-thu-sim.js';
 import {createF2Painter,paintF2Glow,paintBoneVortex,paintSummonPillar} from './f2.js';
 import {paintSoldier,paintSoldierShadow,paintSoldierGlow,drawBoneBlade,palette,SHADOW} from './bone-paint.js';
 
@@ -58,6 +61,8 @@ function mountUI(){
   .md-skill[aria-disabled=true]{opacity:.55}
   .md-dev{position:absolute;right:16px;bottom:16px;display:grid;grid-template-columns:repeat(2,auto);gap:5px;pointer-events:auto}
   .md-mini{min-width:0;padding:4px 22px 4px 8px;font-size:11.5px}.md-mini small{font-size:10px}.md-mini kbd{top:4px;right:6px;font-size:10px}
+  .md-bao{border-color:rgba(235,250,240,.95);background:linear-gradient(180deg,rgba(34,52,44,.9),rgba(12,20,16,.82))}
+  .md-bao.md-res{box-shadow:0 0 0 2px rgba(225,255,244,.75),0 0 18px rgba(120,245,195,.55)}
   .md-f2{border-color:rgba(150,240,200,.7)}
   .md-thu{border-color:rgba(230,215,170,.85);background:linear-gradient(180deg,rgba(30,44,38,.85),rgba(10,18,16,.8))}
   .md-help{position:absolute;right:16px;top:14px;max-width:300px;padding:8px 12px;background:var(--fog);border-radius:4px;font-size:12px;line-height:1.55;color:#cbd8d1;pointer-events:auto}
@@ -73,10 +78,11 @@ function mountUI(){
   const hud=document.createElement('div');hud.className='md-hud';
   hud.innerHTML=`
    <div class="md-title"><b>U Cốt Lâm · Bạch Cốt Khai Sinh</b><small>Bài thử Ma đạo MD1 · chỉ dùng bộ nhớ, không ghi vào tiến trình</small></div>
-   <div class="md-help" role="note">Lướt: WASD, phím mũi tên hoặc chạm vào mặt đất.<br>E/Space: Cốt Thứ — nhấn: Cốt Châm (ghim, cắt thế vồ) · giữ: Cốt Lao (xuyên, đẩy lùi) · giữ lâu: Cốt Mệnh (phá không, Cường Ấn). Chuột để ngắm. F2 chém trúng Cốt Ấn: Nổ Cốt<br>1: Khởi Cốt F1 · 3: Bạch Cốt Tướng F2 · 2: Tán Cốt<br>T: chậm ×0,25 · P: tạm dừng · H: đổi tạo hình · C: thi pháp mới/cũ · M: Cốt Tướng MD1e/MD1d · V: Cốt Thứ MD2a.1/MD2a<br><a href="/">Về Thiên Mệnh</a></div>
+   <div class="md-help" role="note">Lướt: WASD, phím mũi tên hoặc chạm vào mặt đất.<br>E/Space: Cốt Thứ — nhấn: Cốt Châm (ghim, cắt thế vồ) · giữ: Cốt Lao (xuyên, đẩy lùi) · giữ lâu: Cốt Mệnh (phá không, Cường Ấn). Chuột để ngắm.<br>F: Bạo Cốt — nhấn: nổ ấn (đúng lúc vòng co chạm ấn: Chân Bạo) · giữ: kéo sói theo con trỏ, buông thì nổ. Xương trở về tụ sẵn Cốt Thứ kế tiếp. F2 chém trúng ấn: nén thêm tầng (G: F2 nổ ấn như cũ)<br>1: Khởi Cốt F1 · 3: Bạch Cốt Tướng F2 · 2: Tán Cốt<br>T: chậm ×0,25 · P: tạm dừng · H: đổi tạo hình · C: thi pháp mới/cũ · M: Cốt Tướng MD1e/MD1d · V: Cốt Thứ MD2a.1/MD2a<br><a href="/">Về Thiên Mệnh</a></div>
    <div class="md-phase" aria-live="polite"></div>
    <div class="md-vital"><span>Bạch Cốt Đạo Nhân</span><div class="md-bar"><i data-hp></i></div></div>
    <div class="md-skills">
+     <button class="md-skill md-bao" data-act="bao"><kbd>F</kbd>Bạo Cốt<small data-bao>Nhấn nổ · giữ kéo</small><i class="cd"></i></button>
      <button class="md-skill md-thu" data-act="thu"><kbd>E</kbd>Cốt Thứ<small data-thu>Nhấn · giữ để tụ</small><i class="cd"></i></button>
      <button class="md-skill" data-act="summon"><kbd>1</kbd>Khởi Cốt<small data-count>Cốt binh 0/3</small><i class="cd"></i></button>
      <button class="md-skill md-f2" data-act="summon2"><kbd>3</kbd>Cốt Tướng<small data-count2>F2 0/1</small><i class="cd"></i></button>
@@ -85,6 +91,7 @@ function mountUI(){
    <div class="md-dev" aria-label="Đối chiếu">
      <button class="md-skill md-mini" data-act="art"><kbd>B</kbd>Mỹ thuật<small data-art>MD2a.2</small></button>
      <button class="md-skill md-mini" data-act="thumode"><kbd>V</kbd>Cốt Thứ<small data-thumode>MD2a.1</small></button>
+     <button class="md-skill md-mini" data-act="baomode"><kbd>G</kbd>Nổ ấn<small data-baomode>Bạo Cốt</small></button>
      <button class="md-skill md-mini" data-act="f2mode"><kbd>M</kbd>Cốt Tướng<small data-f2mode>MD1e</small></button>
      <button class="md-skill md-mini" data-act="slow"><kbd>T</kbd>Chậm<small data-slow>×1</small></button>
      <button class="md-skill md-mini" data-act="hero"><kbd>H</kbd>Tạo hình<small data-hero>P1</small></button>
@@ -146,6 +153,11 @@ export async function startMD1(){
   const thu=createCotThu(fxHooks),ngu=createNguCot(fxHooks);
   // MD2a.2: tranh Cốt Thứ (B hoặc ?art=thu để về mỹ thuật thủ tục MD2a.1)
   const ctArt=await loadCotThuArt();ctArt.on=params.get('art')!=='thu';setCotThuArt(ctArt);
+  // MD2c Bạo Cốt: F nhấn = Dẫn Bạo, giữ = Khiên Cốt. G (hoặc ?bao=f2): F2 nổ ấn như MD2a để đối chiếu.
+  const bao=createBao({...fxHooks,art:ctArt});let baoHeld=false,baoPress=false;
+  if(params.get('bao')==='f2')sim.baoMode='f2';
+  const toggleBaoMode=()=>{sim.baoMode=sim.baoMode==='f2'?undefined:'f2';hud.querySelector('[data-baomode]').textContent=sim.baoMode==='f2'?'F2 cũ':'Bạo Cốt';};
+  hud.querySelector('[data-baomode]').textContent=sim.baoMode==='f2'?'F2 cũ':'Bạo Cốt';
   const artLabel=()=>ctArt.on?'MD2a.2':'MD2a.1';
   const toggleArt=()=>{ctArt.on=!ctArt.on;hud.querySelector('[data-art]').textContent=artLabel();};
   if(params.get('thu')==='md2a')sim.thuMode='md2a';
@@ -166,14 +178,16 @@ export async function startMD1(){
     if(k==='v'){toggleThu();}
     if(k==='b'){toggleArt();}
     if(k==='m'){toggleF2();}
+    if(k==='f'){if(!e.repeat){baoHeld=true;baoPress=true;}}
+    if(k==='g'){toggleBaoMode();}
     if(k==='t'){toggleSlow();}
     if(k==='p'){paused=!paused;}
     if(k==='c'){toggleCast();}
     if(k==='h'){setHero(HERO_ORDER[(HERO_ORDER.indexOf(heroKey)+1)%HERO_ORDER.length]);}
     if(k==='escape'){location.href='/';}
   });
-  addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys.delete(k);if(k==='e'||k===' ')thuHeld=false;});
-  addEventListener('blur',()=>{keys.clear();thuHeld=false;});
+  addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys.delete(k);if(k==='e'||k===' ')thuHeld=false;if(k==='f')baoHeld=false;});
+  addEventListener('blur',()=>{keys.clear();thuHeld=false;baoHeld=false;});
   let thuHeld=false,thuLatch=false,thuPress=false,aimWorld=null,aimAt=0,aimScreen=null;
   // Ngắm theo vị trí con trỏ trên màn hình, quy đổi sang thế giới ở từng bước để camera trôi không làm lệch hướng ngắm.
   // Con trỏ thường đặt lên thân mục tiêu (cao ~30) nên điểm đất được hạ xuống tương ứng.
@@ -190,8 +204,11 @@ export async function startMD1(){
   {const tb=hud.querySelector('[data-act=thu]');
     tb.addEventListener('pointerdown',e=>{thuHeld=true;thuLatch=true;thuPress=true;try{tb.setPointerCapture?.(e.pointerId);}catch{}e.preventDefault();});
     for(const ev of ['pointerup','pointercancel','lostpointercapture'])tb.addEventListener(ev,()=>{thuHeld=false;});}
+  {const bb=hud.querySelector('[data-act=bao]');
+    bb.addEventListener('pointerdown',e=>{baoHeld=true;baoPress=true;try{bb.setPointerCapture?.(e.pointerId);}catch{}e.preventDefault();});
+    for(const ev of ['pointerup','pointercancel','lostpointercapture'])bb.addEventListener(ev,()=>{baoHeld=false;});}
   hud.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{
-    const a=b.dataset.act;if(a==='summon')pending.summon=true;if(a==='summon2')pending.summon2=true;if(a==='f2mode')toggleF2();if(a==='dismiss')pending.dismiss=true;if(a==='slow')toggleSlow();if(a==='castmode')toggleCast();if(a==='thumode')toggleThu();if(a==='art')toggleArt();if(a==='hero')setHero(HERO_ORDER[(HERO_ORDER.indexOf(heroKey)+1)%HERO_ORDER.length]);b.blur();}));
+    const a=b.dataset.act;if(a==='summon')pending.summon=true;if(a==='summon2')pending.summon2=true;if(a==='f2mode')toggleF2();if(a==='baomode')toggleBaoMode();if(a==='dismiss')pending.dismiss=true;if(a==='slow')toggleSlow();if(a==='castmode')toggleCast();if(a==='thumode')toggleThu();if(a==='art')toggleArt();if(a==='hero')setHero(HERO_ORDER[(HERO_ORDER.indexOf(heroKey)+1)%HERO_ORDER.length]);b.blur();}));
   canvas.addEventListener('pointerdown',e=>{
     const p=screenToWorld(e.clientX,e.clientY);goto=p;
     fxp.add({kind:'ping',x:p.x,y:p.y,z:0,life:0.6});
@@ -213,8 +230,10 @@ export async function startMD1(){
     if(e.type.startsWith('ct')||e.type==='wolfDown'||e.type==='wolfBack'){
       if(e.type==='ctHit')e.mir=Math.cos(sim.wolf.face)>0?-1:1;
       ngu.onEvent(e,sim);
+      if(e.type==='ctBurst')bao.onEvent(e,sim);
       if(e.type.startsWith('ct'))return;
     }
+    if(e.type.startsWith('bao')){bao.onEvent(e,sim);return;}
     if(e.type.startsWith('thu')||e.type==='wolfDown'||e.type==='wolfBack'){
       if(e.type==='thuHit')e.mir=Math.cos(sim.wolf.face)>0?-1:1;
       if(e.type==='thuFire'){recoil=1;view.facing=Math.cos(e.ang)<0?-1:1;}
@@ -376,6 +395,16 @@ export async function startMD1(){
     if(thuEnd!=null){const u=(sim.t-thuEnd)/0.2;if(u<1)return {a:'P6',b:'P1',p:u,t:-1};thuEnd=null;}
     return null;
   }
+  // Bạo Cốt: dẫn = P1→P5, kéo = giữ P5 (tay thu về), nổ = bật P6 rồi về P1
+  let baoEnd=null,baoWas=false;
+  function baoPhase(){
+    const b=sim.hero.bao,V=HEROES[heroKey];if(!V.poses.P5||!V.poses.P6)return null;
+    if(b){baoWas=true;baoEnd=null;const w=sim.wolf;if(w)view.facing=w.x<sim.hero.x?-1:1;
+      return b.t<0.08?{a:'P1',b:'P5',p:b.t/0.08,t:-1}:{a:'P5',b:'P5',p:0,t:-1};}
+    if(baoWas){baoEnd=sim.t;baoWas=false;}
+    if(baoEnd!=null){const u=(sim.t-baoEnd);if(u<0.05)return {a:'P5',b:'P6',p:u/0.05,t:-1};if(u<0.2)return {a:'P6',b:'P6',p:0,t:-1};if(u<0.4)return {a:'P6',b:'P1',p:(u-0.2)/0.2,t:-1};baoEnd=null;}
+    return null;
+  }
   function castPhase(){
     if(!castAnim)return null;
     const t=sim.t-castAnim.t0;
@@ -430,7 +459,7 @@ export async function startMD1(){
     if(castAnim&&castAnim.abort==null&&sim.t-castAnim.t0>TUNING.hero.castTime&&Math.hypot(h.vx,h.vy*K)>30){
       const ph=castPhase();castAnim.abort=sim.t;castAnim.abortFrom=ph?(ph.p>0.5?ph.b:ph.a):'P1';}
     // MD2a.1: Đạo Nhân giữ P1 khi ngự cốt; chỉ bản đối chiếu MD2a còn mượn P5/P6
-    const ph=castPhase()??(sim.thuMode==='md2a'&&castMode==='moi'&&HEROES[heroKey].poses.P6?thuPhase():null);
+    const ph=castPhase()??baoPhase()??(sim.thuMode==='md2a'&&castMode==='moi'&&HEROES[heroKey].poses.P6?thuPhase():null);
     const wa=ph?(1-smooth(ph.p)):1,wb=1-wa;
     const keyA=ph?ph.a:'P1',keyB=ph?ph.b:'P1';
     const legacyLift=castMode==='cu'&&h.cast?6*Math.sin(Math.PI*clamp(h.cast.t/TUNING.hero.castTime,0,1)):0;
@@ -516,7 +545,7 @@ export async function startMD1(){
     const w=sim.wolf;
     let img=0,frame=0;
     if(w.state==='dead'){img=2;frame=w.st<0.22?6:7;}
-    else if(w.state==='hurt'){img=2;frame=4;}
+    else if(w.state==='hurt'||w.state==='dragged'){img=2;frame=4;}
     else if(w.state==='windup'){img=1;frame=4;}
     else if(w.state==='leap'){img=1;frame=5;}
     else if(w.state==='recover'){img=1;frame=w.st<0.25?6:7;}
@@ -642,6 +671,7 @@ export async function startMD1(){
         if(pending.summon2){input.summon2=true;pending.summon2=false;}
         if(sim.thuMode==='md2a'){input.thuDown=thuHeld||thuLatch;if(sim.hero.thu)thuLatch=false;}
         else{input.ctDown=thuHeld;input.ctPress=thuPress;thuPress=false;thuLatch=false;}
+        input.baoPress=baoPress;input.baoDown=baoHeld;baoPress=false;
         if(aimAt&&performance.now()-aimAt<4000)input.aim=aimNow();
         step(sim,input);
         for(const e of sim.events)onEvent(e);sim.events.length=0;
@@ -706,19 +736,20 @@ export async function startMD1(){
     const actors=[{y:sim.hero.y,draw:()=>drawHero(t)},{y:sim.wolf.y,draw:()=>{drawWolf(t);thu.drawEmbedded(ctx,sim,t);ngu.drawEmbedded(ctx,sim,t);}}];
     if(sim.hero.ct)actors.push({y:sim.hero.ct.ay+0.5,draw:()=>ngu.drawCharge(ctx,sim,t)});
     for(const a of ngu.actors(ctx,sim,t))actors.push(a);
+    for(const a of bao.actors(ctx,sim,t))actors.push(a);
     const glows=[];
     for(const s of sim.soldiers)actors.push({y:s.y,draw:()=>{
       if(s.kind==='f2'){paintBoneVortex(ctx,s,t,false);const info=f2p.draw(ctx,s,{t,dt:timeScale*dt,zoom:cam.zoom,dpr,mode:f2Mode});paintBoneVortex(ctx,s,t,true);f2Glows.push([s,info]);f2Phases(s);}
       else glows.push([s,drawSoldierLit(s,t,dt)]);}});
     const f2Glows=[];
     drawParticles(t,'back');
-    thu.drawAim(ctx,sim,t);ngu.drawGround(ctx,sim,t);
+    thu.drawAim(ctx,sim,t);ngu.drawGround(ctx,sim,t);bao.drawGround(ctx,sim,t);
     actors.sort((a,b)=>a.y-b.y).forEach(a=>a.draw());
     thu.drawWorld(ctx,sim,t,dt);thu.drawForming(ctx,sim,heroHand,t);ngu.drawWorld(ctx,sim,t,timeScale*dt*(hitstop>0||paused?0:1));
     updateTrails();drawTrails();
     ctx.save();ctx.globalCompositeOperation='lighter';drawParticles(t,'add');ctx.restore();
     for(const [s,info] of glows)paintSoldierGlow(ctx,s,info,{t});
-    thu.drawAdd(ctx,sim,t);thu.drawFormingGlow(ctx,sim,t);ngu.drawAdd(ctx,sim,t,timeScale*dt*(hitstop>0||paused?0:1));
+    bao.drawAdd(ctx,sim,t,timeScale*dt*(paused?0:1));thu.drawAdd(ctx,sim,t);thu.drawFormingGlow(ctx,sim,t);ngu.drawAdd(ctx,sim,t,timeScale*dt*(hitstop>0||paused?0:1));
     for(const [s,info] of f2Glows){paintSummonPillar(ctx,s,t);paintF2Glow(ctx,s,info,t);}
     // hồn hỏa thoát ra khi tan rã
     ctx.save();ctx.globalCompositeOperation='lighter';
@@ -755,6 +786,7 @@ export async function startMD1(){
   }
 
   const hpBar=hud.querySelector('[data-hp]'),countEl=hud.querySelector('[data-count]'),summonBtn=hud.querySelector('[data-act=summon]'),cd=summonBtn.querySelector('.cd');
+  const bBtn=hud.querySelector('[data-act=bao]'),bLbl=hud.querySelector('[data-bao]'),bCd=bBtn.querySelector('.cd');
   const thuBtn=hud.querySelector('[data-act=thu]'),thuLbl=hud.querySelector('[data-thu]'),thuCd=thuBtn.querySelector('.cd');
   const summon2=hud.querySelector('[data-act=summon2]'),count2=hud.querySelector('[data-count2]'),cd2=summon2.querySelector('.cd');
   function updateHUD(){
@@ -762,6 +794,10 @@ export async function startMD1(){
     hpBar.style.width=(h.hp/TUNING.hero.hp*100).toFixed(1)+'%';
     const alive=aliveOf(sim,'f1'),alive2=aliveOf(sim,'f2');
     countEl.textContent=`Cốt binh ${alive}/${TUNING.hero.max}`;
+    {const b=h.bao,why=baoReady(sim),s=getStatus(sim.wolf,'cotAn'),res=s?markResonance(s):null;
+      bLbl.textContent=b?(b.phase==='drag'?'Khiên Cốt · buông để nổ':'Dẫn…'):why==='cd'?'Hồi…':why==='nomark'?'Chưa có ấn':why==='far'?'Ngoài tầm':why==='none'?'—':(res.chan?'Cộng hưởng!':`Ấn ${s.stacks}${s.strong?' · Cường':''}`)+(h.cotDu?` · Cốt Dư ${h.cotDu.n}`:'');
+      bBtn.classList.toggle('md-res',why==='ok'&&!!res?.chan);
+      bCd.style.width=((h.baoCd??0)/TUNING.bao.cd*100).toFixed(1)+'%';bBtn.setAttribute('aria-disabled',String(why!=='ok'&&!b));}
     if(sim.thuMode!=='md2a'){const th=h.ct,n=th?th.tier:0,T=TUNING.ct;
       thuLbl.textContent=n?`${T.tiers[n-1].name} ${'●'.repeat(n)}${'○'.repeat(3-n)}${th.lock?' · khóa':''}`:h.ctCd>0?'Hồi khí…':'Nhấn · giữ để tụ';
       thuCd.style.width=(h.ctCd/T.tiers[2].cd*100).toFixed(1)+'%';thuBtn.setAttribute('aria-disabled',String(h.ctCd>0||!!h.cast));}
@@ -774,7 +810,7 @@ export async function startMD1(){
   }
 
   // giao diện kiểm thử (Playwright)
-  globalThis.__md1={sim,stats,cam,ctEvent:e=>ngu.onEvent(e,sim),art:{set:on=>{if(ctArt.on!==on)toggleArt();},ok:ctArt.ok},thu:{press:()=>{thuHeld=true;thuLatch=true;thuPress=true;},release:()=>{thuHeld=false;},mode:m=>{if(m!==sim.thuMode)toggleThu();},aim:p=>{aimScreen=null;aimWorld=p;aimAt=p?performance.now()+1e9:0;}},setF2Mode:m=>{f2Mode=m;hud.querySelector('[data-f2mode]').textContent=m==='md1e'?'MD1e':'MD1d';},f2:{triangles:f2p.triangles,vertices:f2p.vertices,ok:f2p.ok},summon:()=>{pending.summon=true;},summon2:()=>{pending.summon2=true;},dismiss:()=>{pending.dismiss=true;},
+  globalThis.__md1={sim,stats,cam,bao:{press:()=>{baoHeld=true;baoPress=true;},release:()=>{baoHeld=false;},mode:m=>{if((m==='f2')!==(sim.baoMode==='f2'))toggleBaoMode();}},ctEvent:e=>ngu.onEvent(e,sim),art:{set:on=>{if(ctArt.on!==on)toggleArt();},ok:ctArt.ok},thu:{press:()=>{thuHeld=true;thuLatch=true;thuPress=true;},release:()=>{thuHeld=false;},mode:m=>{if(m!==sim.thuMode)toggleThu();},aim:p=>{aimScreen=null;aimWorld=p;aimAt=p?performance.now()+1e9:0;}},setF2Mode:m=>{f2Mode=m;hud.querySelector('[data-f2mode]').textContent=m==='md1e'?'MD1e':'MD1d';},f2:{triangles:f2p.triangles,vertices:f2p.vertices,ok:f2p.ok},summon:()=>{pending.summon=true;},summon2:()=>{pending.summon2=true;},dismiss:()=>{pending.dismiss=true;},
     setSlow:v=>{timeScale=v;},setHero:k=>setHero(k),setCast:m=>{castMode=m;hud.querySelector('[data-cast]').textContent=m==='moi'?'Mới':'Cũ';},castState:()=>castAnim&&{t:sim.t-castAnim.t0,phase:castPhase()},toScreen:(x,y,z=0)=>({x:(x-cam.x)*cam.zoom+innerWidth/2,y:(y*K-z*0.9-cam.y)*cam.zoom+innerHeight/2}),pause:v=>{paused=v;},move:p=>{goto=p;}};
   requestAnimationFrame(t=>{last=t;requestAnimationFrame(frame);});
 }
