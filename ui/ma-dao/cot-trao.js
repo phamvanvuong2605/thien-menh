@@ -1,9 +1,7 @@
-// MD2b.1 · Địa Cốt Ma Trảo — kết xuất theo Silhouette First.
-// MD2b dựng bàn tay giải phẫu (5 ngón × 3 đốt) và ở cỡ gameplay đọc thành các cột sống dựng đứng. Bản này chốt hình bóng trước:
-// hai đại trảo cong phá đất theo đường chéo trước/sau mục tiêu, lòng cong úp vào tâm, mở rồi chụp đan mũi trên đầu sói.
-// Cốt Ấn thêm hai phụ trảo ở đường chéo còn lại; Cường Ấn thêm lồng gai Phong Tỏa. Mọi trảo là cùng một cấu kiện
-// (gai Cốt Hoa MD2a.2) xoay quanh gốc cố định, nên trồi, mở, chụp, siết, thả, chìm chỉ là góc nghiêng và độ ngập.
-// Mỗi trảo là một diễn viên sắp theo chiều sâu: trảo sau bị sói che, trảo trước che sói.
+// MD2b.2 · Linh Cốt Ma Trảo — kết xuất. Kế thừa cách làm của Cốt Binh F1: renderer KHÔNG tự tạo chuyển động,
+// chỉ đọc chuỗi gốc–khớp–mũi mà mô phỏng tính ở bước cố định (lò xo có quán tính, IK hai đoạn, tiếp xúc móng–thân, Verlet khi đổ).
+// Mỗi trảo là 2 cấu kiện tranh MD2a.2: thân = gai thô Cốt Hoa 0 (gốc → khớp), móng = gai cong Cốt Hoa 1 (khớp → mũi),
+// hai cấu kiện gối lên nhau tại khớp. Thân xếp theo độ sâu của gốc, móng theo độ sâu của mũi, nên móng sau quặp qua lưng sói ra phía trước.
 import {K,C,clamp,hash} from '../../game/ma-dao/bone-rig.js';
 import {TUNING} from '../../game/ma-dao/md1-sim.js';
 import {paintHoaSpike,paintRubble} from './cot-thu-art.js';
@@ -11,6 +9,7 @@ import {paintHoaSpike,paintRubble} from './cot-thu-art.js';
 const JADE='120,245,195',CORE='225,255,244';
 const ease=u=>u*u*(3-2*u),eOut=u=>1-(1-u)**3,eIn=u=>u*u*u;
 const P=(x,y,z)=>({x,y:y*K-z*C});
+const v3=(x,y,z)=>({x,y,z});
 export function createTrao({fxp,flashes,reduced,onShake,onHitstop,art}){
   const R=TUNING.tr;
   let ground=[];   // dấu thần niệm và nứt đất
@@ -39,6 +38,10 @@ export function createTrao({fxp,flashes,reduced,onShake,onHitstop,art}){
             return {kind:i%2?'hoa0':'hoa1',x:e.cx+Math.cos(a)*r,y:e.cy+Math.sin(a)*r/K*0.55,H:(front?58:82)+hash(i+vis.seed)*12,lean:-Math.cos(a)*0.42,delay:0.05+i*0.04,mirror:Math.cos(a)>0.05||(d===-90)};});}
         break;
       case 'trCrush':if(vis)vis.squeeze=1;onShake(1);add({kind:'chip',x:e.x,y:e.y,z:60,vx:(hash(sim.t)-0.5)*80,vy:0,vz:60,rot:0,vr:20,life:0.5,size:1.6});break;
+      // tiếp xúc móng–thân: tia xương và ngưng hình ngắn ở đúng điểm chạm
+      case 'trTouch':onHitstop(0.025);for(let i=0;i<(reduced?2:7);i++){const a=hash(i*5+e.claw*3+e.x)*Math.PI*2;add({kind:'shard',x:e.x,y:e.y,z:34,vx:Math.cos(a)*110,vy:Math.sin(a)*70,vz:50+hash(i)*80,rot:hash(i)*6,vr:18,life:0.5,size:1.6+hash(i*2)*1.6});}break;
+      case 'trSnap':for(let i=0;i<(reduced?2:6);i++){const a=i/6*Math.PI*2;add({kind:'dust',x:e.x+Math.cos(a)*40,y:e.y+Math.sin(a)*30,z:2,vx:Math.cos(a)*-50,vy:Math.sin(a)*-30,life:0.5,size:10+hash(i)*6});}break;
+      case 'trSkim':onShake(1.6);onHitstop(0.04);flashes.push({x:e.x,y:e.y,age:0,life:0.25,ring:true});break;
       case 'trMiss':if(vis)vis.missAt=sim.t;onShake(1.2);break;
       case 'trRelease':if(vis){vis.rel=sim.t;vis.why=e.why;}
         for(let i=0;i<(reduced?4:16);i++){const a=hash(i*7+e.x)*Math.PI*2,r=20+hash(i)*40;add({kind:'shard',x:e.x+Math.cos(a)*r,y:e.y+Math.sin(a)*r,z:30+hash(i*3)*60,vx:Math.cos(a)*50,vy:Math.sin(a)*30,vz:30+hash(i)*50,rot:hash(i)*6,vr:12,life:1,size:2.2+hash(i*2)*2.5});}
@@ -48,68 +51,63 @@ export function createTrao({fxp,flashes,reduced,onShake,onHitstop,art}){
     }
   }
 
-  // ---------- Hình thể: Silhouette First ----------
-  // Bố cục trảo (tọa độ thế giới quanh tâm, dy theo trục sâu). side=-1: trảo trái (sau sói), +1: trảo phải (trước sói).
-  // Gai Cốt Hoa cong có lưng lồi về một phía: trái để nguyên, phải lật gương, nên lòng cong luôn úp về mục tiêu.
-  // lean: góc nghiêng trên màn hình so với phương thẳng đứng (+ là ngả về tâm). open < 0: mở ra ngoài; shut: mũi vượt qua tâm, đan nhau.
-  const CLAWS=[
-    {kind:'hoa1',dx:-46,dy:-22,H:146,side:-1,open:-0.12,shut:0.82,delay:0},
-    {kind:'hoa1',dx:48,dy:18,H:140,side:1,open:-0.1,shut:0.78,delay:0.025},
-  ];
-  // Phụ trảo (Cốt Ấn): thấp, mập, ở hai đường chéo còn lại, khép chậm hơn đại trảo một nhịp.
-  const MINOR=[
-    {kind:'hoa0',dx:-36,dy:28,H:88,side:-1,open:-0.2,shut:0.6,delay:0.05},
-    {kind:'hoa0',dx:38,dy:-28,H:96,side:1,open:-0.2,shut:0.58,delay:0.07},
-  ];
-  // Trả về trạng thái hình bóng theo pha logic: k (trồi), lean (0 = mở, 1 = khép), sink, fade.
-  function pose(sim,t,dt){
-    const tr=sim.trao;if(!tr||!vis)return null;
-    vis.squeeze=Math.max(0,vis.squeeze-dt*5);
-    if(tr.phase==='tremor')return null;
-    let k=1,close=0,sink=0,fade=1,over=0;
-    if(tr.phase==='rise'){k=clamp(tr.pt/R.rise,0,1);close=0;}
-    // khép: giữ thế mở nửa đầu (đọc được hình bàn tay), rồi chụp gấp ở nửa sau — đúng lúc logic bắt
-    else if(tr.phase==='close'){const u=clamp(tr.pt/R.close,0,1);close=u<0.35?-0.15*eOut(u/0.35):-0.15+1.15*eIn((u-0.35)/0.65);}
-    else if(tr.phase==='hold'){close=1;over=0.06*vis.squeeze+0.02*Math.sin(t*14);}
-    else if(tr.phase==='miss'){close=1;over=0.22*eOut(clamp(tr.pt/0.1,0,1));}
-    else if(tr.phase==='release'){const u=clamp(tr.pt/R.release,0,1);close=1-0.55*ease(clamp(u/0.35,0,1));
-      sink=eIn(clamp((u-0.18)/0.82,0,1));fade=1-clamp((u-0.75)/0.25,0,1);}
-    return {k,close,over,sink,fade,phase:tr.phase};
+  // ---------- Hình thể: đọc chuỗi gốc–khớp–mũi do mô phỏng tính ----------
+  // Điểm ở hệ đo mặt đất (X, Y = y·K, Z). Màn hình: (X, Y − Z·C).
+  const S2=p=>({x:p.x,y:p.y-p.z*C});
+  // Một cấu kiện tranh kéo giữa hai điểm A→B (gốc ảnh tại A, mũi ảnh tại B). concave: lật để lòng cong úp về phía điểm `face`.
+  // clipY: cắt phần dưới đường mặt đất (màn hình) nếu có.
+  function piece(ctx,S,A,B,face,clipY,alpha,van,ext=0){
+    if(!S||alpha<=0.01)return;
+    const a=S2(A),b=S2(B),dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy);if(L<2)return;
+    const r=S.root,t=S.tip,len=Math.hypot(t[0]-r[0],t[1]-r[1]),sc=L*(1+ext)/len,a0=Math.atan2(t[1]-r[1],t[0]-r[0]),ang=Math.atan2(dy,dx);
+    // lòng cong của ảnh gốc ở phía (−dy, dx) của hướng gốc→mũi; nếu điểm `face` ở phía kia thì lật gương
+    const f=face?S2(face):null,mir=f?((-dy)*(f.x-a.x)+dx*(f.y-a.y))<0:false;
+    ctx.save();
+    if(clipY!=null){ctx.beginPath();ctx.rect(Math.min(a.x,b.x)-L,clipY-L*3,L*3,L*3);ctx.clip();}
+    ctx.translate(a.x,a.y);
+    if(mir){ctx.rotate(ang-Math.PI+a0);ctx.scale(-sc,sc);}else{ctx.rotate(ang-a0);ctx.scale(sc,sc);}
+    ctx.translate(-r[0]-(t[0]-r[0])*ext*0.5/(1+ext),-r[1]-(t[1]-r[1])*ext*0.5/(1+ext));
+    ctx.globalAlpha*=alpha;ctx.drawImage(S.img,0,0);
+    if(van>0.01&&S.van){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=alpha*van;ctx.drawImage(S.van,0,0);}
+    ctx.restore();
   }
-  function clawState(c,H,phaseT){
-    // độ trễ riêng từng trảo: trồi và khép lệch nhịp để không cứng như máy
-    const k=H.phase==='rise'?clamp((phaseT-c.delay)/Math.max(0.05,R.rise-c.delay),0,1):H.k;
-    const u=H.close;
-    return {k,lean:(c.open+(c.shut-c.open)*u+H.over)*-c.side};
-  }
+  function clawPts(cl){if(cl.rag){const q=cl.rag.pts;return [q[0].p,q[1].p,q[2].p];}return [cl.root,cl.j,cl.tip];}
   // ---------- Diễn viên theo chiều sâu ----------
   function actors(ctx,sim,t,dt){
-    const H=pose(sim,t,dt);if(!H)return [];
-    const tr=sim.trao,cx=tr.x,cy=tr.y;
-    const out=[{y:cy-60,draw:()=>drawPalm(ctx,cx,cy,H)}];
-    const van=tr.phase==='hold'?0.22+0.4*vis.squeeze:tr.phase==='close'?0.6:0.35;
-    const S=tr.strong?1.12:tr.stacks?1.05:1;
-    const set=tr.stacks||tr.strong?CLAWS.concat(MINOR):CLAWS;
-    for(const c of set){
-      const st=clawState(c,H,tr.pt);if(st.k<=0)continue;
-      const wx=cx+c.dx*S,wy=cy+c.dy*S/K;
-      const p={kind:c.kind,H:c.H*S,lean:st.lean,mirror:c.side>0};
-      out.push({y:wy,draw:()=>{const g=P(wx,wy,0);
-        paintRubble(ctx,art,g.x,g.y+3,0.16*S,clamp(st.k*3,0,1)*H.fade);
-        paintHoaSpike(ctx,art,p,g.x,g.y,st.k,H.sink,H.fade,van);}});
+    const tr=sim.trao;if(!tr||!vis||tr.phase==='tremor'||!tr.claws)return [];
+    vis.squeeze=Math.max(0,vis.squeeze-dt*5);
+    const fade=tr.phase==='release'?1-clamp((tr.pt-(R.release-0.22))/0.22,0,1):1;
+    const out=[{y:tr.y-60,draw:()=>drawPalm(ctx,tr,fade)}];
+    const van=tr.phase==='hold'?0.2+0.45*vis.squeeze:tr.phase==='close'?0.65:0.3;
+    const shaftArt=art.hoa[0],talonArt=art.hoa[1];
+    const c0=v3(tr.x,tr.y*K,0);
+    for(const cl of tr.claws){
+      const [Rt,J,T]=clawPts(cl);
+      const gRoot=Rt.y+2;                 // đường đất tại gốc (màn hình: Z=0)
+      const sinking=!!cl.rag;
+      // thân: gai thô (Cốt Hoa 0) từ gốc tới khớp, lưng lồi ra ngoài; cắt ở mặt đất
+      out.push({y:Rt.y/K,draw:()=>{
+        const gp=S2({x:cl.root.x,y:cl.root.y,z:0});
+        if(!sinking)paintRubble(ctx,art,gp.x,gp.y+3,0.15,clamp(tr.phase==='rise'?tr.pt/0.08:1,0,1)*fade);
+        piece(ctx,shaftArt,Rt,J,c0,gRoot,fade,van*0.7,0.12);}});
+      // móng: gai cong (Cốt Hoa 1) từ khớp tới mũi, lòng cong úp về tâm trảo; xếp theo độ sâu của mũi để quặp qua thân sói
+      const ty=Math.max(T.y,J.y)/K;
+      out.push({y:ty+(T.y>J.y?0:-1),draw:()=>{
+        const clip=Math.min(J.z,T.z)<0?Math.max(S2({x:T.x,y:T.y,z:0}).y,S2({x:J.x,y:J.y,z:0}).y)+2:null;
+        piece(ctx,talonArt,J,T,c0,clip,fade,van,0.06);}});
     }
-    // lồng gai Phong Tỏa (Cường Ấn)
+    // lồng gai Phong Tỏa (Cường Ấn) — giữ nguyên MD2b.1, chưa thiết kế lại ở vòng này
     if(vis?.cage&&art.hoa.length){const age=sim.t-vis.catch;
       for(const c of vis.cage){const a=age-c.delay;if(a<0)continue;
         const relAge=vis.rel?sim.t-vis.rel:0;
-        const k=clamp(a/0.12,0,1),sink=ease(clamp(relAge/0.35,0,1)),fade=1-clamp((relAge-0.3)/0.15,0,1);
-        out.push({y:c.y,draw:()=>{const g=P(c.x,c.y,0);paintHoaSpike(ctx,art,c,g.x,g.y,k,sink,fade,0.45+0.3*Math.sin(t*6+c.x));}});}}
+        const k=clamp(a/0.12,0,1),sink=ease(clamp(relAge/0.35,0,1)),fd=1-clamp((relAge-0.3)/0.15,0,1);
+        out.push({y:c.y,draw:()=>{const g=P(c.x,c.y,0);paintHoaSpike(ctx,art,c,g.x,g.y,k,sink,fd,0.45+0.3*Math.sin(t*6+c.x));}});}}
     return out;
   }
-  // Lòng bàn tay chìm dưới đất: hố tối nối hai gốc trảo (đọc như một bàn tay ngầm), xoáy hồn lực vẽ ở lớp cộng
-  function drawPalm(ctx,cx,cy,H){
-    const p=P(cx,cy,0),rx=78,ry=40;
-    ctx.save();ctx.globalAlpha*=H.fade*clamp(H.k*2,0,1)*(1-H.sink*0.6);
+  // Lòng bàn tay ngầm: hố tối nối hai gốc trảo
+  function drawPalm(ctx,tr,fade){
+    const p=P(tr.x,tr.y,0),rx=78,ry=40,k=tr.phase==='rise'?clamp(tr.pt/0.1,0,1):1;
+    ctx.save();ctx.globalAlpha*=fade*k;
     const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,rx);g.addColorStop(0,'rgba(4,8,6,.8)');g.addColorStop(0.65,'rgba(10,14,10,.5)');g.addColorStop(1,'rgba(10,14,10,0)');
     ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(p.x,p.y,rx,ry,-0.35,0,7);ctx.fill();
     ctx.restore();

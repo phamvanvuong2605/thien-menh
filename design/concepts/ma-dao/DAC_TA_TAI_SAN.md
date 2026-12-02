@@ -188,13 +188,14 @@ Tranh Cốt Hoa hiện là một khối gai chồng lẫn nhau. Chỉ tách sạ
 - Không khói ngọc ngoài thân. Hồn văn trong hốc xương được phép.
 - Kèm một ô 1024 × 384 đá vụn và khe nứt, nhìn từ góc 3/4.
 
-### I.7 Địa Cốt Ma Trảo (MD2b.1): bộ móng trảo, không cần
+### I.7 Ma Trảo (MD2b.1–MD2b.2): bộ móng trảo, không cần
 
 MD2b.1 bỏ bàn tay khớp, nên **không cần bộ đốt rời** như bản MD2b. Trảo hiện dựng từ gai cong Cốt Hoa MD2a.2 và đã đọc được ở cỡ gameplay. Chỉ cần tranh riêng nếu muốn mép sắc hơn và hình móng đa dạng hơn:
 - `trao/dai-trao.png`: một móng cong như lưỡi liềm xương, ô 256 × 512, nền trong suốt, gốc vỡ toác chạm cạnh dưới, mũi ở trên, lưng lồi về **trái**, lòng cong úp về phải. Game tự lật gương cho phía còn lại.
 - `trao/phu-trao.png`: móng thấp và mập hơn, ô 256 × 384, cùng quy ước.
 - `trao/ho-tay.png`: lòng bàn tay ngầm nhìn 3/4, ô 512 × 256: hố đất tối có vành đốt ngón chìm, tâm để trống cho xoáy hồn lực.
 - Không có khói ngọc ngoài thân. Hồn văn trong hốc xương được phép, tách thành lớp riêng `_van`. Cùng tông ngà với Cốt Hoa.
+- MD2b.2 dựng trảo từ 2 cấu kiện nối khớp (thân gốc→khớp, móng khớp→mũi). Nếu vẽ riêng, cần `trao/than.png` (đốt thân cong nhẹ, gốc vỡ toác ở dưới) và `trao/mong.png`, kèm **pivot gốc và mũi** (tọa độ px) của mỗi tấm. Đầu khớp của hai tấm phải gối lên nhau khoảng 10% chiều dài để không lộ mối nối.
 
 ## III. U Cốt Lâm
 

@@ -312,7 +312,7 @@ test('MD2b: Bạch Cốt Trảo — địa chấn, né khi rình chậm, bắt k
   sim=make();w=sim.wolf;w.status={cotAn:{stacks:2,strong:false,t:2,dur:6}};
   ev=play(sim,{x:w.x+3,y:w.y},60);
   assert.ok(ev.includes('trErupt')&&!ev.includes('trSense'));
-  ev=play(sim,null,0);for(let i=0;i<200;i++){step(sim);ev.push(...sim.events.map(e=>e.type));sim.events.length=0;}
+  for(let i=0;i<200;i++){step(sim);ev.push(...sim.events.map(e=>e.type));sim.events.length=0;}
   assert.ok(ev.includes('trCatch'));assert.ok(w.status.cotAn.t>0&&w.status.cotAn.stacks===2,'ấn được bảo lưu');
   // Cường Ấn: nắm lâu hơn và siết nhiều nhịp hơn; F2 không cần có mặt
   sim=make();w=sim.wolf;w.status={cotAn:{stacks:3,strong:true,t:7,dur:7.5}};
@@ -325,26 +325,44 @@ test('MD2b: Bạch Cốt Trảo — địa chấn, né khi rình chậm, bắt k
   const b=detonateMark(sim,w,'bao-cot');assert.equal(b.source,'bao-cot');assert.equal(w.held,null);
 });
 
-test('MD2b.1: Địa Cốt Ma Trảo — quét khép móc sói đi qua vòng trong nhịp chụp, trước nhịp chụp thì không; khống chế chỉ bắt đầu khi khép xong', async () => {
-  const {castTrao}=await import('../game/ma-dao/cot-trao-sim.js');
+test('MD2b.2: Linh Cốt Ma Trảo — chỉ khóa khi hai móng chạm thân, quẹt một móng thì trượt, sói sát đất, siết có phản lực, thả thì trảo đổ', async () => {
+  const {castTrao,talonDist,wolfBody}=await import('../game/ma-dao/cot-trao-sim.js');
   const K=0.62,R=TUNING.tr;
-  const run=(atU)=>{const sim=createSim(3),w=sim.wolf;sim.hero.x=900;sim.hero.y=650/K;w.x=1100;w.y=650/K;w.appear=1;
+  // sói đứng yên (mang ấn để không né) tại vị trí lệch so với tâm trảo
+  const run=(dx,dy,stacks=1,n=420)=>{const sim=createSim(3),w=sim.wolf;sim.hero.x=900;sim.hero.y=650/K;w.x=1100;w.y=650/K;w.appear=1;
     for(let i=0;i<40;i++){step(sim);sim.events.length=0;}
-    sim.wolf.x=1100;sim.wolf.y=650/K;sim.wolf.state='windup';sim.wolf.st=0;
-    assert.ok(castTrao(sim,{x:1100,y:650/K}));const tr=sim.trao;const ev=[];let heldBefore=false;
-    // tua tới nhịp khép
-    while(tr.phase!=='close'){step(sim);ev.push(...sim.events.map(e=>e.type));sim.events.length=0;}
-    while(sim.trao&&sim.trao.phase==='close'){
-      // sói ở giữa vòng tại atU của nhịp khép, ngoài vòng ở các lúc khác
-      const u=tr.pt/R.close;const at=Math.abs(u-atU)<0.06;
-      w.state='windup';w.st=0;w.x=at?1100:1100+(R.catchR+30);w.y=650/K;
-      step(sim);ev.push(...sim.events.map(e=>e.type));sim.events.length=0;
-      if(sim.trao?.phase==='close'&&w.held)heldBefore=true;}
-    return {ev,heldBefore,w};};
-  const late=run(0.7);
-  assert.ok(late.ev.includes('trCatch'),'sói qua vòng ở nửa sau nhịp khép bị móc');
-  assert.equal(late.heldBefore,false,'không khống chế trước khi trảo khép xong');
-  assert.ok(late.w.held,'bị ghì vào lòng trảo');
-  const early=run(0.1);
-  assert.ok(early.ev.includes('trMiss')&&!early.ev.includes('trCatch'),'đi qua trước nhịp chụp thì thoát');
+    w.x=1100;w.y=650/K;w.state='guard';w.face=Math.PI;w.status=stacks?{cotAn:{stacks,strong:stacks>=3,t:1,dur:60}}:{};
+    const freeze=()=>{if(!w.held&&w.state!=='dead'){w.x=1100;w.y=650/K;w.state='guard';w.face=Math.PI;}};
+    assert.ok(castTrao(sim,{x:1100+dx,y:650/K+dy/K}));
+    const ev=[],log={touchBeforeLock:0,lockAt:null,minZ:1e9,pressDips:0,lift:0,rag:false,underground:false,maxGap:0};
+    let prevPress=0;
+    for(let i=0;i<n;i++){freeze();step(sim);
+      for(const e of sim.events){ev.push(e);if(e.type==='trCatch'){log.lockAt=sim.trao?.t;
+        log.maxGap=Math.max(...sim.trao.claws.map(c=>talonDist(c,wolfBody(w))));}}sim.events.length=0;
+      const tr=sim.trao;if(!tr)continue;
+      for(const c of tr.claws){if(!c.rag&&tr.phase!=='rise'&&tr.phase!=='tremor'&&(c.tip.z<1||c.j.z<0))log.underground=true;if(c.rag)log.rag=true;}
+      if(tr.phase==='hold'){if(tr.press>prevPress+0.5)log.pressDips++;}
+      prevPress=tr.press;}
+    return {ev:ev.map(e=>e.type),log,w,events:ev};};
+  // trúng tâm: hai móng chạm thân rồi mới khóa, móng ở sát thân lúc khóa, sói trên đất, siết nhiều nhịp có ấn xuống, thả thì trảo đổ và kết thúc
+  const hit=run(0,0);
+  assert.ok(hit.ev.includes('trCatch'),hit.ev.join());
+  assert.equal(hit.ev.filter(t=>t==='trTouch').length,2);
+  assert.ok(hit.ev.indexOf('trTouch')<hit.ev.indexOf('trCatch'),'chạm trước khi khóa');
+  assert.ok(hit.log.maxGap<R.bodyR+R.markGrip+0.01,'không bắt từ xa: '+hit.log.maxGap);
+  assert.ok(hit.log.pressDips>=2,'siết có ấn xuống (phản lực)');
+  assert.ok(!hit.log.underground,'trảo không xuyên đất khi còn sống');
+  assert.ok(hit.log.rag&&hit.ev.includes('trEnd'),'thả: trảo đổ theo quán tính rồi tan');
+  const cat=hit.events.find(e=>e.type==='trCatch');assert.equal(cat.contacts,2);
+  // lệch xa (ngoài tầm móng): trượt, không khóa, không trúng
+  const far=run(0,90);
+  assert.ok(far.ev.includes('trMiss')&&!far.ev.includes('trCatch')&&!far.ev.includes('trTouch'),far.ev.join());
+  // không ấn thì độ bám hẹp hơn: dọc đường chéo của trảo, có ấn bắt được ở độ lệch mà không ấn chỉ quẹt hoặc trượt
+  let edge=null;for(let d=20;d<=96;d+=4){const a=run(d,d*0.4,1,120),b=run(d,d*0.4,0,120);
+    if(a.ev.includes('trCatch')&&!b.ev.includes('trCatch')){edge={d,b:b.ev};break;}}
+  assert.ok(edge,'Cốt Ấn nới độ bám của cùng một móng');
+  // quẹt một móng: có sát thương nhẹ, không khóa
+  let skim=null;for(let d=20;d<=110&&!skim;d+=3)for(const s of [0,1]){const r=run(d,d*0.4,s,120);if(r.ev.includes('trSkim')){skim=r;break;}}
+  assert.ok(skim&&!skim.ev.includes('trCatch'),'có trường hợp chỉ một móng chạm');
+  assert.ok(skim.w.hp<TUNING.wolf.hp&&!skim.w.held);
 });

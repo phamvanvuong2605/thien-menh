@@ -56,8 +56,12 @@ export const TUNING={
     ],
     mark:{dur:6,strongDur:7.5,max:3,burstPer:8,burstStrong:24,stun:[0,0.35,0.6,0.85],strongStun:1.3,f1Slow:0.9,resonance:4}},
   // MD2b · Bạch Cốt Trảo
-  tr:{range:440,cd:5.5,snap:60,sweepFrom:0.35,tremor:0.42,tremorMarked:0.2,rise:0.16,close:0.22,senseDelay:0.1,senseR:38,senseSpeed:75,evadeSpeed:300,evadeDur:0.26,
-    catchR:48,catchRMark:56,catchRStrong:68,hold:1.6,holdPer:0.35,holdStrong:3,dmg:10,dmgPer:3,crush:3,crushEvery:0.5,missLinger:0.3,release:0.48},
+  // MD2b.2: chụp = vươn (rise) + chụp gấp (close); bắt theo tiếp xúc móng–thân; trảo là chuỗi gốc–khớp–mũi (hệ đo mặt đất)
+  tr:{range:440,cd:5.5,snap:60,tremor:0.42,tremorMarked:0.2,rise:0.22,close:0.14,senseDelay:0.1,senseR:38,senseSpeed:75,evadeSpeed:300,evadeDur:0.26,
+    catchR:48,catchRMark:56,catchRStrong:68,hold:1.6,holdPer:0.35,holdStrong:3,dmg:10,dmgPer:3,crush:3,crushEvery:0.5,missLinger:0.25,release:0.95,
+    shaft:104,talon:84,bury:70,rootZ:2,openBack:18,openZ:168,closePast:20,closeZ:30,k:520,zeta:0.5,kSnap:1500,kHold:520,
+    bodyZ:22,bodyR:21,bodyHalf:32,markGrip:7,pressZ:12,pressDecay:4.5,crushKick:150,struggle:70,struggleEvery:0.27,struggleKick:0.7,pull:7,
+    skimDmg:4,skimSlow:0.9,skimPush:170,breakAt:0.1,grav:900,sinkAt:0.42,sinkSpeed:140},
   wolf:{hp:120,speed:120,windup:0.48,leap:0.3,recover:0.55,damage:13,respawn:3.4},
 };
 

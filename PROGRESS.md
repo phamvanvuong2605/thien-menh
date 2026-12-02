@@ -761,3 +761,43 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
   - Nhịp trồi chỉ 0,16 s nên thế mở chủ yếu đọc được ở nửa đầu nhịp khép. Phụ trảo trồi trễ, gần như không thấy ở nhịp trồi.
   - Gai Cốt Hoa còn vài vệt khói ngọc ở mép. Nếu cần sắc hơn, xem đặc tả `DAC_TA_TAI_SAN.md` mục I.7.
   - Chưa có nghiệm thu trực quan của người chơi.
+
+## MD2b.2 · Linh Cốt Ma Trảo — chuyển động theo cách của Cốt Binh F1
+
+- Nhánh `exp/md2b2-linh-cot-ma-trao` (từ `86b4e16`). PR nháp vào `exp/md2b1-dia-cot-ma-trao`, không merge. Bàn giao gốc: bình luận ChatGPT trên PR 17 (MD2b.1: 0 Tốt, 6 Khá, 4 Chưa đạt; chưa đạt ở bắt giữ, ngắm, cộng hưởng ấn và khác biệt gameplay).
+- **Phương pháp:** giống Cốt Binh F1, mô phỏng tính tư thế và renderer chỉ đọc. Mỗi trảo là chuỗi 3 điểm **gốc → khớp → mũi** ở bước cố định (`game/ma-dao/cot-trao-sim.js`):
+  - Mũi bám theo tư thế từng nhịp bằng lò xo có quán tính: vươn mềm (vượt đích rồi dội lại), chụp rất cứng, giữ theo độ bám.
+  - Khớp dựng bằng `solveLimb` (IK hai đoạn của F1). Lưng ngón luôn ở cùng một phía nên khớp không lật. Gốc trồi khỏi đất rồi làm điểm tựa cố định.
+  - Mũi không xuyên đất. Mũi bị giới hạn tầm với và triệt vận tốc theo hướng căng.
+  - **Thả:** chuỗi chuyển thành 3 điểm Verlet nối cứng, mang quán tính lúc rời. Trảo gãy khỏi gốc, đổ, nảy nhẹ trên đất rồi chìm (giống Tán Cốt).
+- **Cấu kiện:** 2 trảo × 2 cấu kiện tranh MD2a.2. Thân là gai thô Cốt Hoa 0 (gốc → khớp), móng là gai cong Cốt Hoa 1 (khớp → mũi), lòng cong luôn úp về tâm. Thân xếp chiều sâu theo gốc, móng theo mũi, nên móng sau quặp qua lưng sói ra trước. Phản biện: 3 cấu kiện là thừa, vì gốc là phần thân bị đất cắt.
+- **Tiếp xúc** (trọng tâm):
+  - Thân sói là khối trụ theo hướng mặt, ở độ cao lưng (cộng độ cao lúc nhảy).
+  - Hai móng cùng chạm thì **khóa** (`trTouch` ×2 → `trCatch`). Một móng chạm thì **quẹt trượt** (`trSkim`): 4 sát thương, chậm, đẩy lùi, không khóa. Không chạm thì trượt.
+  - Không còn bắt theo tâm vùng hay `minD`. Lúc khóa, móng nằm trong bán kính thân.
+- **Giữ:**
+  - Mũi móc vào điểm bám trên lưng sói. Sói bị ghì xuống, sát đất (bỏ nhấc 12 px của MD2b).
+  - Sói vùng vẫy theo nhịp và đá ngược vào trảo. Trảo căng theo vì gốc cố định.
+  - Mỗi nhịp siết, mũi ấn xuống rồi dội lại (phản lực) và sói lún 3 px.
+- **Cốt Ấn** (thể hiện bằng cùng trảo):
+  - Độ bám của móng rộng thêm 7, nên dọc đường chéo trảo có ấn vẫn bắt được ở độ lệch mà không ấn chỉ quẹt.
+  - Lò xo giữ cứng hơn theo tầng, sói vùng yếu hơn, siết +1. Ấn vẫn không bị tiêu.
+  - Phong Tỏa giữ nguyên như MD2b.1, chưa thiết kế lại. **F2 vẫn nổ ấn và phá tay đang nắm** như cũ, sẽ tách ở bước Bạo Cốt.
+- **Nhịp:** vươn 0,22 s và chụp tối đa 0,14 s (thường khóa ở khoảng 0,04 s, khi hai móng chạm). Địa chấn, né và hồi chiêu giữ nguyên. Tham số ở `TUNING.tr`.
+- **Đối chiếu:** chỉ đối chiếu **renderer**. MD2b.2, MD2b.1 và MD2b cùng đọc gameplay MD2b.2. Đổi bằng **Y**, nút mini **Cốt Trảo**, hoặc `?trao=md2b1` / `?trao=md2b`. Muốn đối chiếu gameplay MD2b.1 thì dùng nhánh của nó.
+- Kiểm thử Node 221/221. Bài MD2b.2 gồm:
+  - trúng tâm: hai lần chạm trước khóa, móng sát thân lúc khóa, siết có ấn xuống, trảo không xuyên đất, thả thì đổ và kết thúc;
+  - lệch 90: trượt, không chạm;
+  - ấn nới độ bám dọc đường chéo;
+  - quẹt một móng: có sát thương, không khóa.
+- Chromium:
+  - Khung theo nhịp (trồi, mở, chụp, giữ, thả, đổ) ở thu phóng gameplay. Ảnh: `design/concepts/ma-dao/cot-trao/md2b2-doi-chieu.webp`.
+  - Chơi thật: Space ghim ấn ba lần, R với chuột trên sói (chạm, khóa, siết, thả), phím 1, Y đổi renderer rồi R bắt lần hai. Không lỗi trang.
+  - iPhone 13: không cuộn ngang.
+- Hiệu năng (F2 cùng F1, phóng Cốt Thứ liên tục, trảo mỗi 2,3 s; CPU, DPR 1; thời gian vẽ trung vị / p90; hai lượt): không trảo 24,8/26,8 và 25,4/28,2 ms; MD2b.2 25,5/28,1 và 25,1/27,3 ms; MD2b.1 24,8/26,8 và 24,3/27,3 ms. Ngang nhau trong nhiễu.
+- Giới hạn:
+  - Giữa nhịp trồi, mũi quét ra ngoài khá rộng trước khi dựng thẳng.
+  - Trong lúc giữ, móng trước che đầu sói.
+  - Dọc đường chéo, độ bám có ấn khá rộng (khoảng 88 px so với khoảng 48 px khi không ấn).
+  - Gai Cốt Hoa 0 làm thân thì thô và có khói ngọc ở mép.
+  - Chưa có nghiệm thu của người chơi.
