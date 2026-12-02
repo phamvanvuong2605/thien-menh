@@ -3,6 +3,7 @@
 import {K,poseJoints,piecesFrom,createGait,stepGait,assemblyPlan,assembledPieces,SUMMON,
   createRagdoll,stepRagdoll,ragdollPieces,clamp,hash,vec} from './bone-rig.js';
 import {stepTrao,wolfTraoState} from './cot-trao-sim.js';
+import {stepBao,wolfBaoState,f2OnMarkedBao} from './bao-cot-sim.js';
 import {stepCotThu,ctYield,stepStatus,clearStatus,f1OnMarked,f2OnMarked} from './cot-thu-sim.js';
 
 // Vùng đi được của U Cốt Lâm (tọa độ ảnh nền) và vật cản
@@ -62,6 +63,9 @@ export const TUNING={
     shaft:104,talon:84,bury:70,rootZ:2,openBack:18,openZ:168,closePast:20,closeZ:30,k:520,zeta:0.5,kSnap:1500,kHold:520,
     bodyZ:22,bodyR:21,bodyHalf:32,markGrip:7,pressZ:12,pressDecay:4.5,crushKick:150,struggle:70,struggleEvery:0.27,struggleKick:0.7,pull:7,
     skimDmg:4,skimSlow:0.9,skimPush:170,breakAt:0.1,grav:900,sinkAt:0.42,sinkSpeed:140},
+  // MD2c Bạo Cốt: nhấn = Dẫn Bạo, giữ quá `tap` = Khiên Cốt (kéo); Chân Bạo khi kích trong `window` quanh đỉnh nhịp `period`
+  bao:{cd:5,range:560,tap:0.18,lead:0.08,period:1,window:0.11,chanMult:1.6,chanStun:0.35,chanKnock:220,traoMult:1.4,traoStun:0.4,dragMult:1.15,
+    dragSpeed:[0,150,190,230],dragStrong:40,dragDrain:2.6,dragMax:1.5,duDur:6,f2Feed:1},
   wolf:{hp:120,speed:120,windup:0.48,leap:0.3,recover:0.55,damage:13,respawn:3.4},
 };
 
@@ -183,6 +187,7 @@ export function step(sim,input={},dt=DT){
   if(input.dismiss)dismissAll(sim);
   if(sim.thuMode==='md2a')stepThu(sim,input,dt);else stepCotThu(sim,input,dt);
   stepTrao(sim,input,dt);
+  stepBao(sim,input,dt);
 
   // ---- Cốt binh
   const w=sim.wolf;
@@ -280,7 +285,7 @@ function stepWolf(sim,dt){
   let tg=cands[0],best=1e9;for(const c of cands){const d=dist(w,c)*(c===h?1.25:1);if(d<best){best=d;tg=c;}}
   const d=dist(w,tg),want=angTo(w,tg);
   let vx=0,vy=0;
-  const tro=wolfTraoState(sim,w,dt);
+  const tro=wolfBaoState(sim,w,dt)??wolfTraoState(sim,w,dt);
   if(tro){vx=tro.vx;vy=tro.vy;if(w.held)w.push=null;}
   else if(w.state==='guard'){
     w.face=turn(w.face,want,dt*2);
@@ -367,7 +372,7 @@ function stepGeneral(sim,s,dt){
           target.knock={vx:Math.cos(target.hurtDir)*T.knock,vy:Math.sin(target.hurtDir)*T.knock/K*0.7};
           if(target.hp>0){target.state='hurt';target.st=-0.3;}
           sim.events.push({type:'hit',x:target.x,y:target.y,from:s.id,dmg:T.damage,dir:target.hurtDir,big:true});
-          f2OnMarked(sim,target);
+          f2OnMarkedBao(sim,target);
           if(target.embedded?.length){const n=target.embedded.length;target.hp-=n*TUNING.thu.burst;target.embedded=[];sim.events.push({type:'thuBurst',x:target.x,y:target.y,n,dmg:n*TUNING.thu.burst});}
           if(target.hp<=0){target.state='dead';target.st=0;sim.kills++;sim.events.push({type:'wolfDown',x:target.x,y:target.y});}
         }

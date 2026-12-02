@@ -801,3 +801,39 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
   - Dọc đường chéo, độ bám có ấn khá rộng (khoảng 88 px so với khoảng 48 px khi không ấn).
   - Gai Cốt Hoa 0 làm thân thì thô và có khói ngọc ở mép.
   - Chưa có nghiệm thu của người chơi.
+
+## MD2c · Bạo Cốt — Dẫn Cốt Bạo Phát
+
+- Nhánh `exp/md2c-bao-cot` (từ `b26f973`). PR nháp vào `exp/md2b2-linh-cot-ma-trao`, không merge. Phím **F** (nhấn hoặc giữ), nút **Bạo Cốt**.
+- **Phản biện hướng cũ:** trước MD2c, Cốt Ấn là "bom chờ F2 chạm vào". Người chơi không quyết định gì, và nổ ấn còn phá tay Ma Trảo đang nắm. MD2c coi ấn là cốt lực Đạo Nhân đã gieo vào thân địch, và chỉ Đạo Nhân dẫn động được nó.
+- **Luật** (`game/ma-dao/bao-cot-sim.js`, `TUNING.bao`):
+  - **Dẫn Bạo (nhấn F):** dây thần niệm căng 0,08 s rồi ấn nổ từ trong thân, qua cổng chung `detonateMark(…,'bao-cot',{mult,stunAdd})`. Tầm 560, hồi chiêu 5 s. Không có ấn, ngoài tầm hoặc đang hồi thì có nhãn phản hồi và không tốn hồi chiêu.
+  - **Cộng hưởng → Chân Bạo:** ấn đập nhịp 1 s kể từ lúc gieo hoặc làm mới. Một vòng co dần chạm vòng ấn đúng đỉnh nhịp. Nổ trong ±0,11 s quanh đỉnh thì sát thương ×1,6, choáng +0,35 s, sói bị hất văng và có sóng xung kích.
+  - **Khiên Cốt (giữ F quá 0,18 s):** kéo sói như rối về phía con trỏ (không có chuột thì về phía Đạo Nhân). Sức kéo theo số tầng ấn (150/190/230, Cường Ấn +40). Sói bị kéo lùi, không hành động được.
+    - Ấn cạn nhanh gấp 2,6 lần. Cạn trước khi buông thì **đứt dây, mất ấn**.
+    - Buông tay (hoặc kéo đủ 1,5 s) thì nổ, sát thương ×1,15.
+    - Dùng để kéo sói vào Cốt Binh, vào trảo, hoặc ra khỏi Đạo Nhân.
+  - **Trảo Bạo:** nổ khi sói đang bị Ma Trảo nắm thì sát thương ×1,4, choáng +0,4 s, và trảo vỡ theo vụ nổ (`trRelease why:'burst'`). Không còn kiểu "nổ ấn phá tay" vô ích. Trảo đang giữ thì giữ F chỉ nổ, không kéo.
+  - **Hấp Cốt:** xương vụn bay về quanh Đạo Nhân thành **Cốt Dư** trong 6 s (số tầng ấn, +1 nếu Chân Bạo, +1 nếu Cường Ấn, tối đa 3). Lần Cốt Thứ kế tiếp được tụ sẵn: Cốt Lao, hoặc Cốt Mệnh nếu có từ 3 Cốt Dư. Nhấn nhanh là phóng Mệnh ngay.
+  - **Vòng lặp:** gieo, dẫn nổ, xương về, gieo mạnh hơn. Các hệ số nhân dồn với nhau: Chân Bạo + Trảo Bạo trên Cường Ấn gây khoảng 108 sát thương.
+  - **F2:** chém trúng ấn thì **nén ấn** (+1 tầng, làm mới), không còn tự nổ. Phím **G**, nút mini **Nổ ấn** hoặc `?bao=f2` trả F2 về hành vi nổ ấn của MD2a. Bài kiểm thử MD2a.1 chạy ở chế độ đó. Sát thương và chuyển động của F1, F2 và Cốt Thứ không đổi.
+- **Hình** (`ui/ma-dao/bao-cot.js`):
+  - Lõi nổ vẫn là gai bung từ thân và Cốt Hoa của `cot-thu-than-niem.js`.
+  - Lớp mới: vòng cộng hưởng; dây thần niệm ba sợi từ tay (chùng khi dẫn, căng và rung khi kéo, co về tay khi nổ, đứt đôi khi mất ấn); đất cào dưới chân sói bị kéo; sóng xung kích; nhãn Chân Bạo, Trảo Bạo, Khiên Cốt; xương Cốt Châm có quầng bay vòng về quanh Đạo Nhân.
+  - Đạo Nhân: P1 → P5 khi dẫn hoặc kéo (tay thu về), bật P6 khi nổ rồi về P1.
+  - Sói bị kéo dùng khung đau, mặt hướng ngược chiều kéo.
+- HUD: nút Bạo Cốt hiện số tầng ấn, "Cộng hưởng!" (nút phát sáng đúng nhịp), "Khiên Cốt · buông để nổ" và Cốt Dư.
+- Kiểm thử Node 222/222. Bài MD2c gồm: không ấn thì không nổ; Dẫn Bạo tiêu ấn, có Cốt Dư và hồi chiêu; Chân Bạo ×1,6 và choáng hơn; Khiên Cốt kéo sói hơn 80 px về con trỏ rồi nổ; đứt dây mất ấn và không nổ; Trảo Bạo nổ trong tay trảo và trảo thả vì nổ; Cốt Dư 3 phóng Mệnh ngay; F2 nén ấn và chế độ `f2` giữ nổ cũ. `check:build` đạt 187 đường dẫn.
+- Chromium:
+  - Chuỗi thật: Cốt Mệnh gieo Cường Ấn, nhấn F ngay trước đỉnh nhịp thì ra Chân Bạo 77.
+  - Gieo lại, giữ F kéo sói về trước Đạo Nhân, buông thì Khiên Cốt nổ 55.
+  - Gieo, R bắt, F thì Trảo Bạo và Chân Bạo 108, trảo vỡ.
+  - Không lỗi trang. iPhone 13: chạm nút khi chưa có ấn thì hiện "Chưa có ấn", không cuộn ngang.
+  - Ảnh: `design/concepts/ma-dao/bao-cot.webp`.
+- Hiệu năng (F2 cùng F1, phóng Cốt Thứ liên tục, trảo mỗi 2,3 s, thêm Bạo Cốt mỗi lần sẵn; CPU, DPR 1; thời gian vẽ trung vị / p90): không kỹ năng mới 24,0/27,7 và 23,3/26,3 ms; có trảo 25,7/29,2 và 24,0/27,2 ms; có trảo và Bạo Cốt 25,2/26,7 và 24,5/28,4 ms.
+- Giới hạn:
+  - Chỉ có một Thanh Lang nên chưa thử nổ lan hay kéo sói va vào địch khác.
+  - Chưa có âm thanh riêng.
+  - Xương Cốt Dư bay quanh còn nhỏ ở thu phóng chuẩn.
+  - Nhịp cộng hưởng cố định 1 s, chưa đổi theo số tầng.
+  - Chưa có nghiệm thu của người chơi.

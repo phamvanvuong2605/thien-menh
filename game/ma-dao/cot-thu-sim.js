@@ -4,6 +4,7 @@
 // Mọi vị trí hiển thị (ngự vị, mũi bay, điểm chạm) đều lấy từ đây để hình ảnh, va chạm và sát thương trùng nhau.
 import {K,clamp} from './bone-rig.js';
 import {TUNING,ARENA,inside} from './md1-sim.js';
+import {takeCotDu} from './bao-cot-sim.js';
 
 const TAU=Math.PI*2;
 const wrap=a=>((a+Math.PI*3)%TAU)-Math.PI;
@@ -41,12 +42,12 @@ export function f1OnMarked(sim,e){
 // F2 chém mục tiêu mang Cốt Ấn: Nổ Cốt. Ấn càng sâu càng choáng lâu; Cường Ấn thành Cốt Hoa.
 export function f2OnMarked(sim,e){return detonateMark(sim,e,'f2');}
 // Kích nổ Cốt Ấn (MD2b chuẩn bị cho Bạo Cốt): mọi nguồn chủ động đi qua đây; source ghi vào sự kiện.
-export function detonateMark(sim,e,source='f2'){
+export function detonateMark(sim,e,source='f2',{mult=1,stunAdd=0}={}){
   const s=getStatus(e,'cotAn');if(!s)return null;
   const M=TUNING.ct.mark,n=s.stacks,strong=s.strong;
-  const dmg=n*M.burstPer+(strong?M.burstStrong:0),stun=strong?M.strongStun:M.stun[n];
+  const dmg=Math.round((n*M.burstPer+(strong?M.burstStrong:0))*mult),stun=(strong?M.strongStun:M.stun[n])+stunAdd;
   e.hp-=dmg;e.flash=0.3;
-  if(e.hp>0){e.state='hurt';e.st=-stun;e.lunge=null;}
+  if(e.hp>0){e.state='hurt';e.st=-stun;e.lunge=null;e.drag=null;}
   s.t=0;s.stacks=0;s.strong=false;
   if(e.held)e.held=null; // nổ ấn phá vỡ tay đang nắm
   const ev={type:'ctBurst',x:e.x,y:e.y,stacks:n,strong,dmg,stun,source};
@@ -105,7 +106,8 @@ export function stepCotThu(sim,input,dt){
   if(start){
     const a=ctAim(sim,input,h);
     h.ctOrbit=a.ang;
-    h.ct={phase:'charge',t:0,tier:1,ang:a.ang,lock:a.lock,tx:a.tx,ty:a.ty,src:a.src,released:!input.ctDown,lt:0};
+    const pre=takeCotDu(sim);
+    h.ct={phase:'charge',t:pre,tier:ctTier(pre),ang:a.ang,lock:a.lock,tx:a.tx,ty:a.ty,src:a.src,released:!input.ctDown,lt:0};
     h.ctBuf=0;
     const p=anchorOf(h,h.ctOrbit);h.ct.ax=p.x;h.ct.ay=p.y;
     sim.events.push({type:'ctForm',x:p.x,y:p.y,ang:a.ang});

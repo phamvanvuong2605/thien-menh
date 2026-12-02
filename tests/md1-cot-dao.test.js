@@ -258,12 +258,12 @@ test('MD2a.1: Hư Không Ngự Cốt — ba tầng hình thái, đường bay kh
   addMark(sim,w,2);w.status.cotAn.t=1;f1OnMarked(sim,w);assert.equal(w.status.cotAn.t,w.status.cotAn.dur,'F1 làm mới ấn');
   const hp0=w.hp,b1=f2OnMarked(sim,w);assert.equal(b1.dmg,2*C.mark.burstPer);assert.equal(w.hp,hp0-b1.dmg);assert.equal(w.status.cotAn.stacks,0,'ấn bị tiêu');
   addMark(sim,w,3,true);const b2=f2OnMarked(sim,w);assert.ok(b2.strong&&b2.dmg>b1.dmg&&b2.stun>b1.stun);
-  // chuỗi thật: Cốt Mệnh rồi F2 chém trúng -> ctBurst
-  place(90);cast(C.tier3+0.05);assert.ok(w.status.cotAn?.strong);w.hp=999;w.status.cotAn.t=99;
+  // chuỗi thật: Cốt Mệnh rồi F2 chém trúng -> ctBurst (MD2c: hành vi cũ giữ ở chế độ đối chiếu baoMode='f2')
+  sim.baoMode='f2';place(90);cast(C.tier3+0.05);assert.ok(w.status.cotAn?.strong);w.hp=999;w.status.cotAn.t=99;
   castSummon(sim,'f2');ev=[];for(let i=0;i<14&&!ev.some(e=>e.type==='ctBurst');i++)ev.push(...run(120));
   assert.ok(ev.some(e=>e.type==='ctBurst'&&e.strong),'F2 kích Cốt Hoa');
   // ấn hết hạn tự tan
-  sim.soldiers.length=0;place();addMark(sim,w,1);ev=run(Math.ceil(C.mark.dur*120)+2);assert.ok(ev.some(e=>e.type==='ctMarkEnd'));
+  sim.baoMode=undefined;sim.soldiers.length=0;place();addMark(sim,w,1);ev=run(Math.ceil(C.mark.dur*120)+2);assert.ok(ev.some(e=>e.type==='ctMarkEnd'));
 });
 
 test('MD2a.1: mục tiêu áp sát gần hơn chiều dài mũi vẫn trúng', () => {
@@ -365,4 +365,51 @@ test('MD2b.2: Linh Cốt Ma Trảo — chỉ khóa khi hai móng chạm thân, q
   let skim=null;for(let d=20;d<=110&&!skim;d+=3)for(const s of [0,1]){const r=run(d,d*0.4,s,120);if(r.ev.includes('trSkim')){skim=r;break;}}
   assert.ok(skim&&!skim.ev.includes('trCatch'),'có trường hợp chỉ một móng chạm');
   assert.ok(skim.w.hp<TUNING.wolf.hp&&!skim.w.held);
+});
+
+test('MD2c: Bạo Cốt — Dẫn Bạo, Chân Bạo theo nhịp, Khiên Cốt kéo và đứt dây, Trảo Bạo, Hấp Cốt tụ sẵn Cốt Thứ, F2 nén ấn', async () => {
+  const {addMark}=await import('../game/ma-dao/cot-thu-sim.js');
+  const {markResonance,f2OnMarkedBao}=await import('../game/ma-dao/bao-cot-sim.js');
+  const {castTrao}=await import('../game/ma-dao/cot-trao-sim.js');
+  const K=0.62,B=TUNING.bao;
+  const make=()=>{const sim=createSim(3),w=sim.wolf;sim.hero.x=900;sim.hero.y=650/K;w.x=1150;w.y=650/K;w.appear=1;
+    for(let i=0;i<40;i++){step(sim);sim.events.length=0;}w.x=1150;w.y=650/K;w.state='guard';w.hp=999;return sim;};
+  const run=(sim,n,inp=()=>({}))=>{const ev=[];for(let i=0;i<n;i++){const w=sim.wolf;if(w.state==='guard'||w.state==='prowl'){w.x=w.x;}step(sim,inp(i));ev.push(...sim.events);sim.events.length=0;}return ev;};
+  // không ấn: không nổ, có phản hồi
+  let sim=make();let ev=run(sim,3,i=>i===0?{baoPress:true,baoDown:false}:{});
+  assert.ok(ev.some(e=>e.type==='baoFizzle'&&e.why==='nomark'));
+  // nhấn ngoài đỉnh nhịp: Dẫn Bạo thường, tiêu ấn, Cốt Dư, hồi chiêu
+  sim=make();let w=sim.wolf;addMark(sim,w,2);w.status.cotAn.t-=0.5*B.period;
+  ev=run(sim,30,i=>i===0?{baoPress:true,baoDown:false}:{});
+  let b=ev.find(e=>e.type==='ctBurst');assert.ok(b&&b.source==='bao-cot'&&!b.chan,JSON.stringify(b));
+  assert.equal(b.dmg,2*TUNING.ct.mark.burstPer);assert.ok(!w.status.cotAn.stacks,'ấn được dẫn nổ');
+  assert.ok(sim.hero.cotDu?.n>=2&&sim.hero.baoCd>0);
+  // Chân Bạo: kích đúng đỉnh nhịp (ấn vừa gieo) → mạnh hơn, choáng lâu hơn
+  sim=make();w=sim.wolf;addMark(sim,w,2);assert.ok(markResonance(w.status.cotAn).chan);
+  ev=run(sim,30,i=>i===0?{baoPress:true,baoDown:false}:{});
+  const c=ev.find(e=>e.type==='ctBurst');assert.ok(c.chan&&c.dmg===Math.round(b.dmg*B.chanMult)&&c.stun>b.stun);
+  // Khiên Cốt: giữ phím, kéo sói về điểm ngắm; buông thì nổ
+  sim=make();w=sim.wolf;addMark(sim,w,3,true);const x0=w.x,aim={x:950,y:650/K};
+  ev=run(sim,100,i=>({baoPress:i===0,baoDown:i<90,aim}));
+  assert.ok(ev.some(e=>e.type==='baoDrag'));const d=ev.find(e=>e.type==='ctBurst');
+  assert.ok(d&&d.dragged,'buông thì nổ');assert.ok(w.x<x0-80,'sói bị kéo về phía con trỏ: '+(x0-w.x));
+  // kéo tới khi ấn cạn: đứt dây, mất ấn, không nổ
+  sim=make();w=sim.wolf;addMark(sim,w,1);w.status.cotAn.t=0.6;
+  ev=run(sim,200,i=>({baoPress:i===0,baoDown:true,aim}));
+  assert.ok(ev.some(e=>e.type==='baoSnap'&&e.lost)&&!ev.some(e=>e.type==='ctBurst'));assert.ok(!w.drag&&w.state!=='dragged');
+  // Trảo Bạo: nổ trong tay Ma Trảo → cộng lực, trảo vỡ theo vụ nổ
+  sim=make();w=sim.wolf;addMark(sim,w,2);w.status.cotAn.t=50;
+  assert.ok(castTrao(sim,{x:w.x,y:w.y}));const fz=()=>{if(!w.held){w.x=1150;w.y=650/K;w.state='guard';w.face=Math.PI;}};
+  ev=[];for(let i=0;i<200&&!w.held;i++){fz();step(sim);ev.push(...sim.events);sim.events.length=0;}
+  assert.ok(w.held,'đang bị trảo nắm');
+  ev=run(sim,40,i=>i===0?{baoPress:true,baoDown:true}:{});
+  const t=ev.find(e=>e.type==='ctBurst');assert.ok(t&&t.trao&&!t.dragged,'trảo giữ thì không kéo, chỉ nổ');
+  assert.ok(ev.some(e=>e.type==='trRelease'&&e.why==='burst'));
+  // Hấp Cốt: Cốt Dư ≥3 → lần Cốt Thứ kế tiếp phóng ngay Cốt Mệnh
+  sim=make();sim.hero.cotDu={n:3,t:5};ev=run(sim,60,i=>({ctPress:i===0,ctDown:false}));
+  const f=ev.find(e=>e.type==='ctFire');assert.equal(f?.tier,3);assert.ok(ev.some(e=>e.type==='baoDuUse')&&!sim.hero.cotDu);
+  // F2 nén ấn thay vì nổ; chế độ đối chiếu 'f2' giữ hành vi cũ
+  sim=make();w=sim.wolf;addMark(sim,w,1);sim.events.length=0;
+  assert.equal(f2OnMarkedBao(sim,w),null);assert.equal(w.status.cotAn.stacks,2);assert.ok(!sim.events.some(e=>e.type==='ctBurst'));
+  sim.baoMode='f2';assert.equal(f2OnMarkedBao(sim,w).source,'f2');
 });

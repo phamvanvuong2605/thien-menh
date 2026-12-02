@@ -128,7 +128,8 @@ function release(sim,tr,why){
   if(tr.held&&w.held){w.held=null;if(w.state!=='dead'){w.state='hurt';w.st=-0.12;w.hurtDir=Math.atan2(w.y-tr.y,w.x-tr.x)||0;}}
   tr.held=false;tr.phase='release';tr.pt=0;
   // điểm bám rời; mũi bật lên theo phản lực rồi cả trảo đổ
-  for(const cl of tr.claws){cl.grip=null;cl.vel=add(cl.vel,v(-cl.u.x*35,-cl.u.y*35,why==='miss'?30:85));}
+  const kick=why==='burst'?2.6:1;
+  for(const cl of tr.claws){cl.grip=null;cl.vel=add(cl.vel,v(-cl.u.x*35*kick,-cl.u.y*35*kick,(why==='miss'?30:85)*kick));}
   sim.events.push({type:'trRelease',x:tr.x,y:tr.y,why});
 }
 
@@ -199,7 +200,7 @@ export function stepTrao(sim,input,dt){
     return;
   }
   if(tr.phase==='hold'){
-    if(w.state==='dead'||!w.held){release(sim,tr,'kill');return;}
+    if(w.state==='dead'||!w.held){release(sim,tr,w.state==='dead'?'kill':'burst');return;}
     // sói vùng vẫy (ấn làm yếu dần), bị ghì về giữa hai điểm bám; luôn sát đất
     tr.strT-=dt;
     const amp=R.struggle*Math.max(0.2,1-0.25*tr.stacks-(tr.strong?0.3:0))*(1-0.5*clamp(tr.pt/tr.hold,0,1));
