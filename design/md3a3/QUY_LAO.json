@@ -1,0 +1,158 @@
+{
+  "version": "1.0",
+  "kind": "reusable_dialogue_design",
+  "character": {
+    "name": "Quy Lão",
+    "epithet": "Người giữ dấu thời gian",
+    "role": "Linh quy cổ nơi hồ Cốt Đài, am hiểu thời gian và dấu khắc. Người đồng hành, không phải giám khảo.",
+    "personality": [
+      "Điềm tĩnh",
+      "Uyên bác",
+      "Hóm hỉnh nhẹ",
+      "Không giáo điều"
+    ],
+    "visual": "Thanh tao, huyền bí, không tà dị; có thể bắt đầu bằng hiện diện tối giản, không bắt buộc tạo asset mới.",
+    "status": "Nhân vật đề xuất, lai lịch và hình ảnh chưa chốt. Cốt Linh dành cho hướng khám phá riêng."
+  },
+  "delivery": {
+    "modes": [
+      {
+        "id": "full",
+        "label": "Đầy đủ",
+        "rule": "Lời giới thiệu ngắn và giải nghĩa đúng lúc"
+      },
+      {
+        "id": "hint",
+        "label": "Gợi ý",
+        "rule": "Chỉ nói khi có bước hữu ích hoặc dữ kiện đáng chú ý"
+      },
+      {
+        "id": "silent",
+        "label": "Im lặng",
+        "rule": "Không lời dẫn tự động; trợ giúp do người chơi mở vẫn có"
+      }
+    ],
+    "maxAutoLinesPerTransition": 1,
+    "suppressWhen": [
+      "Phiên tập trung đang chạy",
+      "Đã bỏ qua trong lượt hiện tại",
+      "Lời dẫn không có dữ liệu hỗ trợ"
+    ],
+    "repeat": "Không lặp giải nghĩa đã biết trừ khi người chơi hỏi; có thể lưu tùy chọn và số lần gặp trong khóa UI riêng, không phải tiến trình.",
+    "language": "Cổ phong vừa đủ, nghĩa đời thường rõ. Không gán phẩm chất, không trách phạt, không giả định cảm xúc. Các biến trong mẫu chỉ điền từ dữ liệu đã xác thực; thiếu dữ liệu dùng câu chung hoặc không hiện."
+  },
+  "lines": [
+    {
+      "id": "welcome_first",
+      "when": "Lần đầu mở Cốt Đài",
+      "text": "Mỗi đường vân đều có một câu chuyện. Hôm nay, ngươi muốn dành thời gian cho điều gì?",
+      "action": "Đặt mục tiêu",
+      "alternateAction": "Tập trung ngay"
+    },
+    {
+      "id": "unseeded",
+      "when": "Chưa có mục tiêu đã gieo",
+      "text": "Chọn một việc đáng làm. Những điều nhỏ cũng có thể để lại dấu.",
+      "action": "Chọn việc"
+    },
+    {
+      "id": "seeded_no_time",
+      "when": "Đã gieo, không hẹn giờ, chưa chạy phiên",
+      "text": "Ý đã định. Khi sẵn sàng, hãy nhóm lửa.",
+      "action": "Tập trung"
+    },
+    {
+      "id": "seeded_time",
+      "when": "Đã gieo, có giờ hẹn",
+      "text": "Ngươi đã hẹn lúc [giờ dự kiến]. Có thể bắt đầu khi thuận tiện.",
+      "action": "Tập trung",
+      "requires": [
+        "giờ dự kiến"
+      ]
+    },
+    {
+      "id": "finish",
+      "when": "Phiên đã được xác nhận",
+      "text": "Ngươi đã dành [thời lượng thực] cho [việc thực]. Hãy nhìn dấu vừa thành.",
+      "action": "Xem thành quả",
+      "requires": [
+        "thời lượng thực",
+        "việc thực"
+      ],
+      "fallback": "Một phiên đã được ghi nhận. Hãy nhìn dấu vừa thành."
+    },
+    {
+      "id": "true_time",
+      "when": "Lần đầu có Chân Thời hợp lệ",
+      "text": "Lửa vào đúng khoảng giờ ngươi đã chọn. Người xưa gọi đó là Chân Thời.",
+      "requires": [
+        "trueTime hợp lệ",
+        "phiên đủ điều kiện"
+      ],
+      "action": "Xem dấu"
+    },
+    {
+      "id": "outside_time",
+      "when": "Có dự đoán hợp lệ, bắt đầu ngoài khung",
+      "text": "Lần này ngươi bắt đầu lúc [giờ thật]. Nếu muốn, hãy thử điều chỉnh lời khấn lần sau.",
+      "requires": [
+        "giờ thật",
+        "dự đoán hợp lệ"
+      ]
+    },
+    {
+      "id": "short_session",
+      "when": "Phiên đã xác nhận nhưng chưa đủ điều kiện nứt",
+      "text": "Một vết xém đã hiện. Phiên này chưa đủ điều kiện tạo vết nứt.",
+      "action": "Xem phiên"
+    },
+    {
+      "id": "reflect",
+      "when": "Có Chướng Triệu chưa nghiệm và còn trong phạm vi được nghiệm",
+      "text": "Điều ngươi dự liệu có xuất hiện không?",
+      "action": "Nhìn lại",
+      "alternateAction": "Để sau"
+    },
+    {
+      "id": "met",
+      "when": "Người chơi tự xác nhận đã đáp trở ngại",
+      "text": "Ngươi đã ghi lại cách mình ứng phó. Dấu này giúp ngươi nhìn lại khi cần."
+    },
+    {
+      "id": "open",
+      "when": "Người chơi tự xác nhận gặp nhưng chưa đáp",
+      "text": "Điều ấy đã được ghi lại. Lần sau, ngươi có thể thử một cách khác."
+    },
+    {
+      "id": "rest",
+      "when": "Có ngày nghỉ được ghi nhận",
+      "text": "Nước có lúc chảy, có lúc lặng. Những dấu đã khắc vẫn còn."
+    },
+    {
+      "id": "growth",
+      "when": "Xem Hoán Cốt",
+      "text": "Những ngày đã khắc đang thành căn cốt. Đây là dấu mốc ngươi đã đi tới.",
+      "action": "Xem cảnh giới"
+    },
+    {
+      "id": "growth_milestone",
+      "when": "Có mốc cảnh giới mới theo logic hiện có",
+      "text": "Một tầng căn cốt mới đã thành: [cảnh giới].",
+      "requires": [
+        "cảnh giới đã đạt"
+      ]
+    },
+    {
+      "id": "weekly_sample",
+      "when": "Ứng viên pha B, có đủ dữ liệu tự báo",
+      "text": "Trong [N] lần ghi nhận trở ngại này, ngươi đã thử cách đáp ấy [M] lần.",
+      "requires": [
+        "N > 0",
+        "0 <= M <= N",
+        "cặp trở ngại/cách đáp có dữ liệu"
+      ],
+      "rule": "Không gọi là hiệu quả nếu chỉ biết đã thử."
+    }
+  ],
+  "longTerm": "Có thể khám phá câu chuyện, cơ duyên và quan hệ đồng hành với Quy Lão sau khi vòng trải nghiệm đạt; không yêu cầu triển khai ngay."
+}
