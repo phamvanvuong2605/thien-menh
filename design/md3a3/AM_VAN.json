@@ -1,0 +1,71 @@
+{
+  "version": "1.0",
+  "kind": "audio_design_reference",
+  "title": "Cốt Đài Khúc — Linh Cảnh Âm Vận",
+  "goal": "Tạo bản sắc tu tiên thanh tao, nhạc nền có cảm xúc mà không lấn át thao tác, chuông gió hoặc công việc thật.",
+  "palette": {
+    "suggestedInstruments": [
+      "Cổ cầm hoặc cổ tranh",
+      "Tiêu trúc",
+      "Chuông ngọc",
+      "Gió và nước"
+    ],
+    "musicalApproach": "Thử thang ngũ cung, khoảng lặng, nhịp chậm, motif nguyên bản; tránh âm sắc điện tử chói hoặc lặp dồn dập.",
+    "implementation": "Web Audio và mô phỏng dây gảy là ứng viên, không bắt buộc. Có thể dùng nhạc có giấy phép phù hợp, ghi nguồn và điều kiện tại ASSET_LICENSES.md; không sao chép giai điệu có bản quyền."
+  },
+  "states": [
+    {
+      "id": "arrival",
+      "feel": "Khám phá",
+      "music": "Motif đàn thưa, không bắt buộc phát ngay",
+      "transition": "Fade nhẹ sau thao tác cho phép âm thanh"
+    },
+    {
+      "id": "vow",
+      "feel": "Khởi đầu",
+      "music": "Motif trong trẻo, ít nốt",
+      "transition": "Duy trì nền nếu cùng trạng thái"
+    },
+    {
+      "id": "focus",
+      "feel": "Tập trung",
+      "music": "Mặc định nền rất nhẹ hoặc không giai điệu; có thể tắt",
+      "transition": "Giảm nhạc khi bắt đầu, không âm báo ngoài quy tắc phiên"
+    },
+    {
+      "id": "read",
+      "feel": "Ghi nhận",
+      "music": "Chuông ngọc hoặc chuỗi nốt ngắn khi thực sự có dấu mới",
+      "transition": "Không phát lại khi tải trang/đọc lại"
+    },
+    {
+      "id": "growth",
+      "feel": "Chuyển hóa",
+      "music": "Trang trọng, huyền ảo; phân biệt xem lại với mốc mới",
+      "transition": "Không lặp fanfare mỗi lần mở"
+    },
+    {
+      "id": "meditate",
+      "feel": "Tĩnh tại",
+      "music": "Ít lớp, nhịp chậm, giữ nhịp thở hiện có; tùy chỉnh hoặc tắt",
+      "transition": "Trả về âm nền trước đó khi thoát"
+    }
+  ],
+  "daylight": "Có thể thay âm sắc nhẹ theo bình minh/ngày/hoàng hôn/đêm. Không cần sáu bài riêng; ưu tiên motif hay và chuyển trạng thái mượt.",
+  "controls": {
+    "masterMute": "Tôn trọng mute game chính, không tự bật lại",
+    "musicVolume": "Điều chỉnh độc lập âm lượng nhạc, giữ điều khiển môi trường/hiệu ứng hiện có",
+    "focusMusic": "Tắt hoặc nền nhẹ, người chơi chọn",
+    "autoplay": "Chỉ mở âm thanh khi có thao tác và thiết lập cho phép",
+    "visibility": "Hạ hoặc dừng âm khi tab ẩn theo chính sách game; không chồng nhạc khi quay lại",
+    "persistence": "Khóa UI riêng, xóa thiết lập không làm mất tiến trình"
+  },
+  "qualityChecks": [
+    "Nghe trên thiết bị thật: âm sắc tự nhiên, có cảm xúc, không chói, không che chuông gió.",
+    "Không phá tập trung; không lời dẫn tự động khi phiên chạy.",
+    "Mute hoạt động tức thì, volume độc lập, mở lại không phát chồng, chuyển trạng thái không nổ tiếng.",
+    "Không tạo audio node/timer vô hạn; kiểm tra tab ẩn, chuyển cảnh, tải lại và điện thoại.",
+    "Nếu âm nhạc sinh bằng mã chưa hay, báo chưa đạt và đề xuất nguồn hợp lệ; không đánh đồng code chạy với chất lượng âm nhạc."
+  ],
+  "scope": "Pha A thử một bộ motif nhỏ có chất lượng, không bắt buộc phủ mọi trạng thái bằng bản nhạc riêng."
+}
