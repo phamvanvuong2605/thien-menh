@@ -14,3 +14,7 @@ Nguồn gốc đầy đủ của người sửa máng và vai trò về sau củ
 An giữ sổ chia nước qua hai xóm. Phiến đá thấp gần cầu giúp người coi máng đếm từng lượt mở. Rãnh đầu dành cho ruộng vừa gieo. Khi quan sát nước lên tới vạch, lữ khách học cách giữ một nhịp thở nữa trước khi buông Hộ Thể.
 
 Thanh Lang Tinh Anh quen tuần theo mé bãi. Những người mở máng từng để dấu vải đồng ở lối này. Thanh Lang Vương trú ở bãi trúc, bờm bạc và đá ngọc bám thành từng phiến. Khi nó giậm đất, chấn động chạy thành một vòng quanh thân và để yên khoảng tâm.
+
+## Giáp Cốt Lục — định hướng dài hạn
+
+Định hướng thế giới quan Cốt đạo: [Giáp Cốt Lục — Thời gian khắc cốt](design/ma-dao/GIAP_COT_LUC_VISION.md). Luận đề này định hướng phát triển dài hạn, chưa khẳng định cơ chế hoặc tình tiết đã hiện thực hóa.
