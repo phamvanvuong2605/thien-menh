@@ -30,3 +30,7 @@
 - Cốt Đài Linh Cảnh MD3a.1 (`?khac=2`, nhánh `exp/md3a1-linh-canh`): tái hình dung MD3a thành cảnh sống theo giờ thật. Thiên Bàn mười hai canh giờ, xương WebGL2 chiếu sáng theo mặt trời và trăng, Giáp Cốt Lục treo như chuông, chòm Long Cốt theo Căn cốt. Nghi thức lên v2, có sổ Ấn ký chỉ thêm để Căn cốt và Chân Văn không giảm. `?khac=1` giữ làm đối chứng. [Mục MD3a.1](PROGRESS.md#md3a1--cốt-đài-linh-cảnh)
 
 [Nguyên tắc phát triển](PROJECT_RULES.md) · [Bảng tổng quan hệ thống](SYSTEMS.md) · [Lộ trình](ROADMAP.md) · [Lịch sử cập nhật](CHANGELOG.md)
+
+## Giáp Cốt Lục — định hướng dài hạn
+
+Định hướng dài hạn đang được bảo lưu, chưa phải tính năng đã triển khai: [Giáp Cốt Lục — Thời gian khắc cốt](design/ma-dao/GIAP_COT_LUC_VISION.md).
