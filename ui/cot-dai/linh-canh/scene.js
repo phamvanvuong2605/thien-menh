@@ -222,7 +222,7 @@ function paintDial(ctx,L,o){
   ctx.restore();
   return {sun:[sx,sy],day};
 }
-function star(ctx,x,y,r,color,t,reduced){
+export function star(ctx,x,y,r,color,t,reduced){
   ctx.save();ctx.translate(x,y);ctx.rotate(reduced?0:t*0.4);
   ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=r*2;
   ctx.beginPath();
@@ -232,7 +232,7 @@ function star(ctx,x,y,r,color,t,reduced){
 
 // --- Chòm Long Cốt: mỗi ngày đã khắc thắp một đốt sống rồng trên trời ---
 export const SPINE=30,MILESTONES=[0,2,6,13,29];
-function spinePoints(L){
+export function spinePoints(L){
   const {stage,narrow}=L;
   const x0=stage.x+stage.w*0.04,x1=stage.x+stage.w*0.96,yb=L.cy-L.R*(narrow?1.05:1.0);
   return Array.from({length:SPINE},(_,i)=>{
@@ -240,7 +240,7 @@ function spinePoints(L){
     return [x0+(x1-x0)*t,yb-Math.sin(t*Math.PI)*L.R*0.28+Math.sin(t*TAU*1.5)*L.R*0.1];
   });
 }
-function paintSpine(ctx,L,o){
+export function paintSpine(ctx,L,o){
   const pts=spinePoints(L),lit=Math.min(SPINE,o.canCot);
   const vis=Math.max(o.focusSky,0.25+o.T.night*0.75);
   ctx.save();

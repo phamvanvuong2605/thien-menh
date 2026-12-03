@@ -1,6 +1,7 @@
 // MD3a.1 · Mảnh xương WebGL2: chiếu sáng từ bản đồ độ cao theo vị trí mặt trời/trăng trên Thiên Bàn,
 // xuyên sáng hổ phách khi nung, ánh sáng lọt qua vết nứt và quầng tỏa (mipmap) quanh mép.
 // Không có WebGL2 thì trả null để trang dùng họa sư 2D của MD3a.
+// MD3a.2: setAlbedo(ảnh) nạp xuong-albedo.webp; không gọi thì shader giữ màu ngà thủ tục như MD3a.1.
 import {MAP_W,MAP_H} from './maps.js';
 
 const VS=`#version 300 es
@@ -9,10 +10,10 @@ void main(){vUv=vec2(aPos.x*.5+.5,.5-aPos.y*.5);gl_Position=vec4(aPos.x*uScaleX,
 const FS=`#version 300 es
 precision highp float;
 in vec2 vUv;out vec4 o;
-uniform sampler2D uH,uM,uE;
-uniform vec3 uL,uLightCol,uAmb,uTint;
+uniform sampler2D uH,uM,uE,uA;
+uniform vec3 uL,uLightCol,uAmb,uTint,uRim;
 uniform vec2 uTexel;
-uniform float uTime,uSide,uGlow,uFront;
+uniform float uTime,uSide,uGlow,uFront,uUseA,uPillow;
 float hsh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(hsh(i),hsh(i+vec2(1,0)),f.x),mix(hsh(i+vec2(0,1)),hsh(i+vec2(1,1)),f.x),f.y);}
@@ -35,7 +36,11 @@ void main(){
   float dx=H(vUv+vec2(e.x,0))-H(vUv-vec2(e.x,0));
   float dy=H(vUv+vec2(0,e.y))-H(vUv-vec2(0,e.y));
   float micro=fbm(vUv*vec2(90.,110.))-.5;
-  vec3 n=normalize(vec3(-(dx+micro*.004)*13.*uSide,-(dy+micro*.004)*13.,1.)); // y hướng xuống như canvas
+  // MD3a.2: độ phồng theo mặt nạ mờ cho mép bo tròn có khối (uPillow=0 giữ MD3a.1)
+  vec2 pe=uTexel*7.;
+  float px=textureLod(uM,vUv+vec2(pe.x,0),3.2).r-textureLod(uM,vUv-vec2(pe.x,0),3.2).r;
+  float py=textureLod(uM,vUv+vec2(0,pe.y),3.2).r-textureLod(uM,vUv-vec2(0,pe.y),3.2).r;
+  vec3 n=normalize(vec3(-((dx+micro*.004)*13.+px*uPillow)*uSide,-((dy+micro*.004)*13.+py*uPillow),1.)); // y hướng xuống như canvas
   vec3 L=normalize(uL);
   float diff=max(dot(n,L),0.);
   float wrap=max((dot(n,L)+.35)/1.35,0.);
@@ -48,12 +53,16 @@ void main(){
   float stain=fbm(vUv*6.+3.1);
   vec3 ivory=mix(vec3(.95,.89,.76),vec3(.86,.76,.58),smoothstep(.45,.85,stain));
   ivory=mix(ivory,vec3(.98,.95,.86),smoothstep(.55,.9,h)*.4);
+  // MD3a.2: màu vẽ tay (albedo) cùng UV bản đồ độ cao; mặt trước soi gương như bản đồ
+  if(uUseA>.5){vec3 alb=texture(uA,vec2(uFront>.5?1.-vUv.x:vUv.x,vUv.y)).rgb;ivory=mix(ivory,alb*vec3(1.03,1.,.94),.5);ivory=mix(ivory,vec3(dot(ivory,vec3(.33))),.25);}
   ivory=mix(ivory,vec3(.36,.24,.13),cavity*.85);
   ivory*=uTint;
   vec3 col=ivory*(uAmb*(1.-cavity*.5)+uLightCol*mix(wrap,diff,.7)*.82)+uLightCol*spec*(1.-cavity);
   // mép xương tối dần (độ dày cong ra sau)
   float edge=textureLod(uM,vUv,3.).r;
   col*=mix(.55,1.,smoothstep(.35,.95,edge));
+  // MD3a.2: viền hổ phách (ánh xuyên mép mỏng như tranh gốc); MD3a.1 truyền 0
+  col+=uRim*(1.-smoothstep(.3,.92,edge))*(.6+.4*sin(uTime*1.3+vUv.y*9.));
   // độ dày mỏng ở mép: ánh sáng xuyên
   float thin=1.-smoothstep(.12,.55,h);
   col+=ivory*uLightCol*thin*.12;
@@ -97,6 +106,15 @@ export function createBoneGL(){
     return t;
   });
   gl.uniform2f(U('uTexel'),1/MAP_W,1/MAP_H);
+  gl.uniform1i(U('uA'),3);gl.uniform1f(U('uUseA'),0);
+  function setAlbedo(image){
+    if(!image)return;
+    const t=gl.createTexture();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+    gl.uniform1f(U('uUseA'),1);
+  }
   function upload(maps,which=['height','mask','emit']){
     for(const [i,name] of ['height','mask','emit'].entries()){
       if(!which.includes(name))continue;
@@ -114,11 +132,13 @@ export function createBoneGL(){
     gl.uniform3f(U('uLightCol'),...o.lightCol);
     gl.uniform3f(U('uAmb'),...o.amb);
     gl.uniform3f(U('uTint'),...(o.tint??[1,1,1]));
+    gl.uniform3f(U('uRim'),...(o.rim??[0,0,0]));
+    gl.uniform1f(U('uPillow'),o.pillow??0);
     gl.uniform1f(U('uGlow'),o.glow??1);
     gl.uniform1f(U('uSide'),1);
     gl.uniform1f(U('uFront'),o.front?1:0);
     gl.uniform1f(U('uTime'),o.t??0);
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   }
-  return {canvas,upload,render,gl};
+  return {canvas,upload,render,setAlbedo,gl};
 }

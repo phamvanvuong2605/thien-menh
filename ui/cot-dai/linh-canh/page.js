@@ -11,7 +11,7 @@ import * as CD from '../../../game/cot-dai.js';
 import * as SKY from '../../../game/cot-dai-sky.js';
 import {buildSample,clearSample,prefixedStorage,SAMPLE_PREFIX} from '../../../game/cot-dai-sample.js';
 import {dayDate,today} from '../../../game/tasks.js';
-import {createScene} from './scene.js';
+import {cotVanOf,tierDays,KINDS} from '../../../game/cot-van.js';
 
 const params=new URLSearchParams(location.search);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,20 +30,20 @@ const STEPS=[
   ['hoan','Hoán Cốt','換','Long Cốt lớn dần'],
 ];
 
-function mount(){
-  document.title='Cốt Đài Linh Cảnh — Thiên Mệnh';
+function mount(V){
+  document.title=V?'Linh Cảnh Hóa Hình — Thiên Mệnh':'Cốt Đài Linh Cảnh — Thiên Mệnh';
   for(const link of document.querySelectorAll('link[rel=stylesheet]'))link.remove();
   const css=document.createElement('link');css.rel='stylesheet';css.href='/ui/cot-dai/linh-canh/linh-canh.css';document.head.append(css);
   document.body.innerHTML=`<div class="lc-app">
   <canvas class="lc-scene" role="img" aria-label="Cốt Đài: Thiên Bàn mười hai canh giờ quanh mảnh xương trên đài đá"></canvas>
   <header class="lc-top">
-    <div class="lc-brand"><b>Cốt Đài</b><span>Linh Cảnh · MD3a.1</span></div>
+    <div class="lc-brand"><b>Cốt Đài</b><span>${V?'Linh Cảnh Hóa Hình · MD3a.2':'Linh Cảnh · MD3a.1'}</span></div>
     <nav aria-label="Nguồn dữ liệu và lối đi">
       <button class="lc-chip" data-source="mau">Dữ liệu mẫu</button>
       <button class="lc-chip real" data-source="that">Sổ thật</button>
       <button class="lc-chip" data-act="sound" aria-pressed="true">Âm thanh</button>
       <button class="lc-chip" data-act="immerse" aria-pressed="false">Nhập định</button>
-      <a class="lc-chip" href="/?khac=1">Bản MD3a</a>
+      ${V?'<a class="lc-chip" href="/?khac=2">Bản MD3a.1</a>':'<a class="lc-chip" href="/?khac=1">Bản MD3a</a>'}
       <a class="lc-chip" href="/">Về làng</a>
     </nav>
   </header>
@@ -59,10 +59,12 @@ function mount(){
     <p class="lc-note" data-note></p>
   </aside>
   <p class="lc-status" role="status" aria-live="polite"></p>
+  <div class="lc-breath" aria-hidden="true"><b></b><span></span></div>
   <dialog class="lc-dialog"></dialog>
 </div>`;
   const q=s=>document.querySelector(s);
-  return {canvas:q('.lc-scene'),sheet:q('#sheet'),oracle:q('.lc-oracle'),status:q('.lc-status'),hud:q('.lc-hud'),
+  if(V)document.body.classList.add('hoa-hinh');
+  return {breath:q('.lc-breath'),canvas:q('.lc-scene'),sheet:q('#sheet'),oracle:q('.lc-oracle'),status:q('.lc-status'),hud:q('.lc-hud'),
     chimes:q('.lc-chimes'),faces:q('.lc-faces'),scroll:q('.lc-scroll'),note:q('[data-note]'),dialog:q('dialog')};
 }
 
@@ -106,8 +108,39 @@ function ignite(){
   }catch{}
 }
 
-export async function startLinhCanh(){
-  const ui=mount();
+// MD3a.2 · Âm Nhập định: gió qua trúc (nhiễu lọc, dao động chậm), một nền trầm, chuông gió ngũ cung rải thưa.
+const ambient=(()=>{
+  let nodes=null,timer=0;
+  function start(){
+    if(nodes)return;
+    try{
+      const a=ac(),t=a.currentTime,master=a.createGain();master.gain.setValueAtTime(0.0001,t);master.gain.exponentialRampToValueAtTime(1,t+2.5);master.connect(a.destination);
+      const len=a.sampleRate*4,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);
+      let b=0;for(let i=0;i<len;i++){b=b*0.97+(Math.random()*2-1)*0.03;d[i]=b*3;}
+      const wind=a.createBufferSource();wind.buffer=buf;wind.loop=true;
+      const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;lp.Q.value=0.6;
+      const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=0.07;lg.gain.value=380;lfo.connect(lg).connect(lp.frequency);
+      const wg=a.createGain();wg.gain.value=0.05;wind.connect(lp).connect(wg).connect(master);
+      const drones=[98,146.8].map((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.value=i?0.008:0.012;o.connect(g).connect(master);o.start();return o;});
+      wind.start();lfo.start();
+      nodes={master,wind,lfo,drones};
+      const ring=()=>{if(!nodes)return;bell(PENTA[Math.floor(Math.random()*PENTA.length)]*(Math.random()<0.5?1:0.5),0.018+Math.random()*0.015);timer=setTimeout(ring,4000+Math.random()*6000);};
+      timer=setTimeout(ring,2500);
+    }catch{nodes=null;}
+  }
+  function stop(){
+    clearTimeout(timer);if(!nodes)return;
+    const n=nodes;nodes=null;
+    try{const t=audio.currentTime;n.master.gain.cancelScheduledValues(t);n.master.gain.setValueAtTime(n.master.gain.value,t);n.master.gain.exponentialRampToValueAtTime(0.0001,t+1.2);
+      setTimeout(()=>{for(const o of [n.wind,n.lfo,...n.drones])try{o.stop();}catch{}n.master.disconnect();},1400);}catch{}
+  }
+  return {start,stop};
+})();
+
+export async function startLinhCanh(opts={}){
+  const V=opts.variant==='md3a2';
+  const ui=mount(V);
+  const {createScene}=V?await import('./scene-hoa-hinh.js'):await import('./scene.js');
   const source=params.get('nguon')==='that'?'that':'mau';
   const base=localStorage;
   const store=source==='that'?base:prefixedStorage(base);
@@ -220,6 +253,7 @@ export async function startLinhCanh(){
     }
     ui.sheet.innerHTML={gieo:sheetGieo,luyen:sheetLuyen,khai:sheetKhai,hoan:sheetHoan}[tab]();
     renderChimes();renderHud();
+    if(V&&tab==='khai')void paintGiap();
   }
 
   function sheetGieo(){
@@ -302,13 +336,30 @@ export async function startLinhCanh(){
     }).join('');
     const yesterday=CD.recentBones(state,ritual,new Date(),2)[0].day;
     const last=bone.cracks.at(-1),grant=last&&state.grants[last.id];
-    return `<h3>Khai Cốt — ${dayName(viewDay)} <small>${bone.cracks.length} vết nứt · ${bone.minutes} phút</small></h3>
-      ${bone.rest?'<p>Ngày nghỉ. Vân Nghỉ chạy ngang xương: nghỉ ngơi cũng là tu luyện.</p>':''}
+    return `${V?giapBlock():''}<h3>Khai Cốt — ${dayName(viewDay)} <small>${bone.cracks.length} vết nứt · ${bone.minutes} phút</small></h3>
+      ${bone.rest&&!V?'<p>Ngày nghỉ. Vân Nghỉ chạy ngang xương: nghỉ ngơi cũng là tu luyện.</p>':''}
       ${bone.scorches.length?`<p class="lc-mute">${bone.scorches.length} vết xém từ phiên dưới ${CD.CRACK_MIN} phút: đã ghi Bế quan, chưa đủ để xương nứt.</p>`:''}
       ${rows?`<ul class="lc-list">${rows}</ul>`:'<p class="lc-mute">Xương còn lặng. Nhóm linh hỏa ở Luyện Cốt để xương nứt.</p>'}
       ${last?`<p class="lc-result">${lastResult?.id===last.id?esc(lastResult.message):'Thành quả đã ghi một lần: +'+((grant.xp??0)+(grant.linkedXp??0))+' EXP · +'+((grant.spirit??0)+(grant.linkedSpirit??0))+' linh lực.'}</p>`:''}
       ${viewDay===today()||viewDay===yesterday?verdictBlock(viewDay):''}
       ${viewDay===today()&&ritual.days[yesterday]?.obstacle&&!ritual.days[yesterday].verdict?verdictBlock(yesterday):''}`;
+  }
+
+  // MD3a.2 · Giáp Cốt xem cận: đủ lớp Cốt Văn của ngày đang xem, kèm nghĩa từng dấu và lời kể ngắn.
+  function giapBlock(){
+    const tiers=tierDays(state,ritual),cv=cotVanOf(state,ritual,viewDay,tiers);
+    const has=Object.fromEntries(cv.marks.map(m=>[m.kind,m]));
+    return `<section class="lc-giap"><canvas data-giap="${viewDay}" width="160" height="320" role="img" aria-label="Giáp Cốt ${dayName(viewDay)}"></canvas>
+      <div><h3>Giáp Cốt · ${dayName(viewDay)}</h3>
+      <ul class="lc-van">${Object.entries(KINDS).map(([k,v])=>`<li class="${has[k]?'on':''}${has[k]?.faint?' faint':''}" style="--c:${v.color}"><img src="/assets/cot-dai/cot-van/${k}-mask.png" alt=""><b>${v.name}</b><small>${has[k]?.tier?'Bước sang '+esc(has[k].tier):has[k]?.faint?'Gặp trở ngại, ghi lại để lần sau':v.means}${has[k]&&has[k].count>1?' · '+has[k].count:''}</small></li>`).join('')}</ul>
+      <p class="lc-story">${cv.story.map(esc).join(' ')}</p></div></section>`;
+  }
+  async function paintGiap(){
+    const c=ui.sheet.querySelector('[data-giap]');if(!c||!scene.giap)return;
+    await scene.giap.ready;
+    const cv=cotVanOf(state,ritual,c.dataset.giap,tierDays(state,ritual));
+    const art=scene.giap.compose(cv,{full:true});if(!art)return;
+    const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.drawImage(art,0,0,c.width,c.height);
   }
 
   function sheetHoan(){
@@ -327,20 +378,22 @@ export async function startLinhCanh(){
   }
 
   // --- Chuông Giáp Cốt và HUD đặt theo bố cục cảnh ---
-  let chimeBones=[];
+  let chimeBones=[],chimeCotVan=null;
   function renderChimes(){
     if(!state?.profile){ui.chimes.innerHTML='';return;}
     chimeBones=CD.recentBones(state,ritual,new Date());
-    ui.chimes.innerHTML=chimeBones.map((b,i)=>`<button data-view="${b.day}" data-chime="${i}" aria-pressed="${b.day===viewDay}" aria-label="${dayName(b.day)}: ${b.rest?'ngày nghỉ':b.cracks.length?b.cracks.length+' vết nứt':'xương lặng'}"><span>${dayName(b.day)}</span></button>`).join('');
+    if(V){const tiers=tierDays(state,ritual);chimeCotVan=chimeBones.map(b=>cotVanOf(state,ritual,b.day,tiers));}
+    const label=(b,i)=>V?chimeCotVan[i].marks.map(m=>KINDS[m.kind].name).join(', ')||'xương lặng':b.rest?'ngày nghỉ':b.cracks.length?b.cracks.length+' vết nứt':'xương lặng';
+    ui.chimes.innerHTML=chimeBones.map((b,i)=>`<button data-view="${b.day}" data-chime="${i}" aria-pressed="${b.day===viewDay}" aria-label="${dayName(b.day)}: ${label(b,i)}"><span>${dayName(b.day)}</span></button>`).join('');
     placeOverlay();
   }
   function placeOverlay(){
     const L=scene.layout;if(!L)return;
     ui.chimes.querySelectorAll('button').forEach((b,i)=>{
       const c=L.chimes[i];if(!c)return;
-      Object.assign(b.style,{left:(c.x-c.w/2)+'px',top:(L.beam.y+6+c.len)+'px',width:c.w+'px',height:c.h+'px'});
+      Object.assign(b.style,{left:(c.x-c.w/2)+'px',top:(c.top??L.beam.y+6+c.len)+'px',width:c.w+'px',height:c.h+'px'});
     });
-    ui.faces.style.top=(L.narrow?L.hudY-4:L.stage.h-54)+'px';ui.faces.style.left=(L.narrow?8:18)+'px';
+    ui.faces.style.top=(L.narrow?(V?L.cy+L.R*0.2:L.hudY-4):L.stage.h-54)+"px";ui.faces.style.left=(L.narrow?(V?4:8):18)+"px";
     ui.hud.style.left=L.cx+'px';ui.hud.style.top=L.hudY+'px';
   }
   function renderHud(){
@@ -358,8 +411,10 @@ export async function startLinhCanh(){
 
   // --- Hành động ---
   async function act(name,el){
-    if(name==='sound'){sound=!sound;el.setAttribute('aria-pressed',String(sound));return;}
-    if(name==='immerse'){immersive=!immersive;document.body.classList.toggle('immersive',immersive);for(const b of document.querySelectorAll('[data-act=immerse]'))b.setAttribute('aria-pressed',String(immersive));return;}
+    if(name==='sound'){sound=!sound;el.setAttribute('aria-pressed',String(sound));if(V){if(sound&&immersive)ambient.start();else ambient.stop();}return;}
+    if(name==='immerse'){immersive=!immersive;document.body.classList.toggle('immersive',immersive);for(const b of document.querySelectorAll('[data-act=immerse]'))b.setAttribute('aria-pressed',String(immersive));
+      if(V){if(immersive&&sound)ambient.start();else ambient.stop();if(immersive)say('Nhập định. Theo vòng sáng trên đài sen: hít vào khi vòng nở, thở ra khi vòng thu. Bấm Nhập định lần nữa để trở lại.');}
+      return;}
     if(name==='reset-sample'){clearSample(base);location.reload();return;}
     if(!playable())return;
     if(name==='sow'){
@@ -547,7 +602,7 @@ export async function startLinhCanh(){
   // --- Vòng vẽ ---
   const scene=createScene(ui.canvas,{reduced});
   document.body.classList.toggle('no-gl',!scene.gl);
-  let last=performance.now(),lastPanel='';
+  let last=performance.now(),lastPanel='',immerse=0,wasInhale=null;
   function panelBox(){
     if(immersive)return {w:0,h:0};
     const r=ui.scroll.getBoundingClientRect();
@@ -569,7 +624,17 @@ export async function startLinhCanh(){
     const arcs=state?.profile?SKY.daySessions(state,ritual,viewDay).arcs:[];
     if(state?.profile)scene.thumbsFor(chimeBones,growth?.tier.index??0);
     const panel=panelBox();
-    scene.frame(now/1000,dt,{hour:sceneHour(),bone,face,tier:growth?.tier.index??0,heat,heating,
+    // Nhập định: nhịp thở 4 giây hít, 6 giây thở; Linh Cốt trở lên tự ngân ở đầu mỗi hơi thở ra.
+    immerse+=((immersive?1:0)-immerse)*Math.min(1,reduced?1:dt*1.5);
+    const cyc=(now/1000)%10,inhale=cyc<4;
+    const breath=reduced?0.5:inhale?0.5-0.5*Math.cos(Math.PI*cyc/4):0.5+0.5*Math.cos(Math.PI*(cyc-4)/6);
+    if(V&&immersive&&inhale!==wasInhale){
+      wasInhale=inhale;
+      ui.breath.querySelector('b').textContent=inhale?'Hít vào':'Thở ra';
+      ui.breath.querySelector('span').textContent=inhale?'vòng sáng nở':'vòng sáng thu';
+      if(!inhale&&sound&&(growth?.tier.index??0)>=4)bell(PENTA[0]*0.5,0.03);
+    }
+    scene.frame(now/1000,dt,{cotVan:chimeCotVan,immerse,breath,hour:sceneHour(),bone,face,tier:growth?.tier.index??0,heat,heating,
       drill:anim.drill,reveal:anim.reveal,glyph:anim.glyph,flash:anim.flash,
       arcs,omen:omenHour(),hoverHour,dragging,
       viewIndex:chimeBones.findIndex(b=>b.day===viewDay),hoverChime,
@@ -583,5 +648,5 @@ export async function startLinhCanh(){
   faceTarget=face=tab==='khai'||tab==='hoan'?1:0;
   requestAnimationFrame(loop);
   if(ritualBroken)say('Dữ liệu nghi thức cũ không đọc được. Bản gốc sẽ được giữ ở khóa .hong khi bạn gieo lần tới.');
-  window.__cotDai={get state(){return state;},get ritual(){return ritual;},source,version:'md3a.1'};
+  window.__cotDai={get state(){return state;},get ritual(){return ritual;},source,version:V?'md3a.2':'md3a.1',get scene(){return scene;}};
 }

@@ -792,3 +792,43 @@ Nhánh `exp/md3a1-linh-canh`, tạo từ MD3a (`d41aec3`, PR #21). Mở bằng `
   - Chưa đo khung hình trên điện thoại thật; WebGL chỉ chạy bằng SwiftShader. Bản đồ xương chỉ dựng lại khi dữ liệu đổi, và ánh nung được lượng tử hóa theo 1/60.
   - Kéo Triệu tinh bằng cảm ứng thật.
   - Mỹ thuật cảnh vẫn là hình thủ tục tạm. Đặc tả tài sản cho ChatGPT ở `design/md3a1/DAC_TA_MY_THUAT.md`.
+
+## MD3a.2 · Linh Cảnh Hóa Hình
+
+Nhánh `claude/md3a2-linh-canh-hoa-hinh`, tạo từ `assets/md3a2-production` (`420986f`). Mở bằng `/?khac=3`. MD3a.1 (`?khac=2`) và MD3a (`?khac=1`) giữ nguyên làm đối chứng; cả ba dùng chung `game/cot-dai.js`, dữ liệu mẫu và Sổ thật.
+
+- **Phản biện hai nguồn tài sản:** ảnh ghép thử của bộ sản xuất (`qa/ghep-thu-linh-canh.webp`) đúng kỹ thuật nhưng phẳng: nền xa trơn, xà gỗ mảnh, xương một khối màu. Tranh gốc ChatGPT (sơn thủy hồ, giá ngọc kim, Cốt Đài tam tầng, Thiên Bàn bát quái) đẹp hơn hẳn nhưng vẽ sẵn ánh sáng ban ngày. MD3a.2 lấy tranh gốc làm thân cảnh và để mã chỉ làm phần tranh tĩnh không làm được. Bộ sản xuất được dùng ở chỗ nó mạnh hơn: Nguyên Cốt, mặt nạ/độ sâu Cốt Văn, albedo và heightmap xương.
+- **Đường ống `tools/md3a2-assets.py`:** chạy lại xác định, sinh `assets/cot-dai/linh-canh/` (9 tệp, 2,0 MB) và `ui/cot-dai/linh-canh/art-manifest.js`.
+  - **Bản đồ khí** tách từ sơn thủy: kênh R là trời và sương, kênh G là mặt hồ. Trời theo giờ chỉ thay vùng khí, nên sao mọc giữa sương và bị núi che; sương nhuộm hồng lúc bình minh, cam lúc hoàng hôn, lam lúc đêm.
+  - **Bản đồ tự sáng** (đèn lầu, kim tuyến đài) cộng sáng khi tối, nên đêm có đèn chứ không chỉ tối đi.
+  - Thiên Bàn gốc được khoét lõi (mặt trời/trăng vẽ sẵn), giữ vành bát quái và sao tứ phương. Bảy móc của giá ngọc kim được đo từ alpha để buộc đúng bảy chuông. Tiền cảnh chỉ giữ phần sen, đá và nước; mép trên làm mờ để không lộ đường cắt.
+  - Không nạp `originals/` hay `qa/` khi chạy.
+- **Cảnh (`scene-hoa-hinh.js`):** sơn thủy + trời, sương trôi, vách núi, vệt nhật/nguyệt trên hồ theo vị trí trên Thiên Bàn, Thiên Bàn (24 vạch, 12 canh giờ, cung phiên, Triệu tinh), giá và chuông, bóng đài gợn sóng trên nước, đài, xương WebGL, lửa sen, tiền cảnh, đom đóm và lá phong. Mỗi lớp tranh nhân sắc giờ, đệm sẵn và chỉ dựng lại khi đổi khung hoặc sau 6 phút.
+- **Xương:** shader nhận `xuong-albedo.webp` (màu, giảm bão hòa để ra ngà). Mặt sau dùng `xuong-cao.webp`; mặt trước vẫn dựng riêng vì đã mài phẳng. Thêm độ phồng theo mặt nạ để mép có khối, viền hổ phách xuyên sáng và linh quang sau lưng. MD3a.1 truyền tham số 0 nên không đổi.
+- **Cốt Văn (`game/cot-van.js`, không DOM, không ghi dữ liệu):** mỗi ngày đọc thành các lớp có nghĩa:
+  - Mệnh Ấn là ý định đã đặt. Hành Văn là số phiên đủ để nứt. Chân Văn là Chân Thời hoặc trở ngại đã đáp; trở ngại gặp mà chưa đáp để lại nét mờ.
+  - Linh Văn đánh dấu ngày căn cốt bước sang bậc mới (ngày khắc thứ 1, 3, 7, 14, 30). Vân Nghỉ là ngày nghỉ.
+  - Ngày lặng để trống và không bị trừ. Nguyên Cốt chọn theo băm ngày, cố định.
+  - Hồn quang theo độ dày ngày và sáng thêm khi tổng căn cốt lớn lên, nên xương cũ cũng "lớn" theo chủ nhân.
+  - Chuông nhỏ chỉ khắc dấu chính (đọc được ở 34–60 px) và hạt màu cho các lớp phụ. **Giáp Cốt xem cận** ở đầu Khai Cốt khắc đủ lớp, có chú giải nghĩa từng dấu và lời kể ngắn của ngày.
+- **Hoán Cốt:** Long Cốt thành chòm rồng cuộn quanh Thiên Bàn, nghĩa là những ngày đã khắc ôm lấy vòng giờ. Đầu rồng ở đốt mới nhất. Khi mở Hoán Cốt, hồn quang theo màu dấu chính bay từ từng chuông lên đầu rồng, cho thấy ngày thường nuôi Long Cốt ra sao. Ban đêm rồng mờ hiện như chòm sao.
+- **Nhập định:** Linh Quyển ẩn, cảnh tối viền, vòng thở trên đài sen (4 giây hít, 6 giây thở) cùng chữ "Hít vào / Thở ra". Âm nền tổng hợp gồm gió qua trúc, nền trầm và chuông gió ngũ cung rải thưa. Từ Linh Cốt (bậc 4), xương tự ngân đầu mỗi hơi thở ra, đúng lời bậc "tự ngân khi chủ nhân nhập định".
+- **Dữ liệu:** không đổi schema bản lưu chính hay khóa nghi thức. `game/cot-dai.js` chỉ tách `allMarks` (dùng chung cho `growthOf` và Cốt Văn); kết quả `growthOf` không đổi.
+- **Logic (Node, 243/243, thêm 5 bài `tests/cot-van.test.js`):**
+  - Cốt Văn không sửa state/ritual, biến thể cố định, dấu chính đúng thứ tự.
+  - Mỗi lớp khớp dữ liệu ngày. Linh Văn rơi đúng ngày lên bậc. Ngày lặng để trống.
+  - Trở ngại chưa đáp cho Chân Văn mờ và không thêm Hồn Văn.
+  - `npm run build` và `check:build` qua; `dist/` không đưa vào nhánh.
+- **Trình duyệt (Chromium headless, Playwright, WebGL2 qua SwiftShader):**
+  - 1440×900, dữ liệu mẫu: gieo, nhóm lửa 15 phút, kết thúc, Khai Cốt. Phiên ngắn thành vết xém, khoản `focus:` ghi một lần, tải lại giữ nguyên. Khóa bản lưu thật giả lập giữ nguyên từng byte.
+  - Chụp sáu cảnh: bình minh, chính ngọ, hoàng hôn kèm Giáp Cốt xem cận, đêm Hoán Cốt, Nhập định và iPhone 13 (390×844). Không có lỗi trang.
+  - Giảm chuyển động: qua bốn bước và Nhập định không lỗi, không cuộn ngang. `?khac=2` vẫn mở như cũ.
+  - Thời gian khung trên SwiftShader (CPU) tương đương MD3a.1: khoảng 99 ms so với 103 ms. Ban đầu bản này mất 186 ms; đã bỏ `filter` mỗi khung và đệm chuông theo giờ.
+- **Ảnh:** `design/md3a2/` (6 ảnh).
+- **Chưa kiểm:**
+  - Người chơi chưa nghiệm thu trực quan và chưa dùng nhiều ngày thật.
+  - Chưa nghe âm Nhập định trên thiết bị.
+  - Chưa đo khung hình trên GPU thật hay điện thoại thật. Tải lần đầu khoảng 2 MB tranh.
+  - Mặt trước xương vẫn là bề mặt thủ tục.
+  - Hình xương giữa (OUTLINE) vẫn là xương bả vai cũ, khác dáng lá của Giáp Cốt tranh gốc.
+  - Trên điện thoại, nút mặt xương che một phần đèn đá bên trái.

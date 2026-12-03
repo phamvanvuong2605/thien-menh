@@ -41,8 +41,12 @@ export const slotOf=(i,front)=>{const [x,y]=SLOTS[i]??SLOTS.at(-1);return [front
 
 // Thân xương dùng chung cho cả hai mặt: chỉ phụ thuộc mặt (gờ sống ở mặt sau) và ngày (thớ, lỗ chân xương).
 const baseCache=new Map();
+// MD3a.2: bản đồ độ cao vẽ tay (assets/cot-dai/xuong-cao.webp, cùng UV) cho mặt sau có gờ.
+// Không gọi thì giữ vòm thủ tục như MD3a.1. Mặt trước vẫn dựng riêng (đã mài phẳng).
+let paintedHeight=null;
+export function setPaintedHeight(image){paintedHeight=image;baseCache.clear();}
 function baseHeight(front,seed){
-  const key=front+':'+seed;
+  const key=front+':'+seed+':'+Boolean(paintedHeight);
   if(baseCache.has(key))return baseCache.get(key);
   const c=canvas(),x=c.getContext('2d');
   x.fillStyle='#000';x.fillRect(0,0,MAP_W,MAP_H);
@@ -51,7 +55,10 @@ function baseHeight(front,seed){
   x.globalCompositeOperation='lighter';
   x.filter='blur(60px)';x.fillStyle='rgb(95,95,95)';outline(x,front);x.fill();
   x.filter='blur(3px)';x.fillStyle='rgb(26,26,26)';outline(x,front);x.fill();
-  if(!front){
+  if(!front&&paintedHeight){
+    x.globalCompositeOperation='source-over';x.filter='none';x.globalAlpha=0.9;
+    x.drawImage(paintedHeight,0,0,MAP_W,MAP_H);x.globalAlpha=1;
+  }else if(!front){
     // gờ sống xương bả vai chạy chéo
     x.filter='blur(9px)';x.strokeStyle='rgb(70,70,70)';x.lineWidth=UNIT*0.05;x.lineCap='round';
     x.beginPath();x.moveTo(...P(-0.02,0.42));x.quadraticCurveTo(...P(-0.05,0),...P(0.36,-0.25));x.stroke();

@@ -250,10 +250,15 @@ export function sealMarks(ritual,s){
   }
   return next?prune(next):ritual;
 }
-export function growthOf(s,ritual,d=new Date()){
+// Sổ Ấn ký đầy đủ (đã đóng + đang quan sát): {ngày: 'c'|'ct'|...}. Dùng chung cho Hoán Cốt và Cốt Văn.
+export function allMarks(s,ritual){
   const seen=observedMarks(s,ritual);
   const all={...ritual.marks};
   for(const [day,flags] of Object.entries(seen))all[day]=order((all[day]??'')+flags);
+  return all;
+}
+export function growthOf(s,ritual,d=new Date()){
+  const all=allMarks(s,ritual);
   const days=Object.keys(all).filter(day=>all[day].includes('c')).sort();
   let honVan=0;
   const lines=[];
