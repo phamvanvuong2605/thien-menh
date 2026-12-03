@@ -1,0 +1,939 @@
+{
+  "version": "MD3a.2",
+  "baseCommit": "455e7ce89f3790183aeb11cecdd560376cb18e38",
+  "coordinates": "Pixel gốc trên trái, x sang phải, y xuống dưới",
+  "runtime": {
+    "hooks": [
+      [
+        143,
+        100
+      ],
+      [
+        429,
+        100
+      ],
+      [
+        715,
+        100
+      ],
+      [
+        1001,
+        100
+      ],
+      [
+        1287,
+        100
+      ],
+      [
+        1573,
+        100
+      ],
+      [
+        1859,
+        100
+      ]
+    ],
+    "chimePivot": [
+      128,
+      42
+    ],
+    "safeMarkRectXYXY": [
+      65,
+      160,
+      190,
+      290
+    ],
+    "boneUnit": 512,
+    "dialCenter": [
+      512,
+      512
+    ],
+    "dialRadii": [
+      432,
+      480
+    ],
+    "dialHours": 24,
+    "dialHourZero": "bottom",
+    "dialDirection": "clockwise",
+    "groundContactUV": [
+      0.5,
+      0.58
+    ]
+  },
+  "qa": {
+    "runtimeIntegrated": false,
+    "boneOutlineIoUFromPriorQA": 0.999327,
+    "sceneDesktop": [
+      1080,
+      900
+    ],
+    "sceneMobile": [
+      390,
+      594
+    ],
+    "engravingCases": 42
+  },
+  "assets": [
+    {
+      "path": "assets/cot-dai/nen-xa.webp",
+      "role": "Núi, lầu, thác",
+      "group": "production",
+      "layer": 10,
+      "anchor": null,
+      "display": "Phủ sân khấu, dải giữa trống",
+      "dynamic": "Trời, sao, sương và màu giờ",
+      "limit": "RGB, màu phẳng tham chiếu khi đổi trời",
+      "size": [
+        2400,
+        1350
+      ],
+      "mode": "RGB",
+      "format": "WEBP",
+      "bytes": 110334,
+      "alpha": null,
+      "sha256": "4beebab25b3e8d14cb0325b9b741d657e86ebb0eb0d1d987fb735ddcd28cc8fc"
+    },
+    {
+      "path": "assets/cot-dai/nen-gan.webp",
+      "role": "Bờ, cây và đèn đá",
+      "group": "production",
+      "layer": 30,
+      "anchor": null,
+      "display": "Neo hai mép, chừa trung tâm",
+      "dynamic": "Ánh đèn, sắc thời gian",
+      "limit": "Kiểm crop mobile khi ghép thật",
+      "size": [
+        2400,
+        1350
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 589266,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "78aae975bfded4d2d48d93c00efbf2ab2a00337e662ac5132d8129908aa62ca2"
+    },
+    {
+      "path": "assets/cot-dai/xa.webp",
+      "role": "Xà treo chuông",
+      "group": "production",
+      "layer": 40,
+      "anchor": [
+        143,
+        100
+      ],
+      "display": "Bảy móc x=143+286i, y=100",
+      "dynamic": "Dây và dao động",
+      "limit": "Co theo khoảng cách móc",
+      "size": [
+        2000,
+        120
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 22246,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "28074fbbf5fa205e34d2838c7ff79f27a28684d518b11835c64028945f4c819c"
+    },
+    {
+      "path": "assets/cot-dai/thien-ban.webp",
+      "role": "Vành Thiên Bàn",
+      "group": "production",
+      "layer": 50,
+      "anchor": [
+        512,
+        512
+      ],
+      "display": "r trong 432, ngoài 480; vòng nominal r=456",
+      "dynamic": "Chữ giờ, cung phiên, nhật nguyệt",
+      "limit": "24 vạch thuận từ đáy, giờ lẻ vạch lớn",
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 50542,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "fcf5395e2b73d3c688553077aa499834c01e85a199151ca207a4efb7ec0d81b2"
+    },
+    {
+      "path": "assets/cot-dai/dai.webp",
+      "role": "Đài ba bậc",
+      "group": "production",
+      "layer": 60,
+      "anchor": [
+        800,
+        210
+      ],
+      "display": "Elip mặt trên khoảng 25°",
+      "dynamic": "Vòng linh lực, bóng tiếp xúc, màu giờ",
+      "limit": "Góc ước lượng trên ảnh",
+      "size": [
+        1600,
+        700
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 241610,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "41b53cbc92e55a9e19eed3eee1632c2e4e00be4d19475c049b6fed2cbd99d776"
+    },
+    {
+      "path": "assets/cot-dai/xuong-albedo.webp",
+      "role": "Xương giữa · màu",
+      "group": "production",
+      "layer": 70,
+      "anchor": [
+        256,
+        320
+      ],
+      "display": "512 px/đơn vị OUTLINE, UV chung heightmap",
+      "dynamic": "Vết khoét, nứt và ánh sáng",
+      "limit": "Shader hiện tại tự pha ngà, chưa nhận albedo",
+      "size": [
+        512,
+        640
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 11216,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "73d46741716e94974ce3eadf64dd63e9917aa7f0009382ab27d147718c273fd4"
+    },
+    {
+      "path": "assets/cot-dai/xuong-cao.webp",
+      "role": "Xương giữa · độ cao",
+      "group": "production",
+      "layer": 70,
+      "anchor": [
+        256,
+        320
+      ],
+      "display": "512 px/đơn vị OUTLINE, UV chung albedo",
+      "dynamic": "Lỗ, vết nứt và chiếu sáng",
+      "limit": "Xám lossless. Mặt sau có gờ, mặt trước dựng riêng",
+      "size": [
+        512,
+        640
+      ],
+      "mode": "RGB",
+      "format": "WEBP",
+      "bytes": 26890,
+      "alpha": null,
+      "sha256": "bc6bc22ac491f2e178f5a9925edbb3fdb343ea6dcc31d682d41e5c5872e3793f"
+    },
+    {
+      "path": "assets/cot-dai/dinh.webp",
+      "role": "Đỉnh đồng",
+      "group": "production",
+      "layer": 80,
+      "anchor": [
+        128,
+        96
+      ],
+      "display": "Căn tâm miệng hướng lên",
+      "dynamic": "Lửa, nhiệt, phản quang",
+      "limit": "Neo đo trên hình",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 21462,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "fabe5993d7a5f94727d3d2e76f9daa890ca7a8a4bdb90d8b2bbdcecbbe13846e"
+    },
+    {
+      "path": "assets/cot-dai/giap-cot-luc/giap-cot-01.webp",
+      "role": "Nguyên Cốt 01",
+      "group": "production",
+      "layer": 42,
+      "anchor": [
+        128,
+        42
+      ],
+      "display": "Cùng tỷ lệ, kiểm ở 34/62 và 42/68 px",
+      "dynamic": "Gán biến thể ngày, dấu, dao động, âm thanh",
+      "limit": "Mặt trống; vùng một dấu [65,190) × [160,290).",
+      "size": [
+        256,
+        512
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 7848,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "76260b3a68596fbbb6929062535dcbba42e9e49fffa794848c70826b9d1fdbda"
+    },
+    {
+      "path": "assets/cot-dai/giap-cot-luc/giap-cot-02.webp",
+      "role": "Nguyên Cốt 02",
+      "group": "production",
+      "layer": 42,
+      "anchor": [
+        128,
+        42
+      ],
+      "display": "Cùng tỷ lệ, kiểm ở 34/62 và 42/68 px",
+      "dynamic": "Gán biến thể ngày, dấu, dao động, âm thanh",
+      "limit": "Mặt trống; vùng một dấu [65,190) × [160,290).",
+      "size": [
+        256,
+        512
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 7676,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "93ca6813a3a690f9c176994aa897138d1bb76fa616bd22e6ec6c3d7ea48fc33c"
+    },
+    {
+      "path": "assets/cot-dai/giap-cot-luc/giap-cot-03.webp",
+      "role": "Nguyên Cốt 03",
+      "group": "production",
+      "layer": 42,
+      "anchor": [
+        128,
+        42
+      ],
+      "display": "Cùng tỷ lệ, kiểm ở 34/62 và 42/68 px",
+      "dynamic": "Gán biến thể ngày, dấu, dao động, âm thanh",
+      "limit": "Mặt trống; vùng một dấu [65,190) × [160,290).",
+      "size": [
+        256,
+        512
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 8006,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "3503b5b62b0bc750ea18ff583b46e97759b4ca94ac2b3099e7bc8e00990955ad"
+    },
+    {
+      "path": "assets/cot-dai/giap-cot-luc/giap-cot-04.webp",
+      "role": "Nguyên Cốt 04",
+      "group": "production",
+      "layer": 42,
+      "anchor": [
+        128,
+        42
+      ],
+      "display": "Cùng tỷ lệ, kiểm ở 34/62 và 42/68 px",
+      "dynamic": "Gán biến thể ngày, dấu, dao động, âm thanh",
+      "limit": "Mặt trống; vùng một dấu [65,190) × [160,290).",
+      "size": [
+        256,
+        512
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 7610,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "a08f2a7896fd5ad0537ac270e6d4f82b661fff3ac8a4122ae3a46462af5cb3c4"
+    },
+    {
+      "path": "assets/cot-dai/giap-cot-luc/giap-cot-05.webp",
+      "role": "Nguyên Cốt 05",
+      "group": "production",
+      "layer": 42,
+      "anchor": [
+        128,
+        42
+      ],
+      "display": "Cùng tỷ lệ, kiểm ở 34/62 và 42/68 px",
+      "dynamic": "Gán biến thể ngày, dấu, dao động, âm thanh",
+      "limit": "Mặt trống; vùng một dấu [65,190) × [160,290).",
+      "size": [
+        256,
+        512
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 7700,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "0d0fa836281f2762dfef3483f5410537b517e22a5aec89d37cdb236f87db2b21"
+    },
+    {
+      "path": "assets/cot-dai/giap-cot-luc/giap-cot-06.webp",
+      "role": "Nguyên Cốt 06",
+      "group": "production",
+      "layer": 42,
+      "anchor": [
+        128,
+        42
+      ],
+      "display": "Cùng tỷ lệ, kiểm ở 34/62 và 42/68 px",
+      "dynamic": "Gán biến thể ngày, dấu, dao động, âm thanh",
+      "limit": "Mặt trống; vùng một dấu [65,190) × [160,290).",
+      "size": [
+        256,
+        512
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 7748,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "efc806bb7681f2dda18a021db50ee34f47ead2f2678ca14175f83cd5537f941e"
+    },
+    {
+      "path": "assets/cot-dai/giap-cot-luc/giap-cot-07.webp",
+      "role": "Nguyên Cốt 07",
+      "group": "production",
+      "layer": 42,
+      "anchor": [
+        128,
+        42
+      ],
+      "display": "Cùng tỷ lệ, kiểm ở 34/62 và 42/68 px",
+      "dynamic": "Gán biến thể ngày, dấu, dao động, âm thanh",
+      "limit": "Mặt trống; vùng một dấu [65,190) × [160,290).",
+      "size": [
+        256,
+        512
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 8026,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "f0a13e89a13639f4d4e23b3f6f5bbea4ba283aae902ecd486f4892e59ea23369"
+    },
+    {
+      "path": "assets/cot-dai/cot-van/menh-an-mask.png",
+      "role": "Mệnh Ấn mask",
+      "group": "production",
+      "layer": 44,
+      "anchor": [
+        64,
+        64
+      ],
+      "display": "128², cùng UV cho hai lớp",
+      "dynamic": "Độ phủ, màu, khắc lõm và Hồn quang",
+      "limit": "Ý niệm, mục tiêu. Alpha là độ phủ.",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "bytes": 2919,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "afe8a4c313e6b83f7bb8be0a944447570c26dfbf3ece383c0d849c192c2ebf23"
+    },
+    {
+      "path": "assets/cot-dai/cot-van/menh-an-depth.png",
+      "role": "Mệnh Ấn depth",
+      "group": "production",
+      "layer": 44,
+      "anchor": [
+        64,
+        64
+      ],
+      "display": "128², cùng UV cho hai lớp",
+      "dynamic": "Độ phủ, màu, khắc lõm và Hồn quang",
+      "limit": "Ý niệm, mục tiêu. 255 là sâu nhất.",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 2023,
+      "alpha": null,
+      "sha256": "6c363007c29a49f77391f2fd96ee056e113428bfd7fdc58f2092debfeb2f6481"
+    },
+    {
+      "path": "assets/cot-dai/cot-van/menh-an-ngoc.png",
+      "role": "Mệnh Ấn mẫu ngọc",
+      "group": "supplemental",
+      "layer": 45,
+      "anchor": [
+        128,
+        128
+      ],
+      "display": "256², gấp đôi mask/depth",
+      "dynamic": "Dùng màu ngọc hoặc tint từ mặt nạ",
+      "limit": "Mẫu có chuyển sắc. Dấu chồng trên chuông nhỏ khó đọc.",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "bytes": 33625,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "172babf0d8f0982f903efae4c0ad6ef2021c44a5f0f77ee1c14bc5a42e6032c6"
+    },
+    {
+      "path": "assets/cot-dai/cot-van/hanh-van-mask.png",
+      "role": "Hành Văn mask",
+      "group": "production",
+      "layer": 44,
+      "anchor": [
+        64,
+        64
+      ],
+      "display": "128², cùng UV cho hai lớp",
+      "dynamic": "Độ phủ, màu, khắc lõm và Hồn quang",
+      "limit": "Hành động đã làm. Alpha là độ phủ.",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "bytes": 1827,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "dc21783cae37efd5914bee1e004d0a4b57e6feeb1dbf730adb9b9197d0d0bcbb"
+    },
+    {
+      "path": "assets/cot-dai/cot-van/hanh-van-depth.png",
+      "role": "Hành Văn depth",
+      "group": "production",
+      "layer": 44,
+      "anchor": [
+        64,
+        64
+      ],
+      "display": "128², cùng UV cho hai lớp",
+      "dynamic": "Độ phủ, màu, khắc lõm và Hồn quang",
+      "limit": "Hành động đã làm. 255 là sâu nhất.",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 1075,
+      "alpha": null,
+      "sha256": "193fb000190d73d72061892b7fa8ea7298ae1d0cfe4013d2f6457ef16246fc05"
+    },
+    {
+      "path": "assets/cot-dai/cot-van/hanh-van-ngoc.png",
+      "role": "Hành Văn mẫu ngọc",
+      "group": "supplemental",
+      "layer": 45,
+      "anchor": [
+        128,
+        128
+      ],
+      "display": "256², gấp đôi mask/depth",
+      "dynamic": "Dùng màu ngọc hoặc tint từ mặt nạ",
+      "limit": "Mẫu có chuyển sắc. Dấu chồng trên chuông nhỏ khó đọc.",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "bytes": 17801,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "a192748ff70946dbb7217f51b28673d6dbc729728cdc7f05279238504ae8bc5a"
+    },
+    {
+      "path": "assets/cot-dai/cot-van/chan-van-mask.png",
+      "role": "Chân Văn mask",
+      "group": "production",
+      "layer": 44,
+      "anchor": [
+        64,
+        64
+      ],
+      "display": "128², cùng UV cho hai lớp",
+      "dynamic": "Độ phủ, màu, khắc lõm và Hồn quang",
+      "limit": "Tự thấu hiểu. Alpha là độ phủ.",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "bytes": 3385,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "9a84f61e4ce7ca93ac4cef50e07de9f4b6e9dfb915c47097300d32eb72fc5cf8"
+    },
+    {
+      "path": "assets/cot-dai/cot-van/chan-van-depth.png",
+      "role": "Chân Văn depth",
+      "group": "production",
+      "layer": 44,
+      "anchor": [
+        64,
+        64
+      ],
+      "display": "128², cùng UV cho hai lớp",
+      "dynamic": "Độ phủ, màu, khắc lõm và Hồn quang",
+      "limit": "Tự thấu hiểu. 255 là sâu nhất.",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 2232,
+      "alpha": null,
+      "sha256": "e0f44bb645a572c02e9eaedfa1f5d30cc9f4042efc0ad2d8e7c4082b3c659b14"
+    },
+    {
+      "path": "assets/cot-dai/cot-van/chan-van-ngoc.png",
+      "role": "Chân Văn mẫu ngọc",
+      "group": "supplemental",
+      "layer": 45,
+      "anchor": [
+        128,
+        128
+      ],
+      "display": "256², gấp đôi mask/depth",
+      "dynamic": "Dùng màu ngọc hoặc tint từ mặt nạ",
+      "limit": "Mẫu có chuyển sắc. Dấu chồng trên chuông nhỏ khó đọc.",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "bytes": 39061,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "36072d3a5d236281215b2629552d6519a92643e8e2b61398ef0d4977203899dc"
+    },
+    {
+      "path": "assets/cot-dai/cot-van/linh-van-mask.png",
+      "role": "Linh Văn mask",
+      "group": "production",
+      "layer": 44,
+      "anchor": [
+        64,
+        64
+      ],
+      "display": "128², cùng UV cho hai lớp",
+      "dynamic": "Độ phủ, màu, khắc lõm và Hồn quang",
+      "limit": "Chuyển hóa. Alpha là độ phủ.",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "bytes": 2705,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "9136f75adbbd29f643efceeccfa9e0cce77537b9b981ce6f8b7b6494464e073f"
+    },
+    {
+      "path": "assets/cot-dai/cot-van/linh-van-depth.png",
+      "role": "Linh Văn depth",
+      "group": "production",
+      "layer": 44,
+      "anchor": [
+        64,
+        64
+      ],
+      "display": "128², cùng UV cho hai lớp",
+      "dynamic": "Độ phủ, màu, khắc lõm và Hồn quang",
+      "limit": "Chuyển hóa. 255 là sâu nhất.",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 1773,
+      "alpha": null,
+      "sha256": "cc3678dbd7f15f8069cb58f9bece9caf2cac56f2c13a1194f2e4747b7481b79c"
+    },
+    {
+      "path": "assets/cot-dai/cot-van/linh-van-ngoc.png",
+      "role": "Linh Văn mẫu ngọc",
+      "group": "supplemental",
+      "layer": 45,
+      "anchor": [
+        128,
+        128
+      ],
+      "display": "256², gấp đôi mask/depth",
+      "dynamic": "Dùng màu ngọc hoặc tint từ mặt nạ",
+      "limit": "Mẫu có chuyển sắc. Dấu chồng trên chuông nhỏ khó đọc.",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "bytes": 27859,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "2bac08550a3d201ff32168f6246267d65d9572f80acc7e74b884aa6e85fcb8e7"
+    },
+    {
+      "path": "assets/cot-dai/cot-van/van-nghi-mask.png",
+      "role": "Vân Nghỉ mask",
+      "group": "production",
+      "layer": 44,
+      "anchor": [
+        64,
+        64
+      ],
+      "display": "128², cùng UV cho hai lớp",
+      "dynamic": "Độ phủ, màu, khắc lõm và Hồn quang",
+      "limit": "Nghỉ và lắng lại. Alpha là độ phủ.",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "bytes": 2637,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "edc67be265901b2571d6f9eb2c863a53dc0a29324920da08ef7765188418bdac"
+    },
+    {
+      "path": "assets/cot-dai/cot-van/van-nghi-depth.png",
+      "role": "Vân Nghỉ depth",
+      "group": "production",
+      "layer": 44,
+      "anchor": [
+        64,
+        64
+      ],
+      "display": "128², cùng UV cho hai lớp",
+      "dynamic": "Độ phủ, màu, khắc lõm và Hồn quang",
+      "limit": "Nghỉ và lắng lại. 255 là sâu nhất.",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "L",
+      "format": "PNG",
+      "bytes": 1532,
+      "alpha": null,
+      "sha256": "66d1ec6a7c91ef05c2d6b25632a1c5a31f86dcfecff01f1828aeef6998d22461"
+    },
+    {
+      "path": "assets/cot-dai/cot-van/van-nghi-ngoc.png",
+      "role": "Vân Nghỉ mẫu ngọc",
+      "group": "supplemental",
+      "layer": 45,
+      "anchor": [
+        128,
+        128
+      ],
+      "display": "256², gấp đôi mask/depth",
+      "dynamic": "Dùng màu ngọc hoặc tint từ mặt nạ",
+      "limit": "Mẫu có chuyển sắc. Dấu chồng trên chuông nhỏ khó đọc.",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "bytes": 31064,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "51cc917224eb0c51f07f786d0fae147095ea93c05a497088a20ee6ed898976fa"
+    },
+    {
+      "path": "assets/cot-dai/san-da.webp",
+      "role": "Sân đá dưới đài",
+      "group": "supplemental",
+      "layer": 20,
+      "anchor": null,
+      "display": "Điểm tiếp xúc UV (0,50; 0,58)",
+      "dynamic": "Bóng và màu giờ",
+      "limit": "Bổ sung ngoài 8 tệp đặc tả",
+      "size": [
+        1920,
+        640
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 119578,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "bd5c4c79215b2c9234ef3e71d9ee14a898f7384a4e4c8a604e46c809dbb9ed6d"
+    },
+    {
+      "path": "assets/cot-dai/bo-sung/nguyen-cot-nhat-nguyet.webp",
+      "role": "Thân Nhật Nguyệt",
+      "group": "supplemental",
+      "layer": 45,
+      "anchor": [
+        0,
+        0
+      ],
+      "display": "768×1536 cùng gốc, source-over",
+      "dynamic": "Chọn hiệu ứng hiển thị",
+      "limit": "Cặp xem cận, ghép sai khác 0 pixel",
+      "size": [
+        768,
+        1536
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 303208,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "d00e777b8a4977b285df449fb25a945ad92bf853ba985c9abb53f70a0c1926b0"
+    },
+    {
+      "path": "assets/cot-dai/bo-sung/kham-ngoc-nhat-nguyet.webp",
+      "role": "Khảm Nhật Nguyệt",
+      "group": "supplemental",
+      "layer": 45,
+      "anchor": [
+        0,
+        0
+      ],
+      "display": "768×1536 cùng gốc, source-over",
+      "dynamic": "Chọn hiệu ứng hiển thị",
+      "limit": "Cặp xem cận, ghép sai khác 0 pixel",
+      "size": [
+        768,
+        1536
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 86204,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "00d4fd4cf8a2505ed637fe35f7b9b40d11079b7c5384aa5db925a9c9d8963478"
+    },
+    {
+      "path": "assets/cot-dai/bo-sung/cot-dai-hero.webp",
+      "role": "Bản đài hero",
+      "group": "supplemental",
+      "layer": null,
+      "anchor": null,
+      "display": "Dùng xem cận hoặc lớp tùy chọn",
+      "dynamic": "Tùy bố cục",
+      "limit": "Tài sản độc lập; hero và Mầm có hiệu ứng khảm cố định",
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 237718,
+      "alpha": [
+        0,
+        254
+      ],
+      "sha256": "d1fcd2ab72a4d392db0550920aff1724cd3fc70d40f802433623add04dd156eb"
+    },
+    {
+      "path": "assets/cot-dai/bo-sung/linh-canh-thien-thoi.webp",
+      "role": "Lớp cảnh Thiên Thời",
+      "group": "supplemental",
+      "layer": null,
+      "anchor": null,
+      "display": "Dùng xem cận hoặc lớp tùy chọn",
+      "dynamic": "Tùy bố cục",
+      "limit": "Tài sản độc lập; hero và Mầm có hiệu ứng khảm cố định",
+      "size": [
+        1672,
+        941
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 330324,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "5fedef7b29da48645998c2434cbf6d737a743f43890d55941c5f0b1896febe7c"
+    },
+    {
+      "path": "assets/cot-dai/bo-sung/linh-cot-mam-sinh-truong.webp",
+      "role": "Mầm Sinh Trưởng xem cận",
+      "group": "supplemental",
+      "layer": null,
+      "anchor": null,
+      "display": "Dùng xem cận hoặc lớp tùy chọn",
+      "dynamic": "Tùy bố cục",
+      "limit": "Tài sản độc lập; hero và Mầm có hiệu ứng khảm cố định",
+      "size": [
+        768,
+        1536
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 46926,
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "86550d815ddf181fbbd9449b479252c683a65c9cdbc2919d7882affd11c6d18c"
+    }
+  ]
+}
