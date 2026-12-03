@@ -1,0 +1,84 @@
+/* MD3a.3 · Cốt Đài Ngộ Đạo. Nạp sau linh-canh.css; chỉ thêm lớp nd-* và tinh chỉnh dưới body.ngo-dao. */
+
+/* Quy Lão: rùa nổi ở mép hồ, chạm để hỏi. */
+.nd-quy{position:absolute;z-index:2;padding:0;border:0;background:none;border-radius:50%;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
+.nd-turtle{width:100%;height:100%;overflow:visible;animation:nd-float 6s ease-in-out infinite}
+.nd-turtle .fl,.nd-turtle .hd{fill:#5f8f7c;stroke:#d9ecd8;stroke-width:1.4}
+.nd-turtle .sh{fill:#2c5a4c;stroke:#e9d7a8;stroke-width:2.2}
+.nd-turtle .vn{fill:none;stroke:#f3e4b8;stroke-width:1.6;stroke-linecap:round;opacity:.85}
+.nd-turtle .ey{fill:#0b1714}
+.nd-ripple{position:absolute;left:50%;top:58%;width:140%;height:46%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(200,240,225,.35);pointer-events:none;animation:nd-ripple 4s ease-out infinite}
+.nd-quy:hover .sh,.nd-quy:focus-visible .sh{stroke:var(--jade)}
+.nd-quy.talk .nd-turtle{animation:nd-nod .9s ease-in-out 2,nd-float 6s ease-in-out .9s infinite}
+.nd-quy.talk .vn{stroke:var(--jade);opacity:1;transition:stroke 1.5s}
+body.immersive .nd-quy{opacity:.25;pointer-events:none;transition:opacity 1.2s}
+@keyframes nd-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(4px) rotate(2deg)}}
+@keyframes nd-nod{0%,100%{transform:translateY(0)}35%{transform:translateY(-6px) scale(1.04)}}
+@keyframes nd-ripple{0%{opacity:.7;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
+
+/* Lời Quy Lão và bước kế ở đầu Đạo Trình. */
+.nd-guide{padding:12px 14px 10px;border-bottom:1px solid var(--line)}
+.nd-say{position:relative;padding-right:22px}
+.nd-name{display:flex;align-items:baseline;gap:8px}
+.nd-name b{font:600 14px/1.2 var(--serif);color:var(--gold)}
+.nd-name small{font-size:11px;color:var(--mute)}
+.nd-say p{margin:4px 0 0;font:15px/1.5 var(--serif);color:var(--bone)}
+.nd-say.quiet .nd-name b{opacity:.7}
+.nd-x{position:absolute;right:-4px;top:-4px;width:26px;height:26px;border:0;border-radius:50%;background:none;color:var(--mute);font-size:18px;line-height:1}
+.nd-x:hover{color:var(--bone);background:rgba(255,255,255,.06)}
+.nd-next{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.nd-next .lc-go,.nd-next .lc-ghost{padding:8px 14px;font-size:14px}
+
+/* Đạo Trình: bốn động từ, tên nghi thức cũ nhỏ bên dưới; bước gợi ý thở nhẹ. */
+.nd-rail button.next{border-color:rgba(124,240,196,.5)}
+.nd-rail button.next i{border-color:var(--jade);color:var(--jade);animation:nd-breathe 2.6s ease-in-out infinite}
+@keyframes nd-breathe{0%,100%{box-shadow:0 0 0 rgba(124,240,196,0)}50%{box-shadow:0 0 14px rgba(124,240,196,.55)}}
+.nd-rail b{font-size:14px}
+
+/* Lời khấn: dải xương ngà, chỗ trống là nút chạm. */
+.nd-vow{margin:12px 0 6px;padding:12px 14px;border-radius:6px 6px 16px 16px;background:linear-gradient(180deg,#f6ecd2,#e6d3a6);color:#2d2113;
+  font:16px/1.85 var(--serif);box-shadow:inset 0 0 0 1px rgba(120,80,30,.25),0 6px 18px rgba(0,0,0,.35)}
+.nd-vow p{margin:0}
+.nd-vow p.opt{opacity:.72}
+.nd-slot{display:inline;border:0;border-bottom:2px solid #b3362b;background:rgba(179,54,43,.08);border-radius:4px 4px 0 0;padding:0 5px;margin:0 1px;font:600 16px/1.5 var(--serif);color:#7a1f16}
+.nd-slot.empty{border-bottom-style:dashed;color:#8a6a45;font-weight:400;font-style:italic}
+.nd-slot[aria-expanded=true]{background:rgba(124,240,196,.25);border-bottom-color:#2f9d7c;color:#14463a}
+.nd-slot.dim{border-bottom:2px dotted rgba(120,80,30,.35);background:none;color:#8a6a45}
+.nd-pick{border-top:0;margin-top:4px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(227,195,135,.16)}
+.nd-repeat{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:8px 10px;border:1px dashed rgba(124,240,196,.4);border-radius:10px;font-size:13px}
+.nd-repeat p{margin:0;flex:1 1 0;min-width:0;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nd-repeat .lc-ghost{flex:none;padding:6px 12px;font-size:13px}
+
+/* Câu giáp cốt bốn phần. */
+.nd-parts{list-style:none;margin:6px 0;padding:0;display:grid;gap:6px}
+.nd-parts li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;padding:8px 10px;border-radius:10px;background:rgba(243,234,210,.06);border:1px solid rgba(227,195,135,.14)}
+.nd-parts i{display:grid;place-items:center;width:30px;height:30px;border-radius:5px;background:var(--seal);color:#fdf2dc;font:700 17px/1 'Noto Serif TC',serif;font-style:normal;transform:rotate(-4deg)}
+.nd-parts b{font:600 14px/1.2 var(--serif);color:var(--gold)}
+.nd-parts small{margin-left:6px;font-size:11px;color:var(--mute)}
+.nd-parts p{margin:3px 0 0;font:14px/1.5 var(--serif)}
+.nd-parts li.empty{opacity:.5}
+.nd-parts li.pending{border-color:rgba(124,240,196,.45)}
+.nd-parts li.pending p{color:var(--jade)}
+.nd-nghiem{scroll-margin:20px}
+
+/* Thiết lập */
+.nd-field{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;padding:8px 12px}
+.nd-field legend{padding:0 6px;color:var(--gold);font-family:var(--serif)}
+.nd-field label{display:block;margin:6px 0}
+.nd-field label small{display:block;margin-left:24px;font-size:12px;color:var(--mute)}
+.nd-field input[type=range]{vertical-align:middle;width:160px}
+.nd-field select{background:#0c1a18;color:var(--bone);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+
+@media (max-width:759px){
+  body.ngo-dao .nd-guide{padding:10px 12px 8px}
+  body.ngo-dao .nd-say p{font-size:14px}
+  body.ngo-dao .nd-rail{padding:6px 10px}
+  body.ngo-dao .nd-rail small{display:none}
+  body.ngo-dao .nd-rail i{width:28px;height:28px;font-size:15px}
+  body.ngo-dao .lc-top nav a[href="/?khac=3"]{display:none}
+  .nd-vow{font-size:15px}
+  .nd-slot{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  .nd-turtle,.nd-quy.talk .nd-turtle,.nd-ripple,.nd-rail button.next i{animation:none}
+}

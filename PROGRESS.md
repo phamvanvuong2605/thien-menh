@@ -832,3 +832,65 @@ Nhánh `claude/md3a2-linh-canh-hoa-hinh`, tạo từ `assets/md3a2-production` (
   - Mặt trước xương vẫn là bề mặt thủ tục.
   - Hình xương giữa (OUTLINE) vẫn là xương bả vai cũ, khác dáng lá của Giáp Cốt tranh gốc.
   - Trên điện thoại, nút mặt xương che một phần đèn đá bên trái.
+
+## MD3a.3 · Cốt Đài Ngộ Đạo (pha A)
+
+Nhánh `claude/md3a3-ngo-dao`, tạo từ nhánh bàn giao `design/md3a3-ngo-dao` (`2b8ec7a`, nền MD3a.2 `c83cd6a`). Mở bằng `/?khac=4`. `?khac=3` giữ nguyên làm đối chứng: trang mới là bản tách `ui/cot-dai/ngo-dao/page.js`, không sửa trang MD3a.2. Tài sản lập luận: `design/md3a3/DESIGN_HANDOVER.md`.
+
+- **Đạo Trình** (`game/ngo-dao.js`, không DOM, chỉ đọc):
+  - Bốn động từ thay bốn trạm: Khấn, Nung, Đọc, Hoán. Tên cũ (Gieo, Luyện, Khai, Hoán Cốt) vẫn hiện nhỏ bên dưới.
+  - `daoState` gợi một bước kế (chưa khấn, đã khấn, đang nung, chờ xác nhận, đã có dấu, ngày nghỉ) và không khóa gì. Bước gợi ý thở sáng trên thanh bước. Nút hành động ở đầu Đạo Trình chỉ hiện khi người chơi đang ở bước khác.
+  - Nghiệm chỉ lên trước khi đó là lời dự liệu của hôm qua (hạn chót hết hôm nay, đúng giới hạn `judge` v2) hoặc sau 18h. "Để sau" không ghi gì.
+- **Lời Khấn:**
+  - Bước Gieo thành một câu trên dải xương ngà, chỗ trống là nút chạm: *"Hôm nay, ta muốn khắc [việc]. Ta dự kiến bắt đầu lúc [giờ]. Nếu [trở ngại] đến, ta sẽ [cách đáp]."*
+  - Chỉ vế đầu là chính; kéo Triệu tinh trên Thiên Bàn mở luôn chỗ trống giờ.
+  - "Tập trung ngay" luôn có, không cần khấn.
+  - "Khấn như hôm [ngày]" lấy lời khấn gần nhất trong bảy ngày, chỉ giữ việc còn trong lịch hôm nay. Nó chỉ điền nháp để sửa; không sao chép verdict, phiên, thưởng hay dấu.
+- **Câu giáp cốt bốn phần ở bước Đọc:** Tiền từ, Mệnh từ, Chiêm từ, Nghiệm từ, chỉ dựng từ dữ liệu thật, phần thiếu để trống.
+  - Chiêm từ từng vết nứt nói theo khoảng giờ ("bắt đầu 08h10, trong khoảng hẹn 07h45–08h45"), không nói "đúng giờ".
+  - Phiên mở ngoài Cốt Đài, không hẹn giờ, hoặc khấn sau khi nhóm lửa đều có câu riêng.
+  - Giáp Cốt xem cận của MD3a.2 giữ nguyên ở đầu bước.
+- **Thiên Bàn học giờ:**
+  - Chấm sương ngoài vành Thiên Bàn ở những giờ thật đã bắt đầu trong 14 ngày (chỉ hiện ở bước Khấn). Đây là tham số tùy chọn `habit` của `scene-hoa-hinh.js`; `?khac=3` không truyền nên không đổi.
+  - Từ ba ngày có hẹn giờ trở lên, Hoán và Quy Lão nói số lần bắt đầu trong khoảng hẹn và độ lệch trung vị nếu từ 20 phút. Chỉ đọc phiên đầu ngày đã hẹn trước khi nhóm lửa.
+- **Quy Lão** (`game/ngo-dao-content.js`):
+  - Hiện diện tối giản: một rùa SVG nổi ở mép hồ, không cần tài sản ảnh mới.
+  - Tối đa một câu tự nói mỗi lần đổi bước, không bao giờ tự nói khi đang nung. Câu giải nghĩa (Chân Thời) chỉ tự nói một lần.
+  - Ba mức: Đầy đủ / Gợi ý / Im lặng. Chạm rùa để hỏi thì luôn có câu, kể cả khi Im lặng.
+  - Biến chỉ điền từ dữ liệu đã xác thực; thiếu biến thì dùng câu chung hoặc im. Không có từ gán phẩm chất (đã có bài kiểm).
+- **Cốt Đài Khúc** (`ui/cot-dai/ngo-dao/khuc.js`): nhạc nguyên bản sinh tại chỗ, không tải tệp.
+  - Dây gảy Karplus–Strong có "nhấn" (uốn cao độ) và "luyến" (nốt láy), cùng vang tổng hợp và nền trầm rất nhẹ.
+  - Ngũ cung điệu Bắc ban ngày, điệu Nam chiều tối và đêm. Năm motif gọi và bốn motif đáp nguyên bản, khoảng lặng 6–20 giây.
+  - Theo bước: Khấn, Đọc, Long Cốt (thêm tiêu), Nhập định (thưa). Khi nung mặc định tắt nhạc; tùy chọn "nền rất nhẹ, không giai điệu".
+  - Điểm nhấn một lần cho khấn xong, vết nứt, đã đáp và mốc căn cốt.
+  - Âm thanh mở theo cờ tắt âm của game chính (bản lưu thật chưa có thì tắt) và chỉ dựng sau thao tác. Âm lượng nhạc nhân với âm lượng chung của game.
+  - Tab ẩn thì cắt câu nhạc và ngừng lịch; quay lại không phát bù. Mỗi câu có nút gain riêng nên tắt là cắt ngay, không chồng.
+- **Thiết lập** (`thien-menh.cot-dai.ui`):
+  - Gồm mức lời dẫn, âm lượng nhạc, nhạc khi nung, tiếng hiệu ứng và số lần đã nghe từng câu. Khóa không chứa tiến trình.
+  - Trường hỏng về mặc định, khóa lời lạ bị bỏ. Có nút "Đặt lại thiết lập".
+- **Dữ liệu:**
+  - Không đổi schema bản lưu chính hay nghi thức v2.
+  - Thay đổi duy nhất ngoài trang mới là tham số `habit` (thêm) trong `scene-hoa-hinh.js` và tuyến `?khac=4` trong `ui/boot.js`.
+- **Logic (Node, 254/254; thêm 11 bài `tests/ngo-dao.test.js`):**
+  - Các ca của `KHAC_COT.json`: hẹn 08:00 bắt đầu 08:10, hẹn 08:00 bắt đầu 09:00, không hẹn giờ, phiên 4 phút, trở ngại chưa nghiệm, khấn lặp lại.
+  - Qua nửa đêm: hẹn 23:45 và bắt đầu 23:35 cùng ngày thì trong khoảng. Hẹn 23:45 hôm trước nhưng bắt đầu 00:20 hôm sau thì **không** chấm, vì v2 chụp lời khấn của ngày bắt đầu (ghi nhận là giới hạn v2, chưa sửa ở pha A).
+  - Đạo Trình, giới hạn nghiệm, Quy Lão theo mức lời dẫn, đọc thiết lập hỏng.
+  - Mọi hàm Ngộ Đạo không sửa state hay nghi thức.
+  - `npm run build` và `check:build` qua; `dist/` không đưa vào nhánh.
+- **Trình duyệt (Chromium headless, Playwright, WebGL2 qua SwiftShader):**
+  - Người mới, dữ liệu mẫu (1440×900 và 390×844): chọn việc, hẹn giờ, trở ngại, cách đáp, khấn, nhóm lửa = 8 chạm, khoảng 10 giây với kịch bản máy. Đường tối thiểu (chọn việc, Khấn, Nhóm lửa) là 3 chạm.
+  - Người quen: Khấn như hôm trước, Khấn, Nhóm lửa = **3 chạm**; phiên tự gắn đúng việc đã khấn.
+  - Bản lưu thật giả lập (dữ liệu hư cấu dựng bằng engine, `?nguon=that`, đồng hồ giả): xem bốn bước và đổi thiết lập thì bản lưu chính giữ nguyên từng byte.
+  - Cùng bản lưu đó, phiên 7 phút bấm xác nhận hai lần liên tiếp ghi đúng **một** khoản `focus:`; tải lại vẫn một.
+  - Xóa khóa thiết lập: số khoản thưởng không đổi.
+  - Âm thanh: bật, tắt, ẩn tab và hiện lại đổi đúng trạng thái lịch. Khi nung (mặc định) không còn lịch nhạc.
+  - Giảm chuyển động: đi qua bốn bước và Nhập định không lỗi, không cuộn ngang. `?khac=3` vẫn mở (`md3a.2`). Không có lỗi trang.
+  - Khung hình trên SwiftShader (CPU), cùng giờ 18h30, cùng dữ liệu: `?khac=3` 85,1 ms, `?khac=4` 88,6 ms.
+- **Bằng chứng:**
+  - `design/md3a3/bang-chung/`: bốn ảnh (bình minh Khấn, hoàng hôn Đọc, đêm Hoán, điện thoại).
+  - `cot-dai-khuc-mau.mp3`: 93 giây thu từ chính trang, ngày rồi đêm, đã chuẩn hóa độ to để nghe. Trong trang, nhạc nhỏ hơn: âm chung 55% × nhạc 60%.
+- **Chưa kiểm:**
+  - Chưa có người chơi nghiệm thu, chưa nghe trên loa hay tai nghe thật, chưa dùng nhiều ngày thật.
+  - Chưa đo GPU thật hay điện thoại thật.
+  - Rùa SVG là hiện diện tạm; lai lịch và hình Quy Lão chưa chốt.
+  - Trên điện thoại, Đạo Trình (lời dẫn + thanh bước) chiếm khoảng một phần ba tấm dưới đáy.

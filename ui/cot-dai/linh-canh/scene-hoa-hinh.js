@@ -199,6 +199,16 @@ export function createScene(canvas,{reduced=false}={}){
       ctx.strokeStyle=major?'rgba(255,230,170,.8)':'rgba(255,230,170,.45)';ctx.lineWidth=major?1.6:1;
       ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);ctx.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);ctx.stroke();
     }
+    // MD3a.3 · Thiên Bàn học giờ: chấm sương ngoài vành ở giờ thật đã bắt đầu (chỉ khi trang truyền vào).
+    if(o.habit?.length){
+      const max=Math.max(...o.habit.map(b=>b.n));
+      for(const b of o.habit){
+        const a=dialAngle(b.hour+0.25),k=b.n/max,rr=R*1.12;
+        ctx.fillStyle=`rgba(190,255,230,${0.18+0.5*k})`;ctx.shadowColor='#9ff5d4';ctx.shadowBlur=R*0.04*k;
+        ctx.beginPath();ctx.arc(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,R*(0.012+0.018*k),0,TAU);ctx.fill();
+      }
+      ctx.shadowBlur=0;
+    }
     // khung Chân Thời + Triệu tinh
     if(o.omen!=null){
       const win=trueWindow(o.omen),a0=dialAngle(win.from),span=(win.to-win.from)/24*TAU;
