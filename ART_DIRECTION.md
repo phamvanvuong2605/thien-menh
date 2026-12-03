@@ -123,3 +123,7 @@ Mẫu samurai chibi của Oedo TIME! phục vụ đối chứng rig, điều khi
 Chốt Thanh Vân và Thanh Phong Kiếm Bào 0.4.1 làm chuẩn chính. Bổ sung tư thế dựa trên hình gốc, đối chiếu nhận diện ở camera chơi, và đặt nhịp vẽ theo hành động từ mô phỏng. Bãi Thanh Trúc Lâm giữ bố cục cũ. Dùng bóng chân, che khuất và lớp sáng dịu để nhân vật, quái và cảnh cùng đứng trên một mặt đất. Khi đối chiếu chuyển động, ưu tiên đọc tay cầm kiếm, trọng tâm, điểm chạm và dấu báo đòn trước trang sức hiệu ứng.
 
 Canvas, Blender và WebGL có thể dùng theo nhu cầu. Phiên này chọn sprite dưới renderer 2.5D hiện có. Nhân vật, ánh sáng và thương hiệu hình ảnh dẫn dắt lựa chọn đó. [Mốc GR và đối chiếu](GRAPHICS_RENAISSANCE.md)
+
+## Giáp Cốt Lục — định hướng dài hạn
+
+Định hướng mỹ thuật dài hạn của Giáp Cốt Lục (Nguyên Cốt, Mệnh Ấn, Hành Văn, Chân Văn, Linh Văn, Hồn quang): [Giáp Cốt Lục — Thời gian khắc cốt](design/ma-dao/GIAP_COT_LUC_VISION.md).
