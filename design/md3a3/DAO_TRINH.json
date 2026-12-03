@@ -1,0 +1,109 @@
+{
+  "version": "1.0",
+  "kind": "design_reference",
+  "scope": "phase_A_candidate",
+  "principle": "Gợi ý bước có ích tiếp theo, không khóa chức năng. Người chơi có quyền bỏ qua.",
+  "states": [
+    {
+      "id": "unseeded",
+      "label": "Đặt mục tiêu · Khấn",
+      "when": "Chưa có lời khấn hôm nay và không có phiên đang chạy",
+      "primary": "Chọn việc hôm nay",
+      "optional": [
+        "Giờ dự kiến",
+        "Trở ngại → cách đáp"
+      ],
+      "escape": "Bắt đầu tập trung ngay",
+      "effect": "Mệnh Ấn chỉ từ ý định đã xác nhận"
+    },
+    {
+      "id": "seeded",
+      "label": "Tập trung · Nung",
+      "when": "Có ý định, chưa có phiên chạy",
+      "primary": "Bắt đầu tập trung",
+      "optional": [
+        "Chỉnh mục tiêu",
+        "Đổi thời lượng theo luật Bế quan",
+        "Chỉnh Triệu tinh"
+      ],
+      "effect": "Đồng hồ và Thiên Bàn"
+    },
+    {
+      "id": "running",
+      "label": "Đang tập trung",
+      "when": "Phiên Bế quan đang hoạt động",
+      "primary": "Theo dõi hoặc điều khiển phiên theo luật hiện có",
+      "suppress": [
+        "Lời dẫn",
+        "Nhắc chuyển nghi thức"
+      ],
+      "effect": "Cảnh và âm thanh dịu xuống"
+    },
+    {
+      "id": "finished",
+      "label": "Xem thành quả · Đọc",
+      "when": "Phiên đã kết thúc và được xác nhận qua luồng hiện có",
+      "primary": "Xem thời lượng, mục tiêu, dấu khắc",
+      "escape": "Tập trung thêm hoặc xem sau",
+      "effect": "Chiêm từ từ dữ liệu thật; không cấp thưởng lần hai"
+    },
+    {
+      "id": "reflect",
+      "label": "Nhìn lại · Nghiệm",
+      "when": "Có trở ngại đã dự liệu và chưa nghiệm; người chơi muốn nhìn lại",
+      "primary": "Xác nhận kết quả",
+      "options": [
+        "Không đến",
+        "Đến, đã đáp",
+        "Đến, chưa đáp",
+        "Để sau"
+      ],
+      "effect": "Để sau không ghi verdict; tuân thủ giới hạn hôm nay/hôm qua của v2"
+    },
+    {
+      "id": "growth",
+      "label": "Trưởng thành · Hoán Cốt",
+      "when": "Người chơi chủ động xem hoặc có mốc căn cốt",
+      "primary": "Xem Long Cốt, cảnh giới hiện tại, mốc tiếp theo",
+      "escape": "Quay lại bất cứ lúc nào",
+      "effect": "Không tự cộng căn cốt"
+    },
+    {
+      "id": "rest",
+      "label": "Nghỉ",
+      "when": "Ngày nghỉ được ghi nhận theo dữ liệu hiện hành",
+      "primary": "Xem Vân Nghỉ",
+      "escape": "Quay lại tùy ý",
+      "effect": "Không phạt hoặc giả định ngày trống là ngày nghỉ"
+    }
+  ],
+  "priority": [
+    "running",
+    "finished (nếu người chơi chưa xem, chỉ là gợi ý UI)",
+    "seeded hoặc unseeded theo dữ liệu ngày",
+    "reflect khi phù hợp"
+  ],
+  "alwaysAvailable": [
+    "Xem thành quả",
+    "Hoán Cốt",
+    "Thiết lập lời dẫn/âm thanh",
+    "Các chức năng không gây gián đoạn phiên đang chạy"
+  ],
+  "vowTemplate": {
+    "required": "Hôm nay, ta muốn khắc [việc đã chọn].",
+    "optional": [
+      "Ta dự kiến bắt đầu lúc [giờ].",
+      "Nếu [trở ngại] đến, ta sẽ [cách đáp]."
+    ],
+    "phaseA": "Giữ tối đa 3 mục tiêu và danh sách v2; không thêm text tự do vào nghi thức",
+    "repeat": "Khấn như hôm qua chỉ gợi ý mẫu còn hợp lệ hôm nay, cho sửa/xác nhận; không sao chép verdict, grant hay dấu khắc."
+  },
+  "scenario": {
+    "fictional": true,
+    "morning": "Chọn Viết chương 3, hẹn 08:00, Phân tâm → Cất nguồn phân tâm ra xa.",
+    "session": "Bắt đầu 08:10, tập trung 45 phút, xác nhận qua Bế quan.",
+    "result": "Hiện giờ thật, thời lượng, Chân Thời theo khung hiện có, không khẳng định đúng từng phút.",
+    "evening": "Người chơi tự xác nhận Đến, đã đáp. Có thể bỏ qua.",
+    "later": "Xem mốc căn cốt thật, không hứa quyền lợi chưa có."
+  }
+}
