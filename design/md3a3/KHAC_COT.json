@@ -1,0 +1,151 @@
+{
+  "version": "1.0",
+  "kind": "design_reference_not_save_schema",
+  "baseline": {
+    "ref": "c83cd6a20ae70ab0fc7a0fc63f29458402c885f4",
+    "module": "game/cot-dai.js",
+    "ritualKey": "thien-menh.cot-dai",
+    "ritualVersion": 2,
+    "sourceFields": [
+      "days",
+      "starts",
+      "marks",
+      "main save grants focus:<id>",
+      "scheduled tasks",
+      "rest"
+    ],
+    "limits": {
+      "maxSeeds": 3,
+      "maxHoles": 6,
+      "detailDays": 120,
+      "starts": 400,
+      "marksDays": 3660,
+      "crackMinMinutes": 5,
+      "cotDuMax": 2,
+      "timeWindowMinutes": {
+        "early": 15,
+        "late": 45
+      },
+      "hourStepMinutes": 15
+    },
+    "tiers": [
+      {
+        "days": 0,
+        "name": "Phàm Cốt"
+      },
+      {
+        "days": 1,
+        "name": "Khai Cốt"
+      },
+      {
+        "days": 3,
+        "name": "Ngưng Cốt"
+      },
+      {
+        "days": 7,
+        "name": "Ngọc Cốt"
+      },
+      {
+        "days": 14,
+        "name": "Linh Cốt"
+      },
+      {
+        "days": 30,
+        "name": "Huyền Cốt"
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "menh_an",
+      "meaning": "Ý định",
+      "evidence": "Mệnh từ đã gieo",
+      "rule": "Giữ logic Cốt Văn hiện có; không suy ra đã hoàn thành"
+    },
+    {
+      "id": "hanh_van",
+      "meaning": "Hành động",
+      "evidence": "Phiên focus đã xác nhận đủ điều kiện",
+      "rule": "Phiên dưới 5 phút để vết xém, không nứt/Chân Thời/Cốt Dư; việc gieo đã Ứng có thể tính ngày khắc theo carvedDays"
+    },
+    {
+      "id": "chan_van",
+      "meaning": "Tự hiểu",
+      "evidence": "trueTime(start) hoặc verdict=met",
+      "rule": "Chân Thời chỉ với phiên đủ điều kiện và dự đoán trước lúc bắt đầu, trong khung -15/+45 phút, vòng 24h; met là tự báo đã đáp, không bằng chứng hiệu quả"
+    },
+    {
+      "id": "linh_van",
+      "meaning": "Dấu mốc",
+      "evidence": "Căn cốt theo Ấn ký và logic hiện có",
+      "rule": "Không tạo thưởng mới; không đổi biểu hiện Cốt Văn MD3a.2"
+    },
+    {
+      "id": "van_nghi",
+      "meaning": "Nghỉ chủ động",
+      "evidence": "isRest",
+      "rule": "Ngày không có dữ liệu không tự đánh dấu nghỉ, không phạt"
+    },
+    {
+      "id": "long_cot",
+      "meaning": "Trưởng thành",
+      "evidence": "growthOf, tierOf, marks",
+      "rule": "Hiện số ngày và mốc thực, không hứa năng lực chưa hiện thực hóa; Cốt Dư tính theo ngày, không tự cấp vào trận nếu chưa có nối K2"
+    }
+  ],
+  "examples": [
+    {
+      "id": "within_window",
+      "predicted": "08:00",
+      "actual": "08:10",
+      "minutes": 45,
+      "seededBeforeStart": true,
+      "verdict": "met",
+      "expected": "Đúng khoảng giờ đã chọn; 45 phút; đã đáp theo tự báo; không nói đúng 08:00."
+    },
+    {
+      "id": "outside_window",
+      "predicted": "08:00",
+      "actual": "09:00",
+      "minutes": 25,
+      "seededBeforeStart": true,
+      "expected": "Ghi giờ thật và thành quả; không Chân Thời."
+    },
+    {
+      "id": "midnight",
+      "predicted": "23:45",
+      "actual": "00:20",
+      "minutes": 25,
+      "seededBeforeStart": true,
+      "expected": "Trong khung vòng 24 giờ nếu dữ liệu hợp lệ; dùng ngày và snapshot theo luật hiện có."
+    },
+    {
+      "id": "no_prediction",
+      "predicted": null,
+      "minutes": 25,
+      "expected": "Không đánh giá dự đoán; vẫn ghi thành quả."
+    },
+    {
+      "id": "short",
+      "minutes": 4,
+      "expected": "Vết xém, không nứt, không Chân Thời/Cốt Dư."
+    },
+    {
+      "id": "unjudged",
+      "verdict": null,
+      "expected": "Chưa nghiệm; không kết luận đã/không hóa giải."
+    },
+    {
+      "id": "repeat",
+      "expected": "Tải lại, click hai lần, mở đối chứng không tạo grant thứ hai."
+    }
+  ],
+  "feedback": {
+    "phaseA": "Hiển thị dữ kiện từng ngày; tổng hợp giờ thật từ starts nếu có dữ liệu đủ, bỏ bản ghi thiếu",
+    "phaseBCandidate": "Trở ngại/cách đáp tự viết, Sổ Hóa Giải, Đại Chiêm; đề xuất migration riêng",
+    "sample": "Trong 7 lần tự báo gặp điện thoại, ngươi đã thử cất đi 5 lần.",
+    "guard": "Không nói 5 lần hiệu quả nếu chỉ biết đã thử; không quy điểm phẩm chất; hiển thị mẫu và cho bỏ qua.",
+    "privacy": "Dữ liệu người chơi chỉ nằm trong bản lưu phù hợp; PR dùng ví dụ giả lập.",
+    "retention": "7 ngày chỉ là giao diện; v2 không lưu toàn bộ chi tiết nhiều năm; không thay giới hạn lưu khi chưa thống nhất."
+  }
+}
