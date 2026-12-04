@@ -1,0 +1,102 @@
+{
+  "version": "0.1",
+  "kind": "concept_model_sample",
+  "status": "Mô hình khái niệm để thảo luận. KHÔNG phải schema runtime, KHÔNG thay đổi bản lưu. Dữ liệu là giả lập từ MO_PHONG_SAU_TINH_HUONG.md.",
+  "principles": [
+    "Mỗi mảnh giữ bốn phần Tiền, Mệnh, Chiêm, Nghiệm; phần nào trống thì để trống, không suy diễn.",
+    "Không lưu điểm chính xác, không lưu số lần Thế gãy làm chỉ số.",
+    "Thời gian thật lấy từ phiên đã ghi, không hỏi lại trí nhớ người chơi.",
+    "Xương đã khắc không sửa; sửa bằng cách khắc thêm bên cạnh (addenda).",
+    "Liên kết giữa các mảnh chỉ do người chơi xác nhận hoặc do trùng nhóm việc người chơi tự đặt."
+  ],
+  "fields": {
+    "bone": "yem (hằng ngày) | mai_tuan (Bốc Tuần) | ba_cot (dài hạn)",
+    "tien": "Tiền từ: ngày dương lịch, ngày can chi, canh giờ khi khắc. Tự sinh.",
+    "khai": "Lời mở đầu người chơi đã dùng (tham chiếu CHIEM_TU_MAU K1–K9 hoặc lời tự viết).",
+    "menh": "Mệnh từ: một câu 'ta sẽ…' của người chơi.",
+    "the": "Mặt Thế (tùy chọn): lời Chiêm Thế có điều kiện, kèm giờ nếu có.",
+    "dinh": "Chiêm Định (tùy chọn, hiếm): lời dự đoán sau khi đã chuẩn bị.",
+    "hoi": "Câu hỏi duy nhất của nghi thức (tối đa một) và câu trả lời của người chơi, nếu có.",
+    "toan": "Hốc: khung giờ trên Thiên Bàn và/hoặc dòng 'khi… ta…'.",
+    "chuoc": "Các phiên lửa liên quan (tham chiếu phiên đã ghi), chỉ đọc.",
+    "nghiem": "qua | khac | thu | null, thời điểm nghiệm, một dòng tùy chọn. Có thể đến muộn tới hết tuần.",
+    "addenda": "Những lời khắc thêm sau (Thu một phần, sửa mệnh), không ghi đè.",
+    "links": "Lệ đã trồi lên, Xuất Thổ, chỉ đỏ nối bả cốt.",
+    "marks": "Hình vị hiển thị suy ra từ dữ liệu trên (HINH_THAI_VA_AM.md §3). Không lưu riêng nếu suy ra được."
+  },
+  "samples": [
+    {
+      "id": "mau-2-dem-1",
+      "scenario": "Tình huống 2 · ăn sáng 6:30, đêm đầu",
+      "bone": "yem",
+      "tien": { "date": "2026-12-04", "canChi": "Nhâm Tý", "gio": "Hợi", "time": "21:10" },
+      "khai": "K1",
+      "menh": { "text": "Sáng mai ta ăn sáng lúc 6:30.", "at": "06:30" },
+      "the": { "text": "Nếu cứ như mọi tối… 7:30.", "at": "07:30" },
+      "dinh": null,
+      "hoi": {
+        "ref": "Q1",
+        "text": "Nếu sáng mai không thành, vết nứt bắt đầu từ giờ nào đêm nay?",
+        "answer": "22:40, lúc mang điện thoại lên giường."
+      },
+      "toan": { "at": "22:30", "gio": "Hợi", "line": "Khi 22:30, ta cắm sạc điện thoại ở bàn ngoài phòng." },
+      "chuoc": [],
+      "nghiem": { "mark": "qua", "at": "2026-12-05T06:42", "canChi": "Quý Sửu", "line": null },
+      "addenda": [],
+      "links": { "xuatTho": ["mau-tan-mao-chay-bo"], "le": [], "baCot": null },
+      "marks": ["menh_chu_sa_gio_mao", "the_tro_gio_thin", "hoc_gio_hoi_noi_qua_dem", "the_gay", "chu_sa"]
+    },
+    {
+      "id": "mau-5-trinh-bay",
+      "scenario": "Tình huống 5 · buổi trình bày, sai mà hữu ích",
+      "bone": "yem",
+      "tien": { "date": "2026-12-06", "canChi": "Giáp Dần", "gio": "Tỵ", "time": "09:20" },
+      "khai": "K1",
+      "menh": { "text": "Ngày Đinh Tỵ, ta trình bày phương án và được duyệt bước tiếp.", "at": "2026-12-09" },
+      "the": null,
+      "dinh": null,
+      "hoi": {
+        "ref": "Q2",
+        "text": "Nếu ngày ấy đã qua và xương nứt chữ Khác, vết nứt chạy qua đâu?",
+        "answer": "Máy chiếu không nhận laptop. Mình nói quá giờ, bị cắt ở phần chi phí.",
+        "chuong": ["may_chieu", "qua_gio_phan_chi_phi"]
+      },
+      "toan": { "line": "Mang đầu chuyển và bản PDF. Tập phần chi phí đầu tiên, trong ba phút." },
+      "chuoc": ["session:2026-12-07#1", "session:2026-12-08#1"],
+      "nghiem": { "mark": "qua", "at": "2026-12-09T16:05", "canChi": "Đinh Tỵ", "line": null },
+      "addenda": [],
+      "links": { "xuatTho": [], "le": [], "baCot": null },
+      "marks": ["chuong_tro_x2", "seo_trang_x2", "chu_sa"],
+      "notStored": ["chuong_dung_hay_sai", "nho_chuan_bi_ma_thanh"]
+    },
+    {
+      "id": "mau-6-tru-cot",
+      "scenario": "Tình huống 6 · chạy bộ, đúng mà không tiến",
+      "bone": "yem",
+      "group": "tru-cot-chay-bo-giap-dan",
+      "tien": { "date": "2026-12-15", "canChi": "Quý Hợi", "gio": "Dậu", "time": "18:00" },
+      "khai": "K7",
+      "menh": { "text": "Chiều nay ta chạy 3 km." },
+      "the": { "text": "…chắc lại không." },
+      "dinh": null,
+      "hoi": {
+        "ref": "Q8",
+        "text": "Sáu mảnh cùng một vết. Xương đã cứng, hay xương đã thôi hỏi?",
+        "answer": null
+      },
+      "toan": null,
+      "chuoc": [],
+      "nghiem": { "mark": "thu", "at": "2026-12-15T21:00", "canChi": "Quý Hợi", "line": "Mùa này ta không chạy. Ta đi bộ sau bữa tối." },
+      "addenda": [],
+      "links": { "xuatTho": [], "le": [], "baCot": null },
+      "marks": ["tru_cot_x6", "dat_son"],
+      "notStored": ["danh_gia_tron_tranh_hay_buong_bo"]
+    }
+  ],
+  "openQuestions": [
+    "Nhóm việc (cho Lệ và Xuất Thổ) do người chơi đặt hay do đối chiếu chữ? Đối chiếu chữ có rủi ro sai và lộ dữ liệu không liên quan.",
+    "Chiêm Định có cần ô riêng không, hay chỉ là một cách dùng mặt Thế sau khi khoan hốc?",
+    "Nguyên tắc 'không mài xương cũ' va chạm với quyền xóa dữ liệu. Đề xuất: người chơi luôn xóa được cả mảnh; trong thế giới, mảnh bị xóa 'trở về đất', không để lại gì. Cần người chơi quyết.",
+    "Giới hạn lưu (120 ngày chi tiết của nghi thức v2) đủ cho Bốc Tuần, chưa đủ cho bả cốt một năm. Không quyết ở giai đoạn nghiên cứu."
+  ]
+}
