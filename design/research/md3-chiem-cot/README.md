@@ -3,7 +3,9 @@
 **Claude · 04/12/2026 (Nhâm Tý)** · Vòng nghiên cứu độc lập. Chỉ thêm tài liệu: không sửa game, schema, bản lưu hay tài sản đã có. Chưa merge, chưa chọn phiên bản.
 **Kế thừa:** `design/research/THIEN_MENH_HANDOVER.md` (PR #27) và [Cốt tu là người đọc vết nứt](https://github.com/phamvanvuong2605/thien-menh/pull/26#issuecomment-7376257478).
 
-## Đọc theo thứ tự
+> **Cập nhật:** đọc [DINH_HUONG.md](DINH_HUONG.md) trước. Đó là định hướng xây dựng gọn (một mảnh xương, ba chạm, ba bước). Các tệp dưới đây là **thư viện tham khảo**, không phải danh sách việc phải làm.
+
+## Thư viện nghiên cứu
 | Tệp | Nội dung | Thời gian đọc |
 |---|---|---|
 | [LUAN_DE_THE_CO.md](LUAN_DE_THE_CO.md) | Luận đề, nguồn, phản biện ChatGPT | ~15 phút |
