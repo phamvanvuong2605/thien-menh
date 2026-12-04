@@ -64,6 +64,10 @@ Mỗi tầng mở ra khi lịch sử của người chơi đủ điều kiện, 
 - **Thần bí:** Quy Lão càng hiếm nói thì mỗi câu càng nặng. Thế giới biết những điều người chơi chưa nhận ra về chính mình, nhưng chỉ ra dấu, không bao giờ nói thay.
 - **Không quá tải:** người chơi không bao giờ phải học một thuật ngữ trước khi gặp thứ nó gọi tên. Năm chữ của ngày đầu (Khắc, Nung, Đọc, Quả, Khác) là đủ để chơi mãi.
 
+## 5b. Cốt Kinh: tri thức đọc được
+
+Tri thức nghiên cứu sống ở ba nơi: **luật** (vô hình, định hình thế giới), **dấu** (thấy được, chưa gọi tên) và **Kinh** (đọc được khi muốn). Mỗi tầng khi mở lần đầu sẽ mở thêm một thẻ Cốt Kinh hai mặt: **mặt Thần** gồm cổ văn có thật và lời Quy Lão; **mặt Văn** gồm lịch sử và khoa học có nguồn, cùng một phép thử ngoài đời. Ba ấn **Sử / Giải / Truyện** giữ ranh giới giữa điều đã biết, điều được hiểu và điều được kể. Trải nghiệm luôn đến trước, gọi tên đến sau. Bản thảo bảy thẻ và ba thẻ ẩn: [COT_KINH.md](COT_KINH.md).
+
 ## 6. Năm luật
 
 1. **Ba chạm cố định.** Không tầng nào thêm thao tác bắt buộc.
@@ -78,6 +82,7 @@ Mỗi tầng mở ra khi lịch sử của người chơi đủ điều kiện, 
 - Dùng cảnh Cốt Đài MD3a.2 và phần dựng xương đã có.
 - Chuẩn bị sẵn dữ liệu mẫu nhiều ngày, để người chơi xem trước được các tầng 3–6 mà không phải chờ (tách rõ dữ liệu mẫu với dữ liệu thật của nguyên mẫu).
 - Âm: mõ, tách, chấm son hoặc mài mực, ting. Có nút tắt. Không nhạc nền.
+- Cốt Kinh: thẻ I và II mở theo tầng; thẻ III–VI xem được với dữ liệu mẫu. Chỉ đưa vào những câu mang ấn Sử đã đối chiếu nguyên văn.
 - **Nghiệm thu: 3–5 ngày dùng với việc thật.**
   - Hữu ích: có ít nhất một việc ngoài đời thay đổi không? Câu hỏi ở tầng 2 có chạm đúng chỗ không?
   - Thần bí: có cảm giác trên xương còn điều mình chưa đọc hết không?
