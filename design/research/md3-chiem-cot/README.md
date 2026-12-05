@@ -3,7 +3,7 @@
 **Claude · 04/12/2026 (Nhâm Tý)** · Vòng nghiên cứu độc lập. Chỉ thêm tài liệu: không sửa game, schema, bản lưu hay tài sản đã có. Chưa merge, chưa chọn phiên bản.
 **Kế thừa:** `design/research/THIEN_MENH_HANDOVER.md` (PR #27) và [Cốt tu là người đọc vết nứt](https://github.com/phamvanvuong2605/thien-menh/pull/26#issuecomment-7376257478).
 
-> **Lab 01 (05/12/2026):** [LAB01_BAO_CAO.md](LAB01_BAO_CAO.md) phản biện năm vấn đề của ChatGPT, đề xuất quy hoạch v3 và nguyên mẫu `?khac=5` (chờ duyệt). Phòng thí nghiệm: [LAB01_BA_MUOI_NGAY.md](LAB01_BA_MUOI_NGAY.md), hành trình giả lập 30 ngày. v3 là giả thuyết; `DINH_HUONG.md` (v2) chưa bị thay.
+> **Lab 01 (05/12/2026):** [LAB01_BAO_CAO.md](LAB01_BAO_CAO.md) phản biện năm vấn đề của ChatGPT, đề xuất quy hoạch v3 và nguyên mẫu `?khac=5` (đã dựng trên nhánh `claude/lab01-ba-muoi-ngay`, chờ người chơi nghiệm thu; xem [PROGRESS](../../../PROGRESS.md#lab01--ba-mươi-ngày-khac5)). Phòng thí nghiệm: [LAB01_BA_MUOI_NGAY.md](LAB01_BA_MUOI_NGAY.md), hành trình giả lập 30 ngày. v3 là giả thuyết; `DINH_HUONG.md` (v2) chưa bị thay.
 >
 > **Cập nhật:** đọc [DINH_HUONG.md](DINH_HUONG.md) trước. Đó là định hướng xây dựng: giản ở tay (ba chạm cố định), sâu ở dấu (bảy tầng khai mở theo lịch sử người chơi). Các tệp dưới đây là **thư viện tham khảo**, không phải danh sách việc phải làm.
 

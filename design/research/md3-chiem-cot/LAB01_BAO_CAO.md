@@ -243,6 +243,8 @@ Nhịp riêng không phụ thuộc người chơi, hành động khi người ch
 
 ## 4. Phương án nguyên mẫu Lab01 — chờ duyệt, chưa lập trình
 
+> **Cập nhật 05/12/2026:** đã duyệt và dựng cả hai cửa trên nhánh `claude/lab01-ba-muoi-ngay` (Mốc A và B). Bằng chứng và giới hạn: [PROGRESS.md · Lab01](../../../PROGRESS.md#lab01--ba-mươi-ngày-khac5). Cổng trải nghiệm §4.6 chờ người chơi chấm.
+
 ### 4.1 Mục tiêu
 Cho người chơi **trải qua** quy hoạch v3 trong 20 phút bằng dữ liệu giả lập, đủ để chấm sáu câu hỏi ưu tiên; và (nếu duyệt) dùng thật vài ngày với việc của mình.
 

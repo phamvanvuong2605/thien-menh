@@ -894,3 +894,84 @@ Nhánh `claude/md3a3-ngo-dao`, tạo từ nhánh bàn giao `design/md3a3-ngo-dao
   - Chưa đo GPU thật hay điện thoại thật.
   - Rùa SVG là hiện diện tạm; lai lịch và hình Quy Lão chưa chốt.
   - Trên điện thoại, Đạo Trình (lời dẫn + thanh bước) chiếm khoảng một phần ba tấm dưới đáy.
+
+## Lab01 · Ba mươi ngày (`?khac=5`)
+
+Nhánh thử nghiệm `claude/lab01-ba-muoi-ngay`, tạo từ `docs/md3-chiem-cot-research` (`79360e7`). Hiện thực phương án §4 của [LAB01_BAO_CAO.md](design/research/md3-chiem-cot/LAB01_BAO_CAO.md) theo các quyết định đã duyệt: hai cửa, v3 chỉ là giả thuyết thử. Mở bằng `/?khac=5`, thêm `&cua=ha` hoặc `&cua=rieng` để vào thẳng một cửa. Đã xong cả **Mốc A** (bộ máy, cảnh 1–6, Cửa riêng) và **Mốc B** (cảnh 7–10).
+
+- **Bộ máy** (`game/lab01/`, không DOM, không tự đọc ghi bộ nhớ):
+  - `lich.js`: can chi, tuần mười ngày, mười hai thời, 24 tiết khí. Mọi thời điểm là giờ tường `YYYY-MM-DDTHH:MM`, cho cùng kết quả ở mọi múi giờ.
+  - `manh.js`: mỗi lời một mảnh, mỗi ngày một móc. Giới hạn ba mảnh một móc (`MAX_MOC`) chỉ để thử.
+    - Bốn lớp sự thật lưu tách: Ý, Chiêm, Hành, Quả.
+    - Hốc có ba trạng thái. Lửa đo bằng hẹn giờ hoặc ghi tay; dưới một phút thì không ghi.
+    - Mực lam chỉ người chơi viết.
+    - Thế chỉ gãy khi người chơi giữ để bẻ.
+    - Có Lệ (đoán theo chữ, người chơi giữ hoặc hất), mai tuần ở ngày Giáp, Bốc Tuần ở ngày Quý (cần từ hai mảnh), ấn Dụng, bả cốt chí và chỉ đỏ, Thu Mệnh, khắc lại, trở về đất.
+    - `dauOf` dựng mọi dấu kèm dữ kiện nguyên văn.
+  - `quy-lao.js`: nhịp sống theo giờ (ngủ dưới nước giờ Tý, phơi nắng, ngóc đầu…) và luật lời.
+  - `noi-dung.js`:
+    - Năm chữ mờ, lời mở đầu, lời Quy Lão, truyện.
+    - Chín thẻ Cốt Kinh ba mặt (Thần, Văn, Nghiệm), bốn ấn Sử, Giải, Truyện, Nghiệm.
+    - Mười nguồn còn dấu \* hiện ấn Sử rỗng, ghi "chưa đối chiếu nguyên văn".
+  - `ha.js`: hành trình của Hạ, 114 nhịp trên 26 ngày (24 đời thật, 21 việc Hạ tự làm, 67 lượt người chơi làm, 2 nhịp giao diện), mười cảnh, N61 hậu ký.
+    - Trạng thái dựng lại bằng `replay(lựa chọn)`, nên nhảy ngày nào cũng nhất quán.
+  - `kho.js`: khóa riêng `thien-menh.lab01`, có phiên bản, kiểm từng mảnh, xuất và nạp. Dữ liệu hỏng thì không ghi đè.
+- **Trang** (`ui/cot-dai/lab01/`): bản tách nhập cảnh MD3a.2 (`scene-hoa-hinh.js`, bả cốt giữa, Thiên Bàn) mà không sửa chúng.
+  - Lớp phủ Canvas vẽ mảnh đang cầm lên bả cốt, cùng hốc, cung lửa, chấm chu sa và tro, khe mai hôm nay, vạch Đông chí, vòng Bốc Tuần.
+  - Chạm xương mở dấu nguyên văn. Kéo trên Thiên Bàn để khoan hốc. Giữ 1,1 giây để bẻ Thế.
+  - Năm ngăn: Mảnh, Móc, Tuần, Kinh, Chí.
+  - Quy Lão, bó Cốt Kinh, mai tuần, bả cốt chí và vệt nước là SVG tạm (`the-gioi.js`).
+  - Chế độ Quy Lão: lời đầy đủ hoặc im lặng.
+- **Cửa Hạ:**
+  - Thẻ nhịp ghi rõ người chơi đang làm gì, có dải can chi để nhảy ngày.
+  - Mỗi lượt *làm* chấp nhận bản của người chơi: sửa lời, đổi phút, đổi Quả/Khác, đổi trạng thái hốc, bỏ qua.
+  - Thao tác khác ý Hạ được ghi thêm, không bị ép theo kịch bản.
+  - Lời Quy Lão và dấu suy ra từ trạng thái sau replay, không từ kịch bản. Đổi phút ở N02 thì N08 đọc đúng số mới. Bỏ khoan ở N02 thì không có vệt hốc.
+  - Chạy trong bộ nhớ; đóng trang là mất.
+- **Cửa riêng:** ngày thật, việc thật.
+  - Có lời mở đầu, khắc, hẹn giờ lửa (HUD), đọc, mực lam, khoan, bẻ Thế, Bốc Tuần và mai khi đến ngày.
+  - Ghi sau mỗi thao tác; đồng bộ giữa các tab bằng sự kiện `storage`.
+  - Có nút Xuất, Nạp bản xuất và "Trả xương về đất" (xóa khóa).
+  - Dữ liệu hỏng mở hộp thoại; xuất được nguyên văn và không bị ghi đè.
+- **Thay đổi ngoài thư mục mới:** chỉ thêm tuyến `?khac=5` (+4 dòng) trong `ui/boot.js`. Tuyến 1–4 và trang chính giữ nguyên.
+- **Cổng bảo toàn:**
+  - **B1, logic:** spy bộ nhớ ghi nhận Cửa Hạ chạy trọn 0 lần đọc ghi. Cửa riêng chỉ chạm `thien-menh.lab01`; các khóa `thien-menh`, `thien-menh.cot-dai`, `thien-menh.cot-dai.ui` giữ nguyên.
+  - **B1, trình duyệt:** spy `Storage.prototype` cho kết quả như trên. Trả xương về đất chỉ xóa khóa Lab01.
+  - **B2:** `git diff 79360e7` chỉ gồm `game/lab01/`, `ui/cot-dai/lab01/`, `tests/lab01.test.js`, `ui/boot.js` (+4) và tài liệu. Không đổi `assets/`, các trang `?khac=1–4`, mô-đun cảnh hay `dist/`.
+  - **B3:** `npm test` qua 275/275 (21 bài mới trong `tests/lab01.test.js`). `npm run build` và `check:build` qua (216 đường dẫn); `dist/` đã hoàn nguyên, không đưa vào nhánh.
+  - **B4, lint lời Quy Lão:** mọi câu chỉ ở thì TỪNG / ĐANG / NẾU hoặc hỏi, không "sẽ" về đời người chơi; tự nói tối đa một câu mỗi ngày; im sau Quả.
+    - Câu có biến chỉ nói khi đủ dữ liệu.
+    - 8 câu mặc định rơi đúng ngày trong hành trình Hạ.
+    - Fuzz 40 hạt giống ngẫu nhiên không vi phạm.
+  - **B5:**
+    - Mọi dấu có văn bản nguyên văn.
+    - Hốc "không rõ" không sinh dấu nối.
+    - Đêm sốt N20 là "Nhánh lệch"; Thế không tự gãy.
+    - Thay lời ở N08 bằng câu không liên quan thì không có Lệ.
+  - **B6:**
+    - Can chi (gồm mốc 01/01/2000 Mậu Ngọ), ngày Quý 15/12 và 25/12.
+    - Đông chí 22/12/2026 03:49, Lập xuân 04/02/2027 08:43, đủ 24 tiết năm 2026.
+    - Cùng kết quả dưới bốn múi giờ (UTC, Hồ Chí Minh, Los Angeles, Kiritimati).
+- **DOM:** kiểm trên trình duyệt thật (dưới đây), chưa có bài kiểm DOM riêng bằng linkedom.
+- **Canvas ngoại tuyến:** không có. Bằng chứng hình chỉ từ trình duyệt.
+- **Trình duyệt (Chromium headless, Playwright, WebGL2 qua SwiftShader, 1366×820 và 390×844):**
+  - Cửa Hạ chạy trọn 114 nhịp bằng kịch bản máy, không lỗi trang, khoảng 200 giây. Đây không phải thời gian người chơi (E8).
+  - Quy Lão nói đúng lời đúng ngày: N02, N08 "35, 30 và 25", N10, N17 khi chạm, N27, N30, N61.
+  - Cửa riêng:
+    - Khắc, kéo hốc 21:00–22:00, hẹn giờ lửa rồi dừng dưới một phút (không ghi), ghi tay 25 phút, đọc Khác.
+    - Chạm xương hiện dấu nguyên văn; tải lại giữ dữ liệu.
+    - Xuất tệp `lab01-YYYY-MM-DD.json`.
+    - Dữ liệu hỏng hiện hộp thoại; Trả xương về đất.
+  - Điện thoại 390×844: cả hai cửa dùng được.
+  - `?khac=3`, `?khac=4` và trang chính vẫn mở, không lỗi.
+  - Ảnh: `design/research/md3-chiem-cot/lab01-bang-chung/` (Đông chí sau khi bẻ Thế, Bốc Tuần III, Cửa riêng sau khi đọc, điện thoại).
+- **Chưa kiểm, giới hạn:**
+  - **Cổng trải nghiệm E1–E10 chưa có người chơi chấm.** Các bài kiểm trên chỉ là cổng kỹ thuật.
+  - Chưa dùng Cửa riêng qua ngày Quý thật, chưa đo GPU hay điện thoại thật.
+  - Hình Quy Lão, mai tuần, bả cốt chí, bó Cốt Kinh và vệt nước là SVG tạm.
+  - Chữ Hán phụ thuộc phông của máy (chưa có bộ con Noto Serif CJK).
+  - Chưa có âm thanh.
+  - Lệ đoán theo từ khóa.
+  - Thao tác thêm trong Cửa Hạ chỉ ở bộ nhớ.
+  - Mỗi bước Cửa Hạ dựng lại từ đầu (đủ nhanh với 114 nhịp, chưa tối ưu).
+  - Trên điện thoại, tấm dưới chiếm 56% chiều cao.
