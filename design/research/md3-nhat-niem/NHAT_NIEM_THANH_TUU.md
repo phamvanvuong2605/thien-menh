@@ -108,7 +108,7 @@ Mỗi dòng ghi **điều làm được**, **điều không làm được**, và
 | Câu | Nguồn | Dùng vào | Nhãn |
 |---|---|---|---|
 | 「圖難於其易，為大於其細；天下難事，必作於易；天下大事，必作於細。」 Mưu việc khó từ chỗ nó còn dễ; làm việc lớn từ chỗ nó còn nhỏ. Việc khó trong thiên hạ ắt bắt đầu từ chỗ dễ; việc lớn ắt bắt đầu từ chỗ nhỏ | *Lão Tử* 63 | Châm, Toản | [Thật] |
-| 「合抱之木，生於毫末；九層之臺，起於累土；千里之行，始於足下。」 | *Lão Tử* 64 (ngay sau 「其未兆易謀」 mà Cốt Kinh thẻ I đã dùng) | Châm | [Thật\*] |
+| 「合抱之木，生於毫末；九層之臺，起於累土；千里之行，始於足下。」 | *Lão Tử* 64 (cùng chương với 「其未兆易謀」 mà Cốt Kinh thẻ I đã dùng) | Châm | [Thật] |
 | 「少則得，多則惑。」 Ít thì được, nhiều thì mê | *Lão Tử* 22 | Lò ba chỗ (§3.3) | [Thật\*] |
 | 「學而時習之」 | *Luận Ngữ*, Học Nhi 1 | Tập (§2.4) | [Thật\*] |
 | 「知是行之始，行是知之成。」 Biết là khởi đầu của làm, làm là sự thành tựu của biết | Vương Dương Minh, *Truyền Tập Lục* | Dụng | [Thật\*] |
@@ -213,7 +213,7 @@ Mỗi dòng ghi **điều làm được**, **điều không làm được**, và
 | **Dấu hướng** (chỉ đỏ về bả cốt chí) | **Có tác dụng.** Sau ba tuần, Vy nhìn đài: rất nhiều lửa, chỉ hai mảnh có chỉ đỏ. Vy tự nói: "mình làm việc của người khác giỏi quá" | Thấy phân bố lửa của chính mình; không ai phán xét |
 | **Mục tiêu học hỏi + Bào Đinh** | **Có tác dụng.** Vy đổi từ "làm thêm dự án" sang "mỗi tuần một lần trình bày ý tưởng của mình cho trưởng nhóm", luyện chỗ khó nhất | Luyện vào chỗ gân xương rối (Trang Tử\*), mục tiêu học hỏi\* |
 
-**Phản chứng E′ · Bình, 33 tuổi:** làm đúng hướng, luyện đúng chỗ, vẫn không đạt vì công ty phá sản. Dấu hướng cho thấy mọi thứ "đúng", và Bình càng cay đắng. **Bài học:** kết quả đời thật có phần không thuộc về người làm. Game **không bao giờ nối vết nứt với kết quả** theo kiểu nhân quả (trùng với B5 của Lab01). Quả/Khác là lời người chơi đọc, không phải phán quyết. Cổ văn có sẵn chỗ cho điều này: 「盡人事，聽天命」 (tận nhân sự, thính thiên mệnh), một thành ngữ đời sau, chưa xác định nguồn sơ cấp [Thật\*]. Chính tên trò chơi chứa câu trả lời.
+**Phản chứng E′ · Bình, 33 tuổi:** làm đúng hướng, luyện đúng chỗ, vẫn không đạt vì công ty phá sản. Dấu hướng cho thấy mọi thứ "đúng", và Bình càng cay đắng. **Bài học:** kết quả đời thật có phần không thuộc về người làm. Game **không bao giờ nối vết nứt với kết quả** theo kiểu nhân quả (trùng với B5 của Lab01). Quả/Khác là lời người chơi đọc, không phải phán quyết. Cổ văn có sẵn chỗ cho điều này: *Mạnh Tử* 「盡其道而死者，正命也」 (làm hết đạo của mình là chính mệnh) [Thật], và thành ngữ đời sau 「盡人事，聽天命」 (tận nhân sự, thính thiên mệnh), chưa xác định nguồn sơ cấp [Thật\*]. Chính tên trò chơi chứa câu trả lời.
 
 ### 3.6 Bảng tổng hợp: phương pháp nào thắng ở đâu
 | Phương pháp | A | B | C | D | E | Lưu ý |
@@ -324,7 +324,7 @@ Mỗi dòng ghi **điều làm được**, **điều không làm được**, và
 Bốn thẻ mới, cùng khuôn ba mặt của Lab01 (**Thần / Văn / Tập**; tôi đề xuất đổi tên mặt Nghiệm thành **Tập** vì nó trùng chữ với bước Nghiệm). Chỉ câu mang 史 đã đối chiếu mới được phát hành; câu \* giữ làm bản nháp.
 
 ### Thẻ 始 Thủy · hiện lần đầu người chơi Châm
-- **Thần.** 史 「圖難於其易，為大於其細；天下難事，必作於易；天下大事，必作於細。」 — *Lão Tử* 63. 史\* 「千里之行，始於足下。」 — *Lão Tử* 64. 解 Quy Lão: *"Lửa nhỏ cũng làm xương nứt."*
+- **Thần.** 史 「圖難於其易，為大於其細；天下難事，必作於易；天下大事，必作於細。」 — *Lão Tử* 63. 史 「合抱之木，生於毫末；九層之臺，起於累土；千里之行，始於足下。」 — *Lão Tử* 64. 解 Quy Lão: *"Lửa nhỏ cũng làm xương nứt."*
 - **Văn.** 史 Webb và Sheeran (2006) tổng hợp các thí nghiệm: làm ý định mạnh lên nhiều chỉ làm hành vi đổi vừa phải. 史 Ghibellini và Meier (2025) tổng hợp gần một thế kỷ thí nghiệm về việc bị ngắt: người ta không nhớ việc dở tốt hơn, nhưng có xu hướng tự quay lại làm tiếp. 解 Bắt đầu, dù rất nhỏ, đổi một ý định thành một việc dở.
 - **Tập.** Chọn một việc bạn đang tránh. Làm đúng hai phút, rồi được phép dừng.
 
@@ -372,13 +372,18 @@ Xếp theo tỉ lệ giá trị/công sức. Mọi thử nghiệm làm trong cha
 
 ## 9. Đối chiếu nguồn chưa xác minh trong `COT_KINH.md`
 
-| Mục trong COT_KINH | Kết quả phiên này | Trạng thái mới |
-|---|---|---|
-| Dai, Milkman & Riis (2014), thẻ V | Đối chiếu bản PDF của tác giả: *Management Science*; ba nghiên cứu thực địa (tìm kiếm "diet", lượt tập, cam kết trên stickK) tăng sau các mốc thời gian | **史** (bỏ \*) |
-| *Lão Tử* 64 「其未兆易謀」 | Chương 63 đã xác nhận văn bản; chương 64 chưa lấy được toàn văn trong phiên | Giữ \* |
-| Các mục còn lại | Xem §9b nếu phiên còn nguồn lực | — |
+Chỉ ghi kết quả đối chiếu; **không sửa `COT_KINH.md`** (thuộc nhánh Chiêm Cốt, chờ người chơi duyệt).
 
----
+| Mục trong COT_KINH | Kết quả phiên này | Đề xuất |
+|---|---|---|
+| Dai, Milkman & Riis (2014), thẻ V | Bản PDF của tác giả: *Management Science*; ba nghiên cứu thực địa (tìm kiếm "diet", lượt tập, cam kết trên stickK) tăng sau mốc thời gian | **Bỏ \*, giữ 史** |
+| *Lão Tử* 64 「其未兆易謀」, thẻ I | Văn bản chương 64 khớp qua nhiều bản: 「其安易持，其未兆易謀；其脆易泮，其微易散。為之於未有，治之於未亂。合抱之木，生於毫末；九層之臺，起於累土；千里之行，始於足下。」 | **Bỏ \*, giữ 史.** Đáng chú ý: chính chương này nối thẳng "chưa thành triệu thì dễ mưu" với "ngàn dặm bắt đầu dưới chân": thẻ I (兆) và thẻ mới 始 Thủy đến từ cùng một chương |
+| *Mạnh Tử*, Tận Tâm thượng 「知命者不立乎巖牆之下」, thẻ IV | Khớp: 「莫非命也，順受其正；是故知命者不立乎巖牆之下。盡其道而死者，正命也；桎梏死者，非正命也。」 (13.2 theo đánh số Legge) | **Bỏ \*, giữ 史.** Câu sau 「盡其道而死者，正命也」 (làm hết đạo của mình mà chết là chính mệnh) là chỗ dựa cổ văn tốt hơn cho ca E′ so với thành ngữ 「盡人事，聽天命」 chưa rõ nguồn |
+| *Đại Học* 「知止而後有定」, thẻ ẩn 止 Chỉ | Khớp với *Lễ Ký · Đại Học*, đoạn mở đầu: 「知止而後有定，定而後能靜，靜而後能安，安而後能慮，慮而後能得。」 | **Bỏ \*, giữ 史** |
+| *Chiến Quốc Sách* 「前事之不忘，後事之師」, thẻ III | Xác định được chương (*Triệu sách* nhất, lời Trương Mạnh Đàm), nhưng có bản chép 「後世之師」 | **Giữ \*** cho đến khi đối chiếu bản in; nếu dùng, ghi rõ dị bản |
+| *Hệ Từ hạ* 「幾者，動之微」, thẻ II | Không lấy được nguyên văn trong phiên | **Giữ \*** |
+| Quoidbach, Gilbert & Wilson (2013), thẻ VI | Xác nhận: *Science* 339, 96–98; hơn 19.000 người, 18–68 tuổi. **Nhưng** bị phê bình vì thiết kế cắt ngang, dựa vào trí nhớ về bản thân trước đây thay vì đo thay đổi thật | **Bỏ \*, giữ 史, thêm một câu 解** về giới hạn; hoặc giảm từ "người ta sẽ thay đổi" thành "người ta *tin* mình sẽ ít thay đổi" (đúng với điều nghiên cứu đo được) |
+| Turner 1998; Robling, Burr & Turner 2000; Sách Giô-na | Chưa đối chiếu trong phiên | Giữ \* |
 
 ## 10. Nguồn đã đối chiếu trong phiên
 
@@ -394,6 +399,9 @@ Xếp theo tỉ lệ giá trị/công sức. Mọi thử nghiệm làm trong cha
 - Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest*, 14(1), 4–58. ([Duke](https://scholars.duke.edu/publication/954654))
 - Wang, G., Wang, Y., & Gai, X. (2021). A meta-analysis of the effects of mental contrasting with implementation intentions on goal attainment. *Frontiers in Psychology*, 12, 565202. ([PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC8149892))
 - Dai, H., Milkman, K. L., & Riis, J. (2014). The fresh start effect. *Management Science*, 60(10). ([PDF tác giả](https://faculty.wharton.upenn.edu/wp-content/uploads/2014/06/Dai_Fresh_Start_2014_Mgmt_Sci.pdf))
-- *Lão Tử* 63. ([ctext](https://ctext.org/dao-de-jing), [YMAA](https://www.ymaa.com/articles/2019/01/think-of-beginning-advance-gradually))
+- *Lão Tử* 63, 64. ([ctext](https://ctext.org/dao-de-jing), [YMAA](https://www.ymaa.com/articles/2019/01/think-of-beginning-advance-gradually), [Wikisource ch. 64](https://fr.wikisource.org/wiki/Tao_Te_King_(Stanislas_Julien)/Chapitre_64))
+- *Mạnh Tử*, Tận Tâm thượng. ([ctext](https://ctext.org/mengzi/jin-xin-i))
+- *Lễ Ký · Đại Học*. ([Wikisource](https://zh.wikisource.org/wiki/%E7%A6%AE%E8%A8%98/%E5%A4%A7%E5%AD%B8), [ctext](https://ctext.org/liji/da-xue))
+- Quoidbach, J., Gilbert, D. T., & Wilson, T. D. (2013). The end of history illusion. *Science*, 339, 96–98. ([Harvard](https://psychology.fas.harvard.edu/publications/end-history-illusion)); phê bình: ([BPS](https://www.bps.org.uk/research-digest/end-history-illusion-illusion))
 
-**Chưa đối chiếu (\*), cần kiểm trước khi dùng với ấn 史:** Sheeran 2002; Locke & Latham 2002; Seijts & Latham; Gollwitzer và cộng sự 2009; Sirois & Pychyl 2013; Macnamara và cộng sự 2014; Halkjelsvik & Jørgensen 2012; Roy và cộng sự 2005; Masicampo & Baumeister 2011; Altmann & Trafton 2002; Barnett & Ceci 2002; định luật Little 1961; *Lão Tử* 22, 64; *Luận Ngữ* 1.1; *Tuân Tử* Nho Hiệu; *Truyền Tập Lục*; *Trang Tử* Dưỡng Sinh Chủ; 「盡人事，聽天命」; quy trình toản–chước (Keightley).
+**Chưa đối chiếu (\*), cần kiểm trước khi dùng với ấn 史:** Sheeran 2002; Locke & Latham 2002; Seijts & Latham; Gollwitzer và cộng sự 2009; Sirois & Pychyl 2013; Macnamara và cộng sự 2014; Halkjelsvik & Jørgensen 2012; Roy và cộng sự 2005; Masicampo & Baumeister 2011; Altmann & Trafton 2002; Barnett & Ceci 2002; định luật Little 1961; *Lão Tử* 22; *Luận Ngữ* 1.1; *Tuân Tử* Nho Hiệu; *Truyền Tập Lục*; *Trang Tử* Dưỡng Sinh Chủ; 「盡人事，聽天命」; quy trình toản–chước (Keightley).
