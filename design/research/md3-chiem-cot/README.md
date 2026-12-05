@@ -3,11 +3,15 @@
 **Claude · 04/12/2026 (Nhâm Tý)** · Vòng nghiên cứu độc lập. Chỉ thêm tài liệu: không sửa game, schema, bản lưu hay tài sản đã có. Chưa merge, chưa chọn phiên bản.
 **Kế thừa:** `design/research/THIEN_MENH_HANDOVER.md` (PR #27) và [Cốt tu là người đọc vết nứt](https://github.com/phamvanvuong2605/thien-menh/pull/26#issuecomment-7376257478).
 
+> **Lab 01 (05/12/2026):** [LAB01_BAO_CAO.md](LAB01_BAO_CAO.md) phản biện năm vấn đề của ChatGPT, đề xuất quy hoạch v3 và nguyên mẫu `?khac=5` (chờ duyệt). Phòng thí nghiệm: [LAB01_BA_MUOI_NGAY.md](LAB01_BA_MUOI_NGAY.md), hành trình giả lập 30 ngày. v3 là giả thuyết; `DINH_HUONG.md` (v2) chưa bị thay.
+>
 > **Cập nhật:** đọc [DINH_HUONG.md](DINH_HUONG.md) trước. Đó là định hướng xây dựng: giản ở tay (ba chạm cố định), sâu ở dấu (bảy tầng khai mở theo lịch sử người chơi). Các tệp dưới đây là **thư viện tham khảo**, không phải danh sách việc phải làm.
 
 ## Thư viện nghiên cứu
 | Tệp | Nội dung | Thời gian đọc |
 |---|---|---|
+| [LAB01_BAO_CAO.md](LAB01_BAO_CAO.md) | **Lab 01.** Phản biện A–E, quy hoạch v3, sáu câu hỏi, phương án nguyên mẫu, tài sản, mười quyết định | ~20 phút |
+| [LAB01_BA_MUOI_NGAY.md](LAB01_BA_MUOI_NGAY.md) | Hành trình giả lập 30 ngày của Hạ, đối chứng Bình, số liệu, v2 so với v3 | ~20 phút |
 | [DINH_HUONG.md](DINH_HUONG.md) | **Đọc trước.** Định hướng xây dựng: ba chạm, bảy tầng khai mở, Cốt Kinh, lộ trình ba bước | ~10 phút |
 | [COT_KINH.md](COT_KINH.md) | Tri thức sống ở ba nơi; thẻ Cốt Kinh hai mặt, ba ấn Sử/Giải/Truyện; bản thảo 7 + 3 thẻ | ~12 phút |
 | [QUY_LAO_KHONG_NOI_SE.md](QUY_LAO_KHONG_NOI_SE.md) | Năm lý do Quy Lão không bao giờ nói "ngươi sẽ" | ~4 phút |

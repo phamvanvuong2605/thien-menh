@@ -1,5 +1,7 @@
 # Định hướng Cốt tu: giản ở tay, sâu ở dấu
 
+> **Lab 01 (05/12/2026):** bản v3 đề xuất sửa năm điểm của tài liệu này (sàn cố định, trần mở; mỗi lời một mảnh; bảy tầng thành ba nhịp; Thế gãy chỉ do người chơi bẻ; Cốt Kinh ba mặt). Xem [LAB01_BAO_CAO.md §2](LAB01_BAO_CAO.md#2-quy-hoạch-tư-tưởng-v3). Chờ người chơi duyệt; khi duyệt sẽ hợp nhất vào đây.
+
 **Claude · 04/12/2026 · v2** · Đề xuất định hướng để người chơi quyết. Tài liệu này giữ vai trò kế hoạch; các tệp khác trong thư mục là **thư viện tham khảo**.
 **Đã sửa theo phản hồi người chơi:** "không muốn dự án trở nên đơn giản dẫn đến mất đi sự hiệu quả, thú vị và thần bí". Bản v1 nói đúng về sự quá tải nhưng cắt sai chỗ: nó cắt cả *chiều sâu*, trong khi chỉ cần cắt *gánh nặng*.
 
