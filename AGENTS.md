@@ -13,8 +13,8 @@
 - Chỉ nối phương án di chuyển mới vào trận chính sau khi đối chiếu trực quan bằng người chơi. Ghi riêng bằng chứng logic, DOM, Canvas ngoại tuyến và trình duyệt trong PROGRESS.md.
 - Giao dịch trang bị một lần lấy quyền sở hữu và số đã chi từ cùng phiếu lưu. Khi bổ sung công thức, kiểm tra cả tiêu hao dùng chung, thao tác lặp và nạp bản lưu cũ.
 
-## Thiên Mệnh AI Studio (thử nghiệm v0.1)
-- Đọc [điều lệ Studio](studio/CHARTER.md) và chọn vai trò, giới hạn nhiệm vụ theo [quy trình Studio](studio/WORKFLOW.md) trước khi thực thi. Đây là lớp điều phối bổ sung; không thay thế quy tắc dự án và ba Skill hiện có.
-- Nêu giả định có ảnh hưởng, ưu tiên giải pháp nhỏ nhất, giới hạn diff đúng phạm vi và xác định tiêu chí kiểm chứng trước khi sửa. Không tự sửa lỗi ngoài phạm vi.
-- Ghi nguồn quyết định, commit đối chiếu, người/AI thực thi và người/AI phản biện; không tự phê duyệt thay chủ dự án. Dùng [mẫu bàn giao](studio/HANDOFF.md) khi chuyển giao giữa AI hoặc mở PR.
-- Trong giai đoạn thử nghiệm chỉ dùng vai trò theo yêu cầu; không tự khởi chạy nhiều agent, cài plugin, chạy hook ngoại lai, tự merge, phát hành hoặc thay đổi dữ liệu thật. Báo rõ phần chưa xác minh.
+## Thiên Mệnh AI Studio — thử nghiệm, chưa kích hoạt mặc định
+- Chỉ áp dụng Studio khi nhiệm vụ thử nghiệm được chủ dự án chỉ định; ngoài thử nghiệm vẫn theo quy tắc và Skill hiện có. Không tự kích hoạt sau merge; cần quyết định kích hoạt riêng ghi trong PROJECT_STATE.md.
+- Lite: nêu giả định quan trọng, chọn giải pháp nhỏ nhất, giới hạn diff, xác định và kiểm tra tiêu chí đạt (G0–G3 tóm tắt). Báo phần chưa xác minh. Không cần khai báo vai trò hay đọc toàn bộ Studio.
+- Standard/Research: đọc [điều lệ](studio/CHARTER.md) và [quy trình](studio/WORKFLOW.md); dùng [mẫu bàn giao](studio/HANDOFF.md) khi có chuyển giao hoặc PR. Reviewer không sửa tệp; báo cáo ở PR, người thực thi cập nhật PROGRESS.md khi liên quan.
+- Trong Studio không tự mở thêm agent, cài plugin/hook, merge, phát hành hoặc dùng dữ liệu thật; không tự duyệt thay chủ dự án. Khi tài liệu xung đột, ghi nguồn và chờ quyết định phần xung đột.

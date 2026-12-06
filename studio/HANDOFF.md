@@ -1,10 +1,12 @@
 # Mẫu giao nhiệm vụ và bàn giao
 
+Phiếu hoàn chỉnh nằm trong thân PR, ánh xạ vào .github/PULL_REQUEST_TEMPLATE.md hiện có; bổ sung trường cần thiết, không tạo tệp báo cáo trùng. Reviewer ghi comment/review PR; người thực thi cập nhật PROGRESS.md bằng kết quả lâu dài và link PR khi liên quan. Nếu chưa có PR hoặc không truy cập GitHub, bàn giao bằng báo cáo ngắn kèm SHA, đường dẫn và bằng chứng; không giả định bên nhận có quyền đọc repo.
+
 ## Giao nhiệm vụ (trước khi thực thi)
 - ID / tên nhiệm vụ:
 - Mức Lite / Standard / Research:
 - Trạng thái phạm vi: đề xuất / đã duyệt; nguồn quyết định:
-- Vai trò / AI thực thi / reviewer (nếu có):
+- AI thực thi / reviewer (nếu có); vai trò chỉ cần ở Standard/Research:
 - Base SHA / nhánh / mốc khôi phục:
 - Tài liệu và tài sản nguồn (đường dẫn, phiên bản):
 - Mục tiêu và đầu ra:

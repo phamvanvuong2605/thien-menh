@@ -16,6 +16,10 @@
 | Đường tu | Kiếm, Pháp, Thể có nguồn lĩnh ngộ, một đạo chủ tu, võ học và trang bị tương thích. Vấn Đạo có xem trước và lượt thử cùng chỉ số mượn. Kiếm đạo có thanh riêng, năm võ học, Kiếm Thế và truyền thừa. |
 | Dữ liệu | Bản lưu 0.3.9 đọc trực tiếp, có bản sao trước lần lĩnh ngộ đạo đầu tiên. Bậc Luyện Khí đã hiện trong 0.3.8 được ghi lại trước khi áp dụng cách đột phá mới. |
 
+## AI Studio (đề xuất, chưa kích hoạt)
+
+PR #29 thử nghiệm quy trình bổ sung, không thay đổi tiêu chuẩn nghiệm thu sản phẩm hiện hành. G0–G4 chỉ áp dụng trong phạm vi pilot được chỉ định; chờ review độc lập, pilot và quyết định riêng của chủ dự án trước khi kích hoạt mặc định. Xem [quy trình Studio](studio/WORKFLOW.md).
+
 ## Việc còn theo dõi
 
 - Atlas vũ khí chiến đấu vẫn dùng hình trường kiếm chung. Thanh Phong Kiếm Bào ưu tiên Thanh Vân. Ngoại hình và trang phục có độ phủ hoạt ảnh khác nhau.
