@@ -12,3 +12,9 @@
 - Trong bãi thử `combat-sandbox.html`, giữ đối chứng 0.3.5d và nguyên mẫu cùng chỉ số, vị trí, bản đồ va chạm và kịch bản điều khiển. Chạy `node tools/grove-benchmark.js` khi đổi chuyển động hoặc thời điểm chạm. Bãi thử dùng trạng thái trong bộ nhớ.
 - Chỉ nối phương án di chuyển mới vào trận chính sau khi đối chiếu trực quan bằng người chơi. Ghi riêng bằng chứng logic, DOM, Canvas ngoại tuyến và trình duyệt trong PROGRESS.md.
 - Giao dịch trang bị một lần lấy quyền sở hữu và số đã chi từ cùng phiếu lưu. Khi bổ sung công thức, kiểm tra cả tiêu hao dùng chung, thao tác lặp và nạp bản lưu cũ.
+
+## Thiên Mệnh AI Studio (thử nghiệm v0.1)
+- Đọc [điều lệ Studio](studio/CHARTER.md) và chọn vai trò, giới hạn nhiệm vụ theo [quy trình Studio](studio/WORKFLOW.md) trước khi thực thi. Đây là lớp điều phối bổ sung; không thay thế quy tắc dự án và ba Skill hiện có.
+- Nêu giả định có ảnh hưởng, ưu tiên giải pháp nhỏ nhất, giới hạn diff đúng phạm vi và xác định tiêu chí kiểm chứng trước khi sửa. Không tự sửa lỗi ngoài phạm vi.
+- Ghi nguồn quyết định, commit đối chiếu, người/AI thực thi và người/AI phản biện; không tự phê duyệt thay chủ dự án. Dùng [mẫu bàn giao](studio/HANDOFF.md) khi chuyển giao giữa AI hoặc mở PR.
+- Trong giai đoạn thử nghiệm chỉ dùng vai trò theo yêu cầu; không tự khởi chạy nhiều agent, cài plugin, chạy hook ngoại lai, tự merge, phát hành hoặc thay đổi dữ liệu thật. Báo rõ phần chưa xác minh.
