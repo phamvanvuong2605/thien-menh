@@ -18,7 +18,7 @@
 
 ## AI Studio (đề xuất, chưa kích hoạt)
 
-PR #29 thử nghiệm quy trình bổ sung, không thay đổi tiêu chuẩn nghiệm thu sản phẩm hiện hành. G0–G4 chỉ áp dụng trong phạm vi pilot được chỉ định; chờ review độc lập, pilot và quyết định riêng của chủ dự án trước khi kích hoạt mặc định. Xem [quy trình Studio](studio/WORKFLOW.md).
+PR #29 thử nghiệm quy trình bổ sung, không thay đổi tiêu chuẩn nghiệm thu sản phẩm hiện hành. G0–G4 chỉ áp dụng trong phạm vi pilot được chỉ định; chờ review độc lập, pilot và quyết định riêng của chủ dự án trước khi kích hoạt từng mức. Pilot 01 chỉ đánh giá Standard cho lập kế hoạch QA, không suy rộng sang Lite hoặc Research. Xem [quy trình Studio](studio/WORKFLOW.md).
 
 ## Việc còn theo dõi
 

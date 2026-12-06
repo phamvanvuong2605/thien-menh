@@ -1,7 +1,7 @@
 # Quy trình vận hành AI Studio v0.1
 
 ## 0. Phạm vi và kích hoạt
-Chỉ chạy pilot trên checkout riêng trước merge. Sau pilot và review, chủ dự án quyết định merge và kích hoạt mặc định riêng (ghi PROJECT_STATE.md). Khi chưa kích hoạt, Studio chỉ dùng theo yêu cầu thử nghiệm rõ ràng. Sau kích hoạt, chỉ áp dụng cho nhánh mới từ develop đã chứa Studio; main và các nhánh/PR xếp chồng hiện có không tự thừa hưởng. Không rebase/cherry-pick hàng loạt; chủ dự án quyết định tích hợp từng chuỗi riêng.
+Chỉ chạy pilot trên checkout riêng trước merge. Sau pilot và review, chủ dự án quyết định merge và kích hoạt từng mức riêng (ghi PROJECT_STATE.md). Pilot 01 chỉ cung cấp bằng chứng cho Standard ở nhiệm vụ lập kế hoạch QA; Lite/Research cần căn cứ riêng, không tự kích hoạt. Khi chưa kích hoạt, Studio chỉ dùng theo yêu cầu thử nghiệm rõ ràng. Sau kích hoạt, chỉ áp dụng cho nhánh mới từ develop đã chứa Studio; main và các nhánh/PR xếp chồng hiện có không tự thừa hưởng. Không rebase/cherry-pick hàng loạt; chủ dự án quyết định tích hợp từng chuỗi riêng.
 
 ## 1. Chọn mức vận hành
 - Lite (mặc định): một AI, không bắt buộc khai báo vai trò, tự kiểm G0–G3 theo tóm tắt trong AGENTS.md; không cần đọc CHARTER.md/WORKFLOW.md cho việc Lite; không gọi agent phụ. Áp dụng việc nhỏ, đọc, sửa tài liệu, lỗi cục bộ có tiêu chí rõ.
