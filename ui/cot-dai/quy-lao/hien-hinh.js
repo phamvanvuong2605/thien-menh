@@ -82,6 +82,9 @@ export async function extendQuyLao({root,params}){
   bench.className='ql-bench';bench.setAttribute('aria-label','Bàn thử Quy Lão');
   root.append(bench);
   const style=document.createElement('link');style.rel='stylesheet';style.href='/ui/cot-dai/quy-lao/hien-hinh.css';document.head.append(style);
+  const motionLab=params.get('chuyen-dong')==='1'
+    ?(await import('./chuyen-dong.js')).createMotionLab(root)
+    :null;
   function render(){
     const hour=api.hour(),pose=forced??poseAt(hour);
     const b=(on,attr,label)=>`<button ${attr} aria-pressed="${on}">${label}</button>`;
@@ -283,13 +286,23 @@ export async function extendQuyLao({root,params}){
       if(alpha<=0.001)return;
       const p=placement(ctx.L,shown,scaleKey,neoOk);
       const living=!still&&!ctx.reduced;
+      const trial=motionLab?.step(now,living&&shown==='quan-sat'&&fade>=1);
+      const movement=trial?{...st,head:trial.pitch,lid:trial.lid,breath:trial.breath}:st;
       // hơi thở theo cỡ mai, nhưng không dưới ~1 px mỗi hơi thường để màn nhỏ vẫn cảm được
-      const lift=living&&fade>=1?st.breath*Math.max(shown==='an-mien'?1.25:1.05,p.shellPx*(shown==='an-mien'?0.0105:0.0085)):0;
+      const lift=living&&fade>=1?movement.breath*Math.max(shown==='an-mien'?1.25:1.05,p.shellPx*(shown==='an-mien'?0.0105:0.0085)):0;
       g.save();g.globalAlpha=alpha;
       shadow(g,p,ctx.T,ctx.sun,ctx.reduced);
       const base=graded(shown,p,ctx);
-      drawBreathing(g,living?liveFrame(shown,base,st):base,p,shown,lift);
-      if(living)guests(g,p,shown,st,ctx,lift);
+      if(trial){
+        const began=performance.now();
+        const mesh=motionLab.paint(g,p,trial,lid=>liveFrame(shown,base,{head:0,lid}),base.width,cache[shown].key);
+        if(!mesh)drawBreathing(g,liveFrame(shown,base,movement),p,shown,lift);
+        motionLab.record(performance.now()-began);
+        motionLab.marks(g,p);
+      }else{
+        drawBreathing(g,living?liveFrame(shown,base,st):base,p,shown,lift);
+        if(living)guests(g,p,shown,st,ctx,lift);
+      }
       g.restore();
       api.last={pose:shown,scale:scaleKey,...p};
       api.life={breath:st.breath,lift,head:st.head,lid:st.lid,phase:st.phase.id,living,guest:guest?.kind??null};
@@ -298,6 +311,7 @@ export async function extendQuyLao({root,params}){
     get state(){return {hourMode,scaleKey,visible,forced,still,speed};},
   };
   render();
+  if(motionLab)api.motion=motionLab.snapshot;
   window.__quyLao=api;
   return api;
 }

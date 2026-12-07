@@ -10,7 +10,18 @@
 .ql-more summary{cursor:pointer;font-size:12px;color:var(--mute);margin-bottom:4px}
 .ql-more[open] .ql-row+.ql-row{margin-top:4px}
 body.immersive .ql-bench{opacity:.25;transition:opacity 1.2s}
+.ql-motion{position:absolute;top:58px;right:calc(clamp(340px,29vw,420px) + 25px);z-index:3;display:grid;gap:7px;width:min(320px,calc(100% - 36px));
+  padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(6,16,15,.85);color:var(--bone)}
+.ql-motion h2{margin:0;color:var(--gold);font:600 18px/1.2 var(--serif)}
+.ql-motion label,.ql-motion p,.ql-motion a{font-size:12px;color:var(--mute)}
+.ql-motion label{display:flex;align-items:center;gap:7px;min-width:0}
+.ql-motion input{accent-color:var(--gold);flex:1;min-width:0}
+.ql-motion output{min-width:42px;font-variant-numeric:tabular-nums}
+.ql-motion button{min-height:28px}
+.ql-motion a{padding:5px 4px}
+.ql-motion p{margin:0}
 @media (max-width:759px){
+  .ql-motion{top:112px;right:6px;width:min(320px,calc(100% - 12px));padding:8px}
   .ql-bench{left:auto;right:6px;top:48px;bottom:auto;padding:3px 5px;gap:3px;max-width:70vw;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-end;background:rgba(6,16,15,.48)}
   .ql-title{display:none}
   .ql-row button{padding:1px 7px;font-size:11px}

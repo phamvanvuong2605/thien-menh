@@ -865,3 +865,11 @@ Cùng nhánh `claude/art-lab01-hien-hinh`, tiếp từ `bcf5ed5` (đã xác minh
 - **Trình duyệt:** `tools/quy-lao/kiem.py`: khung ~83 ms như nhau ở `?khac=3`, sống, bất động; vị trí trùng 3.1 ở bốn cỡ màn; thở đỉnh 1,48 px (1440×900), 1,11 px (390×844); giảm chuyển động bất động; chỉ khóa mẫu; không lỗi trang.
 - **Video và ảnh:** `design/art-lab-3-2/` (bốn đoạn 30 khung/giây bằng đồng hồ ảo, cực trị khung xương, khách ghé). Công cụ tái lập: `tools/quy-lao/README.md`.
 - **Chưa kiểm:** người chơi chưa nghiệm thu; GPU và điện thoại thật; âm chuông trên thiết bị. An Miên v2 (thu cả chân) chờ ChatGPT.
+
+## Animation Lab 01 · Sinh mệnh và chuyển động Quy Lão
+
+Nhánh `exp/quy-lao-animation-lab01` từ Sinh Tức `b9e542e`. [Báo cáo, phương án và yêu cầu mỹ thuật](design/animation-lab-01/BAO_CAO.md).
+
+- Bàn thử `?khac=6&gio=15&chuyen-dong=1` dùng dữ liệu mẫu Cốt Đài. Hai động tác Lắng nghe và Đổi thế tỳ với ba cách dựng A Sinh Tức, B lưới liên tục khóa điểm tỳ, C lấy khung từ B ở 12 fps.
+- Dùng lại dẫn xuất Quan Sát, neo, tỷ lệ mặc định 26,5%, màu và bóng 3.2. Mô-đun thử chỉ tải khi bật tham số. Cảnh đêm dùng An Miên 3.2.
+- Node 256/256, có kiểm thử nguồn ảnh và lưới. Build kiểm 206 đường dẫn. Chromium Windows với SwiftShader đã thử hai viewport và tệp HTML ngoại tuyến. C còn khựng khi tạo khung. Chờ người chơi chọn hướng và kiểm thiết bị thật.
