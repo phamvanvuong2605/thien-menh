@@ -427,4 +427,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Hoàn thiện Thanh Phong Kiếm Bào của Thanh Vân, nối chân dung, cảnh làng, thiền, trận và hai góc di chuyển. Bản dựng đã giải mã và kiểm tra 31 ô WebP của ngoại trang. Khung chạm Kinh Hồng được kiểm tra trong Canvas Thanh Trúc Lâm. Hình dựng ngoại tuyến nằm ở `work/v041-kiem-bao.jpg` và `work/v041-kinh-hong.jpg`.
 - Thanh Phong Kiếm Truyền mở công pháp mới sau lĩnh ngộ. Kiếm Quyết kéo dài hạn Kiếm Thế và tiến triển bằng Bế quan đã xác nhận. Đã kiểm tra mở khóa, thay ngoại hình, đổi đạo, giữ dữ liệu, điều kiện trận và trả về đúng vách đá sau lượt mượn.
 - `npm run build` thành công. Cả 189 kiểm thử đạt ở múi giờ mặc định và Asia/Bangkok. Hai hồ sơ mô phỏng Phàm Nhân và Luyện Khí vượt qua ba lượt thử ở mức linh lực thường và 0. Đối chứng chuyển động khớp 0.4.0a. [Hướng dẫn và số đo 0.4.1](RELEASE_0.4.1.md)
+
+# Widget Android · nhánh thử 0.4.1
+
+- Dùng mã 0.4.1 và gói toàn bộ ứng dụng web vào APK cách ly. Widget native đọc bản tóm tắt từ cùng lần ghi bản lưu. Một chạm bắt đầu Pomodoro theo thời lượng dự kiến của việc hoặc mở phiên đang có. Đồng hồ Android lấy mốc đã lưu qua nền và tải lại, vẫn cần xác nhận để tính phút và thưởng.
+- Bài kiểm thử logic mới bao phủ việc chưa đến lịch, ưu tiên, thao tác lặp, giao ngày, tiếp tục sau tạm dừng và ghi thưởng một lần. Quy trình giả lập dùng hồ sơ riêng và ghi ảnh theo từng bước vào artifact của nhánh thử. Phạm vi xác nhận trên máy Redmi được ghi trong tài liệu bàn giao riêng.
 - Relay Sites Preview vẫn hết thời gian chờ ở cổng 4173. Cảm giác điều khiển, hiệu năng thiết bị thật và bản quay gameplay còn chờ nghiệm thu trên trình duyệt.

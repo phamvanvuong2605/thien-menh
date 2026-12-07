@@ -17,7 +17,9 @@ import {mountGrove} from './grove/scene.js';
 import {activeWeapon,character} from '../game/character.js';
 import {bagKinds,bagSorts} from './bag.js';
 import {gearTrader} from './gear-trader.js';
-import {CHECKPOINT_MS,MAX_GAP_MS,focusRunning,timerDisplay} from '../game/focus.js';
+import {ANDROID_FOCUS_CLIENT,focusRunning,focusTickDue,timerDisplay} from '../game/focus.js';
+import {widgetSnapshot,widgetStart} from '../game/widget-state.js';
+import {android,saveStorage} from './android-widget.js';
 import {clockText,updateFocusPreview} from './cultivation.js';
 import {journeyTabs} from './journey.js';
 import {enteredAmount,inHours,planDetails} from './journey-plans.js';
@@ -44,7 +46,7 @@ const worldDialog=document.querySelector('#village-panel');
 let profileUI, journeyTab='today';
 const planning={week:null,filter:'all'};
 const bagFilters={kind:'all',sort:'name'};
-const focusUI={client:crypto.randomUUID(),task:'',quiet:false,result:''};
+const focusUI={client:android?ANDROID_FOCUS_CLIENT:crypto.randomUUID(),task:'',quiet:false,result:''};
 const cultivating=()=>state.timer?.phase==='focus'&&focusRunning(state.timer);
 let village, grove, groveId, walk, walkPosition, realmRitual, openPanel='', trackerOpen=true, cameraView='normal', returnView='normal';
 const toast=document.querySelector('#toast');
@@ -107,6 +109,9 @@ function render() {
   const transitioning=animationScreen!==view;
   animationScreen=view;
   main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?renderView(screen,state,{prefs,journeyTab,focusUI,planning,bagFilters,pathTrial}):welcome();
+  if(android&&!failed&&(view==='welcome'||view==='settings')){
+    main.insertAdjacentHTML('beforeend','<section class="panel block"><p class="detail">Hồ sơ thử Android lưu riêng trên thiết bị này.</p><button type="button" data-action="android-widget">Thêm widget</button></section>');
+  }
   setWorldTime(new Date(),prefs);
   if(realmRitual&&(view!=='home'||failed||state.realm?.at!==realmRitual.at))realmRitual=null;
   if (view==='home'&&!failed) {
@@ -133,7 +138,7 @@ function render() {
 }
 function sync(event) {
   try {
-    const next=read(localStorage);
+    const next=read(saveStorage);
     if(event&&state.timer?.id===next.timer?.id&&next.timer&&focusRunning(state.timer)&&focusRunning(next.timer)&&
       state.timer.owner===next.timer.owner&&state.timer.duration===next.timer.duration&&next.timer.at!==state.timer.at&&
       JSON.stringify({...state,timer:null})===JSON.stringify({...next,timer:null})){
@@ -163,19 +168,25 @@ function updateClock() {
   const clock=document.querySelector('#clock');
   if(!clock)return;
   const set=Math.max(1,Math.min(120,Number(document.querySelector('#focus-minutes')?.value)||25));
-  clock.textContent=clockText(state.timer?timerDisplay(state.timer,Date.now()):set*60);
+  clock.textContent=clockText(state.timer?timerDisplay(state.timer,Date.now(),focusUI.client):set*60);
   if(!state.timer)updateFocusPreview(state,set);
 }
 async function dispatch(action,next,origin) {
   try {
     const result=await atomically(()=>{
-      const original=read(localStorage);
+      const original=read(saveStorage);
+      if(action.widgetRoute){
+        const requested=android.isRevision(action.widgetRoute.revision)&&widgetStart(original,action.widgetRoute);
+        if(!requested)return null;
+        action=requested;
+      }
       const result=apply(original,{...action,client:focusUI.client});
-      if (result.state!==original) write(localStorage,result.state);
+      if (result.state!==original) write(saveStorage,result.state);
       const task=original.tasks.find(t=>t.id===action.id);
       const important=task&&(task.priority==='Cao'||task.difficulty>=3)&&!current(original,task)&&current(result.state,task);
       return {...result,reward:rewardChanges(original,result.state),evolution:progressionChanges(original,result.state),important};
     });
+    if(!result)return false;
     if(action.type==='meetResident'&&!result.message)return true;
     const beforeMeters=Array.from(document.querySelectorAll('[data-reward="xp"] progress,.hud-profile .hp progress'),bar=>bar.value);
     state=result.state;
@@ -266,10 +277,10 @@ function mountGroveView(){
   const leaveTo=practice?'map':origin?'explore':'home';
   groveId=id;
   const record=action=>atomically(()=>{
-    const saved=read(localStorage);
+    const saved=read(saveStorage);
     if(saved.groveBattle?.id!==id)throw Error('Phiên chiến đấu đã thay đổi. Hãy vào rừng lại từ cổng làng.');
     const result=apply(saved,{...action,id});
-    if(result.state!==saved)write(localStorage,result.state);
+    if(result.state!==saved)write(saveStorage,result.state);
     state=result.state;
     return result;
   });
@@ -474,6 +485,7 @@ worldDialog.addEventListener('close',()=>{
 });
 function download(raw,name) {
   if (raw===null) return notify('Chưa có bản sao này.');
+  if(android){android.exportSave(raw,name);return;}
   const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
   const link=document.createElement('a');
   link.href=url;
@@ -505,6 +517,9 @@ document.addEventListener('click',async event=>{
   const origin={x:rect.left+rect.width/2,y:rect.top+rect.height/2};
   const task=state.tasks.find(t=>t.id===id);
   switch(action) {
+    case 'android-widget':
+      if(!android?.pinWidget())notify('Nhấn giữ một chỗ trống trên màn hình chính, chọn Widget, rồi tìm Thiên Mệnh Thử.');
+      return;
     case 'sword-robe-preview':
       if(!worldDialog.open||openPanel!=='character')return;
       Object.assign(profileUI,{avatar:'Thanh Vân',outfit:'swordrobe'});
@@ -655,14 +670,14 @@ document.addEventListener('click',async event=>{
       return;
     }
     case 'destinyUse': return screen!=='grove'&&dispatch({type:action,id});
-    case 'destiny-backup': return download(localStorage.getItem(PRE_DESTINY_BACKUP),'thien-menh-truoc-0.3.7.json');
-    case 'equipment-backup': return download(localStorage.getItem(PRE_EQUIPMENT_BACKUP),'thien-menh-truoc-0.3.8.json');
-    case 'paths-backup': return download(localStorage.getItem(PRE_PATHS_BACKUP),'thien-menh-truoc-0.4.0.json');
-    case 'dao-backup': return download(localStorage.getItem(PRE_DAO_BACKUP),'thien-menh-truoc-0.3.9.json');
-    case 'exploration-backup': return download(localStorage.getItem(PRE_EXPLORATION_BACKUP),'thien-menh-truoc-0.3.4.json');
-    case 'plans-backup': return download(localStorage.getItem(PRE_PLANS_BACKUP),'thien-menh-truoc-0.3.3b.json');
-    case 'grove-backup': return download(localStorage.getItem(PRE_GROVE_BACKUP),'thien-menh-truoc-thanh-truc-lam.json');
-    case 'combat-backup': return download(localStorage.getItem(PRE_COMBAT_BACKUP),'thien-menh-truoc-0.3.6.json');
+    case 'destiny-backup': return download(saveStorage.getItem(PRE_DESTINY_BACKUP),'thien-menh-truoc-0.3.7.json');
+    case 'equipment-backup': return download(saveStorage.getItem(PRE_EQUIPMENT_BACKUP),'thien-menh-truoc-0.3.8.json');
+    case 'paths-backup': return download(saveStorage.getItem(PRE_PATHS_BACKUP),'thien-menh-truoc-0.4.0.json');
+    case 'dao-backup': return download(saveStorage.getItem(PRE_DAO_BACKUP),'thien-menh-truoc-0.3.9.json');
+    case 'exploration-backup': return download(saveStorage.getItem(PRE_EXPLORATION_BACKUP),'thien-menh-truoc-0.3.4.json');
+    case 'plans-backup': return download(saveStorage.getItem(PRE_PLANS_BACKUP),'thien-menh-truoc-0.3.3b.json');
+    case 'grove-backup': return download(saveStorage.getItem(PRE_GROVE_BACKUP),'thien-menh-truoc-thanh-truc-lam.json');
+    case 'combat-backup': return download(saveStorage.getItem(PRE_COMBAT_BACKUP),'thien-menh-truoc-0.3.6.json');
     case 'grove-rest': return ['home','map'].includes(screen)&&dispatch({type:'groveRest'});
     case 'grove-remedy': return screen!=='grove'&&dispatch({type:'groveRemedy'});
     case 'nav': return navigate(target);
@@ -761,9 +776,9 @@ document.addEventListener('click',async event=>{
         '<input name="amount" type="number" min="'+(inHours(task)?'0.016666':'1')+'" step="'+(inHours(task)?'any':'1')+'" max="'+(inHours(task)?task.target/60:task.target)+'" value="'+(inHours(task)?Math.min(1,task.target/60):1)+'" required></label><div class="row-actions"><button class="primary">Xác nhận</button><button type="button" data-action="close">Hủy</button></div></form>');
     case 'import': return picker.click();
     case 'export': return download(JSON.stringify(state,null,2),'thien-menh-'+today()+'.json');
-    case 'raw': return download(localStorage.getItem(SAVE_KEY),'thien-menh-du-lieu.json');
-    case 'legacy-backup': return download(localStorage.getItem(LEGACY_BACKUP),'thien-menh-truoc-0.2.7.json');
-    case 'previous': return download(previous(localStorage),'thien-menh-truoc-khi-nhap.json');
+    case 'raw': return download(saveStorage.getItem(SAVE_KEY),'thien-menh-du-lieu.json');
+    case 'legacy-backup': return download(saveStorage.getItem(LEGACY_BACKUP),'thien-menh-truoc-0.2.7.json');
+    case 'previous': return download(previous(saveStorage),'thien-menh-truoc-khi-nhap.json');
     default: return dispatch({type:action,id,i:Number(i),move},null,origin);
   }
 });
@@ -833,7 +848,7 @@ document.addEventListener('submit',async event=>{
     const data=type==='task'?taskFormValues(values,!id):Object.fromEntries(values);
     if (type==='restore') {
       try {
-        state=await atomically(()=>restore(localStorage,picker.pendingBackup));
+        state=await atomically(()=>restore(saveStorage,picker.pendingBackup));
         picker.pendingBackup=null;
         failed=false;
         dialog.close();
@@ -901,22 +916,20 @@ async function pulse() {
   }
   if(!document.hidden && today()!==localDay) {
     localDay=today();
+    refreshAndroidWidget();
     if(['home','tasks','focus'].includes(screen))render();
   }
   updateClock();
   const timer=state.timer,stamp=now.getTime();
   if(failed||ticking||!timer)return;
-  const gap=stamp-(timer.at??stamp);
-  const due=!timer.status||focusRunning(timer)&&(gap<0||gap>MAX_GAP_MS||
-    timer.owner===focusUI.client&&(gap>=CHECKPOINT_MS||stamp>=timer.end));
-  if(!due)return;
+  if(!focusTickDue(timer,stamp,focusUI.client))return;
   ticking=true;
   try{
     const next=await atomically(()=>{
-      const live=read(localStorage);
+      const live=read(saveStorage);
       if(!live.profile||live.timer?.id!==timer.id)return live;
       const r=apply(live,{type:'tick',id:timer.id,client:focusUI.client},now);
-      if(r.state!==live)write(localStorage,r.state);
+      if(r.state!==live)write(saveStorage,r.state);
       return r.state;
     });
     const statusChanged=state.timer?.id!==next.timer?.id||state.timer?.status!==next.timer?.status;
@@ -934,20 +947,21 @@ async function pulse() {
   finally{ticking=false;}
 }
 window.addEventListener('pagehide',()=>{
+  if(android)return;
   const {timer}=state;
   if(!focusRunning(timer)||timer.owner!==focusUI.client)return;
   const at=new Date();
   const commit=()=>{
-    const live=read(localStorage);
+    const live=read(saveStorage);
     if(live.timer?.id!==timer.id||live.timer.owner!==focusUI.client||!focusRunning(live.timer))return;
     const next=apply(live,{type:'focusPause',id:timer.id,client:focusUI.client},at).state;
-    if(next!==live)write(localStorage,next);
+    if(next!==live)write(saveStorage,next);
   };
   if(navigator.locks)void navigator.locks.request(SAVE_KEY,{ifAvailable:true}, lock=>{if(lock)commit();}).catch(()=>{});
   else try {commit();} catch {}
 });
 window.addEventListener('pageshow',event=>{
-  if(event.persisted){focusUI.client=crypto.randomUUID();sync();void pulse();}
+  if(event.persisted){if(!android)focusUI.client=crypto.randomUUID();sync();void pulse();}
 });
 document.addEventListener('visibilitychange',()=>{
   applyGraphics(prefs);
@@ -958,11 +972,40 @@ document.addEventListener('visibilitychange',()=>{
     }
   } else {
     if(clockDirty){clockDirty=false;render();}
+    refreshAndroidWidget();
     void pulse();
   }
 });
+function refreshAndroidWidget(){
+  if(android&&!failed&&state.profile)android.refreshSnapshot(JSON.stringify(widgetSnapshot(state)));
+}
+async function openAndroidRoute(route){
+  if(!route||failed||!state.profile)return;
+  if(screen==='grove'){notify('Hãy rời bãi giao chiến để mở Sổ hoặc Bế quan.');return;}
+  if(dialog.open)dialog.close();
+  if(worldDialog.open)worldDialog.close();
+  openPanel='';
+  focusUI.rite=false;
+  focusUI.quiet=false;
+  const focusRoute=Boolean(state.timer)||route.kind==='focus'||route.kind==='start';
+  if(route.kind==='start'){
+    const started=await dispatch({widgetRoute:route},'focus');
+    if(started)return;
+  }
+  await pulse();
+  screen=focusRoute&&(state.timer||route.kind==='focus')?'focus':'tasks';
+  if(screen==='tasks')journeyTab='today';
+  render();
+  window.scrollTo(0,0);
+}
+const takeAndroidRoute=()=>android?JSON.parse(android.takeRoute()):null;
+const initialRoute=takeAndroidRoute();
+if(initialRoute)screen=initialRoute.kind==='tasks'?'tasks':'focus';
+window.addEventListener('thien-menh-widget',()=>{void openAndroidRoute(takeAndroidRoute());});
 watchMotion(()=>applyGraphics(prefs));
 applyGraphics(prefs);
 sync();
-void pulse();
+if(initialRoute)void openAndroidRoute(initialRoute);
+else void pulse();
+refreshAndroidWidget();
 setInterval(()=>{if(!document.hidden||state.timer)void pulse();},500);

@@ -1,0 +1,50 @@
+name: Kiểm thử widget Android
+
+on:
+  push:
+    branches: [exp/android-home-widget]
+
+permissions:
+  contents: read
+
+jobs:
+  api-30:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      TZ: Asia/Bangkok
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Build thử và chạy hồi quy
+        run: |
+          npm ci
+          npm test
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'system-images;android-30;google_apis;x86_64'
+          export THIEN_MENH_TRIAL_KEY="$RUNNER_TEMP/android-widget-test.p12"
+          export THIEN_MENH_TRIAL_KEY_PASSWORD="$(openssl rand -hex 24)"
+          keytool -genkeypair -storetype PKCS12 -keystore "$THIEN_MENH_TRIAL_KEY" -storepass:env THIEN_MENH_TRIAL_KEY_PASSWORD -keyalg RSA -alias thien-menh-trial -dname 'CN=Android Widget Test'
+          node tools/build-android.js work/emulator.apk --test-webview
+      - name: Chạy luồng giao diện trên Android 11
+        run: |
+          sudo chmod a+rw /dev/kvm
+          echo no | avdmanager create avd -n widget-trial -k 'system-images;android-30;google_apis;x86_64' -d pixel_6
+          emulator @widget-trial -no-window -no-boot-anim -no-snapshot -no-audio -gpu swiftshader_indirect -feature -Vulkan >work/emulator.log 2>&1 &
+          timeout 180 adb wait-for-device
+          timeout 180 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 2; done'
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
+          adb install work/emulator.apk
+          node tools/android-widget-emulator.js work/evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: android-11-widget
+          path: |
+            work/evidence/
+            work/emulator.log
+          retention-days: 7

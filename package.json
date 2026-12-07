@@ -9,6 +9,7 @@
     "build": "node tools/build.js"
   },
   "devDependencies": {
+    "esbuild": "0.25.12",
     "linkedom": "0.18.15"
   }
 }

@@ -6,6 +6,7 @@ import {available,current,cycle,dayDate,modeOf,safeId,today} from './tasks.js';
 
 export const CHECKPOINT_MS=5000;
 export const MAX_GAP_MS=75000;
+export const ANDROID_FOCUS_CLIENT='android-widget';
 const MINUTE=60000;
 export const focusPlan=s=>s.focusPlan??{mode:'pomodoro',rest:5};
 export const focusRunning=t=>t?.status==='running';
@@ -14,19 +15,29 @@ const modes=['pomodoro','continuous'];
 const minutes=(n,max)=>Number.isInteger(n)&&n>=1&&n<=max;
 export const focusActions=new Set(['focusStart','rest','tick','focusPause','focusResume','focusEnd','focusRecover','focusConfirm','focusCancel','focusRestAdjust']);
 
-export function checkedMilliseconds(t,now){
+export function checkedMilliseconds(t,now,client){
   if(!t?.status)return 0;
   if(!focusRunning(t))return t.elapsed;
-  return Math.min(limit(t),t.elapsed+Math.max(0,Math.min(now,t.end,t.at+MAX_GAP_MS)-t.at));
+  const boundary=usesAndroidClock(t,client)?t.end:Math.min(t.end,t.at+MAX_GAP_MS);
+  return Math.min(limit(t),t.elapsed+Math.max(0,Math.min(now,boundary)-t.at));
 }
-export function timerDisplay(t,now){
+export function timerDisplay(t,now,client){
   if(!t?.status)return 0;
-  const count=checkedMilliseconds(t,now);
+  const count=checkedMilliseconds(t,now,client);
   return t.mode==='continuous'&&t.phase==='focus'||t.status==='review'?
     Math.floor(count/1000):Math.ceil(Math.max(0,limit(t)-count)/1000);
 }
 export function canLinkFocus(s,task,d){
   return Boolean(task&&available(task,d,s)&&!current(s,task,d));
+}
+const usesAndroidClock=(t,client)=>client===ANDROID_FOCUS_CLIENT&&t.owner===client;
+
+export function focusTickDue(t,now,client){
+  if(!t.status)return true;
+  if(!focusRunning(t))return false;
+  const gap=now-t.at;
+  if(usesAndroidClock(t,client))return gap<0||now>=t.end;
+  return gap<0||gap>MAX_GAP_MS||t.owner===client&&(gap>=CHECKPOINT_MS||now>=t.end);
 }
 const validateClient=client=>{if(!safeId(client))throw Error('Tab hiện tại chưa sẵn sàng. Hãy mở lại đồng hồ.');};
 function resume(t,now,client){
@@ -48,17 +59,17 @@ function migrateOldTimer(t,now){
   return {...t,mode:'pomodoro',status:'review',at:Math.max(1,t.end-t.duration*MINUTE),
     elapsed:0,uncertain:elapsed,owner:'',finished:now,linked:null};
 }
-function checkpoint(t,now){
-  if(now<t.at||now-t.at>MAX_GAP_MS){
+function checkpoint(t,now,client){
+  if(now<t.at||now-t.at>MAX_GAP_MS&&!usesAndroidClock(t,client)){
     const possible=Math.max(0,Math.min(t.end,now)-t.at);
     if(t.phase==='rest'){
       t.status='paused';t.owner='';
     }else review(t,Math.min(t.end,now),possible);
     return;
   }
-  t.elapsed=checkedMilliseconds(t,now);
-  t.at=now;
-  if(t.elapsed>=limit(t)&&t.phase==='focus')review(t,now);
+  t.elapsed=checkedMilliseconds(t,now,client);
+  t.at=usesAndroidClock(t,client)?Math.min(now,t.end):now;
+  if(t.elapsed>=limit(t)&&t.phase==='focus')review(t,t.at);
 }
 function start(s,action,d,id,phase){
   const duration=Number(action.minutes),p=focusPlan(s),mode=phase==='rest'?'pomodoro':(action.mode??p.mode);
@@ -143,10 +154,8 @@ export function applyFocus(s,action,d,id){
   }
   switch(action.type){
     case 'tick':{
-      if(!focusRunning(t))return null;
-      const gap=now-t.at;
-      if(gap>=0&&gap<=MAX_GAP_MS&&(t.owner!==action.client||gap<CHECKPOINT_MS&&now<t.end))return null;
-      checkpoint(t,now);
+      if(!focusTickDue(t,now,action.client))return null;
+      checkpoint(t,now,action.client);
       if(t.phase==='rest'&&t.elapsed>=limit(t)){s.timer=null;return 'Kỳ nghỉ đã kết thúc.';}
       if(!focusRunning(t))return t.phase==='rest'?'Kỳ nghỉ đã tạm dừng.':'Phiên đang chờ bạn xác nhận thời gian.';
       return '';
@@ -160,7 +169,7 @@ export function applyFocus(s,action,d,id){
     case 'focusEnd':{
       if(focusRunning(t)){
         if(t.owner!==action.client)throw Error('Hãy xem lại phiên đang chạy ở tab khác trước.');
-        checkpoint(t,now);
+        checkpoint(t,now,action.client);
       }
       if(t.phase==='rest'&&(action.type==='focusEnd'||t.elapsed>=limit(t))){s.timer=null;return 'Đã kết thúc kỳ nghỉ.';}
       if(t.status==='review')return 'Phiên đang chờ xác nhận.';
@@ -183,7 +192,7 @@ export function applyFocus(s,action,d,id){
       if(!minutes(rest,30))throw Error('Chọn thời gian nghỉ 1–30 phút.');
       if(t.phase==='rest'&&focusRunning(t)){
         if(action.client!==t.owner)throw Error('Kỳ nghỉ đang chạy ở tab khác.');
-        checkpoint(t,now);
+        checkpoint(t,now,action.client);
       }
       s.focusPlan={...focusPlan(s),rest};
       if(t.phase==='rest'){

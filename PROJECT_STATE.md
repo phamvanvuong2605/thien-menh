@@ -18,6 +18,8 @@
 
 ## Việc còn theo dõi
 
+- Nhánh thử Android 0.4.1 đóng gói web ngoại tuyến trong APK riêng. Tiến trình thử và dữ liệu widget cùng nằm trong bộ nhớ riêng của ứng dụng. Widget dùng Sổ hành trình và Bế quan để gợi ý, mở đúng phiên và nhận thời gian đã xác nhận. Bản web vẫn dùng cách lưu hiện tại. Xem [ghi chú bản Android](android/README.md).
+
 - Atlas vũ khí chiến đấu vẫn dùng hình trường kiếm chung. Thanh Phong Kiếm Bào ưu tiên Thanh Vân. Ngoại hình và trang phục có độ phủ hoạt ảnh khác nhau.
 - Hồi quy chiến đấu kiểm soát nhịp bước cố định và va chạm. Cảm giác điều khiển tay, cảm ứng và hiệu năng trên điện thoại thật cần thêm nghiệm thu.
 - Trúc Cơ thuộc lộ trình. Hồn đạo, Trận đạo, Ngự thú đạo và chuyên tinh đi theo lộ trình đường tu.

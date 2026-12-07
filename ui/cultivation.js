@@ -91,7 +91,7 @@ function soundControls(s,prefs){
       (prefs?.[id]!==false?' checked':'')+'>'+label+'</label>').join('')+'</div></details>';
 }
 export function focus(s,prefs={},ui={}){
-  const t=s.timer,daily=dailySummary(s),seconds=t?timerDisplay(t,Date.now()):1500;
+  const t=s.timer,daily=dailySummary(s),seconds=t?timerDisplay(t,Date.now(),ui.client):1500;
   const minutes=t?(t.status==='review'?Math.floor(checkedMilliseconds(t,Date.now())/60000):t.duration):25;
   const title=t?.phase==='rest'?'Tĩnh dưỡng':ui.rite&&s.realm?.traceAt?'Dẫn khí Bạch Hoa':'Bế quan';
   const source=heroSrc(s.profile.avatar,'meditate',outfitOf(s.profile));
