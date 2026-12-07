@@ -500,7 +500,7 @@ export function createScene(canvas,{reduced=false}={}){
       }
     }
     // Phần mở rộng sinh linh (Quy Lão ?khac=6): đứng trước đài, sau màn Hoán Cốt và tiền cảnh. Không có thì bỏ qua.
-    if(o.hienThe)o.hienThe(ctx,{L,T,t,dt,dpr,reduced,hour:o.hour,land:landTint(T),sun:dial.sun,day:dial.day,immerse:o.immerse??0});
+    if(o.hienThe)o.hienThe(ctx,{L,T,t,dt,dpr,reduced,hour:o.hour,land:landTint(T),sun:dial.sun,day:dial.day,immerse:o.immerse??0,flash:o.flash??0,heat:o.heat??0});
     // vòng thở trên mặt đài sen (Nhập định) và vòng linh lực theo căn cốt
     const [lx,ly]=L.dai.lotus;
     if((o.immerse??0)>0.02){

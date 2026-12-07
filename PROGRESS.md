@@ -852,3 +852,16 @@ Nhánh `claude/art-lab01-hien-hinh`, tạo từ MD3a.2 `c83cd6a` (đã xác minh
   - Bản mở trực tiếp (artifact) chạy trong khung xem thật, không lỗi; khung kiểm tắt WebGL nên xương giữa vẽ phẳng.
 - **Ảnh:** `design/art-lab-3-1/` (5 bảng đối chứng, 6 ảnh đầy đủ).
 - **Chưa kiểm:** người chơi chưa nghiệm thu; chưa thử GPU thật, điện thoại thật; chưa chọn tỷ lệ cuối; dẫn xuất còn sai lệch phụ kiện (bảng 05).
+
+## ART LAB 3.2 · Sinh Tức
+
+Cùng nhánh `claude/art-lab01-hien-hinh`, tiếp từ `bcf5ed5` (đã xác minh trùng GitHub, cây sạch). Người chơi đã nghiệm thu 3.1 (H1–H6 Tốt, chọn 26,5%); vị trí, tỷ lệ và nhuộm giữ nguyên. Báo cáo và yêu cầu mỹ thuật: [design/art-lab-3-2/BAO_CAO.md](design/art-lab-3-2/BAO_CAO.md).
+
+- **Nhịp sống (`ui/cot-dai/quy-lao/sinh-tuc.js`, không DOM):** sáu pha theo giờ (tỉnh giấc, tỉnh táo, phơi nắng, quan sát, chạng vạng, ngủ). Hơi thở không đều, có thở dài; chớp mắt nhanh/chậm; ngoảnh qua lò xo tới hạn; gà gật rồi giật mình; giật mình khi xương nứt (`o.flash`). Ngẫu nhiên có hạt giống theo ngày.
+- **Dựng (`hien-hinh.js`):** mai nâng theo dải `rig.lift`, chân đứng yên; đầu xoay quanh `rig.pivot` qua mặt nạ mềm (`destination-out` + `lighter`, cộng chính xác); mí trượt từ nếp da trong elip mắt; khách ghé (lá phong ngày, đom đóm đêm); chuông đồng tổng hợp khi giật mình (theo nút Âm thanh). Nhịp sống đo bằng `performance.now()`, không bằng dt kẹp 0,05 s của cảnh. Giảm chuyển động hoặc `?tinh=1`: bất động như 3.1.
+- **MD3a.2:** móc `o.hienThe` nhận thêm `flash`, `heat`; `?khac=3` vẫn lệch 0 điểm ảnh.
+- **Không làm:** lắc chuông/ngọc (dưới nửa điểm ảnh ở 26,5%), lay râu (cần lớp râu riêng), đồng nhịp thở khi Nhập định (thuộc Đồng Tu).
+- **Logic (Node):** `tests/sinh-tuc.test.js` 6/6; `npm test` 220/222 (2 lỗi `linkedom` có sẵn từ `c83cd6a`).
+- **Trình duyệt:** `tools/quy-lao/kiem.py`: khung ~83 ms như nhau ở `?khac=3`, sống, bất động; vị trí trùng 3.1 ở bốn cỡ màn; thở đỉnh 1,48 px (1440×900), 1,11 px (390×844); giảm chuyển động bất động; chỉ khóa mẫu; không lỗi trang.
+- **Video và ảnh:** `design/art-lab-3-2/` (bốn đoạn 30 khung/giây bằng đồng hồ ảo, cực trị khung xương, khách ghé). Công cụ tái lập: `tools/quy-lao/README.md`.
+- **Chưa kiểm:** người chơi chưa nghiệm thu; GPU và điện thoại thật; âm chuông trên thiết bị. An Miên v2 (thu cả chân) chờ ChatGPT.
