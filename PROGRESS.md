@@ -467,3 +467,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Chuẩn hóa ba Skill dự án, luồng Pull Request vào `develop` và GitHub Actions cho cài đặt, kiểm thử và bản dựng. Kiểm tra đường dẫn tài sản chạy riêng khi cần. [Quy trình phát triển](DEVELOPMENT_WORKFLOW.md)
 - Bản clone sạch trên Debian với Node.js 24 đạt 189/189 kiểm thử và dựng lại game từ nguồn. Đã kiểm tra 148 đường dẫn ở nguồn và bản dựng, gồm thử loại một atlas GR khỏi nguồn và một biểu tượng khỏi `dist/` để xác nhận phát hiện lỗi.
 - Chromium 156 đã thao tác trên bản dựng cục bộ với hồ sơ tạm. Luồng tạo hồ sơ, ghi mục tiêu, đi trong làng, né trong Thử Kiếm đạo, quay về và nạp lại đạt. Chưa kiểm tra thiết bị thật trong phiên hạ tầng.
+# PP02-TD1 · Tiểu Duyên
+
+- Mở `/?td=1` từ máy chủ cục bộ để vào Thính Vũ Đình. Có thể chọn tự do ba cuộc hội ngộ, nghe phản hồi riêng của Vô Danh Lão Nhân và cáo từ ở bất kỳ cuộc gặp nào. Lượt ghé đình dùng trạng thái trong bộ nhớ.
+- Bản thử giữ khung tranh cho nguyên bản Thính Vũ Đình. Năm ảnh trong brief là tham chiếu bố cục, chất liệu và ánh sáng. Chưa tích hợp tài sản mỹ thuật mới.
+- `npm test` đạt 189/189. `npm run build`, `npm run check:build` (151 đường dẫn) và Chromium smoke của game đều đạt. Trên Chromium 158 ở Windows, đã đi qua toàn bộ 9 phản hồi tại 1440 × 900, 390 × 844 và 320 × 720. Đã kiểm tra bàn phím, cáo từ, tải lại, truy cập Web Storage trong chế độ thử và quay về game. Chưa nghiệm thu trên thiết bị thật hoặc với tranh gốc.

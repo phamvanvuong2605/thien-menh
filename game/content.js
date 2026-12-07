@@ -186,3 +186,74 @@ export const groveQuestSpecs=[
     daoOpened:'Khai Mạch tới Luyện Khí Trung kỳ'
   }}
 ];
+export const tieuDuyenEncounters = [
+  {
+    title: 'Chén trà thứ hai',
+    teaser: 'Hai chén còn nóng. Một chỗ ngồi bỏ trống.',
+    scene: 'Mưa gõ trên mái ngói. Lão Nhân rót đầy hai chén, xoay miệng chén thứ hai để chỗ sứt quay về phía mình.',
+    line: 'Ngồi đi. Chén ấy có người rồi. Chờ lâu quá, ta quên mất lần cuối mình đã bảo ông ấy ghé vào hôm nào.',
+    choices: [
+      {
+        label: 'Hỏi về người ông đang đợi',
+        scene: 'Ông đặt ấm xuống. Nắp ấm khẽ kêu một tiếng.',
+        line: 'Ông ấy uống trà nóng đến bỏng miệng, rồi lần nào cũng trách ta. Hôm cuối, ta cáu quá, bảo lần sau tự pha lấy. Chẳng ngờ ông ấy nghe lời đến thế.'
+      },
+      {
+        label: 'Xin một chén, cùng ông uống trà',
+        scene: 'Lão Nhân lục trong tay áo, lấy ra một chén men xanh nhỏ bằng nửa hai chén kia.',
+        line: 'Chén này của ta hồi mới học uống. Hồi ấy ta chê trà đắng. Về sau mới biết mình pha dở. Mời ngươi thử xem tay nghề ta đã khá hơn chưa.'
+      },
+      {
+        label: 'Ngồi xuống, lặng lẽ nghe mưa',
+        scene: 'Bạn ngồi nép sang một bên, chừa nguyên chỗ đối diện. Sau một hồi, ông đẩy đĩa mứt về phía bạn.',
+        line: 'Cứ ăn đi. Đĩa mứt thì chẳng chờ ai cả.'
+      }
+    ]
+  },
+  {
+    title: 'Ván cờ chưa kết',
+    teaser: 'Quân đen còn một nước. Chỗ quân trắng vẫn để nguyên.',
+    scene: 'Lão Nhân gỡ một chiếc lá tùng mắc giữa hai quân trắng. Một góc bàn cờ đã mòn đến nỗi đường kẻ gần như biến mất.',
+    line: 'Ông bạn ta bảo ván này ta thua rồi. Ta bảo còn một nước. Nói xong, cả hai đứng dậy tránh mưa tạt. Chỗ trống này vẫn còn từ bữa ấy.',
+    choices: [
+      {
+        label: 'Tranh luận về nước cờ cuối',
+        scene: 'Bạn chỉ ra chỗ quân đen đã bị vây. Ông lần theo ngón tay bạn, đếm lại từng khí.',
+        line: 'Ừ, góc ấy hết cứu. Nhưng ngươi tính chuyện nhấc quân lên rồi. Ta còn muốn xem ông bạn ta sẽ gõ quân xuống bàn mạnh đến đâu khi thắng.'
+      },
+      {
+        label: 'Ngồi xuống, xin cầm quân đen',
+        scene: 'Bạn đặt một quân đen ngoài vòng vây. Lão Nhân đưa tay về phía hộp quân trắng, dừng một thoáng rồi chọn viên sứt cạnh.',
+        line: 'Hay. Ta cứ mải cứu góc ấy. Đợi ta xoay bàn một chút… ngồi phía bên này mới biết ông ấy nhìn thấy những gì.'
+      },
+      {
+        label: 'Hỏi vì sao ông giữ nguyên bàn cờ',
+        scene: 'Ông vuốt vết mòn nơi mép bàn, vừa đúng chỗ một khuỷu tay thường tựa.',
+        line: 'Lúc đầu để cãi tiếp. Dạo này, mỗi lần nhớ mặt ông ấy không rõ, nhìn thế cờ lại nhớ được cái tật cứ sắp thắng là ngồi sát vào bàn.'
+      }
+    ]
+  },
+  {
+    title: 'Biển xưa dưới chân núi',
+    teaser: 'Sương kín thung lũng. Ông buột miệng nhắc đến thủy triều.',
+    scene: 'Từ mép đình, từng lớp sương trườn qua chân núi. Lão Nhân nghiêng đầu về phía một mỏm đá có cây tùng mọc lệch.',
+    line: 'Lần đầu ta đến, nước biển còn vỗ vào mép đá kia. Hồi ấy muốn lên đây phải đợi triều xuống. À… hôm nay ngươi đi lối nào?',
+    choices: [
+      {
+        label: '“Ở độ cao này mà có biển sao?”',
+        scene: 'Ông nheo mắt nhìn ra màn mưa, như thể vừa đo lại một khoảng cách.',
+        line: 'Ngươi hỏi đúng chỗ ta hay kể sai nhất. Có khi đó là một bờ khác. Mà ta nhớ con cua kẹp chân mình ở ngay chỗ cây tùng kia cơ.'
+      },
+      {
+        label: 'Hỏi ông còn nhớ gì về bờ biển ấy',
+        scene: 'Ông dùng một giọt trà vẽ đường cong trên bàn. Vừa đến khúc ngoặt, ông lấy tay áo lau đi.',
+        line: 'Có bà bán bánh đứng đợi người chèo đò. Bà gói cho ta một cái mang đi, dặn hôm sau trả tiền. Ta còn nhớ giá tiền. Tên bà thì… thôi, để ta nghĩ thêm.'
+      },
+      {
+        label: 'Kể về lối mòn bạn vừa đi qua',
+        scene: 'Bạn kể về bậc đá trơn dưới gốc tùng. Lão Nhân nhích chiếc đèn ra sát mép bàn, phía nhìn thấy được từ lối xuống.',
+        line: 'Bậc thứ ba à? Lần về đặt chân sát bên trái. Nếu đèn còn sáng, cứ nhìn về phía này mà đi.'
+      }
+    ]
+  }
+];
