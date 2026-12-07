@@ -1,6 +1,6 @@
 import {cultivationMethods,daoMethods,focusMilestones,focusPresets} from '../game/content.js';
 import {activeMethod} from '../game/dao-state.js';
-import {canLinkFocus,checkedMilliseconds,focusPlan,focusReward,timerDisplay} from '../game/focus.js';
+import {ANDROID_FOCUS_CLIENT,canLinkFocus,checkedMilliseconds,focusPlan,focusReward,timerDisplay} from '../game/focus.js';
 import {outfitOf} from '../game/identity.js';
 import {dailySummary} from '../game/journey-stats.js';
 import {modeOf,today} from '../game/tasks.js';
@@ -48,7 +48,10 @@ function controls(s,t,client){
       button('Bỏ phiên','focus-discard',id)+'</div></div>';
   }
   const other=t.status==='running'&&t.owner!==client;
-  return '<p class="detail">'+(other?'Phiên đang chạy ở tab khác.':t.status==='paused'?'Đồng hồ đã tạm dừng.':t.phase==='rest'?'Đang tĩnh dưỡng.':'Đồng hồ có thể chạy ở tab nền khi trình duyệt vẫn hoạt động.')+'</p>'+
+  const android=client===ANDROID_FOCUS_CLIENT;
+  const runningHint=android?'Phiên tiếp tục theo mốc đã lưu khi bạn khóa máy.':'Đồng hồ có thể chạy ở tab nền khi trình duyệt vẫn hoạt động.';
+  return '<p class="detail">'+(other?(android?'Phiên từ bản lưu đang chờ xem lại.':'Phiên đang chạy ở tab khác.'):
+    t.status==='paused'?'Đồng hồ đã tạm dừng.':t.phase==='rest'?'Đang tĩnh dưỡng.':runningHint)+'</p>'+
     '<div class="focus-actions">'+(other?button('Xem lại phiên','focusRecover',id):
       button(t.status==='paused'?'Tiếp tục':'Tạm dừng',t.status==='paused'?'focusResume':'focusPause',id+' class="primary"')+
       button(t.phase==='rest'?'Kết thúc nghỉ':'Kết thúc phiên','focusEnd',id))+'</div>'+

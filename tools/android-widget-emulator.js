@@ -54,7 +54,7 @@ async function web(expression){
 }
 
 try{
-  shell('am','start','-n',app+'/.Launcher');
+  shell('am','start','-n',app+'/.MainActivity');
   const pid=await until('Tiến trình Thiên Mệnh',()=>shell('pidof',app));
   adb('forward','tcp:9222','localabstract:webview_devtools_remote_'+pid);
   const target=await until('WebView đang chạy',async()=>(await (await fetch('http://127.0.0.1:9222/json')).json())
@@ -68,7 +68,7 @@ try{
   const pin=await web("ThienMenhAndroid.pinWidget()");
   assert.equal(pin,true);
   await until('Xác nhận ghim widget',()=>tapText('Add automatically')||tapText('Add'));
-  shell('am','start','-n',app+'/.Launcher');
+  shell('am','start','-n',app+'/.MainActivity');
 
   await web("document.querySelector('[name=name]').value='Lữ khách thử'; document.querySelector('[data-form=create]').requestSubmit()");
   await until('Hồ sơ đã lưu',()=>Boolean(JSON.parse(saved().save).profile));

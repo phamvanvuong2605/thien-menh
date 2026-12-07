@@ -8,7 +8,7 @@ Widget cỡ 4 × 2 hiển thị việc còn mở và đúng lịch hôm nay. Vi�
 
 Một ứng dụng đồng hành cần thêm cơ chế đồng bộ định danh, bản lưu và giao dịch thưởng với web. Bản thử dùng WebView ngoại tuyến cùng widget RemoteViews để chạy Sổ, lưu và tính thưởng bằng mã đã có. WebView chỉ mở tài sản đóng gói. Lưu trữ Android giữ JSON v2 và tóm tắt cho widget trong cùng một lần ghi nguyên tử. Hồ sơ của trình duyệt hoặc Sites độc lập. Bản thử hỗ trợ xuất JSON và nhập bản sao qua trình chọn tệp Android.
 
-Widget đọc bản tóm tắt, còn các thao tác đi qua mã tác vụ và Bế quan của ứng dụng. Phiên lưu ID, mốc cuối và thời gian đã ghi trước đó. Khoảng nghỉ do tạm dừng bị loại khỏi thời lượng. Widget cho biết mốc kết thúc theo giờ máy. Số giây còn lại hiện trong Bế quan. App cập nhật widget sau mỗi lần lưu. Android có thể giao chậm các lượt cập nhật hẹn giờ ở cuối phiên hoặc đầu ngày. Lượt cập nhật tiếp theo lấy đúng ngày địa phương. Ảnh chụp trạng thái việc được dự tính trước 14 ngày và làm mới khi mở ứng dụng. Phiên cũ từ web có thể cần xem lại khoảng thời gian chưa xác nhận.
+Widget đọc bản tóm tắt, còn các thao tác đi qua mã tác vụ và Bế quan của ứng dụng. Phiên lưu ID, mốc cuối và thời gian đã ghi trước đó. Khoảng nghỉ do tạm dừng bị loại khỏi thời lượng. Widget cho biết mốc kết thúc theo giờ máy. Số giây còn lại hiện trong Bế quan. App cập nhật widget sau mỗi lần lưu. Android có thể giao chậm các lượt cập nhật hẹn giờ ở cuối phiên hoặc đầu ngày. Lượt cập nhật tiếp theo lấy đúng ngày địa phương. Bản tóm tắt có lịch 14 ngày tới và làm mới khi mở ứng dụng. Phiên cũ từ web có thể cần xem lại khoảng thời gian chưa xác nhận.
 
 ## Build
 
