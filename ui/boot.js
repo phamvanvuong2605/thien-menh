@@ -13,4 +13,9 @@ if(route.get('md')==='1'){
 } else if(route.get('khac')==='3'){
   const {startLinhCanh}=await import('./cot-dai/linh-canh/page.js');
   startLinhCanh({variant:'md3a2'}).catch(error=>{document.body.textContent='Không mở được Linh Cảnh Hóa Hình: '+error.message;});
+} else if(route.get('khac')==='6'){
+  // ART LAB 3.1 · Quy Lão Hiện Hình: Linh Cảnh Hóa Hình MD3a.2 nguyên bản + một lớp sinh linh. Chỉ dùng dữ liệu mẫu.
+  const {startLinhCanh}=await import('./cot-dai/linh-canh/page.js');
+  const {extendQuyLao}=await import('./cot-dai/quy-lao/hien-hinh.js');
+  startLinhCanh({variant:'md3a2',label:'Quy Lão Hiện Hình · ART LAB 3.1',extend:extendQuyLao,sampleOnly:true}).catch(error=>{document.body.textContent='Không mở được Quy Lão Hiện Hình: '+error.message;});
 } else await import('./app.js');

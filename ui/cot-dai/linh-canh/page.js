@@ -21,7 +21,9 @@ const timeOf=ms=>{const d=new Date(ms);return String(d.getHours()).padStart(2,'0
 const dayName=day=>{const d=dayDate(day);if(day===today())return 'Hôm nay';return ['CN','T2','T3','T4','T5','T6','T7'][d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1);};
 // Đồng hồ cảnh: ?gio=19.5 để xem trước cảnh ở giờ khác (chỉ đổi ánh sáng, không đổi giờ ghi phiên).
 const previewHour=params.has('gio')?Number(params.get('gio')):null;
-const sceneHour=()=>previewHour!==null&&Number.isFinite(previewHour)?previewHour:SKY.hourOf();
+// Phần mở rộng (vd. Quy Lão ?khac=6) có thể điều khiển giờ cảnh; không có phần mở rộng thì như MD3a.2.
+let extension=null;
+const sceneHour=()=>extension?.hour?.()??(previewHour!==null&&Number.isFinite(previewHour)?previewHour:SKY.hourOf());
 
 const STEPS=[
   ['gieo','Gieo Cốt','種','Định mệnh từ, đặt Triệu tinh'],
@@ -30,20 +32,20 @@ const STEPS=[
   ['hoan','Hoán Cốt','換','Long Cốt lớn dần'],
 ];
 
-function mount(V){
+function mount(V,label){
   document.title=V?'Linh Cảnh Hóa Hình — Thiên Mệnh':'Cốt Đài Linh Cảnh — Thiên Mệnh';
   for(const link of document.querySelectorAll('link[rel=stylesheet]'))link.remove();
   const css=document.createElement('link');css.rel='stylesheet';css.href='/ui/cot-dai/linh-canh/linh-canh.css';document.head.append(css);
   document.body.innerHTML=`<div class="lc-app">
   <canvas class="lc-scene" role="img" aria-label="Cốt Đài: Thiên Bàn mười hai canh giờ quanh mảnh xương trên đài đá"></canvas>
   <header class="lc-top">
-    <div class="lc-brand"><b>Cốt Đài</b><span>${V?'Linh Cảnh Hóa Hình · MD3a.2':'Linh Cảnh · MD3a.1'}</span></div>
+    <div class="lc-brand"><b>Cốt Đài</b><span>${label??(V?'Linh Cảnh Hóa Hình · MD3a.2':'Linh Cảnh · MD3a.1')}</span></div>
     <nav aria-label="Nguồn dữ liệu và lối đi">
       <button class="lc-chip" data-source="mau">Dữ liệu mẫu</button>
       <button class="lc-chip real" data-source="that">Sổ thật</button>
       <button class="lc-chip" data-act="sound" aria-pressed="true">Âm thanh</button>
       <button class="lc-chip" data-act="immerse" aria-pressed="false">Nhập định</button>
-      ${V?'<a class="lc-chip" href="/?khac=2">Bản MD3a.1</a>':'<a class="lc-chip" href="/?khac=1">Bản MD3a</a>'}
+      ${label?'<a class="lc-chip" href="/?khac=3">Bản MD3a.2</a>':V?'<a class="lc-chip" href="/?khac=2">Bản MD3a.1</a>':'<a class="lc-chip" href="/?khac=1">Bản MD3a</a>'}
       <a class="lc-chip" href="/">Về làng</a>
     </nav>
   </header>
@@ -139,9 +141,12 @@ const ambient=(()=>{
 
 export async function startLinhCanh(opts={}){
   const V=opts.variant==='md3a2';
-  const ui=mount(V);
+  const ui=mount(V,opts.label);
+  if(opts.extend)extension=await opts.extend({root:document.querySelector('.lc-app'),params});
   const {createScene}=V?await import('./scene-hoa-hinh.js'):await import('./scene.js');
-  const source=params.get('nguon')==='that'?'that':'mau';
+  // sampleOnly: bản thử không bao giờ đọc hay ghi Sổ thật (nút Sổ thật bị gỡ).
+  const source=!opts.sampleOnly&&params.get('nguon')==='that'?'that':'mau';
+  if(opts.sampleOnly)document.querySelector('[data-source=that]')?.remove();
   const base=localStorage;
   const store=source==='that'?base:prefixedStorage(base);
   const lockName=source==='that'?SAVE_KEY:SAMPLE_PREFIX+SAVE_KEY;
@@ -406,7 +411,7 @@ export async function startLinhCanh(opts={}){
     }
     const h=sceneHour(),s=SKY.shichenOf(h);
     ui.hud.className='lc-hud';
-    ui.hud.innerHTML=`<b>Giờ ${s.name}</b><span>${CD.hourLabel(Math.floor(h*60)/60)}${previewHour!==null?' · xem trước':''} · ${dayName(viewDay)}</span>`;
+    ui.hud.innerHTML=`<b>Giờ ${s.name}</b><span>${CD.hourLabel(Math.floor(h*60)/60)}${(extension?.previewing?.()??previewHour!==null)?' · xem trước':''} · ${dayName(viewDay)}</span>`;
   }
 
   // --- Hành động ---
@@ -638,7 +643,9 @@ export async function startLinhCanh(opts={}){
       drill:anim.drill,reveal:anim.reveal,glyph:anim.glyph,flash:anim.flash,
       arcs,omen:omenHour(),hoverHour,dragging,
       viewIndex:chimeBones.findIndex(b=>b.day===viewDay),hoverChime,
-      canCot:growth?.canCot??0,honVan:growth?.honVan??0,tierNames:CD.TIERS.map(t=>t.name),focusSky,cotDu:growth?.cotDu??0,panel});
+      canCot:growth?.canCot??0,honVan:growth?.honVan??0,tierNames:CD.TIERS.map(t=>t.name),focusSky,cotDu:growth?.cotDu??0,panel,
+      hienThe:extension?.paint});
+    if(extension?.tick?.())renderHud();
     const key=JSON.stringify(panel)+innerWidth+'x'+innerHeight;
     if(key!==lastPanel){lastPanel=key;placeOverlay();}
     requestAnimationFrame(loop);

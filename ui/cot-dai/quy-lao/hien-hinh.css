@@ -1,0 +1,20 @@
+/* ART LAB 3.1 · Quy Lão Hiện Hình — bàn thử nhỏ, tiết chế; cảnh là chính. */
+.ql-bench{position:absolute;left:18px;top:58px;z-index:3;display:flex;flex-direction:column;gap:6px;padding:8px 10px;
+  border:1px solid var(--line);border-radius:12px;background:rgba(6,16,15,.58);backdrop-filter:blur(6px);max-width:300px}
+.ql-title{margin:0;display:flex;align-items:baseline;gap:8px}
+.ql-title b{font:600 15px/1.2 var(--serif);color:var(--gold)}
+.ql-title span{font-size:12px;color:var(--mute)}
+.ql-row{display:flex;gap:4px;flex-wrap:wrap}
+.ql-row button{border:1px solid var(--line);background:rgba(8,20,18,.6);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--bone)}
+.ql-row button[aria-pressed=true]{background:rgba(227,195,135,.25);border-color:var(--gold);color:var(--gold-hi)}
+.ql-more summary{cursor:pointer;font-size:12px;color:var(--mute);margin-bottom:4px}
+.ql-more[open] .ql-row+.ql-row{margin-top:4px}
+body.immersive .ql-bench{opacity:.25;transition:opacity 1.2s}
+@media (max-width:759px){
+  .ql-bench{left:auto;right:6px;top:48px;bottom:auto;padding:3px 5px;gap:3px;max-width:70vw;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-end;background:rgba(6,16,15,.48)}
+  .ql-title{display:none}
+  .ql-row button{padding:1px 7px;font-size:11px}
+  .ql-row button[data-gio=that]::after{content:''}
+  .ql-more summary{margin:0;font-size:11px;padding:1px 4px}
+  .ql-more[open]{flex-basis:100%;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+}

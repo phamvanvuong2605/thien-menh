@@ -832,3 +832,23 @@ Nhánh `claude/md3a2-linh-canh-hoa-hinh`, tạo từ `assets/md3a2-production` (
   - Mặt trước xương vẫn là bề mặt thủ tục.
   - Hình xương giữa (OUTLINE) vẫn là xương bả vai cũ, khác dáng lá của Giáp Cốt tranh gốc.
   - Trên điện thoại, nút mặt xương che một phần đèn đá bên trái.
+
+## ART LAB 3.1 · Quy Lão Hiện Hình
+
+Nhánh `claude/art-lab01-hien-hinh`, tạo từ MD3a.2 `c83cd6a` (đã xác minh trên GitHub). Mở bằng `/?khac=6`. `?khac=3` giữ nguyên làm đối chứng. Không merge, không sửa Lab01, không đọc hay ghi Sổ thật. Báo cáo đầy đủ: [design/art-lab-3-1/BAO_CAO.md](design/art-lab-3-1/BAO_CAO.md).
+
+- **Tiếp nhận:** 16 tệp gói ART LAB 01 khớp `MANIFEST.tsv` (kích thước, SHA-256, kích thước ảnh). Lưu nguyên byte ở `assets/quy-lao/originals/`, không nạp khi chạy.
+- **Neo:** neo (145, 839) của công cụ bàn giao rơi đúng vào nút "Mặt sau · ý định", và trên điện thoại đài chiếm hết bề ngang. Thay bằng neo theo hình học đài: tâm mai trên bậc đá thấp nhất bên trái, `x = đài.x − 0,06·đài.w`, `y = mặt nước − 0,06·đài.h`; điện thoại dùng tiền cảnh trái. Thử bốn vị trí; vị trí cũ bị sen và cỏ tiền cảnh che gần hết.
+- **Tỷ lệ:** giữ định nghĩa của gói (bề ngang Quan Sát / 1006 px vùng cảnh), quy đổi theo bề ngang đài để mọi màn giữ cùng tỷ lệ thế giới. Mai An Miên cân bằng mai Quan Sát (đo tay: 0,62 và 0,767 bề ngang ảnh). Mặc định nguyên mẫu 26,5%; 11% và 16,5% có trong bàn thử.
+- **Cảnh:** vẽ trước tiền cảnh, sau đài, nên lá sen và cỏ vắt qua thân. Nhuộm theo `landTint` của giờ: Quan Sát hạ nhẹ đỏ/lục buổi trưa, An Miên chỉ nhân một phần ánh đêm vì dẫn xuất đã nhuộm lam. Phủ mỏng màu sương giờ đó, bóng tiếp xúc hai lớp lệch ngược mặt trời/trăng, hai đèn đá chạm ấm vào sườn khi tối.
+- **Giờ:** ngủ 20h–5h. Đổi tư thế thì tan 0,7 giây rồi hiện 1,1 giây, không chồng hai dáng. Giảm chuyển động: đổi ngay.
+- **Mã:** `ui/cot-dai/quy-lao/hien-hinh.js` và `.css`. MD3a.2 chỉ thêm móc: `o.hienThe` trong `scene-hoa-hinh.js`, `opts.extend`, `opts.label`, `opts.sampleOnly` trong `page.js`, nhánh `?khac=6` trong `boot.js`.
+- **Logic (Node):** 4 bài mới `tests/quy-lao.test.js` qua (giờ ngủ, mai cân bằng, mai trong vùng cảnh ở 5 khung màn, băm tài sản). `npm test` 214/216; 2 bài lỗi (`grove-sandbox-ui`, `village-interaction`) và `check:build` thiếu gói `linkedom`, giống hệt trên `c83cd6a`; mạng phiên không cho cài.
+- **Trình duyệt (Chrome headless, Playwright, WebGL qua SwiftShader):**
+  - `?khac=3` trước và sau thay đổi: 0 điểm ảnh lệch quá 8/255 (giảm chuyển động, 1440×900).
+  - Khung hình ~100 ms trung vị ở cả `?khac=3`, `?khac=6` và `?khac=6&quy=0` (CPU), không thêm chi phí đo được.
+  - Bấm Chính Ngọ → Đêm → Ẩn → 11% → Giờ thật → tải lại: tư thế, URL và HUD đúng; trạng thái giữ qua tải lại. Chỉ khóa `thien-menh.cot-dai.mau:*` trong localStorage. Không lỗi trang.
+  - 1440×900, 1280×720, 1920×1080, 768×1024, 390×844, 360×740: mai trong khung, không cuộn ngang.
+  - Bản mở trực tiếp (artifact) chạy trong khung xem thật, không lỗi; khung kiểm tắt WebGL nên xương giữa vẽ phẳng.
+- **Ảnh:** `design/art-lab-3-1/` (5 bảng đối chứng, 6 ảnh đầy đủ).
+- **Chưa kiểm:** người chơi chưa nghiệm thu; chưa thử GPU thật, điện thoại thật; chưa chọn tỷ lệ cuối; dẫn xuất còn sai lệch phụ kiện (bảng 05).
