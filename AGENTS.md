@@ -13,8 +13,8 @@
 - Chỉ nối phương án di chuyển mới vào trận chính sau khi đối chiếu trực quan bằng người chơi. Ghi riêng bằng chứng logic, DOM, Canvas ngoại tuyến và trình duyệt trong PROGRESS.md.
 - Giao dịch trang bị một lần lấy quyền sở hữu và số đã chi từ cùng phiếu lưu. Khi bổ sung công thức, kiểm tra cả tiêu hao dùng chung, thao tác lặp và nạp bản lưu cũ.
 
-## Thiên Mệnh AI Studio — thử nghiệm, chưa kích hoạt mặc định
-- Chỉ áp dụng Studio khi nhiệm vụ thử nghiệm được chủ dự án chỉ định; ngoài thử nghiệm vẫn theo quy tắc và Skill hiện có. Không tự kích hoạt sau merge; cần quyết định kích hoạt riêng theo từng mức ghi trong PROJECT_STATE.md.
-- Lite: nêu giả định quan trọng, chọn giải pháp nhỏ nhất, giới hạn diff, xác định và kiểm tra tiêu chí đạt. Báo phần chưa xác minh. Không cần khai báo vai trò hay đọc toàn bộ Studio.
-- Standard/Research: đọc [điều lệ](studio/CHARTER.md) và [quy trình](studio/WORKFLOW.md); dùng [mẫu bàn giao](studio/HANDOFF.md) khi có chuyển giao hoặc PR. Reviewer không sửa tệp; báo cáo ở PR, người thực thi cập nhật PROGRESS.md khi liên quan.
-- Trong Studio không tự mở thêm agent, cài plugin/hook, merge, phát hành hoặc dùng dữ liệu thật; không tự duyệt thay chủ dự án. Khi tài liệu xung đột, ghi nguồn và chờ quyết định phần xung đột.
+## Lean AI Studio v0.2 — đề xuất, chưa kích hoạt
+- Chỉ áp dụng lớp Lean khi chủ dự án giao thử nghiệm rõ ràng hoặc đã duyệt kích hoạt trong PROJECT_STATE.md; ngoài phạm vi đó giữ quy trình hiện có. Một AI là mặc định; không bắt buộc vai trò, cấp bậc hay đọc toàn bộ studio/.
+- Chốt mục tiêu, phạm vi và tiêu chí đạt; nêu giả định ảnh hưởng, chọn giải pháp đơn giản nhất, sửa đúng phạm vi, kiểm chứng bằng chứng thực. Dẫn chiếu mã theo SHA và dòng đã kiểm tra; báo rõ NOT RUN/NOT VERIFIED.
+- Bảo toàn tài sản gốc, nhất là assets/ và nguyên bản định danh do chủ dự án xác định. Tạo phiên bản riêng; chỉ thay thế/xóa khi được duyệt đích danh, có nguồn, giấy phép và mốc khôi phục.
+- Khi chuyển AI hoặc bàn giao PR, dùng [HANDOFF ngắn](studio/HANDOFF.md); đọc [quy trình Lean](studio/WORKFLOW.md) nếu cần điều phối hoặc phản biện. Không tự gọi thêm agent, cài plugin/hook, mở rộng quyền, dùng dữ liệu thật, merge hay phát hành; chủ dự án giữ quyền duyệt. Nếu tài liệu xung đột, ghi nguồn và dừng phần xung đột.

@@ -1,28 +1,11 @@
-# Mẫu giao nhiệm vụ và bàn giao
+# HANDOFF — Bàn giao ngắn v0.2
 
-Phiếu hoàn chỉnh nằm trong thân PR, ánh xạ vào .github/PULL_REQUEST_TEMPLATE.md hiện có; bổ sung trường cần thiết, không tạo tệp báo cáo trùng. Reviewer ghi comment/review PR; người thực thi cập nhật PROGRESS.md bằng kết quả lâu dài và link PR khi liên quan. Nếu chưa có PR hoặc không truy cập GitHub, bàn giao bằng báo cáo ngắn kèm SHA, đường dẫn và bằng chứng; không giả định bên nhận có quyền đọc repo.
+Dùng khi đổi AI, dừng giữa nhiệm vụ hoặc bàn giao PR. Tận dụng thân PR và mẫu .github/PULL_REQUEST_TEMPLATE.md hiện có, không lặp báo cáo; nếu chưa có PR, dùng cùng mẫu trong hội thoại. Chỉ điền mục liên quan, không bỏ thông tin thiết yếu.
 
-## Giao nhiệm vụ (trước khi thực thi)
-- ID / tên nhiệm vụ:
-- Mức Lite / Standard / Research:
-- Trạng thái phạm vi: đề xuất / đã duyệt; nguồn quyết định:
-- AI thực thi / reviewer (nếu có); vai trò chỉ cần ở Standard/Research:
-- Base SHA / nhánh / mốc khôi phục:
-- Tài liệu và tài sản nguồn (đường dẫn, phiên bản):
-- Mục tiêu và đầu ra:
-- Ngoài phạm vi / điều cấm / giới hạn tài nguyên:
-- Tiêu chí đạt (có thể kiểm tra):
-- Phương pháp kiểm thử và dữ liệu thử:
-- Điểm cần chủ dự án quyết định:
+- **Việc & phạm vi:** mục tiêu, tiêu chí đạt, điều cấm, trạng thái duyệt.
+- **Mốc:** repo, SHA đối chiếu/đầu ra, nhánh hoặc PR, mốc khôi phục.
+- **Nguồn & kết quả:** tệp/tài sản và quyết định liên quan; thay đổi đã làm hoặc kế hoạch đã chốt. Dẫn chứng đúng SHA/dòng hoặc đường dẫn bằng chứng đã kiểm tra.
+- **Kiểm chứng:** lệnh thực chạy, môi trường, mong đợi/thực tế, PASS/FAIL/NOT RUN/N/A (lý do); phần chưa xác minh. Reviewer độc lập nếu có.
+- **Còn thiếu & bước tiếp:** giả định, rủi ro, câu hỏi thực sự cần quyết định, thao tác tiếp theo tối thiểu. Với ca kiểm thử cụ thể, ghi fixture/ID, đầu vào, từng bước và kết quả mong đợi nếu đã xác định.
 
-## Bàn giao (sau khi thực thi)
-- SHA đầu ra / nhánh / PR:
-- Trạng thái: đề xuất / đang làm / chờ review / chờ nghiệm thu / đã được chủ dự án duyệt:
-- Tóm tắt thay đổi và lý do; tệp đã đổi:
-- Giả định, quyết định chưa chốt, phát hiện ngoài phạm vi (chỉ ghi):
-- Bằng chứng theo từng tiêu chí: lệnh, môi trường, kết quả, đường dẫn ảnh/video/báo cáo. PASS / FAIL / NOT RUN / N/A; N/A phải có lý do.
-- Phản biện: reviewer, có độc lập không, lỗi/mức độ, bước tái hiện, kết quả mong đợi và thực tế:
-- Rủi ro còn lại / việc chưa làm / yêu cầu phê duyệt:
-- Bước tiếp theo tối thiểu, cách quay lại mốc trước:
-
-Không ghi thông tin xác thực, nhật ký riêng tư hoặc dữ liệu thật của người chơi. Không tự ghi đã duyệt nếu chưa có quyết định của chủ dự án.
+Bên nhận xác nhận SHA, phần đã đủ/thiếu trước khi đọc thêm; chỉ kiểm chứng nguồn cần thiết, phân biệt kế thừa với bổ sung. Không tự suy diễn phê duyệt hoặc tự thực thi kế hoạch chỉ đọc. Người thực thi ghi kết quả lâu dài vào PROGRESS.md khi liên quan và dẫn PR. Không gửi thông tin xác thực, dữ liệu thật hoặc nội dung nhật ký riêng tư.

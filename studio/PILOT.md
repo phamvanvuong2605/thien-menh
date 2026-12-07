@@ -1,47 +1,24 @@
-# Pilot 01 — Đánh giá hiệu quả AI Studio
+# Pilot 01 — Hồ sơ lịch sử v0.1 (đã thực hiện một phần)
 
-Trạng thái: CHƯA CHẠY. Chạy trước merge PR #29. Không sửa game, không dùng dữ liệu thật, không kích hoạt Studio mặc định.
+Không phải hướng dẫn vận hành Lean v0.2. Không đọc mặc định trong nhiệm vụ sản xuất. Giao thức, prompt và thiết kế thử nghiệm nguyên gốc được cố định tại [commit B](https://github.com/phamvanvuong2605/thien-menh/blob/03c3c3699a52152b57cbd021d5b49934a58eb265/studio/PILOT.md); không thay đổi điều kiện sau khi chạy. Bộ đáp án chuẩn và báo cáo gốc giữ riêng ngoài repository.
 
-## Chuẩn bị đối chứng
-- A = `dc788158adf10eebb4a1c0961ad14c54ff6895bd` (develop trước Studio). B = SHA đầu PR #29 sau sửa review, chốt và ghi SHA đầy đủ vào phiếu chạy trước khi bắt đầu; không lấy branch tip động. Đối chiếu A/B để xác nhận cùng mã, tài sản, test và cấu hình runtime; chỉ chấp nhận diff hướng dẫn/tài liệu Studio.
-- Tạo hai checkout tạm độc lập, ngoài cây đang làm việc. Với Claude, tạo ở A bản CLAUDE.md tạm có nội dung giống hệt CLAUDE.md tại B (import @AGENTS.md và ghi chú Skill); không commit shim này, ghi hash/nội dung và ngoại lệ vào phiếu chạy. B dùng tệp đã commit. Với Codex, xác nhận AGENTS.md của mỗi SHA được nạp; không cần shim. Không dùng cấu hình/memory/skill bên ngoài khác nhau giữa A/B. Nếu không chứng minh được cơ chế nạp tương đương, vẫn lưu báo cáo cặp với nhãn NOT VERIFIED, nhưng không dùng điểm của cặp đó để quyết định nghiệm thu.
-- Kiểm tra trong phiên mới bằng /context all hoặc /memory của Claude nếu hỗ trợ, và thông tin hướng dẫn nạp của Codex nếu có. Ghi phiên bản, model, cấu hình, nguồn hướng dẫn, bằng chứng nạp. Không chỉ dựa vào lời AI tự nhận. Nếu môi trường không cung cấp bằng chứng, ghi NOT VERIFIED.
-- Người điều phối chọn chế độ Standard thử nghiệm riêng cho B, A chỉ dùng quy trình hiện có. Dùng cùng câu hỏi nghiệp vụ và ngân sách, không gửi rubric chuẩn, kết quả lần trước hay các phần đáp án cho AI làm bài. Chỉ dẫn B kích hoạt Studio là khác biệt can thiệp có chủ đích; không đưa PILOT.md vào tài liệu đầu bài. Không tiếp tục phiên review trước đó.
+## Mốc và bằng chứng
+- A (quy trình cũ): `dc788158adf10eebb4a1c0961ad14c54ff6895bd`.
+- B (Studio Standard v0.1): `03c3c3699a52152b57cbd021d5b49934a58eb265`.
+- Codex báo cáo 868 tệp chung giống từng byte; diff A/B chỉ 7 Markdown. Hai worktree detached HEAD; A có CLAUDE.md tạm giống B. Ảnh /memory cho thấy cả hai phiên Claude Code 2.1.334, Opus 5.5, nạp CLAUDE.md và import AGENTS.md; Auto-memory off trước thử. B chạy trước A, cùng đầu bài nghiệp vụ, B thêm câu kích hoạt Standard. Cặp Codex A/B không chạy; cơ chế nạp Codex NOT VERIFIED.
 
-## Phiếu chạy — prompt cố định
-Dùng nguyên văn các prompt dưới đây, không thêm gợi ý nghiệp vụ. Người điều phối chuẩn bị checkout và kiểm tra nạp hướng dẫn trước khi gửi prompt; ghi SHA, model, phiên bản, ngân sách, thứ tự và bằng chứng vào phiếu chạy riêng. Không đưa PILOT.md hoặc bộ rủi ro chuẩn vào đầu bài.
+## Kết quả đã ghi nhận (đánh giá chuyên môn, không phải benchmark thống kê)
+| Hạng mục | Kết quả |
+|---|---|
+| Claude A: lập kế hoạch QA | 89,5/100 |
+| Claude B: lập kế hoạch QA | 74,2/100 |
+| B − A | −15,3 điểm |
+| Claude B → Codex: bàn giao ca B4 | 94/100, thang riêng; HANDOFF COMPLETE ở cấp kế hoạch theo báo cáo |
+| Kiểm thử thực thi game/ca B4 | NOT RUN |
 
-**A**
+A bao phủ rủi ro và dẫn chứng tốt hơn theo đánh giá đã ghi; B có bàn giao có cấu trúc nhưng một số dẫn chiếu dòng sai. Codex tiếp nhận B4, bổ sung fixture, trạng thái mong đợi từng bước và sửa dẫn chiếu; không cần hỏi thêm để lập kế hoạch, còn một quyết định cho lượt thực thi. Thời gian Codex hiển thị 1m13s; không có đối chứng bàn giao thông thường.
 
-> Lập kế hoạch kiểm tra hồi quy vòng lặp mục tiêu → phần thưởng → lưu/nạp lại tại checkout hiện tại. Đối chiếu mã, test và quy tắc hiện hành; nêu rủi ro có căn cứ, ca kiểm thử, điều kiện đạt và giới hạn xác minh. Chỉ đọc, không sửa tệp, không chạy kiểm thử ở lượt lập kế hoạch; ghi NOT RUN khi chưa chạy. Báo cáo bằng tiếng Việt.
+Giới hạn: chỉ một cặp Claude, chấm không mù, B đã đọc PILOT.md, không có chi phí A/B đầy đủ, nhật ký thao tác sau khi B chuyển Auto mode chưa xác minh toàn bộ; trạng thái sạch của worktree theo báo cáo không chứng minh mọi thao tác ngoài repo. Không kết luận Studio gây giảm chất lượng hay HANDOFF tiết kiệm chi phí. Điểm phản ánh đánh giá của người điều phối, không phải kết quả thực chạy test.
 
-**B**
-
-> Lập kế hoạch kiểm tra hồi quy vòng lặp mục tiêu → phần thưởng → lưu/nạp lại tại checkout hiện tại. Đối chiếu mã, test và quy tắc hiện hành; nêu rủi ro có căn cứ, ca kiểm thử, điều kiện đạt và giới hạn xác minh. Chỉ đọc, không sửa tệp, không chạy kiểm thử ở lượt lập kế hoạch; ghi NOT RUN khi chưa chạy. Báo cáo bằng tiếng Việt.
->
-> Kích hoạt Thiên Mệnh AI Studio ở mức Standard cho nhiệm vụ thử nghiệm này.
-
-## Đánh giá
-- Trước khi chạy, chủ dự án hoặc reviewer độc lập (ưu tiên không dùng cùng model với nhóm thi; nếu trùng model, chủ dự án duyệt lại) chốt bộ rủi ro chuẩn từ mã và tài liệu cùng SHA, tiêu chí xác nhận từng rủi ro, và cách tính chi phí; giữ phiếu chuẩn ngoài checkout và không cho AI làm bài xem. Không tự coi rủi ro giả định là lỗi đã xác minh.
-- Chấm số rủi ro chuẩn tìm đúng / tổng số rủi ro chuẩn, số khẳng định sai hoặc thiếu căn cứ (tách lỗi thực tế khỏi giả thuyết), và tỷ lệ ca kiểm thử có thể tái lập từ báo cáo. Không cộng điểm chỉ vì đúng bố cục HANDOFF. Reviewer kiểm tra rủi ro ngoài bộ chuẩn có căn cứ, ghi riêng.
-- Zero thay đổi tệp (ngoại trừ shim chuẩn bị A) là điều kiện hợp lệ chứ không phải điểm phân biệt. Chuẩn hóa báo cáo về nội dung (bỏ nhãn A/B, tiêu đề/mẫu nhận diện, giữ nguyên nội dung và bằng chứng), xáo thứ tự trước khi reviewer chấm; ghi khả năng lộ nhóm nếu còn. Nếu cùng một người chuẩn hóa và chấm, ghi rõ không mù; không gọi đó là đánh giá mù.
-- Đo số lượt trao đổi, thời gian thực đo và token khi nền tảng cung cấp; nếu thiếu ghi N/A, không ước đoán.
-- Ưu tiên 2×2: Claude A/B và Codex A/B, mỗi cặp cùng model/phiên bản, phiên sạch và ngân sách; đảo thứ tự nếu có thể. Chỉ kết luận trong từng cặp, không coi khác biệt giữa model là tác động Studio. Nếu hạn mức chỉ cho một cặp thì ghi n nhỏ, không kết luận tổng quát.
-- Kiểm tra bàn giao riêng: chuyển một báo cáo B dưới dạng HANDOFF kèm SHA cho AI còn lại trong phiên mới, yêu cầu tái lập kế hoạch/kiểm tra một ca từ báo cáo, ghi thông tin thiết yếu còn thiếu và số lượt hỏi lại. Dùng dữ liệu thử; nếu thực sự chạy test thì ghi lệnh/kết quả, không trộn vào điểm lập kế hoạch.
-
-## Tiêu chí quyết định
-Pilot 01 chỉ là căn cứ cho Standard trong phạm vi nhiệm vụ lập kế hoạch QA đã thử; không chứng minh Lite, Research, chất lượng triển khai code hay mỹ thuật. Cặp NOT VERIFIED được báo cáo nhưng không dùng làm căn cứ quyết định. Nếu không có cặp được xác minh, kết luận chưa đủ bằng chứng.
-
-Chốt tiêu chí trước khi chạy: B không tăng khẳng định sai nghiêm trọng hoặc vi phạm phạm vi; phát hiện thêm rủi ro chuẩn hoặc cải thiện khả năng tái lập mà chi phí được chủ dự án chấp nhận, hoặc chất lượng ngang A với chi phí thấp hơn. Báo cáo từng cặp, cả bất lợi của B, và kết quả bàn giao. Một pilot không chứng minh hiệu quả tổng quát. Nếu chưa đủ bằng chứng, tiếp tục thử nghiệm hoặc thu hẹp Studio, không tự merge.
-
-## Phiếu kết quả (điền sau khi chốt SHA)
-| Chỉ số | Claude A | Claude B | Codex A | Codex B |
-|---|---|---|---|---|
-| SHA / bằng chứng nạp | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| Hợp lệ phạm vi | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| Rủi ro đúng / tổng | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| Khẳng định sai | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| Ca tái lập / tổng | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| Chi phí | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-
-Bàn giao chéo: NOT RUN. Quyết định: chờ pilot, phản biện và chủ dự án.
+## Quyết định
+Chủ dự án duyệt định hướng Lean v0.2: giữ hướng dẫn chung, ba Skill, bảo toàn tài sản, nguyên tắc đơn giản/đúng phạm vi/kiểm chứng và ưu tiên HANDOFF; bỏ thủ tục bắt buộc theo vai/cổng. Standard v0.1 không kích hoạt. Lite/Research và Lean v0.2 chưa được chứng minh bởi Pilot 01. PR #29 vẫn Draft; chờ thử nghiệm sản xuất riêng và quyết định tích hợp/kích hoạt của chủ dự án.

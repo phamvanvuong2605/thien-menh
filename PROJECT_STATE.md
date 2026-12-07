@@ -16,9 +16,10 @@
 | Đường tu | Kiếm, Pháp, Thể có nguồn lĩnh ngộ, một đạo chủ tu, võ học và trang bị tương thích. Vấn Đạo có xem trước và lượt thử cùng chỉ số mượn. Kiếm đạo có thanh riêng, năm võ học, Kiếm Thế và truyền thừa. |
 | Dữ liệu | Bản lưu 0.3.9 đọc trực tiếp, có bản sao trước lần lĩnh ngộ đạo đầu tiên. Bậc Luyện Khí đã hiện trong 0.3.8 được ghi lại trước khi áp dụng cách đột phá mới. |
 
-## AI Studio (đề xuất, chưa kích hoạt)
+## Lean AI Studio v0.2 (đề xuất, chưa kích hoạt)
 
-PR #29 thử nghiệm quy trình bổ sung, không thay đổi tiêu chuẩn nghiệm thu sản phẩm hiện hành. G0–G4 chỉ áp dụng trong phạm vi pilot được chỉ định; chờ review độc lập, pilot và quyết định riêng của chủ dự án trước khi kích hoạt từng mức. Pilot 01 chỉ đánh giá Standard cho lập kế hoạch QA, không suy rộng sang Lite hoặc Research. Xem [quy trình Studio](studio/WORKFLOW.md).
+PR #29 chuyển sang Lean sau Pilot 01: Standard v0.1 không đạt ngưỡng đề xuất trong một cặp Claude A/B; bàn giao Claude → Codex khả thi ở cấp lập kế hoạch, chưa chứng minh tiết kiệm chi phí. Không kích hoạt v0.1 hoặc v0.2 mặc định. Giữ quy tắc game, ba Skill và tiêu chuẩn nghiệm thu hiện hành. V0.2 chỉ thử theo nhiệm vụ riêng được chủ dự án giao; chờ thử trên công việc sản xuất nhỏ, phản biện phù hợp và quyết định tích hợp/kích hoạt riêng. Xem [quy trình Lean](studio/WORKFLOW.md), [kết quả Pilot 01](studio/PILOT.md).
+
 
 ## Việc còn theo dõi
 
