@@ -420,6 +420,8 @@ async function boot() {
     const rawDt=state.lastTs?(ts-state.lastTs)/1000:1/60;
     state.lastTs=ts;
     const dt=Math.min(.05,Math.max(0,rawDt));
+    // Mở đầu chạy theo thời gian thực (tối đa 0.6s/khung để chống nhảy khi đánh thức tab), không bị chậm gấp nhiều lần nếu máy chạy khung hình thấp.
+    const introDt=Math.min(.6,Math.max(0,rawDt));
     if(rawDt>0&&rawDt<.2){
       state.frameDeltas.push(rawDt);
       if(state.frameDeltas.length>90)state.frameDeltas.shift();
@@ -427,7 +429,7 @@ async function boot() {
     state.simTime+=dt;
 
     if(state.mode==='intro'){
-      intro.update(dt);
+      intro.update(introDt);
       const s=intro.sample();
       state.camY=s.y;
       state.zoom=s.zoom;
@@ -504,7 +506,6 @@ async function boot() {
   scene.setLights(lights);
   syncModeUI();
   updateTimeUI();
-  loadingEl.classList.add('done');
 
   if(params.skipIntro){
     state.mode='intro';
@@ -512,6 +513,12 @@ async function boot() {
   }else{
     startIntro();
   }
+
+  // Vẽ xong khung đầu tiên trước khi gỡ màn tải để không bao giờ bị kẹt ở "Đang dựng Tây Lĩnh…".
+  scene.render(0,{y:state.camY,zoom:state.zoom});
+  syncOverlays(scene.state.v);
+  loadingEl.classList.add('done');
+  loadingEl.hidden=true;
 
   // Thông tin chỉ đọc phục vụ kiểm chứng.
   window.__tayLinh={

@@ -106,11 +106,12 @@ export function createScene(canvas,images) {
 
   function resize(width,height,dpr) {
     st.w=Math.max(1,width);st.h=Math.max(1,height);
-    st.dpr=Math.min(st.light?1:2,Math.max(1,dpr||1));
+    st.dpr=Math.min(st.light?1:1.5,Math.max(1,dpr||1));
     canvas.width=Math.round(st.w*st.dpr);canvas.height=Math.round(st.h*st.dpr);
     // Trên desktop rộng, lấy trọn chiều ngang núi (W); trên điện thoại 390x844, giữ quy mô cao và rộng để luôn thấy rõ núi & thác!
     st.k=Math.max(st.h/1080,st.w/W);
-    const wantQ=clamp(st.k*st.dpr*(st.light?.85:1.25),.75,2);
+    // Giữ q <= 1.0 vì tranh gốc có chiều rộng ~1320-1600px, tránh tạo offscreen 2800px gây nghẽn trên CPU không GPU.
+    const wantQ=clamp(st.k*(st.light?.75:1.0),.65,1.0);
     st.q=Math.round(wantQ*4)/4;
     st.vignette=null;st.fg=null;
     st.bakedKey='';
@@ -122,32 +123,32 @@ export function createScene(canvas,images) {
     b.ridges=layer(paint.bakeRidges(pal,q,{width:W+320,height:920,seed:5}),-160,60,W+320,920,.32,450);
 
     const pSummit=paint.bakePainting(images.tayLinh,pal,q,{
-      crop:PLACE.summit.crop,width:W,brightness:1.22,saturate:1.08,contrast:1.03,tintAlpha:.78,maskMoon:true,
+      crop:PLACE.summit.crop,width:W,tintAlpha:.78,dayArt:false,maskMoon:true,
       fade:[[0,0],[.12,.22],[.24,.96],[.76,1],[.92,.55],[1,0]]
     });
     b.summit=layer(pSummit.canvas,0,PLACE.summit.y,W,pSummit.height,1,1200);
 
     const pAtlas=paint.bakePainting(images.atlas,pal,q,{
-      crop:PLACE.midAtlas.crop,width:W,brightness:1.06,saturate:1.0,contrast:1.02,tintAlpha:.76,
+      crop:PLACE.midAtlas.crop,width:W,tintAlpha:.72,dayArt:true,
       fade:[[0,0],[.18,.88],[.34,1],[.72,1],[.90,.48],[1,0]]
     });
     b.midAtlas=layer(pAtlas.canvas,0,PLACE.midAtlas.y,W,pAtlas.height,1,1200);
 
     const pValley=paint.bakePainting(images.valley,pal,q,{
-      crop:PLACE.valley.crop,width:W,brightness:1.10,saturate:1.04,contrast:1.02,tintAlpha:.74,
+      crop:PLACE.valley.crop,width:W,tintAlpha:.70,dayArt:true,
       fade:[[0,0],[.20,.90],[.36,1],[.74,1],[.92,.45],[1,0]]
     });
     b.valley=layer(pValley.canvas,0,PLACE.valley.y,W,pValley.height,1,1200);
 
     const pVillage=paint.bakePainting(images.village,pal,q,{
-      crop:PLACE.village.crop,width:W,brightness:1.08,saturate:1.06,contrast:1.02,tintAlpha:.78,
+      crop:PLACE.village.crop,width:W,tintAlpha:.76,dayArt:true,
       fade:[[0,0],[.22,.82],[.38,1],[1,1]]
     });
     b.village=layer(pVillage.canvas,0,PLACE.village.y,W,pVillage.height,1,1200);
 
     // Thạch Vệ nhỏ gọn hòa rêu sương, mờ chân cao hơn để đứng tự nhiên trong lớp sương bậc đá.
-    b.guard=paint.bakeSprite(images.guard,pal,q,{width:94,brightness:.88,tintAlpha:.72,rim:.18,fadeBottom:.38});
-    b.stele=paint.bakeSprite(images.stele,pal,q,{width:82,brightness:1.02,tintAlpha:.64,rim:.16,fadeBottom:.24});
+    b.guard=paint.bakeSprite(images.guard,pal,q,{width:94,tintAlpha:.72,rim:.18,fadeBottom:.38});
+    b.stele=paint.bakeSprite(images.stele,pal,q,{width:82,tintAlpha:.64,rim:.16,fadeBottom:.24});
     b.clouds=paint.bakeClouds(pal,q);
     b.mist=paint.bakeMist(pal,q);
     st.baked=b;

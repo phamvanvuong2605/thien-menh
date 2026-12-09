@@ -77,18 +77,36 @@ export function bakeRidges(palette,q,{width,height,seed=5}) {
   return c;
 }
 
-// ---------- Hòa tranh gốc vào cảnh theo giờ, không lộ mép cắt ----------
-export function bakePainting(img,palette,q,{crop,width,fade,side=0,brightness=1,saturate=1,contrast=1,tintAlpha=1,tintMode='source-atop',maskMoon=false}) {
+// ---------- Hòa tranh gốc vào cảnh theo giờ, không dùng ctx.filter nặng trên CPU ----------
+export function bakePainting(img,palette,q,{crop,width,fade,side=0,tintAlpha=1,dayArt=false,maskMoon=false}) {
   const [sx,sy,sw,sh]=crop;
   const height=width*sh/sw;
   const c=makeCanvas(width*q,height*q),g=c.getContext('2d');
-  if('filter' in g)g.filter=`brightness(${brightness*palette.bright}) saturate(${saturate}) contrast(${contrast})`;
   g.drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);
-  if('filter' in g)g.filter='none';
-  // Nhuộm sắc giờ thực (hỗ trợ hòa màu mềm để bình minh & hoàng hôn vàng ấm không bị đục bùn).
-  g.globalCompositeOperation=tintMode;
-  g.fillStyle=rgba(palette.tint,palette.tintAlpha*tintAlpha);
+  const nightness=Math.min(1,Math.max(0,(palette.lampStrength-.22)/.78));
+  // Tranh gốc vẽ ban ngày (như Thôn Khởi Nguyên, thung lũng) cần tối sâu về lam bạc khi vào đêm trăng/hoàng hôn.
+  if(dayArt&&nightness>.02){
+    g.globalCompositeOperation='multiply';
+    const mulColor=palette.phaseId==='dusk'?'#8a6c5e':'#365373';
+    g.globalAlpha=nightness*(palette.phaseId==='dusk'?.55:.82);
+    g.fillStyle=mulColor;
+    g.fillRect(0,0,c.width,c.height);
+    g.globalCompositeOperation='source-atop';
+    g.globalAlpha=nightness*(palette.phaseId==='dusk'?.24:.48);
+    g.fillStyle=palette.phaseId==='dusk'?'#2e1f28':'#081526';
+    g.fillRect(0,0,c.width,c.height);
+    g.globalAlpha=1;
+  }
+  // Nhuộm sắc giờ thực nhẹ nhàng
+  g.globalCompositeOperation='source-atop';
+  g.fillStyle=rgba(palette.tint,palette.tintAlpha*tintAlpha*(dayArt&&palette.phaseId==='night'?.45:1));
   g.fillRect(0,0,c.width,c.height);
+  // Nâng nhẹ độ sáng ban ngày cho tranh nền đêm (tay-linh.webp)
+  if(!dayArt&&palette.bright>1.05){
+    g.globalCompositeOperation='screen';
+    g.fillStyle=rgba(palette.tint,Math.min(.22,(palette.bright-1.02)*.9));
+    g.fillRect(0,0,c.width,c.height);
+  }
   // Mặt nạ dọc êm
   g.globalCompositeOperation='destination-in';
   const v=g.createLinearGradient(0,0,0,c.height);
@@ -99,7 +117,6 @@ export function bakePainting(img,palette,q,{crop,width,fade,side=0,brightness=1,
     h.addColorStop(0,'rgba(0,0,0,0)');h.addColorStop(side,'rgba(0,0,0,1)');h.addColorStop(1-side,'rgba(0,0,0,1)');h.addColorStop(1,'rgba(0,0,0,0)');
     g.fillStyle=h;g.fillRect(0,0,c.width,c.height);
   }
-  // Xóa vùng trăng gốc trên góc trên của tay-linh.webp để nhường hẳn bầu trời và trăng/mặt trời theo giờ thật.
   if(maskMoon){
     g.globalCompositeOperation='destination-out';
     const mx=c.width*.77,my=c.height*.09,mr=c.width*.12;
@@ -111,13 +128,11 @@ export function bakePainting(img,palette,q,{crop,width,fade,side=0,brightness=1,
   return {canvas:c,width,height};
 }
 
-// Bóng tượng/bia hòa theo giờ thực, mờ chân nhẹ vào rêu sương
-export function bakeSprite(img,palette,q,{width,brightness=1,saturate=1,tintAlpha=.75,rim=.18,fadeBottom=.18}) {
+// Bóng tượng/bia hòa theo giờ thực, mờ chân nhẹ vào rêu sương (không dùng ctx.filter)
+export function bakeSprite(img,palette,q,{width,tintAlpha=.75,rim=.18,fadeBottom=.18}) {
   const height=width*img.naturalHeight/img.naturalWidth;
   const c=makeCanvas(width*q,height*q),g=c.getContext('2d');
-  if('filter' in g)g.filter=`brightness(${brightness*palette.bright}) saturate(${saturate})`;
   g.drawImage(img,0,0,c.width,c.height);
-  if('filter' in g)g.filter='none';
   g.globalCompositeOperation='source-atop';
   g.fillStyle=rgba(palette.tint,palette.tintAlpha*tintAlpha);
   g.fillRect(0,0,c.width,c.height);
