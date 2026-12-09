@@ -4,9 +4,9 @@ import {normalizeHour,phaseOf} from './sky.js';
 
 // [giờ, mực xuống thấp nhất (0 đỉnh .. 1 chân núi), độ đặc quanh đỉnh, độ đọng ở chỗ trũng, tốc độ chảy]
 const KEYS=[
-  [0,.90,.80,.62,.50],[3,.90,.80,.66,.45],[5,.87,.72,.88,.30],[6.5,.83,.70,.90,.28],[9,.62,.78,.50,.24],
-  [11,.38,.92,.24,.20],[13,.30,.95,.16,.18],[15,.33,.94,.18,.20],[17,.48,.88,.30,.55],
-  [18.5,.64,.85,.45,.95],[21,.86,.82,.56,.70],[24,.90,.80,.62,.50]
+  [0,.88,.82,.60,.52],[3,.88,.82,.64,.46],[5,.84,.72,.88,.32],[6.5,.80,.70,.90,.28],[9,.58,.78,.48,.24],
+  [11,.36,.92,.22,.20],[13,.30,.94,.14,.18],[15,.34,.92,.16,.20],[17,.50,.88,.30,.56],
+  [18.5,.64,.86,.44,.94],[21,.84,.84,.54,.72],[24,.88,.82,.60,.52]
 ];
 const ease=t=>t*t*(3-2*t);
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -35,12 +35,11 @@ export function mistStateAt(rawHour) {
   };
 }
 
-const SUMMIT_Y=.09,POOL_Y=.77;
-// Độ đặc 0..1 của Hắc Vụ tại độ cao chuẩn hóa y trên lối mòn.
+const SUMMIT_Y=.135,POOL_Y=.755;
 export function mistDensityAt(state,y) {
-  const down=y<=state.descentY?1:Math.exp(-(y-state.descentY)*20);
-  const fromSummit=state.summitDensity*Math.exp(-Math.max(0,y-SUMMIT_Y)*3.0)*down;
-  const pooled=state.lowPoolDensity*Math.exp(-(((y-POOL_Y)/.075)**2)/2)*(state.descentY>.7?1:down);
+  const down=y<=state.descentY?1:Math.exp(-(y-state.descentY)*18);
+  const fromSummit=state.summitDensity*Math.exp(-Math.max(0,y-SUMMIT_Y)*2.9)*down;
+  const pooled=state.lowPoolDensity*Math.exp(-(((y-POOL_Y)/.08)**2)/2)*(state.descentY>.68?1:down);
   return Math.min(1,fromSummit+pooled);
 }
 export function mistLevelLabel(density) {

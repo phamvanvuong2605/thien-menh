@@ -1,6 +1,6 @@
 // Máy quay mở đầu: lùi từ ngọn đèn của thôn ra cả ngọn núi. Thuần toán học, không dính DOM.
 export const INTRO_SECONDS=24;
-export const LAMP={x:.31,y:.915};
+export const LAMP={x:.46,y:.895};
 export const CAPTIONS=[
   {from:0,to:5,text:'Dưới chân núi Tây Lĩnh, một ngọn đèn vẫn sáng.'},
   {from:5,to:13,text:'Thôn nhỏ dần giữa thung lũng. Lối mòn men theo nước, đi lên rặng trúc.'},
@@ -8,9 +8,12 @@ export const CAPTIONS=[
   {from:21,to:24,text:'Tây Lĩnh',sub:'Đền cổ trên đỉnh, trong Hắc Vụ',title:true}
 ];
 // [giây, y chuẩn hóa của tâm máy quay, thu phóng]
-const KEYS=[[0,.915,1.75],[5,.900,1.52],[13,.610,1.12],[21,.170,1.0],[24,.135,1.0]];
+// Giây 3: cận cảnh thôn và ngọn đèn (~0.89, zoom 1.85).
+// Giây 10: lùi mạnh ra sườn giữa thấy thôn nhỏ lại + suối + đường lên (~0.66, zoom 1.24).
+// Giây 20: đỉnh Tây Lĩnh rộng lớn, thấy biển mây, Thạch Vệ và đền cổ (~0.23, zoom 1.0).
+// Kết thúc: dừng ở y=0.20 (thấy trọn đỉnh đền, Thạch Vệ, thác nước và cả đốm sáng trên sườn cao!).
+const KEYS=[[0,.905,2.05],[4,.885,1.80],[10,.660,1.24],[16,.400,1.06],[21,.220,1.0],[24,.195,1.0]];
 
-// Nội suy khối đơn điệu (Fritsch–Carlson) để máy quay không khựng ở mỗi mốc.
 function tangents(xs,ys) {
   const n=xs.length,d=[],m=Array(n).fill(0);
   for(let i=0;i<n-1;i++)d.push((ys[i+1]-ys[i])/(xs[i+1]-xs[i]));

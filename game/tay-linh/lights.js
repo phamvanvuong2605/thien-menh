@@ -5,7 +5,7 @@ import {hash01,trailXAtY} from './geometry.js';
 export const LIGHT_SEED=0x544c31;
 export const LIGHT_CAP=120;
 const LINEAR_UNTIL=12;
-const COLORS=['#ffe2a6','#f5c77e','#fff0cc'];
+const COLORS=['#ffebb8','#f7cf86','#fff5d6'];
 
 export function visibleLightCount(completed) {
   const n=Number.isFinite(completed)?Math.max(0,Math.floor(completed)):0;
@@ -14,20 +14,31 @@ export function visibleLightCount(completed) {
 }
 
 // Đốm thứ i luôn ở cùng một chỗ dù tổng số là bao nhiêu.
+// Trải dọc sườn núi từ chân thôn (0.93) lên tới bậc đá sườn cao (0.20), tránh vùng đỉnh đền,
+// để ngay từ khung nhìn đỉnh vẫn thấy những đốm sáng men theo lối mòn từ dưới xa đi lên.
 export function lightAt(i) {
   const r=k=>hash01(LIGHT_SEED,i,k);
-  // Dồn nhiều về phía chân núi, thưa dần khi lên cao. Tránh vùng đỉnh đền.
-  const y=.94-Math.pow(r(1),1.45)*.70;
+  let y;
+  if(i<5){
+    // 5 đốm đầu: 2 đốm thấy ngay trên sườn cao/lưng chừng, 3 đốm quanh suối và chân thôn.
+    y=[.87,.74,.56,.34,.25][i]+(r(1)-.5)*.022;
+  }else if(i%3===0){
+    // Một phần ba số đốm trải trên sườn cao (0.205..0.45) để thấy rõ ngay khung nhìn đầu tiên mà vẫn tránh đỉnh đền.
+    y=.205+r(1)*.245;
+  }else{
+    // Phần lớn rải đậm dần về phía thung lũng và chân núi (0.42..0.93).
+    y=.93-Math.pow(r(1),1.22)*.52;
+  }
   const side=r(2)<.5?-1:1;
-  const spread=.018+Math.pow(r(3),1.7)*.15;
-  const x=Math.min(.97,Math.max(.03,trailXAtY(y)+side*spread));
+  const spread=.024+Math.pow(r(3),1.45)*.24;
+  const x=Math.min(.93,Math.max(.07,trailXAtY(y)+side*spread));
   return {
     id:i,x,y,
-    tier:Math.floor(r(4)*3),
-    size:1.4+r(5)*1.8,
+    tier:i<5?0:Math.floor(r(4)*3),
+    size:1.6+r(5)*1.6,
     color:COLORS[Math.floor(r(6)*COLORS.length)],
     phase:r(7)*Math.PI*2,
-    rate:.35+r(8)*.45
+    rate:.38+r(8)*.42
   };
 }
 

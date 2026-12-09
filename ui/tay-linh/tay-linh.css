@@ -88,14 +88,17 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 
 @media (max-width:720px){
   .chip .t{display:none}
-  .chip.tool{min-width:44px;padding:.35rem}
-  .bar{padding-bottom:20px}
-  .back{font-size:.78rem;padding-inline:.6rem}
+  .controls{flex-wrap:nowrap;gap:.28rem}
+  .chip.tool{min-width:40px;min-height:40px;padding:.3rem}
+  .chip.tool svg{width:18px;height:18px}
+  .bar{padding:max(10px,env(safe-area-inset-top)) 10px 18px 10px;gap:.35rem}
+  .back{min-height:40px;font-size:.74rem;padding:.28rem .52rem}
+  .badge{font-size:.72rem;white-space:nowrap;padding:.18rem .46rem}
   .card{left:10px;right:10px;bottom:10px;width:auto;max-height:46dvh}
   .thumb{height:76px}
   .card h2{font-size:1.25rem}
   .story{font-size:.98rem;line-height:1.62}
-  .rail{right:6px;top:120px;bottom:120px}
+  .rail{right:6px;top:106px;bottom:116px}
   #tl[data-card="true"] .rail{opacity:0;pointer-events:none}
   .pin .label{font-size:.82rem;padding:.22rem .5rem .24rem}
   .hint{font-size:.74rem;max-width:calc(100vw - 70px)}
@@ -103,7 +106,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 }
 @media (max-width:420px){
   .card-actions .chip{padding:.35rem .5rem;font-size:.8rem}
-  .back{font-size:.74rem}
+  .back{font-size:.71rem;padding:.26rem .45rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}

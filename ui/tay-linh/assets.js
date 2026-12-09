@@ -1,13 +1,12 @@
 // Chỉ tải tranh đã có trong repo. Không tải gì từ ngoài mạng.
 const FILES={
-  tayLink:null,
   tayLinh:'/assets/art/tay-linh.webp',
-  village:'/assets/art/khoi-nguyen.webp',
+  atlas:'/assets/art/atlas.webp',
   valley:'/assets/valley.webp',
+  village:'/assets/art/khoi-nguyen.webp',
   guard:'/assets/art/guard.webp',
   stele:'/assets/cinematic/stele.webp'
 };
-delete FILES.tayLink;
 
 function load(src) {
   return new Promise((resolve,reject)=>{

@@ -1,10 +1,11 @@
-// Hình học thế giới dùng chung cho logic thuần và bộ vẽ. Tọa độ chuẩn hóa: x 0..1 trái sang phải, y 0..1 từ đỉnh xuống chân núi.
-export const WORLD={width:1200,height:2600};
+// Hình học thế giới dùng chung cho logic thuần và bộ vẽ.
+// Tọa độ chuẩn hóa: x 0..1 trái sang phải, y 0..1 từ đỉnh xuống chân núi.
+export const WORLD={width:1400,height:2400};
 
-// Lối mòn từ Thôn Khởi Nguyên lên đền cổ. y giảm dần theo thứ tự điểm.
+// Lối mòn uốn lượn từ Thôn Khởi Nguyên lên Cổng Huyền Độ (y giảm dần).
 export const TRAIL=[
-  [.340,.945],[.430,.915],[.520,.870],[.585,.800],[.600,.745],[.540,.700],[.450,.640],[.385,.570],[.360,.500],
-  [.420,.440],[.520,.395],[.600,.345],[.545,.300],[.610,.255],[.690,.190],[.740,.168],[.775,.150],[.840,.120],[.905,.090]
+  [.46,.895],[.51,.825],[.54,.735],[.48,.655],[.42,.575],
+  [.56,.495],[.70,.415],[.64,.340],[.58,.265],[.70,.195],[.82,.125]
 ];
 const smooth=t=>t*t*(3-2*t);
 
@@ -22,7 +23,7 @@ export function trailXAtY(y) {
   return last[0];
 }
 
-// Bộ sinh số giả ngẫu nhiên có hạt giống, cho cùng kết quả sau mỗi lần tải.
+// Bộ sinh số giả ngẫu nhiên xác định theo hạt giống, giữ vị trí cố định sau mỗi lần tải.
 export function hash01(seed,index,salt=0) {
   let h=(seed^Math.imul(index+1,0x9e3779b1)^Math.imul(salt+1,0x85ebca6b))>>>0;
   h^=h>>>16;h=Math.imul(h,0x7feb352d)>>>0;

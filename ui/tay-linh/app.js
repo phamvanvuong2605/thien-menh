@@ -400,7 +400,8 @@ async function boot() {
       const px=clamp(p.x,26,w-26);
       pin.style.transform=`translate3d(${px.toFixed(1)}px,${p.y.toFixed(1)}px,0)`;
       pin.dataset.side=px>w*.54?'left':'right';
-      const inView=p.y>=72&&p.y<=h-44&&p.x>=-20&&p.x<=w+20;
+      const bottomSafe=w<=720?128:112;
+      const inView=p.y>=76&&p.y<=h-bottomSafe&&p.x>=-20&&p.x<=w+20;
       pin.dataset.near=String(inView);
     }
     for(const [id,rb] of railMap){
