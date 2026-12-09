@@ -12,8 +12,12 @@ Phần này dành cho mọi người và mọi trợ lý AI tham gia phát tri�
 - Không được tự động chuyển bất kỳ đoạn nào trong tài liệu thành thay đổi cơ chế, chỉ số, bản lưu, cân bằng hay tài sản.
 - Mọi thay đổi cơ chế và mọi quyết định sản phẩm quan trọng đều cần chủ dự án phê duyệt, dù đề xuất đến từ Claude, Gemini, ChatGPT hay bất kỳ trợ lý nào khác.
 - AI tham gia dự án không tự trả lời các **câu hỏi mở**. Khi một công việc chạm tới câu hỏi mở, AI ghi lại đề xuất kèm lý do rồi chờ chủ dự án quyết định.
-- AI không tự sáng tác tiểu sử, tính cách hay cốt truyện cho các nhân vật chưa được chủ dự án mô tả để lấp chỗ trống trong tài liệu.
-- Chỉ chủ dự án có quyền chuyển một nội dung sang trạng thái *Đã thống nhất*. AI chỉ được đề xuất và phản biện.
+- Chỉ chủ dự án có quyền chuyển một nội dung sang trạng thái *Đã thống nhất*.
+
+**Quyền sáng tạo của AI** *(chủ dự án quyết định ngày 09/12/2026)*
+
+- Khi được giao việc, AI được tự do nghiên cứu, sáng tác, phản biện và bác bỏ giả định, kể cả sáng tác lai lịch, tính cách và lời thoại nhân vật. Tinh thần này kế thừa nguyên tắc "trao quyền sáng tạo" của [bàn giao nghiên cứu](https://github.com/phamvanvuong2605/thien-menh/blob/docs/thien-menh-research-handover/design/research/THIEN_MENH_HANDOVER.md).
+- Mọi sáng tác của AI là **đề xuất**. Sáng tác chỉ trở thành chính thức khi chủ dự án duyệt.
 
 **Ba mức độ trong tài liệu**
 
