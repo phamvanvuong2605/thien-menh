@@ -60,7 +60,7 @@
 @keyframes portrait-rest{50%{transform:scaleY(1.007)}}
 .character-stage figcaption{position:relative;font-size:.87rem;color:#fae4b4;text-shadow:0 2px 8px #001014;background:#0b1d20bf;padding:.26rem .65rem;border-radius:3px}
 .character-poses{display:flex;justify-content:center;flex-wrap:wrap;gap:.3rem;margin-top:.55rem}
-.character-poses button{margin:0;padding:.36rem .48rem;min-height:40px;background:#192c2ce8}
+.character-poses button{margin:0;padding:.36rem .48rem;min-height:44px;background:#192c2ce8}
 .character-poses button[aria-pressed="true"],.wardrobe-faces button[aria-pressed="true"],.wardrobe-outfits button[aria-pressed="true"]{color:#ffedba;border-color:#e2c286;background:#29453a}
 .character-content{min-width:0;max-height:min(61vh,535px);overflow:auto;overscroll-behavior:contain;scrollbar-color:#776743 #142429}
 .profile-sheet{animation:profile-sheet-in .18s ease-out}
@@ -68,7 +68,7 @@
 .profile-sheet h3{font:600 1.12rem var(--title);margin:0 0 .6rem}
 .profile-stat{border-bottom:1px solid #c8bc8d22}
 .profile-stat:last-child{border-bottom:0}
-.profile-stat summary{display:grid;grid-template-columns:1fr auto auto;gap:.32rem;align-items:center;min-height:34px;cursor:pointer;font-size:.85rem;list-style:none}
+.profile-stat summary{display:grid;grid-template-columns:1fr auto auto;gap:.32rem;align-items:center;min-height:44px;cursor:pointer;font-size:.85rem;list-style:none}
 .profile-stat summary::-webkit-details-marker{display:none}
 .profile-stat summary small{font-size:.66rem;color:#acc1b5;display:inline-block;margin-inline-start:.32rem}
 .profile-stat b{color:#f2d8a6;font-variant-numeric:tabular-nums}
@@ -116,7 +116,7 @@
 .dao-active,.dao-mastery strong{color:#bde3bb}
 .martial-card .dao-mastery{margin-top:.6rem;font-size:.9rem}
 .equipment-slot{display:block;border:1px solid #6e82754f;border-radius:4px;background:#102326;padding:.33rem .5rem}
-.equipment-slot summary{display:grid;cursor:pointer;list-style:none;min-height:34px;align-content:center}
+.equipment-slot summary{display:grid;cursor:pointer;list-style:none;min-height:44px;align-content:center}
 .equipment-slot summary::-webkit-details-marker{display:none}
 .equipment-slot-name{display:flex;align-items:center;gap:.4rem;font-weight:600;font-size:.85rem}
 .equipment-slot-name .glyph{color:#e3c68e}
@@ -143,7 +143,7 @@
 .equipment-compact .item-frame{height:46px;padding:0}
 .equipment-compact .item-icon{width:100%;height:100%;object-fit:contain}
 .quality-legend{margin:.7rem 0 0;color:#c9d4c7;font-size:.83rem}
-.quality-legend summary{cursor:pointer}
+.quality-legend summary{cursor:pointer;min-height:44px;padding-block:.65rem}
 .quality-legend>div{display:flex;flex-wrap:wrap;gap:.3rem .65rem}
 @media(max-width:890px){
  .character-body{grid-template-columns:minmax(180px,1fr) minmax(255px,1.15fr)}
@@ -219,7 +219,7 @@
 .path-detail h4,.path-lesson h2{display:flex;align-items:center;gap:.45rem;margin:.1rem 0;font-family:var(--title)}
 .path-detail p{margin:.4rem 0 .55rem}
 .path-comparison{border-block:1px solid #dfc28b40;margin:.7rem 0;padding:.45rem 0;font-size:.86rem}
-.path-comparison summary{cursor:pointer}
+.path-comparison summary{cursor:pointer;min-height:44px;padding-block:.65rem}
 .path-comparison dl{margin:.4rem 0 0}
 .path-comparison dl div{display:flex;justify-content:space-between;gap:.75rem;padding:.12rem 0}
 .path-comparison dd{margin:0;font-variant-numeric:tabular-nums}

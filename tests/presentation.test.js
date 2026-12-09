@@ -108,3 +108,21 @@ test('mọi biểu tượng võ học và trạng thái chiến đấu trỏ t�
     assert.match(markup?.[1]??'',/<(?:path|circle|ellipse|rect|polygon|polyline|line)\b/,icon);
   }
 });
+
+test('CSS giao diện chặn mũi tên kép select, giữ vùng chạm 44px và tránh toast/ảnh bản đồ che thao tác',async()=>{
+  const [style,village,exploration,cultivation,journey,profile]=await Promise.all(
+    ['style','village','exploration','cultivation','journey','profile']
+      .map(name=>readFile(new URL('../ui/'+name+'.css',import.meta.url),'utf8'))
+  );
+  assert.match(style,/select::picker-icon\{display:none\}/);
+  assert.match(style,/\.home-grid,\.form-grid\{grid-template-columns:1fr\}/);
+  assert.match(style,/\.setting-grid label:has\(input\[type="checkbox"\]\)\{display:flex/);
+  assert.match(style,/#toast:not\(:empty\)\{[^}]*pointer-events:none/);
+  assert.match(village,/grid-template-columns:repeat\(7,minmax\(0,1fr\)\)/);
+  assert.match(village,/\.world-actions \.world-adjust\{[^}]*width:44px/);
+  assert.match(exploration,/\.walk-atlas \* \{pointer-events:none\}/);
+  assert.match(exploration,/\.at-trail #toast:not\(:empty\)/);
+  assert.match(cultivation,/\.focus-presets button\{[^}]*min-height:44px/);
+  assert.match(journey,/\.quest-more summary,[^}]*min-height:44px/);
+  assert.match(profile,/\.character-poses button\{[^}]*min-height:44px/);
+});
