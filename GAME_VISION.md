@@ -194,21 +194,23 @@ Thiên Mệnh kết hợp hai kiểu chiêm nghiệm: người chơi tự nhìn 
 - Kỳ ngộ và hội ngộ nói chung xuất hiện theo điều kiện nào?
 - Ký ức NPC tiếp nối ở mức độ nào và dưới hình thức nào?
 
-## 6. Nhân vật: Tạ Vân, Lão Ông và Tiểu Duyên
+## 6. Nhân vật: Tạ Vân, Vô Danh Lão Nhân và Quy Lão
 
 **Đã có trong game**
 
 - **Tạ Vân**: tu sĩ du phương, ít nói, giữ cuốn sổ bản đồ sờn gáy và vẽ lại lối nước cũ. Người chơi gặp ông bị thương ở bờ suối Thanh Trúc Lâm. Tùy lựa chọn, ông có thể về nghỉ gần Linh Thụ Bạch Hoa, với các mức Sơ giao, Quen biết, Thiện hữu ([RELATIONSHIP_DESIGN.md](RELATIONSHIP_DESIGN.md), [WORLD_LORE.md](WORLD_LORE.md)). Nguồn gốc và vai trò về sau của bản đồ thuộc lộ trình.
 
-**Đang phát triển**
+**Đang phát triển** *(nguyên mẫu và nghiên cứu, chưa nghiệm thu, chưa có trong bản chính)*
 
-- **Lão Ông**: hình mẫu người kể chuyện. Ông kể một câu chuyện, đặt một câu hỏi rồi để người chơi tự tìm câu trả lời. Ông không phải nhân vật chuyên đưa lời khuyên. Hình ảnh tham khảo: một lão nhân ngồi bên hồ kể về người dành nhiều năm theo đuổi một thanh kiếm, để cuối cùng nhận ra điều mình tìm không nằm ở thanh kiếm.
-- **Tiểu Duyên**: ý tưởng đã được nhắc tới trong các buổi thảo luận trước, nhưng chưa có mô tả trong repo. *Chủ dự án bổ sung.*
-- Lão Ông và Tiểu Duyên cần được phát triển qua quá trình sáng tạo riêng, không điền vội cho đủ cấu trúc tài liệu.
+- **Vô Danh Lão Nhân** trong **Tiểu Duyên** ([PR #30](https://github.com/phamvanvuong2605/thien-menh/pull/30), nhánh `exp/td1-tieu-duyen`). Các buổi thảo luận trước gọi ông là "Lão Ông" *(chủ dự án xác nhận ngày 09/12/2026)*. Người chơi ghé Thính Vũ Đình và chọn tự do một trong ba cuộc hội ngộ: chén trà chờ người bạn cũ, ván cờ còn dang dở, biển xưa dưới chân núi. Ông kể chuyện đời mình, người chơi chọn cách đáp, mỗi cách đáp có lời đáp lại riêng. Người chơi cáo từ được bất cứ lúc nào. Nguyên mẫu đang chờ tranh gốc Thính Vũ Đình để nghiệm thu mỹ thuật.
+  - Hình ảnh tham khảo từ thảo luận ngày 08/12: một lão nhân bên hồ kể về người dành nhiều năm theo đuổi một thanh kiếm, để cuối cùng nhận ra điều mình tìm không nằm ở thanh kiếm. Đây là ví dụ minh họa tinh thần, không phải nội dung đã có.
+- **Quy Lão** (Thương Ngân Cổ Quy): linh quy cổ ở hồ Cốt Đài, "người giữ dấu thời gian", là người đồng hành chứ không phải giám khảo. Hướng tạo hình và nguyên bản định danh QL-MASTER-01 đã được duyệt ở cấp nghiên cứu ([bàn giao Art Lab 01](https://github.com/phamvanvuong2605/thien-menh/blob/claude/art-lab01-hien-hinh/assets/quy-lao/originals/BAN_GIAO.md)). Lai lịch (bảy trăm lần nung, hốc 701) và luật lời thoại đang nghiên cứu ([QUY_LAO_KHONG_NOI_SE.md](https://github.com/phamvanvuong2605/thien-menh/blob/docs/md3-chiem-cot-research/design/research/md3-chiem-cot/QUY_LAO_KHONG_NOI_SE.md)). Phần Quy Lão và lời dẫn trong nguyên mẫu Cốt Đài Ngộ Đạo được chấm Chưa đạt.
+- Các nhân vật này cần được phát triển qua quá trình sáng tạo riêng, không điền vội cho đủ cấu trúc tài liệu.
 
 **Câu hỏi mở**
 
-- Quan hệ giữa Tạ Vân, Lão Ông và Tiểu Duyên là gì? Họ là ba nhân vật riêng, hay một người là hình thái khác của người kia?
+- Quan hệ giữa Tạ Vân, Vô Danh Lão Nhân và Quy Lão là gì? Họ sống chung một thế giới, gặp nhau, hay thuộc những tuyến riêng?
+- Tiểu Duyên là tên của nhân vật, của nơi chốn, hay của một loại trải nghiệm hội ngộ có thể có nhiều nhân vật?
 
 ## 7. Quyền riêng tư, quyền im lặng và giới hạn cá nhân hóa
 
