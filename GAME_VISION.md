@@ -169,7 +169,11 @@ Bốn giá trị dưới đây mô tả **điều người chơi nhận được
 
 - Không phải cuộc gặp NPC nào cũng mang tính triết lý. Thế giới Thiên Mệnh có thợ rèn lo việc rèn, thương nhân lo việc buôn, người giữ nước lo dòng nước. Phần lớn cuộc gặp là đời sống, công việc, chuyện làng, chuyện đường.
 - Thế giới không phải tập hợp những nhân vật chuyên đưa lời khuyên. Những cuộc gặp gợi suy ngẫm có giá trị chính vì chúng hiếm và đến đúng lúc.
-- Khi NPC chạm tới chiêm nghiệm, họ kể chuyện và đặt câu hỏi, không áp đặt bài học.
+**Giọng nói của NPC** *(chủ dự án quyết định ngày 09/12/2026)*
+
+- Nguyên tắc chung cho mọi NPC: **không nói thay người chơi và không áp đặt bài học.**
+- Khi NPC chạm tới chiêm nghiệm, kể chuyện và đặt câu hỏi là cách làm được khuyến khích.
+- Mỗi NPC mang bản sắc riêng và có thể có luật giọng nói riêng. Ví dụ, Vô Danh Lão Nhân kể chuyện đời mình mà không hỏi người chơi; Quy Lão nói rất ít, chủ yếu ra dấu, và đang được nghiên cứu luật chỉ nói *từng, đang, nếu*.
 
 ### Mô hình chiêm nghiệm kết hợp
 
