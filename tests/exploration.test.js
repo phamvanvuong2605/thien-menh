@@ -225,3 +225,60 @@ test('đường thử sức dùng lượt Tinh Anh, bảo toàn bằng chứng v
   delete missing.grants['grove:elite'];
   assert.throws(()=>decode(JSON.stringify(missing)),/không hợp lệ/);
 });
+
+test('lời chào của An và Lâm tiếp nối theo ký ức mới nhất, không bị sự kiện cũ che lấp',()=>{
+  const day1=new Date('2026-11-29T03:00:00.000Z');
+  const day2=new Date('2026-11-30T03:00:00.000Z');
+  const day3=new Date('2026-12-01T03:00:00.000Z');
+  const at=(state,action,when)=>apply(state,action,when).state;
+  const runBridge=(state,when)=>{
+    state=at(state,{type:'exploreDiscover',id:'oldpage'},when);
+    state=at(state,{type:'encounterChoose',id:'oldpage',node:'offer',choice:'copy',site:'forest'},when);
+    state=at(state,{type:'encounterOpen',id:'bridgeguide',site:'elder'},when);
+    return at(state,{type:'encounterChoose',id:'bridgeguide',node:'talk',choice:'listen',site:'elder'},when);
+  };
+  const runSteward=(state,when)=>{
+    state=at(state,{type:'encounterOpen',id:'inheritance',site:'elder'},when);
+    state=at(state,{type:'encounterChoose',id:'inheritance',node:'council',choice:'correlate',site:'elder'},when);
+    state=at(state,{type:'exploreDiscover',id:'sluice'},when);
+    state=at(state,{type:'encounterChoose',id:'inheritance',node:'seal',choice:'read',site:'forest'},when);
+    return at(state,{type:'encounterChoose',id:'inheritance',node:'channel',choice:'release',site:'forest'},when);
+  };
+
+  let a=runBridge(oldChronicle(),day1);
+  assert.match(residentGreeting(a,'elder'),/ghé ghế đá/);
+  a=runSteward(a,day2);
+  assert.match(residentGreeting(a,'elder'),/ruộng mới gieo/);
+  assert.match(residentGreeting({...a,realm:{id:'qi',at:day3.toISOString()}},'elder'),/Luyện Khí/);
+
+  let b=runSteward(oldChronicle(),day1);
+  assert.match(residentGreeting(b,'elder'),/ruộng mới gieo/);
+  b=runBridge(b,day2);
+  assert.match(residentGreeting(b,'elder'),/ghé ghế đá/);
+  const realmFirst=runBridge({...oldChronicle(),realm:{id:'qi',at:day1.toISOString()}},day2);
+  assert.match(residentGreeting(realmFirst,'elder'),/ghé ghế đá/);
+
+  let c=oldChronicle();
+  c=at(c,{type:'exploreDiscover',id:'dewbank'},day1);
+  c=at(c,{type:'encounterChoose',id:'dewbank',node:'inspect',choice:'pick',site:'forest'},day1);
+  c=at(c,{type:'exploreDiscover',id:'injured'},day1);
+  c=at(c,{type:'encounterChoose',id:'injured',node:'observe',choice:'help',site:'forest'},day1);
+  assert.match(residentGreeting(c,'elder'),/con sói/);
+  c=runSteward(c,day2);
+  assert.match(residentGreeting(c,'elder'),/ruộng mới gieo/);
+
+  let m=focusAction(focusAtReview(traveler(),15),'focusConfirm',{id:'exploration-focus'},new Date(+day1+900001));
+  m=at(m,{type:'exploreDiscover',id:'herbs'},day1);
+  m=at(m,{type:'encounterChoose',id:'herbs',node:'dew',choice:'report',site:'forest'},day1);
+  m=at(m,{type:'encounterChoose',id:'herbs',node:'reporting',choice:'share',site:'market'},day1);
+  assert.match(residentGreeting(m,'market'),/vạt cây/);
+  assert.match(residentGreeting({...m,realm:{id:'qi',at:day2.toISOString()}},'market'),/Luyện Khí/);
+  let mRealmFirst=focusAction(focusAtReview(traveler(),15),'focusConfirm',{id:'exploration-focus'},new Date(+day1+900001));
+  mRealmFirst={...mRealmFirst,realm:{id:'qi',at:day1.toISOString()}};
+  mRealmFirst=at(mRealmFirst,{type:'exploreDiscover',id:'herbs'},day2);
+  mRealmFirst=at(mRealmFirst,{type:'encounterChoose',id:'herbs',node:'dew',choice:'report',site:'forest'},day2);
+  mRealmFirst=at(mRealmFirst,{type:'encounterChoose',id:'herbs',node:'reporting',choice:'share',site:'market'},day2);
+  assert.match(residentGreeting(mRealmFirst,'market'),/vạt cây/);
+  assert.match(residentGreeting({...m,grants:{...m.grants,later:{type:'milestone',day:'2026-12-01',xp:10}}},'market'),/dài hơi/);
+  assert.match(residentGreeting({...m,grants:{...m.grants,sameDay:{type:'milestone',day:'2026-11-29',xp:10}}},'market'),/vạt cây/);
+});
