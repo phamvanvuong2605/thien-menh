@@ -1027,3 +1027,15 @@ test('Pháp đạo hiện nhãn Choáng Băng Lôi khi cặp võ học trúng Ti
   assert.equal(ui.query('[data-grove-spirit]').textContent,'7');
   assert.equal(saved.storage.getItem(SAVE_KEY),raw);
 });
+
+test('vùng chạm nhãn địa điểm trong làng đạt tối thiểu 44px theo cả hai chiều',async()=>{
+  const saved=fixture({x:10.5,y:11.2});
+  const ui=await mount(saved.storage);
+  ui.tick(6);
+  const target=ui.dot(places.findIndex(place=>place.id==='board'));
+  assert.ok(target,'Canvas đã vẽ chấm địa điểm Bảng nhiệm vụ');
+  ui.click('.village-canvas',{clientX:target.clientX+20,clientY:target.clientY+20,pointerType:'touch'});
+  ui.tick(60);
+  await settle();
+  expectJourney(ui);
+});

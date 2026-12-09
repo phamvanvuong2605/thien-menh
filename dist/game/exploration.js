@@ -97,12 +97,12 @@ export function applyExploration(state,action,date){
   if(state.battle&&type!=='meetResident')return null;
   if(type==='destinyGather')return action.site==='forest'&&id==='dewbank'?gatherDew(state,date):null;
   if(type==='destinyUse'){
+    if(state.groveBattle)throw Error('Hãy rời trận trước khi dùng Lá Ngưng Lộ.');
     if(id!=='dewLeaf'||!destinyStock(state).stock.dewLeaf)return null;
     const {currentHp,hp}=character(state);
     if(!currentHp||currentHp===hp)throw Error('Lá Ngưng Lộ cần người còn sinh mệnh và đang bị thương.');
     state.groveProgress.injury=Math.max(0,state.groveProgress.injury-destinyItems.dewLeaf.heal-character(state).healingBonus);
     state.destinyUses=(state.destinyUses??0)+1;
-    delete state.groveBattle;
     return 'Đã dùng một Lá Ngưng Lộ để dưỡng thương.';
   }
   const chronicle=state.chronicle??=structuredClone(empty);

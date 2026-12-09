@@ -80,6 +80,9 @@ test('chờ lá mở, chuyển ngày, tải lại và dùng chung số lá với
   p.act('groveEnter',{expedition:true});
   const {id}=p.get().groveBattle;
   p.act('groveWound',{id,sequence:1,amount:10});
+  assert.throws(()=>p.act('destinyUse',{id:'dewLeaf'}),/rời trận/);
+  assert.equal(p.get().groveBattle?.id,id);
+  assert.equal(destinyStock(p.get()).stock.dewLeaf,1);
   p.act('groveLeave',{id});
   p.act('destinyUse',{id:'dewLeaf'});
   const healed=p.reload();

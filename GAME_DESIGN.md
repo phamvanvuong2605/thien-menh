@@ -163,3 +163,11 @@ Luyện võ đòi hỏi hành động có tác dụng trong tình huống chiế
 ## Vấn Đạo 0.4.0
 
 Đường tu trưởng thành qua cơ duyên và được chọn trong hồ sơ sau khi lĩnh ngộ. Mỗi chủ tu đem một lựa chọn chiến thuật vào Thanh Trúc Lâm. Người chơi vẫn phối hợp công pháp, võ học và trang bị đã có. [Điều kiện và quy tắc ba đạo](CULTIVATION_PATHS.md)
+
+## Bản vá 0.4.0a · Khôi phục hình ảnh bãi trúc
+
+Cảnh bãi trúc chờ tải và giải mã đủ nền, cảnh vật và atlas hoạt ảnh của trận rồi mới mở lệnh điều khiển, có thanh tiến độ, nút thử lại khi ảnh lỗi và đường thoát. Thử đạo trong Vấn Đạo chọn được Tuần rừng, Tinh Anh hoặc Vương và dùng chung bộ nạp, renderer, camera, điều khiển, AI và va chạm với trận chính. Bổ sung ký hiệu Hàn Băng và tín hiệu HUD cho liên kích, Kiếm Thế, Choáng Băng Lôi và mục tiêu Hộ Thể Phản Kích.
+
+## Kiếm đạo 0.4.1 · Lấy kiếm chứng đạo
+
+Chủ tu Kiếm đạo dùng thanh năm võ học và tùy chọn tự chiến riêng (`martial.sword`), giữ nguyên cấu hình chung và dấu luyện khi đổi đường tu. Kiếm kích trúng tích một nhịp Kiếm Thế, phản công sau né bằng Thanh Vân Bộ tích hai nhịp; đủ ba nhịp mở Kinh Hồng Nhất Kiếm. Bài học tại vách đá cho vào lượt thử mượn trước khi lĩnh ngộ, có bảng bảy mục thực hành đọc trực tiếp từ sự kiện trúng/né thật. Thanh Phong Kiếm Truyền tại vách đá mở công pháp **Thanh Phong Kiếm Quyết** (kéo dài cửa sổ Kiếm Thế theo Bế quan đã xác nhận), còn Thanh Vân mở ngoại trang **Thanh Phong Kiếm Bào** sau khi lĩnh ngộ Kiếm đạo. [Chi tiết và số đo 0.4.1](RELEASE_0.4.1.md)
