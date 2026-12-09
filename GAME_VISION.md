@@ -27,6 +27,14 @@ Phần này dành cho mọi người và mọi trợ lý AI tham gia phát tri�
 
 - Thiên Mệnh là Life RPG tiên hiệp trên Web. Hành trình trong game bắt nguồn từ những việc người chơi tự chọn và thực sự làm ngoài đời.
 - Thứ làm nên Thiên Mệnh là **cây cầu** giữa đời thực và nhân vật. Riêng phần quản lý mục tiêu hay riêng thế giới tiên hiệp đều chưa đủ.
+
+**Hai bài kiểm tra bắt buộc** *(chủ dự án quyết định ngày 09/12/2026)*
+
+Thiên Mệnh phải vượt qua cả hai bài. Không bài nào đứng trên bài nào.
+
+1. **Game đáng chơi ngay cả khi người chơi không ghi thêm gì.** Thế giới tu tiên phải tự hấp dẫn bằng mỹ thuật, không gian, âm thanh, chiến đấu, cơ duyên và lựa chọn có hệ quả. Thiên Mệnh không phải ứng dụng quản lý công việc được khoác thuật ngữ tu tiên. Bài này kế thừa từ [bàn giao nghiên cứu](https://github.com/phamvanvuong2605/thien-menh/blob/docs/thien-menh-research-handover/design/research/THIEN_MENH_HANDOVER.md).
+2. **Khi người chơi có ghi, cây cầu sang đời thực tạo ra giá trị thật.** Mục tiêu, nỗ lực và thời gian tập trung phải để lại dấu ấn có ý nghĩa trong hành trình, và phải hữu ích cho chính đời thực của người chơi. Cây cầu không được thu nhỏ thành bảng điểm năng suất.
+
 - Nguyên tắc dẫn đường: **Đừng chỉ khiến người chơi mạnh hơn. Hãy khiến hành trình của họ trở nên đáng nhớ hơn.**
 
 **Tự do trong hành trình**
