@@ -39,11 +39,17 @@ Phần này dành cho mọi người và mọi trợ lý AI tham gia phát tri�
 
 - Những ngày đầu, Thiên Mệnh thôi thúc người chơi hoàn thành mục tiêu vì mỗi bước ngoài đời mở ra điều gì đó trong thế giới. Về sau, phần thế giới RPG phát triển nhanh hơn cây cầu nối nó với đời thực. Hướng đi hiện tại là khôi phục cảm giác ban đầu ấy. Đích đến là lý do khiến người chơi từng hào hứng, chứ không phải quay lại một phiên bản cũ.
 
-## 2. Bốn giá trị cốt lõi
+## 2. La bàn sản phẩm và bốn giá trị trải nghiệm
 
-**Đã thống nhất**
+**Đã thống nhất** *(chủ dự án quyết định ngày 09/12/2026)*
 
-Thiên Mệnh có bốn giá trị ngang hàng. Không giá trị nào là phương tiện để đạt giá trị khác, và không giá trị nào là phần trang trí thêm.
+### La bàn sản phẩm: Thú vị — Hữu ích — Có chiều sâu
+
+Đây là ba giá trị bất biến của Thiên Mệnh, kế thừa từ [bàn giao nghiên cứu](https://github.com/phamvanvuong2605/thien-menh/blob/docs/thien-menh-research-handover/design/research/THIEN_MENH_HANDOVER.md) (PR #27). Ba giá trị này là thước đo của chính sản phẩm: Thiên Mệnh có thú vị không, có hữu ích cho đời thực của người chơi không, có chiều sâu không.
+
+### Bốn giá trị trải nghiệm
+
+Bốn giá trị dưới đây mô tả **điều người chơi nhận được** trên hành trình. Chúng nằm dưới la bàn sản phẩm và không thay thế nó. Bốn giá trị ngang hàng với nhau: không giá trị nào là phương tiện để đạt giá trị khác, và không giá trị nào là phần trang trí thêm.
 
 | Giá trị | Ý nghĩa | Người chơi nhận được |
 | --- | --- | --- |
@@ -222,6 +228,10 @@ Khi cân nhắc một tính năng mới, hãy suy nghĩ qua bốn câu hỏi:
 - Đây là **công cụ suy xét**, không phải hệ thống chấm điểm và không phải điều kiện bắt buộc. Không đếm số câu "có" để quyết định.
 - Một tính năng tốt có thể chỉ chạm tới một giá trị, và chạm sâu.
 - Nếu một hệ thống chỉ làm tăng số liệu mà không góp đáng kể vào giá trị nào, đó là tín hiệu cần cân nhắc thêm. Quyết định cuối cùng thuộc về chủ dự án.
+
+**Câu hỏi mở**
+
+- Bốn câu hỏi trên xoay quanh bốn giá trị trải nghiệm. Có cần thêm câu hỏi theo la bàn sản phẩm (Thú vị, Hữu ích, Có chiều sâu) không? Ví dụ, chưa có câu nào hỏi trực tiếp tính năng có hữu ích cho đời thực của người chơi hay không.
 
 ---
 
