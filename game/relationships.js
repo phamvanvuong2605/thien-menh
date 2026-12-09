@@ -55,53 +55,53 @@ function pickGreeting(candidates){
   }
   return best?.text??'';
 }
-function addSharedMilestones(candidates,state,lines){
+function sharedGreeting(state,lines){
+  const candidates=[];
   if(state.realm?.id==='qi')candidates.push({at:stampMs(state.realm.at),priority:20,text:lines.realm});
   const milestoneAt=latestMilestoneMs(state);
   if(milestoneAt!==null)candidates.push({at:milestoneAt,priority:10,text:lines.milestone});
+  return pickGreeting(candidates);
 }
 
 export function residentGreeting(state,id){
   const story=state.chronicle?.events;
   const record=state.chronicle?.npcs[id];
   if(id==='forge'){
-    const candidates=[];
+    const storyCandidates=[];
     if(story?.ironforge?.node==='repaired')
-      candidates.push({at:stampMs(record?.moments['iron-restored'])||eventStamp(story,'ironforge'),priority:40,
+      storyCandidates.push({at:stampMs(record?.moments['iron-restored'])||eventStamp(story,'ironforge'),priority:40,
         text:'Lưỡi Thanh Khê đã bén. Đừng siết tay khi thu kiếm. Cứ mang về đây nếu muốn hỏi chuyện người đã dùng nó.'});
     else if(story?.rootblade?.node==='carried')
-      candidates.push({at:eventStamp(story,'rootblade'),priority:30,
+      storyCandidates.push({at:eventStamp(story,'rootblade'),priority:30,
         text:'Khoan đặt kiếm xuống. Cho ta xem ba dấu lửa trên chuôi trước đã.'});
-    return pickGreeting(candidates);
+    return pickGreeting(storyCandidates);
   }
   const lines=Object.hasOwn(encounterResidents,id)&&encounterResidents[id].village;
   if(!lines)return '';
   if(id==='hermit')return record?.moments['village-return']?lines.later:lines.first;
   if(id==='elder'){
-    const candidates=[];
+    const storyCandidates=[];
     if(record?.moments['steward-current'])
-      candidates.push({at:stampMs(record.moments['steward-current']),priority:50,
+      storyCandidates.push({at:stampMs(record.moments['steward-current']),priority:50,
         text:'Sáng nay nước đã đến ruộng mới gieo sớm hơn một lượt. Ta chép Cách mở máng của ngươi ngay dưới lời ước cũ.'});
     if(record?.moments['guardian-current'])
-      candidates.push({at:stampMs(record.moments['guardian-current']),priority:50,
+      storyCandidates.push({at:stampMs(record.moments['guardian-current']),priority:50,
         text:'Dân thôn đã đi lại qua bãi trúc. Ta ghi thêm vào sổ rằng người canh lối cũng có phần trong việc giữ dòng.'});
     if(story?.bridgeguide?.node==='spoken')
-      candidates.push({at:stampMs(record?.moments['bridge-lesson'])||eventStamp(story,'bridgeguide'),priority:40,
+      storyCandidates.push({at:stampMs(record?.moments['bridge-lesson'])||eventStamp(story,'bridgeguide'),priority:40,
         text:'Hãy ghé ghế đá khi thấy mình cần nghỉ. Người đi xa đâu nhất thiết phải đi liền một mạch.'});
     else if(story?.injured?.node==='aided')
-      candidates.push({at:eventStamp(story,'injured'),priority:35,
+      storyCandidates.push({at:eventStamp(story,'injured'),priority:35,
         text:'Ta đã thấy vết chân con sói vòng khỏi đường. Nó vẫn còn sức đi, kể ta nghe ngươi đã để lại thứ gì.'});
     if(record?.moments['water-record']||record?.moments['water-memory'])
-      candidates.push({at:Math.max(stampMs(record.moments['water-record']),stampMs(record.moments['water-memory'])),priority:30,
+      storyCandidates.push({at:Math.max(stampMs(record.moments['water-record']),stampMs(record.moments['water-memory'])),priority:30,
         text:'Ta đã chừa một dòng dưới chuyện tấm bia. Hôm nào có thêm tên người sửa máng, ta sẽ ghi vào đó.'});
-    if(record)addSharedMilestones(candidates,state,lines);
-    return pickGreeting(candidates)||(record?lines.later:lines.first);
+    return pickGreeting(storyCandidates)||(record?sharedGreeting(state,lines)||lines.later:lines.first);
   }
   if(!record)return lines.first;
-  const candidates=[];
+  const storyCandidates=[];
   if(id==='market'&&record.moments['seed-keeping'])
-    candidates.push({at:stampMs(record.moments['seed-keeping']),priority:30,
+    storyCandidates.push({at:stampMs(record.moments['seed-keeping']),priority:30,
       text:'Hôm qua ta treo dấu ở vạt cây. Tới khi quả chín, ta sẽ mang giống về thôn.'});
-  addSharedMilestones(candidates,state,lines);
-  return pickGreeting(candidates)||lines.later;
+  return pickGreeting(storyCandidates)||sharedGreeting(state,lines)||lines.later;
 }

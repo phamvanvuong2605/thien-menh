@@ -249,7 +249,8 @@ test('lời chào của An và Lâm tiếp nối theo ký ức mới nhất, kh�
   assert.match(residentGreeting(a,'elder'),/ghé ghế đá/);
   a=runSteward(a,day2);
   assert.match(residentGreeting(a,'elder'),/ruộng mới gieo/);
-  assert.match(residentGreeting({...a,realm:{id:'qi',at:day3.toISOString()}},'elder'),/Luyện Khí/);
+  assert.match(residentGreeting({...a,realm:{id:'qi',at:day3.toISOString()}},'elder'),/ruộng mới gieo/);
+  assert.match(residentGreeting({...a,grants:{...a.grants,later:{type:'milestone',day:'2026-12-01',xp:10}}},'elder'),/ruộng mới gieo/);
 
   let b=runSteward(oldChronicle(),day1);
   assert.match(residentGreeting(b,'elder'),/ruộng mới gieo/);
@@ -272,13 +273,16 @@ test('lời chào của An và Lâm tiếp nối theo ký ức mới nhất, kh�
   m=at(m,{type:'encounterChoose',id:'herbs',node:'dew',choice:'report',site:'forest'},day1);
   m=at(m,{type:'encounterChoose',id:'herbs',node:'reporting',choice:'share',site:'market'},day1);
   assert.match(residentGreeting(m,'market'),/vạt cây/);
-  assert.match(residentGreeting({...m,realm:{id:'qi',at:day2.toISOString()}},'market'),/Luyện Khí/);
-  let mRealmFirst=focusAction(focusAtReview(traveler(),15),'focusConfirm',{id:'exploration-focus'},new Date(+day1+900001));
-  mRealmFirst={...mRealmFirst,realm:{id:'qi',at:day1.toISOString()}};
-  mRealmFirst=at(mRealmFirst,{type:'exploreDiscover',id:'herbs'},day2);
-  mRealmFirst=at(mRealmFirst,{type:'encounterChoose',id:'herbs',node:'dew',choice:'report',site:'forest'},day2);
-  mRealmFirst=at(mRealmFirst,{type:'encounterChoose',id:'herbs',node:'reporting',choice:'share',site:'market'},day2);
-  assert.match(residentGreeting(mRealmFirst,'market'),/vạt cây/);
-  assert.match(residentGreeting({...m,grants:{...m.grants,later:{type:'milestone',day:'2026-12-01',xp:10}}},'market'),/dài hơi/);
-  assert.match(residentGreeting({...m,grants:{...m.grants,sameDay:{type:'milestone',day:'2026-11-29',xp:10}}},'market'),/vạt cây/);
+  assert.match(residentGreeting({...m,realm:{id:'qi',at:day2.toISOString()}},'market'),/vạt cây/);
+  assert.match(residentGreeting({...m,grants:{...m.grants,later:{type:'milestone',day:'2026-12-01',xp:10}}},'market'),/vạt cây/);
+
+  for(const [id,milestonePattern] of [['elder',/cột mốc/],['market',/dài hơi/]]){
+    const met=at(traveler(),{type:'meetResident',id},day1);
+    const milestoneLater={...met,realm:{id:'qi',at:day1.toISOString()},grants:{...met.grants,later:{type:'milestone',day:'2026-11-30',xp:10}}};
+    assert.match(residentGreeting(milestoneLater,id),milestonePattern);
+    const realmLater={...met,realm:{id:'qi',at:day2.toISOString()},grants:{...met.grants,earlier:{type:'milestone',day:'2026-11-29',xp:10}}};
+    assert.match(residentGreeting(realmLater,id),/Luyện Khí/);
+    const sameDay={...met,realm:{id:'qi',at:day1.toISOString()},grants:{...met.grants,today:{type:'milestone',day:'2026-11-29',xp:10}}};
+    assert.match(residentGreeting(sameDay,id),/Luyện Khí/);
+  }
 });
