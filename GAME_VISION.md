@@ -79,6 +79,11 @@ Bốn giá trị dưới đây mô tả **điều người chơi nhận được
 - Cần giảm độ phức tạp mà người chơi phải ghi nhớ nhưng không nhận lại giá trị tương xứng. Không giảm số hệ thống chỉ vì chúng nhiều.
 - Giữ nguyên, đóng băng và loại bỏ là ba quyết định khác nhau. Một hệ thống chưa phát triển tiếp vẫn có thể đang có giá trị.
 
+**Thứ tự phát triển** *(chủ dự án quyết định ngày 09/12/2026)*
+
+- Chiến đấu **không bị đóng băng**. Mọi tuyến chiến đấu, gồm Kiếm, Pháp, Thể, ải theo lượt và Cốt đạo chiến đấu, vẫn là một phần của Thiên Mệnh và sẽ tiếp tục được phát triển.
+- Trước khi tiếp tục phát triển chiến đấu, cần **hoàn thiện các mặt Nhân sinh và cốt truyện** của Thiên Mệnh.
+
 **Đang phát triển**
 
 - Mục tiêu nên mở ra điều gì đó đáng tò mò trong thế giới, chứ không chỉ cộng điểm. Có một nguy cơ cần tránh: biến Thiên Mệnh thành ứng dụng quản lý mục tiêu được trang trí bằng phần thưởng tiên hiệp. Khi người chơi nhìn ra công thức (ví dụ "7 ngày liên tiếp thì có kỳ ngộ"), họ sẽ làm việc chỉ để lấy thưởng.
@@ -93,7 +98,7 @@ Bốn giá trị dưới đây mô tả **điều người chơi nhận được
 **Câu hỏi mở**
 
 - Thành quả ngoài đời nên nối với tiến trình cảnh giới bằng cách nào? Hiện các bậc Hậu kỳ và Viên mãn của Luyện Khí yêu cầu võ học Tiểu thành, mà thuần thục lại đến từ chiến đấu.
-- Về lâu dài, chiến đấu theo lượt và chiến đấu thời gian thực giữ vai trò gì? Hiện cả hai được **đóng băng mở rộng** trong khi chờ đánh giá. Chưa có quyết định giữ hay bỏ.
+- Về lâu dài, chiến đấu theo lượt và chiến đấu thời gian thực giữ vai trò gì? Chưa có quyết định giữ hay bỏ hệ nào.
 
 ## 4. Tu luyện thân và tu luyện tâm
 
