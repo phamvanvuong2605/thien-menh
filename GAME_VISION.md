@@ -104,6 +104,7 @@ Bốn giá trị dưới đây mô tả **điều người chơi nhận được
 - **Tu luyện tâm** thuộc về người chơi và không phải là một hệ thống chỉ số. Game tạo điều kiện cho nó qua câu chuyện, câu hỏi, lựa chọn và khoảng lặng, nhưng không đo lường nó.
 - Game và AI **không bao giờ tự xác nhận** rằng người chơi đã trưởng thành, đã giác ngộ hay đã thay đổi về mặt nội tâm. Không có thanh tiến độ của tâm, không có điểm số giác ngộ, không có lời phán "ngươi đã hiểu ra".
 - Những gì game ghi nhận chỉ là sự kiện: người chơi đã đọc một câu chuyện, đã chọn một lời cảm ngộ, đã dừng lại ở một nơi. Ý nghĩa của sự kiện đó với người chơi do chính họ tự hiểu.
+- Sự tự hiểu nằm **hoàn toàn ngoài cơ chế** của game *(chủ dự án quyết định ngày 09/12/2026)*: không tạo sức mạnh, không mở khả năng, không thành dấu do game tự sinh. Các hướng nghiên cứu xem sự tự hiểu là một nguồn sức mạnh (Chân Văn "biến hiểu mình thành tu vi", "Nghiệm → Nhãn quan" ở Lab01) không được đưa vào tầm nhìn. Lời người chơi tự khắc vẫn được lưu và trình bày lại theo mục 5.
 
 **Đang phát triển**
 
