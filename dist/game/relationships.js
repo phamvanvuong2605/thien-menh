@@ -1,4 +1,6 @@
 import {encounterResidents,relationshipMoments} from './content.js';
+import {learnedPath} from './cultivation-paths.js';
+import {learnedMethod} from './dao-state.js';
 
 export const returnedHermit=state=>state.chronicle?.events.stream?.node==='helped';
 export function markMeeting(chronicle,id,at,moment){
@@ -30,8 +32,17 @@ export function relationshipRank(record){
 
 export function residentGreeting(state,id){
   const story=state.chronicle?.events;
-  if(id==='forge'&&story?.ironforge?.node==='repaired')return 'Lưỡi Thanh Khê đã bén. Đừng siết tay khi thu kiếm. Cứ mang về đây nếu muốn hỏi chuyện người đã dùng nó.';
-  if(id==='forge'&&story?.rootblade?.node==='carried')return 'Khoan đặt kiếm xuống. Cho ta xem ba dấu lửa trên chuôi trước đã.';
+  if(id==='forge'){
+    if(story?.rootblade?.node==='carried'&&story?.ironforge?.node!=='repaired')
+      return 'Khoan đặt kiếm xuống. Cho ta xem ba dấu lửa trên chuôi trước đã.';
+    if(learnedPath(state,'body'))
+      return 'Hồi trẻ ta chỉ lo mài cho sắc lưỡi mà quên cân độ nặng ở chuôi. Giờ nhìn ngươi giữ thế bên đe, ta cũng nhớ lại mấy chuyện cũ trong xưởng.';
+    if(learnedMethod(state,'iron'))
+      return 'Bữa nay ngươi bước vào lò thấy bước chân chắc hơn trước. Than đang đỏ, có món đồ nào mẻ cứ đặt lên đe.';
+    if(story?.ironforge?.node==='repaired')
+      return 'Lưỡi Thanh Khê đã bén. Đừng siết tay khi thu kiếm. Cứ mang về đây nếu muốn hỏi chuyện người đã dùng nó.';
+    return '';
+  }
   if(id==='elder'&&story?.bridgeguide?.node==='spoken')return 'Hãy ghé ghế đá khi thấy mình cần nghỉ. Người đi xa đâu nhất thiết phải đi liền một mạch.';
   if(id==='elder'&&story?.injured?.node==='aided')return 'Ta đã thấy vết chân con sói vòng khỏi đường. Nó vẫn còn sức đi, kể ta nghe ngươi đã để lại thứ gì.';
   const lines=Object.hasOwn(encounterResidents,id)&&encounterResidents[id].village;

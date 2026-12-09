@@ -154,3 +154,37 @@ test('nhịp thu kiếm mở Lạc Diệp Trảm ở cấp 1 qua trải nghiệm
   assert.equal(character(learned).level,1);
   assert.deepEqual(decode(JSON.stringify(learned)).martial.learned,['leaf']);
 });
+
+test('đề xuất lời chào tiếp nối của Thợ rèn Đào sau Thiết Cốt Công và Thể đạo, vẫn ưu tiên kiếm mẻ chưa sửa',()=>{
+  const p=session();
+  const clearPatrol=ctx=>{
+    ctx.goal('Khởi đầu',1);
+    ctx.act('equip',{id:'sword'});
+    ctx.act('groveEnter',{expedition:true});
+    const battle=ctx.get().groveBattle.id;
+    ctx.act('groveFinish',{id:battle,outcome:'victory',enemies:['wolf','wraith']});
+    ctx.act('groveLeave',{id:battle});
+  };
+  p.discover('rootblade');
+  p.choose('rootblade','carry');
+  assert.match(residentGreeting(p.get(),'forge'),/ba dấu lửa/);
+  p.act('encounterOpen',{id:'ironforge',site:'forge'});
+  p.goal('Tích linh thạch',1);
+  p.choose('ironforge','repair','forge');
+  assert.match(residentGreeting(p.get(),'forge'),/Thanh Khê/);
+  clearPatrol(p);
+  p.act('daoLearn',{id:'iron'});
+  assert.match(residentGreeting(p.get(),'forge'),/Than đang đỏ/);
+  p.act('pathLearn',{id:'body',site:'forge'});
+  assert.match(residentGreeting(p.get(),'forge'),/chuyện cũ trong xưởng/);
+
+  const q=session();
+  clearPatrol(q);
+  q.act('meetResident',{id:'forge'});
+  q.act('daoLearn',{id:'iron'});
+  q.act('pathLearn',{id:'body',site:'forge'});
+  assert.match(residentGreeting(q.get(),'forge'),/chuyện cũ trong xưởng/);
+  q.discover('rootblade');
+  q.choose('rootblade','carry');
+  assert.match(residentGreeting(q.get(),'forge'),/ba dấu lửa/);
+});
