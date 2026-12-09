@@ -1,0 +1,502 @@
+// Điều phối chính của TL2 — Tây Lĩnh: Đường lên Huyền Độ Đàn.
+// Chỉ đọc đốm sáng từ bản lưu chính qua game/tay-linh/save-reader.js;
+// chỉ lưu Sổ dấu tích vào khóa riêng thien-menh.tay-linh qua game/huyen-do/relic-store.js.
+import {audioMixAt,segmentAt,ZONES} from '../../game/huyen-do/zones.js';
+import {inLookout,portalNear,routeInZone,stepInZone} from '../../game/huyen-do/navigation.js';
+import {nearestRelic,RELIC_RADIUS,RELICS,relicsInZone} from '../../game/huyen-do/relics.js';
+import {markRelicSeen,readBrowserRelicState,writeBrowserRelicState} from '../../game/huyen-do/relic-store.js';
+import {parseJourneyParams} from '../../game/huyen-do/params.js';
+import {generateMountainLights} from '../../game/tay-linh/lights.js';
+import {currentHour} from '../../game/tay-linh/params.js';
+import {readBrowserCompletedCount} from '../../game/tay-linh/save-reader.js';
+import {skyPaletteAt} from '../../game/tay-linh/sky.js';
+import {skies} from '../world/climate.js';
+import {createJourneyAudio} from './audio.js';
+import {createJourneyRenderer,loadJourneyImages} from './renderer.js';
+
+const $=id=>document.getElementById(id);
+const WALK_SPEED=195;
+
+function formatHour(h) {
+  const m=Math.floor(((h%24)+24)%24*60);
+  return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+}
+
+async function boot() {
+  const root=$('hd'),canvas=$('stage'),loadingEl=$('loading'),curtainEl=$('curtain');
+  const placeName=$('place-name'),placeSub=$('place-sub'),timePill=$('time-pill');
+  const altDot=$('alt-dot'),promptBtn=$('prompt-btn'),lookoutCaption=$('lookout-caption'),hintEl=$('hint');
+  const relicCard=$('relic-card'),relicPlace=$('relic-place'),relicTitle=$('relic-title'),relicText=$('relic-text');
+  const journalEl=$('journal'),journalBody=$('journal-body'),liveEl=$('live');
+
+  const journalBtn=document.querySelector('[data-action="journal"]');
+  const weatherBtn=document.querySelector('[data-toggle="weather"]');
+  const lightBtn=document.querySelector('[data-toggle="light"]');
+  const reducedBtn=document.querySelector('[data-toggle="reduced"]');
+  const soundBtn=document.querySelector('[data-toggle="sound"]');
+
+  const params=parseJourneyParams(window.location.search,new Date());
+  const completed=params.denOverride===null?readBrowserCompletedCount().count:params.denOverride;
+  const lights=generateMountainLights(completed);
+
+  const reducedMedia=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+  let osReduced=Boolean(reducedMedia?.matches);
+  let userReduced=params.reduced?true:null;
+  let lightMode=params.light;
+  let weather=params.weather;
+  let hour=params.hour;
+  const isReduced=()=>userReduced!==null?userReduced:osReduced;
+
+  let images;
+  try{
+    images=await loadJourneyImages();
+  }catch(err){
+    loadingEl.querySelector('p').textContent='Không tải được hình ảnh Tây Lĩnh.';
+    throw err;
+  }
+
+  const renderer=createJourneyRenderer(canvas,images);
+  const audio=createJourneyAudio();
+
+  const startZone=params.startZone;
+  const state={
+    zoneId:startZone,
+    player:{x:ZONES[startZone].spawn.x,y:ZONES[startZone].spawn.y,dir:{x:0,y:-1},stride:0,pose:'idle'},
+    path:[],
+    pendingAction:null, // {kind:'relic',id} | {kind:'portal',portal}
+    tapMarker:null,
+    seen:readBrowserRelicState(),
+    openRelicId:null,
+    journalOpen:false,
+    transitioning:false,
+    portalCooldown:0,
+    lookoutBlend:0,
+    keys:new Set(),
+    interacted:false,
+    time:0,
+    lastTs:0,
+    rafId:0,
+    deltas:[]
+  };
+
+  function syncModeUI() {
+    const red=isReduced();
+    root.dataset.light=String(lightMode);
+    root.dataset.reduced=String(red);
+    lightBtn.setAttribute('aria-pressed',String(lightMode));
+    reducedBtn.setAttribute('aria-pressed',String(red));
+    weatherBtn.setAttribute('aria-pressed',String(weather==='rain'||weather==='drizzle'));
+    renderer.setEnv({hour,weather,light:lightMode,reduced:red,lights});
+    renderer.resize(window.innerWidth,window.innerHeight,window.devicePixelRatio||1);
+    const pal=skyPaletteAt(hour);
+    const wLabel=skies[weather]?.label??'Trời quang';
+    timePill.innerHTML=`<b>${pal.phaseLabel}</b> · ${formatHour(hour)} · ${wLabel}`;
+  }
+
+  function syncPlaceUI() {
+    const seg=segmentAt(state.zoneId,state.player.y);
+    placeName.textContent=seg.name;
+    placeSub.textContent=seg.subtitle;
+    root.dataset.zone=state.zoneId;
+    // Cập nhật thước độ cao: 0% ở đỉnh (Mũi Kênh Tây), 100% ở chân (Thôn Khởi Nguyên)
+    let progress;
+    if(state.zoneId==='duong-len')progress=seg.elevation*.74;
+    else if(state.zoneId==='huyen-do-dan')progress=.86;
+    else progress=1;
+    altDot.style.top=`${(1-progress)*100}%`;
+  }
+
+  function syncModalAttr() {
+    root.dataset.modal=String(Boolean(state.openRelicId||state.journalOpen));
+  }
+
+  // ---------- Đọc dấu tích & Sổ dấu tích ----------
+  function openRelic(relic) {
+    if(!relic)return;
+    closeJournal(false);
+    state.openRelicId=relic.id;
+    if(!state.seen.has(relic.id)){
+      state.seen=markRelicSeen(state.seen,relic.id);
+      writeBrowserRelicState(state.seen);
+    }
+    relicPlace.textContent=relic.place;
+    relicTitle.textContent=relic.title;
+    relicText.textContent=relic.text;
+    relicCard.hidden=false;
+    syncModalAttr();
+    liveEl.textContent=`${relic.title}. ${relic.text}`;
+    relicTitle.focus({preventScroll:true});
+  }
+  function closeRelic(focusCanvas=false) {
+    if(!state.openRelicId)return;
+    state.openRelicId=null;
+    relicCard.hidden=true;
+    syncModalAttr();
+    if(focusCanvas)canvas.focus({preventScroll:true});
+  }
+
+  function renderJournal() {
+    const groups=[
+      {id:'duong-len',title:'Chặng I · Đường lên Tây Lĩnh'},
+      {id:'huyen-do-dan',title:'Chặng II · Huyền Độ Đàn'},
+      {id:'mui-kenh-tay',title:'Chặng III · Phía sau đền · Mũi Kênh Tây'}
+    ];
+    journalBody.innerHTML=groups.map(g=>{
+      const items=relicsInZone(g.id).map(r=>{
+        if(state.seen.has(r.id)){
+          return `<article class="journal-item"><h4>${r.title}</h4><small>${r.place}</small><p>${r.text}</p></article>`;
+        }
+        return `<div class="journal-item unseen" aria-label="Dấu tích chưa gặp tại ${r.place}">· · ·</div>`;
+      }).join('');
+      return `<section class="journal-group"><h3>${g.title}</h3>${items}</section>`;
+    }).join('');
+  }
+  function openJournal() {
+    closeRelic(false);
+    renderJournal();
+    state.journalOpen=true;
+    journalEl.hidden=false;
+    journalBtn.setAttribute('aria-expanded','true');
+    syncModalAttr();
+    $('journal-heading').focus({preventScroll:true});
+  }
+  function closeJournal(focusCanvas=false) {
+    if(!state.journalOpen)return;
+    state.journalOpen=false;
+    journalEl.hidden=true;
+    journalBtn.setAttribute('aria-expanded','false');
+    syncModalAttr();
+    if(focusCanvas)canvas.focus({preventScroll:true});
+  }
+
+  $('relic-close').addEventListener('click',()=>closeRelic(true));
+  $('journal-close').addEventListener('click',()=>closeJournal(true));
+  journalBtn.addEventListener('click',()=>state.journalOpen?closeJournal(true):openJournal());
+
+  // ---------- Chuyển cảnh giữa 3 vùng ----------
+  function enterPortal(portal) {
+    if(!portal||state.transitioning)return;
+    closeRelic(false);
+    closeJournal(false);
+    state.transitioning=true;
+    state.path=[];
+    state.pendingAction=null;
+    const swap=()=>{
+      state.zoneId=portal.targetZone;
+      state.player.x=portal.targetPos.x;
+      state.player.y=portal.targetPos.y;
+      state.player.pose='idle';
+      state.lookoutBlend=0;
+      state.portalCooldown=.9;
+      syncPlaceUI();
+      liveEl.textContent=`Đã tới ${ZONES[state.zoneId].name}.`;
+    };
+    if(isReduced()){
+      swap();
+      state.transitioning=false;
+      return;
+    }
+    curtainEl.classList.add('on');
+    window.setTimeout(()=>{
+      swap();
+      curtainEl.classList.remove('on');
+      window.setTimeout(()=>{state.transitioning=false;},280);
+    },260);
+  }
+
+  // ---------- Tương tác chạm / nhấp / bàn phím ----------
+  function handleTapWorld(clientX,clientY) {
+    if(state.transitioning||state.journalOpen)return;
+    if(state.openRelicId)closeRelic(false);
+    const rect=canvas.getBoundingClientRect();
+    const wpt=renderer.screenToWorld(clientX-rect.left,clientY-rect.top);
+    state.interacted=true;
+    hintEl.hidden=true;
+
+    // Nhấp trực tiếp vào một dấu tích?
+    const hitRelic=relicsInZone(state.zoneId).find(r=>Math.hypot(wpt.x-r.x,wpt.y-r.y)<=46);
+    if(hitRelic){
+      if(Math.hypot(state.player.x-hitRelic.x,state.player.y-hitRelic.y)<=RELIC_RADIUS){
+        openRelic(hitRelic);
+        return;
+      }
+      state.path=routeInZone(state.zoneId,state.player,{x:hitRelic.x,y:hitRelic.y});
+      state.pendingAction={kind:'relic',id:hitRelic.id};
+      state.tapMarker={x:hitRelic.x,y:hitRelic.y,at:state.time};
+      return;
+    }
+
+    // Nhấp trực tiếp vào cổng chuyển vùng?
+    const hitPortal=ZONES[state.zoneId].portals.find(p=>Math.hypot(wpt.x-p.x,wpt.y-p.y)<=p.r+28);
+    if(hitPortal){
+      if(Math.hypot(state.player.x-hitPortal.x,state.player.y-hitPortal.y)<=hitPortal.r+24){
+        enterPortal(hitPortal);
+        return;
+      }
+      state.path=routeInZone(state.zoneId,state.player,{x:hitPortal.x,y:hitPortal.y});
+      state.pendingAction={kind:'portal',portal:hitPortal};
+      state.tapMarker={x:hitPortal.x,y:hitPortal.y,at:state.time};
+      return;
+    }
+
+    state.pendingAction=null;
+    state.path=routeInZone(state.zoneId,state.player,wpt);
+    state.tapMarker={x:wpt.x,y:wpt.y,at:state.time};
+  }
+
+  let pointerDown=null;
+  canvas.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    pointerDown={x:e.clientX,y:e.clientY};
+  });
+  canvas.addEventListener('pointerup',e=>{
+    if(!pointerDown)return;
+    const moved=Math.hypot(e.clientX-pointerDown.x,e.clientY-pointerDown.y);
+    pointerDown=null;
+    if(moved<24)handleTapWorld(e.clientX,e.clientY);
+  });
+
+  function triggerContextAction() {
+    if(state.transitioning||state.journalOpen)return;
+    const nearR=nearestRelic(state.zoneId,state.player,RELIC_RADIUS);
+    if(nearR){openRelic(nearR);return;}
+    const nearP=portalNear(state.zoneId,state.player,24);
+    if(nearP)enterPortal(nearP);
+  }
+  promptBtn.addEventListener('click',triggerContextAction);
+
+  window.addEventListener('keydown',e=>{
+    const key=e.key.toLowerCase();
+    if(e.key==='Escape'){
+      if(state.openRelicId){e.preventDefault();closeRelic(true);}
+      else if(state.journalOpen){e.preventDefault();closeJournal(true);}
+      return;
+    }
+    if(key==='j'&&!e.ctrlKey&&!e.metaKey){
+      e.preventDefault();
+      state.journalOpen?closeJournal(true):openJournal();
+      return;
+    }
+    if(state.openRelicId||state.journalOpen)return;
+    if(key==='e'||(e.key==='Enter'&&document.activeElement===canvas)){
+      e.preventDefault();
+      triggerContextAction();
+      return;
+    }
+    if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(key)){
+      e.preventDefault();
+      state.keys.add(key);
+      state.path=[];
+      state.pendingAction=null;
+      state.interacted=true;
+      hintEl.hidden=true;
+    }
+  });
+  window.addEventListener('keyup',e=>state.keys.delete(e.key.toLowerCase()));
+  window.addEventListener('blur',()=>{state.keys=new Set();});
+
+  // ---------- Nút công cụ ----------
+  weatherBtn.addEventListener('click',()=>{
+    weather=(weather==='rain'||weather==='drizzle')?'clear':'rain';
+    syncModeUI();
+  });
+  lightBtn.addEventListener('click',()=>{
+    lightMode=!lightMode;
+    syncModeUI();
+  });
+  reducedBtn.addEventListener('click',()=>{
+    userReduced=!isReduced();
+    syncModeUI();
+  });
+  soundBtn.addEventListener('click',async()=>{
+    try{
+      if(audio.active){audio.disable();soundBtn.setAttribute('aria-pressed','false');}
+      else{await audio.enable();soundBtn.setAttribute('aria-pressed','true');}
+    }catch{soundBtn.setAttribute('aria-pressed','false');}
+  });
+
+  if(reducedMedia){
+    const onChange=e=>{osReduced=e.matches;if(userReduced===null)syncModeUI();};
+    if(reducedMedia.addEventListener)reducedMedia.addEventListener('change',onChange);
+    else if(reducedMedia.addListener)reducedMedia.addListener(onChange);
+  }
+
+  // ---------- Vòng lặp cập nhật ----------
+  function syncPrompt() {
+    if(state.openRelicId||state.journalOpen||state.transitioning){
+      promptBtn.hidden=true;
+      return;
+    }
+    const nearR=nearestRelic(state.zoneId,state.player,RELIC_RADIUS);
+    if(nearR){
+      const mark=state.seen.has(nearR.id)?'Đọc lại':'Đọc dấu tích';
+      promptBtn.textContent=`${mark} · ${nearR.title} [E]`;
+      promptBtn.hidden=false;
+      return;
+    }
+    const nearP=portalNear(state.zoneId,state.player,24);
+    if(nearP){
+      promptBtn.textContent=`${nearP.label} [E]`;
+      promptBtn.hidden=false;
+      return;
+    }
+    promptBtn.hidden=true;
+  }
+
+  function stepSimulation(dt) {
+    state.time+=dt;
+    if(state.portalCooldown>0)state.portalCooldown=Math.max(0,state.portalCooldown-dt);
+
+    let moved=false;
+    if(!state.transitioning&&!state.openRelicId&&!state.journalOpen){
+      const kx=Number(state.keys.has('d')||state.keys.has('arrowright'))-Number(state.keys.has('a')||state.keys.has('arrowleft'));
+      const ky=Number(state.keys.has('s')||state.keys.has('arrowdown'))-Number(state.keys.has('w')||state.keys.has('arrowup'));
+      if(kx||ky){
+        const next=stepInZone(state.zoneId,state.player,{x:kx,y:ky},WALK_SPEED*dt);
+        if(Math.hypot(next.x-state.player.x,next.y-state.player.y)>.2){
+          state.player.dir={x:kx,y:ky};
+          state.player.x=next.x;state.player.y=next.y;
+          moved=true;
+        }
+      }else if(state.path.length){
+        const target=state.path[0];
+        const dx=target.x-state.player.x,dy=target.y-state.player.y;
+        const dist=Math.hypot(dx,dy);
+        if(dist<=8){
+          state.path.shift();
+          if(!state.path.length&&state.pendingAction){
+            const act=state.pendingAction;state.pendingAction=null;
+            if(act.kind==='relic'){
+              const r=RELICS.find(it=>it.id===act.id);
+              if(r&&Math.hypot(state.player.x-r.x,state.player.y-r.y)<=RELIC_RADIUS+16)openRelic(r);
+            }else if(act.kind==='portal'){
+              if(Math.hypot(state.player.x-act.portal.x,state.player.y-act.portal.y)<=act.portal.r+32)enterPortal(act.portal);
+            }
+          }
+        }else{
+          const next=stepInZone(state.zoneId,state.player,{x:dx,y:dy},Math.min(dist,WALK_SPEED*dt));
+          if(Math.hypot(next.x-state.player.x,next.y-state.player.y)<.2){
+            state.path=[];state.pendingAction=null;
+          }else{
+            state.player.dir={x:dx,y:dy};
+            state.player.x=next.x;state.player.y=next.y;
+            moved=true;
+          }
+        }
+      }
+    }
+
+    if(moved){
+      state.player.pose='walk';
+      state.player.stride+=dt*8.4;
+      syncPlaceUI();
+      if(state.portalCooldown<=0){
+        const p=portalNear(state.zoneId,state.player,-10);
+        if(p)enterPortal(p);
+      }
+    }else{
+      state.player.pose='idle';
+      state.player.stride+=dt*.8;
+    }
+
+    // Khoảnh khắc lắng đọng ở Mũi Kênh Tây
+    const lookout=inLookout(state.zoneId,state.player);
+    const targetBlend=lookout?1:0;
+    if(isReduced())state.lookoutBlend=targetBlend;
+    else state.lookoutBlend+=(targetBlend-state.lookoutBlend)*Math.min(1,dt*1.3);
+    const showLookout=lookout&&state.lookoutBlend>.45&&!state.openRelicId&&!state.journalOpen;
+    lookoutCaption.hidden=!showLookout;
+    root.dataset.lookout=String(lookout);
+
+    syncPrompt();
+    audio.update(dt,audioMixAt(state.zoneId,state.player.y),weather);
+  }
+
+  function tick(ts) {
+    if(document.hidden){state.rafId=0;return;}
+    state.rafId=requestAnimationFrame(tick);
+    const rawDt=state.lastTs?(ts-state.lastTs)/1000:1/60;
+    state.lastTs=ts;
+    const dt=Math.min(.05,Math.max(0,rawDt));
+    if(rawDt>0&&rawDt<.2){
+      state.deltas.push(rawDt);
+      if(state.deltas.length>90)state.deltas.shift();
+    }
+    stepSimulation(dt);
+    renderer.drawScene({
+      zoneId:state.zoneId,
+      player:state.player,
+      seenSet:state.seen,
+      tapMarker:state.tapMarker,
+      lookoutBlend:state.lookoutBlend,
+      time:state.time
+    });
+  }
+
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){
+      if(state.rafId){cancelAnimationFrame(state.rafId);state.rafId=0;}
+      audio.suspend();
+    }else{
+      audio.resume();
+      state.lastTs=0;
+      if(!state.rafId)state.rafId=requestAnimationFrame(tick);
+    }
+  });
+  window.addEventListener('resize',()=>{
+    renderer.resize(window.innerWidth,window.innerHeight,window.devicePixelRatio||1);
+  });
+
+  if(params.hourOverride===null){
+    window.setInterval(()=>{
+      if(document.hidden)return;
+      hour=currentHour(new Date());
+      syncModeUI();
+    },30000);
+  }
+
+  syncModeUI();
+  syncPlaceUI();
+  renderer.drawScene({
+    zoneId:state.zoneId,player:state.player,seenSet:state.seen,tapMarker:null,lookoutBlend:0,time:0
+  });
+  loadingEl.hidden=true;
+
+  // Giao diện kiểm chứng đọc trạng thái & điều hướng kiểm thử (không ghi dữ liệu game chính).
+  window.__huyenDo={
+    get zone(){return state.zoneId;},
+    get x(){return Math.round(state.player.x);},
+    get y(){return Math.round(state.player.y);},
+    get segment(){return segmentAt(state.zoneId,state.player.y).id;},
+    get lookout(){return inLookout(state.zoneId,state.player);},
+    get lookoutBlend(){return Number(state.lookoutBlend.toFixed(2));},
+    get zoom(){return Number(renderer.cam.zoom.toFixed(2));},
+    get seenCount(){return state.seen.size;},
+    get totalRelics(){return RELICS.length;},
+    get openRelic(){return state.openRelicId;},
+    get journalOpen(){return state.journalOpen;},
+    get weather(){return weather;},
+    get hour(){return hour;},
+    get phase(){return renderer.palette.phaseId;},
+    get light(){return lightMode;},
+    get reduced(){return isReduced();},
+    get avgFps(){
+      if(!state.deltas.length)return 0;
+      return Math.round(state.deltas.length/state.deltas.reduce((a,b)=>a+b,0));
+    },
+    walkTo(x,y){
+      state.path=routeInZone(state.zoneId,state.player,{x,y});
+      state.pendingAction=null;
+    },
+    teleport(zoneId,x,y){
+      if(!ZONES[zoneId])return;
+      state.zoneId=zoneId;state.player.x=x;state.player.y=y;state.path=[];state.pendingAction=null;
+      syncPlaceUI();
+    },
+    interact(){triggerContextAction();}
+  };
+
+  state.rafId=requestAnimationFrame(tick);
+}
+
+boot();
