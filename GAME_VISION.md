@@ -13,7 +13,7 @@ Phần này dành cho mọi người và mọi trợ lý AI tham gia phát tri�
 - Mọi thay đổi cơ chế và mọi quyết định sản phẩm quan trọng đều cần chủ dự án phê duyệt, dù đề xuất đến từ Claude, Gemini, ChatGPT hay bất kỳ trợ lý nào khác.
 - AI tham gia dự án không tự trả lời các **câu hỏi mở**. Khi một công việc chạm tới câu hỏi mở, AI ghi lại đề xuất kèm lý do rồi chờ chủ dự án quyết định.
 - AI không tự sáng tác tiểu sử, tính cách hay cốt truyện cho các nhân vật chưa được chủ dự án mô tả để lấp chỗ trống trong tài liệu.
-- Chỉ chủ dự án được nâng một mục từ *Đang phát triển* hoặc *Câu hỏi mở* lên *Đã thống nhất*.
+- Chỉ chủ dự án có quyền chuyển một nội dung sang trạng thái *Đã thống nhất*. AI chỉ được đề xuất và phản biện.
 
 **Ba mức độ trong tài liệu**
 
@@ -111,12 +111,12 @@ Thiên Mệnh có bốn giá trị ngang hàng. Không giá trị nào là phư�
 ```
 
 - Tu luyện thân và tu luyện tâm bổ trợ nhau, để không phải mọi tiến trình đều phụ thuộc vào chiến đấu.
-- Game hiện có hai yếu tố gần với tu luyện tâm: lời cảm ngộ lúc Ngộ Linh (Sức mạnh, Tri thức, Tự do, Hòa hợp) và chỉ số Tâm cảnh. Tâm cảnh hiện là một chỉ số góp tối đa 18 tu vi, nên cần được xem xét lại dưới nguyên tắc ở trên: một chỉ số của nhân vật không được hiểu là thước đo nội tâm của người chơi.
+- Game hiện có hai yếu tố gần với tu luyện tâm: lời cảm ngộ lúc Ngộ Linh (Sức mạnh, Tri thức, Tự do, Hòa hợp) và chỉ số Tâm cảnh. Tâm cảnh hiện là chỉ số của nhân vật, góp tối đa 18 tu vi. Vai trò của chỉ số này cần được nghiên cứu trong mối liên hệ với các nguyên tắc ở trên. Tài liệu không mặc định Tâm cảnh phải được giữ nguyên, thay đổi hay loại bỏ.
 
 **Câu hỏi mở**
 
 - Tu luyện tâm hiện diện trong game qua những hình thức nào?
-- Tâm cảnh nên giữ vai trò gì: chỉ số của nhân vật, dấu vết của các lựa chọn, hay một điều khác?
+- Tâm cảnh hiện đang mang lại trải nghiệm gì cho người chơi, và vai trò của nó liên quan thế nào tới tu luyện tâm?
 
 ## 5. Kể chuyện, chiêm nghiệm và ký ức thế giới
 
@@ -149,17 +149,27 @@ Thiên Mệnh có bốn giá trị ngang hàng. Không giá trị nào là phư�
 - Thế giới không phải tập hợp những nhân vật chuyên đưa lời khuyên. Những cuộc gặp gợi suy ngẫm có giá trị chính vì chúng hiếm và đến đúng lúc.
 - Khi NPC chạm tới chiêm nghiệm, họ kể chuyện và đặt câu hỏi, không áp đặt bài học.
 
-### Hai kiểu chiêm nghiệm
+### Mô hình chiêm nghiệm kết hợp
+
+**Đã thống nhất**
+
+Thiên Mệnh kết hợp hai kiểu chiêm nghiệm: người chơi tự nhìn lại mình, và thế giới giúp người chơi thấy những góc nhìn khác qua câu chuyện và hội ngộ. Mô hình gồm ba bước:
+
+1. **Thế giới mở lời** bằng một câu chuyện hoặc một câu hỏi.
+2. **Người chơi tự chiêm nghiệm** trong không gian riêng của mình, hoặc chọn im lặng.
+3. **Game chỉ ghi nhớ sự kiện đã xảy ra**, không ghi nhớ nội dung suy nghĩ của người chơi.
 
 **Đang phát triển**
 
-- Có hai kiểu chiêm nghiệm: người chơi tự nhìn lại mình, và thế giới giúp người chơi thấy những góc nhìn khác qua câu chuyện và hội ngộ. Một hướng kết hợp đang được cân nhắc: thế giới mở lời bằng một câu chuyện hay một câu hỏi, người chơi tự trả lời trong không gian riêng, và game chỉ ghi nhớ rằng họ đã dừng lại.
 - Những lúc chững lại hay vắng mặt cũng có thể trở thành một phần của câu chuyện thay vì bị im lặng bỏ qua, trong giới hạn ở mục 7.
 
-**Câu hỏi mở**
+**Câu hỏi mở về cách triển khai mô hình**
 
-- Chủ dự án nghiêng về kiểu chiêm nghiệm nào, hay kết hợp cả hai?
-- Kỳ ngộ và hội ngộ xuất hiện theo điều kiện nào để tự nhiên, không thành công thức máy móc?
+- Không gian riêng để người chơi chiêm nghiệm có hình thức nào, và có liên quan tới nhật ký cá nhân hiện có không?
+- Thế giới mở lời vào những thời điểm nào để tự nhiên, không thành công thức máy móc?
+- Sự kiện chiêm nghiệm được ghi nhớ ở đâu và ở mức độ nào (Thiên Địa Ký, ký ức NPC, hay cả hai)?
+- Quyền im lặng được thể hiện thế nào trong luồng trải nghiệm để người chơi thấy rõ mình có thể bỏ qua?
+- Kỳ ngộ và hội ngộ nói chung xuất hiện theo điều kiện nào?
 - Ký ức NPC tiếp nối ở mức độ nào và dưới hình thức nào?
 
 ## 6. Nhân vật: Tạ Vân, Lão Ông và Tiểu Duyên
@@ -196,7 +206,7 @@ Thiên Mệnh có bốn giá trị ngang hàng. Không giá trị nào là phư�
 - Game có thể nhận biết **nhịp hành trình** qua dữ liệu hoạt động cần thiết mà người chơi đã chủ động ghi nhận: mục tiêu đã tạo hoặc hoàn thành, phiên tập trung đã xác nhận, lựa chọn trong game, thời điểm quay lại.
 - Game **không suy diễn cảm xúc, động cơ hay suy nghĩ** từ dữ liệu đó. Ví dụ, game có thể biết người chơi vắng mặt mười bốn ngày, nhưng không kết luận họ đã chán nản, lười biếng hay gặp khó khăn.
 - Phản hồi của thế giới dựa trên **điều đã xảy ra**, không dựa trên phỏng đoán về **con người** của người chơi.
-- Chỉ dùng dữ liệu cần thiết cho trải nghiệm. Không thu thập thêm để phục vụ cá nhân hóa.
+- Chỉ sử dụng dữ liệu hoạt động thực sự cần thiết và phù hợp với mục đích đã xác định. Không mở rộng thu thập dữ liệu cá nhân không cần thiết.
 
 ## 8. Bốn câu hỏi suy xét tính năng mới
 
