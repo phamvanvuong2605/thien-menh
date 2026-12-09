@@ -155,7 +155,7 @@ test('nhịp thu kiếm mở Lạc Diệp Trảm ở cấp 1 qua trải nghiệm
   assert.deepEqual(decode(JSON.stringify(learned)).martial.learned,['leaf']);
 });
 
-test('đề xuất lời chào tiếp nối của Thợ rèn Đào sau Thiết Cốt Công và Thể đạo, vẫn ưu tiên kiếm mẻ chưa sửa',()=>{
+test('lời chào tiếp nối của Thợ rèn Đào theo thứ tự ưu tiên kiếm mẻ > Thể đạo > Thiết Cốt Công > Thanh Khê',()=>{
   const p=session();
   const clearPatrol=ctx=>{
     ctx.goal('Khởi đầu',1);
@@ -165,12 +165,15 @@ test('đề xuất lời chào tiếp nối của Thợ rèn Đào sau Thiết C
     ctx.act('groveFinish',{id:battle,outcome:'victory',enemies:['wolf','wraith']});
     ctx.act('groveLeave',{id:battle});
   };
+  assert.equal(residentGreeting(p.get(),'forge'),'');
   p.discover('rootblade');
-  p.choose('rootblade','carry');
+  p.choose('rootblade','leave');
+  assert.equal(residentGreeting(p.get(),'forge'),'');
+  p.choose('rootblade','carry','forest',later);
   assert.match(residentGreeting(p.get(),'forge'),/ba dấu lửa/);
-  p.act('encounterOpen',{id:'ironforge',site:'forge'});
+  p.act('encounterOpen',{id:'ironforge',site:'forge'},later);
   p.goal('Tích linh thạch',1);
-  p.choose('ironforge','repair','forge');
+  p.choose('ironforge','repair','forge',tomorrow);
   assert.match(residentGreeting(p.get(),'forge'),/Thanh Khê/);
   clearPatrol(p);
   p.act('daoLearn',{id:'iron'});
