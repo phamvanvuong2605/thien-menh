@@ -1,13 +1,25 @@
 # Tầm nhìn Thiên Mệnh
 
-> **Bản khung, chờ chủ dự án duyệt.** Đây là tài liệu định hướng dài hạn. Nó không phải tài liệu kỹ thuật, không phải danh sách tính năng của phiên bản nào, và không phải giấy phép triển khai.
->
-> Mỗi mục ghi rõ mức độ:
-> - **Đã thống nhất**: nguyên tắc chủ dự án đã đồng ý.
-> - **Đang phát triển**: hướng đi đang được tìm hiểu, chưa phải quyết định.
-> - **Câu hỏi mở**: chưa có kết luận. Không ai, kể cả AI tham gia dự án, được tự trả lời thay chủ dự án.
->
-> Tầm nhìn ban đầu được lưu tại [docs/history/GAME_VISION_0.3.3.md](docs/history/GAME_VISION_0.3.3.md).
+> **Bản khung, chờ chủ dự án duyệt.** Tầm nhìn ban đầu được lưu tại [docs/history/GAME_VISION_0.3.3.md](docs/history/GAME_VISION_0.3.3.md).
+
+## Cách dùng tài liệu này
+
+Phần này dành cho mọi người và mọi trợ lý AI tham gia phát triển Thiên Mệnh. Nó quy định cách đọc và sử dụng tài liệu. Nó không thuộc tầm nhìn sản phẩm.
+
+**Tầm nhìn không phải là giấy phép triển khai.**
+
+- Đây là la bàn định hướng dài hạn. Tài liệu không phải đặc tả kỹ thuật, không phải danh sách tính năng của phiên bản nào, và không phải danh sách yêu cầu chờ thực hiện.
+- Không được tự động chuyển bất kỳ đoạn nào trong tài liệu thành thay đổi cơ chế, chỉ số, bản lưu, cân bằng hay tài sản.
+- Mọi thay đổi cơ chế và mọi quyết định sản phẩm quan trọng đều cần chủ dự án phê duyệt, dù đề xuất đến từ Claude, Gemini, ChatGPT hay bất kỳ trợ lý nào khác.
+- AI tham gia dự án không tự trả lời các **câu hỏi mở**. Khi một công việc chạm tới câu hỏi mở, AI ghi lại đề xuất kèm lý do rồi chờ chủ dự án quyết định.
+- AI không tự sáng tác tiểu sử, tính cách hay cốt truyện cho các nhân vật chưa được chủ dự án mô tả để lấp chỗ trống trong tài liệu.
+- Chỉ chủ dự án được nâng một mục từ *Đang phát triển* hoặc *Câu hỏi mở* lên *Đã thống nhất*.
+
+**Ba mức độ trong tài liệu**
+
+- **Đã thống nhất**: nguyên tắc chủ dự án đã đồng ý.
+- **Đang phát triển**: hướng đi đang được tìm hiểu, chưa phải quyết định.
+- **Câu hỏi mở**: chưa có kết luận.
 
 ## 1. Bản chất và triết lý
 
@@ -15,8 +27,13 @@
 
 - Thiên Mệnh là Life RPG tiên hiệp trên Web. Hành trình trong game bắt nguồn từ những việc người chơi tự chọn và thực sự làm ngoài đời.
 - Thứ làm nên Thiên Mệnh là **cây cầu** giữa đời thực và nhân vật. Riêng phần quản lý mục tiêu hay riêng thế giới tiên hiệp đều chưa đủ.
-- Người chơi tự chọn nhịp hành trình. Có thể nghỉ, có thể quay lại. Việc tạm dừng không bị coi là thất bại.
 - Nguyên tắc dẫn đường: **Đừng chỉ khiến người chơi mạnh hơn. Hãy khiến hành trình của họ trở nên đáng nhớ hơn.**
+
+**Tự do trong hành trình**
+
+- Người chơi tự chọn nhịp hành trình. Họ có thể đi nhanh, đi chậm, dừng lại hoặc rời đi một thời gian.
+- Dừng lại và quay về không phải là thất bại. Game không trừng phạt sự vắng mặt, không làm người chơi thấy có lỗi, và không biến việc quay lại thành món nợ phải trả.
+- Thế giới không đứng im chờ người chơi, nhưng cũng không bỏ rơi họ. Khi người chơi trở lại, câu chuyện vẫn có thể tiếp nối từ những gì đã thực sự xảy ra.
 
 **Đang phát triển**
 
@@ -26,14 +43,17 @@
 
 **Đã thống nhất**
 
-| Giá trị | Ý nghĩa | Vai trò |
-| --- | --- | --- |
-| **Trưởng thành** | Nỗ lực ngoài đời được phản ánh qua sự thay đổi của nhân vật. | Cho thấy hành trình có tiến triển. |
-| **Khám phá** | Thế giới luôn còn địa điểm, con người và câu chuyện chưa biết. | Khiến người chơi muốn biết điều gì đang chờ. |
-| **Đồng hành** | Có những nhân vật đáng nhớ và mối quan hệ, nên người chơi không đơn độc. | Làm thế giới có cảm xúc. |
-| **Chiêm nghiệm** | Có những khoảnh khắc dừng lại, nhìn lại điều đã trải qua và điều mình thực sự mong muốn. | Cho trải nghiệm chiều sâu và ý nghĩa riêng. |
+Thiên Mệnh có bốn giá trị ngang hàng. Không giá trị nào là phương tiện để đạt giá trị khác, và không giá trị nào là phần trang trí thêm.
 
-Ba giá trị đầu khiến người chơi quay lại. Giá trị thứ tư khiến họ nhớ về hành trình.
+| Giá trị | Ý nghĩa | Người chơi nhận được |
+| --- | --- | --- |
+| **Trưởng thành** | Nỗ lực ngoài đời được phản ánh qua sự thay đổi của nhân vật. | Cảm nhận rằng thời gian và công sức mình bỏ ra có ý nghĩa. |
+| **Khám phá** | Thế giới luôn còn địa điểm, con người và câu chuyện chưa biết. | Sự tò mò về điều đang chờ phía trước. |
+| **Đồng hành** | Có những nhân vật đáng nhớ và mối quan hệ, nên người chơi không đơn độc. | Một thế giới có sự sống và cảm xúc. |
+| **Chiêm nghiệm** | Có những khoảng lặng để nhìn lại điều đã trải qua, những lựa chọn đã đưa ra và điều mình thực sự mong muốn. | Chiều sâu và ý nghĩa riêng của hành trình. |
+
+- Mỗi giá trị đều có thể là lý do để người chơi mở Thiên Mệnh, và đều có thể là điều họ còn nhớ rất lâu sau đó.
+- Bốn giá trị đan vào nhau: một cuộc hội ngộ có thể vừa là khám phá vừa là đồng hành; một bước trưởng thành có thể mở ra khoảnh khắc chiêm nghiệm. Nhưng mỗi giá trị vẫn đứng được một mình. Một trải nghiệm chỉ phục vụ chiêm nghiệm đã là trải nghiệm đầy đủ.
 
 ## 3. Đời thực và thế giới trò chơi
 
@@ -66,6 +86,10 @@ Ba giá trị đầu khiến người chơi quay lại. Giá trị thứ tư khi
 **Đã thống nhất**
 
 - Trong tinh thần tiên hiệp, tu luyện không chỉ là tích lũy linh lực, nâng cảnh giới hay học võ học. Đó còn là quá trình nhận thức, rèn tâm tính, đối diện giới hạn của bản thân và tìm con đường mình muốn theo.
+- **Tu luyện thân** thuộc về nhân vật và có thể đo đếm: năng lực, cảnh giới, võ học, thành quả.
+- **Tu luyện tâm** thuộc về người chơi và không phải là một hệ thống chỉ số. Game tạo điều kiện cho nó qua câu chuyện, câu hỏi, lựa chọn và khoảng lặng, nhưng không đo lường nó.
+- Game và AI **không bao giờ tự xác nhận** rằng người chơi đã trưởng thành, đã giác ngộ hay đã thay đổi về mặt nội tâm. Không có thanh tiến độ của tâm, không có điểm số giác ngộ, không có lời phán "ngươi đã hiểu ra".
+- Những gì game ghi nhận chỉ là sự kiện: người chơi đã đọc một câu chuyện, đã chọn một lời cảm ngộ, đã dừng lại ở một nơi. Ý nghĩa của sự kiện đó với người chơi do chính họ tự hiểu.
 
 **Đang phát triển**
 
@@ -79,6 +103,7 @@ Ba giá trị đầu khiến người chơi quay lại. Giá trị thứ tư khi
   Tu luyện thân                     Tu luyện tâm
   Năng lực, cảnh giới,              Cảm ngộ, lựa chọn,
   võ học, thành quả                 chiêm nghiệm, nhận thức
+  (nhân vật, đo được)               (người chơi, không đo)
                 ↘                      ↙
   Thế giới: Kỳ ngộ · Nhân duyên · Truyền thừa · Câu chuyện chưa khám phá
                          ↓
@@ -86,26 +111,50 @@ Ba giá trị đầu khiến người chơi quay lại. Giá trị thứ tư khi
 ```
 
 - Tu luyện thân và tu luyện tâm bổ trợ nhau, để không phải mọi tiến trình đều phụ thuộc vào chiến đấu.
-- Hạt giống của tu luyện tâm đã có trong game. Đó là lời cảm ngộ lúc Ngộ Linh (Sức mạnh, Tri thức, Tự do, Hòa hợp) và Tâm cảnh. Hiện Tâm cảnh chỉ góp tối đa 18 tu vi, còn lời cảm ngộ chỉ xuất hiện một lần.
+- Game hiện có hai yếu tố gần với tu luyện tâm: lời cảm ngộ lúc Ngộ Linh (Sức mạnh, Tri thức, Tự do, Hòa hợp) và chỉ số Tâm cảnh. Tâm cảnh hiện là một chỉ số góp tối đa 18 tu vi, nên cần được xem xét lại dưới nguyên tắc ở trên: một chỉ số của nhân vật không được hiểu là thước đo nội tâm của người chơi.
 
 **Câu hỏi mở**
 
-- Tu luyện tâm vận hành bằng cơ chế cụ thể nào? Có cần một thước đo riêng không, hay nên để nó tồn tại qua câu chuyện và ký ức thay vì qua chỉ số?
+- Tu luyện tâm hiện diện trong game qua những hình thức nào?
+- Tâm cảnh nên giữ vai trò gì: chỉ số của nhân vật, dấu vết của các lựa chọn, hay một điều khác?
 
 ## 5. Kể chuyện, chiêm nghiệm và ký ức thế giới
+
+### Phần thưởng và ký ức
 
 **Đã thống nhất**
 
 - Một trải nghiệm kể chuyện có thể thành công mà không cần phần thưởng chỉ số. Một cuộc trò chuyện người chơi nhớ rất lâu là kết quả có giá trị.
-- **Không có phần thưởng không có nghĩa là không để lại dấu vết.** Thế giới ghi nhớ sự kiện đã xảy ra (ví dụ một dòng trong Thiên Địa Ký) và ký ức NPC có thể tiếp nối.
-- Một câu chuyện có thể chỉ xuất hiện một lần, nhưng hệ quả kể chuyện của nó có thể được nhắc lại về sau.
-- NPC kể chuyện và đặt câu hỏi. NPC không áp đặt bài học.
-- Nguyên tắc "mỗi hiệu ứng hoặc chỉ số mới cần có công dụng thấy được khi chơi" trong [PROJECT_RULES.md](PROJECT_RULES.md) áp dụng cho cơ chế. Trải nghiệm kể chuyện và chiêm nghiệm không cần chứng minh giá trị bằng chỉ số, và không được "tối ưu" thành nơi phát thưởng.
+- **Phần thưởng** là thứ người chơi *sở hữu*: EXP, vật phẩm, kỹ năng, cảnh giới. **Ký ức** là thứ người chơi *đã trải qua* và thế giới cùng ghi nhớ: một cuộc gặp, một lựa chọn, một lời hứa, một câu chuyện được kể.
+- Không có phần thưởng không có nghĩa là không để lại dấu vết. Một cuộc gặp không trao gì vẫn có thể là sự kiện quan trọng, được Thiên Địa Ký và mối quan hệ NPC lưu giữ, tiếp nối.
+
+**Ý nghĩa của sự tiếp nối**
+
+- Khi thế giới nhớ, người chơi biết rằng khoảnh khắc mình dừng lại là có thật và có hệ quả. Nếu không có sự tiếp nối, một cuộc trò chuyện dễ trôi qua như một hộp thoại bị bỏ qua.
+- Một câu chuyện có thể chỉ xuất hiện một lần, nhưng hệ quả kể chuyện của nó có thể được nhắc lại về sau: một NPC nhắc tới, một nơi cũ đổi khác, một câu hỏi được hỏi lại.
+- Sự tiếp nối làm cho hành trình thành một câu chuyện liền mạch thay vì một chuỗi phần thưởng rời rạc.
+
+**Nguồn gốc của ký ức**
+
+- Ký ức thế giới chỉ được hình thành từ **sự kiện thực sự đã xảy ra** trong hành trình: một lựa chọn đã ghi, một cuộc gặp đã diễn ra, một mục tiêu đã được ghi nhận.
+- Thế giới không bịa ra quá khứ người chơi chưa trải qua, và không gán cho người chơi cảm xúc hay ý nghĩ họ chưa bày tỏ.
+- Thế giới ghi nhớ **sự kiện**, không ghi nhớ **suy nghĩ**. Một NPC có thể nhớ rằng người chơi đã nghe câu chuyện bên hồ, nhưng không "biết" người chơi đã nghĩ gì về nó.
+- Nguyên tắc "mỗi hiệu ứng hoặc chỉ số mới cần có công dụng thấy được khi chơi" trong [PROJECT_RULES.md](PROJECT_RULES.md) áp dụng cho cơ chế. Trải nghiệm kể chuyện và ký ức không cần chứng minh giá trị bằng chỉ số, và không được "tối ưu" thành nơi phát thưởng.
+
+### Nhân vật và lời khuyên
+
+**Đã thống nhất**
+
+- Không phải cuộc gặp NPC nào cũng mang tính triết lý. Thế giới Thiên Mệnh có thợ rèn lo việc rèn, thương nhân lo việc buôn, người giữ nước lo dòng nước. Phần lớn cuộc gặp là đời sống, công việc, chuyện làng, chuyện đường.
+- Thế giới không phải tập hợp những nhân vật chuyên đưa lời khuyên. Những cuộc gặp gợi suy ngẫm có giá trị chính vì chúng hiếm và đến đúng lúc.
+- Khi NPC chạm tới chiêm nghiệm, họ kể chuyện và đặt câu hỏi, không áp đặt bài học.
+
+### Hai kiểu chiêm nghiệm
 
 **Đang phát triển**
 
 - Có hai kiểu chiêm nghiệm: người chơi tự nhìn lại mình, và thế giới giúp người chơi thấy những góc nhìn khác qua câu chuyện và hội ngộ. Một hướng kết hợp đang được cân nhắc: thế giới mở lời bằng một câu chuyện hay một câu hỏi, người chơi tự trả lời trong không gian riêng, và game chỉ ghi nhớ rằng họ đã dừng lại.
-- Thế giới không đọc được suy nghĩ của người chơi, nhưng có thể nhận ra **nhịp hành trình**: quay lại sau thời gian vắng, kiên trì một việc lâu dài, vừa xong một chặng. Những lúc chững lại cũng có thể trở thành một phần của câu chuyện thay vì bị im lặng bỏ qua.
+- Những lúc chững lại hay vắng mặt cũng có thể trở thành một phần của câu chuyện thay vì bị im lặng bỏ qua, trong giới hạn ở mục 7.
 
 **Câu hỏi mở**
 
@@ -123,37 +172,46 @@ Ba giá trị đầu khiến người chơi quay lại. Giá trị thứ tư khi
 
 - **Lão Ông**: hình mẫu người kể chuyện. Ông kể một câu chuyện, đặt một câu hỏi rồi để người chơi tự tìm câu trả lời. Ông không phải nhân vật chuyên đưa lời khuyên. Hình ảnh tham khảo: một lão nhân ngồi bên hồ kể về người dành nhiều năm theo đuổi một thanh kiếm, để cuối cùng nhận ra điều mình tìm không nằm ở thanh kiếm.
 - **Tiểu Duyên**: ý tưởng đã được nhắc tới trong các buổi thảo luận trước, nhưng chưa có mô tả trong repo. *Chủ dự án bổ sung.*
+- Lão Ông và Tiểu Duyên cần được phát triển qua quá trình sáng tạo riêng, không điền vội cho đủ cấu trúc tài liệu.
 
 **Câu hỏi mở**
 
 - Quan hệ giữa Tạ Vân, Lão Ông và Tiểu Duyên là gì? Họ là ba nhân vật riêng, hay một người là hình thái khác của người kia?
 
-## 7. Quyền riêng tư, quyền im lặng và giới hạn suy diễn của AI
+## 7. Quyền riêng tư, quyền im lặng và giới hạn cá nhân hóa
 
 **Đã thống nhất**
+
+**Nhật ký và nội dung riêng tư**
 
 - Nhật ký cá nhân thuộc về người chơi. Game **tuyệt đối không** đọc, đánh giá hoặc suy diễn nội dung nhật ký.
-- Người chơi có quyền im lặng: bỏ qua, không trả lời, rời cuộc trò chuyện. Lựa chọn đó không bị phạt và game không ghi lại nội dung suy nghĩ của họ.
 - Thiên Mệnh không tự nhận mình hiểu người chơi hơn chính họ. Game tạo không gian, câu chuyện và câu hỏi để người chơi tự khám phá bản thân.
-- Thế giới chỉ phản ứng với những gì người chơi đã chủ động ghi nhận (mục tiêu, phiên tập trung, lựa chọn trong game) và nhịp hành trình suy ra từ chúng. Không phản ứng với nội dung riêng tư.
 
-**Nguyên tắc vận hành dự án**
+**Quyền im lặng**
 
-- Tài liệu này là la bàn, không phải giấy phép triển khai. Mọi thay đổi cơ chế và quyết định sản phẩm quan trọng đều cần chủ dự án phê duyệt, dù đề xuất đến từ Claude, Gemini, ChatGPT hay bất kỳ trợ lý nào khác.
-- AI tham gia dự án không tự kết luận các câu hỏi mở trong tài liệu này. Khi gặp câu hỏi mở, ghi lại đề xuất và chờ chủ dự án quyết định.
+- Người chơi có quyền im lặng: bỏ qua, không trả lời, rời cuộc trò chuyện. Lựa chọn đó không bị phạt và game không ghi lại nội dung suy nghĩ của họ.
 
-## 8. Bốn câu hỏi sàng lọc tính năng mới
+**Giới hạn cá nhân hóa**
+
+- Game có thể nhận biết **nhịp hành trình** qua dữ liệu hoạt động cần thiết mà người chơi đã chủ động ghi nhận: mục tiêu đã tạo hoặc hoàn thành, phiên tập trung đã xác nhận, lựa chọn trong game, thời điểm quay lại.
+- Game **không suy diễn cảm xúc, động cơ hay suy nghĩ** từ dữ liệu đó. Ví dụ, game có thể biết người chơi vắng mặt mười bốn ngày, nhưng không kết luận họ đã chán nản, lười biếng hay gặp khó khăn.
+- Phản hồi của thế giới dựa trên **điều đã xảy ra**, không dựa trên phỏng đoán về **con người** của người chơi.
+- Chỉ dùng dữ liệu cần thiết cho trải nghiệm. Không thu thập thêm để phục vụ cá nhân hóa.
+
+## 8. Bốn câu hỏi suy xét tính năng mới
 
 **Đã thống nhất**
 
-Mỗi tính năng mới được đặt trước bốn câu hỏi:
+Khi cân nhắc một tính năng mới, hãy suy nghĩ qua bốn câu hỏi:
 
 1. Nó có giúp người chơi nhận ra sự trưởng thành của bản thân không? *(Trưởng thành)*
 2. Nó có tạo ra điều gì đáng tò mò trong thế giới Thiên Mệnh không? *(Khám phá)*
 3. Nó có làm sâu thêm sự gắn bó với nhân vật hoặc thế giới không? *(Đồng hành)*
 4. Nó có mở ra cơ hội để người chơi suy ngẫm về chính mình không? *(Chiêm nghiệm)*
 
-Không phải tính năng nào cũng cần đáp ứng cả bốn. Nhưng nếu một hệ thống chỉ làm tăng số liệu mà không góp đáng kể vào giá trị nào, cần cân nhắc rất kỹ.
+- Đây là **công cụ suy xét**, không phải hệ thống chấm điểm và không phải điều kiện bắt buộc. Không đếm số câu "có" để quyết định.
+- Một tính năng tốt có thể chỉ chạm tới một giá trị, và chạm sâu.
+- Nếu một hệ thống chỉ làm tăng số liệu mà không góp đáng kể vào giá trị nào, đó là tín hiệu cần cân nhắc thêm. Quyết định cuối cùng thuộc về chủ dự án.
 
 ---
 
