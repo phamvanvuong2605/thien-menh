@@ -152,7 +152,14 @@ Bốn giá trị dưới đây mô tả **điều người chơi nhận được
 
 - Ký ức thế giới chỉ được hình thành từ **sự kiện thực sự đã xảy ra** trong hành trình: một lựa chọn đã ghi, một cuộc gặp đã diễn ra, một mục tiêu đã được ghi nhận.
 - Thế giới không bịa ra quá khứ người chơi chưa trải qua, và không gán cho người chơi cảm xúc hay ý nghĩ họ chưa bày tỏ.
-- Thế giới ghi nhớ **sự kiện**, không ghi nhớ **suy nghĩ**. Một NPC có thể nhớ rằng người chơi đã nghe câu chuyện bên hồ, nhưng không "biết" người chơi đã nghĩ gì về nó.
+- Thế giới ghi nhớ **sự kiện**, không tự đọc hay suy diễn **suy nghĩ**. Một NPC có thể nhớ rằng người chơi đã nghe câu chuyện bên hồ, nhưng không "biết" người chơi đã nghĩ gì về nó.
+
+**Lời người chơi chủ động khắc** *(chủ dự án quyết định ngày 09/12/2026)*
+
+- Lời người chơi chủ động viết để thế giới giữ (ví dụ ý định, dự liệu, lời tự giải trong Cốt tu) được coi là **sự kiện**. Game được lưu những lời này và đưa lại cho **chính người chơi** xem, kể cả tự đưa trở lại theo nhịp thời gian.
+- Game không đọc nghĩa, không đánh giá, không suy diễn những lời ấy. Lời của người chơi chỉ được trình bày lại, không được diễn giải thay người chơi.
+- Nhật ký cá nhân tách biệt hoàn toàn với lời khắc. Game không đụng tới nhật ký.
+- Người chơi luôn có quyền xóa từng lời đã khắc và xuất toàn bộ dữ liệu của mình.
 - Nguyên tắc "mỗi hiệu ứng hoặc chỉ số mới cần có công dụng thấy được khi chơi" trong [PROJECT_RULES.md](PROJECT_RULES.md) áp dụng cho cơ chế. Trải nghiệm kể chuyện và ký ức không cần chứng minh giá trị bằng chỉ số, và không được "tối ưu" thành nơi phát thưởng.
 
 ### Nhân vật và lời khuyên
@@ -171,7 +178,7 @@ Thiên Mệnh kết hợp hai kiểu chiêm nghiệm: người chơi tự nhìn 
 
 1. **Thế giới mở lời** bằng một câu chuyện hoặc một câu hỏi.
 2. **Người chơi tự chiêm nghiệm** trong không gian riêng của mình, hoặc chọn im lặng.
-3. **Game chỉ ghi nhớ sự kiện đã xảy ra**, không ghi nhớ nội dung suy nghĩ của người chơi.
+3. **Game chỉ ghi nhớ sự kiện đã xảy ra**, kể cả lời người chơi chủ động khắc. Game không ghi lại hay suy diễn những suy nghĩ người chơi không viết ra.
 
 **Đang phát triển**
 
@@ -213,7 +220,12 @@ Thiên Mệnh kết hợp hai kiểu chiêm nghiệm: người chơi tự nhìn 
 
 **Quyền im lặng**
 
-- Người chơi có quyền im lặng: bỏ qua, không trả lời, rời cuộc trò chuyện. Lựa chọn đó không bị phạt và game không ghi lại nội dung suy nghĩ của họ.
+- Người chơi có quyền im lặng: bỏ qua, không trả lời, rời cuộc trò chuyện. Lựa chọn đó không bị phạt, và game không ghi gì thay cho điều người chơi đã chọn không viết.
+
+**Quyền với dữ liệu**
+
+- Người chơi có quyền xem, xóa và xuất dữ liệu của mình, gồm cả từng lời đã khắc.
+- Không đưa mục tiêu, lời khắc hay nhật ký cá nhân của người chơi lên GitHub hoặc chia sẻ mặc định.
 
 **Giới hạn cá nhân hóa**
 
