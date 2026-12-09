@@ -1,6 +1,6 @@
 # Tầm nhìn Thiên Mệnh
 
-> **Bản khung, chờ chủ dự án duyệt.** Tầm nhìn ban đầu được lưu tại [docs/history/GAME_VISION_0.3.3.md](docs/history/GAME_VISION_0.3.3.md).
+> **Chủ dự án nghiệm thu ngày 09/12/2026.** Các mục *Đang phát triển* và *Câu hỏi mở* vẫn chờ quyết định riêng. Tầm nhìn ban đầu được lưu tại [docs/history/GAME_VISION_0.3.3.md](docs/history/GAME_VISION_0.3.3.md).
 
 ## Cách dùng tài liệu này
 
