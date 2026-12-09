@@ -19,6 +19,12 @@ Phần này dành cho mọi người và mọi trợ lý AI tham gia phát tri�
 - Khi được giao việc, AI được tự do nghiên cứu, sáng tác, phản biện và bác bỏ giả định, kể cả sáng tác lai lịch, tính cách và lời thoại nhân vật. Tinh thần này kế thừa nguyên tắc "trao quyền sáng tạo" của [bàn giao nghiên cứu](https://github.com/phamvanvuong2605/thien-menh/blob/docs/thien-menh-research-handover/design/research/THIEN_MENH_HANDOVER.md).
 - Mọi sáng tác của AI là **đề xuất**. Sáng tác chỉ trở thành chính thức khi chủ dự án duyệt.
 
+**Quan hệ với các tài liệu khác** *(chủ dự án quyết định ngày 09/12/2026)*
+
+- GAME_VISION.md là **tầm nhìn chung của toàn dự án** và đứng cao nhất về **định hướng**.
+- [THIEN_MENH_HANDOVER.md](https://github.com/phamvanvuong2605/thien-menh/blob/docs/thien-menh-research-handover/design/research/THIEN_MENH_HANDOVER.md) (PR #27) và các tài liệu nghiên cứu Cốt đạo là bộ nhớ thiết kế riêng của tuyến Cốt đạo, và phải nhất quán với tài liệu này. Khi có mâu thuẫn về định hướng, theo GAME_VISION.md và ghi mâu thuẫn đó lại.
+- GAME_VISION.md **không ghi đè sự thật và kết quả nghiệm thu**. Các kết quả chủ dự án đã chấm (Tốt, Khá, Chưa đạt), các tài sản đã nghiệm thu phải bảo toàn và các quyết định tạm gác được ghi trong bàn giao nghiên cứu vẫn giữ nguyên giá trị.
+
 **Ba mức độ trong tài liệu**
 
 - **Đã thống nhất**: nguyên tắc chủ dự án đã đồng ý.
