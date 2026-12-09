@@ -1,5 +1,5 @@
 // Bộ vẽ Canvas 2D cho ba chặng TL2 (Đường Lên · Huyền Độ Đàn · Mũi Kênh Tây).
-// Tái sử dụng trực tiếp ui/world/actors.js, ui/world/air.js, ui/world/lighting.js, ui/tay-linh/paint.js và game/tay-linh/*.
+// Tái sử dụng vật liệu stone-quilt, moss-quilt, water-quilt, bridge, actors, air và paint có sẵn trong repo.
 import {ZONES} from '../../game/huyen-do/zones.js';
 import {relicsInZone,RELIC_RADIUS} from '../../game/huyen-do/relics.js';
 import {skyPaletteAt,mixColor} from '../../game/tay-linh/sky.js';
@@ -8,7 +8,7 @@ import {hash01} from '../../game/tay-linh/geometry.js';
 import * as paint from '../tay-linh/paint.js';
 import {drawActor,loadActors} from '../world/actors.js';
 import {drawAir} from '../world/air.js';
-import {pool,shadow} from '../world/lighting.js';
+import {shadow} from '../world/lighting.js';
 
 const FILES={
   tayLinh:'/assets/art/tay-linh.webp',
@@ -20,7 +20,10 @@ const FILES={
   bamboo:'/assets/world/bamboo.webp',
   pine:'/assets/world/pine.webp',
   rock:'/assets/world/rock.webp',
-  bridge:'/assets/cinematic/bridge.webp'
+  bridge:'/assets/cinematic/bridge.webp',
+  stoneQuilt:'/assets/cinematic/stone-quilt.webp',
+  mossQuilt:'/assets/cinematic/moss-quilt.webp',
+  waterQuilt:'/assets/cinematic/water-quilt.webp'
 };
 
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -43,20 +46,42 @@ export async function loadJourneyImages() {
   return Object.fromEntries(pairs);
 }
 
-// Đạo cụ ven đường cho Chặng I (xếp lớp theo y chân cùng nhân vật).
+// Đạo cụ ven đường Chặng I (kèm gờ đất đá nâng dưới chân, không bao giờ lơ lửng giữa trời!).
 const ASCENT_PROPS=[
-  {art:'gate',x:640,y:2935,w:240,alpha:.95},
-  {art:'bamboo',x:380,y:2620,w:170,alpha:.92},{art:'bamboo',x:855,y:2585,w:165,alpha:.90,flip:true},
-  {art:'bamboo',x:395,y:2420,w:160,alpha:.92},{art:'bamboo',x:865,y:2280,w:165,alpha:.90,flip:true},
-  {art:'rock',x:475,y:2250,w:95,alpha:.90},{art:'rock',x:795,y:2105,w:102,alpha:.88,flip:true},
-  {art:'bamboo',x:345,y:1985,w:155,alpha:.88},{art:'pine',x:835,y:1865,w:185,alpha:.90},
-  {art:'stele',x:385,y:1710,w:92,alpha:.96},
-  {art:'rock',x:450,y:1525,w:110,alpha:.90},{art:'pine',x:380,y:1355,w:175,alpha:.86},
-  {art:'pine',x:935,y:1230,w:170,alpha:.88,flip:true},
-  {art:'rock',x:460,y:1010,w:105,alpha:.88},{art:'rock',x:825,y:960,w:108,alpha:.88,flip:true},
-  {art:'guard',x:470,y:790,w:140,alpha:.96,flip:true},{art:'guard',x:775,y:785,w:144,alpha:.96},
-  {art:'pine',x:405,y:585,w:170,alpha:.86},{art:'pine',x:880,y:560,w:175,alpha:.88,flip:true}
+  {art:'gate',x:640,y:2935,w:240,alpha:.95,ledge:0},
+  {art:'bamboo',x:445,y:2620,w:168,alpha:.94,ledge:78},{art:'bamboo',x:780,y:2585,w:162,alpha:.92,flip:true,ledge:76},
+  {art:'bamboo',x:440,y:2425,w:158,alpha:.94,ledge:74},{art:'bamboo',x:815,y:2275,w:162,alpha:.92,flip:true,ledge:76},
+  {art:'rock',x:485,y:2245,w:98,alpha:.94,ledge:56},{art:'rock',x:780,y:2105,w:104,alpha:.92,flip:true,ledge:58},
+  {art:'bamboo',x:420,y:1965,w:150,alpha:.90,ledge:70},{art:'pine',x:770,y:1865,w:182,alpha:.92,ledge:84},
+  {art:'stele',x:385,y:1710,w:92,alpha:.96,ledge:44},
+  {art:'rock',x:460,y:1525,w:108,alpha:.92,ledge:58},{art:'pine',x:465,y:1365,w:170,alpha:.90,ledge:82},
+  {art:'pine',x:915,y:1235,w:168,alpha:.92,flip:true,ledge:82},
+  {art:'rock',x:470,y:1010,w:106,alpha:.92,ledge:58},{art:'rock',x:790,y:960,w:106,alpha:.92,flip:true,ledge:58},
+  {art:'guard',x:470,y:790,w:136,alpha:.96,flip:true,ledge:64},{art:'guard',x:775,y:785,w:140,alpha:.96,ledge:64},
+  {art:'pine',x:450,y:585,w:168,alpha:.90,ledge:80},{art:'pine',x:830,y:560,w:170,alpha:.92,flip:true,ledge:80}
 ];
+
+function makeTiledPattern(ctx,img,palette,size=256,tintAmt=.55) {
+  const c=paint.makeCanvas(size,size),g=c.getContext('2d');
+  g.drawImage(img,0,0,size,size);
+  const nightness=clamp((palette.lampStrength-.22)/.78,0,1);
+  if(nightness>.02){
+    g.globalCompositeOperation='multiply';
+    g.globalAlpha=nightness*(palette.phaseId==='dusk'?.48:.78);
+    g.fillStyle=palette.phaseId==='dusk'?'#8a6d5e':'#365373';
+    g.fillRect(0,0,size,size);
+    g.globalCompositeOperation='source-atop';
+    g.globalAlpha=nightness*(palette.phaseId==='dusk'?.18:.42);
+    g.fillStyle='#091726';
+    g.fillRect(0,0,size,size);
+    g.globalAlpha=1;
+  }
+  g.globalCompositeOperation='source-atop';
+  g.fillStyle=rgba(palette.tint,palette.tintAlpha*tintAmt);
+  g.fillRect(0,0,size,size);
+  g.globalCompositeOperation='source-over';
+  return ctx.createPattern(c,'repeat');
+}
 
 export function createJourneyRenderer(canvas,images) {
   const ctx=canvas.getContext('2d',{alpha:false});
@@ -98,6 +123,9 @@ export function createJourneyRenderer(canvas,images) {
     b.westRidges=paint.bakeRidges(pal,q,{width:1600,height:760,seed:29});
     b.clouds=paint.bakeClouds(pal,q);
     b.mist=paint.bakeMist(pal,q);
+    b.stonePat=makeTiledPattern(ctx,images.stoneQuilt,pal,220,.45);
+    b.mossPat=makeTiledPattern(ctx,images.mossQuilt,pal,220,.50);
+    b.waterPat=makeTiledPattern(ctx,images.waterQuilt,pal,220,.38);
     b.villageBg=paint.bakePainting(images.village,pal,q,{crop:[0,120,1600,780],width:1280,dayArt:true,tintAlpha:.78,fade:[[0,0],[.22,.82],[.55,1],[1,1]]});
     b.summitBg=paint.bakePainting(images.tayLinh,pal,q,{crop:[380,0,1156,740],width:1280,dayArt:false,tintAlpha:.72,maskMoon:true,fade:[[0,0],[.18,.88],[.75,.95],[1,0]]});
     b.valleyBg=paint.bakePainting(images.valley,pal,q,{crop:[0,120,1200,740],width:1360,dayArt:true,tintAlpha:.72,fade:[[0,0],[.25,.85],[.82,.95],[1,0]]});
@@ -112,26 +140,12 @@ export function createJourneyRenderer(canvas,images) {
   function baseZoom(zoneId,lookoutBlend) {
     const narrow=st.w<720;
     const base=narrow?clamp(st.w/520,.72,.92):clamp(Math.min(st.w/1080,st.h/680),.88,1.15);
-    if(zoneId==='mui-kenh-tay'&&lookoutBlend>0){
-      return base*(1-.38*lookoutBlend);
-    }
+    if(zoneId==='mui-kenh-tay'&&lookoutBlend>0)return base*(1-.38*lookoutBlend);
     return base;
   }
+  function screenToWorld(sx,sy){return {x:(sx-st.w/2)/st.cam.zoom+st.cam.x,y:(sy-st.h/2)/st.cam.zoom+st.cam.y};}
+  function worldToScreen(wx,wy){return {x:(wx-st.cam.x)*st.cam.zoom+st.w/2,y:(wy-st.cam.y)*st.cam.zoom+st.h/2};}
 
-  function screenToWorld(sx,sy) {
-    return {
-      x:(sx-st.w/2)/st.cam.zoom+st.cam.x,
-      y:(sy-st.h/2)/st.cam.zoom+st.cam.y
-    };
-  }
-  function worldToScreen(wx,wy) {
-    return {
-      x:(wx-st.cam.x)*st.cam.zoom+st.w/2,
-      y:(wy-st.cam.y)*st.cam.zoom+st.h/2
-    };
-  }
-
-  // ---------- Bầu trời + sơn mạch parallax theo độ cao ----------
   function drawBackdrop(zoneId,elev,t,B) {
     const pal=st.palette;
     const g=ctx.createLinearGradient(0,0,0,st.h);
@@ -162,7 +176,6 @@ export function createJourneyRenderer(canvas,images) {
       ctx.restore();
     }
 
-    // Dãy núi viễn cảnh hạ dần xuống dưới khi lữ khách leo cao — tạo cảm giác "lên cao" rõ rệt!
     const ridgeImg=zoneId==='mui-kenh-tay'?B.westRidges:B.ridges;
     const ridgeY=st.h*(.12+elev*.32);
     const rw=Math.max(st.w*1.18,1200),rh=rw*(ridgeImg.height/ridgeImg.width);
@@ -170,36 +183,32 @@ export function createJourneyRenderer(canvas,images) {
     ctx.drawImage(ridgeImg,(st.w-rw)/2-(st.cam.x-640)*.08,ridgeY,rw,rh);
     ctx.globalAlpha=1;
 
-    // Nếu ở Mũi Kênh Tây: vẽ thêm Thung Lũng Phía Tây rộng lớn bên dưới biển mây!
     if(zoneId==='mui-kenh-tay'){
       const vw=Math.max(st.w*1.1,1100),vh=vw*(B.valleyBg.height/B.valleyBg.width);
       ctx.save();
-      ctx.globalAlpha=.85;
-      ctx.drawImage(B.valleyBg.canvas,(st.w-vw)/2-(st.cam.x-640)*.14,st.h*.30,vw,vh);
-      // Chấm khói bếp mỏng / hai ánh đèn lạ rất xa dưới thung tây
+      ctx.globalAlpha=.86;
+      ctx.drawImage(B.valleyBg.canvas,(st.w-vw)/2-(st.cam.x-640)*.14,st.h*.28,vw,vh);
       const rx=st.w*.34,ry=st.h*.62;
       if(pal.lampStrength>.45){
         ctx.globalCompositeOperation='screen';
         for(const [dx,dy] of [[0,0],[28,12],[-18,18]]){
-          const dr=14;
-          ctx.globalAlpha=.75*pal.lampStrength;
+          const dr=15;
+          ctx.globalAlpha=.80*pal.lampStrength;
           ctx.drawImage(glow('#ffd788'),rx+dx-dr,ry+dy-dr,dr*2,dr*2);
-          ctx.fillStyle='#fff6d8';ctx.beginPath();ctx.arc(rx+dx,ry+dy,1.8,0,Math.PI*2);ctx.fill();
+          ctx.fillStyle='#fff6d8';ctx.beginPath();ctx.arc(rx+dx,ry+dy,1.9,0,Math.PI*2);ctx.fill();
         }
       }else if(!st.light){
-        // Vệt khói bếp mảnh bay lên dưới thung tây vào ban ngày
-        ctx.strokeStyle='rgba(240,246,242,.36)';ctx.lineWidth=1.8;
+        ctx.strokeStyle='rgba(240,246,242,.40)';ctx.lineWidth=1.8;
         for(const ox of [0,26]){
           ctx.beginPath();
           ctx.moveTo(rx+ox,ry);
-          ctx.quadraticCurveTo(rx+ox+6+Math.sin(t*.5+ox)*4,ry-18,rx+ox+14,ry-42);
+          ctx.quadraticCurveTo(rx+ox+6+Math.sin(t*.5+ox)*4,ry-18,rx+ox+14,ry-44);
           ctx.stroke();
         }
       }
       ctx.restore();
     }
 
-    // Biển mây tầng giữa: ở Chặng I mây tụt dần xuống dưới chân khi vượt qua Thềm Quán Sương!
     const cloudYBase=zoneId==='mui-kenh-tay'?st.h*.52:st.h*(.26+elev*.42);
     const skip=st.light?2:1;
     clouds.forEach((cl,i)=>{
@@ -215,24 +224,29 @@ export function createJourneyRenderer(canvas,images) {
     ctx.globalAlpha=1;
   }
 
-  // ---------- Vẽ địa hình từng chặng ----------
+  // Vẽ mỏm đất rêu + vách đá tối nâng dưới chân mọi đạo cụ ven sườn núi để tuyệt đối không lơ lửng!
+  function drawLedge(x,y,r,B) {
+    if(!r)return;
+    ctx.save();
+    ctx.fillStyle='rgba(5,12,16,.78)';
+    ctx.beginPath();ctx.ellipse(x,y+24,r*1.08,r*.56,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=B.mossPat;
+    ctx.beginPath();ctx.ellipse(x,y+4,r,r*.52,0,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='rgba(12,24,24,.55)';ctx.lineWidth=2.5;ctx.stroke();
+    ctx.restore();
+  }
+
   function drawAscentGround(B,t) {
     const z=ZONES['duong-len'],pal=st.palette;
-    // Khối sườn núi tối vững nâng con đường giữa vực mây
-    const spine=ctx.createLinearGradient(0,0,0,z.height);
-    spine.addColorStop(0,mixColor(pal.near,'#0a151b',.5));
-    spine.addColorStop(.45,mixColor(pal.mid,'#13262d',.55));
-    spine.addColorStop(.82,mixColor(pal.near,'#122524',.45));
-    spine.addColorStop(1,mixColor(pal.near,'#0f1e1c',.4));
-
-    // Phông tranh Thôn Khởi Nguyên ở đáy & Đền Cổ ở đỉnh
     ctx.save();
-    ctx.globalAlpha=.88;
+    ctx.globalAlpha=.90;
     ctx.drawImage(B.villageBg.canvas,0,2480,1280,520);
     ctx.drawImage(B.summitBg.canvas,0,0,1280,620);
     ctx.restore();
 
-    // Khối vách đá nâng đỡ hành lang đi bộ (tạo chiều sâu vực hai bên!)
+    // Vách đất rêu nâng đỡ cả sườn núi & dưới chân các cụm cây đá
+    for(const p of ASCENT_PROPS)if(p.ledge)drawLedge(p.x,p.y,p.ledge,B);
+
     ctx.save();
     ctx.lineCap='round';ctx.lineJoin='round';
     const traceRoad=(widthPad,fill,offsetY=0)=>{
@@ -248,78 +262,81 @@ export function createJourneyRenderer(canvas,images) {
         ctx.beginPath();ctx.ellipse(p.x,p.y+offsetY,r+widthPad,(r+widthPad)*.82,0,0,Math.PI*2);ctx.fill();
       }
     };
-    // Bóng vách đá dưới chân đường (cảm giác treo trên sườn dốc!)
-    traceRoad(34,'rgba(6,13,17,.74)',46);
-    traceRoad(22,spine,18);
-    // Viền đá rêu
-    traceRoad(12,mixColor('#2d4340',pal.mid,.35),4);
-    // Mặt đường đá xanh cổ
-    traceRoad(2,mixColor('#465855',pal.near,.32),0);
+    // Bóng vách đá sâu + bờ rêu thật (moss-quilt) + mặt đường đá lát thật (stone-quilt)!
+    traceRoad(38,'rgba(5,12,16,.76)',48);
+    traceRoad(22,B.mossPat,12);
+    traceRoad(4,B.stonePat,0);
+    // Viền bóng tối nhẹ dọc mép đường đá
+    ctx.globalAlpha=.35;traceRoad(4,'#0d191c',0);ctx.globalAlpha=1;
+    traceRoad(0,B.stonePat,0);
     ctx.restore();
 
-    // Vạch bậc đá ngang dọc đường lên (nhấn mạnh cảm giác đi lên dốc!)
+    // Bậc đá chỉ vẽ ở đoạn dốc rõ (tránh chồng chéo chữ X ở khúc cua!)
     ctx.save();
-    ctx.strokeStyle='rgba(235,222,195,.16)';
-    ctx.lineWidth=2;
-    for(const [a,b,w] of z.links){
+    ctx.strokeStyle='rgba(15,24,26,.34)';ctx.lineWidth=2;
+    const stairLinks=z.links.filter(([a,b])=>!(a==='terraceApproach'&&b==='terraceNorth')&&!(a==='steleYard'&&b==='climbMid'));
+    for(const [a,b,w] of stairLinks){
       const p=z.waypoints[a],q=z.waypoints[b];
       const dist=Math.hypot(q.x-p.x,q.y-p.y);
-      const count=Math.floor(dist/24);
+      const count=Math.floor(dist/28);
       const nx=-(q.y-p.y)/dist,ny=(q.x-p.x)/dist;
-      for(let i=1;i<count;i++){
+      for(let i=2;i<count-1;i++){
         const f=i/count,mx=p.x+(q.x-p.x)*f,my=p.y+(q.y-p.y)*f;
-        const hw=w*.62;
-        ctx.beginPath();ctx.moveTo(mx-nx*hw,my-ny*hw*.55);ctx.lineTo(mx+nx*hw,my+ny*hw*.55);ctx.stroke();
+        const hw=w*.56;
+        ctx.beginPath();ctx.moveTo(mx-nx*hw,my-ny*hw*.5);ctx.lineTo(mx+nx*hw,my+ny*hw*.5);ctx.stroke();
       }
     }
     ctx.restore();
 
-    // Suối Thanh Trúc vắt ngang y ≈ 2365
+    // Suối Thanh Trúc dùng vật liệu nước thật (water-quilt) + gợn sáng mềm + cầu đá thật (bridge.webp)
     ctx.save();
-    const waterG=ctx.createLinearGradient(0,2260,1280,2470);
-    waterG.addColorStop(0,'rgba(24,78,86,.86)');waterG.addColorStop(.5,'rgba(44,116,120,.88)');waterG.addColorStop(1,'rgba(20,66,76,.85)');
-    ctx.strokeStyle=waterG;ctx.lineWidth=112;ctx.lineCap='round';
+    ctx.strokeStyle=B.waterPat;ctx.lineWidth=118;ctx.lineCap='round';
     ctx.beginPath();ctx.moveTo(-40,2250);ctx.bezierCurveTo(320,2345,760,2385,1320,2465);ctx.stroke();
-    // Gợn nước chảy
-    ctx.strokeStyle=rgba(pal.glow,.34);ctx.lineWidth=2.4;
-    for(let i=0;i<16;i++){
-      const phase=st.reduced?i/16:((t*.14+i/16)%1);
+    ctx.strokeStyle='rgba(16,58,68,.38)';ctx.lineWidth=124;
+    ctx.beginPath();ctx.moveTo(-40,2250);ctx.bezierCurveTo(320,2345,760,2385,1320,2465);ctx.stroke();
+    ctx.strokeStyle=rgba(pal.glow,.34);ctx.lineWidth=2.2;
+    for(let i=0;i<18;i++){
+      const phase=st.reduced?i/18:((t*.14+i/18)%1);
       const wx=phase*1260,wy=2260+phase*195+Math.sin(phase*14+i)*14;
-      ctx.beginPath();ctx.moveTo(wx,wy);ctx.lineTo(wx+34,wy+6);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(wx,wy);ctx.lineTo(wx+32,wy+5);ctx.stroke();
     }
-    // Cầu đá qua Suối Thanh Trúc tại (615, 2365)
-    ctx.fillStyle='#5c6864';ctx.strokeStyle='#a89878';ctx.lineWidth=2.5;
-    ctx.beginPath();ctx.roundRect(542,2306,146,118,8);ctx.fill();ctx.stroke();
-    ctx.strokeStyle='rgba(235,220,190,.28)';
-    for(let y=2322;y<=2408;y+=18){ctx.beginPath();ctx.moveTo(552,y);ctx.lineTo(678,y);ctx.stroke();}
+    const br=B.sprites.bridge;
+    if(br){
+      ctx.drawImage(br.canvas,615-102,2365-72,204,144);
+    }
     ctx.restore();
 
-    // Máng đá vỡ bậc thang ở Lối Nước Cũ (y ≈ 1800..1980)
+    // Máng đá vỡ bậc thang ở Lối Nước Cũ
     ctx.save();
-    ctx.strokeStyle='#6d7973';ctx.lineWidth=14;ctx.lineCap='butt';
+    ctx.strokeStyle='#616f6a';ctx.lineWidth=16;ctx.lineCap='butt';
     ctx.beginPath();ctx.moveTo(540,1740);ctx.lineTo(615,1890);ctx.lineTo(590,1965);ctx.stroke();
-    ctx.strokeStyle='#2d4544';ctx.lineWidth=6;
+    ctx.strokeStyle='#1d3436';ctx.lineWidth=7;
     ctx.beginPath();ctx.moveTo(540,1740);ctx.lineTo(615,1890);ctx.lineTo(590,1965);ctx.stroke();
     ctx.restore();
 
-    // Thềm Quán Sương (y ≈ 1285): ba rãnh nan quạt + cột đá đo gió + mái đình gãy một góc
+    // Thềm Quán Sương: gờ đá cổ + ba rãnh nan quạt khắc chìm vào nền đá + cột đá đo gió có khối
     ctx.save();
     const tx=858,ty=1292;
-    ctx.strokeStyle='rgba(165,212,188,.45)';ctx.lineWidth=4;
-    for(const ang of [-.55,0,.55]){
-      ctx.beginPath();ctx.moveTo(tx-10,ty);ctx.lineTo(tx+Math.cos(ang)*115,ty+Math.sin(ang)*72);ctx.stroke();
+    for(const [ang,bright] of [[-.48,.28],[0,.58],[.48,.28]]){
+      const ex=tx-8+Math.cos(ang)*112,ey=ty+Math.sin(ang)*54;
+      ctx.strokeStyle='rgba(7,15,18,.68)';ctx.lineWidth=7;
+      ctx.beginPath();ctx.moveTo(tx-10,ty);ctx.lineTo(ex,ey);ctx.stroke();
+      ctx.strokeStyle=`rgba(182,226,216,${bright})`;ctx.lineWidth=2.8;
+      ctx.beginPath();ctx.moveTo(tx-10,ty-1);ctx.lineTo(ex,ey-1);ctx.stroke();
     }
-    // Rãnh giữa bóng lạnh hơn
-    ctx.strokeStyle='rgba(210,242,234,.68)';ctx.lineWidth=5;
-    ctx.beginPath();ctx.moveTo(tx-10,ty);ctx.lineTo(tx+118,ty);ctx.stroke();
-    // Cột đá đo gió (có vạch ngang)
-    ctx.fillStyle='#6c7772';ctx.strokeStyle='#223030';ctx.lineWidth=2;
-    ctx.fillRect(tx-12,ty-78,24,82);ctx.strokeRect(tx-12,ty-78,24,82);
-    ctx.strokeStyle='#c9d5cd';ctx.lineWidth=1.5;
-    for(let k=0;k<6;k++){ctx.beginPath();ctx.moveTo(tx-9,ty-14-k*11);ctx.lineTo(tx+9,ty-14-k*11);ctx.stroke();}
+    // Bóng + thân cột đá lập thể
+    shadow(ctx,22,9,.42);
+    ctx.fillStyle='#4d5b58';ctx.fillRect(tx-13,ty-78,26,80);
+    ctx.fillStyle='#6d7b76';ctx.fillRect(tx-13,ty-78,12,80);
+    ctx.strokeStyle='#192628';ctx.lineWidth=2;ctx.strokeRect(tx-13,ty-78,26,80);
+    // Đế và chỏm đá
+    ctx.fillStyle='#5c6966';ctx.fillRect(tx-18,ty-4,36,8);
+    ctx.beginPath();ctx.moveTo(tx-15,ty-78);ctx.lineTo(tx,ty-88);ctx.lineTo(tx+15,ty-78);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.strokeStyle='rgba(235,232,216,.58)';ctx.lineWidth=1.4;
+    for(let k=0;k<6;k++){ctx.beginPath();ctx.moveTo(tx-9,ty-14-k*10);ctx.lineTo(tx+9,ty-14-k*10);ctx.stroke();}
     ctx.restore();
 
-    // Cọc dây đầu cổng thôn (y ≈ 2795)
+    // Cọc dây đầu cổng thôn
     ctx.save();
     ctx.strokeStyle='#7a6345';ctx.lineWidth=3;
     ctx.beginPath();ctx.moveTo(560,2825);ctx.quadraticCurveTo(590,2805,610,2765);ctx.stroke();
@@ -329,10 +346,9 @@ export function createJourneyRenderer(canvas,images) {
     }
     ctx.restore();
 
-    // Khung Cổng Huyền Độ ở đỉnh (y ≈ 215)
-    drawPortalArch(640,215,'Cổng Huyền Độ',t);
+    drawPortalArch(640,235,'Cổng Huyền Độ',t);
 
-    // Đốm sáng TL1 dọc hai bên sườn núi (dừng trước cổng đền, chỉ là ánh sáng)
+    // Đốm sáng TL1 dọc triền núi (chỉ là ánh sáng, dừng trước cổng đền)
     if(st.lights.length){
       ctx.save();ctx.globalCompositeOperation='screen';
       const strength=.68+pal.lampStrength*.32;
@@ -349,59 +365,53 @@ export function createJourneyRenderer(canvas,images) {
   }
 
   function drawTempleGround(B,t) {
-    const pal=st.palette;
-    const cx=640,cy=520;
-    // Nền sân tròn Đàn Nội (nhiều vòng đá đồng tâm)
+    const pal=st.palette,cx=640,cy=520;
     ctx.save();
-    ctx.fillStyle='rgba(5,11,15,.85)';
-    ctx.beginPath();ctx.ellipse(cx,cy+22,485,435,0,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle=mixColor('#25363a',pal.near,.4);
-    ctx.strokeStyle='#7a6a4b';ctx.lineWidth=4;
+    ctx.fillStyle='rgba(4,10,14,.86)';
+    ctx.beginPath();ctx.ellipse(cx,cy+26,488,438,0,0,Math.PI*2);ctx.fill();
+    // Nền sân tròn dùng chất liệu đá cổ stone-quilt + rêu vành ngoài
+    ctx.fillStyle=B.stonePat;
+    ctx.strokeStyle='#867452';ctx.lineWidth=4;
     ctx.beginPath();ctx.ellipse(cx,cy,468,418,0,0,Math.PI*2);ctx.fill();ctx.stroke();
 
-    // Vòng hành lang có mái che ở vành ngoài (tối hơn) và khoảng giếng trời sáng ở giữa!
-    ctx.fillStyle=mixColor('#394c4e',pal.mid,.35);
-    ctx.beginPath();ctx.ellipse(cx,cy,335,295,0,0,Math.PI*2);ctx.fill();
-    // Vệt nắng / ánh trăng thiên tỉnh đổ từ khoảng trời mở xuống tâm Đàn Nội
+    // Bóng mái hành lang che vành ngoài, sáng rõ ở khoảng trời mở giữa sân
+    ctx.save();
+    ctx.beginPath();ctx.ellipse(cx,cy,466,416,0,0,Math.PI*2);ctx.ellipse(cx,cy,328,286,0,0,Math.PI*2,true);
+    ctx.fillStyle='rgba(7,15,21,.46)';ctx.fill('evenodd');
+    ctx.restore();
+
     ctx.save();ctx.globalCompositeOperation='screen';
     const skySpot=ctx.createRadialGradient(cx,cy-20,30,cx,cy,310);
-    skySpot.addColorStop(0,rgba(pal.glow,pal.phaseId==='night'?.16:.24));
+    skySpot.addColorStop(0,rgba(pal.glow,pal.phaseId==='night'?.18:.26));
     skySpot.addColorStop(1,rgba(pal.glow,0));
     ctx.fillStyle=skySpot;ctx.beginPath();ctx.ellipse(cx,cy,320,280,0,0,Math.PI*2);ctx.fill();
     ctx.restore();
 
-    // Các vòng khắc đá & rãnh hướng tâm phân thủy
-    ctx.strokeStyle='rgba(227,195,135,.16)';ctx.lineWidth=2;
-    for(const r of [200,290,380]){
-      ctx.beginPath();ctx.ellipse(cx,cy,r,r*.88,0,0,Math.PI*2);ctx.stroke();
-    }
+    ctx.strokeStyle='rgba(227,195,135,.22)';ctx.lineWidth=2;
+    for(const r of [200,290,380]){ctx.beginPath();ctx.ellipse(cx,cy,r,r*.88,0,0,Math.PI*2);ctx.stroke();}
 
-    // Hai rãnh xả từ Giếng Trầm: rãnh tây (hẹp, hướng khe tây bắc 340,185) và rãnh đông nam (tràn xuống cửa nam 640,945)
-    ctx.strokeStyle='#0c1a20';ctx.lineWidth=22;ctx.lineCap='round';
+    // Hai rãnh xả từ Giếng Trầm
+    ctx.strokeStyle='#0a161c';ctx.lineWidth=22;ctx.lineCap='round';
     ctx.beginPath();ctx.moveTo(cx-75,cy-75);ctx.lineTo(340,185);ctx.stroke();
     ctx.beginPath();ctx.moveTo(cx,cy+110);ctx.lineTo(640,945);ctx.stroke();
-    ctx.strokeStyle='rgba(165,212,188,.34)';ctx.lineWidth=8;
+    ctx.strokeStyle='rgba(165,212,188,.38)';ctx.lineWidth=8;
     ctx.beginPath();ctx.moveTo(cx,cy+110);ctx.lineTo(640,945);ctx.stroke();
 
-    // Thanh đá ngang nối 4 pho Thạch Vệ vào hộc tường hướng Giếng Trầm
-    ctx.strokeStyle='#5a6764';ctx.lineWidth=12;
+    // Thanh đá đối trọng nối 4 pho Thạch Vệ
+    ctx.strokeStyle='#536260';ctx.lineWidth=13;
     for(const [gx,gy] of [[258,645],[258,405],[1022,645],[1022,405]]){
       ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx+(cx-gx)*.34,gy+(cy-gy)*.34);ctx.stroke();
     }
 
-    // GIẾNG TRẦM ở trung tâm (cx=640, cy=520, r=118)
-    ctx.fillStyle='#4a5b59';ctx.strokeStyle='#8d8064';ctx.lineWidth=4;
-    ctx.beginPath();ctx.ellipse(cx,cy,122,106,0,0,Math.PI*2);ctx.fill();ctx.stroke();
-    // 7 bậc thành trong đi xuống bóng tối
+    // Giếng Trầm
+    ctx.fillStyle=B.stonePat;ctx.strokeStyle='#9a8966';ctx.lineWidth=4;
+    ctx.beginPath();ctx.ellipse(cx,cy,124,108,0,0,Math.PI*2);ctx.fill();ctx.stroke();
     for(let b=0;b<6;b++){
       const f=1-b*.13;
       ctx.fillStyle=b===5?'#04080d':`rgba(${12-b*2},${24-b*3},${32-b*4},1)`;
       ctx.beginPath();ctx.ellipse(cx,cy+b*3,102*f,86*f,0,0,Math.PI*2);ctx.fill();
-      if(b===0){
-        ctx.strokeStyle='rgba(165,212,188,.48)';ctx.lineWidth=3;ctx.stroke(); // Bậc trên phủ vân lục ẩm
-      }
+      if(b===0){ctx.strokeStyle='rgba(165,212,188,.52)';ctx.lineWidth=3;ctx.stroke();}
     }
-    // Hắc Vụ thở dâng lên chậm rãi từ lòng Giếng Trầm
     const breath=st.reduced?.5:.5+.5*Math.sin(t*.75);
     for(let k=0;k<4;k++){
       const sp=B.mist[k%B.mist.length];
@@ -412,64 +422,54 @@ export function createJourneyRenderer(canvas,images) {
     }
     ctx.globalAlpha=1;
 
-    // Lối cửa nam (quay ra Đường Lên) và khe kênh tây (sang Mũi Kênh Tây)
     drawPortalArch(640,945,'Cửa Nam · Ra Đường Lên',t);
     drawPortalArch(340,185,'Khe Kênh Tây',t);
     ctx.restore();
   }
 
   function drawBehindGround(B,t) {
-    const z=ZONES['mui-kenh-tay'],pal=st.palette;
+    const pal=st.palette;
     ctx.save();
-    // Mũi đá và con kênh cổ nhô thẳng ra khoảng không lưng trời (vực sâu hai bên!)
-    ctx.lineCap='round';ctx.lineJoin='round';
-    const drawBand=(pad,color,offY=0)=>{
-      ctx.strokeStyle=color;
-      for(const [a,b,w] of z.links){
-        const p=z.waypoints[a],q=z.waypoints[b];
-        ctx.lineWidth=(w+pad)*2;
-        ctx.beginPath();ctx.moveTo(p.x,p.y+offY);ctx.lineTo(q.x,q.y+offY);ctx.stroke();
-      }
-      ctx.fillStyle=color;
-      for(const [k,r] of z.clearings){
-        const p=z.waypoints[k];
-        ctx.beginPath();ctx.ellipse(p.x,p.y+offY,r+pad,(r+pad)*.84,0,0,Math.PI*2);ctx.fill();
-      }
+    // Khối sống đá cổ gồ ghề tự nhiên (không còn hình chày đều!), vươn ra vực mây phía tây
+    const ridgePoly=[
+      [680,935],[865,915],[910,820],[880,695],[775,580],[695,435],[695,295],[655,205],
+      [565,185],[470,235],[430,340],[475,450],[535,565],[605,715],[635,845]
+    ];
+    const tracePoly=(dx,dy)=>{
+      ctx.beginPath();
+      ridgePoly.forEach(([px,py],i)=>{if(i===0)ctx.moveTo(px+dx,py+dy);else ctx.lineTo(px+dx,py+dy);});
+      ctx.closePath();
     };
-    drawBand(36,'rgba(5,11,16,.76)',54);
-    drawBand(20,mixColor('#223338',pal.near,.4),20);
-    drawBand(4,mixColor('#495c5a',pal.mid,.3),0);
+    // Vách đá sâu đổ xuống biển mây
+    tracePoly(6,58);ctx.fillStyle='rgba(5,11,16,.80)';ctx.fill();
+    tracePoly(2,22);ctx.fillStyle=B.mossPat;ctx.fill();
+    tracePoly(0,0);ctx.fillStyle=B.stonePat;ctx.fill();
+    ctx.strokeStyle='rgba(20,34,36,.65)';ctx.lineWidth=3;ctx.stroke();
 
-    // Con kênh đá cổ chạy dọc mũi đá tới chỗ đứt gãy (575, 215)
-    ctx.strokeStyle='#6b7872';ctx.lineWidth=26;
-    ctx.beginPath();ctx.moveTo(780,825);ctx.lineTo(645,595);ctx.lineTo(590,460);ctx.lineTo(575,205);ctx.stroke();
-    ctx.strokeStyle='#22464c';ctx.lineWidth=14;
-    ctx.beginPath();ctx.moveTo(780,825);ctx.lineTo(645,595);ctx.lineTo(590,460);ctx.lineTo(575,205);ctx.stroke();
-    // Dòng nước mảnh chảy ra đầu kênh gãy rồi rơi thành màn bụi nước xuống biển mây!
-    ctx.strokeStyle=rgba(pal.glow,.55);ctx.lineWidth=3.5;
+    // Con kênh đá cổ chạy dọc mũi đá tới đầu gãy (575, 192)
+    ctx.strokeStyle='#63716c';ctx.lineWidth=26;ctx.lineCap='butt';
+    ctx.beginPath();ctx.moveTo(780,825);ctx.lineTo(645,595);ctx.lineTo(590,460);ctx.lineTo(575,192);ctx.stroke();
+    ctx.strokeStyle=B.waterPat;ctx.lineWidth=14;
+    ctx.beginPath();ctx.moveTo(780,825);ctx.lineTo(645,595);ctx.lineTo(590,460);ctx.lineTo(575,192);ctx.stroke();
+    ctx.strokeStyle=rgba(pal.glow,.55);ctx.lineWidth=3;
     for(let i=0;i<8;i++){
       const f=st.reduced?i/8:((t*.22+i/8)%1);
-      const wy=760-f*555,wx=740-f*165;
-      ctx.beginPath();ctx.moveTo(wx,wy);ctx.lineTo(wx-6,wy-26);ctx.stroke();
+      const wy=760-f*560,wx=740-f*165;
+      ctx.beginPath();ctx.moveTo(wx,wy);ctx.lineTo(wx-5,wy-24);ctx.stroke();
     }
-    // Màn bụi nước rỏ xuống từ đầu mũi gãy (575, 200)
+    // Màn bụi nước mịn bay xuống từ đầu kênh gãy bằng glow mềm (không còn chấm tròn rời!)
     ctx.save();ctx.globalCompositeOperation='screen';
-    for(let i=0;i<10;i++){
-      const f=st.reduced?i/10:((t*.5+i/10)%1);
-      const px=575+(i%5-2)*9,py=198-f*70;
-      ctx.globalAlpha=(1-f)*.45;
-      ctx.fillStyle='#dff4f2';
-      ctx.beginPath();ctx.arc(px,py,2+f*5,0,Math.PI*2);ctx.fill();
+    for(let i=0;i<6;i++){
+      const f=st.reduced?i/6:((t*.38+i/6)%1);
+      const px=575+(i%3-1)*10,py=190-f*58,rad=16+f*26;
+      ctx.globalAlpha=(1-f)*.32;
+      ctx.drawImage(glow('#dff4f2'),px-rad,py-rad,rad*2,rad*2);
     }
     ctx.restore();
 
-    // Tảng đá sạt chặn kênh tây tại (818, 705)
-    ctx.fillStyle='#3d4949';ctx.strokeStyle='#182224';ctx.lineWidth=3;
-    ctx.beginPath();ctx.ellipse(818,705,54,42,-.2,0,Math.PI*2);ctx.fill();ctx.stroke();
-
-    // Vòng đá tĩnh lặng trên đầu Mũi Kênh Tây (vùng lắng đọng)
+    // Vòng đá tĩnh lặng trên đầu Mũi Kênh Tây
     ctx.strokeStyle='rgba(227,195,135,.32)';ctx.lineWidth=1.8;ctx.setLineDash([6,8]);
-    ctx.beginPath();ctx.ellipse(575,275,68,52,0,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(575,275,64,48,0,0,Math.PI*2);ctx.stroke();
     ctx.setLineDash([]);
 
     drawPortalArch(790,880,'Quay lại Huyền Độ Đàn',t);
@@ -480,23 +480,24 @@ export function createJourneyRenderer(canvas,images) {
     const pulse=st.reduced?.7:.62+.26*Math.sin(t*2.1);
     ctx.save();
     ctx.globalCompositeOperation='screen';
-    const r=68;
+    const r=64;
     ctx.globalAlpha=.42*pulse;
     ctx.drawImage(glow('#e3c387'),x-r,y-r,r*2,r*2);
     ctx.restore();
     ctx.save();
     ctx.strokeStyle='rgba(227,195,135,.72)';ctx.lineWidth=2;
-    ctx.beginPath();ctx.ellipse(x,y,38,24,0,0,Math.PI*2);ctx.stroke();
-    ctx.font='600 13px "Noto Serif",Georgia,serif';
+    ctx.beginPath();ctx.ellipse(x,y,36,22,0,0,Math.PI*2);ctx.stroke();
+    ctx.font='600 12.5px "Noto Serif",Georgia,serif';
     const tw=ctx.measureText(label).width+20;
-    ctx.fillStyle='rgba(11,18,23,.82)';ctx.strokeStyle='rgba(227,195,135,.48)';ctx.lineWidth=1;
-    ctx.beginPath();ctx.roundRect(x-tw/2,y-46,tw,24,3);ctx.fill();ctx.stroke();
+    ctx.fillStyle='rgba(11,18,23,.86)';ctx.strokeStyle='rgba(227,195,135,.52)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.roundRect(x-tw/2,y-44,tw,23,3);ctx.fill();ctx.stroke();
     ctx.fillStyle='#f5f1e6';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText(label,x,y-34);
+    ctx.fillText(label,x,y-32.5);
     ctx.restore();
   }
 
-  function drawRelics(zoneId,playerPos,seenSet,t) {
+  // Bước 1: vẽ đốm sáng mặt đất của dấu tích (nằm dưới chân nhân vật).
+  function drawRelicMarkers(zoneId,playerPos,seenSet,t) {
     for(const r of relicsInZone(zoneId)){
       const dist=Math.hypot(playerPos.x-r.x,playerPos.y-r.y);
       const near=dist<=RELIC_RADIUS;
@@ -518,17 +519,26 @@ export function createJourneyRenderer(canvas,images) {
       const s=near?6.5:4.8;
       ctx.fillRect(-s,-s,s*2,s*2);ctx.strokeRect(-s,-s,s*2,s*2);
       ctx.restore();
+    }
+  }
 
-      if(near){
-        ctx.save();
-        ctx.font='600 12.5px "Noto Serif",Georgia,serif';
-        const tw=ctx.measureText(r.title).width+18;
-        ctx.fillStyle='rgba(11,18,23,.86)';ctx.strokeStyle=color;ctx.lineWidth=1.2;
-        ctx.beginPath();ctx.roundRect(r.x-tw/2,r.y-36,tw,23,3);ctx.fill();ctx.stroke();
-        ctx.fillStyle='#f5f1e6';ctx.textAlign='center';ctx.textBaseline='middle';
-        ctx.fillText(r.title,r.x,r.y-24.5);
-        ctx.restore();
-      }
+  // Bước 2: vẽ nhãn tên dấu tích SAU nhân vật và đạo cụ để KHÔNG BAO GIỜ bị che chữ!
+  function drawRelicLabels(zoneId,playerPos,seenSet) {
+    for(const r of relicsInZone(zoneId)){
+      const dist=Math.hypot(playerPos.x-r.x,playerPos.y-r.y);
+      if(dist>RELIC_RADIUS)continue;
+      const seen=seenSet.has(r.id);
+      const color=seen?'#a5d4bc':'#e3c387';
+      // Đẩy nhãn ra phía không bị thân lữ khách đứng đè lên
+      const ly=Math.abs(playerPos.x-r.x)<42&&playerPos.y>r.y-15?r.y+28:r.y-36;
+      ctx.save();
+      ctx.font='600 12.5px "Noto Serif",Georgia,serif';
+      const tw=ctx.measureText(r.title).width+18;
+      ctx.fillStyle='rgba(11,18,23,.90)';ctx.strokeStyle=color;ctx.lineWidth=1.2;
+      ctx.beginPath();ctx.roundRect(r.x-tw/2,ly-11.5,tw,23,3);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#f5f1e6';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(r.title,r.x,ly);
+      ctx.restore();
     }
   }
 
@@ -542,18 +552,12 @@ export function createJourneyRenderer(canvas,images) {
       const wx=rx*z.width+Math.sin(clock*.18+i)*38;
       let wy=ry*z.height;
       let alpha=.22;
-      if(zoneId==='duong-len'){
-        const d=mistDensityAt(m,wy/z.height);
-        alpha=d*.42;
-      }else if(zoneId==='huyen-do-dan'){
-        alpha=m.summitDensity*.32;
-      }else{
-        wy=z.height*(.58+ry*.42);
-        alpha=m.summitDensity*.26;
-      }
+      if(zoneId==='duong-len')alpha=mistDensityAt(m,wy/z.height)*.40;
+      else if(zoneId==='huyen-do-dan')alpha=m.summitDensity*.30;
+      else{wy=z.height*(.58+ry*.42);alpha=m.summitDensity*.26;}
       if(alpha<.03)continue;
       const sp=B.mist[i%B.mist.length];
-      ctx.globalAlpha=Math.min(.44,alpha);
+      ctx.globalAlpha=Math.min(.42,alpha);
       ctx.drawImage(sp.canvas,wx-160,wy-85,320,170);
     }
     ctx.restore();
@@ -566,7 +570,6 @@ export function createJourneyRenderer(canvas,images) {
     const targetZoom=baseZoom(zoneId,lookoutBlend);
     st.cam.zoom+=st.reduced?(targetZoom-st.cam.zoom):(targetZoom-st.cam.zoom)*.08;
 
-    // Camera bám lữ khách, giới hạn biên êm ái; ở Mũi Kênh Tây lúc lùi xa nâng tầm nhìn ra thung lũng phía trên!
     const lookOffsetY=zoneId==='mui-kenh-tay'?-115*lookoutBlend:0;
     const halfW=st.w/(2*st.cam.zoom),halfH=st.h/(2*st.cam.zoom);
     const tx=halfW*2>=z.width?z.width/2:clamp(player.x,halfW-100,z.width-halfW+100);
@@ -589,7 +592,6 @@ export function createJourneyRenderer(canvas,images) {
     else if(zoneId==='huyen-do-dan')drawTempleGround(B,time);
     else drawBehindGround(B,time);
 
-    // Vòng chạm đi tới
     if(tapMarker&&time-tapMarker.at<.65){
       const f=(time-tapMarker.at)/.65;
       ctx.strokeStyle='#e3c387';ctx.globalAlpha=(1-f)*.75;ctx.lineWidth=2;
@@ -597,9 +599,8 @@ export function createJourneyRenderer(canvas,images) {
       ctx.globalAlpha=1;
     }
 
-    drawRelics(zoneId,player,seenSet,time);
+    drawRelicMarkers(zoneId,player,seenSet,time);
 
-    // Xếp lớp theo y chân giữa đạo cụ và lữ khách (2.5D chuẩn Thiên Mệnh)
     const drawables=[];
     if(zoneId==='duong-len'){
       for(const p of ASCENT_PROPS)drawables.push({y:p.y,kind:'prop',p});
@@ -608,7 +609,8 @@ export function createJourneyRenderer(canvas,images) {
         drawables.push({y:gy,kind:'prop',p:{art:'guard',x:gx,y:gy,w:136,alpha:.95,flip}});
       }
     }else{
-      drawables.push({y:705,kind:'prop',p:{art:'pine',x:845,y:700,w:170,alpha:.94}});
+      drawables.push({y:725,kind:'prop',p:{art:'rock',x:818,y:725,w:140,alpha:.96}});
+      drawables.push({y:710,kind:'prop',p:{art:'pine',x:845,y:710,w:170,alpha:.94}});
       drawables.push({y:360,kind:'prop',p:{art:'stele',x:475,y:360,w:80,alpha:.96}});
     }
     drawables.push({y:player.y,kind:'hero'});
@@ -626,7 +628,6 @@ export function createJourneyRenderer(canvas,images) {
         shadow(ctx,item.p.w*.34,12,.38);
         if(item.p.flip)ctx.scale(-1,1);
         ctx.drawImage(sp.canvas,-item.p.w/2,-h,item.p.w,h);
-        // Mạch vân lục trên Thạch Vệ thở chậm
         if(item.p.art==='guard'&&!st.light){
           const gp=st.reduced?.45:.25+.35*(.5+.5*Math.sin(time*.8+item.p.y));
           ctx.globalCompositeOperation='screen';ctx.globalAlpha=gp;
@@ -645,12 +646,12 @@ export function createJourneyRenderer(canvas,images) {
     }
 
     drawZoneMist(zoneId,B,time);
+    // Vẽ nhãn tên dấu tích trên cùng để KHÔNG BAO GIỜ bị nhân vật hay bia đá che!
+    drawRelicLabels(zoneId,player,seenSet);
     ctx.restore();
 
-    // Tái sử dụng trực tiếp lớp mưa, nắng xiên, sương khí quyển của ui/world/air.js!
     drawAir(ctx,st.w,st.h,pal.phaseId,st.weather,time,{reduced:st.reduced,light:st.light});
 
-    // Rửa ánh vàng ấm bình minh / hoàng hôn
     if(pal.warmRimAlpha>.04){
       ctx.save();ctx.globalCompositeOperation='screen';
       const rg=ctx.createRadialGradient(pal.celestial.u*st.w,st.h*.16,0,st.w*.5,st.h*.25,Math.max(st.w,st.h)*.85);

@@ -256,12 +256,24 @@ async function boot() {
     if(moved<24)handleTapWorld(e.clientX,e.clientY);
   });
 
+  function bestContextTarget() {
+    const nearP=portalNear(state.zoneId,state.player,20);
+    const nearR=nearestRelic(state.zoneId,state.player,RELIC_RADIUS);
+    if(nearP&&nearR){
+      const dp=Math.hypot(state.player.x-nearP.x,state.player.y-nearP.y);
+      const dr=Math.hypot(state.player.x-nearR.x,state.player.y-nearR.y);
+      return dp<=dr?{kind:'portal',target:nearP}:{kind:'relic',target:nearR};
+    }
+    if(nearP)return {kind:'portal',target:nearP};
+    if(nearR)return {kind:'relic',target:nearR};
+    return null;
+  }
   function triggerContextAction() {
     if(state.transitioning||state.journalOpen)return;
-    const nearR=nearestRelic(state.zoneId,state.player,RELIC_RADIUS);
-    if(nearR){openRelic(nearR);return;}
-    const nearP=portalNear(state.zoneId,state.player,24);
-    if(nearP)enterPortal(nearP);
+    const hit=bestContextTarget();
+    if(!hit)return;
+    if(hit.kind==='relic')openRelic(hit.target);
+    else enterPortal(hit.target);
   }
   promptBtn.addEventListener('click',triggerContextAction);
 
@@ -327,16 +339,15 @@ async function boot() {
       promptBtn.hidden=true;
       return;
     }
-    const nearR=nearestRelic(state.zoneId,state.player,RELIC_RADIUS);
-    if(nearR){
-      const mark=state.seen.has(nearR.id)?'Đọc lại':'Đọc dấu tích';
-      promptBtn.textContent=`${mark} · ${nearR.title} [E]`;
+    const hit=bestContextTarget();
+    if(hit?.kind==='relic'){
+      const mark=state.seen.has(hit.target.id)?'Đọc lại':'Đọc dấu tích';
+      promptBtn.textContent=`${mark} · ${hit.target.title} [E]`;
       promptBtn.hidden=false;
       return;
     }
-    const nearP=portalNear(state.zoneId,state.player,24);
-    if(nearP){
-      promptBtn.textContent=`${nearP.label} [E]`;
+    if(hit?.kind==='portal'){
+      promptBtn.textContent=`${hit.target.label} [E]`;
       promptBtn.hidden=false;
       return;
     }

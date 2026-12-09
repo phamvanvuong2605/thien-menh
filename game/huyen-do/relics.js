@@ -37,7 +37,7 @@ export const RELICS=[
     text:'Mặt đá hai bên chiếu nghỉ mòn lõm thành hình vòng cung ngắn, nằm sát chân tượng chứ không nằm ở giữa lối đi. Dưới rêu ẩm có vệt đá trượt qua lại nhiều lần.'},
 
   // Chặng II — Huyền Độ Đàn (3 dấu tích)
-  {id:'bien-da-mon-chu',zone:'huyen-do-dan',place:'Cổng Huyền Độ',x:640,y:835,
+  {id:'bien-da-mon-chu',zone:'huyen-do-dan',place:'Cổng Huyền Độ',x:640,y:790,
     title:'Biển đá mòn chữ',
     text:'Tấm biển treo dưới mái cổng chỉ còn ba hốc chữ mờ nét vì gió núi. Nét đầu đã vỡ cạnh, không rõ vốn là chữ "Huyền" hay một chữ khác cùng bộ.'},
   {id:'nac-do-thanh-gieng',zone:'huyen-do-dan',place:'Huyền Độ Đàn · Đàn Nội',x:640,y:370,
