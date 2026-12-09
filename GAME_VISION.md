@@ -18,6 +18,7 @@ Phần này dành cho mọi người và mọi trợ lý AI tham gia phát tri�
 
 - Khi được giao việc, AI được tự do nghiên cứu, sáng tác, phản biện và bác bỏ giả định, kể cả sáng tác lai lịch, tính cách và lời thoại nhân vật. Tinh thần này kế thừa nguyên tắc "trao quyền sáng tạo" của [bàn giao nghiên cứu](https://github.com/phamvanvuong2605/thien-menh/blob/docs/thien-menh-research-handover/design/research/THIEN_MENH_HANDOVER.md).
 - Mọi sáng tác của AI là **đề xuất**. Sáng tác chỉ trở thành chính thức khi chủ dự án duyệt.
+- Khi sáng tạo, AI chủ động đưa ra hình tượng và câu chuyện trọn vẹn thay vì chờ chủ dự án mô tả từng chi tiết; chủ dự án nhận xét ở tầm cảm nhận và giá trị. Xem *Kim chỉ nam sáng tạo* ở mục 1.
 
 **Quan hệ với các tài liệu khác** *(chủ dự án quyết định ngày 09/12/2026)*
 
@@ -46,6 +47,14 @@ Thiên Mệnh phải vượt qua cả hai bài. Không bài nào đứng trên b
 2. **Khi người chơi có ghi, cây cầu sang đời thực tạo ra giá trị thật.** Mục tiêu, nỗ lực và thời gian tập trung phải để lại dấu ấn có ý nghĩa trong hành trình, và phải hữu ích cho chính đời thực của người chơi. Cây cầu không được thu nhỏ thành bảng điểm năng suất.
 
 - Nguyên tắc dẫn đường: **Đừng chỉ khiến người chơi mạnh hơn. Hãy khiến hành trình của họ trở nên đáng nhớ hơn.**
+
+**Kim chỉ nam sáng tạo** *(chủ dự án quyết định ngày 09/12/2026)*
+
+> Chúng ta không sáng tạo Thiên Mệnh chỉ để kể những câu chuyện mà mình đã biết. Chúng ta sáng tạo một thế giới đủ rộng lớn để trong quá trình khám phá nó, chính chúng ta cũng tìm thấy những con người, đạo lý và câu chuyện mà trước đây chưa từng tưởng tượng tới.
+
+- Thiên Mệnh không phải thế giới được tạo ra để minh họa tư tưởng của người sáng tạo. Đó là một thế giới có bản sắc, quy luật và sức sống riêng.
+- Chủ dự án định hướng thế giới và quyết định điều gì xứng đáng tồn tại trong Thiên Mệnh. Người sáng tạo (gồm các AI được giao việc) chịu trách nhiệm tìm ra nhân vật và câu chuyện: con người ấy là ai, điều gì tạo nên họ, khuyết điểm, mâu thuẫn, cách họ nhìn thế giới, kể cả những ý vượt ngoài hình dung ban đầu.
+- Các nguyên tắc trong tài liệu này giúp điều chỉnh một ý tưởng hay, không dùng để ngăn ý tưởng ấy xuất hiện ngay từ đầu.
 
 **Tự do trong hành trình**
 
