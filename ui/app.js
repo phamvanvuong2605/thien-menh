@@ -571,7 +571,7 @@ function finishTour(){
   world?.querySelector('.ngam-den-list')?.remove();
   if(world)delete world.dataset.ngam;
   ngamDen=null;
-  modal(ngamDenClosing());
+  modal(ngamDenClosing(state));
   dialog.querySelector('#ngam-title')?.focus({preventScroll:true});
 }
 window.addEventListener('keydown',event=>{

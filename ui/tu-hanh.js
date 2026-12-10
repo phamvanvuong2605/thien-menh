@@ -1,6 +1,6 @@
 // Giao diện tu hành: ghi nhanh, Ngọn Đèn, Thiên Mệnh truyện, Tàng Kinh Các.
 import {CONG_PHAP,CONG_PHAP_TIERS,STORY_PENDING_NOTE,STORY_TITLE,TANG_KINH_CAC_INTRO} from '../game/content.js';
-import {CHAPTERS,NGAM_DEN_HOUR,lampCount,litOn,nextChapter,nextTier,openChapters,practiceDays,spacingDue,tierOf,unreadCount} from '../game/tu-hanh.js';
+import {CHAPTERS,NGAM_DEN_HOUR,echoFor,lampCount,litOn,nextChapter,nextTier,openChapters,practiceDays,spacingDue,tierOf,unreadCount} from '../game/tu-hanh.js';
 import {current,today} from '../game/tasks.js';
 import {inventory} from '../game/character.js';
 import {button,esc} from './markup.js';
@@ -132,12 +132,17 @@ export function ngamDenPanel(s,d=new Date()){
   const day=today(d);
   const done=Object.values(s.grants).filter(g=>(g.type==='task'||g.type==='milestone')&&g.day===day&&g.title);
   const list=done.length?'<ul>'+done.map(g=>'<li>'+icon('lantern')+'<span>'+esc(g.title)+'</span></li>').join('')+'</ul>':'<p>Hôm nay chưa có ngọn đèn mới. Những ngọn đèn cũ vẫn sáng.</p>';
-  return '<aside class="ngam-den-list" aria-label="Việc đã làm hôm nay"><span class="eyebrow">Ngắm đèn · '+esc(day.split('-').reverse().join('/'))+'</span>'+list+
+  return '<aside class="ngam-den-list" aria-label="Việc đã làm hôm nay"><span class="eyebrow">Ngắm đèn · '+esc(day.split('-').reverse().join('/'))+'</span>'+list+echoMarkup(s,day)+
     button('Dừng ngắm','ngam-skip','class="quiet"')+'</aside>';
 }
 
-export function ngamDenClosing(){
+function echoMarkup(s,day){
+  const echo=echoFor(s,day);
+  return echo?'<figure class="hoi-am"><figcaption>'+esc(echo.label)+', bạn viết:</figcaption><blockquote>'+esc(echo.text).replace(/\n/g,'<br>')+'</blockquote></figure>':'';
+}
+export function ngamDenClosing(s,d=new Date()){
   return '<form class="ngam-den-close" data-form="ngam" aria-labelledby="ngam-title"><span class="eyebrow">Ngắm đèn</span><h2 id="ngam-title" tabindex="-1">Một dòng cho hôm nay</h2>'+
+    (s?echoMarkup(s,today(d)):'')+
     '<p>Nếu muốn, ghi lại một điều của hôm nay. Dòng này vào Nhật ký hành trình. Bỏ qua cũng được.</p>'+
     '<textarea name="line" maxlength="280" rows="3" placeholder="Một bước nhỏ hôm nay…"></textarea>'+
     '<div class="row-actions"><button class="primary">Ghi lại</button><button type="button" data-action="ngam-done">Bỏ qua</button></div></form>';

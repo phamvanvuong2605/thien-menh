@@ -125,3 +125,6 @@ button.link:hover:not(:disabled){background:none;color:#fff0c8}
 .ngam-den-list .glyph{width:1.05rem;height:1.05rem;color:#ffcf7a;flex:none}
 .ngam-den-close textarea{width:100%;padding:.7rem;border-radius:6px;border:1px solid #4d5d52;background:#0e1a1a;color:var(--text);font:1rem/1.6 Georgia,serif;resize:vertical}
 .ngam-den-close .eyebrow{color:#d9bd7c;letter-spacing:.18em}
+.hoi-am{margin:.9rem 0 .6rem;padding:.7rem .9rem;border-left:2px solid #c9a45f;background:#1a261fcc;border-radius:0 6px 6px 0}
+.hoi-am figcaption{font-size:.78rem;letter-spacing:.06em;color:#d9bd7c}
+.hoi-am blockquote{margin:.35rem 0 0;font:1.02rem/1.6 Georgia,serif;color:#f1e4c4;font-style:italic}
