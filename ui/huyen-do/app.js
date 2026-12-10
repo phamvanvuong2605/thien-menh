@@ -2,7 +2,8 @@
 // Chỉ đọc số việc hoàn thành & ngoại hình từ bản lưu chính (không ghi);
 // chỉ lưu Sổ dấu tích vào khóa riêng thien-menh.tay-linh qua game/huyen-do/relic-store.js.
 import {audioMixAt,perspectiveHeightPct,progressAt,segmentAt,ZONES} from '../../game/huyen-do/zones.js';
-import {inLookout,portalNear,routeInZone,stepInZone} from '../../game/huyen-do/navigation.js';
+import {inLookout,meditateSpotNear,portalNear,routeInZone,stepInZone} from '../../game/huyen-do/navigation.js';
+import {canMeditateAt,createMeditationState,enterMeditation,exitMeditation,stepMeditationBlend} from '../../game/huyen-do/meditation.js';
 import {nearestRelic,relicRadiusFor,RELICS,relicsInGroup,relicsInZone} from '../../game/huyen-do/relics.js';
 import {markRelicSeen,readBrowserRelicState,writeBrowserRelicState} from '../../game/huyen-do/relic-store.js';
 import {parseJourneyParams} from '../../game/huyen-do/params.js';
@@ -32,7 +33,8 @@ function formatHour(h) {
 async function boot() {
   const root=$('hd'),canvas=$('stage'),loadingEl=$('loading'),curtainEl=$('curtain');
   const placeName=$('place-name'),placeSub=$('place-sub'),timePill=$('time-pill');
-  const altDot=$('alt-dot'),promptBtn=$('prompt-btn'),lookoutCaption=$('lookout-caption'),hintEl=$('hint');
+  const altDot=$('alt-dot'),promptBtn=$('prompt-btn'),meditateBtn=$('meditate-btn'),standBtn=$('stand-btn');
+  const lookoutCaption=$('lookout-caption'),hintEl=$('hint');
   const relicCard=$('relic-card'),relicPlace=$('relic-place'),relicTitle=$('relic-title'),relicText=$('relic-text');
   const journalEl=$('journal'),journalBody=$('journal-body'),liveEl=$('live');
 
@@ -79,6 +81,7 @@ async function boot() {
     transitioning:false,
     portalCooldown:0,
     lookoutBlend:0,
+    meditation:createMeditationState(),
     keys:new Set(),
     interacted:false,
     time:0,
@@ -114,6 +117,57 @@ async function boot() {
   function syncModalAttr() {
     root.dataset.modal=String(Boolean(state.openRelicId||state.journalOpen));
   }
+
+  // ---------- Ngồi tĩnh tọa ở 2 điểm ngắm (không đếm giờ, không thưởng, không lưu số liệu) ----------
+  function beginMeditationNow() {
+    if(state.transitioning||state.openRelicId||state.journalOpen)return false;
+    const res=enterMeditation(state.meditation,state.zoneId,state.player);
+    if(!res.entered)return false;
+    state.meditation=res.state;
+    state.player.x=res.sitPos.x;
+    state.player.y=res.sitPos.y;
+    state.player.dir={...res.facing};
+    state.player.pose='meditate';
+    state.path=[];
+    state.pendingAction=null;
+    state.keys=new Set();
+    root.dataset.meditating='true';
+    standBtn.hidden=false;
+    promptBtn.hidden=true;
+    meditateBtn.hidden=true;
+    lookoutCaption.hidden=true;
+    hintEl.hidden=true;
+    syncPlaceUI();
+    liveEl.textContent=`Ngồi tĩnh tọa tại ${res.state.spot.label}. Bấm phím bất kỳ hoặc nhấp để đứng dậy.`;
+    return true;
+  }
+
+  function requestMeditation() {
+    if(state.transitioning||state.openRelicId||state.journalOpen||state.meditation.active)return false;
+    const spot=canMeditateAt(state.zoneId,state.player);
+    if(!spot)return false;
+    if(Math.hypot(state.player.x-spot.x,state.player.y-spot.y)<=24){
+      return beginMeditationNow();
+    }
+    state.path=routeInZone(state.zoneId,state.player,{x:spot.x,y:spot.y});
+    state.pendingAction={kind:'meditate',spot};
+    state.tapMarker={x:spot.x,y:spot.y,at:state.time};
+    return true;
+  }
+
+  function stopMeditation() {
+    if(!state.meditation.active)return false;
+    state.meditation=exitMeditation(state.meditation).state;
+    state.player.pose='idle';
+    root.dataset.meditating='false';
+    standBtn.hidden=true;
+    liveEl.textContent='Đã đứng dậy.';
+    canvas.focus({preventScroll:true});
+    return true;
+  }
+
+  meditateBtn.addEventListener('click',()=>requestMeditation());
+  standBtn.addEventListener('click',()=>stopMeditation());
 
   // ---------- Đọc dấu tích & Sổ dấu tích ----------
   function openRelic(relic) {
@@ -181,6 +235,7 @@ async function boot() {
   // ---------- Chuyển cảnh mượt qua sương 0,8 giây ----------
   function enterPortal(portal) {
     if(!portal||state.transitioning)return;
+    stopMeditation();
     closeRelic(false);
     closeJournal(false);
     state.transitioning=true;
@@ -212,6 +267,7 @@ async function boot() {
   // ---------- Tương tác chạm / nhấp / bàn phím ----------
   function handleTapWorld(clientX,clientY) {
     if(state.transitioning||state.journalOpen)return;
+    if(state.meditation.active){stopMeditation();return;}
     if(state.openRelicId)closeRelic(false);
     const rect=canvas.getBoundingClientRect();
     const wpt=renderer.screenToWorld(clientX-rect.left,clientY-rect.top);
@@ -240,6 +296,18 @@ async function boot() {
       state.path=routeInZone(state.zoneId,state.player,{x:hitPortal.x,y:hitPortal.y});
       state.pendingAction={kind:'portal',portal:hitPortal};
       state.tapMarker={x:hitPortal.x,y:hitPortal.y,at:state.time};
+      return;
+    }
+
+    const hitSpot=ZONES[state.zoneId].meditateSpot;
+    if(hitSpot&&Math.hypot(wpt.x-hitSpot.x,wpt.y-hitSpot.y)<=28){
+      if(Math.hypot(state.player.x-hitSpot.x,state.player.y-hitSpot.y)<=24){
+        beginMeditationNow();
+        return;
+      }
+      state.path=routeInZone(state.zoneId,state.player,{x:hitSpot.x,y:hitSpot.y});
+      state.pendingAction={kind:'meditate',spot:hitSpot};
+      state.tapMarker={x:hitSpot.x,y:hitSpot.y,at:state.time};
       return;
     }
 
@@ -284,6 +352,12 @@ async function boot() {
 
   window.addEventListener('keydown',e=>{
     const key=e.key.toLowerCase();
+    if(state.meditation.active){
+      if(['shift','control','alt','meta'].includes(key))return;
+      e.preventDefault();
+      stopMeditation();
+      return;
+    }
     if(e.key==='Escape'){
       if(state.openRelicId){e.preventDefault();closeRelic(true);}
       else if(state.journalOpen){e.preventDefault();closeJournal(true);}
@@ -295,6 +369,13 @@ async function boot() {
       return;
     }
     if(state.openRelicId||state.journalOpen)return;
+    if(key==='f'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){
+      if(canMeditateAt(state.zoneId,state.player)){
+        e.preventDefault();
+        requestMeditation();
+        return;
+      }
+    }
     if(key==='e'||(e.key==='Enter'&&document.activeElement===canvas)){
       e.preventDefault();
       triggerContextAction();
@@ -340,10 +421,14 @@ async function boot() {
 
   // ---------- Vòng lặp cập nhật ----------
   function syncPrompt() {
-    if(state.openRelicId||state.journalOpen||state.transitioning){
+    if(state.openRelicId||state.journalOpen||state.transitioning||state.meditation.active){
       promptBtn.hidden=true;
+      meditateBtn.hidden=true;
       return;
     }
+    const spot=canMeditateAt(state.zoneId,state.player);
+    meditateBtn.hidden=!spot;
+
     const hit=bestContextTarget();
     if(hit?.kind==='relic'){
       const mark=state.seen.has(hit.target.id)?'Đọc lại':'Đọc dấu tích';
@@ -362,9 +447,10 @@ async function boot() {
   function stepSimulation(dt) {
     state.time+=dt;
     if(state.portalCooldown>0)state.portalCooldown=Math.max(0,state.portalCooldown-dt);
+    state.meditation=stepMeditationBlend(state.meditation,dt,isReduced());
 
     let moved=false;
-    if(!state.transitioning&&!state.openRelicId&&!state.journalOpen){
+    if(!state.transitioning&&!state.openRelicId&&!state.journalOpen&&!state.meditation.active){
       const kx=Number(state.keys.has('d')||state.keys.has('arrowright'))-Number(state.keys.has('a')||state.keys.has('arrowleft'));
       const ky=Number(state.keys.has('s')||state.keys.has('arrowdown'))-Number(state.keys.has('w')||state.keys.has('arrowup'));
       const speed=walkSpeedAt(state.zoneId,state.player.y);
@@ -388,6 +474,8 @@ async function boot() {
               if(r&&Math.hypot(state.player.x-r.x,state.player.y-r.y)<=relicRadiusFor(state.zoneId)+14)openRelic(r);
             }else if(act.kind==='portal'){
               if(Math.hypot(state.player.x-act.portal.x,state.player.y-act.portal.y)<=act.portal.r+28)enterPortal(act.portal);
+            }else if(act.kind==='meditate'){
+              beginMeditationNow();
             }
           }
         }else{
@@ -403,7 +491,10 @@ async function boot() {
       }
     }
 
-    if(moved){
+    if(state.meditation.active){
+      state.player.pose='meditate';
+      state.player.stride+=dt*.85;
+    }else if(moved){
       state.player.pose='walk';
       state.player.stride+=dt*6.8;
       syncPlaceUI();
@@ -420,12 +511,12 @@ async function boot() {
     const targetBlend=lookout?1:0;
     if(isReduced())state.lookoutBlend=targetBlend;
     else state.lookoutBlend+=(targetBlend-state.lookoutBlend)*Math.min(1,dt*1.3);
-    const showLookout=lookout&&state.lookoutBlend>.45&&!state.openRelicId&&!state.journalOpen;
+    const showLookout=lookout&&state.lookoutBlend>.45&&!state.openRelicId&&!state.journalOpen&&!state.meditation.active;
     lookoutCaption.hidden=!showLookout;
     root.dataset.lookout=String(lookout);
 
     syncPrompt();
-    audio.update(dt,audioMixAt(state.zoneId,state.player.y),weather);
+    audio.update(dt,audioMixAt(state.zoneId,state.player.y),weather,state.meditation.blend);
   }
 
   function tick(ts) {
@@ -445,6 +536,7 @@ async function boot() {
       seenSet:state.seen,
       tapMarker:state.tapMarker,
       lookoutBlend:state.lookoutBlend,
+      meditateBlend:state.meditation.blend,
       time:state.time
     });
   }
@@ -487,6 +579,9 @@ async function boot() {
     get segment(){return segmentAt(state.zoneId,state.player.y).id;},
     get lookout(){return inLookout(state.zoneId,state.player);},
     get lookoutBlend(){return Number(state.lookoutBlend.toFixed(2));},
+    get meditating(){return state.meditation.active;},
+    get meditateBlend(){return Number(state.meditation.blend.toFixed(2));},
+    get meditateSpot(){return meditateSpotNear(state.zoneId,state.player);},
     get transitioning(){return state.transitioning;},
     get zoom(){return Number(renderer.view.scale.toFixed(3));},
     get actorScreenHeight(){return renderer.actorScreenHeight;},
@@ -509,10 +604,13 @@ async function boot() {
     },
     teleport(zoneId,x,y){
       if(!ZONES[zoneId])return;
+      stopMeditation();
       state.zoneId=zoneId;state.player.x=x;state.player.y=y;state.path=[];state.pendingAction=null;
       state.portalCooldown=0;
       syncPlaceUI();
     },
+    startMeditation(){return beginMeditationNow();},
+    stopMeditation(){return stopMeditation();},
     interact(){triggerContextAction();}
   };
 

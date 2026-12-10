@@ -199,6 +199,23 @@ export function drawSubtleMarkers(ctx,zoneId,player,seenSet,glow,t,reduced) {
     ctx.beginPath();ctx.ellipse(p.x,p.y,18,7,0,0,Math.PI*2);ctx.stroke();
     ctx.restore();
   }
+
+  const ms=ZONES[zoneId].meditateSpot;
+  if(ms){
+    const dist=Math.hypot(player.x-ms.x,player.y-ms.y);
+    const near=dist<=ms.r+24;
+    const pulse=reduced?.82:.70+.30*Math.sin(t*1.6);
+    ctx.save();
+    ctx.globalCompositeOperation='screen';
+    ctx.globalAlpha=(near?.42:.18)*pulse;
+    ctx.drawImage(glow('#a5d4bc'),ms.x-26,ms.y-14,52,28);
+    ctx.globalCompositeOperation='source-over';
+    ctx.strokeStyle=near?'rgba(182,226,204,.64)':'rgba(165,212,188,.30)';
+    ctx.lineWidth=1.15;
+    ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.ellipse(ms.x,ms.y,20,7.5,0,0,Math.PI*2);ctx.stroke();
+    ctx.restore();
+  }
 }
 
 export function drawTapMarker(ctx,tapMarker,t) {
@@ -232,6 +249,12 @@ export function drawNearbyLabels(ctx,st,zoneId,player,seenSet,worldToScreen) {
     const yOff=p.y>ZONES[zoneId].height-95?-56:-34;
     const sp=worldToScreen(p.x,p.y+yOff);
     pills.push({x:sp.x,y:sp.y,text:p.label,border:'rgba(227,195,135,.50)',color:'#f2e1ba'});
+  }
+
+  const ms=ZONES[zoneId].meditateSpot;
+  if(ms&&Math.hypot(player.x-ms.x,player.y-ms.y)<=ms.r){
+    const sp=worldToScreen(ms.x,ms.y-36);
+    pills.push({x:sp.x,y:sp.y,text:'Ngồi tĩnh tọa [F]',border:'rgba(165,212,188,.54)',color:'#d7f1e3'});
   }
 
   for(const it of pills){

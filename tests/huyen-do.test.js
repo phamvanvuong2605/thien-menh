@@ -6,6 +6,7 @@ import {clearLineInZone,inLookout,pointInPolygon,portalNear,routeInZone,snapWalk
 import {nearestRelic,nearbyRelics,RELICS,relicRadiusFor,relicsInGroup,relicsInZone,sentenceCount} from '../game/huyen-do/relics.js';
 import {decodeRelicState,encodeRelicState,markRelicSeen,readRelicState,TL2_STORAGE_KEY,writeRelicState} from '../game/huyen-do/relic-store.js';
 import {parseJourneyParams} from '../game/huyen-do/params.js';
+import {canMeditateAt,createMeditationState,enterMeditation,exitMeditation,stepMeditationBlend} from '../game/huyen-do/meditation.js';
 
 function walkRoute(zoneId,start,target) {
   const path=routeInZone(zoneId,start,target);
@@ -237,6 +238,53 @@ test('tham số thử TL2 ?gio, ?mua, ?thoitiet, ?den, ?vung (cả tên mới v�
   assert.equal(def.hour,10);
   assert.equal(def.weather,'clear');
   assert.equal(def.startZone,'c1-thon-suoi');
+});
+
+test('ngồi tĩnh tọa ở 2 điểm ngắm: vào/ra đúng, không đếm giờ hay phần thưởng', () => {
+  const spots=[
+    {zone:'c1-loi-nuoc',spot:ZONES['c1-loi-nuoc'].meditateSpot},
+    {zone:'mui-kenh-tay',spot:ZONES['mui-kenh-tay'].meditateSpot}
+  ];
+  // Chỉ 2 điểm ngắm có tĩnh tọa
+  assert.equal(ZONES['c1-thon-suoi'].meditateSpot,undefined);
+  assert.equal(ZONES['c1-thach-ve'].meditateSpot,undefined);
+  assert.equal(ZONES['huyen-do-dan'].meditateSpot,undefined);
+
+  for(const {zone,spot} of spots){
+    assert.ok(spot,`Thiếu meditateSpot ở ${zone}`);
+    assert.ok(walkableInZone(zone,spot),`Điểm tĩnh tọa ${zone} phải nằm trên mặt đá đi được`);
+    assert.equal(canMeditateAt(zone,spot)?.label,spot.label);
+    assert.equal(canMeditateAt(zone,{x:0,y:0}),null);
+
+    let ms=createMeditationState();
+    assert.equal(ms.active,false);
+    assert.equal(ms.blend,0);
+    // Không chứa trường đếm giờ, điểm số hay phần thưởng
+    assert.deepEqual(Object.keys(ms).sort(),['active','blend','spot']);
+
+    // Ngoài điểm ngắm không vào được
+    const fail=enterMeditation(ms,zone,{x:0,y:0});
+    assert.equal(fail.entered,false);
+    assert.equal(fail.state.active,false);
+
+    // Tại điểm ngắm vào được
+    const ok=enterMeditation(ms,zone,spot);
+    assert.equal(ok.entered,true);
+    assert.equal(ok.state.active,true);
+    assert.deepEqual(ok.sitPos,{x:spot.x,y:spot.y});
+
+    ms=stepMeditationBlend(ok.state,1.5,false);
+    assert.ok(ms.blend>0.5);
+    const msRed=stepMeditationBlend(ok.state,0.016,true);
+    assert.equal(msRed.blend,1);
+
+    // Thoát tĩnh tọa
+    const out=exitMeditation(ms);
+    assert.equal(out.exited,true);
+    assert.equal(out.state.active,false);
+    assert.equal(out.state.spot,null);
+    assert.equal(stepMeditationBlend(out.state,0.016,true).blend,0);
+  }
 });
 
 test('kiểm tra tĩnh mã TL2 không ghi vào thien-menh.save và không tải ngoài mạng', () => {

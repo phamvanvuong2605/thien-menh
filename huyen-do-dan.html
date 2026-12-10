@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="/ui/huyen-do/huyen-do.css">
 </head>
 <body>
-<main id="hd" data-zone="duong-len" data-light="false" data-reduced="false" data-lookout="false" data-modal="false">
+<main id="hd" data-zone="duong-len" data-light="false" data-reduced="false" data-lookout="false" data-modal="false" data-meditating="false">
   <canvas id="stage" tabindex="0" aria-label="Hành trình đi bộ lên Tây Lĩnh và vào Huyền Độ Đàn. Nhấp hoặc chạm để đi, hoặc dùng phím mũi tên và WASD. Nhấn E để đọc dấu tích gần."></canvas>
 
   <header class="bar">
@@ -59,9 +59,14 @@
 
   <div class="bottom-dock">
     <p class="lookout-caption" id="lookout-caption" hidden>Phía sau là Huyền Độ Đàn và dốc Tây Lĩnh. Phía trước, dưới tầng mây, là một thung lũng chưa có tên.</p>
-    <button type="button" class="chip action-btn" id="prompt-btn" hidden></button>
+    <div class="action-row">
+      <button type="button" class="chip action-btn" id="prompt-btn" hidden></button>
+      <button type="button" class="chip action-btn meditate-btn" id="meditate-btn" hidden>Ngồi tĩnh tọa [F]</button>
+    </div>
     <p class="hint" id="hint">Nhấp, chạm để đi hoặc dùng phím mũi tên / WASD · Đến gần dấu tích nhấn E để đọc</p>
   </div>
+
+  <button type="button" class="chip stand-btn" id="stand-btn" hidden>Đứng dậy</button>
 
   <aside class="relic-card" id="relic-card" role="dialog" aria-modal="false" aria-labelledby="relic-title" hidden>
     <p class="relic-place" id="relic-place"></p>
