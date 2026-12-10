@@ -1,0 +1,1261 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiên Mệnh · NS1 Hướng 1 — Nhịp Mùa Tây Lĩnh</title>
+<link rel="icon" type="image/svg+xml" href="/assets/crest.svg">
+<style>
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(/assets/fonts/noto-serif-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(/assets/fonts/noto-serif-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --ink-deep: #0b1217;
+  --ink-panel: rgba(13, 23, 27, 0.84);
+  --ink-soft: rgba(16, 28, 34, 0.72);
+  --paper: #f5f1e6;
+  --mist: #bfcac7;
+  --gold: #e3c387;
+  --gold-dim: rgba(227, 195, 135, 0.35);
+  --jade: #a5d4bc;
+  --cinnabar: #c95c48;
+  --line: rgba(214, 198, 165, 0.22);
+  --serif: "Noto Serif", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--ink-deep); color: var(--paper); font-family: var(--sans); }
+
+/* Cảnh vẽ tay toàn màn hình */
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/art/khoi-nguyen.webp') center / cover no-repeat;
+  transform: scale(1.03);
+  transition: filter 1.1s ease, transform 1.6s ease;
+  z-index: -4;
+}
+.stage[data-time="dawn"] .backdrop { filter: brightness(0.94) saturate(1.04) sepia(0.06); }
+.stage[data-time="day"] .backdrop { filter: brightness(0.88) saturate(0.96) hue-rotate(-4deg); }
+.stage[data-time="dusk"] .backdrop { filter: brightness(0.62) contrast(1.08) saturate(1.05) hue-rotate(-10deg); transform: scale(1.05); }
+.stage[data-time="night"] .backdrop { filter: brightness(0.36) contrast(1.14) saturate(0.82) hue-rotate(14deg); transform: scale(1.06); }
+.stage[data-time="later"] .backdrop {
+  background-image: url('/assets/cinematic/vista.webp');
+  filter: brightness(0.56) saturate(0.95);
+  transform: scale(1.02);
+}
+
+.wash {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  transition: background 1.1s ease;
+}
+.stage[data-time="dawn"] .wash {
+  background:
+    radial-gradient(ellipse at 78% 18%, rgba(244, 206, 134, 0.24), transparent 52%),
+    linear-gradient(180deg, rgba(11, 18, 23, 0.48) 0%, rgba(11, 18, 23, 0.14) 38%, rgba(11, 18, 23, 0.72) 100%);
+}
+.stage[data-time="day"] .wash {
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(165, 212, 188, 0.12), transparent 58%),
+    linear-gradient(180deg, rgba(11, 18, 23, 0.52) 0%, rgba(11, 18, 23, 0.28) 45%, rgba(11, 18, 23, 0.80) 100%);
+}
+.stage[data-time="dusk"] .wash {
+  background:
+    radial-gradient(circle at 60% 44%, rgba(235, 178, 92, 0.22), transparent 36%),
+    radial-gradient(circle at 22% 52%, rgba(235, 178, 92, 0.16), transparent 28%),
+    linear-gradient(180deg, rgba(8, 14, 19, 0.62) 0%, rgba(10, 17, 23, 0.34) 48%, rgba(8, 13, 18, 0.86) 100%);
+}
+.stage[data-time="night"] .wash {
+  background:
+    radial-gradient(circle at 72% 24%, rgba(154, 196, 212, 0.16), transparent 44%),
+    linear-gradient(180deg, rgba(7, 12, 18, 0.68) 0%, rgba(9, 16, 22, 0.45) 50%, rgba(7, 11, 16, 0.90) 100%);
+}
+.stage[data-time="later"] .wash {
+  background:
+    radial-gradient(ellipse at 25% 15%, rgba(237, 200, 132, 0.22), transparent 48%),
+    linear-gradient(180deg, rgba(10, 17, 22, 0.56) 0%, rgba(10, 17, 22, 0.36) 45%, rgba(9, 15, 20, 0.88) 100%);
+}
+
+/* Cánh hoa & sương bay nhẹ */
+canvas.ambient {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -2;
+}
+
+/* Thanh đỉnh mảnh */
+.topbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 36px;
+  background: linear-gradient(180deg, rgba(9, 15, 19, 0.82), rgba(9, 15, 19, 0));
+}
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.brand-cluster img { width: 32px; height: 32px; opacity: 0.92; }
+.brand-title {
+  font-family: var(--serif);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: var(--paper);
+}
+.brand-sub {
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.phase-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(11, 19, 24, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  backdrop-filter: blur(8px);
+}
+.phase-dot {
+  font-size: 12px;
+  color: var(--mist);
+  padding: 4px 12px;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+  opacity: 0.55;
+}
+.phase-dot.active {
+  background: rgba(227, 195, 135, 0.18);
+  color: var(--gold);
+  opacity: 1;
+  font-weight: 500;
+}
+.phase-dot.done {
+  color: var(--jade);
+  opacity: 0.85;
+}
+
+.top-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-pill, .reset-btn {
+  font-size: 12.5px;
+  color: var(--mist);
+  text-decoration: none;
+  padding: 7px 13px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: rgba(12, 21, 25, 0.68);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  font-family: var(--sans);
+}
+.nav-pill:hover, .reset-btn:hover { border-color: var(--gold-dim); color: var(--paper); background: rgba(22, 34, 39, 0.85); }
+.nav-pill.current { border-color: var(--gold); color: var(--gold); background: rgba(227, 195, 135, 0.12); }
+
+/* Không gian chính */
+.canvas-body {
+  position: relative;
+  z-index: 10;
+  height: calc(100vh - 82px);
+  padding: 12px 48px 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Panel thủy mặc chuẩn */
+.ink-card {
+  background: var(--ink-panel);
+  border: 1px solid rgba(214, 192, 148, 0.28);
+  border-radius: 4px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 22px 64px rgba(4, 8, 12, 0.64), inset 0 1px 0 rgba(255, 244, 220, 0.06);
+}
+.ink-card.animate-in {
+  animation: fadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 3px;
+  font-size: 14px;
+  font-family: var(--sans);
+  cursor: pointer;
+  border: 1px solid rgba(165, 212, 188, 0.32);
+  background: rgba(24, 41, 44, 0.84);
+  color: var(--paper);
+  transition: all 0.22s ease;
+}
+.btn:hover:not(:disabled) { border-color: var(--gold); background: rgba(34, 54, 57, 0.92); transform: translateY(-1px); }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.btn.primary {
+  background: linear-gradient(150deg, #ecd49d, #be9452);
+  color: #1c150b;
+  border-color: #f3dfb0;
+  font-weight: 600;
+}
+.btn.primary:hover:not(:disabled) {
+  background: linear-gradient(150deg, #f4dfae, #d0a45e);
+  box-shadow: 0 6px 24px rgba(227, 195, 135, 0.28);
+}
+.btn.quiet {
+  background: transparent;
+  border-color: rgba(191, 202, 199, 0.25);
+  color: var(--mist);
+}
+.btn.quiet:hover { color: var(--paper); border-color: rgba(191, 202, 199, 0.55); background: rgba(255,255,255,0.04); }
+
+/* Màn 1: Khai mùa */
+.intro-wrap {
+  width: 100%;
+  max-width: 1440px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 24px;
+}
+.season-banner {
+  max-width: 660px;
+  padding: 36px 42px;
+}
+.season-banner h1 {
+  font-size: 40px;
+  line-height: 1.22;
+  margin-bottom: 14px;
+  color: var(--paper);
+}
+.season-banner p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #dfe4de;
+  margin-bottom: 12px;
+}
+.season-banner .whisper {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--jade);
+  font-size: 15px;
+  margin-bottom: 26px;
+}
+.row-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+/* Màn 2: Hiên sáng */
+.morning-grid {
+  width: 100%;
+  max-width: 1380px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: start;
+}
+.pane { padding: 30px 34px; }
+.pane h2 { font-size: 27px; margin-bottom: 8px; }
+.pane .lead { font-size: 14.5px; color: var(--mist); line-height: 1.65; margin-bottom: 20px; }
+
+.slip-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.slip-form input {
+  flex: 1;
+  background: rgba(8, 15, 19, 0.78);
+  border: 1px solid rgba(191, 202, 199, 0.3);
+  border-radius: 3px;
+  padding: 12px 15px;
+  color: var(--paper);
+  font-size: 15px;
+  font-family: var(--sans);
+}
+.slip-form input:focus { outline: none; border-color: var(--gold); }
+.quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.chip {
+  font-size: 12.5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px dashed rgba(227, 195, 135, 0.38);
+  background: rgba(227, 195, 135, 0.06);
+  color: #e6d7b9;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.chip:hover { background: rgba(227, 195, 135, 0.16); border-style: solid; }
+
+.slip-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+  min-height: 154px;
+}
+.slip-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  background: linear-gradient(90deg, rgba(240, 228, 201, 0.09), rgba(20, 34, 38, 0.65));
+  border: 1px solid rgba(227, 195, 135, 0.26);
+  border-left: 3px solid var(--gold);
+  border-radius: 3px;
+}
+.slip-item span { font-size: 15px; color: var(--paper); }
+.slip-remove {
+  background: none;
+  border: 0;
+  color: var(--mist);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 4px 8px;
+}
+.slip-remove:hover { color: #f09582; }
+
+.village-pulse {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pulse-row {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 3px;
+  background: rgba(9, 17, 21, 0.56);
+  border: 1px solid rgba(191, 202, 199, 0.14);
+}
+.pulse-row img {
+  width: 52px;
+  height: 60px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 3px;
+  border: 1px solid rgba(227, 195, 135, 0.32);
+  background: #132026;
+}
+.pulse-row strong { font-family: var(--serif); font-size: 15px; color: var(--gold); display: block; margin-bottom: 3px; }
+.pulse-row p { font-size: 13.5px; color: #d6deda; line-height: 1.5; }
+.pulse-note {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--mist);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  line-height: 1.55;
+}
+
+/* Màn 3: Trong ngày & Bạch Hoa */
+.day-grid {
+  width: 100%;
+  max-width: 1400px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.tree-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 560px;
+}
+.tree-art {
+  width: 560px;
+  max-width: 100%;
+  filter: drop-shadow(0 24px 36px rgba(4, 9, 13, 0.65));
+  transition: filter 0.6s ease;
+}
+.tree-ribbons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ribbon-tag {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  background: rgba(155, 50, 38, 0.9);
+  border: 1px solid rgba(245, 207, 152, 0.65);
+  border-radius: 2px;
+  font-family: var(--serif);
+  font-size: 12.5px;
+  color: #fdf6e8;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+  animation: ribbonSway 4.2s ease-in-out infinite, fadeUp 0.5s ease;
+}
+@keyframes ribbonSway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(2deg); }
+}
+.tree-caption {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--paper);
+  background: rgba(11, 18, 23, 0.76);
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.day-tasks { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.day-task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 18px;
+  border-radius: 3px;
+  background: rgba(10, 18, 22, 0.72);
+  border: 1px solid rgba(191, 202, 199, 0.2);
+  transition: all 0.25s;
+}
+.day-task.done {
+  border-color: rgba(165, 212, 188, 0.5);
+  background: rgba(24, 48, 42, 0.45);
+}
+.day-task .title { font-size: 15.5px; }
+.day-task.done .title { color: var(--jade); }
+.day-task small { display: block; font-size: 12.5px; color: var(--mist); margin-top: 3px; }
+
+.still-box {
+  padding: 16px 18px;
+  border-radius: 3px;
+  background: rgba(15, 29, 34, 0.78);
+  border: 1px solid rgba(165, 212, 188, 0.26);
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.still-clock {
+  font-family: var(--serif);
+  font-size: 26px;
+  color: var(--jade);
+  font-variant-numeric: tabular-nums;
+  min-width: 72px;
+}
+
+/* Màn 4: Tối lên đèn — chọn mái đèn ngay trên bức tranh làng */
+.dusk-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1520px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.dusk-header {
+  max-width: 580px;
+  padding: 22px 28px;
+}
+.dusk-header h2 { font-size: 28px; margin-bottom: 6px; }
+.dusk-header p { font-size: 14.5px; color: #dbe2dc; line-height: 1.62; }
+
+.lantern-spots {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+}
+.lantern-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 18px;
+  background: rgba(13, 22, 27, 0.86);
+  border: 1px solid rgba(227, 195, 135, 0.58);
+  border-radius: 4px;
+  color: var(--paper);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 36px rgba(235, 185, 96, 0.24), 0 14px 32px rgba(0,0,0,0.55);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  text-align: left;
+  max-width: 340px;
+}
+.lantern-pin:hover {
+  transform: translate(-50%, -54%);
+  border-color: #f6dfaa;
+  box-shadow: 0 0 46px rgba(240, 196, 110, 0.42), 0 18px 36px rgba(0,0,0,0.65);
+}
+.lantern-orb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f5d083;
+  box-shadow: 0 0 16px 4px rgba(245, 208, 131, 0.72);
+  flex: none;
+  animation: lanternBreath 2.8s ease-in-out infinite;
+}
+@keyframes lanternBreath {
+  0%, 100% { opacity: 0.75; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+.lantern-pin strong { font-family: var(--serif); font-size: 16px; color: var(--gold); display: block; margin-bottom: 3px; }
+.lantern-pin span { font-size: 13px; color: #d5ddd8; line-height: 1.42; display: block; }
+
+.dusk-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+}
+
+/* Màn 4b: Cuộc trò chuyện dưới mái đèn */
+.scene-dialog {
+  width: 100%;
+  max-width: 1040px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  padding: 36px 42px;
+  align-items: start;
+}
+.speaker-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+.speaker-figure img {
+  width: 240px;
+  height: 290px;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 26px rgba(0,0,0,0.62));
+}
+.speaker-figure .role {
+  font-size: 12.5px;
+  color: var(--mist);
+  letter-spacing: 0.08em;
+}
+.dialog-copy h2 { font-size: 30px; margin-bottom: 14px; }
+.dialog-narration {
+  font-size: 15px;
+  color: var(--mist);
+  line-height: 1.72;
+  margin-bottom: 16px;
+}
+.dialog-speech {
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.78;
+  color: var(--paper);
+  padding: 18px 22px;
+  background: rgba(245, 236, 215, 0.06);
+  border-left: 3px solid var(--gold);
+  border-radius: 2px;
+  margin-bottom: 24px;
+}
+.choice-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.choice-btn {
+  text-align: left;
+  padding: 14px 18px;
+  background: rgba(17, 30, 35, 0.86);
+  border: 1px solid rgba(227, 195, 135, 0.34);
+  border-radius: 3px;
+  color: var(--paper);
+  cursor: pointer;
+  font-size: 14.5px;
+  transition: all 0.2s;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.choice-btn:hover { background: rgba(34, 52, 56, 0.92); border-color: var(--gold); transform: translateX(4px); }
+.memory-seal {
+  margin: 18px 0 24px;
+  padding: 14px 18px;
+  background: rgba(165, 212, 188, 0.1);
+  border: 1px solid rgba(165, 212, 188, 0.36);
+  border-radius: 3px;
+  font-size: 14px;
+  color: var(--jade);
+  line-height: 1.6;
+}
+.memory-seal strong { color: var(--paper); font-family: var(--serif); font-weight: 500; }
+
+/* Màn 5: 7 ngày sau — Địa chí mùa */
+.chronicle-wrap {
+  width: 100%;
+  max-width: 1220px;
+  padding: 36px 44px;
+}
+.chronicle-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+}
+.chronicle-head h2 { font-size: 32px; }
+.chronicle-cols {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  margin-bottom: 26px;
+}
+.chronicle-box {
+  padding: 20px 24px;
+  background: rgba(9, 17, 21, 0.62);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.chronicle-box h3 { font-size: 18px; color: var(--gold); margin-bottom: 12px; }
+.chronicle-box ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.chronicle-box li { font-size: 14.5px; line-height: 1.65; color: #dde3dd; padding-left: 14px; border-left: 2px solid rgba(165, 212, 188, 0.45); }
+.chronicle-box li.quiet-line { border-left-color: rgba(191, 202, 199, 0.35); color: var(--mist); }
+.chronicle-box li strong { color: var(--paper); font-weight: 500; }
+
+.tag-badge {
+  display: inline-block;
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(227, 195, 135, 0.14);
+  color: var(--gold);
+  border: 1px solid rgba(227, 195, 135, 0.3);
+  margin-bottom: 6px;
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage" data-time="dawn">
+  <div class="backdrop"></div>
+  <div class="wash"></div>
+  <canvas class="ambient" id="ambient"></canvas>
+
+  <header class="topbar">
+    <div class="brand-cluster">
+      <img src="/assets/crest.svg" alt="">
+      <div>
+        <div class="brand-title">THIÊN MỆNH · BẢN MẪU 1</div>
+        <div class="brand-sub">Nhịp Mùa Tây Lĩnh — Thế giới tự chuyển, đời thực là dấu duyên</div>
+      </div>
+    </div>
+
+    <div class="phase-strip" id="phaseStrip"></div>
+
+    <div class="top-links">
+      <a class="nav-pill current" href="/lab/ns1/huong-1.html">Hướng 1</a>
+      <a class="nav-pill" href="/lab/ns1/huong-2.html">Hướng 2</a>
+      <a class="nav-pill" href="/lab/ns1/huong-3.html">Hướng 3</a>
+      <button class="reset-btn" id="resetBtn" type="button">Chơi lại</button>
+    </div>
+  </header>
+
+  <main class="canvas-body" id="app"></main>
+</div>
+
+<script>
+const PHASES = [
+  { id: 'intro', label: 'Tiết Nước Lên' },
+  { id: 'morning', label: 'Sáng · Gác thẻ' },
+  { id: 'day', label: 'Trong ngày · Bạch Hoa' },
+  { id: 'dusk', label: 'Tối · Mái đèn' },
+  { id: 'later', label: '7 ngày sau' }
+];
+
+const SPOTS = {
+  elder: {
+    name: 'Sân đình · Trưởng làng An',
+    short: 'Đèn dầu còn sáng cạnh sổ chia nước.',
+    x: 60, y: 42,
+    portrait: '/assets/cinematic/elder-portrait.webp',
+    role: 'Người giữ văn khế của thôn',
+    narration: 'Mưa lất phất trên bậc đá. An đặt hòn đá nhỏ đè mép trang giấy vừa phơi khô.',
+    speech: '“Nước thượng nguồn đổ sớm ba hôm. Đoạn máng xóm dưới chỉ chịu được thêm một đêm nữa. Có tờ văn khế cũ bị nhòe mất hàng thứ ba — ta đang lần lại nét mực.”',
+    choices: [
+      {
+        label: 'Ngồi xuống đối chiếu hàng chữ nhòe cùng ông',
+        reply: '“Đúng nét này rồi. ‘Ruộng mới gieo nhận nước trước, người coi máng lấy sau.’ Tay người viết lúc ấy chắc cũng đang vội trước cơn mưa.”',
+        memory: 'Cùng Trưởng làng An khôi phục hàng chữ cũ trong sổ chia nước đêm Tiết Nước Lên.',
+        worldEffect: 'Xóm dưới mở máng sớm một buổi; An chừa một dòng trống ghi tên bạn ở lề sổ.'
+      },
+      {
+        label: 'Hỏi về người từng xóa tên mình khỏi sổ',
+        reply: '“Chính là ta hồi mười bảy tuổi. Ngại phiên trực sớm nên lấy móng tay cạo mất nét mực. Cha ta không mắng, chỉ ngồi trực thay cả tuần đó.”',
+        memory: 'Nghe Trưởng làng An kể chuyện tờ sổ có vết cạo từ năm ông mười bảy tuổi.',
+        worldEffect: 'An đóng sổ lại sớm hơn thường lệ, hẹn hôm nắng ráo sẽ dẫn bạn ra xem vạch đá ở cầu.'
+      }
+    ]
+  },
+  hermit: {
+    name: 'Gốc Bạch Hoa · Tạ Vân',
+    short: 'Cuốn sổ bản đồ sờn gáy trải bên chiếc đèn thấp.',
+    x: 24, y: 50,
+    portrait: '/assets/cinematic/hermit-portrait.webp',
+    role: 'Tu sĩ du phương vẽ lối nước',
+    narration: 'Tạ Vân quấn lại dải vải ở cổ tay, đặt viên đá cuội lên mép bản đồ để gió khỏi lật trang.',
+    speech: '“Sáng nay nước đổi mùi lá mục. Thượng nguồn có đoạn bờ vừa sạt. Bản đồ cũ của ta vẽ lối đi hồi khô hạn — giờ chẳng còn khớp nữa.”',
+    choices: [
+      {
+        label: 'Cầm đèn soi cho ông vẽ lại khúc bờ mới',
+        reply: '“Giữ yên tay một chút. Đường cũ này ta không gạch bỏ — để nét mờ bên dưới. Người đi sau cần thấy con suối từng rẽ ở đâu.”',
+        memory: 'Cầm đèn bên gốc Bạch Hoa để Tạ Vân vẽ chồng khúc suối mới lên bản đồ sờn.',
+        worldEffect: 'Trang bản đồ thượng nguồn có thêm hai nét mực song song, mở lối men sườn Tây Lĩnh vào tuần sau.'
+      },
+      {
+        label: 'Hỏi vì sao ông vẫn giữ cuốn sổ đã rách gáy',
+        reply: '“Không phải sổ của ta ngay từ đầu. Ta nhặt được ở một trạm nghỉ bỏ hoang phía tây. Nét vẽ nửa đầu là của người khác — ta chỉ đang vẽ tiếp.”',
+        memory: 'Biết cuốn sổ bản đồ của Tạ Vân bắt đầu từ nét vẽ của một lữ khách vô danh.',
+        worldEffect: 'Tạ Vân để ngỏ một tờ giấy trắng cài sau gáy sổ, chờ lúc cùng đi ngược suối.'
+      }
+    ]
+  },
+  nameless: {
+    name: 'Hiên đèo phía đông · Đèn lạ',
+    short: 'Ánh lửa nhỏ dưới mái hiên. Có tiếng nước sôi.',
+    x: 82, y: 58,
+    portrait: '/assets/cinematic/keeper-portrait.webp',
+    customArt: true,
+    role: 'Vô Danh Lão Nhân · Khách trú mưa',
+    narration: 'Một mái hiên cũ nhìn xuống thung lũng mờ sương. Lão nhân áo sẫm rót hai chén trà nhạt, đặt một chén sang bên, không hỏi bạn từ đâu tới.',
+    speech: '“Năm ấy sông cạn, cả vùng kéo nhau lên đắp đập. Có một gã thợ đá cứ lọ mọ khoét thêm một khe nhỏ ở chân đập. Ai hỏi hắn cũng chỉ cười. Mùa mưa sang năm đập vỡ nửa thân, chỉ chỗ có khe nước thoát là còn nguyên.”',
+    choices: [
+      {
+        label: 'Nhấp một ngụm trà, ngồi nghe tiếng mưa rơi xuống bậc đá',
+        reply: '“Ấm này hãm nước thứ hai rồi, hơi chát. Uống xong cứ về kẻo sương xuống nặng.”',
+        memory: 'Ghé hiên đèo phía đông nghe Vô Danh Lão Nhân kể chuyện khe nhỏ dưới chân đập cũ.',
+        worldEffect: 'Sáng hôm sau hiên đèo trống trơn, chỉ còn hai chiếc chén úp gọn trên phiến đá khô.'
+      },
+      {
+        label: 'Hỏi gã thợ đá ấy về sau đi đâu',
+        reply: '“Chẳng rõ. Có người bảo hắn đi đắp đập chỗ khác, có người bảo hắn mỏi tay rồi về trồng rau. Đá dưới chân đập thì vẫn nằm đó thôi.”',
+        memory: 'Nghe Vô Danh Lão Nhân kể về người thợ đá chẳng ai nhớ tên ở hiên đèo phía đông.',
+        worldEffect: 'Một mùi trà khói nhạt còn vương trên dải áo khi bạn quay lại quảng trường thôn.'
+      }
+    ]
+  }
+};
+
+let state;
+let stillTimer = null;
+let lastViewKey = '';
+
+// Tải trước ảnh chân dung và cảnh để chuyển bước không nhấp nháy
+['/assets/cinematic/spirit-tree.webp', '/assets/cinematic/elder-portrait.webp',
+ '/assets/cinematic/hermit-portrait.webp', '/assets/cinematic/smith-portrait.webp',
+ '/assets/cinematic/merchant-portrait.webp', '/assets/cinematic/vista.webp',
+ '/assets/art/tay-linh.webp'].forEach(src => { const img = new Image(); img.src = src; });
+
+function initialState() {
+  return {
+    phase: 'intro',
+    slips: [
+      { id: 1, text: 'Đọc 15 trang sách', done: false },
+      { id: 2, text: 'Đi bộ quanh nhà 20 phút', done: false }
+    ],
+    nextId: 3,
+    rested: false,
+    stillRunning: false,
+    stillSeconds: 0,
+    stillDone: false,
+    selectedSpot: null,
+    selectedChoice: null,
+    skippedDusk: false
+  };
+}
+
+function setTime(mode) {
+  document.getElementById('stage').dataset.time = mode;
+}
+
+function renderPhaseStrip() {
+  const el = document.getElementById('phaseStrip');
+  const idx = PHASES.findIndex(p => p.id === state.phase);
+  el.innerHTML = PHASES.map((p, i) => {
+    const cls = i === idx ? 'active' : i < idx ? 'done' : '';
+    return `<span class="phase-dot ${cls}">${p.label}</span>`;
+  }).join('');
+}
+
+function render() {
+  renderPhaseStrip();
+  const app = document.getElementById('app');
+  const viewKey = state.phase + ':' + (state.selectedSpot || '');
+  const anim = viewKey !== lastViewKey ? ' animate-in' : '';
+  lastViewKey = viewKey;
+
+  if (state.phase === 'intro') {
+    setTime('dawn');
+    app.innerHTML = `
+      <div class="intro-wrap">
+        <section class="ink-card season-banner">
+          <p class="eyebrow">TÂY LĨNH · TIẾT NƯỚC LÊN · NGÀY THỨ 4</p>
+          <h1>Nước thượng nguồn đổ sớm ba hôm</h1>
+          <p>Sáng nay suối sau thôn dâng lên tới vạch đá thứ hai. Trưởng làng An mở lại sổ chia nước, thợ rèn Đào nổi lửa sớm, còn Tạ Vân vừa từ rừng trúc trở về với mép áo ướt sũng.</p>
+          <p class="whisper">Thôn vẫn chuyển nhịp của riêng nó — dù hôm nay ngươi bận hay rảnh.</p>
+          <div class="row-actions">
+            <button class="btn primary" id="toMorning">Mở hiên sáng</button>
+          </div>
+        </section>
+      </div>`;
+    document.getElementById('toMorning').onclick = () => { state.phase = 'morning'; render(); };
+    return;
+  }
+
+  if (state.phase === 'morning') {
+    setTime('dawn');
+    app.innerHTML = `
+      <div class="morning-grid">
+        <section class="ink-card pane">
+          <p class="eyebrow">BUỔI SÁNG · 60 GIÂY</p>
+          <h2>Gác vài việc thật hôm nay</h2>
+          <p class="lead">Chỉ cần viết ngắn điều ngươi định làm ngoài đời — không cần chọn độ khó, ưu tiên hay bảng điểm. Mỗi việc xong sẽ buộc một dải lụa lên cành Bạch Hoa.</p>
+
+          <form class="slip-form" id="slipForm">
+            <input id="slipInput" type="text" maxlength="64" placeholder="Thêm một việc hôm nay (ví dụ: Hoàn thành báo cáo tuần)..." autocomplete="off">
+            <button class="btn" type="submit" ${state.slips.length >= 3 ? 'disabled' : ''}>Gác thẻ</button>
+          </form>
+
+          <div class="quick-chips">
+            <button type="button" class="chip" data-suggest="Dọn gọn bàn làm việc">+ Dọn gọn bàn làm việc</button>
+            <button type="button" class="chip" data-suggest="Luyện ngoại ngữ 25 phút">+ Luyện ngoại ngữ 25 phút</button>
+            <button type="button" class="chip" data-suggest="Ngủ trước 23 giờ">+ Ngủ trước 23 giờ</button>
+          </div>
+
+          <ul class="slip-list">
+            ${state.slips.length ? state.slips.map(s => `
+              <li class="slip-item">
+                <span>${esc(s.text)}</span>
+                <button class="slip-remove" data-remove="${s.id}" type="button">Bỏ</button>
+              </li>`).join('') : '<li class="slip-item" style="opacity:.65;border-left-color:var(--mist)"><span>Chưa đặt thẻ nào — có thể giữ ngày hôm nay nhẹ tênh.</span></li>'}
+          </ul>
+
+          <div class="row-actions">
+            <button class="btn primary" id="startDay">Bước vào ngày</button>
+            <button class="btn quiet" id="restToday">Hôm nay nghỉ, chỉ ghé thôn tối nay</button>
+          </div>
+        </section>
+
+        <aside class="ink-card pane">
+          <p class="eyebrow">NHỊP THÔN SÁNG NAY</p>
+          <h2>Cư dân đang làm việc của họ</h2>
+          <p class="lead">Không ai chờ ngươi giao bài. Thôn có việc của mùa nước — tối về rảnh thì ghé một mái đèn.</p>
+          <div class="village-pulse">
+            <div class="pulse-row">
+              <img src="/assets/cinematic/elder-portrait.webp" alt="">
+              <div><strong>Trưởng làng An</strong><p>Phơi lại trang văn khế bị ẩm trước sân đình.</p></div>
+            </div>
+            <div class="pulse-row">
+              <img src="/assets/cinematic/hermit-portrait.webp" alt="">
+              <div><strong>Tạ Vân</strong><p>Trải bản đồ ướt mực dưới tán Bạch Hoa, đánh dấu khúc suối vừa sạt.</p></div>
+            </div>
+            <div class="pulse-row">
+              <img src="/assets/cinematic/smith-portrait.webp" alt="">
+              <div><strong>Thợ rèn Đào</strong><p>Đốt than từ sớm để rèn chốt gỗ bịt máng phụ xóm trên.</p></div>
+            </div>
+            <div class="pulse-row">
+              <img src="/assets/cinematic/merchant-portrait.webp" alt="">
+              <div><strong>Thương nhân Lâm</strong><p>Kê cao các bao hạt giống khỏi nền đất ẩm.</p></div>
+            </div>
+          </div>
+          <p class="pulse-note">Không có phạt nếu bỏ lỡ. Những việc ngươi không kịp ghé vẫn được dân làng tự lo theo cách của họ.</p>
+        </aside>
+      </div>`;
+
+    document.getElementById('slipForm').onsubmit = e => {
+      e.preventDefault();
+      const input = document.getElementById('slipInput');
+      const val = input.value.trim();
+      if (!val || state.slips.length >= 3) return;
+      state.slips.push({ id: state.nextId++, text: val, done: false });
+      render();
+    };
+    app.querySelectorAll('[data-suggest]').forEach(btn => {
+      btn.onclick = () => {
+        if (state.slips.length >= 3) return;
+        state.slips.push({ id: state.nextId++, text: btn.dataset.suggest, done: false });
+        render();
+      };
+    });
+    app.querySelectorAll('[data-remove]').forEach(btn => {
+      btn.onclick = () => {
+        state.slips = state.slips.filter(s => s.id !== Number(btn.dataset.remove));
+        render();
+      };
+    });
+    document.getElementById('startDay').onclick = () => { state.rested = false; state.phase = 'day'; render(); };
+    document.getElementById('restToday').onclick = () => { state.rested = true; state.phase = 'dusk'; render(); };
+    return;
+  }
+
+  if (state.phase === 'day') {
+    setTime('day');
+    const doneCount = state.slips.filter(s => s.done).length + (state.stillDone ? 1 : 0);
+    const ribbonPositions = [
+      { left: '16%', top: '34%' },
+      { left: '66%', top: '26%' },
+      { left: '62%', top: '54%' },
+      { left: '26%', top: '56%' }
+    ];
+    const ribbons = [
+      ...state.slips.filter(s => s.done).map(s => s.text),
+      ...(state.stillDone ? ['Một nhịp tĩnh tọa'] : [])
+    ];
+
+    app.innerHTML = `
+      <div class="day-grid">
+        <div class="tree-stage">
+          <img class="tree-art" src="/assets/cinematic/spirit-tree.webp" alt="Linh Thụ Bạch Hoa">
+          <div class="tree-ribbons">
+            ${ribbons.map((label, i) => `
+              <div class="ribbon-tag" style="left:${ribbonPositions[i % 4].left};top:${ribbonPositions[i % 4].top}">
+                <span>✦</span>${esc(label.length > 24 ? label.slice(0, 24) + '…' : label)}
+              </div>`).join('')}
+          </div>
+          <div class="tree-caption">
+            ${doneCount
+              ? `Cành Bạch Hoa vừa thêm ${doneCount} dải lụa · Tu luyện thân +${doneCount * 12} tu vi`
+              : 'Linh Thụ Bạch Hoa lặng gió · Chưa có dải lụa mới hôm nay'}
+          </div>
+        </div>
+
+        <section class="ink-card pane">
+          <p class="eyebrow">TRONG NGÀY · TU LUYỆN THÂN</p>
+          <h2>Khép việc ngoài đời, thắp một nhịp sáng</h2>
+          <p class="lead">Ghi nhận một việc đã làm thật, hoặc ngồi yên một phiên Bế quan ngắn. Nhịp này nuôi căn cơ nhân vật — còn buổi tối ghé ai là tùy ngươi.</p>
+
+          <div class="day-tasks">
+            ${state.slips.map(s => `
+              <div class="day-task ${s.done ? 'done' : ''}">
+                <div>
+                  <div class="title">${esc(s.text)}</div>
+                  <small>${s.done ? 'Đã buộc dải lụa lên cành Bạch Hoa' : 'Việc ngoài đời hôm nay'}</small>
+                </div>
+                <button class="btn ${s.done ? 'quiet' : 'primary'}" data-toggle="${s.id}" type="button">
+                  ${s.done ? 'Gỡ lại' : 'Đã xong'}
+                </button>
+              </div>`).join('')}
+          </div>
+
+          <div class="still-box">
+            <div>
+              <strong style="font-family:var(--serif);font-size:16px;display:block;margin-bottom:4px">Một nhịp Bế quan (mô phỏng 6 giây)</strong>
+              <span style="font-size:13px;color:var(--mist)">${state.stillDone ? 'Đã ghi nhận một nhịp tĩnh tọa dưới tán cây.' : state.stillRunning ? 'Đang tĩnh tọa... có thể dừng bất cứ lúc nào.' : 'Không cần làm việc mới được tĩnh tu.'}</span>
+            </div>
+            <div class="still-clock">${state.stillDone ? 'Xong' : state.stillRunning ? `00:0${6 - state.stillSeconds}` : '00:06'}</div>
+            <button class="btn" id="stillBtn" type="button" ${state.stillDone ? 'disabled' : ''}>
+              ${state.stillDone ? 'Đã tĩnh' : state.stillRunning ? 'Dừng' : 'Ngồi tĩnh'}
+            </button>
+          </div>
+
+          <div class="row-actions">
+            <button class="btn primary" id="toDusk">Chuyển sang chiều tối</button>
+            <button class="btn quiet" id="backMorning">Sửa thẻ sáng</button>
+          </div>
+        </section>
+      </div>`;
+
+    app.querySelectorAll('[data-toggle]').forEach(btn => {
+      btn.onclick = () => {
+        const item = state.slips.find(s => s.id === Number(btn.dataset.toggle));
+        if (item) item.done = !item.done;
+        render();
+      };
+    });
+    document.getElementById('stillBtn').onclick = () => {
+      if (state.stillRunning) {
+        clearInterval(stillTimer);
+        state.stillRunning = false;
+        state.stillSeconds = 0;
+        render();
+        return;
+      }
+      state.stillRunning = true;
+      state.stillSeconds = 0;
+      render();
+      stillTimer = setInterval(() => {
+        state.stillSeconds++;
+        if (state.stillSeconds >= 6) {
+          clearInterval(stillTimer);
+          state.stillRunning = false;
+          state.stillDone = true;
+        }
+        render();
+      }, 1000);
+    };
+    document.getElementById('toDusk').onclick = () => { clearInterval(stillTimer); state.stillRunning = false; state.phase = 'dusk'; render(); };
+    document.getElementById('backMorning').onclick = () => { clearInterval(stillTimer); state.stillRunning = false; state.phase = 'morning'; render(); };
+    return;
+  }
+
+  if (state.phase === 'dusk') {
+    if (!state.selectedSpot) {
+      setTime('dusk');
+      const doneCount = state.slips.filter(s => s.done).length + (state.stillDone ? 1 : 0);
+      app.innerHTML = `
+        <div class="dusk-stage">
+          <section class="ink-card dusk-header">
+            <p class="eyebrow">CHIỀU TỐI · KHOẢNG LẶNG TRONG THÔN</p>
+            <h2>Ba mái đèn đang sáng</h2>
+            <p>${state.rested
+              ? 'Hôm nay ngươi chọn nghỉ. Gió chiều thổi qua quảng trường lát đá — vẫn có ba ánh đèn mở cửa nếu muốn ghé.'
+              : doneCount
+                ? `Hôm nay có ${doneCount} dải lụa mới trên cành Bạch Hoa. Chạm một ánh đèn để ghé thăm, hoặc khép ngày đi nghỉ ngay.`
+                : 'Chưa khép việc nào hôm nay cũng chẳng sao. Thôn đã lên đèn — ngươi có thể ghé một mái hiên, hoặc về nghỉ.'}</p>
+          </section>
+
+          <div class="lantern-spots">
+            ${Object.entries(SPOTS).map(([id, spot]) => `
+              <button class="lantern-pin" data-spot="${id}" style="left:${spot.x}%;top:${spot.y}%" type="button">
+                <span class="lantern-orb"></span>
+                <div>
+                  <strong>${spot.name}</strong>
+                  <span>${spot.short}</span>
+                </div>
+              </button>`).join('')}
+          </div>
+
+          <div class="dusk-footer">
+            <button class="btn quiet" id="skipDusk" type="button">Không ghé đâu · Khép ngày đi nghỉ</button>
+          </div>
+        </div>`;
+      app.querySelectorAll('[data-spot]').forEach(btn => {
+        btn.onclick = () => { state.selectedSpot = btn.dataset.spot; state.selectedChoice = null; render(); };
+      });
+      document.getElementById('skipDusk').onclick = () => { state.skippedDusk = true; state.phase = 'later'; render(); };
+      return;
+    }
+
+    setTime('night');
+    const spot = SPOTS[state.selectedSpot];
+    const chosen = state.selectedChoice !== null ? spot.choices[state.selectedChoice] : null;
+    app.innerHTML = `
+      <article class="ink-card${anim} scene-dialog">
+        <div class="speaker-figure">
+          ${spot.customArt
+            ? `<div style="width:220px;height:260px;border-radius:4px;border:1px solid var(--gold-dim);background:linear-gradient(180deg,rgba(14,26,32,.35),rgba(9,15,20,.92)),url('/assets/art/tay-linh.webp') center/cover;display:flex;align-items:flex-end;justify-content:center;padding:18px;font-family:var(--serif);color:var(--gold);font-size:15px">Ánh đèn hiên đèo</div>`
+            : `<img src="${spot.portrait}" alt="${spot.name}">`}
+          <span class="role">${spot.role}</span>
+        </div>
+
+        <div class="dialog-copy">
+          <p class="eyebrow">KHOẢNH KHẮC THEN CHỐT · TIẾT NƯỚC LÊN</p>
+          <h2>${spot.name}</h2>
+          <p class="dialog-narration">${spot.narration}</p>
+          <blockquote class="dialog-speech">${chosen ? chosen.reply : spot.speech}</blockquote>
+
+          ${chosen ? `
+            <div class="memory-seal">
+              <strong>Ký ức đã ghi (không phải điểm thưởng):</strong> ${chosen.memory}<br>
+              <span style="color:var(--mist)">Tiếp nối trong thôn: ${chosen.worldEffect}</span>
+            </div>
+            <div class="row-actions">
+              <button class="btn primary" id="toLater" type="button">Lật sang 7 ngày sau (cảm nhận nhịp mùa)</button>
+              <button class="btn quiet" id="otherSpot" type="button">Thử ghé mái đèn khác</button>
+            </div>
+          ` : `
+            <div class="choice-stack">
+              ${spot.choices.map((c, idx) => `
+                <button class="choice-btn" data-choice="${idx}" type="button">
+                  <span>${c.label}</span><span style="color:var(--gold)">→</span>
+                </button>`).join('')}
+              <button class="btn quiet" id="leaveSpot" type="button" style="align-self:flex-start;margin-top:8px">
+                ${state.selectedSpot === 'nameless' ? 'Cáo từ' : 'Rời đi, không nói thêm'}
+              </button>
+            </div>
+          `}
+        </div>
+      </article>`;
+
+    app.querySelectorAll('[data-choice]').forEach(btn => {
+      btn.onclick = () => { state.selectedChoice = Number(btn.dataset.choice); render(); };
+    });
+    const leaveBtn = document.getElementById('leaveSpot');
+    if (leaveBtn) leaveBtn.onclick = () => { state.selectedSpot = null; render(); };
+    const otherBtn = document.getElementById('otherSpot');
+    if (otherBtn) otherBtn.onclick = () => { state.selectedSpot = null; state.selectedChoice = null; render(); };
+    const laterBtn = document.getElementById('toLater');
+    if (laterBtn) laterBtn.onclick = () => { state.phase = 'later'; render(); };
+    return;
+  }
+
+  if (state.phase === 'later') {
+    setTime('later');
+    const spot = state.selectedSpot ? SPOTS[state.selectedSpot] : null;
+    const chosen = spot && state.selectedChoice !== null ? spot.choices[state.selectedChoice] : null;
+    const doneSlips = state.slips.filter(s => s.done);
+
+    const unvisitedNotes = [];
+    if (state.selectedSpot !== 'elder') {
+      unvisitedNotes.push('<strong>Sân đình:</strong> Đêm ấy mưa lớn, An gọi thêm Lâm sang giữ sổ. Máng xóm dưới vẫn mở kịp trước rạng sáng — ông vẫn để sẵn chén trà chờ hôm ngươi rảnh.');
+    }
+    if (state.selectedSpot !== 'hermit') {
+      unvisitedNotes.push('<strong>Bờ suối:</strong> Tạ Vân tự chép lại đoạn bờ sạt dưới ánh trăng. Ông đánh dấu một mũi tên nhỏ ở lề bản đồ: “hôm nào gặp lữ khách, hỏi thử đoạn này”.');
+    }
+    if (state.selectedSpot !== 'nameless') {
+      unvisitedNotes.push('<strong>Hiên đèo phía đông:</strong> Sáng hôm sau trời quang, người khách trú mưa đã rời đi. Trên bậc đá chỉ còn một ấm đất nguội.');
+    }
+
+    app.innerHTML = `
+      <section class="ink-card chronicle-wrap">
+        <div class="chronicle-head">
+          <div>
+            <p class="eyebrow">BẢY NGÀY SAU · TIẾT NƯỚC LÊN KHÉP LẠI · SƯƠNG LẠNH BẮT ĐẦU</p>
+            <h2>Địa Chí Thôn Khởi Nguyên</h2>
+          </div>
+          <span class="tag-badge">Giả lập 1 tuần trôi qua · Có 3 ngày ngươi vắng mặt</span>
+        </div>
+
+        <div class="chronicle-cols">
+          <div class="chronicle-box">
+            <h3>Điều ngươi đã thực sự có mặt</h3>
+            <ul>
+              ${doneSlips.length
+                ? `<li><strong>Dải lụa Bạch Hoa:</strong> ${doneSlips.map(s => `“${esc(s.text)}”`).join(', ')} — gió tuần qua làm lụa hơi bạc màu nhưng vẫn còn buộc trên cành thấp.</li>`
+                : `<li class="quiet-line"><strong>Tuần qua yên lặng:</strong> Không có dải lụa mới nào được buộc. Căn cơ cũ vẫn nguyên vẹn, không hao hụt.</li>`}
+              ${chosen
+                ? `<li><strong>Ký ức nhân duyên:</strong> ${chosen.memory}</li><li><strong>Dấu vết để lại:</strong> ${chosen.worldEffect}</li>`
+                : `<li class="quiet-line"><strong>Đêm mưa thứ tư:</strong> Ngươi chọn về nghỉ sớm. Không ai gõ cửa nhắc việc.</li>`}
+            </ul>
+          </div>
+
+          <div class="chronicle-box">
+            <h3>Chuyện tự trôi khi ngươi không ở đó</h3>
+            <ul>
+              ${unvisitedNotes.map(n => `<li class="quiet-line">${n}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div class="row-actions" style="justify-content:space-between">
+          <span style="font-size:13.5px;color:var(--mist)">Nhịp tiếp theo của Tây Lĩnh: <strong style="color:var(--jade)">Tiết Sương Lạnh</strong> — vạt linh thảo phía đông bắt đầu ngậm sương.</span>
+          <div class="row-actions">
+            <button class="btn" id="replayBtn" type="button">Thử lại với lựa chọn khác</button>
+            <a class="btn primary" href="/lab/ns1/huong-2.html" style="text-decoration:none">Sang bản mẫu Hướng 2 →</a>
+          </div>
+        </div>
+      </section>`;
+
+    document.getElementById('replayBtn').onclick = resetAll;
+  }
+}
+
+function esc(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function resetAll() {
+  clearInterval(stillTimer);
+  state = initialState();
+  render();
+}
+
+document.getElementById('resetBtn').onclick = resetAll;
+
+// Hiệu ứng cánh hoa & đom đóm cực nhẹ
+(function initAmbient() {
+  const canvas = document.getElementById('ambient');
+  const ctx = canvas.getContext('2d');
+  let w, h;
+  const particles = Array.from({ length: 28 }, () => ({
+    x: Math.random(), y: Math.random(),
+    r: 1.4 + Math.random() * 2.4,
+    vx: 0.00018 + Math.random() * 0.00025,
+    vy: 0.00022 + Math.random() * 0.00032,
+    phase: Math.random() * Math.PI * 2
+  }));
+  function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  function loop(t) {
+    ctx.clearRect(0, 0, w, h);
+    const mode = document.getElementById('stage').dataset.time;
+    const warm = mode === 'dusk' || mode === 'night';
+    for (const p of particles) {
+      p.x = (p.x + p.vx + Math.sin(t * 0.0006 + p.phase) * 0.00012 + 1) % 1;
+      p.y = (p.y + (warm ? -p.vy * 0.55 : p.vy) + 1) % 1;
+      const alpha = 0.25 + 0.35 * Math.sin(t * 0.0014 + p.phase);
+      ctx.fillStyle = warm ? `rgba(243, 210, 134, ${alpha})` : `rgba(248, 241, 229, ${alpha * 0.7})`;
+      ctx.beginPath();
+      ctx.ellipse(p.x * w, p.y * h, p.r * (warm ? 1 : 1.5), p.r, p.phase, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+resetAll();
+</script>
+</body>
+</html>

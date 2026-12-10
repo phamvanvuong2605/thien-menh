@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiên Mệnh · NS1 Hướng 2 — Vết Mực Trên Bản Đồ Sờn</title>
+<link rel="icon" type="image/svg+xml" href="/assets/crest.svg">
+<style>
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(/assets/fonts/noto-serif-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(/assets/fonts/noto-serif-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg: #0a1116;
+  --panel: rgba(14, 23, 27, 0.90);
+  --paper: #f4efe3;
+  --parchment: #e7dcc4;
+  --mist: #bcc7c4;
+  --gold: #e3c387;
+  --jade: #a5d4bc;
+  --line: rgba(214, 192, 148, 0.25);
+  --serif: "Noto Serif", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--paper); font-family: var(--sans); }
+
+.shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(45, 76, 78, 0.26), transparent 54%),
+    linear-gradient(155deg, #0d161b 0%, #080e12 100%);
+}
+
+/* Thanh đỉnh */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 34px;
+  border-bottom: 1px solid rgba(214, 192, 148, 0.16);
+  background: rgba(9, 15, 19, 0.85);
+  z-index: 20;
+}
+.brand-cluster { display: flex; align-items: center; gap: 14px; }
+.brand-cluster img { width: 30px; height: 30px; }
+.brand-title { font-family: var(--serif); font-size: 15.5px; letter-spacing: 0.08em; }
+.brand-sub { font-size: 11.5px; color: var(--gold); letter-spacing: 0.11em; text-transform: uppercase; margin-top: 2px; }
+
+.phase-strip {
+  display: flex;
+  gap: 6px;
+  background: rgba(14, 24, 29, 0.85);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+.phase-dot { font-size: 12px; color: var(--mist); padding: 4px 11px; border-radius: 999px; opacity: 0.5; }
+.phase-dot.active { background: rgba(227, 195, 135, 0.16); color: var(--gold); opacity: 1; font-weight: 500; }
+.phase-dot.done { color: var(--jade); opacity: 0.88; }
+
+.top-links { display: flex; gap: 10px; }
+.nav-pill, .reset-btn {
+  font-size: 12.5px;
+  color: var(--mist);
+  text-decoration: none;
+  padding: 7px 13px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: rgba(15, 25, 30, 0.72);
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: all 0.2s;
+}
+.nav-pill:hover, .reset-btn:hover { border-color: var(--gold); color: var(--paper); }
+.nav-pill.current { border-color: var(--gold); color: var(--gold); background: rgba(227, 195, 135, 0.12); }
+
+/* Bố cục 2 cột chính 1920×1080 */
+.desk {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.38fr 0.82fr;
+  gap: 24px;
+  padding: 22px 34px 26px;
+}
+
+/* Bàn địa đồ bên trái */
+.map-frame {
+  position: relative;
+  border-radius: 4px;
+  border: 1px solid rgba(214, 192, 148, 0.34);
+  overflow: hidden;
+  background: #0d171c;
+  box-shadow: 0 22px 60px rgba(0,0,0,0.6), inset 0 0 0 8px rgba(10, 17, 21, 0.55);
+}
+.map-art {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/grove/trail.webp') center / cover no-repeat;
+  transition: background-image 0.9s ease, filter 0.8s ease;
+  filter: saturate(0.92) contrast(1.04) brightness(0.92);
+}
+.map-frame.month-later .map-art {
+  background-image: url('/assets/cinematic/vista.webp');
+  filter: saturate(0.96) contrast(1.04) brightness(0.88);
+}
+
+/* Đường nét mực chì vẽ tay trên bản đồ */
+.ink-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+.fog-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Điểm đánh dấu trên bản đồ */
+.map-pins {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+}
+.pin-base {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(11, 20, 24, 0.84);
+  border: 1px solid rgba(165, 212, 188, 0.45);
+  color: var(--jade);
+  font-family: var(--serif);
+  font-size: 13px;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+.node-btn {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 16px;
+  border-radius: 4px;
+  background: rgba(12, 20, 25, 0.88);
+  border: 1px dashed rgba(227, 195, 135, 0.55);
+  color: var(--paper);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.58);
+  transition: all 0.25s ease;
+  text-align: left;
+  max-width: 270px;
+}
+.node-btn:hover { transform: translate(-50%, -54%); border-style: solid; border-color: var(--gold); }
+.node-btn.chosen {
+  border-style: solid;
+  border-color: #f4d898;
+  background: rgba(28, 39, 36, 0.94);
+  box-shadow: 0 0 30px rgba(227, 195, 135, 0.34), 0 12px 30px rgba(0,0,0,0.62);
+}
+.node-btn.revealed {
+  border-style: solid;
+  border-color: var(--jade);
+  background: rgba(15, 31, 31, 0.92);
+}
+.stone-token {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(227, 195, 135, 0.7);
+  background: radial-gradient(circle at 35% 35%, #f5e2b8, #7b6340);
+  flex: none;
+  opacity: 0.32;
+  transition: all 0.28s;
+}
+.node-btn.chosen .stone-token, .node-btn.revealed .stone-token {
+  opacity: 1;
+  box-shadow: 0 0 14px rgba(227, 195, 135, 0.72);
+}
+.node-btn.revealed .stone-token {
+  background: radial-gradient(circle at 35% 35%, #d6f3e4, #4c8c78);
+  border-color: var(--jade);
+}
+.node-btn strong { display: block; font-family: var(--serif); font-size: 14.5px; color: var(--gold); margin-bottom: 2px; }
+.node-btn.revealed strong { color: var(--jade); }
+.node-btn small { display: block; font-size: 12px; color: var(--mist); line-height: 1.38; }
+
+/* Nhãn lời khắc bên lề bản đồ */
+.margin-note-card {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  z-index: 12;
+  max-width: 345px;
+  padding: 14px 18px;
+  background: rgba(235, 224, 200, 0.95);
+  color: #231e16;
+  border: 1px solid #a8926a;
+  border-left: 4px solid #8a4431;
+  border-radius: 2px;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.55);
+  animation: fadeUp 0.4s ease;
+}
+.margin-note-card .note-head {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7b4e32;
+  margin-bottom: 5px;
+}
+.margin-note-card p {
+  font-family: var(--serif);
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #1c1710;
+}
+.margin-note-card small {
+  display: block;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: #5d5140;
+}
+
+.map-legend {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  z-index: 10;
+  padding: 9px 14px;
+  border-radius: 3px;
+  background: rgba(9, 16, 20, 0.8);
+  border: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--parchment);
+  backdrop-filter: blur(6px);
+}
+
+/* Cột hành trình bên phải */
+.side-panel {
+  background: var(--panel);
+  border: 1px solid rgba(214, 192, 148, 0.28);
+  border-radius: 4px;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  box-shadow: 0 20px 54px rgba(0,0,0,0.5);
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.side-body { animation: fadeUp 0.36s ease; }
+
+.eyebrow {
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
+.side-body h2 { font-size: 27px; line-height: 1.25; margin-bottom: 10px; }
+.lead { font-size: 14.5px; color: var(--mist); line-height: 1.65; margin-bottom: 18px; }
+
+.field-label {
+  display: block;
+  font-size: 12.5px;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+.text-input, .text-area {
+  width: 100%;
+  background: rgba(8, 14, 18, 0.85);
+  border: 1px solid rgba(191, 202, 199, 0.3);
+  border-radius: 3px;
+  padding: 12px 14px;
+  color: var(--paper);
+  font-size: 14.5px;
+  font-family: var(--sans);
+  margin-bottom: 12px;
+}
+.text-input:focus, .text-area:focus { outline: none; border-color: var(--gold); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+.chip {
+  font-size: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px dashed rgba(227, 195, 135, 0.4);
+  background: rgba(227, 195, 135, 0.06);
+  color: #e6d7b9;
+  cursor: pointer;
+}
+.chip:hover { background: rgba(227, 195, 135, 0.16); border-style: solid; }
+
+.chosen-box {
+  padding: 13px 16px;
+  border-radius: 3px;
+  background: rgba(165, 212, 188, 0.08);
+  border: 1px solid rgba(165, 212, 188, 0.32);
+  margin-bottom: 18px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.chosen-box strong { color: var(--jade); font-family: var(--serif); font-size: 15.5px; display: block; margin-bottom: 3px; }
+
+.artifact-card {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 3px;
+  background: rgba(9, 17, 21, 0.72);
+  border: 1px solid rgba(227, 195, 135, 0.32);
+  margin-bottom: 18px;
+}
+.artifact-card img {
+  width: 92px;
+  height: 108px;
+  object-fit: contain;
+  border-radius: 3px;
+  background: rgba(16, 28, 34, 0.6);
+  padding: 4px;
+}
+.artifact-card h3 { font-size: 18px; color: var(--gold); margin-bottom: 5px; }
+.artifact-card p { font-size: 13.8px; color: #dde3dd; line-height: 1.58; }
+
+.ask-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.ask-btn {
+  display: grid;
+  grid-template-columns: 50px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 14px;
+  background: rgba(16, 27, 32, 0.85);
+  border: 1px solid rgba(214, 192, 148, 0.28);
+  border-radius: 3px;
+  color: var(--paper);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.ask-btn:hover { border-color: var(--gold); background: rgba(29, 44, 48, 0.92); transform: translateX(3px); }
+.ask-btn img {
+  width: 50px;
+  height: 58px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 3px;
+  border: 1px solid rgba(227, 195, 135, 0.35);
+}
+.ask-btn strong { display: block; font-family: var(--serif); font-size: 15.5px; color: var(--gold); margin-bottom: 2px; }
+.ask-btn small { display: block; font-size: 12.5px; color: var(--mist); }
+
+.speech-box {
+  padding: 16px 18px;
+  border-left: 3px solid var(--gold);
+  background: rgba(244, 236, 216, 0.06);
+  font-family: var(--serif);
+  font-size: 16.5px;
+  line-height: 1.72;
+  color: var(--paper);
+  margin-bottom: 16px;
+}
+.speaker-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.speaker-strip img {
+  width: 60px;
+  height: 70px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 3px;
+  border: 1px solid rgba(227, 195, 135, 0.4);
+}
+.speaker-strip strong { font-family: var(--serif); font-size: 18px; color: var(--gold); display: block; }
+.speaker-strip span { font-size: 12.5px; color: var(--mist); }
+
+.clue-badge {
+  padding: 12px 15px;
+  border-radius: 3px;
+  background: rgba(165, 212, 188, 0.1);
+  border: 1px solid rgba(165, 212, 188, 0.34);
+  font-size: 13.5px;
+  color: var(--jade);
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 3px;
+  font-size: 14px;
+  font-family: var(--sans);
+  cursor: pointer;
+  border: 1px solid rgba(165, 212, 188, 0.34);
+  background: rgba(24, 41, 44, 0.86);
+  color: var(--paper);
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.btn:hover:not(:disabled) { border-color: var(--gold); background: rgba(36, 56, 59, 0.94); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.primary {
+  background: linear-gradient(150deg, #ecd49d, #be9452);
+  color: #1c150b;
+  border-color: #f3dfb0;
+  font-weight: 600;
+}
+.btn.primary:hover:not(:disabled) {
+  background: linear-gradient(150deg, #f4dfae, #d0a45e);
+  color: #1c150b;
+  border-color: #f9eac4;
+  box-shadow: 0 6px 24px rgba(227, 195, 135, 0.28);
+}
+.btn.quiet { background: transparent; border-color: rgba(191, 202, 199, 0.25); color: var(--mist); }
+.btn.quiet:hover { color: var(--paper); border-color: rgba(191, 202, 199, 0.55); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+
+.side-foot {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(214, 192, 148, 0.16);
+  font-size: 12.5px;
+  color: var(--mist);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-cluster">
+      <img src="/assets/crest.svg" alt="">
+      <div>
+        <div class="brand-title">THIÊN MỆNH · BẢN MẪU 2</div>
+        <div class="brand-sub">Vết Mực Trên Bản Đồ Sờn — Đời thực vén sương, địa đồ kể chuyện</div>
+      </div>
+    </div>
+
+    <div class="phase-strip" id="phaseStrip"></div>
+
+    <div class="top-links">
+      <a class="nav-pill" href="/lab/ns1/huong-1.html">Hướng 1</a>
+      <a class="nav-pill current" href="/lab/ns1/huong-2.html">Hướng 2</a>
+      <a class="nav-pill" href="/lab/ns1/huong-3.html">Hướng 3</a>
+      <button class="reset-btn" id="resetBtn" type="button">Chơi lại</button>
+    </div>
+  </header>
+
+  <main class="desk">
+    <section class="map-frame" id="mapFrame">
+      <div class="map-art"></div>
+      <svg class="ink-overlay" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M510 610 Q515 510 475 430 Q390 420 265 375" fill="none" stroke="rgba(235,214,172,0.55)" stroke-width="2.2" stroke-dasharray="6 7"/>
+        <path d="M475 430 Q495 315 585 215" fill="none" stroke="rgba(235,214,172,0.45)" stroke-width="2" stroke-dasharray="5 8"/>
+        <path d="M475 430 Q630 400 785 355" fill="none" stroke="rgba(165,212,188,0.42)" stroke-width="1.8" stroke-dasharray="3 9"/>
+      </svg>
+      <canvas class="fog-canvas" id="fogCanvas"></canvas>
+      <div class="map-legend" id="mapLegend">Địa đồ Tây Lĩnh · Bản vẽ dở của Tạ Vân</div>
+      <div class="map-pins" id="mapPins"></div>
+      <div id="marginSlot"></div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="side-body" id="sideBody"></div>
+      <div class="side-foot" id="sideFoot"></div>
+    </aside>
+  </main>
+</div>
+
+<script>
+const PHASES = [
+  { id: 'plan', label: 'Sáng · Đặt hạt đá' },
+  { id: 'reveal', label: 'Vén sương' },
+  { id: 'consult', label: 'Đối chiếu dấu vết' },
+  { id: 'inscribe', label: 'Khắc lề bản đồ' },
+  { id: 'month', label: '30 ngày sau' }
+];
+
+const NODES = {
+  creek: {
+    id: 'creek',
+    name: 'Ngã ba suối cạn',
+    hintFog: 'Nét mực đứt đoạn bên bờ đá tây',
+    hintClear: 'Vết mực cũ dưới chân cầu đá',
+    x: 26, y: 54,
+    art: '/assets/cinematic/hermit-bank.webp',
+    findingTitle: 'Bản vẽ trùng nét dưới rễ cây',
+    findingDesc: 'Sương tan để lộ một hốc đá khô ngay dưới mố cầu. Bên trong kẹp một mảnh giấy dầu đã ngả nâu: nét vẽ nhánh suối trên đó giống hệt kiểu ký hiệu trong sổ của Tạ Vân — nhưng mực đã cũ hơn ba mươi năm.',
+    consults: {
+      hermit: {
+        name: 'Hỏi Tạ Vân',
+        role: 'Tu sĩ du phương',
+        portrait: '/assets/cinematic/hermit-portrait.webp',
+        pitch: 'Xem nét vẽ trùng khớp trong sổ ông',
+        reply: '“Nét chấm dọc dòng nước này… không phải ta nghĩ ra. Ta học nó từ nửa đầu cuốn sổ nhặt được bên đèo. Hóa ra người vẽ nửa đầu ấy từng đứng đúng dưới chân cầu này trước ta rất lâu.”',
+        clue: 'Bản đồ Tây Lĩnh không phải bản mới — nó đang nối tiếp hành trình của một người vẽ bản đồ biến mất ba mươi năm trước.'
+      },
+      elder: {
+        name: 'Hỏi Trưởng làng An',
+        role: 'Người giữ văn khế',
+        portrait: '/assets/cinematic/elder-portrait.webp',
+        pitch: 'Đối chiếu mảnh giấy dầu với sổ thôn',
+        reply: '“Giấy dầu bôi nhựa thông kiểu này chỉ dùng hồi thôn còn sửa máng lớn. Người vẽ mảnh này chắc chắn là người từng dẫn nước cứu ruộng xóm dưới — trước khi họ đi chẳng để lại tên.”',
+        clue: 'Trưởng làng An nhận ra mảnh bản đồ trùng khớp năm mùa hạn lớn của Tây Lĩnh.'
+      },
+      smith: {
+        name: 'Hỏi Thợ rèn Đào',
+        role: 'Thợ rèn thôn',
+        portrait: '/assets/cinematic/smith-portrait.webp',
+        pitch: 'Hỏi về dấu chốt sắt vẽ ở góc giấy',
+        reply: '“Cái hình chữ nhật khoanh tròn ở mép giấy là chốt chặn nước bằng gang. Sư phụ ta từng đúc ba chiếc như vậy. Hai chiếc hỏng lâu rồi, chiếc thứ ba chưa ai tìm ra chôn ở đâu.”',
+        clue: 'Mở ra manh mối mới: chiếc chốt chặn nước cổ thứ ba vẫn nằm sâu phía thượng nguồn.'
+      }
+    }
+  },
+  stele: {
+    id: 'stele',
+    name: 'Triền bia khuất nắng',
+    hintFog: 'Ba vạch song song trên sườn bắc',
+    hintClear: 'Tấm bia khắc ngược dưới vách đá',
+    x: 59, y: 31,
+    art: '/assets/cinematic/stele.webp',
+    findingTitle: 'Dòng chữ bị đục dở mặt sau bia',
+    findingDesc: 'Lớp Hắc Vụ rút khỏi nền đá rêu. Mặt trước bia vẫn là ba vạch chia nước quen thuộc, nhưng mặt sau lộ ra một hàng chữ bị ai đó đục mờ có chủ ý — chỉ còn rõ hai chữ “đừng tìm”.',
+    consults: {
+      elder: {
+        name: 'Hỏi Trưởng làng An',
+        role: 'Người giữ văn khế',
+        portrait: '/assets/cinematic/elder-portrait.webp',
+        pitch: 'Hỏi vì sao mặt sau bia lại bị đục',
+        reply: '“Người già trong thôn cứ nghĩ người sửa máng khiêm nhường nên không đề tên. Nếu chính tay họ đục hai chữ ‘đừng tìm’, hẳn họ rời đi không phải vì xong việc — mà vì muốn cắt đứt một thứ gì theo sau.”',
+        clue: 'Bí ẩn Người Sửa Máng chuyển hướng: họ chủ động xóa dấu tích chứ không phải thất lạc.'
+      },
+      hermit: {
+        name: 'Hỏi Tạ Vân',
+        role: 'Tu sĩ du phương',
+        portrait: '/assets/cinematic/hermit-portrait.webp',
+        pitch: 'Cho ông xem nét đục trên bản rập',
+        reply: '“Vết đục này dùng sống kiếm, không phải đục đá. Họ làm rất vội. Ta bắt đầu hiểu vì sao phần thượng nguồn trong sổ bị xé mất đúng ba trang.”',
+        clue: 'Tạ Vân đánh dấu khu vực đền cổ phía bắc là vùng cần đi chung khi căn cơ vững hơn.'
+      },
+      smith: {
+        name: 'Hỏi Thợ rèn Đào',
+        role: 'Thợ rèn thôn',
+        portrait: '/assets/cinematic/smith-portrait.webp',
+        pitch: 'Kiểm tra dấu lưỡi kim loại trên đá',
+        reply: '“Lưỡi nặng, sống dày — không phải kiếm phổ thông trong thôn. Nếu ngươi còn nhặt được mảnh thép nào quanh bãi trúc, đem về lò cho ta xem thử.”',
+        clue: 'Đào nhớ ra vết mẻ trên thanh sắt cũ ngoài rễ trúc có độ dày trùng với vết đục trên bia.'
+      }
+    }
+  },
+  pavilion: {
+    id: 'pavilion',
+    name: 'Mái đình sườn sương',
+    hintFog: 'Khoảng trắng không có trong sổ Tạ Vân',
+    hintClear: 'Thính Vũ Đình giữa màn mưa nhẹ',
+    x: 79, y: 50,
+    art: '/assets/art/tay-linh.webp',
+    directNameless: true,
+    findingTitle: 'Nơi bản đồ bỏ sót',
+    findingDesc: 'Trong sổ của Tạ Vân, mé đông này hoàn toàn bỏ trắng. Sương vừa loang đi thì hiện ra bậc đá rêu và một mái đình gỗ dưới tán hoa trắng. Bên trong có tiếng ấm nước reo nhỏ.',
+    namelessSpeech: '“Người vẽ bản đồ nào cũng thích chấm dấu lên chỗ có đường đi. Mái đình này nằm giữa hai lối rẽ, nên ba chục năm rồi chẳng ai vẽ vào. Ta ngồi đây cũng tiện — ít ai đi nhầm mà hỏi đường.”',
+    namelessReplies: [
+      {
+        label: 'Ngồi xuống bên lan can nhìn sương trôi qua đỉnh núi',
+        reply: '“Nước suối phía dưới đổi dòng hai lần rồi. Mỗi lần đổi dòng lại có một nhóm người vác giấy mực lên vẽ lại từ đầu. Chén trà thì vẫn từng ấy nước sôi.”',
+        clue: 'Ghi nhớ một nơi không nằm trên bất kỳ tấm địa đồ nào của Tây Lĩnh.'
+      },
+      {
+        label: 'Hỏi ông có biết người từng vẽ bản đồ Tây Lĩnh trước kia không',
+        reply: '“Có một người từng trú mưa ở đây hồi tóc còn đen. Hắn ngồi vẽ tới gần sáng, rồi bỏ lại một cái hộp gỗ trống trước khi xuống núi. Ta lấy hộp ấy đựng trà khô mất rồi.”',
+        clue: 'Vô Danh Lão Nhân từng gặp người vẽ bản đồ đầu tiên — nhưng chẳng giữ tên, chỉ giữ chuyện.'
+      }
+    ]
+  }
+};
+
+let state;
+let fogParticles = [];
+
+function initialState() {
+  return {
+    phase: 'plan',
+    selectedNode: 'creek',
+    intention: 'Đọc xong một chương sách chuyên môn',
+    withoutTask: false,
+    revealed: { creek: false, stele: false, pavilion: false },
+    fogRadius: { creek: 0, stele: 0, pavilion: 0 },
+    askedNpc: null,
+    namelessReplyIdx: null,
+    marginText: '',
+    marginSaved: false,
+    monthSelected: null
+  };
+}
+
+function drawFog() {
+  const frame = document.getElementById('mapFrame');
+  const canvas = document.getElementById('fogCanvas');
+  const rect = frame.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  if (canvas.width !== Math.round(rect.width) || canvas.height !== Math.round(rect.height)) {
+    canvas.width = Math.round(rect.width);
+    canvas.height = Math.round(rect.height);
+  }
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.clearRect(0, 0, w, h);
+
+  // Lớp Hắc Vụ thủy mặc
+  const grad = ctx.createLinearGradient(0, 0, w, h);
+  if (state.phase === 'month') {
+    grad.addColorStop(0, 'rgba(9, 17, 22, 0.44)');
+    grad.addColorStop(1, 'rgba(12, 22, 26, 0.28)');
+  } else {
+    grad.addColorStop(0, 'rgba(8, 14, 19, 0.84)');
+    grad.addColorStop(0.55, 'rgba(11, 20, 25, 0.78)');
+    grad.addColorStop(1, 'rgba(9, 16, 20, 0.86)');
+  }
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  // Đục lỗ vùng đã sáng bằng nét loang mềm
+  ctx.globalCompositeOperation = 'destination-out';
+  function clearBrush(px, py, radius) {
+    if (radius <= 1) return;
+    const x = (px / 100) * w;
+    const y = (py / 100) * h;
+    const r = radius;
+    const g = ctx.createRadialGradient(x, y, r * 0.28, x, y, r);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(0.68, 'rgba(0,0,0,0.82)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Thôn Khởi Nguyên (góc dưới giữa) luôn sáng
+  clearBrush(51, 86, w * 0.21);
+
+  if (state.phase === 'month') {
+    clearBrush(26, 54, w * 0.24);
+    clearBrush(59, 31, w * 0.24);
+    clearBrush(79, 50, w * 0.22);
+    clearBrush(42, 42, w * 0.26);
+  } else {
+    for (const id of Object.keys(NODES)) {
+      if (state.fogRadius[id] > 0) {
+        clearBrush(NODES[id].x, NODES[id].y, state.fogRadius[id] * w);
+      }
+    }
+  }
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+function animateReveal(nodeId) {
+  const target = 0.23;
+  function step() {
+    state.fogRadius[nodeId] = Math.min(target, state.fogRadius[nodeId] + 0.011);
+    drawFog();
+    if (state.fogRadius[nodeId] < target) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function renderPhaseStrip() {
+  const idx = PHASES.findIndex(p => p.id === state.phase);
+  document.getElementById('phaseStrip').innerHTML = PHASES.map((p, i) =>
+    `<span class="phase-dot ${i === idx ? 'active' : i < idx ? 'done' : ''}">${p.label}</span>`
+  ).join('');
+}
+
+function renderMap() {
+  const frame = document.getElementById('mapFrame');
+  frame.classList.toggle('month-later', state.phase === 'month');
+
+  document.getElementById('mapLegend').textContent = state.phase === 'month'
+    ? 'Địa đồ Tây Lĩnh · Sau 30 ngày vén sương (chạm điểm cũ để xem lại lề giấy)'
+    : 'Địa đồ Tây Lĩnh · Bản vẽ dở của Tạ Vân';
+
+  const pins = document.getElementById('mapPins');
+  const nodeHtml = Object.values(NODES).map(n => {
+    const isChosen = state.selectedNode === n.id;
+    const isRevealed = state.revealed[n.id] || state.phase === 'month';
+    const disabled = state.phase !== 'plan' && state.phase !== 'month';
+    const label = state.phase === 'month' && n.id === state.selectedNode && state.marginSaved
+      ? 'Có dòng tự khắc cách đây 30 ngày'
+      : isRevealed ? n.hintClear : n.hintFog;
+    return `
+      <button type="button"
+        class="node-btn ${isChosen ? 'chosen' : ''} ${isRevealed ? 'revealed' : ''}"
+        style="left:${n.x}%;top:${n.y}%;${disabled && !isChosen ? 'opacity:.55;cursor:default' : ''}"
+        data-node="${n.id}">
+        <span class="stone-token"></span>
+        <div>
+          <strong>${n.name}</strong>
+          <small>${label}</small>
+        </div>
+      </button>`;
+  }).join('');
+
+  pins.innerHTML = `
+    <div class="pin-base" style="left:${state.phase === 'month' ? 66 : 51}%;top:${state.phase === 'month' ? 90 : 88}%">✦ Thôn Khởi Nguyên · Điểm xuất phát</div>
+    ${nodeHtml}`;
+
+  pins.querySelectorAll('[data-node]').forEach(btn => {
+    btn.onclick = () => {
+      if (state.phase === 'plan') {
+        state.selectedNode = btn.dataset.node;
+        render();
+      } else if (state.phase === 'month') {
+        state.monthSelected = btn.dataset.node;
+        render();
+      }
+    };
+  });
+
+  const marginSlot = document.getElementById('marginSlot');
+  if (state.phase === 'month' && state.monthSelected === state.selectedNode) {
+    marginSlot.innerHTML = state.marginSaved
+      ? `<div class="margin-note-card">
+          <div class="note-head">Lề bản đồ · ${NODES[state.selectedNode].name}</div>
+          <p>“${esc(state.marginText)}”</p>
+          <small>Chính ngươi khắc cách đây 30 ngày · Game không đọc hay chấm điểm dòng này</small>
+        </div>`
+      : `<div class="margin-note-card">
+          <div class="note-head">Lề bản đồ · ${NODES[state.selectedNode].name}</div>
+          <p>Khoảng lề giấy vẫn để trắng — đúng như hôm ngươi chọn im lặng.</p>
+          <small>Bên cạnh có thêm một vệt mực nhỏ của Tạ Vân nối tiếp về thượng nguồn.</small>
+        </div>`;
+  } else {
+    marginSlot.innerHTML = '';
+  }
+
+  drawFog();
+}
+
+function renderSide() {
+  const body = document.getElementById('sideBody');
+  const foot = document.getElementById('sideFoot');
+  const node = NODES[state.selectedNode];
+
+  if (state.phase === 'plan') {
+    body.innerHTML = `
+      <p class="eyebrow">BUỔI SÁNG · CHỌN HƯỚNG VÉN SƯƠNG</p>
+      <h2>Đặt hạt đá lên tấm địa đồ</h2>
+      <p class="lead">Chọn một vùng mù sương bên trái để nhân vật hướng bước hôm nay. Khi việc ngoài đời khép lại, một vệt mực sẽ loang ra đúng chỗ hạt đá đang nằm.</p>
+
+      <div class="chosen-box">
+        <strong>Hướng đã đặt đá: ${node.name}</strong>
+        <span>${node.hintFog}</span>
+      </div>
+
+      <label class="field-label" for="intentInput">Một việc thật ngoài đời hôm nay</label>
+      <input class="text-input" id="intentInput" type="text" maxlength="72" value="${esc(state.intention)}" placeholder="Viết ngắn điều ngươi định làm hôm nay...">
+      <div class="chips">
+        <button type="button" class="chip" data-pick="Viết xong 500 chữ bản nháp">Viết 500 chữ</button>
+        <button type="button" class="chip" data-pick="Tập thể dục 25 phút">Vận động 25 phút</button>
+        <button type="button" class="chip" data-pick="Một phiên Bế quan 30 phút">Bế quan 30 phút</button>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="completeInk" type="button">Ghi đã xong · Vén sương ngay</button>
+        <button class="btn quiet" id="freeWalk" type="button">Chưa ghi việc · Vẫn đi dạo một bước</button>
+      </div>`;
+
+    document.getElementById('intentInput').oninput = e => { state.intention = e.target.value; };
+    body.querySelectorAll('[data-pick]').forEach(btn => {
+      btn.onclick = () => { state.intention = btn.dataset.pick; renderSide(); };
+    });
+    document.getElementById('completeInk').onclick = () => {
+      state.withoutTask = false;
+      state.revealed[state.selectedNode] = true;
+      state.phase = 'reveal';
+      animateReveal(state.selectedNode);
+      render();
+    };
+    document.getElementById('freeWalk').onclick = () => {
+      state.withoutTask = true;
+      state.revealed[state.selectedNode] = true;
+      state.phase = 'reveal';
+      animateReveal(state.selectedNode);
+      render();
+    };
+
+    foot.innerHTML = `<span>Hạt đá chỉ đánh dấu hướng đi, không ép hạn chót.</span><span>Tây Lĩnh · 1/3</span>`;
+    return;
+  }
+
+  if (state.phase === 'reveal') {
+    body.innerHTML = `
+      <p class="eyebrow">HẮC VỤ TAN RA · ${node.name.toUpperCase()}</p>
+      <h2>${node.findingTitle}</h2>
+      <p class="lead">${state.withoutTask
+        ? 'Một bước dạo tự nhiên ngoài rìa sương đã đủ để ngươi thấy mép địa danh này.'
+        : `Nét mực từ việc “${esc(state.intention || 'việc hôm nay')}” loang trên giấy sờn, đẩy lùi một khoảng Hắc Vụ và cộng thêm căn cơ tu luyện.`}</p>
+
+      <div class="artifact-card">
+        <img src="${node.art}" alt="${node.name}">
+        <div>
+          <h3>${node.name}</h3>
+          <p>${node.findingDesc}</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="toConsult" type="button">
+          ${node.directNameless ? 'Bước vào mái đình trong mưa' : 'Mang mảnh dấu vết về làng đối chiếu'}
+        </button>
+        <button class="btn quiet" id="backPlan" type="button">Thử chọn hướng khác</button>
+      </div>`;
+
+    document.getElementById('toConsult').onclick = () => { state.phase = 'consult'; render(); };
+    document.getElementById('backPlan').onclick = () => {
+      state.revealed[state.selectedNode] = false;
+      state.fogRadius[state.selectedNode] = 0;
+      state.phase = 'plan';
+      render();
+    };
+    foot.innerHTML = `<span>Vùng đã sáng sẽ giữ nguyên trên địa đồ, dù nghỉ bao lâu.</span><span>+1 vùng sáng</span>`;
+    return;
+  }
+
+  if (state.phase === 'consult') {
+    if (node.directNameless) {
+      const reply = state.namelessReplyIdx !== null ? node.namelessReplies[state.namelessReplyIdx] : null;
+      body.innerHTML = `
+        <p class="eyebrow">KHOẢNH KHẮC CỐT TRUYỆN · NGOÀI BẢN ĐỒ</p>
+        <h2>Thính Vũ Đình</h2>
+        <div class="speaker-strip">
+          <div style="width:60px;height:70px;border-radius:3px;border:1px solid rgba(227,195,135,.4);background:url('/assets/art/tay-linh.webp') center/cover"></div>
+          <div><strong>Vô Danh Lão Nhân</strong><span>Khách bên hiên đình</span></div>
+        </div>
+        <blockquote class="speech-box">${reply ? reply.reply : node.namelessSpeech}</blockquote>
+        ${reply ? `
+          <div class="clue-badge"><strong>Ký ức địa đồ:</strong> ${reply.clue}</div>
+          <div class="actions">
+            <button class="btn primary" id="toInscribe" type="button">Rời đình · Xem lại mép bản đồ</button>
+          </div>
+        ` : `
+          <div class="ask-grid">
+            ${node.namelessReplies.map((r, i) => `
+              <button class="ask-btn" style="grid-template-columns:1fr auto" data-nameless="${i}" type="button">
+                <span>${r.label}</span><span style="color:var(--gold)">→</span>
+              </button>`).join('')}
+          </div>
+          <div class="actions">
+            <button class="btn quiet" id="leaveNameless" type="button">Cáo từ</button>
+          </div>
+        `}`;
+      body.querySelectorAll('[data-nameless]').forEach(btn => {
+        btn.onclick = () => { state.namelessReplyIdx = Number(btn.dataset.nameless); renderSide(); };
+      });
+      const leave = document.getElementById('leaveNameless');
+      if (leave) leave.onclick = () => { state.phase = 'inscribe'; render(); };
+      const next = document.getElementById('toInscribe');
+      if (next) next.onclick = () => { state.phase = 'inscribe'; render(); };
+      foot.innerHTML = `<span>Cáo từ được bất cứ lúc nào — không phạt, không ép chọn.</span><span>Thính Vũ Đình</span>`;
+      return;
+    }
+
+    if (!state.askedNpc) {
+      body.innerHTML = `
+        <p class="eyebrow">KHOẢNH KHẮC CỐT TRUYỆN · CHỌN NGƯỜI ĐỐI CHIẾU</p>
+        <h2>Mang mảnh dấu vết này hỏi ai?</h2>
+        <p class="lead">Mỗi người trong thôn chỉ nhớ một phần của Tây Lĩnh. Người ngươi hỏi sẽ mở ra một nhánh hiểu biết khác nhau về vùng đất.</p>
+        <div class="ask-grid">
+          ${Object.entries(node.consults).map(([key, c]) => `
+            <button class="ask-btn" data-ask="${key}" type="button">
+              <img src="${c.portrait}" alt="${c.name}">
+              <div><strong>${c.name}</strong><small>${c.pitch}</small></div>
+              <span style="color:var(--gold)">→</span>
+            </button>`).join('')}
+        </div>
+        <div class="actions">
+          <button class="btn quiet" id="keepSecret" type="button">Giữ mảnh giấy lại, chưa hỏi ai</button>
+        </div>`;
+      body.querySelectorAll('[data-ask]').forEach(btn => {
+        btn.onclick = () => { state.askedNpc = btn.dataset.ask; renderSide(); };
+      });
+      document.getElementById('keepSecret').onclick = () => { state.phase = 'inscribe'; render(); };
+      foot.innerHTML = `<span>Hỏi ai là lựa chọn có hệ quả cốt truyện, không phải chấm điểm.</span><span>3 góc nhìn</span>`;
+      return;
+    }
+
+    const c = node.consults[state.askedNpc];
+    body.innerHTML = `
+      <p class="eyebrow">ĐỐI CHIẾU TẠI THÔN KHỞI NGUYÊN</p>
+      <div class="speaker-strip">
+        <img src="${c.portrait}" alt="${c.name}">
+        <div><strong>${c.name.replace('Hỏi ', '')}</strong><span>${c.role}</span></div>
+      </div>
+      <blockquote class="speech-box">${c.reply}</blockquote>
+      <div class="clue-badge"><strong>Manh mối ghép được:</strong> ${c.clue}</div>
+      <div class="actions">
+        <button class="btn primary" id="toInscribe" type="button">Gấp bản đồ · Khắc một dòng bên lề</button>
+        <button class="btn quiet" id="askOther" type="button">Thử xem phản ứng của người khác</button>
+      </div>`;
+    document.getElementById('toInscribe').onclick = () => { state.phase = 'inscribe'; render(); };
+    document.getElementById('askOther').onclick = () => { state.askedNpc = null; renderSide(); };
+    foot.innerHTML = `<span>Mảnh ghép nối thẳng vào chương tiếp theo của Tây Lĩnh.</span><span>Thiên Địa Ký</span>`;
+    return;
+  }
+
+  if (state.phase === 'inscribe') {
+    body.innerHTML = `
+      <p class="eyebrow">LỜI TỰ KHẮC BÊN LỀ BẢN ĐỒ · TỰ NGUYỆN</p>
+      <h2>Để lại một dòng nhỏ ở ${node.name}?</h2>
+      <p class="lead">Chỉ như vết bút chì bên mép trang sách cũ — lưu đúng tọa độ và ngày hôm nay cho riêng ngươi gặp lại sau này. Game không đọc, không phân tích và không cộng điểm cho dòng chữ này.</p>
+
+      <label class="field-label" for="marginInput">Dòng chữ của riêng ngươi (có thể để trống)</label>
+      <textarea class="text-area" id="marginInput" rows="3" maxlength="140" placeholder="Ví dụ: Tuần này bắt đầu giữ nhịp đọc mỗi tối, thấy đầu óc thoáng hơn...">${esc(state.marginText)}</textarea>
+
+      <div class="chips">
+        <button type="button" class="chip" data-note="Bắt đầu lại từ những bước nhỏ nhất.">Bắt đầu từ bước nhỏ</button>
+        <button type="button" class="chip" data-note="Hôm nay mưa to nhưng vẫn giữ được nhịp.">Mưa to vẫn giữ nhịp</button>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="saveMargin" type="button">Khắc bên lề bản đồ</button>
+        <button class="btn quiet" id="skipMargin" type="button">Để trống (quyền im lặng)</button>
+      </div>`;
+
+    document.getElementById('marginInput').oninput = e => { state.marginText = e.target.value; };
+    body.querySelectorAll('[data-note]').forEach(btn => {
+      btn.onclick = () => { state.marginText = btn.dataset.note; renderSide(); };
+    });
+    document.getElementById('saveMargin').onclick = () => {
+      state.marginSaved = Boolean(state.marginText.trim());
+      state.phase = 'month';
+      state.monthSelected = state.selectedNode;
+      render();
+    };
+    document.getElementById('skipMargin').onclick = () => {
+      state.marginText = '';
+      state.marginSaved = false;
+      state.phase = 'month';
+      state.monthSelected = state.selectedNode;
+      render();
+    };
+    foot.innerHTML = `<span>Người chơi luôn xóa được từng dòng tự khắc.</span><span>§5 · §7</span>`;
+    return;
+  }
+
+  if (state.phase === 'month') {
+    body.innerHTML = `
+      <p class="eyebrow">BA MƯƠI NGÀY SAU · TRƯỜNG QUYỂN TÂY LĨNH</p>
+      <h2>Cuộn lại tấm địa đồ ngươi đã tự vén sương</h2>
+      <p class="lead">Một tháng trôi qua. Từng vùng sương đã tan nối liền từ Thôn Khởi Nguyên ra thung lũng thượng nguồn. Chạm vào <strong>${node.name}</strong> trên bản đồ bên trái để thấy lại đúng dòng chữ (hoặc khoảng lề trắng) hôm nay.</p>
+
+      <div class="clue-badge">
+        <strong>Điều đã thay đổi trong thế giới:</strong><br>
+        Tạ Vân vẽ thêm đường nối từ ${node.name} lên sườn đèo bắc. Dấu chân ngươi và câu chuyện Người Sửa Máng đã nhập thành một bức địa đồ duy nhất — không chỉ là con số EXP.
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="replayBtn" type="button">Chơi lại với hướng khác</button>
+        <a class="btn primary" href="/lab/ns1/huong-3.html">Sang bản mẫu Hướng 3 →</a>
+      </div>`;
+    document.getElementById('replayBtn').onclick = resetAll;
+    foot.innerHTML = `<span>Cảm nhận: Không gian thế giới lớn lên cùng đời thực.</span><span>Hướng 2/3</span>`;
+  }
+}
+
+function render() {
+  renderPhaseStrip();
+  renderMap();
+  renderSide();
+}
+
+function esc(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function resetAll() {
+  state = initialState();
+  render();
+}
+
+document.getElementById('resetBtn').onclick = resetAll;
+window.addEventListener('resize', drawFog);
+resetAll();
+</script>
+</body>
+</html>
