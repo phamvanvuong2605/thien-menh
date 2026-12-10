@@ -4,6 +4,7 @@ import {ZONES} from '../../game/huyen-do/zones.js';
 import {relicRadiusFor,relicsInZone} from '../../game/huyen-do/relics.js';
 import {hash01} from '../../game/tay-linh/geometry.js';
 import {drawAir} from '../world/air.js';
+import {drawDistantCranes,drawLayeredMist,drawLeavesAndFireflies,drawWaterShimmer} from './living-art.js';
 
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
@@ -47,11 +48,15 @@ export function drawWarmLamp(ctx,glow,x,y,radius,alpha) {
   ctx.restore();
 }
 
-// Hiệu ứng nhẹ đặt TRONG không gian tranh trước khi vẽ nhân vật (đèn ấm, đốm sáng TL1, vòng sóng vòng đồng).
+// Hiệu ứng nhẹ đặt TRONG không gian tranh trước khi vẽ nhân vật (nước lấp lánh, hạc xa, đèn ấm, đốm sáng TL1, vòng sóng vòng đồng).
 export function drawSceneUnderEffects(ctx,st,zoneId,glow,t) {
   const pal=st.palette;
   const move=st.reduced?0:1;
   const lamps=SCENE_LAMPS[zoneId]||[];
+
+  // Nước suối & thác lấp lánh đúng vùng nước + đàn hạc xa ngang bầu trời (Mục C)
+  drawWaterShimmer(ctx,st,zoneId,t);
+  drawDistantCranes(ctx,st,zoneId,t);
 
   if(pal.lampStrength>.32&&lamps.length){
     for(const lp of lamps){
@@ -111,8 +116,10 @@ export function drawSceneUnderEffects(ctx,st,zoneId,glow,t) {
   }
 }
 
-// Hiệu ứng nhẹ đặt TRONG không gian tranh SAU nhân vật & vật che (làn sương mảnh chỉ ở Giếng Trầm / cửa đền / bụi nước mũi kênh).
-export function drawSceneOverEffects(ctx,st,zoneId,glow,t) {
+// Hiệu ứng nhẹ đặt TRONG không gian tranh SAU nhân vật & vật che (sương trôi nhiều lớp, lá rơi/đom đóm, Giếng Trầm, bụi nước mũi kênh).
+export function drawSceneOverEffects(ctx,st,zoneId,glow,t,meditateBlend=0) {
+  drawLayeredMist(ctx,st,zoneId,t,meditateBlend);
+  drawLeavesAndFireflies(ctx,st,zoneId,glow,t);
   if(st.light)return;
   const pal=st.palette;
   const move=st.reduced?0:1;
