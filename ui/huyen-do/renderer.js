@@ -54,17 +54,17 @@ export function createJourneyRenderer(canvas,images) {
     const q=st.light?.72:.92;
     const b={q};
 
-    // Chặng I: 3 bức dọc 1440 x 1920 nối liền mạch bằng mặt nạ tan êm + tăng sắc lạnh dần theo độ cao
+    // Chặng I: 3 bức dọc 1440 x 1920 nối liền mạch bằng mặt nạ tan êm rộng + tăng sắc lạnh dần theo độ cao
     b.ascentLower=bakeBackdrop(images.ascentLower,pal,q,{
       width:1440,height:1920,coolBoost:0
     });
     b.ascentMid=bakeBackdrop(images.ascentMid,pal,q,{
       width:1440,height:1920,coolBoost:.35,
-      fade:[[0,0],[.14,.88],[.24,1],[.78,1],[.92,.58],[1,0]]
+      fade:[[0,0],[.06,.20],[.18,.84],[.28,1],[.68,1],[.84,.55],[.95,.14],[1,0]]
     });
     b.ascentUpper=bakeBackdrop(images.ascentUpper,pal,q,{
       width:1440,height:1920,coolBoost:.72,
-      fade:[[0,1],[.78,1],[.92,.56],[1,0]]
+      fade:[[0,1],[.68,1],[.84,.58],[.95,.16],[1,0]]
     });
 
     // Chặng II & Chặng III: 2 bức rộng 1600 x 900
@@ -98,14 +98,12 @@ export function createJourneyRenderer(canvas,images) {
     }
 
     // Chặng II & Chặng III (1600 x 900):
-    // Phóng nhẹ ~1.10-1.15 lần fit-cover để camera trượt tạo chiều sâu parallax khi bước đi;
-    // riêng ở Mũi Kênh Tây khi ra tới mũi đá gãy (lookoutBlend -> 1), lùi ra đúng toàn cảnh nhìn trọn thung lũng thứ hai!
+    // Phóng nhẹ hơn fit-cover để camera trượt tạo chiều sâu parallax; không bao giờ nhỏ hơn fitCover (tránh hở đáy trên mobile 390x844!).
     const fitCover=Math.max(coverX,coverY);
-    const activeZoom=narrow?fitCover*1.04:fitCover*1.14;
+    const activeZoom=narrow?fitCover*1.16:fitCover*1.14;
     st.baseZoomValue=activeZoom;
     if(zoneId==='mui-kenh-tay'&&lookoutBlend>0){
-      const wideZoom=narrow?Math.max(coverX,st.h/1040):fitCover;
-      return activeZoom+(wideZoom-activeZoom)*lookoutBlend;
+      return activeZoom+(fitCover-activeZoom)*lookoutBlend;
     }
     return activeZoom;
   }

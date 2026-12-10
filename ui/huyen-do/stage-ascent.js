@@ -17,35 +17,35 @@ export const ASCENT_PANELS={
 
 // Vị trí đèn đá thật nằm trong bức ascent-lower.webp (cổng thôn & hai đầu cầu đá).
 const TRAIL_LAMPS=[
-  {x:585,y:4240,r:48}, // Đèn đá sát cổng thôn
-  {x:1080,y:4068,r:34}, // Đèn đá đầu cầu trong
-  {x:1244,y:4082,r:34}  // Đèn đá đầu cầu ngoài
+  {x:585,y:4240,r:62}, // Đèn đá sát cổng thôn
+  {x:1080,y:4068,r:44}, // Đèn đá đầu cầu trong
+  {x:1244,y:4082,r:44}  // Đèn đá đầu cầu ngoài
 ];
 
-// Dải mây sương mềm đặt ngay 2 vùng chuyển tiếp (y≈1780 và y≈3360) + biển mây lưng chừng & đỉnh đền.
-const SEAM_CLOUDS=Array.from({length:20},(_,i)=>{
-  const band=i<7?0:i<14?1:2;
-  const yBase=band===0?1765:band===1?3355:2360;
+// Dải mây sương mềm đặt ngay 2 vùng chuyển tiếp (y≈1740 và y≈3330) + biển mây lưng chừng & đỉnh đền.
+const SEAM_CLOUDS=Array.from({length:24},(_,i)=>{
+  const band=i<9?0:i<18?1:2;
+  const yBase=band===0?1745:band===1?3325:2360;
   return {
     band,
-    x:hash01(71,i,1)*(W+420)-210,
-    y:yBase+(hash01(71,i,2)-.5)*(band===2?240:170),
-    scale:band===2?1.25:1.55+hash01(71,i,3)*.7,
+    x:hash01(71,i,1)*(W+480)-240,
+    y:yBase+(hash01(71,i,2)-.5)*(band===2?240:210),
+    scale:band===2?1.25:1.75+hash01(71,i,3)*.75,
     speed:(band===2?10:7)+hash01(71,i,4)*9,
-    alpha:band===2?.24:.44+hash01(71,i,5)*.22,
+    alpha:band===2?.24:.52+hash01(71,i,5)*.22,
     sprite:i%6
   };
 });
 
-// Luồng Hắc Vụ tràn xuống từ ngưỡng Cổng Huyền Độ (càng lên cao càng dày và lạnh).
-const MIST_PUFFS=Array.from({length:28},(_,i)=>{
-  const elev=.35+hash01(91,i,1)*.65; // tập trung từ Lối Nước Cũ lên Cổng Huyền Độ
+// Luồng Hắc Vụ tràn xuống từ ngưỡng Cổng Huyền Độ (dải ngang thanh thoát, dày dần theo độ cao).
+const MIST_PUFFS=Array.from({length:22},(_,i)=>{
+  const elev=.38+hash01(91,i,1)*.62;
   return {
     x:hash01(91,i,2)*W,
-    y:(1-elev)*4520+240,
+    y:(1-elev)*4420+260,
     elev,
-    size:.62+hash01(91,i,3)*.75,
-    speed:8+hash01(91,i,4)*14,
+    size:.65+hash01(91,i,3)*.65,
+    speed:8+hash01(91,i,4)*12,
     phase:hash01(91,i,5)*6.28,
     sprite:i%4
   };
@@ -78,39 +78,38 @@ export function drawAscentStage(ctx,st,B,glow,{player,seenSet,tapMarker,t}) {
     if(c.y<visTop-240||c.y>visBot+240)continue;
     const sp=B.clouds[c.sprite];
     const cx=((c.x+t*c.speed*move)%(W+520)+W+520)%(W+520)-260;
-    const cw=sp.width/B.q*c.scale,ch=sp.height/B.q*c.scale;
+    const cw=sp.width*c.scale,ch=sp.height*c.scale;
     ctx.save();
     ctx.globalAlpha=c.alpha*(st.light?.72:1);
-    ctx.drawImage(sp,cx-cw/2,c.y-ch/2,cw,ch);
+    ctx.drawImage(sp.canvas,cx-cw/2,c.y-ch/2,cw,ch);
     ctx.restore();
   }
 
-  // 3. Ánh đèn đá thật ở cổng thôn và hai đầu cầu Suối Thanh Trúc (sáng ấm vào bình minh/hoàng hôn/đêm)
-  const lampA=pal.lampStrength*.75+.10;
+  // 3. Ánh đèn đá thật ở cổng thôn và hai đầu cầu Suối Thanh Trúc (sáng ấm rực rõ vào hoàng hôn & đêm 22h)
+  const lampA=pal.lampStrength*.92+.12;
   for(const l of TRAIL_LAMPS){
-    if(l.y<visTop-120||l.y>visBot+120)continue;
+    if(l.y<visTop-140||l.y>visBot+140)continue;
     const flick=st.reduced?1:.94+.06*Math.sin(t*3.1+l.x);
-    drawWarmLamp(ctx,glow,l.x,l.y,l.r*(.85+.35*pal.lampStrength),lampA*flick);
+    drawWarmLamp(ctx,glow,l.x,l.y,l.r*(.90+.45*pal.lampStrength),Math.min(.98,lampA*flick));
   }
 
   // 4. Đốm sáng từ đời thực (chỉ đọc từ bản lưu chính, rải ấm tinh tế dọc sườn núi như TL1)
   if(st.lights.length){
-    const baseA=pal.phaseId==='night'?.82:pal.phaseId==='dusk'?.66:pal.phaseId==='dawn'?.58:.38;
+    const baseA=pal.phaseId==='night'?.92:pal.phaseId==='dusk'?.72:pal.phaseId==='dawn'?.62:.42;
     ctx.save();
     ctx.globalCompositeOperation='screen';
     for(let i=0;i<st.lights.length;i++){
       const lt=st.lights[i];
-      // Ánh xạ vào sườn núi Chặng I (tránh đè giữa mặt đường bậc đá, rải tự nhiên dọc sườn hai bên)
-      const lx=120+lt.nx*(W-240);
-      const ly=820+lt.ny*3780;
-      if(ly<visTop-60||ly>visBot+60)continue;
-      const tw=st.reduced?.88:.68+.32*Math.sin(t*(1.0+lt.size*.35)+lt.phase);
-      const rad=(8+lt.size*9)*(pal.phaseId==='night'?1.15:.92);
+      const lx=96+lt.nx*(W-192);
+      const ly=620+lt.ny*4060;
+      if(ly<visTop-70||ly>visBot+70)continue;
+      const tw=st.reduced?.88:.70+.30*Math.sin(t*(1.0+lt.size*.35)+lt.phase);
+      const rad=(11+lt.size*12)*(pal.phaseId==='night'?1.35:.95);
       ctx.globalAlpha=baseA*tw;
-      ctx.drawImage(glow(lt.warmth>.5?'#ffda95':'#b8ebd2'),lx-rad,ly-rad,rad*2,rad*2);
+      ctx.drawImage(glow(lt.warmth>.45?'#ffda95':'#b8ebd2'),lx-rad,ly-rad,rad*2,rad*2);
       ctx.globalAlpha=Math.min(1,baseA*tw*1.15);
-      ctx.fillStyle='#fff6df';
-      ctx.beginPath();ctx.arc(lx,ly,1.4+lt.size*1.1,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#fff7e2';
+      ctx.beginPath();ctx.arc(lx,ly,1.6+lt.size*1.2,0,Math.PI*2);ctx.fill();
     }
     ctx.restore();
   }
@@ -123,43 +122,58 @@ export function drawAscentStage(ctx,st,B,glow,{player,seenSet,tapMarker,t}) {
   // 6. Lữ khách đứng ĐÚNG trên bậc đá / cầu đá trong tranh
   drawTraveler(ctx,st,'duong-len',player,0,glow);
 
-  // 7. Hắc Vụ động chảy từ ngưỡng Cổng Huyền Độ xuống sườn cao (dày dần theo độ cao, chừa thoáng khoảng nhìn)
+  // 7. Hắc Vụ động chảy êm từ ngưỡng Cổng Huyền Độ và bám khe đá tối (dùng quầng mềm không bao giờ cắt cạnh hay tạo đốm đen trên mây trắng)
   if(!st.light){
-    // Làn sương rò trực tiếp ngay ngưỡng Cổng Huyền Độ (920, 665)
-    const gateMist=B.mist[0];
-    if(665>=visTop-220&&665<=visBot+220){
-      const gw=gateMist.width/B.q*1.25,gh=gateMist.height/B.q*.95;
-      const drift=Math.sin(t*.45*move)*18;
+    const phase=pal.phaseId;
+    const isDark=phase==='night';
+    const coreRgb=isDark?'8,20,30':'22,48,56';
+    const mistBase=isDark?.24:phase==='dusk'?.17:.12;
+
+    // Làn Hắc Vụ rò trực tiếp từ ngưỡng Cổng Huyền Độ (920, 675) chảy xuống bậc đá
+    if(690>=visTop-260&&690<=visBot+260){
+      const drift=Math.sin(t*.42*move)*22;
+      const g=ctx.createRadialGradient(920+drift,690,18,920+drift,715,240);
+      g.addColorStop(0,`rgba(${coreRgb},${mistBase*1.45})`);
+      g.addColorStop(.52,`rgba(${coreRgb},${mistBase*.62})`);
+      g.addColorStop(1,`rgba(${coreRgb},0)`);
       ctx.save();
-      ctx.globalAlpha=.36+.14*st.mist.strength;
-      ctx.drawImage(gateMist,920-gw/2+drift,695-gh/2,gw,gh);
+      ctx.fillStyle=g;
+      ctx.fillRect(660,460,540,480);
       ctx.restore();
     }
+
+    // Các làn sương lam trầm mỏng trôi theo khe núi (tập trung ở hai sườn và bậc trên, tránh tạo mảng đen trên biển mây sáng)
     for(const p of MIST_PUFFS){
       if(p.y<visTop-220||p.y>visBot+220)continue;
-      const dens=mistDensityAt(st.hour,p.elev);
-      const sp=B.mist[p.sprite];
-      const sw=sp.width/B.q*p.size*1.1,sh=sp.height/B.q*p.size*.82;
-      const px=((p.x+t*p.speed*move+Math.sin(t*.4*move+p.phase)*28)%(W+320)+W+320)%(W+320)-160;
-      const py=p.y+Math.cos(t*.32*move+p.phase)*10;
+      if(p.y>1640&&p.y<2050)continue; // chừa trong khoảng nối biển mây sáng giữa Thềm Quán Sương & Bậc Thạch Vệ
+      const dens=mistDensityAt(st.mist,1-p.elev);
+      const rx=150*p.size,ry=52*p.size;
+      const px=((p.x+t*p.speed*move+Math.sin(t*.38*move+p.phase)*26)%(W+360)+W+360)%(W+360)-180;
+      const py=p.y+Math.cos(t*.30*move+p.phase)*9;
+      const a=Math.min(.19,mistBase*(.45+.75*p.elev)*Math.max(.18,dens)*(st.weather==='rain'?1.15:1));
       ctx.save();
-      ctx.globalAlpha=Math.min(.42,(.10+.26*p.elev)*dens*(st.weather==='rain'?1.18:1));
-      ctx.drawImage(sp,px-sw/2,py-sh/2,sw,sh);
+      ctx.translate(px,py);
+      ctx.scale(1,ry/rx);
+      const rg=ctx.createRadialGradient(0,0,4,0,0,rx);
+      rg.addColorStop(0,`rgba(${coreRgb},${a})`);
+      rg.addColorStop(.58,`rgba(${coreRgb},${a*.38})`);
+      rg.addColorStop(1,`rgba(${coreRgb},0)`);
+      ctx.fillStyle=rg;
+      ctx.beginPath();ctx.arc(0,0,rx,0,Math.PI*2);ctx.fill();
       ctx.restore();
     }
   }
 
   ctx.restore();
 
-  // 8. Lớp tiền cảnh trong suốt trượt nhanh hơn nền (parallax > 1), che nhân vật khi đi sát rìa!
-  // Dưới chân núi (y > 3200): trúc và đá rêu; từ Lối Nước Cũ lên đỉnh (y < 3400): tùng cổ và vách đá.
-  const bambooWeight=Math.max(0,Math.min(1,(st.cam.y-2900)/620));
-  const pineWeight=Math.max(0,Math.min(1,(3500-st.cam.y)/720))*Math.max(0,Math.min(1,(st.cam.y-520)/360));
+  // 8. Lớp tiền cảnh trong suốt trượt nhanh hơn nền (parallax > 1), để thoáng trung cảnh và 4 khối Thạch Vệ!
+  const bambooWeight=Math.max(0,Math.min(1,(st.cam.y-3050)/620));
+  const pineWeight=Math.max(0,Math.min(1,(3350-st.cam.y)/520))*Math.max(0,Math.min(1,(st.cam.y-1460)/420));
   if(bambooWeight>.02){
-    drawParallaxForeground(ctx,B.fgBamboo,st,{alpha:bambooWeight*.88,parallaxX:.16,parallaxY:.20,anchorY:4180});
+    drawParallaxForeground(ctx,B.fgBamboo,st,{alpha:bambooWeight*.82,parallaxX:.14,parallaxY:.12,anchorY:4200});
   }
   if(pineWeight>.02){
-    drawParallaxForeground(ctx,B.fgPine,st,{alpha:pineWeight*.78,parallaxX:.18,parallaxY:.18,anchorY:1950});
+    drawParallaxForeground(ctx,B.fgPine,st,{alpha:pineWeight*.42,parallaxX:.14,parallaxY:.10,anchorY:2350});
   }
 
   // 9. Nhãn dấu tích & cổng vẽ trên cùng để luôn đọc rõ không bị che khuất

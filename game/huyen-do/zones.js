@@ -220,7 +220,7 @@ export const ZONES={
       {x:752,y:496,r:22,kind:'stele'}
     ],
     portals:[
-      {id:'to-temple-back',x:1446,y:594,r:56,targetZone:'huyen-do-dan',targetPos:{x:618,y:626},label:'Quay lại Huyền Độ Đàn'}
+      {id:'to-temple-back',x:1446,y:594,r:56,targetZone:'huyen-do-dan',targetPos:{x:748,y:622},label:'Quay lại Huyền Độ Đàn'}
     ],
     lookout:{x:670,y:528,r:86}
   }

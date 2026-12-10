@@ -17,20 +17,20 @@ function drawWellMist(ctx,st,B,t) {
   for(let i=0;i<count;i++){
     const sp=B.mist[i%4];
     const phase=(t*.14*move+i/count)%1;
-    const sw=sp.width/B.q*(.52+phase*.58);
-    const sh=sp.height/B.q*(.36+phase*.36);
+    const sw=sp.width*(.52+phase*.58);
+    const sh=sp.height*(.36+phase*.36);
     const wx=WELL.x+Math.sin(t*.45*move+i*1.7)*42-phase*24;
     const wy=WELL.y-12-phase*56;
-    ctx.globalAlpha=Math.sin(phase*Math.PI)*(.22+.16*st.mist.strength)*breath;
-    ctx.drawImage(sp,wx-sw/2,wy-sh/2,sw,sh);
+    ctx.globalAlpha=Math.sin(phase*Math.PI)*(.22+.16*(st.mist.summitDensity??.8))*breath;
+    ctx.drawImage(sp.canvas,wx-sw/2,wy-sh/2,sw,sh);
   }
   // Làn sương mảnh tràn thấp dọc rãnh xả phía đông-nam và tây trên mặt sân
   if(!st.light){
     const sp=B.mist[2];
-    const sw=sp.width/B.q*.85,sh=sp.height/B.q*.42;
+    const sw=sp.width*.85,sh=sp.height*.42;
     ctx.globalAlpha=.18*breath;
-    ctx.drawImage(sp,WELL.x-130-sw/2,WELL.y+54-sh/2,sw,sh);
-    ctx.drawImage(sp,WELL.x+160-sw/2,WELL.y+46-sh/2,sw,sh);
+    ctx.drawImage(sp.canvas,WELL.x-130-sw/2,WELL.y+54-sh/2,sw,sh);
+    ctx.drawImage(sp.canvas,WELL.x+160-sw/2,WELL.y+46-sh/2,sw,sh);
   }
   ctx.restore();
 }
@@ -99,8 +99,8 @@ export function drawTempleStage(ctx,st,B,glow,{player,seenSet,tapMarker,t}) {
 
   ctx.restore();
 
-  // 6. Lớp tiền cảnh đầu kèo mái hiên gỗ trượt parallax nhẹ ở mép trên
-  drawParallaxForeground(ctx,B.fgEaves,st,{alpha:.90,parallaxX:.12,parallaxY:.08,anchorY:H/2,yShift:-Math.round(st.h*.01)});
+  // 6. Lớp tiền cảnh đầu kèo mái hiên gỗ trượt parallax nhẹ neo ở mép trên
+  drawParallaxForeground(ctx,B.fgEaves,st,{alpha:.90,parallaxX:.12,parallaxY:0,anchorY:H/2,pinTop:true,yShift:0});
 
   // 7. Nhãn dấu tích & cổng vẽ trên cùng
   ctx.save();

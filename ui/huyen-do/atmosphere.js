@@ -21,11 +21,11 @@ export function drawSkyBackdrop(ctx,st,stars,t) {
   ctx.fillStyle=g;
   ctx.fillRect(0,0,st.w,st.h);
 
-  if(pal.stars>.05){
+  if(pal.starAlpha>.05){
     ctx.save();
     for(const s of stars){
       const tw=st.reduced?.75:.55+.45*Math.sin(t*1.2+s.p);
-      ctx.globalAlpha=pal.stars*tw*.62;
+      ctx.globalAlpha=pal.starAlpha*tw*.62;
       ctx.fillStyle='#eef4ff';
       ctx.beginPath();ctx.arc(s.x*st.w,s.y*st.h*.42,s.r,0,Math.PI*2);ctx.fill();
     }
@@ -42,8 +42,8 @@ export function drawAtmosphericLight(ctx,st,elev,t) {
   if(phase!=='night'){
     const rayAlpha=phase==='dusk'?.16:phase==='dawn'?.14:.09;
     const g=ctx.createLinearGradient(0,0,st.w*.68,st.h*.72);
-    g.addColorStop(0,rgba(pal.sunGlow,rayAlpha));
-    g.addColorStop(.48,rgba(pal.sunGlow,rayAlpha*.35));
+    g.addColorStop(0,rgba(pal.glow,rayAlpha));
+    g.addColorStop(.48,rgba(pal.glow,rayAlpha*.35));
     g.addColorStop(1,'rgba(0,0,0,0)');
     ctx.globalCompositeOperation='screen';
     ctx.fillStyle=g;
@@ -207,17 +207,20 @@ export function drawTapMarker(ctx,tapMarker,t) {
 }
 
 // Vẽ lớp tiền cảnh trong suốt trượt nhanh hơn nền (parallax > 1) trên không gian màn hình.
-export function drawParallaxForeground(ctx,fgCanvas,st,{alpha=1,parallaxX=.24,parallaxY=.28,anchorY=0,yShift=0}={}) {
+// Luôn kẹp mép trên/dưới để ảnh tiền cảnh KHÔNG BAO GIỜ lộ đường cắt ngang vào giữa khung nhìn!
+export function drawParallaxForeground(ctx,fgCanvas,st,{alpha=1,parallaxX=.18,parallaxY=.14,anchorY=0,yShift=0,pinTop=false}={}) {
   if(!fgCanvas||alpha<=.01)return;
   const z=ZONES[st.zoneId||'duong-len'];
   const nx=(st.cam.x-z.width/2)/Math.max(1,z.width/2);
   const ny=(st.cam.y-anchorY)/Math.max(1,st.h);
   const move=st.light||st.reduced?0:1;
-  const scale=Math.max(st.w/fgCanvas.width,st.h/fgCanvas.height)*1.08;
+  const scale=Math.max(st.w/fgCanvas.width,st.h/fgCanvas.height)*1.16;
   const dw=fgCanvas.width*scale;
   const dh=fgCanvas.height*scale;
-  const ox=(st.w-dw)/2 - nx*st.w*parallaxX*move;
-  const oy=(st.h-dh)/2 - clamp(ny,-1.4,1.4)*st.h*parallaxY*move + yShift;
+  const rawOx=(st.w-dw)/2 - nx*st.w*parallaxX*move;
+  const rawOy=pinTop?yShift:(st.h-dh)/2 - clamp(ny,-1,1)*st.h*parallaxY*move + yShift;
+  const ox=clamp(rawOx,st.w-dw,0);
+  const oy=pinTop?clamp(rawOy,st.h-dh,0):clamp(rawOy,st.h-dh,0);
 
   ctx.save();
   ctx.globalAlpha=alpha;
@@ -227,6 +230,5 @@ export function drawParallaxForeground(ctx,fgCanvas,st,{alpha=1,parallaxX=.24,pa
 
 // Mưa và bụi khí hậu theo ui/world/air.js (đồng bộ 100% với game chính).
 export function drawWeatherAir(ctx,st,t) {
-  if(st.light)return;
-  drawAir(ctx,st.w,st.h,t,st.weather,st.palette.phaseId,st.reduced);
+  drawAir(ctx,st.w,st.h,st.palette.phaseId,st.weather,t,{reduced:st.reduced,light:st.light});
 }
