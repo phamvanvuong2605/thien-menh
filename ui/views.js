@@ -5,13 +5,11 @@ import {martial} from './grove/martial.js';
 import {grove,groveEntrance} from './grove/view.js';
 import {bagContents} from './bag.js';
 import {focus} from './cultivation.js';
-export {focus} from './cultivation.js';
 import {tasks} from './journey.js';
-export {tasks} from './journey.js';
 export {taskForm} from './journey-forms.js';
 import {outfitOf} from '../game/identity.js';
 import {bar,button,esc} from './markup.js';
-export {esc} from './markup.js';
+export {esc,focus,tasks};
 export {characterPanel} from './profile.js';
 import {phases,skies} from './world/climate.js';
 import {avatars,enemies} from '../game/content.js';
@@ -99,6 +97,7 @@ export function home(s,prefs=normalizePrefs()) {
     tip('camera-close','Quan sát gần','world-close','class="world-adjust" aria-pressed="false"')+
     button(icon('scenic')+'<span data-scenic-text>Ngắm cảnh</span>','world-scenic','class="world-scenic" aria-pressed="false"')+'</div></div>';
   return '<section class="hero world world-home village-world" data-world><canvas class="village-canvas" tabindex="0" role="img" aria-label="Cảnh isometric Thôn Khởi Nguyên" aria-describedby="world-help"></canvas>'+
+    '<div class="scene-art-alert" data-world-art-alert role="status" hidden><span>Một số ảnh cảnh làng chưa tải được.</span><button type="button" data-world-retry>Thử tải lại ảnh</button></div>'+
     '<div class="village-hud"><div class="hud-profile">'+profile(s,c,true)+'</div><div class="resources hud-resources">'+resources(c)+'<details class="landscape-picker"><summary class="world-time" title="Chỉnh thời gian và thời tiết" aria-label="Chỉnh thời gian và thời tiết trong làng"><span data-world-time></span></summary><div class="landscape-popover"><strong data-world-weather></strong>'+landscapeOptions(prefs)+'</div></details></div>'+
     minimap+tracked+controls+menu(s,'home',true)+'</div></section>';
 }
@@ -132,21 +131,36 @@ export function log(s) {
     '<section class="panel block"><h2>Hoạt động</h2><ul class="ledger">'+s.log.map(l=>'<li><span>'+esc(l.message)+'</span><time>'+esc(time(l.at))+'</time></li>').join('')+'</ul></section>'+
     '<section class="panel block"><h2>Phần thưởng hiện có</h2>'+(grants.length?'<ul class="ledger">'+grants.map(g=>'<li><span>'+grantType[g.type]+' · '+esc(g.day)+'</span><span>+'+g.xp+' EXP · +'+g.stone+' linh thạch · +'+g.spirit+' linh lực</span></li>').join('')+'</ul>':'<p>Chưa có phần thưởng.</p>')+'<p>Linh lực đã dùng trong chiến đấu · '+s.spent+'</p></section>';
 }
-export function settings(s,p=normalizePrefs()) {
+export const versionBackups=[
+  ['legacy-backup','Tải bản trước chuyển đổi v2'],
+  ['grove-backup','Tải bản trước khi vào rừng'],
+  ['plans-backup','Tải bản trước nâng cấp Sổ'],
+  ['exploration-backup','Tải bản trước Thiên Địa Ký'],
+  ['combat-backup','Tải bản trước chiến đấu 0.3.6'],
+  ['destiny-backup','Tải bản trước cơ duyên 0.3.7'],
+  ['equipment-backup','Tải bản trước trang bị 0.3.8'],
+  ['dao-backup','Tải bản trước tu đạo 0.3.9'],
+  ['paths-backup','Tải bản trước Vấn Đạo 0.4.0']
+];
+export function settings(s,p=normalizePrefs(),backups) {
+  const shown=backups===undefined?versionBackups:versionBackups.filter(([action])=>backups.includes(action));
+  const archive=shown.length
+    ?'<details class="backup-archive"><summary>Bản sao lưu các phiên bản cũ'+(backups===undefined?'':' ('+shown.length+')')+'</summary><div class="row-actions">'+shown.map(([action,label])=>button(label,action)).join('')+'</div></details>'
+    :'<p class="detail backup-archive">Chưa có bản sao lưu phiên bản cũ nào trên trình duyệt này.</p>';
   return headings('DỮ LIỆU CỤC BỘ','Cài đặt','Thiên Mệnh 0.4.1')+
-    '<section class="panel block"><h2>Sao lưu tiến trình</h2><p>Tải tệp JSON để giữ một bản sao. Khi khôi phục, trò chơi giữ lại dữ liệu ngay trước lần nhập gần nhất.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Nhập bản sao','import')+button('Tải bản trước lần nhập','previous')+button('Tải bản trước chuyển đổi v2','legacy-backup')+button('Tải bản trước khi vào rừng','grove-backup')+button('Tải bản trước nâng cấp Sổ','plans-backup')+button('Tải bản trước Thiên Địa Ký','exploration-backup')+button('Tải bản trước chiến đấu 0.3.6','combat-backup')+'</div></section>'+
-    '<div class="row-actions">'+button('Tải bản trước cơ duyên 0.3.7','destiny-backup')+
-    button('Tải bản trước trang bị 0.3.8','equipment-backup')+button('Tải bản trước tu đạo 0.3.9','dao-backup')+button('Tải bản trước Vấn Đạo 0.4.0','paths-backup')+'</div>'+
+    '<section class="panel block"><h2>Sao lưu tiến trình</h2><p>Tải tệp JSON để giữ một bản sao. Khi khôi phục, trò chơi giữ lại dữ liệu ngay trước lần nhập gần nhất.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Nhập bản sao','import')+button('Tải bản trước lần nhập','previous')+'</div>'+
+    archive+'</section>'+
     '<section class="panel block"><h2>Âm thanh</h2><div class="setting-grid"><label>Âm lượng <input data-pref="volume" type="range" min="0" max="100" value="'+p.volume+'"></label><label>Nền âm thanh<select data-pref="ambience">'+options([['off','Tắt'],['forest','Gió, suối và rừng'],['music','Nhạc nền'],['both','Thiên nhiên và nhạc nền']],p.ambience)+'</select></label></div>'+button(s.muted?'Bật âm thanh':'Tắt âm thanh','sound','aria-pressed="'+!s.muted+'"')+'</section>'+
     '<section class="panel block"><h2>Thôn Khởi Nguyên</h2>'+landscapeOptions(p)+'</section>'+
     '<section class="panel block"><h2>Đồ họa</h2><div class="setting-grid"><label>Chuyển động<select data-pref="motion">'+options([['auto','Theo thiết bị'],['reduced','Giảm chuyển động']],p.motion)+'</select></label><label>Hiệu ứng đồ họa<select data-pref="detail">'+options([['auto','Tự động'],['light','Nhẹ'],['full','Đầy đủ']],p.detail)+'</select></label><label><input type="checkbox" data-pref="combatShake" '+(p.combatShake?'checked':'')+'> Rung camera chiến đấu</label></div></section>';
 }
 export const views={home,tasks,bag,map,grove,explore,martial,focus,log,settings};
 
-export function renderView(screen,state,{prefs,journeyTab,focusUI,planning,bagFilters,pathTrial}){
+export function renderView(screen,state,{prefs,journeyTab,focusUI,planning,bagFilters,pathTrial,backups}){
   if(screen==='grove')return views.grove(state,pathTrial);
   if(screen==='tasks')return views.tasks(state,journeyTab,new Date(),planning);
   if(screen==='focus')return views.focus(state,prefs,focusUI);
   if(screen==='bag')return views.bag(state,bagFilters);
+  if(screen==='settings')return views.settings(state,prefs,backups);
   return views[screen](state,prefs);
 }

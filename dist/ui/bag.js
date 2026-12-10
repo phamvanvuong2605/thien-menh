@@ -29,7 +29,7 @@ export function bagContents(state,{kind='all',sort='name'}={}){
     '</div><div><span class="item-grade">'+item.kind+' · ×'+stash[item.id]+'</span><h3>'+item.name+'</h3><p>'+item.description+
     '</p><p class="detail">Nguồn · '+item.source+'</p>'+
     (item.heal?(methodHealing(state)?'<p class="detail">Công pháp đang vận chuyển nâng mức hồi lên '+(item.heal+methodHealing(state))+' sinh mệnh.</p>':'')+
-      button('Dùng '+item.name,'destinyUse','data-id="'+item.id+'" '+(!state.battle&&currentHp>0&&currentHp<hp?'':'disabled')):'')+
+      button('Dùng '+item.name,'destinyUse','data-id="'+item.id+'" '+(!state.battle&&!state.groveBattle&&currentHp>0&&currentHp<hp?'':'disabled')):'')+
     '</div></article>').join('')+'</div>':'';
   return gearBattleNotice(state)+'<div class="bag-filters row-actions"><label>Loại vật phẩm '+select(bagKinds,'kind',kind)+'</label>'+
     '<label>Sắp xếp '+select(bagSorts,'sort',sort)+'</label></div>'+

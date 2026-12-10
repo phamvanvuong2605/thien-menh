@@ -163,3 +163,7 @@ Luyện võ đòi hỏi hành động có tác dụng trong tình huống chiế
 ## Vấn Đạo 0.4.0
 
 Đường tu trưởng thành qua cơ duyên và được chọn trong hồ sơ sau khi lĩnh ngộ. Mỗi chủ tu đem một lựa chọn chiến thuật vào Thanh Trúc Lâm. Người chơi vẫn phối hợp công pháp, võ học và trang bị đã có. [Điều kiện và quy tắc ba đạo](CULTIVATION_PATHS.md)
+
+## Kiếm đạo 0.4.1 & Ổn định nền tảng M0
+
+Kiếm đạo dùng thanh năm võ học riêng, ba nhịp Kiếm Thế, Kinh Hồng Nhất Kiếm, Thanh Phong Kiếm Quyết và ngoại trang Thanh Phong Kiếm Bào cho Thanh Vân. Trận chính và Thử đạo cùng chờ giải mã cảnh và sprite trước khi nhận điều khiển; Làng và Lối dạo có cảnh báo thử lại khi ảnh nền tải lỗi. Bãi thử chiến đấu `combat-sandbox.html` tách khỏi giao diện người chơi và vẫn truy cập trực tiếp cho kiểm chứng kỹ thuật. [Hướng dẫn 0.4.1](RELEASE_0.4.1.md)

@@ -33,6 +33,7 @@ export const explore=state=>'<section class="grove-world exploration-world" aria
     '<button type="button" data-explore-dir="'+id+'" aria-label="Di chuyển '+label+'">'+mark+'</button>').join('')+'</div>'+
   '<div class="trail-interaction"><button type="button" class="primary" data-explore-interact hidden>'+
   icon('pin')+'<span></span><kbd aria-hidden="true">E</kbd></button></div>'+
+  '<div class="scene-art-alert" data-trail-art-alert role="status" hidden><span>Chưa tải đủ ảnh lối dạo.</span><button type="button" data-trail-retry>Thử tải lại ảnh</button></div>'+
   '</div><div class="grove-controls exploration-controls"><p class="trail-location" data-explore-direction role="status">Theo lối đất về phía ngã rẽ.</p>'+
   '<nav class="grove-utility trail-dock" aria-label="Hành trang lối dạo">'+trailButton('tasks','Sổ hành trình','tasks')+
   trailButton('focus','Tập trung','focus')+trailButton('log','Nhật ký','log')+

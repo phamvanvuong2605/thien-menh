@@ -108,3 +108,47 @@ test('mọi biểu tượng võ học và trạng thái chiến đấu trỏ t�
     assert.match(markup?.[1]??'',/<(?:path|circle|ellipse|rect|polygon|polyline|line)\b/,icon);
   }
 });
+
+test('Cài đặt gói toàn bộ nút sao lưu trong khung thẻ, Khám phá không lộ combat-sandbox và CSS đạt chuẩn mobile',async()=>{
+  const s=initial();
+  const html=views.settings(s);
+  const firstCard=html.match(/<section class="panel block">[\s\S]*?<\/section>/)?.[0]??'';
+  assert.match(firstCard,/class="backup-archive"/);
+  for(const action of ['export','import','previous','legacy-backup','grove-backup','plans-backup','exploration-backup','combat-backup','destiny-backup','equipment-backup','dao-backup','paths-backup']){
+    assert.match(firstCard,new RegExp('data-action="'+action+'"'));
+  }
+  assert.doesNotMatch(html.replace(firstCard,''),/data-action="[^"]*-backup"/);
+  const emptySettings=views.settings(s,normalizePrefs(),[]);
+  assert.doesNotMatch(emptySettings,/data-action="[^"]*-backup"/);
+  assert.match(emptySettings,/Chưa có bản sao lưu phiên bản cũ nào/);
+  const filteredSettings=views.settings(s,normalizePrefs(),['dao-backup','paths-backup']);
+  assert.match(filteredSettings,/data-action="dao-backup"/);
+  assert.match(filteredSettings,/data-action="paths-backup"/);
+  assert.doesNotMatch(filteredSettings,/data-action="legacy-backup"/);
+  const woundedInGrove={
+    ...s,
+    grants:{...s.grants,'destiny-haul:dew:2026-11-23':{type:'destiny-haul',day:'2026-11-23',xp:0,stone:0,spirit:0,find:'dewLeaf'}},
+    groveProgress:{injury:4,remedies:0},
+    groveBattle:{id:'in-fight'}
+  };
+  assert.match(views.bag(woundedInGrove),/data-action="destinyUse"[^>]*disabled/);
+  assert.doesNotMatch(views.map(s),/combat-sandbox\.html/);
+  const indexHtml=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  assert.match(indexHtml,/viewport-fit=cover/);
+  const [style,village,exploration,cultivation,journey,profile,arena]=await Promise.all(
+    ['style','village','exploration','cultivation','journey','profile','grove/arena']
+      .map(name=>readFile(new URL('../ui/'+name+'.css',import.meta.url),'utf8'))
+  );
+  assert.match(style,/select::picker-icon\{display:none\}/);
+  assert.match(style,/\.home-grid,\.form-grid\{grid-template-columns:1fr\}/);
+  assert.match(style,/\.setting-grid label:has\(input\[type="checkbox"\]\)\{display:flex/);
+  assert.match(style,/#toast:not\(:empty\)\{[^}]*pointer-events:none/);
+  assert.match(village,/grid-template-columns:repeat\(7,minmax\(0,1fr\)\)/);
+  assert.match(village,/\.world-actions \.world-adjust\{[^}]*width:44px/);
+  assert.match(exploration,/\.walk-atlas \* \{pointer-events:none\}/);
+  assert.match(exploration,/\.at-trail #toast:not\(:empty\)/);
+  assert.match(cultivation,/\.focus-presets button\{[^}]*min-height:44px/);
+  assert.match(journey,/\.quest-more summary,[^}]*min-height:44px/);
+  assert.match(profile,/\.character-poses button\{[^}]*min-height:44px/);
+  assert.match(arena,/\[data-grove-cooldown\]:not\(:empty\)\{[^}]*background:/);
+});

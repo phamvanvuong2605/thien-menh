@@ -15,13 +15,13 @@ const tabs={overview:'Hồ sơ',looks:'Ngoại hình',gear:'Trang bị',mileston
 const poses={idle:'Đứng',back:'Quay lưng',meditate:'Thiền'};
 const attributeInfo={
   'Thể chất':'Mục tiêu Sức khỏe tăng sinh mệnh tối đa và phòng ngự.',
-  'Trí tuệ':'Ghi nhận mục tiêu Học tập. Hiện dùng để theo dõi quá trình rèn luyện.',
+  'Trí tuệ':'Ghi nhận mục tiêu Học tập. Từ mức 2, có thể tự đọc Bia đá vô danh ở Thanh Trúc Lâm.',
   'Năng lực':'Mục tiêu Công việc hoặc Tùy chỉnh góp điểm công kích.',
   'Ý chí':'Mục tiêu Kỷ luật góp công kích. Chỉ số tốc độ hiển thị trong hồ sơ; lượt đánh dùng thứ tự cố định.',
   'Tâm cảnh':'Điểm từ mục tiêu Tinh thần và Quan hệ xã hội góp tu vi. Chỉ số này thuộc về nhân vật trong game.',
   'Tài phú':'Ghi nhận mục tiêu Tài chính. Đây là thuộc tính hành trình, tách khỏi linh thạch và chưa có hiệu ứng gameplay.'
 };
-const tracking=new Set(['Trí tuệ','Tài phú']);
+const tracking=new Set(['Tài phú']);
 export const profileSelection=profile=>({tab:'overview',avatar:profile.avatar,outfit:outfitOf(profile),pose:'idle',arena:'patrol'});
 
 function attributes(state,c){

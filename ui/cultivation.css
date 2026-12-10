@@ -15,10 +15,10 @@
 .cultivation-header .eyebrow{margin:0;text-shadow:0 2px 7px #102324}
 .focus-top{align-items:center;flex-wrap:wrap;justify-content:end}
 .focus-top button{margin:0;font-size:.85rem}
-.cultivation-sound{position:relative;padding:.3rem .55rem;background:#172d2cf5;border:1px solid var(--hall-line);border-radius:5px}
-.cultivation-sound[open]{z-index:3;box-shadow:0 5px 15px #071719aa}
+.cultivation-sound{position:relative;padding:0 .55rem;background:#172d2cf5;border:1px solid var(--hall-line);border-radius:5px}
+.cultivation-sound[open]{z-index:3;padding-bottom:.5rem;box-shadow:0 5px 15px #071719aa}
 .cultivation-sound :is(label,summary){color:#e2e4d0;font-size:.85rem}
-.cultivation-sound summary,.cultivation-extra summary,.rest-adjust summary{cursor:pointer}
+.cultivation-sound summary,.cultivation-extra summary,.rest-adjust summary{cursor:pointer;min-height:44px;padding-block:.65rem}
 .cultivation-sound button{margin:.38rem 0}
 .focus-audio-switches{display:grid;gap:.17rem}
 .focus-audio-switches label{display:flex;align-items:center;gap:.4rem}
@@ -65,7 +65,7 @@
 .focus-modes label{display:flex;align-items:center;gap:.3rem;font-size:.9rem}
 .focus-modes input{width:auto;accent-color:#b9cd91}
 .focus-presets{display:flex;flex-wrap:wrap;gap:.35rem}
-.focus-presets button{min-width:44px;min-height:39px;padding:.25rem .5rem;margin:0}
+.focus-presets button{min-width:44px;min-height:44px;padding:.25rem .5rem;margin:0}
 .focus-presets button[aria-pressed="true"]{border-color:#d9c18a;background:#2b4a37;color:#f7e7b4}
 .cultivation-fields{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
 .cultivation-controls form .primary{justify-self:start}
@@ -76,7 +76,8 @@
 .focus-review p{margin:.28rem 0}
 .cultivation-controls .detail{margin:.18rem 0}
 .cultivation-extra{display:grid;border-top:1px solid var(--hall-line);color:#d9e6d8}
-.cultivation-extra>details{border-bottom:1px solid var(--hall-line);padding:.48rem .2rem}
+.cultivation-extra>details{border-bottom:1px solid var(--hall-line);padding:0 .2rem}
+.cultivation-extra>details[open]{padding-bottom:.48rem}
 .focus-history,.focus-milestones,.cultivation-methods{list-style:none;padding:0;margin:.55rem 0;display:grid;gap:.3rem}
 .focus-history li{display:grid;grid-template-columns:minmax(80px,.5fr) 1.2fr 1fr;gap:.38rem;padding:.3rem;border-bottom:1px solid var(--hall-line);font-size:.86rem}
 .focus-milestones{grid-template-columns:repeat(3,minmax(0,1fr))}

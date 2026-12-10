@@ -1,9 +1,9 @@
 import {drawRealmAura,drawRiteAir,drawRiteFloor,riteFade,ritualDuration,ritualSpot,riteTitle} from './realm-effects.js';
 import {SIZE,SPAWN,SX,SY,places,project,props,unproject} from './layout.js';
 import {between,distance,keyboardVector,move,movementFrame,panCamera,recoverPosition,route,villageStep,walkingSpeed} from './movement.js';
-import {drawBridge,drawTerrain,mapTerrain,terrain} from './terrain.js';
+import {drawBridge,drawTerrain,mapTerrain,terrain,terrainArt} from './terrain.js';
 import {drawActor,loadActors} from './actors.js';
-import {ready,scenery} from './artwork.js';
+import {imageStatus,ready,retryPictures,scenery} from './artwork.js';
 import {canopyLight,castShadow,fixtureLight,groundLight,localLightAt,pool,propImage,shadow} from './lighting.js';
 import {drawAir,fireflies,wildlife} from './air.js';
 import {phases,skies} from './climate.js';
@@ -141,13 +141,21 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
     const foot=project(o.x,o.y);
     return {...o,p:{x:foot.x+(o.offsetX??0),y:foot.y},opacity:1};
   });
-  props.forEach(o=>scenery(o.art));
-  loadActors(style,outfit);
+  const villageArt=()=>[...new Set([...terrainArt(),...props.map(o=>scenery(o.art)),...loadActors(style,outfit)])];
+  let artList=villageArt(),artChecked=false,artStarted;
+  const artAlert=world?.querySelector('[data-world-art-alert]'),artRetry=world?.querySelector('[data-world-retry]');
+  artRetry?.addEventListener('click',()=>{
+    retryPictures(artList.filter(img=>imageStatus(img)!=='ready'));
+    artList=villageArt();
+    artChecked=false;artStarted=undefined;
+    if(artAlert)artAlert.hidden=true;
+  },events);
   terrain();
   function resize() {
     const firstResize=width===1&&height===1;
     const box=canvas.getBoundingClientRect();
-    width=Math.max(1,box.width);height=Math.max(1,box.height);
+    if(box.width<1||box.height<1)return;
+    width=box.width;height=box.height;
     zoom=Math.max(zoom,minimumZoom());
     pixelRatio=Math.min(devicePixelRatio||1,detailed()?1.8:1.25);
     canvas.width=Math.round(width*pixelRatio);canvas.height=Math.round(height*pixelRatio);
@@ -155,6 +163,8 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
   }
   const observer=new ResizeObserver(resize);
   observer.observe(canvas);resize();
+  window.addEventListener('resize',resize,events);
+  window.visualViewport?.addEventListener('resize',resize,events);
   const actual=place=>npcs.find(n=>n.id===place.id)?.pos||place;
   function cancelMovement(){
     keys.clear();target=null;path=[];speedNow=0;previous=visiblePos=pos;
@@ -310,6 +320,12 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
     last=ms;
     if(timing.reset)cancelMovement();
     if(!document.hidden){
+      if(!artChecked&&artList.length){
+        artStarted??=ms;
+        const states=artList.map(imageStatus);
+        if(states.every(s=>s==='ready')){artChecked=true;if(artAlert)artAlert.hidden=true;}
+        else if(states.includes('failed')||ms-artStarted>=15000){if(artAlert)artAlert.hidden=false;}
+      }
       stateTime+=dt;
       const light=Object.hasOwn(phases,world.dataset.light)?world.dataset.light:'day';
       const weather=Object.hasOwn(skies,world.dataset.weather)?world.dataset.weather:'clear';
@@ -359,10 +375,10 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
     let hit=null, best=Infinity;
     if(view!=='scenic')for(const place of landmarks){
       const p=markerPoint(actual(place),place);
-      const radius=place===nearby||place===hovered?Math.max(24,place.name.length*4.1):17;
+      const radius=place===nearby||place===hovered?Math.max(24,place.name.length*4.1):22;
       const x=p.x*zoom+ox-sx,y=p.y*zoom+oy-sy;
       const miss=Math.hypot(x,y);
-      if(Math.abs(x)<radius&&Math.abs(y)<17&&miss<best){best=miss;hit=place;}
+      if(Math.abs(x)<radius&&Math.abs(y)<22&&miss<best){best=miss;hit=place;}
     }
     return {hit,point:unproject((sx-ox)/zoom,(sy-oy)/zoom)};
   }

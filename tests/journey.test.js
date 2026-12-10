@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {apply,fresh} from '../game/engine.js';
 import {character} from '../game/character.js';
-import {LEGACY_BACKUP,SAVE_KEY,decode,restore,write} from '../game/storage.js';
+import {LEGACY_BACKUP,PRE_GROVE_BACKUP,SAVE_KEY,decode,restore,write} from '../game/storage.js';
 import {available,current,dayDate,progressOf} from '../game/tasks.js';
 import {taskLimits} from '../game/economy.js';
 
@@ -38,6 +38,29 @@ test('nâng bản lưu 0.2.6 giữ lần hoàn thành, trang bị và bản gố
   assert.equal(data.get(LEGACY_BACKUP),raw);
   write(storage,next);
   assert.equal(data.get(LEGACY_BACKUP),raw);
+  const fullData=new Map([[SAVE_KEY,raw]]);
+  const quotaStorage={
+    getItem:k=>fullData.get(k)??null,
+    setItem:(k,v)=>{
+      if(k===LEGACY_BACKUP){const err=new Error('full');err.name='QuotaExceededError';throw err;}
+      fullData.set(k,v);
+    }
+  };
+  write(quotaStorage,next);
+  assert.equal(JSON.parse(fullData.get(SAVE_KEY)).version,2);
+  assert.equal(fullData.has(LEGACY_BACKUP),false);
+  const groveRaw=JSON.stringify(before);
+  const groveData=new Map([[SAVE_KEY,groveRaw]]);
+  const groveQuotaStorage={
+    getItem:k=>groveData.get(k)??null,
+    setItem:(k,v)=>{
+      if(k===PRE_GROVE_BACKUP){const err=new Error('full');err.name='QuotaExceededError';throw err;}
+      groveData.set(k,v);
+    }
+  };
+  write(groveQuotaStorage,{...before,groveBattle:{id:'g1'}});
+  assert.equal(JSON.parse(groveData.get(SAVE_KEY)).groveBattle.id,'g1');
+  assert.equal(groveData.has(PRE_GROVE_BACKUP),false);
 });
 test('lịch ngày, thứ, tháng và cách ngày theo lịch địa phương',()=>{
   const g=session(),byDay=g.add({period:'weekdays',weekdays:[1,3],mode:'count',target:5});
