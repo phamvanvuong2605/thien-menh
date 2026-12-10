@@ -16,30 +16,35 @@ const offRoad=p=>paths.every(path=>{
   for(let i=1;i<path.points.length;i++)if(segDist(p,path.points[i-1],path.points[i])<path.width/172+.32)return false;
   return true;
 });
-const clear=p=>offRoad(p)&&tileAt(p.x,p.y)==='ground'&&tileAt(p.x+.3,p.y)==='ground'&&tileAt(p.x,p.y+.3)==='ground'&&
+const clear=p=>tileAt(p.x,p.y)==='ground'&&tileAt(p.x+.3,p.y)==='ground'&&tileAt(p.x,p.y+.3)==='ground'&&
   props.every(o=>Math.hypot(o.x-p.x,o.y-p.y)>(o.r||.35)+.45);
 let cached=null;
+// Một hàng đèn đôi dọc con đường chính, từ sân đình ra tới cổng làng, hướng về Tây Lĩnh.
+// Đèn sáng dần từ trong thôn ra phía cổng, như ánh sáng đi về phía núi.
 export function lampSlots(){
   if(cached)return cached;
-  const candidates=[];
-  paths.forEach((path,pi)=>{
-    const tiles=path.width/86; // nửa bề rộng đường theo đơn vị ô, cộng lề
-    for(let i=1;i<path.points.length;i++){
-      const [ax,ay]=path.points[i-1],[bx,by]=path.points[i];
-      const len=Math.hypot(bx-ax,by-ay),steps=Math.max(1,Math.round(len/1.0));
-      const nx=-(by-ay)/len,ny=(bx-ax)/len;
-      for(let k=0;k<=steps;k++){
-        const f=k/steps,x=ax+(bx-ax)*f,y=ay+(by-ay)*f;
-        for(const side of [1,-1]){
-          for(const extra of [0,.4,.85]){const off=.42+tiles*.5+extra;
-          candidates.push({x:x+nx*off*side,y:y+ny*off*side,pi});}
-        }
+  const road=paths[0].points.slice().reverse().filter(([,y])=>y<=19); // đình → cổng
+  const half=paths[0].width/172+.42;
+  const length=[0];
+  for(let i=1;i<road.length;i++)length.push(length[i-1]+Math.hypot(road[i][0]-road[i-1][0],road[i][1]-road[i-1][1]));
+  const total=length.at(-1),pairs=LAMP_SLOTS/2,chosen=[];
+  const at=d=>{
+    let i=1;while(i<road.length-1&&length[i]<d)i++;
+    const f=(d-length[i-1])/(length[i]-length[i-1]||1),[ax,ay]=road[i-1],[bx,by]=road[i];
+    const len=Math.hypot(bx-ax,by-ay)||1;
+    return {x:ax+(bx-ax)*f,y:ay+(by-ay)*f,nx:-(by-ay)/len,ny:(bx-ax)/len};
+  };
+  for(let k=0;k<pairs;k++){
+    for(const side of [-1,1]){
+      let placed=null;
+      for(const nudge of [0,.35,-.35,.7,-.7]){
+        const p=at(Math.min(total,Math.max(0,1.4+k*(total-2.4)/(pairs-1)+nudge)));
+        const q={x:p.x+p.nx*half*side,y:p.y+p.ny*half*side};
+        if(clear(q)&&chosen.every(o=>Math.hypot(o.x-q.x,o.y-q.y)>.9)){placed=q;break;}
       }
+      if(placed)chosen.push(placed);
     }
-  });
-  const chosen=[];
-  candidates.filter(clear).sort((a,b)=>Math.hypot(a.x-ORIGIN.x,a.y-ORIGIN.y)-Math.hypot(b.x-ORIGIN.x,b.y-ORIGIN.y))
-    .forEach(c=>{if(chosen.length<LAMP_SLOTS&&chosen.every(o=>Math.hypot(o.x-c.x,o.y-c.y)>1.15))chosen.push(c);});
+  }
   cached=chosen.map(({x,y})=>({x:Math.round(x*100)/100,y:Math.round(y*100)/100}));
   return cached;
 }
