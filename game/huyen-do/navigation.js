@@ -1,102 +1,135 @@
-// Phép đi bộ, va chạm biên/vật cản và tìm đường trên cả 3 vùng của TL2.
-// Áp dụng cùng mẫu toán học của game/trail-movement.js, hoàn toàn độc lập DOM.
+// Điều hướng đa giác chính xác cho 5 cảnh tranh vẽ TL2:
+// kiểm tra điểm trong/ngoài đa giác (walkPolygons trừ holePolygons), bám mép khi bấm ngoài đường,
+// tìm đường Dijkstra + làm mượt dây cung, trượt dọc cạnh khi đi bằng phím. Hoàn toàn độc lập DOM.
 import {ZONES} from './zones.js';
 
-const FOOTPRINT=14;
-const PERSPECTIVE=.76;
-const SAMPLES=[[0,0],[1,0],[-1,0],[0,1],[0,-1]];
+const FOOT_HALF=4;
 
-export const metric=(a,b)=>Math.hypot(a.x-b.x,(a.y-b.y)/PERSPECTIVE);
+export function pointInPolygon(point,poly) {
+  if(!point||!poly||poly.length<3)return false;
+  let inside=false;
+  const {x,y}=point;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const xi=poly[i][0],yi=poly[i][1];
+    const xj=poly[j][0],yj=poly[j][1];
+    const onSeg=Math.abs((y-yi)*(xj-xi)-(x-xi)*(yj-yi))<1e-6&&
+      x>=Math.min(xi,xj)-1e-6&&x<=Math.max(xi,xj)+1e-6&&
+      y>=Math.min(yi,yj)-1e-6&&y<=Math.max(yi,yj)+1e-6;
+    if(onSeg)return true;
+    const intersect=((yi>y)!==(yj>y))&&(x<((xj-xi)*(y-yi))/(yj-yi)+xi);
+    if(intersect)inside=!inside;
+  }
+  return inside;
+}
+
+function pointRawWalkable(z,pt) {
+  if(pt.x<FOOT_HALF||pt.x>z.width-FOOT_HALF||pt.y<FOOT_HALF||pt.y>z.height-FOOT_HALF)return false;
+  if(!z.walkPolygons.some(poly=>pointInPolygon(pt,poly)))return false;
+  if(z.holePolygons?.some(hole=>pointInPolygon(pt,hole)))return false;
+  return true;
+}
+
+export function walkableInZone(zoneId,point) {
+  if(!point||!Number.isFinite(point.x)||!Number.isFinite(point.y))return false;
+  const z=ZONES[zoneId];
+  if(!z)return false;
+  // Giữ hai mép gót chân đều nằm trong mặt đá đi được, không bao giờ thò ra nước hay mép tường.
+  return pointRawWalkable(z,point)&&
+    pointRawWalkable(z,{x:point.x-FOOT_HALF,y:point.y})&&
+    pointRawWalkable(z,{x:point.x+FOOT_HALF,y:point.y});
+}
+
+export const metric=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const pointAt=(p,q,t)=>({x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t});
 
-function distanceToSegment(point,a,b) {
-  const dx=b.x-a.x,dy=(b.y-a.y)/PERSPECTIVE;
-  const denom=dx*dx+dy*dy||1;
-  const t=Math.max(0,Math.min(1,((point.x-a.x)*dx+((point.y-a.y)/PERSPECTIVE)*dy)/denom));
-  return metric(point,pointAt(a,b,t));
+export function clearLineInZone(zoneId,from,to) {
+  const d=metric(from,to);
+  const steps=Math.max(1,Math.ceil(d/4));
+  for(let i=0;i<=steps;i++)if(!walkableInZone(zoneId,pointAt(from,to,i/steps)))return false;
+  return true;
 }
 
 const cache=new Map();
 function compiled(zoneId) {
   if(cache.has(zoneId))return cache.get(zoneId);
   const z=ZONES[zoneId];
-  if(!z)throw Error('Vùng không tồn tại: '+zoneId);
-  const keys=Object.keys(z.waypoints);
-  const anchors=keys.map(k=>z.waypoints[k]);
+  if(!z)throw Error('Cảnh không tồn tại: '+zoneId);
+  const keys=Object.keys(z.navNodes);
+  const anchors=keys.map(k=>z.navNodes[k]);
   const indexOf=Object.fromEntries(keys.map((k,i)=>[k,i]));
-  const corridors=z.links.map(([a,b,w])=>[z.waypoints[a],z.waypoints[b],w]);
-  const glades=z.clearings.map(([k,r])=>[z.waypoints[k],r]);
   const graph=anchors.map(()=>[]);
-  for(const [a,b] of z.links){
-    const i=indexOf[a],j=indexOf[b],cost=metric(anchors[i],anchors[j]);
+  for(const [a,b] of z.navLinks){
+    const i=indexOf[a],j=indexOf[b];
+    if(i===undefined||j===undefined)continue;
+    const cost=metric(anchors[i],anchors[j]);
     graph[i].push([j,cost]);
     graph[j].push([i,cost]);
   }
-  const built={z,anchors,corridors,glades,graph};
+  const built={z,anchors,graph};
   cache.set(zoneId,built);
   return built;
 }
 
-export function walkableInZone(zoneId,point) {
-  if(!point||!Number.isFinite(point.x)||!Number.isFinite(point.y))return false;
-  const {z,corridors,glades}=compiled(zoneId);
-  if(point.x<FOOTPRINT||point.x>z.width-FOOTPRINT||point.y<FOOTPRINT||point.y>z.height-FOOTPRINT)return false;
-  for(const o of z.obstacles){
-    if(o.rx&&o.ry){
-      const dx=(point.x-o.x)/(o.rx+FOOTPRINT),dy=(point.y-o.y)/(o.ry+FOOTPRINT*PERSPECTIVE);
-      if(dx*dx+dy*dy<1)return false;
-    }else if(metric(point,o)<o.r+FOOTPRINT){
-      return false;
+// Chiếu điểm ngoài đa giác vào vị trí gần nhất nằm chắc chắn bên trong đa giác đi được.
+export function snapWalkable(zoneId,point) {
+  if(walkableInZone(zoneId,point))return point;
+  const {z,anchors}=compiled(zoneId);
+  let best=null,bestD=Infinity;
+  // Tìm điểm gần nhất trên cạnh đa giác rồi lùi 6px vào phía tâm đoạn/nút gần nhất.
+  for(const poly of z.walkPolygons){
+    for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+      const ax=poly[j][0],ay=poly[j][1],bx=poly[i][0],by=poly[i][1];
+      const dx=bx-ax,dy=by-ay,len2=dx*dx+dy*dy||1;
+      const t=Math.max(0,Math.min(1,((point.x-ax)*dx+(point.y-ay)*dy)/len2));
+      const cx=ax+dx*t,cy=ay+dy*t;
+      const d=Math.hypot(point.x-cx,point.y-cy);
+      if(d>=bestD)continue;
+      const len=Math.sqrt(len2);
+      const nx=-dy/len,ny=dx/len;
+      for(const sign of [1,-1]){
+        const cand={x:cx+nx*sign*7,y:cy+ny*sign*7};
+        if(walkableInZone(zoneId,cand)){best=cand;bestD=d;break;}
+      }
     }
   }
-  return SAMPLES.every(([dx,dy])=>{
-    const sample={x:point.x+dx*FOOTPRINT,y:point.y+dy*FOOTPRINT*PERSPECTIVE};
-    return glades.some(([c,r])=>metric(sample,c)<=r)||
-      corridors.some(([a,b,r])=>distanceToSegment(sample,a,b)<=r);
-  });
-}
-
-export function clearLineInZone(zoneId,from,to) {
-  const steps=Math.max(1,Math.ceil(metric(from,to)/4));
-  for(let i=0;i<=steps;i++)if(!walkableInZone(zoneId,pointAt(from,to,i/steps)))return false;
-  return true;
+  if(best&&bestD<220)return best;
+  // Nếu bấm rất xa vùng đường (ví dụ giữa trời hay vách núi), chọn nút đi được gần nhất.
+  let near=anchors[0],nd=Infinity;
+  for(const a of anchors){
+    const d=metric(point,a);
+    if(d<nd&&walkableInZone(zoneId,a)){nd=d;near=a;}
+  }
+  return near;
 }
 
 export function stepInZone(zoneId,point,heading,distance) {
   if(!heading||(!heading.x&&!heading.y)||distance<=0)return point;
   const len=Math.hypot(heading.x,heading.y)||1;
   const nx=heading.x/len,ny=heading.y/len;
-  const count=Math.max(1,Math.ceil(distance/6));
+  const count=Math.max(1,Math.ceil(distance/5));
   const dx=nx*distance/count,dy=ny*distance/count;
   let next=point;
+  // Góc trượt ±30° và ±60° giúp bước bằng bàn phím men theo bậc nghiêng/bờ kênh cực êm!
+  const angles=[0,.52,-.52,1.05,-1.05];
   for(let i=0;i<count;i++){
-    const straight={x:next.x+dx,y:next.y+dy};
-    if(walkableInZone(zoneId,straight)){next=straight;continue;}
-    const horiz={x:next.x+dx,y:next.y};
-    if(walkableInZone(zoneId,horiz)){next=horiz;continue;}
-    const vert={x:next.x,y:next.y+dy};
-    if(walkableInZone(zoneId,vert))next=vert;
-  }
-  return next;
-}
-
-export function snapWalkable(zoneId,point) {
-  if(walkableInZone(zoneId,point))return point;
-  const stepAngle=Math.PI/8;
-  for(let r=12;r<=120;r+=12){
-    for(let a=0;a<Math.PI*2-.01;a+=stepAngle){
-      const candidate={x:point.x+Math.cos(a)*r,y:point.y+Math.sin(a)*r*PERSPECTIVE};
-      if(walkableInZone(zoneId,candidate))return candidate;
+    let moved=false;
+    for(const ang of angles){
+      const ca=Math.cos(ang),sa=Math.sin(ang);
+      const sx=(dx*ca-dy*sa)*(ang===0?1:.78);
+      const sy=(dx*sa+dy*ca)*(ang===0?1:.78);
+      const cand={x:next.x+sx,y:next.y+sy};
+      if(walkableInZone(zoneId,cand)){next=cand;moved=true;break;}
+    }
+    if(!moved){
+      const h={x:next.x+dx,y:next.y};
+      if(walkableInZone(zoneId,h))next=h;
+      else{
+        const v={x:next.x,y:next.y+dy};
+        if(walkableInZone(zoneId,v))next=v;
+      }
     }
   }
-  // Nếu bấm quá xa đường mòn, chọn mốc hành lang gần nhất.
-  const {anchors}=compiled(zoneId);
-  let best=anchors[0],bestD=Infinity;
-  for(const a of anchors){
-    const d=metric(point,a);
-    if(d<bestD&&walkableInZone(zoneId,a)){bestD=d;best=a;}
-  }
-  return best;
+  return next;
 }
 
 function smoothRoute(zoneId,from,path) {
@@ -118,12 +151,12 @@ export function routeInZone(zoneId,from,target) {
   const to=snapWalkable(zoneId,target);
   if(metric(start,to)<4)return [];
   if(clearLineInZone(zoneId,start,to))return [to];
+
   const {anchors,graph}=compiled(zoneId);
   const n=anchors.length;
   const dist=Array(n+1).fill(Infinity),prev=Array(n+1).fill(-2);
   const open=new Set(Array.from({length:n+1},(_,i)=>i));
 
-  // Kết nối start tới mọi nút nhìn thấy (hoặc nút gần nhất nếu hẹp).
   let linked=false;
   for(let i=0;i<n;i++){
     if(clearLineInZone(zoneId,start,anchors[i])){

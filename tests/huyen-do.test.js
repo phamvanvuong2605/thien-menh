@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readdirSync,readFileSync} from 'node:fs';
-import {audioMixAt,SEGMENTS,segmentAt,ZONE_ORDER,ZONES} from '../game/huyen-do/zones.js';
-import {inLookout,portalNear,routeInZone,stepInZone,walkableInZone} from '../game/huyen-do/navigation.js';
-import {nearestRelic,nearbyRelics,RELIC_RADIUS,RELICS,relicsInZone,sentenceCount} from '../game/huyen-do/relics.js';
+import {audioMixAt,perspectiveHeightPct,progressAt,SEGMENTS,segmentAt,STAGE1_ART_MODE,ZONE_ORDER,ZONES} from '../game/huyen-do/zones.js';
+import {clearLineInZone,inLookout,pointInPolygon,portalNear,routeInZone,snapWalkable,stepInZone,walkableInZone} from '../game/huyen-do/navigation.js';
+import {nearestRelic,nearbyRelics,RELICS,relicRadiusFor,relicsInGroup,relicsInZone,sentenceCount} from '../game/huyen-do/relics.js';
 import {decodeRelicState,encodeRelicState,markRelicSeen,readRelicState,TL2_STORAGE_KEY,writeRelicState} from '../game/huyen-do/relic-store.js';
 import {parseJourneyParams} from '../game/huyen-do/params.js';
 
@@ -12,35 +12,50 @@ function walkRoute(zoneId,start,target) {
   assert.ok(path.length>0,`Không tìm được đường ở ${zoneId} tới (${target.x},${target.y})`);
   let pos={...start};
   for(const wp of path){
-    for(let i=0;i<400;i++){
+    for(let i=0;i<500;i++){
       const dx=wp.x-pos.x,dy=wp.y-pos.y;
       const d=Math.hypot(dx,dy);
-      if(d<6)break;
-      pos=stepInZone(zoneId,pos,{x:dx,y:dy},Math.min(12,d));
-      assert.ok(walkableInZone(zoneId,pos),`Bước lạc khỏi vùng đi được tại ${zoneId} (${pos.x},${pos.y})`);
+      if(d<5)break;
+      pos=stepInZone(zoneId,pos,{x:dx,y:dy},Math.min(10,d));
+      assert.ok(walkableInZone(zoneId,pos),`Bước lạc khỏi vùng đi được tại ${zoneId} (${pos.x.toFixed(1)},${pos.y.toFixed(1)})`);
     }
   }
   return pos;
 }
 
-test('đủ 3 chặng và 6 địa điểm Đường Lên theo đúng thứ tự từ chân núi lên đỉnh', () => {
-  assert.deepEqual(ZONE_ORDER,['duong-len','huyen-do-dan','mui-kenh-tay']);
+test('đủ 5 cảnh tranh vẽ và 6 địa điểm Đường Lên theo đúng thứ tự từ chân núi lên đỉnh', () => {
+  assert.deepEqual(ZONE_ORDER,['c1-thon-suoi','c1-loi-nuoc','c1-thach-ve','huyen-do-dan','mui-kenh-tay']);
   assert.equal(SEGMENTS.length,6);
-  for(let i=1;i<SEGMENTS.length;i++)assert.ok(SEGMENTS[i].yFocus<SEGMENTS[i-1].yFocus);
-  assert.equal(segmentAt('duong-len',4700).id,'thon-khoi-nguyen');
-  assert.equal(segmentAt('duong-len',4100).id,'suoi-thanh-truc');
-  assert.equal(segmentAt('duong-len',2850).id,'loi-nuoc-cu');
-  assert.equal(segmentAt('duong-len',2170).id,'them-quan-suong');
-  assert.equal(segmentAt('duong-len',1390).id,'bac-thach-ve');
-  assert.equal(segmentAt('duong-len',680).id,'cong-huyen-do');
-  assert.equal(segmentAt('huyen-do-dan',700).id,'huyen-do-dan');
+  assert.ok(typeof STAGE1_ART_MODE==='string'&&STAGE1_ART_MODE.length>0);
+
+  assert.equal(segmentAt('c1-thon-suoi',1020).id,'thon-khoi-nguyen');
+  assert.equal(segmentAt('c1-thon-suoi',680).id,'suoi-thanh-truc');
+  assert.equal(segmentAt('c1-loi-nuoc',820).id,'loi-nuoc-cu');
+  assert.equal(segmentAt('c1-loi-nuoc',370).id,'them-quan-suong');
+  assert.equal(segmentAt('c1-thach-ve',835).id,'bac-thach-ve');
+  assert.equal(segmentAt('c1-thach-ve',425).id,'cong-huyen-do');
+  assert.equal(segmentAt('huyen-do-dan',720).id,'huyen-do-dan');
   assert.equal(segmentAt('mui-kenh-tay',550).id,'mui-kenh-tay');
-  assert.ok(audioMixAt('duong-len',4100).water>audioMixAt('duong-len',1390).water);
-  assert.ok(audioMixAt('duong-len',1390).chime>audioMixAt('duong-len',4100).chime);
-  assert.ok(audioMixAt('mui-kenh-tay',530).wind>audioMixAt('duong-len',4700).wind);
+
+  // Tiến trình tăng đơn điệu qua 5 cảnh từ Thôn Khởi Nguyên tới Mũi Kênh Tây.
+  const prog=[
+    progressAt('c1-thon-suoi',1060),
+    progressAt('c1-loi-nuoc',900),
+    progressAt('c1-thach-ve',835),
+    progressAt('huyen-do-dan',780),
+    progressAt('mui-kenh-tay',532)
+  ];
+  for(let i=1;i<prog.length;i++)assert.ok(prog[i]>prog[i-1],`Tiến trình không tăng tại bước ${i}`);
+
+  assert.ok(audioMixAt('c1-thon-suoi',680).water>audioMixAt('c1-thach-ve',835).water);
+  assert.ok(audioMixAt('c1-thach-ve',835).chime>audioMixAt('c1-thon-suoi',680).chime);
+  assert.ok(audioMixAt('mui-kenh-tay',532).wind>audioMixAt('c1-thon-suoi',1060).wind);
 });
 
-test('biên và vật cản chặn đi xuyên qua Giếng Trầm, bia đá, Thạch Vệ và ngoài bản đồ', () => {
+test('đa giác đi được từ chối điểm trên nước, mép tường, rễ cây, lan can, Giếng Trầm và ngoài khung', () => {
+  assert.equal(pointInPolygon({x:5,y:5},[[0,0],[10,0],[10,10],[0,10]]),true);
+  assert.equal(pointInPolygon({x:15,y:5},[[0,0],[10,0],[10,10],[0,10]]),false);
+
   for(const z of Object.values(ZONES)){
     assert.ok(walkableInZone(z.id,z.spawn),`Điểm bắt đầu phải đi được ở ${z.id}`);
     assert.equal(walkableInZone(z.id,{x:-10,y:500}),false);
@@ -48,62 +63,122 @@ test('biên và vật cản chặn đi xuyên qua Giếng Trầm, bia đá, Th�
     assert.equal(walkableInZone(z.id,{x:500,y:-10}),false);
     assert.equal(walkableInZone(z.id,{x:500,y:z.height+10}),false);
     assert.equal(walkableInZone(z.id,{x:NaN,y:100}),false);
-    for(const o of z.obstacles){
-      assert.equal(walkableInZone(z.id,{x:o.x,y:o.y}),false,`Vật cản ${o.kind} ở ${z.id} phải chặn`);
+    for(const [name,pt] of Object.entries(z.navNodes)){
+      assert.ok(walkableInZone(z.id,pt),`Nút ${z.id}.${name} phải nằm trong vùng đi được`);
+    }
+    for(const [a,b] of z.navLinks){
+      assert.ok(clearLineInZone(z.id,z.navNodes[a],z.navNodes[b]),`Đoạn ${z.id}: ${a}->${b} không được cắt vùng cấm`);
     }
   }
-  // Giếng Trầm ở tâm Huyền Độ Đàn phải chặn hoàn toàn.
-  assert.equal(walkableInZone('huyen-do-dan',{x:778,y:706}),false);
-  assert.equal(walkableInZone('huyen-do-dan',{x:778,y:736}),false);
+
+  // Cảnh 1: dòng nước Suối Thanh Trúc và thân cọc dây phải bị từ chối.
+  assert.equal(walkableInZone('c1-thon-suoi',{x:560,y:810}),false,'Lòng nước Suối Thanh Trúc phải chặn');
+  assert.equal(walkableInZone('c1-thon-suoi',{x:248,y:950}),false,'Cọc gỗ buộc dây phải chặn');
+
+  // Cảnh 2: vực mây bên phải, vách đá bên trái và chân cột đá đo gió phải bị từ chối.
+  assert.equal(walkableInZone('c1-loi-nuoc',{x:700,y:600}),false,'Vực biển mây phải chặn');
+  assert.equal(walkableInZone('c1-loi-nuoc',{x:530,y:364}),false,'Chân cột đá đo gió phải chặn');
+  assert.equal(walkableInZone('c1-loi-nuoc',{x:150,y:680}),false,'Tấm bia và vách đá trái phải chặn');
+
+  // Cảnh 3: hai cặp khối Thạch Vệ và vực sương hai bên phải bị từ chối.
+  assert.equal(walkableInZone('c1-thach-ve',{x:240,y:760}),false,'Khối Thạch Vệ trái phải chặn');
+  assert.equal(walkableInZone('c1-thach-ve',{x:640,y:760}),false,'Khối Thạch Vệ phải phải chặn');
+  assert.equal(walkableInZone('c1-thach-ve',{x:100,y:500}),false,'Vực sương bên trái phải chặn');
+
+  // Cảnh 4 (Huyền Độ Đàn): Giếng Trầm ở giữa, lan can tiền cảnh và tường mái phải bị từ chối.
+  assert.equal(walkableInZone('huyen-do-dan',{x:778,y:675}),false,'Tâm Giếng Trầm phải chặn');
+  assert.equal(walkableInZone('huyen-do-dan',{x:620,y:675}),false,'Thành tây Giếng Trầm phải chặn');
+  assert.equal(walkableInZone('huyen-do-dan',{x:940,y:675}),false,'Thành đông Giếng Trầm phải chặn');
+  assert.equal(walkableInZone('huyen-do-dan',{x:300,y:800}),false,'Lan can đá nam trái phải chặn');
+  assert.equal(walkableInZone('huyen-do-dan',{x:800,y:300}),false,'Trời trên mái đền phải chặn');
+
+  // Cảnh 5 (Mũi Kênh Tây): lòng nước kênh, tảng đá & rễ tùng, vực mây và tường đá phải bị từ chối!
+  assert.equal(walkableInZone('mui-kenh-tay',{x:840,y:558}),false,'Giữa lòng nước kênh tây phải chặn');
+  assert.equal(walkableInZone('mui-kenh-tay',{x:960,y:606}),false,'Lòng nước kênh giữa phải chặn');
+  assert.equal(walkableInZone('mui-kenh-tay',{x:1145,y:592}),false,'Tảng đá & rễ cây tùng phải chặn');
+  assert.equal(walkableInZone('mui-kenh-tay',{x:1420,y:780}),false,'Lòng rãnh nước dưới phải chặn');
+  assert.equal(walkableInZone('mui-kenh-tay',{x:540,y:620}),false,'Vực mây ngoài mũi kênh phải chặn');
+  assert.equal(walkableInZone('mui-kenh-tay',{x:758,y:480}),false,'Thân Bia mặt tây phải chặn');
+
+  // Bấm vào giữa lòng nước phải tự chiếu về mặt đá đi được gần nhất.
+  const snapped=snapWalkable('mui-kenh-tay',{x:840,y:558});
+  assert.ok(walkableInZone('mui-kenh-tay',snapped));
 });
 
-test('đi trọn ba chặng từ cổng Thôn Khởi Nguyên tới Mũi Kênh Tây rồi quay về thôn', () => {
-  // Chặng 1: từ cổng thôn lên Cổng Huyền Độ
-  const p1=walkRoute('duong-len',ZONES['duong-len'].spawn,ZONES['duong-len'].portals[0]);
-  const portal1=portalNear('duong-len',p1);
-  assert.equal(portal1?.targetZone,'huyen-do-dan');
-
-  // Chặng 2: từ cửa nam Đàn Nội vòng quanh Giếng Trầm lên khe kênh tây
-  const p2=walkRoute('huyen-do-dan',portal1.targetPos,ZONES['huyen-do-dan'].portals[1]);
-  const portal2=portalNear('huyen-do-dan',p2);
-  assert.equal(portal2?.targetZone,'mui-kenh-tay');
-
-  // Chặng 3: từ khe đá ra tận Mũi Đá Đầu Kênh (vùng lắng đọng)
-  const p3=walkRoute('mui-kenh-tay',portal2.targetPos,ZONES['mui-kenh-tay'].lookout);
-  assert.equal(inLookout('mui-kenh-tay',p3),true);
-
-  // Quay ngược về: Mũi Kênh Tây -> Huyền Độ Đàn -> Đường Lên -> Cổng thôn
-  const back3=walkRoute('mui-kenh-tay',p3,ZONES['mui-kenh-tay'].portals[0]);
-  const pb3=portalNear('mui-kenh-tay',back3);
-  assert.equal(pb3?.targetZone,'huyen-do-dan');
-
-  const back2=walkRoute('huyen-do-dan',pb3.targetPos,ZONES['huyen-do-dan'].portals[0]);
-  const pb2=portalNear('huyen-do-dan',back2);
-  assert.equal(pb2?.targetZone,'duong-len');
-
-  const back1=walkRoute('duong-len',pb2.targetPos,ZONES['duong-len'].spawn);
-  assert.ok(Math.hypot(back1.x-ZONES['duong-len'].spawn.x,back1.y-ZONES['duong-len'].spawn.y)<20);
+test('thang phối cảnh mỗi cảnh thu nhỏ dần theo chiều sâu y từ gần (~9-11%) tới xa', () => {
+  for(const z of Object.values(ZONES)){
+    const stops=z.perspectiveStops;
+    assert.ok(stops.length>=2,`${z.id} cần ít nhất 2 mốc phối cảnh`);
+    const far=perspectiveHeightPct(z.id,stops[0][0]);
+    const mid=perspectiveHeightPct(z.id,(stops[0][0]+stops.at(-1)[0])/2);
+    const near=perspectiveHeightPct(z.id,stops.at(-1)[0]);
+    assert.ok(near>=.09&&near<=.115,`${z.id} ở gần phải đạt 9–11% (hiện ${(near*100).toFixed(1)}%)`);
+    assert.ok(far<mid&&mid<near,`${z.id} phối cảnh phải thu nhỏ dần vào xa (${far} < ${mid} < ${near})`);
+  }
+  // Đặc biệt kiểm tra Huyền Độ Đàn: cuối sân sau phải nhỏ hơn rõ rệt so với bậc cửa nam.
+  assert.ok(perspectiveHeightPct('huyen-do-dan',590)<perspectiveHeightPct('huyen-do-dan',850)*.65);
 });
 
-test('đủ 15 dấu tích (12-18), mỗi dấu tích 1-3 câu, tiếp cận được và không vi phạm giới hạn', () => {
-  assert.ok(RELICS.length>=12&&RELICS.length<=18);
+test('đi trọn cả 5 cảnh từ Thôn Khởi Nguyên tới Mũi Kênh Tây rồi quay về thôn', () => {
+  // Chiều lên: Cảnh 1 -> Cảnh 2 -> Cảnh 3 -> Huyền Độ Đàn -> Mũi Kênh Tây (lookout)
+  let zone='c1-thon-suoi',pos=ZONES[zone].spawn;
+  const upGoals=[
+    {next:'c1-loi-nuoc',portalId:'to-c2'},
+    {next:'c1-thach-ve',portalId:'to-c3'},
+    {next:'huyen-do-dan',portalId:'to-temple'},
+    {next:'mui-kenh-tay',portalId:'to-behind'}
+  ];
+  for(const step of upGoals){
+    const p=ZONES[zone].portals.find(it=>it.id===step.portalId);
+    const arrived=walkRoute(zone,pos,p);
+    const hit=portalNear(zone,arrived,8);
+    assert.equal(hit?.targetZone,step.next,`Lối ra ${step.portalId} phải đưa sang ${step.next}`);
+    zone=hit.targetZone;
+    pos=hit.targetPos;
+    assert.ok(walkableInZone(zone,pos),`Điểm đáp ở ${zone} phải đi được`);
+  }
+  const atTip=walkRoute('mui-kenh-tay',pos,ZONES['mui-kenh-tay'].lookout);
+  assert.equal(inLookout('mui-kenh-tay',atTip),true);
+
+  // Chiều về: Mũi Kênh Tây -> Huyền Độ Đàn -> Cảnh 3 -> Cảnh 2 -> Cảnh 1 -> Cổng thôn
+  pos=atTip;
+  const downGoals=[
+    {next:'huyen-do-dan',portalId:'to-temple-back'},
+    {next:'c1-thach-ve',portalId:'to-ascent'},
+    {next:'c1-loi-nuoc',portalId:'to-c2-back'},
+    {next:'c1-thon-suoi',portalId:'to-c1'}
+  ];
+  for(const step of downGoals){
+    const p=ZONES[zone].portals.find(it=>it.id===step.portalId);
+    const arrived=walkRoute(zone,pos,p);
+    const hit=portalNear(zone,arrived,8);
+    assert.equal(hit?.targetZone,step.next,`Lối về ${step.portalId} phải đưa về ${step.next}`);
+    zone=hit.targetZone;
+    pos=hit.targetPos;
+    assert.ok(walkableInZone(zone,pos),`Điểm đáp chiều về ở ${zone} phải đi được`);
+  }
+  const backHome=walkRoute('c1-thon-suoi',pos,ZONES['c1-thon-suoi'].spawn);
+  assert.ok(Math.hypot(backHome.x-ZONES['c1-thon-suoi'].spawn.x,backHome.y-ZONES['c1-thon-suoi'].spawn.y)<20);
+});
+
+test('đủ 15 dấu tích (12-18), mỗi dấu tích 1-3 câu, tiếp cận được trên mặt đi được và không vi phạm giới hạn', () => {
+  assert.equal(RELICS.length,15);
   assert.equal(new Set(RELICS.map(r=>r.id)).size,RELICS.length);
-  assert.ok(relicsInZone('duong-len').length>=8);
-  assert.ok(relicsInZone('huyen-do-dan').length>=2);
-  assert.ok(relicsInZone('mui-kenh-tay').length>=2);
+  assert.equal(relicsInGroup('duong-len').length,10);
+  assert.equal(relicsInGroup('huyen-do-dan').length,3);
+  assert.equal(relicsInGroup('mui-kenh-tay').length,2);
 
   for(const r of RELICS){
     const sc=sentenceCount(r.text);
     assert.ok(sc>=1&&sc<=3,`${r.id} có ${sc} câu`);
     assert.doesNotMatch(r.text,/người giữ đèn|bà lão|cỏ bấc|xua hắc vụ|trì hoãn|lười biếng/i,r.id);
     assert.doesNotMatch(r.title,/người giữ đèn/i,r.id);
-    // Mọi dấu tích đều có thể đi tới trong tầm RELIC_RADIUS từ điểm bắt đầu của vùng.
     const arrived=walkRoute(r.zone,ZONES[r.zone].spawn,{x:r.x,y:r.y});
-    const near=nearbyRelics(r.zone,arrived,RELIC_RADIUS);
-    assert.ok(near.some(item=>item.relic.id===r.id),`Không thể lại gần dấu tích ${r.id}`);
+    const near=nearbyRelics(r.zone,arrived,relicRadiusFor(r.zone));
+    assert.ok(near.some(item=>item.relic.id===r.id),`Không thể lại gần dấu tích ${r.id} trong tầm ${relicRadiusFor(r.zone)}`);
   }
-  assert.equal(nearestRelic('duong-len',{x:428,y:4556})?.id,'coc-day-cong');
-  assert.equal(nearestRelic('duong-len',{x:100,y:100}),null);
+  assert.equal(nearestRelic('c1-thon-suoi',{x:310,y:955})?.id,'coc-day-cong');
+  assert.equal(nearestRelic('c1-thon-suoi',{x:435,y:1060}),null);
 });
 
 test('khóa lưu dấu tích riêng thien-menh.tay-linh hoạt động đúng và không chạm thien-menh.save', () => {
@@ -127,30 +202,32 @@ test('khóa lưu dấu tích riêng thien-menh.tay-linh hoạt động đúng v�
   const reread=readRelicState(mockStorage);
   assert.deepEqual([...reread].sort(),['bia-mat-tay','coc-day-cong']);
 
-  // Tuyệt đối không đụng tới thien-menh.save!
   assert.equal(bag.get('thien-menh.save'),'{"version":2,"grants":{}}');
   assert.ok(touched.every(([,k])=>k===TL2_STORAGE_KEY));
 
-  // Dữ liệu hỏng vẫn an toàn
   assert.equal(decodeRelicState('{bad').size,0);
   assert.equal(decodeRelicState('{"seen":["bia-mat-tay","rac",123]}').size,1);
   assert.match(encodeRelicState(seen),/"version":1/);
 });
 
-test('tham số thử TL2 ?gio, ?mua, ?thoitiet, ?den, ?vung', () => {
+test('tham số thử TL2 ?gio, ?mua, ?thoitiet, ?den, ?vung (cả tên mới và bí danh cũ), ?nv', () => {
   const now=new Date(2026,0,1,10,0,0);
-  const p=parseJourneyParams('?gio=22&mua=1&den=50&vung=huyen-do-dan&nhe=1&tinh=1',now);
+  const p=parseJourneyParams('?gio=22&mua=1&den=50&vung=huyen-do-dan&nhe=1&tinh=1&nv=ink',now);
   assert.equal(p.hour,22);
   assert.equal(p.weather,'rain');
   assert.equal(p.denOverride,50);
   assert.equal(p.startZone,'huyen-do-dan');
   assert.equal(p.light,true);
   assert.equal(p.reduced,true);
+  assert.equal(p.heroOverride,'ink');
+
+  assert.equal(parseJourneyParams('?vung=duong-len',now).startZone,'c1-thon-suoi');
+  assert.equal(parseJourneyParams('?vung=c1-thach-ve',now).startZone,'c1-thach-ve');
 
   const def=parseJourneyParams('?vung=sai&thoitiet=bao',now);
   assert.equal(def.hour,10);
   assert.equal(def.weather,'clear');
-  assert.equal(def.startZone,'duong-len');
+  assert.equal(def.startZone,'c1-thon-suoi');
 });
 
 test('kiểm tra tĩnh mã TL2 không ghi vào thien-menh.save và không tải ngoài mạng', () => {
