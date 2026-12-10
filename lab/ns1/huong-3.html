@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiên Mệnh · NS1 Hướng 3 — Hồi Âm Dấu Xưa</title>
+<link rel="icon" type="image/svg+xml" href="/assets/crest.svg">
+<style>
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(/assets/fonts/noto-serif-vietnamese.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(/assets/fonts/noto-serif-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --ink: #091015;
+  --panel: rgba(11, 20, 25, 0.86);
+  --paper: #f5f1e6;
+  --stone: #e5dcc8;
+  --mist: #bcc7c4;
+  --gold: #e3c387;
+  --jade: #a5d4bc;
+  --line: rgba(214, 192, 148, 0.24);
+  --serif: "Noto Serif", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--ink); color: var(--paper); font-family: var(--sans); }
+
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.9s ease, filter 1s ease, transform 1.5s ease;
+  z-index: -4;
+}
+.stage[data-scene="morning"] .backdrop {
+  background-image: url('/assets/art/khoi-nguyen.webp');
+  filter: brightness(0.84) saturate(0.98);
+  transform: scale(1.02);
+}
+.stage[data-scene="pond"] .backdrop {
+  background-image: url('/assets/cinematic/character-hall.webp');
+  filter: brightness(0.56) saturate(0.86) contrast(1.08);
+  transform: scale(1.04);
+}
+.stage[data-scene="passage"] .backdrop {
+  background-image: url('/assets/cinematic/vista.webp');
+  filter: brightness(0.36) saturate(0.72) blur(1px);
+  transform: scale(1.06);
+}
+.stage[data-scene="echo"] .backdrop,
+.stage[data-scene="pavilion"] .backdrop {
+  background-image: url('/assets/art/tay-linh.webp');
+  filter: brightness(0.68) saturate(0.94) contrast(1.06);
+  transform: scale(1.03);
+}
+
+.wash {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  transition: background 0.9s ease;
+}
+.stage[data-scene="morning"] .wash {
+  background: linear-gradient(180deg, rgba(9,16,21,0.52) 0%, rgba(9,16,21,0.22) 42%, rgba(9,16,21,0.82) 100%);
+}
+.stage[data-scene="pond"] .wash {
+  background:
+    radial-gradient(ellipse at 32% 58%, rgba(165, 212, 188, 0.14), transparent 46%),
+    linear-gradient(180deg, rgba(7,13,18,0.62) 0%, rgba(8,15,20,0.42) 48%, rgba(7,12,16,0.88) 100%);
+}
+.stage[data-scene="passage"] .wash {
+  background: radial-gradient(circle at 50% 45%, rgba(227,195,135,0.12), rgba(7,12,16,0.88) 72%);
+}
+.stage[data-scene="echo"] .wash,
+.stage[data-scene="pavilion"] .wash {
+  background:
+    radial-gradient(circle at 76% 18%, rgba(215, 230, 232, 0.14), transparent 40%),
+    linear-gradient(180deg, rgba(7,13,18,0.56) 0%, rgba(8,15,20,0.34) 44%, rgba(7,12,16,0.90) 100%);
+}
+
+canvas.ripples {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -2;
+}
+
+/* Thanh đỉnh */
+.topbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 36px;
+  background: linear-gradient(180deg, rgba(8, 14, 19, 0.86), rgba(8, 14, 19, 0));
+}
+.brand-cluster { display: flex; align-items: center; gap: 14px; }
+.brand-cluster img { width: 30px; height: 30px; }
+.brand-title { font-family: var(--serif); font-size: 15.5px; letter-spacing: 0.08em; }
+.brand-sub { font-size: 11.5px; color: var(--gold); letter-spacing: 0.11em; text-transform: uppercase; margin-top: 2px; }
+
+.phase-strip {
+  display: flex;
+  gap: 6px;
+  background: rgba(10, 18, 23, 0.78);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 12px;
+  backdrop-filter: blur(8px);
+}
+.phase-dot { font-size: 12px; color: var(--mist); padding: 4px 11px; border-radius: 999px; opacity: 0.48; }
+.phase-dot.active { background: rgba(227, 195, 135, 0.16); color: var(--gold); opacity: 1; font-weight: 500; }
+.phase-dot.done { color: var(--jade); opacity: 0.86; }
+
+.top-links { display: flex; gap: 10px; }
+.nav-pill, .reset-btn {
+  font-size: 12.5px;
+  color: var(--mist);
+  text-decoration: none;
+  padding: 7px 13px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: rgba(11, 20, 25, 0.72);
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: all 0.2s;
+}
+.nav-pill:hover, .reset-btn:hover { border-color: var(--gold); color: var(--paper); }
+.nav-pill.current { border-color: var(--gold); color: var(--gold); background: rgba(227, 195, 135, 0.12); }
+
+/* Vùng chính */
+.body-stage {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 48px 34px;
+}
+
+.ink-card {
+  background: var(--panel);
+  border: 1px solid rgba(214, 192, 148, 0.28);
+  border-radius: 4px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 66px rgba(3, 7, 11, 0.68), inset 0 1px 0 rgba(255, 244, 220, 0.06);
+}
+.ink-card.animate-in {
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
+.lead { font-size: 14.5px; color: var(--mist); line-height: 1.66; margin-bottom: 18px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 3px;
+  font-size: 14px;
+  font-family: var(--sans);
+  cursor: pointer;
+  border: 1px solid rgba(165, 212, 188, 0.34);
+  background: rgba(22, 38, 42, 0.86);
+  color: var(--paper);
+  transition: all 0.22s;
+  text-decoration: none;
+}
+.btn:hover:not(:disabled) { border-color: var(--gold); background: rgba(34, 54, 58, 0.94); transform: translateY(-1px); }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.btn.primary {
+  background: linear-gradient(150deg, #ecd49d, #be9452);
+  color: #1c150b;
+  border-color: #f3dfb0;
+  font-weight: 600;
+}
+.btn.primary:hover:not(:disabled) {
+  background: linear-gradient(150deg, #f4dfae, #d0a45e);
+  color: #1c150b;
+  border-color: #f9eac4;
+  box-shadow: 0 6px 24px rgba(227, 195, 135, 0.28);
+}
+.btn.quiet { background: transparent; border-color: rgba(191, 202, 199, 0.26); color: var(--mist); }
+.btn.quiet:hover { color: var(--paper); border-color: rgba(191, 202, 199, 0.56); }
+.btn.danger-soft { background: transparent; border-color: rgba(215, 118, 98, 0.35); color: #e2a596; }
+.btn.danger-soft:hover { border-color: #e48d7a; color: #ffd9d0; background: rgba(195, 76, 56, 0.14); }
+.actions { display: flex; flex-wrap: wrap; gap: 11px; align-items: center; }
+
+/* Màn 1: Hiên sáng — tách bạch Tu luyện thân & Nhật ký riêng */
+.morning-layout {
+  width: 100%;
+  max-width: 1380px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: stretch;
+}
+.pane { padding: 30px 34px; display: flex; flex-direction: column; justify-content: space-between; }
+.pane h2 { font-size: 27px; margin-bottom: 8px; }
+
+.body-stat-bar {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.stat-pill {
+  padding: 8px 14px;
+  border-radius: 3px;
+  background: rgba(14, 26, 30, 0.78);
+  border: 1px solid rgba(165, 212, 188, 0.25);
+  font-size: 13px;
+  color: var(--mist);
+}
+.stat-pill b { color: var(--jade); font-family: var(--serif); font-size: 15px; margin-left: 5px; }
+
+.task-stack { display: flex; flex-direction: column; gap: 11px; margin-bottom: 22px; }
+.task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 3px;
+  background: rgba(10, 18, 22, 0.72);
+  border: 1px solid rgba(214, 192, 148, 0.22);
+}
+.task-row.done { border-color: rgba(165, 212, 188, 0.5); background: rgba(24, 48, 42, 0.42); }
+.task-row .t-name { font-size: 15px; color: var(--paper); }
+.task-row.done .t-name { color: var(--jade); }
+.task-row small { display: block; font-size: 12px; color: var(--mist); margin-top: 3px; }
+
+.private-diary {
+  background: rgba(8, 15, 19, 0.65);
+  border: 1px dashed rgba(191, 202, 199, 0.28);
+  border-radius: 3px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+.private-diary textarea {
+  width: 100%;
+  background: rgba(6, 12, 16, 0.78);
+  border: 1px solid rgba(191, 202, 199, 0.22);
+  border-radius: 3px;
+  padding: 11px 13px;
+  color: var(--paper);
+  font-size: 14px;
+  font-family: var(--sans);
+  resize: none;
+  margin-top: 10px;
+}
+.private-diary textarea:focus { outline: none; border-color: var(--jade); }
+.boundary-note {
+  font-size: 12.5px;
+  color: var(--mist);
+  line-height: 1.6;
+  padding: 12px 14px;
+  background: rgba(165, 212, 188, 0.07);
+  border-left: 2px solid var(--jade);
+  border-radius: 2px;
+}
+
+/* Màn 2: Hồ Lưu Dấu — Quy Lão & Hốc 701 */
+.pond-layout {
+  width: 100%;
+  max-width: 1360px;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 34px;
+  align-items: center;
+}
+.shell-altar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  min-height: 520px;
+}
+.turtle-svg {
+  width: 390px;
+  max-width: 100%;
+  filter: drop-shadow(0 0 38px rgba(165, 212, 188, 0.18));
+  transition: transform 0.8s ease;
+}
+.shell-altar.sinking .turtle-svg { transform: scale(0.98); }
+.hollow-pulse {
+  animation: hollowGlow 3.2s ease-in-out infinite;
+}
+@keyframes hollowGlow {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+.quy-voice {
+  margin-top: 18px;
+  max-width: 440px;
+  text-align: center;
+  padding: 16px 22px;
+  background: rgba(9, 17, 22, 0.82);
+  border: 1px solid rgba(214, 192, 148, 0.28);
+  border-radius: 3px;
+}
+.quy-voice .speaker { font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.quy-voice p { font-family: var(--serif); font-size: 16.5px; line-height: 1.68; color: var(--paper); }
+
+.carve-panel { padding: 32px 36px; }
+.carve-panel h2 { font-size: 28px; margin-bottom: 8px; }
+.carve-input {
+  width: 100%;
+  background: rgba(7, 13, 17, 0.86);
+  border: 1px solid rgba(227, 195, 135, 0.36);
+  border-radius: 3px;
+  padding: 15px 17px;
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.6;
+  resize: none;
+  margin-bottom: 12px;
+}
+.carve-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 24px rgba(227,195,135,0.14); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.chip {
+  font-size: 12.5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px dashed rgba(227, 195, 135, 0.38);
+  background: rgba(227, 195, 135, 0.06);
+  color: #e6d7b9;
+  cursor: pointer;
+}
+.chip:hover { background: rgba(227, 195, 135, 0.16); border-style: solid; }
+
+.delay-row { display: flex; gap: 10px; margin-bottom: 22px; }
+.delay-btn {
+  flex: 1;
+  padding: 10px 12px;
+  background: rgba(12, 22, 27, 0.8);
+  border: 1px solid rgba(191, 202, 199, 0.24);
+  border-radius: 3px;
+  color: var(--mist);
+  cursor: pointer;
+  font-size: 13.5px;
+  transition: all 0.2s;
+}
+.delay-btn.active {
+  border-color: var(--gold);
+  background: rgba(227, 195, 135, 0.14);
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* Màn 3: Nhịp thời gian trôi qua */
+.passage-card {
+  width: 100%;
+  max-width: 780px;
+  padding: 44px 52px;
+  text-align: center;
+}
+.passage-card h1 { font-size: 36px; margin-bottom: 14px; }
+.passage-card p { font-size: 16px; color: var(--mist); line-height: 1.74; margin-bottom: 26px; }
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 30px;
+}
+.fact-cell {
+  padding: 18px 12px;
+  border-radius: 3px;
+  background: rgba(9, 17, 22, 0.72);
+  border: 1px solid var(--line);
+}
+.fact-cell b { display: block; font-family: var(--serif); font-size: 26px; color: var(--gold); margin-bottom: 5px; }
+.fact-cell span { font-size: 12.5px; color: var(--mist); line-height: 1.4; display: block; }
+
+/* Màn 4: Hai Mặt Gương — Cốt truyện Tây Lĩnh & Hồi Âm Lời Khắc */
+.mirror-layout {
+  width: 100%;
+  max-width: 1460px;
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  gap: 28px;
+  align-items: stretch;
+}
+.story-card, .echo-card {
+  padding: 30px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.story-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.story-head .portraits { display: flex; }
+.story-head img {
+  width: 56px;
+  height: 66px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 3px;
+  border: 1px solid rgba(227, 195, 135, 0.42);
+  background: #101c22;
+}
+.story-head img + img { margin-left: -10px; }
+.story-card h2 { font-size: 25px; margin-bottom: 4px; }
+.story-quote {
+  font-family: var(--serif);
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--paper);
+  padding: 15px 18px;
+  background: rgba(245, 236, 215, 0.06);
+  border-left: 3px solid var(--gold);
+  margin-bottom: 16px;
+}
+.choice-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
+.choice-item {
+  text-align: left;
+  padding: 12px 16px;
+  background: rgba(15, 27, 32, 0.86);
+  border: 1px solid rgba(214, 192, 148, 0.28);
+  border-radius: 3px;
+  color: var(--paper);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.choice-item:hover { border-color: var(--gold); background: rgba(28, 44, 49, 0.94); transform: translateX(3px); }
+.world-memory {
+  padding: 14px 16px;
+  background: rgba(165, 212, 188, 0.1);
+  border: 1px solid rgba(165, 212, 188, 0.34);
+  border-radius: 3px;
+  font-size: 14px;
+  color: var(--jade);
+  line-height: 1.6;
+}
+
+/* Phiến đá lời khắc nổi lên */
+.stone-tablet {
+  padding: 22px 24px;
+  border-radius: 3px;
+  background: linear-gradient(155deg, rgba(235, 224, 200, 0.13), rgba(15, 26, 30, 0.85));
+  border: 1px solid rgba(227, 195, 135, 0.45);
+  margin-bottom: 16px;
+  position: relative;
+}
+.stone-tablet.dissolved {
+  opacity: 0.55;
+  border-style: dashed;
+}
+.tablet-meta {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.tablet-text {
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.62;
+  color: #faf6eb;
+}
+.tense-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  background: rgba(8, 15, 20, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  margin-bottom: 16px;
+}
+.tense-row {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 10px;
+  font-size: 13.8px;
+  line-height: 1.56;
+  color: #dce3dd;
+}
+.tense-tag {
+  font-family: var(--serif);
+  color: var(--jade);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.followup-box {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-left: 2px solid var(--gold);
+  background: rgba(227, 195, 135, 0.08);
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--paper);
+}
+
+/* Màn 5: Thính Vũ Đình — Vô Danh Lão Nhân */
+.pavilion-card {
+  width: 100%;
+  max-width: 820px;
+  padding: 40px 48px;
+}
+.pavilion-card h2 { font-size: 32px; margin-bottom: 12px; }
+.pavilion-card .speech {
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.8;
+  color: var(--paper);
+  padding: 20px 24px;
+  background: rgba(245, 236, 215, 0.06);
+  border-left: 3px solid var(--gold);
+  margin: 18px 0 24px;
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage" data-scene="morning">
+  <div class="backdrop"></div>
+  <div class="wash"></div>
+  <canvas class="ripples" id="ripples"></canvas>
+
+  <header class="topbar">
+    <div class="brand-cluster">
+      <img src="/assets/crest.svg" alt="">
+      <div>
+        <div class="brand-title">THIÊN MỆNH · BẢN MẪU 3</div>
+        <div class="brand-sub">Hồi Âm Dấu Xưa — Lời tự khắc &amp; Cốt truyện phản chiếu theo thời gian</div>
+      </div>
+    </div>
+
+    <div class="phase-strip" id="phaseStrip"></div>
+
+    <div class="top-links">
+      <a class="nav-pill" href="/lab/ns1/huong-1.html">Hướng 1</a>
+      <a class="nav-pill" href="/lab/ns1/huong-2.html">Hướng 2</a>
+      <a class="nav-pill current" href="/lab/ns1/huong-3.html">Hướng 3</a>
+      <button class="reset-btn" id="resetBtn" type="button">Chơi lại</button>
+    </div>
+  </header>
+
+  <main class="body-stage" id="app"></main>
+</div>
+
+<script>
+const PHASES = [
+  { id: 'morning', label: 'Sáng · Bạch Hoa' },
+  { id: 'pond', label: 'Hồ Lưu Dấu · Quy Lão' },
+  { id: 'passage', label: '14 ngày trôi qua' },
+  { id: 'echo', label: 'Hai Mặt Gương' },
+  { id: 'pavilion', label: 'Thính Vũ Đình' }
+];
+
+const STORY_CHOICES = [
+  {
+    label: 'Giữ nguyên vết nứt cũ bên bờ, mở rãnh mới song song',
+    reply: 'An khẽ đặt bàn tay lên mép đá vỡ. “Để hai rãnh đi cạnh nhau. Người sau nhìn vào biết nước từng gãy ở đâu.” Tạ Vân mở cuốn sổ sờn, vẽ thêm hai đường song song mực đậm.',
+    memory: 'Hai dòng nước cùng chảy — An giữ đoạn rãnh vỡ bên cạnh máng mới.'
+  },
+  {
+    label: 'Đập bỏ đoạn rãnh cũ, đắp lại một đường nước mới cho êm',
+    reply: 'An gật đầu. “Ruộng vụ tới cần nước đều hơn là cần một dấu tích buồn.” Tạ Vân chép nhanh kích thước vết vỡ cuối cùng trước khi thợ đá trong thôn sửa lại.',
+    memory: 'Máng nước mở lại — Tây Lĩnh khép vết nứt cũ để đón mùa gieo mới.'
+  },
+  {
+    label: 'Im lặng nhìn dòng nước, để An tự quyết',
+    reply: 'An nhìn mặt nước trôi dưới ánh đèn một lúc lâu rồi cất giấy vào tay áo. “Để mai sáng trời trong, ta họp hai xóm rồi tính.” Không ai giục bạn trả lời.',
+    memory: 'Đêm soi đèn bên máng vỡ — bạn đứng cùng An và Tạ Vân trong im lặng.'
+  }
+];
+
+let state;
+let lastSceneKey = '';
+const rippleList = [];
+
+['/assets/cinematic/character-hall.webp', '/assets/cinematic/vista.webp',
+ '/assets/art/tay-linh.webp', '/assets/cinematic/elder-portrait.webp',
+ '/assets/cinematic/hermit-portrait.webp'].forEach(src => { const img = new Image(); img.src = src; });
+
+function initialState() {
+  return {
+    phase: 'morning',
+    tasks: [
+      { id: 1, text: 'Đọc 20 trang sách', done: false },
+      { id: 2, text: 'Đi bộ 25 phút', done: false }
+    ],
+    privateNote: '',
+    carvedText: '',
+    delayDays: 14,
+    choseSilence: false,
+    storyChoice: null,
+    echoAction: null, // 'keep' | 'reply' | 'delete'
+    followUpText: '',
+    followUpSaved: false,
+    pavilionReply: null
+  };
+}
+
+function spawnRipple(xRatio = 0.34, yRatio = 0.52, count = 3) {
+  for (let i = 0; i < count; i++) {
+    rippleList.push({
+      x: xRatio,
+      y: yRatio,
+      r: 14 + i * 26,
+      max: 240 + i * 65,
+      alpha: 0.55 - i * 0.12
+    });
+  }
+}
+
+function renderPhaseStrip() {
+  const idx = PHASES.findIndex(p => p.id === state.phase);
+  document.getElementById('phaseStrip').innerHTML = PHASES.map((p, i) =>
+    `<span class="phase-dot ${i === idx ? 'active' : i < idx ? 'done' : ''}">${p.label}</span>`
+  ).join('');
+}
+
+function render() {
+  document.getElementById('stage').dataset.scene = state.phase;
+  renderPhaseStrip();
+  const app = document.getElementById('app');
+  const anim = state.phase !== lastSceneKey ? ' animate-in' : '';
+  lastSceneKey = state.phase;
+
+  if (state.phase === 'morning') {
+    const done = state.tasks.filter(t => t.done).length;
+    app.innerHTML = `
+      <div class="morning-layout">
+        <section class="ink-card pane">
+          <div>
+            <p class="eyebrow">BUỔI SÁNG · TU LUYỆN THÂN (ĐO ĐƯỢC)</p>
+            <h2>Lụa Bạch Hoa cho việc hôm nay</h2>
+            <p class="lead">Phần việc ngoài đời nuôi sức mạnh nhân vật — đơn giản, rõ ràng, không chấm điểm con người. Khi hoàn thành, tu vi và linh lực tăng lên như nền tảng để du hành và chiến đấu.</p>
+
+            <div class="body-stat-bar">
+              <div class="stat-pill">Tu vi <b>${115 + done * 15}</b></div>
+              <div class="stat-pill">Linh lực <b>${8 + done * 4}</b></div>
+              <div class="stat-pill">Cảnh giới <b>Phàm Nhân</b></div>
+            </div>
+
+            <div class="task-stack">
+              ${state.tasks.map(t => `
+                <div class="task-row ${t.done ? 'done' : ''}">
+                  <div>
+                    <div class="t-name">${esc(t.text)}</div>
+                    <small>${t.done ? 'Đã buộc lụa lên cành · +15 tu vi · +4 linh lực' : 'Việc thật ngoài đời'}</small>
+                  </div>
+                  <button class="btn ${t.done ? 'quiet' : 'primary'}" data-toggle="${t.id}" type="button">
+                    ${t.done ? 'Gỡ lại' : 'Đã xong'}
+                  </button>
+                </div>`).join('')}
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="toPond" type="button">Ra Hồ Lưu Dấu (gặp Quy Lão)</button>
+            <button class="btn quiet" id="skipTasks" type="button">Hôm nay không ghi việc · Vẫn ra hồ</button>
+          </div>
+        </section>
+
+        <aside class="ink-card pane">
+          <div>
+            <p class="eyebrow">RANH GIỚI RIÊNG TƯ · §5 &amp; §7</p>
+            <h2>Nhật ký tách biệt hoàn toàn</h2>
+            <p class="lead">Trong hướng này, <strong>nhật ký riêng</strong> và <strong>lời tự khắc gửi hồ</strong> là hai vật khác nhau. Nhật ký nằm yên trong nhà — không NPC nào, không cơ chế nào đọc tới.</p>
+
+            <div class="private-diary">
+              <strong style="font-family:var(--serif);font-size:15px;color:var(--jade)">Sổ tay riêng trong nhà (chỉ của bạn)</strong>
+              <textarea id="diaryBox" rows="4" maxlength="240" placeholder="Nếu muốn ghi vài dòng cho riêng mình, cứ viết ở đây — thế giới không bao giờ đụng tới.">${esc(state.privateNote)}</textarea>
+            </div>
+          </div>
+
+          <div class="boundary-note">
+            <strong style="color:var(--paper)">Tự hiểu nằm ngoài cơ chế (§4):</strong> Lời khắc sắp gửi ở Hồ Lưu Dấu không cộng tu vi, không mở kỹ năng, không có thanh tiến độ tâm. Nó chỉ là một sự kiện được thời gian đưa trả lại cho chính bạn.
+          </div>
+        </aside>
+      </div>`;
+
+    app.querySelectorAll('[data-toggle]').forEach(btn => {
+      btn.onclick = () => {
+        const item = state.tasks.find(t => t.id === Number(btn.dataset.toggle));
+        if (item) item.done = !item.done;
+        render();
+      };
+    });
+    document.getElementById('diaryBox').oninput = e => { state.privateNote = e.target.value; };
+    document.getElementById('toPond').onclick = () => { state.phase = 'pond'; spawnRipple(0.32, 0.48, 2); render(); };
+    document.getElementById('skipTasks').onclick = () => { state.phase = 'pond'; spawnRipple(0.32, 0.48, 2); render(); };
+    return;
+  }
+
+  if (state.phase === 'pond') {
+    app.innerHTML = `
+      <div class="pond-layout">
+        <div class="shell-altar" id="altar">
+          <svg class="turtle-svg" viewBox="0 0 420 332" aria-label="Biểu tượng mai Thương Ngân Cổ Quy và hốc 701">
+            <defs>
+              <radialGradient id="shellGlow" cx="50%" cy="46%" r="50%">
+                <stop offset="0%" stop-color="rgba(165,212,188,0.22)"/>
+                <stop offset="65%" stop-color="rgba(18,34,38,0.68)"/>
+                <stop offset="100%" stop-color="rgba(9,16,21,0)"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="210" cy="156" rx="188" ry="128" fill="url(#shellGlow)"/>
+            <!-- Vòng mai ngoài -->
+            <path d="M90 160 C92 80, 152 42, 210 42 C268 42, 328 80, 330 160 C328 232, 274 270, 210 270 C146 270, 92 232, 90 160 Z"
+              fill="rgba(13,24,28,0.88)" stroke="rgba(227,195,135,0.52)" stroke-width="1.6"/>
+            <!-- Vân lục giác mai rùa cổ -->
+            <polygon points="210,78 260,108 260,164 210,194 160,164 160,108" fill="none" stroke="rgba(227,195,135,0.34)" stroke-width="1.2"/>
+            <path d="M210 42 L210 78 M260 108 L318 102 M260 164 L322 188 M210 194 L210 270 M160 164 L98 188 M160 108 L102 102"
+              stroke="rgba(165,212,188,0.26)" stroke-width="1.1"/>
+            <!-- Các vết nứt cổ đại diện 700 lần nung -->
+            <path d="M132 126 L148 138 L143 154 M278 120 L292 136 L282 148 M168 216 L185 208 L195 224 M242 210 L256 222"
+              fill="none" stroke="rgba(227,195,135,0.38)" stroke-width="1" stroke-linecap="round"/>
+            <!-- Hốc 701 ở tâm -->
+            <circle cx="210" cy="136" r="24" fill="rgba(227,195,135,0.08)" stroke="rgba(227,195,135,0.72)" stroke-width="1.4" class="hollow-pulse"/>
+            <circle cx="210" cy="136" r="5" fill="#e3c387" class="hollow-pulse"/>
+            <text x="210" y="308" text-anchor="middle" fill="#dce5e1" font-family="Noto Serif, serif" font-size="13" letter-spacing="2.4">HỐC 701 · CÒN TRỐNG</text>
+          </svg>
+
+          <div class="quy-voice">
+            <div class="speaker">Quy Lão · Thương Ngân Cổ Quy</div>
+            <p>“Hốc này đang trống. Từng có bảy trăm vết cũ nằm dưới nước. Nếu muốn gửi một lời cho ${state.delayDays} ngày sau, cứ khắc. Không muốn, cứ để mặt nước yên.”</p>
+          </div>
+        </div>
+
+        <section class="ink-card carve-panel">
+          <p class="eyebrow">HỒ LƯU DẤU · CHỦ ĐỘNG KHẮC MỘT LỜI</p>
+          <h2>Gửi một tấm thẻ xuống nước?</h2>
+          <p class="lead">Một ý định, một dự liệu, hay điều ngươi đang mang trong lòng lúc này. Nước giữ nguyên chữ của ngươi — không ai đọc, không ai đoán, không ai khen chê.</p>
+
+          <textarea class="carve-input" id="carveInput" rows="3" maxlength="160" placeholder="Ví dụ: Thử giữ nhịp đọc hai mươi trang mỗi tối mà không tự thúc ép mình...">${esc(state.carvedText)}</textarea>
+
+          <div class="chips">
+            <button type="button" class="chip" data-sample="Thử làm ít việc hơn nhưng làm trọn vẹn từng việc.">Làm ít nhưng trọn</button>
+            <button type="button" class="chip" data-sample="Giữ thói quen đi bộ buổi chiều, kể cả những hôm mệt.">Đi bộ buổi chiều</button>
+            <button type="button" class="chip" data-sample="Hoàn thành phần nền của dự án trước cuối tháng.">Hoàn thành phần nền</button>
+          </div>
+
+          <p class="eyebrow" style="margin-top:6px">Chọn nhịp thẻ nổi lên lại</p>
+          <div class="delay-row">
+            ${[7, 14, 30].map(d => `<button type="button" class="delay-btn ${state.delayDays === d ? 'active' : ''}" data-delay="${d}">${d} ngày nữa</button>`).join('')}
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="sinkBtn" type="button">Khắc &amp; thả xuống hồ</button>
+            <button class="btn quiet" id="silenceBtn" type="button">Im lặng, để mặt nước yên</button>
+          </div>
+        </section>
+      </div>`;
+
+    document.getElementById('carveInput').oninput = e => { state.carvedText = e.target.value; };
+    app.querySelectorAll('[data-sample]').forEach(btn => {
+      btn.onclick = () => { state.carvedText = btn.dataset.sample; render(); };
+    });
+    app.querySelectorAll('[data-delay]').forEach(btn => {
+      btn.onclick = () => { state.delayDays = Number(btn.dataset.delay); render(); };
+    });
+    document.getElementById('sinkBtn').onclick = () => {
+      if (!state.carvedText.trim()) {
+        state.carvedText = 'Thử giữ nhịp đọc hai mươi trang mỗi tối mà không tự thúc ép mình.';
+      }
+      state.choseSilence = false;
+      spawnRipple(0.32, 0.48, 4);
+      state.phase = 'passage';
+      render();
+    };
+    document.getElementById('silenceBtn').onclick = () => {
+      state.carvedText = '';
+      state.choseSilence = true;
+      state.phase = 'passage';
+      render();
+    };
+    return;
+  }
+
+  if (state.phase === 'passage') {
+    app.innerHTML = `
+      <section class="ink-card${anim} passage-card">
+        <p class="eyebrow">NHỊP THỜI GIAN THẬT · GIẢ LẬP</p>
+        <h1>${state.delayDays} ngày đi qua trên Tây Lĩnh</h1>
+        <p>Có ngày ngươi mở thôn, có ngày ngươi bận rộn ngoài đời. Thế giới không báo đỏ, không cắt chuỗi, không hỏi vì sao ngươi vắng. Chỉ ghi lại những điều đã thực sự xảy ra.</p>
+
+        <div class="facts-grid">
+          <div class="fact-cell"><b>4</b><span>ngày có dải lụa mới trên Bạch Hoa</span></div>
+          <div class="fact-cell"><b>2</b><span>phiên tĩnh tọa đã xác nhận</span></div>
+          <div class="fact-cell"><b>5</b><span>ngày thung lũng lặng không mở cửa</span></div>
+          <div class="fact-cell"><b>1</b><span>cơn mưa lớn làm lộ chân máng cổ</span></div>
+        </div>
+
+        <button class="btn primary" id="toEcho" type="button">Bước vào tối ngày thứ ${state.delayDays}</button>
+      </section>`;
+    document.getElementById('toEcho').onclick = () => {
+      state.phase = 'echo';
+      spawnRipple(0.72, 0.45, 3);
+      render();
+    };
+    return;
+  }
+
+  if (state.phase === 'echo') {
+    const picked = state.storyChoice !== null ? STORY_CHOICES[state.storyChoice] : null;
+    app.innerHTML = `
+      <div class="mirror-layout">
+        <!-- Mặt 1: Câu chuyện của thế giới Tây Lĩnh -->
+        <section class="ink-card${anim} story-card">
+          <div>
+            <p class="eyebrow">MẶT GƯƠNG THẾ GIỚI · CHƯƠNG II: ĐOẠN RÃNH BỎ DỞ</p>
+            <div class="story-head">
+              <div class="portraits">
+                <img src="/assets/cinematic/elder-portrait.webp" alt="Trưởng làng An">
+                <img src="/assets/cinematic/hermit-portrait.webp" alt="Tạ Vân">
+              </div>
+              <div>
+                <h2>Mặt sau phiến đá thượng nguồn</h2>
+                <span style="font-size:13px;color:var(--mist)">Trưởng làng An &amp; Tạ Vân · Bên đoạn máng sau cơn mưa</span>
+              </div>
+            </div>
+
+            <p class="lead">Cơn mưa rửa sạch lớp bùn dưới chân máng cổ. Hóa ra Người Sửa Máng Vô Danh năm xưa không ẩn danh vì khiêm nhường — họ khắc dở một nửa rồi bỏ đi giữa mùa hạn thứ hai, chưa kịp sửa đoạn cuối.</p>
+
+            <blockquote class="story-quote">
+              ${picked
+                ? picked.reply
+                : 'An soi đèn vào vết nứt chạy dọc lòng đá: “Đoạn rãnh cũ đã nứt nửa thân. Theo ngươi, giữ nguyên vết cũ bên bờ để mở rãnh mới song song, hay đập bỏ hẳn mà xây lại một dòng?”'}
+            </blockquote>
+
+            ${picked ? `
+              <div class="world-memory">
+                <strong>Ký ức Tây Lĩnh đã ghi:</strong> ${picked.memory}
+              </div>
+            ` : `
+              <div class="choice-list">
+                ${STORY_CHOICES.map((c, i) => `
+                  <button class="choice-item" data-story="${i}" type="button">
+                    <span>${c.label}</span><span style="color:var(--gold)">→</span>
+                  </button>`).join('')}
+              </div>
+            `}
+          </div>
+
+          <div style="font-size:12.5px;color:var(--mist);margin-top:12px">
+            Câu chuyện này tự đứng vững kể cả khi người chơi không ghi việc hay không khắc lời nào.
+          </div>
+        </section>
+
+        <!-- Mặt 2: Hồi âm từ đáy hồ -->
+        <section class="ink-card${anim} echo-card">
+          <div>
+            <p class="eyebrow">MẶT GƯƠNG HỒI ÂM · NỔI LÊN TỪ HỐC 701</p>
+            <h2 style="font-size:25px;margin-bottom:12px">
+              ${state.choseSilence ? 'Một mảnh thẻ cổ trôi lên mặt nước' : `Lời chính ngươi khắc ${state.delayDays} ngày trước`}
+            </h2>
+
+            <div class="stone-tablet ${state.echoAction === 'delete' ? 'dissolved' : ''}">
+              <div class="tablet-meta">
+                ${state.echoAction === 'delete'
+                  ? 'Đã xóa khỏi hồ — chỉ còn mặt nước trống'
+                  : state.choseSilence
+                    ? 'Thẻ đá vô danh · Năm cũ ở Tây Lĩnh'
+                    : `Hốc 701 · Khắc cách đây ${state.delayDays} ngày · Nguyên văn`}
+              </div>
+              <p class="tablet-text">
+                ${state.echoAction === 'delete'
+                  ? 'Phiến đá đã rũ hết nét chữ, chìm lại vào im lặng.'
+                  : state.choseSilence
+                    ? '“Nước sang mùa không hẹn trước. Để lại nửa rãnh cho người đến sau.”'
+                    : `“${esc(state.carvedText)}”`}
+              </p>
+              ${state.followUpSaved ? `<div class="followup-box">Nét nối mới (cho 30 ngày tới): “${esc(state.followUpText)}”</div>` : ''}
+            </div>
+
+            <div class="tense-box">
+              <div style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:2px">
+                Quy Lão ra dấu · Chỉ nói Từng — Đang — Nếu
+              </div>
+              ${state.choseSilence ? `
+                <div class="tense-row"><span class="tense-tag">Từng</span><span>Hôm ấy ngươi từng để trống hốc 701.</span></div>
+                <div class="tense-row"><span class="tense-tag">Đang</span><span>Từ đó đến nay: bốn ngày có lụa trên cành, hai lần tĩnh tọa, năm ngày thung lũng lặng.</span></div>
+                <div class="tense-row"><span class="tense-tag">Nếu</span><span>Nếu tối nay muốn giữ một lời cho tháng sau, nước vẫn chờ.</span></div>
+              ` : `
+                <div class="tense-row"><span class="tense-tag">Từng</span><span>${state.delayDays} ngày trước, tay ngươi từng thả phiến này xuống nước.</span></div>
+                <div class="tense-row"><span class="tense-tag">Đang</span><span>Từ hôm ấy đến tối nay: bốn ngày có lụa, hai lần tĩnh tọa, năm ngày nước lặng.</span></div>
+                <div class="tense-row"><span class="tense-tag">Nếu</span><span>Nếu muốn khắc thêm một dòng nối tiếp cho ba mươi ngày sau, mép đá còn chỗ. Không thì cứ gấp lại.</span></div>
+              `}
+            </div>
+
+            ${state.echoAction === 'reply' && !state.followUpSaved ? `
+              <div style="margin-bottom:14px">
+                <textarea class="carve-input" id="followInput" rows="2" maxlength="140" placeholder="Viết một dòng ngắn trả lời chính mình (hoặc gửi cho 30 ngày nữa)...">${esc(state.followUpText)}</textarea>
+                <div class="actions">
+                  <button class="btn primary" id="saveFollow" type="button">Gửi nối tiếp 30 ngày</button>
+                  <button class="btn quiet" id="cancelFollow" type="button">Thôi</button>
+                </div>
+              </div>
+            ` : `
+              <div class="actions" style="margin-bottom:14px">
+                <button class="btn ${state.echoAction === 'keep' ? 'primary' : ''}" id="keepEcho" type="button" ${state.echoAction === 'delete' ? 'disabled' : ''}>
+                  ${state.echoAction === 'keep' ? '✓ Đã cất vào Ký ức' : 'Cất vào Ký ức'}
+                </button>
+                <button class="btn" id="replyEcho" type="button" ${state.echoAction === 'delete' ? 'disabled' : ''}>
+                  Khắc dòng nối tiếp
+                </button>
+                ${!state.choseSilence ? `<button class="btn danger-soft" id="deleteEcho" type="button">${state.echoAction === 'delete' ? 'Đã xóa khỏi hồ' : 'Xóa lời này'}</button>` : ''}
+              </div>
+            `}
+          </div>
+
+          <div class="actions" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:14px">
+            <span style="font-size:12.5px;color:var(--mist)">Không có điểm giác ngộ. Ý nghĩa thuộc về riêng ngươi.</span>
+            <button class="btn primary" id="toPavilion" type="button">Ngẩng nhìn mái đình ánh đèn →</button>
+          </div>
+        </section>
+      </div>`;
+
+    app.querySelectorAll('[data-story]').forEach(btn => {
+      btn.onclick = () => { state.storyChoice = Number(btn.dataset.story); render(); };
+    });
+    const keepBtn = document.getElementById('keepEcho');
+    if (keepBtn) keepBtn.onclick = () => { state.echoAction = 'keep'; render(); };
+    const replyBtn = document.getElementById('replyEcho');
+    if (replyBtn) replyBtn.onclick = () => { state.echoAction = 'reply'; state.followUpSaved = false; render(); };
+    const delBtn = document.getElementById('deleteEcho');
+    if (delBtn) delBtn.onclick = () => { state.echoAction = 'delete'; state.followUpSaved = false; spawnRipple(0.72, 0.45, 2); render(); };
+    const followInput = document.getElementById('followInput');
+    if (followInput) followInput.oninput = e => { state.followUpText = e.target.value; };
+    const saveFollow = document.getElementById('saveFollow');
+    if (saveFollow) saveFollow.onclick = () => {
+      if (!state.followUpText.trim()) state.followUpText = 'Đi chậm hơn dự định, nhưng vẫn muốn giữ tiếp.';
+      state.followUpSaved = true;
+      spawnRipple(0.72, 0.45, 3);
+      render();
+    };
+    const cancelFollow = document.getElementById('cancelFollow');
+    if (cancelFollow) cancelFollow.onclick = () => { state.echoAction = null; render(); };
+    document.getElementById('toPavilion').onclick = () => { state.phase = 'pavilion'; render(); };
+    return;
+  }
+
+  if (state.phase === 'pavilion') {
+    const replies = [
+      {
+        label: 'Ngồi uống hết chén trà rồi xuống núi',
+        text: '“Trà nguội rồi uống cũng ngọt. Trăng tối nay sáng, bậc đá không trơn đâu.”'
+      },
+      {
+        label: 'Hỏi vì sao ông không thu bàn cờ lại',
+        text: '“Thu lại rồi thì chẳng biết xếp quân vào hộp nào. Cứ để đó, gió thổi rơi quân nào ta nhặt quân ấy.”'
+      }
+    ];
+    const picked = state.pavilionReply !== null ? replies[state.pavilionReply] : null;
+    app.innerHTML = `
+      <article class="ink-card${anim} pavilion-card">
+        <p class="eyebrow">VĨ THANH TÙY CHỌN · THÍNH VŨ ĐÌNH · VÔ DANH LÃO NHÂN</p>
+        <h2>Ván cờ còn dang dở</h2>
+        <p class="lead">Dưới tán hoa trắng trên sườn núi, đèn đá cháy nhỏ. Vô Danh Lão Nhân đặt một bàn cờ gỗ có hơn hai mươi quân đá đã đóng bụi mỏng, rót nước sôi vào ấm đất. Ông không hỏi tối nay ngươi vừa đi đâu.</p>
+
+        <blockquote class="speech">
+          ${picked
+            ? picked.text
+            : '“Mười năm trước ta đánh dở ván này với một người khách qua đèo. Trời đổ mưa to nên hẹn hôm sau đi tiếp. Hôm sau hắn có việc gấp phải xuôi nam. Ta để nguyên bàn cờ ở hiên từ dạo ấy — không phải vì tin hắn quay lại, chỉ vì nhìn mấy nước cờ cũ thấy cũng vui mắt.”'}
+        </blockquote>
+
+        ${picked ? `
+          <div class="actions" style="justify-content:space-between">
+            <span style="font-size:13.5px;color:var(--jade)">Một tối trọn vẹn khép lại — không phán xét, không bảng điểm.</span>
+            <div class="actions">
+              <button class="btn" id="replayBtn" type="button">Chơi lại Bản mẫu 3</button>
+              <a class="btn primary" href="/lab/ns1/huong-1.html">Quay về so sánh Hướng 1</a>
+            </div>
+          </div>
+        ` : `
+          <div class="choice-list" style="margin-bottom:18px">
+            ${replies.map((r, i) => `
+              <button class="choice-item" data-pav="${i}" type="button">
+                <span>${r.label}</span><span style="color:var(--gold)">→</span>
+              </button>`).join('')}
+          </div>
+          <div class="actions">
+            <button class="btn quiet" id="leavePav" type="button">Cáo từ ngay</button>
+          </div>
+        `}
+      </article>`;
+
+    app.querySelectorAll('[data-pav]').forEach(btn => {
+      btn.onclick = () => { state.pavilionReply = Number(btn.dataset.pav); render(); };
+    });
+    const leavePav = document.getElementById('leavePav');
+    if (leavePav) leavePav.onclick = resetAll;
+    const replayBtn = document.getElementById('replayBtn');
+    if (replayBtn) replayBtn.onclick = resetAll;
+  }
+}
+
+function esc(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function resetAll() {
+  state = initialState();
+  render();
+}
+
+document.getElementById('resetBtn').onclick = resetAll;
+
+// Vòng gợn sóng thủy mặc nhẹ trên mặt hồ
+(function initRipples() {
+  const canvas = document.getElementById('ripples');
+  const ctx = canvas.getContext('2d');
+  let w, h;
+  function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  setInterval(() => {
+    const sc = document.getElementById('stage').dataset.scene;
+    if (sc === 'pond' || sc === 'echo') {
+      rippleList.push({ x: 0.25 + Math.random() * 0.5, y: 0.35 + Math.random() * 0.4, r: 8, max: 160, alpha: 0.22 });
+    }
+  }, 3600);
+
+  function loop() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = rippleList.length - 1; i >= 0; i--) {
+      const rp = rippleList[i];
+      rp.r += 0.9;
+      const ratio = 1 - rp.r / rp.max;
+      if (ratio <= 0) { rippleList.splice(i, 1); continue; }
+      ctx.strokeStyle = `rgba(195, 224, 210, ${rp.alpha * ratio})`;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.ellipse(rp.x * w, rp.y * h, rp.r, rp.r * 0.48, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+resetAll();
+</script>
+</body>
+</html>
