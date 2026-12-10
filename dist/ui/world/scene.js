@@ -1,3 +1,4 @@
+import {drawLantern,lampSlots} from './lamps.js';
 import {drawRealmAura,drawRiteAir,drawRiteFloor,riteFade,ritualDuration,ritualSpot,riteTitle} from './realm-effects.js';
 import {SIZE,SPAWN,SX,SY,places,project,props,unproject} from './layout.js';
 import {between,distance,keyboardVector,move,movementFrame,panCamera,recoverPosition,route,villageStep,walkingSpeed} from './movement.js';
@@ -120,7 +121,9 @@ function paintMinimap(canvas,pos,landmarks) {
   for(const place of landmarks)pin(place,2.3,'#d0a86a');
   pin(pos,5,'#172827');pin(pos,3.4,'#f9f4cd');
 }
-export function createVillage(canvas,{location,style,outfit,onMove,onInteract,onNearby,blocked,minimap,onLeaveScenic,realm=false,ritual,onRitual,view:initialView,zoom:initialZoom,guest}) {
+export function createVillage(canvas,{location,style,outfit,onMove,onInteract,onNearby,blocked,minimap,onLeaveScenic,realm=false,ritual,onRitual,view:initialView,zoom:initialZoom,guest,lampCount=()=>0}) {
+  const slots=lampSlots();
+  let flare={slot:-1,t:0},look=null,tour=null,bubble=null;
   const ctx=canvas.getContext('2d',{alpha:false});
   if(!ctx) throw Error('Trình duyệt chưa hỗ trợ Canvas 2D.');
   const ctl=new AbortController();
@@ -279,6 +282,12 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
         o.opacity=movingCss()?alpha+(o.opacity-alpha)*Math.exp(-dt*14):alpha;
         drawProp(ctx,o,time,active,light,weather);
       }})),
+      ...slots.slice(0,Math.min(slots.length,lampCount()+1)).map((slot,i)=>{
+        const p=project(slot.x,slot.y);
+        const lit=i<lampCount();
+        return {p,draw:()=>drawLantern(ctx,{lit,energy:i*.37,phase:light,time:movingCss()?stateTime:0,
+          flare:i===flare.slot?Math.min(1,flare.t/1.2):0,scale:1.08})};
+      }),
       ...npcs.map(n=>{
         const p=project(n.pos.x,n.pos.y);
         return {p,draw:()=>drawActor(ctx,n.style,n.direction,time?n.phase:0,n.pose,
@@ -309,6 +318,23 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
       const {x,y}=markerPoint(actual(place),place);
       marker(ctx,place,{x:x*zoom+dx,y:y*zoom+dy},place===nearby||place===hovered);
     }
+    if(bubble){
+      const speaker=npcs.find(n=>n.id===bubble.id);
+      if(speaker){
+        const p=project(speaker.pos.x,speaker.pos.y);
+        const x=p.x*zoom+dx,y=p.y*zoom+dy-118*Math.min(zoom,1.6)/1.3;
+        ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,bubble.t/.5,(bubble.life-bubble.t)/.35+.05));
+        ctx.font='500 15px system-ui,"Segoe UI",sans-serif';
+        const w=ctx.measureText(bubble.text).width+26,h=32;
+        ctx.fillStyle='rgba(18,28,27,.86)';ctx.strokeStyle='rgba(232,205,143,.55)';ctx.lineWidth=1;
+        ctx.beginPath();ctx.roundRect(x-w/2,y-h,w,h,8);ctx.fill();ctx.stroke();
+        ctx.beginPath();ctx.moveTo(x-6,y);ctx.lineTo(x,y+7);ctx.lineTo(x+6,y);ctx.closePath();ctx.fill();
+        ctx.fillStyle='#f3e6c4';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(bubble.text,x,y-h/2+1);
+        ctx.restore();
+      }
+      bubble.t-=dt;if(bubble.t<=0)bubble=null;
+    }
+    if(flare.t>0)flare.t=Math.max(0,flare.t-dt);
     flash=Math.max(0,flash-dt);
     levelFlash=Math.max(0,levelFlash-dt);
     if(stateTime-lastMini>.11){paintMinimap(minimap,pos,landmarks);lastMini=stateTime;}
@@ -358,8 +384,19 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
       const focus=project(location.x,location.y);
       const scenic=view==='scenic',close=view==='close';
       const drift=Math.min(Math.abs(focus.x)*.55,width*.25/zoom)*Math.sign(focus.x);
-      const aim=ritual?{x:focus.x+12,y:focus.y-47}:
+      let aim=ritual?{x:focus.x+12,y:focus.y-47}:
         {x:scenic?focus.x-drift:focus.x,y:scenic?focus.y*.55+202:focus.y-(close?46:25)};
+      if(tour){
+        tour.t+=dt;
+        const stop=tour.list[Math.min(tour.index,tour.list.length-1)];
+        if(stop){const q=project(stop.x,stop.y);aim={x:q.x,y:q.y-30};}
+        if(tour.t>=tour.hold){tour.t=0;tour.index++;if(tour.index<tour.list.length)flare={slot:tour.list[tour.index].slot,t:1.4};}
+        if(tour.index>=tour.list.length){const end=tour.end;tour=null;end?.();}
+      }else if(look){
+        look.t-=dt;
+        const q=project(look.x,look.y);aim={x:aim.x+(q.x-aim.x)*.82,y:aim.y+(q.y-30-aim.y)*.82};
+        if(look.t<=0)look=null;
+      }
       camera=panCamera(camera,aim,width,height,zoom,movingCss()?dt:2);
       if (detailed()||stateTime-lastPaint>=1/35||stateTime===0) {
         paint(Math.min(stateTime-lastPaint,.15),light,weather);
@@ -438,6 +475,20 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
     setPose:pose=>{talkTime=0;mode=pose;cancelMovement();},
     endRitual:()=>{ritual=null;},
     reward:level=>{flash=level?0:.65;levelFlash=level?1.25:0;},
+    lightLamp:slot=>{
+      if(!slots[slot])return;
+      flare={slot,t:movingCss()?1.8:.6};
+      if(movingCss())look={x:slots[slot].x,y:slots[slot].y,t:1.7};
+    },
+    tourLamps:(list,onEnd)=>{
+      const stops=list.filter(i=>slots[i]).map(i=>({...slots[i],slot:i}));
+      if(!stops.length){onEnd?.();return;}
+      if(!movingCss()){onEnd?.();return;}
+      tour={list:stops,index:0,t:0,hold:Math.max(1.6,Math.min(3.2,16/stops.length)),end:onEnd};
+      flare={slot:stops[0].slot,t:1.4};
+    },
+    endTour:()=>{const end=tour?.end;tour=null;end?.();},
+    say:(id,text,seconds=4.2)=>{bubble={id,text,t:seconds,life:seconds};},
     dismissReward:()=>{flash=0;levelFlash=0;},
     destroy:()=>{observer.disconnect();ctl.abort();cancelAnimationFrame(raf);onMove(pos);}
   };

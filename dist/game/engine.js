@@ -11,6 +11,7 @@ import {totals} from './economy.js';
 import {applyFocus,focusActions} from './focus.js';
 import {isJourneyAction,journeyAction} from './journey.js';
 import {encounter,turn} from './combat.js';
+import {afterAction,applyTuHanh,isTuHanhAction} from './tu-hanh.js';
 
 export const fresh = () => ({version:2,profile:null,tasks:[],grants:{},groups:[],rest:[],diary:{},spent:0,equipped:{},battle:null,result:null,
   timer:null,seconds:0,log:[],muted:true});
@@ -35,13 +36,19 @@ export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
       if(changes.length)message+=' · '+changes.join(' · ');
     }
     journal(s,d,message);
-    return {state:s,message};
+    return {state:s,message,tuHanh:afterAction(original,s,action,d)};
   }
   if(focusActions.has(type)){
     message=applyFocus(s,action,d,id);
     if(message===null)return {state:original,message:''};
     if(message)journal(s,d,message);
-    return {state:s,message};
+    return {state:s,message,tuHanh:afterAction(original,s,action,d)};
+  }
+  if(isTuHanhAction(type)){
+    const result=applyTuHanh(s,action,d);
+    if(result===null)return {state:original,message:''};
+    const text=typeof result==='string'?result:result.message;
+    return {state:s,message:text,tuHanh:{lit:0,chapter:null,find:typeof result==='object'?result.find:null}};
   }
   if(realmActions.has(type)||groveActions.has(type)||martialActions.has(type)||explorationActions.has(type)||daoActions.has(type)||pathActions.has(type)){
     if(realmActions.has(type))message=applyRealm(s,action,d);

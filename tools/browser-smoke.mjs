@@ -100,7 +100,8 @@ class CDP{
   }
   async pressKey(key,code,windowsVirtualKeyCode){
     const base={key,code,windowsVirtualKeyCode,nativeVirtualKeyCode:windowsVirtualKeyCode};
-    await this.send('Input.dispatchKeyEvent',{type:'keyDown',...base});
+    const extra=key==='Enter'?{text:'\r',unmodifiedText:'\r'}:{};
+    await this.send('Input.dispatchKeyEvent',{type:'keyDown',...base,...extra});
     await new Promise(r=>setTimeout(r,60));
     await this.send('Input.dispatchKeyEvent',{type:'keyUp',...base});
   }
@@ -250,6 +251,10 @@ try{
   await cdp.waitFor(`Boolean(document.querySelector('#village-panel .task-done'))`);
   await cdp.eval(`document.querySelector('#village-panel [data-action="close-world"]').click()`);
   await cdp.waitFor(`!document.querySelector('#village-panel')?.open`);
+  await cdp.waitFor(`Boolean(document.querySelector('#dialog[open] #chapter-title'))`);
+  await cdp.waitFor(`(JSON.parse(localStorage.getItem('${SAVE_KEY}')||'{}').tuHanh?.story?.read?.length||0) >= 1`);
+  await cdp.eval(`document.querySelector('#dialog [data-action="close"]').click()`);
+  await cdp.waitFor(`!document.querySelector('#dialog')?.open`);
 
   trace('kiểm tra Thử Kiếm đạo (giải mã nền/quái và hồi chiêu không đổi bản lưu)');
   const savedBeforeTrial=await cdp.eval(`localStorage.getItem('${SAVE_KEY}')`);
@@ -393,7 +398,104 @@ try{
   assert.deepEqual(errors,[],'Phát hiện lỗi console/HTTP: '+errors.join('; '));
 
   const info=await (await fetch(new URL(browser.wsUrl).origin.replace(/^ws/,'http')+'/json/version')).json();
-  console.log('Browser Smoke PASS (%s) · 1366x768, 390x844, 375x667 & 320x720 · Làng, Bàn phím, Sổ, Thử Kiếm đạo, Lối dạo, Cài đặt và tải lại đều đạt (0 lỗi).',info.Browser);
+  try{await browser?.cdp?.send('Browser.close',{},2000);}catch{}
+  try{browser?.ws?.close();}catch{}
+  killProcess(browser?.proc);
+  browser=null;
+
+  async function runLampLoop(width,height){
+    const lampProfile=await mkdtemp(join(tmpdir(),`thien-menh-m1-${width}x${height}-`));
+    const lampErrors=[];
+    let lampBrowser;
+    try{
+      trace(`M1 Vòng Ngọn Đèn (${width}x${height}, hồ sơ sạch)`);
+      lampBrowser=await launchBrowser(executable,lampProfile);
+      const {cdp:m1}=lampBrowser;
+      await m1.send('Page.enable');
+      await m1.send('Runtime.enable');
+      await m1.send('Network.enable');
+      m1.on('Runtime.exceptionThrown',p=>lampErrors.push('PageError: '+(p.exceptionDetails.exception?.description||p.exceptionDetails.text)));
+      m1.on('Runtime.consoleAPICalled',p=>{
+        if(p.type==='error')lampErrors.push('ConsoleError: '+p.args.map(a=>a.value??a.description).join(' '));
+      });
+      m1.on('Network.responseReceived',p=>{
+        if(p.response.url.startsWith(origin+'/')&&p.response.status>=400){
+          lampErrors.push('HTTP '+p.response.status+' '+new URL(p.response.url).pathname);
+        }
+      });
+      m1.on('Network.loadingFailed',p=>{
+        if(p.errorText&&p.errorText!=='net::ERR_ABORTED')lampErrors.push('NetworkFail: '+p.errorText);
+      });
+
+      await m1.setViewport(width,height,false);
+      await m1.navigateAndWait(origin+'/');
+      await m1.waitFor(`Boolean(document.querySelector('[data-form="create"] [name="name"]'))`);
+      await m1.eval(`(() => {
+        const input = document.querySelector('[data-form="create"] [name="name"]');
+        input.value = 'Lữ khách Ngọn Đèn';
+        document.querySelector('[data-form="create"] button.primary').click();
+      })()`);
+      await m1.waitFor(`Boolean(document.querySelector('.village-canvas') && document.querySelector('#quick-title'))`);
+      await m1.eval(`document.querySelector('#quick-title').focus()`);
+      await m1.send('Input.insertText',{text:'Đọc 20 trang sách'});
+      await m1.pressKey('Enter','Enter',13);
+      await m1.waitFor(`document.querySelector('.hud-quest-button')?.textContent?.includes('Đọc 20 trang sách')`);
+      await m1.eval(`document.querySelector('.hud-quest-button').click()`);
+      await new Promise(r=>setTimeout(r,2800));
+      await m1.waitFor(`Boolean(document.querySelector('#dialog[open] .story-page #chapter-title'))`,6000);
+      await m1.waitFor(`(JSON.parse(localStorage.getItem('${SAVE_KEY}')||'{}').tuHanh?.story?.read?.length||0) >= 1`,5000);
+
+      const opened=await m1.eval(`(() => {
+        const raw = localStorage.getItem('${SAVE_KEY}');
+        const save = JSON.parse(raw);
+        return {
+          title: document.querySelector('#dialog[open] #chapter-title')?.textContent?.trim() || '',
+          openLen: save.tuHanh?.story?.open?.length ?? 0,
+          taskGrants: Object.values(save.grants || {}).filter(g => g.type === 'task').length,
+          raw
+        };
+      })()`);
+      assert.equal(opened.title,'Ngọn đèn thứ ba mươi bảy',`Hộp đọc chương (${width}x${height}) phải mở tiêu đề đúng`);
+      assert.equal(opened.openLen,1,`tuHanh.story.open (${width}x${height}) phải dài 1`);
+      assert.ok(opened.taskGrants>=1,`grants (${width}x${height}) phải có >= 1 lượt type 'task'`);
+      await m1.capture(screenshotDir,`m1-${width}x${height}-chapter.png`);
+
+      await m1.eval(`document.querySelector('#dialog [data-action="close"]').click()`);
+      await m1.waitFor(`!document.querySelector('#dialog')?.open`);
+      await m1.reloadAndWait();
+      await m1.waitFor(`Boolean(document.querySelector('.village-canvas') && document.querySelector('[data-action="story"]'))`);
+
+      const reloaded=await m1.eval(`(() => {
+        const btn = document.querySelector('[data-action="story"]');
+        const rect = btn?.getBoundingClientRect();
+        const raw = localStorage.getItem('${SAVE_KEY}');
+        const save = JSON.parse(raw);
+        return {
+          raw,
+          openLen: save.tuHanh?.story?.open?.length ?? 0,
+          taskGrants: Object.values(save.grants || {}).filter(g => g.type === 'task').length,
+          storyVisible: Boolean(btn && rect && rect.width > 0 && rect.height > 0 && btn.textContent.includes('Truyện'))
+        };
+      })()`);
+      assert.equal(reloaded.raw,opened.raw,`Dữ liệu lưu (${width}x${height}) phải còn nguyên sau F5`);
+      assert.equal(reloaded.openLen,1);
+      assert.ok(reloaded.taskGrants>=1);
+      assert.equal(reloaded.storyVisible,true,`Nút Truyện phải hiện sau F5 (${width}x${height})`);
+      assert.deepEqual(lampErrors,[],`Lỗi console/HTTP ở kịch bản M1 ${width}x${height}: `+lampErrors.join('; '));
+      await m1.capture(screenshotDir,`m1-${width}x${height}-reloaded.png`);
+    }finally{
+      try{await lampBrowser?.cdp?.send('Browser.close',{},2000);}catch{}
+      try{lampBrowser?.ws?.close();}catch{}
+      killProcess(lampBrowser?.proc);
+      await new Promise(r=>setTimeout(r,200));
+      await rm(lampProfile,{recursive:true,force:true}).catch(()=>{});
+    }
+  }
+
+  await runLampLoop(1920,1080);
+  await runLampLoop(1366,768);
+
+  console.log('Browser Smoke PASS (%s) · M0 (1366x768, 390x844, 375x667, 320x720) & M1 Vòng Ngọn Đèn (1920x1080, 1366x768) đều đạt (0 lỗi).',info.Browser);
 }catch(error){
   throw new Error('Smoke test lỗi ở bước: '+step+(errors.length?'\n'+errors.join('\n'):''),{cause:error});
 }finally{
