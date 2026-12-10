@@ -42,7 +42,8 @@ export function decode(raw) {
   while (s.version<currentVersion && migrations[s.version]) s=migrations[s.version](s);
   if (s.version!==currentVersion) throw Error('Phiên bản cấu trúc dữ liệu chưa được hỗ trợ.');
   requireValid(s.profile===null || (object(s.profile) && str(s.profile.name,24) && s.profile.name.trim() && avatars.includes(s.profile.avatar)));
-  requireValid(object(s.grants) && object(s.equipped) && int(s.spent) && int(s.seconds) && typeof s.muted==='boolean' && validEquipmentOrders(s));
+  requireValid(object(s.grants) && object(s.equipped) && int(s.spent) && int(s.seconds) && typeof s.muted==='boolean' &&
+    (s.noHours===undefined||typeof s.noHours==='boolean') && validEquipmentOrders(s));
   if(s.profile){
     requireValid(s.profile.originAvatar===undefined||avatars.includes(s.profile.originAvatar));
     requireValid(s.profile.outfit===undefined||canWear(s,s.profile.outfit));
@@ -50,6 +51,7 @@ export function decode(raw) {
   for (const [key,g] of Object.entries(s.grants)) {
     requireValid(object(g) && ['task','milestone','battle','focus','grove','grove-haul','encounter','destiny-haul'].includes(g.type) &&
       validDay(g.day) && int(g.xp,0,240) && int(g.stone,0,40) && int(g.spirit,0,g.type==='focus'?16:14));
+    requireValid(g.hour===undefined||(int(g.hour,0,23)&&['task','milestone','focus'].includes(g.type)));
     requireValid(g.material===undefined||g.type==='grove'||g.type==='grove-haul');
     requireValid(g.find===undefined||g.type==='encounter'||g.type==='destiny-haul');
     requireValid(g.method===undefined||g.type==='focus'&&g.seconds!==undefined&&learnedMethod(s,g.method));

@@ -887,6 +887,12 @@ document.addEventListener('click',async event=>{
     case 'raw': return download(localStorage.getItem(SAVE_KEY),'thien-menh-du-lieu.json');
     case 'legacy-backup': return download(localStorage.getItem(LEGACY_BACKUP),'thien-menh-truoc-0.2.7.json');
     case 'previous': return download(previous(localStorage),'thien-menh-truoc-khi-nhap.json');
+    case 'hours-toggle': return dispatch({type:'hours-toggle'});
+    case 'hours-forget': {
+      const count=Object.values(state.grants).filter(g=>g.hour!==undefined).length;
+      if(!count)return;
+      return modal('<h2>Xoá giờ đã ghi</h2><p>Xoá giờ của '+count+' lần hoàn thành? Việc đã làm, EXP và mọi thứ khác vẫn giữ nguyên.</p><form data-form="hours-forget"><div class="row-actions"><button class="primary">Xoá giờ đã ghi</button><button type="button" data-action="close">Hủy</button></div></form>');
+    }
     default: return dispatch({type:action,id,i:Number(i),move},null,origin);
   }
 });
@@ -994,6 +1000,7 @@ document.addEventListener('submit',async event=>{
       'focus-confirm':{type:'focusConfirm',id,extra:data.extra},'focus-discard':{type:'focusCancel',id},
       'focus-rest-adjust':{type:'focusRestAdjust',id,minutes:data.minutes},
       'martial-auto':{type:'martialAuto',mode:data.mode,allowed:values.getAll('allowed')},
+      'hours-forget':{type:'hours-forget'},
       group:{type,...data},'rest-plan':{type,...data},diary:{type,...data}
     })[type];
     if(type==='task'&&!id){

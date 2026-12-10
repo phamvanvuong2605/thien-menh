@@ -135,9 +135,16 @@ export function settings(s,p=normalizePrefs(),backups) {
   const archive=shown.length
     ?'<details class="backup-archive"><summary>Bản sao lưu các phiên bản cũ'+(backups===undefined?'':' ('+shown.length+')')+'</summary><div class="row-actions">'+shown.map(([action,label])=>button(label,action)).join('')+'</div></details>'
     :'<p class="detail backup-archive">Chưa có bản sao lưu phiên bản cũ nào trên trình duyệt này.</p>';
+  const hoursCount=Object.values(s.grants).filter(g=>g.hour!==undefined).length;
+  const hoursText=s.noHours
+    ?'Giờ hoàn thành · Đang tạm dừng ghi. Đã ghi '+hoursCount+' lần.'
+    :'Giờ hoàn thành · Trò chơi ghi lại giờ (không ghi phút) mỗi khi bạn xong một việc, chỉ lưu trên máy này, để sau này Thiên Cơ đọc được nhịp ngày của bạn. Đã ghi '+hoursCount+' lần.';
+  const hoursBlock='<div class="backup-archive"><p class="detail">'+hoursText+'</p><div class="row-actions">'+
+    button(s.noHours?'Ghi giờ trở lại':'Tạm dừng ghi giờ','hours-toggle')+
+    (hoursCount>0?button('Xoá giờ đã ghi','hours-forget'):'')+'</div></div>';
   return headings('DỮ LIỆU CỤC BỘ','Cài đặt','Thiên Mệnh 0.4.1')+
     '<section class="panel block"><h2>Sao lưu tiến trình</h2><p>Tải tệp JSON để giữ một bản sao. Khi khôi phục, trò chơi giữ lại dữ liệu ngay trước lần nhập gần nhất.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Nhập bản sao','import')+button('Tải bản trước lần nhập','previous')+'</div>'+
-    archive+'</section>'+
+    archive+hoursBlock+'</section>'+
     '<section class="panel block"><h2>Âm thanh</h2><div class="setting-grid"><label>Âm lượng <input data-pref="volume" type="range" min="0" max="100" value="'+p.volume+'"></label><label>Nền âm thanh<select data-pref="ambience">'+options([['off','Tắt'],['forest','Gió, suối và rừng'],['music','Nhạc nền'],['both','Thiên nhiên và nhạc nền']],p.ambience)+'</select></label></div>'+button(s.muted?'Bật âm thanh':'Tắt âm thanh','sound','aria-pressed="'+!s.muted+'"')+'</section>'+
     '<section class="panel block"><h2>Thôn Khởi Nguyên</h2>'+landscapeOptions(p)+'</section>'+
     '<section class="panel block"><h2>Đồ họa</h2><div class="setting-grid"><label>Chuyển động<select data-pref="motion">'+options([['auto','Theo thiết bị'],['reduced','Giảm chuyển động']],p.motion)+'</select></label><label>Hiệu ứng đồ họa<select data-pref="detail">'+options([['auto','Tự động'],['light','Nhẹ'],['full','Đầy đủ']],p.detail)+'</select></label><label><input type="checkbox" data-pref="combatShake" '+(p.combatShake?'checked':'')+'> Rung camera chiến đấu</label></div></section>';
