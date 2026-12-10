@@ -108,7 +108,7 @@
 .grove-rank{display:block;color:#ead3a6!important}
 
 .grove-challenges {margin-top:.65rem}
-.grove-challenges summary {min-height:30px;cursor:pointer;color:#f0d6a2}
+.grove-challenges summary {min-height:44px;display:flex;align-items:center;cursor:pointer;color:#f0d6a2}
 .grove-challenges p {font-size:.9rem}
 .grove-roster [data-grove-tell] {display:block;min-height:1.05rem;color:#f2cf9d;line-height:1.15}
 .grove-roster button:only-child {grid-column:1/-1}

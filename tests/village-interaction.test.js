@@ -1027,3 +1027,65 @@ test('Pháp đạo hiện nhãn Choáng Băng Lôi khi cặp võ học trúng Ti
   assert.equal(ui.query('[data-grove-spirit]').textContent,'7');
   assert.equal(saved.storage.getItem(SAVE_KEY),raw);
 });
+
+test('vùng chạm điểm mốc làng tối thiểu 44px cho phép chạm lệch 19px vẫn đi tới điểm tương tác',async()=>{
+  const saved=fixture({x:9.0,y:11.6});
+  const ui=await mount(saved.storage);
+  ui.tick(3);
+  assert.equal(ui.query('[data-world-interact]').hidden,true);
+  const canvas=ui.query('.village-canvas');
+  const idx=places.findIndex(place=>place.id==='board');
+  const dot=ui.dot(idx);
+  assert.ok(dot,'Đã vẽ chấm điểm mốc Bảng nhiệm vụ');
+  ui.dispatch(canvas,'click',{clientX:dot.clientX+25,clientY:dot.clientY+25,button:0});
+  ui.tick(6);
+  assert.equal(ui.query('#village-panel').open,false,'Chạm lệch 25px ngoài khung 44px không mở Bảng nhiệm vụ');
+  assert.equal(ui.query('[data-world-interact]').hidden,true);
+  const currentDot=ui.dot(idx);
+  assert.ok(currentDot);
+  ui.dispatch(canvas,'click',{clientX:currentDot.clientX+19,clientY:currentDot.clientY+19,button:0});
+  for(let i=0;i<240&&!ui.query('#village-panel').open;i++)ui.tick(1);
+  assert.equal(ui.query('#village-panel').open,true);
+  assert.equal(ui.query('#village-panel').dataset.panel,'tasks');
+});
+
+test('cảnh báo tải lại tranh làng hiện khi ảnh cảnh quan hoặc nhân vật lỗi và ẩn sau khi bấm Tải lại ảnh',async()=>{
+  const art='/assets/cinematic/teal-idle.webp';
+  const saved=fixture({x:10.5,y:10.5});
+  imageStates.set(art,'failed');
+  try{
+    const ui=await mount(saved.storage);
+    ui.tick(2);
+    const alert=ui.query('[data-world-art-alert]');
+    assert.ok(alert,'Có thanh cảnh báo tải lại ảnh làng');
+    assert.equal(alert.hidden,false,'Hiện cảnh báo khi ảnh nhân vật làng không tải được');
+    imageStates.delete(art);
+    ui.click('[data-world-retry]');
+    ui.tick(2);
+    assert.equal(alert.hidden,true,'Ẩn cảnh báo sau khi bấm Tải lại ảnh và ảnh đã sẵn sàng');
+  }finally{
+    imageStates.delete(art);
+  }
+});
+
+test('cảnh báo tải lại tranh Lối dạo hiện khi ảnh nền lỗi và ẩn sau khi bấm Tải lại ảnh',async()=>{
+  const art='/assets/grove/trail.webp';
+  const saved=fixture({x:10.5,y:10.5});
+  imageStates.set(art,'failed');
+  try{
+    const ui=await mount(saved.storage);
+    ui.tick(2);
+    ui.click('.hud-dock [data-target="map"]');
+    ui.click('[data-target="explore"]');
+    ui.tick(2);
+    const alert=ui.query('[data-trail-art-alert]');
+    assert.ok(alert,'Có thanh cảnh báo tải lại ảnh Lối dạo');
+    assert.equal(alert.hidden,false,'Hiện cảnh báo khi ảnh nền Lối dạo không tải được');
+    imageStates.delete(art);
+    ui.click('[data-trail-retry]');
+    ui.tick(2);
+    assert.equal(alert.hidden,true,'Ẩn cảnh báo Lối dạo sau khi bấm Tải lại ảnh');
+  }finally{
+    imageStates.delete(art);
+  }
+});

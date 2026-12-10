@@ -1,0 +1,407 @@
+import assert from 'node:assert/strict';
+import {spawn,spawnSync} from 'node:child_process';
+import {once} from 'node:events';
+import {existsSync} from 'node:fs';
+import {mkdir,mkdtemp,rm,writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {SAVE_KEY} from '../game/storage.js';
+import {serve} from './serve.js';
+
+function findBrowser(){
+  const candidates=[
+    process.env.CHROMIUM_PATH,
+    process.env.CHROME_PATH,
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    process.env.LOCALAPPDATA&&join(process.env.LOCALAPPDATA,'Google','Chrome','Application','chrome.exe'),
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+  ].filter(Boolean);
+  const found=candidates.find(path=>existsSync(path));
+  if(!found)throw new Error('Không tìm thấy Chrome/Chromium/Edge. Đặt biến môi trường CHROMIUM_PATH tới trình duyệt cần chạy.');
+  return found;
+}
+
+function killProcess(proc){
+  if(!proc)return;
+  try{proc.stderr?.destroy();}catch{}
+  if(proc.pid&&proc.exitCode===null){
+    if(process.platform==='win32')spawnSync('taskkill',['/pid',String(proc.pid),'/T','/F'],{stdio:'ignore'});
+    else try{proc.kill('SIGKILL');}catch{}
+  }
+  try{proc.unref();}catch{}
+}
+
+class CDP{
+  constructor(ws){
+    this.ws=ws;this.id=0;this.pending=new Map();this.handlers=new Map();
+    const abortAll=reason=>{
+      for(const [,slot] of this.pending)slot.reject(new Error(reason));
+      this.pending.clear();
+    };
+    ws.addEventListener('close',()=>abortAll('CDP WebSocket đã đóng'));
+    ws.addEventListener('error',()=>abortAll('CDP WebSocket gặp lỗi'));
+    ws.addEventListener('message',event=>{
+      const msg=JSON.parse(event.data);
+      if(msg.id){
+        const slot=this.pending.get(msg.id);
+        if(!slot)return;
+        this.pending.delete(msg.id);
+        if(msg.error)slot.reject(new Error(msg.error.message));
+        else slot.resolve(msg.result);
+      }else if(msg.method){
+        for(const fn of this.handlers.get(msg.method)??[])fn(msg.params);
+      }
+    });
+  }
+  on(method,fn){
+    const list=this.handlers.get(method)??[];
+    list.push(fn);
+    this.handlers.set(method,list);
+    return ()=>{
+      const next=(this.handlers.get(method)??[]).filter(item=>item!==fn);
+      if(next.length)this.handlers.set(method,next);
+      else this.handlers.delete(method);
+    };
+  }
+  onceEvent(method,timeout=12000){
+    return new Promise((resolve,reject)=>{
+      const off=this.on(method,params=>{clearTimeout(timer);off();resolve(params);});
+      const timer=setTimeout(()=>{off();reject(new Error('Hết thời gian chờ sự kiện CDP: '+method));},timeout);
+    });
+  }
+  send(method,params={},timeout=10000){
+    const id=++this.id;
+    return new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>{this.pending.delete(id);reject(new Error('CDP timeout: '+method));},timeout);
+      this.pending.set(id,{
+        resolve:v=>{clearTimeout(timer);resolve(v);},
+        reject:e=>{clearTimeout(timer);reject(e);}
+      });
+      this.ws.send(JSON.stringify({id,method,params}));
+    });
+  }
+  async navigateAndWait(url){
+    const loaded=this.onceEvent('Page.loadEventFired');
+    await this.send('Page.navigate',{url});
+    await loaded;
+  }
+  async reloadAndWait(){
+    const loaded=this.onceEvent('Page.loadEventFired');
+    await this.send('Page.reload',{});
+    await loaded;
+  }
+  async pressKey(key,code,windowsVirtualKeyCode){
+    const base={key,code,windowsVirtualKeyCode,nativeVirtualKeyCode:windowsVirtualKeyCode};
+    await this.send('Input.dispatchKeyEvent',{type:'keyDown',...base});
+    await new Promise(r=>setTimeout(r,60));
+    await this.send('Input.dispatchKeyEvent',{type:'keyUp',...base});
+  }
+  async eval(expression){
+    const {result,exceptionDetails}=await this.send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});
+    if(exceptionDetails)throw new Error(exceptionDetails.exception?.description||exceptionDetails.text||'Lỗi JS trên trang');
+    return result.value;
+  }
+  async waitFor(expression,timeout=12000){
+    const start=Date.now();
+    while(Date.now()-start<timeout){
+      try{
+        const value=await this.eval(expression);
+        if(value)return value;
+      }catch(error){
+        if(!/Execution context was destroyed|Cannot find context/i.test(String(error?.message??error)))throw error;
+      }
+      await new Promise(r=>setTimeout(r,80));
+    }
+    throw new Error('Hết thời gian chờ điều kiện: '+expression);
+  }
+  async setViewport(width,height,mobile=false){
+    await this.send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
+    await new Promise(r=>setTimeout(r,200));
+  }
+  async capture(dir,filename){
+    if(!dir)return;
+    const {data}=await this.send('Page.captureScreenshot',{format:'png'});
+    await writeFile(join(dir,filename),Buffer.from(data,'base64'));
+  }
+}
+
+async function launchBrowser(executablePath,userDataDir){
+  const args=[
+    '--headless=new','--remote-debugging-port=0','--no-first-run','--no-default-browser-check',
+    '--disable-gpu','--disable-extensions','--disable-background-networking','--disable-sync','--mute-audio',
+    `--user-data-dir=${userDataDir}`,'about:blank'
+  ];
+  if(process.platform==='linux')args.push('--no-sandbox','--disable-dev-shm-usage');
+  const proc=spawn(executablePath,args,{stdio:['ignore','ignore','pipe']});
+  let ws;
+  try{
+    const wsUrl=await new Promise((resolve,reject)=>{
+      let stderr='';
+      const timer=setTimeout(()=>reject(new Error('Trình duyệt không mở cổng DevTools trong 15s.\n'+stderr)),15000);
+      proc.stderr.on('data',chunk=>{
+        stderr+=chunk.toString();
+        const match=stderr.match(/DevTools listening on (ws:\/\/\S+)/);
+        if(match){clearTimeout(timer);resolve(match[1]);}
+      });
+      proc.once('exit',code=>{clearTimeout(timer);reject(new Error('Trình duyệt thoát sớm (code '+code+').\n'+stderr));});
+    });
+    proc.stderr.resume();
+    const browserOrigin=new URL(wsUrl).origin.replace(/^ws/,'http');
+    const pages=await (await fetch(browserOrigin+'/json/list')).json();
+    const target=pages.find(item=>item.type==='page'&&item.url==='about:blank')??pages.find(item=>item.type==='page')??await (await fetch(browserOrigin+'/json/new?about:blank',{method:'PUT'})).json();
+    ws=new WebSocket(target.webSocketDebuggerUrl);
+    await new Promise((resolve,reject)=>{
+      ws.addEventListener('open',resolve,{once:true});
+      ws.addEventListener('error',()=>reject(new Error('Không mở được WebSocket tới DevTools target')),{once:true});
+    });
+    return {proc,ws,wsUrl,cdp:new CDP(ws)};
+  }catch(error){
+    try{ws?.close();}catch{}
+    killProcess(proc);
+    throw error;
+  }
+}
+
+const root=fileURLToPath(new URL('../dist/',import.meta.url));
+const screenshotDir=process.env.SMOKE_SCREENSHOT_DIR||'';
+if(screenshotDir)await mkdir(screenshotDir,{recursive:true});
+const profileDir=await mkdtemp(join(tmpdir(),'thien-menh-smoke-'));
+const server=serve({root,port:0});
+const errors=[];
+let browser;
+let step='khởi động máy chủ dist/';
+const trace=name=>{step=name;if(process.env.SMOKE_TRACE)console.error('[smoke]',name);};
+
+try{
+  trace('khởi động máy chủ dist/');
+  if(!server.listening)await once(server,'listening');
+  const origin='http://127.0.0.1:'+server.address().port;
+  const executable=findBrowser();
+  trace('khởi chạy trình duyệt '+executable);
+  browser=await launchBrowser(executable,profileDir);
+  const {cdp}=browser;
+  trace('bật CDP domains');
+  await cdp.send('Page.enable');
+  await cdp.send('Runtime.enable');
+  await cdp.send('Network.enable');
+  await cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+
+  cdp.on('Runtime.exceptionThrown',p=>errors.push('PageError: '+(p.exceptionDetails.exception?.description||p.exceptionDetails.text)));
+  cdp.on('Runtime.consoleAPICalled',p=>{
+    if(p.type==='error')errors.push('ConsoleError: '+p.args.map(a=>a.value??a.description).join(' '));
+  });
+  cdp.on('Network.responseReceived',p=>{
+    if(p.response.url.startsWith(origin+'/')&&p.response.status>=400){
+      errors.push('HTTP '+p.response.status+' '+new URL(p.response.url).pathname);
+    }
+  });
+  cdp.on('Network.loadingFailed',p=>{
+    if(p.errorText&&p.errorText!=='net::ERR_ABORTED')errors.push('NetworkFail: '+p.errorText);
+  });
+
+  trace('mở bản dựng 1366x768 và tạo hồ sơ mới');
+  await cdp.setViewport(1366,768,false);
+  await cdp.navigateAndWait(origin+'/');
+  await cdp.waitFor(`Boolean(document.querySelector('[data-form="create"] [name="name"]'))`);
+  await cdp.eval(`(() => {
+    const input = document.querySelector('[data-form="create"] [name="name"]');
+    input.value = 'Lữ khách kiểm thử';
+    document.querySelector('[data-form="create"] button.primary').click();
+  })()`);
+  await cdp.waitFor(`Boolean(document.querySelector('.village-canvas') && document.querySelector('.hud-dock'))`);
+  await new Promise(r=>setTimeout(r,350));
+  const villageDesktop=await cdp.eval(`({
+    overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
+    overflowY: document.documentElement.scrollHeight > window.innerHeight + 2,
+    artAlertHidden: document.querySelector('[data-world-art-alert]')?.hidden === true,
+    saveName: JSON.parse(localStorage.getItem('${SAVE_KEY}')).profile.name
+  })`);
+  assert.equal(villageDesktop.saveName,'Lữ khách kiểm thử');
+  assert.equal(villageDesktop.overflowX,false,'Làng 1366x768 bị tràn ngang');
+  assert.equal(villageDesktop.overflowY,false,'Làng 1366x768 bị tràn dọc');
+  assert.equal(villageDesktop.artAlertHidden,true,'Cảnh báo lỗi tải ảnh Làng không được hiện khi tài sản hợp lệ');
+  await cdp.capture(screenshotDir,'01-desktop-village.png');
+
+  trace('kiểm tra tương tác bàn phím (WASD, Escape) và hoàn thành mục tiêu');
+  await cdp.pressKey('w','KeyW',87);
+  await cdp.eval(`document.querySelector('.hud-dock [data-target="tasks"]').click()`);
+  await cdp.waitFor(`Boolean(document.querySelector('#village-panel[open] [data-action="add"]'))`);
+  await cdp.eval(`document.querySelector('#village-panel [data-action="add"]').click()`);
+  await cdp.waitFor(`Boolean(document.querySelector('#dialog[open] [data-form="task"] [name="title"]'))`);
+  await cdp.pressKey('Escape','Escape',27);
+  await cdp.waitFor(`!document.querySelector('#dialog')?.open`);
+  await cdp.eval(`document.querySelector('#village-panel [data-action="add"]').click()`);
+  await cdp.waitFor(`Boolean(document.querySelector('#dialog[open] [data-form="task"] [name="title"]'))`);
+  await cdp.eval(`(() => {
+    const form = document.querySelector('#dialog [data-form="task"]');
+    form.querySelector('[name="title"]').value = 'Đọc 10 trang sách';
+    form.requestSubmit();
+  })()`);
+  await cdp.waitFor(`document.querySelector('#village-panel')?.textContent.includes('Đọc 10 trang sách')`);
+  await cdp.eval(`document.querySelector('#village-panel [data-action="complete"]').click()`);
+  await cdp.waitFor(`Boolean(document.querySelector('#village-panel .task-done'))`);
+  await cdp.eval(`document.querySelector('#village-panel [data-action="close-world"]').click()`);
+  await cdp.waitFor(`!document.querySelector('#village-panel')?.open`);
+
+  trace('kiểm tra Thử Kiếm đạo (giải mã nền/quái và hồi chiêu không đổi bản lưu)');
+  const savedBeforeTrial=await cdp.eval(`localStorage.getItem('${SAVE_KEY}')`);
+  await cdp.eval(`document.querySelector('.hud-dock [data-action="character"]').click()`);
+  await cdp.waitFor(`Boolean(document.querySelector('[data-action="profile-tab"][data-id="paths"]'))`);
+  await cdp.eval(`document.querySelector('[data-action="profile-tab"][data-id="paths"]').click()`);
+  await cdp.waitFor(`Boolean(document.querySelector('[data-action="path-trial"][data-id="sword"]'))`);
+  await cdp.eval(`document.querySelector('[data-action="path-trial"][data-id="sword"]').click()`);
+  await cdp.waitFor(`document.querySelector('.grove-combat')?.dataset.art === 'ready'`,15000);
+  await cdp.eval(`document.querySelector('[data-grove-skill="dash"]').click()`);
+  await cdp.waitFor(`/^[1-9]/.test(document.querySelector('[data-grove-skill="dash"] [data-grove-cooldown]')?.textContent?.trim()||'')`);
+  await cdp.capture(screenshotDir,'02-desktop-trial.png');
+  await cdp.eval(`document.querySelector('.arena-utility [data-grove-back]').click()`);
+  await cdp.waitFor(`Boolean(document.querySelector('#village-panel[open]'))`);
+  await cdp.eval(`document.querySelector('#village-panel [data-action="close-world"]').click()`);
+  await cdp.waitFor(`!document.querySelector('#village-panel')?.open`);
+  assert.equal(await cdp.eval(`localStorage.getItem('${SAVE_KEY}')`),savedBeforeTrial,'Thử Kiếm đạo không được sửa bản lưu thật');
+
+  trace('kiểm tra Khám phá (đã ẩn combat-sandbox) và Dạo Thanh Trúc Lâm 1366x768');
+  await cdp.eval(`document.querySelector('.hud-dock [data-target="map"]').click()`);
+  await cdp.waitFor(`Boolean(document.querySelector('.grove-entrance'))`);
+  const hasSandboxLink=await cdp.eval(`Boolean(document.querySelector('a[href*="combat-sandbox"]'))`);
+  assert.equal(hasSandboxLink,false,'Giao diện người chơi không được chứa liên kết combat-sandbox.html');
+  await cdp.eval(`document.querySelector('[data-target="explore"]').click()`);
+  await cdp.waitFor(`Boolean(document.querySelector('[data-explore-canvas]'))`);
+  await new Promise(r=>setTimeout(r,400));
+  const trailDesktop=await cdp.eval(`({
+    overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
+    overflowY: document.documentElement.scrollHeight > window.innerHeight + 2,
+    artAlertHidden: document.querySelector('[data-trail-art-alert]')?.hidden === true
+  })`);
+  assert.equal(trailDesktop.overflowX,false,'Lối dạo 1366x768 bị tràn ngang');
+  assert.equal(trailDesktop.overflowY,false,'Lối dạo 1366x768 bị tràn dọc cắt dòng hướng dẫn');
+  assert.equal(trailDesktop.artAlertHidden,true,'Cảnh báo lỗi tải ảnh Lối dạo không được hiện khi tài sản hợp lệ');
+  await cdp.capture(screenshotDir,'03-desktop-trail.png');
+
+  trace('kiểm tra Cài đặt (gọn trong khung thẻ, chỉ hiện mốc backup có dữ liệu)');
+  await cdp.eval(`document.querySelector('.trail-dock [data-target="home"]').click()`);
+  await cdp.waitFor(`Boolean(document.querySelector('.hud-dock [data-target="settings"]'))`);
+  await cdp.eval(`document.querySelector('.hud-dock [data-target="settings"]').click()`);
+  await cdp.waitFor(`Boolean(document.querySelector('.backup-archive'))`);
+  const settingsCheck=await cdp.eval(`(() => {
+    const card = document.querySelector('main section.panel.block');
+    const buttons = [...document.querySelectorAll('main button[data-action$="-backup"], main button[data-action="export"], main button[data-action="import"], main button[data-action="previous"]')];
+    const orphan = buttons.some(btn => !card.contains(btn));
+    const oldBackupCount = document.querySelectorAll('main button[data-action$="-backup"]').length;
+    return {orphan, oldBackupCount};
+  })()`);
+  assert.equal(settingsCheck.orphan,false,'Có nút sao lưu nằm ngoài khung thẻ Cài đặt');
+  assert.equal(settingsCheck.oldBackupCount,0,'Hồ sơ mới không được hiển thị các nút sao lưu bản cũ rỗng');
+  await cdp.capture(screenshotDir,'04-desktop-settings.png');
+
+  trace('kiểm tra Mobile 390x844 (Làng, Biểu mẫu 1 cột, Lối dạo) & 375x667 & 320x720');
+  await cdp.setViewport(390,844,true);
+  await cdp.eval(`document.querySelector('nav [data-target="home"]').click()`);
+  await cdp.waitFor(`Boolean(document.querySelector('.village-canvas'))`);
+  await new Promise(r=>setTimeout(r,300));
+  const villageMobile=await cdp.eval(`(() => {
+    const dockButtons = [...document.querySelectorAll('.hud-dock button')].map(b => b.getBoundingClientRect());
+    return {
+      overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
+      overflowY: document.documentElement.scrollHeight > window.innerHeight + 2,
+      count: dockButtons.length,
+      allVisible: dockButtons.every(r => r.left >= 0 && r.right <= window.innerWidth + 1 && r.bottom <= window.innerHeight + 1 && r.width >= 44 && r.height >= 44)
+    };
+  })()`);
+  assert.equal(villageMobile.overflowX,false,'Làng 390x844 bị tràn ngang');
+  assert.equal(villageMobile.overflowY,false,'Làng 390x844 bị tràn dọc');
+  assert.equal(villageMobile.count,7);
+  assert.equal(villageMobile.allVisible,true,'Thanh dock 7 nút ở Làng 390x844 bị cắt hoặc nhỏ hơn 44x44px');
+  await cdp.capture(screenshotDir,'05-mobile-village.png');
+
+  await cdp.setViewport(375,667,true);
+  const villageShort=await cdp.eval(`(() => {
+    const dockButtons = [...document.querySelectorAll('.hud-dock button')].map(b => b.getBoundingClientRect());
+    return {
+      overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
+      allSized: dockButtons.every(r => r.width >= 44 && r.height >= 44)
+    };
+  })()`);
+  assert.equal(villageShort.overflowX,false,'Làng 375x667 bị tràn ngang');
+  assert.equal(villageShort.allSized,true,'Nút dock Làng 375x667 nhỏ hơn 44x44px');
+
+  await cdp.setViewport(390,844,true);
+  await cdp.eval(`document.querySelector('.hud-dock [data-target="tasks"]').click()`);
+  await cdp.waitFor(`Boolean(document.querySelector('#village-panel[open] [data-action="add"]'))`);
+  await cdp.eval(`document.querySelector('#village-panel [data-action="add"]').click()`);
+  await cdp.waitFor(`Boolean(document.querySelector('#dialog[open] .form-grid'))`);
+  const formMobile=await cdp.eval(`(() => {
+    const grid = document.querySelector('#dialog .form-grid');
+    const cols = getComputedStyle(grid).gridTemplateColumns.trim().split(/\\s+/).length;
+    return {cols, overflowX: document.documentElement.scrollWidth > window.innerWidth + 1};
+  })()`);
+  assert.equal(formMobile.cols,1,'Form tạo mục tiêu 390x844 phải xếp 1 cột');
+  assert.equal(formMobile.overflowX,false,'Form tạo mục tiêu 390x844 bị tràn ngang');
+  await cdp.capture(screenshotDir,'06-mobile-form.png');
+
+  await cdp.setViewport(320,720,true);
+  const formNarrow=await cdp.eval(`(() => {
+    const grid = document.querySelector('#dialog .form-grid');
+    const cols = getComputedStyle(grid).gridTemplateColumns.trim().split(/\\s+/).length;
+    return {cols, overflowX: document.documentElement.scrollWidth > window.innerWidth + 1};
+  })()`);
+  assert.equal(formNarrow.cols,1,'Form tạo mục tiêu 320x720 phải xếp 1 cột');
+  assert.equal(formNarrow.overflowX,false,'Form tạo mục tiêu 320x720 bị tràn ngang');
+
+  await cdp.setViewport(390,844,true);
+  await cdp.eval(`document.querySelector('#dialog [data-action="close"]').click(); document.querySelector('#village-panel [data-action="close-world"]').click();`);
+  await cdp.waitFor(`!document.querySelector('#dialog')?.open && !document.querySelector('#village-panel')?.open`);
+
+  await cdp.eval(`document.querySelector('.hud-dock [data-target="map"]').click()`);
+  await cdp.waitFor(`Boolean(document.querySelector('[data-target="explore"]'))`);
+  await cdp.eval(`document.querySelector('[data-target="explore"]').click()`);
+  await cdp.waitFor(`Boolean(document.querySelector('[data-explore-canvas]'))`);
+  await new Promise(r=>setTimeout(r,300));
+  const trailMobile=await cdp.eval(`(() => {
+    const h1 = document.querySelector('.trail-map-head h1').getBoundingClientRect();
+    return {
+      overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
+      overflowY: document.documentElement.scrollHeight > window.innerHeight + 2,
+      titleInside: h1.right <= window.innerWidth + 1,
+      artAlertHidden: document.querySelector('[data-trail-art-alert]')?.hidden === true
+    };
+  })()`);
+  assert.equal(trailMobile.overflowX,false,'Lối dạo 390x844 bị tràn ngang');
+  assert.equal(trailMobile.overflowY,false,'Lối dạo 390x844 bị tràn dọc');
+  assert.equal(trailMobile.titleInside,true,'Tiêu đề Thanh Trúc Lâm bị cắt mép phải trên 390x844');
+  assert.equal(trailMobile.artAlertHidden,true,'Cảnh báo lỗi tải ảnh Lối dạo mobile không được hiện khi tài sản hợp lệ');
+  await cdp.capture(screenshotDir,'07-mobile-trail.png');
+
+  trace('tải lại trang và xác minh bảo toàn dữ liệu');
+  await cdp.setViewport(1366,768,false);
+  await cdp.reloadAndWait();
+  await cdp.waitFor(`Boolean(document.querySelector('.hud-profile'))`);
+  const afterReload=await cdp.eval(`({
+    name: JSON.parse(localStorage.getItem('${SAVE_KEY}')).profile.name,
+    raw: localStorage.getItem('${SAVE_KEY}')
+  })`);
+  assert.equal(afterReload.name,'Lữ khách kiểm thử');
+  assert.equal(afterReload.raw,savedBeforeTrial);
+  assert.deepEqual(errors,[],'Phát hiện lỗi console/HTTP: '+errors.join('; '));
+
+  const info=await (await fetch(new URL(browser.wsUrl).origin.replace(/^ws/,'http')+'/json/version')).json();
+  console.log('Browser Smoke PASS (%s) · 1366x768, 390x844, 375x667 & 320x720 · Làng, Bàn phím, Sổ, Thử Kiếm đạo, Lối dạo, Cài đặt và tải lại đều đạt (0 lỗi).',info.Browser);
+}catch(error){
+  throw new Error('Smoke test lỗi ở bước: '+step+(errors.length?'\n'+errors.join('\n'):''),{cause:error});
+}finally{
+  try{await browser?.cdp?.send('Browser.close',{},2000);}catch{}
+  try{browser?.ws?.close();}catch{}
+  killProcess(browser?.proc);
+  server.closeAllConnections?.();
+  await new Promise(resolve=>server.close(()=>resolve()));
+  await new Promise(r=>setTimeout(r,200));
+  await rm(profileDir,{recursive:true,force:true}).catch(()=>{});
+}

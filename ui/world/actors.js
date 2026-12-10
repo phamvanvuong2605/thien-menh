@@ -37,8 +37,8 @@ export function combatMovementArt(style,outfit){
 }
 export function loadActors(style,outfit){
   const name=heroes[style];
-  if(style===0&&outfit==='swordrobe')combatMovementArt(style,outfit);
-  else{
+  const required=combatMovementArt(style,outfit);
+  if(!(style===0&&outfit==='swordrobe')){
     for(const pose of ['idle','back','meditate','walk-a','walk-b'])heroImage(name,pose,outfit);
     for(const pose of ['walk','run','greet'])heroImage(name,pose,outfit,true);
   }
@@ -46,6 +46,7 @@ export function loadActors(style,outfit){
     cinematic(npc);
     atlas(npc,'routine');
   }
+  return required;
 }
 export function strideFrame(progress){
   const revolution=progress/cycle;

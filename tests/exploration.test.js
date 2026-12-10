@@ -81,6 +81,33 @@ test('An và Lâm có chuyện riêng, lời chào lần sau, cảnh giới và 
     assert.match(residentGreeting({...met,realm:{id:'qi'}},id),/Luyện Khí/);
     assert.match(residentGreeting({...met,grants:{test:{type:'milestone',xp:10}}},id),/cột mốc|dài hơi/);
   }
+  const older='2026-11-20T08:00:00.000Z',newer='2026-11-26T08:00:00.000Z';
+  const base=apply(traveler(),{type:'meetResident',id:'elder'},date).state;
+  const elderStory={
+    ...base,
+    realm:{id:'qi',at:newer,insight:'harmony',foundation:{tuvi:150,goals:4,minutes:0}},
+    chronicle:{
+      ...base.chronicle,
+      events:{bridgeguide:{node:'spoken',trail:[{node:'talk',choice:'listen',at:older}]}},
+      npcs:{elder:{first:older,moments:{'bridge-lesson':older,'steward-current':newer}}}
+    }
+  };
+  assert.match(residentGreeting(elderStory,'elder'),/ruộng mới gieo/);
+  const elderBridge={
+    ...base,
+    chronicle:{
+      ...base.chronicle,
+      events:{bridgeguide:{node:'spoken',trail:[{node:'talk',choice:'listen',at:newer}]}},
+      npcs:{elder:{first:older,moments:{'water-record':older,'bridge-lesson':newer}}}
+    }
+  };
+  assert.match(residentGreeting(elderBridge,'elder'),/ghế đá/);
+  const sharedOrder={
+    ...base,
+    realm:{id:'qi',at:'2026-11-20T08:00:00.000Z',insight:'harmony',foundation:{tuvi:150,goals:4,minutes:0}},
+    grants:{m1:{type:'milestone',day:'2026-11-25',xp:20,stone:0,spirit:0,field:'Học tập',small:false,milestone:10}}
+  };
+  assert.match(residentGreeting(sharedOrder,'elder'),/cột mốc/);
 });
 
 const focusAction=(state,type,options={},at=date)=>apply(state,{type,client:'focus-tab',...options},at,()=> 'exploration-focus').state;
@@ -224,4 +251,33 @@ test('đường thử sức dùng lượt Tinh Anh, bảo toàn bằng chứng v
   const missing=structuredClone(s);
   delete missing.grants['grove:elite'];
   assert.throws(()=>decode(JSON.stringify(missing)),/không hợp lệ/);
+});
+
+test('lời chào Trưởng làng An chọn sự kiện mới nhất giữa bridgeguide và cứu sói',()=>{
+  const base=traveler();
+  const wolfLater={
+    ...base,
+    chronicle:{
+      places:{oldpage:'2026-11-23T08:00:00.000Z',injured:'2026-11-24T08:00:00.000Z'},
+      events:{
+        oldpage:{node:'copied',trail:[{node:'start',choice:'copy',at:'2026-11-23T08:05:00.000Z'}]},
+        bridgeguide:{node:'spoken',trail:[{node:'start',choice:'speak',at:'2026-11-23T08:10:00.000Z'}]},
+        injured:{node:'aided',trail:[{node:'start',choice:'aid',at:'2026-11-24T09:00:00.000Z'}]}
+      },
+      npcs:{elder:{first:'2026-11-23T08:10:00.000Z',moments:{'bridge-lesson':'2026-11-23T08:10:00.000Z'}}}
+    }
+  };
+  assert.match(residentGreeting(wolfLater,'elder'),/vết chân con sói/);
+  const bridgeLater={
+    ...base,
+    chronicle:{
+      places:{injured:'2026-11-23T08:00:00.000Z'},
+      events:{
+        injured:{node:'aided',trail:[{node:'start',choice:'aid',at:'2026-11-23T08:05:00.000Z'}]},
+        bridgeguide:{node:'spoken',trail:[{node:'start',choice:'speak',at:'2026-11-24T09:00:00.000Z'}]}
+      },
+      npcs:{elder:{first:'2026-11-24T09:00:00.000Z',moments:{'bridge-lesson':'2026-11-24T09:00:00.000Z'}}}
+    }
+  };
+  assert.match(residentGreeting(bridgeLater,'elder'),/ghế đá/);
 });

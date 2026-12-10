@@ -7,9 +7,8 @@ import {drawEncounter} from './encounter-art.js';
 
 const mapImage=()=>picture('/assets/grove/trail.webp');
 export function warmTrail({style,outfit}){
-  mapImage();
-  loadActors(style,outfit);
-  for(const prop of trailProps)scenery(prop.art);
+  const required=[mapImage(),...trailProps.map(prop=>scenery(prop.art)),...loadActors(style,outfit)];
+  return [...new Set(required)];
 }
 
 function waterLight(ctx,clock,animated){

@@ -1,5 +1,5 @@
 import {learnedPath,pathProof} from '../game/cultivation-paths.js';
-import {cultivationTracks,groveEncounters} from '../game/content.js';
+import {avatars,cultivationTracks,explorationPlaces,groveEncounters} from '../game/content.js';
 import {pathLesson} from './cultivation-paths.js';
 import {grovePractice} from '../game/grove-ledger.js';
 import {explorationAtlas,groveAtlas,locateTraveler} from './exploration-map.js';
@@ -8,7 +8,6 @@ import {returnedHermit} from '../game/relationships.js';
 import {explorationGuest} from './world/layout.js';
 import {encounterDialog,quietDialog,trailVitals,visibleSpots} from './exploration.js';
 import {chronicleOf,eventRecord,pendingWith} from '../game/exploration.js';
-import {explorationPlaces} from '../game/content.js';
 import {mountGroveWalk} from './grove/walk.js';
 import {realmRank} from '../game/realms.js';
 import {realmReel,realmRite} from './realms.js';
@@ -22,13 +21,12 @@ import {clockText,updateFocusPreview} from './cultivation.js';
 import {journeyTabs} from './journey.js';
 import {enteredAmount,inHours,planDetails} from './journey-plans.js';
 import {groupForm,restForm,taskFormValues,updateTaskForm} from './journey-forms.js';
-import {current,horizons,modeOf,mondayOf,shiftDay} from '../game/tasks.js';
+import {current,horizons,modeOf,mondayOf,shiftDay,today} from '../game/tasks.js';
 import {outfitFits,outfitOf,positionIdentity} from '../game/identity.js';
 import {profileSelection} from './profile.js';
 import {climate} from './world/climate.js';
 import {apply,fresh} from '../game/engine.js';
 import {LEGACY_BACKUP,PRE_COMBAT_BACKUP,PRE_DAO_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PATHS_BACKUP,PRE_PLANS_BACKUP,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
-import {today} from '../game/tasks.js';
 import {characterPanel,esc,renderView,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
 import {PREF_KEY,normalizePrefs,readPrefs} from './preferences.js';
@@ -36,7 +34,6 @@ import {actionEffects,animateMeters,applyGraphics,chestContent,evolutionNotice,p
 
 import {createVillage,readPosition} from './world/scene.js';
 import {inWorldPanel,panelMarkup,placeMarkup} from './world/panels.js';
-import {avatars} from '../game/content.js';
 
 const main=document.querySelector('#main');
 const dialog=document.querySelector('#dialog');
@@ -106,7 +103,13 @@ function render() {
   main.removeAttribute('data-enter');
   const transitioning=animationScreen!==view;
   animationScreen=view;
-  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?renderView(screen,state,{prefs,journeyTab,focusUI,planning,bagFilters,pathTrial}):welcome();
+  const backupKeys={
+    'legacy-backup':LEGACY_BACKUP,'grove-backup':PRE_GROVE_BACKUP,'plans-backup':PRE_PLANS_BACKUP,
+    'exploration-backup':PRE_EXPLORATION_BACKUP,'combat-backup':PRE_COMBAT_BACKUP,'destiny-backup':PRE_DESTINY_BACKUP,
+    'equipment-backup':PRE_EQUIPMENT_BACKUP,'dao-backup':PRE_DAO_BACKUP,'paths-backup':PRE_PATHS_BACKUP
+  };
+  const backups=screen==='settings'?Object.entries(backupKeys).filter(([,key])=>localStorage.getItem(key)!==null).map(([action])=>action):undefined;
+  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?renderView(screen,state,{prefs,journeyTab,focusUI,planning,bagFilters,pathTrial,backups}):welcome();
   setWorldTime(new Date(),prefs);
   if(realmRitual&&(view!=='home'||failed||state.realm?.at!==realmRitual.at))realmRitual=null;
   if (view==='home'&&!failed) {

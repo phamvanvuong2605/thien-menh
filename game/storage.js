@@ -123,13 +123,17 @@ export function write(storage,state) {
     let v;
     try {v=JSON.parse(raw)?.version;} catch {}
     // The upgrade remains in memory until a save succeeds. Keep one legacy snapshot for rollback.
-    if(v===1&&state.version===2)storage.setItem(LEGACY_BACKUP,raw);
+    if(v===1&&state.version===2){
+      try{storage.setItem(LEGACY_BACKUP,raw);}
+      catch(error){if(error.name!=='QuotaExceededError')throw error;}
+    }
   }
   if(raw!==null&&state.groveBattle&&storage.getItem(PRE_GROVE_BACKUP)===null){
     let before;
     try {before=decode(raw);} catch {}
     if(before&&!before.groveBattle&&!Object.hasOwn(before.grants,'grove:wolf')&&!Object.hasOwn(before.grants,'grove:wraith')){
-      storage.setItem(PRE_GROVE_BACKUP,raw);
+      try{storage.setItem(PRE_GROVE_BACKUP,raw);}
+      catch(error){if(error.name!=='QuotaExceededError')throw error;}
     }
   }
   if(raw!==null&&hasPlanning(state)&&storage.getItem(PRE_PLANS_BACKUP)===null){

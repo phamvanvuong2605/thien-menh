@@ -2,6 +2,7 @@ import {direction,metric,vector} from '../../game/grove-map.js';
 import {trailEntry,trailWaypoints} from '../../game/trail-layout.js';
 import {clearTrailLine,routeTrail,stepTrail,walkableTrail} from '../../game/trail-movement.js';
 import {between,movementFrame,villageStep} from '../world/movement.js';
+import {imageStatus,retryPictures} from '../world/artwork.js';
 import {groveCamera} from './paint.js';
 import {drawTrail,warmTrail} from './trail-paint.js';
 
@@ -23,10 +24,12 @@ export function mountGroveWalk(root,{position,appearance,spots,meditating,blocke
   const interact=root.querySelector('[data-explore-interact]');
   const caption=interact.querySelector('span');
   const sign=root.querySelector('[data-explore-direction]');
+  const artAlert=root.querySelector('[data-trail-art-alert]'),artRetry=root.querySelector('[data-trail-retry]');
   const hero={...(walkableTrail(position)?position:trailEntry),face:{x:1,y:-1},gait:0,move:false,running:false,meditating};
   const keys=new Set(),touches=new Map(),events=new AbortController();
   let last=null,carry=0,clock=0,raf,camera,previous={x:hero.x,y:hero.y},follow=previous;
   let path=[],approach,nearby,busy=false;
+  let pictures=[],artChecked=false,artStarted;
   const listen=(node,event,fn)=>node.addEventListener(event,fn,{signal:events.signal});
   const close=spot=>metric(spot,hero)<radius&&clearTrailLine(hero,spot);
   const nearest=()=>spots.filter(close).sort((a,b)=>metric(a,hero)-metric(b,hero))[0];
@@ -56,6 +59,12 @@ export function mountGroveWalk(root,{position,appearance,spots,meditating,blocke
   listen(window,'blur',reset);
   listen(document,'visibilitychange',reset);
   listen(interact,'click',()=>void inspect());
+  if(artRetry)listen(artRetry,'click',()=>{
+    retryPictures(pictures.filter(img=>imageStatus(img)!=='ready'));
+    pictures=warmTrail(appearance);
+    artChecked=false;artStarted=undefined;
+    if(artAlert)artAlert.hidden=true;
+  });
   listen(root,'pointerdown',event=>{
     if(paused()||event.button!==0)return;
     const way=event.target.closest('[data-explore-dir]')?.dataset.exploreDir;
@@ -100,6 +109,12 @@ export function mountGroveWalk(root,{position,appearance,spots,meditating,blocke
     if(timing.reset)reset();
     if(paused())clear();
     else{
+      if(!artChecked&&pictures.length){
+        artStarted??=now;
+        const states=pictures.map(imageStatus);
+        if(states.every(s=>s==='ready')){artChecked=true;if(artAlert)artAlert.hidden=true;}
+        else if(states.includes('failed')||now-artStarted>=15000){if(artAlert)artAlert.hidden=false;}
+      }
       clock+=timing.dt;
       const held=new Set([...touches.values(),...[...keys].map(key=>bindings[key]).filter(Boolean)]);
       let x=0,y=0;
@@ -138,7 +153,7 @@ export function mountGroveWalk(root,{position,appearance,spots,meditating,blocke
     }
     raf=requestAnimationFrame(frame);
   }
-  warmTrail(appearance);
+  pictures=warmTrail(appearance);
   raf=requestAnimationFrame(frame);
   return {update(next,focus){spots=next;hero.meditating=focus;},destroy(){events.abort();cancelAnimationFrame(raf);}};
 }

@@ -2,7 +2,7 @@
 
 ## Kiến trúc hiện tại
 
-Ứng dụng web JavaScript thuần. `game/` chứa nội dung, giao dịch và công thức. `ui/` chứa DOM, Canvas và điều khiển. Tài sản do `assets/` quản lý. `npm run build` đồng bộ code và tài sản vào `dist/`. Tiến trình v2 lưu cục bộ, có bản sao trước các lần nâng cấp quan trọng. Bản phát hành dùng Sites và duy trì cùng địa chỉ trò chơi.
+Ứng dụng web JavaScript thuần. `game/` chứa nội dung, giao dịch và công thức. `ui/` chứa DOM, Canvas và điều khiển. Tài sản do `assets/` quản lý. `npm run build` làm sạch và đồng bộ mã nguồn cùng tài sản vào `dist/`, đi kèm `npm run check:build` kiểm tra toàn vẹn đường dẫn và nội dung `source ↔ dist`, `npm run test:smoke` kiểm thử trình duyệt thật tự động qua Chromium CDP ở các kích thước desktop/mobile, và CI tự động trên `.github/workflows/ci.yml`. Tiến trình v2 lưu cục bộ, có bản sao trước các lần nâng cấp quan trọng. Bản phát hành dùng Sites và duy trì cùng địa chỉ trò chơi.
 
 ## Hệ thống đang hoạt động
 

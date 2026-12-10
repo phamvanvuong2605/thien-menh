@@ -4,6 +4,7 @@ import {drawRiverBed,riverPath} from './water.js';
 import {cinematic,ready} from './artwork.js';
 
 const materialNames=['vista','moss-quilt','stone-quilt','water-quilt','cliff'];
+export const terrainArt=()=>[...materialNames,'bridge'].map(cinematic);
 const X=-1344,Y=-360,W=2688,H=1690;
 let baked,bakedSources=-1;
 function polygon(ctx,points){

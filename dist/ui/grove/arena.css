@@ -55,7 +55,8 @@
 .arena-slot kbd,.arena-slot .arena-cost{position:absolute;z-index:1;padding:0 .19rem;border-radius:3px;background:#15271de8;font:.65rem/1.24 system-ui;color:#f2dfad}
 .arena-slot kbd{left:.16rem;bottom:.14rem}
 .arena-slot .arena-cost{display:block;right:.12rem;top:.13rem;color:#c7ead2}
-.arena-slot [data-grove-cooldown]{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff3d5;text-shadow:0 1px 3px #000;font-size:.78rem;font-weight:650}
+.arena-slot [data-grove-cooldown]{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff3d5;text-shadow:0 1px 3px #000;font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums}
+.arena-slot [data-grove-cooldown]:not(:empty){min-width:1.4rem;padding:.06rem .34rem;border-radius:999px;background:#0b1713e8;border:1px solid #d7b87d88;line-height:1.15;text-align:center;box-shadow:0 2px 6px #00000099}
 .grove-combat .arena-skills .arena-empty{background:#14241ddb;border:1px dashed #a9996660;color:#a09471}
 .grove-combat .arena-empty .glyph{opacity:.43;width:43%;height:43%}
 .grove-combat .arena-touch{bottom:6rem;left:max(.46rem,env(safe-area-inset-left));z-index:2}

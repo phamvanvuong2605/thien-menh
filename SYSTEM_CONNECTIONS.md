@@ -33,3 +33,9 @@ Công pháp, các đạo tu luyện và nghề nghiệp có thể dùng điều 
 - Kết quả ba kỳ ngộ được đọc tiếp qua cùng ID. Lời ước hoặc chuyện người sửa máng kết hợp với dấu chân bên suối và một dấu trưởng thành để An mở cuộc trao đổi. Phiến đá dùng lối dạo 0.3.4a.
 - Nhánh đọc và nhánh thử sức tạo hai nút kết quả của cùng kỳ ngộ. `game/inheritance.js` đọc phần thưởng từ nút đã ghi. Hộ Thể dùng thông số Thủy Tức qua `character`. Tiến độ chiến đấu và điều tra cùng phản ánh trong Thiên Địa Ký.
 - `game/grove-threat.js` mô tả vùng báo đòn chung cho AI, tự chiến và Canvas. Sổ thưởng kiểm tra đối thủ thuộc đúng lượt trước khi ghi. ID vật phẩm, cảnh giới và nhiệm vụ tiếp tục dùng định dạng bản lưu v2.
+
+## 0.4.1 & M0 · Ổn định giao diện, thoại NPC và kiểm chứng bản dựng
+
+- `game/relationships.js` chọn lời chào cư dân theo mốc thời gian sự kiện gần nhất, giữ lời chào gắn mạch chuyện trên lời chào chung theo cảnh giới/cột mốc.
+- `game/exploration.js` chặn dùng Lá Ngưng Lộ khi `state.groveBattle` đang mở thay vì xóa phiên chiến đấu; `game/storage.js` bắt `QuotaExceededError` nhất quán cho mọi khóa sao lưu phụ.
+- `tools/build.js` làm sạch `dist/` trước khi đồng bộ; `tools/check-build.js` và `tools/browser-smoke.mjs` kiểm chứng đường dẫn và luồng trình duyệt thật trên Chromium ở `1366×768` và `390×844`.
