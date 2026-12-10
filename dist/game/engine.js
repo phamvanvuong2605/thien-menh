@@ -10,6 +10,7 @@ import {acquireEquipment,equipItem} from './equipment.js';
 import {totals} from './economy.js';
 import {applyFocus,focusActions} from './focus.js';
 import {isJourneyAction,journeyAction} from './journey.js';
+import {today} from './tasks.js';
 import {encounter,turn} from './combat.js';
 import {afterAction,applyTuHanh,isTuHanhAction} from './tu-hanh.js';
 
@@ -27,6 +28,16 @@ export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
   if (!s.profile && type!=='create') throw Error('Hãy tạo nhân vật trước.');
   if(isJourneyAction(type)){
     message=journeyAction(s,action,d,id);
+    const day=today(d),hour=d.getHours();
+    for(const [k,grant] of Object.entries(s.grants)){
+      if(!['task','milestone'].includes(grant.type))continue;
+      if(Object.hasOwn(original.grants,k)){
+        const prev=original.grants[k];
+        if(prev.hour!==undefined&&grant.day===prev.day)grant.hour=prev.hour;
+      }else if(!s.noHours&&grant.day===day){
+        grant.hour=hour;
+      }
+    }
     if(['complete','undo','step','undoWork'].includes(type)){
       const before=totals(original),after=totals(s);
       const changes=[['xp','EXP'],['stone','linh thạch'],['spirit','linh lực']].map(([key,label])=>{
@@ -92,6 +103,14 @@ export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
       break;
     case 'sound':
       s.muted=!s.muted;
+      break;
+    case 'hours-toggle':
+      s.noHours=!s.noHours;
+      message=s.noHours?'Đã tạm dừng ghi giờ hoàn thành.':'Đã ghi giờ hoàn thành trở lại.';
+      break;
+    case 'hours-forget':
+      for(const grant of Object.values(s.grants))delete grant.hour;
+      message='Đã xoá giờ hoàn thành đã ghi.';
       break;
     default:
       throw Error('Thao tác không hợp lệ.');

@@ -110,12 +110,13 @@ function confirm(s,t,action){
   let applied=0;
   if(t.linked?.minutes)applied=advanceFocusTask(s,t.linked,whole,dayDate(t.linked.day),t.id);
   const next=totals(s);
-  const day=today(new Date(t.finished));
+  const finished=new Date(t.finished);
+  const day=today(finished);
   const freeMinutes=whole-applied;
   const reward=focusReward(s,freeMinutes,day);
   const priorTuvi=t.method==='guide'?methodTuvi(s):0;
   s.seconds+=seconds;
-  s.grants[id]={type:'focus',day,seconds,minutes:whole,freeMinutes,applied,extra,
+  s.grants[id]={type:'focus',day,...(s.noHours?{}:{hour:finished.getHours()}),seconds,minutes:whole,freeMinutes,applied,extra,
     ...(t.method?{method:t.method}:{}),
     mode:t.mode,stone:0,...reward,linkedXp:next.xp-before.xp,linkedSpirit:next.spirit-before.spirit,linkedStone:next.stone-before.stone,
     ...(t.linked?{task:t.linked.id,taskTitle:t.linked.title,timeTask:t.linked.minutes}:{})};

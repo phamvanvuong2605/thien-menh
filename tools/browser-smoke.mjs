@@ -495,7 +495,109 @@ try{
   await runLampLoop(1920,1080);
   await runLampLoop(1366,768);
 
-  console.log('Browser Smoke PASS (%s) · M0 (1366x768, 390x844, 375x667, 320x720) & M1 Vòng Ngọn Đèn (1920x1080, 1366x768) đều đạt (0 lỗi).',info.Browser);
+  async function runHoursLoop(){
+    const hoursProfile=await mkdtemp(join(tmpdir(),'thien-menh-m15-hours-'));
+    const hoursServer=serve({root,port:4176});
+    const hoursErrors=[];
+    let hoursBrowser;
+    try{
+      trace('M1.5 Ghi giờ hoàn thành (1920x1080, hồ sơ sạch, cổng 4176)');
+      if(!hoursServer.listening)await once(hoursServer,'listening');
+      const hoursOrigin='http://127.0.0.1:4176';
+      hoursBrowser=await launchBrowser(executable,hoursProfile);
+      const {cdp:m15}=hoursBrowser;
+      await m15.send('Page.enable');
+      await m15.send('Runtime.enable');
+      await m15.send('Network.enable');
+      m15.on('Runtime.exceptionThrown',p=>hoursErrors.push('PageError: '+(p.exceptionDetails.exception?.description||p.exceptionDetails.text)));
+      m15.on('Runtime.consoleAPICalled',p=>{
+        if(p.type==='error')hoursErrors.push('ConsoleError: '+p.args.map(a=>a.value??a.description).join(' '));
+      });
+      m15.on('Network.responseReceived',p=>{
+        if(p.response.url.startsWith(hoursOrigin+'/')&&p.response.status>=400){
+          hoursErrors.push('HTTP '+p.response.status+' '+new URL(p.response.url).pathname);
+        }
+      });
+      m15.on('Network.loadingFailed',p=>{
+        if(p.errorText&&p.errorText!=='net::ERR_ABORTED')hoursErrors.push('NetworkFail: '+p.errorText);
+      });
+
+      await m15.setViewport(1920,1080,false);
+      await m15.navigateAndWait(hoursOrigin+'/');
+      await m15.waitFor(`Boolean(document.querySelector('[data-form="create"] [name="name"]'))`);
+      await m15.eval(`(() => {
+        const input = document.querySelector('[data-form="create"] [name="name"]');
+        input.value = 'Lữ khách Giờ';
+        document.querySelector('[data-form="create"] button.primary').click();
+      })()`);
+      await m15.waitFor(`Boolean(document.querySelector('.village-canvas') && document.querySelector('#quick-title'))`);
+      await m15.eval(`document.querySelector('#quick-title').focus()`);
+      await m15.send('Input.insertText',{text:'Đọc 15 trang sách'});
+      await m15.pressKey('Enter','Enter',13);
+      await m15.waitFor(`document.querySelector('.hud-quest-button')?.textContent?.includes('Đọc 15 trang sách')`);
+      await m15.eval(`document.querySelector('.hud-quest-button').click()`);
+      await m15.waitFor(`Object.values(JSON.parse(localStorage.getItem('${SAVE_KEY}')||'{}').grants||{}).some(g => g.type === 'task')`);
+      await m15.waitFor(`Boolean(document.querySelector('#dialog[open] #chapter-title'))`,6000);
+      await m15.eval(`document.querySelector('#dialog [data-action="close"]').click()`);
+      await m15.waitFor(`!document.querySelector('#dialog')?.open`);
+
+      const recorded=await m15.eval(`(() => {
+        const save = JSON.parse(localStorage.getItem('${SAVE_KEY}'));
+        const tasks = Object.values(save.grants).filter(g => g.type === 'task');
+        const totalXp = Object.values(save.grants).reduce((sum, g) => sum + (g.xp || 0), 0);
+        return {hour: tasks[0]?.hour, totalXp};
+      })()`);
+      assert.equal(Number.isInteger(recorded.hour)&&recorded.hour>=0&&recorded.hour<=23,true,'Grant mới phải có hour là số nguyên 0-23');
+
+      await m15.eval(`document.querySelector('.hud-dock [data-target="settings"]').click()`);
+      await m15.waitFor(`document.querySelector('main section.panel.block')?.textContent?.includes('Giờ hoàn thành')`);
+      await m15.capture(screenshotDir,'m15-1920x1080-settings.png');
+
+      const beforeForget=await m15.eval(`(() => {
+        const card = document.querySelector('main section.panel.block');
+        return {
+          text: card?.textContent || '',
+          hasForget: Boolean(card?.querySelector('[data-action="hours-forget"]'))
+        };
+      })()`);
+      assert.match(beforeForget.text,/Giờ hoàn thành[\s\S]*Đã ghi 1 lần\./);
+      assert.equal(beforeForget.hasForget,true,'Nút Xoá giờ đã ghi phải hiện khi N = 1');
+
+      await m15.eval(`document.querySelector('[data-action="hours-forget"]').click()`);
+      await m15.waitFor(`Boolean(document.querySelector('#dialog[open] [data-form="hours-forget"]'))`);
+      const modalText=await m15.eval(`document.querySelector('#dialog[open]')?.textContent || ''`);
+      assert.ok(modalText.includes('Xoá giờ của 1 lần hoàn thành? Việc đã làm, EXP và mọi thứ khác vẫn giữ nguyên.'));
+      await m15.eval(`document.querySelector('#dialog [data-form="hours-forget"] button.primary').click()`);
+      await m15.waitFor(`!document.querySelector('#dialog')?.open`);
+      await m15.waitFor(`document.querySelector('main section.panel.block')?.textContent?.includes('Đã ghi 0 lần.')`);
+
+      const afterForget=await m15.eval(`(() => {
+        const save = JSON.parse(localStorage.getItem('${SAVE_KEY}'));
+        const card = document.querySelector('main section.panel.block');
+        return {
+          hasForget: Boolean(card?.querySelector('[data-action="hours-forget"]')),
+          anyHour: Object.values(save.grants).some(g => g.hour !== undefined),
+          totalXp: Object.values(save.grants).reduce((sum, g) => sum + (g.xp || 0), 0)
+        };
+      })()`);
+      assert.equal(afterForget.hasForget,false,'Nút Xoá giờ đã ghi phải biến mất khi N = 0');
+      assert.equal(afterForget.anyHour,false,'Không grant nào được còn hour sau khi xoá');
+      assert.equal(afterForget.totalXp,recorded.totalXp,'Tổng EXP không đổi sau khi xoá giờ');
+      assert.deepEqual(hoursErrors,[],'Lỗi console/HTTP ở kịch bản M1.5 cổng 4176: '+hoursErrors.join('; '));
+    }finally{
+      try{await hoursBrowser?.cdp?.send('Browser.close',{},2000);}catch{}
+      try{hoursBrowser?.ws?.close();}catch{}
+      killProcess(hoursBrowser?.proc);
+      hoursServer.closeAllConnections?.();
+      await new Promise(resolve=>hoursServer.close(()=>resolve()));
+      await new Promise(r=>setTimeout(r,200));
+      await rm(hoursProfile,{recursive:true,force:true}).catch(()=>{});
+    }
+  }
+
+  await runHoursLoop();
+
+  console.log('Browser Smoke PASS (%s) · M0 (1366x768, 390x844, 375x667, 320x720), M1 Vòng Ngọn Đèn (1920x1080, 1366x768) & M1.5 Ghi giờ (1920x1080, cổng 4176) đều đạt (0 lỗi).',info.Browser);
 }catch(error){
   throw new Error('Smoke test lỗi ở bước: '+step+(errors.length?'\n'+errors.join('\n'):''),{cause:error});
 }finally{
