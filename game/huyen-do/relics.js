@@ -23,7 +23,7 @@ export const RELICS=[
   {id:'bac-mang-can',zone:'c1-loi-nuoc',stageGroup:'duong-len',place:'Lối Nước Cũ',x:374,y:932,lx:54,ly:-36,
     title:'Bậc máng cạn',
     text:'Lòng máng đá đã khô nhiều mùa nhưng mặt trong vẫn nhẵn như vừa có nước chảy qua. Bậc thứ ba vỡ vát một góc, để lộ lớp cát suối trộn vôi cổ.'},
-  {id:'khoang-trong-mat-bia',zone:'c1-loi-nuoc',stageGroup:'duong-len',place:'Lối Nước Cũ',x:164,y:688,lx:78,ly:-42,
+  {id:'khoang-trong-mat-bia',zone:'c1-loi-nuoc',stageGroup:'duong-len',place:'Lối Nước Cũ',x:176,y:706,lx:76,ly:-44,
     title:'Khoảng trống mặt bia',
     text:'Ba gợn nước khắc sâu dưới lời ước dành lượt sớm nhất cho ruộng mới gieo. Ô vuông nhỏ ở cuối hàng dành cho tên người dựng còn nguyên mặt đá phẳng, chưa từng có nét đục.'},
   {id:'cot-da-do-gio',zone:'c1-loi-nuoc',stageGroup:'duong-len',place:'Thềm Quán Sương',x:530,y:352,lx:-82,ly:-48,

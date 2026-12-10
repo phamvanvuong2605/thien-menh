@@ -56,14 +56,21 @@ export function createJourneyRenderer(canvas,images) {
       ascentMid:bakeSceneArt(images.ascentMid,pal,q,{width:864,height:1152,coolBoost:.32,softSides:true}),
       ascentUpper:bakeSceneArt(images.ascentUpper,pal,q,{width:864,height:1152,coolBoost:.68,softSides:true}),
       temple:bakeSceneArt(images.temple,pal,q,{width:1600,height:900,coolBoost:.55}),
-      canal:bakeSceneArt(images.canal,pal,q,{width:1600,height:900,coolBoost:.14})
+      canal:bakeSceneArt(images.canal,pal,q,{width:1600,height:900,coolBoost:.14}),
+      mistBg:{}
     };
+    // Tạo nền sương mịn siêu mềm hai bên (hạ độ phân giải 16x24 rồi phóng mượt -> chỉ giữ dải sắc mây, không lặp vật thể!).
+    for(const k of ['ascentLower','ascentMid','ascentUpper']){
+      const tiny=paint.makeCanvas(16,24);
+      tiny.getContext('2d').drawImage(b[k],0,0,16,24);
+      b.mistBg[k]=tiny;
+    }
     st.baked=b;st.bakedKey=key;
     return b;
   }
 
-  // Nền sương mềm hai bên cho 3 cảnh dọc tạm của Chặng I (khi chưa có 3 tranh ngang 16:9).
-  function drawSideMistBackdrop(artCanvas,z) {
+  // Nền sương mềm thuần sắc hai bên cho 3 cảnh dọc tạm của Chặng I (không lộ bóng vật thể nhân bản!).
+  function drawSideMistBackdrop(B,z) {
     const pal=st.palette;
     const g=ctx.createLinearGradient(0,0,0,st.h);
     g.addColorStop(0,pal.sky[0]);
@@ -72,24 +79,25 @@ export function createJourneyRenderer(canvas,images) {
     ctx.fillStyle=g;
     ctx.fillRect(0,0,st.w,st.h);
 
-    // Kéo êm sắc màu của chính bức tranh sang hai bên dưới lớp phủ sương mờ dịu để liền tông tuyệt đối!
-    ctx.save();
-    ctx.globalAlpha=.26;
-    const cover=Math.max(st.w/z.width,st.h/z.height);
-    const bw=z.width*cover,bh=z.height*cover;
-    ctx.drawImage(artCanvas,(st.w-bw)/2,(st.h-bh)/2,bw,bh);
-    ctx.globalAlpha=1;
-    const veil=ctx.createLinearGradient(0,0,st.w,0);
-    const cEdge=pal.phaseId==='night'?'rgba(11,22,34,.84)':pal.phaseId==='dusk'?'rgba(32,26,32,.74)':'rgba(24,44,48,.72)';
-    const cMid=pal.phaseId==='night'?'rgba(14,28,42,.58)':pal.phaseId==='dusk'?'rgba(42,32,36,.48)':'rgba(32,56,60,.44)';
-    veil.addColorStop(0,cEdge);
-    veil.addColorStop(.28,cMid);
-    veil.addColorStop(.5,'rgba(16,30,36,.18)');
-    veil.addColorStop(.72,cMid);
-    veil.addColorStop(1,cEdge);
-    ctx.fillStyle=veil;
-    ctx.fillRect(0,0,st.w,st.h);
-    ctx.restore();
+    const tiny=B.mistBg?.[z.artKey];
+    if(tiny){
+      ctx.save();
+      ctx.imageSmoothingEnabled=true;
+      ctx.globalAlpha=.68;
+      ctx.drawImage(tiny,0,0,st.w,st.h);
+      ctx.globalAlpha=1;
+      const veil=ctx.createLinearGradient(0,0,st.w,0);
+      const cEdge=pal.phaseId==='night'?'rgba(9,18,28,.64)':pal.phaseId==='dusk'?'rgba(28,22,28,.54)':'rgba(20,38,44,.52)';
+      const cMid=pal.phaseId==='night'?'rgba(14,28,42,.36)':pal.phaseId==='dusk'?'rgba(40,30,36,.30)':'rgba(30,52,56,.26)';
+      veil.addColorStop(0,cEdge);
+      veil.addColorStop(.28,cMid);
+      veil.addColorStop(.5,'rgba(16,30,36,.08)');
+      veil.addColorStop(.72,cMid);
+      veil.addColorStop(1,cEdge);
+      ctx.fillStyle=veil;
+      ctx.fillRect(0,0,st.w,st.h);
+      ctx.restore();
+    }
   }
 
   // Tính khung vẽ trọn bức tranh, trôi cực nhẹ tối đa 3% (tắt khi Nhẹ/Tĩnh; mobile giữ đi được không vỡ).
@@ -195,7 +203,7 @@ export function createJourneyRenderer(canvas,images) {
     ctx.save();
     ctx.scale(st.dpr,st.dpr);
 
-    if(z.fit==='contain-height')drawSideMistBackdrop(artCanvas,z);
+    if(z.fit==='contain-height')drawSideMistBackdrop(B,z);
     else{ctx.fillStyle='#0b1217';ctx.fillRect(0,0,st.w,st.h);}
 
     // Không gian thế giới của bức tranh

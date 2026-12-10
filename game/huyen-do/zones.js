@@ -49,7 +49,7 @@ export const ZONES={
     holePolygons:[],
     navNodes:{
       start:{x:435,y:1060},
-      postSide:{x:368,y:955},
+      postSide:{x:326,y:952},
       stoneSide:{x:482,y:935},
       gateFront:{x:366,y:852},
       gateCorner:{x:366,y:778},
@@ -115,7 +115,7 @@ export const ZONES={
       entryLow:{x:428,y:1065},
       mangMid:{x:316,y:956},
       mangTurn:{x:236,y:844},
-      steleRest:{x:232,y:766},
+      steleRest:{x:226,y:762},
       midStairs:{x:330,y:684},
       midCurve:{x:374,y:618},
       upperBend:{x:294,y:500},
@@ -238,11 +238,18 @@ export const ZONES={
       ['eastHall','neRing'],['nwRing','northCourt'],['neRing','northCourt'],
       ['nwRing','westCleft'],['northCourt','westCleft']
     ],
-    // Mặt nạ vật che tách từ chính tranh: 2 lan can nam tiền cảnh, thành đá Giếng Trầm (che khi đi sau giếng!), 2 Thạch Vệ trước
+    // Mặt nạ vật che tách từ chính tranh: ôm KHÍT đúng đường tay vịn & trụ quả cầu của lan can đá (không che khoảng trống phía trên!)
     occluders:[
-      {id:'lan-can-nam-trai',yBase:776,polygon:[[140,868],[140,694],[618,688],[626,826]]},
-      {id:'lan-can-nam-phai',yBase:776,polygon:[[1276,810],[1276,660],[1600,656],[1600,828]]},
-      {id:'gieng-tram-thanh',yBase:656,polygon:[[572,714],[576,650],[682,632],[880,632],[986,650],[992,714],[882,730],[682,730]]},
+      {id:'lan-can-nam-trai',yBase:776,polygon:[
+        [140,868],[140,722],[204,720],[204,690],[228,690],[230,720],
+        [366,718],[366,688],[392,688],[394,716],[580,712],[580,684],
+        [612,684],[618,716],[626,826]
+      ]},
+      {id:'lan-can-nam-phai',yBase:776,polygon:[
+        [1276,810],[1276,668],[1312,668],[1316,704],[1458,700],[1462,664],
+        [1494,664],[1498,698],[1600,694],[1600,828]
+      ]},
+      {id:'gieng-tram-thanh',yBase:634,polygon:[[572,714],[576,652],[682,638],[880,638],[986,652],[992,714],[882,730],[682,730]]},
       {id:'thach-ve-tay-1',yBase:718,polygon:[[184,732],[194,432],[320,432],[340,546],[320,732]]},
       {id:'thach-ve-dong-1',yBase:728,polygon:[[1278,736],[1286,438],[1396,438],[1414,736]]}
     ],
