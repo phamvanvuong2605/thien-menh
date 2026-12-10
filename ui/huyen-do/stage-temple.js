@@ -1,12 +1,19 @@
 // Chặng II — Huyền Độ Đàn: tranh rộng 1600 x 900 bên trong Đàn Nội,
 // Giếng Trầm tỏa sương Hắc Vụ theo nhịp thở, 4 khối Thạch Vệ đối trọng có vòng đồng và đầu kèo mái tiền cảnh parallax.
-import {drawParallaxForeground,drawPortals,drawRelicMarkers,drawTapMarker,drawTraveler,drawWorldLabels} from './atmosphere.js';
+import {drawPortals,drawRelicMarkers,drawTapMarker,drawTraveler,drawWarmLamp,drawWorldLabels} from './atmosphere.js';
 
 const W=1600,H=900;
 const WELL={x:778,y:688};
 // Tọa độ vòng đồng của 4 khối Thạch Vệ đối trọng trong tranh huyen-do-dan.webp
 const RINGS=[
   {x:288,y:512},{x:416,y:514},{x:1012,y:516},{x:1304,y:512}
+];
+// Ánh đèn lồng vàng ấm treo sâu dưới hai dãy mái hành lang gỗ (tách khối cột, Thạch Vệ và sân đá lúc đêm 22h & hoàng hôn).
+const TEMPLE_LAMPS=[
+  {x:122,y:426,r:132,a:.58},
+  {x:438,y:448,r:104,a:.52},
+  {x:1158,y:450,r:108,a:.54},
+  {x:1488,y:424,r:136,a:.60}
 ];
 
 function drawWellMist(ctx,st,B,t) {
@@ -63,9 +70,18 @@ export function drawTempleStage(ctx,st,B,glow,{player,seenSet,tapMarker,t}) {
     ctx.fill();
 
     // Khe đá sạt phía sau-trái tỏa ánh mây nhẹ từ Mũi Kênh Tây
-    ctx.globalAlpha=pal.phaseId==='night'?.24:.32;
-    ctx.drawImage(glow(pal.phaseId==='night'?'#9bc8ea':'#dceee8'),568-80,582-80,160,160);
+    ctx.globalAlpha=pal.phaseId==='night'?.28:.32;
+    ctx.drawImage(glow(pal.phaseId==='night'?'#b2dbf6':'#dceee8'),568-86,582-86,172,172);
     ctx.restore();
+  }
+
+  // 2b. Ánh đèn hành lang ấm khi hoàng hôn & đêm 22h — tách rõ cột gỗ, 4 Thạch Vệ, lan can và mặt sân đá!
+  if(pal.lampStrength>.32){
+    const s=pal.lampStrength;
+    for(const lp of TEMPLE_LAMPS){
+      const flick=st.reduced?1:.95+.05*Math.sin(t*2.6+lp.x*.03);
+      drawWarmLamp(ctx,glow,lp.x,lp.y,lp.r*(.88+.24*s),lp.a*s*flick);
+    }
   }
 
   // 3. Nhịp rung mảnh quanh vòng đồng của 4 khối Thạch Vệ đối trọng
@@ -99,8 +115,12 @@ export function drawTempleStage(ctx,st,B,glow,{player,seenSet,tapMarker,t}) {
 
   ctx.restore();
 
-  // 6. Lớp tiền cảnh đầu kèo mái hiên gỗ trượt parallax nhẹ neo ở mép trên
-  drawParallaxForeground(ctx,B.fgEaves,st,{alpha:.90,parallaxX:.12,parallaxY:0,anchorY:H/2,pinTop:true,yShift:0});
+  // 6. Lớp tiền cảnh cột & mái hiên (chỉ vẽ khi có tranh gốc tạo riêng, không dùng ảnh cắt ghép)
+  if(B.fgEaves){
+    ctx.save();
+    ctx.drawImage(B.fgEaves,0,0,st.w,st.h);
+    ctx.restore();
+  }
 
   // 7. Nhãn dấu tích & cổng vẽ trên cùng
   ctx.save();

@@ -71,10 +71,10 @@ export function createJourneyRenderer(canvas,images) {
     b.temple=bakeBackdrop(images.temple,pal,q,{width:1600,height:900,coolBoost:.65});
     b.canal=bakeBackdrop(images.canal,pal,q,{width:1600,height:900,coolBoost:.18});
 
-    // 3 lớp tiền cảnh trong suốt tách riêng (parallax)
+    // Lớp tiền cảnh trong suốt tách riêng (parallax)
     b.fgBamboo=bakeBackdrop(images.fgBamboo,pal,Math.min(q,.85),{width:1344,height:756,isForeground:true});
     b.fgPine=bakeBackdrop(images.fgPine,pal,Math.min(q,.85),{width:1344,height:756,isForeground:true});
-    b.fgEaves=bakeBackdrop(images.fgEaves,pal,Math.min(q,.85),{width:1344,height:756,isForeground:true});
+    b.fgEaves=images.fgEaves?bakeBackdrop(images.fgEaves,pal,Math.min(q,.85),{width:1344,height:756,isForeground:true}):null;
 
     b.clouds=paint.bakeClouds(pal,q);
     b.mist=paint.bakeMist(pal,q);

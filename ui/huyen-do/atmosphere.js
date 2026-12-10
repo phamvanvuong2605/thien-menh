@@ -64,15 +64,15 @@ export function drawAtmosphericLight(ctx,st,elev,t) {
   ctx.restore();
 }
 
-// Vẽ đốm sáng ấm từ bản lưu đời thực (chỉ đọc) hoặc đèn đá ven lối.
+// Vẽ đốm sáng vàng hổ phách ấm từ đèn đá / đèn lồng (tách ấm rõ rệt trên nền đêm trăng lạnh).
 export function drawWarmLamp(ctx,glow,x,y,radius,alpha) {
   if(alpha<=.01)return;
   ctx.save();
   ctx.globalCompositeOperation='screen';
-  ctx.globalAlpha=alpha;
-  ctx.drawImage(glow('#ffd794'),x-radius,y-radius,radius*2,radius*2);
-  ctx.globalAlpha=Math.min(1,alpha*1.15);
-  ctx.drawImage(glow('#fff2cf'),x-radius*.36,y-radius*.36,radius*.72,radius*.72);
+  ctx.globalAlpha=alpha*.88;
+  ctx.drawImage(glow('#ff9a36'),x-radius,y-radius,radius*2,radius*2);
+  ctx.globalAlpha=Math.min(1,alpha*.82);
+  ctx.drawImage(glow('#ffd67a'),x-radius*.44,y-radius*.44,radius*.88,radius*.88);
   ctx.restore();
 }
 
@@ -144,10 +144,12 @@ export function drawWorldLabels(ctx,zoneId,player,seenSet) {
   for(const p of ZONES[zoneId].portals){
     const dist=Math.hypot(player.x-p.x,player.y-p.y);
     if(dist>p.r+95)continue;
+    // Nếu đang nằm ở mép đáy sát nút tương tác HUD thì đẩy nhãn lên cao hơn một chút tránh đè chữ
+    const yOff=p.y>ZONES[zoneId].height-90?68:42;
     ctx.save();
     ctx.font='600 12.5px system-ui, sans-serif';
     const tw=ctx.measureText(p.label).width+20;
-    const bx=p.x-tw/2,by=p.y-42;
+    const bx=p.x-tw/2,by=p.y-yOff;
     ctx.fillStyle='rgba(9,17,24,.84)';
     ctx.strokeStyle='rgba(227,195,135,.58)';
     ctx.lineWidth=1;
@@ -159,26 +161,30 @@ export function drawWorldLabels(ctx,zoneId,player,seenSet) {
   }
 }
 
-// Vẽ nhân vật đứng ĐÚNG trên mặt đường trong tranh (cao khoảng 7–10% chiều cao màn hình, chân chạm đất có bóng).
+// Vẽ nhân vật đứng ĐÚNG trên mặt đường trong tranh (luôn cao 7.5–9.5% chiều cao màn hình ở cả 1920x1080, 1366x768 và 390x844).
 export function drawTraveler(ctx,st,zoneId,player,lookoutBlend,glow) {
   const depth=actorDepthScale(zoneId,player.y);
-  // Khi không ở trạng thái lùi camera lắng đọng, tính tỷ lệ theo màn hình sao cho nhân vật luôn cao ~7–10% chiều cao khung nhìn.
-  const normalZoom=st.baseZoomValue||st.cam.zoom||1;
-  const targetH=clamp(st.h*.088,54,84)*(depth/.74);
-  const worldScale=clamp(targetH/(97*normalZoom),.54,1.25);
+  // Biến thiên chiều sâu tinh tế (0.90..1.06) để giữ đúng phối cảnh mà nhân vật vẫn luôn đạt 7.6%–9.2% chiều cao màn hình!
+  const depthFactor=.90+.16*clamp((depth-.58)/.28,0,1);
+  const targetScreenH=st.h*.085*depthFactor;
+  const activeZoom=st.cam.zoom||1;
+  const zoomForScale=(zoneId==='mui-kenh-tay'&&lookoutBlend>0)
+    ? activeZoom*(1+.06*lookoutBlend) // giữ cảm giác hơi nhỏ lại trên mũi đá nhưng vẫn >= 7.2% chiều cao màn hình
+    : activeZoom;
+  const worldScale=clamp(targetScreenH/(97*zoomForScale),.52,1.95);
 
   const pal=st.palette;
-  const localLight=pal.phaseId==='night'?.34:pal.phaseId==='dusk'?.22:.06;
+  const localLight=pal.phaseId==='night'?.42:pal.phaseId==='dusk'?.26:.06;
   ctx.save();
   ctx.translate(player.x,player.y);
   ctx.scale(worldScale,worldScale);
-  // Bóng tiếp xúc bám sát mặt đá + ánh sáng dịu quanh chân ban đêm giúp luôn nhận ra lữ khách
-  shadow(ctx,22,7,.52);
+  // Bóng tiếp xúc bám sát mặt đá + ánh sáng dịu quanh thân lúc đêm giúp nhận rõ lữ khách trên mọi nền
+  shadow(ctx,24,7.5,.58);
   if(pal.lampStrength>.32){
     ctx.save();
     ctx.globalCompositeOperation='screen';
-    ctx.globalAlpha=pal.lampStrength*.32;
-    ctx.drawImage(glow('#ffd790'),-44,-72,88,88);
+    ctx.globalAlpha=pal.lampStrength*.36;
+    ctx.drawImage(glow('#ffd790'),-48,-76,96,96);
     ctx.restore();
   }
   drawActor(ctx,0,player.dir,player.stride,player.pose,{
@@ -189,8 +195,8 @@ export function drawTraveler(ctx,st,zoneId,player,lookoutBlend,glow) {
   });
   ctx.restore();
 
-  // Ghi nhận kích thước hiển thị thực để kiểm chứng tự động (7–10% chiều cao màn hình).
-  st.lastActorScreenH=Math.round(97*worldScale*st.cam.zoom*(1-.0*lookoutBlend));
+  // Chiều cao thực tế nhìn thấy trên màn hình (px) và tỷ lệ % chiều cao khung nhìn.
+  st.lastActorScreenH=Math.round(97*worldScale*activeZoom);
 }
 
 // Vẽ dấu vòng chạm khi người chơi nhấp/chạm vào mặt đường.

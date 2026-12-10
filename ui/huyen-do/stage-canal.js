@@ -49,11 +49,22 @@ export function drawCanalStage(ctx,st,B,glow,{player,seenSet,tapMarker,lookoutBl
     }
   }
 
-  // 3. Dấu hiệu sự sống xa xăm dưới thung lũng thứ hai: hai chấm đèn cực nhỏ lúc đêm/hoàng hôn, hoặc vệt khói mảnh ban ngày
-  if(pal.lampStrength>.36){
-    const a=pal.lampStrength*.75;
-    drawWarmLamp(ctx,glow,358,576,16,a);
-    drawWarmLamp(ctx,glow,546,458,12,a*.82);
+  // 3. Dấu hiệu sự sống xa xăm dưới thung lũng thứ hai + ánh ấm từ vòm cổng đền lúc đêm/hoàng hôn
+  if(pal.lampStrength>.34){
+    const a=pal.lampStrength*.88;
+    // Hai chấm đèn nhỏ ấm áp xa dưới thung lũng thứ hai
+    drawWarmLamp(ctx,glow,358,576,22,a);
+    drawWarmLamp(ctx,glow,546,458,16,a*.85);
+    // Ánh đèn ấm nhẹ hắt ra từ cửa vòm đá bên phải dẫn về Huyền Độ Đàn
+    drawWarmLamp(ctx,glow,1438,548,118,a*.58);
+    // Ánh trăng bạc nhẹ rọi lên dải nước tràn đầu mũi kênh
+    if(pal.phaseId==='night'){
+      ctx.save();
+      ctx.globalCompositeOperation='screen';
+      ctx.globalAlpha=.22;
+      ctx.drawImage(glow('#cde8fa'),TIP.x-90,TIP.y-75,180,150);
+      ctx.restore();
+    }
   }else if(!st.light){
     ctx.save();
     ctx.strokeStyle='rgba(244,248,244,.22)';

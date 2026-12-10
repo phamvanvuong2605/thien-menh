@@ -15,11 +15,11 @@ export const ASCENT_PANELS={
   lower:{y:2960,h:PANEL_H}
 };
 
-// Vị trí đèn đá thật nằm trong bức ascent-lower.webp (cổng thôn & hai đầu cầu đá).
+// Vị trí 3 đèn đá thật có trong tranh ascent-lower.webp (sát cổng thôn và hai đầu cầu Suối Thanh Trúc).
 const TRAIL_LAMPS=[
-  {x:585,y:4240,r:62}, // Đèn đá sát cổng thôn
-  {x:1080,y:4068,r:44}, // Đèn đá đầu cầu trong
-  {x:1244,y:4082,r:44}  // Đèn đá đầu cầu ngoài
+  {x:585,y:4240,r:82},  // Đèn đá sát cổng thôn
+  {x:1080,y:4068,r:56}, // Đèn đá đầu cầu trong
+  {x:1244,y:4082,r:56}  // Đèn đá đầu cầu ngoài
 ];
 
 // Dải mây sương mềm đặt ngay 2 vùng chuyển tiếp (y≈1740 và y≈3330) + biển mây lưng chừng & đỉnh đền.
