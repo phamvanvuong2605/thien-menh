@@ -316,7 +316,7 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
         const p=project(speaker.pos.x,speaker.pos.y);
         const x=p.x*zoom+dx,y=p.y*zoom+dy-118*Math.min(zoom,1.6)/1.3;
         ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,bubble.t/.5,(bubble.life-bubble.t)/.35+.05));
-        ctx.font='500 15px "Be Vietnam Pro", system-ui, sans-serif';
+        ctx.font='500 15px system-ui,"Segoe UI",sans-serif';
         const w=ctx.measureText(bubble.text).width+26,h=32;
         ctx.fillStyle='rgba(18,28,27,.86)';ctx.strokeStyle='rgba(232,205,143,.55)';ctx.lineWidth=1;
         ctx.beginPath();ctx.roundRect(x-w/2,y-h,w,h,8);ctx.fill();ctx.stroke();
