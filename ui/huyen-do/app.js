@@ -15,7 +15,7 @@ import {createJourneyAudio} from './audio.js';
 import {createJourneyRenderer,loadJourneyImages} from './renderer.js';
 
 const $=id=>document.getElementById(id);
-const WALK_SPEED=195;
+const walkSpeedFor=zoneId=>zoneId==='duong-len'?235:195;
 
 function formatHour(h) {
   const m=Math.floor(((h%24)+24)%24*60);
@@ -362,8 +362,9 @@ async function boot() {
     if(!state.transitioning&&!state.openRelicId&&!state.journalOpen){
       const kx=Number(state.keys.has('d')||state.keys.has('arrowright'))-Number(state.keys.has('a')||state.keys.has('arrowleft'));
       const ky=Number(state.keys.has('s')||state.keys.has('arrowdown'))-Number(state.keys.has('w')||state.keys.has('arrowup'));
+      const speed=walkSpeedFor(state.zoneId);
       if(kx||ky){
-        const next=stepInZone(state.zoneId,state.player,{x:kx,y:ky},WALK_SPEED*dt);
+        const next=stepInZone(state.zoneId,state.player,{x:kx,y:ky},speed*dt);
         if(Math.hypot(next.x-state.player.x,next.y-state.player.y)>.2){
           state.player.dir={x:kx,y:ky};
           state.player.x=next.x;state.player.y=next.y;
@@ -385,7 +386,7 @@ async function boot() {
             }
           }
         }else{
-          const next=stepInZone(state.zoneId,state.player,{x:dx,y:dy},Math.min(dist,WALK_SPEED*dt));
+          const next=stepInZone(state.zoneId,state.player,{x:dx,y:dy},Math.min(dist,speed*dt));
           if(Math.hypot(next.x-state.player.x,next.y-state.player.y)<.2){
             state.path=[];state.pendingAction=null;
           }else{
@@ -482,6 +483,7 @@ async function boot() {
     get lookout(){return inLookout(state.zoneId,state.player);},
     get lookoutBlend(){return Number(state.lookoutBlend.toFixed(2));},
     get zoom(){return Number(renderer.cam.zoom.toFixed(2));},
+    get actorScreenHeight(){return renderer.actorScreenHeight;},
     get seenCount(){return state.seen.size;},
     get totalRelics(){return RELICS.length;},
     get openRelic(){return state.openRelicId;},

@@ -1,20 +1,22 @@
 // Định nghĩa 3 chặng liền mạch của Tây Lĩnh — Đường lên Huyền Độ Đàn.
+// Đường đi gấp khúc bám chính xác mặt bậc đá, cầu, sân đền và bờ kênh trong bộ tranh gốc assets/tay-linh/.
 // Thuần dữ liệu và hình học, hoàn toàn độc lập DOM.
 
 export const ZONE_ORDER=['duong-len','huyen-do-dan','mui-kenh-tay'];
 
+// 6 địa điểm Đường Lên trên cuộn tranh dọc 1440 x 4880 (3 ảnh 3:4 nối liền mạch).
 export const SEGMENTS=[
-  {id:'thon-khoi-nguyen',name:'Thôn Khởi Nguyên',subtitle:'Cổng thôn · Gờ đất chân núi',yMin:2580,yMax:3000,yFocus:2835,
+  {id:'thon-khoi-nguyen',name:'Thôn Khởi Nguyên',subtitle:'Cổng thôn · Gờ đất chân núi',yMin:4260,yMax:4880,yFocus:4580,
     note:'Gờ đất cao hơn lòng suối. Dây thừng buộc sẵn từ cổng xuống bờ nước.'},
-  {id:'suoi-thanh-truc',name:'Suối Thanh Trúc',subtitle:'Doi đá phía tây · Cầu đá ẩm',yMin:2080,yMax:2580,yFocus:2335,
+  {id:'suoi-thanh-truc',name:'Suối Thanh Trúc',subtitle:'Doi đá phía tây · Cầu đá ẩm',yMin:3440,yMax:4260,yFocus:4100,
     note:'Nước chảy chậm, lạnh tay. Hàng trúc dừng gọn trước mép sương.'},
-  {id:'loi-nuoc-cu',name:'Lối Nước Cũ',subtitle:'Triền bắc · Máng đá vỡ và bia cổ',yMin:1560,yMax:2080,yFocus:1815,
+  {id:'loi-nuoc-cu',name:'Lối Nước Cũ',subtitle:'Triền bắc · Máng đá vỡ và bia cổ',yMin:2420,yMax:3440,yFocus:2845,
     note:'Máng đá bậc thang bỏ hoang bám theo triền núi rêu ẩm.'},
-  {id:'them-quan-suong',name:'Thềm Quán Sương',subtitle:'Sườn cao · Ngang tầng biển mây',yMin:1030,yMax:1560,yFocus:1300,
+  {id:'them-quan-suong',name:'Thềm Quán Sương',subtitle:'Sườn cao · Ngang tầng biển mây',yMin:1840,yMax:2420,yFocus:2170,
     note:'Mỏm đá mở ra biển mây. Cột đá đo gió và ba rãnh nan quạt.'},
-  {id:'bac-thach-ve',name:'Bậc Thạch Vệ',subtitle:'Chân đền cổ · Hai hàng đối trọng',yMin:490,yMax:1030,yFocus:755,
+  {id:'bac-thach-ve',name:'Bậc Thạch Vệ',subtitle:'Chân đền cổ · Hai hàng đối trọng',yMin:980,yMax:1840,yFocus:1392,
     note:'Bậc đá dốc gắt lên đỉnh. Vòng đồng treo trên tượng đá kêu khẽ trong sương.'},
-  {id:'cong-huyen-do',name:'Cổng Huyền Độ',subtitle:'Đỉnh Tây Lĩnh · Cửa vào Đàn Nội',yMin:0,yMax:490,yFocus:275,
+  {id:'cong-huyen-do',name:'Cổng Huyền Độ',subtitle:'Đỉnh Tây Lĩnh · Cửa vào Đàn Nội',yMin:0,yMax:980,yFocus:682,
     note:'Cổng nhiều tầng mái, sương đặc tràn qua bậc xuống hai bên khe.'}
 ];
 
@@ -23,63 +25,110 @@ export const ZONES={
     id:'duong-len',
     name:'Đường Lên Tây Lĩnh',
     stage:'Chặng I · Đường lên',
-    width:1280,height:3000,
-    spawn:{x:640,y:2855},
+    width:1440,height:4880,
+    spawn:{x:748,y:4720},
     waypoints:{
-      gate:{x:640,y:2865},
-      villageBend:{x:575,y:2725},
-      streamSouth:{x:530,y:2525},
-      bridge:{x:615,y:2365},
-      streamNorth:{x:725,y:2225},
-      oldBend:{x:640,y:2025},
-      oldTrail:{x:520,y:1835},
-      steleYard:{x:470,y:1725},
-      climbMid:{x:595,y:1540},
-      terraceApproach:{x:705,y:1375},
-      terrace:{x:780,y:1285},
-      terraceNorth:{x:680,y:1135},
-      guardFoot:{x:585,y:955},
-      guardMid:{x:625,y:765},
-      guardTop:{x:640,y:560},
-      templeSteps:{x:640,y:390},
-      templeGate:{x:640,y:245}
+      // Đoạn 1: Thôn Khởi Nguyên (ascent-lower.webp, y = 2960..4880)
+      gate:{x:748,y:4720},
+      villagePost:{x:620,y:4505},
+      ropeBranch:{x:475,y:4548},
+      waterStoneBranch:{x:855,y:4490},
+      gateSteps:{x:606,y:4326},
+
+      // Đoạn 2: Suối Thanh Trúc (cầu đá cong & bậc rừng trúc)
+      bridgeWest:{x:678,y:4170},
+      bridgeCrown:{x:892,y:4102},
+      bridgeEast:{x:1148,y:4138},
+      bambooEdge:{x:1192,y:4066},
+      bambooSteps:{x:1136,y:3940},
+      waterfallTurn:{x:1164,y:3786},
+      paperRockBranch:{x:1084,y:3756},
+      lowerExit:{x:878,y:3594},
+      seamLowerMid:{x:752,y:3436},
+
+      // Đoạn 3: Lối Nước Cũ (ascent-mid.webp, y = 1520..3440)
+      midEntry:{x:660,y:3306},
+      aqueductLow:{x:508,y:3094},
+      aqueductBranch:{x:586,y:3064},
+      steleBend:{x:362,y:2846},
+      steleNiche:{x:316,y:2742},
+      cliffStairs:{x:588,y:2576},
+      cliffUpper:{x:520,y:2346},
+
+      // Đoạn 4: Thềm Quán Sương (thềm đá trên biển mây & cột đo gió)
+      terraceCenter:{x:748,y:2182},
+      terracePillar:{x:890,y:2164},
+      terraceRim:{x:946,y:2174},
+      midExit:{x:604,y:2020},
+      seamMidUpper:{x:466,y:1884},
+
+      // Đoạn 5: Bậc Thạch Vệ (ascent-upper.webp, y = 0..1920)
+      upperEntry:{x:490,y:1804},
+      guardApproach:{x:632,y:1574},
+      guardLanding:{x:720,y:1392},
+      guardLeftBranch:{x:568,y:1388},
+      guardRightBranch:{x:868,y:1392},
+      guardStairs:{x:848,y:1152},
+
+      // Đoạn 6: Cổng Huyền Độ
+      upperTurn:{x:736,y:942},
+      templeSteps:{x:836,y:798},
+      templeGate:{x:920,y:684}
     },
     links:[
-      ['gate','villageBend',74],
-      ['villageBend','streamSouth',66],
-      ['streamSouth','bridge',60],
-      ['bridge','streamNorth',64],
-      ['streamNorth','oldBend',64],
-      ['oldBend','oldTrail',64],
-      ['oldTrail','steleYard',68],
-      ['oldTrail','climbMid',62],
-      ['steleYard','climbMid',62],
-      ['climbMid','terraceApproach',64],
-      ['terraceApproach','terrace',72],
-      ['terrace','terraceNorth',66],
-      ['terraceApproach','terraceNorth',68],
-      ['terraceNorth','guardFoot',64],
-      ['guardFoot','guardMid',68],
-      ['guardMid','guardTop',68],
-      ['guardTop','templeSteps',72],
-      ['templeSteps','templeGate',78]
+      ['gate','villagePost',58],
+      ['villagePost','ropeBranch',44],
+      ['villagePost','waterStoneBranch',46],
+      ['villagePost','gateSteps',54],
+      ['gateSteps','bridgeWest',48],
+      ['bridgeWest','bridgeCrown',40],
+      ['bridgeCrown','bridgeEast',40],
+      ['bridgeEast','bambooEdge',40],
+      ['bridgeEast','bambooSteps',42],
+      ['bambooEdge','bambooSteps',40],
+      ['bambooSteps','waterfallTurn',42],
+      ['waterfallTurn','paperRockBranch',40],
+      ['waterfallTurn','lowerExit',44],
+      ['lowerExit','seamLowerMid',48],
+      ['seamLowerMid','midEntry',48],
+      ['midEntry','aqueductLow',46],
+      ['aqueductLow','aqueductBranch',42],
+      ['aqueductLow','steleBend',46],
+      ['steleBend','steleNiche',42],
+      ['steleBend','cliffStairs',44],
+      ['cliffStairs','cliffUpper',44],
+      ['cliffUpper','terraceCenter',48],
+      ['terraceCenter','terracePillar',52],
+      ['terracePillar','terraceRim',42],
+      ['terraceCenter','midExit',46],
+      ['midExit','seamMidUpper',46],
+      ['seamMidUpper','upperEntry',48],
+      ['upperEntry','guardApproach',50],
+      ['guardApproach','guardLanding',56],
+      ['guardLanding','guardLeftBranch',46],
+      ['guardLanding','guardRightBranch',46],
+      ['guardLanding','guardStairs',48],
+      ['guardStairs','upperTurn',46],
+      ['upperTurn','templeSteps',46],
+      ['templeSteps','templeGate',52]
     ],
     clearings:[
-      ['gate',110],
-      ['bridge',82],
-      ['steleYard',92],
-      ['terrace',118],
-      ['guardMid',96],
-      ['templeGate',104]
+      ['gate',82],
+      ['villagePost',68],
+      ['steleBend',58],
+      ['terraceCenter',74],
+      ['terracePillar',54],
+      ['guardLanding',78],
+      ['templeGate',64]
     ],
     obstacles:[
-      {x:385,y:1695,r:30,kind:'stele'},
-      {x:858,y:1292,r:22,kind:'column'},
-      {x:470,y:770,r:38,kind:'guard'},
-      {x:775,y:765,r:38,kind:'guard'}
+      {x:256,y:2690,r:24,kind:'stele'},
+      {x:878,y:2112,r:20,kind:'column'},
+      {x:430,y:1330,r:34,kind:'guard'},
+      {x:1066,y:1344,r:34,kind:'guard'}
     ],
     portals:[
-      {id:'to-temple',x:640,y:235,r:66,targetZone:'huyen-do-dan',targetPos:{x:640,y:845},label:'Bước vào Huyền Độ Đàn'}
+      {id:'to-temple',x:920,y:672,r:62,targetZone:'huyen-do-dan',targetPos:{x:864,y:768},label:'Bước vào Huyền Độ Đàn'}
     ]
   },
 
@@ -87,52 +136,52 @@ export const ZONES={
     id:'huyen-do-dan',
     name:'Huyền Độ Đàn',
     stage:'Chặng II · Đàn Nội',
-    width:1280,height:1040,
-    spawn:{x:640,y:845},
+    width:1600,height:900,
+    spawn:{x:864,y:768},
     waypoints:{
-      southGate:{x:640,y:915},
-      southCourt:{x:640,y:775},
-      swRing:{x:430,y:695},
-      seRing:{x:850,y:695},
-      westHall:{x:350,y:525},
-      eastHall:{x:930,y:525},
-      nwRing:{x:445,y:345},
-      neRing:{x:835,y:345},
-      northCourt:{x:640,y:275},
-      westCleft:{x:375,y:215}
+      southGate:{x:876,y:850},
+      southCourt:{x:864,y:768},
+      swRing:{x:516,y:752},
+      seRing:{x:1084,y:756},
+      westHall:{x:388,y:680},
+      eastHall:{x:1148,y:678},
+      nwRing:{x:514,y:644},
+      neRing:{x:1032,y:640},
+      northCourt:{x:760,y:618},
+      westCleft:{x:578,y:606}
     },
     links:[
-      ['southGate','southCourt',84],
-      ['southCourt','swRing',84],
-      ['southCourt','seRing',84],
-      ['swRing','westHall',84],
-      ['seRing','eastHall',84],
-      ['westHall','nwRing',84],
-      ['eastHall','neRing',84],
-      ['nwRing','northCourt',84],
-      ['neRing','northCourt',84],
-      ['nwRing','westCleft',72],
-      ['northCourt','westCleft',72]
+      ['southGate','southCourt',64],
+      ['southCourt','swRing',52],
+      ['southCourt','seRing',52],
+      ['swRing','westHall',50],
+      ['seRing','eastHall',50],
+      ['westHall','nwRing',50],
+      ['eastHall','neRing',50],
+      ['nwRing','northCourt',46],
+      ['neRing','northCourt',46],
+      ['nwRing','westCleft',44],
+      ['northCourt','westCleft',44]
     ],
     clearings:[
-      ['southGate',92],
-      ['southCourt',105],
-      ['westHall',96],
-      ['eastHall',96],
-      ['northCourt',102],
-      ['westCleft',86]
+      ['southGate',66],
+      ['southCourt',74],
+      ['westHall',62],
+      ['eastHall',62],
+      ['northCourt',64],
+      ['westCleft',58]
     ],
-    // Giếng Trầm nằm giữa sân tròn (r=118), bốn pho Thạch Vệ đứng trong hộc tường vành ngoài.
+    // Giếng Trầm nhìn chéo theo phối cảnh ngang (hình elip 184 x 46) cùng 4 khối Thạch Vệ đối trọng.
     obstacles:[
-      {x:640,y:520,r:118,kind:'well'},
-      {x:258,y:645,r:40,kind:'guard'},
-      {x:258,y:405,r:40,kind:'guard'},
-      {x:1022,y:645,r:40,kind:'guard'},
-      {x:1022,y:405,r:40,kind:'guard'}
+      {x:778,y:706,rx:184,ry:46,kind:'well'},
+      {x:252,y:664,r:34,kind:'guard'},
+      {x:394,y:586,r:28,kind:'guard'},
+      {x:1036,y:586,r:28,kind:'guard'},
+      {x:1320,y:674,r:36,kind:'guard'}
     ],
     portals:[
-      {id:'to-ascent',x:640,y:945,r:62,targetZone:'duong-len',targetPos:{x:640,y:335},label:'Quay ra Cổng Huyền Độ'},
-      {id:'to-behind',x:340,y:185,r:64,targetZone:'mui-kenh-tay',targetPos:{x:745,y:775},label:'Lách qua khe kênh tây'}
+      {id:'to-ascent',x:876,y:866,r:56,targetZone:'duong-len',targetPos:{x:836,y:798},label:'Quay ra Cổng Huyền Độ'},
+      {id:'to-behind',x:568,y:596,r:56,targetZone:'mui-kenh-tay',targetPos:{x:1376,y:654},label:'Lách qua khe kênh tây'}
     ]
   },
 
@@ -140,40 +189,58 @@ export const ZONES={
     id:'mui-kenh-tay',
     name:'Mũi Kênh Tây',
     stage:'Chặng III · Phía sau đền',
-    width:1280,height:980,
-    spawn:{x:745,y:775},
+    width:1600,height:900,
+    spawn:{x:1376,y:654},
     waypoints:{
-      cleftEntry:{x:770,y:850},
-      rubblePass:{x:715,y:725},
-      canalStart:{x:645,y:595},
-      canalMid:{x:590,y:460},
-      steleLedge:{x:540,y:360},
-      canalTip:{x:575,y:275}
+      cleftEntry:{x:1438,y:604},
+      archSteps:{x:1376,y:654},
+      rubblePass:{x:1264,y:702},
+      canalStart:{x:1076,y:652},
+      canalMid:{x:904,y:598},
+      steleLedge:{x:772,y:558},
+      canalTip:{x:670,y:528}
     },
     links:[
-      ['cleftEntry','rubblePass',68],
-      ['rubblePass','canalStart',66],
-      ['canalStart','canalMid',62],
-      ['canalMid','steleLedge',64],
-      ['canalMid','canalTip',62],
-      ['steleLedge','canalTip',68]
+      ['cleftEntry','archSteps',50],
+      ['archSteps','rubblePass',48],
+      ['rubblePass','canalStart',44],
+      ['canalStart','canalMid',40],
+      ['canalMid','steleLedge',38],
+      ['steleLedge','canalTip',40]
     ],
     clearings:[
-      ['cleftEntry',86],
-      ['rubblePass',76],
-      ['steleLedge',82],
-      ['canalTip',94]
+      ['cleftEntry',56],
+      ['archSteps',60],
+      ['rubblePass',58],
+      ['steleLedge',50],
+      ['canalTip',56]
     ],
     obstacles:[
-      {x:818,y:705,r:48,kind:'boulder'},
-      {x:475,y:345,r:26,kind:'stele'}
+      {x:1144,y:612,r:40,kind:'boulder'},
+      {x:752,y:496,r:22,kind:'stele'}
     ],
     portals:[
-      {id:'to-temple-back',x:790,y:880,r:62,targetZone:'huyen-do-dan',targetPos:{x:435,y:285},label:'Quay lại Huyền Độ Đàn'}
+      {id:'to-temple-back',x:1446,y:594,r:56,targetZone:'huyen-do-dan',targetPos:{x:618,y:626},label:'Quay lại Huyền Độ Đàn'}
     ],
-    lookout:{x:575,y:275,r:108}
+    lookout:{x:670,y:528,r:86}
   }
 };
+
+// Tỷ lệ hiển thị nhân vật theo phối cảnh chiều sâu trong từng bức tranh
+// (chân luôn chạm mặt đường, cao khoảng 7–10% chiều cao màn hình và hơi nhỏ lại khi đứng xa).
+export function actorDepthScale(zoneId,y) {
+  if(zoneId==='huyen-do-dan'){
+    const t=Math.max(0,Math.min(1,(y-590)/280));
+    return .62+.24*t;
+  }
+  if(zoneId==='mui-kenh-tay'){
+    const t=Math.max(0,Math.min(1,(y-510)/230));
+    return .58+.24*t;
+  }
+  // Chặng I: trên từng đoạn tranh, chân đường ở phía dưới gần máy quay hơn đỉnh bậc ở phía trên.
+  const elev=Math.max(0,Math.min(1,1-y/ZONES['duong-len'].height));
+  return .78-.18*elev;
+}
 
 export function segmentAt(zoneId,y) {
   if(zoneId==='huyen-do-dan'){
@@ -199,8 +266,8 @@ export function audioMixAt(zoneId,y) {
   if(zoneId==='mui-kenh-tay')return {water:.14,wind:.62,chime:.04};
   const h=ZONES['duong-len'].height;
   const elev=Math.min(1,Math.max(0,1-y/h));
-  const stream=Math.exp(-(((y-2360)/420)**2));
-  const guard=Math.exp(-(((y-760)/360)**2));
+  const stream=Math.exp(-(((y-4100)/520)**2));
+  const guard=Math.exp(-(((y-1392)/460)**2));
   return {
     water:.05+.34*stream+.08*(1-elev),
     wind:.14+.52*elev,

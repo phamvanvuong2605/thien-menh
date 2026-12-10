@@ -42,7 +42,12 @@ export function walkableInZone(zoneId,point) {
   const {z,corridors,glades}=compiled(zoneId);
   if(point.x<FOOTPRINT||point.x>z.width-FOOTPRINT||point.y<FOOTPRINT||point.y>z.height-FOOTPRINT)return false;
   for(const o of z.obstacles){
-    if(metric(point,o)<o.r+FOOTPRINT)return false;
+    if(o.rx&&o.ry){
+      const dx=(point.x-o.x)/(o.rx+FOOTPRINT),dy=(point.y-o.y)/(o.ry+FOOTPRINT*PERSPECTIVE);
+      if(dx*dx+dy*dy<1)return false;
+    }else if(metric(point,o)<o.r+FOOTPRINT){
+      return false;
+    }
   }
   return SAMPLES.every(([dx,dy])=>{
     const sample={x:point.x+dx*FOOTPRINT,y:point.y+dy*FOOTPRINT*PERSPECTIVE};

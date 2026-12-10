@@ -1,0 +1,127 @@
+// Tải bộ 8 tranh gốc TL2 trong assets/tay-linh/ và nhuộm sắc giờ thực (bình minh, ngày, hoàng hôn, đêm trăng).
+// Tất cả tranh gốc vẽ ban ngày theo cùng một góc nhìn ngang/chéo nhẹ; phủ màu theo giờ bằng mã giữ rõ chi tiết cả lúc 22h.
+import * as paint from '../tay-linh/paint.js';
+import {loadActors} from '../world/actors.js';
+
+const FILES={
+  ascentLower:'/assets/tay-linh/ascent-lower.webp',
+  ascentMid:'/assets/tay-linh/ascent-mid.webp',
+  ascentUpper:'/assets/tay-linh/ascent-upper.webp',
+  temple:'/assets/tay-linh/huyen-do-dan.webp',
+  canal:'/assets/tay-linh/mui-kenh-tay.webp',
+  fgBamboo:'/assets/tay-linh/fg-bamboo.webp',
+  fgPine:'/assets/tay-linh/fg-pine.webp',
+  fgEaves:'/assets/tay-linh/fg-temple-eaves.webp'
+};
+
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const rgba=(hex,a)=>{
+  const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+  return `rgba(${r},${g},${b},${a})`;
+};
+
+function loadImg(src) {
+  return new Promise((res,rej)=>{
+    const img=new Image();img.decoding='async';
+    img.onload=()=>res(img);
+    img.onerror=()=>rej(Error('Không tải được '+src));
+    img.src=src;
+  });
+}
+
+export async function loadJourneyImages() {
+  loadActors(0,'traveler');
+  const pairs=await Promise.all(Object.entries(FILES).map(async([k,s])=>[k,await loadImg(s)]));
+  return Object.fromEntries(pairs);
+}
+
+// Nhuộm một bức tranh ban ngày theo giờ địa phương (5h bình minh · 12h ngày · 18h hoàng hôn · 22h đêm trăng không bệt tối).
+export function bakeBackdrop(img,pal,q,{width,height,fade=null,coolBoost=0,isForeground=false}={}) {
+  const w=Math.max(1,Math.round(width*q));
+  const h=Math.max(1,Math.round((height??width*img.naturalHeight/img.naturalWidth)*q));
+  const c=paint.makeCanvas(w,h),g=c.getContext('2d');
+  g.drawImage(img,0,0,w,h);
+
+  const phase=pal.phaseId;
+  const nightness=clamp((pal.lampStrength-.22)/.78,0,1);
+  const duskAmt=phase==='dusk'?clamp(1-Math.abs(pal.hour-18)/2.4,0,1):0;
+  const dawnAmt=phase==='dawn'?clamp(1-Math.abs(pal.hour-5.5)/2.2,0,1):0;
+
+  if(isForeground){
+    // Tiền cảnh tối hơn trung cảnh một nấc để tạo 3 tầng chiều sâu rõ rệt (tiền – trung – viễn).
+    g.globalCompositeOperation='source-atop';
+    g.fillStyle=nightness>.35?`rgba(7,16,28,${.28+.24*nightness})`:`rgba(12,24,28,${.14+coolBoost*.08})`;
+    g.fillRect(0,0,w,h);
+  }
+
+  // Ban đêm (đặc biệt 22h): công thức day-for-night lam bạc trong trẻo, tuyệt đối không kéo vùng tối xuống bệt đen!
+  if(nightness>.02){
+    const isDusk=phase==='dusk';
+    g.globalCompositeOperation='multiply';
+    g.globalAlpha=nightness*(isDusk?.46:.66);
+    g.fillStyle=isDusk?'#a57c63':'#557ca6';
+    g.fillRect(0,0,w,h);
+
+    g.globalCompositeOperation='source-atop';
+    g.globalAlpha=nightness*(isDusk?.14:.20);
+    g.fillStyle=isDusk?'#311f26':'#10243c';
+    g.fillRect(0,0,w,h);
+
+    // Ánh trăng lam bạc nhẹ từ phía trên giúp giữ độ nổi của bậc đá, thác nước, mái ngói và biển mây lúc 22h.
+    if(!isDusk&&!isForeground){
+      g.globalCompositeOperation='screen';
+      g.globalAlpha=nightness*.17;
+      const moonWash=g.createRadialGradient(w*.42,h*.08,10,w*.48,h*.36,Math.max(w,h)*.85);
+      moonWash.addColorStop(0,'#b4daf5');
+      moonWash.addColorStop(.5,'#5e8ab2');
+      moonWash.addColorStop(1,'rgba(20,40,64,0)');
+      g.fillStyle=moonWash;
+      g.fillRect(0,0,w,h);
+    }
+    g.globalAlpha=1;
+  }
+
+  // Bình minh và hoàng hôn: rửa ánh vàng ấm qua sương theo ART_DIRECTION.md (không nâu bùn).
+  if(duskAmt>.02&&!isForeground){
+    g.globalCompositeOperation='soft-light';
+    g.globalAlpha=duskAmt*.46;
+    const warm=g.createLinearGradient(0,0,w,h*.85);
+    warm.addColorStop(0,'#f5c17d');
+    warm.addColorStop(.55,'#d99862');
+    warm.addColorStop(1,'#5e4c62');
+    g.fillStyle=warm;
+    g.fillRect(0,0,w,h);
+    g.globalAlpha=1;
+  }else if(dawnAmt>.02&&!isForeground){
+    g.globalCompositeOperation='soft-light';
+    g.globalAlpha=dawnAmt*.38;
+    const dawnWash=g.createLinearGradient(0,0,w*.8,h);
+    dawnWash.addColorStop(0,'#f6d5a3');
+    dawnWash.addColorStop(.52,'#a4c4bd');
+    dawnWash.addColorStop(1,'#3a5a68');
+    g.fillStyle=dawnWash;
+    g.fillRect(0,0,w,h);
+    g.globalAlpha=1;
+  }
+
+  // Rửa sắc giờ thực rất nhẹ và thêm sắc lạnh ở độ cao lớn ("càng lên cao càng lạnh, cổ xưa").
+  g.globalCompositeOperation='source-atop';
+  const baseTint=pal.tintAlpha*(phase==='day'?.26:phase==='night'?.24:.38);
+  g.fillStyle=rgba(pal.tint,baseTint);
+  g.fillRect(0,0,w,h);
+  if(coolBoost>0&&!isForeground){
+    g.fillStyle=`rgba(116,158,176,${coolBoost*(phase==='day'?.12:.08)})`;
+    g.fillRect(0,0,w,h);
+  }
+
+  // Mặt nạ tan dọc êm khi ghép 3 tấm Chặng I liền mạch.
+  if(fade){
+    g.globalCompositeOperation='destination-in';
+    const v=g.createLinearGradient(0,0,0,h);
+    for(const [t,a] of fade)v.addColorStop(t,`rgba(0,0,0,${a})`);
+    g.fillStyle=v;
+    g.fillRect(0,0,w,h);
+  }
+  g.globalCompositeOperation='source-over';
+  return c;
+}

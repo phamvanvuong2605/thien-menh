@@ -27,17 +27,17 @@ test('đủ 3 chặng và 6 địa điểm Đường Lên theo đúng thứ tự
   assert.deepEqual(ZONE_ORDER,['duong-len','huyen-do-dan','mui-kenh-tay']);
   assert.equal(SEGMENTS.length,6);
   for(let i=1;i<SEGMENTS.length;i++)assert.ok(SEGMENTS[i].yFocus<SEGMENTS[i-1].yFocus);
-  assert.equal(segmentAt('duong-len',2850).id,'thon-khoi-nguyen');
-  assert.equal(segmentAt('duong-len',2360).id,'suoi-thanh-truc');
-  assert.equal(segmentAt('duong-len',1820).id,'loi-nuoc-cu');
-  assert.equal(segmentAt('duong-len',1300).id,'them-quan-suong');
-  assert.equal(segmentAt('duong-len',760).id,'bac-thach-ve');
-  assert.equal(segmentAt('duong-len',260).id,'cong-huyen-do');
-  assert.equal(segmentAt('huyen-do-dan',500).id,'huyen-do-dan');
-  assert.equal(segmentAt('mui-kenh-tay',300).id,'mui-kenh-tay');
-  assert.ok(audioMixAt('duong-len',2360).water>audioMixAt('duong-len',760).water);
-  assert.ok(audioMixAt('duong-len',760).chime>audioMixAt('duong-len',2360).chime);
-  assert.ok(audioMixAt('mui-kenh-tay',280).wind>audioMixAt('duong-len',2850).wind);
+  assert.equal(segmentAt('duong-len',4700).id,'thon-khoi-nguyen');
+  assert.equal(segmentAt('duong-len',4100).id,'suoi-thanh-truc');
+  assert.equal(segmentAt('duong-len',2850).id,'loi-nuoc-cu');
+  assert.equal(segmentAt('duong-len',2170).id,'them-quan-suong');
+  assert.equal(segmentAt('duong-len',1390).id,'bac-thach-ve');
+  assert.equal(segmentAt('duong-len',680).id,'cong-huyen-do');
+  assert.equal(segmentAt('huyen-do-dan',700).id,'huyen-do-dan');
+  assert.equal(segmentAt('mui-kenh-tay',550).id,'mui-kenh-tay');
+  assert.ok(audioMixAt('duong-len',4100).water>audioMixAt('duong-len',1390).water);
+  assert.ok(audioMixAt('duong-len',1390).chime>audioMixAt('duong-len',4100).chime);
+  assert.ok(audioMixAt('mui-kenh-tay',530).wind>audioMixAt('duong-len',4700).wind);
 });
 
 test('biên và vật cản chặn đi xuyên qua Giếng Trầm, bia đá, Thạch Vệ và ngoài bản đồ', () => {
@@ -53,8 +53,8 @@ test('biên và vật cản chặn đi xuyên qua Giếng Trầm, bia đá, Th�
     }
   }
   // Giếng Trầm ở tâm Huyền Độ Đàn phải chặn hoàn toàn.
-  assert.equal(walkableInZone('huyen-do-dan',{x:640,y:520}),false);
-  assert.equal(walkableInZone('huyen-do-dan',{x:640,y:590}),false);
+  assert.equal(walkableInZone('huyen-do-dan',{x:778,y:706}),false);
+  assert.equal(walkableInZone('huyen-do-dan',{x:778,y:736}),false);
 });
 
 test('đi trọn ba chặng từ cổng Thôn Khởi Nguyên tới Mũi Kênh Tây rồi quay về thôn', () => {
@@ -102,7 +102,7 @@ test('đủ 15 dấu tích (12-18), mỗi dấu tích 1-3 câu, tiếp cận đ�
     const near=nearbyRelics(r.zone,arrived,RELIC_RADIUS);
     assert.ok(near.some(item=>item.relic.id===r.id),`Không thể lại gần dấu tích ${r.id}`);
   }
-  assert.equal(nearestRelic('duong-len',{x:585,y:2795})?.id,'coc-day-cong');
+  assert.equal(nearestRelic('duong-len',{x:428,y:4556})?.id,'coc-day-cong');
   assert.equal(nearestRelic('duong-len',{x:100,y:100}),null);
 });
 
