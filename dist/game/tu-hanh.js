@@ -4,7 +4,7 @@
 import {CONG_PHAP,CONG_PHAP_TIERS,STORY_BOOKS} from './content.js';
 import {daysBetween,dayDate,today,validDay} from './tasks.js';
 
-export const LAMP_SLOTS=36;
+export const LAMP_SLOTS=12;
 export const CHAPTERS=STORY_BOOKS.flatMap(book=>book.chapters.map(chapter=>({...chapter,book:book.id,bookTitle:book.title})));
 const CHAPTER_IDS=new Set(CHAPTERS.map(c=>c.id));
 const CP=Object.fromEntries(CONG_PHAP.map(c=>[c.id,c]));

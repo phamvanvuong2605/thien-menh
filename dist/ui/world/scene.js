@@ -278,7 +278,7 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
         const p=project(slot.x,slot.y);
         const lit=i<lampCount();
         return {p,draw:()=>drawLantern(ctx,{lit,energy:i*.37,phase:light,time:movingCss()?stateTime:0,
-          flare:i===flare.slot?Math.min(1,flare.t/1.2):0,scale:1.34})};
+          flare:i===flare.slot?Math.min(1,flare.t/1.2):0,scale:1.08})};
       }),
       ...npcs.map(n=>{
         const p=project(n.pos.x,n.pos.y);
