@@ -60,6 +60,8 @@ test('hồ sơ dựng đủ tiến trình, ô trang bị và bản xem thử ngo
   const overview=characterPanel(s,p);
   assert.match(overview,/Tuyết &lt;Vân&gt;/);
   assert.match(overview,/Tài phú<small>Ghi nhận/);
+  assert.doesNotMatch(overview,/Trí tuệ<small>Ghi nhận/);
+  assert.match(overview,/tự đọc Bia đá vô danh/);
   assert.match(overview,/Mốc 30 phút tập trung/);
   const gear=characterPanel(s,{...p,tab:'gear'});
   assert.match(gear,/Pháp bảo/);

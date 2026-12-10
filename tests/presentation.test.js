@@ -108,3 +108,14 @@ test('mọi biểu tượng võ học và trạng thái chiến đấu trỏ t�
     assert.match(markup?.[1]??'',/<(?:path|circle|ellipse|rect|polygon|polyline|line)\b/,icon);
   }
 });
+
+test('index.html bật viewport-fit=cover và 4 nút sao lưu 0.3.7–0.4.0 nằm trong khung panel',async()=>{
+  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  assert.match(html,/name="viewport"[^>]*viewport-fit=cover/);
+  const settingsHtml=views.settings(initial());
+  const backupSection=settingsHtml.match(/<section class="panel block"><h2>Sao lưu tiến trình<\/h2>[\s\S]*?<\/section>/)?.[0]??'';
+  for(const action of ['destiny-backup','equipment-backup','dao-backup','paths-backup']){
+    assert.match(backupSection,new RegExp('data-action="'+action+'"'));
+  }
+  assert.doesNotMatch(settingsHtml,/<\/section><div class="row-actions">/);
+});

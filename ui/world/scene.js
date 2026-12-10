@@ -359,10 +359,10 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
     let hit=null, best=Infinity;
     if(view!=='scenic')for(const place of landmarks){
       const p=markerPoint(actual(place),place);
-      const radius=place===nearby||place===hovered?Math.max(24,place.name.length*4.1):17;
+      const radius=place===nearby||place===hovered?Math.max(24,place.name.length*4.1):22;
       const x=p.x*zoom+ox-sx,y=p.y*zoom+oy-sy;
       const miss=Math.hypot(x,y);
-      if(Math.abs(x)<radius&&Math.abs(y)<17&&miss<best){best=miss;hit=place;}
+      if(Math.abs(x)<radius&&Math.abs(y)<22&&miss<best){best=miss;hit=place;}
     }
     return {hit,point:unproject((sx-ox)/zoom,(sy-oy)/zoom)};
   }
