@@ -29,13 +29,13 @@ test('đủ 5 cảnh tranh vẽ và 6 địa điểm Đường Lên theo đúng 
   assert.ok(typeof STAGE1_ART_MODE==='string'&&STAGE1_ART_MODE.length>0);
 
   assert.equal(segmentAt('c1-thon-suoi',1020).id,'thon-khoi-nguyen');
-  assert.equal(segmentAt('c1-thon-suoi',680).id,'suoi-thanh-truc');
+  assert.equal(segmentAt('c1-thon-suoi',690).id,'suoi-thanh-truc');
   assert.equal(segmentAt('c1-loi-nuoc',820).id,'loi-nuoc-cu');
   assert.equal(segmentAt('c1-loi-nuoc',370).id,'them-quan-suong');
-  assert.equal(segmentAt('c1-thach-ve',835).id,'bac-thach-ve');
-  assert.equal(segmentAt('c1-thach-ve',425).id,'cong-huyen-do');
+  assert.equal(segmentAt('c1-thach-ve',860).id,'bac-thach-ve');
+  assert.equal(segmentAt('c1-thach-ve',796).id,'cong-huyen-do');
   assert.equal(segmentAt('huyen-do-dan',720).id,'huyen-do-dan');
-  assert.equal(segmentAt('mui-kenh-tay',550).id,'mui-kenh-tay');
+  assert.equal(segmentAt('mui-kenh-tay',660).id,'mui-kenh-tay');
 
   // Tiến trình tăng đơn điệu qua 5 cảnh từ Thôn Khởi Nguyên tới Mũi Kênh Tây.
   const prog=[
@@ -43,13 +43,16 @@ test('đủ 5 cảnh tranh vẽ và 6 địa điểm Đường Lên theo đúng 
     progressAt('c1-loi-nuoc',900),
     progressAt('c1-thach-ve',835),
     progressAt('huyen-do-dan',780),
-    progressAt('mui-kenh-tay',532)
+    progressAt('mui-kenh-tay',666)
   ];
   for(let i=1;i<prog.length;i++)assert.ok(prog[i]>prog[i-1],`Tiến trình không tăng tại bước ${i}`);
 
-  assert.ok(audioMixAt('c1-thon-suoi',680).water>audioMixAt('c1-thach-ve',835).water);
-  assert.ok(audioMixAt('c1-thach-ve',835).chime>audioMixAt('c1-thon-suoi',680).chime);
-  assert.ok(audioMixAt('mui-kenh-tay',532).wind>audioMixAt('c1-thon-suoi',1060).wind);
+  assert.ok(audioMixAt('c1-thon-suoi',690).stream>audioMixAt('c1-thach-ve',835).stream);
+  assert.ok(audioMixAt('c1-thach-ve',835).chime>audioMixAt('c1-thon-suoi',690).chime);
+  assert.ok(audioMixAt('mui-kenh-tay',666).wind>audioMixAt('c1-thon-suoi',1060).wind);
+  assert.ok(audioMixAt('c1-loi-nuoc',700).drip>0);
+  assert.ok(audioMixAt('huyen-do-dan',700).courtyard>0);
+  assert.ok(audioMixAt('mui-kenh-tay',666).canal>0);
 });
 
 test('đa giác đi được từ chối điểm trên nước, mép tường, rễ cây, lan can, Giếng Trầm và ngoài khung', () => {
@@ -92,31 +95,37 @@ test('đa giác đi được từ chối điểm trên nước, mép tường, r
   assert.equal(walkableInZone('huyen-do-dan',{x:300,y:800}),false,'Lan can đá nam trái phải chặn');
   assert.equal(walkableInZone('huyen-do-dan',{x:800,y:300}),false,'Trời trên mái đền phải chặn');
 
-  // Cảnh 5 (Mũi Kênh Tây): lòng nước kênh, tảng đá & rễ tùng, vực mây và tường đá phải bị từ chối!
+  // Cảnh 5 (Mũi Kênh Tây): lòng nước kênh, mép tường kênh (700,560 & 900,600), tảng đá & rễ tùng phải bị từ chối tuyệt đối!
+  assert.equal(walkableInZone('mui-kenh-tay',{x:700,y:560}),false,'Điểm (700,560) trên lòng/tường kênh phải bị từ chối');
+  assert.equal(walkableInZone('mui-kenh-tay',{x:900,y:600}),false,'Điểm (900,600) trên lòng/tường kênh phải bị từ chối');
   assert.equal(walkableInZone('mui-kenh-tay',{x:840,y:558}),false,'Giữa lòng nước kênh tây phải chặn');
   assert.equal(walkableInZone('mui-kenh-tay',{x:960,y:606}),false,'Lòng nước kênh giữa phải chặn');
+  assert.equal(walkableInZone('mui-kenh-tay',{x:946,y:648}),false,'Mép tường kênh trước phải chặn');
+  assert.equal(walkableInZone('mui-kenh-tay',{x:692,y:538}),false,'Đầu tường kênh gãy phải chặn');
   assert.equal(walkableInZone('mui-kenh-tay',{x:1145,y:592}),false,'Tảng đá & rễ cây tùng phải chặn');
   assert.equal(walkableInZone('mui-kenh-tay',{x:1420,y:780}),false,'Lòng rãnh nước dưới phải chặn');
   assert.equal(walkableInZone('mui-kenh-tay',{x:540,y:620}),false,'Vực mây ngoài mũi kênh phải chặn');
   assert.equal(walkableInZone('mui-kenh-tay',{x:758,y:480}),false,'Thân Bia mặt tây phải chặn');
+  // Điểm đá khô từ vòm cổng tới cạnh gốc tùng phải đi được.
+  assert.equal(walkableInZone('mui-kenh-tay',{x:1304,y:666}),true,'Mặt đá khô cạnh gốc tùng phải đi được');
 
   // Bấm vào giữa lòng nước phải tự chiếu về mặt đá đi được gần nhất.
-  const snapped=snapWalkable('mui-kenh-tay',{x:840,y:558});
+  const snapped=snapWalkable('mui-kenh-tay',{x:900,y:600});
   assert.ok(walkableInZone('mui-kenh-tay',snapped));
 });
 
-test('thang phối cảnh mỗi cảnh thu nhỏ dần theo chiều sâu y từ gần (~9-11%) tới xa', () => {
+test('thang phối cảnh mới: gần >= 19% (~20%), xa nhất >= 11% ở cả 5 cảnh', () => {
   for(const z of Object.values(ZONES)){
     const stops=z.perspectiveStops;
     assert.ok(stops.length>=2,`${z.id} cần ít nhất 2 mốc phối cảnh`);
     const far=perspectiveHeightPct(z.id,stops[0][0]);
     const mid=perspectiveHeightPct(z.id,(stops[0][0]+stops.at(-1)[0])/2);
     const near=perspectiveHeightPct(z.id,stops.at(-1)[0]);
-    assert.ok(near>=.09&&near<=.115,`${z.id} ở gần phải đạt 9–11% (hiện ${(near*100).toFixed(1)}%)`);
+    assert.ok(near>=.195&&near<=.22,`${z.id} ở gần phải ~20% (hiện ${(near*100).toFixed(1)}%)`);
+    assert.ok(far>=.11,`${z.id} ở xa nhất không được dưới 11% (hiện ${(far*100).toFixed(1)}%)`);
     assert.ok(far<mid&&mid<near,`${z.id} phối cảnh phải thu nhỏ dần vào xa (${far} < ${mid} < ${near})`);
   }
-  // Đặc biệt kiểm tra Huyền Độ Đàn: cuối sân sau phải nhỏ hơn rõ rệt so với bậc cửa nam.
-  assert.ok(perspectiveHeightPct('huyen-do-dan',590)<perspectiveHeightPct('huyen-do-dan',850)*.65);
+  assert.ok(perspectiveHeightPct('huyen-do-dan',590)<perspectiveHeightPct('huyen-do-dan',860)*.72);
 });
 
 test('đi trọn cả 5 cảnh từ Thôn Khởi Nguyên tới Mũi Kênh Tây rồi quay về thôn', () => {

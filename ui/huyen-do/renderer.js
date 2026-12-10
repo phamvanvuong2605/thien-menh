@@ -220,7 +220,7 @@ export function createJourneyRenderer(canvas,images) {
     drawTapMarker(ctx,tapMarker,time);
 
     // 3. Lữ khách assets/cinematic đúng thang phối cảnh & bóng mềm đúng hướng sáng
-    drawScenicTraveler(ctx,st,images,zoneId,player,glow);
+    drawScenicTraveler(ctx,st,images,zoneId,player);
 
     // 4. Vật che tách trực tiếp từ chính tranh (lan can, Giếng Trầm, Thạch Vệ, cọc dây, cột đo gió, vòm cổng, bia)
     drawOccluders(artCanvas,z,player);

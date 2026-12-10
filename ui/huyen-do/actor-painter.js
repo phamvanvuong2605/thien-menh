@@ -1,8 +1,9 @@
-// Vẽ nhân vật phương án (b) assets/cinematic (teal/ink/amber) hòa sắc vào từng tranh vẽ tay:
-// - Chiều cao theo đúng thang phối cảnh perspectiveHeightPct(zoneId, y) đo từ vật thể thật trong tranh.
-// - Bóng mềm dưới chân đúng hướng sáng lightDir của từng cảnh.
-// - Nhuộm màu giờ thực + phối cảnh khí quyển tăng dần khi nhân vật đi sâu vào xa trong tranh.
+// Vẽ nhân vật bộ assets/cinematic (idle, walk-a, walk-b, back, meditate) hòa sắc sâu vào từng bức tranh:
+// - Thang phối cảnh ~20% khi gần, >= 11% khi xa.
+// - Ban đêm 22h phủ ĐÚNG công thức multiply tối lạnh như tranh nền (giữ màu áo, giữ tương phản, KHÔNG bạc trắng như bóng ma!)
+//   và chỉ hắt ánh vàng ấm nhẹ khi đứng gần đèn đá / đèn hành lang thật.
 import {perspectiveHeightPct,ZONES} from '../../game/huyen-do/zones.js';
+import {SCENE_LAMPS} from './scene-effects.js';
 
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
@@ -10,95 +11,111 @@ let scratch=null;
 function getScratch(w,h) {
   if(!scratch){
     scratch=document.createElement('canvas');
-    scratch.width=320;scratch.height=520;
+    scratch.width=420;scratch.height=640;
   }
-  const cw=Math.min(320,Math.max(32,Math.ceil(w*2)));
-  const ch=Math.min(520,Math.max(48,Math.ceil(h*2)));
+  const cw=Math.min(420,Math.max(40,Math.ceil(w*2)));
+  const ch=Math.min(640,Math.max(48,Math.ceil(h*2)));
   const g=scratch.getContext('2d');
   g.clearRect(0,0,cw,ch);
   return {canvas:scratch,g,cw,ch};
 }
 
 function pickPose(images,player) {
+  if(player.pose==='meditate'){
+    const mirror=(player.dir?.x??1)<0;
+    return {img:images.heroMeditate,mirror,bob:0,sway:0,walking:false,meditating:true};
+  }
   const dir=player.dir||{x:0,y:-1};
   const goingUp=dir.y<-0.34&&Math.abs(dir.y)>Math.abs(dir.x)*.62;
   const mirror=dir.x<-0.06;
   if(player.pose==='walk'){
     const phase=((player.stride||0)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
-    const step=Math.floor(phase/(Math.PI/2)); // 0..3: walkA -> idle -> walkB -> idle
+    const step=Math.floor(phase/(Math.PI/2));
     if(goingUp){
       const bob=Math.abs(Math.sin(phase))*2.2;
-      const sway=Math.sin(phase)*.024;
-      return {img:images.heroBack,mirror,bob,sway,walking:true};
+      const sway=Math.sin(phase)*.022;
+      return {img:images.heroBack,mirror,bob,sway,walking:true,meditating:false};
     }
     const img=step===0?images.heroWalkA:step===2?images.heroWalkB:images.heroIdle;
-    const bob=step%2===0?1.4:0;
-    return {img,mirror,bob,sway:0,walking:true};
+    const bob=step%2===0?1.6:0;
+    return {img,mirror,bob,sway:0,walking:true,meditating:false};
   }
   const img=goingUp?images.heroBack:images.heroIdle;
-  return {img,mirror,bob:0,sway:0,walking:false};
+  return {img,mirror,bob:0,sway:0,walking:false,meditating:false};
 }
 
-export function drawScenicTraveler(ctx,st,images,zoneId,player,glow) {
+// Tính cường độ & hướng ánh đèn ấm gần nhất chiếu vào nhân vật lúc hoàng hôn / đêm.
+function nearestLampWarmth(zoneId,player,lampStrength) {
+  if(lampStrength<.28)return {warm:0,dx:0};
+  const lamps=SCENE_LAMPS[zoneId]||[];
+  let best=0,dx=0;
+  for(const lp of lamps){
+    const dist=Math.hypot(player.x-lp.x,player.y-lp.y);
+    const reach=lp.r*2.6;
+    if(dist<reach){
+      const w=(1-dist/reach)*lp.a*lampStrength;
+      if(w>best){best=w;dx=lp.x-player.x;}
+    }
+  }
+  return {warm:clamp(best,0,.55),dx};
+}
+
+export function drawScenicTraveler(ctx,st,images,zoneId,player) {
   const z=ZONES[zoneId];
   const pct=perspectiveHeightPct(zoneId,player.y);
-  const worldH=pct*z.height; // chiều cao theo hệ tọa độ tranh (đúng tỷ lệ cổng/lan can/Thạch Vệ!)
   const pose=pickPose(images,player);
   const im=pose.img;
   if(!im||!im.naturalWidth)return;
 
+  // Khi ngồi tĩnh tọa, chiều cao cơ thể bằng 0.68 lần chiều cao đứng tại cùng tọa độ.
+  const standH=pct*z.height;
+  const worldH=pose.meditating?standH*.68:standH;
   const worldW=worldH*(im.naturalWidth/im.naturalHeight);
   const pal=st.palette;
   const phase=pal.phaseId;
   const nightness=clamp((pal.lampStrength-.22)/.78,0,1);
 
-  // Tỉ lệ khoảng cách (0 ở gần nhất .. 1 ở xa nhất) để phủ khí quyển đúng chiều sâu tranh!
   const stops=z.perspectiveStops;
   const maxPct=stops[stops.length-1][1],minPct=stops[0][1];
   const farFactor=clamp((maxPct-pct)/Math.max(.001,maxPct-minPct),0,1);
 
-  // 1. Bóng mềm dưới chân theo hướng sáng lightDir của từng cảnh
+  // 1. Bóng mềm dưới chân/tấm ngồi theo hướng sáng lightDir của từng cảnh
   const ld=z.lightDir||{x:.8,y:.3};
-  const shadowLen=phase==='dusk'?1.35:phase==='dawn'?1.2:phase==='night'?.85:1.0;
-  const shadowA=(phase==='night'?.34:st.weather==='rain'?.24:.44)*(1-.25*farFactor);
+  const shadowLen=phase==='dusk'?1.35:phase==='dawn'?1.2:phase==='night'?.82:1.0;
+  const shadowA=(phase==='night'?.44:st.weather==='rain'?.26:.46)*(1-.18*farFactor);
+  const baseRad=pose.meditating?worldW*.44:worldH*.22;
+
   ctx.save();
   ctx.translate(player.x,player.y);
-  // Bóng tán đổ chếch theo hướng sáng
+
+  // Bóng tán đổ chếch theo hướng sáng tranh
   ctx.save();
-  ctx.translate(ld.x*worldH*.14*shadowLen,ld.y*worldH*.05*shadowLen);
-  const rg=ctx.createRadialGradient(0,0,worldH*.02,0,0,worldH*.24);
-  rg.addColorStop(0,`rgba(10,18,24,${shadowA*.75})`);
-  rg.addColorStop(.65,`rgba(10,18,24,${shadowA*.28})`);
-  rg.addColorStop(1,'rgba(10,18,24,0)');
+  ctx.translate(ld.x*standH*.13*shadowLen,ld.y*standH*.045*shadowLen);
+  const rg=ctx.createRadialGradient(0,0,baseRad*.12,0,0,baseRad*1.15);
+  rg.addColorStop(0,`rgba(8,14,20,${shadowA*.80})`);
+  rg.addColorStop(.65,`rgba(8,14,20,${shadowA*.30})`);
+  rg.addColorStop(1,'rgba(8,14,20,0)');
   ctx.fillStyle=rg;
-  ctx.scale(1,.30);
-  ctx.beginPath();ctx.arc(0,0,worldH*.24,0,Math.PI*2);ctx.fill();
+  ctx.scale(1,.28);
+  ctx.beginPath();ctx.arc(0,0,baseRad*1.15,0,Math.PI*2);ctx.fill();
   ctx.restore();
 
-  // Bóng tiếp xúc sát hai gót ủng giữ chân bám chắc mặt đá
-  ctx.fillStyle=`rgba(8,14,20,${shadowA*1.1})`;
+  // Bóng tiếp xúc sát gót ủng / vạt áo ngồi
+  ctx.fillStyle=`rgba(6,12,18,${Math.min(.78,shadowA*1.18)})`;
   ctx.beginPath();
-  ctx.ellipse(0,0,worldH*.13,worldH*.032,0,0,Math.PI*2);
+  ctx.ellipse(0,0,pose.meditating?worldW*.38:worldH*.125,pose.meditating?worldH*.075:worldH*.032,0,0,Math.PI*2);
   ctx.fill();
 
-  // Quầng ấm cực nhẹ quanh chân lúc đêm trăng giúp nhận rõ dáng người mà không sáng lóa
-  if(nightness>.35){
-    ctx.save();
-    ctx.globalCompositeOperation='screen';
-    ctx.globalAlpha=nightness*.18*(1-.3*farFactor);
-    ctx.drawImage(glow('#ffd790'),-worldH*.42,-worldH*.82,worldH*.84,worldH*.92);
-    ctx.restore();
-  }
-
-  // 2. Vẽ sprite lên canvas tạm và hòa sắc theo giờ + phối cảnh khí quyển (tan vào nét tranh vẽ tay!)
+  // 2. Vẽ sprite lên canvas tạm và phủ màu ĐỒNG NHẤT với công thức của tranh nền (giữ màu áo, giữ tương phản lúc 22h!)
   const {canvas:sc,g,cw,ch}=getScratch(worldW,worldH);
   g.save();
   if(pose.mirror){g.translate(cw,0);g.scale(-1,1);}
   if(!pose.walking&&!st.reduced){
-    // Giữ nguyên đôi ủng cắm đất, hơi thở cực nhẹ ở phần áo trên
+    const breathAmp=pose.meditating?.75:1.1;
+    const freq=pose.meditating?.85:1.3;
     for(let i=0;i<10;i++){
       const low=i/10;
-      const offset=Math.sin((player.stride||0)*1.3+low*.55)*(1-low)**1.5*1.1;
+      const offset=Math.sin((player.stride||0)*freq+low*.55)*(1-low)**1.5*breathAmp;
       g.drawImage(im,0,im.naturalHeight*low,im.naturalWidth,im.naturalHeight/10,offset,ch*low,cw,ch/10+.6);
     }
   }else{
@@ -106,40 +123,97 @@ export function drawScenicTraveler(ctx,st,images,zoneId,player,glow) {
   }
   g.restore();
 
-  // Nhuộm ánh sáng giờ thực lên nhân vật đồng bộ với bức tranh nền
   if(nightness>.02&&phase==='night'){
-    g.globalCompositeOperation='source-atop';
-    g.fillStyle=`rgba(42,74,108,${nightness*.46})`;
+    // Dùng ĐÚNG công thức multiply tối lạnh như tranh nền (assets.js) -> giữ màu áo & tương phản, KHÔNG bạc trắng bóng ma!
+    g.globalCompositeOperation='multiply';
+    g.globalAlpha=nightness*.76;
+    g.fillStyle='#567494';
     g.fillRect(0,0,cw,ch);
-    // Viền sáng trăng lạnh nhẹ ở nửa trên/đỉnh vai
-    const rim=g.createLinearGradient(0,0,0,ch);
-    rim.addColorStop(0,`rgba(204,232,255,${nightness*.22})`);
-    rim.addColorStop(.5,'rgba(120,160,196,0)');
-    rim.addColorStop(1,'rgba(10,20,34,0.18)');
-    g.fillStyle=rim;
+
+    // Làm trầm nhẹ phần chân/vạt dưới hòa vào bóng mặt đá ban đêm
+    const lowShade=g.createLinearGradient(0,0,0,ch);
+    lowShade.addColorStop(0,'rgba(195,220,245,0)');
+    lowShade.addColorStop(.58,'rgba(36,56,82,0.28)');
+    lowShade.addColorStop(1,'rgba(18,32,50,0.52)');
+    g.globalAlpha=nightness;
+    g.fillStyle=lowShade;
     g.fillRect(0,0,cw,ch);
-  }else if(phase==='dusk'||phase==='dawn'){
-    g.globalCompositeOperation='source-atop';
+
+    // Chút ánh trăng lạnh dịu ở đỉnh vai/tóc bằng soft-light (không phủ đục source-atop)
+    g.globalCompositeOperation='soft-light';
+    g.globalAlpha=nightness*.26;
+    const moonTop=g.createLinearGradient(0,0,0,ch*.65);
+    moonTop.addColorStop(0,'#d8eeff');
+    moonTop.addColorStop(1,'rgba(24,40,60,0)');
+    g.fillStyle=moonTop;
+    g.fillRect(0,0,cw,ch);
+    g.globalAlpha=1;
+  }else if(phase==='dusk'){
+    g.globalCompositeOperation='multiply';
+    g.globalAlpha=.26;
+    g.fillStyle='#c48e66';
+    g.fillRect(0,0,cw,ch);
+    g.globalCompositeOperation='soft-light';
+    g.globalAlpha=.42;
     const warm=g.createLinearGradient(0,0,cw,ch);
-    warm.addColorStop(0,phase==='dusk'?'rgba(255,186,104,0.28)':'rgba(255,214,146,0.22)');
-    warm.addColorStop(1,'rgba(24,38,52,0.14)');
+    warm.addColorStop(0,'#ffce82');
+    warm.addColorStop(1,'#52405a');
     g.fillStyle=warm;
+    g.fillRect(0,0,cw,ch);
+    g.globalAlpha=1;
+  }else if(phase==='dawn'){
+    g.globalCompositeOperation='soft-light';
+    g.globalAlpha=.34;
+    const dawn=g.createLinearGradient(0,0,cw,ch);
+    dawn.addColorStop(0,'#ffe0a6');
+    dawn.addColorStop(1,'#426470');
+    g.fillStyle=dawn;
+    g.fillRect(0,0,cw,ch);
+    g.globalAlpha=1;
+  }
+
+  // Ánh ấm nhẹ từ đèn đá / đèn hành lang gần nhất (chỉ khi thật sự đứng gần đèn!)
+  const {warm,dx}=nearestLampWarmth(zoneId,player,pal.lampStrength);
+  if(warm>.02){
+    g.globalCompositeOperation='source-atop';
+    const x0=dx>=0?cw:0,x1=dx>=0?0:cw;
+    const lg=g.createLinearGradient(x0,ch*.15,x1,ch*.85);
+    lg.addColorStop(0,`rgba(255,178,86,${warm*.58})`);
+    lg.addColorStop(.65,`rgba(255,152,66,${warm*.18})`);
+    lg.addColorStop(1,'rgba(255,140,56,0)');
+    g.fillStyle=lg;
     g.fillRect(0,0,cw,ch);
   }
 
-  // Phối cảnh khí quyển: càng đi sâu vào xa trong tranh càng hòa vào sắc sương lam-ngọc của cảnh!
-  const hazeAlpha=(.04+.19*farFactor)*(st.weather==='rain'?1.18:1);
-  g.globalCompositeOperation='source-atop';
-  g.fillStyle=phase==='night'?`rgba(104,138,172,${hazeAlpha})`:
-    phase==='dusk'?`rgba(208,164,126,${hazeAlpha})`:
-    `rgba(164,194,192,${hazeAlpha})`;
-  g.fillRect(0,0,cw,ch);
+  // Phối cảnh khí quyển ban ngày/bình minh/hoàng hôn (TẮT lúc đêm để tuyệt đối không làm bạc trắng nhân vật!)
+  if(phase!=='night'){
+    const hazeAlpha=(.03+.11*farFactor)*(st.weather==='rain'?1.18:1);
+    g.globalCompositeOperation='source-atop';
+    g.fillStyle=phase==='dusk'?`rgba(204,158,120,${hazeAlpha})`:`rgba(162,192,190,${hazeAlpha})`;
+    g.fillRect(0,0,cw,ch);
+  }
+
+  // Bảo toàn kênh alpha gốc của sprite sau các phép blend
+  g.globalCompositeOperation='destination-in';
+  g.save();
+  if(pose.mirror){g.translate(cw,0);g.scale(-1,1);}
+  if(!pose.walking&&!st.reduced){
+    const breathAmp=pose.meditating?.75:1.1;
+    const freq=pose.meditating?.85:1.3;
+    for(let i=0;i<10;i++){
+      const low=i/10;
+      const offset=Math.sin((player.stride||0)*freq+low*.55)*(1-low)**1.5*breathAmp;
+      g.drawImage(im,0,im.naturalHeight*low,im.naturalWidth,im.naturalHeight/10,offset,ch*low,cw,ch/10+.6);
+    }
+  }else{
+    g.drawImage(im,0,0,im.naturalWidth,im.naturalHeight,0,0,cw,ch);
+  }
+  g.restore();
   g.globalCompositeOperation='source-over';
 
   if(pose.sway)ctx.rotate(pose.sway);
   ctx.drawImage(sc,0,0,cw,ch,-worldW/2,-worldH-pose.bob,worldW,worldH);
   ctx.restore();
 
-  // Ghi nhận chiều cao pixel thực trên màn hình để kiểm chứng phối cảnh.
-  st.lastActorScreenH=Math.round(worldH*st.view.scale);
+  st.lastActorScreenH=Math.round(standH*st.view.scale);
 }

@@ -48,7 +48,8 @@ export async function loadJourneyImages(heroName='teal') {
     heroIdle:`/assets/cinematic/${hero}-idle.webp`,
     heroWalkA:`/assets/cinematic/${hero}-walk-a.webp`,
     heroWalkB:`/assets/cinematic/${hero}-walk-b.webp`,
-    heroBack:`/assets/cinematic/${hero}-back.webp`
+    heroBack:`/assets/cinematic/${hero}-back.webp`,
+    heroMeditate:`/assets/cinematic/${hero}-meditate.webp`
   };
   const entries=[...Object.entries(SCENE_FILES),...Object.entries(heroFiles)];
   const pairs=await Promise.all(entries.map(async([k,s])=>[k,await loadImg(s)]));

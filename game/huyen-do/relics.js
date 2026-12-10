@@ -1,21 +1,21 @@
 // 15 dấu tích rải dọc 5 cảnh tranh vẽ (Chặng I: 3 cảnh · Chặng II: Huyền Độ Đàn · Chặng III: Mũi Kênh Tây).
-// GIỮ NGUYÊN 100% nội dung và ID; chỉ gắn tọa độ chính xác theo vật thể trong từng tranh và độ lệch nhãn (lx, ly) không che vật.
+// GIỮ NGUYÊN 100% nội dung và ID; các dấu tích từng nằm ở vùng xa đã dời về điểm gần nhất nhìn thấy vật thể.
 import {ZONES} from './zones.js';
 
-export const RELIC_RADIUS=105;
+export const RELIC_RADIUS=108;
 
 export const RELICS=[
   // Cảnh 1 — Thôn Khởi Nguyên → Suối Thanh Trúc (4 dấu tích)
-  {id:'coc-day-cong',zone:'c1-thon-suoi',stageGroup:'duong-len',place:'Thôn Khởi Nguyên',x:252,y:948,lx:72,ly:-46,
+  {id:'coc-day-cong',zone:'c1-thon-suoi',stageGroup:'duong-len',place:'Thôn Khởi Nguyên',x:252,y:948,lx:78,ly:-46,
     title:'Cọc dây đầu cổng',
     text:'Ba nấc sơn mờ trên thân gỗ lim, mỗi nấc cách nhau mười bước chân. Đầu dây thừng buộc sẵn vào khoen sắt đã sẫm màu vì ẩm sương.'},
   {id:'da-vach-luot',zone:'c1-thon-suoi',stageGroup:'duong-len',place:'Thôn Khởi Nguyên',x:556,y:918,lx:-16,ly:-40,
     title:'Đá vạch lượt nước',
     text:'Phiến đá cạnh rãnh đầu xóm chằng chịt nét đục nông sâu. Vạch mới cắt đè lên vạch cũ, dấu mực tối vẫn đọng ngang mép nước.'},
-  {id:'ranh-truc-dung',zone:'c1-thon-suoi',stageGroup:'duong-len',place:'Suối Thanh Trúc',x:748,y:688,lx:-54,ly:-42,
+  {id:'ranh-truc-dung',zone:'c1-thon-suoi',stageGroup:'duong-len',place:'Suối Thanh Trúc',x:742,y:688,lx:-54,ly:-46,
     title:'Ranh trúc dừng',
     text:'Hàng trúc mọc dày dọc doi đá rồi đứng lại gọn ghẽ trước vệt sương lạnh. Qua khỏi ranh ấy chỉ còn đá rêu và lá rụng ướt đen.'},
-  {id:'manh-giay-ket-da',zone:'c1-thon-suoi',stageGroup:'duong-len',place:'Suối Thanh Trúc',x:632,y:562,lx:-68,ly:-34,
+  {id:'manh-giay-ket-da',zone:'c1-thon-suoi',stageGroup:'duong-len',place:'Suối Thanh Trúc',x:590,y:668,lx:-56,ly:-42,
     title:'Mảnh giấy kẹt đá',
     text:'Một góc giấy bản vẽ vội vài nhánh suối cạn, mép mực đã nhòe nước. Nếp gấp còn in hình sống gáy một cuốn sổ sờn.'},
 
@@ -52,11 +52,11 @@ export const RELICS=[
     title:'Thanh đá đối trọng',
     text:'Dưới chân pho Thạch Vệ phía tây, một thanh đá dài ăn sâu vào hộc tường nối về phía giếng. Một hòn sỏi chèn chặt ở khe trục giữ pho đá nghiêng đúng nửa tấc.'},
 
-  // Cảnh 5 — Chặng III: Phía sau đền · Mũi Kênh Tây (2 dấu tích)
-  {id:'tang-da-chan-kenh-tay',zone:'mui-kenh-tay',stageGroup:'mui-kenh-tay',place:'Khe đá sạt',x:1148,y:652,lx:-86,ly:-44,
+  // Cảnh 5 — Chặng III: Phía sau đền · Mũi Kênh Tây (2 dấu tích đọc ngay từ mặt đá khô cạnh gốc tùng!)
+  {id:'tang-da-chan-kenh-tay',zone:'mui-kenh-tay',stageGroup:'mui-kenh-tay',place:'Khe đá sạt',x:1352,y:644,lx:-44,ly:-48,
     title:'Tảng đá chặn kênh tây',
     text:'Khối đá lớn sạt xuống bít quá nửa lòng kênh dẫn sang sườn tây. Rễ một cây tùng già đã mọc xuyên qua kẽ vỡ, thân to hơn vòng tay người ôm.'},
-  {id:'bia-mat-tay',zone:'mui-kenh-tay',stageGroup:'mui-kenh-tay',place:'Mũi Kênh Tây',x:758,y:508,lx:-78,ly:-46,
+  {id:'bia-mat-tay',zone:'mui-kenh-tay',stageGroup:'mui-kenh-tay',place:'Mũi Kênh Tây',x:1244,y:648,lx:-74,ly:-46,
     title:'Bia mặt tây',
     text:'Tấm bia thấp đứng cạnh đầu máng gãy, quay lưng về phía Thôn Khởi Nguyên và hướng mặt chữ xuống thung lũng bên kia. Trên đá khắc cùng ba gợn nước như tấm bia ở Lối Nước Cũ.'}
 ];

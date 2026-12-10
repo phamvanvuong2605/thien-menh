@@ -8,7 +8,7 @@ import {drawAir} from '../world/air.js';
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
 // Đèn đá / đèn lồng thật đặt đúng kiến trúc của từng cảnh (sắc vàng hổ phách ấm khi bình minh/hoàng hôn/đêm).
-const SCENE_LAMPS={
+export const SCENE_LAMPS={
   'c1-thon-suoi':[
     {x:352,y:766,r:62,a:.90}, // Đèn đá sát cổng Thôn Khởi Nguyên
     {x:648,y:654,r:42,a:.82}, // Đèn đá đầu cầu trong

@@ -64,7 +64,7 @@ export function createJourneyAudio() {
       if(!ctx||!on)return;
       const now=ctx.currentTime;
       windGain.gain.setTargetAtTime(mix.wind*.65,now,.4);
-      waterGain.gain.setTargetAtTime(mix.water*.55,now,.4);
+      waterGain.gain.setTargetAtTime((mix.stream||mix.canal||0)*.55,now,.4);
       const rainAmt=weather==='rain'?.34:weather==='drizzle'?.16:0;
       rainGain.gain.setTargetAtTime(rainAmt,now,.4);
       chimeLevel=mix.chime;

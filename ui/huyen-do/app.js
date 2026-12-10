@@ -21,7 +21,7 @@ function walkSpeedAt(zoneId,y) {
   const z=ZONES[zoneId];
   const pct=perspectiveHeightPct(zoneId,y);
   const scaleRef=z.height/900;
-  return 185*(pct/.085)*scaleRef;
+  return 168*(pct/.16)*scaleRef;
 }
 
 function formatHour(h) {

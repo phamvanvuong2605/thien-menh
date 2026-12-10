@@ -209,3 +209,20 @@ export function inLookout(zoneId,point) {
   if(!l)return false;
   return Math.hypot(point.x-l.x,point.y-l.y)<=l.r;
 }
+
+export function meditateSpotNear(zoneId,point,extra=0) {
+  const m=ZONES[zoneId]?.meditateSpot;
+  if(!m)return null;
+  return Math.hypot(point.x-m.x,point.y-m.y)<=m.r+extra?m:null;
+}
+
+export function surfaceAt(zoneId,point) {
+  const z=ZONES[zoneId];
+  if(!z)return 'stone';
+  if(z.surfaceZones){
+    for(const sz of z.surfaceZones){
+      if(pointInPolygon(point,sz.polygon))return sz.kind;
+    }
+  }
+  return z.surface||'stone';
+}
