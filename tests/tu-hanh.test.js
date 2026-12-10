@@ -184,3 +184,18 @@ test('Mô phỏng 30 ngày: nhịp mở chương và kỳ ngộ hợp lý', ()=>
     roundTrip(s);
   }
 });
+
+test('Hương Trụ xuất hiện sau phiên Tập trung trọn vẹn, khi đã gặp Nhược Tức và đủ khoảng cách', ()=>{
+  let s=player();
+  const id=s.tasks[0].id;
+  s=run(s,{type:'complete',id},'2026-12-01').state;
+  s=run(s,{type:'complete',id},'2026-12-02').state;
+  const base=new Date('2026-12-06T09:00:00').getTime();
+  const send=(type,fields,sec)=>{const r=apply(s,{type,id:s.timer?.id,client:'tab',...fields},new Date(base+sec*1000),nextId);s=decode(JSON.stringify(r.state));return r;};
+  send('focusStart',{minutes:25},0);
+  for(let t=60;t<=1500;t+=60)send('tick',{},t);
+  send('focusEnd',{},1501);
+  const r=send('focusConfirm',{},1502);
+  assert.equal(r.tuHanh.find,'huong-tru');
+  assert.ok(s.tuHanh.cp['huong-tru']);
+});

@@ -33,6 +33,9 @@ import {PREF_KEY,normalizePrefs,readPrefs} from './preferences.js';
 import {actionEffects,animateMeters,applyGraphics,chestContent,evolutionNotice,progressionChanges,rewardReceipt,rewardChanges,rewardEffects,setWorldTime,watchMotion} from './effects.js';
 
 import {createVillage,readPosition} from './world/scene.js';
+import {chapterReader,congPhapPage,kyNgoReveal,ngamDenClosing,ngamDenPanel,storyIndex,tangKinhCac} from './tu-hanh.js';
+import {lampCount,lampsShown,litOn,quickTaskData,slotOf} from '../game/tu-hanh.js';
+import {CHAPTERS} from '../game/tu-hanh.js';
 import {inWorldPanel,panelMarkup,placeMarkup} from './world/panels.js';
 
 const main=document.querySelector('#main');
@@ -198,6 +201,7 @@ async function dispatch(action,next,origin) {
     if(worldDialog.open&&openPanel==='tasks')rewardReceipt(worldDialog,reward);
     const completedFocus=action.type==='focusConfirm'&&result.message;
     if((reward.xp>0||completedFocus)&&document.documentElement.dataset.moving!=='false')village?.reward(Boolean(reward.level||completedFocus));
+    if(result.tuHanh)playTuHanh(result.tuHanh);
     evolutionNotice(result.evolution,worldDialog.open?worldDialog:document.body);
     if(result.important)noticeJourneySummary();
     if(completedFocus)cue('focusBell');
@@ -222,6 +226,7 @@ async function dispatch(action,next,origin) {
   }
 }
 function modal(content) {
+  dialog.classList.remove('reading');
   dialog.innerHTML=content+'<p class="inline-error" data-error role="alert"></p>';
   if (!dialog.open) dialog.showModal();
 }
@@ -360,8 +365,9 @@ function mountVillage(zoom) {
         button.hidden=!place;
         if(place) button.textContent='Tương tác · '+place.name;
       },
-      blocked:()=>dialog.open||worldDialog.open||!!realmRitual,
-      minimap:main.querySelector('[data-world-minimap]')
+      blocked:()=>dialog.open||worldDialog.open||!!realmRitual||!!ngamDen,
+      minimap:main.querySelector('[data-world-minimap]'),
+      lampCount:()=>lampsShown(state)
     });
     if(cultivating()){
       village.setPose('meditate');
@@ -468,6 +474,102 @@ worldDialog.addEventListener('close',()=>{
   openPanel='';
   profileUI=undefined;
   if(!cultivating())village?.setPose('idle');
+  if(deferredMoment){const events=deferredMoment;deferredMoment=null;setTimeout(()=>playTuHanh(events),260);}
+});
+dialog.addEventListener('close',()=>{
+  if(dialog.open)return;
+  if(deferredMoment&&!worldDialog.open){const events=deferredMoment;deferredMoment=null;setTimeout(()=>playTuHanh(events),260);}
+});
+// ---- Tu hành: khoảnh khắc thắp đèn, truyện, kỳ ngộ, ngắm đèn ----
+let deferredMoment=null,momentTimer,ngamDen=null;
+const KEEPER_LINES=['Ngọn này cháy đều.','Bấc khô, lửa đứng.','Dầu mới, ít khói.','Gió hướng núi, lửa vẫn đứng.','Thêm một ngọn bên lối.'];
+function mergeMoment(a,b){
+  if(!a)return b;
+  return {lit:a.lit+b.lit,chapter:a.chapter??b.chapter,find:a.find??b.find};
+}
+function playTuHanh(events){
+  if(!events||(!events.lit&&!events.chapter&&!events.find))return;
+  const visible=screen==='home'&&village&&!worldDialog.open&&!dialog.open&&!realmRitual;
+  if(!visible&&events.lit&&screen==='home'){
+    deferredMoment=mergeMoment(deferredMoment,events);
+    if(events.lit)notify('Một ngọn đèn vừa sáng trong thôn.');
+    return;
+  }
+  const moving=document.documentElement.dataset.moving!=='false';
+  if(events.lit&&village){
+    village.lightLamp(slotOf(lampCount(state)));
+    cue('reward');
+    const n=lampCount(state);
+    if(n===1||n%3===0||events.chapter)setTimeout(()=>village?.say('shrine',KEEPER_LINES[n%KEEPER_LINES.length]),moving?900:0);
+  }
+  clearTimeout(momentTimer);
+  momentTimer=setTimeout(()=>{
+    if(events.chapter){
+      const c=CHAPTERS.find(x=>x.id===events.chapter);
+      // Chương đầu tiên mở thẳng ra: đây là lời mời vào câu chuyện.
+      if(events.chapter===CHAPTERS[0].id&&!dialog.open&&!worldDialog.open){openChapter(c.id);cue('landmark');return;}
+      notify('Chương mới đã mở · '+c.title);
+      cue('landmark');
+    }
+    if(events.find&&!dialog.open&&!worldDialog.open){
+      modal(kyNgoReveal(events.find));
+      dialog.querySelector('#ky-ngo-title')?.focus({preventScroll:true});
+      cue('landmark');
+    }else if(events.find)deferredMoment=mergeMoment(deferredMoment,{lit:0,chapter:null,find:events.find});
+  },events.lit&&moving?2100:250);
+}
+function openChapter(id){
+  modal(chapterReader(state,id));
+  dialog.classList.add('reading');
+  dialog.querySelector('#chapter-title')?.focus({preventScroll:true});
+  dialog.scrollTop=0;
+  void dispatch({type:'storyRead',id});
+}
+function openStory(){
+  const open=state.tuHanh?.story.open??[];
+  const unread=open.find(o=>!state.tuHanh.story.read.includes(o.id));
+  if(unread)return openChapter(unread.id);
+  modal(storyIndex(state));dialog.classList.add('reading');
+  dialog.querySelector('#story-title')?.focus({preventScroll:true});
+}
+function openCongPhap(id){
+  modal(congPhapPage(state,id));
+  dialog.classList.add('reading');
+  dialog.querySelector('#cp-title')?.focus({preventScroll:true});
+  dialog.scrollTop=0;
+  if(!state.tuHanh?.cp?.[id]?.seen||state.tuHanh?.pending===id)void dispatch({type:'cpSeen',id});
+}
+function refreshCongPhap(id){
+  if(!dialog.open)return;
+  const scroll=dialog.scrollTop;
+  dialog.innerHTML=congPhapPage(state,id)+'<p class="inline-error" data-error role="alert"></p>';
+  dialog.scrollTop=scroll;
+}
+function startNgamDen(){
+  if(dialog.open)dialog.close();
+  if(worldDialog.open)worldDialog.close();
+  if(screen!=='home'){navigate('home');}
+  const world=main.querySelector('.village-world');
+  if(!world||!village)return;
+  const day=today(),total=lampCount(state),todayCount=litOn(state,day);
+  const count=Math.min(total,todayCount||Math.min(total,8));
+  const list=[];for(let k=total-count+1;k<=total;k++)list.push(slotOf(k));
+  ngamDen={list};
+  world.dataset.ngam='on';
+  world.insertAdjacentHTML('beforeend',ngamDenPanel(state));
+  village.tourLamps(list,()=>finishTour());
+}
+function finishTour(){
+  if(!ngamDen)return;
+  const world=main.querySelector('.village-world');
+  world?.querySelector('.ngam-den-list')?.remove();
+  if(world)delete world.dataset.ngam;
+  ngamDen=null;
+  modal(ngamDenClosing());
+  dialog.querySelector('#ngam-title')?.focus({preventScroll:true});
+}
+window.addEventListener('keydown',event=>{
+  if(ngamDen&&event.key==='Escape'){event.preventDefault();village?.endTour();}
 });
 function download(raw,name) {
   if (raw===null) return notify('Chưa có bản sao này.');
@@ -743,6 +845,23 @@ document.addEventListener('click',async event=>{
     case 'add': return openTaskForm();
     case 'edit': if(task)openTaskForm(task); return;
     case 'close': return dialog.close();
+    case 'hud-complete': return dispatch({type:'complete',id});
+    case 'story': return openStory();
+    case 'story-read': return openChapter(id);
+    case 'tkc':
+      modal(tangKinhCac(state));dialog.classList.add('reading');
+      return dialog.querySelector('#tkc-title')?.focus({preventScroll:true});
+    case 'cp-open': return openCongPhap(id);
+    case 'cp-later': {dialog.close();return dispatch({type:'cpSeen',id});}
+    case 'cp-practice':
+    case 'cp-unpractice':
+      if(await dispatch({type:action==='cp-practice'?'cpPractice':'cpUnpractice',id}))refreshCongPhap(id);
+      return;
+    case 'cp-focus': dialog.close();return navigate('focus');
+    case 'cp-journal': dialog.close();journeyTab='journal';return navigate('tasks');
+    case 'ngam-den': return startNgamDen();
+    case 'ngam-skip': return village?.endTour();
+    case 'ngam-done': {dialog.close();return dispatch({type:'ngamDen',line:''});}
     case 'reveal':
       modal(chestContent(id,true));
       dialog.querySelector('button').focus({preventScroll:true});
@@ -827,6 +946,25 @@ document.addEventListener('submit',async event=>{
   try {
     const values=new FormData(form);
     const id=form.dataset.id;
+    if(type==='quick'){
+      const title=String(values.get('title')??'').trim();
+      if(!title)return;
+      if(await dispatch({type:'add',data:quickTaskData(title)})){
+        notify('Đã ghi: '+title+'. Làm xong thì chạm vào việc này để thắp đèn.');
+        main.querySelector('#quick-title')?.focus({preventScroll:true});
+      }
+      return;
+    }
+    if(type==='cp-tool'){
+      if(await dispatch({type:'cpTool',id,values:Object.fromEntries(values)}))refreshCongPhap(id);
+      return;
+    }
+    if(type==='ngam'){
+      const line=String(values.get('line')??'').trim();
+      dialog.close();
+      await dispatch({type:'ngamDen',line});
+      return;
+    }
     const data=type==='task'?taskFormValues(values,!id):Object.fromEntries(values);
     if (type==='restore') {
       try {
