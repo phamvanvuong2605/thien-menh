@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1217">
+<meta name="color-scheme" content="dark">
+<title>Tây Lĩnh — Đường lên Huyền Độ Đàn · Thiên Mệnh</title>
+<link rel="icon" href="/assets/crest.svg">
+<link rel="stylesheet" href="/ui/huyen-do/huyen-do.css">
+</head>
+<body>
+<main id="hd" data-zone="duong-len" data-light="false" data-reduced="false" data-lookout="false" data-modal="false" data-meditating="false">
+  <canvas id="stage" tabindex="0" aria-label="Hành trình đi bộ lên Tây Lĩnh và vào Huyền Độ Đàn. Nhấp hoặc chạm để đi, hoặc dùng phím mũi tên và WASD. Nhấn E để đọc dấu tích gần."></canvas>
+
+  <header class="bar">
+    <div class="bar-left">
+      <div class="nav-row">
+        <a class="chip back" href="index.html">← Về Thôn Khởi Nguyên</a>
+        <a class="chip pano" href="tay-linh-lab.html" title="Xem toàn cảnh Tây Lĩnh (TL1)">Toàn cảnh</a>
+      </div>
+      <div class="place-info">
+        <p class="place-name" id="place-name">Thôn Khởi Nguyên</p>
+        <p class="place-sub" id="place-sub">Cổng thôn · Gờ đất chân núi</p>
+      </div>
+    </div>
+
+    <div class="controls" role="group" aria-label="Tùy chọn hành trình">
+      <button type="button" class="chip tool" data-action="journal" aria-expanded="false" title="Mở Sổ dấu tích (J)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3V4z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>
+        <span class="t">Sổ dấu tích</span>
+      </button>
+      <button type="button" class="chip tool" data-toggle="weather" aria-pressed="false" title="Đổi thời tiết quang / mưa">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 14a4.5 4.5 0 0 1 .4-9A5.5 5.5 0 0 1 17.5 7a3.5 3.5 0 0 1 .5 7H6.5zM9 17l-1 3M13 17l-1 3M17 17l-1 3"/></svg>
+        <span class="t">Mưa</span>
+      </button>
+      <button type="button" class="chip tool" data-toggle="light" aria-pressed="false" title="Đồ họa Nhẹ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>
+        <span class="t">Nhẹ</span>
+      </button>
+      <button type="button" class="chip tool" data-toggle="reduced" aria-pressed="false" title="Giảm chuyển động">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5v14M6 12h12"/></svg>
+        <span class="t">Giảm chuyển động</span>
+      </button>
+      <button type="button" class="chip tool" data-toggle="sound" aria-pressed="false" title="Bật / tắt âm thanh môi trường">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4zM16.5 9a4 4 0 0 1 0 6M19 7a7 7 0 0 1 0 10"/></svg>
+        <span class="t">Âm thanh</span>
+      </button>
+    </div>
+  </header>
+
+  <p class="time-pill" id="time-pill"></p>
+
+  <aside class="alt-rail" aria-label="Vị trí theo độ cao">
+    <span class="alt-top">Kênh Tây</span>
+    <div class="alt-track"><span class="alt-dot" id="alt-dot"></span></div>
+    <span class="alt-bot">Thôn</span>
+  </aside>
+
+  <div class="bottom-dock">
+    <p class="lookout-caption" id="lookout-caption" hidden>Phía sau là Huyền Độ Đàn và dốc Tây Lĩnh. Phía trước, dưới tầng mây, là một thung lũng chưa có tên.</p>
+    <div class="action-row">
+      <button type="button" class="chip action-btn" id="prompt-btn" hidden></button>
+      <button type="button" class="chip action-btn meditate-btn" id="meditate-btn" hidden>Ngồi tĩnh tọa [F]</button>
+    </div>
+    <p class="hint" id="hint">Nhấp, chạm để đi hoặc dùng phím mũi tên / WASD · Đến gần dấu tích nhấn E để đọc</p>
+  </div>
+
+  <button type="button" class="chip stand-btn" id="stand-btn" hidden>Đứng dậy</button>
+
+  <aside class="relic-card" id="relic-card" role="dialog" aria-modal="false" aria-labelledby="relic-title" hidden>
+    <p class="relic-place" id="relic-place"></p>
+    <h2 id="relic-title" tabindex="-1"></h2>
+    <p class="relic-text" id="relic-text"></p>
+    <div class="card-foot">
+      <button type="button" class="chip primary" id="relic-close">Đóng (Esc)</button>
+    </div>
+  </aside>
+
+  <aside class="journal" id="journal" role="dialog" aria-modal="false" aria-labelledby="journal-heading" hidden>
+    <div class="journal-head">
+      <div>
+        <p class="relic-place">Tây Lĩnh · Ghi chép dọc đường</p>
+        <h2 id="journal-heading" tabindex="-1">Sổ dấu tích</h2>
+      </div>
+      <button type="button" class="chip" id="journal-close">Đóng (Esc)</button>
+    </div>
+    <div class="journal-body" id="journal-body"></div>
+  </aside>
+
+  <div class="scene-banner" id="scene-banner" aria-hidden="true">
+    <p class="banner-title" id="banner-title"></p>
+    <span class="banner-rule"></span>
+    <p class="banner-sub" id="banner-sub"></p>
+  </div>
+
+  <div class="curtain" id="curtain" aria-hidden="true"></div>
+  <div class="loading" id="loading"><p>Đang mở đường lên Tây Lĩnh…</p></div>
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+</main>
+<noscript><p style="padding:2rem;color:#f5f1e6">Trang này cần JavaScript để đi bộ lên Tây Lĩnh.</p></noscript>
+<script type="module" src="/ui/huyen-do/app.js"></script>
+</body>
+</html>
