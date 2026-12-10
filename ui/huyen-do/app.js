@@ -2,10 +2,11 @@
 // Chỉ đọc số việc hoàn thành & ngoại hình từ bản lưu chính (không ghi);
 // chỉ lưu Sổ dấu tích vào khóa riêng thien-menh.tay-linh qua game/huyen-do/relic-store.js.
 import {audioMixAt,perspectiveHeightPct,progressAt,segmentAt,ZONES} from '../../game/huyen-do/zones.js';
-import {inLookout,meditateSpotNear,portalNear,routeInZone,stepInZone} from '../../game/huyen-do/navigation.js';
+import {inLookout,meditateSpotNear,portalNear,routeInZone,stepInZone,surfaceAt} from '../../game/huyen-do/navigation.js';
 import {canMeditateAt,createMeditationState,enterMeditation,exitMeditation,stepMeditationBlend} from '../../game/huyen-do/meditation.js';
+import {createAudioPolicy,onFirstAudioInteraction,toggleAudioPolicy} from '../../game/huyen-do/audio-policy.js';
 import {nearestRelic,relicRadiusFor,RELICS,relicsInGroup,relicsInZone} from '../../game/huyen-do/relics.js';
-import {markRelicSeen,readBrowserRelicState,writeBrowserRelicState} from '../../game/huyen-do/relic-store.js';
+import {markRelicSeen,readBrowserAudioMuted,readBrowserRelicState,writeBrowserAudioMuted,writeBrowserRelicState} from '../../game/huyen-do/relic-store.js';
 import {parseJourneyParams} from '../../game/huyen-do/params.js';
 import {generateMountainLights} from '../../game/tay-linh/lights.js';
 import {currentHour} from '../../game/tay-linh/params.js';
@@ -67,6 +68,19 @@ async function boot() {
 
   const renderer=createJourneyRenderer(canvas,images);
   const audio=createJourneyAudio();
+  let audioPolicy=createAudioPolicy(readBrowserAudioMuted());
+
+  function noteFirstInteraction() {
+    if(audioPolicy.interacted)return;
+    const res=onFirstAudioInteraction(audioPolicy);
+    audioPolicy=res.policy;
+    if(res.changed&&audioPolicy.shouldPlay){
+      audio.enable().then(ok=>{
+        if(ok&&audioPolicy.shouldPlay)soundBtn.setAttribute('aria-pressed','true');
+        else{audio.disable();soundBtn.setAttribute('aria-pressed','false');}
+      }).catch(()=>{soundBtn.setAttribute('aria-pressed','false');});
+    }
+  }
 
   const startZone=params.startZone;
   const state={
@@ -82,6 +96,7 @@ async function boot() {
     portalCooldown:0,
     lookoutBlend:0,
     meditation:createMeditationState(),
+    lastStepIndex:0,
     keys:new Set(),
     interacted:false,
     time:0,
@@ -319,6 +334,7 @@ async function boot() {
   let pointerDown=null;
   canvas.addEventListener('pointerdown',e=>{
     if(e.pointerType==='mouse'&&e.button!==0)return;
+    noteFirstInteraction();
     pointerDown={x:e.clientX,y:e.clientY};
   });
   canvas.addEventListener('pointerup',e=>{
@@ -352,6 +368,7 @@ async function boot() {
 
   window.addEventListener('keydown',e=>{
     const key=e.key.toLowerCase();
+    if(!['shift','control','alt','meta','tab'].includes(key))noteFirstInteraction();
     if(state.meditation.active){
       if(['shift','control','alt','meta'].includes(key))return;
       e.preventDefault();
@@ -407,9 +424,16 @@ async function boot() {
     syncModeUI();
   });
   soundBtn.addEventListener('click',async()=>{
+    audioPolicy=toggleAudioPolicy(audioPolicy);
+    writeBrowserAudioMuted(audioPolicy.muted);
     try{
-      if(audio.active){audio.disable();soundBtn.setAttribute('aria-pressed','false');}
-      else{await audio.enable();soundBtn.setAttribute('aria-pressed','true');}
+      if(audioPolicy.shouldPlay){
+        const ok=await audio.enable();
+        soundBtn.setAttribute('aria-pressed',String(Boolean(ok)));
+      }else{
+        audio.disable();
+        soundBtn.setAttribute('aria-pressed','false');
+      }
     }catch{soundBtn.setAttribute('aria-pressed','false');}
   });
 
@@ -497,6 +521,11 @@ async function boot() {
     }else if(moved){
       state.player.pose='walk';
       state.player.stride+=dt*6.8;
+      const stepIdx=Math.floor(state.player.stride/Math.PI);
+      if(stepIdx!==state.lastStepIndex){
+        state.lastStepIndex=stepIdx;
+        audio.playFootstep(surfaceAt(state.zoneId,state.player));
+      }
       syncPlaceUI();
       if(state.portalCooldown<=0){
         const p=portalNear(state.zoneId,state.player,-12);
@@ -505,6 +534,7 @@ async function boot() {
     }else{
       state.player.pose='idle';
       state.player.stride+=dt*1.1;
+      state.lastStepIndex=Math.floor(state.player.stride/Math.PI);
     }
 
     const lookout=inLookout(state.zoneId,state.player);
@@ -594,6 +624,10 @@ async function boot() {
     get phase(){return renderer.palette.phaseId;},
     get light(){return lightMode;},
     get reduced(){return isReduced();},
+    get audioActive(){return audio.active;},
+    get audioInitialized(){return audio.initialized;},
+    get audioMuted(){return audioPolicy.muted;},
+    get surface(){return surfaceAt(state.zoneId,state.player);},
     get avgFps(){
       if(!state.deltas.length)return 0;
       return Math.round(state.deltas.length/state.deltas.reduce((a,b)=>a+b,0));

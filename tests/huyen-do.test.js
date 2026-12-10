@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readdirSync,readFileSync} from 'node:fs';
 import {audioMixAt,perspectiveHeightPct,progressAt,SEGMENTS,segmentAt,STAGE1_ART_MODE,ZONE_ORDER,ZONES} from '../game/huyen-do/zones.js';
-import {clearLineInZone,inLookout,pointInPolygon,portalNear,routeInZone,snapWalkable,stepInZone,walkableInZone} from '../game/huyen-do/navigation.js';
+import {clearLineInZone,inLookout,pointInPolygon,portalNear,routeInZone,snapWalkable,stepInZone,surfaceAt,walkableInZone} from '../game/huyen-do/navigation.js';
 import {nearestRelic,nearbyRelics,RELICS,relicRadiusFor,relicsInGroup,relicsInZone,sentenceCount} from '../game/huyen-do/relics.js';
-import {decodeRelicState,encodeRelicState,markRelicSeen,readRelicState,TL2_STORAGE_KEY,writeRelicState} from '../game/huyen-do/relic-store.js';
+import {decodeRelicState,encodeRelicState,markRelicSeen,readAudioMuted,readRelicState,TL2_STORAGE_KEY,writeAudioMuted,writeRelicState} from '../game/huyen-do/relic-store.js';
 import {parseJourneyParams} from '../game/huyen-do/params.js';
 import {canMeditateAt,createMeditationState,enterMeditation,exitMeditation,stepMeditationBlend} from '../game/huyen-do/meditation.js';
+import {createAudioPolicy,onFirstAudioInteraction,toggleAudioPolicy} from '../game/huyen-do/audio-policy.js';
 
 function walkRoute(zoneId,start,target) {
   const path=routeInZone(zoneId,start,target);
@@ -285,6 +286,50 @@ test('ngồi tĩnh tọa ở 2 điểm ngắm: vào/ra đúng, không đếm gi�
     assert.equal(out.state.spot,null);
     assert.equal(stepMeditationBlend(out.state,0.016,true).blend,0);
   }
+});
+
+test('âm thanh không phát trước tương tác đầu tiên, lưu tùy chọn bằng thien-menh.tay-linh và đổi mặt bước chân', () => {
+  // Chưa lưu tắt: trước tương tác KHÔNG phát, sau tương tác đầu tiên mới phát
+  let pol=createAudioPolicy(null);
+  assert.equal(pol.shouldPlay,false);
+  assert.equal(pol.interacted,false);
+  const first=onFirstAudioInteraction(pol);
+  assert.equal(first.changed,true);
+  assert.equal(first.policy.shouldPlay,true);
+
+  // Tắt bằng nút -> không phát; bật lại -> phát
+  pol=toggleAudioPolicy(first.policy);
+  assert.equal(pol.muted,true);
+  assert.equal(pol.shouldPlay,false);
+  pol=toggleAudioPolicy(pol);
+  assert.equal(pol.muted,false);
+  assert.equal(pol.shouldPlay,true);
+
+  // Nếu đã lưu tắt -> kể cả sau tương tác đầu tiên vẫn KHÔNG tự bật
+  const mutedPol=createAudioPolicy(true);
+  assert.equal(mutedPol.shouldPlay,false);
+  const afterInteract=onFirstAudioInteraction(mutedPol);
+  assert.equal(afterInteract.policy.shouldPlay,false);
+
+  // Lưu tùy chọn âm thanh chung khóa thien-menh.tay-linh không làm mất dấu tích và không chạm thien-menh.save
+  const bag=new Map([['thien-menh.save','{"version":2}']]);
+  const storage={getItem:k=>bag.get(k)??null,setItem:(k,v)=>bag.set(k,v)};
+  writeRelicState(storage,new Set(['coc-day-cong']));
+  assert.equal(readAudioMuted(storage),null);
+  writeAudioMuted(storage,true);
+  assert.equal(readAudioMuted(storage),true);
+  assert.deepEqual([...readRelicState(storage)],['coc-day-cong']);
+  // Ghi thêm dấu tích không làm mất tùy chọn tắt âm thanh
+  writeRelicState(storage,new Set(['coc-day-cong','bia-mat-tay']));
+  assert.equal(readAudioMuted(storage),true);
+  assert.equal(bag.get('thien-menh.save'),'{"version":2}');
+
+  // Bề mặt bước chân thay đổi giữa đá khô và đá ẩm trên cầu Suối Thanh Trúc / Lối Nước Cũ / Huyền Độ Đàn
+  assert.equal(surfaceAt('c1-thon-suoi',{x:430,y:1060}),'stone');
+  assert.equal(surfaceAt('c1-thon-suoi',{x:525,y:686}),'wet-stone');
+  assert.equal(surfaceAt('c1-loi-nuoc',{x:428,y:1065}),'wet-stone');
+  assert.equal(surfaceAt('huyen-do-dan',{x:876,y:788}),'wet-stone');
+  assert.equal(surfaceAt('mui-kenh-tay',{x:1304,y:666}),'stone');
 });
 
 test('kiểm tra tĩnh mã TL2 không ghi vào thien-menh.save và không tải ngoài mạng', () => {
