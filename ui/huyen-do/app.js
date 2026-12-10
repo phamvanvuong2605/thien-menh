@@ -1,9 +1,9 @@
-// Điều phối chính của TL2 — Tây Lĩnh: Đường lên Huyền Độ Đàn.
-// Chỉ đọc đốm sáng từ bản lưu chính qua game/tay-linh/save-reader.js;
+// Điều phối chính của TL2 — Tây Lĩnh: Đường lên Huyền Độ Đàn (kiến trúc 5 cảnh tranh vẽ).
+// Chỉ đọc số việc hoàn thành & ngoại hình từ bản lưu chính (không ghi);
 // chỉ lưu Sổ dấu tích vào khóa riêng thien-menh.tay-linh qua game/huyen-do/relic-store.js.
-import {audioMixAt,segmentAt,ZONES} from '../../game/huyen-do/zones.js';
+import {audioMixAt,perspectiveHeightPct,progressAt,segmentAt,ZONES} from '../../game/huyen-do/zones.js';
 import {inLookout,portalNear,routeInZone,stepInZone} from '../../game/huyen-do/navigation.js';
-import {nearestRelic,RELIC_RADIUS,RELICS,relicsInZone} from '../../game/huyen-do/relics.js';
+import {nearestRelic,relicRadiusFor,RELICS,relicsInGroup,relicsInZone} from '../../game/huyen-do/relics.js';
 import {markRelicSeen,readBrowserRelicState,writeBrowserRelicState} from '../../game/huyen-do/relic-store.js';
 import {parseJourneyParams} from '../../game/huyen-do/params.js';
 import {generateMountainLights} from '../../game/tay-linh/lights.js';
@@ -12,10 +12,17 @@ import {readBrowserCompletedCount} from '../../game/tay-linh/save-reader.js';
 import {skyPaletteAt} from '../../game/tay-linh/sky.js';
 import {skies} from '../world/climate.js';
 import {createJourneyAudio} from './audio.js';
-import {createJourneyRenderer,loadJourneyImages} from './renderer.js';
+import {createJourneyRenderer,loadJourneyImages,readPlayerHero} from './renderer.js';
 
 const $=id=>document.getElementById(id);
-const walkSpeedFor=zoneId=>zoneId==='duong-len'?235:195;
+
+// Tốc độ đi bộ tỷ lệ thuận theo chiều cao phối cảnh nhân vật để bước ở gần hay ở xa đều tự nhiên.
+function walkSpeedAt(zoneId,y) {
+  const z=ZONES[zoneId];
+  const pct=perspectiveHeightPct(zoneId,y);
+  const scaleRef=z.height/900;
+  return 185*(pct/.085)*scaleRef;
+}
 
 function formatHour(h) {
   const m=Math.floor(((h%24)+24)%24*60);
@@ -38,6 +45,7 @@ async function boot() {
   const params=parseJourneyParams(window.location.search,new Date());
   const completed=params.denOverride===null?readBrowserCompletedCount().count:params.denOverride;
   const lights=generateMountainLights(completed);
+  const heroName=readPlayerHero(params.heroOverride);
 
   const reducedMedia=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
   let osReduced=Boolean(reducedMedia?.matches);
@@ -49,7 +57,7 @@ async function boot() {
 
   let images;
   try{
-    images=await loadJourneyImages();
+    images=await loadJourneyImages(heroName);
   }catch(err){
     loadingEl.querySelector('p').textContent='Không tải được hình ảnh Tây Lĩnh.';
     throw err;
@@ -63,7 +71,7 @@ async function boot() {
     zoneId:startZone,
     player:{x:ZONES[startZone].spawn.x,y:ZONES[startZone].spawn.y,dir:{x:0,y:-1},stride:0,pose:'idle'},
     path:[],
-    pendingAction:null, // {kind:'relic',id} | {kind:'portal',portal}
+    pendingAction:null,
     tapMarker:null,
     seen:readBrowserRelicState(),
     openRelicId:null,
@@ -81,14 +89,15 @@ async function boot() {
 
   function syncModeUI() {
     const red=isReduced();
+    const pal=skyPaletteAt(hour);
     root.dataset.light=String(lightMode);
     root.dataset.reduced=String(red);
+    root.dataset.phase=pal.phaseId;
     lightBtn.setAttribute('aria-pressed',String(lightMode));
     reducedBtn.setAttribute('aria-pressed',String(red));
     weatherBtn.setAttribute('aria-pressed',String(weather==='rain'||weather==='drizzle'));
     renderer.setEnv({hour,weather,light:lightMode,reduced:red,lights});
     renderer.resize(window.innerWidth,window.innerHeight,window.devicePixelRatio||1);
-    const pal=skyPaletteAt(hour);
     const wLabel=skies[weather]?.label??'Trời quang';
     timePill.innerHTML=`<b>${pal.phaseLabel}</b> · ${formatHour(hour)} · ${wLabel}`;
   }
@@ -98,11 +107,7 @@ async function boot() {
     placeName.textContent=seg.name;
     placeSub.textContent=seg.subtitle;
     root.dataset.zone=state.zoneId;
-    // Cập nhật thước độ cao: 0% ở đỉnh (Mũi Kênh Tây), 100% ở chân (Thôn Khởi Nguyên)
-    let progress;
-    if(state.zoneId==='duong-len')progress=seg.elevation*.74;
-    else if(state.zoneId==='huyen-do-dan')progress=.86;
-    else progress=1;
+    const progress=progressAt(state.zoneId,state.player.y);
     altDot.style.top=`${(1-progress)*100}%`;
   }
 
@@ -142,7 +147,7 @@ async function boot() {
       {id:'mui-kenh-tay',title:'Chặng III · Phía sau đền · Mũi Kênh Tây'}
     ];
     journalBody.innerHTML=groups.map(g=>{
-      const items=relicsInZone(g.id).map(r=>{
+      const items=relicsInGroup(g.id).map(r=>{
         if(state.seen.has(r.id)){
           return `<article class="journal-item"><h4>${r.title}</h4><small>${r.place}</small><p>${r.text}</p></article>`;
         }
@@ -173,7 +178,7 @@ async function boot() {
   $('journal-close').addEventListener('click',()=>closeJournal(true));
   journalBtn.addEventListener('click',()=>state.journalOpen?closeJournal(true):openJournal());
 
-  // ---------- Chuyển cảnh giữa 3 vùng ----------
+  // ---------- Chuyển cảnh mượt qua sương 0,8 giây ----------
   function enterPortal(portal) {
     if(!portal||state.transitioning)return;
     closeRelic(false);
@@ -187,7 +192,7 @@ async function boot() {
       state.player.y=portal.targetPos.y;
       state.player.pose='idle';
       state.lookoutBlend=0;
-      state.portalCooldown=.9;
+      state.portalCooldown=1.0;
       syncPlaceUI();
       liveEl.textContent=`Đã tới ${ZONES[state.zoneId].name}.`;
     };
@@ -200,8 +205,8 @@ async function boot() {
     window.setTimeout(()=>{
       swap();
       curtainEl.classList.remove('on');
-      window.setTimeout(()=>{state.transitioning=false;},280);
-    },260);
+      window.setTimeout(()=>{state.transitioning=false;},400);
+    },400);
   }
 
   // ---------- Tương tác chạm / nhấp / bàn phím ----------
@@ -213,10 +218,10 @@ async function boot() {
     state.interacted=true;
     hintEl.hidden=true;
 
-    // Nhấp trực tiếp vào một dấu tích?
-    const hitRelic=relicsInZone(state.zoneId).find(r=>Math.hypot(wpt.x-r.x,wpt.y-r.y)<=46);
+    const rRad=relicRadiusFor(state.zoneId);
+    const hitRelic=relicsInZone(state.zoneId).find(r=>Math.hypot(wpt.x-r.x,wpt.y-r.y)<=42);
     if(hitRelic){
-      if(Math.hypot(state.player.x-hitRelic.x,state.player.y-hitRelic.y)<=RELIC_RADIUS){
+      if(Math.hypot(state.player.x-hitRelic.x,state.player.y-hitRelic.y)<=rRad){
         openRelic(hitRelic);
         return;
       }
@@ -226,10 +231,9 @@ async function boot() {
       return;
     }
 
-    // Nhấp trực tiếp vào cổng chuyển vùng?
-    const hitPortal=ZONES[state.zoneId].portals.find(p=>Math.hypot(wpt.x-p.x,wpt.y-p.y)<=p.r+28);
+    const hitPortal=ZONES[state.zoneId].portals.find(p=>Math.hypot(wpt.x-p.x,wpt.y-p.y)<=p.r+26);
     if(hitPortal){
-      if(Math.hypot(state.player.x-hitPortal.x,state.player.y-hitPortal.y)<=hitPortal.r+24){
+      if(Math.hypot(state.player.x-hitPortal.x,state.player.y-hitPortal.y)<=hitPortal.r+20){
         enterPortal(hitPortal);
         return;
       }
@@ -257,8 +261,9 @@ async function boot() {
   });
 
   function bestContextTarget() {
-    const nearP=portalNear(state.zoneId,state.player,20);
-    const nearR=nearestRelic(state.zoneId,state.player,RELIC_RADIUS);
+    const rRad=relicRadiusFor(state.zoneId);
+    const nearP=portalNear(state.zoneId,state.player,18);
+    const nearR=nearestRelic(state.zoneId,state.player,rRad);
     if(nearP&&nearR){
       const dp=Math.hypot(state.player.x-nearP.x,state.player.y-nearP.y);
       const dr=Math.hypot(state.player.x-nearR.x,state.player.y-nearR.y);
@@ -362,10 +367,10 @@ async function boot() {
     if(!state.transitioning&&!state.openRelicId&&!state.journalOpen){
       const kx=Number(state.keys.has('d')||state.keys.has('arrowright'))-Number(state.keys.has('a')||state.keys.has('arrowleft'));
       const ky=Number(state.keys.has('s')||state.keys.has('arrowdown'))-Number(state.keys.has('w')||state.keys.has('arrowup'));
-      const speed=walkSpeedFor(state.zoneId);
+      const speed=walkSpeedAt(state.zoneId,state.player.y);
       if(kx||ky){
         const next=stepInZone(state.zoneId,state.player,{x:kx,y:ky},speed*dt);
-        if(Math.hypot(next.x-state.player.x,next.y-state.player.y)>.2){
+        if(Math.hypot(next.x-state.player.x,next.y-state.player.y)>.15){
           state.player.dir={x:kx,y:ky};
           state.player.x=next.x;state.player.y=next.y;
           moved=true;
@@ -374,20 +379,20 @@ async function boot() {
         const target=state.path[0];
         const dx=target.x-state.player.x,dy=target.y-state.player.y;
         const dist=Math.hypot(dx,dy);
-        if(dist<=8){
+        if(dist<=6){
           state.path.shift();
           if(!state.path.length&&state.pendingAction){
             const act=state.pendingAction;state.pendingAction=null;
             if(act.kind==='relic'){
               const r=RELICS.find(it=>it.id===act.id);
-              if(r&&Math.hypot(state.player.x-r.x,state.player.y-r.y)<=RELIC_RADIUS+16)openRelic(r);
+              if(r&&Math.hypot(state.player.x-r.x,state.player.y-r.y)<=relicRadiusFor(state.zoneId)+14)openRelic(r);
             }else if(act.kind==='portal'){
-              if(Math.hypot(state.player.x-act.portal.x,state.player.y-act.portal.y)<=act.portal.r+32)enterPortal(act.portal);
+              if(Math.hypot(state.player.x-act.portal.x,state.player.y-act.portal.y)<=act.portal.r+28)enterPortal(act.portal);
             }
           }
         }else{
           const next=stepInZone(state.zoneId,state.player,{x:dx,y:dy},Math.min(dist,speed*dt));
-          if(Math.hypot(next.x-state.player.x,next.y-state.player.y)<.2){
+          if(Math.hypot(next.x-state.player.x,next.y-state.player.y)<.15){
             state.path=[];state.pendingAction=null;
           }else{
             state.player.dir={x:dx,y:dy};
@@ -400,18 +405,17 @@ async function boot() {
 
     if(moved){
       state.player.pose='walk';
-      state.player.stride+=dt*8.4;
+      state.player.stride+=dt*6.8;
       syncPlaceUI();
       if(state.portalCooldown<=0){
-        const p=portalNear(state.zoneId,state.player,-10);
+        const p=portalNear(state.zoneId,state.player,-12);
         if(p)enterPortal(p);
       }
     }else{
       state.player.pose='idle';
-      state.player.stride+=dt*.8;
+      state.player.stride+=dt*1.1;
     }
 
-    // Khoảnh khắc lắng đọng ở Mũi Kênh Tây
     const lookout=inLookout(state.zoneId,state.player);
     const targetBlend=lookout?1:0;
     if(isReduced())state.lookoutBlend=targetBlend;
@@ -474,15 +478,17 @@ async function boot() {
   });
   loadingEl.hidden=true;
 
-  // Giao diện kiểm chứng đọc trạng thái & điều hướng kiểm thử (không ghi dữ liệu game chính).
+  // Giao diện đọc trạng thái & điều hướng kiểm thử (không ghi bản lưu game chính).
   window.__huyenDo={
     get zone(){return state.zoneId;},
     get x(){return Math.round(state.player.x);},
     get y(){return Math.round(state.player.y);},
+    get hero(){return images.hero;},
     get segment(){return segmentAt(state.zoneId,state.player.y).id;},
     get lookout(){return inLookout(state.zoneId,state.player);},
     get lookoutBlend(){return Number(state.lookoutBlend.toFixed(2));},
-    get zoom(){return Number(renderer.cam.zoom.toFixed(2));},
+    get transitioning(){return state.transitioning;},
+    get zoom(){return Number(renderer.view.scale.toFixed(3));},
     get actorScreenHeight(){return renderer.actorScreenHeight;},
     get seenCount(){return state.seen.size;},
     get totalRelics(){return RELICS.length;},
@@ -504,6 +510,7 @@ async function boot() {
     teleport(zoneId,x,y){
       if(!ZONES[zoneId])return;
       state.zoneId=zoneId;state.player.x=x;state.player.y=y;state.path=[];state.pendingAction=null;
+      state.portalCooldown=0;
       syncPlaceUI();
     },
     interact(){triggerContextAction();}

@@ -1,17 +1,17 @@
-// Bộ điều phối vẽ Canvas 2D cho TL2 — kết nối 3 chặng vẽ tranh gốc (stage-ascent, stage-temple, stage-canal),
-// camera thích ứng 1366x768 & 390x844, phủ màu giờ thực và khí quyển parallax.
-import {segmentAt,ZONES} from '../../game/huyen-do/zones.js';
+// Bộ vẽ "Cảnh Tranh Vẽ" thống nhất cho cả 5 cảnh TL2:
+// - Mỗi cảnh hiện TRỌN bức tranh (không phóng quá, không cuộn ghép tranh, không mảng sương lớn).
+// - Trôi nhẹ tối đa 3% theo chuyển động nhân vật / khoảnh khắc lắng đọng ở Mũi Kênh Tây.
+// - Tranh dọc tạm Chặng I hiện trọn chiều cao giữa màn hình, hai bên phủ nền sương mềm đồng sắc giờ thực.
+// - Nhân vật assets/cinematic to nhỏ đúng thang phối cảnh thật, bị che chính xác bằng mặt nạ tách từ chính bức tranh!
+import {ZONES} from '../../game/huyen-do/zones.js';
 import {skyPaletteAt} from '../../game/tay-linh/sky.js';
 import {mistStateAt} from '../../game/tay-linh/mist-model.js';
-import {hash01} from '../../game/tay-linh/geometry.js';
 import * as paint from '../tay-linh/paint.js';
-import {bakeBackdrop,loadJourneyImages} from './assets.js';
-import {drawAtmosphericLight,drawSkyBackdrop,drawWeatherAir} from './atmosphere.js';
-import {drawAscentStage} from './stage-ascent.js';
-import {drawTempleStage} from './stage-temple.js';
-import {drawCanalStage} from './stage-canal.js';
+import {bakeSceneArt,loadJourneyImages,readPlayerHero} from './assets.js';
+import {drawScenicTraveler} from './actor-painter.js';
+import {drawNearbyLabels,drawSceneOverEffects,drawSceneUnderEffects,drawScreenAtmosphere,drawSubtleMarkers,drawTapMarker} from './scene-effects.js';
 
-export {loadJourneyImages};
+export {loadJourneyImages,readPlayerHero};
 
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
@@ -20,14 +20,13 @@ export function createJourneyRenderer(canvas,images) {
   const st={
     w:1,h:1,dpr:1,hour:12,weather:'clear',light:false,reduced:false,
     palette:skyPaletteAt(12),mist:mistStateAt(12),lights:[],
-    zoneId:'duong-len',baked:null,bakedKey:'',
-    cam:{x:748,y:4500,zoom:1},baseZoomValue:1,lastActorScreenH:68
+    zoneId:'c1-thon-suoi',baked:null,bakedKey:'',
+    view:{scale:1,ox:0,oy:0,dw:1600,dh:900},
+    drift:{x:0,y:0},
+    lastActorScreenH:80
   };
   const glows={};
   const glow=c=>glows[c]??(glows[c]=paint.bakeGlow(c,84));
-  const stars=Array.from({length:96},(_,i)=>({
-    x:hash01(17,i,1),y:Math.pow(hash01(17,i,2),1.5)*.6,r:.6+hash01(17,i,3)*1.1,p:hash01(17,i,4)*6.28
-  }));
 
   function resize(w,h,dpr) {
     st.w=Math.max(1,w);st.h=Math.max(1,h);
@@ -51,126 +50,189 @@ export function createJourneyRenderer(canvas,images) {
     const key=`${st.palette.hour.toFixed(1)}|${st.light}`;
     if(st.bakedKey===key&&st.baked)return st.baked;
     const pal=st.palette;
-    const q=st.light?.72:.92;
-    const b={q};
-
-    // Chặng I: 3 bức dọc 1440 x 1920 nối liền mạch bằng mặt nạ tan êm rộng + tăng sắc lạnh dần theo độ cao
-    b.ascentLower=bakeBackdrop(images.ascentLower,pal,q,{
-      width:1440,height:1920,coolBoost:0
-    });
-    b.ascentMid=bakeBackdrop(images.ascentMid,pal,q,{
-      width:1440,height:1920,coolBoost:.35,
-      fade:[[0,0],[.06,.20],[.18,.84],[.28,1],[.68,1],[.84,.55],[.95,.14],[1,0]]
-    });
-    b.ascentUpper=bakeBackdrop(images.ascentUpper,pal,q,{
-      width:1440,height:1920,coolBoost:.72,
-      fade:[[0,1],[.68,1],[.84,.58],[.95,.16],[1,0]]
-    });
-
-    // Chặng II & Chặng III: 2 bức rộng 1600 x 900
-    b.temple=bakeBackdrop(images.temple,pal,q,{width:1600,height:900,coolBoost:.65});
-    b.canal=bakeBackdrop(images.canal,pal,q,{width:1600,height:900,coolBoost:.18});
-
-    // Lớp tiền cảnh trong suốt tách riêng (parallax)
-    b.fgBamboo=bakeBackdrop(images.fgBamboo,pal,Math.min(q,.85),{width:1344,height:756,isForeground:true});
-    b.fgPine=bakeBackdrop(images.fgPine,pal,Math.min(q,.85),{width:1344,height:756,isForeground:true});
-    b.fgEaves=images.fgEaves?bakeBackdrop(images.fgEaves,pal,Math.min(q,.85),{width:1344,height:756,isForeground:true}):null;
-
-    b.clouds=paint.bakeClouds(pal,q);
-    b.mist=paint.bakeMist(pal,q);
+    const q=st.light?.78:1.0;
+    const b={
+      ascentLower:bakeSceneArt(images.ascentLower,pal,q,{width:864,height:1152,coolBoost:0,softSides:true}),
+      ascentMid:bakeSceneArt(images.ascentMid,pal,q,{width:864,height:1152,coolBoost:.32,softSides:true}),
+      ascentUpper:bakeSceneArt(images.ascentUpper,pal,q,{width:864,height:1152,coolBoost:.68,softSides:true}),
+      temple:bakeSceneArt(images.temple,pal,q,{width:1600,height:900,coolBoost:.55}),
+      canal:bakeSceneArt(images.canal,pal,q,{width:1600,height:900,coolBoost:.14})
+    };
     st.baked=b;st.bakedKey=key;
     return b;
   }
 
-  // Tính mức zoom vừa khung hùng vĩ trên cả 1366x768 và 390x844 (không bao giờ lộ khoảng trống nền ngoài tranh).
-  function computeZoom(zoneId,lookoutBlend) {
-    const z=ZONES[zoneId];
-    const coverX=st.w/z.width;
-    const coverY=st.h/z.height;
-    const narrow=st.w<720;
+  // Nền sương mềm hai bên cho 3 cảnh dọc tạm của Chặng I (khi chưa có 3 tranh ngang 16:9).
+  function drawSideMistBackdrop(artCanvas,z) {
+    const pal=st.palette;
+    const g=ctx.createLinearGradient(0,0,0,st.h);
+    g.addColorStop(0,pal.sky[0]);
+    g.addColorStop(.52,pal.sky[2]);
+    g.addColorStop(1,pal.sky[1]);
+    ctx.fillStyle=g;
+    ctx.fillRect(0,0,st.w,st.h);
 
-    if(zoneId==='duong-len'){
-      // Desktop: phủ trọn bề ngang cuộn tranh 1440px (hùng vĩ như TL1).
-      // Điện thoại 390x844: giữ khung ngang ~720 world px (zoom ~0.54) để thấy trọn đường đá, cầu, thác và biển mây!
-      const base=narrow?Math.max(coverX,clamp(st.w/720,.50,.66)):Math.max(coverX,clamp(st.w/1440,.86,1.18));
-      st.baseZoomValue=base;
-      return base;
-    }
-
-    // Chặng II & Chặng III (1600 x 900):
-    // Phóng nhẹ hơn fit-cover để camera trượt tạo chiều sâu parallax; không bao giờ nhỏ hơn fitCover (tránh hở đáy trên mobile 390x844!).
-    const fitCover=Math.max(coverX,coverY);
-    const activeZoom=narrow?fitCover*1.16:fitCover*1.14;
-    st.baseZoomValue=activeZoom;
-    if(zoneId==='mui-kenh-tay'&&lookoutBlend>0){
-      return activeZoom+(fitCover-activeZoom)*lookoutBlend;
-    }
-    return activeZoom;
+    // Kéo êm sắc màu của chính bức tranh sang hai bên dưới lớp phủ sương mờ dịu để liền tông tuyệt đối!
+    ctx.save();
+    ctx.globalAlpha=.26;
+    const cover=Math.max(st.w/z.width,st.h/z.height);
+    const bw=z.width*cover,bh=z.height*cover;
+    ctx.drawImage(artCanvas,(st.w-bw)/2,(st.h-bh)/2,bw,bh);
+    ctx.globalAlpha=1;
+    const veil=ctx.createLinearGradient(0,0,st.w,0);
+    const cEdge=pal.phaseId==='night'?'rgba(11,22,34,.84)':pal.phaseId==='dusk'?'rgba(32,26,32,.74)':'rgba(24,44,48,.72)';
+    const cMid=pal.phaseId==='night'?'rgba(14,28,42,.58)':pal.phaseId==='dusk'?'rgba(42,32,36,.48)':'rgba(32,56,60,.44)';
+    veil.addColorStop(0,cEdge);
+    veil.addColorStop(.28,cMid);
+    veil.addColorStop(.5,'rgba(16,30,36,.18)');
+    veil.addColorStop(.72,cMid);
+    veil.addColorStop(1,cEdge);
+    ctx.fillStyle=veil;
+    ctx.fillRect(0,0,st.w,st.h);
+    ctx.restore();
   }
 
-  function updateCamera(zoneId,player,lookoutBlend) {
+  // Tính khung vẽ trọn bức tranh, trôi cực nhẹ tối đa 3% (tắt khi Nhẹ/Tĩnh; mobile giữ đi được không vỡ).
+  function computeView(zoneId,player,lookoutBlend) {
     const z=ZONES[zoneId];
-    const zoom=computeZoom(zoneId,lookoutBlend);
-    const halfW=st.w/(2*zoom);
-    const halfH=st.h/(2*zoom);
+    const allowDrift=!st.light&&!st.reduced;
+    const narrow=st.w<720;
 
-    // Đẩy tầm nhìn lên cao hơn chân nhân vật một chút để luôn mở ra cảnh núi/đền/thung lũng hùng vĩ phía trước!
-    let tx=player.x;
-    let ty=player.y-(zoneId==='duong-len'?110:zoneId==='huyen-do-dan'?180:145);
-
-    // Khi đứng ở Mũi Kênh Tây, lia nhẹ tâm nhìn sang trái-trên hướng về thung lũng thứ hai & biển mây!
-    if(zoneId==='mui-kenh-tay'&&lookoutBlend>0){
-      const panX=z.width*.46;
-      const panY=z.height*.48;
-      tx=tx+(panX-tx)*lookoutBlend*.85;
-      ty=ty+(panY-ty)*lookoutBlend*.85;
+    if(z.fit==='contain-height'){
+      // Hiện TRỌN chiều cao bức tranh trên máy tính (trôi tối đa 2%), trên điện thoại phủ vừa màn hình.
+      const baseScale=narrow?Math.max(st.w/z.width,st.h/z.height):st.h/z.height;
+      const scale=baseScale*(allowDrift?1.02:1.0);
+      const dw=z.width*scale,dh=z.height*scale;
+      const nx=clamp((player.x/z.width-.5)*2,-1,1);
+      const ny=clamp((player.y/z.height-.5)*2,-1,1);
+      const targetDx=narrow?clamp(st.w/2-player.x*scale,st.w-dw,0)-((st.w-dw)/2):0;
+      const targetDy=allowDrift?-ny*(dh-st.h)*.5:0;
+      st.drift.x+=(targetDx-st.drift.x)*.12;
+      st.drift.y+=(targetDy-st.drift.y)*.12;
+      const ox=(st.w-dw)/2+st.drift.x;
+      const oy=clamp((st.h-dh)/2+st.drift.y,Math.min(0,st.h-dh),Math.max(0,(st.h-dh)/2));
+      st.view={scale,ox,oy,dw,dh};
+      return;
     }
 
-    const minX=halfW,maxX=z.width-halfW;
-    const minY=halfH,maxY=z.height-halfH;
-    st.cam.zoom=zoom;
-    st.cam.x=minX>=maxX?z.width/2:clamp(tx,minX,maxX);
-    st.cam.y=minY>=maxY?z.height/2:clamp(ty,minY,maxY);
+    // Cảnh 16:9 (Huyền Độ Đàn, Mũi Kênh Tây): hiện TRỌN khung, tối đa 3% dự trữ để trôi êm!
+    const fitCover=Math.max(st.w/z.width,st.h/z.height);
+    const scale=fitCover*(allowDrift?1.03:1.0);
+    const dw=z.width*scale,dh=z.height*scale;
+    const extraX=Math.max(0,dw-st.w);
+    const extraY=Math.max(0,dh-st.h);
+
+    let targetOx,targetOy;
+    if(narrow){
+      // Điện thoại khung dọc: lia ngang bám theo nhân vật (hoặc sang thung lũng khi lookout)
+      const focusX=zoneId==='mui-kenh-tay'&&lookoutBlend>0?player.x+(620-player.x)*lookoutBlend*.55:player.x;
+      targetOx=clamp(st.w/2-focusX*scale,st.w-dw,0);
+      targetOy=(st.h-dh)/2;
+    }else{
+      const nx=clamp((player.x/z.width-.5)*2,-1,1);
+      const ny=clamp((player.y/z.height-.5)*2,-1,1);
+      // Mũi Kênh Tây khi lắng đọng: trôi êm sang mép trái-trên để mở tầm nhìn rộng nhất sang thung lũng thứ hai!
+      const biasX=zoneId==='mui-kenh-tay'?lookoutBlend*.95:0;
+      const biasY=zoneId==='mui-kenh-tay'?lookoutBlend*.85:0;
+      const fx=clamp(-nx*.55+biasX,-1,1);
+      const fy=clamp(-ny*.55+biasY,-1,1);
+      targetOx=-extraX*(.5-fx*.5);
+      targetOy=-extraY*(.5-fy*.5);
+    }
+
+    if(!allowDrift&&!narrow){
+      st.drift.x=(st.w-dw)/2;st.drift.y=(st.h-dh)/2;
+    }else{
+      if(st.view.dw!==dw||st.view.dh!==dh){st.drift.x=targetOx;st.drift.y=targetOy;}
+      else{st.drift.x+=(targetOx-st.drift.x)*.08;st.drift.y+=(targetOy-st.drift.y)*.08;}
+    }
+    st.view={
+      scale,
+      ox:clamp(st.drift.x,st.w-dw,0),
+      oy:clamp(st.drift.y,st.h-dh,0),
+      dw,dh
+    };
   }
 
   function screenToWorld(sx,sy) {
     return {
-      x:(sx-st.w/2)/st.cam.zoom+st.cam.x,
-      y:(sy-st.h/2)/st.cam.zoom+st.cam.y
+      x:(sx-st.view.ox)/st.view.scale,
+      y:(sy-st.view.oy)/st.view.scale
     };
   }
   function worldToScreen(wx,wy) {
     return {
-      x:(wx-st.cam.x)*st.cam.zoom+st.w/2,
-      y:(wy-st.cam.y)*st.cam.zoom+st.h/2
+      x:wx*st.view.scale+st.view.ox,
+      y:wy*st.view.scale+st.view.oy
     };
+  }
+
+  // Vẽ mặt nạ vật che tách TRỰC TIẾP từ bức tranh gốc (không vẽ thêm nét ngoài!) cho mọi vật nằm trước nhân vật.
+  function drawOccluders(artCanvas,z,player) {
+    if(!z.occluders?.length)return;
+    for(const occ of z.occluders){
+      if(player.y>=occ.yBase)continue;
+      const poly=occ.polygon;
+      if(!poly||poly.length<3)continue;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(poly[0][0],poly[0][1]);
+      for(let i=1;i<poly.length;i++)ctx.lineTo(poly[i][0],poly[i][1]);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(artCanvas,0,0,z.width,z.height);
+      ctx.restore();
+    }
   }
 
   function drawScene({zoneId,player,seenSet,tapMarker,lookoutBlend,time}) {
     st.zoneId=zoneId;
+    const z=ZONES[zoneId];
     const B=ensureBaked();
-    updateCamera(zoneId,player,lookoutBlend);
-    const seg=segmentAt(zoneId,player.y);
+    const artCanvas=B[z.artKey];
+    computeView(zoneId,player,lookoutBlend);
 
     ctx.save();
     ctx.scale(st.dpr,st.dpr);
 
-    drawSkyBackdrop(ctx,st,stars,time);
+    if(z.fit==='contain-height')drawSideMistBackdrop(artCanvas,z);
+    else{ctx.fillStyle='#0b1217';ctx.fillRect(0,0,st.w,st.h);}
 
-    const payload={player,seenSet,tapMarker,lookoutBlend,t:time};
-    if(zoneId==='duong-len')drawAscentStage(ctx,st,B,glow,payload);
-    else if(zoneId==='huyen-do-dan')drawTempleStage(ctx,st,B,glow,payload);
-    else drawCanalStage(ctx,st,B,glow,payload);
+    // Không gian thế giới của bức tranh
+    ctx.save();
+    ctx.translate(st.view.ox,st.view.oy);
+    ctx.scale(st.view.scale,st.view.scale);
 
-    drawWeatherAir(ctx,st,time);
-    drawAtmosphericLight(ctx,st,seg.elevation,time);
+    // 1. Tranh cảnh gốc đã nhuộm sắc giờ thực
+    ctx.drawImage(artCanvas,0,0,z.width,z.height);
+
+    // 2. Ánh đèn đá/hành lang, đốm sáng TL1, dấu tích & cổng nhỏ
+    drawSceneUnderEffects(ctx,st,zoneId,glow,time);
+    drawSubtleMarkers(ctx,zoneId,player,seenSet,glow,time,st.reduced);
+    drawTapMarker(ctx,tapMarker,time);
+
+    // 3. Lữ khách assets/cinematic đúng thang phối cảnh & bóng mềm đúng hướng sáng
+    drawScenicTraveler(ctx,st,images,zoneId,player,glow);
+
+    // 4. Vật che tách trực tiếp từ chính tranh (lan can, Giếng Trầm, Thạch Vệ, cọc dây, cột đo gió, vòm cổng, bia)
+    drawOccluders(artCanvas,z,player);
+
+    // 5. Hiệu ứng nhẹ nằm trên (sương mảnh trong miệng Giếng Trầm, ngưỡng cửa đền, bụi nước mũi kênh)
+    drawSceneOverEffects(ctx,st,zoneId,glow,time);
+
+    ctx.restore();
+
+    // 6. Mưa/khí quyển + nhãn nhỏ đặt lệch chỉ hiện khi đến gần
+    drawScreenAtmosphere(ctx,st,time);
+    drawNearbyLabels(ctx,st,zoneId,player,seenSet,worldToScreen);
 
     ctx.restore();
   }
 
   return {
     resize,setEnv,drawScene,screenToWorld,worldToScreen,
-    get cam(){return st.cam;},
+    get cam(){return {x:st.view.ox,y:st.view.oy,zoom:st.view.scale};},
+    get view(){return st.view;},
     get palette(){return st.palette;},
     get actorScreenHeight(){return st.lastActorScreenH;}
   };
