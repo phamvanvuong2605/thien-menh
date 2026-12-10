@@ -13,6 +13,7 @@ import {fresh} from './engine.js';
 import {inventory} from './character.js';
 import {safeId,validDay} from './tasks.js';
 import {upgradeJourney,validateJourney} from './journey-save.js';
+import {validTuHanh} from './tu-hanh.js';
 export const SAVE_KEY='thien-menh.save';
 const PREVIOUS=SAVE_KEY+'.previous';
 export const LEGACY_BACKUP=SAVE_KEY+'.v1';
@@ -92,6 +93,7 @@ export function decode(raw) {
     Object.values(destinyStock(s).stock).every(count=>count>=0));
   for (const [slot,item] of Object.entries(s.equipped)) requireValid(inventory(s).includes(item) && items[item].slot===slot);
   validateFocus(s,requireValid);
+  requireValid(validTuHanh(s)&&(s.tuHanh===undefined||s.profile));
   requireValid(s.groveBattle===undefined||(s.profile&&object(s.groveBattle)&&id(s.groveBattle.id)&&(s.groveBattle.kind===undefined||Object.hasOwn(groveEncounters,s.groveBattle.kind))&&
     (s.groveBattle.origin===undefined||s.groveBattle.origin==='sluice'&&s.groveBattle.kind==='elite'||
       s.groveBattle.origin==='trail'&&s.groveBattle.expedition===true&&s.groveBattle.kind===undefined)&&
