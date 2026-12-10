@@ -41,10 +41,10 @@ export function drawCanalStage(ctx,st,B,glow,{player,seenSet,tapMarker,lookoutBl
     for(const c of VALLEY_CLOUDS){
       const sp=B.clouds[c.sprite];
       const cx=((c.x+t*c.speed*move)%980+980)%980-180;
-      const cw=sp.width/B.q*c.scale,ch=sp.height/B.q*c.scale;
+      const cw=sp.width*c.scale,ch=sp.height*c.scale;
       ctx.save();
       ctx.globalAlpha=c.alpha;
-      ctx.drawImage(sp,cx-cw/2,c.y-ch/2,cw,ch);
+      ctx.drawImage(sp.canvas,cx-cw/2,c.y-ch/2,cw,ch);
       ctx.restore();
     }
   }
