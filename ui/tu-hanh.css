@@ -21,7 +21,7 @@
 .lamp-count b{font-size:1.02rem;color:#ffd98a}
 .lamp-teaser{font-size:.82rem!important;color:#b9c4b5!important;line-height:1.45}
 .lamp-teaser i{color:#e4d2a6}
-.lamp-vow{font:.86rem/1.45 Georgia,serif!important;color:#ffe3a6!important;border-left:2px solid #c9a45f;padding-left:.55rem}
+.lamp-vow{font:.86rem/1.45 var(--title)!important;color:#ffe3a6!important;border-left:2px solid #c9a45f;padding-left:.55rem}
 .lamp-teaser .glyph{width:.9rem;height:.9rem;opacity:.75;vertical-align:-2px}
 .lamp-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.35rem 0 .2rem}
 .lamp-actions button{display:flex;align-items:center;gap:.4rem;padding:.4rem .7rem;min-height:40px;font-size:.86rem}
@@ -43,7 +43,7 @@ button.link:hover:not(:disabled){background:none;color:#fff0c8}
 .story-page .eyebrow,.story-book .eyebrow{color:#7b6236;letter-spacing:.16em;font-size:.74rem;text-transform:uppercase}
 .story-page h2,.story-book h2{color:#2c2418;font-size:clamp(1.7rem,3.4vw,2.3rem);margin:.35rem 0 0}
 .story-page h2:focus{outline:none}
-.story-text p{color:#2f271b;font:1.13rem/1.9 Georgia,"Times New Roman",serif;margin:0 0 1.05em;text-indent:1.4em}
+.story-text p{color:#2f271b;font:1.13rem/1.9 var(--title);margin:0 0 1.05em;text-indent:1.4em}
 .story-text p:first-child{text-indent:0}
 .story-text p:first-child::first-letter{font-size:2.6em;float:left;line-height:.9;padding:.08em .12em 0 0;color:#6d4b22}
 .story-text p:last-child{text-indent:0;font-style:italic}
@@ -57,7 +57,7 @@ button.link:hover:not(:disabled){background:none;color:#fff0c8}
 .chapter-wait i{color:#3a2f1e}
 .chapter-wait .glyph,.chapter-locked .glyph{width:1rem;height:1rem;vertical-align:-2px;color:#7b6236}
 .chapter-list{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.4rem}
-.chapter-link{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;font:1.02rem Georgia,serif}
+.chapter-link{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;font:1.02rem var(--title)}
 .chapter-link.unread{border-color:#6d4b22;background:#fff3d6}
 .chapter-no{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;border:1px solid #a68c5c;font-size:.85rem;flex:none}
 .chapter-locked{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.6rem .8rem;color:#6a5a42;border:1px dashed #a68c5c;border-radius:5px}
@@ -69,7 +69,7 @@ button.link:hover:not(:disabled){background:none;color:#fff0c8}
 .ky-ngo .eyebrow{color:#d9bd7c;letter-spacing:.2em}
 .ky-ngo-scroll .glyph{width:64px;height:64px;color:#e8d39b;margin:.8rem auto .3rem;display:block;animation:unroll .9s ease-out both}
 @keyframes unroll{from{transform:scaleY(.15);opacity:0}to{transform:none;opacity:1}}
-.ky-ngo-scene{font:1.04rem/1.75 Georgia,serif;color:#d8dccd;max-width:30rem;margin:.6rem auto 1rem}
+.ky-ngo-scene{font:1.04rem/1.75 var(--title);color:#d8dccd;max-width:30rem;margin:.6rem auto 1rem}
 .ky-ngo h2{color:#f3d998;font-size:1.9rem}
 .ky-ngo h2:focus{outline:none}
 .ky-ngo-gloss{color:#c9b98e;font-style:italic}
@@ -82,7 +82,7 @@ button.link:hover:not(:disabled){background:none;color:#fff0c8}
 .tkc .eyebrow,.cp-page .eyebrow{color:#d9bd7c;letter-spacing:.18em}
 .tkc-grid{list-style:none;padding:0;margin:1.1rem 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
 .tkc-cell button{display:grid;gap:.25rem;width:100%;height:100%;text-align:left;padding:.75rem;background:linear-gradient(160deg,#20322b,#162523);border-color:#6f6447}
-.tkc-cell strong{font:1.02rem Georgia,serif;color:#f1dca6}
+.tkc-cell strong{font:1.02rem var(--title);color:#f1dca6}
 .tkc-cell small{font-size:.78rem}
 .tkc-seal{justify-self:start;font-size:.7rem;letter-spacing:.08em;padding:.12rem .45rem;border:1px solid #b2564099;color:#e7a58f;border-radius:3px}
 .tkc-days{font-size:.74rem;color:#9fb0a3}
@@ -92,7 +92,7 @@ button.link:hover:not(:disabled){background:none;color:#fff0c8}
 .cp-page h2{color:#f3d998;font-size:1.9rem}
 .cp-page h2:focus{outline:none}
 .cp-gloss{font-style:italic;color:#c9b98e}
-.cp-scene{font:1rem/1.75 Georgia,serif;color:#cfd5c4;border-left:2px solid #8d7651;padding-left:.9rem;margin:1rem 0}
+.cp-scene{font:1rem/1.75 var(--title);color:#cfd5c4;border-left:2px solid #8d7651;padding-left:.9rem;margin:1rem 0}
 .cp-page section{margin:1rem 0;padding-top:.8rem;border-top:1px solid #2f4038}
 .cp-page h3{font-size:1rem;color:#e6cd93;letter-spacing:.06em}
 .cp-page p{color:#cad3c5}
@@ -104,7 +104,7 @@ button.link:hover:not(:disabled){background:none;color:#fff0c8}
 .cp-fields label{display:grid;gap:.25rem;font-size:.82rem;color:#c8b98f}
 .cp-fields input{min-height:42px;padding:.45rem .6rem;border-radius:5px;border:1px solid #4d5d52;background:#0e1a1a;color:var(--text)}
 .cp-tool>button{justify-self:start}
-.cp-vow{font:1.08rem Georgia,serif;color:#ffe3a6!important;border:1px solid #8d765180;border-radius:5px;padding:.6rem .8rem;background:#1c2a22}
+.cp-vow{font:1.08rem var(--title);color:#ffe3a6!important;border:1px solid #8d765180;border-radius:5px;padding:.6rem .8rem;background:#1c2a22}
 .cp-note{font-size:.82rem}
 .cp-progress p{font-size:.86rem}
 .cp-ladder{list-style:none;padding:0;margin:.2rem 0;display:flex;gap:.4rem}
@@ -121,10 +121,10 @@ button.link:hover:not(:disabled){background:none;color:#fff0c8}
   padding:1rem 1.1rem;background:linear-gradient(140deg,#0e1a1bd9,#132225c2);border:1px solid #8d765166;border-radius:8px;animation:enter .8s ease-out both}
 .ngam-den-list .eyebrow{color:#e2c788;letter-spacing:.16em;font-size:.74rem}
 .ngam-den-list ul{list-style:none;padding:0;margin:.6rem 0;display:grid;gap:.4rem}
-.ngam-den-list li{display:flex;gap:.5rem;align-items:center;font:1rem Georgia,serif;color:#f1e4c4}
+.ngam-den-list li{display:flex;gap:.5rem;align-items:center;font:1rem var(--title);color:#f1e4c4}
 .ngam-den-list .glyph{width:1.05rem;height:1.05rem;color:#ffcf7a;flex:none}
-.ngam-den-close textarea{width:100%;padding:.7rem;border-radius:6px;border:1px solid #4d5d52;background:#0e1a1a;color:var(--text);font:1rem/1.6 Georgia,serif;resize:vertical}
+.ngam-den-close textarea{width:100%;padding:.7rem;border-radius:6px;border:1px solid #4d5d52;background:#0e1a1a;color:var(--text);font:1rem/1.6 var(--title);resize:vertical}
 .ngam-den-close .eyebrow{color:#d9bd7c;letter-spacing:.18em}
 .hoi-am{margin:.9rem 0 .6rem;padding:.7rem .9rem;border-left:2px solid #c9a45f;background:#1a261fcc;border-radius:0 6px 6px 0}
 .hoi-am figcaption{font-size:.78rem;letter-spacing:.06em;color:#d9bd7c}
-.hoi-am blockquote{margin:.35rem 0 0;font:1.02rem/1.6 Georgia,serif;color:#f1e4c4;font-style:italic}
+.hoi-am blockquote{margin:.35rem 0 0;font:1.02rem/1.6 var(--title);color:#f1e4c4;font-style:italic}
