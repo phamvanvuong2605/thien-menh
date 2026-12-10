@@ -176,7 +176,7 @@ test('Mô phỏng 30 ngày: nhịp mở chương và kỳ ngộ hợp lý', ()=>
     console.log('\n['+plan.name+'] chương mở: '+s.tuHanh.story.open.length+'/'+CHAPTERS.length+' · công pháp gặp: '+finds.length+'/'+CONG_PHAP.length+'\n'+log.join('\n'));
     assert.ok(finds.includes('nhuoc-tuc'));
     if(plan.name.startsWith('đều')){
-      assert.equal(s.tuHanh.story.open.length,10);
+      assert.equal(s.tuHanh.story.open.length,Math.min(CHAPTERS.length,30));
       assert.ok(finds.length>=5&&finds.length<=9,'gặp '+finds.length+' công pháp');
     }else{
       assert.ok(finds.includes('hoi-dau')||finds.length>=3);

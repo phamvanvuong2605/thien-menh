@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {STORY_BOOKS,CONG_PHAP,CONG_PHAP_TIERS} from '../game/content.js';
 
-test('Thiên Mệnh truyện: Quyển I đủ 10 chương, ID duy nhất, mỗi chương có lời', ()=>{
+test('Thiên Mệnh truyện: Quyển I và II đủ 10 chương mỗi quyển, ID duy nhất, mỗi chương có lời', ()=>{
   const chapters=STORY_BOOKS.flatMap(b=>b.chapters);
-  assert.equal(STORY_BOOKS[0].chapters.length,10);
+  assert.deepEqual(STORY_BOOKS.map(b=>b.chapters.length),[10,10]);
   assert.equal(new Set(chapters.map(c=>c.id)).size,chapters.length);
   for(const c of chapters){
     assert.ok(c.title.length>0,c.id);
