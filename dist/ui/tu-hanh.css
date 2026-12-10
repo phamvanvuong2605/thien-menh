@@ -128,3 +128,4 @@ button.link:hover:not(:disabled){background:none;color:#fff0c8}
 .hoi-am{margin:.9rem 0 .6rem;padding:.7rem .9rem;border-left:2px solid #c9a45f;background:#1a261fcc;border-radius:0 6px 6px 0}
 .hoi-am figcaption{font-size:.78rem;letter-spacing:.06em;color:#d9bd7c}
 .hoi-am blockquote{margin:.35rem 0 0;font:1.02rem/1.6 var(--title);color:#f1e4c4;font-style:italic}
+.book-title{font:1.05rem var(--title);color:#6d4b22;margin:1rem 0 .5rem;letter-spacing:.04em}

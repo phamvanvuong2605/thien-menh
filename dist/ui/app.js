@@ -847,6 +847,7 @@ document.addEventListener('click',async event=>{
     case 'close': return dialog.close();
     case 'hud-complete': return dispatch({type:'complete',id});
     case 'story': return openStory();
+    case 'story-index': modal(storyIndex(state));dialog.classList.add('reading');return dialog.querySelector('#story-title')?.focus({preventScroll:true});
     case 'story-read': return openChapter(id);
     case 'tkc':
       modal(tangKinhCac(state));dialog.classList.add('reading');

@@ -54,14 +54,21 @@ export function hudQuest(s,t){
     ' aria-label="'+(quick?'Hoàn thành: ':'Ghi tiến độ: ')+esc(t.title)+'"><span class="hud-check" aria-hidden="true"></span><span>'+esc(t.title)+'</span></button></li>';
 }
 
+const chapterNo=c=>{const list=CHAPTERS.filter(x=>x.book===c.book);return list.findIndex(x=>x.id===c.id)+1;};
 export function storyIndex(s){
   const chapters=openChapters(s),next=nextChapter(s);
-  const items=chapters.map((c,i)=>'<li>'+button('<span class="chapter-no">'+(i+1)+'</span><span>'+esc(c.title)+'</span>'+(c.read?'':'<b class="badge">mới</b>'),'story-read','data-id="'+c.id+'" class="chapter-link'+(c.read?'':' unread')+'"')+'</li>').join('');
-  const locked=next?'<li class="chapter-locked">'+icon('lock')+'<span><span class="chapter-no">'+(chapters.length+1)+'</span><i>'+esc(next.title)+'</i></span><small>Mở khi bạn thắp ngọn đèn tiếp theo ngoài đời.</small></li>':
-    '<li class="chapter-locked"><small>'+esc(STORY_PENDING_NOTE)+'</small></li>';
-  const book=chapters[0]?.bookTitle??CHAPTERS[0].bookTitle;
-  return '<article class="story-book" aria-labelledby="story-title"><header><span class="eyebrow">'+esc(STORY_TITLE)+'</span><h2 id="story-title">'+esc(book)+'</h2></header>'+
-    '<ol class="chapter-list">'+items+locked+'</ol><div class="row-actions">'+close+'</div></article>';
+  const books=[...new Set(chapters.map(c=>c.book))];
+  if(next&&!books.includes(next.book))books.push(next.book);
+  const groups=books.map(book=>{
+    const list=chapters.filter(c=>c.book===book);
+    const title=CHAPTERS.find(c=>c.book===book).bookTitle;
+    const items=list.map(c=>'<li>'+button('<span class="chapter-no">'+chapterNo(c)+'</span><span>'+esc(c.title)+'</span>'+(c.read?'':'<b class="badge">mới</b>'),'story-read','data-id="'+c.id+'" class="chapter-link'+(c.read?'':' unread')+'"')+'</li>').join('');
+    const locked=next&&next.book===book?'<li class="chapter-locked">'+icon('lock')+'<span><span class="chapter-no">'+chapterNo(next)+'</span><i>'+esc(next.title)+'</i></span><small>Mở khi bạn thắp ngọn đèn tiếp theo ngoài đời.</small></li>':'';
+    return '<h3 class="book-title">'+esc(title)+'</h3><ol class="chapter-list">'+items+locked+'</ol>';
+  }).join('');
+  const pending=next?'':'<p class="chapter-locked"><small>'+esc(STORY_PENDING_NOTE)+'</small></p>';
+  return '<article class="story-book" aria-labelledby="story-title"><header><span class="eyebrow">'+esc(STORY_TITLE)+'</span><h2 id="story-title">Mục lục</h2></header>'+
+    groups+pending+'<div class="row-actions">'+close+'</div></article>';
 }
 
 export function chapterReader(s,id){
@@ -70,12 +77,13 @@ export function chapterReader(s,id){
   const c=chapters[index];
   if(!c)return storyIndex(s);
   const nextOpen=chapters[index+1],prevOpen=chapters[index-1],next=nextChapter(s);
-  const after=nextOpen?button('Chương '+(index+2)+' · '+esc(nextOpen.title),'story-read','data-id="'+nextOpen.id+'" class="primary"'):
-    next?'<p class="chapter-wait">'+icon('lock')+' Chương '+(index+2)+' · <i>'+esc(next.title)+'</i><br><small>Mở khi bạn thắp ngọn đèn tiếp theo ngoài đời.</small></p>':
+  const label=x=>(x.book!==c.book?esc(x.bookTitle.split(' · ')[0])+' · ':'')+'Chương '+chapterNo(x);
+  const after=nextOpen?button(label(nextOpen)+' · '+esc(nextOpen.title),'story-read','data-id="'+nextOpen.id+'" class="primary"'):
+    next?'<p class="chapter-wait">'+icon('lock')+' '+label(next)+' · <i>'+esc(next.title)+'</i><br><small>Mở khi bạn thắp ngọn đèn tiếp theo ngoài đời.</small></p>':
     '<p class="chapter-wait"><small>'+esc(STORY_PENDING_NOTE)+'</small></p>';
-  return '<article class="story-page" aria-labelledby="chapter-title"><header><span class="eyebrow">'+esc(c.bookTitle)+' · Chương '+(index+1)+'</span>'+
+  return '<article class="story-page" aria-labelledby="chapter-title"><header><span class="eyebrow">'+esc(c.bookTitle)+' · Chương '+chapterNo(c)+'</span>'+
     '<h2 id="chapter-title" tabindex="-1">'+esc(c.title)+'</h2></header><div class="story-text">'+c.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>'+
-    '<footer class="story-foot">'+after+'<div class="row-actions">'+(prevOpen?button('Chương trước','story-read','data-id="'+prevOpen.id+'"'):'')+button('Mục lục','story')+close+'</div></footer></article>';
+    '<footer class="story-foot">'+after+'<div class="row-actions">'+(prevOpen?button('Chương trước','story-read','data-id="'+prevOpen.id+'"'):'')+button('Mục lục','story-index')+close+'</div></footer></article>';
 }
 
 export function kyNgoReveal(id){
