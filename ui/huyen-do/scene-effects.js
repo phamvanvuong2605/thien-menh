@@ -258,15 +258,27 @@ export function drawNearbyLabels(ctx,st,zoneId,player,seenSet,worldToScreen) {
     pills.push({x:sp.x,y:sp.y,text:p.label,border:'rgba(227,195,135,.50)',color:'#f2e1ba'});
   }
 
-  // Chống chồng lấp nhãn: đo kích thước trước rồi đẩy lệch dọc nhẹ nếu hai nhãn kề sát nhau.
+  // Chống chồng lấp nhãn lẫn nhau và tránh che trực tiếp vào thân/mặt nhân vật.
+  const actorSp=worldToScreen(player.x,player.y);
+  const actorH=Math.max(70,st.lastActorScreenH||140);
+  const actorBox={l:actorSp.x-actorH*.24,r:actorSp.x+actorH*.24,t:actorSp.y-actorH*.96,b:actorSp.y-actorH*.14};
   const placed=[];
   ctx.save();
   ctx.font='500 11.5px "Noto Serif", Georgia, serif';
   for(const it of pills){
     const padX=10,h=21;
     const w=Math.ceil(ctx.measureText(it.text).width+padX*2);
-    const sx=clamp(it.x-w/2,12,st.w-w-58);
+    let sx=clamp(it.x-w/2,12,st.w-w-58);
     let sy=clamp(it.y-h/2,64,st.h-104);
+    if(sx<actorBox.r&&sx+w>actorBox.l&&sy<actorBox.b&&sy+h>actorBox.t){
+      const leftPos=actorBox.l-w-10;
+      const rightPos=actorBox.r+10;
+      const preferLeft=it.x<=actorSp.x;
+      if(preferLeft&&leftPos>=12)sx=leftPos;
+      else if(rightPos+w<=st.w-58)sx=rightPos;
+      else if(leftPos>=12)sx=leftPos;
+      else sy=clamp(actorBox.t-h-8,64,st.h-104);
+    }
     for(let tries=0;tries<4;tries++){
       const hit=placed.find(p=>sx<p.x+p.w+6&&sx+w+6>p.x&&Math.abs(sy-p.y)<h+6);
       if(!hit)break;

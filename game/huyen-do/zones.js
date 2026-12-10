@@ -300,9 +300,9 @@ export const ZONES={
       ['cleftEntry','archSteps'],['archSteps','archLanding'],
       ['archLanding','pineEdge'],['pineEdge','canalOutlook']
     ],
-    // Điểm ngồi tĩnh tọa #2 + điểm ngắm thung lũng: ngay chỗ đá khô cạnh gốc tùng hướng mặt ra mũi kênh & thung lũng thứ hai!
-    meditateSpot:{x:1308,y:670,r:72,facing:{x:-1,y:0},label:'Gốc tùng Mũi Kênh Tây'},
-    lookout:{x:1304,y:666,r:76},
+    // Điểm ngồi tĩnh tọa #2 + điểm ngắm thung lũng: ngay phiến đá phẳng khô cạnh gốc tùng hướng mặt ra mũi kênh & thung lũng thứ hai!
+    meditateSpot:{x:1352,y:666,r:86,facing:{x:-1,y:0},label:'Gốc tùng Mũi Kênh Tây'},
+    lookout:{x:1318,y:666,r:82},
     waterRegions:[
       {kind:'stream',polygon:[[658,494],[1164,668],[1560,828],[1560,868],[1136,704],[646,522]],dir:{x:-.92,y:-.35}},
       {kind:'waterfall',x:594,y:524,w:58,h:235,dir:{x:-.08,y:1}}
