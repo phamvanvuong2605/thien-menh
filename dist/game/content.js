@@ -3,6 +3,8 @@ export {swordMartial,swordMomentum} from './sword-content.js';
 import {newEquipment} from './equipment-content.js';
 export {daoMethods,masteryRanks,masterySpecs} from './dao-content.js';
 export {equipmentOffers} from './equipment-content.js';
+export {STORY_TITLE,STORY_BOOKS,STORY_PENDING_NOTE} from './truyen-content.js';
+export {CONG_PHAP,CONG_PHAP_TIERS,TANG_KINH_CAC_INTRO} from './cong-phap-content.js';
 
 export const fields = {
   'Học tập':'Trí tuệ', 'Công việc':'Năng lực', 'Sức khỏe':'Thể chất',
