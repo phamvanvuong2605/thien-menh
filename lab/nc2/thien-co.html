@@ -1,0 +1,2675 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1217">
+<title>Thiên Cơ · Tinh Bàn — Bản mẫu NC2 · Thiên Mệnh</title>
+<link rel="icon" type="image/svg+xml" href="/assets/crest.svg">
+<style>
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/assets/fonts/noto-serif-vietnamese.woff2') format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/assets/fonts/noto-serif-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0b1217;
+  --panel: #101c22;
+  --panel-hi: #16262c;
+  --panel-deep: #0c151a;
+  --line: rgba(124, 146, 139, 0.28);
+  --line-gold: rgba(227, 195, 135, 0.36);
+  --text: #f5f1e6;
+  --muted: #bfcac7;
+  --dim: #849794;
+  --gold: #e3c387;
+  --gold-soft: rgba(227, 195, 135, 0.16);
+  --jade: #a5d4bc;
+  --jade-soft: rgba(165, 212, 188, 0.14);
+  --moon: #a4bed3;
+  --title: 'Noto Serif', Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; min-height: 100%; background: var(--bg); color: var(--text); font: 15px/1.6 var(--sans); overflow-x: clip; }
+
+/* Ink-wash backdrop using repo's own artwork */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 60% at 24% 38%, rgba(28, 56, 62, 0.52), transparent 68%),
+    radial-gradient(ellipse 65% 55% at 80% 18%, rgba(44, 62, 58, 0.32), transparent 64%),
+    linear-gradient(180deg, rgba(8, 15, 20, 0.86) 0%, rgba(11, 18, 23, 0.94) 55%, rgba(7, 13, 17, 0.98) 100%),
+    url('/assets/art/tay-linh.webp') center 45% / cover no-repeat;
+}
+.backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(227, 195, 135, 0.08) 0 1px, transparent 3px),
+    radial-gradient(circle at 72% 78%, rgba(165, 212, 188, 0.07) 0 1px, transparent 3px),
+    radial-gradient(circle at 45% 60%, rgba(227, 195, 135, 0.06) 0 1px, transparent 3px);
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(10, 18, 23, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(227, 195, 135, 0.24);
+}
+.topbar-inner {
+  max-width: 1820px;
+  margin: 0 auto;
+  padding: 12px 32px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(227, 195, 135, 0.28));
+}
+.brand-text h1 {
+  margin: 0;
+  font: 500 1.25rem/1.15 var(--title);
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+.brand-text p {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.persona-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.persona-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 15px;
+  min-height: 42px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: rgba(16, 28, 34, 0.85);
+  color: var(--muted);
+  font: 500 0.88rem/1.2 var(--sans);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.persona-btn:hover {
+  border-color: rgba(165, 212, 188, 0.55);
+  color: var(--text);
+}
+.persona-btn[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: linear-gradient(155deg, rgba(58, 52, 36, 0.85), rgba(20, 35, 39, 0.95));
+  color: var(--text);
+  box-shadow: 0 0 18px rgba(227, 195, 135, 0.14);
+}
+.persona-key {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  border: 1px solid rgba(227, 195, 135, 0.35);
+  font-size: 0.72rem;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.persona-sub {
+  font-size: 0.75rem;
+  color: var(--dim);
+  font-weight: 400;
+}
+.persona-btn[aria-pressed="true"] .persona-sub { color: var(--jade); }
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  min-height: 40px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: rgba(20, 34, 38, 0.88);
+  color: var(--text);
+  font: 500 0.84rem/1.2 var(--sans);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+.btn:hover {
+  border-color: var(--jade);
+  background: rgba(30, 50, 52, 0.92);
+}
+.btn[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: rgba(54, 49, 34, 0.85);
+  color: #f9e4b7;
+}
+.btn-gold {
+  border-color: rgba(227, 195, 135, 0.65);
+  background: linear-gradient(150deg, rgba(66, 56, 36, 0.9), rgba(29, 39, 38, 0.95));
+  color: var(--gold);
+}
+.btn-gold:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 16px rgba(227, 195, 135, 0.2);
+}
+.btn:focus-visible, .persona-btn:focus-visible, .filter-pill:focus-visible, .que-card:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  display: inline-block;
+}
+
+/* Main workspace */
+.stage {
+  max-width: 1820px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 22px 32px 32px;
+  display: grid;
+  grid-template-columns: minmax(680px, 0.96fr) minmax(680px, 1.04fr);
+  gap: 26px;
+  align-items: start;
+  flex: 1;
+}
+
+.frame {
+  position: relative;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: linear-gradient(155deg, rgba(22, 37, 42, 0.92), rgba(13, 23, 29, 0.95));
+  box-shadow: 0 14px 40px rgba(3, 8, 12, 0.55);
+}
+.frame::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--gold), var(--gold)) left top / 18px 1px,
+    linear-gradient(var(--gold), var(--gold)) left top / 1px 18px,
+    linear-gradient(var(--gold), var(--gold)) right bottom / 18px 1px,
+    linear-gradient(var(--gold), var(--gold)) right bottom / 1px 18px;
+  background-repeat: no-repeat;
+  opacity: 0.45;
+}
+
+/* Left Column: Tinh Ban */
+.disc-panel {
+  padding: 20px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  border-bottom: 1px solid rgba(124, 146, 139, 0.22);
+  padding-bottom: 12px;
+}
+.eyebrow {
+  display: block;
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.panel-head h2 {
+  margin: 3px 0 2px;
+  font: 500 1.48rem/1.2 var(--title);
+  color: var(--text);
+}
+.panel-head p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.window-badge {
+  flex: none;
+  padding: 6px 11px;
+  border-radius: 4px;
+  border: 1px solid rgba(165, 212, 188, 0.3);
+  background: rgba(14, 27, 31, 0.85);
+  text-align: right;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.window-badge strong {
+  display: block;
+  color: var(--jade);
+  font-weight: 600;
+  font-size: 0.84rem;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.filter-pill {
+  padding: 5px 12px;
+  min-height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(124, 146, 139, 0.32);
+  background: rgba(12, 22, 27, 0.85);
+  color: var(--muted);
+  font: 500 0.8rem/1.1 var(--sans);
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.filter-pill:hover {
+  border-color: var(--jade);
+  color: var(--text);
+}
+.filter-pill[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: rgba(227, 195, 135, 0.16);
+  color: var(--gold);
+}
+.filter-pill .count {
+  margin-left: 5px;
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+
+.disc-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 6px 0;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(25, 49, 53, 0.65) 0%, rgba(12, 22, 28, 0.86) 62%, rgba(9, 16, 21, 0.4) 100%);
+  border: 1px solid rgba(124, 146, 139, 0.18);
+}
+#star-disc {
+  width: min(100%, 545px);
+  height: auto;
+  display: block;
+  user-select: none;
+}
+.disc-sector {
+  cursor: pointer;
+  transition: fill 0.18s, stroke 0.18s, opacity 0.18s;
+}
+.disc-sector:hover, .disc-sector.is-hover {
+  fill: rgba(227, 195, 135, 0.14);
+  stroke: rgba(227, 195, 135, 0.55);
+}
+.disc-sector.is-highlighted {
+  fill: rgba(227, 195, 135, 0.17);
+  stroke: rgba(227, 195, 135, 0.62);
+}
+.disc-star {
+  transition: opacity 0.22s, transform 0.22s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.disc-star.dimmed { opacity: 0.16; }
+.disc-star.boosted { filter: drop-shadow(0 0 6px rgba(243, 214, 150, 0.85)); }
+
+.disc-readout {
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(124, 146, 139, 0.24);
+  background: rgba(10, 19, 24, 0.82);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.disc-readout strong { color: var(--gold); font-weight: 600; }
+
+.legend-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--dim);
+}
+.legend-items {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dot-gold { background: var(--gold); box-shadow: 0 0 6px rgba(227, 195, 135, 0.7); }
+.dot-jade { background: var(--jade); transform: rotate(45deg); border-radius: 1px; width: 8px; height: 8px; }
+.dot-moon { background: transparent; border: 1.5px solid var(--moon); }
+.dot-ink { background: rgba(160, 185, 182, 0.16); border: 1px solid rgba(160, 185, 182, 0.25); }
+
+/* 28-day factual stone strip */
+.calendar-box {
+  padding: 13px 15px;
+  border-radius: 5px;
+  border: 1px solid rgba(124, 146, 139, 0.22);
+  background: rgba(10, 18, 23, 0.72);
+}
+.calendar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.calendar-head h3 {
+  margin: 0;
+  font: 500 0.96rem/1.2 var(--title);
+  color: var(--text);
+}
+.calendar-head span {
+  font-size: 0.78rem;
+  color: var(--dim);
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: 58px repeat(7, 1fr);
+  gap: 5px;
+  align-items: center;
+}
+.cal-dow {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--dim);
+  padding-bottom: 2px;
+}
+.cal-wk {
+  font-size: 0.72rem;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.cal-cell {
+  position: relative;
+  height: 30px;
+  border-radius: 3px;
+  border: 1px solid rgba(124, 146, 139, 0.18);
+  background: rgba(17, 29, 35, 0.55);
+  color: var(--dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.cal-cell:hover, .cal-cell[aria-pressed="true"] {
+  border-color: var(--gold);
+}
+.cal-cell.lvl-1 { background: rgba(165, 212, 188, 0.14); color: var(--jade); border-color: rgba(165, 212, 188, 0.3); }
+.cal-cell.lvl-2 { background: rgba(227, 195, 135, 0.18); color: var(--gold); border-color: rgba(227, 195, 135, 0.38); }
+.cal-cell.lvl-3 { background: rgba(227, 195, 135, 0.31); color: #fff0cb; border-color: rgba(227, 195, 135, 0.58); }
+.cal-cell.is-rest { background: rgba(164, 190, 211, 0.12); color: var(--moon); border-style: dashed; border-color: rgba(164, 190, 211, 0.42); }
+.cal-cell.is-outside { opacity: 0.25; cursor: default; }
+.cal-focus-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--jade);
+  transform: rotate(45deg);
+}
+.cal-day-detail {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(124, 146, 139, 0.16);
+  font-size: 0.8rem;
+  color: var(--muted);
+  min-height: 22px;
+}
+
+/* Right Column: Que cards */
+.que-panel {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.principle-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 9px 13px;
+  border-radius: 4px;
+  background: rgba(10, 18, 23, 0.72);
+  border: 1px solid rgba(124, 146, 139, 0.2);
+  border-left: 2px solid var(--jade);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.principle-bar strong { color: var(--jade); font-weight: 600; }
+
+.que-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.que-card {
+  position: relative;
+  padding: 15px 16px 14px;
+  border-radius: 5px;
+  border: 1px solid rgba(124, 146, 139, 0.26);
+  background: linear-gradient(155deg, rgba(20, 34, 39, 0.9), rgba(12, 21, 27, 0.94));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+.que-card:hover, .que-card.is-active {
+  border-color: rgba(227, 195, 135, 0.6);
+  box-shadow: 0 8px 24px rgba(5, 10, 14, 0.48);
+}
+.que-card.wide { grid-column: 1 / -1; }
+
+.que-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.que-tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+.que-name {
+  margin: 2px 0 0;
+  font: 500 1.08rem/1.25 var(--title);
+  color: var(--text);
+}
+.que-source-pill {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  border: 1px solid rgba(165, 212, 188, 0.3);
+  color: var(--jade);
+  background: rgba(165, 212, 188, 0.08);
+  white-space: nowrap;
+}
+.que-source-pill.needs-hour {
+  border-color: rgba(227, 195, 135, 0.34);
+  color: var(--gold);
+  background: rgba(227, 195, 135, 0.09);
+}
+
+.que-fact {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.58;
+  color: #efe9dc;
+}
+
+/* Neutral micro-visualizations */
+.micro-viz {
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: rgba(9, 16, 21, 0.65);
+  border: 1px solid rgba(124, 146, 139, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: 82px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(124, 146, 139, 0.15);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(165, 212, 188, 0.65), rgba(227, 195, 135, 0.85));
+}
+.bar-fill.soft {
+  background: rgba(165, 212, 188, 0.42);
+}
+.bar-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+.dow-bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  align-items: end;
+  height: 54px;
+  padding-top: 6px;
+}
+.dow-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  justify-content: flex-end;
+}
+.dow-stick {
+  width: 100%;
+  max-width: 24px;
+  border-radius: 2px 2px 0 0;
+  background: rgba(165, 212, 188, 0.4);
+  min-height: 3px;
+}
+.dow-stick.peak { background: var(--gold); }
+.dow-lbl {
+  font-size: 0.69rem;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.que-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(124, 146, 139, 0.15);
+}
+.que-meta details {
+  font-size: 0.79rem;
+  color: var(--dim);
+}
+.que-meta summary {
+  cursor: pointer;
+  color: var(--muted);
+  user-select: none;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.que-meta summary::-webkit-details-marker { display: none; }
+.que-meta summary::before {
+  content: '▸';
+  color: var(--gold);
+  font-size: 0.74rem;
+}
+.que-meta details[open] summary::before { content: '▾'; }
+.formula-box {
+  margin-top: 7px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: rgba(8, 14, 19, 0.82);
+  border: 1px solid rgba(124, 146, 139, 0.18);
+  color: var(--muted);
+  line-height: 1.5;
+}
+.formula-box code {
+  color: var(--jade);
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.76rem;
+}
+
+.tkc-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(227, 195, 135, 0.24);
+  background: rgba(34, 33, 25, 0.52);
+  color: var(--muted);
+  font-size: 0.79rem;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: border-color 0.18s, background-color 0.18s;
+}
+.tkc-link:hover {
+  border-color: var(--gold);
+  background: rgba(54, 48, 33, 0.72);
+  color: var(--text);
+}
+.tkc-link strong { color: var(--gold); font-weight: 600; }
+.tkc-link span.arrow { color: var(--gold); flex: none; }
+
+/* Sparse / Newbie state */
+.sparse-state {
+  padding: 28px 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(227, 195, 135, 0.28);
+  background:
+    radial-gradient(ellipse at 85% 20%, rgba(165, 212, 188, 0.08), transparent 55%),
+    linear-gradient(155deg, rgba(19, 32, 37, 0.92), rgba(11, 20, 25, 0.96));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sparse-hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.sparse-hero img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  opacity: 0.85;
+  flex: none;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+}
+.sparse-hero h3 {
+  margin: 0 0 5px;
+  font: 500 1.32rem/1.25 var(--title);
+  color: var(--gold);
+}
+.sparse-hero p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.threshold-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.threshold-item {
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: rgba(9, 17, 22, 0.75);
+  border: 1px solid rgba(124, 146, 139, 0.2);
+}
+.threshold-item header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+.threshold-item header span { color: var(--dim); font-variant-numeric: tabular-nums; font-size: 0.76rem; }
+.threshold-item p {
+  margin: 5px 0 0;
+  font-size: 0.75rem;
+  color: var(--dim);
+}
+
+/* Withheld accordion */
+.withheld-box {
+  padding: 11px 14px;
+  border-radius: 5px;
+  border: 1px solid rgba(124, 146, 139, 0.2);
+  background: rgba(9, 17, 22, 0.68);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.withheld-box summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 500;
+}
+.withheld-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 7px;
+}
+.withheld-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(124, 146, 139, 0.14);
+  font-size: 0.8rem;
+}
+.withheld-list strong { color: var(--text); font-weight: 500; }
+.withheld-list span { color: var(--dim); text-align: right; }
+
+/* Dialogs */
+dialog {
+  width: min(640px, calc(100% - 28px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: 24px 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(227, 195, 135, 0.45);
+  background: linear-gradient(155deg, #16252a, #0e181e);
+  color: var(--text);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.78);
+}
+dialog::backdrop {
+  background: rgba(4, 10, 14, 0.76);
+  backdrop-filter: blur(4px);
+}
+dialog h2 {
+  margin: 4px 0 10px;
+  font: 500 1.42rem/1.2 var(--title);
+  color: var(--gold);
+}
+dialog h3 {
+  margin: 14px 0 5px;
+  font: 500 0.98rem/1.2 var(--title);
+  color: var(--jade);
+}
+dialog p { margin: 0 0 10px; color: var(--muted); font-size: 0.9rem; }
+.dialog-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* Sunday Ngam Den preview card */
+.ngam-preview {
+  position: relative;
+  padding: 20px 22px;
+  border-radius: 6px;
+  border: 1px solid rgba(227, 195, 135, 0.35);
+  background:
+    linear-gradient(180deg, rgba(9, 17, 24, 0.72), rgba(10, 18, 24, 0.94)),
+    url('/assets/art/khoi-nguyen.webp') center 60% / cover no-repeat;
+  margin: 12px 0;
+}
+.ngam-preview ul {
+  margin: 10px 0 14px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.ngam-preview li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #f4eedf;
+}
+.ngam-invite {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(227, 195, 135, 0.34);
+  background: rgba(14, 24, 29, 0.88);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ngam-invite p { margin: 0; font-size: 0.85rem; color: var(--text); }
+
+.privacy-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 14px;
+  font-size: 0.84rem;
+}
+.privacy-table th, .privacy-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(124, 146, 139, 0.2);
+  text-align: left;
+}
+.privacy-table th { color: var(--gold); font-weight: 500; }
+.privacy-table td { color: var(--muted); }
+.json-preview {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: #081014;
+  border: 1px solid rgba(124, 146, 139, 0.22);
+  color: var(--jade);
+  font: 0.75rem/1.45 ui-monospace, 'Cascadia Code', Consolas, monospace;
+  max-height: 200px;
+  overflow: auto;
+  white-space: pre;
+}
+
+.footer-note {
+  max-width: 1820px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 32px 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.77rem;
+  color: var(--dim);
+}
+
+@media (max-width: 1440px) {
+  .stage { grid-template-columns: 1fr; }
+  .topbar-inner { grid-template-columns: 1fr; gap: 10px; padding: 12px 20px; }
+  .persona-tabs { justify-content: flex-start; }
+  .stage { padding: 18px 20px 28px; }
+  .footer-note { padding: 0 20px 18px; }
+}
+@media (max-width: 780px) {
+  .que-grid, .threshold-list { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="/assets/crest.svg" alt="" width="34" height="34">
+        <div class="brand-text">
+          <h1>THIÊN CƠ · TINH BÀN</h1>
+          <p>Hiên Nhà Lữ Khách · Chỉ trình bày dữ kiện đã xảy ra · Bản mẫu NC2 (dữ liệu giả trong RAM)</p>
+        </div>
+      </div>
+
+      <nav class="persona-tabs" aria-label="Chọn kiểu người chơi mẫu">
+        <button type="button" class="persona-btn" data-persona="steady" aria-pressed="true">
+          <span class="persona-key">1</span>
+          <span>Đều đặn <span class="persona-sub">· 56 ngày</span></span>
+        </button>
+        <button type="button" class="persona-btn" data-persona="burst" aria-pressed="false">
+          <span class="persona-key">2</span>
+          <span>Thất thường <span class="persona-sub">· 56 ngày</span></span>
+        </button>
+        <button type="button" class="persona-btn" data-persona="newbie" aria-pressed="false">
+          <span class="persona-key">3</span>
+          <span>Mới chơi 5 ngày <span class="persona-sub">· ít dữ liệu</span></span>
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="btn" id="btn-hour-mode" aria-pressed="true" title="So sánh giữa dữ liệu hiện có (chưa có trường giờ) và khi thêm trường hour (0–23)">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2" stroke-linecap="round"/></svg>
+          <span id="hour-mode-label">Có khung giờ (hour)</span>
+        </button>
+        <button type="button" class="btn btn-gold" id="btn-ngam-preview">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4h6l1.5 4v8L15 20H9l-1.5-4V8L9 4Z"/><path d="M12 2v2m0 16v2m0-11c1.3 1.4 1.3 3 0 4.2-1.3-1.2-1.3-2.8 0-4.2Z"/></svg>
+          <span>Ngắm đèn Chủ Nhật</span>
+        </button>
+        <button type="button" class="btn" id="btn-privacy">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 5 6v6c0 4.6 3 7.8 7 9 4-1.2 7-4.4 7-9V6l-7-3Z"/><path d="M9.5 12.2 11.3 14l3.5-3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Dữ liệu &amp; §7</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- Left: Interactive World Artifact -->
+    <section class="frame disc-panel" aria-labelledby="disc-heading">
+      <header class="panel-head">
+        <div>
+          <span class="eyebrow">Vật trong thế giới · Hiên Nhà Lữ Khách</span>
+          <h2 id="disc-heading">Thiên Cơ Tinh Bàn</h2>
+          <p id="persona-desc">Mỗi việc đã làm tự in một chấm sao lên vòng ngày và buổi — không ai ghi hộ, không ai bình phẩm.</p>
+        </div>
+        <div class="window-badge" id="window-badge">
+          <strong>28 ngày gần nhất</strong>
+          <span>16/11 – 13/12/2026</span>
+        </div>
+      </header>
+
+      <div class="filter-row" id="group-filters" role="group" aria-label="Lọc nhóm việc trên Tinh Bàn"></div>
+
+      <div class="disc-wrap">
+        <svg id="star-disc" viewBox="0 0 640 640" role="img" aria-label="Tinh Bàn phân bố các lượt hoàn thành theo ngày và buổi"></svg>
+      </div>
+
+      <div class="disc-readout" id="disc-readout" aria-live="polite">
+        <span>Di chuột vào một cung sao trên Tinh Bàn hoặc vào một Quẻ bên phải để đối chiếu dữ kiện gốc.</span>
+      </div>
+
+      <div class="legend-strip">
+        <div class="legend-items">
+          <span class="legend-item"><i class="dot dot-gold"></i> Việc hoàn thành</span>
+          <span class="legend-item"><i class="dot dot-jade"></i> Phiên Bế quan</span>
+          <span class="legend-item"><i class="dot dot-moon"></i> Ngày nghỉ chủ động</span>
+          <span class="legend-item"><i class="dot dot-ink"></i> Ngày lắng (không phạt)</span>
+        </div>
+        <span id="disc-mode-caption">7 cung thứ × 4 vành buổi</span>
+      </div>
+
+      <section class="calendar-box" aria-label="Lịch đèn bốn tuần gần nhất">
+        <div class="calendar-head">
+          <h3>Bốn tuần gần nhất · Dấu đèn theo ngày</h3>
+          <span id="cal-summary">Bấm vào một ngày để xem việc đã ghi</span>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-day-detail" id="cal-day-detail">Chọn một ô ngày bất kỳ để xem lại các lượt đã hoàn thành trong ngày đó.</div>
+      </section>
+    </section>
+
+    <!-- Right: Factual Que Cards -->
+    <section class="frame que-panel" aria-labelledby="que-heading">
+      <header class="panel-head">
+        <div>
+          <span class="eyebrow">Quẻ dữ kiện · Tự đối chiếu (Ipsative)</span>
+          <h2 id="que-heading">Quy luật hiện rõ từ việc đã làm</h2>
+          <p id="que-subtitle">Chỉ hiện quẻ khi vượt ngưỡng tối thiểu để tránh kết luận vội từ quá ít dữ liệu.</p>
+        </div>
+        <div class="window-badge" id="que-count-badge">
+          <strong>0 / 7 quẻ</strong>
+          <span>Đủ ngưỡng hiển thị</span>
+        </div>
+      </header>
+
+      <div class="principle-bar">
+        <span><strong>Nguyên tắc §4–§7:</strong> Không chấm điểm · Không đếm chuỗi ngày (streak) · Không đọc Nhật ký · Không NPC theo dõi</span>
+        <span id="data-status-pill">Đọc từ: grants (có hour) + rest</span>
+      </div>
+
+      <div id="que-container"></div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <span>Bản mẫu tĩnh NC2 (`lab/nc2/thien-co.html`) · Độc lập mã game chính · Không đọc/ghi `localStorage` · Phím tắt: 1 / 2 / 3 đổi hồ sơ, Esc đóng hộp thoại.</span>
+    <span>Mốc ngày giả lập: Chủ Nhật 13/12/2026 (đủ 4 tuần T2–CN)</span>
+  </footer>
+</div>
+
+<!-- Dialog: Tang Kinh Cac scroll preview -->
+<dialog id="dlg-tkc" aria-labelledby="dlg-tkc-title">
+  <span class="eyebrow" id="dlg-tkc-eyebrow">Tàng Kinh Các · Công pháp liên quan</span>
+  <h2 id="dlg-tkc-title"></h2>
+  <p id="dlg-tkc-gloss"></p>
+  <p id="dlg-tkc-reason" style="color:#f5f1e6;padding:9px 12px;border-left:2px solid var(--gold);background:rgba(227,195,135,0.08);border-radius:3px;"></p>
+  <h3>Cổ thư</h3>
+  <p id="dlg-tkc-ancient"></p>
+  <h3>Kim thư</h3>
+  <p id="dlg-tkc-modern"></p>
+  <h3>Cách tự thử ngoài đời (không thưởng điểm)</h3>
+  <p id="dlg-tkc-practice"></p>
+  <div class="dialog-actions">
+    <button type="button" class="btn" data-close>Đóng cuộn</button>
+  </div>
+</dialog>
+
+<!-- Dialog: Sunday Ngam Den gentle invitation -->
+<dialog id="dlg-ngam" aria-labelledby="dlg-ngam-title">
+  <span class="eyebrow">Thời điểm xuất hiện · Ngắm đèn tối Chủ Nhật (từ 18h)</span>
+  <h2 id="dlg-ngam-title">Lời mời nhẹ trong khoảnh khắc Ngắm đèn</h2>
+  <p>Thiên Cơ không bật thông báo chen ngang ban ngày và không gắn chấm đỏ nhắc nhở. Vào tối Chủ Nhật, khi người chơi tự mở <strong>Ngắm đèn</strong>, sau danh sách việc hôm nay và Hồi Âm sẽ có một dòng mời tĩnh lặng:</p>
+  <div class="ngam-preview" id="ngam-preview-body"></div>
+  <p style="font-size:0.82rem;color:var(--dim);">Nếu người chơi chọn <em>Để lúc khác</em>, lời mời khép lại mà không ghi nhận bỏ lỡ, không lặp lại vào thứ Hai.</p>
+  <div class="dialog-actions">
+    <button type="button" class="btn btn-gold" data-close>Quay về Thiên Cơ Bàn</button>
+  </div>
+</dialog>
+
+<!-- Dialog: Data transparency & §7 controls -->
+<dialog id="dlg-privacy" aria-labelledby="dlg-privacy-title">
+  <span class="eyebrow">GAME_VISION.md §7 · Quyền với dữ liệu cá nhân</span>
+  <h2 id="dlg-privacy-title">Dữ liệu Thiên Cơ đang đọc</h2>
+  <p>Mọi phép tính chạy hoàn toàn cục bộ trên máy. Thiên Cơ chỉ đọc sự kiện hoàn thành đã ghi — tuyệt đối không đọc nội dung Nhật ký cá nhân và không gửi dữ liệu ra ngoài.</p>
+  <table class="privacy-table">
+    <thead><tr><th>Nguồn trong bản lưu</th><th>Trạng thái</th><th>Mục đích</th></tr></thead>
+    <tbody id="privacy-rows"></tbody>
+  </table>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;">
+    <button type="button" class="btn" id="btn-strip-hours">Thử xóa trường <code>hour</code> (trên RAM)</button>
+    <button type="button" class="btn" id="btn-restore-hours">Khôi phục dữ liệu mẫu</button>
+  </div>
+  <h3>Mẫu cấu trúc bản ghi (JSON thật trong bản mẫu)</h3>
+  <pre class="json-preview" id="json-sample"></pre>
+  <div class="dialog-actions">
+    <button type="button" class="btn" data-close>Đóng</button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+
+  // Anchor date: Sunday 2026-12-13 (4 full Mon-Sun weeks: 2026-11-16 .. 2026-12-13)
+  const ANCHOR_DAY = '2026-12-13';
+  const DOW_LABELS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']; // index 0=Mon .. 6=Sun
+  const DOW_FULL = ['thứ Hai', 'thứ Ba', 'thứ Tư', 'thứ Năm', 'thứ Sáu', 'thứ Bảy', 'Chủ Nhật'];
+  const SLOTS = [
+    { id: 'sang',  label: 'Sáng',  range: '05h–11h', hours: [5, 11],  rIn: 66,  rOut: 120 },
+    { id: 'chieu', label: 'Chiều', range: '12h–17h', hours: [12, 17], rIn: 120, rOut: 174 },
+    { id: 'toi',   label: 'Tối',   range: '18h–22h', hours: [18, 22], rIn: 174, rOut: 228 },
+    { id: 'dem',   label: 'Đêm',   range: '23h–04h', hours: [23, 4],  rIn: 228, rOut: 274 }
+  ];
+
+  // Reference scrolls from Tang Kinh Cac (PR #42 spirit, read-only static summaries)
+  const TKC_SCROLLS = {
+    'nhuoc-tuc': {
+      name: 'Nhược Tức Tâm Pháp',
+      gloss: 'Hễ… thì… (Ý định thực thi)',
+      ancient: 'Người xưa không chờ ý chí. Họ đặt sẵn một điều kiện: “Hễ chén trà sáng nguội, ta mở sách.” Đến lúc ấy tay tự làm, không phải quyết lại.',
+      modern: 'Phân tích tổng hợp 94 kiểm nghiệm độc lập (Gollwitzer & Sheeran, 2006) cho thấy kế hoạch “nếu… thì…” giúp hoàn thành mục tiêu rõ rệt hơn so với chỉ đặt quyết tâm.',
+      practice: 'Thử đặt câu “Nếu [đến đúng khung giờ quen trên Tinh Bàn], thì ta [một việc nhỏ]” — neo vào nhịp có sẵn thay vì gượng ép giờ trái nhịp.'
+    },
+    'lien-hoan': {
+      name: 'Liên Hoàn Bộ',
+      gloss: 'Bậc sau bám vào bậc trước (Gắn thói quen)',
+      ancient: 'Người leo dốc không nghĩ tới đỉnh. Họ chỉ cần biết bậc tiếp theo nằm ngay sau bậc mình đang đứng.',
+      modern: 'Lally và cộng sự (2010) cho thấy hành vi lặp trong cùng bối cảnh ổn định dần trở thành thói quen; lỡ một ngày không phá hỏng tiến trình.',
+      practice: 'Nếu một nhóm việc đã có khung buổi rõ (ví dụ Sức khỏe buổi sáng), có thể nối một việc nhẹ 2–5 phút ngay sau nó.'
+    },
+    'vi-bo': {
+      name: 'Vi Bộ Khởi Thế',
+      gloss: 'Bắt đầu nhỏ đến mức không thể chối',
+      ancient: 'Cây tùng trên vách không mọc lên từ quyết tâm. Nó mọc từ một cái mầm nhỏ tới mức đá không buồn đẩy ra.',
+      modern: 'BJ Fogg (2019) đề xuất thu nhỏ bước khởi đầu xuống dưới 2 phút để giảm ma sát bắt đầu — đặc biệt hữu ích khi trở lại sau vài ngày lắng.',
+      practice: 'Chuẩn bị sẵn một phiên bản 2 phút cho việc hay dùng làm bước mở nhịp sau quãng nghỉ.'
+    },
+    'hoi-dau': {
+      name: 'Hồi Đầu Pháp',
+      gloss: 'Trượt chân thì phủi đất, đi tiếp',
+      ancient: 'Trên đường núi, người dẫn đường không mắng người trượt chân. Họ đợi người ấy đứng dậy, phủi đất, uống ngụm nước, rồi cùng đi tiếp.',
+      modern: 'Breines & Chen (2012) thấy thái độ tử tế với chính mình sau khi lỡ nhịp tạo động lực quay lại cao hơn tự trách.',
+      practice: 'Sau một khoảng lắng, chỉ chọn một việc gọn để mở lại nhịp thay vì cố bù hết những ngày đã qua.'
+    },
+    'tan-nguyet': {
+      name: 'Tân Nguyệt Khởi',
+      gloss: 'Mượn mốc thời gian mới để bắt đầu',
+      ancient: 'Người xưa chọn ngày đầu tháng, đầu xuân để dựng nhà, gieo hạt. Một mốc mới giúp gấp lại những gì đã qua.',
+      modern: 'Dai, Milkman & Riis (2014) ghi nhận “hiệu ứng khởi đầu mới”: con người tự nhiên dễ khởi động hành vi mới vào các mốc như đầu tuần hay đầu tháng.',
+      practice: 'Nếu nhịp tuần của bạn thường bật lại vào Chủ Nhật hoặc thứ Hai, có thể đặt đúng mốc ấy cho việc muốn thử.'
+    },
+    'huong-tru': {
+      name: 'Hương Trụ Định Tâm',
+      gloss: 'Một nén hương, một việc',
+      ancient: 'Người ngồi trên núi đo thời gian bằng chân nhang. Hương tàn thì đứng dậy uống ngụm nước, rồi mới thắp nén khác.',
+      modern: 'Chia công việc thành khối thời gian rõ ràng và nghỉ có chủ đích giúp giảm quá tải nhận thức; độ dài khối nên khớp nhịp thực tế của từng người.',
+      practice: 'Chọn độ dài phiên Bế quan gần với mức trung vị bạn thường hoàn thành trọn vẹn thay vì ép theo con số cố định.'
+    },
+    'on-co': {
+      name: 'Ôn Cố Tri Tân',
+      gloss: 'Khắc lại trước khi kịp quên (Ôn giãn cách)',
+      ancient: 'Người khắc bia không đợi quên hết mới khắc lại. Họ khắc lại khi nét còn rõ, mỗi lần giãn ra xa hơn một chút.',
+      modern: 'Từ Ebbinghaus (1885) đến phân tích tổng hợp của Cepeda và cộng sự (2006), ôn tập giãn cách (1–3–7–14 ngày) giúp nhớ bền hơn ôn dồn.',
+      practice: 'Với các việc Học tập đang chiếm tỷ trọng chính, đặt các lượt ôn ngắn 1–3–7–14 ngày vào đúng khung giờ bạn hay học nhất.'
+    }
+  };
+
+  // Date helpers (pure civil calendar, local-safe)
+  function parseDay(day) {
+    const [y, m, d] = day.split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, d));
+  }
+  function fmtDay(dt) {
+    const y = dt.getUTCFullYear();
+    const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(dt.getUTCDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+  function shiftDay(day, delta) {
+    const dt = parseDay(day);
+    dt.setUTCDate(dt.getUTCDate() + delta);
+    return fmtDay(dt);
+  }
+  function daysBetween(a, b) {
+    return Math.round((parseDay(b) - parseDay(a)) / 86400000);
+  }
+  function dowMon0(day) {
+    // 0=Mon .. 6=Sun
+    return (parseDay(day).getUTCDay() + 6) % 7;
+  }
+  function shortVN(day) {
+    const [, m, d] = day.split('-');
+    return `${d}/${m}`;
+  }
+  function slotOfHour(h) {
+    if (h >= 5 && h <= 11) return 'sang';
+    if (h >= 12 && h <= 17) return 'chieu';
+    if (h >= 18 && h <= 22) return 'toi';
+    return 'dem';
+  }
+  function slotMeta(id) {
+    return SLOTS.find(s => s.id === id);
+  }
+  function hash01(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    h ^= h >>> 13;
+    h = Math.imul(h, 0x5bd1e995);
+    h ^= h >>> 15;
+    return (h >>> 0) / 4294967296;
+  }
+  function median(arr) {
+    if (!arr.length) return 0;
+    const s = [...arr].sort((a, b) => a - b);
+    const mid = Math.floor(s.length / 2);
+    return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+  }
+
+  // Deterministic mock save builders (match real Thien Menh grants + optional hour)
+  function buildSteadyDataset() {
+    const grants = {};
+    const rest = [{ from: '2026-11-28', to: '2026-11-29' }];
+    const isRest = day => rest.some(r => day >= r.from && day <= r.to);
+    let seq = 1;
+
+    // 56 days: 2026-10-19 .. 2026-12-13
+    for (let off = -55; off <= 0; off++) {
+      const day = shiftDay(ANCHOR_DAY, off);
+      const dow = dowMon0(day); // 0=Mon..6=Sun
+      const inCurrent = off > -28; // last 28 days: -27..0
+      if (isRest(day)) continue;
+
+      // Occasional single quiet day (mostly Sun) -> steady rhythm, <3 non-rest gaps >=2d
+      if (dow === 6 && off !== 0 && off !== -14 && off !== -28 && off !== -42) continue; // calm Sundays
+      if (day === '2026-11-21' || day === '2026-12-04') continue; // two single-day pauses
+
+      // Morning Health (Mon, Tue, Thu, Sat, active Sun)
+      if (dow === 0 || dow === 1 || dow === 3 || dow === 5 || (dow === 6 && off === 0)) {
+        const h = [6, 7, 7, 8, 7, 17][Math.floor(hash01(day + ':sk') * 6)];
+        grants[`t-sk:${day}`] = {
+          type: 'task', day, hour: h, field: 'Thể chất', group: 'Sức khỏe',
+          title: dow % 2 === 0 ? 'Đi bộ 20 phút buổi sáng' : 'Giãn cơ 15 phút',
+          small: true, xp: 25, stone: 6, spirit: 8
+        };
+      }
+
+      // Work (Mon-Fri; noticeably more frequent in current 28d than previous 28d -> clean ipsative shift)
+      if (dow <= 4) {
+        const workChance = inCurrent ? (dow <= 3 ? 0.92 : 0.65) : (dow <= 2 ? 0.55 : 0.25);
+        if (hash01(day + ':cv') < workChance) {
+          const h = [9, 10, 14, 15, 16][Math.floor(hash01(day + ':cvh') * 5)];
+          grants[`t-cv:${day}`] = {
+            type: 'task', day, hour: h, field: 'Năng lực', group: 'Công việc',
+            title: dow === 0 ? 'Lập đầu việc đầu tuần' : 'Hoàn thành bản nháp công việc',
+            small: false, xp: 50, stone: 9, spirit: 10
+          };
+        }
+      }
+
+      // Evening Study (Mon-Thu, Sun)
+      if (dow === 0 || dow === 1 || dow === 2 || dow === 3 || dow === 4 || dow === 6) {
+        const studyChance = dow <= 3 ? 0.95 : 0.55;
+        if (hash01(day + ':ht') < studyChance) {
+          const h = [19, 20, 20, 21, 21, 22, 15][Math.floor(hash01(day + ':hth') * 7)];
+          grants[`t-ht:${day}`] = {
+            type: 'task', day, hour: h, field: 'Trí tuệ', group: 'Học tập',
+            title: dow % 2 === 0 ? 'Đọc 15 trang sách chuyên môn' : 'Ôn 20 từ vựng ngoại ngữ',
+            small: true, xp: 25, stone: 6, spirit: 8
+          };
+        }
+      }
+
+      // Mind / Spirit (Tue, Thu, Sun)
+      if ((dow === 1 || dow === 3 || dow === 6) && hash01(day + ':tt') < 0.72) {
+        const h = [21, 21, 22, 7][Math.floor(hash01(day + ':tth') * 4)];
+        grants[`t-tt:${day}`] = {
+          type: 'task', day, hour: h, field: 'Tâm cảnh', group: 'Tinh thần',
+          title: 'Ngồi thở chậm 10 phút',
+          small: true, xp: 10, stone: 3, spirit: 6
+        };
+      }
+
+      // Focus sessions (~3x/week on Mon, Tue, Thu, mostly 25m Pomodoro in the evening)
+      if ((dow === 0 || dow === 1 || dow === 3) && hash01(day + ':fc') < 0.85) {
+        const mins = [25, 25, 25, 25, 30, 45][Math.floor(hash01(day + ':fcm') * 6)];
+        const h = [20, 20, 21, 15][Math.floor(hash01(day + ':fch') * 4)];
+        grants[`focus:f-st-${seq++}`] = {
+          type: 'focus', day, hour: h, seconds: mins * 60, minutes: mins,
+          freeMinutes: mins, applied: 0, extra: 0, mode: 'pomodoro',
+          xp: Math.min(25, mins), stone: 0, spirit: Math.floor(mins / 5),
+          linkedXp: 0, linkedSpirit: 0, linkedStone: 0,
+          task: 't-ht', taskTitle: 'Đọc 15 trang sách chuyên môn', timeTask: false
+        };
+      }
+    }
+
+    return {
+      id: 'steady',
+      name: 'Nhịp đều đặn',
+      desc: 'Hoạt động đều 5–6 ngày mỗi tuần, có 2 ngày nghỉ định trước; Sức khỏe hay xong sáng, Học tập hay xong tối, Bế quan nhịp 25 phút.',
+      firstDay: shiftDay(ANCHOR_DAY, -55),
+      grants,
+      rest,
+      tuHanh: {
+        cp: ['nhuoc-tuc', 'lien-hoan', 'huong-tru', 'on-co', 'tien-tich'],
+        ngamCount: 16
+      }
+    };
+  }
+
+  function buildBurstDataset() {
+    const grants = {};
+    const rest = [];
+    let seq = 1;
+
+    // 56 days with clear bursts (2-3 days on) separated by 2-4 day quiet intervals
+    // Crafted active offsets from ANCHOR_DAY (0 = Sun 2026-12-13)
+    const activePatternPrev = [-55, -54, -50, -49, -48, -43, -42, -37, -36, -35, -30, -29];
+    const activePatternCurr = [
+      -27, -26,           // Mon-Tue wk1 (return after 2 quiet days)
+      -21, -20, -19,      // Sun wk1 -> Mon-Tue wk2 (return after 4 quiet days!)
+      -14, -13,           // Sun wk2 -> Mon wk3 (return after 4 quiet days!)
+      -10, -9,            // Thu-Fri wk3 (return after 2 quiet days!)
+      -6, -5,             // Mon-Tue wk4 (return after 2 quiet days!)
+      -1, 0               // Sat-Sun wk4 (return after 3 quiet days!)
+    ];
+    const allActive = new Set([...activePatternPrev, ...activePatternCurr]);
+    const sortedActive = [...allActive].sort((a, b) => a - b);
+
+    // Identify return days (gap >= 3 calendar days, i.e., >= 2 quiet days between)
+    const returnOffsets = new Set();
+    for (let i = 1; i < sortedActive.length; i++) {
+      if (sortedActive[i] - sortedActive[i - 1] >= 3) returnOffsets.add(sortedActive[i]);
+    }
+
+    for (const off of sortedActive) {
+      const day = shiftDay(ANCHOR_DAY, off);
+      const dow = dowMon0(day);
+      const inCurrent = off > -28;
+      const isReturn = returnOffsets.has(off);
+
+      if (isReturn) {
+        // On return days, player usually eases back in with 1 compact task (mostly Sức khỏe)
+        const useHealth = hash01(day + ':ret') < 0.78;
+        const h = useHealth ? [18, 19, 20][Math.floor(hash01(day + ':rh') * 3)] : 21;
+        grants[`t-ret-${seq++}:${day}`] = {
+          type: 'task', day, hour: h,
+          field: useHealth ? 'Thể chất' : 'Trí tuệ',
+          group: useHealth ? 'Sức khỏe' : 'Học tập',
+          title: useHealth ? 'Đi bộ thả lỏng 15 phút' : 'Đọc 1 chương ngắn mở nhịp',
+          small: true, xp: 10, stone: 3, spirit: 6
+        };
+        // Occasionally a second tiny task on 1 of the return days
+        if (off === -14) {
+          grants[`t-ret2:${day}`] = {
+            type: 'task', day, hour: 21, field: 'Trí tuệ', group: 'Học tập',
+            title: 'Ghi 3 ý cần làm tuần tới', small: true, xp: 10, stone: 3, spirit: 6
+          };
+        }
+        continue;
+      }
+
+      // Non-return burst days: clusters of 2-4 completions, mostly evening / late night
+      // Study (heavier in current 28d: ipsative shift)
+      const studyCount = inCurrent ? (dow === 0 || dow === 1 || dow === 6 ? 2 : 1) : 1;
+      for (let k = 0; k < studyCount; k++) {
+        const h = [19, 20, 21, 22, 23, 20][Math.floor(hash01(day + ':bht' + k) * 6)];
+        grants[`t-bht-${k}:${day}`] = {
+          type: 'task', day, hour: h, field: 'Trí tuệ', group: 'Học tập',
+          title: k === 0 ? 'Học bài mới 30 phút' : 'Luyện ghi chép kiến thức',
+          small: false, xp: 50, stone: 9, spirit: 10
+        };
+      }
+
+      // Work (heavier in previous 28d, lighter in current 28d)
+      const workCount = inCurrent ? (hash01(day + ':bcv') < 0.75 ? 1 : 0) : 2;
+      for (let k = 0; k < workCount; k++) {
+        const h = [15, 19, 20, 21, 23][Math.floor(hash01(day + ':bcvh' + k) * 5)];
+        grants[`t-bcv-${k}:${day}`] = {
+          type: 'task', day, hour: h, field: 'Năng lực', group: 'Công việc',
+          title: k === 0 ? 'Xử lý đầu việc tồn đọng' : 'Rà soát tiến độ dự án',
+          small: false, xp: 50, stone: 9, spirit: 10
+        };
+      }
+
+      // Extra Health or Spirit on some burst days
+      if (hash01(day + ':bex') < 0.52) {
+        const h = [18, 21, 22][Math.floor(hash01(day + ':bexh') * 3)];
+        grants[`t-bex:${day}`] = {
+          type: 'task', day, hour: h, field: 'Tâm cảnh', group: 'Tinh thần',
+          title: 'Ghi vài dòng sắp xếp ý nghĩ', small: true, xp: 10, stone: 3, spirit: 6
+        };
+      }
+
+      // Short Focus sessions (15-20 min continuous/pomodoro) on ~6 burst days in last 28d
+      if (inCurrent && [-26, -20, -19, -13, -5, 0].includes(off)) {
+        const mins = [15, 15, 20, 15, 20, 25][[-26, -20, -19, -13, -5, 0].indexOf(off)];
+        const h = [20, 21, 22, 21, 23, 20][[-26, -20, -19, -13, -5, 0].indexOf(off)];
+        grants[`focus:f-bu-${seq++}`] = {
+          type: 'focus', day, hour: h, seconds: mins * 60, minutes: mins,
+          freeMinutes: mins, applied: 0, extra: 0, mode: mins === 20 ? 'continuous' : 'pomodoro',
+          xp: mins, stone: 0, spirit: Math.floor(mins / 5),
+          linkedXp: 0, linkedSpirit: 0, linkedStone: 0
+        };
+      }
+    }
+
+    return {
+      id: 'burst',
+      name: 'Nhịp thất thường',
+      desc: 'Đi theo từng đợt 2–3 ngày xen các khoảng lắng 2–4 ngày; phần nhiều việc chốt vào buổi tối–đêm và thường mở nhịp lại bằng một việc gọn.',
+      firstDay: shiftDay(ANCHOR_DAY, -55),
+      grants,
+      rest,
+      tuHanh: {
+        cp: ['nhuoc-tuc', 'hoi-dau', 'vi-bo', 'tan-nguyet', 'huong-tru'],
+        ngamCount: 7
+      }
+    };
+  }
+
+  function buildNewbieDataset() {
+    const grants = {};
+    // Only 5 days of history: 2026-12-09 (Wed) .. 2026-12-13 (Sun)
+    const rows = [
+      { day: '2026-12-09', hour: 20, field: 'Trí tuệ', group: 'Học tập', title: 'Đọc 10 trang sách' },
+      { day: '2026-12-09', hour: 21, field: 'Tâm cảnh', group: 'Tinh thần', title: 'Dọn gọn bàn học' },
+      { day: '2026-12-10', hour: 7,  field: 'Thể chất', group: 'Sức khỏe', title: 'Đi bộ 15 phút' },
+      { day: '2026-12-10', hour: 21, field: 'Trí tuệ', group: 'Học tập', title: 'Ôn bài tiếng Anh' },
+      // 2026-12-11 quiet
+      { day: '2026-12-12', hour: 16, field: 'Năng lực', group: 'Công việc', title: 'Soạn danh sách việc tuần sau' },
+      { day: '2026-12-13', hour: 8,  field: 'Thể chất', group: 'Sức khỏe', title: 'Giãn cơ buổi sáng' },
+      { day: '2026-12-13', hour: 19, field: 'Trí tuệ', group: 'Học tập', title: 'Đọc nốt chương sách đang dở' }
+    ];
+    rows.forEach((r, i) => {
+      grants[`t-nb-${i}:${r.day}`] = {
+        type: 'task', day: r.day, hour: r.hour, field: r.field, group: r.group, title: r.title,
+        small: true, xp: 25, stone: 6, spirit: 8
+      };
+    });
+    grants['focus:f-nb-1'] = {
+      type: 'focus', day: '2026-12-12', hour: 20, seconds: 900, minutes: 15,
+      freeMinutes: 15, applied: 0, extra: 0, mode: 'pomodoro',
+      xp: 15, stone: 0, spirit: 3, linkedXp: 0, linkedSpirit: 0, linkedStone: 0
+    };
+
+    return {
+      id: 'newbie',
+      name: 'Mới chơi 5 ngày',
+      desc: 'Mới ghi 7 lượt việc và 1 phiên Bế quan qua 4 ngày hoạt động. Chưa đủ mẫu thống kê — Tinh Bàn chỉ bày dấu sao thô, không đoán vội quy luật.',
+      firstDay: '2026-12-09',
+      grants,
+      rest: [],
+      tuHanh: {
+        cp: ['nhuoc-tuc'],
+        ngamCount: 2
+      }
+    };
+  }
+
+  // Deep clone helper so in-memory privacy strip/restore never corrupts originals
+  const BASE_DATASETS = {
+    steady: buildSteadyDataset(),
+    burst: buildBurstDataset(),
+    newbie: buildNewbieDataset()
+  };
+  function cloneDataset(id) {
+    return JSON.parse(JSON.stringify(BASE_DATASETS[id]));
+  }
+
+  // Application state (100% in-memory, ZERO localStorage)
+  const state = {
+    personaId: 'steady',
+    datasets: {
+      steady: cloneDataset('steady'),
+      burst: cloneDataset('burst'),
+      newbie: cloneDataset('newbie')
+    },
+    useHours: true,
+    filterGroup: 'all',
+    highlight: null, // { type: 'slot'|'dow'|'group'|'focus'|'days', value: ... }
+    selectedCalDay: ANCHOR_DAY
+  };
+
+  function currentDataset() {
+    return state.datasets[state.personaId];
+  }
+
+  // Compute all 7 Quẻ purely from grants + rest + anchor day
+  function analyze(ds, useHours) {
+    const start28 = shiftDay(ANCHOR_DAY, -27);
+    const prevStart28 = shiftDay(ANCHOR_DAY, -55);
+    const prevEnd28 = shiftDay(ANCHOR_DAY, -28);
+    const start60 = shiftDay(ANCHOR_DAY, -59);
+
+    const allGrants = Object.entries(ds.grants).map(([id, g]) => ({ id, ...g }));
+    const taskGrantsAll = allGrants.filter(g => g.type === 'task' || g.type === 'milestone');
+    const focusGrantsAll = allGrants.filter(g => g.type === 'focus');
+
+    const firstTaskDay = taskGrantsAll.reduce((min, g) => (!min || g.day < min ? g.day : min), null);
+    const historySpanDays = firstTaskDay ? daysBetween(firstTaskDay, ANCHOR_DAY) + 1 : 0;
+
+    const tasks28 = taskGrantsAll.filter(g => g.day >= start28 && g.day <= ANCHOR_DAY);
+    const tasksPrev28 = taskGrantsAll.filter(g => g.day >= prevStart28 && g.day <= prevEnd28);
+    const focus28 = focusGrantsAll.filter(g => g.day >= start28 && g.day <= ANCHOR_DAY);
+
+    const activeDays28 = [...new Set(tasks28.map(g => g.day))].sort();
+    const isRest = day => ds.rest.some(r => day >= r.from && day <= r.to);
+    const restDays28 = [];
+    for (let i = -27; i <= 0; i++) {
+      const d = shiftDay(ANCHOR_DAY, i);
+      if (isRest(d)) restDays28.push(d);
+    }
+
+    const withHour28 = useHours ? tasks28.filter(g => Number.isInteger(g.hour)) : [];
+    const hourDays28 = [...new Set(withHour28.map(g => g.day))];
+    const firstHourDay = useHours
+      ? taskGrantsAll.filter(g => Number.isInteger(g.hour)).reduce((m, g) => (!m || g.day < m ? g.day : m), null)
+      : null;
+    const hourSpanDays = firstHourDay ? daysBetween(firstHourDay, ANCHOR_DAY) + 1 : 0;
+
+    const shown = [];
+    const withheld = [];
+
+    // --- QUẺ 1: Giờ Lên Đèn (time-of-day) ---
+    {
+      const meta = { id: 'q1', code: 'Quẻ I', name: 'Giờ Lên Đèn', needsHour: true };
+      if (!useHours) {
+        withheld.push({ ...meta, reason: 'Đang ở chế độ dữ liệu hiện có (chưa lưu trường khung giờ hour).' });
+      } else if (withHour28.length < 12 || hourDays28.length < 7 || hourSpanDays < 14) {
+        withheld.push({
+          ...meta,
+          reason: `Cần ≥12 lượt có giờ, ≥7 ngày hoạt động, ≥14 ngày lịch sử (hiện: ${withHour28.length} lượt · ${hourDays28.length} ngày · ${hourSpanDays} ngày tuổi).`,
+          progress: { cur: Math.min(withHour28.length, 12), max: 12, extra: `${hourDays28.length}/7 ngày` }
+        });
+      } else {
+        const counts = Object.fromEntries(SLOTS.map(s => [s.id, 0]));
+        const hourHist = new Array(24).fill(0);
+        for (const g of withHour28) {
+          counts[slotOfHour(g.hour)]++;
+          hourHist[g.hour]++;
+        }
+        const ranked = SLOTS.map(s => ({ ...s, count: counts[s.id], ratio: counts[s.id] / withHour28.length }))
+          .sort((a, b) => b.count - a.count);
+        const top = ranked[0], second = ranked[1];
+        const peakHours = Object.entries(hourHist)
+          .filter(([h]) => slotOfHour(Number(h)) === top.id)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 2)
+          .map(([h]) => Number(h))
+          .sort((a, b) => a - b);
+        const peakLabel = peakHours.length === 2
+          ? `${peakHours[0]}h–${(peakHours[1] + 1) % 24}h`
+          : `${peakHours[0]}h`;
+
+        let fact = '';
+        if (top.ratio >= 0.45 && (top.ratio - second.ratio) >= 0.15) {
+          fact = `Trong 28 ngày qua, ${top.count}/${withHour28.length} lượt việc của bạn hoàn thành vào buổi ${top.label.toLowerCase()} (${top.range}), tập trung quanh khung ${peakLabel}.`;
+        } else if (top.ratio + second.ratio >= 0.72) {
+          fact = `Trong 28 ngày qua, các lượt hoàn thành của bạn phân bố chủ yếu ở hai khung ${top.label.toLowerCase()} (${top.count}/${withHour28.length}) và ${second.label.toLowerCase()} (${second.count}/${withHour28.length}).`;
+        } else {
+          fact = `Trong 28 ngày qua, ${withHour28.length} lượt việc của bạn rải khá đều qua nhiều buổi trong ngày (nhiều nhất là buổi ${top.label.toLowerCase()} với ${top.count} lượt).`;
+        }
+        shown.push({
+          ...meta,
+          fact,
+          viz: {
+            kind: 'bars',
+            rows: SLOTS.map(s => ({
+              label: `${s.label} (${s.range.slice(0, 2)}h)`,
+              value: counts[s.id],
+              max: Math.max(...Object.values(counts), 1),
+              text: `${counts[s.id]}`,
+              strong: s.id === top.id
+            }))
+          },
+          formula: `Xét ${withHour28.length} lượt có <code>hour</code> trong 28 ngày trên ${hourDays28.length} ngày hoạt động. Buổi cao nhất: ${top.label} (${Math.round(top.ratio * 100)}%), nhì: ${second.label} (${Math.round(second.ratio * 100)}%). Ngưỡng: ≥12 lượt, ≥7 ngày, tuổi ≥14 ngày.`,
+          highlight: { type: 'slot', value: top.id },
+          tkc: ds.tuHanh.cp.includes('nhuoc-tuc') ? {
+            id: 'nhuoc-tuc',
+            reason: `Tinh Bàn cho thấy buổi ${top.label.toLowerCase()} (${top.range}) đang là khung quen tay nhất. Nếu muốn giữ thêm một việc, bạn có thể thử neo câu “Nếu… thì…” ngay vào khung này.`
+          } : null
+        });
+      }
+    }
+
+    // --- QUẺ 2: Dòng Việc Theo Buổi (group-by-slot) ---
+    {
+      const meta = { id: 'q2', code: 'Quẻ II', name: 'Dòng Việc Theo Buổi', needsHour: true };
+      if (!useHours) {
+        withheld.push({ ...meta, reason: 'Cần trường khung giờ hour để ghép từng nhóm việc với buổi trong ngày.' });
+      } else {
+        const byGroup = new Map();
+        for (const g of withHour28) {
+          const grp = g.group || g.field;
+          if (!byGroup.has(grp)) byGroup.set(grp, []);
+          byGroup.get(grp).push(g);
+        }
+        const pairs = [];
+        for (const [grp, rows] of byGroup.entries()) {
+          const days = new Set(rows.map(r => r.day)).size;
+          if (rows.length < 8 || days < 5) continue;
+          const counts = Object.fromEntries(SLOTS.map(s => [s.id, 0]));
+          rows.forEach(r => counts[slotOfHour(r.hour)]++);
+          const sorted = SLOTS.map(s => ({ ...s, c: counts[s.id], r: counts[s.id] / rows.length })).sort((a, b) => b.c - a.c);
+          if (sorted[0].r >= 0.60 && (sorted[0].r - sorted[1].r) >= 0.25) {
+            pairs.push({ grp, total: rows.length, days, top: sorted[0], counts });
+          }
+        }
+        pairs.sort((a, b) => b.top.r - a.top.r || b.total - a.total);
+        if (!pairs.length) {
+          withheld.push({
+            ...meta,
+            reason: 'Cần ít nhất một nhóm có ≥8 lượt ghi giờ trên ≥5 ngày khác nhau và ≥60% tập trung vào một buổi.',
+            progress: { cur: Math.min(withHour28.length, 8), max: 8, extra: 'theo từng nhóm' }
+          });
+        } else {
+          const picked = pairs.slice(0, 2);
+          const fact = picked.length === 2
+            ? `Bốn tuần qua, việc ${picked[0].grp} của bạn phần nhiều xong vào buổi ${picked[0].top.label.toLowerCase()} (${picked[0].top.c}/${picked[0].total} lượt), còn việc ${picked[1].grp} thường xong vào buổi ${picked[1].top.label.toLowerCase()} (${picked[1].top.c}/${picked[1].total} lượt).`
+            : `Bốn tuần qua, việc ${picked[0].grp} của bạn phần nhiều xong vào buổi ${picked[0].top.label.toLowerCase()} (${picked[0].top.c}/${picked[0].total} lượt trong ${picked[0].days} ngày).`;
+
+          shown.push({
+            ...meta,
+            fact,
+            viz: {
+              kind: 'bars',
+              rows: picked.map(p => ({
+                label: p.grp,
+                value: p.top.c,
+                max: p.total,
+                text: `${p.top.label} · ${p.top.c}/${p.total}`,
+                strong: true
+              }))
+            },
+            formula: `Xét từng nhóm có ≥8 lượt có <code>hour</code> trên ≥5 ngày, tỷ lệ buổi cao nhất ≥60% và chênh buổi nhì ≥25%. Khớp ${picked.length} nhóm: ${picked.map(p => `${p.grp} (${Math.round(p.top.r * 100)}% ${p.top.label})`).join('; ')}.`,
+            highlight: { type: 'group', value: picked[0].grp },
+            tkc: ds.tuHanh.cp.includes('lien-hoan') ? {
+              id: 'lien-hoan',
+              reason: `Nhóm ${picked[0].grp} đã có bối cảnh buổi ${picked[0].top.label.toLowerCase()} khá ổn định. Trong Tàng Kinh Các có cuộn Liên Hoàn Bộ bàn về cách nối việc mới ngay sau bối cảnh có sẵn.`
+            } : (ds.tuHanh.cp.includes('on-co') && picked[0].grp === 'Học tập' ? {
+              id: 'on-co',
+              reason: `Các lượt Học tập của bạn thường diễn ra vào buổi ${picked[0].top.label.toLowerCase()}. Có thể đặt lịch ôn ngắn của Ôn Cố Tri Tân vào đúng khung này.`
+            } : null)
+          });
+        }
+      }
+    }
+
+    // --- QUẺ 3: Vòng Bảy Ngày (weekday-rhythm) ---
+    {
+      const meta = { id: 'q3', code: 'Quẻ III', name: 'Vòng Bảy Ngày', needsHour: false };
+      if (historySpanDays < 21 || tasks28.length < 14 || activeDays28.length < 8) {
+        withheld.push({
+          ...meta,
+          reason: `Cần ≥21 ngày lịch sử (đủ 3 chu kỳ tuần), ≥14 lượt và ≥8 ngày hoạt động (hiện: ${historySpanDays} ngày tuổi · ${tasks28.length} lượt · ${activeDays28.length} ngày).`,
+          progress: { cur: Math.min(historySpanDays, 21), max: 21, extra: `${tasks28.length}/14 lượt` }
+        });
+      } else {
+        const dowCounts = new Array(7).fill(0);
+        const dowNonRestDays = new Array(7).fill(0);
+        for (let i = -27; i <= 0; i++) {
+          const d = shiftDay(ANCHOR_DAY, i);
+          if (!isRest(d)) dowNonRestDays[dowMon0(d)]++;
+        }
+        for (const g of tasks28) dowCounts[dowMon0(g.day)]++;
+        const dowAvgs = dowCounts.map((c, idx) => dowNonRestDays[idx] ? c / dowNonRestDays[idx] : 0);
+        const ranked = dowAvgs.map((avg, idx) => ({ idx, avg, total: dowCounts[idx] })).sort((a, b) => b.avg - a.avg);
+        const top2 = ranked.slice(0, 2);
+        const quiet2 = ranked.slice(-2).sort((a, b) => a.idx - b.idx);
+        const weekdayAvg = dowAvgs.slice(0, 5).reduce((a, b) => a + b, 0) / 5;
+        const weekendAvg = dowAvgs.slice(5, 7).reduce((a, b) => a + b, 0) / 2;
+
+        let fact;
+        if (weekdayAvg >= weekendAvg * 1.6) {
+          fact = `Trong 4 tuần qua, ${DOW_FULL[top2[0].idx]} và ${DOW_FULL[top2[1].idx]} có nhiều lượt hoàn thành nhất (${top2[0].total} và ${top2[1].total} lượt), còn cuối tuần lắng hơn (trung bình ${weekendAvg.toFixed(1).replace('.', ',')} việc/ngày so với ${weekdayAvg.toFixed(1).replace('.', ',')} ở ngày thường).`;
+        } else {
+          fact = `Trong 4 tuần qua, các lượt hoàn thành hay dồn vào ${DOW_FULL[top2[0].idx]} và ${DOW_FULL[top2[1].idx]} (${top2[0].total} và ${top2[1].total} lượt), trong khi ${DOW_FULL[quiet2[0].idx]} và ${DOW_FULL[quiet2[1].idx]} thường lắng nhất (${quiet2[0].total} và ${quiet2[1].total} lượt).`;
+        }
+        shown.push({
+          ...meta,
+          fact,
+          viz: {
+            kind: 'dow',
+            counts: dowCounts,
+            peaks: [top2[0].idx, top2[1].idx]
+          },
+          formula: `Tổng 4 chu kỳ T2–CN (${tasks28.length} lượt; đã tách ${restDays28.length} ngày nghỉ chủ động khỏi mẫu trung bình). Đỉnh: ${DOW_LABELS[top2[0].idx]} (${top2[0].total}), ${DOW_LABELS[top2[1].idx]} (${top2[1].total}). Ngưỡng: tuổi ≥21 ngày, ≥14 lượt, ≥8 ngày hoạt động.`,
+          highlight: { type: 'dow', value: [top2[0].idx, top2[1].idx] },
+          tkc: (top2.some(x => x.idx === 0 || x.idx === 6) && ds.tuHanh.cp.includes('tan-nguyet')) ? {
+            id: 'tan-nguyet',
+            reason: `Dữ kiện cho thấy nhịp của bạn hay bật lại quanh mốc cuối tuần / đầu tuần (${DOW_LABELS[top2[0].idx]}, ${DOW_LABELS[top2[1].idx]}). Cuộn Tân Nguyệt Khởi bàn về việc tận dụng đúng mốc đầu tuần như thế.`
+          } : null
+        });
+      }
+    }
+
+    // --- QUẺ 4: Nhịp Đèn & Khoảng Lắng (cadence-shape) ---
+    {
+      const meta = { id: 'q4', code: 'Quẻ IV', name: 'Nhịp Đèn & Khoảng Lắng', needsHour: false };
+      if (historySpanDays < 21 || activeDays28.length < 8) {
+        withheld.push({
+          ...meta,
+          reason: `Cần ≥21 ngày lịch sử và ≥8 ngày có đèn trong 28 ngày qua (hiện: ${historySpanDays} ngày tuổi · ${activeDays28.length} ngày có đèn).`,
+          progress: { cur: Math.min(activeDays28.length, 8), max: 8, extra: `${historySpanDays}/21 ngày tuổi` }
+        });
+      } else {
+        const weekCounts = [0, 0, 0, 0];
+        for (const d of activeDays28) {
+          const wk = Math.floor(daysBetween(start28, d) / 7);
+          if (wk >= 0 && wk < 4) weekCounts[wk]++;
+        }
+        const spread = Math.max(...weekCounts) - Math.min(...weekCounts);
+        const avgPerActive = tasks28.length / activeDays28.length;
+
+        // Find quiet gaps >= 2 non-rest days in 28d
+        const gaps = [];
+        for (let i = 1; i < activeDays28.length; i++) {
+          let quietNonRest = 0;
+          let cur = shiftDay(activeDays28[i - 1], 1);
+          while (cur < activeDays28[i]) {
+            if (!isRest(cur)) quietNonRest++;
+            cur = shiftDay(cur, 1);
+          }
+          if (quietNonRest >= 2) gaps.push(quietNonRest);
+        }
+
+        let fact, shapeLabel;
+        if (activeDays28.length >= 18 && spread <= 2) {
+          shapeLabel = 'Nhịp rải đều';
+          fact = `Bốn tuần qua, đèn sáng đều ${Math.min(...weekCounts)}–${Math.max(...weekCounts)} ngày mỗi tuần (${activeDays28.length}/28 ngày${restDays28.length ? `, cộng ${restDays28.length} ngày nghỉ chủ động` : ''}), trung bình ${avgPerActive.toFixed(1).replace('.', ',')} việc vào mỗi ngày có đèn.`;
+        } else if (gaps.length >= 2) {
+          shapeLabel = 'Nhịp từng đợt';
+          fact = `Bốn tuần qua, nhịp của bạn đi theo từng đợt ngắn (${activeDays28.length}/28 ngày có đèn, trung bình ${avgPerActive.toFixed(1).replace('.', ',')} việc mỗi ngày hoạt động), xen giữa ${gaps.length} khoảng lắng kéo dài ${Math.min(...gaps)}–${Math.max(...gaps)} ngày.`;
+        } else {
+          shapeLabel = 'Nhịp thay đổi theo tuần';
+          fact = `Bốn tuần qua có ${activeDays28.length}/28 ngày sáng đèn, theo từng tuần lần lượt là ${weekCounts.join(' · ')} ngày, trung bình ${avgPerActive.toFixed(1).replace('.', ',')} việc mỗi ngày có đèn.`;
+        }
+
+        shown.push({
+          ...meta,
+          fact,
+          viz: {
+            kind: 'bars',
+            rows: weekCounts.map((w, i) => ({
+              label: `Tuần ${i + 1}`,
+              value: w,
+              max: 7,
+              text: `${w}/7 ngày`,
+              strong: w === Math.max(...weekCounts)
+            }))
+          },
+          formula: `Hình thái: ${shapeLabel}. Số ngày sáng đèn từng tuần: [${weekCounts.join(', ')}], độ lệch tuần = ${spread}, số khoảng lắng ≥2 ngày (ngoài lịch nghỉ) = ${gaps.length}. Không dùng chuỗi liên tiếp (streak).`,
+          highlight: { type: 'days', value: activeDays28 },
+          tkc: (gaps.length >= 2 && ds.tuHanh.cp.includes('vi-bo')) ? {
+            id: 'vi-bo',
+            reason: `Với nhịp đi theo từng đợt xen khoảng lắng, nhiều người giữ sẵn một phiên bản 2 phút (Vi Bộ Khởi Thế) để không thấy nặng nề khi mở lại đợt mới.`
+          } : null
+        });
+      }
+    }
+
+    // --- QUẺ 5: Lối Quay Lại Sau Quãng Lắng (return-pattern) ---
+    {
+      const meta = { id: 'q5', code: 'Quẻ V', name: 'Lối Quay Lại Sau Quãng Lắng', needsHour: false };
+      const tasks60 = taskGrantsAll.filter(g => g.day >= start60 && g.day <= ANCHOR_DAY);
+      const days60 = [...new Set(tasks60.map(g => g.day))].sort();
+      const returns = [];
+      for (let i = 1; i < days60.length; i++) {
+        // Count non-rest quiet days strictly between two consecutive active days
+        let gap = 0;
+        let cur = shiftDay(days60[i - 1], 1);
+        while (cur < days60[i]) {
+          if (!isRest(cur)) gap++;
+          cur = shiftDay(cur, 1);
+        }
+        if (gap >= 2) {
+          const dayItems = tasks60.filter(g => g.day === days60[i]);
+          returns.push({
+            day: days60[i],
+            gap,
+            count: dayItems.length,
+            groups: [...new Set(dayItems.map(g => g.group || g.field))]
+          });
+        }
+      }
+      if (returns.length < 3) {
+        withheld.push({
+          ...meta,
+          reason: `Cần ≥3 lần quay lại sau khoảng lắng ≥2 ngày (ngoài lịch nghỉ) trong 60 ngày qua — hiện có ${returns.length} lần nên quẻ tự ẩn.`,
+          progress: { cur: returns.length, max: 3, extra: 'lần quay lại' }
+        });
+      } else {
+        const medCount = median(returns.map(r => r.count));
+        const grpFreq = new Map();
+        returns.forEach(r => r.groups.forEach(g => grpFreq.set(g, (grpFreq.get(g) || 0) + 1)));
+        const topGrp = [...grpFreq.entries()].sort((a, b) => b[1] - a[1])[0];
+        const minGap = Math.min(...returns.map(r => r.gap));
+        const maxGap = Math.max(...returns.map(r => r.gap));
+
+        const fact = `Trong ${returns.length} lần quay lại sau quãng lắng ${minGap}–${maxGap} ngày (60 ngày qua), bạn thường mở lại nhịp bằng ${medCount === 1 ? 'đúng 1 việc gọn' : `khoảng ${medCount} việc`} (${topGrp[1]}/${returns.length} lần có nhóm ${topGrp[0]}).`;
+
+        shown.push({
+          ...meta,
+          fact,
+          viz: {
+            kind: 'bars',
+            rows: returns.slice(-4).map(r => ({
+              label: `Sau nghỉ ${r.gap}n`,
+              value: r.count,
+              max: Math.max(...returns.map(x => x.count), 3),
+              text: `${shortVN(r.day)} · ${r.count} việc (${r.groups[0]})`,
+              strong: r.groups.includes(topGrp[0])
+            }))
+          },
+          formula: `Quét 60 ngày (${start60} → ${ANCHOR_DAY}), tìm cặp ngày hoạt động liên tiếp cách nhau ≥3 ngày lịch (≥2 ngày lắng ở giữa). Có ${returns.length} lần quay lại; trung vị ngày quay lại = ${medCount} việc; nhóm xuất hiện nhiều nhất = ${topGrp[0]} (${topGrp[1]}/${returns.length}).`,
+          highlight: { type: 'days', value: returns.map(r => r.day) },
+          tkc: ds.tuHanh.cp.includes('hoi-dau') ? {
+            id: 'hoi-dau',
+            reason: `Bạn vốn đã nhiều lần tự quay lại nhịp sau quãng nghỉ bằng một bước nhỏ. Hồi Đầu Pháp trong Tàng Kinh Các nói về chính nhịp đứng dậy nhẹ nhàng này.`
+          } : null
+        });
+      }
+    }
+
+    // --- QUẺ 6: Nhịp Bế Quan & Việc Trong Ngày (focus-rhythm) ---
+    {
+      const meta = { id: 'q6', code: 'Quẻ VI', name: 'Nhịp Bế Quan', needsHour: false };
+      const focusDays28 = [...new Set(focus28.map(g => g.day))];
+      if (focus28.length < 6 || focusDays28.length < 4) {
+        withheld.push({
+          ...meta,
+          reason: `Cần ≥6 phiên Bế quan đã xác nhận trên ≥4 ngày trong 28 ngày qua (hiện: ${focus28.length} phiên · ${focusDays28.length} ngày).`,
+          progress: { cur: Math.min(focus28.length, 6), max: 6, extra: `${focusDays28.length}/4 ngày` }
+        });
+      } else {
+        const medMin = Math.round(median(focus28.map(g => g.minutes)));
+        const pomoCount = focus28.filter(g => g.mode === 'pomodoro').length;
+        const modeText = pomoCount >= focus28.length * 0.65 ? 'theo nhịp Pomodoro'
+          : pomoCount <= focus28.length * 0.35 ? 'theo nhịp Liên tục' : 'xen kẽ Pomodoro và Liên tục';
+
+        // Co-occurrence check (purely descriptive, NEVER causal)
+        const focusDaySet = new Set(focusDays28);
+        const countsByDay = new Map();
+        tasks28.forEach(g => countsByDay.set(g.day, (countsByDay.get(g.day) || 0) + 1));
+        const withF = activeDays28.filter(d => focusDaySet.has(d)).map(d => countsByDay.get(d) || 0);
+        const withoutF = activeDays28.filter(d => !focusDaySet.has(d)).map(d => countsByDay.get(d) || 0);
+        let coText = '';
+        if (withF.length >= 5 && withoutF.length >= 5) {
+          const avgWith = withF.reduce((a, b) => a + b, 0) / withF.length;
+          const avgWithout = withoutF.reduce((a, b) => a + b, 0) / withoutF.length;
+          if (Math.abs(avgWith - avgWithout) >= 0.7) {
+            coText = ` Những ngày có Bế quan thường đi cùng ${avgWith.toFixed(1).replace('.', ',')} việc hoàn thành (so với ${avgWithout.toFixed(1).replace('.', ',')} việc ở ngày hoạt động không Bế quan).`;
+          }
+        }
+        let hourNote = '';
+        if (useHours) {
+          const fHours = focus28.filter(g => Number.isInteger(g.hour));
+          if (fHours.length >= 6) {
+            const sc = Object.fromEntries(SLOTS.map(s => [s.id, 0]));
+            fHours.forEach(g => sc[slotOfHour(g.hour)]++);
+            const topS = SLOTS.map(s => ({ ...s, c: sc[s.id] })).sort((a, b) => b.c - a.c)[0];
+            if (topS.c / fHours.length >= 0.5) hourNote = ` (${topS.c}/${fHours.length} phiên diễn ra vào buổi ${topS.label.toLowerCase()}).`;
+          }
+        }
+        const totalMin = focus28.reduce((sum, g) => sum + g.minutes, 0);
+        const fact = `Bốn tuần qua, bạn đã xác nhận ${focus28.length} phiên Bế quan (tổng ${totalMin} phút), phần lớn quanh mức ${medMin} phút ${modeText}${hourNote || '.'}${coText}`;
+
+        shown.push({
+          ...meta,
+          fact,
+          viz: {
+            kind: 'bars',
+            rows: [
+              { label: 'Trung vị', value: medMin, max: 60, text: `${medMin} phút`, strong: true },
+              { label: 'Pomodoro', value: pomoCount, max: focus28.length, text: `${pomoCount}/${focus28.length}`, strong: false },
+              ...(withF.length >= 5 && withoutF.length >= 5 ? [
+                { label: 'Ngày có BQ', value: Math.round(withF.reduce((a, b) => a + b, 0) / withF.length * 10), max: 50, text: `${(withF.reduce((a, b) => a + b, 0) / withF.length).toFixed(1).replace('.', ',')} việc`, strong: true },
+                { label: 'Không BQ', value: Math.round(withoutF.reduce((a, b) => a + b, 0) / withoutF.length * 10), max: 50, text: `${(withoutF.reduce((a, b) => a + b, 0) / withoutF.length).toFixed(1).replace('.', ',')} việc`, strong: false }
+              ] : [])
+            ]
+          },
+          formula: `Đọc ${focus28.length} bản ghi <code>type:"focus"</code> trong 28 ngày trên ${focusDays28.length} ngày. Trung vị = ${medMin} phút. So sánh đồng xuất hiện giữa ngày có/không Bế quan chỉ mang tính quan sát, không quy nhân quả.`,
+          highlight: { type: 'focus', value: true },
+          tkc: ds.tuHanh.cp.includes('huong-tru') ? {
+            id: 'huong-tru',
+            reason: `Trung vị Bế quan thực tế của bạn là ${medMin} phút. Trong Tàng Kinh Các, Hương Trụ Định Tâm cho phép đặt độ dài nén hương vừa đúng nhịp tự nhiên này.`
+          } : null
+        });
+      }
+    }
+
+    // --- QUẺ 7: Mạch Chính & Tự So Với Chính Mình (focus-share-ipsative) ---
+    {
+      const meta = { id: 'q7', code: 'Quẻ VII', name: 'Mạch Chính & Tự Đối Chiếu', needsHour: false };
+      if (tasks28.length < 12 || activeDays28.length < 7) {
+        withheld.push({
+          ...meta,
+          reason: `Cần ≥12 lượt việc trên ≥7 ngày trong 28 ngày qua để thấy phân bố nhóm rõ ràng (hiện: ${tasks28.length} lượt · ${activeDays28.length} ngày).`,
+          progress: { cur: Math.min(tasks28.length, 12), max: 12, extra: `${activeDays28.length}/7 ngày` }
+        });
+      } else {
+        const currMap = new Map();
+        tasks28.forEach(g => {
+          const grp = g.group || g.field;
+          currMap.set(grp, (currMap.get(grp) || 0) + 1);
+        });
+        const ranked = [...currMap.entries()].sort((a, b) => b[1] - a[1]);
+        const prevMap = new Map();
+        tasksPrev28.forEach(g => {
+          const grp = g.group || g.field;
+          prevMap.set(grp, (prevMap.get(grp) || 0) + 1);
+        });
+
+        let shiftSentence = '';
+        if (historySpanDays >= 42 && tasksPrev28.length >= 8) {
+          const allGrps = new Set([...currMap.keys(), ...prevMap.keys()]);
+          const shifts = [...allGrps].map(grp => {
+            const c = currMap.get(grp) || 0;
+            const p = prevMap.get(grp) || 0;
+            const diff = c - p;
+            const rel = Math.abs(diff) / Math.max(1, p);
+            return { grp, c, p, diff, rel };
+          }).filter(x => Math.abs(x.diff) >= 4 && x.rel >= 0.35)
+            .sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff));
+          if (shifts.length) {
+            const s0 = shifts[0];
+            shiftSentence = ` So với 4 tuần trước đó của chính bạn, nhóm ${s0.grp} dịch chuyển từ ${s0.p} sang ${s0.c} lượt.`;
+          }
+        }
+
+        const topShare1 = Math.round(ranked[0][1] / tasks28.length * 100);
+        const topShare2 = ranked[1] ? Math.round(ranked[1][1] / tasks28.length * 100) : 0;
+        const fact = ranked[1]
+          ? `Trong 4 tuần qua, ${ranked[0][0]} (${topShare1}%) và ${ranked[1][0]} (${topShare2}%) chiếm ${topShare1 + topShare2}% số việc bạn đã ghi.${shiftSentence}`
+          : `Trong 4 tuần qua, ${ranked[0][0]} chiếm ${topShare1}% (${ranked[0][1]}/${tasks28.length}) số việc bạn đã ghi.${shiftSentence}`;
+
+        shown.push({
+          ...meta,
+          fact,
+          viz: {
+            kind: 'bars',
+            rows: ranked.slice(0, 4).map(([grp, count], idx) => {
+              const prev = prevMap.get(grp);
+              const suffix = (historySpanDays >= 42 && tasksPrev28.length >= 8) ? `${count} (kỳ trước ${prev || 0})` : `${count} lượt`;
+              return { label: grp, value: count, max: ranked[0][1], text: suffix, strong: idx === 0 };
+            })
+          },
+          formula: `Tổng ${tasks28.length} lượt kỳ hiện tại (${start28} → ${ANCHOR_DAY}) đối chiếu trực tiếp với ${tasksPrev28.length} lượt ở 28 ngày liền trước (${prevStart28} → ${prevEnd28}) — hoàn toàn tự so sánh với chính mình (ipsative), không có chuẩn ngoài.`,
+          highlight: { type: 'group', value: ranked[0][0] },
+          tkc: (ranked[0][0] === 'Học tập' && ds.tuHanh.cp.includes('on-co')) ? {
+            id: 'on-co',
+            reason: `Học tập đang chiếm tỷ trọng lớn nhất trong 4 tuần qua. Ôn Cố Tri Tân trong Tàng Kinh Các hỗ trợ xếp lịch ôn giãn cách 1–3–7–14 ngày cho những điều bạn đang học.`
+          } : null
+        });
+      }
+    }
+
+    return {
+      start28,
+      historySpanDays,
+      tasks28,
+      focus28,
+      withHour28,
+      activeDays28,
+      restDays28,
+      shown,
+      withheld
+    };
+  }
+
+  // Render SVG Star Disc (Thien Co Tinh Ban)
+  function renderStarDisc(ds, analysis) {
+    const svg = document.getElementById('star-disc');
+    const cx = 320, cy = 320;
+    const ns = 'http://www.w3.org/2000/svg';
+    const el = (tag, attrs = {}, text = '') => {
+      const n = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+      if (text) n.textContent = text;
+      return n;
+    };
+    const polar = (r, angleDeg) => {
+      const rad = (angleDeg - 90) * Math.PI / 180;
+      return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+    };
+    const arcCellPath = (rIn, rOut, a0, a1) => {
+      const [x1, y1] = polar(rOut, a0);
+      const [x2, y2] = polar(rOut, a1);
+      const [x3, y3] = polar(rIn, a1);
+      const [x4, y4] = polar(rIn, a0);
+      const large = (a1 - a0) > 180 ? 1 : 0;
+      return `M${x1.toFixed(2)},${y1.toFixed(2)} A${rOut},${rOut} 0 ${large},1 ${x2.toFixed(2)},${y2.toFixed(2)} L${x3.toFixed(2)},${y3.toFixed(2)} A${rIn},${rIn} 0 ${large},0 ${x4.toFixed(2)},${y4.toFixed(2)} Z`;
+    };
+
+    svg.innerHTML = '';
+
+    // Defs: gradients and glow
+    const defs = el('defs');
+    const bgGrad = el('radialGradient', { id: 'stoneDisc', cx: '50%', cy: '50%', r: '50%' });
+    bgGrad.appendChild(el('stop', { offset: '0%', 'stop-color': '#183037' }));
+    bgGrad.appendChild(el('stop', { offset: '62%', 'stop-color': '#101f25' }));
+    bgGrad.appendChild(el('stop', { offset: '100%', 'stop-color': '#0b1419' }));
+    defs.appendChild(bgGrad);
+    svg.appendChild(defs);
+
+    // Outer engraved bronze/stone circles
+    svg.appendChild(el('circle', { cx, cy, r: 306, fill: 'none', stroke: 'rgba(227,195,135,0.22)', 'stroke-width': 1 }));
+    svg.appendChild(el('circle', { cx, cy, r: 298, fill: 'url(#stoneDisc)', stroke: 'rgba(227,195,135,0.38)', 'stroke-width': 1.2 }));
+    svg.appendChild(el('circle', { cx, cy, r: 274, fill: 'none', stroke: 'rgba(165,212,188,0.2)', 'stroke-width': 1 }));
+
+    // Subtle degree ticks on outer rim
+    for (let deg = 0; deg < 360; deg += 5) {
+      const major = deg % 15 === 0;
+      const [x1, y1] = polar(major ? 291 : 294, deg);
+      const [x2, y2] = polar(298, deg);
+      svg.appendChild(el('line', {
+        x1, y1, x2, y2,
+        stroke: major ? 'rgba(227,195,135,0.34)' : 'rgba(165,212,188,0.16)',
+        'stroke-width': major ? 1.1 : 0.7
+      }));
+    }
+
+    const sectorStep = 360 / 7;
+    const rings = state.useHours
+      ? SLOTS.map(s => ({ id: s.id, label: s.label, range: s.range, rIn: s.rIn, rOut: s.rOut }))
+      : [
+          { id: 'w0', label: 'Tuần 1', range: '16–22/11', rIn: 66,  rOut: 118 },
+          { id: 'w1', label: 'Tuần 2', range: '23–29/11', rIn: 118, rOut: 170 },
+          { id: 'w2', label: 'Tuần 3', range: '30/11–06/12', rIn: 170, rOut: 222 },
+          { id: 'w3', label: 'Tuần 4', range: '07–13/12', rIn: 222, rOut: 274 }
+        ];
+
+    // Group items into cells (dow 0..6, ringIdx 0..3)
+    const cells = Array.from({ length: 7 }, () => Array.from({ length: 4 }, () => []));
+    const all28 = [...analysis.tasks28, ...analysis.focus28];
+    const itemsPlotted = [];
+
+    for (const g of all28) {
+      const dow = dowMon0(g.day);
+      let ringIdx;
+      if (state.useHours) {
+        if (!Number.isInteger(g.hour)) continue;
+        ringIdx = SLOTS.findIndex(s => s.id === slotOfHour(g.hour));
+      } else {
+        ringIdx = Math.min(3, Math.max(0, Math.floor(daysBetween(analysis.start28, g.day) / 7)));
+      }
+      if (ringIdx < 0) continue;
+      cells[dow][ringIdx].push(g);
+    }
+
+    // Draw interactive sector cells
+    const sectorLayer = el('g', { id: 'disc-sectors' });
+    for (let dow = 0; dow < 7; dow++) {
+      const a0 = dow * sectorStep;
+      const a1 = (dow + 1) * sectorStep;
+      for (let rIdx = 0; rIdx < 4; rIdx++) {
+        const ring = rings[rIdx];
+        const cellItems = cells[dow][rIdx];
+        const hl = state.highlight;
+        const isHl = hl && (
+          (hl.type === 'slot' && state.useHours && ring.id === hl.value) ||
+          (hl.type === 'dow' && Array.isArray(hl.value) && hl.value.includes(dow))
+        );
+        const densityFill = cellItems.length
+          ? `rgba(227, 195, 135, ${(Math.min(0.11, 0.025 + cellItems.length * 0.013)).toFixed(3)})`
+          : 'rgba(255, 255, 255, 0.008)';
+
+        const cellPath = el('path', {
+          d: arcCellPath(ring.rIn, ring.rOut, a0, a1),
+          fill: densityFill,
+          stroke: 'rgba(140, 168, 162, 0.18)',
+          'stroke-width': 0.9,
+          class: 'disc-sector' + (isHl ? ' is-highlighted' : ''),
+          tabindex: '0',
+          role: 'button',
+          'aria-label': `${DOW_FULL[dow]}, ${ring.label}: ${cellItems.length} lượt`
+        });
+
+        const describeCell = () => {
+          const readout = document.getElementById('disc-readout');
+          const taskCnt = cellItems.filter(x => x.type !== 'focus').length;
+          const focusCnt = cellItems.filter(x => x.type === 'focus').length;
+          if (!cellItems.length) {
+            readout.innerHTML = `<span><strong>${DOW_FULL[dow].replace(/^t/, 'T')} · ${ring.label} (${ring.range})</strong> — chưa có lượt hoàn thành nào trong 28 ngày qua.</span>`;
+            return;
+          }
+          const grpMap = new Map();
+          cellItems.forEach(x => {
+            const k = x.type === 'focus' ? 'Bế quan' : (x.group || x.field);
+            grpMap.set(k, (grpMap.get(k) || 0) + 1);
+          });
+          const breakdown = [...grpMap.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${v} ${k}`).join(' · ');
+          readout.innerHTML = `<span><strong>${DOW_FULL[dow].replace(/^t/, 'T')} · ${ring.label} (${ring.range}):</strong> ${taskCnt} việc${focusCnt ? ` + ${focusCnt} Bế quan` : ''} (${breakdown}).</span>`;
+        };
+        cellPath.addEventListener('mouseenter', describeCell);
+        cellPath.addEventListener('focus', describeCell);
+        cellPath.addEventListener('click', describeCell);
+        sectorLayer.appendChild(cellPath);
+      }
+
+      // Weekday outer labels
+      const midAngle = a0 + sectorStep / 2;
+      const [lx, ly] = polar(286, midAngle);
+      const isPeakDow = state.highlight?.type === 'dow' && state.highlight.value.includes(dow);
+      sectorLayer.appendChild(el('text', {
+        x: lx.toFixed(1),
+        y: (ly + 4).toFixed(1),
+        'text-anchor': 'middle',
+        fill: isPeakDow ? '#f5dca4' : '#bfcac7',
+        'font-family': 'Noto Serif, Georgia, serif',
+        'font-size': isPeakDow ? '14' : '12.5',
+        'font-weight': isPeakDow ? '600' : '500',
+        'pointer-events': 'none'
+      }, DOW_LABELS[dow]));
+    }
+    svg.appendChild(sectorLayer);
+
+    // Subtle ring labels with ink-pill backdrop along top divider (0 deg), drawn above stars
+    const labelLayer = el('g', { 'pointer-events': 'none' });
+    rings.forEach(ring => {
+      const rMid = (ring.rIn + ring.rOut) / 2;
+      const [rx, ry] = polar(rMid, 0);
+      const pillW = state.useHours ? 42 : 50;
+      labelLayer.appendChild(el('rect', {
+        x: (rx - pillW / 2).toFixed(1),
+        y: (ry - 8.5).toFixed(1),
+        width: pillW,
+        height: 17,
+        rx: 8.5,
+        fill: 'rgba(11, 18, 23, 0.9)',
+        stroke: 'rgba(165, 212, 188, 0.28)',
+        'stroke-width': 0.8
+      }));
+      labelLayer.appendChild(el('text', {
+        x: rx.toFixed(1),
+        y: (ry + 3.5).toFixed(1),
+        'text-anchor': 'middle',
+        fill: '#d8e4e0',
+        'font-size': '10',
+        'font-weight': '500',
+        'letter-spacing': '0.04em'
+      }, ring.label));
+    });
+
+    // Constellation connecting lines for active filter or highlight
+    const lineLayer = el('g', { 'pointer-events': 'none' });
+    const starLayer = el('g', { 'pointer-events': 'none' });
+
+    // Plot rest moons in 4-week mode (no-hour mode)
+    if (!state.useHours && analysis.restDays28.length) {
+      for (const rd of analysis.restDays28) {
+        const dow = dowMon0(rd);
+        const wk = Math.min(3, Math.max(0, Math.floor(daysBetween(analysis.start28, rd) / 7)));
+        const ring = rings[wk];
+        const [mx, my] = polar((ring.rIn + ring.rOut) / 2, dow * sectorStep + sectorStep / 2);
+        starLayer.appendChild(el('circle', {
+          cx: mx.toFixed(1), cy: my.toFixed(1), r: 6.5,
+          fill: 'none', stroke: '#a4bed3', 'stroke-width': 1.3, 'stroke-dasharray': '2.5 2'
+        }));
+      }
+    }
+
+    // Plot each completion star deterministically inside its cell (keep away from 0-deg label axis)
+    const constellationCenters = [];
+    for (let dow = 0; dow < 7; dow++) {
+      const padLeft = dow === 0 ? 11 : 6;
+      const padRight = dow === 6 ? 11 : 6;
+      const a0 = dow * sectorStep + padLeft;
+      const aSpan = sectorStep - padLeft - padRight;
+      for (let rIdx = 0; rIdx < 4; rIdx++) {
+        const ring = rings[rIdx];
+        const cellItems = cells[dow][rIdx];
+        let matchedInCell = 0;
+
+        cellItems.forEach((g, idx) => {
+          const seed = `${g.id}:${dow}:${rIdx}:${idx}`;
+          const fracR = 0.22 + hash01(seed + ':r') * 0.58;
+          const fracA = (idx + 0.5) / Math.max(cellItems.length, 1);
+          const jitterA = (hash01(seed + ':a') - 0.5) * 0.18;
+          const angle = a0 + Math.min(0.95, Math.max(0.05, fracA + jitterA)) * aSpan;
+          const radius = ring.rIn + fracR * (ring.rOut - ring.rIn);
+          const [sx, sy] = polar(radius, angle);
+
+          const gGroup = g.type === 'focus' ? 'Bế quan' : (g.group || g.field);
+          const filterMatch = state.filterGroup === 'all' || state.filterGroup === gGroup;
+          const hl = state.highlight;
+          let hlMatch = true;
+          if (hl) {
+            if (hl.type === 'slot') hlMatch = state.useHours && SLOTS[rIdx].id === hl.value;
+            else if (hl.type === 'dow') hlMatch = hl.value.includes(dow);
+            else if (hl.type === 'group') hlMatch = gGroup === hl.value;
+            else if (hl.type === 'focus') hlMatch = g.type === 'focus';
+            else if (hl.type === 'days') hlMatch = hl.value.includes(g.day);
+          }
+
+          const active = filterMatch && hlMatch;
+          if (active) matchedInCell++;
+          itemsPlotted.push({ x: sx, y: sy, active, g });
+
+          if (g.type === 'focus') {
+            starLayer.appendChild(el('rect', {
+              x: (sx - 3.6).toFixed(1),
+              y: (sy - 3.6).toFixed(1),
+              width: 7.2,
+              height: 7.2,
+              rx: 1,
+              transform: `rotate(45 ${sx.toFixed(1)} ${sy.toFixed(1)})`,
+              fill: '#a5d4bc',
+              stroke: '#0d191e',
+              'stroke-width': 0.8,
+              class: 'disc-star' + (!active ? ' dimmed' : (state.filterGroup !== 'all' || hl ? ' boosted' : ''))
+            }));
+          } else {
+            const r = g.small ? 3.4 : 4.4;
+            starLayer.appendChild(el('circle', {
+              cx: sx.toFixed(1),
+              cy: sy.toFixed(1),
+              r: r.toFixed(1),
+              fill: active ? '#f0d49a' : '#c9b180',
+              stroke: '#0c161b',
+              'stroke-width': 0.8,
+              class: 'disc-star' + (!active ? ' dimmed' : (state.filterGroup !== 'all' || hl ? ' boosted' : ''))
+            }));
+          }
+        });
+
+        if (matchedInCell >= 2 && (state.filterGroup !== 'all' || state.highlight)) {
+          const [mx, my] = polar((ring.rIn + ring.rOut) / 2, dow * sectorStep + sectorStep / 2);
+          constellationCenters.push([mx, my, matchedInCell]);
+        }
+      }
+    }
+
+    // Gossamer constellation path connecting dense matching cells
+    if (constellationCenters.length >= 2) {
+      const dStr = constellationCenters.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+      lineLayer.appendChild(el('path', {
+        d: dStr,
+        fill: 'none',
+        stroke: state.filterGroup === 'Bế quan' || state.highlight?.type === 'focus' ? 'rgba(165,212,188,0.42)' : 'rgba(227,195,135,0.42)',
+        'stroke-width': 1.25,
+        'stroke-dasharray': '4 4'
+      }));
+    }
+    svg.appendChild(lineLayer);
+    svg.appendChild(starLayer);
+    svg.appendChild(labelLayer);
+
+    // Inner medallion (center)
+    svg.appendChild(el('circle', { cx, cy, r: 66, fill: '#0e191f', stroke: 'rgba(227,195,135,0.45)', 'stroke-width': 1.2 }));
+    svg.appendChild(el('circle', { cx, cy, r: 58, fill: 'none', stroke: 'rgba(165,212,188,0.2)', 'stroke-width': 0.9, 'stroke-dasharray': '2 3' }));
+    svg.appendChild(el('text', {
+      x: cx, y: cy - 8, 'text-anchor': 'middle', fill: '#e3c387',
+      'font-family': 'Noto Serif, Georgia, serif', 'font-size': '22', 'font-weight': '500'
+    }, String(analysis.tasks28.length)));
+    svg.appendChild(el('text', {
+      x: cx, y: cy + 12, 'text-anchor': 'middle', fill: '#bfcac7',
+      'font-size': '10.5', 'letter-spacing': '0.08em'
+    }, 'LƯỢT VIỆC'));
+    svg.appendChild(el('text', {
+      x: cx, y: cy + 28, 'text-anchor': 'middle', fill: '#a5d4bc',
+      'font-size': '10'
+    }, `${analysis.activeDays28.length}/28 ngày`));
+  }
+
+  function renderFilters(analysis) {
+    const row = document.getElementById('group-filters');
+    const counts = new Map();
+    analysis.tasks28.forEach(g => {
+      const k = g.group || g.field;
+      counts.set(k, (counts.get(k) || 0) + 1);
+    });
+    const list = [
+      ['all', 'Tất cả', analysis.tasks28.length + analysis.focus28.length],
+      ...[...counts.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, k, v]),
+      ...(analysis.focus28.length ? [['Bế quan', 'Bế quan', analysis.focus28.length]] : [])
+    ];
+    if (!list.some(([id]) => id === state.filterGroup)) state.filterGroup = 'all';
+
+    row.innerHTML = '';
+    for (const [id, label, count] of list) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'filter-pill';
+      btn.setAttribute('aria-pressed', String(state.filterGroup === id));
+      btn.innerHTML = `${label}<span class="count">${count}</span>`;
+      btn.addEventListener('click', () => {
+        state.filterGroup = id;
+        render();
+      });
+      row.appendChild(btn);
+    }
+  }
+
+  function renderCalendar(ds, analysis) {
+    const grid = document.getElementById('cal-grid');
+    const detail = document.getElementById('cal-day-detail');
+    const summary = document.getElementById('cal-summary');
+    grid.innerHTML = '';
+
+    // Header row
+    grid.appendChild(document.createElement('div'));
+    for (const lbl of DOW_LABELS) {
+      const d = document.createElement('div');
+      d.className = 'cal-dow';
+      d.textContent = lbl;
+      grid.appendChild(d);
+    }
+
+    const byDayTasks = new Map();
+    const byDayFocus = new Map();
+    analysis.tasks28.forEach(g => {
+      if (!byDayTasks.has(g.day)) byDayTasks.set(g.day, []);
+      byDayTasks.get(g.day).push(g);
+    });
+    analysis.focus28.forEach(g => {
+      if (!byDayFocus.has(g.day)) byDayFocus.set(g.day, []);
+      byDayFocus.get(g.day).push(g);
+    });
+    const isRest = day => ds.rest.some(r => day >= r.from && day <= r.to);
+
+    for (let wk = 0; wk < 4; wk++) {
+      const wkStart = shiftDay(analysis.start28, wk * 7);
+      const wkLabel = document.createElement('div');
+      wkLabel.className = 'cal-wk';
+      wkLabel.textContent = `T${wk + 1} · ${shortVN(wkStart)}`;
+      grid.appendChild(wkLabel);
+
+      for (let dow = 0; dow < 7; dow++) {
+        const day = shiftDay(wkStart, dow);
+        const beforeStart = day < ds.firstDay;
+        const tList = byDayTasks.get(day) || [];
+        const fList = byDayFocus.get(day) || [];
+        const rest = isRest(day);
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        let cls = 'cal-cell';
+        if (beforeStart) cls += ' is-outside';
+        else if (rest) cls += ' is-rest';
+        else if (tList.length >= 3) cls += ' lvl-3';
+        else if (tList.length === 2) cls += ' lvl-2';
+        else if (tList.length === 1) cls += ' lvl-1';
+        cell.className = cls;
+        cell.disabled = beforeStart;
+        cell.setAttribute('aria-pressed', String(state.selectedCalDay === day));
+        cell.setAttribute('aria-label', `${DOW_FULL[dow]} ${shortVN(day)}: ${rest ? 'ngày nghỉ chủ động' : `${tList.length} việc`}`);
+        cell.innerHTML = rest
+          ? '<span>☽</span>'
+          : `<span>${beforeStart ? '·' : (tList.length || '·')}</span>${fList.length ? '<i class="cal-focus-dot" title="Có phiên Bế quan"></i>' : ''}`;
+        cell.addEventListener('click', () => {
+          state.selectedCalDay = day;
+          renderCalendar(ds, analysis);
+        });
+        grid.appendChild(cell);
+      }
+    }
+
+    summary.textContent = `${analysis.activeDays28.length} ngày có đèn · ${analysis.restDays28.length} ngày nghỉ chủ động`;
+
+    // Render selected day detail
+    const sel = state.selectedCalDay;
+    if (!sel || sel < ds.firstDay) {
+      detail.textContent = 'Chọn một ô ngày bất kỳ để xem lại các lượt đã hoàn thành trong ngày đó.';
+      return;
+    }
+    const tList = byDayTasks.get(sel) || [];
+    const fList = byDayFocus.get(sel) || [];
+    const rest = isRest(sel);
+    const dowName = DOW_FULL[dowMon0(sel)].replace(/^t/, 'T');
+    if (rest) {
+      detail.innerHTML = `<strong>${dowName} ${shortVN(sel)}:</strong> Ngày nghỉ đã lên lịch trong sổ — không tính vào khoảng lắng.`;
+    } else if (!tList.length && !fList.length) {
+      detail.innerHTML = `<strong>${dowName} ${shortVN(sel)}:</strong> Ngày lắng — không có lượt hoàn thành nào được ghi.`;
+    } else {
+      const parts = tList.map(g => {
+        const hStr = (state.useHours && Number.isInteger(g.hour)) ? ` (${g.hour}h)` : '';
+        return `${g.title}${hStr}`;
+      });
+      if (fList.length) parts.push(`Bế quan ${fList.reduce((s, x) => s + x.minutes, 0)} phút`);
+      detail.innerHTML = `<strong>${dowName} ${shortVN(sel)}:</strong> ${parts.join(' · ')}.`;
+    }
+  }
+
+  function renderMicroViz(viz) {
+    if (!viz) return '';
+    if (viz.kind === 'bars') {
+      return `<div class="micro-viz">${viz.rows.map(r => {
+        const pct = Math.max(4, Math.round((r.value / Math.max(1, r.max)) * 100));
+        return `<div class="bar-row"><span>${r.label}</span><div class="bar-track"><div class="bar-fill${r.strong ? '' : ' soft'}" style="width:${pct}%"></div></div><span class="bar-num">${r.text}</span></div>`;
+      }).join('')}</div>`;
+    }
+    if (viz.kind === 'dow') {
+      const maxVal = Math.max(...viz.counts, 1);
+      return `<div class="micro-viz"><div class="dow-bars">${viz.counts.map((c, idx) => {
+        const h = Math.max(8, Math.round((c / maxVal) * 100));
+        const peak = viz.peaks.includes(idx);
+        return `<div class="dow-col"><div class="dow-stick${peak ? ' peak' : ''}" style="height:${h}%" title="${DOW_FULL[idx]}: ${c} lượt"></div><span class="dow-lbl">${DOW_LABELS[idx]}</span></div>`;
+      }).join('')}</div></div>`;
+    }
+    return '';
+  }
+
+  function renderQuePanel(ds, analysis) {
+    const container = document.getElementById('que-container');
+    const badge = document.getElementById('que-count-badge');
+    badge.innerHTML = `<strong>${analysis.shown.length} / 7 quẻ</strong><span>${analysis.shown.length ? 'Đủ ngưỡng hiển thị' : 'Đang tích lũy dữ kiện'}</span>`;
+
+    container.innerHTML = '';
+
+    // Case: 0 quẻ (e.g. newbie 5 days)
+    if (!analysis.shown.length) {
+      const box = document.createElement('div');
+      box.className = 'sparse-state';
+      box.innerHTML = `
+        <div class="sparse-hero">
+          <img src="/assets/art/calmJade.webp" alt="" width="68" height="68">
+          <div>
+            <h3>Bầu trời mới có ${analysis.tasks28.length} chấm sao qua ${analysis.activeDays28.length} ngày</h3>
+            <p>Thiên Cơ không rút ra quy luật khi dữ liệu còn mỏng, để tránh đoán vội từ vài ngày đầu. Các chấm sao bạn vừa thắp vẫn sáng nguyên trên Tinh Bàn; sau khoảng 2–3 tuần, từng quẻ sẽ tự hiện lên khi đủ mẫu.</p>
+          </div>
+        </div>
+        <div class="threshold-list">
+          ${analysis.withheld.map(w => {
+            const p = w.progress ? Math.round((w.progress.cur / w.progress.max) * 100) : 0;
+            return `<div class="threshold-item">
+              <header><strong>${w.code} · ${w.name}</strong><span>${w.progress ? `${w.progress.cur}/${w.progress.max}` : 'Chờ giờ'}</span></header>
+              <div class="bar-track"><div class="bar-fill soft" style="width:${Math.max(4, p)}%"></div></div>
+              <p>${w.reason}</p>
+            </div>`;
+          }).join('')}
+        </div>
+      `;
+      container.appendChild(box);
+      return;
+    }
+
+    // Grid of active Quẻ cards
+    const grid = document.createElement('div');
+    grid.className = 'que-grid';
+
+    analysis.shown.forEach((q, idx) => {
+      const card = document.createElement('article');
+      card.className = 'que-card' + (analysis.shown.length % 2 === 1 && idx === analysis.shown.length - 1 ? ' wide' : '');
+      card.tabIndex = 0;
+
+      const tkcHtml = q.tkc
+        ? `<button type="button" class="tkc-link" data-tkc="${q.tkc.id}">
+             <span>Tàng Kinh Các · <strong>${TKC_SCROLLS[q.tkc.id].name}</strong> (${TKC_SCROLLS[q.tkc.id].gloss.split(' (')[0]})</span>
+             <span class="arrow" aria-hidden="true">Mở cuộn →</span>
+           </button>`
+        : '';
+
+      card.innerHTML = `
+        <div class="que-top">
+          <div>
+            <span class="que-tag">${q.code}</span>
+            <h3 class="que-name">${q.name}</h3>
+          </div>
+          <span class="que-source-pill${q.needsHour ? ' needs-hour' : ''}">${q.needsHour ? 'Cần hour (0–23)' : 'Có sẵn hôm nay'}</span>
+        </div>
+        <p class="que-fact">${q.fact}</p>
+        ${renderMicroViz(q.viz)}
+        <div class="que-foot">
+          <div class="que-meta">
+            <details>
+              <summary>Xem cách tính &amp; dữ kiện gốc</summary>
+              <div class="formula-box">${q.formula}</div>
+            </details>
+          </div>
+          ${tkcHtml}
+        </div>
+      `;
+
+      const setHighlight = () => {
+        state.highlight = q.highlight;
+        card.classList.add('is-active');
+        renderStarDisc(ds, analysis);
+      };
+      const clearHighlight = () => {
+        state.highlight = null;
+        card.classList.remove('is-active');
+        renderStarDisc(ds, analysis);
+      };
+      card.addEventListener('mouseenter', setHighlight);
+      card.addEventListener('mouseleave', clearHighlight);
+      card.addEventListener('focus', setHighlight);
+      card.addEventListener('blur', clearHighlight);
+
+      const tkcBtn = card.querySelector('[data-tkc]');
+      if (tkcBtn) {
+        tkcBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          openTkcDialog(q.tkc.id, q.tkc.reason);
+        });
+      }
+
+      grid.appendChild(card);
+    });
+    container.appendChild(grid);
+
+    // Withheld quẻ accordion (honest transparency)
+    if (analysis.withheld.length) {
+      const details = document.createElement('details');
+      details.className = 'withheld-box';
+      details.innerHTML = `
+        <summary>${analysis.withheld.length} quẻ đang ẩn vì chưa đủ ngưỡng dữ liệu (hoặc chưa bật khung giờ)</summary>
+        <ul class="withheld-list">
+          ${analysis.withheld.map(w => `<li><strong>${w.code} · ${w.name}</strong><span>${w.reason}</span></li>`).join('')}
+        </ul>
+      `;
+      container.appendChild(details);
+    }
+  }
+
+  function openTkcDialog(id, reason) {
+    const s = TKC_SCROLLS[id];
+    if (!s) return;
+    document.getElementById('dlg-tkc-title').textContent = s.name;
+    document.getElementById('dlg-tkc-gloss').textContent = s.gloss;
+    document.getElementById('dlg-tkc-reason').textContent = reason;
+    document.getElementById('dlg-tkc-ancient').textContent = s.ancient;
+    document.getElementById('dlg-tkc-modern').textContent = s.modern;
+    document.getElementById('dlg-tkc-practice').textContent = s.practice;
+    document.getElementById('dlg-tkc').showModal();
+  }
+
+  function openNgamDialog() {
+    const ds = currentDataset();
+    const analysis = analyze(ds, state.useHours);
+    const todayItems = analysis.tasks28.filter(g => g.day === ANCHOR_DAY);
+    const body = document.getElementById('ngam-preview-body');
+    body.innerHTML = `
+      <span class="eyebrow">Ngắm đèn · Chủ Nhật 13/12/2026</span>
+      <ul>
+        ${todayItems.length
+          ? todayItems.map(g => `<li><i class="dot dot-gold"></i><span>${g.title}</span></li>`).join('')
+          : '<li><i class="dot dot-ink"></i><span>Hôm nay chưa có ngọn đèn mới. Những ngọn đèn cũ vẫn sáng.</span></li>'}
+      </ul>
+      <div class="ngam-invite">
+        <p>${analysis.shown.length
+          ? `Bốn tuần qua đã hiện <strong>${analysis.shown.length} quẻ dữ kiện</strong> trên Thiên Cơ Tinh Bàn ở hiên nhà.`
+          : `Tinh Bàn ở hiên nhà đã ghi <strong>${analysis.tasks28.length} chấm sao đầu tiên</strong> (chưa đủ ngày để hiện quy luật).`}</p>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-gold" data-close>Mở Tinh Bàn</button>
+          <button type="button" class="btn" data-close>Để lúc khác</button>
+        </div>
+      </div>
+    `;
+    body.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => document.getElementById('dlg-ngam').close()));
+    document.getElementById('dlg-ngam').showModal();
+  }
+
+  function openPrivacyDialog() {
+    const ds = currentDataset();
+    const allGrants = Object.values(ds.grants);
+    const taskCnt = allGrants.filter(g => g.type === 'task' || g.type === 'milestone').length;
+    const focusCnt = allGrants.filter(g => g.type === 'focus').length;
+    const hourCnt = allGrants.filter(g => Number.isInteger(g.hour)).length;
+
+    document.getElementById('privacy-rows').innerHTML = `
+      <tr><td><code>state.grants</code> (mục tiêu)</td><td>Có đọc (${taskCnt} lượt)</td><td>Tính thứ trong tuần, nhóm việc, nhịp 4 tuần, lối quay lại.</td></tr>
+      <tr><td><code>state.grants[].hour</code> (tùy chọn)</td><td>${state.useHours ? `Đang bật (${hourCnt} lượt có giờ 0–23)` : 'Đang tắt trong chế độ xem'}</td><td>Chỉ lưu giờ tròn (0–23), không lưu phút/giây. Xóa riêng được.</td></tr>
+      <tr><td><code>state.grants</code> (Bế quan)</td><td>Có đọc (${focusCnt} phiên)</td><td>Tính trung vị thời lượng và đồng xuất hiện trong ngày.</td></tr>
+      <tr><td><code>state.rest</code></td><td>Có đọc (${ds.rest.length} khoảng nghỉ)</td><td>Tách ngày nghỉ chủ động khỏi khoảng lắng để không gây áp lực.</td></tr>
+      <tr><td><code>state.diary</code> (Nhật ký)</td><td><strong>KHÔNG ĐỌC (Cấm theo §7)</strong></td><td>Nhật ký hoàn toàn riêng tư; Thiên Cơ không chạm tới.</td></tr>
+    `;
+
+    const sampleEntries = Object.entries(ds.grants).slice(-3).map(([k, v]) => [k, state.useHours ? v : (({ hour, ...rest }) => rest)(v)]);
+    document.getElementById('json-sample').textContent = JSON.stringify({
+      version: 2,
+      rest: ds.rest,
+      grants: Object.fromEntries(sampleEntries)
+    }, null, 2);
+
+    document.getElementById('dlg-privacy').showModal();
+  }
+
+  function render() {
+    const ds = currentDataset();
+    const analysis = analyze(ds, state.useHours);
+
+    document.querySelectorAll('.persona-btn').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.persona === state.personaId));
+    });
+    document.getElementById('persona-desc').textContent = ds.desc;
+
+    const hourBtn = document.getElementById('btn-hour-mode');
+    hourBtn.setAttribute('aria-pressed', String(state.useHours));
+    document.getElementById('hour-mode-label').textContent = state.useHours
+      ? 'Có khung giờ (hour)'
+      : 'Dữ liệu hiện có (chưa có giờ)';
+
+    document.getElementById('disc-mode-caption').textContent = state.useHours
+      ? '7 cung thứ × 4 vành buổi (Sáng · Chiều · Tối · Đêm)'
+      : '7 cung thứ × 4 vành tuần (chưa có khung giờ)';
+
+    document.getElementById('data-status-pill').textContent = state.useHours
+      ? `Đọc từ: grants (có ${analysis.withHour28.length} lượt hour) + rest`
+      : 'Đọc từ: grants hiện có (chỉ ngày) + rest';
+
+    document.getElementById('disc-readout').innerHTML =
+      '<span>Di chuột vào một cung sao trên Tinh Bàn hoặc vào một Quẻ bên phải để đối chiếu dữ kiện gốc.</span>';
+
+    renderFilters(analysis);
+    renderStarDisc(ds, analysis);
+    renderCalendar(ds, analysis);
+    renderQuePanel(ds, analysis);
+  }
+
+  // Wire controls
+  document.querySelectorAll('.persona-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.personaId = btn.dataset.persona;
+      state.filterGroup = 'all';
+      state.highlight = null;
+      state.selectedCalDay = ANCHOR_DAY;
+      render();
+    });
+  });
+
+  document.getElementById('btn-hour-mode').addEventListener('click', () => {
+    state.useHours = !state.useHours;
+    state.highlight = null;
+    render();
+  });
+
+  document.getElementById('btn-ngam-preview').addEventListener('click', openNgamDialog);
+  document.getElementById('btn-privacy').addEventListener('click', openPrivacyDialog);
+
+  document.getElementById('btn-strip-hours').addEventListener('click', () => {
+    const ds = currentDataset();
+    for (const g of Object.values(ds.grants)) delete g.hour;
+    render();
+    openPrivacyDialog();
+  });
+
+  document.getElementById('btn-restore-hours').addEventListener('click', () => {
+    state.datasets[state.personaId] = cloneDataset(state.personaId);
+    state.useHours = true;
+    render();
+    openPrivacyDialog();
+  });
+
+  document.querySelectorAll('dialog [data-close]').forEach(btn => {
+    btn.addEventListener('click', () => btn.closest('dialog').close());
+  });
+
+  document.addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]')) return;
+    if (e.key === '1') { state.personaId = 'steady'; state.filterGroup = 'all'; state.highlight = null; render(); }
+    if (e.key === '2') { state.personaId = 'burst';  state.filterGroup = 'all'; state.highlight = null; render(); }
+    if (e.key === '3') { state.personaId = 'newbie'; state.filterGroup = 'all'; state.highlight = null; render(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
