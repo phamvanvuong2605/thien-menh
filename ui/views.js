@@ -18,6 +18,7 @@ import {available,current,dailyProgress} from '../game/tasks.js';
 
 import {art,beast,environment,heroArt,heroSrc,icon} from './art.js';
 import {normalizePrefs} from './preferences.js';
+import {hudQuest,lampGuide,quickForm} from './tu-hanh.js';
 
 const headings=(k,title,desc='')=>'<header class="section-title"><span class="eyebrow">'+k+'</span><h1>'+title+'</h1>'+(desc?'<p>'+desc+'</p>':'')+'</header>';
 const portrait=profile=>'<img class="portrait" src="'+heroSrc(profile.avatar,'portrait',outfitOf(profile))+'" alt="" width="64" height="64">';
@@ -61,13 +62,6 @@ export function welcome() {
   const setup='<section class="panel welcome"><h2>Thắp ngọn đèn đầu tiên</h2><div class="keeper">'+art('keeper','keeper-image','width="400" height="650"')+'<p><strong>Người giữ đèn</strong>“Mỗi việc ngươi hoàn thành ngoài đời sẽ thắp thêm ánh sáng cho thôn.”</p></div><form data-form="create"><label>Tên lữ khách<input name="name" maxlength="24" required placeholder="Nhập tên nhân vật" autocomplete="off"></label><fieldset><legend>Ngoại hình</legend><div class="avatar-options">'+avatars.map((a,i)=>'<label><input type="radio" name="avatar" value="'+a+'" '+(i===0?'checked':'')+'>'+heroArt(a,'traveler','avatar-preview')+'<span>'+a+'</span></label>').join('')+'</div></fieldset><button class="primary">Bắt đầu hành trình</button></form><button type="button" class="quiet" data-action="import">Khôi phục từ bản sao lưu</button></section>';
   return scene('<div class="welcome-layout"><div class="hero-copy">'+worldTime+'<h1>Thôn Khởi Nguyên</h1><p>Hắc Vụ đã phủ kín đường lên đền cổ. Một ngọn đèn vẫn sáng dưới chân núi Tây Lĩnh.</p></div>'+setup+'</div>','','world-welcome');
 }
-function tutorial(s) {
-  if (s.grants['battle:0']) return ['Ánh đèn ở cổng làng đã sáng trở lại.','Tiếp tục khám phá','map'];
-  if (s.equipped.weapon) return ['Kiếm đã sẵn sàng. Tìm Vụ Hồ ở cổng làng.','Đến cổng làng','map'];
-  if (inventory(s).includes('sword')) return ['Người giữ đèn gửi bạn Mộc Kiếm. Hãy trang bị nó trong túi đồ.','Mở túi đồ','bag'];
-  if (s.tasks.length) return ['Hoàn thành mục tiêu ngoài đời rồi ghi nhận để nhận kinh nghiệm và Mộc Kiếm.','Xem mục tiêu','tasks'];
-  return ['Ghi một việc bạn muốn làm ngoài đời. Nó sẽ trở thành mục tiêu đầu tiên của lữ khách.','Tạo mục tiêu đầu tiên','add'];
-}
 const labeledOptions=data=>Object.entries(data).map(([id,v])=>[id,v.label]);
 function landscapeOptions(p) {
   return '<div class="setting-grid landscape-fields"><label>Thời gian trong làng<select data-pref="time">'+options([['local','Theo giờ địa phương'],...labeledOptions(phases)],p.time)+'</select></label>'+
@@ -75,19 +69,13 @@ function landscapeOptions(p) {
     '<label>Hiệu ứng thời tiết<select data-pref="weatherFx">'+options([['full','Đầy đủ'],['light','Nhẹ'],['off','Tắt']],p.weatherFx)+'</select></label></div>';
 }
 export function home(s,prefs=normalizePrefs()) {
-  const [hint,label,target]=tutorial(s);
   const p=dailyProgress(s);
   const c=character(s);
   const daily=s.tasks.filter(t=>['daily','weekdays','interval'].includes(t.period)&&(available(t,new Date(),s)||current(s,t)))
-    .sort((a,b)=>Number(!!current(s,a))-Number(!!current(s,b))).slice(0,3);
-  const list=daily.length?'<ul class="hud-quests">'+daily.map(t=>{
-    const done=!!current(s,t);
-    return '<li class="'+(done?'hud-quest-done':'')+'"><span role="img" aria-label="'+(done?'Đã hoàn thành':'Đang chờ')+'">'+icon(done?'check':'crest')+'</span><span>'+esc(t.title)+'</span></li>';
-  }).join('')+'</ul>':'<p>Chưa có mục tiêu hằng ngày.</p>';
+    .sort((a,b)=>Number(!!current(s,a))-Number(!!current(s,b))).slice(0,5);
+  const list=daily.length?'<ul class="hud-quests">'+daily.map(t=>hudQuest(s,t)).join('')+'</ul>':'';
   const tracked='<details class="hud-tracker panel" data-tracker open><summary class="hud-tracker-title"><span>'+icon('tasks')+' Mục tiêu hôm nay</span><span>'+p.done+' / '+p.total+'</span></summary>'+
-    bar(p.done,p.total,'Tiến độ hằng ngày')+list+
-    '<div class="hud-chapter"><h3>Ngọn đèn trước sương</h3><p>'+hint+'</p>'+
-    button(label,target==='add'?'add':'nav','class="primary" data-target="'+target+'"')+'</div></details>';
+    bar(p.done,p.total,'Tiến độ hằng ngày')+quickForm()+list+lampGuide(s)+'</details>';
   const minimap='<div class="hud-map">'+button('<canvas width="144" height="144" data-world-minimap aria-hidden="true"></canvas>','nav','class="mini-map" data-target="map" aria-label="Mở bản đồ Thôn Khởi Nguyên" title="Mở bản đồ khu vực"')+
     '<h1>Thôn Khởi Nguyên</h1><span>Tây Lĩnh</span></div>';
   const controls='<div class="world-controls" aria-label="Điều khiển thế giới"><p class="world-help" id="world-help">WASD, phím mũi tên hoặc chạm để di chuyển · E để tương tác</p>'+
