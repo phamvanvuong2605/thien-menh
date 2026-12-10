@@ -5,7 +5,7 @@ import {audioMixAt,perspectiveHeightPct,progressAt,segmentAt,ZONES} from '../../
 import {inLookout,meditateSpotNear,portalNear,routeInZone,stepInZone,surfaceAt} from '../../game/huyen-do/navigation.js';
 import {canMeditateAt,createMeditationState,enterMeditation,exitMeditation,stepMeditationBlend} from '../../game/huyen-do/meditation.js';
 import {createAudioPolicy,onFirstAudioInteraction,toggleAudioPolicy} from '../../game/huyen-do/audio-policy.js';
-import {nearestRelic,relicRadiusFor,RELICS,relicsInGroup,relicsInZone} from '../../game/huyen-do/relics.js';
+import {nearbyRelics,nearestRelic,relicRadiusFor,RELICS,relicsInGroup,relicsInZone} from '../../game/huyen-do/relics.js';
 import {markRelicSeen,readBrowserAudioMuted,readBrowserRelicState,writeBrowserAudioMuted,writeBrowserRelicState} from '../../game/huyen-do/relic-store.js';
 import {parseJourneyParams} from '../../game/huyen-do/params.js';
 import {generateMountainLights} from '../../game/tay-linh/lights.js';
@@ -324,16 +324,26 @@ async function boot() {
     },400);
   }
 
-  // ---------- Nhận diện đối tượng dưới con trỏ chuột (dấu tích, lối ra, điểm ngắm) ----------
+  // ---------- Nhận diện đối tượng dưới con trỏ chuột (chọn vật gần con trỏ nhất trong 3 loại) ----------
   function detectHoverAt(clientX,clientY) {
     if(state.transitioning||state.journalOpen||state.openRelicId||state.meditation.active)return '';
     const rect=canvas.getBoundingClientRect();
     const wpt=renderer.screenToWorld(clientX-rect.left,clientY-rect.top);
-    if(relicsInZone(state.zoneId).some(r=>Math.hypot(wpt.x-r.x,wpt.y-r.y)<=42))return 'relic';
-    if(ZONES[state.zoneId].portals.some(p=>Math.hypot(wpt.x-p.x,wpt.y-p.y)<=p.r+26))return 'portal';
+    let best='',bestD=Infinity;
+    for(const r of relicsInZone(state.zoneId)){
+      const d=Math.hypot(wpt.x-r.x,wpt.y-r.y);
+      if(d<=34&&d<bestD){bestD=d;best='relic';}
+    }
+    for(const p of ZONES[state.zoneId].portals){
+      const d=Math.hypot(wpt.x-p.x,wpt.y-p.y);
+      if(d<=p.r+20&&d<bestD){bestD=d;best='portal';}
+    }
     const ms=ZONES[state.zoneId].meditateSpot;
-    if(ms&&Math.hypot(wpt.x-ms.x,wpt.y-ms.y)<=32)return 'meditate';
-    return '';
+    if(ms){
+      const d=Math.hypot(wpt.x-ms.x,wpt.y-ms.y);
+      if(d<=34&&d<bestD){bestD=d;best='meditate';}
+    }
+    return best;
   }
 
   function setHoverTarget(kind) {
@@ -427,10 +437,13 @@ async function boot() {
   function bestContextTarget() {
     const rRad=relicRadiusFor(state.zoneId);
     const nearP=portalNear(state.zoneId,state.player,18);
-    const nearR=nearestRelic(state.zoneId,state.player,rRad);
+    const nearList=nearbyRelics(state.zoneId,state.player,rRad);
+    // Ưu tiên dấu tích CHƯA ĐỌC khi đứng gần nhiều dấu tích (như ở gốc tùng Mũi Kênh Tây hay Thềm Quán Sương).
+    const nearR=(nearList.find(it=>!state.seen.has(it.relic.id))||nearList[0])?.relic??null;
     if(nearP&&nearR){
       const dp=Math.hypot(state.player.x-nearP.x,state.player.y-nearP.y);
       const dr=Math.hypot(state.player.x-nearR.x,state.player.y-nearR.y);
+      if(!state.seen.has(nearR.id)&&dr<=rRad)return {kind:'relic',target:nearR};
       return dp<=dr?{kind:'portal',target:nearP}:{kind:'relic',target:nearR};
     }
     if(nearP)return {kind:'portal',target:nearP};

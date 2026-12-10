@@ -188,14 +188,13 @@ export function drawLayeredMist(ctx,st,zoneId,t,meditateBlend=0) {
       const cy=bandY+Math.sin(t*.25+bi*1.9+p*2.3)*bandH*.16;
       const a=Math.min(.18,b.alpha*alphaMul);
 
-      const g=ctx.createRadialGradient(cx,cy,rx*.06,cx,cy,rx);
-      g.addColorStop(0,`rgba(${rgb},${a.toFixed(3)})`);
-      g.addColorStop(.52,`rgba(${rgb},${(a*.44).toFixed(3)})`);
-      g.addColorStop(1,`rgba(${rgb},0)`);
-
       ctx.save();
       ctx.translate(cx,cy);
       ctx.scale(1,ry/rx);
+      const g=ctx.createRadialGradient(0,0,rx*.06,0,0,rx);
+      g.addColorStop(0,`rgba(${rgb},${a.toFixed(3)})`);
+      g.addColorStop(.52,`rgba(${rgb},${(a*.44).toFixed(3)})`);
+      g.addColorStop(1,`rgba(${rgb},0)`);
       ctx.fillStyle=g;
       ctx.beginPath();ctx.arc(0,0,rx,0,Math.PI*2);ctx.fill();
       ctx.restore();

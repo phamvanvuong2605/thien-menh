@@ -12,7 +12,7 @@ export const RELICS=[
   {id:'da-vach-luot',zone:'c1-thon-suoi',stageGroup:'duong-len',place:'Thôn Khởi Nguyên',x:556,y:918,lx:-16,ly:-40,
     title:'Đá vạch lượt nước',
     text:'Phiến đá cạnh rãnh đầu xóm chằng chịt nét đục nông sâu. Vạch mới cắt đè lên vạch cũ, dấu mực tối vẫn đọng ngang mép nước.'},
-  {id:'ranh-truc-dung',zone:'c1-thon-suoi',stageGroup:'duong-len',place:'Suối Thanh Trúc',x:742,y:688,lx:-54,ly:-46,
+  {id:'ranh-truc-dung',zone:'c1-thon-suoi',stageGroup:'duong-len',place:'Suối Thanh Trúc',x:652,y:704,lx:-42,ly:-46,
     title:'Ranh trúc dừng',
     text:'Hàng trúc mọc dày dọc doi đá rồi đứng lại gọn ghẽ trước vệt sương lạnh. Qua khỏi ranh ấy chỉ còn đá rêu và lá rụng ướt đen.'},
   {id:'manh-giay-ket-da',zone:'c1-thon-suoi',stageGroup:'duong-len',place:'Suối Thanh Trúc',x:590,y:668,lx:-56,ly:-42,

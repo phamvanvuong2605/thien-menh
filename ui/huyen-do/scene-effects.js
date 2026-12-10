@@ -258,20 +258,23 @@ export function drawNearbyLabels(ctx,st,zoneId,player,seenSet,worldToScreen) {
     pills.push({x:sp.x,y:sp.y,text:p.label,border:'rgba(227,195,135,.50)',color:'#f2e1ba'});
   }
 
-  const ms=ZONES[zoneId].meditateSpot;
-  if(ms&&Math.hypot(player.x-ms.x,player.y-ms.y)<=ms.r){
-    const sp=worldToScreen(ms.x,ms.y-36);
-    pills.push({x:sp.x,y:sp.y,text:'Ngồi tĩnh tọa [F]',border:'rgba(165,212,188,.54)',color:'#d7f1e3'});
-  }
-
+  // Chống chồng lấp nhãn: đo kích thước trước rồi đẩy lệch dọc nhẹ nếu hai nhãn kề sát nhau.
+  const placed=[];
+  ctx.save();
+  ctx.font='500 11.5px "Noto Serif", Georgia, serif';
   for(const it of pills){
-    ctx.save();
-    ctx.font='500 11.5px "Noto Serif", Georgia, serif';
     const padX=10,h=21;
     const w=Math.ceil(ctx.measureText(it.text).width+padX*2);
-    // Kẹp an toàn trong khung nhìn, tránh thanh HUD trên và nút hành động dưới
     const sx=clamp(it.x-w/2,12,st.w-w-58);
-    const sy=clamp(it.y-h/2,64,st.h-104);
+    let sy=clamp(it.y-h/2,64,st.h-104);
+    for(let tries=0;tries<4;tries++){
+      const hit=placed.find(p=>sx<p.x+p.w+6&&sx+w+6>p.x&&Math.abs(sy-p.y)<h+6);
+      if(!hit)break;
+      sy=clamp(hit.y-h-7,64,st.h-104);
+    }
+    placed.push({x:sx,y:sy,w,h,it});
+  }
+  for(const {x:sx,y:sy,w,h,it} of placed){
     ctx.fillStyle='rgba(10,18,24,.66)';
     ctx.strokeStyle=it.border;
     ctx.lineWidth=1;
@@ -279,8 +282,8 @@ export function drawNearbyLabels(ctx,st,zoneId,player,seenSet,worldToScreen) {
     ctx.fillStyle=it.color;
     ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillText(it.text,sx+w/2,sy+h/2+.5);
-    ctx.restore();
   }
+  ctx.restore();
 }
 
 export function drawScreenAtmosphere(ctx,st,t) {

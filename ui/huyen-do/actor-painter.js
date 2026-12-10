@@ -2,22 +2,48 @@
 // - Thang phối cảnh ~20% khi gần, >= 11% khi xa.
 // - Ban đêm 22h phủ ĐÚNG công thức multiply tối lạnh như tranh nền (giữ màu áo, giữ tương phản, KHÔNG bạc trắng như bóng ma!)
 //   và chỉ hắt ánh vàng ấm nhẹ khi đứng gần đèn đá / đèn hành lang thật.
+// - Dùng cặp scratch + maskCanvas vẽ sprite 1 lần để destination-in sắc nét từng pixel, không bao giờ mất hình khi thở/ngồi.
 import {perspectiveHeightPct,ZONES} from '../../game/huyen-do/zones.js';
 import {SCENE_LAMPS} from './scene-effects.js';
 
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
-let scratch=null;
-function getScratch(w,h) {
+let scratch=null,mask=null;
+function getBuffers(w,h) {
   if(!scratch){
     scratch=document.createElement('canvas');
     scratch.width=420;scratch.height=640;
+    mask=document.createElement('canvas');
+    mask.width=420;mask.height=640;
   }
   const cw=Math.min(420,Math.max(40,Math.ceil(w*2)));
   const ch=Math.min(640,Math.max(48,Math.ceil(h*2)));
   const g=scratch.getContext('2d');
+  const mg=mask.getContext('2d');
+  g.globalCompositeOperation='source-over';
+  g.globalAlpha=1;
   g.clearRect(0,0,cw,ch);
-  return {canvas:scratch,g,cw,ch};
+  mg.globalCompositeOperation='source-over';
+  mg.globalAlpha=1;
+  mg.clearRect(0,0,cw,ch);
+  return {sc:scratch,g,mc:mask,mg,cw,ch};
+}
+
+function drawSpriteTo(targetCtx,im,cw,ch,pose,stride,reduced) {
+  targetCtx.save();
+  if(pose.mirror){targetCtx.translate(cw,0);targetCtx.scale(-1,1);}
+  if(!pose.walking&&!reduced){
+    const breathAmp=pose.meditating?.7:1.05;
+    const freq=pose.meditating?.85:1.3;
+    for(let i=0;i<10;i++){
+      const low=i/10;
+      const offset=Math.sin((stride||0)*freq+low*.55)*(1-low)**1.5*breathAmp;
+      targetCtx.drawImage(im,0,im.naturalHeight*low,im.naturalWidth,im.naturalHeight/10,offset,ch*low,cw,ch/10+.6);
+    }
+  }else{
+    targetCtx.drawImage(im,0,0,im.naturalWidth,im.naturalHeight,0,0,cw,ch);
+  }
+  targetCtx.restore();
 }
 
 function pickPose(images,player) {
@@ -51,13 +77,13 @@ function nearestLampWarmth(zoneId,player,lampStrength) {
   let best=0,dx=0;
   for(const lp of lamps){
     const dist=Math.hypot(player.x-lp.x,player.y-lp.y);
-    const reach=lp.r*2.6;
+    const reach=lp.r*2.8;
     if(dist<reach){
       const w=(1-dist/reach)*lp.a*lampStrength;
       if(w>best){best=w;dx=lp.x-player.x;}
     }
   }
-  return {warm:clamp(best,0,.55),dx};
+  return {warm:clamp(best,0,.58),dx};
 }
 
 export function drawScenicTraveler(ctx,st,images,zoneId,player) {
@@ -106,25 +132,13 @@ export function drawScenicTraveler(ctx,st,images,zoneId,player) {
   ctx.ellipse(0,0,pose.meditating?worldW*.38:worldH*.125,pose.meditating?worldH*.075:worldH*.032,0,0,Math.PI*2);
   ctx.fill();
 
-  // 2. Vẽ sprite lên canvas tạm và phủ màu ĐỒNG NHẤT với công thức của tranh nền (giữ màu áo, giữ tương phản lúc 22h!)
-  const {canvas:sc,g,cw,ch}=getScratch(worldW,worldH);
-  g.save();
-  if(pose.mirror){g.translate(cw,0);g.scale(-1,1);}
-  if(!pose.walking&&!st.reduced){
-    const breathAmp=pose.meditating?.75:1.1;
-    const freq=pose.meditating?.85:1.3;
-    for(let i=0;i<10;i++){
-      const low=i/10;
-      const offset=Math.sin((player.stride||0)*freq+low*.55)*(1-low)**1.5*breathAmp;
-      g.drawImage(im,0,im.naturalHeight*low,im.naturalWidth,im.naturalHeight/10,offset,ch*low,cw,ch/10+.6);
-    }
-  }else{
-    g.drawImage(im,0,0,im.naturalWidth,im.naturalHeight,0,0,cw,ch);
-  }
-  g.restore();
+  // 2. Vẽ sprite gốc lên maskCanvas (1 lần sạch), sao sang scratch và phủ màu ĐỒNG NHẤT với tranh nền
+  const {sc,g,mc,mg,cw,ch}=getBuffers(worldW,worldH);
+  drawSpriteTo(mg,im,cw,ch,pose,player.stride,st.reduced);
+  g.drawImage(mc,0,0,cw,ch,0,0,cw,ch);
 
   if(nightness>.02&&phase==='night'){
-    // Dùng ĐÚNG công thức multiply tối lạnh như tranh nền (assets.js) -> giữ màu áo & tương phản, KHÔNG bạc trắng bóng ma!
+    // Công thức multiply tối lạnh đồng nhất với assets.js -> giữ màu áo & tương phản, KHÔNG bạc trắng bóng ma!
     g.globalCompositeOperation='multiply';
     g.globalAlpha=nightness*.76;
     g.fillStyle='#567494';
@@ -139,7 +153,7 @@ export function drawScenicTraveler(ctx,st,images,zoneId,player) {
     g.fillStyle=lowShade;
     g.fillRect(0,0,cw,ch);
 
-    // Chút ánh trăng lạnh dịu ở đỉnh vai/tóc bằng soft-light (không phủ đục source-atop)
+    // Chút ánh trăng lạnh dịu ở đỉnh vai/tóc bằng soft-light
     g.globalCompositeOperation='soft-light';
     g.globalAlpha=nightness*.26;
     const moonTop=g.createLinearGradient(0,0,0,ch*.65);
@@ -185,7 +199,7 @@ export function drawScenicTraveler(ctx,st,images,zoneId,player) {
     g.fillRect(0,0,cw,ch);
   }
 
-  // Phối cảnh khí quyển ban ngày/bình minh/hoàng hôn (TẮT lúc đêm để tuyệt đối không làm bạc trắng nhân vật!)
+  // Phối cảnh khí quyển ban ngày/bình minh/hoàng hôn (TẮT lúc đêm để không làm bạc trắng nhân vật!)
   if(phase!=='night'){
     const hazeAlpha=(.03+.11*farFactor)*(st.weather==='rain'?1.18:1);
     g.globalCompositeOperation='source-atop';
@@ -193,22 +207,10 @@ export function drawScenicTraveler(ctx,st,images,zoneId,player) {
     g.fillRect(0,0,cw,ch);
   }
 
-  // Bảo toàn kênh alpha gốc của sprite sau các phép blend
+  // Bảo toàn kênh alpha gốc bằng ĐÚNG MỘT lệnh destination-in từ maskCanvas!
   g.globalCompositeOperation='destination-in';
-  g.save();
-  if(pose.mirror){g.translate(cw,0);g.scale(-1,1);}
-  if(!pose.walking&&!st.reduced){
-    const breathAmp=pose.meditating?.75:1.1;
-    const freq=pose.meditating?.85:1.3;
-    for(let i=0;i<10;i++){
-      const low=i/10;
-      const offset=Math.sin((player.stride||0)*freq+low*.55)*(1-low)**1.5*breathAmp;
-      g.drawImage(im,0,im.naturalHeight*low,im.naturalWidth,im.naturalHeight/10,offset,ch*low,cw,ch/10+.6);
-    }
-  }else{
-    g.drawImage(im,0,0,im.naturalWidth,im.naturalHeight,0,0,cw,ch);
-  }
-  g.restore();
+  g.globalAlpha=1;
+  g.drawImage(mc,0,0,cw,ch,0,0,cw,ch);
   g.globalCompositeOperation='source-over';
 
   if(pose.sway)ctx.rotate(pose.sway);
