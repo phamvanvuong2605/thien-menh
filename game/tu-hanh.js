@@ -2,7 +2,7 @@
 // Quy tắc độc lập DOM. Dữ liệu nằm trong state.tuHanh (trường tùy chọn, bản lưu cũ không có vẫn hợp lệ).
 // Nguyên tắc: game chỉ ghi sự kiện (đã thắp, đã mở, đã đọc, đã luyện); không chấm điểm, không phán xét.
 import {CONG_PHAP,CONG_PHAP_TIERS,STORY_BOOKS} from './content.js';
-import {daysBetween,dayDate,today,validDay} from './tasks.js';
+import {daysBetween,dayDate,shiftDay,today,validDay} from './tasks.js';
 
 export const LAMP_SLOTS=12;
 export const CHAPTERS=STORY_BOOKS.flatMap(book=>book.chapters.map(chapter=>({...chapter,book:book.id,bookTitle:book.title})));
@@ -187,6 +187,18 @@ export function applyTuHanh(s,action,d=new Date()){
     }
   }
   throw Error('Thao tác không hợp lệ.');
+}
+
+// Hồi Âm: lời người chơi tự viết trong Nhật ký quay lại đúng 7, 14, 30, 100 ngày hoặc một năm sau.
+// Chỉ trình bày lại nguyên văn; không bình luận, không suy diễn (GAME_VISION §5).
+export const ECHO_DAYS=[365,100,30,14,7];
+export const ECHO_LABELS={7:'Bảy ngày trước',14:'Mười bốn ngày trước',30:'Ba mươi ngày trước',100:'Một trăm ngày trước',365:'Một năm trước'};
+export function echoFor(s,day=today()){
+  for(const n of ECHO_DAYS){
+    const past=shiftDay(day,-n),text=String(s.diary?.[past]??'').trim();
+    if(text)return {days:n,label:ECHO_LABELS[n],day:past,text:text.length>280?text.slice(0,279).trimEnd()+'…':text};
+  }
+  return null;
 }
 
 // Lịch ôn cho Ôn Cố Tri Tân: những ngày ôn tính từ ngày bắt đầu.

@@ -199,3 +199,12 @@ test('Hương Trụ xuất hiện sau phiên Tập trung trọn vẹn, khi đã 
   assert.equal(r.tuHanh.find,'huong-tru');
   assert.ok(s.tuHanh.cp['huong-tru']);
 });
+
+test('Hồi Âm: dòng nhật ký quay lại đúng 7/14/30/100/365 ngày, ưu tiên mốc xa nhất, giữ nguyên văn', async ()=>{
+  const {echoFor}=await import('../game/tu-hanh.js');
+  const s={diary:{'2026-12-03':'Đọc xong chương ba.','2026-11-10':'Bắt đầu chạy bộ.'}};
+  assert.deepEqual(echoFor(s,'2026-12-10'),{days:30,label:'Ba mươi ngày trước',day:'2026-11-10',text:'Bắt đầu chạy bộ.'});
+  assert.equal(echoFor({diary:{'2026-12-03':'Đọc xong chương ba.'}},'2026-12-10').days,7);
+  assert.equal(echoFor(s,'2026-12-11'),null);
+  assert.equal(echoFor({diary:{}},'2026-12-10'),null);
+});
