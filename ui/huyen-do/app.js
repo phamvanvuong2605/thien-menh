@@ -34,6 +34,8 @@ function formatHour(h) {
 async function boot() {
   const root=$('hd'),canvas=$('stage'),loadingEl=$('loading'),curtainEl=$('curtain');
   const placeName=$('place-name'),placeSub=$('place-sub'),timePill=$('time-pill');
+  const placeInfo=placeName.closest('.place-info');
+  const bannerEl=$('scene-banner'),bannerTitle=$('banner-title'),bannerSub=$('banner-sub');
   const altDot=$('alt-dot'),promptBtn=$('prompt-btn'),meditateBtn=$('meditate-btn'),standBtn=$('stand-btn');
   const lookoutCaption=$('lookout-caption'),hintEl=$('hint');
   const relicCard=$('relic-card'),relicPlace=$('relic-place'),relicTitle=$('relic-title'),relicText=$('relic-text');
@@ -97,6 +99,10 @@ async function boot() {
     lookoutBlend:0,
     meditation:createMeditationState(),
     lastStepIndex:0,
+    fastWalk:false,
+    hoverTarget:'',
+    visitedZones:new Set(),
+    bannerVisible:false,
     keys:new Set(),
     interacted:false,
     time:0,
@@ -131,6 +137,40 @@ async function boot() {
 
   function syncModalAttr() {
     root.dataset.modal=String(Boolean(state.openRelicId||state.journalOpen));
+  }
+
+  // ---------- Tên địa danh thư pháp khi vào cảnh lần đầu trong lượt chơi ----------
+  let bannerTimers=[];
+  function clearBannerTimers() {
+    for(const id of bannerTimers)window.clearTimeout(id);
+    bannerTimers=[];
+  }
+  function showSceneBanner(zoneId) {
+    if(state.visitedZones.has(zoneId))return false;
+    const z=ZONES[zoneId];
+    if(!z)return false;
+    state.visitedZones.add(zoneId);
+    clearBannerTimers();
+    bannerTitle.textContent=z.bannerTitle||z.name;
+    bannerSub.textContent=z.bannerSub||z.stage;
+    bannerEl.classList.remove('retreat','show');
+    placeInfo?.classList.remove('pulse');
+    void bannerEl.offsetWidth;
+    bannerEl.classList.add('show');
+    state.bannerVisible=true;
+    const holdMs=isReduced()?1400:1350;
+    const endMs=isReduced()?1600:2200;
+    bannerTimers.push(window.setTimeout(()=>{
+      bannerEl.classList.remove('show');
+      if(!isReduced())bannerEl.classList.add('retreat');
+      placeInfo?.classList.add('pulse');
+    },holdMs));
+    bannerTimers.push(window.setTimeout(()=>{
+      bannerEl.classList.remove('retreat','show');
+      placeInfo?.classList.remove('pulse');
+      state.bannerVisible=false;
+    },endMs));
+    return true;
   }
 
   // ---------- Ngồi tĩnh tọa ở 2 điểm ngắm (không đếm giờ, không thưởng, không lưu số liệu) ----------
@@ -261,6 +301,7 @@ async function boot() {
       state.player.x=portal.targetPos.x;
       state.player.y=portal.targetPos.y;
       state.player.pose='idle';
+      state.fastWalk=false;
       state.lookoutBlend=0;
       state.portalCooldown=1.0;
       syncPlaceUI();
@@ -269,21 +310,56 @@ async function boot() {
     if(isReduced()){
       swap();
       state.transitioning=false;
+      showSceneBanner(state.zoneId);
       return;
     }
     curtainEl.classList.add('on');
     window.setTimeout(()=>{
       swap();
       curtainEl.classList.remove('on');
-      window.setTimeout(()=>{state.transitioning=false;},400);
+      window.setTimeout(()=>{
+        state.transitioning=false;
+        showSceneBanner(state.zoneId);
+      },400);
     },400);
   }
 
-  // ---------- Tương tác chạm / nhấp / bàn phím ----------
-  function handleTapWorld(clientX,clientY) {
+  // ---------- Nhận diện đối tượng dưới con trỏ chuột (dấu tích, lối ra, điểm ngắm) ----------
+  function detectHoverAt(clientX,clientY) {
+    if(state.transitioning||state.journalOpen||state.openRelicId||state.meditation.active)return '';
+    const rect=canvas.getBoundingClientRect();
+    const wpt=renderer.screenToWorld(clientX-rect.left,clientY-rect.top);
+    if(relicsInZone(state.zoneId).some(r=>Math.hypot(wpt.x-r.x,wpt.y-r.y)<=42))return 'relic';
+    if(ZONES[state.zoneId].portals.some(p=>Math.hypot(wpt.x-p.x,wpt.y-p.y)<=p.r+26))return 'portal';
+    const ms=ZONES[state.zoneId].meditateSpot;
+    if(ms&&Math.hypot(wpt.x-ms.x,wpt.y-ms.y)<=32)return 'meditate';
+    return '';
+  }
+
+  function setHoverTarget(kind) {
+    if(state.hoverTarget===kind)return;
+    state.hoverTarget=kind;
+    if(kind)canvas.dataset.hover=kind;
+    else delete canvas.dataset.hover;
+  }
+
+  canvas.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return;
+    setHoverTarget(detectHoverAt(e.clientX,e.clientY));
+  });
+  canvas.addEventListener('pointerleave',()=>setHoverTarget(''));
+
+  // ---------- Tương tác chạm / nhấp / nhấp đúp đi nhanh 1,6x / bàn phím ----------
+  let lastTap={time:0,x:0,y:0};
+  function handleTapWorld(clientX,clientY,forceFast=false) {
     if(state.transitioning||state.journalOpen)return;
     if(state.meditation.active){stopMeditation();return;}
     if(state.openRelicId)closeRelic(false);
+    const now=performance.now();
+    const isDouble=forceFast||(now-lastTap.time>20&&now-lastTap.time<=360&&Math.hypot(clientX-lastTap.x,clientY-lastTap.y)<=44);
+    state.fastWalk=isDouble;
+    lastTap=isDouble?{time:0,x:0,y:0}:{time:now,x:clientX,y:clientY};
+
     const rect=canvas.getBoundingClientRect();
     const wpt=renderer.screenToWorld(clientX-rect.left,clientY-rect.top);
     state.interacted=true;
@@ -341,7 +417,11 @@ async function boot() {
     if(!pointerDown)return;
     const moved=Math.hypot(e.clientX-pointerDown.x,e.clientY-pointerDown.y);
     pointerDown=null;
-    if(moved<24)handleTapWorld(e.clientX,e.clientY);
+    if(moved<24)handleTapWorld(e.clientX,e.clientY,false);
+  });
+  canvas.addEventListener('dblclick',e=>{
+    if(state.transitioning||state.journalOpen||state.meditation.active)return;
+    state.fastWalk=true;
   });
 
   function bestContextTarget() {
@@ -403,6 +483,7 @@ async function boot() {
       state.keys.add(key);
       state.path=[];
       state.pendingAction=null;
+      state.fastWalk=false;
       state.interacted=true;
       hintEl.hidden=true;
     }
@@ -477,9 +558,11 @@ async function boot() {
     if(!state.transitioning&&!state.openRelicId&&!state.journalOpen&&!state.meditation.active){
       const kx=Number(state.keys.has('d')||state.keys.has('arrowright'))-Number(state.keys.has('a')||state.keys.has('arrowleft'));
       const ky=Number(state.keys.has('s')||state.keys.has('arrowdown'))-Number(state.keys.has('w')||state.keys.has('arrowup'));
-      const speed=walkSpeedAt(state.zoneId,state.player.y);
+      const baseSpeed=walkSpeedAt(state.zoneId,state.player.y);
+      const speed=baseSpeed*(state.fastWalk&&!kx&&!ky?1.6:1);
       if(kx||ky){
-        const next=stepInZone(state.zoneId,state.player,{x:kx,y:ky},speed*dt);
+        state.fastWalk=false;
+        const next=stepInZone(state.zoneId,state.player,{x:kx,y:ky},baseSpeed*dt);
         if(Math.hypot(next.x-state.player.x,next.y-state.player.y)>.15){
           state.player.dir={x:kx,y:ky};
           state.player.x=next.x;state.player.y=next.y;
@@ -491,21 +574,24 @@ async function boot() {
         const dist=Math.hypot(dx,dy);
         if(dist<=6){
           state.path.shift();
-          if(!state.path.length&&state.pendingAction){
-            const act=state.pendingAction;state.pendingAction=null;
-            if(act.kind==='relic'){
-              const r=RELICS.find(it=>it.id===act.id);
-              if(r&&Math.hypot(state.player.x-r.x,state.player.y-r.y)<=relicRadiusFor(state.zoneId)+14)openRelic(r);
-            }else if(act.kind==='portal'){
-              if(Math.hypot(state.player.x-act.portal.x,state.player.y-act.portal.y)<=act.portal.r+28)enterPortal(act.portal);
-            }else if(act.kind==='meditate'){
-              beginMeditationNow();
+          if(!state.path.length){
+            state.fastWalk=false;
+            if(state.pendingAction){
+              const act=state.pendingAction;state.pendingAction=null;
+              if(act.kind==='relic'){
+                const r=RELICS.find(it=>it.id===act.id);
+                if(r&&Math.hypot(state.player.x-r.x,state.player.y-r.y)<=relicRadiusFor(state.zoneId)+14)openRelic(r);
+              }else if(act.kind==='portal'){
+                if(Math.hypot(state.player.x-act.portal.x,state.player.y-act.portal.y)<=act.portal.r+28)enterPortal(act.portal);
+              }else if(act.kind==='meditate'){
+                beginMeditationNow();
+              }
             }
           }
         }else{
           const next=stepInZone(state.zoneId,state.player,{x:dx,y:dy},Math.min(dist,speed*dt));
           if(Math.hypot(next.x-state.player.x,next.y-state.player.y)<.15){
-            state.path=[];state.pendingAction=null;
+            state.path=[];state.pendingAction=null;state.fastWalk=false;
           }else{
             state.player.dir={x:dx,y:dy};
             state.player.x=next.x;state.player.y=next.y;
@@ -520,7 +606,7 @@ async function boot() {
       state.player.stride+=dt*.85;
     }else if(moved){
       state.player.pose='walk';
-      state.player.stride+=dt*6.8;
+      state.player.stride+=dt*(state.fastWalk?10.2:6.8);
       const stepIdx=Math.floor(state.player.stride/Math.PI);
       if(stepIdx!==state.lastStepIndex){
         state.lastStepIndex=stepIdx;
@@ -596,9 +682,10 @@ async function boot() {
   syncModeUI();
   syncPlaceUI();
   renderer.drawScene({
-    zoneId:state.zoneId,player:state.player,seenSet:state.seen,tapMarker:null,lookoutBlend:0,time:0
+    zoneId:state.zoneId,player:state.player,seenSet:state.seen,tapMarker:null,lookoutBlend:0,meditateBlend:0,time:0
   });
   loadingEl.hidden=true;
+  showSceneBanner(state.zoneId);
 
   // Giao diện đọc trạng thái & điều hướng kiểm thử (không ghi bản lưu game chính).
   window.__huyenDo={
@@ -628,6 +715,11 @@ async function boot() {
     get audioInitialized(){return audio.initialized;},
     get audioMuted(){return audioPolicy.muted;},
     get surface(){return surfaceAt(state.zoneId,state.player);},
+    get fastWalk(){return state.fastWalk;},
+    get hoverTarget(){return state.hoverTarget;},
+    get bannerVisible(){return state.bannerVisible;},
+    get visitedZones(){return [...state.visitedZones];},
+    worldToScreen(wx,wy){return renderer.worldToScreen(wx,wy);},
     get avgFps(){
       if(!state.deltas.length)return 0;
       return Math.round(state.deltas.length/state.deltas.reduce((a,b)=>a+b,0));
