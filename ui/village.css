@@ -1,8 +1,11 @@
 .at-village .mast,.at-village #sidebar{display:none}
-.at-village .layout{display:block;max-width:none;padding:0}
+.at-village .layout{display:block;max-width:none;padding:0;width:100%}
 .village-world{
   --hud-edge:clamp(1rem,2.3vw,2.75rem);
   display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
   min-height:560px;
   height:100vh;
   height:100svh;
@@ -16,6 +19,9 @@
   position:absolute;
   z-index:2;
   inset:0;
+  width:100%;
+  max-width:100%;
+  min-width:0;
   display:grid;
   grid-template-columns:minmax(215px,1fr) minmax(260px,2.4fr) minmax(215px,1fr);
   grid-template-rows:auto 1fr auto;
@@ -38,7 +44,7 @@
 .hud-profile .hp progress::-moz-progress-bar{background:linear-gradient(90deg,#9a514a,#d49380)}
 .hud-resources{grid-area:resources;align-items:center;justify-content:center}
 .hud-resources .currency{background:linear-gradient(135deg,#162729f2,#0f1c21e0)}
-.hud-resources .world-time{border:1px solid #9d84528a;padding:.6rem .75rem;background:#122024dc;border-radius:4px;white-space:nowrap}
+.hud-resources .world-time{border:1px solid #9d84528a;padding:.6rem .75rem;background:#122024dc;border-radius:4px;white-space:nowrap;min-height:44px}
 .hud-map{grid-area:map;justify-self:end;text-align:center;text-shadow:0 2px 7px #000}
 .hud-map h1{max-width:none;margin:.48rem 0 .22rem;font-size:clamp(.97rem,1.35vw,1.26rem)}
 .hud-map>span{font-size:.82rem;color:#e6e1cc}
@@ -72,7 +78,7 @@
   overflow:auto;
   max-height:100%;
 }
-.hud-tracker-title{display:flex;justify-content:space-between;gap:.5rem;align-items:center;color:var(--gold)}
+.hud-tracker-title{display:flex;justify-content:space-between;gap:.5rem;align-items:center;color:var(--gold);min-height:44px}
 .hud-tracker-title h2{display:flex;align-items:center;gap:.4rem;font-size:1.02rem}
 .hud-tracker-title>span{font-size:.88rem;white-space:nowrap}
 .hud-quests{list-style:none;padding:0;margin:.65rem 0;display:grid;gap:.4rem}
@@ -82,7 +88,7 @@
 .hud-chapter{padding-top:.7rem;border-top:1px solid #9a825569;margin-top:.72rem}
 .hud-chapter h3{font-size:1.03rem;color:#f4dfb3}
 .hud-tracker p{font-size:.875rem;margin:.42rem 0 .68rem}
-.hud-chapter button{max-width:100%;min-height:36px}
+.hud-chapter button{max-width:100%;min-height:44px}
 .hud-dock{
   grid-area:dock;
   justify-self:center;
@@ -113,23 +119,33 @@
 .hud-dock button .glyph{color:#e2c182;width:1.45rem;height:1.45rem}
 .character-actions{margin-top:1rem}
 @media(max-width:760px){
- .village-world{height:auto;min-height:100vh;min-height:100svh;display:grid}
+ .village-world{height:100vh;height:100dvh;min-height:0;display:grid}
  .village-hud{
-   position:relative;inset:auto;
+   position:relative;inset:auto;min-height:100%;
    grid-template-columns:minmax(0,1fr) auto;
-   grid-template-rows:auto auto minmax(295px,1fr) auto auto;
+   grid-template-rows:auto auto minmax(110px,1fr) auto auto;
    grid-template-areas:"profile map" "resources resources" ". ." "tracker tracker" "dock dock";
-   gap:.62rem;padding:.85rem;
+   gap:.38rem;padding:.48rem;
  }
- .hud-profile .profile{grid-template-columns:auto minmax(0,1fr)}
+ .hud-profile,.hud-resources,.hud-map,.hud-tracker,.world-controls,.hud-dock{min-width:0;max-width:100%}
+ .hud-profile .profile{grid-template-columns:auto minmax(0,1fr);padding:.45rem .55rem;gap:.26rem .55rem}
+ .hud-profile .portrait{height:46px;width:46px}
  .hud-map{max-width:120px}
- .hud-map h1{font-size:.94rem}
- .mini-map{width:78px}
+ .hud-map h1{font-size:.9rem;margin:.3rem 0 .12rem}
+ .mini-map{width:70px}
  .hud-resources{justify-content:start}
- .hud-resources .world-time{padding:.35rem .43rem;font-size:.75rem}
- .hud-tracker{margin:0;justify-self:stretch;width:auto}
- .hud-dock{width:100%;min-width:0}
- .hud-dock button{min-width:65px;padding-inline:.35rem}
+ .hud-resources .world-time{padding:.35rem .52rem;font-size:.76rem;min-height:44px}
+ .hud-tracker{margin:0;justify-self:stretch;width:auto;padding:.35rem .72rem;max-height:min(30dvh,235px)}
+ .hud-quests{margin:.32rem 0;gap:.22rem}
+ .hud-chapter{margin-top:.42rem;padding-top:.42rem}
+ .hud-tracker p{margin:.24rem 0 .42rem}
+ .hud-dock{width:100%;min-width:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.12rem;padding:.22rem;overflow:visible}
+ .hud-dock button{min-width:0;width:100%;min-height:48px;padding:.24rem .06rem;gap:.12rem;white-space:normal;line-height:1.12}
+ .hud-dock button span{font-size:.63rem}
+ .hud-dock button .glyph{width:1.18rem;height:1.18rem}
+}
+@media(max-width:760px) and (max-height:620px){
+ .village-world{height:auto;min-height:100dvh}
 }
 @media(max-width:380px){
  .village-hud{padding:.65rem}
@@ -147,7 +163,7 @@ nav.panel button>span{width:auto;color:inherit}
 .world-controls{grid-area:controls;align-self:end;justify-self:start;margin:0 0 .3rem;max-width:290px}
 .world-help{font-size:.78rem;color:#fff1d2;background:#122523de;padding:.42rem .58rem;border:1px solid #a68b6191;border-radius:4px;margin:0 0 .4rem;text-shadow:0 1px 3px #000}
 .world-actions{display:flex;flex-wrap:wrap;gap:.35rem}
-.world-actions button{background:#182e2cf0;min-width:42px;padding:.35rem .6rem}
+.world-actions button{background:#182e2cf0;min-width:44px;min-height:44px;padding:.35rem .6rem}
 .village-hud{grid-template-areas:"profile resources map" "controls . tracker" "dock dock dock"}
 #village-panel{width:min(1020px,calc(100% - 1.4rem));max-height:min(85vh,840px);overscroll-behavior:contain}
 .world-panel-bar{display:flex;justify-content:space-between;gap:.8rem;align-items:center;color:var(--gold);border-bottom:1px solid #8b795e6b;margin-bottom:.85rem;padding-bottom:.7rem}
@@ -157,7 +173,7 @@ nav.panel button>span{width:auto;color:inherit}
  .village-hud{grid-template-areas:"profile map" "resources resources" "controls controls" "tracker tracker" "dock dock"}
  .world-controls{max-width:min(260px,100%);margin:0}
  .world-help{display:none}
- .village-world .village-canvas{height:min(100%,720px)}
+ .village-world .village-canvas{height:100%}
  .village-world{background:#1d342d}
  .place-dialog{grid-template-columns:65px 1fr}
  .place-portrait{width:65px;height:88px}
@@ -278,10 +294,10 @@ nav.panel button>span{width:auto;color:inherit}
 :is(.hud-dock,.world-actions) button:active{transform:translateY(1px);box-shadow:inset 0 2px 6px #060d12ad}
 .world-controls{max-width:380px}
 .world-actions{align-items:center}
-.world-actions button{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:42px;color:#f1d9a2}
+.world-actions button{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;color:#f1d9a2}
 .world-actions button[hidden]{display:none}
 .world-actions .glyph{height:1.15rem;width:1.15rem}
-.world-actions .world-adjust{position:relative;width:42px}
+.world-actions .world-adjust{position:relative;width:44px}
 .world-actions .world-scenic{font-size:.84rem;white-space:nowrap}
 .world-actions [data-world-interact]{
   flex-basis:100%;justify-content:flex-start;width:max-content;
@@ -317,7 +333,7 @@ nav.panel button>span{width:auto;color:inherit}
 [data-moving="false"] .village-hud *,[data-moving="false"] #village-panel[open]{transition:none;animation:none}
 @media(max-width:760px){
  .world-controls{max-width:100%}
- .hud-dock{padding-inline:.24rem}
+ .hud-dock{padding-inline:.22rem}
 }
 
 .village-world[data-rite] .village-hud{visibility:hidden}

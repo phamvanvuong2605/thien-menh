@@ -86,9 +86,12 @@
 @keyframes encounter-beam {from{opacity:.28;filter:brightness(1.6)}to{opacity:1;filter:brightness(1)}}
 
 .at-trail .mast {display:none}
-.at-trail .layout.solo {width:min(calc(100% - 1rem),1440px);margin:.5rem auto}
-.exploration-world .grove-stage {height:clamp(385px,calc(100dvh - 104px),900px);
+.at-trail .layout.solo {width:min(calc(100% - 1rem),1440px);height:100vh;height:100dvh;margin:0 auto;padding:.5rem 0}
+.at-trail #main {height:100%}
+.at-trail .exploration-world {display:flex;flex-direction:column;height:100%;min-height:0}
+.exploration-world .grove-stage {flex:1 1 auto;height:auto;min-height:260px;
   background:#14271e url('/assets/grove/trail.webp') center/cover}
+.at-trail #toast:not(:empty) {top:max(.65rem,env(safe-area-inset-top));bottom:auto;left:50%;right:auto;transform:translateX(-50%);max-width:min(32rem,calc(100% - 1.5rem))}
 .trail-profile,.trail-map-head {position:absolute;z-index:1;top:.8rem}
 .trail-profile {left:.8rem;display:grid;grid-template-columns:52px minmax(90px,1fr);align-items:start;gap:.65rem;
   width:min(218px,54%);padding:.56rem .65rem;background:#112822e8;border:1px solid #bd9e656f;
@@ -108,12 +111,13 @@
 .trail-map-head>span {font-size:.76rem;color:#e2edd8}
 .trail-map-head .walk-atlas {display:block;width:100%;padding:3px;border-color:#bca37689;background:#152e27e8;box-shadow:0 4px 17px #07151095}
 .walk-atlas>span {display:block}
+.walk-atlas * {pointer-events:none}
 .walk-atlas:hover {border-color:#e4c98b}
 .trail-interaction {position:absolute;right:.8rem;bottom:1rem;max-width:calc(100% - 1.6rem)}
 .trail-interaction button.primary {display:inline-flex;align-items:center;gap:.43rem;min-height:44px;
   padding:.45rem .68rem;background:#ecd397;color:#192820;border-color:#fff0bd;box-shadow:0 4px 15px #112319a6}
 .trail-interaction button[hidden] {display:none}
-.exploration-controls {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.25rem .8rem;padding:.5rem .8rem}
+.exploration-controls {flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.25rem .8rem;padding:.5rem .8rem}
 .exploration-controls p {margin:0}
 .exploration-controls .grove-hint {grid-column:1/-1}
 .trail-location {font-size:.88rem;color:#cce0cc}
@@ -129,13 +133,15 @@
 #dialog .trail-atlas {padding:.4rem .2rem;border:0;background:transparent}
 
 @media (max-width:650px) {
-  .at-trail .layout.solo {width:100%;margin:0}
-  .exploration-world .grove-stage {height:clamp(350px,calc(100dvh - 123px),760px)}
+  .at-trail .layout.solo {width:100%;margin:0;padding:0}
+  .exploration-world .grove-stage {height:auto;min-height:240px}
   .trail-profile,.trail-map-head {top:.45rem}
-  .trail-profile {left:.45rem;width:min(185px,53%);grid-template-columns:37px minmax(0,1fr);gap:.36rem;padding:.42rem}
+  .trail-profile {left:.5rem;width:min(185px,50vw);grid-template-columns:37px minmax(0,1fr);gap:.36rem;padding:.42rem}
   .trail-portrait {width:37px;height:37px}
-  .trail-map-head {right:.45rem}
-  .exploration-controls {grid-template-columns:1fr;padding:.45rem .5rem}
+  .trail-map-head {right:.65rem;width:min(136px,37vw)}
+  .trail-map-head h1 {font-size:.9rem;white-space:normal}
+  .at-trail #toast:not(:empty) {top:7.8rem}
+  .exploration-controls {grid-template-columns:1fr;padding:.42rem .5rem}
   .exploration-world .trail-dock {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
   .exploration-world .trail-dock:has([data-action="grove-enter"]) {grid-template-columns:repeat(5,minmax(0,1fr))}
   .trail-dock button {flex-direction:column;gap:.12rem;font-size:.75rem;padding:.23rem .12rem;white-space:normal}
@@ -143,12 +149,16 @@
   .trail-interaction {right:.48rem;bottom:.55rem;max-width:calc(100% - 148px)}
   .trail-interaction button.primary {padding:.33rem .43rem;text-align:left;font-size:.78rem}
 }
+@media (max-height:480px) {
+  .at-trail .layout.solo {height:auto;min-height:100dvh}
+  .exploration-world .grove-stage {min-height:300px}
+}
 @media (pointer:coarse) {
   .trail-interaction {max-width:calc(100% - 154px)}
 }
 
 
-.clue-note summary {color:#e8d6b0;font-weight:650;cursor:pointer;padding:.36rem 0}
+.clue-note summary {color:#e8d6b0;font-weight:650;cursor:pointer;min-height:44px;padding:.65rem 0}
 .clue-note p {margin:.3rem 0 .55rem;color:#ccdfcc}
 .inheritance-award {margin:.65rem 0;padding:.55rem .72rem;border-left-color:#d7bd79;color:#fae4b5}
 .inheritance-award p {margin:.22rem 0;color:#d4e8d9}

@@ -155,6 +155,8 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
   }
   const observer=new ResizeObserver(resize);
   observer.observe(canvas);resize();
+  window.addEventListener('resize',resize,events);
+  window.visualViewport?.addEventListener('resize',resize,events);
   const actual=place=>npcs.find(n=>n.id===place.id)?.pos||place;
   function cancelMovement(){
     keys.clear();target=null;path=[];speedNow=0;previous=visiblePos=pos;
@@ -310,6 +312,8 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
     last=ms;
     if(timing.reset)cancelMovement();
     if(!document.hidden){
+      const box=canvas.getBoundingClientRect();
+      if(box.width>0&&box.height>0&&(Math.abs(box.width-width)>.5||Math.abs(box.height-height)>.5))resize();
       stateTime+=dt;
       const light=Object.hasOwn(phases,world.dataset.light)?world.dataset.light:'day';
       const weather=Object.hasOwn(skies,world.dataset.weather)?world.dataset.weather:'clear';
