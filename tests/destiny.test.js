@@ -154,3 +154,17 @@ test('nhịp thu kiếm mở Lạc Diệp Trảm ở cấp 1 qua trải nghiệm
   assert.equal(character(learned).level,1);
   assert.deepEqual(decode(JSON.stringify(learned)).martial.learned,['leaf']);
 });
+
+test('lời chào của Thợ rèn Đào đi theo mốc sự kiện đã xảy ra và chỉ dùng lời thoại có sẵn',()=>{
+  const p=session();
+  assert.equal(residentGreeting(p.get(),'forge'),'');
+  p.discover('rootblade');
+  p.choose('rootblade','leave');
+  assert.equal(residentGreeting(p.get(),'forge'),'');
+  p.choose('rootblade','carry','forest',later);
+  assert.match(residentGreeting(p.get(),'forge'),/ba dấu lửa/);
+  p.act('encounterOpen',{id:'ironforge',site:'forge'},later);
+  p.goal('Tích linh thạch',1);
+  p.choose('ironforge','repair','forge',tomorrow);
+  assert.match(residentGreeting(p.get(),'forge'),/Thanh Khê/);
+});
