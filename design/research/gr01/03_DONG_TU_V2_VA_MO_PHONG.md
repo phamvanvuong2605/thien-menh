@@ -7,7 +7,7 @@ Mọi nội dung mô phỏng dưới đây là **suy luận của người thi�
 
 ## 1. Phản biện đã làm thay đổi F như thế nào
 
-Luồng phản biện (`work/D_phan_bien_F.md`) đưa ra năm điểm chết. Ba điểm buộc phải sửa thiết kế, hai điểm được ghi nhận là rủi ro còn tồn tại.
+Luồng phản biện (`luong/D_phan_bien_F.md`) đưa ra năm điểm chết. Ba điểm buộc phải sửa thiết kế, hai điểm được ghi nhận là rủi ro còn tồn tại.
 
 | Điểm chết | Phản hồi | Thay đổi trong F v2 |
 |---|---|---|

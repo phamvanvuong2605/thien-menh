@@ -1,7 +1,7 @@
 # GR01 · Giai đoạn 2–3 — Khám phá và tuyển chọn
 
 **11/12/2026 · Claude · bản nghiên cứu, không phải quyết định.**
-Sáu phương án. Ba phương án (B1, B2, B3) do luồng sáng tạo độc lập viết trước khi đọc chẩn đoán; toàn văn ở `work/B_sang_tao_doc_lap.md`. Ba phương án còn lại (A, C, F) do điều phối viết sau chẩn đoán. Không chấm điểm số.
+Sáu phương án. Ba phương án (B1, B2, B3) do luồng sáng tạo độc lập viết trước khi đọc chẩn đoán; toàn văn ở `luong/B_sang_tao_doc_lap.md`. Ba phương án còn lại (A, C, F) do điều phối viết sau chẩn đoán. Không chấm điểm số.
 
 | Mã | Tên | Loại theo yêu cầu | Đòn bẩy tâm lý chính |
 |---|---|---|---|

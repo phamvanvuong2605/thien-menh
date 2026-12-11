@@ -1,7 +1,7 @@
 # GR01 · Giai đoạn 1 — Chẩn đoán
 
 **11/12/2026 · Claude · bản nghiên cứu, không phải quyết định.**
-Nguồn: chạy `main` @ `8b89d65` trong Chromium (hồ sơ mới, 1366×768), đọc `game/tu-hanh.js`, `game/truyen-content.js`, `game/cong-phap-content.js`, GAME_VISION.md, PR #41 (NS1, phần rà soát), bàn giao #27, bản đồ nghiên cứu 00. Luồng sáng tạo độc lập (chỉ đọc bản dữ kiện nền) đi tới cùng nhận định về *chẩn đoán* (thế giới chỉ lắng nghe nút "xong"; truyện là chìa khóa nên cạn vào ngày 20), nhưng không đề xuất phương án F; xem `work/B_sang_tao_doc_lap.md`. Luồng phản biện đã phản bác chẩn đoán này ở mục 6.
+Nguồn: chạy `main` @ `8b89d65` trong Chromium (hồ sơ mới, 1366×768), đọc `game/tu-hanh.js`, `game/truyen-content.js`, `game/cong-phap-content.js`, GAME_VISION.md, PR #41 (NS1, phần rà soát), bàn giao #27, bản đồ nghiên cứu 00. Luồng sáng tạo độc lập (chỉ đọc bản dữ kiện nền) đi tới cùng nhận định về *chẩn đoán* (thế giới chỉ lắng nghe nút "xong"; truyện là chìa khóa nên cạn vào ngày 20), nhưng không đề xuất phương án F; xem `luong/B_sang_tao_doc_lap.md`. Luồng phản biện đã phản bác chẩn đoán này ở mục 6.
 
 Ký hiệu: **[Sự thật]** đã kiểm trong mã hoặc khi chạy · **[Đo bởi NS1]** số liệu của luồng trước, chưa đo lại · **[Giả thuyết]** suy luận chưa kiểm chứng.
 
@@ -84,7 +84,7 @@ Cả ba đều tự cạn. Chân trời bị đi hết (NS1 ghi nhận Hắc V�
 
 ## 6. Phản biện đã nhận và cách xử lý
 
-Luồng phản biện (`work/D_phan_bien_F.md`) nêu bốn điểm. Ghi lại nguyên ý và phản hồi:
+Luồng phản biện (`luong/D_phan_bien_F.md`) nêu bốn điểm. Ghi lại nguyên ý và phản hồi:
 - **Mẫu chỉ một người chơi.** Đúng. Mọi nhận định về cảm xúc người chơi ở đây là giả thuyết; chỉ phần cơ chế (luật mở chương, đếm đèn) là sự thật.
 - **Dữ kiện đã đo (cạn nhanh khi không ghi, hết truyện ngày 20) đọc được là "thiếu nội dung và khóa sai chỗ", không nhất thiết là "đồng tiền".** Đây là cách đọc khác hợp lệ của cùng dữ kiện. Lý do vẫn giữ cách đọc "đồng tiền": nó giải thích thêm hai điều mà cách đọc kia không giải thích được, là hai người chơi giống nhau và bốn vòng lõi tranh nhau. Nhưng phép thử quyết định không nằm ở lập luận, mà ở nguyên mẫu: nếu người thử vẫn hỏi "ngồi đủ thì được gì?", cách đọc "thiếu nội dung" thắng.
 - **Deci 1999 bị dùng ngoài phạm vi.** Đúng một phần; đã sửa ở mục 4.
