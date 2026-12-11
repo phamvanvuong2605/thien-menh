@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bậc đá thứ tư · Nguyên mẫu GR01</title>
+<!--
+  Nguyên mẫu nghiên cứu GR01 · Phương án F v2 "Đồng Tu Bên Bậc Đá".
+  Độc lập với game chính: không đọc/ghi bản lưu Thiên Mệnh. Chỉ dùng khoá localStorage riêng "gr01-bacda-v1".
+  Dùng lại tài sản có sẵn trong assets/. Người giữ bậc là hình mực tạm, KHÔNG phải tạo hình đề xuất.
+-->
+<style>
+@font-face{font-family:'Noto Serif';src:url(../../assets/fonts/noto-serif-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Noto Serif';src:url(../../assets/fonts/noto-serif-latin.woff2) format('woff2')}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b1112;color:#e9e1cc;font-family:'Noto Serif',Georgia,serif;overflow:hidden}
+button{font:inherit;cursor:pointer}
+#stage{position:fixed;inset:0;overflow:hidden}
+#bg{position:absolute;inset:-2%;background:url(../../assets/art/tay-linh.webp) center 40%/cover no-repeat;transition:filter 2.5s ease}
+#tint{position:absolute;inset:0;pointer-events:none;transition:background 2.5s ease}
+#mist{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(60% 30% at 20% 70%,rgba(220,228,226,.18),transparent 70%),
+  radial-gradient(50% 25% at 80% 62%,rgba(220,228,226,.14),transparent 70%);
+  animation:drift 40s ease-in-out infinite alternate;transition:opacity 3s}
+@keyframes drift{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+#rain{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 3s;
+  background-image:repeating-linear-gradient(105deg,rgba(200,215,225,.0) 0 7px,rgba(200,215,225,.16) 7px 8px);
+  background-size:180px 180px;animation:fall .45s linear infinite}
+@keyframes fall{to{background-position:-40px 180px}}
+#ground{position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;
+  background:linear-gradient(to bottom,transparent,rgba(8,12,12,.55) 35%,rgba(8,12,12,.9))}
+#scene{position:absolute;left:50%;bottom:calc(3.5% + 168px);width:min(80vw,920px);height:min(46vh,430px);transform:translateX(-50%)}
+#scene:after{content:'';position:absolute;left:8%;right:8%;bottom:-6%;height:16%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),transparent 70%);z-index:-1}
+#steps{position:absolute;left:-4%;bottom:-8%;width:26%;opacity:.7;filter:brightness(.7)}
+#stele{position:absolute;left:38%;bottom:0;height:100%;filter:brightness(.85) contrast(1.05);transition:filter 2s}
+#marks{position:absolute;left:38%;bottom:0;height:100%;pointer-events:none}
+#keeper{position:absolute;left:19%;bottom:-2%;height:60%;transition:opacity 2s}
+#keeper .arm{transform-origin:86px 86px;transform-box:view-box}
+#keeper.carve .arm{animation:tap 1.6s ease-in-out infinite}
+@keyframes tap{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-9deg)}86%{transform:rotate(2deg)}}
+#player{position:absolute;left:61%;bottom:-3%;height:72%;opacity:0;transition:opacity 1.6s;filter:brightness(.82)}
+#player.on{opacity:1}
+.prop{position:absolute;transition:opacity 1.5s;opacity:0}
+.prop.on{opacity:1}
+#cup{left:37%;bottom:6%;width:4%}
+#slip{left:53%;bottom:4%;width:5%}
+#hat{left:41%;bottom:30%;width:11%}
+#lamp{left:36%;bottom:38%;width:3.6%}
+#lamp .flame{animation:flick 2.4s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.9}50%{opacity:.6}}
+#live{position:absolute;left:50%;top:14%;transform:translateX(-50%);width:min(680px,88vw);text-align:center;font-size:18px;line-height:1.6;color:#efe6cf;text-shadow:0 1px 8px #000;opacity:0;transition:opacity 1.4s;pointer-events:none}
+#live.on{opacity:.95}
+#card{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);width:min(720px,92vw);background:rgba(10,16,16,.78);border:1px solid rgba(222,196,140,.28);border-radius:6px;padding:18px 22px;backdrop-filter:blur(4px);transition:opacity .8s}
+#card.dim{opacity:.25}
+#card.dim:hover{opacity:.9}
+#say{font-size:17px;line-height:1.7;margin:0 0 14px;white-space:pre-line}
+#say q{font-style:italic;color:#f3dca6;quotes:"“" "”"}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{background:rgba(222,196,140,.12);border:1px solid rgba(222,196,140,.45);color:#f0e3c2;padding:9px 16px;border-radius:4px;font-size:15px}
+.btn:hover,.btn:focus-visible{background:rgba(222,196,140,.24);outline:none}
+.btn.main{background:linear-gradient(#d9bd80,#b99657);color:#1b1408;border-color:#d9bd80}
+.btn.ghost{background:none;border-color:rgba(222,196,140,.22);color:#cdbf9f}
+.chip{background:none;border:1px solid rgba(222,196,140,.3);color:#d8caa8;padding:6px 12px;border-radius:16px;font-size:14px}
+.chip[aria-pressed=true]{background:rgba(222,196,140,.25);color:#fff3d6}
+input[type=text]{width:100%;background:rgba(0,0,0,.35);border:1px solid rgba(222,196,140,.3);color:#f2ead5;padding:9px 11px;border-radius:4px;font:inherit;font-size:15px}
+label.small,.small{font-size:13px;color:#b8ab8d}
+#timer{position:absolute;right:22px;top:18px;font-size:14px;color:#cdbf9f;opacity:.7;letter-spacing:.06em}
+#topbar{position:absolute;left:18px;top:14px;display:flex;gap:8px;align-items:center;font-size:13px;color:#b8ab8d}
+#topbar button{background:none;border:1px solid rgba(222,196,140,.25);color:#cdbf9f;border-radius:4px;padding:4px 9px;font-size:12px}
+#dev{position:absolute;right:12px;top:48px;width:300px;background:rgba(6,10,10,.92);border:1px solid rgba(222,196,140,.25);border-radius:6px;padding:12px;font-family:system-ui,sans-serif;font-size:12px;color:#cfc6b0;display:none;max-height:80vh;overflow:auto}
+#dev.open{display:block}
+#dev h4{margin:8px 0 6px;font-size:12px;color:#e7d29e;font-weight:600}
+#dev button,#dev select{font-size:12px;margin:2px 2px 2px 0;background:#1c2423;color:#e6dcc4;border:1px solid #3c4a47;border-radius:3px;padding:3px 7px}
+#dev pre{white-space:pre-wrap;font-size:11px;background:#0e1514;padding:6px;border-radius:3px;max-height:160px;overflow:auto}
+#book{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}
+#book.open{display:flex}
+#bookpage{background:#e8dcc0;color:#2a2116;border-radius:3px;padding:26px 30px;width:min(560px,90vw);box-shadow:0 10px 40px #000}
+#dots{display:grid;grid-template-columns:repeat(14,1fr);gap:9px 6px;margin:14px 0 18px}
+#dots i{display:block;width:7px;height:7px;border-radius:50%;margin:auto}
+#dots i.d{background:#2a2116;opacity:.82}
+#dots i.e{background:transparent}
+.plain #bg,.plain #mist,.plain #rain,.plain #scene,.plain #ground{display:none}
+.plain #tint{background:#151b1c!important}
+@media (max-width:600px){#scene{width:100vw;height:min(40vh,360px)}#say{font-size:15px}#topbar{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){#mist,#rain,#keeper.carve .arm,#lamp .flame{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div><div id="tint"></div><div id="mist"></div><div id="rain"></div><div id="ground"></div>
+  <div id="scene">
+    <img id="steps" src="../../assets/cinematic/steps.webp" alt="">
+    <img id="stele" src="../../assets/cinematic/stele.webp" alt="Bệ đá">
+    <svg id="marks" viewBox="0 0 352 460" aria-hidden="true"></svg>
+    <svg id="keeper" viewBox="0 0 160 170" aria-label="Người giữ bậc">
+      <defs>
+        <filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/><feGaussianBlur stdDeviation=".5"/></filter>
+        <linearGradient id="robe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f4340"/><stop offset="1" stop-color="#161917"/></linearGradient>
+        <linearGradient id="hatg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a6e52"/><stop offset="1" stop-color="#3a3426"/></linearGradient>
+      </defs>
+      <g filter="url(#ink)" opacity=".92">
+        <path d="M44 70 C 34 92, 30 120, 30 150 C 30 162, 50 168, 80 168 C 110 168, 136 164, 138 150 C 140 138, 126 128, 108 126 C 100 110, 96 90, 86 74 C 76 66, 56 64, 44 70 Z" fill="url(#robe)"/>
+        <path d="M60 70 C 62 60, 76 58, 82 64 C 86 70, 84 76, 78 78 C 70 80, 62 78, 60 70 Z" fill="#33322d"/>
+        <path d="M22 66 L 70 30 L 118 66 C 98 74, 42 74, 22 66 Z" fill="url(#hatg)"/>
+        <path d="M30 66 C 50 70, 90 70, 110 66" stroke="#3a3426" stroke-width="1.2" fill="none" opacity=".7"/>
+        <g class="arm"><path d="M86 86 C 100 96, 116 104, 132 106" stroke="#3a3d3a" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <path d="M130 106 L 152 97" stroke="#a49c88" stroke-width="2.6" stroke-linecap="round"/></g>
+      </g>
+    </svg>
+    <img id="player" src="../../assets/cinematic/teal-meditate.webp" alt="Lữ khách">
+    <svg class="prop" id="hat" viewBox="0 0 120 40" aria-label="Nón tre"><path d="M4 32 L60 6 L116 32 C 90 38, 30 38, 4 32 Z" fill="#7d7154" stroke="#4c4433" stroke-width="1.5"/><path d="M58 30 C 64 34, 70 36, 74 36" stroke="#eadfc4" stroke-width="5" fill="none" opacity=".9"/></svg>
+    <svg class="prop" id="cup" viewBox="0 0 40 30" aria-label="Chén trà"><ellipse cx="20" cy="9" rx="14" ry="4" fill="#cfc3a5"/><path d="M6 9 C 7 22, 33 22, 34 9" fill="#e4dbc6" stroke="#9e937a"/><ellipse cx="20" cy="9" rx="11" ry="2.6" fill="#7c6a3c" opacity=".7"/></svg>
+    <svg class="prop" id="slip" viewBox="0 0 60 40" aria-label="Mảnh giấy dưới hòn sỏi"><path d="M6 22 L50 16 L54 34 L10 38 Z" fill="#efe6cf" opacity=".92"/><ellipse cx="32" cy="22" rx="11" ry="8" fill="#d8d6cf" stroke="#9b998f"/></svg>
+    <svg class="prop" id="lamp" viewBox="0 0 30 50" aria-label="Ngọn đèn"><rect x="8" y="14" width="14" height="22" rx="2" fill="#3a2e1e" stroke="#7a6440"/><g class="flame"><ellipse cx="15" cy="25" rx="5" ry="7" fill="#bfe3d4" opacity=".85"/><ellipse cx="15" cy="25" rx="14" ry="16" fill="#9fd8c4" opacity=".12"/></g><path d="M15 2 L15 14" stroke="#7a6440"/></svg>
+  </div>
+  <div id="live" aria-live="polite"></div>
+  <div id="timer" hidden></div>
+  <div id="topbar"><span id="where">Bậc đá thứ tư · Tây Lĩnh</span><button id="snd" title="Âm thanh">Âm thanh: tắt</button><button id="devbtn" title="Bảng thử nghiệm">Bảng thử nghiệm</button></div>
+  <div id="card"><p id="say"></p><div id="ui"></div></div>
+  <div id="book"><div id="bookpage"><div class="small">Cuốn sổ nhỏ của người ấy</div><div id="dots"></div><div class="row"><button class="btn" id="bookclose">Gấp lại</button></div></div></div>
+  <div id="dev">
+    <div><b>Bảng thử nghiệm</b> · chỉ dùng để kiểm thử, không thuộc trải nghiệm</div>
+    <h4>Thời gian</h4>
+    <div id="devclock"></div>
+    <div><button data-jump="1">Sang ngày sau</button><button data-goto="2">Ngày 2</button><button data-goto="4">Ngày 4</button><button data-goto="7">Ngày 7</button><button data-goto="10">Ngày 10</button><button data-goto="30">Ngày 30</button><button data-goto="40">Ngày 40</button><button data-goto="61">Ngày 61</button></div>
+    <div>Giờ: <select id="hoursel"><option value="">Giờ thật</option><option value="6">Bình minh 6h</option><option value="12">Trưa 12h</option><option value="18">Chạng vạng 18h</option><option value="22">Đêm 22h</option></select>
+    Tốc độ: <select id="speedsel"><option value="1">×1 thật</option><option value="20">×20 nén</option><option value="60">×60 nén</option></select></div>
+    <h4>Chế độ</h4>
+    <div><label><input type="checkbox" id="plainchk"> Trải nghiệm tham chiếu: Bế quan hiện hành (không có bậc đá)</label></div>
+    <h4>Nhật ký thử nghiệm</h4>
+    <pre id="devlog"></pre>
+    <div><button id="export">Xuất JSON</button><button id="reset">Đặt lại toàn bộ</button></div>
+  </div>
+</div>
+<script>
+'use strict';
+// ───────────────────────── Lưu trữ riêng (không chạm bản lưu game) ─────────────────────────
+const KEY='gr01-bacda-v1';
+const todayStr=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dayDiff=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+function fresh(){return {v:1,first:todayStr(),offset:0,hour:null,speed:1,plain:false,sound:false,visits:[],sessions:[],gest:{},slip:null,said:[],usedEv:[],lastDay:null};}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||fresh();if(S.v!==1)S=fresh();}catch{S=fresh();}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch{}};
+
+// ───────────────────────── Đồng hồ thế giới ─────────────────────────
+function simDate(){const d=new Date();d.setDate(d.getDate()+S.offset);return d;}
+const dayIdx=()=>dayDiff(S.first,todayStr(simDate()));
+function hourNow(){if(S.hour!==null&&S.hour!=='')return Number(S.hour);const d=new Date();return d.getHours()+d.getMinutes()/60;}
+function hash01(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;return (h>>>0)/4294967296;}
+const R=(...k)=>hash01(S.first+'|'+k.join('|'));
+const phase=h=>h<5?'night':h<8?'dawn':h<16?'day':h<19.5?'dusk':'night';
+
+// ───────────────────────── Đời sống Người giữ bậc (theo lịch, không theo người chơi) ─────────────────────────
+// Ngày 0 là lần đầu người chơi lên bậc đá; truyện (Quyển II) kết thúc ở "Nấc thứ tư. Còn một."
+const SEASON_AWAY=[36,59]; // người ấy xuống núi một mùa
+function well(d){if(d>=33)return 5;if(d>=18)return 4;if(d>=10)return 3;return 4;}
+function weather(d){
+  if(d===10)return 'rain';
+  const r=R('w',d);return r<.22?'rain':r<.5?'mist':'clear';
+}
+function keeperState(d){
+  if(d>=SEASON_AWAY[0]&&d<=SEASON_AWAY[1])return 'season';
+  if(d===7)return 'market';
+  if(d>0&&d!==10&&R('away',d)<.07)return 'market';
+  if(weather(d)==='rain')return 'hollow';
+  return 'here';
+}
+const season=d=>d>=80?'xuân':d>=12?'đông':'thu';
+// Số vạch người ấy đã khắc: hàng trăm vạch cũ + mỗi ngày người ấy có mặt trên núi một vạch.
+function marks(d){let n=0;for(let i=0;i<=d;i++)if(keeperState(i)!=='season')n++;return 380+n;}
+const bookShown=d=>keeperState(d)==='here'&&R('book',d)<.4;
+
+// Biến cố lịch: xảy ra dù người chơi có lên hay không; luôn để lại dấu vết đọc được về sau.
+const BEATS=[
+  {d:2, id:'han', trace:'Cán mũi đục bằng gỗ mới, còn trắng. Cái cán cũ sứt đầu nằm trong hốc đá.'},
+  {d:4, id:'day', trace:'Sợi dây thả xuống Giếng Trầm có một đoạn nối mới, buộc nút kép.'},
+  {d:8, id:'cho', trace:'Có một bó dây gai mới và một gói muối bọc lá chuối trong hốc đá.'},
+  {d:10,id:'len', trace:'Trên thành giếng có một vạch phấn mới, cao hơn vạch cũ một nấc.'},
+  {d:12,id:'ret', trace:'Người ấy mặc thêm một lớp áo kép. Hơi thở thành khói.'},
+  {d:21,id:'so',  trace:'Cuốn sổ cũ đã kín trang, buộc lạt tre, đặt dưới cuốn sổ mới.'},
+  {d:33,id:'tha', trace:'Khối đá thứ tư đã hạ xuống. Hòn sỏi trắng ở chân đá không còn.'},
+  {d:36,id:'xuong',trace:'Nón tre úp trên bệ. Dưới nón có mảnh giấy: “Xuống núi. Mùa sau.”'},
+  {d:60,id:'ve',  trace:'Có ba vạch mới trên bệ, sâu hơn những vạch cũ.'}
+];
+const tracesUpTo=d=>BEATS.filter(b=>b.d<=d);
+
+// ───────────────────────── Ngữ pháp vi sự kiện ─────────────────────────
+// Mỗi mục: id, câu, điều kiện. Giờ trong ngày đổi THẾ GIỚI, không đổi lời nói dành cho người chơi.
+const EV=[
+  // người ấy, khi có mặt ở bệ
+  ['k1','Người ấy đục một vạch, thổi bụi đá đi, rồi ngồi yên.',c=>c.k==='here'],
+  ['k2','Mũi đục trượt. Người ấy đặt lại, gõ chậm hơn.',c=>c.k==='here'],
+  ['k3','Người ấy dừng tay, xoay cổ tay mấy vòng.',c=>c.k==='here'],
+  ['k4','Người ấy mở cuốn sổ nhỏ, chấm một chấm mực, gấp lại.',c=>c.k==='here'],
+  ['k5','Người ấy đi tới miệng Giếng Trầm, cúi nhìn rất lâu, rồi quay về chỗ cũ.',c=>c.k==='here'],
+  ['k6','Người ấy lấy tay áo lau lớp sương đọng trên mặt bệ.',c=>c.k==='here'&&(c.w==='mist'||c.p==='dawn')],
+  ['k7','Người ấy ăn một nắm cơm, chậm, nhìn xuống thung.',c=>c.k==='here'&&c.p==='day'],
+  ['k8','Người ấy thắp ngọn đèn treo ở đầu bệ.',c=>c.k==='here'&&(c.p==='dusk'||c.p==='night')&&!c.lit],
+  ['k9','Người ấy ngủ gật một lúc, mũi đục vẫn trong tay.',c=>c.k==='here'&&c.p==='night'],
+  ['k10','Người ấy buộc lại quai nón.',c=>c.k==='here'],
+  ['k11','Người ấy uống một ngụm nước từ ống tre, súc miệng, nhổ sang bên.',c=>c.k==='here'],
+  ['k12','Người ấy ngâm nga một khúc gì đó, rất khẽ, rồi thôi.',c=>c.k==='here'&&c.d>=15&&c.d<36],
+  ['k13','Người ấy gõ lên mặt đá hai cái, nghe tiếng, rồi đục tiếp.',c=>c.k==='here'],
+  ['k14','Người ấy uống cạn chén trà đã nguội, úp chén lên bệ.',c=>c.k==='here'&&c.tea],
+  ['k15','Người ấy ngồi xoa hai bàn tay vào nhau cho ấm.',c=>c.k==='here'&&c.s==='đông'],
+  // khi trú mưa
+  ['h1','Trong hốc đá phía trên, tiếng đục vang trầm hơn thường ngày.',c=>c.k==='hollow'],
+  ['h2','Người ấy kéo vạt áo che phần vạch mới khắc cho khỏi ướt.',c=>c.k==='hollow'],
+  ['h3','Nước mưa chảy thành sợi dọc theo những vạch cũ trên bệ.',c=>c.w==='rain'],
+  // vắng
+  ['a1','Nón tre không động. Gió lật mép mảnh giấy dưới nón rồi thôi.',c=>c.k==='market'||c.k==='season'],
+  ['a2','Bệ đá không có tiếng đục. Nghe rõ cả tiếng nước dưới thung.',c=>c.k!=='here'&&c.k!=='hollow'],
+  // thế giới
+  ['w1','Một con sẻ đậu lên vành nón tre, mổ mổ, rồi bay.',c=>(c.k==='here'||c.k==='market')&&c.p!=='night'],
+  ['w2','Gió đổi hướng. Sương dồn lên phía cổng.',c=>c.w!=='rain'],
+  ['w3','Mặt trời lọt qua một khe mây, rọi xuống đúng bệ đá trong chốc lát.',c=>c.p==='day'&&c.w!=='rain'],
+  ['w4','Tiếng mõ gỗ rất xa, gõ ba tiếng rồi thôi.',c=>true],
+  ['w5','Một con thằn lằn bò lên chỗ đá ấm, nằm im.',c=>c.p==='day'&&c.w==='clear'&&c.s!=='đông'],
+  ['w6','Sao mọc dày trên đỉnh Tây Lĩnh.',c=>c.p==='night'&&c.w==='clear'],
+  ['w7','Ếch kêu dưới chân dốc, từng tràng một.',c=>c.p==='night'&&c.w==='rain'],
+  ['w8','Mưa ngớt. Đá bốc hơi nhẹ.',c=>c.w==='rain'],
+  ['w9','Mưa nặng hạt hơn.',c=>c.w==='rain'],
+  ['w10','Một chiếc lá khô lăn qua bệ.',c=>c.s==='thu'],
+  ['w11','Sương muối đọng trắng trên mép bệ.',c=>c.s==='đông'&&(c.p==='dawn'||c.p==='night')],
+  ['w12','Chim chích kêu ở bụi trúc dưới dốc.',c=>c.p==='dawn'],
+  ['w13','Dưới thung, ba mươi sáu ngọn đèn của thôn lần lượt sáng.',c=>c.p==='dusk'],
+  ['w14','Hắc Vụ trong Giếng Trầm thở lên một hơi, rồi lặng.',c=>true],
+  ['w15','Ngọn đèn đầu bệ cháy thấp, lửa đứng yên giữa gió.',c=>c.lit&&c.wick],
+  ['w16','Bóng mây trôi qua dốc, kéo theo một vệt tối dài.',c=>c.p==='day'],
+  ['w17','Chồi non nhú ở kẽ đá dưới chân bệ.',c=>c.s==='xuân'],
+  ['w18','Một đàn sếu bay ngang thung, kêu thưa.',c=>c.p!=='night'&&c.s!=='xuân'&&c.w!=='rain'],
+  ['w19','Có tiếng đá lở nhỏ ở phía trên, rồi im.',c=>c.w==='rain'||c.d%5===0],
+  ['w20','Mây hạ xuống thấp hơn bệ đá. Một lúc chỉ còn thấy mũi nón tre.',c=>c.w==='mist'],
+  ['w21','Gió thổi ngược từ thung lên, mang theo mùi khói bếp của thôn.',c=>c.p==='dusk'||c.p==='dawn'],
+  ['w22','Trăng ra khỏi mây, sáng đủ để thấy những vạch trên bệ.',c=>c.p==='night'&&c.w!=='rain'],
+  ['k16','Người ấy đổi tay cầm đục, gõ bằng tay trái một lúc.',c=>c.k==='here'&&c.d>=3],
+  ['k17','Người ấy nhặt một hòn sỏi trong giày ra, ném xuống dốc, nghe nó lăn.',c=>c.k==='here'],
+  ['k18','Người ấy nhìn ngọn đèn xanh ở cổng làng dưới xa một lúc.',c=>c.k==='here'&&(c.p==='dusk'||c.p==='night')],
+  ['k19','Người ấy xếp lại mấy hòn đá kê dưới chân bệ cho vững.',c=>c.k==='here'],
+  ['k20','Người ấy hà hơi vào mũi đục, lau vào vạt áo.',c=>c.k==='here'&&c.s==='đông'],
+  ['h4','Một con chim trú mưa chui vào hốc đá, đậu cạnh người ấy. Không ai đuổi nó.',c=>c.k==='hollow']
+];
+
+// Lời nói rất hiếm của người ấy: chỉ về đá, nước, thời tiết, việc của mình. Không bao giờ về người chơi.
+const SAY=[
+  ['s1','Đá hôm nay ướt. Đục êm.',c=>c.k==='here'&&(c.p==='dawn'||c.w==='mist')],
+  ['s2','Mưa này không lâu.',c=>c.k==='hollow'],
+  ['s3','Gió đổi rồi.',c=>c.k==='here'&&c.d>=12],
+  ['s4','Nấc thứ ba.',c=>c.k==='here'&&c.d>=10&&c.d<18],
+  ['s5','Nấc thứ tư.',c=>c.k==='here'&&c.d>=18&&c.d<33],
+  ['s6','Trà núi chát.',c=>c.k==='here'&&c.tea],
+  ['s7','Đá này cứng hơn đá dưới.',c=>c.k==='here']
+];
+
+// ───────────────────────── Âm thanh: chỉ tiếng động tự nhiên, không giai điệu ─────────────────────────
+let AC=null,windG=null,rainG=null;
+function audioInit(){
+  if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch{return;}
+  const len=AC.sampleRate*2,buf=AC.createBuffer(1,len,AC.sampleRate),ch=buf.getChannelData(0);let last=0;
+  for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;ch[i]=last*3.2;}
+  const mk=(freq,q)=>{const s=AC.createBufferSource();s.buffer=buf;s.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=freq;f.Q.value=q;const g=AC.createGain();g.gain.value=0;s.connect(f);f.connect(g);g.connect(AC.destination);s.start();return g;};
+  windG=mk(420,.6);rainG=mk(2400,.3);
+}
+function setAmbience(){
+  if(!AC)return;const on=S.sound&&!S.plain;const c=ctx();
+  windG.gain.setTargetAtTime(on?(c.w==='rain'?.05:.09):0,AC.currentTime,1.2);
+  rainG.gain.setTargetAtTime(on&&c.w==='rain'?.07:0,AC.currentTime,1.2);
+}
+function chisel(){
+  if(!AC||!S.sound||S.plain)return;
+  const t=AC.currentTime,n=AC.createBufferSource(),b=AC.createBuffer(1,AC.sampleRate*.08,AC.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,6);
+  n.buffer=b;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=2600+Math.random()*900;f.Q.value=5;
+  const g=AC.createGain();g.gain.value=.22;n.connect(f);f.connect(g);g.connect(AC.destination);n.start(t);
+}
+
+// ───────────────────────── Ngữ cảnh hiện tại ─────────────────────────
+function ctx(){const d=dayIdx(),h=hourNow();return {d,h,p:phase(h),w:weather(d),k:keeperState(d),s:season(d),
+  tea:S.gest.tea===d,wick:!!S.gest.wick,lit:false};}
+
+// ───────────────────────── Vẽ cảnh ─────────────────────────
+const $=id=>document.getElementById(id);
+function paint(){
+  document.body.classList.toggle('plain',!!S.plain);
+  const c=ctx(),bg=$('bg'),tint=$('tint');
+  const F={dawn:'brightness(.95) saturate(.9) sepia(.25) hue-rotate(-12deg)',day:'brightness(1.12) saturate(1) contrast(1.02)',dusk:'brightness(.85) sepia(.45) saturate(1.2) hue-rotate(-18deg)',night:'brightness(.55) saturate(.8)'};
+  const T={dawn:'linear-gradient(to bottom,rgba(255,200,150,.10),transparent 50%)',day:'linear-gradient(to bottom,rgba(255,255,240,.06),transparent)',dusk:'linear-gradient(to bottom,rgba(255,140,60,.16),rgba(40,10,30,.18))',night:'linear-gradient(to bottom,rgba(0,8,30,.35),rgba(0,0,0,.25))'};
+  bg.style.filter=F[c.p]+(c.w==='rain'?' brightness(.8) saturate(.75)':'');tint.style.background=T[c.p];
+  $('mist').style.opacity=c.w==='mist'?1:c.w==='rain'?.6:.35;$('rain').style.opacity=c.w==='rain'?1:0;
+  const k=$('keeper');k.style.opacity=c.k==='here'?1:c.k==='hollow'?.35:0;k.classList.toggle('carve',c.k==='here'&&seated);
+  $('hat').classList.toggle('on',c.k==='market'||c.k==='season');
+  $('cup').classList.toggle('on',S.gest.tea!==undefined&&dayIdx()-S.gest.tea<=1);
+  $('slip').classList.toggle('on',!!S.slip);
+  $('lamp').classList.toggle('on',c.k==='here'&&(c.p==='dusk'||c.p==='night'));
+  const st=$('stele');st.style.filter=c.s==='đông'&&(c.p==='dawn'||c.p==='night')?'brightness(.9) contrast(1.05) saturate(.6)':'brightness(.85) contrast(1.05)';
+  drawMarks(c.d);
+  $('player').classList.toggle('on',seated);
+  $('player').src='../../assets/cinematic/'+(['teal','ink','amber'][Math.floor(R('look')*3)])+'-meditate.webp';
+  $('where').textContent='Bậc đá thứ tư · Tây Lĩnh · mùa '+c.s;
+  setAmbience();devPaint();
+}
+function drawMarks(d){
+  const n=marks(d),svg=$('marks');let out='';
+  // Các vạch xếp thành hàng trên mặt bệ; chỉ thấy được sự dày lên, không có con số.
+  const shown=Math.min(n-300,220);
+  for(let i=0;i<shown;i++){
+    const row=Math.floor(i/22),col=i%22;const x=118+col*5.2+(row%2)*1.5,y=250+row*15;
+    if(y>420)break;const recent=i>=shown-(d+1);
+    out+=`<line x1="${x}" y1="${y}" x2="${x+.6}" y2="${y+9}" stroke="${recent?'#e9dcb8':'#cbbd98'}" stroke-opacity="${recent?.75:.38}" stroke-width="1.3"/>`;
+  }
+  svg.innerHTML=out;
+}
+
+// ───────────────────────── Giao diện thẻ ─────────────────────────
+let seated=null; // {mode,label,planned,start,hiddenMs,hiddenAt,events:[],bell:false,nextAt}
+function say(html){$('say').innerHTML=html;}
+function ui(html){$('ui').innerHTML=html;}
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+function prologue(){
+  say('Lưng chừng dốc Tây Lĩnh, dưới Cổng Huyền Độ, có một bệ đá.\nNgười dưới thôn bảo có người ngồi đó khắc mỗi ngày một vạch, đã nhiều năm. Không ai biết khắc để làm gì.');
+  ui('<div class="row"><button class="btn main" data-a="climb">Lên dốc</button></div>');
+}
+function arrive(){
+  const c=ctx(),first=!S.visits.length,lastVisit=S.visits.at(-1);
+  if(!S.visits.length||S.visits.at(-1).d!==c.d)S.visits.push({d:c.d,at:Date.now()});save();
+  const lines=[];
+  if(c.k==='here')lines.push(first?'Bệ đá thứ tư. Người áo tro đang đục thêm một vạch lên mặt bệ, cạnh hàng trăm vạch giống hệt. Nón tre đặt bên chân.':'Người áo tro đang đục.');
+  else if(c.k==='hollow')lines.push('Mưa. Người ấy ngồi trong hốc đá phía trên, đục vào vách hốc thay vì mặt bệ.');
+  else if(c.k==='market')lines.push('Bệ đá vắng. Nón tre úp trên mặt bệ, dưới nón là mảnh giấy gấp đôi, nét chữ gầy và nghiêng: “Xuống chợ. Chiều về.”');
+  else lines.push('Bệ đá vắng. Nón tre úp trên mặt bệ. Dưới nón có mảnh giấy: “Xuống núi. Mùa sau.” Vạch mới nhất trên bệ đã mờ rêu.');
+  // Dấu vết của biến cố đã qua kể từ lần lên trước. Không nói gì về việc người chơi vắng.
+  if(!first&&lastVisit){const fresh=BEATS.filter(b=>b.d>lastVisit.d&&b.d<=c.d&&!(b.id==='xuong'&&c.k==='season'));if(fresh.length)lines.push(fresh.at(-1).trace);}
+  if(S.gest.wick&&c.k==='here'&&(c.p==='dusk'||c.p==='night'))lines.push('Ngọn đèn đầu bệ đã thắp, bấc ba sợi.');
+  if(S.slip)lines.push('Mảnh giấy của ngươi vẫn nằm dưới hòn sỏi.');
+  if(c.k==='here'||c.k==='market')lines.push(first?'Bên kia bệ còn một chỗ trống.':'');
+  else if(c.k==='hollow')lines.push('Chỗ trống bên bệ ướt nước mưa, nhưng vẫn ngồi được.');
+  say(lines.filter(Boolean).join('\n')+(first?'\n<span class="small">Ngồi làm một việc: ngươi làm việc thật của mình ngoài đời, ở đây có người ngồi cùng. Chỉ ngồi: không cần làm gì.</span>':''));
+  menu();
+}
+function menu(){
+  const c=ctx(),b=[];
+  b.push('<button class="btn main" data-a="work">Ngồi làm một việc</button>');
+  b.push('<button class="btn" data-a="sit">Chỉ ngồi</button>');
+  if(c.k==='here'&&S.gest.tea!==c.d)b.push('<button class="btn ghost" data-a="tea">Rót trà mang lên</button>');
+  if(c.k==='here'&&!S.gest.wick&&c.d>=3)b.push('<button class="btn ghost" data-a="wick">Đưa cuộn bấc ba sợi</button>');
+  if(c.k==='here'&&!S.gest.lift&&c.d>=5&&c.d<33)b.push('<button class="btn ghost" data-a="lift">Giúp nâng phiến đá lệch</button>');
+  if(bookShown(c.d))b.push('<button class="btn ghost" data-a="book">Nhìn cuốn sổ trên bệ</button>');
+  if(S.slip)b.push('<button class="btn ghost" data-a="slipview">Xem mảnh giấy</button>');
+  b.push('<button class="btn ghost" data-a="leave">Đi tiếp</button>');
+  ui('<div class="row">'+b.join('')+'</div>');
+}
+function workForm(){
+  say('Ngươi mang theo việc gì? Không bắt buộc. Chỉ ngươi thấy dòng này.');
+  ui(`<div style="margin-bottom:10px"><input type="text" id="lbl" maxlength="80" placeholder="ví dụ: đọc chương 4"></div>
+  <div class="row" style="margin-bottom:12px" id="durs">${[10,25,45,60].map(m=>`<button class="chip" data-m="${m}" aria-pressed="${m===25}">${m} phút</button>`).join('')}<button class="chip" data-m="0" aria-pressed="false">Không đặt giờ</button></div>
+  <div class="row"><button class="btn main" data-a="sitdown">Ngồi xuống</button><button class="btn ghost" data-a="back">Thôi</button></div>`);
+  $('durs').onclick=e=>{const t=e.target.closest('.chip');if(!t)return;for(const x of $('durs').children)x.setAttribute('aria-pressed',x===t);};
+  setTimeout(()=>$('lbl')?.focus(),50);
+}
+function sitDown(mode){
+  audioInit();if(AC&&AC.state==='suspended')AC.resume();
+  let label='',planned=0;
+  if(mode==='work'){label=($('lbl')?.value||'').trim().slice(0,80);planned=Number(document.querySelector('#durs [aria-pressed=true]')?.dataset.m||0);}
+  seated={mode:S.plain?'plain':mode,label,planned,start:Date.now(),hiddenMs:0,hiddenAt:document.hidden?Date.now():null,events:[],bell:false,nextAt:0,said:null};
+  seated.nextAt=nextGap(true);
+  $('card').classList.add('dim');$('timer').hidden=false;
+  if(S.plain){say(mode==='work'?'Bế quan · '+(label?esc(label)+' · ':'')+(planned?planned+' phút':'không đặt giờ'):'Bế quan');}
+  else say(mode==='work'?'Ngươi ngồi xuống phía bên kia bệ.'+(label?'\n<span class="small">'+esc(label)+'</span>':''):'Ngươi ngồi xuống. Không mang theo việc gì.');
+  ui('<div class="row"><button class="btn" data-a="stand">'+(S.plain?'Kết thúc phiên':'Đứng dậy')+'</button><button class="btn ghost" data-a="hidet">Ẩn/hiện đồng hồ</button></div>');
+  paint();tick();
+}
+const simMs=()=>seated?(Date.now()-seated.start)*S.speed:0;
+function nextGap(first){const base=first?50e3:110e3+Math.random()*190e3;return (seated?simMs():0)+base;}
+function pickEvent(c){
+  const recent=new Set([...S.usedEv.slice(-26),...seated.events.map(e=>e.id)]);
+  let pool=EV.filter(([id,,f])=>f(c)&&!recent.has(id));
+  if(!pool.length)pool=EV.filter(([id,,f])=>f(c)&&!seated.events.some(e=>e.id===id));
+  if(!pool.length)return null;
+  const [id,text]=pool[Math.floor(Math.random()*pool.length)];return {id,text};
+}
+let liveTimer=null;
+function showLive(t){const l=$('live');l.textContent=t;l.classList.add('on');clearTimeout(liveTimer);liveTimer=setTimeout(()=>l.classList.remove('on'),9000);}
+function tick(){
+  if(!seated)return;
+  const ms=simMs(),min=ms/6e4,c=ctx();
+  const mm=Math.floor(min),ss=Math.floor((ms/1000)%60);
+  $('timer').textContent=String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0')+(seated.planned?' / '+seated.planned+':00':'');
+  if(!S.plain){
+    if(ms>=seated.nextAt){
+      const ev=pickEvent({...c,lit:seated.events.some(e=>e.id==='k8')});
+      if(ev){seated.events.push({...ev,min:Math.max(1,Math.round(min))});if(!document.hidden)showLive(ev.text);if(ev.id.startsWith('k')||ev.id.startsWith('h'))chisel();}
+      seated.nextAt=nextGap(false);
+    }
+    if(c.k==='here'&&Math.random()<.012*Math.min(S.speed,5))chisel();
+    // Rất hiếm khi người ấy nói một câu, chỉ khi có mặt; tối đa một câu mỗi lần ngồi.
+    if(!seated.said&&min>6&&(c.k==='here'||c.k==='hollow')&&Math.random()<.0009*S.speed){
+      const pool=SAY.filter(([id,,f])=>f(c)&&!S.said.includes(id));
+      if(pool.length){const [id,t]=pool[Math.floor(Math.random()*pool.length)];seated.said={id,text:t,min:Math.round(min)};seated.events.push({id:'say:'+id,text:'Người ấy nói, không nhìn lên: “'+t+'”',min:Math.round(min)});if(!document.hidden)showLive('“'+t+'”');}
+    }
+  }
+  if(seated.planned&&!seated.bell&&min>=seated.planned){
+    seated.bell=true;
+    const t=S.plain?'Hết giờ Bế quan.':'Một hồi chuông xa vọng lên từ thung. Đã hết khoảng thời gian ngươi định.';
+    if(!S.plain)seated.events.push({id:'bell',text:'Một hồi chuông xa vọng lên từ thung.',min:seated.planned});
+    showLive(t);if(document.hidden)document.title='· Hết giờ · Bậc đá thứ tư';
+  }
+  setTimeout(tick,1000);
+}
+document.addEventListener('visibilitychange',()=>{
+  if(!seated)return;
+  if(document.hidden)seated.hiddenAt=Date.now();
+  else{if(seated.hiddenAt){seated.hiddenMs+=Date.now()-seated.hiddenAt;seated.hiddenAt=null;}document.title='Bậc đá thứ tư · Nguyên mẫu GR01';}
+});
+function stand(){
+  const s=seated;if(!s)return;
+  if(s.hiddenAt){s.hiddenMs+=Date.now()-s.hiddenAt;s.hiddenAt=null;}
+  const ms=simMs(),min=Math.max(0,Math.round(ms/6e4)),c=ctx();
+  seated=null;$('card').classList.remove('dim');$('timer').hidden=true;$('live').classList.remove('on');
+  const rec={day:c.d,hour:Math.round(c.h*10)/10,mode:s.mode,label:s.label?'(có)':'',planned:s.planned,simMin:min,realSec:Math.round((Date.now()-s.start)/1000),hiddenSec:Math.round(s.hiddenMs/1000),events:s.events.map(e=>e.id),readSec:null,at:Date.now()};
+  S.sessions.push(rec);for(const e of s.events)S.usedEv.push(e.id);S.usedEv=S.usedEv.slice(-60);if(s.said)S.said.push(s.said.id);save();
+  paint();
+  const shownAt=Date.now(),idx=S.sessions.length-1;
+  if(s.mode==='plain'){
+    // Tham chiếu: kiểu thông báo của Bế quan hiện hành.
+    const exp=Math.min(25,min)+Math.max(0,Math.min(35,min-25))*.5,qi=Math.min(16,Math.floor(min/5));
+    say('Hoàn thành phiên Bế quan · '+min+' phút\n+'+Math.round(exp)+' EXP · +'+qi+' linh lực');
+  }else{
+    // "Trong lúc ngươi ngồi": tối đa 4 dòng, theo phút. Không khen, không chấm, không thưởng.
+    let ev=s.events.slice();
+    if(ev.length>4){const keep=[ev[0],...ev.filter(e=>e.id.startsWith('say:')||e.id==='bell'),ev.at(-1)];const mid=ev.filter(e=>!keep.includes(e));while(keep.length<4&&mid.length)keep.splice(1,0,mid.splice(Math.floor(Math.random()*mid.length),1)[0]);ev=[...new Set(keep)].sort((a,b)=>a.min-b.min).slice(0,4);}
+    const lines=ev.map(e=>'<span class="small">phút '+e.min+'</span> · '+esc(e.text));
+    const shadow=min<3?'Ngươi ngồi chưa lâu. Bóng trên bệ chưa kịp dịch.':min<20?'Bóng nón tre dịch sang chừng một đốt ngón tay.':min<50?'Bóng nón tre dịch sang chừng hai đốt ngón tay.':'Bóng đã đổi hẳn phía. Ngươi ngồi lâu rồi.';
+    say('<b>Trong lúc ngươi ngồi</b>\n'+(lines.length?lines.join('\n'):'<span class="small">Không có gì xảy ra. Chỉ có gió.</span>')+'\n\n'+shadow);
+  }
+  ui('<div class="row"><button class="btn" data-a="after">'+(s.mode==='plain'?'Đóng':'Tiếp')+'</button></div>');
+  $('ui').dataset.read=idx;$('ui').dataset.shown=shownAt;
+}
+function after(){
+  const i=$('ui').dataset.read;if(i!==undefined&&S.sessions[i]&&S.sessions[i].readSec===null){S.sessions[i].readSec=Math.round((Date.now()-Number($('ui').dataset.shown))/1000);save();}
+  if(S.plain){arrive();return;}
+  say('Trước khi đi, ngươi có muốn để lại một mảnh giấy dưới hòn sỏi không? Chỉ ngươi đọc. Lần sau nó vẫn ở đó, cho tới khi ngươi lấy đi.');
+  ui(`<div style="margin-bottom:10px"><input type="text" id="sliptext" maxlength="160" placeholder="${S.slip?'mảnh giấy cũ sẽ được thay':'không bắt buộc'}"></div><div class="row"><button class="btn" data-a="slipsave">Để lại</button><button class="btn ghost" data-a="slipskip">Không</button></div>`);
+}
+function gesture(kind){
+  const c=ctx();
+  if(kind==='tea'){S.gest.tea=c.d;say('Ngươi rót một chén trà từ ấm mang theo, đặt lên bệ cạnh tay người ấy.\nNgười ấy liếc nhìn chén trà, gật đầu một cái, rồi đục tiếp.');}
+  if(kind==='wick'){S.gest.wick=c.d;say('Ngươi đưa cuộn bấc ba sợi buộc lạt tre.\nNgười ấy cầm lên, lật qua lật lại, ngửi mùi dầu.\n“Ba sợi.”\nNgười ấy buộc cuộn bấc vào móc đèn đầu bệ, không nói gì thêm.');}
+  if(kind==='lift'){S.gest.lift=c.d;say('Phiến đá thứ bảy của bậc dưới bị lệch, một góc lún xuống bùn. Người ấy đang tì vai vào thanh gỗ bẩy.\nNgươi đặt tay vào cùng.\nHai người bẩy ba lần. Lần thứ ba, phiến đá trượt về chỗ cũ, khít như chưa từng lệch.\nNgười ấy gõ lên mặt đá hai cái, nghe tiếng, rồi gật.');}
+  save();paint();ui('<div class="row"><button class="btn" data-a="back">Tiếp</button></div>');
+}
+function showBook(){
+  const d=dayIdx(),wrap=$('dots');let h='';
+  for(let i=d-83;i<=d;i++){const st=i<0?(R('pre',i)<.18?'e':'d'):keeperState(i);const dot=st==='season'||st==='e'?'e':(st==='market'&&R('mk',i)<.5)?'e':'d';h+='<i class="'+dot+'"></i>';}
+  wrap.innerHTML=h;$('book').classList.add('open');
+}
+function leave(){say('Ngươi đi tiếp lên dốc.\n<span class="small">(Nguyên mẫu dừng ở đây. Bấm để quay lại bệ đá.)</span>');ui('<div class="row"><button class="btn" data-a="back">Quay lại bệ đá</button></div>');}
+
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+  ({climb:arrive,work:workForm,sit:()=>sitDown('sit'),sitdown:()=>sitDown('work'),back:arrive,stand,after,
+    hidet:()=>{$('timer').hidden=!$('timer').hidden;},
+    tea:()=>gesture('tea'),wick:()=>gesture('wick'),lift:()=>gesture('lift'),book:showBook,leave,
+    slipsave:()=>{const t=($('sliptext')?.value||'').trim().slice(0,160);if(t){S.slip={text:t,day:dayIdx()};save();}arrive();paint();},
+    slipskip:arrive,
+    slipview:()=>{say('Mảnh giấy dưới hòn sỏi, chữ của ngươi:\n<q>'+esc(S.slip.text)+'</q>');ui('<div class="row"><button class="btn" data-a="back">Để yên</button><button class="btn ghost" data-a="sliptake">Lấy lại</button></div>');},
+    sliptake:()=>{S.slip=null;save();paint();arrive();}
+  })[a]?.();
+});
+$('bookclose').onclick=()=>$('book').classList.remove('open');
+$('snd').onclick=()=>{S.sound=!S.sound;audioInit();if(AC&&AC.state==='suspended')AC.resume();$('snd').textContent='Âm thanh: '+(S.sound?'bật':'tắt');save();setAmbience();};
+$('snd').textContent='Âm thanh: '+(S.sound?'bật':'tắt');
+
+// ───────────────────────── Bảng thử nghiệm ─────────────────────────
+$('devbtn').onclick=()=>$('dev').classList.toggle('open');
+function devPaint(){
+  const c=ctx();
+  $('devclock').innerHTML='Ngày thứ <b>'+c.d+'</b> kể từ lần đầu · '+todayStr(simDate())+' · '+c.p+' · thời tiết '+c.w+' · người ấy: '+c.k+' · giếng nấc '+well(c.d)+' · mùa '+c.s;
+  $('hoursel').value=S.hour??'';$('speedsel').value=String(S.speed);$('plainchk').checked=!!S.plain;
+  const ss=S.sessions.slice(-8).map(s=>`n${s.day} ${s.mode} ${s.simMin}′ ẩn ${s.hiddenSec}s/${s.realSec}s đọc ${s.readSec??'-'}s`).join('\n');
+  $('devlog').textContent=(ss||'Chưa có phiên nào.')+'\nSố ngày đã lên: '+new Set(S.visits.map(v=>v.d)).size;
+}
+$('dev').addEventListener('click',e=>{
+  const j=e.target.dataset.jump,g=e.target.dataset.goto;
+  if(j||g){if(seated)return;if(j)S.offset+=Number(j);else S.offset+=Number(g)-dayIdx();save();paint();arrive();}
+});
+$('hoursel').onchange=e=>{S.hour=e.target.value===''?null:e.target.value;save();paint();};
+$('speedsel').onchange=e=>{if(seated)return devPaint();S.speed=Number(e.target.value);save();};
+$('plainchk').onchange=e=>{if(seated){e.target.checked=!!S.plain;return;}S.plain=e.target.checked;save();paint();arrive();};
+$('export').onclick=()=>{const b=new Blob([JSON.stringify({key:KEY,exported:new Date().toISOString(),sessions:S.sessions,visits:S.visits,gestures:S.gest,slip:S.slip?'(có, không xuất nội dung)':null},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='gr01-bacda-thu-nghiem.json';a.click();};
+$('reset').onclick=()=>{if(seated)return;localStorage.removeItem(KEY);S=fresh();save();paint();prologue();};
+
+// Cảnh luôn nằm trên thẻ chữ, dù thẻ cao hay thấp.
+const fit=()=>{const card=$('card');$('scene').style.bottom=(card.offsetHeight+innerHeight*.035+14)+'px';};
+new ResizeObserver(fit).observe($('card'));addEventListener('resize',fit);
+paint();if(S.visits.length)arrive();else prologue();
+setInterval(()=>{if(!seated)paint();},60000);
+</script>
+</body>
+</html>
