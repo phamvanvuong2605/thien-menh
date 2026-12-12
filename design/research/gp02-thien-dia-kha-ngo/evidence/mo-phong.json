@@ -1,0 +1,272 @@
+{
+ "moHinh": {
+  "ghiChu": "Khoảng chờ người chơi tự đếm có sai số tỉ lệ w × độ dài khoảng (thuộc tính vô hướng của cảm nhận thời gian); thêm rung tay σ = 40 ms mỗi lần chạm. w thật của người chơi CHƯA đo.",
+  "w": [
+   0.03,
+   0.06,
+   0.1,
+   0.15
+  ],
+  "sigmaMotor": 0.04,
+  "lanThu": 1500
+ },
+ "M1_canhGio": {
+  "w=0.03": {
+   "gr02": {
+    "k2": 1,
+    "k3": 0.994,
+    "n": 1500
+   },
+   "C_truongSong": {
+    "k2": 0.743,
+    "k3": 0.277,
+    "n": 300
+   },
+   "A_hoaTieng": {
+    "k2": 0.977,
+    "k3": 0.807,
+    "n": 300
+   },
+   "master_noi": {
+    "k2": 1,
+    "k3": 0.75,
+    "n": 300
+   },
+   "A_bamGiot": {
+    "k2": 0.94,
+    "k3": 0.77,
+    "n": 300
+   }
+  },
+  "w=0.06": {
+   "gr02": {
+    "k2": 0.975,
+    "k3": 0.857,
+    "n": 1500
+   },
+   "C_truongSong": {
+    "k2": 0.673,
+    "k3": 0.227,
+    "n": 300
+   },
+   "A_hoaTieng": {
+    "k2": 0.96,
+    "k3": 0.667,
+    "n": 300
+   },
+   "master_noi": {
+    "k2": 1,
+    "k3": 0.657,
+    "n": 300
+   },
+   "A_bamGiot": {
+    "k2": 0.927,
+    "k3": 0.733,
+    "n": 300
+   }
+  },
+  "w=0.1": {
+   "gr02": {
+    "k2": 0.89,
+    "k3": 0.541,
+    "n": 1500
+   },
+   "C_truongSong": {
+    "k2": 0.647,
+    "k3": 0.133,
+    "n": 300
+   },
+   "A_hoaTieng": {
+    "k2": 0.91,
+    "k3": 0.513,
+    "n": 300
+   },
+   "master_noi": {
+    "k2": 0.987,
+    "k3": 0.61,
+    "n": 300
+   },
+   "A_bamGiot": {
+    "k2": 0.953,
+    "k3": 0.703,
+    "n": 300
+   }
+  },
+  "w=0.15": {
+   "gr02": {
+    "k2": 0.747,
+    "k3": 0.306,
+    "n": 1500
+   },
+   "C_truongSong": {
+    "k2": 0.537,
+    "k3": 0.103,
+    "n": 300
+   },
+   "A_hoaTieng": {
+    "k2": 0.85,
+    "k3": 0.39,
+    "n": 300
+   },
+   "master_noi": {
+    "k2": 0.957,
+    "k3": 0.42,
+    "n": 300
+   },
+   "A_bamGiot": {
+    "k2": 0.92,
+    "k3": 0.653,
+    "n": 300
+   }
+  },
+  "B_xepDa": "Không có thao tác theo thời gian: kết quả của một thế đặt là tất định (xem M2)."
+ },
+ "M2_loiGiai": {
+  "gr02": {
+   "boBaHop": {
+    "VT1+VT2+VT3": 1
+   },
+   "ghiChu": "Số cách (thứ tự × khoảng) cho mỗi bộ ba. Một bộ ba = một trình tự duy nhất sai khác bởi phép dời thời gian."
+  },
+  "B_xepDa": {
+   "the": 15120,
+   "k2": 1870,
+   "k3": 511,
+   "thinh3": 244,
+   "k4": 116,
+   "tachVan": 607,
+   "lacNhiDoi": 1138,
+   "conHopSau40": 1719,
+   "nut": 2252,
+   "tiLe": {
+    "k2": 0.124,
+    "k3": 0.034,
+    "thinh3": 0.016
+   },
+   "soBoHop3KhacNhau": 49,
+   "boHop3": {
+    "GOC+LUNG+VAN": 88,
+    "BAC+SOI+TAIMEO": 88,
+    "LUNG+MAT+VAN": 64,
+    "BAC+MAT+VAN": 47,
+    "BAC+LUNG+MAT": 47,
+    "GOC+MAT+TAIMEO": 36,
+    "GOC+MAT+SOI+TAIMEO": 30,
+    "GOC+SOI+TAIMEO+VAN": 30,
+    "MAT+SOI+TAIMEO": 30,
+    "GOC+LUNG+SOI+TAIMEO": 30,
+    "BAC+GOC+MAT": 22,
+    "BAC+LUNG+VAN": 14
+   },
+   "viDuTheDat": {
+    "LUNG+MAT+VAN": {
+     "LUNG": 2,
+     "MAT": 4,
+     "GOC": 3,
+     "BAC": 5,
+     "VAN": 6
+    },
+    "GOC+MAT+SOI+TAIMEO": {
+     "LUNG": 2,
+     "MAT": 4,
+     "GOC": 3,
+     "BAC": 5,
+     "VAN": 6
+    },
+    "GOC+SOI+TAIMEO": {
+     "LUNG": 2,
+     "MAT": 4,
+     "GOC": 3,
+     "BAC": 5,
+     "VAN": 6
+    },
+    "GOC+SOI+TAIMEO+VAN": {
+     "LUNG": 2,
+     "MAT": 6,
+     "GOC": 3,
+     "BAC": 5,
+     "VAN": 4
+    },
+    "GOC+LUNG+VAN": {
+     "LUNG": 2,
+     "MAT": 6,
+     "GOC": 3,
+     "BAC": 5,
+     "VAN": 4
+    },
+    "BAC+SOI+TAIMEO": {
+     "LUNG": 2,
+     "MAT": 6,
+     "GOC": 5,
+     "BAC": 3,
+     "VAN": 4
+    }
+   }
+  }
+ },
+ "M3_bamBua": {
+  "ghiChu": "Tỉ lệ lượt 60 giây bấm ngẫu nhiên (mỗi giây trung bình `rate` lần, phiến ngẫu nhiên) tạo được hợp ≥ 3 tiếng; hop3Tron = hợp ≥ 3 mà mọi tiếng đều trọn (mở Đèn tai). GR02 không có khái niệm trọn/mờ khi lời khẽ.",
+  "gr02": {
+   "r1": {
+    "hop3": 0.24
+   },
+   "r2": {
+    "hop3": 0.905
+   }
+  },
+  "A_hoaTieng": {
+   "r1": {
+    "hop3": 0.45,
+    "hop3Tron": 0
+   },
+   "r2": {
+    "hop3": 0.92,
+    "hop3Tron": 0
+   }
+  },
+  "C_truongSong": {
+   "r1": {
+    "hop3": 0.165,
+    "hop3Tron": 0
+   },
+   "r2": {
+    "hop3": 0.655,
+    "hop3Tron": 0
+   }
+  },
+  "master": {
+   "r1": {
+    "hop3": 0.85,
+    "hop3Tron": 0.01
+   },
+   "r2": {
+    "hop3": 1,
+    "hop3Tron": 0
+   }
+  },
+  "catBo_master_r1": {
+   "khongDay": {
+    "hop3": 0.81,
+    "hop3Tron": 0.73
+   },
+   "khongHoa": {
+    "hop3": 0.755,
+    "hop3Tron": 0.01
+   },
+   "khongChuyen": {
+    "hop3": 0.59,
+    "hop3Tron": 0.01
+   },
+   "link1": {
+    "hop3": 0.325,
+    "hop3Tron": 0.01
+   }
+  },
+  "B_xepDa": "Xem M2.tiLe.k3: tỉ lệ thế đặt ngẫu nhiên cho hợp ≥ 3."
+ },
+ "M4_tatDinh": {
+  "lan1": "7160f246aa20a62065baefa99767e049ac3134cd",
+  "lan2": "7160f246aa20a62065baefa99767e049ac3134cd",
+  "trung": true
+ }
+}

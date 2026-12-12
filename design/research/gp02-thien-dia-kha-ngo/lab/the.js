@@ -75,6 +75,7 @@ export function npcReact(W,evs,now){
       const players=e.pp,near=e.stones.some(id=>W.stones[id]&&W.stones[id].slot<=6);
       const mine=e.stones.every(id=>id==='SOI'||id==='TAIMEO');
       if(mine){N.ln.laughs++;out.push({who:'LacNhi',act:'cuoi',t:e.t});}
+      else if(players&&near&&e.kind!=='thinh')out.push({who:'LacNhi',act:'nhanMat',t:e.t}); // tiếng đục: cô bé nhăn mặt
       else if(players&&near&&!N.ln.learned){N.ln.learned=true;out.push({who:'LacNhi',act:'quayNhin',t:e.t});}
       else if(players&&e.k>=2&&W.stones[e.stones[0]]?.slot<=8)out.push({who:'LacNhi',act:'nghieng',t:e.t});
       if(players&&e.kind!=='thinh'&&e.k>=4){N.tt.pauseUntil=Math.max(N.tt.pauseUntil,e.t+4);out.push({who:'ThachTam',act:'dungTay',t:e.t});}

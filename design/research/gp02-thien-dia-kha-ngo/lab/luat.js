@@ -11,6 +11,8 @@
 //            một tiếng độ lớn s lọt vào những phiến cách nó d hốc với độ lớn s − d (nếu > 0).
 //            Lời khẽ (s=1) chỉ vào phiến được nói vào. Một tiếng về lẻ (s=1) chỉ để nghe, không lọt vào phiến nào.
 //            Một lần hợp k ≥ 2 đủ lớn để lọt sang phiến bên cạnh: tiếng được CHUYỀN.
+//  L-Đầy [SUY RA từ L2 "tiếng to thì đá giữ được càng ít"]: một phiến đang giữ một tiếng mà nhận thêm tiếng khác
+//            thì mọi tiếng trong nó đều về mờ. Lời trọn đòi hỏi mỗi phiến chỉ giữ một điều một lúc.
 //  Gộp      Hai tiếng vào cùng một phiến ở cùng một khoảnh khắc là một tiếng (độ lớn cộng lại). Nhờ vậy số tiếng bị chặn trên.
 //
 // Bất biến: D nhỏ nhất > τ + LOOKAHEAD, nên một nhóm đã chốt không thể có thêm thành viên đến muộn.
@@ -20,7 +22,7 @@ const EPS=1e-6;
 export const fidelityOf=(r,cracked,hard)=>hard||cracked||r>=3?'coc':r===2?'mo':'tron';
 
 export function createWorld(cfg){
-  const W={t:0,tau:cfg.tau??TAU,link:cfg.link??LINK,relay:cfg.relay!==false,nSlots:cfg.slots,
+  const W={t:0,tau:cfg.tau??TAU,link:cfg.link??LINK,relay:cfg.relay!==false,day:cfg.day!==false,nSlots:cfg.slots,
     stones:{},slotOf:Array(cfg.slots).fill(null),sends:[],events:[],nextId:1,
     drips:(cfg.drips||[]).map(d=>({...d,next:d.phase})),
     mist:new Set(cfg.mist||[]),mistClear:{},denTai:-1,hooks:{}};
@@ -46,6 +48,8 @@ function enter(W,id,r,t,src,away=0,hard=false,pp=false){
   if(!same)W.sends.push(rec);
   if(rec.r>=3&&!s.cracked&&!rec.strained){rec.strained=true;strain(W,id,t,away);}
   rec.fid=fidelityOf(rec.r,s.cracked,rec.hard);
+  if(W.day){const others=W.sends.filter(x=>x!==rec&&x.stone===id&&x.state==='held'&&x.group===null);
+    if(others.length){for(const x of [rec,...others])if(x.fid==='tron'){x.fid='mo';x.day=true;}}}
   return rec;
 }
 // Phiến chịu tiếng quá lớn: phiến vân tách theo vân thành hai mảnh cùng D (L1); phiến thường nứt vĩnh viễn.
@@ -101,7 +105,7 @@ export function hoaTieng(W,tInput,{before=.12,after=.55}={}){
 // Gọi đều đặn với thời điểm hiện tại. Trả về các sự kiện mới:
 //  giot · return{send} · converge{k,t,spread,members,stones,kind} · near · lan{got} · tach · nut · nuot · denTai · sangSuong
 export function step(W,now){
-  const from=W.events.length;
+  const from=W._seen??0; // trả cả những sự kiện sinh ra giữa hai lần step (lời nói, dời đá, nứt do khiếu)
   // 0. giọt nước rơi đúng chu kỳ
   for(const d of W.drips){while(d.next<=now+EPS){const t=d.next;d.next+=d.period;
     const id=W.slotOf[d.slot];W.events.push({type:'giot',drip:d.id,slot:d.slot,t,stone:id});
@@ -143,7 +147,7 @@ export function step(W,now){
   // 2. phát những tiếng đến hạn
   for(const r of W.sends)if(r.state==='held'&&now+EPS>=r.tReturn){r.state='returned';
     W.events.push({type:'return',send:r,t:r.tReturn,stone:r.stone,muted:inMist(W,W.stones[r.stone].slot,r.tReturn)});}
-  W.t=now;
+  W.t=now;W._seen=W.events.length;
   return W.events.slice(from);
 }
 // Nhóm liên thông theo khoảng cách hốc ≤ LINK, xuất phát từ `first`.

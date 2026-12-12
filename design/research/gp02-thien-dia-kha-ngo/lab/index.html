@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hợp Hưởng Master Lab · GP02</title><link rel="stylesheet" href="../../gr02-vertical-slice/labs/shared/lab.css">
+<style>
+header select{min-height:32px}
+.nghe{position:absolute;left:16px;bottom:16px;width:76px;height:76px;border-radius:50%;border:1px solid #2a3b44;background:rgba(16,28,34,.8);color:#f5f1e6;font-family:'Noto Serif',serif;font-size:15px;touch-action:none;z-index:3}
+.nghe[aria-pressed=true]{border-color:#e3c387;color:#e3c387}
+.pho{position:absolute;right:12px;top:12px;width:min(340px,80vw);max-height:60%;overflow:auto;background:rgba(11,18,23,.88);border:1px solid #24343b;border-radius:8px;padding:10px 12px;font-size:13px;color:#d9ddd6;display:none;z-index:3}
+.pho.on{display:block}.pho h2{font-size:15px;margin:0 0 6px}.pho ol{margin:0;padding-left:18px}.pho li{margin:2px 0}
+.tag{position:absolute;right:12px;bottom:10px;font-size:11px;color:#7f8f8c;pointer-events:none;text-align:right;z-index:2}
+.hint{position:absolute;left:104px;bottom:22px;color:#bfcac7;font-size:12.5px;opacity:.8;pointer-events:none;max-width:52ch;z-index:2}
+details.set{position:relative}details.set>div{position:absolute;bottom:44px;left:0;background:#101c22;border:1px solid #2a3b44;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:260px;z-index:6}
+details.set summary{list-style:none;cursor:pointer;padding:6px 10px;border:1px solid #2a3b44;border-radius:6px;min-height:36px;display:flex;align-items:center}
+@media (max-width:640px){.hint{display:none}.tag{bottom:98px}header .sub{display:none}.caps{top:10px;bottom:auto}}
+</style></head>
+<body><div class="wrap">
+<header><h1>Hợp Hưởng · Master Lab</h1>
+ <label>Phương án <select id="pa">
+  <option value="master">Master (đề xuất)</option><option value="A">A · Hòa Tiếng</option><option value="B">B · Xếp Đá</option><option value="C">C · Trường Sống</option><option value="doichung">Đối chứng · GR02 hiện tại</option></select></label>
+ <span class="sub" id="mota"></span></header>
+<div class="stage"><canvas id="c" aria-label="Gờ đá Vách Thợ. Các phiến đá giữ tiếng rồi trả lại sau một độ trễ."></canvas><div class="caps" id="caps" aria-live="polite"></div>
+ <button class="nghe" id="nghe" aria-pressed="false" aria-label="Nghe (giữ)">Nghe</button>
+ <div class="hint" id="hint"></div>
+ <aside class="pho" id="pho" aria-label="Vãn Phổ"><h2>Vãn Phổ</h2><div id="phoBody">Chưa ghi gì.</div></aside>
+ <div class="tag">Nguyên mẫu gameplay · hình khối tạm, không phải mỹ thuật</div>
+ <div class="gate" id="gate"><p>Chạm để bước xuống gờ đá</p></div></div>
+<div class="bar">
+ <button id="phoBtn" aria-pressed="false">Vãn Phổ (P)</button>
+ <details class="set"><summary>Thiết lập</summary><div>
+  <label>Mống mắt <select id="iris"><option value="nghe">chỉ khi Nghe (F2)</option><option value="luon">luôn hiện (F1)</option></select></label>
+  <label><input type="checkbox" id="hoa"> Hòa tiếng (lời neo vào tiếng đang ngân)</label>
+  <label><input type="checkbox" id="mist"> Sương sớm (hốc 5–8)</label>
+  <label><input type="checkbox" id="subs"> Phụ đề</label>
+  <label><input type="checkbox" id="muted"> Tắt âm</label>
+  <label>Giả lập trễ loa <select id="lat"><option value="0">0 ms</option><option value="0.12">120 ms</option><option value="0.25">250 ms</option></select></label>
+ </div></details>
+ <button id="reset">Đặt lại</button>
+ <span class="note">Chạm phiến: nói khẽ · giữ lâu: khiếu · kéo phiến rời: dời đá · Space/nút tròn: Nghe · bàn phím: ← → chọn hốc, Enter nói, M nhấc/đặt</span>
+</div></div>
+<script type="module">
+import {startLab} from './master.js';
+import {PHUONG_AN} from './the.js';
+const $=id=>document.getElementById(id);
+const HINT={master:'Thử nói vào một phiến, rồi lắng nghe. Phiến rời có thể dời.',A:'Đá không dời được. Có tiếng giọt đều mỗi nhịp.',B:'Ở đây không nói được. Chỉ dời đá.',C:'Giữ một phiến để nói. Sương trôi qua lại.',doichung:'Lab 05 của GR02: giữ một phiến để nói.'};
+const pho=$('pho');
+const api=startLab({canvas:$('c'),capsEl:$('caps'),gateEl:$('gate'),ui:{
+  togglePho(){const on=!pho.classList.contains('on');pho.classList.toggle('on',on);$('phoBtn').setAttribute('aria-pressed',on);},
+  onPho(S){$('phoBody').innerHTML='<ol>'+S.pho.slice(-30).map(p=>'<li>'+p.txt+'</li>').join('')+'</ol>';},
+  onReset(S){const k=S.W.key;$('mota').textContent=(S.W.cfg.moTa||'');$('hint').textContent=HINT[k]||'';$('phoBody').textContent='Chưa ghi gì.';},
+  onListen(v){$('nghe').setAttribute('aria-pressed',v);}}});
+const o=api.opts;$('pa').value=o.pa;$('iris').value=o.iris;$('hoa').checked=o.hoa;$('mist').checked=o.mist;$('subs').checked=o.subs;$('muted').checked=o.muted;$('lat').value=String(o.lat);
+$('pa').onchange=e=>{api.setOpt('pa',e.target.value);const u=new URL(location);u.searchParams.set('pa',e.target.value);history.replaceState(null,'',u);};
+$('iris').onchange=e=>api.setOpt('iris',e.target.value);$('hoa').onchange=e=>api.setOpt('hoa',e.target.checked);$('mist').onchange=e=>api.setOpt('mist',e.target.checked);
+$('subs').onchange=e=>api.setOpt('subs',e.target.checked);$('muted').onchange=e=>api.setOpt('muted',e.target.checked);$('lat').onchange=e=>api.setOpt('lat',+e.target.value);
+$('reset').onclick=()=>api.reset();$('phoBtn').onclick=()=>{pho.classList.toggle('on');$('phoBtn').setAttribute('aria-pressed',pho.classList.contains('on'));};
+const n=$('nghe');n.addEventListener('pointerdown',e=>{e.preventDefault();api.listen(true);n.setAttribute('aria-pressed',true);});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>n.addEventListener(ev,()=>{api.listen(false);n.setAttribute('aria-pressed',false);}));
+</script></body></html>
