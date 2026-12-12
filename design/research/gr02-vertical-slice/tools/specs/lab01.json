@@ -1,0 +1,9 @@
+{"jobs":[
+ {"path":"/labs/01-bo-cuc/","out":"lab01/A-1500","w":1600,"h":900,"query":"v=A&min=900","times":[3]},
+ {"path":"/labs/01-bo-cuc/","out":"lab01/A-1745","w":1600,"h":900,"query":"v=A&min=1065","times":[3]},
+ {"path":"/labs/01-bo-cuc/","out":"lab01/B-doc","w":1600,"h":900,"query":"v=B&min=960","times":[3]},
+ {"path":"/labs/01-bo-cuc/","out":"lab01/C-25d","w":1600,"h":900,"query":"v=C","times":[1]},
+ {"path":"/labs/01-bo-cuc/","out":"lab01/X-lop","w":1600,"h":900,"query":"v=X&min=960","times":[2]},
+ {"path":"/labs/01-bo-cuc/","out":"lab01/A-squint","w":1600,"h":900,"query":"v=A&min=960&squint=1","times":[3]},
+ {"path":"/labs/01-bo-cuc/","out":"lab01/mobile-390","w":390,"h":844,"dpr":2,"query":"v=A&min=960","times":[3]}
+]}

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chiều ở Vách Thợ</title><link rel="stylesheet" href="../shared/lab.css">
+<style>.hint{position:absolute;right:14px;top:12px;color:#bfcac7;font-size:12px;opacity:.75;text-align:right;pointer-events:none}
+.nghe{position:absolute;left:18px;bottom:18px;width:72px;height:72px;border-radius:50%;border:1px solid #2a3b44;background:rgba(16,28,34,.75);color:#f5f1e6;font-family:'Noto Serif',serif;font-size:15px}
+.nghe[aria-pressed=true]{border-color:#e3c387;color:#e3c387}</style></head>
+<body><div class="wrap">
+<div class="stage"><canvas id="c" aria-label="Chiều ở Vách Thợ"></canvas><div class="caps" id="caps"></div>
+<button class="nghe" id="nghe" aria-pressed="false" aria-label="Nghe (giữ)">Nghe</button>
+<div class="hint">giữ một phiến đá để nói khẽ · giữ Nghe (Space) · kéo để nhìn quanh</div>
+<div class="gate" id="gate"><p>Chạm để bước xuống</p></div></div>
+</div>
+<script type="module">
+import {startSlice} from '../shared/slice.js';
+const $=id=>document.getElementById(id);
+const {HH}=startSlice({canvas:$('c'),capsEl:$('caps'),gateEl:$('gate'),opts:{control:'C1',feedback:'F1'}});
+const n=$('nghe');n.onpointerdown=()=>{HH.listen=true;n.setAttribute('aria-pressed',true);};['pointerup','pointerleave','pointercancel'].forEach(ev=>n.addEventListener(ev,()=>{HH.listen=false;n.setAttribute('aria-pressed',false);}));
+</script></body></html>

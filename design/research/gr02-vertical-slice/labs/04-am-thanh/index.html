@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 04 · Âm thanh minh thạch</title><link rel="stylesheet" href="../shared/lab.css">
+<style>.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;padding:14px 16px;overflow:auto}
+.card{background:#101c22;border:1px solid #1d2a30;border-radius:8px;padding:10px 12px}.card h2{font-size:15px;margin:0 0 4px}.card p{margin:0 0 8px;color:#bfcac7;font-size:12.5px}
+.card .row{display:flex;gap:6px;flex-wrap:wrap}.card img{width:100%;border-radius:4px;margin-top:8px;background:#0b1217}</style></head>
+<body><div class="wrap">
+<header><h1>Lab 04 · Âm thanh minh thạch và Vách Thợ</h1><span class="sub">Mỗi thẻ: nghe bản tinh chỉnh (A) và bản đối chứng thô (B). Ảnh phổ được kết xuất từ chính đồ thị âm thanh này bằng OfflineAudioContext.</span></header>
+<div class="grid" id="g"></div>
+<div class="bar"><span class="note">Âm thanh là tổng hợp bằng mã — đủ để chốt nhịp, lớp và không gian; KHÔNG thay được bản ghi đá thật (xem SOUND_BIBLE.md, mục "Cần ghi âm"). Chưa ai trong nhóm nghiên cứu nghe thử trên tai người — mọi đánh giá cảm nhận đang chờ chủ dự án.</span></div>
+</div>
+<script type="module">
+import * as S from '../shared/sound.js';
+// Mỗi "cảnh âm" là một hàm (ctx,dest,t0) lập lịch trên đồng hồ âm thanh. Dùng chung cho nghe trực tiếp và kết xuất offline.
+const SCENES={
+  'da-go':{name:'Gõ khẽ vào minh thạch',dur:3,desc:'Mode không hài hòa, chạm ngắn, đuôi dài. So với tiếng bíp sin.',
+    A:(c,b,t)=>{S.stoneStrike(c,b.voice(-.2,.7),t+.1,{f0:440,gain:.55,seed:3});},
+    B:(c,d,t)=>S.naiveBeep(c,d,t+.1,{f:440,dur:.4})},
+  'tieng-ve':{name:'Tiếng về (nở chậm)',dur:4,desc:'Cùng chất đá nhưng thấp hơn quãng ba thứ, tối hơn, dâng lên trong 0,45 s thay vì gõ.',
+    A:(c,b,t)=>{S.stoneStrike(c,b.voice(-.3,.6),t+.1,{f0:440,gain:.4,seed:3});S.echoReturn(c,b.voice(.3,1.1),t+1.4,{f0:440});},
+    B:(c,d,t)=>{S.naiveBeep(c,d,t+.1,{f:440});S.naiveBeep(c,d,t+1.4,{f:440,gain:.3});}},
+  'hop-3':{name:'Hợp Hưởng: ba tiếng về khít',dur:6,desc:'Ba tiếng về cùng lúc (lệch 0) → tiếng ngân chung, phách rất chậm.',
+    A:(c,b,t)=>{[330,392,440].forEach((f,i)=>S.echoReturn(c,b.voice(-.5+i*.5,1),t+.2,{f0:f,seed:i,gain:.3}));S.resonance(c,b.voice(0,1.2),t+.2,{f0:196,k:3,spread:0});},
+    B:(c,d,t)=>{[330,392,440].forEach(f=>S.naiveBeep(c,d,t+.2,{f,gain:.25}));}},
+  'gan-hop':{name:'Gần hợp: lệch 0,5 nhịp',dur:6,desc:'Hai tiếng lệch 0,5 s: chồng một phần, phách nhanh hơn — tín hiệu "suýt", không phải lỗi.',
+    A:(c,b,t)=>{S.echoReturn(c,b.voice(-.4,1),t+.2,{f0:392,seed:1,gain:.32});S.echoReturn(c,b.voice(.4,1),t+.7,{f0:440,seed:2,gain:.32});S.resonance(c,b.voice(0,1.2),t+.45,{f0:196,k:2,spread:.5,gain:.3});},
+    B:(c,d,t)=>{S.naiveBeep(c,d,t+.2,{f:392});S.naiveBeep(c,d,t+.7,{f:440});}},
+  'roi':{name:'Rời: gửi sai thứ tự',dur:7,desc:'Ba tiếng về cách nhau vài giây. Không có hiện tượng, không có âm báo lỗi.',
+    A:(c,b,t)=>{[[330,.2],[392,2.2],[440,4.6]].forEach(([f,dt],i)=>S.echoReturn(c,b.voice(-.5+i*.5,1),t+dt,{f0:f,seed:i,gain:.3}));},
+    B:(c,d,t)=>{[[330,.2],[392,2.2],[440,4.6]].forEach(([f,dt])=>S.naiveBeep(c,d,t+dt,{f}));}},
+  'duc':{name:'Đục đá: ba nhanh một chậm',dur:5,desc:'Kim loại + thân đá + mạt rơi; nhát chậm có tiếng thở ra. Hội tụ ở nhịp 4 → tách.',
+    A:(c,b,t)=>{[[0,0],[.5,0],[1,0],[2.5,1]].forEach(([dt,h],i)=>S.chiselStrike(c,b.voice(.2,.55),t+.2+dt,{heavy:!!h,seed:i+1}));S.stoneSplit(c,b.voice(.2,.9),t+4.2);S.resonance(c,b.voice(.1,1),t+4.2,{f0:131,k:4});},
+    B:(c,d,t)=>{[0,.5,1,2.5].forEach(dt=>S.naiveBeep(c,d,t+.2+dt,{f:880,dur:.1,type:'square',gain:.3}));S.naiveBeep(c,d,t+4.2,{f:110,dur:.6,type:'sawtooth',gain:.4});}},
+  'khieu':{name:'Khẽ và khiếu',dur:6,desc:'Lời khẽ → về nguyên vẹn. Khiếu → về thành "cộc", không còn độ trọn.',
+    A:(c,b,t)=>{S.voice(c,b.voice(-.3,.4),t+.1,{});S.echoReturn(c,b.voice(-.3,1),t+1.6,{f0:392,whisper:true,gain:.38});S.voice(c,b.voice(.3,.4),t+3,{loud:true,dur:.7});S.coc(c,b.voice(.3,1),t+4.6);},
+    B:(c,d,t)=>{S.naiveBeep(c,d,t+.1,{f:600,dur:.5,type:'sawtooth',gain:.2});S.naiveBeep(c,d,t+3,{f:600,dur:.7,type:'sawtooth',gain:.6});}},
+  'nen':{name:'Nền Vách Thợ (20 s)',dur:20,desc:'Gió qua vách + lỗ sáo đất, tiếng nền hang, giọt nước, click kép của Hồi Điểu. Không nhạc.',
+    A:(c,b,t)=>{const w=S.startWind(c,b.voice(0,.5),{gain:.14});const r=S.startRoomTone(c,b.voice(0,0),{gain:.05});
+      [1.3,5.9,9.1,14.6,18.2].forEach((dt,i)=>S.drip(c,b.voice(.55,1.2),t+dt,{seed:i+1}));
+      [2.2,2.31,7.5,11.8,11.93,16.4].forEach((dt,i)=>S.swiftletClick(c,b.voice(-.6+i*.2,1.5),t+dt,{seed:i+3}));
+      return ()=>{w.stop();r.stop();};},
+    B:(c,d,t)=>{const o=c.createOscillator();o.frequency.value=220;const g=c.createGain();g.gain.value=.08;o.connect(g);g.connect(d);o.start(t);o.stop(t+20);}}
+};
+// --- nghe trực tiếp ---
+let live=null;
+async function play(id,which){
+  const AC=window.AudioContext||window.webkitAudioContext;live=live||new AC({latencyHint:'interactive'});if(live.state==='suspended')await live.resume();
+  const sc=SCENES[id],t=live.currentTime+.05;
+  if(which==='A'){const b=S.makeBus(live,live.destination,{rt:1.1,wet:.3});const stop=sc.A(live,b,t);if(typeof stop==='function')setTimeout(stop,sc.dur*1000);}
+  else{const g=live.createGain();g.gain.value=.8;g.connect(live.destination);sc.B(live,g,t);}
+}
+const g=document.getElementById('g');
+for(const [id,sc] of Object.entries(SCENES)){
+  const d=document.createElement('div');d.className='card';
+  d.innerHTML=`<h2 class="serif">${sc.name}</h2><p>${sc.desc}</p><div class="row"><button data-a>A · Tinh chỉnh</button><button data-b>B · Đối chứng thô</button></div><img alt="Ảnh phổ ${sc.name}" src="../../evidence/lab04/${id}-A.png" onerror="this.remove()">`;
+  d.querySelector('[data-a]').onclick=()=>play(id,'A');d.querySelector('[data-b]').onclick=()=>play(id,'B');g.appendChild(d);
+}
+// --- kết xuất offline cho công cụ phân tích ---
+window.LAB={at:()=>0,scenes:Object.keys(SCENES),
+  async render(id,which='A',sr=48000){
+    const sc=SCENES[id],c=new OfflineAudioContext(2,Math.ceil(sr*sc.dur),sr);
+    if(which==='A'){const b=S.makeBus(c,c.destination,{rt:1.1,wet:.3});sc.A(c,b,0);}else{const g=c.createGain();g.gain.value=.8;g.connect(c.destination);sc.B(c,g,0);}
+    const buf=await c.startRendering();
+    const L=buf.getChannelData(0),R=buf.getChannelData(1),out=new Int16Array(L.length*2);
+    for(let i=0;i<L.length;i++){out[2*i]=Math.max(-32768,Math.min(32767,L[i]*32767));out[2*i+1]=Math.max(-32768,Math.min(32767,R[i]*32767));}
+    let s='';const u=new Uint8Array(out.buffer);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));
+    return {sr,ch:2,b64:btoa(s)};
+  }};
+</script></body></html>

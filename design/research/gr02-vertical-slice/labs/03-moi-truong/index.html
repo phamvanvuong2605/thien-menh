@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 03 · Sức sống môi trường</title><link rel="stylesheet" href="../shared/lab.css"></head>
+<body><div class="wrap">
+<header><h1>Lab 03 · Sức sống của Vách Thợ khi người chơi đứng yên</h1><span class="sub">Bật/tắt từng phần tử sống để thấy nó đóng góp gì. Thanh đo: tỷ lệ điểm ảnh thay đổi mỗi giây (càng cao càng "bận mắt").</span></header>
+<div class="stage"><canvas id="c" aria-label="Vách Thợ"></canvas></div>
+<div class="bar" id="bar"><span class="note" id="meter">Chuyển động: —</span></div>
+</div>
+<script type="module">
+import {fitCanvas,loop} from '../shared/ui.js';
+import {createVachTho,LIVE_KEYS} from '../shared/vachtho.js';
+const NAMES={fog:'Sương',shaft:'Cột sáng',dust:'Bụi trong nắng',water:'Giọt nước',grass:'Cỏ, dương xỉ',rope:'Dây giàn',birds:'Hồi Điểu',thachTam:'Thạch Tam',lacNhi:'Lạc Nhi',stones:'Đá ấm'};
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');let size=fitCanvas(cv);addEventListener('resize',()=>size=fitCanvas(cv));
+const V=createVachTho();const live=Object.fromEntries(LIVE_KEYS.map(k=>[k,true]));
+const bar=document.getElementById('bar');
+LIVE_KEYS.forEach(k=>{const b=document.createElement('button');b.textContent=NAMES[k];b.setAttribute('aria-pressed','true');b.onclick=()=>{live[k]=!live[k];b.setAttribute('aria-pressed',live[k]);};bar.insertBefore(b,bar.lastElementChild);});
+// đo chuyển động trên canvas thu nhỏ
+const small=document.createElement('canvas');small.width=320;small.height=180;const sx=small.getContext('2d',{willReadFrequently:true});
+let prev=null,energy=0;
+function measure(){sx.drawImage(cv,0,0,320,180);const d=sx.getImageData(0,0,320,180).data;let n=0;
+  if(prev){for(let i=0;i<d.length;i+=4){const df=Math.abs(d[i]-prev[i])+Math.abs(d[i+1]-prev[i+1])+Math.abs(d[i+2]-prev[i+2]);if(df>12)n++;}}
+  prev=d.slice();return n/(320*180);}
+let acc=0,cnt=0,lastM=0;
+const clock=loop((t,dt)=>{const {w,h}=size;V.render(ctx,w,h,t,dt,{minute:960,live});
+  if(t-lastM>=.1){const m=measure();lastM=t;acc+=m;cnt++;if(cnt>=10){energy=acc/cnt;acc=0;cnt=0;document.getElementById('meter').textContent='Chuyển động: '+(energy*100).toFixed(2)+'% điểm ảnh đổi mỗi 0,1 s';}}});
+// API đo cho công cụ kiểm chứng: chạy 4 s với một cấu hình live, trả về % điểm ảnh đổi trung bình mỗi 0,1 s
+window.LAB.motion=(cfg,step=.1,n=40)=>{Object.assign(live,cfg);prev=null;let s=0,c=0;const t0=clock.t;
+  for(let k=0;k<n;k++){clock.at(t0+(k+1)*step);const m=measure();if(k>0){s+=m;c++;}}return s/c;};
+window.LAB.live=live;
+</script></body></html>

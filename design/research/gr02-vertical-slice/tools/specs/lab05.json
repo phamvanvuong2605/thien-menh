@@ -1,0 +1,9 @@
+{"jobs":[
+ {"path":"/labs/05-hop-huong/","out":"lab05/hop3","w":1600,"h":900,"query":"script=hop3","times":[1,8.0,11.9,12.4,13.5],"evalAfter":"(()=>JSON.stringify(window.LAB.log))()"},
+ {"path":"/labs/05-hop-huong/","out":"lab05/near","w":1600,"h":900,"query":"script=near","times":[9.6],"evalAfter":"(()=>JSON.stringify(window.LAB.log))()"},
+ {"path":"/labs/05-hop-huong/","out":"lab05/wrong","w":1600,"h":900,"query":"script=wrong","times":[12],"evalAfter":"(()=>JSON.stringify(window.LAB.log))()"},
+ {"path":"/labs/05-hop-huong/","out":"lab05/khieu","w":1600,"h":900,"query":"script=khieu","times":[4.6,9.4],"evalAfter":"(()=>JSON.stringify({log:window.LAB.log,cracks:[...window.LAB.HH.field.cracks]}))()"},
+ {"path":"/labs/05-hop-huong/","out":"lab05/listen","w":1600,"h":900,"query":"script=listen&feedback=F2","times":[10.5],"evalAfter":"(()=>'ok')()"},
+ {"path":"/labs/06-tich-hop/","out":"lab06/slice","w":1600,"h":900,"times":[4.4,8.3],"evalAfter":"(()=>JSON.stringify(window.LAB.HH.field.events.filter(e=>e.type==='converge').map(e=>({k:e.k,cl:e.cluster,kind:e.kind,t:+e.t.toFixed(2)}))))()"},
+ {"path":"/labs/06-tich-hop/","out":"lab06/mobile","w":390,"h":844,"dpr":2,"times":[5]}
+]}

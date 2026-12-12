@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 05 · Phản hồi Hợp Hưởng</title><link rel="stylesheet" href="../shared/lab.css"></head>
+<body><div class="wrap">
+<header><h1>Lab 05 · Phản hồi Hợp Hưởng — biến thể điều khiển và phản hồi</h1><span class="sub">Giữ một phiến để nói khẽ (giữ lâu thành khiếu) · Giữ Space để Nghe · Kéo nền hoặc ← → để lia</span></header>
+<div class="stage"><canvas id="c" aria-label="Vách Thợ, các phiến đá có thể nói vào"></canvas><div class="caps" id="caps"></div>
+<div class="gate" id="gate"><p>Chạm để bước xuống</p></div></div>
+<div class="bar">
+ <label>Điều khiển <select id="control"><option value="C1">C1 · Giữ để nói</option><option value="C2">C2 · Chạm để gõ</option><option value="C3">C3 · Nhịp thở dẫn (lượng tử ½ nhịp)</option></select></label>
+ <label>Phản hồi <select id="feedback"><option value="F1">F1 · Mống mắt luôn hiện</option><option value="F2">F2 · Mống mắt chỉ khi Nghe</option><option value="F3">F3 · Chỉ ánh ấm</option></select></label>
+ <label><input type="checkbox" id="assist"> Dấu nhịp (ngưỡng rộng)</label>
+ <label>Giả lập trễ <select id="lat"><option value="0">0 ms</option><option value="0.12">120 ms</option><option value="0.25">250 ms</option></select></label>
+ <button id="nghe" aria-pressed="false">Nghe (giữ)</button>
+ <span class="note" id="pho">Vãn Phổ: chưa đo phiến nào.</span>
+</div></div>
+<script type="module">
+import {startSlice} from '../shared/slice.js';
+import {params} from '../shared/ui.js';
+const $=id=>document.getElementById(id);
+const opts={control:params.get('control')||'C1',feedback:params.get('feedback')||'F1',assist:params.has('assist'),lat:+(params.get('lat')||0)};
+const {HH}=startSlice({canvas:$('c'),capsEl:$('caps'),gateEl:$('gate'),opts,onLog:e=>{if(e.ev==='measured')$('pho').textContent='Vãn Phổ: '+Object.entries(HH.measured).map(([k,v])=>k+' '+v+' nhịp').join(' · ');}});
+['control','feedback'].forEach(k=>{$(k).value=opts[k];$(k).onchange=e=>HH.opts[k]=e.target.value;});
+$('assist').checked=opts.assist;$('assist').onchange=e=>{HH.opts.assist=e.target.checked;HH.reset();};
+$('lat').value=String(opts.lat);$('lat').onchange=e=>{HH.opts.lat=+e.target.value;if(HH.out)HH.out.delayTime.value=HH.opts.lat;};
+const n=$('nghe');n.onpointerdown=()=>{HH.listen=true;n.setAttribute('aria-pressed',true);};['pointerup','pointerleave','pointercancel'].forEach(ev=>n.addEventListener(ev,()=>{HH.listen=false;n.setAttribute('aria-pressed',false);}));
+</script></body></html>

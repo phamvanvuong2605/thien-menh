@@ -1,0 +1,212 @@
+{
+ "da-go-A": {
+  "peak_dbfs": -5.5,
+  "loudness_db": -29.0,
+  "centroid_hz": 566,
+  "energy_above_6k": 0.0001,
+  "clicks": 0,
+  "onsets": 1,
+  "onset_times": [
+   0.11
+  ]
+ },
+ "da-go-B": {
+  "peak_dbfs": -9.9,
+  "loudness_db": -20.6,
+  "centroid_hz": 440,
+  "energy_above_6k": 0.0,
+  "clicks": 0,
+  "onsets": 1,
+  "onset_times": [
+   0.1
+  ]
+ },
+ "duc-A": {
+  "peak_dbfs": -6.1,
+  "loudness_db": -25.1,
+  "centroid_hz": 319,
+  "energy_above_6k": 0.0004,
+  "clicks": 0,
+  "onsets": 5,
+  "onset_times": [
+   0.21,
+   0.71,
+   1.21,
+   2.71,
+   4.21
+  ]
+ },
+ "duc-B": {
+  "peak_dbfs": -10.1,
+  "loudness_db": -23.5,
+  "centroid_hz": 998,
+  "energy_above_6k": 0.0287,
+  "clicks": 0,
+  "onsets": 5,
+  "onset_times": [
+   0.2,
+   0.7,
+   1.2,
+   2.7,
+   4.2
+  ]
+ },
+ "gan-hop-A": {
+  "peak_dbfs": -3.0,
+  "loudness_db": -21.8,
+  "centroid_hz": 414,
+  "energy_above_6k": 0.0,
+  "clicks": 0,
+  "onsets": 4,
+  "onset_times": [
+   1.08,
+   1.45,
+   1.75,
+   2.1
+  ],
+  "beat_hz_0.6-3s": 0.42
+ },
+ "gan-hop-B": {
+  "peak_dbfs": -9.9,
+  "loudness_db": -19.4,
+  "centroid_hz": 416,
+  "energy_above_6k": 0.0,
+  "clicks": 0,
+  "onsets": 2,
+  "onset_times": [
+   0.2,
+   0.7
+  ]
+ },
+ "hop-3-A": {
+  "peak_dbfs": -3.0,
+  "loudness_db": -19.6,
+  "centroid_hz": 316,
+  "energy_above_6k": 0.0,
+  "clicks": 0,
+  "onsets": 3,
+  "onset_times": [
+   0.53,
+   0.82,
+   1.15
+  ],
+  "beat_hz_0.6-3s": 0.42
+ },
+ "hop-3-B": {
+  "peak_dbfs": -4.6,
+  "loudness_db": -19.4,
+  "centroid_hz": 386,
+  "energy_above_6k": 0.0,
+  "clicks": 0,
+  "onsets": 1,
+  "onset_times": [
+   0.2
+  ]
+ },
+ "khieu-A": {
+  "peak_dbfs": -7.7,
+  "loudness_db": -27.2,
+  "centroid_hz": 587,
+  "energy_above_6k": 0.0068,
+  "clicks": 0,
+  "onsets": 2,
+  "onset_times": [
+   3.03,
+   4.61
+  ]
+ },
+ "khieu-B": {
+  "peak_dbfs": -6.9,
+  "loudness_db": -20.8,
+  "centroid_hz": 1503,
+  "energy_above_6k": 0.0399,
+  "clicks": 0,
+  "onsets": 2,
+  "onset_times": [
+   0.1,
+   3.0
+  ]
+ },
+ "nen-A": {
+  "peak_dbfs": -27.5,
+  "loudness_db": -41.9,
+  "centroid_hz": 505,
+  "energy_above_6k": 0.0001,
+  "clicks": 0,
+  "onsets": 56,
+  "onset_times": [
+   0.11,
+   0.38,
+   0.65,
+   0.91,
+   1.3,
+   1.62,
+   1.87,
+   2.38,
+   2.75,
+   3.26,
+   3.68,
+   4.09
+  ]
+ },
+ "nen-B": {
+  "peak_dbfs": -23.9,
+  "loudness_db": -26.9,
+  "centroid_hz": 220,
+  "energy_above_6k": 0.0,
+  "clicks": 0,
+  "onsets": 0,
+  "onset_times": []
+ },
+ "roi-A": {
+  "peak_dbfs": -7.5,
+  "loudness_db": -23.6,
+  "centroid_hz": 444,
+  "energy_above_6k": 0.0,
+  "clicks": 0,
+  "onsets": 5,
+  "onset_times": [
+   0.4,
+   2.45,
+   4.82,
+   5.07,
+   5.35
+  ]
+ },
+ "roi-B": {
+  "peak_dbfs": -9.9,
+  "loudness_db": -20.1,
+  "centroid_hz": 387,
+  "energy_above_6k": 0.0,
+  "clicks": 0,
+  "onsets": 3,
+  "onset_times": [
+   0.2,
+   2.2,
+   4.6
+  ]
+ },
+ "tieng-ve-A": {
+  "peak_dbfs": -6.0,
+  "loudness_db": -22.9,
+  "centroid_hz": 521,
+  "energy_above_6k": 0.0,
+  "clicks": 0,
+  "onsets": 1,
+  "onset_times": [
+   0.11
+  ]
+ },
+ "tieng-ve-B": {
+  "peak_dbfs": -9.9,
+  "loudness_db": -21.7,
+  "centroid_hz": 440,
+  "energy_above_6k": 0.0,
+  "clicks": 0,
+  "onsets": 2,
+  "onset_times": [
+   0.1,
+   1.4
+  ]
+ }
+}

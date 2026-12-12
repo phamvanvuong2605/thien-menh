@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 01 · Bố cục và lớp cảnh Vách Thợ</title><link rel="stylesheet" href="../shared/lab.css"></head>
+<body><div class="wrap">
+<header><h1>Lab 01 · Bố cục, phối cảnh và lớp cảnh</h1><span class="sub">A sân khấu ngang · B cùng thế giới, khung dọc (tam viễn) · C khối 2.5D chéo (bản phác giá trị) · Tách lớp · Phép thử nheo mắt</span></header>
+<div class="stage"><canvas id="c" aria-label="Cảnh Vách Thợ"></canvas></div>
+<div class="bar">
+  <label>Phương án <select id="v"><option value="A">A · Sân khấu ngang</option><option value="B">B · Khung dọc tam viễn</option><option value="C">C · 2.5D chéo (phác)</option><option value="X">Tách lớp (exploded)</option></select></label>
+  <label>Giờ <input id="min" type="range" min="840" max="1110" value="900"><span id="minv">15:00</span></label>
+  <button id="pan" aria-pressed="false">Lia máy (parallax)</button>
+  <button id="squint" aria-pressed="false">Nheo mắt (giá trị)</button>
+  <span class="note">Mọi hình là tài sản tạm vẽ bằng mã. Mục đích: chốt bố cục, chiều sâu, ánh sáng và tỷ lệ trước khi đặt vẽ tay.</span>
+</div></div>
+<script type="module">
+import {fitCanvas,loop,params} from '../shared/ui.js';
+import {createVachTho,WORLD} from '../shared/vachtho.js';
+import {applyLayer,lightAt,frameCamera} from '../shared/scene.js';
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');let size=fitCanvas(cv);addEventListener('resize',()=>size=fitCanvas(cv));
+const V=createVachTho();
+let variant=params.get('v')||'A',minute=+(params.get('min')||900),pan=params.has('pan'),squint=params.has('squint');
+const $=id=>document.getElementById(id);
+$('v').value=variant;$('v').onchange=e=>variant=e.target.value;
+$('min').value=minute;const showMin=()=>$('minv').textContent=String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');showMin();
+$('min').oninput=e=>{minute=+e.target.value;showMin();};
+$('pan').onclick=e=>{pan=!pan;e.target.setAttribute('aria-pressed',pan);};
+$('squint').onclick=e=>{squint=!squint;e.target.setAttribute('aria-pressed',squint);};
+// Phương án C: khối 2.5D chéo — chỉ là bản phác giá trị để so sánh đọc hình với Thôn Khởi Nguyên
+function drawC(t){
+  const {w,h}=size;ctx.setTransform(1,0,0,1,0,0);
+  const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2a3538');g.addColorStop(1,'#7d8984');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  const iso=(x,y,z=0)=>[w/2+(x-y)*0.9*w/2400,h*.32+(x+y)*0.45*w/2400-z*w/2400];
+  const quad=(pts,c)=>{ctx.fillStyle=c;ctx.beginPath();pts.forEach((p,i)=>{const [a,b]=iso(...p);i?ctx.lineTo(a,b):ctx.moveTo(a,b);});ctx.closePath();ctx.fill();};
+  quad([[0,0],[1400,0],[1400,900],[0,900]],'#4d5958'); // thềm
+  quad([[0,0,0],[1400,0,0],[1400,0,700],[0,0,700]],'#2b3538'); // vách sau
+  quad([[0,0,0],[0,900,0],[0,900,520],[0,0,620]],'#222b2d'); // vách trái
+  [[300,250,40,60],[380,300,30,40],[640,420,50,90],[700,470,40,60],[760,500,32,44]].forEach(([x,y,s,z])=>{quad([[x,y,0],[x+s,y,0],[x+s,y,z],[x,y,z]],'#1f2729');quad([[x,y,z],[x+s,y,z],[x+s,y+s*.6,z],[x,y+s*.6,z]],'#3c4a4c');});
+  [[900,300,'Thạch Tam'],[520,520,'Lạc Nhi']].forEach(([x,y,n])=>{const [a,b]=iso(x,y,0),hh=170*w/2400;ctx.fillStyle='#14181a';ctx.fillRect(a-6*w/2400*6,b-hh,12*w/2400*6,hh);ctx.fillStyle='#bfcac7';ctx.font='12px system-ui';ctx.fillText(n,a+12,b-hh/2);});
+  ctx.fillStyle='rgba(238,234,214,.18)';ctx.beginPath();const [s1,s2]=iso(200,0,900),[e1,e2]=iso(700,500,0);ctx.moveTo(s1-60,s2);ctx.lineTo(s1+60,s2);ctx.lineTo(e1+120,e2);ctx.lineTo(e1-120,e2);ctx.fill();
+  ctx.fillStyle='#f5f1e6';ctx.font='14px system-ui';ctx.fillText('C · 2.5D chéo (bản phác giá trị) — cùng phép chiếu với Thôn Khởi Nguyên',16,24);
+}
+function exploded(t,dt){
+  const {w,h}=size;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#0b1217';ctx.fillRect(0,0,w,h);
+  const ids=V.scene.layers.map(l=>l.id),n=ids.length+2,cw=w/3,ch=h/3;
+  const names=[...ids,'Lớp động: sương · cột sáng · bụi','Nhân vật + Hồi Điểu'];
+  names.forEach((nm,i)=>{
+    const off=document.createElement('canvas');off.width=cw;off.height=ch;const o=off.getContext('2d');
+    if(i<ids.length){const l=V.scene.layers[i];o.fillStyle='#0b1217';o.fillRect(0,0,cw,ch);const cam=frameCamera(cw,ch,{mode:"A"});applyLayer(o,cam,l.p,cw,ch);o.drawImage(l.canvas,0,0,l.canvas.width*l.scale,l.canvas.height*l.scale);}
+    else{V.render(o,cw,ch,t,dt,{minute,hideLayers:i===ids.length?ids.filter(x=>x!=='L0_khiquyen'):ids,live:i===ids.length?{thachTam:false,lacNhi:false,birds:false}:{fog:false,shaft:false,dust:false}});}
+    ctx.drawImage(off,(i%3)*cw,Math.floor(i/3)*ch);ctx.fillStyle='rgba(11,18,23,.7)';ctx.fillRect((i%3)*cw,Math.floor(i/3)*ch,cw,20);
+    ctx.fillStyle='#e3c387';ctx.font='12px system-ui';ctx.fillText((i+1)+'. '+nm+(i<ids.length?'  · parallax '+V.scene.layers[i].p:''),(i%3)*cw+8,Math.floor(i/3)*ch+14);
+  });
+}
+function draw(t,dt){
+  const {w,h}=size;
+  if(variant==='C')return drawC(t);
+  if(variant==='X')return exploded(t,dt);
+  let vw=w,vh=h,ox=0;
+  if(variant==='B'){vw=Math.round(h*9/16);ox=Math.round((w-vw)/2);}
+  const off=draw.off||(draw.off=document.createElement('canvas'));if(off.width!==vw||off.height!==vh){off.width=vw;off.height=vh;}
+  const o=off.getContext('2d');
+  V.render(o,vw,vh,t,dt,{minute,mode:variant==='B'?'B':'A',focusX:variant==='B'?880:1060,camOffset:pan?{x:Math.sin(t*.35)*260}:null});
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#0b1217';ctx.fillRect(0,0,w,h);
+  ctx.filter=squint?'grayscale(1) blur(6px)':'none';ctx.drawImage(off,ox,0);ctx.filter='none';
+}
+loop(draw);
+window.LAB.setVariant=v=>variant=v;window.LAB.setMinute=m=>minute=m;window.LAB.setSquint=s=>squint=s;window.LAB.setPan=p=>pan=p;
+</script></body></html>

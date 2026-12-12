@@ -1,0 +1,4 @@
+{"jobs":[
+ {"path":"/labs/05-hop-huong/","out":"lab05/hop3","w":1600,"h":900,"query":"script=hop3","times":[12.6],"video":{"t0":0,"t1":16,"fps":24}},
+ {"path":"/labs/06-tich-hop/","out":"lab06/mobile","w":390,"h":844,"dpr":2,"times":[5]}
+]}
