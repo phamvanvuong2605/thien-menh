@@ -1,0 +1,45 @@
+{
+ "errors": [],
+ "shots": [
+  "khop-noi/dung.png",
+  "khop-noi/cui.png",
+  "khop-noi/xoay.png",
+  "khop-noi/nangBua.png",
+  "khop-noi/goNang.png",
+  "khop-noi/can-goNang-khuyu-grid.png",
+  "khop-noi/can-goNang-khuyu-skinlbs.png",
+  "khop-noi/can-goNang-goi.png",
+  "khop-noi/can-nangBua-vai-grid.png",
+  "khop-noi/can-cui-hong.png",
+  "khop-noi/can-xoay-co.png",
+  "khop-noi/can-nangBua-cotay.png",
+  "khop-noi/sang-x.png",
+  "khop-noi/sang-rest.png",
+  "khop-noi/sang-live.png",
+  "khop-noi/canvas2d-khuyu.png",
+  "khop-noi/chuoi-5-tu-the.mp4",
+  "thu-cap/toan-than.png",
+  "thu-cap/mat-chop.png",
+  "thu-cap/qua-da.png",
+  "thu-cap/doi-chung-12s.mp4"
+ ],
+ "timing": {
+  "gl": {
+   "frameMsMedian": 17.3,
+   "drawMsMedian": {
+    "A": 0.1,
+    "B": 0.2,
+    "C": 0.6
+   }
+  },
+  "2d": {
+   "frameMsMedian": 44.6,
+   "drawMsMedian": {
+    "A": 0.3,
+    "B": 1.1,
+    "C": 41.4
+   }
+  },
+  "blinkAt": 1.58
+ }
+}
