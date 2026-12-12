@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GP01-A · Phòng thử khớp nối và biến dạng</title><link rel="stylesheet" href="../../../../gr02-vertical-slice/labs/shared/lab.css">
+<style>
+.stage canvas{position:absolute;inset:0}
+.warn{position:absolute;left:10px;bottom:8px;font-size:12px;color:#ffd9a0;background:rgba(40,20,10,.7);padding:3px 8px;border-radius:4px;pointer-events:none}
+#tbl{font:12px ui-monospace,monospace;color:#bfcac7;max-height:34vh;overflow:auto;padding:6px 16px}
+#tbl table{border-collapse:collapse}#tbl td,#tbl th{padding:2px 8px;border-bottom:1px solid #1d2a30;text-align:right}#tbl th{color:#e3c387;font-weight:500}#tbl td:first-child,#tbl th:first-child{text-align:left}
+.bad{color:#ff8a7a}.ok{color:#9fe0b5}.bar input[type=range]{width:90px}
+</style></head>
+<body><div class="wrap">
+<header><h1>GP01-A · Phòng thử khớp nối và biến dạng</h1><span class="sub">Cùng một bộ tranh thử, cùng tư thế — ba cách khớp: A xoay cứng · B chồng lấp + vá khớp · C lưới biến dạng</span></header>
+<div class="stage" id="stage"><canvas id="gl"></canvas><canvas id="c2" style="display:none"></canvas><canvas id="ov"></canvas>
+<div class="warn">TÀI SẢN THỬ vẽ bằng mã — không phải tranh Thạch Tam chính thức. Chỉ dùng để so phương pháp khớp.</div></div>
+<div class="bar">
+ <label>Tư thế <select id="pose"><option value="dung">Đứng</option><option value="cui">Cúi</option><option value="xoay">Xoay người</option><option value="nangBua">Nâng búa</option><option value="goNang">Gõ nặng</option><option value="seq">Chuỗi 5 tư thế (động)</option><option value="loop">Rig V3: gõ lặp</option><option value="life">Rig V3: đời sống</option></select></label>
+ <label>Nhìn <select id="focus"><option value="all">Toàn thân</option><option value="vai">Vai</option><option value="khuyu">Khuỷu tay</option><option value="cotay">Cổ tay</option><option value="hong">Hông + vạt áo</option><option value="goi">Đầu gối</option><option value="co">Cổ</option><option value="eo">Eo</option></select></label>
+ <label>C: trộn <select id="skin"><option value="rot">góc quanh khớp</option><option value="lbs">ma trận tuyến tính (LBS)</option></select></label>
+ <label>dải trộn <input type="range" id="band" min="0.2" max="2.5" step="0.1" value="1"><span id="bandv">1,0</span></label>
+ <button id="patch" aria-pressed="true">B: vá khớp</button><button id="fold" aria-pressed="true">C: nếp gấp</button>
+ <label>Sáng <select id="pol"><option value="rest">nướng theo tư thế nghỉ</option><option value="x">nướng theo trục x (quy tắc cũ)</option><option value="live">tính lúc chạy (WebGL)</option></select></label>
+ <label>Bộ vẽ <select id="rdr"><option value="gl">WebGL2</option><option value="2d">Canvas 2D</option></select></label>
+ <button id="grid" aria-pressed="false">Lưới kiểm tra</button><button id="bones" aria-pressed="false">Xương</button><button id="wire" aria-pressed="false">Tam giác</button><button id="diff" aria-pressed="true">Vùng khe/lồi</button>
+ <button id="play" aria-pressed="true">Tạm dừng</button><button id="back">◂ khung</button><button id="fwd">khung ▸</button>
+ <label>Tốc độ <select id="spd"><option>1</option><option>0.5</option><option>0.25</option><option>0.1</option></select></label>
+ <button id="all">Đo cả 5 tư thế</button>
+</div><div id="tbl"></div></div>
+<script type="module">
+import {loop,params} from '../../../../gr02-vertical-slice/labs/shared/ui.js';
+import {POSES,POSE_ORDER,solveStatic,mixParams,skeleton,buildGeometry,STRIPS,stripById,jointCoverage,distortion,lightError,seamDeg,jointR,Life,solve,BUILDS,GROUND,FACE_X,METHODS,DEG} from '../../lib/body.js';
+import {GLRenderer,Scene,draw2D} from '../../lib/render.js';
+const $=id=>document.getElementById(id);
+const st={pose:params.get('pose')||'dung',focus:params.get('focus')||'all',skin:params.get('skin')||'rot',band:+(params.get('band')||1),patch:!params.has('nopatch'),fold:!params.has('nofold'),
+  pol:params.get('pol')||'rest',rdr:params.get('rdr')||'gl',grid:params.has('grid'),bones:params.has('bones'),wire:params.has('wire'),diff:!params.has('nodiff')};
+for(const k of ['pose','focus','skin','pol','rdr']){$(k).value=st[k];$(k).onchange=e=>{st[k]=e.target.value;if(k==='pose')resetMotion();if(k==='rdr')swapRenderer();dirty();};}
+$('band').value=st.band;$('bandv').textContent=st.band.toFixed(1).replace('.',',');$('band').oninput=e=>{st.band=+e.target.value;$('bandv').textContent=st.band.toFixed(1).replace('.',',');dirty();};
+const tog=(id,k)=>{$(id).setAttribute('aria-pressed',st[k]);$(id).onclick=e=>{st[k]=!st[k];e.target.setAttribute('aria-pressed',st[k]);dirty();};};
+['patch','fold','grid','bones','wire','diff'].forEach(k=>tog(k,k));
+const gl=$('gl'),c2=$('c2'),ov=$('ov'),ox=ov.getContext('2d'),cx2=c2.getContext('2d');
+let W=0,H=0;function fit(){const r=$('stage').getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=Math.round(r.width*d);H=Math.round(r.height*d);for(const c of [gl,c2,ov]){c.width=W;c.height=H;}}
+fit();addEventListener('resize',()=>{fit();dirty();});
+const glr=new GLRenderer(gl),scene=new Scene();scene.ensure();
+function swapRenderer(){gl.style.display=st.rdr==='gl'?'':'none';c2.style.display=st.rdr==='2d'?'':'none';if(st.rdr==='2d'&&st.pol==='live'){st.pol='rest';$('pol').value='rest';}}
+swapRenderer();
+// ---------- nguồn chuyển động ----------
+const SEQ_HOLD=1.2,SEQ_MOVE=.9;
+let L=null,S=null,statCache={};
+function resetMotion(){L=null;if(st.pose==='life'||st.pose==='loop'){L=new Life({build:'A'});if(st.pose==='loop'){L.v.fatigue=0;L.setState('chuanBi','chỉ gõ');}}}
+function poseAt(t,dt){
+  if(POSES[st.pose])return statCache[st.pose]||(statCache[st.pose]=solveStatic(POSES[st.pose].p));
+  if(st.pose==='seq'){const per=SEQ_HOLD+SEQ_MOVE,n=POSE_ORDER.length,tt=t%(per*n),i=Math.floor(tt/per),f=tt-i*per;
+    const a=POSES[POSE_ORDER[i]].p,b=POSES[POSE_ORDER[(i+1)%n]].p,u=f<SEQ_HOLD?0:(f-SEQ_HOLD)/SEQ_MOVE,e=u*u*(3-2*u);return solveStatic(mixParams(a,b,e));}
+  if(st.pose==='loop'&&L.state!=='go'&&L.state!=='langNghe'&&L.state!=='chuanBi')L.setState('chuanBi','chỉ gõ');
+  if(st.pose==='loop'){L.v.fatigue=Math.min(L.v.fatigue,.2);L.v.dust=0;L.v.sweat=0;}
+  const p=L.update(dt,{sun:.35});L.events.length=0;return solve(L,p,dt,{x0:1372,bandY:L.ctx.bandY,pos:L.v.pos});
+}
+resetMotion();
+// ---------- vẽ ----------
+const PANELS=['A','B','C'];
+const optsFor=m=>({patch:st.patch,skin:st.skin,band:st.band,fold:st.fold});
+const JOINTS=[{key:'vai',strip:'armN',j:1},{key:'khuyu',strip:'armN',j:2},{key:'cotay',strip:'armN',j:3},{key:'hong',strip:'legN',j:1},{key:'goi',strip:'legN',j:2},{key:'co',strip:'torso',j:3},{key:'eo',strip:'torso',j:1}];
+const JNAME={vai:'Vai',khuyu:'Khuỷu tay',cotay:'Cổ tay',hong:'Hông',goi:'Đầu gối',co:'Cổ',eo:'Eo'};
+let metrics=null,metricsKey='',dirtyFlag=true,last={};function dirty(){dirtyFlag=true;metrics=null;metricsKey='';if(!clock.running)render(0);}
+function view(sk,pw,ph,px){
+  if(st.focus==='all'){const hip=sk.bones.pelvis.o,s=Math.min(pw/215,ph/205);return {s,ox:px+pw/2-(hip.x+18)*s,oy:ph*.55-(hip.y-24)*s};}
+  const J=JOINTS.find(j=>j.key===st.focus),stp=stripById[J.strip],o=sk.bones[stp.bones[J.j]].o,R=jointR(stp,J.j),s=Math.min(pw,ph)/(R*5.2);return {s,ox:px+pw/2-o.x*s,oy:ph/2-o.y*s};}
+let geoMs={};
+function render(dt){
+  const t=clock.t;if(clock.running||dirtyFlag||!S)S=poseAt(t,dt||1/60);dirtyFlag=false;const sk=skeleton(S);last.sk=sk;
+  const pw=Math.floor(W/3);ox.setTransform(1,0,0,1,0,0);ox.clearRect(0,0,W,H);
+  if(st.rdr==='gl')glr.begin(W,H);else{cx2.setTransform(1,0,0,1,0,0);cx2.clearRect(0,0,W,H);}
+  last.groups={};
+  PANELS.forEach((m,i)=>{const px=i*pw;const t0=performance.now();const groups=buildGeometry(sk,m,optsFor(m));const t1=performance.now();
+    const items=scene.items(groups,sk,{policy:st.pol,glr:st.rdr==='gl'?glr:null});last.groups[m]=groups;
+    const v=view(sk,pw-4,H,px);
+    if(st.rdr==='gl'){glr.panel(px,0,pw-4,H,[.545,.561,.541,1]);drawGround(v,px,pw);glr.draw(items,v,{grid:st.grid,fold:st.fold&&m==='C'});}
+    else{cx2.save();cx2.beginPath();cx2.rect(px,0,pw-4,H);cx2.clip();cx2.fillStyle='#8b8f8a';cx2.fillRect(px,0,pw-4,H);cx2.fillStyle='#6d716c';cx2.fillRect(px,GROUND*v.s+v.oy,pw,H);draw2D(cx2,items,v,{scene});cx2.restore();}
+    const t2=performance.now();geoMs[m]={geo:t1-t0,draw:t2-t1};
+    ox.save();ox.beginPath();ox.rect(px,0,pw-4,H);ox.clip();
+    if(st.rdr==='gl'){/* nền đất vẽ ở overlay dưới cùng không được: vẽ đường đất mảnh */ox.strokeStyle='rgba(60,64,60,.6)';ox.lineWidth=2;ox.beginPath();ox.moveTo(px,GROUND*v.s+v.oy);ox.lineTo(px+pw,GROUND*v.s+v.oy);ox.stroke();}
+    if(st.wire)drawWire(groups,v);if(st.bones)drawBones(sk,v);
+    if(st.diff&&metrics&&metrics.samples[m])for(const s of metrics.samples[m]){ox.fillStyle=s.k==='gap'?'rgba(255,40,40,.85)':'rgba(40,140,255,.85)';const r=Math.max(1.2,.22*v.s);ox.fillRect(s.x*v.s+v.ox-r,s.y*v.s+v.oy-r,2*r,2*r);}
+    ox.restore();
+    label((m==='C'?METHODS.C+' ('+(st.skin==='rot'?'trộn góc':'LBS')+')':m==='B'?METHODS.B+(st.patch?'':' (tắt vá)'):METHODS.A),px+10,8);
+  });
+  if(!clock.running&&!metrics)computeMetrics();
+  table();
+}
+function drawGround(){}
+function label(s,x,y){ox.font=`${Math.round(13*(W/innerWidth))}px system-ui`;const w=ox.measureText(s).width;ox.fillStyle='rgba(11,18,23,.78)';ox.fillRect(x-4,y,w+12,22*(W/innerWidth));ox.fillStyle='#f5f1e6';ox.fillText(s,x+2,y+16*(W/innerWidth));}
+function drawWire(groups,v){ox.strokeStyle='rgba(20,240,255,.35)';ox.lineWidth=1;for(const g of groups){const T=g.tri;ox.beginPath();for(let k=0;k<T.length;k+=3){const a=T[k],b=T[k+1],c=T[k+2];ox.moveTo(a.x*v.s+v.ox,a.y*v.s+v.oy);ox.lineTo(b.x*v.s+v.ox,b.y*v.s+v.oy);ox.lineTo(c.x*v.s+v.ox,c.y*v.s+v.oy);ox.closePath();}ox.stroke();}}
+function drawBones(sk,v){ox.strokeStyle='#7fe0ff';ox.fillStyle='#7fe0ff';ox.lineWidth=2;for(const b of Object.values(sk.bones)){const a={x:b.o.x*v.s+v.ox,y:b.o.y*v.s+v.oy},e={x:(b.o.x+Math.cos(b.a)*b.len)*v.s+v.ox,y:(b.o.y+Math.sin(b.a)*b.len)*v.s+v.oy};
+  ox.globalAlpha=b.id.startsWith('stub')?.4:1;ox.beginPath();ox.moveTo(a.x,a.y);ox.lineTo(e.x,e.y);ox.stroke();ox.beginPath();ox.arc(a.x,a.y,3,0,7);ox.fill();}ox.globalAlpha=1;}
+// ---------- đo ----------
+function measure(sk,groupsBy,{keep=false,focus=null}={}){
+  const res={joints:{},dist:{},light:{},samples:{}};
+  for(const m of PANELS){const g=groupsBy[m];res.joints[m]={};res.samples[m]=[];
+    for(const J of JOINTS){const r=jointCoverage(sk,g,stripById[J.strip],J.j,{keepSamples:keep&&(focus==='all'||focus===J.key)});res.joints[m][J.key]={...r,seam:+seamDeg(sk,m,stripById[J.strip],J.j,{patch:st.patch}).toFixed(1)};if(r.samples)res.samples[m].push(...r.samples);delete res.joints[m][J.key].samples;}
+    res.dist[m]=distortion(g);}
+  for(const pol of ['x','rest','live']){const e=lightError(sk,pol);res.light[pol]={inv:Object.values(e).filter(x=>x.inv).length,of:Object.keys(e).length,maxErr:Math.max(...Object.values(e).map(x=>x.err))};}
+  return res;}
+function computeMetrics(){if(!last.sk)return;metrics=measure(last.sk,last.groups,{keep:true,focus:st.focus});render(0);}
+const f1=x=>(+x).toFixed(1).replace('.',',');
+function table(){
+  let h='';
+  if(metrics){const M=metrics;
+    h+=`<table><tr><th>Khớp (tư thế hiện tại)</th><th>gập</th>${PANELS.map(m=>`<th>${m}: khe·xẹp</th><th>${m}: lồi</th><th>${m}: lệch hoa văn</th>`).join('')}</tr>`;
+    for(const J of JOINTS){h+=`<tr><td>${JNAME[J.key]}</td><td>${f1(M.joints.A[J.key].bendDeg)}°</td>`+PANELS.map(m=>{const r=M.joints[m][J.key];return `<td class="${r.gapPct>2?'bad':'ok'}">${f1(r.gapPct)} %</td><td class="${r.excessPct>2?'bad':''}">${f1(r.excessPct)} %</td><td class="${r.seam>20?'bad':''}">${f1(r.seam)}°</td>`;}).join('')+'</tr>';}
+    h+=`<tr><td>Tranh bị kéo méo &gt;10 % (diện tích)</td><td></td>`+PANELS.map(m=>`<td colspan="3" class="${M.dist[m].pctOver>5?'bad':''}">${f1(M.dist[m].pctOver)} % · méo ở phân vị 95: ${f1(M.dist[m].p95*100)} %</td>`).join('')+'</tr>';
+    h+=`<tr><td>Đảo mặt sáng (số xương)</td><td></td><td colspan="9">nướng theo trục x: <b class="${M.light.x.inv?'bad':''}">${M.light.x.inv}/${M.light.x.of}</b> · nướng theo tư thế nghỉ: <b class="${M.light.rest.inv?'bad':''}">${M.light.rest.inv}/${M.light.rest.of}</b> · tính lúc chạy: <b>${M.light.live.inv}/${M.light.live.of}</b></td></tr></table>`;
+  }else h+='<p>Đang chạy — tạm dừng hoặc chọn tư thế tĩnh để đo khe hở. Đỏ = khe/xẹp, xanh = lồi ra ngoài hình.</p>';
+  h+=`<p>Thời gian dựng hình (CPU, khung này): ${PANELS.map(m=>`${m} ${f1(geoMs[m]?.geo||0)} ms + vẽ ${f1(geoMs[m]?.draw||0)} ms`).join(' · ')} · Bộ vẽ: ${st.rdr==='gl'?'WebGL2':'Canvas 2D'} · số tam giác C: ${(last.groups?.C||[]).reduce((a,g)=>a+g.tri.length/3,0)}</p>`;
+  if(window.LAB.summary)h+=window.LAB.summary;
+  $('tbl').innerHTML=h;}
+function measureAll(){const rows={};const keep={pose:st.pose};
+  for(const k of POSE_ORDER){const sk=skeleton(solveStatic(POSES[k].p));const G={};for(const m of PANELS)G[m]=buildGeometry(sk,m,optsFor(m));rows[k]=measure(sk,G);}
+  let h=`<table><tr><th>Tổng hợp 5 tư thế (khe·xẹp % / lồi % lớn nhất qua mọi khớp)</th>${PANELS.map(m=>`<th>${m}: khe</th><th>${m}: lồi</th><th>${m}: méo tranh</th>`).join('')}</tr>`;
+  for(const k of POSE_ORDER){const r=rows[k];h+=`<tr><td>${POSES[k].name}</td>`+PANELS.map(m=>{const js=Object.values(r.joints[m]);return `<td>${f1(Math.max(...js.map(x=>x.gapPct)))} %</td><td>${f1(Math.max(...js.map(x=>x.excessPct)))} %</td><td>${f1(r.dist[m].pctOver)} %</td>`;}).join('')+'</tr>';}
+  window.LAB.summary=h+'</table>';table();return rows;}
+$('all').onclick=()=>{$('tbl').innerHTML='Đang đo…';setTimeout(measureAll,20);};
+// ---------- đồng hồ ----------
+const clock=loop((t,dt)=>render(dt));
+const stopAuto=POSES[st.pose]&&!params.has('play');
+$('spd').onchange=e=>clock.speed=+e.target.value;
+const setPlay=on=>{if(on){clock.play();$('play').textContent='Tạm dừng';metrics=null;}else{clock.pause();$('play').textContent='Chạy';render(0);}};
+$('play').onclick=()=>setPlay(!clock.running);
+$('fwd').onclick=()=>{setPlay(false);clock.step(1/60);metrics=null;render(0);};
+$('back').onclick=()=>{setPlay(false);if(st.pose==='life'||st.pose==='loop')return; /* đời sống chạy tiến; lùi chỉ cho tư thế/chuỗi */ clock.step(-1/60);metrics=null;render(0);};
+if(stopAuto)setPlay(false);
+window.LAB=Object.assign(window.LAB,{st,measureAll,metrics:()=>metrics,set:(k,v)=>{st[k]=v;const el=$(k);if(el&&el.tagName==='SELECT')el.value=v;if(k==='pose')resetMotion();if(k==='rdr')swapRenderer();dirty();},
+  last:()=>last,geoMs:()=>geoMs,computeMetrics,render});
+</script></body></html>
