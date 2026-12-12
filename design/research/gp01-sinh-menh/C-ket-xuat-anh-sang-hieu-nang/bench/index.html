@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GP01 · Luồng C · Bộ đo kết xuất và hiệu năng</title>
+<meta name="claude:search" content="Trang đo hiệu năng kết xuất nhân vật 2D trong trình duyệt: so sánh Canvas 2D và WebGL2, atlas, bóng đổ, lưới biến dạng với 1 đến 32 nhân vật thử vẽ bằng mã. Người xem bấm chạy, trang hiện bảng thời gian mỗi khung và FPS, rồi sao chép kết quả JSON. Nền tối, bảng chữ đơn cách.">
+<link rel="stylesheet" href="../../../gr02-vertical-slice/labs/shared/lab.css">
+<style>#stage{position:relative;flex:0 0 46vh;min-height:220px}#stage canvas{position:absolute;inset:0}#out{white-space:pre;font:11.5px ui-monospace,monospace;color:#bfcac7;overflow:auto;padding:8px 16px;flex:1}
+.tag{position:absolute;left:8px;bottom:8px;background:rgba(110,47,42,.85);color:#f5f1e6;font-size:12px;padding:3px 8px;border-radius:4px;pointer-events:none}</style></head>
+<body><div class="wrap">
+<header><h1>GP01 · C · Bộ đo kết xuất</h1><span class="sub">Canvas 2D và WebGL2 · atlas · bóng · lưới · 1 đến 32 nhân vật · cùng tư thế, chỉ khác cách vẽ</span></header>
+<div id="stage"><canvas id="c2"></canvas><canvas id="cg"></canvas><div class="tag">Tài sản thử vẽ bằng mã. Không phải tranh Thạch Tam chính thức.</div></div>
+<div class="bar"><button id="go">Chạy bộ đo (khoảng 1–3 phút)</button><button id="copy">Sao chép JSON</button><button id="dl">Tải JSON</button>
+<span class="note">Trên điện thoại: cắm sạc, tắt tiết kiệm pin, giữ màn hình sáng, không chuyển ứng dụng khi đang đo.</span></div>
+<div id="out"></div></div>
+<script type="module" src="./bench.js"></script></body></html>

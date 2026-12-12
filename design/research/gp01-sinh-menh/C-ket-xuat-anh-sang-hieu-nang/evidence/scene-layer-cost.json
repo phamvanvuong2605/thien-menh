@@ -1,0 +1,18 @@
+{
+ "note": "Chi phí một khung của cảnh Vách Thợ gr02 (vachtho.js, KHÔNG sửa) ở 1366×620, 17:05, Chromium headless CPU raster, trung vị 40 khung, ms. Tắt từng phần tử để thấy phần nào tốn.",
+ "ms": {
+  "all": 31.6,
+  "none": 19.4,
+  "tắt fog": 30,
+  "tắt shaft": 20.7,
+  "tắt dust": 32.6,
+  "tắt water": 32.9,
+  "tắt grass": 30.5,
+  "tắt rope": 30.3,
+  "tắt birds": 29.8,
+  "tắt thachTam": 29.4,
+  "tắt lacNhi": 29.5,
+  "tắt stones": 29.9,
+  "không lớp tiền cảnh": 26.6
+ }
+}

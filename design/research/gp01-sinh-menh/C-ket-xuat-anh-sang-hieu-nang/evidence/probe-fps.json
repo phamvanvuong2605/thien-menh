@@ -1,0 +1,14 @@
+{
+ "note": "node tools/run.mjs probe <đường-dẫn> <giây> <hồ-sơ>. Chromium headless, không GPU thật. phone-emu = 390×844, DPR 3, CPU hạ 4× (mô phỏng, không phải điện thoại thật). fps/p50/p95 tính từ khoảng cách requestAnimationFrame (ms).",
+ "runs": [
+  {"path":"/gr02-vertical-slice/labs/07-thach-tam-v3/","profile":"desktop-1366","fps":26.1,"p50":33.4,"p95":50,"over20Pct":100},
+  {"path":"/gr02-vertical-slice/labs/07-thach-tam-v3/?noshadow","profile":"desktop-1366","fps":31.8,"p50":33.3,"p95":33.4,"over20Pct":87},
+  {"path":"/gr02-vertical-slice/labs/07-thach-tam-v3/?bg=neutral","profile":"desktop-1366","fps":60,"p50":16.7,"p95":16.7,"over20Pct":0},
+  {"path":"/gr02-vertical-slice/labs/03-moi-truong/","profile":"desktop-1366","fps":30.9,"p50":33.3,"p95":33.4,"over20Pct":93.5},
+  {"path":"/gp01-sinh-menh/C-ket-xuat-anh-sang-hieu-nang/lab/","profile":"desktop-1366","fps":30.9,"p50":33.3,"p95":33.4,"over20Pct":91.1},
+  {"path":"/gp01-sinh-menh/C-ket-xuat-anh-sang-hieu-nang/lab/?mode=normal","profile":"desktop-1366","fps":30.1,"p50":33.3,"p95":33.4,"over20Pct":95.4},
+  {"path":"/gp01-sinh-menh/C-ket-xuat-anh-sang-hieu-nang/lab/?view=neutral","profile":"desktop-1366","fps":60,"p50":16.7,"p95":16.7,"over20Pct":0},
+  {"path":"/gr02-vertical-slice/labs/07-thach-tam-v3/","profile":"phone-emu","fps":6.7,"p50":150,"p95":166.7,"over20Pct":100},
+  {"path":"/gp01-sinh-menh/C-ket-xuat-anh-sang-hieu-nang/lab/","profile":"phone-emu","fps":10.9,"p50":83.4,"p95":100.1,"over20Pct":100}
+ ]
+}
