@@ -1,7 +1,8 @@
 # Quy trình sản xuất: từ model sheet đã duyệt tới Thạch Tam sống trong cảnh
 
 > Bản tóm tắt gộp kết quả của Luồng A, B, C và phòng thử tích hợp D. Chi tiết từng bước nằm ở [B-lap-rap/PIPELINE.md](../B-lap-rap/PIPELINE.md).
-> Không thay PRODUCTION_PACK. Những chỗ khác PRODUCTION_PACK được đánh dấu **[chờ duyệt]** và chỉ áp dụng khi chủ dự án đồng ý.
+> Không thay PRODUCTION_PACK. Decision Gate 01 (12/12/2026) cho phép **thử quy chuẩn layer mới trong phạm vi GP01**; quy chuẩn cũ giữ làm đối chứng và vẫn là quy chuẩn chính thức của Thiên Mệnh.
+> Chi tiết tiếp nhận tranh thật (ảnh đầu tiên, góc nhìn, tỷ lệ, định dạng, tách nền, pivot, normal map, ba layer đầu): [NHAP_TRANH.md](NHAP_TRANH.md).
 > Mọi số đo là trên **tài sản thử vẽ bằng mã**, chưa phải tranh Thạch Tam chính thức.
 
 ## Cổng 0: model sheet
@@ -13,22 +14,23 @@ Model sheet chỉ dùng để **kiểm tỷ lệ**, không cắt ra làm lớp: 
 
 Nạp sheet vào `B-lap-rap/xuong.html`, đặt pivot và khớp con cho từng chi, đọc bảng "Tỷ lệ cơ thể so với rig". Lệch quá 8 % thì chủ dự án chọn sửa tranh hay chỉnh rig. Không kéo méo ảnh.
 
-## Bước 2: quyết định cách vẽ lớp [chờ duyệt]
+## Bước 2: cách vẽ lớp (Gate 01: thử quy chuẩn mới trong GP01)
 
-| | Hiện hành (PRODUCTION_PACK §2) | Đề xuất của A, B, C |
+| | Cũ (PRODUCTION_PACK §2, đối chứng) | Mới (GP01) |
 | --- | --- | --- |
 | Hướng lớp | Duỗi theo trục x | Giữ hướng như trong model sheet (tư thế đứng làm việc, gối hơi gập) |
+| Màu, chất liệu, nếp vải | Có | Có, giữ sắc độ hội họa mềm |
 | Ánh sáng trong tranh | Sáng trên-trái vẽ sẵn | Chỉ màu gốc và khối mềm, không có hướng sáng |
 | Hướng sáng | Cố định trong tranh | Hệ kết xuất tính theo giờ của cảnh (WebGL) |
-| Lớp xoay mạnh (cẳng tay gần, bàn tay cầm búa, búa) | Như trên | Có thể cần normal map, hoặc chỉ vẽ khối |
+| Lớp xoay mạnh (bàn tay cầm búa, búa, có thể cẳng tay gần) | Như trên | Thử normal map; không bắt buộc cho mọi tài sản |
 
-Lý do đo được: với quy tắc hiện hành, sáng vẽ sẵn sai hướng trung bình 69–74° và sáng ngược ở khoảng một phần ba số khung (A, B, C đo độc lập, cùng kết luận). Xem tận mắt: phòng thử D, chế độ "Trái / phải", trái là hiện hành, phải là đề xuất.
+Lý do đo được: với quy tắc hiện hành, sáng vẽ sẵn sai hướng trung bình 69–74° và sáng ngược ở khoảng một phần ba số khung (A, B, C đo độc lập, cùng kết luận). Xem tận mắt: phòng thử D, "So: Quy chuẩn ánh sáng cũ / mới" và "So: Normal map tắt / bật".
 
 ## Bước 3: sinh từng bộ phận (ChatGPT Image)
 
 - Mỗi lần một bộ phận, luôn đính kèm sheet đã duyệt, giữ nguyên khối mô tả nhân vật của PRODUCTION_PACK §4. Lời nhắc mẫu: PIPELINE.md §3.
 - Vẽ trọn phần bị che. Đầu khớp tròn, chồng qua khớp khoảng 30 %.
-- **Chi gập mạnh (tay, chân) nên được vẽ thành một dải liền theo chuỗi xương** nếu dùng lưới lai: vai → khuỷu → cổ tay, hông → gối → cổ chân. Đây là điều kiện để lưới lai của A không có đường nối. Dải chân vẽ ở góc gối nghỉ (gối gập khoảng 50°), không vẽ thẳng. **[chờ duyệt, xem mục "Điểm còn mở"]**
+- **Chi gập mạnh (tay, chân) nên được vẽ thành một dải liền theo chuỗi xương** nếu dùng lưới lai: vai → khuỷu → cổ tay, hông → gối → cổ chân. Đây là điều kiện để lưới lai của A không có đường nối. Dải chân vẽ ở góc gối nghỉ (gối gập khoảng 50°), không vẽ thẳng. **[chưa quyết, xem "Điểm còn mở"]**
 - Gương mặt và khung thay thế (nheo, nghe, giật mình) làm bằng **chỉnh sửa** ảnh đầu đã duyệt, không sinh lại. Người xem so cạnh ảnh gốc (máy không kiểm được nhận dạng mặt).
 - Thử **3 lớp trước** (PRODUCTION_PACK §6.2): cẳng tay gần, bàn tay cầm búa, búa. Chỉ làm tiếp khi chủ dự án thấy ánh sáng ba lớp khớp nhau.
 
@@ -57,8 +59,8 @@ Chủ dự án nghiệm thu bằng mắt: thần thái, trọng lượng, sức 
 
 Tái dùng được: rig và hoạt ảnh (gắn theo tên xương), lưới lai và trọng số khớp, bộ thứ cấp "vừa phải", mô hình sáng theo giờ, bóng, danh mục kiểm tra, quy tắc khung thay thế. Phải làm riêng: bộ lớp tranh (co đều theo chiều dài xương chỉ hợp vóc dáng gần giống), gương mặt, bảng màu.
 
-## Điểm còn mở (chủ dự án quyết)
+## Điểm còn mở
 
-1. **Quy tắc vẽ lớp** (bước 2).
-2. **Tách nền giữa nắng.** Đo ở D (mục kết quả trong README): kết quả phụ thuộc độ sáng thật của tranh. Hạ phơi sáng nhân vật khi đứng trong nắng là phương án duy nhất đạt ngưỡng ở cả hai bộ tranh thử. Làm tối mặt đá phía sau làm **xấu đi**, vì nhân vật đang tối hơn nền.
-3. **Dải liền cho chi** (bước 3): lưới lai của A cần tranh dải liền theo chuỗi xương; định dạng lắp ráp của B hiện là từng bộ phận rời. Nếu duyệt lưới lai, định dạng B cần thêm khối `strips` (điểm khớp, biên, bề rộng dải trộn). Chưa làm, vì đổi định dạng sản xuất.
+1. **Quy chuẩn vẽ lớp:** đã cho thử trong GP01. Đưa thành quy chuẩn chính thức hay không: chờ nghiệm thu bằng tranh thật.
+2. **Tách nền giữa nắng:** theo Gate 01, chỉ dùng ánh dội tự nhiên và tương phản cục bộ (phương án "Tương phản cục bộ + ánh dội từ sân"). Ba phương án cũ (hạ phơi sáng toàn thân, làm tối hoặc làm sáng đá sau lưng) giữ làm đối chứng, không dùng. Ngưỡng 30/255 chỉ là tham chiếu. Phải đo lại trên tranh thật.
+3. **Dải liền cho chi:** lưới lai của A cần tranh dải liền theo chuỗi xương; định dạng lắp ráp của B hiện là từng bộ phận rời. Nếu chọn lưới lai cho tranh thật, định dạng B cần thêm khối `strips` (điểm khớp, biên, bề rộng dải trộn). Chưa làm, vì đổi định dạng sản xuất.
