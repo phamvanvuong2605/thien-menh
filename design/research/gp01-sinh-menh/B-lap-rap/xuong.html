@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GP01 · Xưởng bộ phận — từ model sheet tới lớp rig</title>
+<link rel="stylesheet" href="../../gr02-vertical-slice/labs/shared/lab.css">
+<style>
+body{overflow:hidden}.app{display:grid;grid-template-columns:330px 1fr 300px;grid-template-rows:auto auto 1fr;height:100%}
+header{grid-column:1/4}#warn{grid-column:1/4;background:#5a2a1c;color:#ffe2c8;font-size:12.5px;padding:4px 16px;display:none}#warn.on{display:block}
+aside{overflow:auto;padding:8px 10px;font-size:12.5px;background:#0d161b;border-right:1px solid #1d2a30}
+#right{border-left:1px solid #1d2a30;border-right:0}
+.stage{position:relative;min-height:0}
+canvas#w{width:100%;height:100%;display:block;background:repeating-conic-gradient(#4b524f 0 25%,#59605c 0 50%) 0 0/16px 16px;cursor:crosshair}
+button,select,input{min-height:28px;padding:3px 8px;font-size:12.5px}
+fieldset{border:1px solid #1d2a30;border-radius:6px;margin:8px 0;padding:6px 8px}legend{color:var(--vang)}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.tool[aria-pressed=true]{border-color:var(--vang);color:var(--vang)}
+ol{padding-left:18px;margin:4px 0}li{margin:2px 0}
+.out{border:1px solid #1d2a30;border-radius:6px;padding:6px;margin:6px 0}.out canvas{max-width:100%;background:repeating-conic-gradient(#4b524f 0 25%,#59605c 0 50%) 0 0/12px 12px}
+.qa div{margin:1px 0}.qa .fail{color:#ff9a8f}.qa .warn{color:#f0d49b}.qa .ok{color:#9fd3b0}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #1d2a30;padding:2px 4px;text-align:left;font-weight:normal}th{color:var(--vang)}
+.bad{color:#ff9a8f}#hint{position:absolute;left:10px;top:8px;background:rgba(11,18,23,.8);padding:4px 8px;border-radius:5px;font-size:12.5px;pointer-events:none}
+a{color:var(--vang)}
+</style></head><body><div class="app">
+<header><h1>Xưởng bộ phận</h1><span class="sub">Model sheet đã duyệt (hoặc ảnh bộ phận rời từ công cụ tạo ảnh) → cắt, tách nền, đặt pivot, chuẩn hóa cỡ, kiểm tra, gửi sang <a href="index.html">Lab lắp ráp</a>.</span></header>
+<div id="warn">Nguồn đang là MODEL SHEET THỬ dựng từ khối dựng tạm V3 — <b>không phải tranh Thạch Tam chính thức</b>.</div>
+<aside>
+ <fieldset><legend>1 · Nguồn</legend>
+  <div class="row"><button id="openSrc">Nạp ảnh…</button><button id="testSheet">Model sheet thử</button></div>
+  <div class="sub">Model sheet: cắt nhiều bộ phận từ một ảnh. Ảnh bộ phận rời (ChatGPT Image tạo từng lớp): dùng cả ảnh.</div>
+  <div class="row"><button id="key">Tách nền phẳng</button><label>ngưỡng <input type="number" id="tol" value="38" style="width:54px"></label></div>
+  <div class="sub" id="srcInfo"></div>
+ </fieldset>
+ <fieldset><legend>2 · Bộ phận đích</legend>
+  <div class="row"><select id="part" style="max-width:100%"></select></div>
+  <div class="row"><label>Quy ước <select id="conv"><option value="rest">Giữ hướng như trong tranh (tư thế nghỉ)</option><option value="axis">Xoay duỗi theo trục x (khung chuẩn)</option></select></label></div>
+  <div class="sub" id="specInfo"></div>
+ </fieldset>
+ <fieldset><legend>3 · Đánh dấu trên ảnh</legend>
+  <div class="row"><button class="tool" data-t="poly" aria-pressed="true">Viền cắt</button><button class="tool" data-t="pivot">Pivot</button><button class="tool" data-t="child">Khớp con</button></div>
+  <div class="row"><button id="clrPoly">Xóa viền</button><button id="auto">Tự tìm pivot</button></div>
+  <ol class="sub"><li>Viền cắt: nhấp quanh bộ phận (gồm cả đầu khớp tròn, chồng 30 %). Không vẽ viền = dùng cả ảnh.</li><li>Pivot: tâm khớp cha (vai với bắp tay, khuỷu với cẳng tay…).</li><li>Khớp con: tâm khớp kế tiếp. Lăn chuột để phóng, kéo chuột phải hoặc giữ Shift để dời.</li></ol>
+ </fieldset>
+ <div class="row"><button id="cut" style="border-color:var(--vang)">4 · Cắt và chuẩn hóa</button></div>
+ <div id="log" class="sub"></div>
+</aside>
+<div class="stage"><canvas id="w"></canvas><div id="hint"></div></div>
+<aside id="right">
+ <fieldset><legend>Tỷ lệ cơ thể so với rig</legend><div id="prop" class="sub">Cắt ít nhất hai chi có khớp con để so tỷ lệ.</div></fieldset>
+ <div class="row"><button id="sendAll">Gửi tất cả sang Lab</button><button id="dlAll">Tải tất cả PNG</button></div>
+ <div id="outs"></div>
+</aside></div>
+<input type="file" id="fSrc" accept="image/png,image/webp,image/jpeg" hidden>
+<script type="module" src="js/xuong.js"></script></body></html>

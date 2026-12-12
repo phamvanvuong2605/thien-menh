@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GP01 · Character Assembly Lab — Thạch Tam</title>
+<link rel="stylesheet" href="../../gr02-vertical-slice/labs/shared/lab.css">
+<style>
+body{overflow:hidden}
+.app{display:grid;grid-template-columns:340px 1fr;grid-template-rows:auto auto 1fr auto;height:100%}
+header{grid-column:1/3}
+#warn{background:#5a2a1c;color:#ffe2c8;font-size:12.5px;padding:4px 16px;grid-column:1/3;display:none}
+#warn.on{display:block}
+aside{grid-row:3/5;grid-column:1;border-right:1px solid #1d2a30;display:flex;flex-direction:column;min-height:0;background:#0d161b}
+.tabs{display:flex;border-bottom:1px solid #1d2a30}.tabs button{flex:1;border-radius:0;border:0;border-bottom:2px solid transparent;background:none;min-height:34px}
+.tabs button[aria-selected=true]{border-bottom-color:var(--vang);color:var(--vang)}
+.pane{flex:1;overflow:auto;padding:8px 10px;display:none;font-size:12.5px}.pane.on{display:block}
+.stage{grid-column:2;grid-row:3}
+.bar{grid-column:2;grid-row:4;font-size:13px}
+.bar button,.bar select,aside button,aside select,aside input{min-height:28px;padding:3px 8px;font-size:12.5px}
+ul.parts{list-style:none;margin:0;padding:0}
+ul.parts li{display:grid;grid-template-columns:18px 40px 1fr auto;gap:6px;align-items:center;padding:3px 4px;border-radius:5px;cursor:pointer;border:1px solid transparent}
+ul.parts li.sel{border-color:var(--vang);background:#16242b}
+ul.parts li canvas{width:40px;height:22px;background:#59605c;border-radius:3px}
+ul.parts .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.parts .nm small{color:#7f8f8c;display:block;font-size:11px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:3px;background:#555}.dot.ok{background:#6fbf8b}.dot.warn{background:#e3c387}.dot.fail{background:#e0645a}
+.updn button{min-height:20px;padding:0 5px;font-size:11px}
+fieldset{border:1px solid #1d2a30;border-radius:6px;margin:8px 0;padding:6px 8px}legend{color:var(--vang)}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.row input[type=number]{width:62px;background:#16242b;color:var(--bac);border:1px solid #2a3b44;border-radius:4px}
+#prev{width:100%;height:190px;background:repeating-conic-gradient(#4b524f 0 25%,#59605c 0 50%) 0 0/16px 16px;border-radius:6px;cursor:crosshair}
+.qa div{margin:2px 0}.qa .fail{color:#ff9a8f}.qa .warn{color:#f0d49b}.qa .ok{color:#9fd3b0}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #1d2a30;padding:2px 4px;text-align:left;font-weight:normal}th{color:var(--vang)}
+tr.jump{cursor:pointer}tr.jump:hover{background:#16242b}
+#log{white-space:pre-wrap;font:11.5px ui-monospace,monospace;color:#bfcac7;max-height:140px;overflow:auto}
+.drop{position:absolute;inset:0;border:3px dashed var(--vang);background:rgba(11,18,23,.7);display:none;align-items:center;justify-content:center;font-size:18px;z-index:4}
+.drop.on{display:flex}
+#hud{position:absolute;left:10px;top:8px;font:12px ui-monospace,monospace;color:#d8e0dc;background:rgba(11,18,23,.7);padding:4px 8px;border-radius:5px;pointer-events:none}
+.unmatched{color:#f0d49b}
+a{color:var(--vang)}
+@media (max-width:820px){body{overflow:auto}.app{display:flex;flex-direction:column;height:auto}.stage{height:60vh;flex:none}aside{order:5;max-height:none}}
+</style></head>
+<body><div class="app">
+<header><h1>Character Assembly Lab · Thạch Tam</h1><span class="sub">GP01 · Luồng B — gắn ảnh bộ phận vào rig V3, chỉnh pivot, thứ tự lớp, kiểm khe hở, xuất/nạp cấu hình JSON. <a href="xuong.html">Xưởng bộ phận →</a></span></header>
+<div id="warn">TÀI SẢN THỬ đang được dùng — hình vẽ bằng mã để kiểm chứng công cụ, <b>không phải tranh Thạch Tam chính thức</b>.</div>
+<aside>
+ <div class="tabs" role="tablist"><button role="tab" data-p="pParts" aria-selected="true">Bộ phận</button><button role="tab" data-p="pQA">Kiểm tra</button><button role="tab" data-p="pAtlas">Atlas</button><button role="tab" data-p="pFile">Tệp</button></div>
+ <div class="pane on" id="pParts">
+  <div class="row"><label class="sub">Thứ tự: trên cùng = gần nhất</label></div>
+  <ul class="parts" id="parts"></ul>
+  <div id="unm"></div>
+  <fieldset id="ed"><legend id="edT">—</legend>
+   <canvas id="prev" tabindex="0" aria-label="Ảnh bộ phận: kéo chấm xanh (pivot) và chấm cam (khớp con)"></canvas>
+   <div class="row"><span style="color:#7fe0a0">● pivot</span><input type="number" id="pvx" step=".5"><input type="number" id="pvy" step=".5">
+     <span style="color:#ffb067">● khớp con</span><input type="number" id="chx" step=".5"><input type="number" id="chy" step=".5"></div>
+   <div class="row"><button id="autoPv">Tự tìm pivot</button><button id="specPv">Theo bảng chuẩn</button><button id="repl">Thay ảnh…</button></div>
+   <div class="row"><label>Xương <select id="bone"></select></label><label>z <input type="number" id="z" step="1"></label></div>
+   <div class="row"><label>Tỷ lệ <select id="fit"><option value="length">Khớp theo chiều dài xương</option><option value="none">Tỷ lệ cố định (px/đơn vị)</option><option value="stretch">Kéo giãn theo trục (MÉO — so sánh)</option></select></label></div>
+   <div class="row"><label>× <input type="range" id="scale" min=".6" max="1.4" step=".01" style="width:130px"> <span id="scaleV"></span></label></div>
+   <div class="row"><label>Lệch x <input type="number" id="ofx" step=".5"></label><label>y <input type="number" id="ofy" step=".5"></label><label>xoay° <input type="number" id="ofr" step="1"></label></div>
+   <div class="row"><label>Trục ảnh° <input type="number" id="axis" step="1"></label><label>Tối (lớp xa) <input type="number" id="shade" step=".02" min="0" max=".6"></label></div>
+   <div class="row" id="varRow"><label>Khung thay thế <select id="variant"></select></label><label><input type="checkbox" id="vlock"> khóa</label></div>
+   <div class="qa" id="qa"></div>
+  </fieldset>
+ </div>
+ <div class="pane" id="pQA">
+  <div class="row"><button id="sweep">Quét khe hở + ánh sáng (60 s)</button><label>chế độ <select id="sweepMode"><option value="loop">Chỉ gõ</option><option value="life">Đời sống</option></select></label></div>
+  <div id="sweepOut" class="sub">Chưa quét. Quét chạy rig 60 s, mỗi 1/15 s đo khe hở ở 15 khớp và độ lệch ánh sáng vẽ sẵn của từng lớp. Nhấp một dòng để nhảy tới khung tệ nhất.</div>
+  <h3 class="serif" style="font-size:14px;margin:12px 0 4px">Kiểm tra tài sản</h3><div id="qaAll"></div>
+ </div>
+ <div class="pane" id="pAtlas">
+  <div class="row"><button id="mkAtlas">Tạo atlas</button><label><input type="checkbox" id="useAtlas"> Vẽ từ atlas</label></div>
+  <div id="atlasOut" class="sub">Gộp mọi ảnh (kể cả khung thay thế) vào một tấm; mỗi khung có 2 px đệm và 1 px lặp mép để không rỉ màu.</div>
+  <canvas id="atlasPrev" style="width:100%;background:#59605c;margin-top:6px;display:none"></canvas>
+ </div>
+ <div class="pane" id="pFile">
+  <fieldset><legend>Ảnh</legend>
+   <div class="row"><button id="openImgs">Nạp ảnh PNG/WebP…</button></div>
+   <div class="sub">Hoặc thả cả loạt ảnh vào khung nhân vật. Tên tệp theo bảng (<code>tt_forearm_n.png</code>, khung thay thế <code>tt_head@nghe.png</code>) sẽ tự gắn đúng xương.</div>
+   <div class="row"><button id="testAxis">Bộ thử: vẽ duỗi trục x</button><button id="testRest">Bộ thử: vẽ theo tư thế nghỉ</button></div>
+   <div class="row"><button id="clearImgs">Bỏ mọi ảnh (về khối dựng tạm)</button></div>
+  </fieldset>
+  <fieldset><legend>Cấu hình</legend>
+   <div class="row"><button id="expJson">Xuất JSON</button><button id="expBundle">Xuất gói (kèm ảnh)</button></div>
+   <div class="row"><button id="impJson">Nạp JSON…</button><button id="reset">Cấu hình mặc định</button></div>
+   <div class="sub">Định dạng: <a href="CONFIG_FORMAT.md" target="_blank">CONFIG_FORMAT.md</a>. Tự lưu trong trình duyệt (IndexedDB riêng của lab, không đụng bản lưu game).</div>
+  </fieldset>
+  <div id="log"></div>
+ </div>
+</aside>
+<div class="stage" id="stage"><canvas id="c" aria-label="Nhân vật lắp ráp"></canvas><div id="hud"></div><div class="drop" id="drop">Thả ảnh PNG/WebP hoặc tệp JSON cấu hình</div></div>
+<div class="bar">
+ <label>Hoạt ảnh <select id="mode"><option value="loop">Chỉ gõ (lặp)</option><option value="life">Đời sống</option><option value="hold:quanSat">Giữ: quan sát vân</option><option value="hold:langNghe">Giữ: lắng nghe</option><option value="hold:kiemTra">Giữ: kiểm tra</option><option value="hold:nghiTay">Giữ: nghỉ tay</option><option value="hold:lauMoHoi">Giữ: lau mồ hôi</option><option value="hold:thoiBui">Giữ: thổi bụi</option><option value="hold:doiViTri">Giữ: đổi thế</option></select></label>
+ <label>Tạo hình <select id="build"><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></label>
+ <label>Nền <select id="bg"><option value="neutral">Trung tính</option><option value="scene900">Cảnh 15:00</option><option value="scene1065">Cảnh 17:45</option></select></label>
+ <button id="play">Tạm dừng</button><button id="back" title="lùi một khung (phím ,)">◂</button><button id="fwd" title="tới một khung (phím .)">▸</button>
+ <label>Tốc độ <select id="spd"><option>1</option><option>0.5</option><option>0.25</option><option>0.1</option></select></label>
+ <label>Phóng <select id="zoom"><option value="1" selected>1×</option><option value="1.6">1,6×</option><option value="2.5">2,5×</option><option value="4">4×</option></select></label>
+ <button id="tSkel" aria-pressed="false">Xương</button><button id="tPiv" aria-pressed="false">Pivot</button><button id="tGhost" aria-pressed="false">Khối dựng tạm</button><button id="tOver" aria-pressed="false">Chồng lấp</button><button id="tGap" aria-pressed="false">Khe hở khớp</button>
+</div>
+</div>
+<input type="file" id="fImgs" accept="image/png,image/webp" multiple hidden><input type="file" id="fJson" accept="application/json,.json" hidden><input type="file" id="fRepl" accept="image/png,image/webp" hidden>
+<script type="module" src="js/app.js"></script>
+</body></html>
