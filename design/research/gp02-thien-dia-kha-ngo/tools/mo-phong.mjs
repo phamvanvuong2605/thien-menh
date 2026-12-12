@@ -66,21 +66,22 @@ res.M1_canhGio.B_xepDa='Không có thao tác theo thời gian: kết quả của
 // B (và Master khi không nói): duyệt mọi cách đặt 5 phiến rời vào 9 hốc 2–10, chạy 60 nhịp có NPC.
 function enumerate(key,{T=60,dt=.1}={}){
   const base=buildWorld(key),loose=Object.values(base.stones).filter(s=>s.loose).map(s=>s.id),slots=[2,3,4,5,6,7,8,9,10];
-  const st={the:0,k2:0,k3:0,thinh3:0,k4:0,tachVan:0,lacNhiDoi:0,conHopSau40:0,nut:0};const sets3=new Map(),sample={};
+  const st={the:0,k2:0,k3:0,thinh3:0,k4:0,tachVan:0,lacNhiDoi:0,conHopSau40:0,nut:0};const sets3=new Map(),setsT=new Map(),sample={},sampleT={};
   const perm=(arr,k,pre=[])=>k===0?[pre]:arr.flatMap((x,i)=>perm(arr.filter((_,j)=>j!==i),k-1,[...pre,x]));
   for(const p of perm(slots,loose.length)){
     const W=buildWorld(key);loose.forEach(id=>{W.slotOf[W.stones[id].slot]=null;});
     loose.forEach((id,i)=>{W.stones[id].slot=p[i];W.slotOf[p[i]]=id;W.stones[id].touched=true;});
-    let k=0,th=0,late=false,split=false,learned=false,crack=false;const m3=new Set();
+    let k=0,th=0,late=false,split=false,learned=false,crack=false;const m3=new Set(),mT=new Set();
     for(let t=0;t<=T;t+=dt){const {evs,acts}=tick(W,t);
-      for(const e of evs){if(e.type==='converge'&&e.pp){k=Math.max(k,e.k);if(e.kind==='thinh'&&e.k>=3)th++;if(e.k>=3)m3.add(e.stones.slice().sort().join('+'));if(t>40)late=true;}
+      for(const e of evs){if(e.type==='converge'&&e.pp){k=Math.max(k,e.k);if(e.kind==='thinh'&&e.k>=3){th++;mT.add(e.stones.slice().sort().join('+')+'@'+e.t.toFixed(1));}if(e.k>=3)m3.add(e.stones.slice().sort().join('+'));if(t>40)late=true;}
         if(e.type==='tach'&&e.stone==='VAN')split=true;if(e.type==='nut'&&e.stone!=='KHOI')crack=true;}
       if(acts.some(a=>a.act==='quayNhin'))learned=true;}
     st.the++;if(k>=2)st.k2++;if(k>=3)st.k3++;if(th)st.thinh3++;if(k>=4)st.k4++;if(split)st.tachVan++;if(learned)st.lacNhiDoi++;if(late)st.conHopSau40++;if(crack)st.nut++;
+    for(const x of mT){const s=x.split('@')[0];setsT.set(s,(setsT.get(s)||0)+1);if(!sampleT[s])sampleT[s]={dat:Object.fromEntries(loose.map((id,i)=>[id,p[i]])),luc:x.split('@')[1]};}
     for(const s of m3){sets3.set(s,(sets3.get(s)||0)+1);if(!sample[s])sample[s]=Object.fromEntries(loose.map((id,i)=>[id,p[i]]));}
   }
   return {...st,tiLe:{k2:+(st.k2/st.the).toFixed(3),k3:+(st.k3/st.the).toFixed(3),thinh3:+(st.thinh3/st.the).toFixed(3)},
-    soBoHop3KhacNhau:sets3.size,boHop3:Object.fromEntries([...sets3].sort((a,b)=>b[1]-a[1]).slice(0,12)),viDuTheDat:Object.fromEntries(Object.entries(sample).slice(0,6))};
+    soBoHop3KhacNhau:sets3.size,soBoHop3TronKhacNhau:setsT.size,boHop3Tron:Object.fromEntries([...setsT].sort((a,b)=>b[1]-a[1])),viDuHop3Tron:sampleT,boHop3:Object.fromEntries([...sets3].sort((a,b)=>b[1]-a[1]).slice(0,12)),viDuTheDat:Object.fromEntries(Object.entries(sample).slice(0,6))};
 }
 const t0=Date.now();res.M2_loiGiai.B_xepDa=enumerate('B');console.log('M2 B',JSON.stringify(res.M2_loiGiai.B_xepDa).slice(0,400),((Date.now()-t0)/1000).toFixed(1)+'s');
 

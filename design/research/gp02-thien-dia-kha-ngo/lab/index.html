@@ -32,9 +32,11 @@ details.set summary{list-style:none;cursor:pointer;padding:6px 10px;border:1px s
   <label><input type="checkbox" id="mist"> Sương sớm (hốc 5–8)</label>
   <label><input type="checkbox" id="subs"> Phụ đề</label>
   <label><input type="checkbox" id="muted"> Tắt âm</label>
+  <label><input type="checkbox" id="tran"> Trần (bỏ NPC và tên gọi)</label>
   <label>Giả lập trễ loa <select id="lat"><option value="0">0 ms</option><option value="0.12">120 ms</option><option value="0.25">250 ms</option></select></label>
  </div></details>
  <button id="reset">Đặt lại</button>
+ <button id="xuat" title="Tải nhật ký thao tác để phân tích buổi thử">Xuất nhật ký</button>
  <span class="note">Chạm phiến: nói khẽ · giữ lâu: khiếu · kéo phiến rời: dời đá · Space/nút tròn: Nghe · bàn phím: ← → chọn hốc, Enter nói, M nhấc/đặt</span>
 </div></div>
 <script type="module">
@@ -52,7 +54,9 @@ const o=api.opts;$('pa').value=o.pa;$('iris').value=o.iris;$('hoa').checked=o.ho
 $('pa').onchange=e=>{api.setOpt('pa',e.target.value);const u=new URL(location);u.searchParams.set('pa',e.target.value);history.replaceState(null,'',u);};
 $('iris').onchange=e=>api.setOpt('iris',e.target.value);$('hoa').onchange=e=>api.setOpt('hoa',e.target.checked);$('mist').onchange=e=>api.setOpt('mist',e.target.checked);
 $('subs').onchange=e=>api.setOpt('subs',e.target.checked);$('muted').onchange=e=>api.setOpt('muted',e.target.checked);$('lat').onchange=e=>api.setOpt('lat',+e.target.value);
-$('reset').onclick=()=>api.reset();$('phoBtn').onclick=()=>{pho.classList.toggle('on');$('phoBtn').setAttribute('aria-pressed',pho.classList.contains('on'));};
+$('reset').onclick=()=>api.reset();
+$('tran').checked=o.tran;$('tran').onchange=e=>{const u=new URL(location);e.target.checked?u.searchParams.set('tran','1'):u.searchParams.delete('tran');location=u;};
+$('xuat').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([api.exportLog()],{type:'application/json'}));a.download='hop-huong-'+o.pa+'-'+Date.now()+'.json';a.click();};$('phoBtn').onclick=()=>{pho.classList.toggle('on');$('phoBtn').setAttribute('aria-pressed',pho.classList.contains('on'));};
 const n=$('nghe');n.addEventListener('pointerdown',e=>{e.preventDefault();api.listen(true);n.setAttribute('aria-pressed',true);});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>n.addEventListener(ev,()=>{api.listen(false);n.setAttribute('aria-pressed',false);}));
 </script></body></html>

@@ -144,6 +144,165 @@
     "thinh3": 0.016
    },
    "soBoHop3KhacNhau": 49,
+   "soBoHop3TronKhacNhau": 14,
+   "boHop3Tron": {
+    "GOC+LUNG+VAN": 56,
+    "BAC+SOI+TAIMEO": 50,
+    "GOC+SOI+TAIMEO+VAN": 25,
+    "GOC+LUNG+SOI+TAIMEO": 25,
+    "BAC+MAT+VAN": 20,
+    "BAC+LUNG+MAT": 20,
+    "MAT+SOI+TAIMEO": 12,
+    "LUNG+SOI+TAIMEO+VAN": 8,
+    "GOC+LUNG+MAT": 8,
+    "GOC+MAT+VAN": 8,
+    "BAC+LUNG+VAN": 6,
+    "BAC+GOC+LUNG": 5,
+    "BAC+GOC+VAN": 5,
+    "LUNG+MAT+VAN": 4
+   },
+   "viDuHop3Tron": {
+    "GOC+SOI+TAIMEO+VAN": {
+     "dat": {
+      "LUNG": 2,
+      "MAT": 6,
+      "GOC": 3,
+      "BAC": 7,
+      "VAN": 4
+     },
+     "luc": "16.0"
+    },
+    "GOC+LUNG+VAN": {
+     "dat": {
+      "LUNG": 2,
+      "MAT": 6,
+      "GOC": 5,
+      "BAC": 8,
+      "VAN": 4
+     },
+     "luc": "52.0"
+    },
+    "BAC+SOI+TAIMEO": {
+     "dat": {
+      "LUNG": 2,
+      "MAT": 6,
+      "GOC": 7,
+      "BAC": 3,
+      "VAN": 4
+     },
+     "luc": "38.0"
+    },
+    "BAC+MAT+VAN": {
+     "dat": {
+      "LUNG": 3,
+      "MAT": 6,
+      "GOC": 7,
+      "BAC": 2,
+      "VAN": 4
+     },
+     "luc": "44.0"
+    },
+    "LUNG+SOI+TAIMEO+VAN": {
+     "dat": {
+      "LUNG": 3,
+      "MAT": 7,
+      "GOC": 6,
+      "BAC": 4,
+      "VAN": 5
+     },
+     "luc": "38.0"
+    },
+    "MAT+SOI+TAIMEO": {
+     "dat": {
+      "LUNG": 4,
+      "MAT": 2,
+      "GOC": 3,
+      "BAC": 5,
+      "VAN": 6
+     },
+     "luc": "49.0"
+    },
+    "GOC+LUNG+MAT": {
+     "dat": {
+      "LUNG": 4,
+      "MAT": 2,
+      "GOC": 3,
+      "BAC": 7,
+      "VAN": 6
+     },
+     "luc": "32.0"
+    },
+    "BAC+GOC+LUNG": {
+     "dat": {
+      "LUNG": 4,
+      "MAT": 3,
+      "GOC": 5,
+      "BAC": 2,
+      "VAN": 6
+     },
+     "luc": "44.0"
+    },
+    "GOC+LUNG+SOI+TAIMEO": {
+     "dat": {
+      "LUNG": 4,
+      "MAT": 6,
+      "GOC": 3,
+      "BAC": 2,
+      "VAN": 5
+     },
+     "luc": "16.0"
+    },
+    "BAC+LUNG+MAT": {
+     "dat": {
+      "LUNG": 4,
+      "MAT": 6,
+      "GOC": 7,
+      "BAC": 2,
+      "VAN": 3
+     },
+     "luc": "44.0"
+    },
+    "LUNG+MAT+VAN": {
+     "dat": {
+      "LUNG": 5,
+      "MAT": 9,
+      "GOC": 4,
+      "BAC": 6,
+      "VAN": 7
+     },
+     "luc": "24.1"
+    },
+    "GOC+MAT+VAN": {
+     "dat": {
+      "LUNG": 6,
+      "MAT": 2,
+      "GOC": 3,
+      "BAC": 7,
+      "VAN": 4
+     },
+     "luc": "32.0"
+    },
+    "BAC+GOC+VAN": {
+     "dat": {
+      "LUNG": 6,
+      "MAT": 3,
+      "GOC": 5,
+      "BAC": 2,
+      "VAN": 4
+     },
+     "luc": "44.0"
+    },
+    "BAC+LUNG+VAN": {
+     "dat": {
+      "LUNG": 6,
+      "MAT": 4,
+      "GOC": 2,
+      "BAC": 7,
+      "VAN": 9
+     },
+     "luc": "48.0"
+    }
+   },
    "boHop3": {
     "GOC+LUNG+VAN": 88,
     "BAC+SOI+TAIMEO": 88,

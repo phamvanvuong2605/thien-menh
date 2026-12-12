@@ -14,7 +14,7 @@ const NAMES={player:'lời bạn',giot:'giọt nước',LacNhi:'Lạc Nhi',Thach
 export function startLab({canvas,capsEl,gateEl,ui}){
   const ctx=canvas.getContext('2d');let size=fitCanvas(canvas);addEventListener('resize',()=>{size=fitCanvas(canvas);});
   const cap=captions(capsEl);
-  const opts={pa:params.get('pa')||'master',iris:params.get('iris')||'nghe',hoa:!params.has('nohoa'),mist:params.has('mist'),muted:params.has('muted')||CAPTURE,lat:+(params.get('lat')||0),subs:!params.has('nosubs')};
+  const opts={pa:params.get('pa')||'master',iris:params.get('iris')||'nghe',hoa:!params.has('nohoa'),mist:params.has('mist'),muted:params.has('muted')||CAPTURE,lat:+(params.get('lat')||0),subs:!params.has('nosubs'),tran:params.has('tran')};
   const gate=audioGate(()=>{});let started=CAPTURE,clock0=0;
   const S={W:null,eng:null,fx:[],acts:[],press:null,drag:null,carry:null,cursor:4,listen:false,focusX:WW/2,lastNow:0,first:{},measured:{},pho:[],
     scheduled:new Set(),dripSched:new Set(),capQ:[],silence:-1,lnPose:{a:'ngoi',t:0},ttPose:{a:'duc',t:0},dust:0,log:[],firstHop:false};
@@ -22,6 +22,7 @@ export function startLab({canvas,capsEl,gateEl,ui}){
   function reset(){
     if(opts.pa==='doichung'){S.W=createDoiChung();S.eng=dc;}
     else{S.W=buildWorld(opts.pa,{mist:opts.mist});S.W.cfg={...S.W.cfg,hoa:S.W.cfg.hoa&&opts.hoa};
+      if(opts.tran)S.W.cfg={...S.W.cfg,npc:false}; // chế độ "trần": bỏ NPC và tên gọi, chỉ còn luật
       S.eng={speak:L.speak,move:L.move,hoa:(W,t)=>W.cfg.hoa?L.hoaTieng(W,t):t,tick:(W,now)=>worldTick(W,now,{onLine:()=>{}}),held:L.held};}
     S.fx=[];S.press=S.drag=S.carry=null;S.measured={};S.pho=[];S.first={};S.scheduled.clear();S.dripSched.clear();S.capQ=[];S.firstHop=false;S.log=[];
     if(canvas.clientWidth<700)S.focusX=slotX(4);
@@ -93,7 +94,7 @@ export function startLab({canvas,capsEl,gateEl,ui}){
   addEventListener('keyup',e=>{if(e.code==='Space'){S.listen=false;ui.onListen&&ui.onListen(false);}
     if((e.code==='Enter'||e.code==='NumpadEnter')&&keyPress){if(!keyPress.shouted)say(keyPress.id,keyPress.t,S.W.cfg.khieu&&S.lastNow-keyPress.t>=L.KHIEU_HOLD);keyPress=null;}});
   // ---------- sự kiện → hình, tiếng, phụ đề, Vãn Phổ ----------
-  const nameOf=id=>S.W.stones[id]?.name||id;
+  const nameOf=id=>opts.tran?'phiến '+(S.W.stones[id]?.slot??'?'):(S.W.stones[id]?.name||id);
   function onceCap(key,txt,o={},n=2){S.first[key]=(S.first[key]||0)+1;if(opts.subs&&(S.first[key]<=n||S.listen))cap.show(txt,o);}
   function handle(evs,acts,now){
     const a=audio();
@@ -166,7 +167,7 @@ export function startLab({canvas,capsEl,gateEl,ui}){
     for(const d of W.drips||[]){const x=slotX(d.slot);ctx.fillStyle='#22343a';ctx.beginPath();ctx.moveTo(x-14,-300);ctx.lineTo(x+14,-300);ctx.lineTo(x,150);ctx.fill();
       const tl=d.next-now;if(tl<.6&&tl>0){const y=150+(1-tl/.6)**2*(GROUND-210);ctx.fillStyle='rgba(190,220,225,.8)';ctx.beginPath();ctx.ellipse(x,y,3,5,0,0,7);ctx.fill();}}
     // NPC
-    drawLacNhi(now);drawThachTam(now);
+    if(!opts.tran){drawLacNhi(now);drawThachTam(now);}
     // đá
     const showIris=opts.iris==='luon'||S.listen||W.denTai>now;
     for(const [id,st] of Object.entries(W.stones)){if(S.carry&&S.carry.id===id)continue;drawStone(id,st,slotX(st.slot),GROUND,now,showIris);}
@@ -261,7 +262,7 @@ export function startLab({canvas,capsEl,gateEl,ui}){
   if(gateEl&&!CAPTURE)gateEl.addEventListener('pointerdown',async()=>{await gate.unlock();reset();started=true;gateEl.remove();canvas.focus();},{once:true});
   else if(gateEl)gateEl.remove();
   reset();
-  const api={S,opts,reset,setOpt(k,v){opts[k]=v;if(k==='pa'||k==='mist'||k==='hoa')reset();if(k==='lat'&&out)out.delayTime.value=v;if(k==='muted'&&v&&amb){amb.wind.stop();amb.room.stop();amb=null;bus=null;}},
+  const api={S,opts,reset,exportLog:()=>JSON.stringify({pa:opts.pa,opts,log:S.log,pho:S.pho},null,1),setOpt(k,v){opts[k]=v;if(k==='pa'||k==='mist'||k==='hoa')reset();if(k==='lat'&&out)out.delayTime.value=v;if(k==='muted'&&v&&amb){amb.wind.stop();amb.room.stop();amb=null;bus=null;}},
     say:(id,t,loud)=>say(id,t??S.lastNow,loud),move:(id,slot)=>{S.carry={id};drop(slot);},listen:v=>{S.listen=v;},clock,
     // dùng cho công cụ kiểm chứng: vị trí màn hình (px CSS) của một phiến
     screenOf:id=>{const v=view(),st=S.W.stones[id],sh=S.shape[id],r=canvas.getBoundingClientRect();return {x:r.left+(slotX(st.slot)*v.sc+v.ox)/v.dpr,y:r.top+((GROUND-sh.h*.45)*v.sc+v.oy)/v.dpr};},
