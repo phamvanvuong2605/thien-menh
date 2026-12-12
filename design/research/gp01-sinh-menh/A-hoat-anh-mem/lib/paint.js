@@ -89,5 +89,7 @@ export function paintSprite(kind){
   if(kind==='eye'){w=h=Math.ceil(6*S);cv.width=w;cv.height=h;ax=ay=3*S;x.translate(ax,ay);x.scale(S,S);x.fillStyle='#d8cfc0';x.beginPath();x.ellipse(0,0,2.2,1.35,0,0,7);x.fill();return {cv,w:w/S,h:h/S,ax:ax/S,ay:ay/S};}
   if(kind==='pupil'){w=h=Math.ceil(3*S);cv.width=w;cv.height=h;ax=ay=1.5*S;x.translate(ax,ay);x.scale(S,S);x.fillStyle='#2a1a12';x.beginPath();x.arc(0,0,1.05,0,7);x.fill();x.fillStyle='rgba(255,250,240,.7)';x.beginPath();x.arc(-.35,-.35,.25,0,7);x.fill();return {cv,w:w/S,h:h/S,ax:ax/S,ay:ay/S};}
   if(kind==='lid'){w=Math.ceil(6*S);h=Math.ceil(4*S);cv.width=w;cv.height=h;ax=3*S;ay=.5*S;x.translate(ax,ay);x.scale(S,S);x.fillStyle='#7a5340';x.beginPath();x.ellipse(0,0,2.5,3,0,0,Math.PI);x.fill();x.fillStyle='#2a1c14';x.fillRect(-2.5,2.7,5,.5);return {cv,w:w/S,h:h/S,ax:ax/S,ay:ay/S};}
+  if(kind==='tail'){w=Math.ceil(9*S);h=Math.ceil(5*S);cv.width=w;cv.height=h;ax=1*S;ay=2.5*S;x.translate(ax,ay);x.scale(S,S);x.fillStyle=grad(0,-2,0,2,[[0,'#5a4636'],[1,'#2e231b']]);
+    x.beginPath();x.moveTo(-.5,-1.6);x.quadraticCurveTo(4,-2.1,7.5,-1.1);x.lineTo(7.8,1.2);x.quadraticCurveTo(4,1.9,-.5,1.6);x.closePath();x.fill();x.strokeStyle='rgba(210,200,185,.45)';x.lineWidth=.35;x.beginPath();x.moveTo(7.6,-1.1);x.lineTo(7.8,1.2);x.stroke();return {cv,w:w/S,h:h/S,ax:ax/S,ay:ay/S};}
   throw new Error(kind);
 }

@@ -69,8 +69,8 @@ export {REST_OFF};
 const ARM=(far)=>({kind:'arm',far,x:[0,8,39,67,81],uMin:-9,uMax:86,
   prof:[[-9,0,0],[-6,8,8],[0,10.8,10.8],[8,11,11],[22,11.6,11.4],[36,9.6,9.6],[39,9,9],[50,9.6,9.4],[67,6.8,6.8],[72,7.2,7],[81,6,6],[86,0,0]],
   joints:[{j:1,name:'Vai',key:'vai'},{j:2,name:'Khuỷu tay',key:'khuyu'},{j:3,name:'Cổ tay',key:'cotay'}]});
-const LEG=(far)=>({kind:'leg',far,x:[0,8,49,89],uMin:-12,uMax:96,
-  prof:[[-12,0,0],[-8,10,10],[0,14,14],[8,13.5,13.5],[25,13.8,13.6],[46,10.8,10.8],[49,10.5,10.5],[60,10.4,10.4],[64,10.6,10.6],[80,7.2,7.2],[89,6.5,6.5],[93,5,5],[96,0,0]],
+const LEG=(far)=>({kind:'leg',far,x:[0,8,49,89],uMin:-12,uMax:92,
+  prof:[[-12,0,0],[-8,10,10],[0,14,14],[8,13.5,13.5],[25,13.8,13.6],[46,10.8,10.8],[49,10.5,10.5],[60,10.4,10.4],[64,10.6,10.6],[80,7.2,7.2],[89,6.5,6.5],[91,4.5,4.5],[92,0,0]],
   joints:[{j:1,name:'Hông',key:'hong'},{j:2,name:'Đầu gối',key:'goi'}]});
 const TORSO={kind:'torso',far:false,x:[0,30,60,68,74],uMin:-14,uMax:77,
   prof:[[-14,0,0],[-13,17,15],[0,16,14],[30,18.4,14.7],[50,16.8,15.6],[58,14,13.4],[62,10,9],[66,7.6,7.2],[68,7.5,7],[74,7,6.5],[77,0,0]],
@@ -181,7 +181,7 @@ function mesh(sk,st,o){
       if(o.skin==='lbs'){const q1=xf(pa,st.x[i],V.u,V.v),q2=xf(pb,st.x[j],V.u,V.v);p={x:q1.x*wi+q2.x*wj,y:q1.y*wi+q2.y*wj};a=pa.a+wrap(pb.a-pa.a)*wj;}
       else{a=pa.a+wrap(pb.a-pa.a)*wj;const J1=xf(pa,st.x[i],st.x[j],0),J2=pb.o;const Jx=J1.x*wi+J2.x*wj,Jy=J1.y*wi+J2.y*wj;p=rotAbout(Jx,Jy,a,V.u,V.v,st.x[j],0);}}
     if(skirt&&V.u<SKIRT.u0){const k2=SKIRT.k*ss(SKIRT.u0,SKIRT.u1,V.u);if(k2>0){ // xoay quanh khớp hông gần một phần góc gập đùi
-      const pel=B[0],ra=pel.a+skirt.ang*k2;const J=xf(pel,st.x[0],skirt.pu,skirt.pv);const q=rotAbout(J.x,J.y,ra,V.u,V.v,skirt.pu,skirt.pv);
+      const pel=B[0],ra=pel.a+skirt.ang*k2+(o.skirtAdd||0)*k2/SKIRT.k;const J=xf(pel,st.x[0],skirt.pu,skirt.pv);const q=rotAbout(J.x,J.y,ra,V.u,V.v,skirt.pu,skirt.pv);
       // trộn với vị trí theo chậu bằng k2 (đã nằm trong góc) — dùng trực tiếp q
       p=q;a=ra;}}
     let fold=0;if(o.fold){for(let j=1;j<B.length;j++){const bj=bends[j];if(Math.abs(bj)<8*DEG)continue;const R=jointR(st,j),du=Math.abs(V.u-st.x[j]);if(du>1.5*R)continue;

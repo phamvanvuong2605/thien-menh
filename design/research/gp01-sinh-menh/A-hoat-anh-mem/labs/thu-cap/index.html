@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GP01-A · Phòng thử chuyển động thứ cấp</title><link rel="stylesheet" href="../../../../gr02-vertical-slice/labs/shared/lab.css">
+<style>.stage canvas{position:absolute;inset:0}
+.warn{position:absolute;left:10px;bottom:8px;font-size:12px;color:#ffd9a0;background:rgba(40,20,10,.7);padding:3px 8px;border-radius:4px;pointer-events:none}
+.side{position:absolute;right:10px;top:40px;width:230px;background:rgba(11,18,23,.82);border:1px solid #1d2a30;border-radius:8px;padding:8px 10px;font-size:12.5px;color:#bfcac7}
+.side label{display:flex;gap:6px;margin:3px 0;cursor:pointer}.side select{max-width:150px}.side b{color:#f5f1e6;font-weight:500}
+#tbl{font:12px ui-monospace,monospace;color:#bfcac7;max-height:32vh;overflow:auto;padding:6px 16px}#tbl table{border-collapse:collapse}#tbl td,#tbl th{padding:2px 8px;border-bottom:1px solid #1d2a30;text-align:right}#tbl th{color:#e3c387;font-weight:500}#tbl td:first-child,#tbl th:first-child{text-align:left}.bad{color:#ff8a7a}</style></head>
+<body><div class="wrap">
+<header><h1>GP01-A · Phòng thử chuyển động thứ cấp</h1><span class="sub">Đời sống V3 làm nền. Trái: đối chứng · Phải: bật/tắt từng thành phần để thấy giá trị thật của nó</span></header>
+<div class="stage" id="stage"><canvas id="gl"></canvas><canvas id="ov"></canvas>
+<div class="side" id="side"><b>Bên phải bật:</b><div id="comps"></div><hr style="border-color:#1d2a30">
+ <label>Chuyển tiếp <select id="blend"></select></label>
+ <label>Mức <select id="tune"><option value="vuaPhai">vừa phải</option><option value="quaDa">quá đà (đối chứng âm)</option></select></label>
+ <label>Phát lại <select id="bake"><option value="0">rig trực tiếp</option><option value="24">khung nướng 24 hình/s</option><option value="12">khung nướng 12 hình/s</option></select></label>
+ <hr style="border-color:#1d2a30"><b>Bên trái:</b> <select id="left"><option value="off">tắt tất cả (V3 gốc, không thở)</option><option value="on">bật tất cả, vừa phải</option><option value="quaDa">bật tất cả, quá đà</option></select></div>
+<div class="warn">TÀI SẢN THỬ vẽ bằng mã — không phải tranh Thạch Tam chính thức. Khớp nối dùng phương pháp C (lưới, trộn góc).</div></div>
+<div class="bar">
+ <label>Nhìn <select id="zoom"><option value="all">Toàn thân</option><option value="face">Gương mặt</option><option value="torso">Thân trên + vạt áo</option></select></label>
+ <button id="play" aria-pressed="true">Tạm dừng</button><button id="fwd">khung ▸</button>
+ <label>Tốc độ <select id="spd"><option>1</option><option>0.5</option><option>0.25</option><option>0.1</option></select></label>
+ <button id="reset">Chạy lại từ đầu</button><button id="run">Đo 120 s mọi cấu hình</button>
+</div><div id="tbl"></div></div>
+<script type="module">
+import {loop,params} from '../../../../gr02-vertical-slice/labs/shared/ui.js';
+import {buildGeometry,GROUND} from '../../lib/body.js';
+import {Life2,COMPONENTS,ALL_ON,ALL_OFF,BLENDS,runSecondary} from '../../lib/life2.js';
+import {GLRenderer,Scene} from '../../lib/render.js';
+import {stripTexSize} from '../../lib/paint.js';
+import {STRIPS} from '../../lib/body.js';
+const $=id=>document.getElementById(id);
+const on={...ALL_ON};for(const k of (params.get('off')||'').split(',').filter(Boolean))on[k]=false;
+$('comps').innerHTML=Object.entries(COMPONENTS).map(([k,n])=>`<label><input type="checkbox" data-k="${k}" ${on[k]?'checked':''}> ${n}</label>`).join('');
+$('blend').innerHTML=Object.entries(BLENDS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+const st={blend:params.get('blend')||'crossfade',tune:params.get('tune')||'vuaPhai',bake:+(params.get('bake')||0),left:params.get('left')||'off',zoom:params.get('zoom')||'all'};
+for(const k of ['blend','tune','bake','left','zoom']){$(k).value=String(st[k]);$(k).onchange=e=>{st[k]=k==='bake'?+e.target.value:e.target.value;if(k==='tune'||k==='left'||k==='blend')reset();};}
+document.querySelectorAll('#comps input').forEach(el=>el.onchange=()=>{on[el.dataset.k]=el.checked;if(R)R.on={...on};});
+const gl=$('gl'),ov=$('ov'),ox=ov.getContext('2d');let W=0,H=0;
+function fit(){const r=$('stage').getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=Math.round(r.width*d);H=Math.round(r.height*d);for(const c of [gl,ov]){c.width=W;c.height=H;}}fit();addEventListener('resize',fit);
+const glr=new GLRenderer(gl),scene=new Scene();scene.ensure();
+let Lf,R,outL,outR,bakeFrame=-1,bakedR=null;
+function reset(){const lc=st.left==='off'?{on:ALL_OFF}:{on:ALL_ON,tune:st.left==='quaDa'?'quaDa':'vuaPhai'};Lf=new Life2({...lc,blend:'crossfade'});R=new Life2({on,blend:st.blend,tune:st.tune});bakeFrame=-1;}
+reset();
+function view(o,pw,ph,px){const S=o.S;
+  if(st.zoom==='face'){const s=Math.min(pw,ph)/48;return {s,ox:px+pw/2-(S.head.x+2)*s,oy:ph/2-S.head.y*s};}
+  if(st.zoom==='torso'){const s=Math.min(pw,ph)/110;return {s,ox:px+pw/2-S.hip.x*s,oy:ph/2-(S.hip.y-25)*s};}
+  const s=Math.min(pw/215,ph/215);return {s,ox:px+pw/2-(S.hip.x+18)*s,oy:ph*.5-(S.hip.y-16)*s};}
+function drawPanel(o,px,pw,title){const v=view(o,pw-4,H,px);glr.panel(px,0,pw-4,H,[.545,.561,.541,1]);
+  const groups=buildGeometry(o.sk,'C',{skin:'rot',band:.5,fold:true,skirtAdd:o.skirtAdd});
+  glr.draw(scene.items(groups,o.sk,{policy:'rest',glr,extra:o.extra}),v,{fold:true});
+  ox.strokeStyle='rgba(60,64,60,.6)';ox.lineWidth=2;ox.beginPath();ox.moveTo(px,GROUND*v.s+v.oy);ox.lineTo(px+pw-4,GROUND*v.s+v.oy);ox.stroke();
+  ox.font=`${Math.round(13*W/innerWidth)}px system-ui`;const w=ox.measureText(title).width;ox.fillStyle='rgba(11,18,23,.78)';ox.fillRect(px+6,8,w+12,22*W/innerWidth);ox.fillStyle='#f5f1e6';ox.fillText(title,px+12,8+16*W/innerWidth);}
+const NAMES={quanSat:'Quan sát vân',chuanBi:'Chuẩn bị',go:'Gõ',langNghe:'Lắng nghe',kiemTra:'Kiểm tra',thoiBui:'Thổi bụi',nghiTay:'Nghỉ tay',lauMoHoi:'Lau mồ hôi',doiViTri:'Đổi vị trí',phanUng:'Phản ứng'};
+const clock=loop((t,dt)=>{
+  outL=Lf.step(dt);outR=R.step(dt);
+  if(st.bake){const f=Math.floor(t*st.bake);if(f!==bakeFrame||!bakedR){bakeFrame=f;bakedR=outR;}}else bakedR=outR;
+  ox.setTransform(1,0,0,1,0,0);ox.clearRect(0,0,W,H);glr.begin(W,H);const pw=Math.floor(W/2);
+  drawPanel(outL,0,pw,'Đối chứng: '+$('left').selectedOptions[0].text);
+  drawPanel(bakedR,pw,pw,'Thử nghiệm'+(st.bake?` · khung nướng ${st.bake} hình/s`:''));
+  const k=W/innerWidth;ox.fillStyle='rgba(11,18,23,.78)';ox.fillRect(pw+6,36*k,330*k,24*k);ox.fillStyle='#e3c387';ox.fillText(`${NAMES[outR.state]||outR.state} · ${outR.stateT.toFixed(2)} s · chớp ${R.stats.blinks} · thở ${R.stats.breaths}`,pw+12,53*k);
+});
+$('spd').onchange=e=>clock.speed=+e.target.value;
+$('play').onclick=e=>{if(clock.running){clock.pause();e.target.textContent='Chạy';}else{clock.play();e.target.textContent='Tạm dừng';}};
+$('fwd').onclick=()=>{clock.pause();$('play').textContent='Chạy';clock.step(1/60);};
+$('reset').onclick=reset;
+// Bộ nhớ: rig (kết cấu thật đang dùng) so với khung nướng (ước tính theo hộp bao nhân vật ở cùng mật độ điểm ảnh)
+function memory(){let rig=0;for(const st2 of STRIPS){const {W,H}=stripTexSize(st2);rig+=W*H*4*4/3;} // ×4/3 cho mipmap; mỗi dải 1 bộ (một chế độ sáng)
+  for(const s of Object.values(scene.spr))rig+=s.cv.width*s.cv.height*4*4/3;
+  const bw=90*6,bh=200*6,frame=bw*bh*4,dur=24; // hộp bao 90×200 đơn vị ở 6 px/đơn vị; ~24 s tổng độ dài các trạng thái của V3 ở một mức mỏi
+  return {rigMB:rig/1048576,frameMB:frame/1048576,f24:dur*24*frame/1048576,f12:dur*12*frame/1048576};}
+$('run').onclick=()=>{$('tbl').textContent='Đang đo (khoảng 15 giây)…';setTimeout(()=>{$('tbl').innerHTML=report(measureAll());},30);};
+function measureAll(){const cfgs={'Bật tất cả (vừa phải)':{},'Tắt tất cả':{on:ALL_OFF},'Quá đà (đối chứng âm)':{tune:'quaDa'}};
+  for(const [k,n] of Object.entries(COMPONENTS))cfgs['Tắt riêng: '+n]={on:{...ALL_ON,[k]:false}};
+  for(const [k,n] of Object.entries(BLENDS))cfgs['Chuyển tiếp: '+n]={blend:k};
+  const out={};for(const [n,c] of Object.entries(cfgs))out[n]=runSecondary({...c,seconds:120});return out;}
+function report(M){const m=memory(),f=x=>String(x).replace('.',',');
+  let h=`<table><tr><th>Cấu hình (120 s, 60 hình/s)</th><th>đứng chờ mà còn sống</th><th>rung khăn/vạt (lần/s)</th><th>lặng sau nhát nặng</th><th>gia tốc đỉnh lúc chuyển trạng thái P50 / P95</th><th>chớp/phút</th><th>thở/phút</th></tr>`;
+  for(const [n,r] of Object.entries(M))h+=`<tr><td>${n}</td><td>${f(r.alivePct)} %</td><td class="${r.jitterFlipsPerSec>1.5?'bad':''}">${f(r.jitterFlipsPerSec)}</td><td class="${r.settleSecMedian>2?'bad':''}">${f(r.settleSecMedian)} s</td><td>${r.transitionPeakAccP50} / ${r.transitionPeakAccP95}</td><td>${f(r.blinksPerMin)}</td><td>${f(r.breathsPerMin)}</td></tr>`;
+  h+=`</table><p>Bộ nhớ kết cấu: rig dùng ${m.rigMB.toFixed(1).replace('.',',')} MB (mọi dải + lớp cứng, gồm mipmap). Khung nướng ở cùng độ nét: ${m.frameMB.toFixed(1).replace('.',',')} MB/khung chưa nén → khoảng ${Math.round(m.f24)} MB cho 24 s chuyển động ở 24 hình/s, ${Math.round(m.f12)} MB ở 12 hình/s — cho MỘT mức mỏi, không nhìn theo, không phản lực.</p>`;
+  window.LAB.lastReport=M;return h;}
+window.LAB=Object.assign(window.LAB,{measureAll,memory,on,st,R:()=>R,reset,set:(k,v)=>{st[k]=v;const el=$(k);if(el)el.value=String(v);if(['tune','left','blend'].includes(k))reset();},setOn:(k,v)=>{on[k]=v;R.on={...on};const el=document.querySelector(`#comps input[data-k="${k}"]`);if(el)el.checked=v;}});
+</script></body></html>

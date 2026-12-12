@@ -16,7 +16,7 @@
  <label>Tư thế <select id="pose"><option value="dung">Đứng</option><option value="cui">Cúi</option><option value="xoay">Xoay người</option><option value="nangBua">Nâng búa</option><option value="goNang">Gõ nặng</option><option value="seq">Chuỗi 5 tư thế (động)</option><option value="loop">Rig V3: gõ lặp</option><option value="life">Rig V3: đời sống</option></select></label>
  <label>Nhìn <select id="focus"><option value="all">Toàn thân</option><option value="vai">Vai</option><option value="khuyu">Khuỷu tay</option><option value="cotay">Cổ tay</option><option value="hong">Hông + vạt áo</option><option value="goi">Đầu gối</option><option value="co">Cổ</option><option value="eo">Eo</option></select></label>
  <label>C: trộn <select id="skin"><option value="rot">góc quanh khớp</option><option value="lbs">ma trận tuyến tính (LBS)</option></select></label>
- <label>dải trộn <input type="range" id="band" min="0.2" max="2.5" step="0.1" value="1"><span id="bandv">1,0</span></label>
+ <label>dải trộn <input type="range" id="band" min="0.2" max="2.5" step="0.1" value="0.5"><span id="bandv">0,5</span></label>
  <button id="patch" aria-pressed="true">B: vá khớp</button><button id="fold" aria-pressed="true">C: nếp gấp</button>
  <label>Sáng <select id="pol"><option value="rest">nướng theo tư thế nghỉ</option><option value="x">nướng theo trục x (quy tắc cũ)</option><option value="live">tính lúc chạy (WebGL)</option></select></label>
  <label>Bộ vẽ <select id="rdr"><option value="gl">WebGL2</option><option value="2d">Canvas 2D</option></select></label>
@@ -30,7 +30,7 @@ import {loop,params} from '../../../../gr02-vertical-slice/labs/shared/ui.js';
 import {POSES,POSE_ORDER,solveStatic,mixParams,skeleton,buildGeometry,STRIPS,stripById,jointCoverage,distortion,lightError,seamDeg,jointR,Life,solve,BUILDS,GROUND,FACE_X,METHODS,DEG} from '../../lib/body.js';
 import {GLRenderer,Scene,draw2D} from '../../lib/render.js';
 const $=id=>document.getElementById(id);
-const st={pose:params.get('pose')||'dung',focus:params.get('focus')||'all',skin:params.get('skin')||'rot',band:+(params.get('band')||1),patch:!params.has('nopatch'),fold:!params.has('nofold'),
+const st={pose:params.get('pose')||'dung',focus:params.get('focus')||'all',skin:params.get('skin')||'rot',band:+(params.get('band')||.5),patch:!params.has('nopatch'),fold:!params.has('nofold'),
   pol:params.get('pol')||'rest',rdr:params.get('rdr')||'gl',grid:params.has('grid'),bones:params.has('bones'),wire:params.has('wire'),diff:!params.has('nodiff')};
 for(const k of ['pose','focus','skin','pol','rdr']){$(k).value=st[k];$(k).onchange=e=>{st[k]=e.target.value;if(k==='pose')resetMotion();if(k==='rdr')swapRenderer();dirty();};}
 $('band').value=st.band;$('bandv').textContent=st.band.toFixed(1).replace('.',',');$('band').oninput=e=>{st.band=+e.target.value;$('bandv').textContent=st.band.toFixed(1).replace('.',',');dirty();};
@@ -62,7 +62,7 @@ const JOINTS=[{key:'vai',strip:'armN',j:1},{key:'khuyu',strip:'armN',j:2},{key:'
 const JNAME={vai:'Vai',khuyu:'Khuỷu tay',cotay:'Cổ tay',hong:'Hông',goi:'Đầu gối',co:'Cổ',eo:'Eo'};
 let metrics=null,metricsKey='',dirtyFlag=true,last={};function dirty(){dirtyFlag=true;metrics=null;metricsKey='';if(!clock.running)render(0);}
 function view(sk,pw,ph,px){
-  if(st.focus==='all'){const hip=sk.bones.pelvis.o,s=Math.min(pw/215,ph/205);return {s,ox:px+pw/2-(hip.x+18)*s,oy:ph*.55-(hip.y-24)*s};}
+  if(st.focus==='all'){const hip=sk.bones.pelvis.o,s=Math.min(pw/215,ph/215);return {s,ox:px+pw/2-(hip.x+18)*s,oy:ph*.5-(hip.y-16)*s};}
   const J=JOINTS.find(j=>j.key===st.focus),stp=stripById[J.strip],o=sk.bones[stp.bones[J.j]].o,R=jointR(stp,J.j),s=Math.min(pw,ph)/(R*5.2);return {s,ox:px+pw/2-o.x*s,oy:ph/2-o.y*s};}
 let geoMs={};
 function render(dt){

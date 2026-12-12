@@ -51,7 +51,7 @@ export class Scene{
   constructor(){this.stripTex={};this.spr={};}
   ensure(glr){ // tạo tranh thử (một lần)
     if(this.ready)return;for(const st of STRIPS)for(const pol of ['x','rest','live'])this.stripTex[st.id+pol]=paintStrip(st,pol);
-    for(const k of ['head','foot','hammer','chisel','eye','pupil','lid'])this.spr[k]=paintSprite(k);this.ready=true;}
+    for(const k of ['head','foot','hammer','chisel','eye','pupil','lid','tail'])this.spr[k]=paintSprite(k);this.ready=true;}
   items(groups,sk,{policy='rest',glr=null,extra=[]}={}){
     const out=[];const layers=[...groups.map(g=>({z:g.z,g})),...this.propLayers(sk),...extra].sort((a,b)=>a.z-b.z);
     for(const L of layers){

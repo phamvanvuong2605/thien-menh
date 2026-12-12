@@ -1,0 +1,2508 @@
+{
+ "note": "Tài sản thử vẽ bằng mã; số đo là hình học, không phải đánh giá thẩm mỹ.",
+ "poses": {
+  "dung": {
+   "A": {
+    "joints": {
+     "vai": {
+      "gap": 4,
+      "excess": 0,
+      "ideal": 745.4,
+      "gapPct": 0.54,
+      "excessPct": 0,
+      "bendDeg": 0,
+      "seamDeg": 0
+     },
+     "khuyu": {
+      "gap": 1.28,
+      "excess": 0,
+      "ideal": 571.8,
+      "gapPct": 0.22,
+      "excessPct": 0,
+      "bendDeg": -19.9,
+      "seamDeg": 19.9
+     },
+     "cotay": {
+      "gap": 2.72,
+      "excess": 0,
+      "ideal": 287.4,
+      "gapPct": 0.95,
+      "excessPct": 0,
+      "bendDeg": 11.6,
+      "seamDeg": 11.6
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1127.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 0,
+      "seamDeg": 0
+     },
+     "goi": {
+      "gap": 43.84,
+      "excess": 0,
+      "ideal": 613.9,
+      "gapPct": 7.14,
+      "excessPct": 0,
+      "bendDeg": -50.8,
+      "seamDeg": 50.8
+     },
+     "co": {
+      "gap": 3.52,
+      "excess": 0,
+      "ideal": 352.5,
+      "gapPct": 1,
+      "excessPct": 0,
+      "bendDeg": -3.1,
+      "seamDeg": 3.1
+     },
+     "eo": {
+      "gap": 4.96,
+      "excess": 0,
+      "ideal": 1676,
+      "gapPct": 0.3,
+      "excessPct": 0,
+      "bendDeg": -2,
+      "seamDeg": 2
+     }
+    },
+    "distortion": {
+     "pctOver": 0,
+     "max": 0,
+     "p95": 0,
+     "areaChangePct": 0
+    }
+   },
+   "B1": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0.64,
+      "ideal": 745.4,
+      "gapPct": 0,
+      "excessPct": 0.09,
+      "bendDeg": 0,
+      "seamDeg": 0
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 571.8,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -19.9,
+      "seamDeg": 19.9
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 287.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 11.6,
+      "seamDeg": 11.6
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1127.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 0,
+      "seamDeg": 0
+     },
+     "goi": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 613.9,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -50.8,
+      "seamDeg": 50.8
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0.64,
+      "ideal": 352.5,
+      "gapPct": 0,
+      "excessPct": 0.18,
+      "bendDeg": -3.1,
+      "seamDeg": 3.1
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1676,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -2,
+      "seamDeg": 2
+     }
+    },
+    "distortion": {
+     "pctOver": 0,
+     "max": 0,
+     "p95": 0,
+     "areaChangePct": 0
+    }
+   },
+   "B2": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0.64,
+      "ideal": 745.4,
+      "gapPct": 0,
+      "excessPct": 0.09,
+      "bendDeg": 0,
+      "seamDeg": 0
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 571.8,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -19.9,
+      "seamDeg": 9.9
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 287.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 11.6,
+      "seamDeg": 5.8
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1127.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 0,
+      "seamDeg": 0
+     },
+     "goi": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 613.9,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -50.8,
+      "seamDeg": 25.4
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0.64,
+      "ideal": 352.5,
+      "gapPct": 0,
+      "excessPct": 0.18,
+      "bendDeg": -3.1,
+      "seamDeg": 1.6
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1676,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -2,
+      "seamDeg": 1
+     }
+    },
+    "distortion": {
+     "pctOver": 0,
+     "max": 0,
+     "p95": 0,
+     "areaChangePct": 0
+    }
+   },
+   "C_lbs": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 745.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 0,
+      "seamDeg": 0
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 571.8,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -19.9,
+      "seamDeg": 0
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 287.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 11.6,
+      "seamDeg": 0
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1127.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 0,
+      "seamDeg": 0
+     },
+     "goi": {
+      "gap": 8,
+      "excess": 0,
+      "ideal": 613.9,
+      "gapPct": 1.3,
+      "excessPct": 0,
+      "bendDeg": -50.8,
+      "seamDeg": 0
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 352.5,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -3.1,
+      "seamDeg": 0
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1676,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -2,
+      "seamDeg": 0
+     }
+    },
+    "distortion": {
+     "pctOver": 12.42,
+     "max": 0.839,
+     "p95": 0.238,
+     "areaChangePct": -0.56
+    }
+   },
+   "C_rot": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 745.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 0,
+      "seamDeg": 0
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 571.8,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -19.9,
+      "seamDeg": 0
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 287.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 11.6,
+      "seamDeg": 0
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1127.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 0,
+      "seamDeg": 0
+     },
+     "goi": {
+      "gap": 3.04,
+      "excess": 1.44,
+      "ideal": 613.9,
+      "gapPct": 0.5,
+      "excessPct": 0.23,
+      "bendDeg": -50.8,
+      "seamDeg": 0
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 352.5,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -3.1,
+      "seamDeg": 0
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1676,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -2,
+      "seamDeg": 0
+     }
+    },
+    "distortion": {
+     "pctOver": 11.45,
+     "max": 0.747,
+     "p95": 0.278,
+     "areaChangePct": 0
+    }
+   },
+   "C_rot_hep": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 745.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 0,
+      "seamDeg": 0
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 571.8,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -19.9,
+      "seamDeg": 0
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 287.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 11.6,
+      "seamDeg": 0
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1127.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 0,
+      "seamDeg": 0
+     },
+     "goi": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 613.9,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -50.8,
+      "seamDeg": 0
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 352.5,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -3.1,
+      "seamDeg": 0
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1676,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -2,
+      "seamDeg": 0
+     }
+    },
+    "distortion": {
+     "pctOver": 6.76,
+     "max": 1.472,
+     "p95": 0.182,
+     "areaChangePct": -0.01
+    }
+   }
+  },
+  "cui": {
+   "A": {
+    "joints": {
+     "vai": {
+      "gap": 6.08,
+      "excess": 0,
+      "ideal": 738.7,
+      "gapPct": 0.82,
+      "excessPct": 0,
+      "bendDeg": 14.1,
+      "seamDeg": 14.1
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 544.3,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -48.5,
+      "seamDeg": 48.5
+     },
+     "cotay": {
+      "gap": 0.16,
+      "excess": 0,
+      "ideal": 296.3,
+      "gapPct": 0.05,
+      "excessPct": 0,
+      "bendDeg": 4.9,
+      "seamDeg": 4.9
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1147.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -14.4,
+      "seamDeg": 14.4
+     },
+     "goi": {
+      "gap": 54.56,
+      "excess": 0,
+      "ideal": 610.1,
+      "gapPct": 8.94,
+      "excessPct": 0,
+      "bendDeg": -62.9,
+      "seamDeg": 62.9
+     },
+     "co": {
+      "gap": 6.56,
+      "excess": 0,
+      "ideal": 350.4,
+      "gapPct": 1.87,
+      "excessPct": 0,
+      "bendDeg": -9.7,
+      "seamDeg": 9.7
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1675.7,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 0,
+      "seamDeg": 0
+     }
+    },
+    "distortion": {
+     "pctOver": 0,
+     "max": 0,
+     "p95": 0,
+     "areaChangePct": 0
+    }
+   },
+   "B1": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0.64,
+      "ideal": 738.7,
+      "gapPct": 0,
+      "excessPct": 0.09,
+      "bendDeg": 14.1,
+      "seamDeg": 14.1
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 544.3,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -48.5,
+      "seamDeg": 48.5
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 296.3,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 4.9,
+      "seamDeg": 4.9
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1147.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -14.4,
+      "seamDeg": 14.4
+     },
+     "goi": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 610.1,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -62.9,
+      "seamDeg": 62.9
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 350.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -9.7,
+      "seamDeg": 9.7
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1675.7,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 0,
+      "seamDeg": 0
+     }
+    },
+    "distortion": {
+     "pctOver": 0,
+     "max": 0,
+     "p95": 0,
+     "areaChangePct": 0
+    }
+   },
+   "B2": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0.64,
+      "ideal": 738.7,
+      "gapPct": 0,
+      "excessPct": 0.09,
+      "bendDeg": 14.1,
+      "seamDeg": 7
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 544.3,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -48.5,
+      "seamDeg": 24.2
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 296.3,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 4.9,
+      "seamDeg": 2.4
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1147.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -14.4,
+      "seamDeg": 7.2
+     },
+     "goi": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 610.1,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -62.9,
+      "seamDeg": 31.4
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 350.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -9.7,
+      "seamDeg": 4.8
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1675.7,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 0,
+      "seamDeg": 0
+     }
+    },
+    "distortion": {
+     "pctOver": 0,
+     "max": 0,
+     "p95": 0,
+     "areaChangePct": 0
+    }
+   },
+   "C_lbs": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 738.7,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 14.1,
+      "seamDeg": 0
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 544.3,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -48.5,
+      "seamDeg": 0
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 296.3,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 4.9,
+      "seamDeg": 0
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1147.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -14.4,
+      "seamDeg": 0
+     },
+     "goi": {
+      "gap": 12,
+      "excess": 0,
+      "ideal": 610.1,
+      "gapPct": 1.97,
+      "excessPct": 0,
+      "bendDeg": -62.9,
+      "seamDeg": 0
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 350.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -9.7,
+      "seamDeg": 0
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1675.7,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 0,
+      "seamDeg": 0
+     }
+    },
+    "distortion": {
+     "pctOver": 20.33,
+     "max": 3.13,
+     "p95": 0.411,
+     "areaChangePct": -0.76
+    }
+   },
+   "C_rot": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 738.7,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 14.1,
+      "seamDeg": 0
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 544.3,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -48.5,
+      "seamDeg": 0
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 296.3,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 4.9,
+      "seamDeg": 0
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1147.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -14.4,
+      "seamDeg": 0
+     },
+     "goi": {
+      "gap": 2.72,
+      "excess": 2.4,
+      "ideal": 610.1,
+      "gapPct": 0.45,
+      "excessPct": 0.39,
+      "bendDeg": -62.9,
+      "seamDeg": 0
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 350.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -9.7,
+      "seamDeg": 0
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1675.7,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 0,
+      "seamDeg": 0
+     }
+    },
+    "distortion": {
+     "pctOver": 19.7,
+     "max": 3.706,
+     "p95": 0.398,
+     "areaChangePct": 0.14
+    }
+   },
+   "C_rot_hep": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 738.7,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 14.1,
+      "seamDeg": 0
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 544.3,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -48.5,
+      "seamDeg": 0
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 296.3,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 4.9,
+      "seamDeg": 0
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1147.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -14.4,
+      "seamDeg": 0
+     },
+     "goi": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 610.1,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -62.9,
+      "seamDeg": 0
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 350.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -9.7,
+      "seamDeg": 0
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1675.7,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 0,
+      "seamDeg": 0
+     }
+    },
+    "distortion": {
+     "pctOver": 14.29,
+     "max": 3.706,
+     "p95": 0.486,
+     "areaChangePct": 0.12
+    }
+   }
+  },
+  "xoay": {
+   "A": {
+    "joints": {
+     "vai": {
+      "gap": 3.04,
+      "excess": 0,
+      "ideal": 750.1,
+      "gapPct": 0.41,
+      "excessPct": 0,
+      "bendDeg": 3.9,
+      "seamDeg": 3.9
+     },
+     "khuyu": {
+      "gap": 6.72,
+      "excess": 0,
+      "ideal": 571.8,
+      "gapPct": 1.18,
+      "excessPct": 0,
+      "bendDeg": -19.9,
+      "seamDeg": 19.9
+     },
+     "cotay": {
+      "gap": 4.16,
+      "excess": 0,
+      "ideal": 285,
+      "gapPct": 1.46,
+      "excessPct": 0,
+      "bendDeg": 16.6,
+      "seamDeg": 16.6
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1134.2,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -4.1,
+      "seamDeg": 4.1
+     },
+     "goi": {
+      "gap": 40,
+      "excess": 0,
+      "ideal": 615.5,
+      "gapPct": 6.5,
+      "excessPct": 0,
+      "bendDeg": -46.5,
+      "seamDeg": 46.5
+     },
+     "co": {
+      "gap": 3.68,
+      "excess": 0,
+      "ideal": 355.8,
+      "gapPct": 1.03,
+      "excessPct": 0,
+      "bendDeg": 39.8,
+      "seamDeg": 39.8
+     },
+     "eo": {
+      "gap": 28.32,
+      "excess": 0,
+      "ideal": 1687,
+      "gapPct": 1.68,
+      "excessPct": 0,
+      "bendDeg": -10,
+      "seamDeg": 10
+     }
+    },
+    "distortion": {
+     "pctOver": 0,
+     "max": 0,
+     "p95": 0,
+     "areaChangePct": 0
+    }
+   },
+   "B1": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0.48,
+      "ideal": 750.1,
+      "gapPct": 0,
+      "excessPct": 0.06,
+      "bendDeg": 3.9,
+      "seamDeg": 3.9
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 571.8,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -19.9,
+      "seamDeg": 19.9
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 285,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 16.6,
+      "seamDeg": 16.6
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1134.2,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -4.1,
+      "seamDeg": 4.1
+     },
+     "goi": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 615.5,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -46.5,
+      "seamDeg": 46.5
+     },
+     "co": {
+      "gap": 0,
+      "excess": 1.28,
+      "ideal": 355.8,
+      "gapPct": 0,
+      "excessPct": 0.36,
+      "bendDeg": 39.8,
+      "seamDeg": 39.8
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1687,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -10,
+      "seamDeg": 10
+     }
+    },
+    "distortion": {
+     "pctOver": 0,
+     "max": 0,
+     "p95": 0,
+     "areaChangePct": 0
+    }
+   },
+   "B2": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0.48,
+      "ideal": 750.1,
+      "gapPct": 0,
+      "excessPct": 0.06,
+      "bendDeg": 3.9,
+      "seamDeg": 2
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 571.8,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -19.9,
+      "seamDeg": 9.9
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 285,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 16.6,
+      "seamDeg": 8.3
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1134.2,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -4.1,
+      "seamDeg": 2
+     },
+     "goi": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 615.5,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -46.5,
+      "seamDeg": 23.2
+     },
+     "co": {
+      "gap": 0,
+      "excess": 1.28,
+      "ideal": 355.8,
+      "gapPct": 0,
+      "excessPct": 0.36,
+      "bendDeg": 39.8,
+      "seamDeg": 19.9
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1687,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -10,
+      "seamDeg": 5
+     }
+    },
+    "distortion": {
+     "pctOver": 0,
+     "max": 0,
+     "p95": 0,
+     "areaChangePct": 0
+    }
+   },
+   "C_lbs": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 750.1,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 3.9,
+      "seamDeg": 0
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 571.8,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -19.9,
+      "seamDeg": 0
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 285,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 16.6,
+      "seamDeg": 0
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1134.2,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -4.1,
+      "seamDeg": 0
+     },
+     "goi": {
+      "gap": 6.72,
+      "excess": 0,
+      "ideal": 615.5,
+      "gapPct": 1.09,
+      "excessPct": 0,
+      "bendDeg": -46.5,
+      "seamDeg": 0
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 355.8,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 39.8,
+      "seamDeg": 0
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1687,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -10,
+      "seamDeg": 0
+     }
+    },
+    "distortion": {
+     "pctOver": 18.58,
+     "max": 1.088,
+     "p95": 0.318,
+     "areaChangePct": -0.7
+    }
+   },
+   "C_rot": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 750.1,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 3.9,
+      "seamDeg": 0
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 571.8,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -19.9,
+      "seamDeg": 0
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 285,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 16.6,
+      "seamDeg": 0
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1134.2,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -4.1,
+      "seamDeg": 0
+     },
+     "goi": {
+      "gap": 2.4,
+      "excess": 1.12,
+      "ideal": 615.5,
+      "gapPct": 0.39,
+      "excessPct": 0.18,
+      "bendDeg": -46.5,
+      "seamDeg": 0
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 355.8,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 39.8,
+      "seamDeg": 0
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1687,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -10,
+      "seamDeg": 0
+     }
+    },
+    "distortion": {
+     "pctOver": 17.6,
+     "max": 1.122,
+     "p95": 0.313,
+     "areaChangePct": 0.08
+    }
+   },
+   "C_rot_hep": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 750.1,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 3.9,
+      "seamDeg": 0
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 571.8,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -19.9,
+      "seamDeg": 0
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 285,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 16.6,
+      "seamDeg": 0
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1134.2,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -4.1,
+      "seamDeg": 0
+     },
+     "goi": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 615.5,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -46.5,
+      "seamDeg": 0
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 355.8,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 39.8,
+      "seamDeg": 0
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1687,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -10,
+      "seamDeg": 0
+     }
+    },
+    "distortion": {
+     "pctOver": 12.89,
+     "max": 2.028,
+     "p95": 0.327,
+     "areaChangePct": 0.06
+    }
+   }
+  },
+  "nangBua": {
+   "A": {
+    "joints": {
+     "vai": {
+      "gap": 9.76,
+      "excess": 0,
+      "ideal": 752.5,
+      "gapPct": 1.3,
+      "excessPct": 0,
+      "bendDeg": 146.3,
+      "seamDeg": 146.3
+     },
+     "khuyu": {
+      "gap": 12.64,
+      "excess": 0,
+      "ideal": 479.2,
+      "gapPct": 2.64,
+      "excessPct": 0,
+      "bendDeg": -19.9,
+      "seamDeg": 19.9
+     },
+     "cotay": {
+      "gap": 8.96,
+      "excess": 0,
+      "ideal": 262.6,
+      "gapPct": 3.41,
+      "excessPct": 0,
+      "bendDeg": -26,
+      "seamDeg": 26
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1135.5,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -5.5,
+      "seamDeg": 5.5
+     },
+     "goi": {
+      "gap": 49.28,
+      "excess": 0,
+      "ideal": 612,
+      "gapPct": 8.05,
+      "excessPct": 0,
+      "bendDeg": -56.9,
+      "seamDeg": 56.9
+     },
+     "co": {
+      "gap": 23.84,
+      "excess": 0,
+      "ideal": 353.6,
+      "gapPct": 6.74,
+      "excessPct": 0,
+      "bendDeg": 14.6,
+      "seamDeg": 14.6
+     },
+     "eo": {
+      "gap": 0.48,
+      "excess": 0,
+      "ideal": 1680.2,
+      "gapPct": 0.03,
+      "excessPct": 0,
+      "bendDeg": -16.7,
+      "seamDeg": 16.7
+     }
+    },
+    "distortion": {
+     "pctOver": 0,
+     "max": 0,
+     "p95": 0,
+     "areaChangePct": 0
+    }
+   },
+   "B1": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0.96,
+      "ideal": 752.5,
+      "gapPct": 0,
+      "excessPct": 0.13,
+      "bendDeg": 146.3,
+      "seamDeg": 146.3
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 479.2,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -19.9,
+      "seamDeg": 19.9
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 262.6,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -26,
+      "seamDeg": 26
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1135.5,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -5.5,
+      "seamDeg": 5.5
+     },
+     "goi": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 612,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -56.9,
+      "seamDeg": 56.9
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0.48,
+      "ideal": 353.6,
+      "gapPct": 0,
+      "excessPct": 0.14,
+      "bendDeg": 14.6,
+      "seamDeg": 14.6
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 10.72,
+      "ideal": 1680.2,
+      "gapPct": 0,
+      "excessPct": 0.64,
+      "bendDeg": -16.7,
+      "seamDeg": 16.7
+     }
+    },
+    "distortion": {
+     "pctOver": 0,
+     "max": 0,
+     "p95": 0,
+     "areaChangePct": 0
+    }
+   },
+   "B2": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0.96,
+      "ideal": 752.5,
+      "gapPct": 0,
+      "excessPct": 0.13,
+      "bendDeg": 146.3,
+      "seamDeg": 73.1
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 479.2,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -19.9,
+      "seamDeg": 9.9
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 262.6,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -26,
+      "seamDeg": 13
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1135.5,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -5.5,
+      "seamDeg": 2.8
+     },
+     "goi": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 612,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -56.9,
+      "seamDeg": 28.4
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0.48,
+      "ideal": 353.6,
+      "gapPct": 0,
+      "excessPct": 0.14,
+      "bendDeg": 14.6,
+      "seamDeg": 7.3
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 10.72,
+      "ideal": 1680.2,
+      "gapPct": 0,
+      "excessPct": 0.64,
+      "bendDeg": -16.7,
+      "seamDeg": 8.4
+     }
+    },
+    "distortion": {
+     "pctOver": 0,
+     "max": 0,
+     "p95": 0,
+     "areaChangePct": 0
+    }
+   },
+   "C_lbs": {
+    "joints": {
+     "vai": {
+      "gap": 7.2,
+      "excess": 0.8,
+      "ideal": 752.5,
+      "gapPct": 0.96,
+      "excessPct": 0.11,
+      "bendDeg": 146.3,
+      "seamDeg": 0
+     },
+     "khuyu": {
+      "gap": 0.16,
+      "excess": 0,
+      "ideal": 479.2,
+      "gapPct": 0.03,
+      "excessPct": 0,
+      "bendDeg": -19.9,
+      "seamDeg": 0
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 262.6,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -26,
+      "seamDeg": 0
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1135.5,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -5.5,
+      "seamDeg": 0
+     },
+     "goi": {
+      "gap": 10.24,
+      "excess": 0,
+      "ideal": 612,
+      "gapPct": 1.67,
+      "excessPct": 0,
+      "bendDeg": -56.9,
+      "seamDeg": 0
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 353.6,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 14.6,
+      "seamDeg": 0
+     },
+     "eo": {
+      "gap": 1.76,
+      "excess": 0,
+      "ideal": 1680.2,
+      "gapPct": 0.1,
+      "excessPct": 0,
+      "bendDeg": -16.7,
+      "seamDeg": 0
+     }
+    },
+    "distortion": {
+     "pctOver": 22.32,
+     "max": 3.981,
+     "p95": 0.365,
+     "areaChangePct": -1.97
+    }
+   },
+   "C_rot": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0.8,
+      "ideal": 752.5,
+      "gapPct": 0,
+      "excessPct": 0.11,
+      "bendDeg": 146.3,
+      "seamDeg": 0
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 479.2,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -19.9,
+      "seamDeg": 0
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 262.6,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -26,
+      "seamDeg": 0
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1135.5,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -5.5,
+      "seamDeg": 0
+     },
+     "goi": {
+      "gap": 3.04,
+      "excess": 2.08,
+      "ideal": 612,
+      "gapPct": 0.5,
+      "excessPct": 0.34,
+      "bendDeg": -56.9,
+      "seamDeg": 0
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 353.6,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 14.6,
+      "seamDeg": 0
+     },
+     "eo": {
+      "gap": 1.28,
+      "excess": 0,
+      "ideal": 1680.2,
+      "gapPct": 0.08,
+      "excessPct": 0,
+      "bendDeg": -16.7,
+      "seamDeg": 0
+     }
+    },
+    "distortion": {
+     "pctOver": 22.3,
+     "max": 6.126,
+     "p95": 0.358,
+     "areaChangePct": -1.03
+    }
+   },
+   "C_rot_hep": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0.8,
+      "ideal": 752.5,
+      "gapPct": 0,
+      "excessPct": 0.11,
+      "bendDeg": 146.3,
+      "seamDeg": 0
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 479.2,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -19.9,
+      "seamDeg": 0
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 262.6,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -26,
+      "seamDeg": 0
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1135.5,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -5.5,
+      "seamDeg": 0
+     },
+     "goi": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 612,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -56.9,
+      "seamDeg": 0
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 353.6,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 14.6,
+      "seamDeg": 0
+     },
+     "eo": {
+      "gap": 0.64,
+      "excess": 0,
+      "ideal": 1680.2,
+      "gapPct": 0.04,
+      "excessPct": 0,
+      "bendDeg": -16.7,
+      "seamDeg": 0
+     }
+    },
+    "distortion": {
+     "pctOver": 16.13,
+     "max": 6.126,
+     "p95": 0.471,
+     "areaChangePct": -1.05
+    }
+   }
+  },
+  "goNang": {
+   "A": {
+    "joints": {
+     "vai": {
+      "gap": 3.36,
+      "excess": 0,
+      "ideal": 742.4,
+      "gapPct": 0.45,
+      "excessPct": 0,
+      "bendDeg": 34.2,
+      "seamDeg": 34.2
+     },
+     "khuyu": {
+      "gap": 71.84,
+      "excess": 0,
+      "ideal": 442.2,
+      "gapPct": 16.24,
+      "excessPct": 0,
+      "bendDeg": -130.2,
+      "seamDeg": 130.2
+     },
+     "cotay": {
+      "gap": 3.2,
+      "excess": 0,
+      "ideal": 304.2,
+      "gapPct": 1.05,
+      "excessPct": 0,
+      "bendDeg": -35.4,
+      "seamDeg": 35.4
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1126.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -1.2,
+      "seamDeg": 1.2
+     },
+     "goi": {
+      "gap": 58.24,
+      "excess": 0,
+      "ideal": 607.5,
+      "gapPct": 9.59,
+      "excessPct": 0,
+      "bendDeg": -68,
+      "seamDeg": 68
+     },
+     "co": {
+      "gap": 4,
+      "excess": 0,
+      "ideal": 353,
+      "gapPct": 1.13,
+      "excessPct": 0,
+      "bendDeg": 1.1,
+      "seamDeg": 1.1
+     },
+     "eo": {
+      "gap": 8.16,
+      "excess": 0,
+      "ideal": 1677.9,
+      "gapPct": 0.49,
+      "excessPct": 0,
+      "bendDeg": -3,
+      "seamDeg": 3
+     }
+    },
+    "distortion": {
+     "pctOver": 0,
+     "max": 0,
+     "p95": 0,
+     "areaChangePct": 0
+    }
+   },
+   "B1": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0.64,
+      "ideal": 742.4,
+      "gapPct": 0,
+      "excessPct": 0.09,
+      "bendDeg": 34.2,
+      "seamDeg": 34.2
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 442.2,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -130.2,
+      "seamDeg": 130.2
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 304.2,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -35.4,
+      "seamDeg": 35.4
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1126.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -1.2,
+      "seamDeg": 1.2
+     },
+     "goi": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 607.5,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -68,
+      "seamDeg": 68
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0.48,
+      "ideal": 353,
+      "gapPct": 0,
+      "excessPct": 0.14,
+      "bendDeg": 1.1,
+      "seamDeg": 1.1
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1677.9,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -3,
+      "seamDeg": 3
+     }
+    },
+    "distortion": {
+     "pctOver": 0,
+     "max": 0,
+     "p95": 0,
+     "areaChangePct": 0
+    }
+   },
+   "B2": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0.64,
+      "ideal": 742.4,
+      "gapPct": 0,
+      "excessPct": 0.09,
+      "bendDeg": 34.2,
+      "seamDeg": 17.1
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 442.2,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -130.2,
+      "seamDeg": 65.1
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 304.2,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -35.4,
+      "seamDeg": 17.7
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1126.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -1.2,
+      "seamDeg": 0.6
+     },
+     "goi": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 607.5,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -68,
+      "seamDeg": 34
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0.48,
+      "ideal": 353,
+      "gapPct": 0,
+      "excessPct": 0.14,
+      "bendDeg": 1.1,
+      "seamDeg": 0.6
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1677.9,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -3,
+      "seamDeg": 1.5
+     }
+    },
+    "distortion": {
+     "pctOver": 0,
+     "max": 0,
+     "p95": 0,
+     "areaChangePct": 0
+    }
+   },
+   "C_lbs": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 742.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 34.2,
+      "seamDeg": 0
+     },
+     "khuyu": {
+      "gap": 59.84,
+      "excess": 0,
+      "ideal": 442.2,
+      "gapPct": 13.53,
+      "excessPct": 0,
+      "bendDeg": -130.2,
+      "seamDeg": 0
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 304.2,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -35.4,
+      "seamDeg": 0
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1126.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -1.2,
+      "seamDeg": 0
+     },
+     "goi": {
+      "gap": 13.6,
+      "excess": 0,
+      "ideal": 607.5,
+      "gapPct": 2.24,
+      "excessPct": 0,
+      "bendDeg": -68,
+      "seamDeg": 0
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 353,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 1.1,
+      "seamDeg": 0
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1677.9,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -3,
+      "seamDeg": 0
+     }
+    },
+    "distortion": {
+     "pctOver": 20.91,
+     "max": 2.967,
+     "p95": 0.543,
+     "areaChangePct": -1.84
+    }
+   },
+   "C_rot": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 742.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 34.2,
+      "seamDeg": 0
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 7.36,
+      "ideal": 442.2,
+      "gapPct": 0,
+      "excessPct": 1.66,
+      "bendDeg": -130.2,
+      "seamDeg": 0
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 304.2,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -35.4,
+      "seamDeg": 0
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1126.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -1.2,
+      "seamDeg": 0
+     },
+     "goi": {
+      "gap": 2.56,
+      "excess": 3.52,
+      "ideal": 607.5,
+      "gapPct": 0.42,
+      "excessPct": 0.58,
+      "bendDeg": -68,
+      "seamDeg": 0
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 353,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 1.1,
+      "seamDeg": 0
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1677.9,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -3,
+      "seamDeg": 0
+     }
+    },
+    "distortion": {
+     "pctOver": 20.05,
+     "max": 3.446,
+     "p95": 0.612,
+     "areaChangePct": 0
+    }
+   },
+   "C_rot_hep": {
+    "joints": {
+     "vai": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 742.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 34.2,
+      "seamDeg": 0
+     },
+     "khuyu": {
+      "gap": 0,
+      "excess": 1.12,
+      "ideal": 442.2,
+      "gapPct": 0,
+      "excessPct": 0.25,
+      "bendDeg": -130.2,
+      "seamDeg": 0
+     },
+     "cotay": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 304.2,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -35.4,
+      "seamDeg": 0
+     },
+     "hong": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1126.4,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -1.2,
+      "seamDeg": 0
+     },
+     "goi": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 607.5,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -68,
+      "seamDeg": 0
+     },
+     "co": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 353,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": 1.1,
+      "seamDeg": 0
+     },
+     "eo": {
+      "gap": 0,
+      "excess": 0,
+      "ideal": 1677.9,
+      "gapPct": 0,
+      "excessPct": 0,
+      "bendDeg": -3,
+      "seamDeg": 0
+     }
+    },
+    "distortion": {
+     "pctOver": 12.82,
+     "max": 3.446,
+     "p95": 0.714,
+     "areaChangePct": -0.07
+    }
+   }
+  }
+ },
+ "bandSweep": {
+  "1": {
+   "maxGapPct": 0.5,
+   "maxExcessPct": 1.66,
+   "meanDistortedPct": 18.22,
+   "worstP95": 0.612
+  },
+  "0.3": {
+   "maxGapPct": 0,
+   "maxExcessPct": 0.11,
+   "meanDistortedPct": 9.93,
+   "worstP95": 0.543
+  },
+  "0.5": {
+   "maxGapPct": 0.04,
+   "maxExcessPct": 0.25,
+   "meanDistortedPct": 12.58,
+   "worstP95": 0.714
+  },
+  "0.75": {
+   "maxGapPct": 0.08,
+   "maxExcessPct": 0.83,
+   "meanDistortedPct": 15.55,
+   "worstP95": 0.648
+  },
+  "1.5": {
+   "maxGapPct": 2.5,
+   "maxExcessPct": 3.55,
+   "meanDistortedPct": 22.53,
+   "worstP95": 0.546
+  },
+  "2.5": {
+   "maxGapPct": 3.34,
+   "maxExcessPct": 3.55,
+   "meanDistortedPct": 23.69,
+   "worstP95": 0.53
+  }
+ },
+ "light": {
+  "x": {
+   "pctTimeInvertedByBone": {
+    "thighF": 100,
+    "shinF": 100,
+    "upperF": 27.1,
+    "foreF": 6.3,
+    "handF": 6.3,
+    "pelvis": 0,
+    "spine2": 0,
+    "neck": 0,
+    "thighN": 100,
+    "shinN": 0,
+    "upperN": 94.6,
+    "foreN": 61.9,
+    "handN": 70
+   },
+   "meanPct": 43.6
+  },
+  "rest": {
+   "pctTimeInvertedByBone": {
+    "thighF": 0,
+    "shinF": 0,
+    "upperF": 46.6,
+    "foreF": 93.2,
+    "handF": 93.2,
+    "pelvis": 0,
+    "spine2": 0,
+    "neck": 0,
+    "thighN": 0,
+    "shinN": 0,
+    "upperN": 3,
+    "foreN": 32.1,
+    "handN": 28.9
+   },
+   "meanPct": 22.8
+  },
+  "live": {
+   "meanPct": 0,
+   "note": "chiếu sáng theo pháp tuyến lúc chạy: đúng theo cấu tạo; cần WebGL"
+  }
+ },
+ "cost": {
+  "A": {
+   "msPerFrame": 0.023,
+   "triangles": 36
+  },
+  "B1": {
+   "msPerFrame": 0.081,
+   "triangles": 400
+  },
+  "B2": {
+   "msPerFrame": 0.217,
+   "triangles": 582
+  },
+  "C_lbs": {
+   "msPerFrame": 0.477,
+   "triangles": 4674
+  },
+  "C_rot": {
+   "msPerFrame": 0.456,
+   "triangles": 4674
+  },
+  "C_rot_hep": {
+   "msPerFrame": 0.375,
+   "triangles": 3914
+  }
+ },
+ "secondary": {
+  "allOn": {
+   "seconds": 240,
+   "idleSec": 99.9,
+   "alivePct": 96.1,
+   "jitterFlipsPerSec": 1.01,
+   "settleSecMedian": 1.1,
+   "settleSecMax": 1.12,
+   "heavyImpacts": 20,
+   "transitionPeakAccP50": 932,
+   "transitionPeakAccP95": 3234,
+   "transitions": 83,
+   "headSpeedAfterHeavyImpact": 102.8,
+   "blinksPerMin": 17.5,
+   "breathsPerMin": 20
+  },
+  "allOff": {
+   "seconds": 240,
+   "idleSec": 99.9,
+   "alivePct": 53.7,
+   "jitterFlipsPerSec": 0.83,
+   "settleSecMedian": 0.02,
+   "settleSecMax": 0.02,
+   "heavyImpacts": 20,
+   "transitionPeakAccP50": 1667,
+   "transitionPeakAccP95": 3379,
+   "transitions": 83,
+   "headSpeedAfterHeavyImpact": 180.6,
+   "blinksPerMin": 0,
+   "breathsPerMin": 0
+  },
+  "quaDa": {
+   "seconds": 240,
+   "idleSec": 99.9,
+   "alivePct": 100,
+   "jitterFlipsPerSec": 3.64,
+   "settleSecMedian": 9.55,
+   "settleSecMax": 9.58,
+   "heavyImpacts": 5,
+   "transitionPeakAccP50": 1015,
+   "transitionPeakAccP95": 2783,
+   "transitions": 83,
+   "headSpeedAfterHeavyImpact": 159.8,
+   "blinksPerMin": 52.8,
+   "breathsPerMin": 20
+  },
+  "off_tho": {
+   "seconds": 240,
+   "idleSec": 99.9,
+   "alivePct": 93.8,
+   "jitterFlipsPerSec": 1.05,
+   "settleSecMedian": 1.1,
+   "settleSecMax": 1.12,
+   "heavyImpacts": 20,
+   "transitionPeakAccP50": 1537,
+   "transitionPeakAccP95": 3719,
+   "transitions": 83,
+   "headSpeedAfterHeavyImpact": 101,
+   "blinksPerMin": 17.5,
+   "breathsPerMin": 0
+  },
+  "off_chop": {
+   "seconds": 240,
+   "idleSec": 99.9,
+   "alivePct": 96.1,
+   "jitterFlipsPerSec": 1.01,
+   "settleSecMedian": 1.1,
+   "settleSecMax": 1.12,
+   "heavyImpacts": 20,
+   "transitionPeakAccP50": 932,
+   "transitionPeakAccP95": 3234,
+   "transitions": 83,
+   "headSpeedAfterHeavyImpact": 102.8,
+   "blinksPerMin": 0,
+   "breathsPerMin": 20
+  },
+  "off_mat": {
+   "seconds": 240,
+   "idleSec": 99.9,
+   "alivePct": 96.1,
+   "jitterFlipsPerSec": 1.01,
+   "settleSecMedian": 1.1,
+   "settleSecMax": 1.12,
+   "heavyImpacts": 20,
+   "transitionPeakAccP50": 932,
+   "transitionPeakAccP95": 3234,
+   "transitions": 83,
+   "headSpeedAfterHeavyImpact": 102.8,
+   "blinksPerMin": 17.8,
+   "breathsPerMin": 20
+  },
+  "off_dau": {
+   "seconds": 240,
+   "idleSec": 99.9,
+   "alivePct": 95.8,
+   "jitterFlipsPerSec": 1.05,
+   "settleSecMedian": 1.28,
+   "settleSecMax": 1.3,
+   "heavyImpacts": 20,
+   "transitionPeakAccP50": 932,
+   "transitionPeakAccP95": 3234,
+   "transitions": 83,
+   "headSpeedAfterHeavyImpact": 102.8,
+   "blinksPerMin": 17.5,
+   "breathsPerMin": 20
+  },
+  "off_trongTam": {
+   "seconds": 240,
+   "idleSec": 99.9,
+   "alivePct": 83,
+   "jitterFlipsPerSec": 0.82,
+   "settleSecMedian": 1.1,
+   "settleSecMax": 1.12,
+   "heavyImpacts": 20,
+   "transitionPeakAccP50": 932,
+   "transitionPeakAccP95": 3359,
+   "transitions": 83,
+   "headSpeedAfterHeavyImpact": 102.8,
+   "blinksPerMin": 17.5,
+   "breathsPerMin": 20
+  },
+  "off_vai": {
+   "seconds": 240,
+   "idleSec": 99.9,
+   "alivePct": 90.4,
+   "jitterFlipsPerSec": 0.81,
+   "settleSecMedian": 0.02,
+   "settleSecMax": 0.02,
+   "heavyImpacts": 20,
+   "transitionPeakAccP50": 932,
+   "transitionPeakAccP95": 3234,
+   "transitions": 83,
+   "headSpeedAfterHeavyImpact": 102.8,
+   "blinksPerMin": 17.5,
+   "breathsPerMin": 20
+  },
+  "off_phanLuc": {
+   "seconds": 240,
+   "idleSec": 99.9,
+   "alivePct": 96.1,
+   "jitterFlipsPerSec": 1.01,
+   "settleSecMedian": 1.1,
+   "settleSecMax": 1.12,
+   "heavyImpacts": 20,
+   "transitionPeakAccP50": 932,
+   "transitionPeakAccP95": 3234,
+   "transitions": 83,
+   "headSpeedAfterHeavyImpact": 181.9,
+   "blinksPerMin": 17.5,
+   "breathsPerMin": 20
+  },
+  "blend_crossfade": {
+   "seconds": 240,
+   "idleSec": 99.9,
+   "alivePct": 96.1,
+   "jitterFlipsPerSec": 1.01,
+   "settleSecMedian": 1.1,
+   "settleSecMax": 1.12,
+   "heavyImpacts": 20,
+   "transitionPeakAccP50": 932,
+   "transitionPeakAccP95": 3234,
+   "transitions": 83,
+   "headSpeedAfterHeavyImpact": 102.8,
+   "blinksPerMin": 17.5,
+   "breathsPerMin": 20
+  },
+  "blend_inertial": {
+   "seconds": 240,
+   "idleSec": 99.9,
+   "alivePct": 96.2,
+   "jitterFlipsPerSec": 0.98,
+   "settleSecMedian": 1.1,
+   "settleSecMax": 1.12,
+   "heavyImpacts": 20,
+   "transitionPeakAccP50": 1109,
+   "transitionPeakAccP95": 3646,
+   "transitions": 83,
+   "headSpeedAfterHeavyImpact": 102.8,
+   "blinksPerMin": 17.5,
+   "breathsPerMin": 20
+  },
+  "blend_cut": {
+   "seconds": 240,
+   "idleSec": 99.9,
+   "alivePct": 96.1,
+   "jitterFlipsPerSec": 1.04,
+   "settleSecMedian": 1.12,
+   "settleSecMax": 1.13,
+   "heavyImpacts": 20,
+   "transitionPeakAccP50": 1898,
+   "transitionPeakAccP95": 5403,
+   "transitions": 83,
+   "headSpeedAfterHeavyImpact": 102.8,
+   "blinksPerMin": 17.5,
+   "breathsPerMin": 20
+  }
+ }
+}
