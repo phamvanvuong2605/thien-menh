@@ -1,0 +1,167 @@
+{
+ "A": {
+  "build": "A",
+  "seconds": 240,
+  "frames": 14400,
+  "footSlidePx": 0,
+  "stepSeconds": 12.5,
+  "impacts": 80,
+  "contactErrMaxPx": 0,
+  "squareErrMaxDeg": 0,
+  "penetrationFrames": 0,
+  "hammerThroughHeadFrames": 256,
+  "armOverreachFrames": 0,
+  "legOverreachFrames": 0,
+  "wristOutOfRangeFrames": 0,
+  "jerkSpikes": 4,
+  "jerkExamples": [
+   {
+    "t": 6.73,
+    "s": "go",
+    "hand": 10675,
+    "hip": 13,
+    "head": 4
+   },
+   {
+    "t": 100.53,
+    "s": "go",
+    "hand": 9173,
+    "hip": 13,
+    "head": 4
+   },
+   {
+    "t": 146.47,
+    "s": "go",
+    "hand": 9131,
+    "hip": 13,
+    "head": 3
+   },
+   {
+    "t": 212.83,
+    "s": "go",
+    "hand": 9040,
+    "hip": 13,
+    "head": 4
+   }
+  ],
+  "audioSyncMaxMs": 13.33,
+  "rhythmExact": true,
+  "stateSeconds": {
+   "quanSat": 32.8,
+   "chuanBi": 26,
+   "go": 67.7,
+   "langNghe": 27.9,
+   "kiemTra": 45.9,
+   "thoiBui": 9.7,
+   "doiViTri": 11.1,
+   "nghiTay": 15.3,
+   "lauMoHoi": 3.6
+  },
+  "transitions": 103
+ },
+ "B": {
+  "build": "B",
+  "seconds": 240,
+  "frames": 14400,
+  "footSlidePx": 0,
+  "stepSeconds": 12.5,
+  "impacts": 80,
+  "contactErrMaxPx": 0,
+  "squareErrMaxDeg": 0,
+  "penetrationFrames": 0,
+  "hammerThroughHeadFrames": 0,
+  "armOverreachFrames": 0,
+  "legOverreachFrames": 0,
+  "wristOutOfRangeFrames": 368,
+  "jerkSpikes": 0,
+  "jerkExamples": [],
+  "audioSyncMaxMs": 13.33,
+  "rhythmExact": true,
+  "stateSeconds": {
+   "quanSat": 32.8,
+   "chuanBi": 26,
+   "go": 67.7,
+   "langNghe": 27.9,
+   "kiemTra": 45.9,
+   "thoiBui": 9.7,
+   "doiViTri": 11.1,
+   "nghiTay": 15.3,
+   "lauMoHoi": 3.6
+  },
+  "transitions": 103
+ },
+ "C": {
+  "build": "C",
+  "seconds": 240,
+  "frames": 14400,
+  "footSlidePx": 0,
+  "stepSeconds": 12.5,
+  "impacts": 80,
+  "contactErrMaxPx": 0,
+  "squareErrMaxDeg": 0,
+  "penetrationFrames": 0,
+  "hammerThroughHeadFrames": 1223,
+  "armOverreachFrames": 0,
+  "legOverreachFrames": 0,
+  "wristOutOfRangeFrames": 0,
+  "jerkSpikes": 7,
+  "jerkExamples": [
+   {
+    "t": 15.22,
+    "s": "go",
+    "hand": 9091,
+    "hip": 13,
+    "head": 10
+   },
+   {
+    "t": 23.72,
+    "s": "go",
+    "hand": 11352,
+    "hip": 13,
+    "head": 9
+   },
+   {
+    "t": 48.3,
+    "s": "go",
+    "hand": 9855,
+    "hip": 23,
+    "head": 69
+   },
+   {
+    "t": 86.08,
+    "s": "go",
+    "hand": 9662,
+    "hip": 468,
+    "head": 953
+   },
+   {
+    "t": 119.13,
+    "s": "go",
+    "hand": 9422,
+    "hip": 13,
+    "head": 10
+   },
+   {
+    "t": 136.32,
+    "s": "go",
+    "hand": 10404,
+    "hip": 13,
+    "head": 9
+   }
+  ],
+  "audioSyncMaxMs": 13.33,
+  "rhythmExact": true,
+  "stateSeconds": {
+   "quanSat": 32.8,
+   "chuanBi": 26,
+   "go": 67.7,
+   "langNghe": 27.9,
+   "kiemTra": 45.9,
+   "thoiBui": 9.7,
+   "doiViTri": 11.1,
+   "nghiTay": 15.3,
+   "lauMoHoi": 3.6
+  },
+  "transitions": 103
+ }
+}

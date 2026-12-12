@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 07 · Thạch Tam V3</title><link rel="stylesheet" href="../shared/lab.css">
+<style>.side{position:absolute;right:10px;top:10px;width:250px;background:rgba(11,18,23,.82);border:1px solid #1d2a30;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#bfcac7;pointer-events:none}
+.side b{color:#f5f1e6;font-weight:500}.meter{height:6px;background:#16242b;border-radius:3px;margin:2px 0 7px}.meter i{display:block;height:100%;border-radius:3px;background:#e3c387}
+.side .why{font-family:'Noto Serif',serif;font-style:italic;color:#e3c387}#chk{white-space:pre-wrap;font:12px ui-monospace,monospace;color:#bfcac7;max-height:30vh;overflow:auto;padding:0 16px}</style></head>
+<body><div class="wrap">
+<header><h1>Lab 07 · Thạch Tam V3 — người thợ, không phải cỗ máy</h1><span class="sub">Đời sống theo trạng thái có lý do · rig giải phẫu đầy đủ hơn · bóng, ánh dội, mạt đá · so với V1/V2</span></header>
+<div class="stage"><canvas id="c" aria-label="Thạch Tam"></canvas><div class="caps" id="caps"></div>
+<div class="side" id="side"></div></div>
+<div class="bar">
+ <label>Hiển thị <select id="ver"><option value="v3">V3</option><option value="cmp">V2 | V3 cạnh nhau</option><option value="v2">V2</option><option value="v1">V1</option><option value="builds">Ba phương án tạo hình A/B/C</option></select></label>
+ <label>Nền <select id="bg"><option value="scene">Trong cảnh Vách Thợ</option><option value="neutral">Nền trung tính</option></select></label>
+ <label>Chế độ <select id="mode"><option value="life">Đời sống (máy trạng thái)</option><option value="loop">Chỉ gõ (lặp)</option></select></label>
+ <label>Tạo hình <select id="build"><option value="A">A · Cột đá</option><option value="B">B · Gân</option><option value="C">C · Gốc cây</option></select></label>
+ <button id="play" aria-pressed="true">Tạm dừng</button><button id="back">◂ khung</button><button id="fwd">khung ▸</button>
+ <label>Tốc độ <select id="spd"><option>1</option><option>0.5</option><option>0.25</option><option>0.1</option></select></label>
+ <button id="skel" aria-pressed="false">Xương</button><button id="anch" aria-pressed="false">Điểm neo</button><button id="trail" aria-pressed="false">Quỹ đạo búa</button><button id="shad" aria-pressed="true">Bóng</button><button id="snd" aria-pressed="false">Âm thanh</button><button id="run">Chạy kiểm tra 240 s</button>
+</div><div id="chk"></div></div>
+<script type="module">
+import {fitCanvas,loop,audioGate,captions,params,CAPTURE} from '../shared/ui.js';
+import {Life,solve,draw3,contactShadow,castShadow,Debris,BUILDS,FACE_X,GROUND,BEATS,SPLIT_AT} from '../shared/tt3.js';
+import {makeThachTam,poseThachTam,drawThachTam,TT_CYCLE} from '../shared/rig.js';
+import {createVachTho} from '../shared/vachtho.js';
+import {makeBus,chiselStrike,echoReturn,stoneSplit,resonance,voice} from '../shared/sound.js';
+import {runChecks} from './checks.js';
+const $=id=>document.getElementById(id);const cv=$('c'),ctx=cv.getContext('2d');let size=fitCanvas(cv);addEventListener('resize',()=>size=fitCanvas(cv));
+const cap=captions($('caps'));
+const st={ver:params.get('ver')||'v3',bg:params.get('bg')||'scene',mode:params.get('mode')||'life',build:params.get('build')||'A',skel:params.has('skel'),anch:params.has('anch'),trail:params.has('trail'),shad:!params.has('noshadow'),snd:false};
+['ver','bg','mode','build'].forEach(k=>{$(k).value=st[k];$(k).onchange=e=>{st[k]=e.target.value;if(k==='build'||k==='mode')reset();};});
+const tog=(id,k)=>{$(id).setAttribute('aria-pressed',st[k]);$(id).onclick=e=>{st[k]=!st[k];e.target.setAttribute('aria-pressed',st[k]);};};
+tog('skel','skel');tog('anch','anch');tog('trail','trail');tog('shad','shad');
+let bus=null;const gate=audioGate(c=>{bus=makeBus(c,c.destination,{rt:1.1,wet:.28});});
+$('snd').onclick=e=>{st.snd=!st.snd;e.target.setAttribute('aria-pressed',st.snd);gate.unlock();};
+$('spd').onchange=e=>clock.speed=+e.target.value;
+$('play').onclick=e=>{if(clock.running){clock.pause();e.target.textContent='Chạy';}else{clock.play();e.target.textContent='Tạm dừng';}};
+$('fwd').onclick=()=>{clock.pause();$('play').textContent='Chạy';clock.step(1/60);};
+$('back').onclick=()=>{clock.pause();$('play').textContent='Chạy';const t=clock.t-1/60;reset();sim(t);};
+$('run').onclick=()=>{$('chk').textContent='Đang chạy…';setTimeout(()=>{const r=runChecks({build:st.build,seconds:240});$('chk').textContent=r.text;window.LAB.lastChecks=r;},20);};
+const V=createVachTho();
+let L,S,deb,trail=[],v2,v1,builds;
+function reset(){L=new Life({build:st.build});if(st.mode==='loop'){L.v.fatigue=0;L.setState('chuanBi','chế độ chỉ gõ');}deb=new Debris();trail=[];v2=makeThachTam({refined:true});v1=makeThachTam({refined:false});
+  builds=Object.keys(BUILDS).map(k=>{const l=new Life({build:k});l.v.fatigue=0;l.setState('chuanBi','so sánh tạo hình');return l;});}
+reset();
+function lifeStep(Lx,dt,sun){
+  if(st.mode==='loop'&&Lx.state!=='go'&&Lx.state!=='langNghe'&&Lx.state!=='chuanBi'){Lx.setState('chuanBi','chế độ chỉ gõ');}
+  if(st.mode==='loop'){Lx.v.fatigue=Math.min(Lx.v.fatigue,.2);Lx.v.dust=0;Lx.v.sweat=0;}
+  const p=Lx.update(dt,{sun});return solve(Lx,p,dt,{x0:1372,bandY:Lx.ctx.bandY,pos:Lx.v.pos});
+}
+function handleEvents(){
+  for(const e of L.events.splice(0)){
+    if(e.type==='impact'){deb.burst(S.tip,{heavy:e.heavy,power:e.power});V.ttKick=e.heavy?1:.3;
+      if(st.snd&&bus){const c=gate.ctx,t=c.currentTime;chiselStrike(c,bus.voice(.25,.55),t,{heavy:e.heavy,seed:e.i+3,gain:.5*e.power});echoReturn(c,bus.voice(.3,1),t+[4,3.5,3,1.5][e.i],{f0:262,gain:.14,seed:e.i});}}
+    if(e.type==='split'){V.dustBoost=1;cap.show('bốn tiếng về cùng lúc — đá tách theo vân',{dir:.3,ms:2200});if(st.snd&&bus){const c=gate.ctx;stoneSplit(c,bus.voice(.3,1),c.currentTime);resonance(c,bus.voice(.2,1),c.currentTime,{f0:131,k:4});}}
+  }
+  if(L.state==='thoiBui'&&Math.abs(L.t-.7)<.009||L.state==='thoiBui'&&Math.abs(L.t-1.0)<.009){deb.blow(S.tip);if(st.snd&&bus)voice(gate.ctx,bus.voice(.25,.3),gate.ctx.currentTime,{dur:.25,gain:.2});}
+}
+function drawV3(x,Lx,Sx,{shadow=true,bounce=true}={}){
+  if(shadow&&st.shad){castShadow(x,Lx,Sx,{strength:st.bg==='scene'?.28:.22});contactShadow(x,Sx);}
+  draw3(x,Lx,Sx,{skeleton:st.skel,anchors:st.anch});
+}
+function sim(target){while(clock.t+1e-9<target)clock.step(1/60);}
+const clock=loop((t,dt)=>{
+  const {w,h}=size,sun=.35;
+  if(st.ver==='builds'){for(const b of builds)b._S=lifeStep(b,dt,sun);}
+  S=lifeStep(L,dt,sun);handleEvents();deb.step(dt);
+  if(st.trail){trail.push({x:S.face.x,y:S.face.y,heavy:L.state==='go'});if(trail.length>150)trail.shift();}
+  const P2=poseThachTam(v2,t,dt,{wind:.1}),P1=poseThachTam(v1,t,dt,{});
+  ctx.setTransform(1,0,0,1,0,0);
+  const world=(drawFn,vw,vh,ox=0,zoomK=1)=>{ // nền trung tính: khung sát nhân vật
+    const z=Math.min(vw/330,vh/300)*zoomK;ctx.save();ctx.beginPath();ctx.rect(ox,0,vw,vh);ctx.clip();
+    ctx.fillStyle='#8b8f8a';ctx.fillRect(ox,0,vw,vh);
+    ctx.setTransform(z,0,0,z,ox+vw/2-1405*z,vh*.78-GROUND*z);
+    ctx.fillStyle='#6d716c';ctx.fillRect(1100,GROUND,700,200);ctx.fillStyle='#9ea39d';ctx.fillRect(FACE_X,1020,190,GROUND-1020);
+    [0,1,2,3].forEach(i=>{ctx.fillStyle='rgba(60,70,70,.25)';ctx.fillRect(FACE_X,1123+i*18,190,6);});
+    drawFn();ctx.restore();ctx.setTransform(1,0,0,1,0,0);};
+  if(st.bg==='scene'&&(st.ver==='v3'||st.ver==='v2'||st.ver==='v1')){
+    V.render(ctx,w,h,t,dt,{minute:960,focusX:1250,mode:'A',live:{thachTam:true},hideTT:st.ver==='v3',
+      ttDraw:st.ver==='v3'?(x)=>{drawV3(x,L,S);deb.draw(x);if(st.trail)drawTrail(x);}:(st.ver==='v1'?(x)=>drawThachTam(x,v1,P1):null)});
+  }else if(st.ver==='cmp'){
+    world(()=>drawThachTam(ctx,v2,P2),w/2,h,0);world(()=>{drawV3(ctx,L,S);deb.draw(ctx);if(st.trail)drawTrail(ctx);},w/2,h,w/2);
+    label('V2 (đối chứng)',10);label('V3',w/2+10);
+  }else if(st.ver==='builds'){
+    const n=3,cw=w/n;builds.forEach((b,i)=>{world(()=>drawV3(ctx,b,b._S,{shadow:false}),cw,h,i*cw);label(BUILDS[Object.keys(BUILDS)[i]].name+(i===0?' — đề xuất':''),i*cw+10);});
+  }else{
+    world(()=>{if(st.ver==='v3'){drawV3(ctx,L,S);deb.draw(ctx);if(st.trail)drawTrail(ctx);}else if(st.ver==='v2')drawThachTam(ctx,v2,P2);else drawThachTam(ctx,v1,P1);},w,h,0);
+  }
+  side();
+});
+function drawTrail(x){x.save();for(let i=1;i<trail.length;i++){const a=trail[i-1],b=trail[i];x.strokeStyle=`rgba(255,120,80,${i/trail.length})`;x.lineWidth=1.5;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}x.restore();}
+function label(s,x){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='rgba(11,18,23,.75)';ctx.fillRect(x-4,8,ctx.measureText(s).width+16,20);ctx.fillStyle='#f5f1e6';ctx.font='13px system-ui';ctx.fillText(s,x+4,22);}
+const NAMES={quanSat:'Quan sát vân đá',chuanBi:'Chuẩn bị công cụ',go:'Gõ đục',langNghe:'Lắng nghe',kiemTra:'Kiểm tra kết quả',thoiBui:'Thổi bụi',nghiTay:'Nghỉ tay',lauMoHoi:'Lau mồ hôi',doiViTri:'Đổi vị trí',phanUng:'Phản ứng'};
+function side(){const v=L.v,last=L.log[L.log.length-1];const bar=(n,val)=>`${n}<div class="meter"><i style="width:${Math.round(val*100)}%"></i></div>`;
+  $('side').innerHTML=`<b>${NAMES[L.state]}</b> · ${L.t.toFixed(2)} / ${L.dur.toFixed(2)} s<br><span class="why">vì: ${last.why}</span><br><br>${bar('Mỏi',v.fatigue)}${bar('Mồ hôi',v.sweat)}${bar('Mạt trên vết',v.dust)}Lần tách ở thế này: ${v.progress}/3 · Thế: ${v.pos?'thấp':'ngang ngực'}<br>Lực nhát: ${(L.ctx.power*100).toFixed(0)} % · Nhịp: không đổi`;}
+// cho phép người xem gây phản ứng: nhấp lên khối đá = một tiếng khiếu lạ
+cv.addEventListener('pointerdown',()=>{L.react('có tiếng khiếu lạ vào khối đá của anh');cap.show('(một tiếng khiếu từ phía sau)',{dir:-.6});});
+window.LAB=Object.assign(window.LAB,{L:()=>L,S:()=>S,setOpt:(k,v)=>{st[k]=v;if(k==='build'||k==='mode')reset();},runChecks});
+</script></body></html>

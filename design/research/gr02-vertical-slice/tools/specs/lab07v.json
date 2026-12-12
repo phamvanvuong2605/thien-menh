@@ -1,0 +1,6 @@
+{"jobs":[
+ {"path":"/labs/07-thach-tam-v3/","out":"lab07/v3-doi-song","w":1200,"h":800,"query":"bg=neutral","times":[0.5],"video":{"t0":0,"t1":14,"fps":30}},
+ {"path":"/labs/07-thach-tam-v3/","out":"lab07/v2-v3","w":1400,"h":700,"query":"ver=cmp&bg=neutral&mode=loop","times":[0.5],"video":{"t0":0,"t1":8,"fps":30}},
+ {"path":"/labs/07-thach-tam-v3/","out":"lab07/trong-canh","w":1600,"h":900,"query":"bg=scene","times":[0.5],"video":{"t0":0,"t1":14,"fps":24}},
+ {"path":"/labs/07-thach-tam-v3/","out":"lab07/xuong","w":1200,"h":800,"query":"bg=neutral&skel&anch&trail&mode=loop","times":[0.5],"video":{"t0":0,"t1":6,"fps":30}}
+]}

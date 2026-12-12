@@ -1,0 +1,7 @@
+{"jobs":[
+ {"path":"/labs/07-thach-tam-v3/","out":"lab07/neutral","w":1200,"h":800,"query":"bg=neutral","times":[1.8,4.83,4.95,7.27,7.45,8.6,10.4,29.6,40,74,78.3]},
+ {"path":"/labs/07-thach-tam-v3/","out":"lab07/skel","w":1200,"h":800,"query":"bg=neutral&skel&anch&trail","times":[7.27,7.45]},
+ {"path":"/labs/07-thach-tam-v3/","out":"lab07/builds","w":1500,"h":600,"query":"ver=builds&bg=neutral","times":[2.4]},
+ {"path":"/labs/07-thach-tam-v3/","out":"lab07/cmp","w":1400,"h":700,"query":"ver=cmp&bg=neutral&mode=loop","times":[2.75]},
+ {"path":"/labs/07-thach-tam-v3/","out":"lab07/scene","w":1600,"h":900,"query":"bg=scene","times":[7.3,10.4]}
+]}

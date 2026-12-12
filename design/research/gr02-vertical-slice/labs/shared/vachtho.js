@@ -38,12 +38,13 @@ export function createVachTho({seed=7}={}){
     ctx.fillStyle='#262f31';ctx.beginPath();ctx.moveTo(650,1262);ctx.quadraticCurveTo(655,1215,700,1218);ctx.quadraticCurveTo(735,1222,738,1262);ctx.fill();
     ctx.fillStyle='rgba(217,212,199,.12)';ctx.fillRect(660,1219,70,2);
     const ttT=on('thachTam')?t:2.5+.001,lnT=on('lacNhi')?t:1;
-    const P=poseThachTam(S.tt,(S.ttT!==undefined&&on('thachTam'))?(S.ttT<7.4?S.ttT:S.ttT>S.ttLen-.4?7.64-(S.ttLen-S.ttT)*.6:7.4-.05*Math.sin(S.ttT*1.7)):ttT+(o.ttPhase||0),on('thachTam')?dt:0,{wind:L.wind-.3});drawThachTam(ctx,S.tt,P,{rim:L.t>.6?'rgba(226,170,96,.7)':'rgba(227,205,150,.6)'});
+    const P=poseThachTam(S.tt,(S.ttT!==undefined&&on('thachTam'))?(S.ttT<7.4?S.ttT:S.ttT>S.ttLen-.4?7.64-(S.ttLen-S.ttT)*.6:7.4-.05*Math.sin(S.ttT*1.7)):ttT+(o.ttPhase||0),on('thachTam')?dt:0,{wind:L.wind-.3});if(o.ttDraw)o.ttDraw(ctx,L);else if(!o.hideTT)drawThachTam(ctx,S.tt,P,{rim:L.t>.6?'rgba(226,170,96,.7)':'rgba(227,205,150,.6)'});
     const N=poseLacNhi(S.ln,lnT,on('lacNhi')?dt:0,{wind:L.wind-.3,events:S.lnEvents||[]});S.lnEvents=[];drawLacNhi(ctx,S.ln,N);
     if(on('grass'))drawGrass(ctx,cam,viewW,viewH,S.grass,t,L.wind);else drawGrass(ctx,cam,viewW,viewH,S.grass,0,.4);
     if(on('shaft'))drawShaft(ctx,cam,viewW,viewH,L,t);
     if(on('dust'))drawDust(ctx,cam,viewW,viewH,L,S.dust,t,S.dustBoost||0);
     S.dustBoost=Math.max(0,(S.dustBoost||0)-dt*.8);
+    if(o.underlay){applyLayer(ctx,cam,1,viewW,viewH);o.underlay(ctx,cam);}
     if(o.overlay){applyLayer(ctx,cam,1,viewW,viewH);o.overlay(ctx,cam);}
     if(on('birds')){applyLayer(ctx,cam,1,viewW,viewH);stepBirds(S.birds,dt,S.attract,S.hooks.bird);drawBirds(ctx,S.birds);}
     // sương gần, tiền cảnh
