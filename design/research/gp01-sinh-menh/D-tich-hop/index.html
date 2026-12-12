@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GP01 · D · Phòng thử tích hợp Sinh Mệnh</title>
+<link rel="stylesheet" href="../../gr02-vertical-slice/labs/shared/lab.css">
+<style>
+.hud{position:absolute;right:10px;bottom:10px;width:290px;font-size:12px!important;opacity:.92;background:rgba(11,18,23,.86);border:1px solid #1d2a30;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#bfcac7;pointer-events:none;line-height:1.5}
+.hud b{color:#f5f1e6;font-weight:500}.ok{color:#a5d4bc}.warn{color:#e3c387}
+.tag{position:absolute;left:10px;bottom:10px;background:rgba(110,47,42,.88);color:#f5f1e6;font-size:12px;padding:3px 8px;border-radius:4px;pointer-events:none}
+.bar{row-gap:6px}.bar fieldset{border:1px solid #2a3b44;border-radius:6px;padding:2px 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0}
+.bar legend{font-size:11.5px;color:#e3c387;padding:0 4px}
+.bar label{font-size:13px}#comps label{font-size:12.5px}
+.pend{border-color:#6E2F2A!important}
+#out{white-space:pre;font:12px ui-monospace,monospace;color:#bfcac7;max-height:30vh;overflow:auto;padding:0 16px}
+input[type=range]{width:150px}
+</style></head>
+<body><div class="wrap">
+<header><h1>GP01 · D · Phòng thử tích hợp — Sinh Mệnh</h1><span class="sub">Lưới lai quanh khớp (A) · chuyển động thứ cấp đã nghiệm (A) · cấu hình lắp ráp (B) · ánh sáng theo giờ, bóng tiếp xúc, bóng đổ dùng lại bóng dáng (C)</span></header>
+<div class="stage" id="stage"><canvas id="c" aria-label="Phòng thử tích hợp"></canvas><div class="hud" id="hud" aria-live="off"></div>
+<div class="tag">Tài sản thử vẽ bằng mã. Không phải tranh Thạch Tam chính thức.</div></div>
+<div class="bar">
+ <fieldset class="pend"><legend>Chờ chủ dự án quyết 1 · quy tắc vẽ lớp</legend>
+  <label>Ô trái <select id="paintL"></select></label><label>Ô phải / ô đơn <select id="paint"></select></label></fieldset>
+ <fieldset class="pend"><legend>Chờ chủ dự án quyết 2 · tách nền giữa nắng</legend>
+  <label><select id="sep"></select></label><button id="sepMeasure">Đo tách nền</button></fieldset>
+ <fieldset><legend>Xem</legend>
+  <label><select id="view"><option value="split">Trái / phải trong cảnh</option><option value="scene">Toàn cảnh Vách Thợ</option><option value="neutral">Nền trung tính</option></select></label>
+  <label>Cận <select id="zoom"><option value="all">Toàn thân</option><option value="khuyu">Khuỷu, vai</option><option value="goi">Hông, gối</option><option value="mat">Mặt</option></select></label>
+  <label>Giờ <select id="cond"></select></label><input type="range" id="minute" min="840" max="1110" step="5" aria-label="Phút trong ngày"><span id="clock"></span></fieldset>
+ <fieldset><legend>Nhân vật</legend>
+  <label>Nguồn hình <select id="source"><option value="mesh">Dải lưới thử (A) · WebGL2</option><option value="asm">Cấu hình lắp ráp (B) · Canvas 2D</option></select></label>
+  <label>Khớp <select id="method"><option value="C">Lai: lưới quanh khớp, trộn góc (chọn)</option><option value="B">Chồng lấp + vá (đối chứng)</option><option value="A">Xoay cứng (đã loại)</option></select></label>
+  <label>Tư thế <select id="pose"><option value="life">Đời sống V3 + thứ cấp</option><option value="dung">Đứng</option><option value="cui">Cúi</option><option value="xoay">Xoay người</option><option value="nangBua">Nâng búa</option><option value="goNang">Gõ nặng</option></select></label>
+  <label><input type="file" id="files" accept=".json,.png,.webp" multiple hidden><button id="load">Nạp cấu hình B…</button></label>
+  <button id="grid" aria-pressed="false">Lưới kiểm tra</button></fieldset>
+ <fieldset id="comps"><legend>Thứ cấp (bật/tắt từng thành phần)</legend></fieldset>
+ <fieldset><legend>Hòa nhập</legend>
+  <button id="ao" aria-pressed="true">Bóng tiếp xúc</button><button id="cast" aria-pressed="true">Bóng đổ (khi có nắng)</button><button id="key" aria-pressed="true">Nắng</button><button id="bounce" aria-pressed="true">Ánh dội</button><button id="rim" aria-pressed="true">Viền sáng</button><button id="deb" aria-pressed="true">Mạt đá</button></fieldset>
+ <fieldset><legend>Phát</legend>
+  <button id="play">Tạm dừng</button><button id="back">◂ khung</button><button id="fwd">khung ▸</button><label>Tốc độ <select id="spd"><option>1</option><option>0.5</option><option>0.25</option><option>0.1</option></select></label>
+  <button id="reset">Chạy lại</button><button id="export">Xuất cấu hình phòng thử</button></fieldset>
+</div><div id="out"></div></div>
+<script type="module" src="./js/app.js"></script></body></html>
