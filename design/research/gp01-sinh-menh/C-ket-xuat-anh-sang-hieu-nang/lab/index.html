@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GP01 · Luồng C · Phòng thử ánh sáng và hòa nhập môi trường</title>
+<link rel="stylesheet" href="../../../gr02-vertical-slice/labs/shared/lab.css">
+<style>.side{position:absolute;right:10px;top:10px;width:270px;background:rgba(11,18,23,.84);border:1px solid #1d2a30;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#bfcac7;pointer-events:none}
+.side b{color:#f5f1e6;font-weight:500}.warn{color:#e3c387}.bar label{font-size:13px}#out{white-space:pre;font:12px ui-monospace,monospace;color:#bfcac7;max-height:34vh;overflow:auto;padding:0 16px}
+.tag{position:absolute;left:10px;bottom:10px;background:rgba(110,47,42,.85);color:#f5f1e6;font-size:12px;padding:3px 8px;border-radius:4px;pointer-events:none}</style></head>
+<body><div class="wrap">
+<header><h1>GP01 · C · Ánh sáng và hòa nhập môi trường</h1><span class="sub">Cùng một nhân vật, nhiều điều kiện sáng · bóng tiếp xúc, bóng đổ, ánh dội, viền sáng, sương theo chiều sâu, mạt đá, che khuất</span></header>
+<div class="stage"><canvas id="c" aria-label="Phòng thử ánh sáng"></canvas><div class="side" id="side"></div>
+<div class="tag">Tài sản thử vẽ bằng mã. Không phải tranh Thạch Tam chính thức.</div></div>
+<div class="bar">
+ <label>Xem <select id="view"><option value="scene">Trong cảnh Vách Thợ</option><option value="grid">6 điều kiện sáng cạnh nhau</option><option value="modes">5 cách vẽ sáng cạnh nhau</option><option value="neutral">Nền trung tính</option><option value="depth">Sương theo chiều sâu</option></select></label>
+ <label>Giờ <select id="cond"></select></label>
+ <label>Nhân vật <select id="who"><option value="bitmap">Lớp bitmap thử</option><option value="vector">Proxy vector V3 (Lab 07)</option></select></label>
+ <label>Cách vẽ sáng <select id="mode"><option value="flat">Không chiếu sáng (như Lab 07)</option><option value="bakedX">Vẽ sẵn sáng, lớp duỗi theo trục x</option><option value="bakedRest">Vẽ sẵn sáng ở tư thế nghỉ</option><option value="form" selected>Vẽ khối + sáng lúc chạy (Canvas)</option><option value="normal">Normal map + sáng từng điểm (WebGL)</option></select></label>
+ <label>Bóng đổ <select id="cast"><option value="rtLow" selected>Bóng dáng, thu nhỏ ¼</option><option value="rt">Bóng dáng, lọc blur</option><option value="v3">Vẽ lại nhân vật (Lab 07)</option><option value="blob">Elip</option><option value="none">Tắt</option></select></label>
+ <button id="ao" aria-pressed="true">Bóng tiếp xúc</button><button id="key" aria-pressed="true">Nắng</button><button id="rim" aria-pressed="true">Viền sáng</button><button id="bounce" aria-pressed="true">Ánh dội</button><button id="fog" aria-pressed="true">Sương</button><button id="deb" aria-pressed="true">Mạt đá, bụi</button>
+ <label>Vật che <select id="occ"><option value="none">Không</option><option value="front">Đá tiền cảnh (trước)</option><option value="behind">Đá sau lưng</option></select></label>
+ <label>Chuyển động <select id="anim"><option value="loop">Chỉ gõ (lặp)</option><option value="life">Đời sống</option></select></label>
+ <button id="play">Tạm dừng</button><button id="fwd">khung ▸</button><label>Tốc độ <select id="spd"><option>1</option><option>0.5</option><option>0.25</option><option>0.1</option></select></label>
+ <button id="measure">Đo: giữ chi tiết, tách nền</button>
+</div><div id="out"></div></div>
+<script type="module" src="./lab.js"></script></body></html>

@@ -1,0 +1,417 @@
+{
+ "note": "Sai hướng sáng vẽ sẵn trên lớp xoay theo xương. Rig V3 phương án A, 240 s đời sống, nắng 17:05. Tính từ góc xương, không phụ thuộc tranh.",
+ "life": {
+  "build": "A",
+  "seconds": 240,
+  "minute": 1025,
+  "mode": "life",
+  "parts": {
+   "thigh_f": {
+    "rotMaxDeg": 17,
+    "bakedX": {
+     "meanDeg": 85.4,
+     "over45Pct": 100,
+     "over90Pct": 15
+    },
+    "bakedRest": {
+     "meanDeg": 3.4,
+     "over45Pct": 0,
+     "over90Pct": 0
+    }
+   },
+   "shin_f": {
+    "rotMaxDeg": 30,
+    "bakedX": {
+     "meanDeg": 136.3,
+     "over45Pct": 100,
+     "over90Pct": 100
+    },
+    "bakedRest": {
+     "meanDeg": 7.1,
+     "over45Pct": 0,
+     "over90Pct": 0
+    }
+   },
+   "upperArm_f": {
+    "rotMaxDeg": 95,
+    "bakedX": {
+     "meanDeg": 48.5,
+     "over45Pct": 48.4,
+     "over90Pct": 4.7
+    },
+    "bakedRest": {
+     "meanDeg": 19.4,
+     "over45Pct": 8.7,
+     "over90Pct": 0.5
+    }
+   },
+   "foreArm_f": {
+    "rotMaxDeg": 161,
+    "bakedX": {
+     "meanDeg": 16,
+     "over45Pct": 7.1,
+     "over90Pct": 1.2
+    },
+    "bakedRest": {
+     "meanDeg": 17.2,
+     "over45Pct": 8.5,
+     "over90Pct": 1.2
+    }
+   },
+   "spine1": {
+    "rotMaxDeg": 25,
+    "bakedX": {
+     "meanDeg": 75.2,
+     "over45Pct": 100,
+     "over90Pct": 0.4
+    },
+    "bakedRest": {
+     "meanDeg": 5.7,
+     "over45Pct": 0,
+     "over90Pct": 0
+    }
+   },
+   "spine2": {
+    "rotMaxDeg": 30,
+    "bakedX": {
+     "meanDeg": 77.1,
+     "over45Pct": 100,
+     "over90Pct": 6
+    },
+    "bakedRest": {
+     "meanDeg": 7.7,
+     "over45Pct": 0,
+     "over90Pct": 0
+    }
+   },
+   "thigh_n": {
+    "rotMaxDeg": 18,
+    "bakedX": {
+     "meanDeg": 99.5,
+     "over45Pct": 100,
+     "over90Pct": 98.1
+    },
+    "bakedRest": {
+     "meanDeg": 3.2,
+     "over45Pct": 0,
+     "over90Pct": 0
+    }
+   },
+   "shin_n": {
+    "rotMaxDeg": 22,
+    "bakedX": {
+     "meanDeg": 37.7,
+     "over45Pct": 8.5,
+     "over90Pct": 0
+    },
+    "bakedRest": {
+     "meanDeg": 9.7,
+     "over45Pct": 0,
+     "over90Pct": 0
+    }
+   },
+   "neck": {
+    "rotMaxDeg": 28,
+    "bakedX": {
+     "meanDeg": 68.4,
+     "over45Pct": 99.9,
+     "over90Pct": 0
+    },
+    "bakedRest": {
+     "meanDeg": 7.7,
+     "over45Pct": 0,
+     "over90Pct": 0
+    }
+   },
+   "head": {
+    "rotMaxDeg": 58,
+    "bakedX": {
+     "meanDeg": 22.4,
+     "over45Pct": 0,
+     "over90Pct": 0
+    },
+    "bakedRest": {
+     "meanDeg": 8.1,
+     "over45Pct": 1.4,
+     "over90Pct": 0
+    }
+   },
+   "upperArm_n": {
+    "rotMaxDeg": 175,
+    "bakedX": {
+     "meanDeg": 119.9,
+     "over45Pct": 100,
+     "over90Pct": 97.9
+    },
+    "bakedRest": {
+     "meanDeg": 23.7,
+     "over45Pct": 9.2,
+     "over90Pct": 7.7
+    }
+   },
+   "foreArm_n": {
+    "rotMaxDeg": 160,
+    "bakedX": {
+     "meanDeg": 62.8,
+     "over45Pct": 66.3,
+     "over90Pct": 7.5
+    },
+    "bakedRest": {
+     "meanDeg": 34.2,
+     "over45Pct": 31.4,
+     "over90Pct": 14.8
+    }
+   },
+   "hand_n": {
+    "rotMaxDeg": 180,
+    "bakedX": {
+     "meanDeg": 94.8,
+     "over45Pct": 98,
+     "over90Pct": 70.2
+    },
+    "bakedRest": {
+     "meanDeg": 62.1,
+     "over45Pct": 37.4,
+     "over90Pct": 34.4
+    }
+   },
+   "hammer": {
+    "rotMaxDeg": 180,
+    "bakedX": {
+     "meanDeg": 94.9,
+     "over45Pct": 98,
+     "over90Pct": 70.2
+    },
+    "bakedRest": {
+     "meanDeg": 60.8,
+     "over45Pct": 37.4,
+     "over90Pct": 31
+    }
+   }
+  },
+  "all": {
+   "bakedX": {
+    "meanDeg": 74.2,
+    "over45Pct": 73.3,
+    "over90Pct": 33.6
+   },
+   "bakedRest": {
+    "meanDeg": 19.3,
+    "over45Pct": 9.6,
+    "over90Pct": 6.4
+   },
+   "normal": {
+    "meanDeg": 0,
+    "over45Pct": 0,
+    "over90Pct": 0
+   }
+  }
+ },
+ "strikeLoop": {
+  "build": "A",
+  "seconds": 120,
+  "minute": 1025,
+  "mode": "loop",
+  "parts": {
+   "thigh_f": {
+    "rotMaxDeg": 17,
+    "bakedX": {
+     "meanDeg": 87.5,
+     "over45Pct": 100,
+     "over90Pct": 14.9
+    },
+    "bakedRest": {
+     "meanDeg": 1.9,
+     "over45Pct": 0,
+     "over90Pct": 0
+    }
+   },
+   "shin_f": {
+    "rotMaxDeg": 18,
+    "bakedX": {
+     "meanDeg": 129.8,
+     "over45Pct": 100,
+     "over90Pct": 100
+    },
+    "bakedRest": {
+     "meanDeg": 4.6,
+     "over45Pct": 0,
+     "over90Pct": 0
+    }
+   },
+   "upperArm_f": {
+    "rotMaxDeg": 43,
+    "bakedX": {
+     "meanDeg": 34.8,
+     "over45Pct": 6,
+     "over90Pct": 0
+    },
+    "bakedRest": {
+     "meanDeg": 5.8,
+     "over45Pct": 0,
+     "over90Pct": 0
+    }
+   },
+   "foreArm_f": {
+    "rotMaxDeg": 51,
+    "bakedX": {
+     "meanDeg": 5,
+     "over45Pct": 0,
+     "over90Pct": 0
+    },
+    "bakedRest": {
+     "meanDeg": 13.4,
+     "over45Pct": 2,
+     "over90Pct": 0
+    }
+   },
+   "spine1": {
+    "rotMaxDeg": 19,
+    "bakedX": {
+     "meanDeg": 80.4,
+     "over45Pct": 100,
+     "over90Pct": 0
+    },
+    "bakedRest": {
+     "meanDeg": 3.1,
+     "over45Pct": 0,
+     "over90Pct": 0
+    }
+   },
+   "spine2": {
+    "rotMaxDeg": 12,
+    "bakedX": {
+     "meanDeg": 85.6,
+     "over45Pct": 100,
+     "over90Pct": 13.1
+    },
+    "bakedRest": {
+     "meanDeg": 7.1,
+     "over45Pct": 0,
+     "over90Pct": 0
+    }
+   },
+   "thigh_n": {
+    "rotMaxDeg": 17,
+    "bakedX": {
+     "meanDeg": 99.1,
+     "over45Pct": 100,
+     "over90Pct": 100
+    },
+    "bakedRest": {
+     "meanDeg": 2,
+     "over45Pct": 0,
+     "over90Pct": 0
+    }
+   },
+   "shin_n": {
+    "rotMaxDeg": 5,
+    "bakedX": {
+     "meanDeg": 44,
+     "over45Pct": 10.5,
+     "over90Pct": 0
+    },
+    "bakedRest": {
+     "meanDeg": 3.3,
+     "over45Pct": 0,
+     "over90Pct": 0
+    }
+   },
+   "neck": {
+    "rotMaxDeg": 12,
+    "bakedX": {
+     "meanDeg": 76.9,
+     "over45Pct": 100,
+     "over90Pct": 0
+    },
+    "bakedRest": {
+     "meanDeg": 7,
+     "over45Pct": 0,
+     "over90Pct": 0
+    }
+   },
+   "head": {
+    "rotMaxDeg": 33,
+    "bakedX": {
+     "meanDeg": 17,
+     "over45Pct": 0,
+     "over90Pct": 0
+    },
+    "bakedRest": {
+     "meanDeg": 10.3,
+     "over45Pct": 0,
+     "over90Pct": 0
+    }
+   },
+   "upperArm_n": {
+    "rotMaxDeg": 178,
+    "bakedX": {
+     "meanDeg": 118.1,
+     "over45Pct": 100,
+     "over90Pct": 99.7
+    },
+    "bakedRest": {
+     "meanDeg": 30.1,
+     "over45Pct": 17.6,
+     "over90Pct": 15.7
+    }
+   },
+   "foreArm_n": {
+    "rotMaxDeg": 161,
+    "bakedX": {
+     "meanDeg": 49.3,
+     "over45Pct": 40.7,
+     "over90Pct": 14.8
+    },
+    "bakedRest": {
+     "meanDeg": 68.8,
+     "over45Pct": 69,
+     "over90Pct": 39.5
+    }
+   },
+   "hand_n": {
+    "rotMaxDeg": 179,
+    "bakedX": {
+     "meanDeg": 90.7,
+     "over45Pct": 96.1,
+     "over90Pct": 44
+    },
+    "bakedRest": {
+     "meanDeg": 112.4,
+     "over45Pct": 73.5,
+     "over90Pct": 65.9
+    }
+   },
+   "hammer": {
+    "rotMaxDeg": 179,
+    "bakedX": {
+     "meanDeg": 90.4,
+     "over45Pct": 96.1,
+     "over90Pct": 44
+    },
+    "bakedRest": {
+     "meanDeg": 110.3,
+     "over45Pct": 73.5,
+     "over90Pct": 61.5
+    }
+   }
+  },
+  "all": {
+   "bakedX": {
+    "meanDeg": 72.1,
+    "over45Pct": 67.8,
+    "over90Pct": 30.8
+   },
+   "bakedRest": {
+    "meanDeg": 27.1,
+    "over45Pct": 16.8,
+    "over90Pct": 13
+   },
+   "normal": {
+    "meanDeg": 0,
+    "over45Pct": 0,
+    "over90Pct": 0
+   }
+  }
+ }
+}
