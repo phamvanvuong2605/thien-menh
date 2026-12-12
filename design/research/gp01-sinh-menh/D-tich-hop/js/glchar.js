@@ -27,7 +27,8 @@ void main(){vec4 c=texture(uTex,vTex);if(c.a<.004)discard;vec3 col=c.rgb;
   } else col=col*uBaked;
   col*=uDark*uExpo;
   if(uFoldOn>0.&&vFold>.01){float cr=.5+.5*sin(vRest.x*2.3+vRest.y*.7);col*=1.-.42*vFold*smoothstep(.55,1.,cr);}
-  if(uGrid>0.){vec2 g=abs(fract(vRest/4.+.5)-.5)*4.;vec2 fw=fwidth(vRest)*1.2;float l=1.-min(smoothstep(0.,fw.x,g.x),smoothstep(0.,fw.y,g.y));col=mix(col,vec3(.95,.85,.35),l*.85);}
+  if(uGrid>0.&&abs(vRest.x)+abs(vRest.y)>1e-4){ // lớp cứng (đầu, búa…) không có toạ độ dải nên không kẻ lưới
+    vec2 g=abs(fract(vRest/4.+.5)-.5)*4.;vec2 fw=fwidth(vRest)*1.2;float l=1.-min(smoothstep(0.,fw.x,g.x),smoothstep(0.,fw.y,g.y));col=mix(col,vec3(.95,.85,.35),l*.85);}
   col=mix(col,uTint.rgb,uTint.a);
   o=vec4(col,c.a);}`;
 export const STRIDE=10;

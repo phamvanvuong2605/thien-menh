@@ -25,7 +25,7 @@ async function shot(q,name,at=4){const {ctx,page}=await open(q+'&capture');await
 const SH=[
   ['view=split&cond=17h','so-sanh-quy-tac-ve-17h05'],['view=split&cond=15h','so-sanh-quy-tac-ve-15h00'],['view=split&cond=17h45','so-sanh-quy-tac-ve-17h45'],
   ['view=split&cond=17h&pose=goNang&zoom=khuyu&grid','go-nang-khuyu-luoi'],['view=split&cond=17h&pose=nangBua&zoom=khuyu&paintL=live&method=A','nang-bua-xoay-cung-trai-vs-lai-phai'],
-  ['view=scene&cond=17h&sep=giu','tach-nen-giu-17h05'],['view=scene&cond=17h&sep=phoiSang','tach-nen-phoi-sang-17h05'],['view=scene&cond=17h&sep=nenToi','tach-nen-nen-toi-17h05'],
+  ['view=scene&cond=17h&sep=giu','tach-nen-giu-17h05'],['view=scene&cond=17h&sep=phoiSang','tach-nen-phoi-sang-17h05'],['view=scene&cond=17h&sep=nenToi','tach-nen-nen-toi-17h05'],['view=scene&cond=17h&sep=nenSang','tach-nen-nen-sang-17h05'],['view=scene&cond=17h&source=asm&sep=phoiSang','tach-nen-B-phoi-sang-17h05'],
   ['view=neutral&source=asm&paint=x&cond=15h','nguon-B-lap-rap-trung-tinh'],['view=scene&source=asm&cond=17h45','nguon-B-lap-rap-trong-canh'],
   ['view=neutral&zoom=mat&cond=15h','can-mat-15h']];
 if(ONLY==='all'||ONLY==='shots'){out.shots=[];for(const [q,n] of SH)await shot(q,n);

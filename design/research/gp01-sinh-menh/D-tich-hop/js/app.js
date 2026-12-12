@@ -103,14 +103,15 @@ function neutral(x0,w,h,paint,slot){const v=zoomView(w,h);ctx.save();ctx.beginPa
 
 let lastFrameMs=0;
 function render(t,dt){const t0=performance.now();timing.gl=timing.char=0;const {w,h}=size;ctx.setTransform(1,0,0,1,0,0);
-  if(st.view==='scene'){V.render(ctx,w,h,t,dt,sceneOpts(t,dt,x=>{for(const A of actors)drawActorInWorld(x,A,st.paint,1);}));label(0,0,PAINT_RULES[st.paint].name);}
+  if(st.view==='scene'){V.render(ctx,w,h,t,dt,sceneOpts(t,dt,x=>{for(const A of actors)drawActorInWorld(x,A,st.paint,1);}));label(0,0,ruleLabel(st.paint));}
   else if(st.view==='split'){const tw=Math.floor(w/2);
     if(st.zoom==='all'){const L=sceneTile(0,t,dt,st.paintL,tw,h),R=sceneTile(1,t,0,st.paint,tw,h);ctx.drawImage(L.c,L.sx,L.sy,L.cw,L.ch,0,0,tw,h);ctx.drawImage(R.c,R.sx,R.sy,R.cw,R.ch,tw,0,tw,h);}
     else{neutral(0,tw,h,st.paintL,0);neutral(tw,tw,h,st.paint,1);}
-    ctx.fillStyle='#0b1217';ctx.fillRect(tw-1,0,2,h);label(0,0,'Trái · '+PAINT_RULES[st.paintL].name);label(tw,0,'Phải · '+PAINT_RULES[st.paint].name);}
-  else{neutral(0,w,h,st.paint,1);label(0,0,PAINT_RULES[st.paint].name);}
+    ctx.fillStyle='#0b1217';ctx.fillRect(tw-1,0,2,h);label(0,0,'Trái · '+ruleLabel(st.paintL));label(tw,0,'Phải · '+ruleLabel(st.paint));}
+  else{neutral(0,w,h,st.paint,1);label(0,0,ruleLabel(st.paint));}
   lastFrameMs=performance.now()-t0;hud();}
 
+const ruleLabel=paint=>st.source==='asm'?'Lớp lắp ráp B (quy ước nằm trong tranh) · sáng ảnh ghép của C':PAINT_RULES[paint].name;
 const STATE_NAMES={quanSat:'Quan sát vân',chuanBi:'Chuẩn bị',go:'Gõ',langNghe:'Lắng nghe',kiemTra:'Kiểm tra',thoiBui:'Thổi bụi',nghiTay:'Nghỉ tay',lauMoHoi:'Lau mồ hôi',doiViTri:'Đổi vị trí',phanUng:'Phản ứng',tinh:'Tư thế tĩnh'};
 let ema=0,lastSep=null;
 function hud(){ema=ema?ema*.93+lastFrameMs*.07:lastFrameMs;const lt=sceneLight(st.minute,{sep:st.sep,key:st.key,bounce:st.bounce,rim:st.rim});const o=actors[0].o;
@@ -120,7 +121,7 @@ function hud(){ema=ema?ema*.93+lastFrameMs*.07:lastFrameMs;const lt=sceneLight(s
     `Bóng tiếp xúc: ${st.ao?'có':'tắt'} · bóng đổ: ${!st.cast?'tắt':lt.castOn?`có (${Math.round(lt.castK*100)} %)`:'không (trong bóng vách)'}<br>`+
     `Tách nền: ${SEPARATION[st.sep].name}${lt.expo<1?` · phơi sáng ×${lt.expo.toFixed(2)}`:''}${lt.backdrop?` · nền ${lt.backdrop>0?'tối':'sáng'} ${Math.round(Math.abs(lt.backdrop)*100)} %`:''}<br>`+
     (lastSep?`Đo lần cuối: chênh <b class="${lastSep.pass?'ok':'warn'}">${lastSep.diff}</b>/255 (ngưỡng ${SEP_THRESHOLD})<br>`:'')+
-    `Khớp: ${$('method').selectedOptions[0].text} · nguồn: ${st.source==='asm'?asm.label+(asm.missing.length?` <span class="warn">(thiếu ${asm.missing.length} lớp)</span>`:''):'dải lưới thử A'}<br>`+
+    `Khớp: ${st.source==='asm'?'lớp cứng chồng lấp (B)':$('method').selectedOptions[0].text} · nguồn: ${st.source==='asm'?asm.label+(asm.missing.length?` <span class="warn">(thiếu ${asm.missing.length} lớp)</span>`:''):'dải lưới thử A'}<br>`+
     `Thời gian khung (CPU, gồm cảnh): ${ema.toFixed(1)} ms · nhân vật ${timing.char.toFixed(1)} ms<br>`+
     (st.source==='mesh'?`WebGL: ${glr.stats.draws} lần vẽ, ${Math.round(glr.stats.tris)} tam giác · kết cấu ${texMB.toFixed(1)} MB`:`Ảnh lớp: ${texMB.toFixed(1)} MB (chưa nén)`)+
     `<br><span class="warn">Số đo trong trình duyệt này, không phải điện thoại thật.</span>`;}
