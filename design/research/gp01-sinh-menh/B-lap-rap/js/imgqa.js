@@ -78,17 +78,26 @@ function lab(h){const [R,G,B]=rgb(h).map(v=>{v/=255;return v>.04045?((v+.055)/1.
 export function deltaE(a,b){const p=lab(a),q=lab(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);}
 
 // Tách nền phẳng (khi công cụ tạo ảnh không xuất được nền trong suốt): loang từ mép theo màu nền,
-// mép mềm theo khoảng cách màu, rồi khử màu nền dính vào điểm bán trong suốt (un-premultiply theo màu nền).
-export function keyBackground(im,{tol=38,soft=30}={}){
+// rồi với dải 2 px giáp nền: ước lượng màu tiền cảnh từ lõi gần nhất và tách alpha theo phép chiếu
+// (c − nền) lên (tiền cảnh − nền), khử màu nền dính vào viền. Không dùng ngưỡng mềm cố định (gây quầng).
+export function keyBackground(im,{tol=38,ring=2}={}){
   const {width:w,height:h,data:src}=im,d=new Uint8ClampedArray(src);
   const bord=[];for(let x=0;x<w;x++){bord.push(x,(h-1)*w+x);}for(let y=0;y<h;y++){bord.push(y*w,y*w+w-1);}
   const med=k=>{const a=bord.map(p=>src[p*4+k]).sort((x,y)=>x-y);return a[a.length>>1];};const bg=[med(0),med(1),med(2)];
   const dist=p=>Math.hypot(src[p*4]-bg[0],src[p*4+1]-bg[1],src[p*4+2]-bg[2]);
-  const seen=new Uint8Array(w*h),q=[];for(const p of bord)if(!seen[p]&&dist(p)<tol+soft){seen[p]=1;q.push(p);}
-  while(q.length){const p=q.pop(),x=p%w,y=(p/w)|0;const dd=dist(p);
-    const a=dd<=tol?0:Math.min(1,(dd-tol)/soft);d[p*4+3]=Math.round(a*src[p*4+3]);
-    if(a>0&&a<1)for(let k=0;k<3;k++)d[p*4+k]=Math.max(0,Math.min(255,(src[p*4+k]-(1-a)*bg[k])/a));
-    if(dd<tol)for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=w||Y>=h)continue;const n=Y*w+X;if(!seen[n]&&dist(n)<tol+soft){seen[n]=1;q.push(n);}}}
+  const isBg=new Uint8Array(w*h),q=[];for(const p of bord)if(!isBg[p]&&dist(p)<tol){isBg[p]=1;q.push(p);}
+  while(q.length){const p=q.pop(),x=p%w,y=(p/w)|0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=w||Y>=h)continue;const n=Y*w+X;if(!isBg[n]&&dist(n)<tol){isBg[n]=1;q.push(n);}}}
+  // khoảng cách (Chebyshev) tới nền, tối đa ring+3
+  const near=new Uint8Array(w*h).fill(255);for(let p=0;p<w*h;p++)if(isBg[p])near[p]=0;
+  for(let k=1;k<=ring+3;k++)for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=y*w+x;if(near[p]!==255)continue;
+    let hit=false;for(let dy=-1;dy<=1&&!hit;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<w&&Y<h&&near[Y*w+X]===k-1){hit=true;break;}}if(hit)near[p]=k;}
+  for(let p=0;p<w*h;p++){
+    if(isBg[p]){d[p*4+3]=0;continue;}if(near[p]>ring)continue;
+    const x=p%w,y=(p/w)|0;let f=[0,0,0],n=0;
+    for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=w||Y>=h)continue;const j=Y*w+X;if(near[j]>ring&&!isBg[j]){f[0]+=src[j*4];f[1]+=src[j*4+1];f[2]+=src[j*4+2];n++;}}
+    if(!n)continue;f=f.map(v=>v/n);const fb=f.map((v,k)=>v-bg[k]),cb=[0,1,2].map(k=>src[p*4+k]-bg[k]),L2=fb[0]**2+fb[1]**2+fb[2]**2;
+    if(L2<1)continue;const a=Math.max(0,Math.min(1,(cb[0]*fb[0]+cb[1]*fb[1]+cb[2]*fb[2])/L2));
+    d[p*4+3]=Math.round(a*src[p*4+3]);if(a>.02)for(let k=0;k<3;k++)d[p*4+k]=Math.max(0,Math.min(255,(src[p*4+k]-(1-a)*bg[k])/a));}
   return {width:w,height:h,data:d,bg:hex(bg)};
 }
 

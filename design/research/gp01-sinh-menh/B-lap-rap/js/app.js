@@ -107,6 +107,7 @@ export function measureJoints(bones,pose){
 }
 // Độ lệch giữa hướng sáng vẽ sẵn trong ảnh (sau khi xoay theo xương) và nguồn sáng của cảnh (trên trái, −125°).
 function lightDev(part,bones,pose){
+  if(part.spec?.material==='mixed')return null; // nhiều chất liệu: ước lượng hướng sáng không tin được
   const e=effective(part,pose),im=IM.get(e.image);if(!im||!im.light||im.light.strength<.15)return null;const b=bones[part.bone];if(!b)return null;
   const m=partMatrix(part,b,cfg,pose),rot=Math.atan2(m[1],m[0])*180/Math.PI;return Math.abs(((im.light.deg+rot+125)%360+540)%360-180);}
 
@@ -161,7 +162,8 @@ function tick(ts){if(last!==null&&view.playing){const dt=Math.min(.05,(ts-last)/
 window.LAB={at(t){if(t<simT)simTo(t);else while(simT+1e-9<t)stepSim(1/60);render();return simT;},step(){stepSim(1/60);render();},
   cfg:()=>cfg,setCfg:c=>{cfg=normalize(c);refreshAll();},measureJoints:()=>measureJoints(bonesFromV3(S),poseOf(L,S)),sweep:o=>sweep(o),
   loadTest:c=>loadTestSet(c),view,render,qa:()=>Object.fromEntries(QA),exportJson:()=>serialize(cfg),exportBundle:()=>bundleText(),importJson:t=>importJson(t),
-  addFiles,makeAtlas:()=>makeAtlas(),images:()=>[...IM.entries()].map(([k,v])=>({name:k,w:v.w,h:v.h,bytes:v.bytes,test:v.test,light:v.light}))};
+  addFiles,makeAtlas:()=>makeAtlas(),setBuild:b=>{$('build').value=b;$('build').onchange({target:{value:b}});},setFit:f=>{cfg.parts.forEach(p=>{if(p.child)p.fit=f;});},
+  select:id=>{selId=id;refreshAll();},__src:n=>IM.get(n)?.src,setMode:m=>{view.mode=m;$('mode').value=m;newSim();},images:()=>[...IM.entries()].map(([k,v])=>({name:k,w:v.w,h:v.h,bytes:v.bytes,test:v.test,light:v.light}))};
 
 // ---------------- danh sách bộ phận và trình sửa ----------------
 const sorted=()=>[...cfg.parts].sort((a,b)=>b.z-a.z);

@@ -1,0 +1,1232 @@
+{
+ "when": "2026-12-12T15:20:55.530Z",
+ "env": "Chromium không giao diện (Playwright), SwiftShader — KHÔNG phải điện thoại thật",
+ "errors": [],
+ "conventions": {
+  "axis": {
+   "qa": {
+    "chisel": [
+     "warn: Viền hơi lệch sáng (13 % điểm mép)."
+    ]
+   },
+   "sweepLoop": {
+    "mode": "loop",
+    "seconds": 60,
+    "samples": 900,
+    "build": "A",
+    "lightConvention": "axis",
+    "joints": [
+     {
+      "joint": "eo",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ dưới",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.746,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ trên",
+      "maxGap": 0.0167,
+      "meanGap": 0.0079,
+      "framesWithGap": 0.193,
+      "meanOverlap": 0.612,
+      "worstAt": 53.48
+     },
+     {
+      "joint": "vai gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "khuỷu gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ tay gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.611,
+      "worstAt": 0
+     },
+     {
+      "joint": "vai xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "khuỷu xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ tay xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.609,
+      "worstAt": 0
+     },
+     {
+      "joint": "hông gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "gối gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ chân gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.846,
+      "worstAt": 0
+     },
+     {
+      "joint": "hông xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "gối xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ chân xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.846,
+      "worstAt": 0
+     }
+    ],
+    "light": [
+     {
+      "part": "head",
+      "meanDeg": 21.4,
+      "p95Deg": 27.4,
+      "over45": 0
+     },
+     {
+      "part": "neck",
+      "meanDeg": 44.8,
+      "p95Deg": 53.1,
+      "over45": 0.274
+     },
+     {
+      "part": "chest",
+      "meanDeg": 56.8,
+      "p95Deg": 65.1,
+      "over45": 1
+     },
+     {
+      "part": "belly",
+      "meanDeg": 49.7,
+      "p95Deg": 51.6,
+      "over45": 0.963
+     },
+     {
+      "part": "sash",
+      "meanDeg": 47.8,
+      "p95Deg": 51.3,
+      "over45": 1
+     },
+     {
+      "part": "upperarm_n",
+      "meanDeg": 139.5,
+      "p95Deg": 175.6,
+      "over45": 1
+     },
+     {
+      "part": "forearm_n",
+      "meanDeg": 59.8,
+      "p95Deg": 125.6,
+      "over45": 0.492
+     },
+     {
+      "part": "hand_n_grip",
+      "meanDeg": 74.2,
+      "p95Deg": 131.3,
+      "over45": 0.556
+     },
+     {
+      "part": "upperarm_f",
+      "meanDeg": 69.7,
+      "p95Deg": 81.7,
+      "over45": 1
+     },
+     {
+      "part": "forearm_f",
+      "meanDeg": 32.8,
+      "p95Deg": 39.7,
+      "over45": 0
+     },
+     {
+      "part": "hand_f_chisel",
+      "meanDeg": 61,
+      "p95Deg": 61.4,
+      "over45": 0.986
+     },
+     {
+      "part": "thigh_n",
+      "meanDeg": 134.6,
+      "p95Deg": 139.3,
+      "over45": 1
+     },
+     {
+      "part": "foot_n",
+      "meanDeg": 64.9,
+      "p95Deg": 72.2,
+      "over45": 1
+     },
+     {
+      "part": "thigh_f",
+      "meanDeg": 122.9,
+      "p95Deg": 132.6,
+      "over45": 1
+     },
+     {
+      "part": "foot_f",
+      "meanDeg": 64.9,
+      "p95Deg": 70.1,
+      "over45": 1
+     },
+     {
+      "part": "chisel",
+      "meanDeg": 65.5,
+      "p95Deg": 65.5,
+      "over45": 1
+     }
+    ]
+   },
+   "sweepLife": {
+    "mode": "life",
+    "seconds": 120,
+    "samples": 1800,
+    "build": "A",
+    "lightConvention": "axis",
+    "joints": [
+     {
+      "joint": "eo",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ dưới",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.745,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ trên",
+      "maxGap": 0.052,
+      "meanGap": 0.0076,
+      "framesWithGap": 0.177,
+      "meanOverlap": 0.613,
+      "worstAt": 78.88
+     },
+     {
+      "joint": "vai gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "khuỷu gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ tay gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.611,
+      "worstAt": 0
+     },
+     {
+      "joint": "vai xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "khuỷu xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ tay xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.608,
+      "worstAt": 0
+     },
+     {
+      "joint": "hông gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "gối gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ chân gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.846,
+      "worstAt": 0
+     },
+     {
+      "joint": "hông xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "gối xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ chân xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.846,
+      "worstAt": 0
+     }
+    ],
+    "light": [
+     {
+      "part": "head",
+      "meanDeg": 27.4,
+      "p95Deg": 37.6,
+      "over45": 0
+     },
+     {
+      "part": "neck",
+      "meanDeg": 36.4,
+      "p95Deg": 48.2,
+      "over45": 0.121
+     },
+     {
+      "part": "chest",
+      "meanDeg": 48.3,
+      "p95Deg": 60.2,
+      "over45": 0.616
+     },
+     {
+      "part": "belly",
+      "meanDeg": 44.3,
+      "p95Deg": 51.5,
+      "over45": 0.477
+     },
+     {
+      "part": "sash",
+      "meanDeg": 53.2,
+      "p95Deg": 67,
+      "over45": 1
+     },
+     {
+      "part": "upperarm_n",
+      "meanDeg": 148.9,
+      "p95Deg": 175.2,
+      "over45": 1
+     },
+     {
+      "part": "forearm_n",
+      "meanDeg": 87.6,
+      "p95Deg": 120.7,
+      "over45": 0.824
+     },
+     {
+      "part": "hand_n_grip",
+      "meanDeg": 101.9,
+      "p95Deg": 139.9,
+      "over45": 0.757
+     },
+     {
+      "part": "upperarm_f",
+      "meanDeg": 81.3,
+      "p95Deg": 122.1,
+      "over45": 0.989
+     },
+     {
+      "part": "forearm_f",
+      "meanDeg": 40.9,
+      "p95Deg": 85.7,
+      "over45": 0.274
+     },
+     {
+      "part": "hand_f_chisel",
+      "meanDeg": 50.5,
+      "p95Deg": 61.4,
+      "over45": 0.636
+     },
+     {
+      "part": "thigh_n",
+      "meanDeg": 135.2,
+      "p95Deg": 141.2,
+      "over45": 1
+     },
+     {
+      "part": "foot_n",
+      "meanDeg": 64.4,
+      "p95Deg": 70.9,
+      "over45": 1
+     },
+     {
+      "part": "thigh_f",
+      "meanDeg": 121.1,
+      "p95Deg": 127.8,
+      "over45": 1
+     },
+     {
+      "part": "foot_f",
+      "meanDeg": 64.4,
+      "p95Deg": 67.5,
+      "over45": 1
+     },
+     {
+      "part": "chisel",
+      "meanDeg": 65.5,
+      "p95Deg": 65.5,
+      "over45": 1
+     }
+    ]
+   }
+  },
+  "rest": {
+   "qa": {
+    "chisel": [
+     "warn: Viền hơi lệch sáng (22 % điểm mép)."
+    ]
+   },
+   "sweepLoop": {
+    "mode": "loop",
+    "seconds": 60,
+    "samples": 900,
+    "build": "A",
+    "lightConvention": "rest",
+    "joints": [
+     {
+      "joint": "eo",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ dưới",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.745,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ trên",
+      "maxGap": 0.0176,
+      "meanGap": 0.0069,
+      "framesWithGap": 0.203,
+      "meanOverlap": 0.609,
+      "worstAt": 17.15
+     },
+     {
+      "joint": "vai gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "khuỷu gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ tay gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.613,
+      "worstAt": 0
+     },
+     {
+      "joint": "vai xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "khuỷu xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ tay xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.609,
+      "worstAt": 0
+     },
+     {
+      "joint": "hông gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "gối gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ chân gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.847,
+      "worstAt": 0
+     },
+     {
+      "joint": "hông xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "gối xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ chân xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.847,
+      "worstAt": 0
+     }
+    ],
+    "light": [
+     {
+      "part": "head",
+      "meanDeg": 19.7,
+      "p95Deg": 45.1,
+      "over45": 0.052
+     },
+     {
+      "part": "neck",
+      "meanDeg": 27.9,
+      "p95Deg": 36.2,
+      "over45": 0
+     },
+     {
+      "part": "chest",
+      "meanDeg": 28.1,
+      "p95Deg": 36.4,
+      "over45": 0
+     },
+     {
+      "part": "belly",
+      "meanDeg": 24.8,
+      "p95Deg": 26.7,
+      "over45": 0
+     },
+     {
+      "part": "sash",
+      "meanDeg": 47.2,
+      "p95Deg": 50.7,
+      "over45": 0.996
+     },
+     {
+      "part": "upperarm_n",
+      "meanDeg": 34.7,
+      "p95Deg": 116.9,
+      "over45": 0.161
+     },
+     {
+      "part": "forearm_n",
+      "meanDeg": 103.1,
+      "p95Deg": 153.5,
+      "over45": 0.968
+     },
+     {
+      "part": "hand_n_grip",
+      "meanDeg": 117.5,
+      "p95Deg": 178.5,
+      "over45": 0.759
+     },
+     {
+      "part": "upperarm_f",
+      "meanDeg": 61.1,
+      "p95Deg": 73.1,
+      "over45": 1
+     },
+     {
+      "part": "forearm_f",
+      "meanDeg": 31.3,
+      "p95Deg": 38.2,
+      "over45": 0
+     },
+     {
+      "part": "hand_f_chisel",
+      "meanDeg": 61,
+      "p95Deg": 61.4,
+      "over45": 0.986
+     },
+     {
+      "part": "thigh_n",
+      "meanDeg": 33.3,
+      "p95Deg": 36.7,
+      "over45": 0
+     },
+     {
+      "part": "foot_n",
+      "meanDeg": 61.6,
+      "p95Deg": 68.9,
+      "over45": 1
+     },
+     {
+      "part": "thigh_f",
+      "meanDeg": 40.3,
+      "p95Deg": 43.6,
+      "over45": 0.003
+     },
+     {
+      "part": "foot_f",
+      "meanDeg": 61.4,
+      "p95Deg": 66.6,
+      "over45": 1
+     },
+     {
+      "part": "chisel",
+      "meanDeg": 65.5,
+      "p95Deg": 65.5,
+      "over45": 1
+     }
+    ]
+   },
+   "sweepLife": {
+    "mode": "life",
+    "seconds": 120,
+    "samples": 1800,
+    "build": "A",
+    "lightConvention": "rest",
+    "joints": [
+     {
+      "joint": "eo",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ dưới",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.745,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ trên",
+      "maxGap": 0.052,
+      "meanGap": 0.0066,
+      "framesWithGap": 0.171,
+      "meanOverlap": 0.611,
+      "worstAt": 78.88
+     },
+     {
+      "joint": "vai gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "khuỷu gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ tay gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.613,
+      "worstAt": 0
+     },
+     {
+      "joint": "vai xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "khuỷu xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ tay xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.608,
+      "worstAt": 0
+     },
+     {
+      "joint": "hông gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "gối gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ chân gần",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.847,
+      "worstAt": 0
+     },
+     {
+      "joint": "hông xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "gối xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 1,
+      "worstAt": 0
+     },
+     {
+      "joint": "cổ chân xa",
+      "maxGap": 0,
+      "meanGap": 0,
+      "framesWithGap": 0,
+      "meanOverlap": 0.847,
+      "worstAt": 0
+     }
+    ],
+    "light": [
+     {
+      "part": "head",
+      "meanDeg": 14.4,
+      "p95Deg": 42.8,
+      "over45": 0.03
+     },
+     {
+      "part": "neck",
+      "meanDeg": 19.5,
+      "p95Deg": 31.3,
+      "over45": 0
+     },
+     {
+      "part": "chest",
+      "meanDeg": 19.7,
+      "p95Deg": 31.5,
+      "over45": 0
+     },
+     {
+      "part": "belly",
+      "meanDeg": 19.5,
+      "p95Deg": 26.7,
+      "over45": 0
+     },
+     {
+      "part": "sash",
+      "meanDeg": 52.6,
+      "p95Deg": 66.4,
+      "over45": 0.986
+     },
+     {
+      "part": "upperarm_n",
+      "meanDeg": 23.8,
+      "p95Deg": 97,
+      "over45": 0.088
+     },
+     {
+      "part": "forearm_n",
+      "meanDeg": 72.1,
+      "p95Deg": 144.2,
+      "over45": 0.696
+     },
+     {
+      "part": "hand_n_grip",
+      "meanDeg": 72.2,
+      "p95Deg": 177.2,
+      "over45": 0.411
+     },
+     {
+      "part": "upperarm_f",
+      "meanDeg": 72.8,
+      "p95Deg": 113.5,
+      "over45": 0.981
+     },
+     {
+      "part": "forearm_f",
+      "meanDeg": 39.4,
+      "p95Deg": 87.3,
+      "over45": 0.266
+     },
+     {
+      "part": "hand_f_chisel",
+      "meanDeg": 50.5,
+      "p95Deg": 61.4,
+      "over45": 0.636
+     },
+     {
+      "part": "thigh_n",
+      "meanDeg": 32.7,
+      "p95Deg": 38.7,
+      "over45": 0
+     },
+     {
+      "part": "foot_n",
+      "meanDeg": 61.1,
+      "p95Deg": 67.6,
+      "over45": 1
+     },
+     {
+      "part": "thigh_f",
+      "meanDeg": 42.1,
+      "p95Deg": 51.4,
+      "over45": 0.225
+     },
+     {
+      "part": "foot_f",
+      "meanDeg": 60.9,
+      "p95Deg": 64,
+      "over45": 1
+     },
+     {
+      "part": "chisel",
+      "meanDeg": 65.5,
+      "p95Deg": 65.5,
+      "over45": 1
+     }
+    ]
+   }
+  }
+ },
+ "fileLoad": {
+  "files": 19,
+  "attached": 19,
+  "qaFails": []
+ },
+ "faulty": {
+  "tt_forearm_n@keo-meo.png": [
+   "warn: Tỷ lệ khung 259×80 khác chuẩn 192×80 (35 %). Chuẩn hóa theo pivot, không kéo méo.",
+   "fail: Đầu khớp con chỉ phủ 81 %."
+  ],
+  "tt_forearm_n@mat-khop.png": [
+   "fail: Đầu khớp tại pivot chỉ phủ 57 % (cần đầu tròn, đặc để chồng lấp khi xoay)."
+  ],
+  "tt_forearm_n@nen-dac.png": [
+   "fail: Ảnh không có kênh trong suốt (nền đặc). Dùng \"Tách nền\" hoặc xuất lại PNG/WebP có alpha."
+  ],
+  "tt_forearm_n@quang.png": [
+   "fail: Viền quầng: 98 % điểm mép lệch sáng so với lõi (nền cũ dính vào). Dùng \"Tách nền\" (khử màu nền)."
+  ]
+ },
+ "roundTrip": {
+  "imported": true,
+  "bundleKB": 475,
+  "jsonKB": 15.2,
+  "partsIdentical": true,
+  "pixelIdentical": true
+ },
+ "atlas": {
+  "frames": 19,
+  "width": 1024,
+  "height": 512,
+  "fill": 0.664,
+  "pngBytes": 310007,
+  "webpBytes": 39350,
+  "separateBytes": 306482,
+  "renderVsSeparate": {
+   "pixelsDiff": 0,
+   "maxDiff": 3
+  }
+ },
+ "rigReuse": {
+  "A/length": {
+   "maxGap": 0.0157,
+   "jointsWithGap": [
+    "cổ trên 2%"
+   ]
+  },
+  "B/length": {
+   "maxGap": 0,
+   "jointsWithGap": []
+  },
+  "B/none": {
+   "maxGap": 0.0795,
+   "jointsWithGap": [
+    "cổ tay gần 8%",
+    "cổ tay xa 2%"
+   ]
+  },
+  "B/stretch": {
+   "maxGap": 0,
+   "jointsWithGap": []
+  },
+  "C/length": {
+   "maxGap": 0.0431,
+   "jointsWithGap": [
+    "cổ trên 4%"
+   ]
+  },
+  "C/none": {
+   "maxGap": 0,
+   "jointsWithGap": []
+  },
+  "C/stretch": {
+   "maxGap": 0.0029,
+   "jointsWithGap": []
+  }
+ },
+ "xuong": {
+  "cuts": [
+   {
+    "conv": "rest",
+    "part": "upperarm_n",
+    "w": 156,
+    "h": 237,
+    "issues": []
+   },
+   {
+    "conv": "rest",
+    "part": "forearm_n",
+    "w": 143,
+    "h": 224,
+    "issues": []
+   },
+   {
+    "conv": "rest",
+    "part": "thigh_n",
+    "w": 131,
+    "h": 270,
+    "issues": [
+     "warn: Hướng sáng vẽ trong ảnh 13.7°, mong đợi -125° theo quy ước \"rest\" (lệch 139°)."
+    ]
+   },
+   {
+    "conv": "rest",
+    "part": "shin_n",
+    "w": 241,
+    "h": 251,
+    "issues": []
+   },
+   {
+    "conv": "rest",
+    "part": "upperarm_f",
+    "w": 236,
+    "h": 192,
+    "issues": [
+     "warn: Hướng sáng vẽ trong ảnh -58.6°, mong đợi -125° theo quy ước \"rest\" (lệch 66°)."
+    ]
+   },
+   {
+    "conv": "rest",
+    "part": "forearm_f",
+    "w": 220,
+    "h": 127,
+    "issues": []
+   },
+   {
+    "conv": "rest",
+    "part": "thigh_f",
+    "w": 112,
+    "h": 266,
+    "issues": [
+     "warn: Hướng sáng vẽ trong ảnh 152°, mong đợi -125° theo quy ước \"rest\" (lệch -83°)."
+    ]
+   },
+   {
+    "conv": "rest",
+    "part": "shin_f",
+    "w": 243,
+    "h": 249,
+    "issues": []
+   },
+   {
+    "conv": "axis",
+    "part": "upperarm_n",
+    "w": 212,
+    "h": 88,
+    "issues": [
+     "fail: Mép ảnh chỉ 12 % trong suốt: còn nền hoặc hình bị cắt sát mép.",
+     "warn: Hình chạm mép ảnh: có thể đã bị cắt mất phần đầu khớp.",
+     "warn: Hướng sáng vẽ trong ảnh 79.2°, mong đợi -125° theo quy ước \"axis\" (lệch -156°)."
+    ]
+   },
+   {
+    "conv": "axis",
+    "part": "forearm_n",
+    "w": 192,
+    "h": 80,
+    "issues": [
+     "warn: 100 % điểm viền rơi ra ngoài khung chuẩn: phần tranh đó bị cắt.",
+     "fail: Mép ảnh chỉ 16 % trong suốt: còn nền hoặc hình bị cắt sát mép.",
+     "warn: Hình chạm mép ảnh: có thể đã bị cắt mất phần đầu khớp."
+    ]
+   },
+   {
+    "conv": "axis",
+    "part": "thigh_n",
+    "w": 272,
+    "h": 108,
+    "issues": []
+   },
+   {
+    "conv": "axis",
+    "part": "shin_n",
+    "w": 244,
+    "h": 84,
+    "issues": [
+     "warn: 100 % điểm viền rơi ra ngoài khung chuẩn: phần tranh đó bị cắt.",
+     "fail: Mép ảnh chỉ 66 % trong suốt: còn nền hoặc hình bị cắt sát mép.",
+     "warn: Hình chạm mép ảnh: có thể đã bị cắt mất phần đầu khớp."
+    ]
+   },
+   {
+    "conv": "axis",
+    "part": "upperarm_f",
+    "w": 212,
+    "h": 88,
+    "issues": [
+     "fail: Mép ảnh chỉ 50 % trong suốt: còn nền hoặc hình bị cắt sát mép.",
+     "warn: Hình chạm mép ảnh: có thể đã bị cắt mất phần đầu khớp."
+    ]
+   },
+   {
+    "conv": "axis",
+    "part": "forearm_f",
+    "w": 192,
+    "h": 80,
+    "issues": [
+     "warn: 100 % điểm viền rơi ra ngoài khung chuẩn: phần tranh đó bị cắt.",
+     "fail: Mép ảnh chỉ 72 % trong suốt: còn nền hoặc hình bị cắt sát mép.",
+     "warn: Hình chạm mép ảnh: có thể đã bị cắt mất phần đầu khớp."
+    ]
+   },
+   {
+    "conv": "axis",
+    "part": "thigh_f",
+    "w": 272,
+    "h": 108,
+    "issues": [
+     "warn: Hướng sáng vẽ trong ảnh 66°, mong đợi -125° theo quy ước \"axis\" (lệch -169°)."
+    ]
+   },
+   {
+    "conv": "axis",
+    "part": "shin_f",
+    "w": 244,
+    "h": 84,
+    "issues": [
+     "warn: 100 % điểm viền rơi ra ngoài khung chuẩn: phần tranh đó bị cắt.",
+     "fail: Mép ảnh chỉ 66 % trong suốt: còn nền hoặc hình bị cắt sát mép.",
+     "warn: Hình chạm mép ảnh: có thể đã bị cắt mất phần đầu khớp."
+    ]
+   }
+  ],
+  "proportion": {
+   "median": 4.000000000000003,
+   "rows": [
+    {
+     "part": "upperarm_n",
+     "pxPerUnit": 3.9999999999999916,
+     "dev": -2.7755575615628914e-15,
+     "bad": false
+    },
+    {
+     "part": "forearm_n",
+     "pxPerUnit": 4.000000000000005,
+     "dev": 6.661338147750939e-16,
+     "bad": false
+    },
+    {
+     "part": "thigh_n",
+     "pxPerUnit": 3.999999999999993,
+     "dev": -2.4424906541753444e-15,
+     "bad": false
+    },
+    {
+     "part": "shin_n",
+     "pxPerUnit": 4.000000000000004,
+     "dev": 4.440892098500626e-16,
+     "bad": false
+    },
+    {
+     "part": "upperarm_f",
+     "pxPerUnit": 3.9999999999999956,
+     "dev": -1.7763568394002505e-15,
+     "bad": false
+    },
+    {
+     "part": "forearm_f",
+     "pxPerUnit": 4.0000000000000036,
+     "dev": 2.220446049250313e-16,
+     "bad": false
+    },
+    {
+     "part": "thigh_f",
+     "pxPerUnit": 3.9999999999999987,
+     "dev": -9.992007221626409e-16,
+     "bad": false
+    },
+    {
+     "part": "shin_f",
+     "pxPerUnit": 4.000000000000003,
+     "dev": 0,
+     "bad": false
+    }
+   ]
+  },
+  "autoPivot": [
+   {
+    "part": "upperarm_n",
+    "pivotErrPx": 0.8,
+    "childErrPx": 0.7,
+    "boneLenPx": 124
+   },
+   {
+    "part": "forearm_n",
+    "pivotErrPx": 1.2,
+    "childErrPx": 0.3,
+    "boneLenPx": 112
+   },
+   {
+    "part": "thigh_n",
+    "pivotErrPx": 0.7,
+    "childErrPx": 0.6,
+    "boneLenPx": 164
+   },
+   {
+    "part": "shin_n",
+    "pivotErrPx": 1.1,
+    "childErrPx": 3,
+    "boneLenPx": 160
+   }
+  ]
+ }
+}

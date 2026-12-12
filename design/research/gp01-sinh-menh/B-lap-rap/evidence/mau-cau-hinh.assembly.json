@@ -1,0 +1,1029 @@
+{
+ "format": "thien-menh.character-assembly",
+ "version": 1,
+ "character": {
+  "id": "thach-tam",
+  "name": "Thạch Tam",
+  "build": "A",
+  "official": false,
+  "note": "Cấu hình nghiên cứu GP01 Luồng B. Ảnh gắn vào chưa phải tranh Thạch Tam chính thức trừ khi chủ dự án đã duyệt."
+ },
+ "rig": {
+  "adapter": "tt3",
+  "bones": [
+   "spine1",
+   "spine2",
+   "neck",
+   "head",
+   "upperArm_n",
+   "foreArm_n",
+   "hand_n",
+   "hammer",
+   "upperArm_f",
+   "foreArm_f",
+   "hand_f",
+   "chisel",
+   "thigh_n",
+   "shin_n",
+   "foot_n",
+   "thigh_f",
+   "shin_f",
+   "foot_f"
+  ]
+ },
+ "pxPerUnit": 4,
+ "lightConvention": "rest",
+ "parts": [
+  {
+   "id": "head",
+   "name": "Đầu (nghiêng ¾, khăn quấn)",
+   "bone": "head",
+   "image": "thu-rest/tt_head.png",
+   "pivot": [
+    42,
+    103.4
+   ],
+   "child": null,
+   "axisDeg": 19.5,
+   "scale": 1,
+   "fit": "none",
+   "offset": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "z": 40,
+   "shade": 0,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 230,
+    "h": 120,
+    "pivot": [
+     60,
+     101
+    ],
+    "child": null,
+    "len": 27.6,
+    "halfW": 15,
+    "material": "skin"
+   },
+   "note": "pivot = đốt cổ trên; mặt hướng +x",
+   "variants": [
+    {
+     "name": "thuong",
+     "label": "thường"
+    },
+    {
+     "name": "nheo",
+     "label": "nheo nhìn mũi đục"
+    },
+    {
+     "name": "nghe",
+     "label": "nín thở nghe"
+    },
+    {
+     "name": "giat",
+     "label": "giật mình"
+    },
+    {
+     "name": "thoi",
+     "label": "thổi bụi"
+    }
+   ],
+   "variantRule": {
+    "by": "state",
+    "map": {
+     "go": "nheo",
+     "langNghe": "nghe",
+     "thoiBui": "thoi"
+    },
+    "else": "thuong"
+   }
+  },
+  {
+   "id": "neck",
+   "name": "Cổ",
+   "bone": "neck",
+   "image": "thu-rest/tt_neck.png",
+   "pivot": [
+    36,
+    92.2
+   ],
+   "child": [
+    58.5,
+    32.3
+   ],
+   "axisDeg": -69.4,
+   "scale": 1,
+   "fit": "length",
+   "offset": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "z": 13,
+   "shade": 0,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 124,
+    "h": 60,
+    "pivot": [
+     30,
+     30
+    ],
+    "child": [
+     94,
+     30
+    ],
+    "len": 16,
+    "halfW": 7.5,
+    "material": "skin"
+   },
+   "note": "",
+   "variants": []
+  },
+  {
+   "id": "chest",
+   "name": "Thân trên (áo cánh, ngực)",
+   "bone": "spine2",
+   "image": "thu-rest/tt_chest.png",
+   "pivot": [
+    83.6,
+    202.7
+   ],
+   "child": [
+    108.6,
+    85.3
+   ],
+   "axisDeg": -78,
+   "scale": 1,
+   "fit": "length",
+   "offset": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "z": 8,
+   "shade": 0,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 288,
+    "h": 168,
+    "pivot": [
+     84,
+     84
+    ],
+    "child": [
+     204,
+     84
+    ],
+    "len": 30,
+    "halfW": 21,
+    "material": "cloth"
+   },
+   "note": "gồm vạt chéo áo; vùng mồ hôi là lớp phụ",
+   "variants": []
+  },
+  {
+   "id": "belly",
+   "name": "Thân dưới (bụng, vạt áo)",
+   "bone": "spine1",
+   "image": "thu-rest/tt_belly.png",
+   "pivot": [
+    74.2,
+    190.2
+   ],
+   "child": [
+    99.2,
+    72.8
+   ],
+   "axisDeg": -78,
+   "scale": 1,
+   "fit": "length",
+   "offset": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "z": 7,
+   "shade": 0,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 320,
+    "h": 144,
+    "pivot": [
+     72,
+     72
+    ],
+    "child": [
+     192,
+     72
+    ],
+    "len": 44,
+    "halfW": 18,
+    "material": "cloth"
+   },
+   "note": "vạt áo dài tới giữa đùi",
+   "variants": []
+  },
+  {
+   "id": "sash",
+   "name": "Đai vải son",
+   "bone": "spine1",
+   "image": "thu-rest/tt_sash.png",
+   "pivot": [
+    22.4,
+    22.4
+   ],
+   "child": null,
+   "axisDeg": 12,
+   "scale": 1,
+   "fit": "none",
+   "offset": {
+    "x": -1,
+    "y": -13.299999999999999,
+    "rot": 90
+   },
+   "z": 9,
+   "shade": 0,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 155,
+    "h": 32,
+    "pivot": [
+     16,
+     16
+    ],
+    "child": null,
+    "len": 30.8,
+    "halfW": 4,
+    "material": "sash"
+   },
+   "note": "lớp riêng để đổi màu/rách",
+   "variants": []
+  },
+  {
+   "id": "upperarm_n",
+   "name": "Bắp tay gần (tay áo xắn)",
+   "bone": "upperArm_n",
+   "image": "thu-rest/tt_upperarm_n.png",
+   "pivot": [
+    83.3,
+    48.5
+   ],
+   "child": [
+    45.8,
+    166.7
+   ],
+   "axisDeg": 107.6,
+   "scale": 1,
+   "fit": "length",
+   "offset": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "z": 15,
+   "shade": 0,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 212,
+    "h": 88,
+    "pivot": [
+     44,
+     44
+    ],
+    "child": [
+     168,
+     44
+    ],
+    "len": 31,
+    "halfW": 11,
+    "material": "cloth"
+   },
+   "note": "",
+   "variants": []
+  },
+  {
+   "id": "forearm_n",
+   "name": "Cẳng tay gần (trần, gân)",
+   "bone": "foreArm_n",
+   "image": "thu-rest/tt_forearm_n.png",
+   "pivot": [
+    45.4,
+    42.4
+   ],
+   "child": [
+    69.9,
+    151
+   ],
+   "axisDeg": 75.8,
+   "scale": 1,
+   "fit": "length",
+   "offset": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "z": 16,
+   "shade": 0,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 192,
+    "h": 80,
+    "pivot": [
+     40,
+     40
+    ],
+    "child": [
+     152,
+     40
+    ],
+    "len": 28,
+    "halfW": 10,
+    "material": "skin"
+   },
+   "note": "ven tay nổi, sẹo nhỏ",
+   "variants": []
+  },
+  {
+   "id": "hand_n_grip",
+   "name": "Bàn tay gần — nắm cán búa",
+   "bone": "hand_n",
+   "image": "thu-rest/tt_hand_n_grip.png",
+   "pivot": [
+    38.8,
+    21.7
+   ],
+   "child": null,
+   "axisDeg": 100,
+   "scale": 1,
+   "fit": "none",
+   "offset": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "z": 18,
+   "shade": 0,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 152,
+    "h": 76,
+    "pivot": [
+     15,
+     38
+    ],
+    "child": null,
+    "len": 19,
+    "halfW": 9.5,
+    "material": "skin"
+   },
+   "note": "3 khung thay thế: nắm chặt / nắm lỏng / mở",
+   "variants": [
+    {
+     "name": "chat",
+     "label": "nắm chặt"
+    },
+    {
+     "name": "long",
+     "label": "nắm lỏng"
+    },
+    {
+     "name": "mo",
+     "label": "mở"
+    }
+   ],
+   "variantRule": {
+    "by": "param",
+    "key": "grip",
+    "gt": 0.8,
+    "then": "chat",
+    "else": "long"
+   }
+  },
+  {
+   "id": "upperarm_f",
+   "name": "Bắp tay xa",
+   "bone": "upperArm_f",
+   "image": "thu-rest/tt_upperarm_f.png",
+   "pivot": [
+    48.5,
+    48.5
+   ],
+   "child": [
+    155.2,
+    111.6
+   ],
+   "axisDeg": 30.6,
+   "scale": 1,
+   "fit": "length",
+   "offset": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "z": 3,
+   "shade": 0.18,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 212,
+    "h": 88,
+    "pivot": [
+     44,
+     44
+    ],
+    "child": [
+     168,
+     44
+    ],
+    "len": 31,
+    "halfW": 11,
+    "material": "cloth"
+   },
+   "note": "tối hơn một bậc",
+   "variants": []
+  },
+  {
+   "id": "forearm_f",
+   "name": "Cẳng tay xa",
+   "bone": "foreArm_f",
+   "image": "thu-rest/tt_forearm_f.png",
+   "pivot": [
+    42.4,
+    42.4
+   ],
+   "child": [
+    153,
+    60
+   ],
+   "axisDeg": 9.1,
+   "scale": 1,
+   "fit": "length",
+   "offset": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "z": 4,
+   "shade": 0.18,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 192,
+    "h": 80,
+    "pivot": [
+     40,
+     40
+    ],
+    "child": [
+     152,
+     40
+    ],
+    "len": 28,
+    "halfW": 10,
+    "material": "skin"
+   },
+   "note": "",
+   "variants": []
+  },
+  {
+   "id": "hand_f_chisel",
+   "name": "Bàn tay xa — giữ đục",
+   "bone": "hand_f",
+   "image": "thu-rest/tt_hand_f_chisel.png",
+   "pivot": [
+    15,
+    38
+   ],
+   "child": null,
+   "axisDeg": 0,
+   "scale": 1,
+   "fit": "none",
+   "offset": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "z": 6,
+   "shade": 0.18,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 152,
+    "h": 76,
+    "pivot": [
+     15,
+     38
+    ],
+    "child": null,
+    "len": 19,
+    "halfW": 9.5,
+    "material": "skin"
+   },
+   "note": "khung thay thế: giữ đục / miết đá / lau trán / chống đùi",
+   "variants": [
+    {
+     "name": "giuDuc",
+     "label": "giữ đục"
+    },
+    {
+     "name": "miet",
+     "label": "miết đá"
+    },
+    {
+     "name": "lau",
+     "label": "lau trán"
+    },
+    {
+     "name": "chong",
+     "label": "chống đùi"
+    }
+   ],
+   "variantRule": {
+    "by": "state",
+    "map": {
+     "kiemTra": "miet",
+     "lauMoHoi": "lau",
+     "nghiTay": "chong"
+    },
+    "else": "giuDuc"
+   }
+  },
+  {
+   "id": "thigh_n",
+   "name": "Đùi gần (quần nâu sẫm)",
+   "bone": "thigh_n",
+   "image": "thu-rest/tt_thigh_n.png",
+   "pivot": [
+    75.5,
+    57.7
+   ],
+   "child": [
+    52.3,
+    220
+   ],
+   "axisDeg": 98.1,
+   "scale": 1,
+   "fit": "length",
+   "offset": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "z": 10,
+   "shade": 0,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 272,
+    "h": 108,
+    "pivot": [
+     54,
+     54
+    ],
+    "child": [
+     218,
+     54
+    ],
+    "len": 41,
+    "halfW": 13.5,
+    "material": "pants"
+   },
+   "note": "",
+   "variants": []
+  },
+  {
+   "id": "shin_n",
+   "name": "Ống chân gần (quần xắn + bắp chân trần)",
+   "bone": "shin_n",
+   "image": "thu-rest/tt_shin_n.png",
+   "pivot": [
+    45.8,
+    45.8
+   ],
+   "child": [
+    154.2,
+    163.5
+   ],
+   "axisDeg": 47.3,
+   "scale": 1,
+   "fit": "length",
+   "offset": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "z": 11,
+   "shade": 0,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 244,
+    "h": 84,
+    "pivot": [
+     42,
+     42
+    ],
+    "child": [
+     202,
+     42
+    ],
+    "len": 40,
+    "halfW": 10.5,
+    "material": "mixed"
+   },
+   "note": "nếp xắn ống là phần trên của lớp này",
+   "variants": []
+  },
+  {
+   "id": "foot_n",
+   "name": "Bàn chân gần (trần, chai)",
+   "bone": "foot_n",
+   "image": "thu-rest/tt_foot_n.png",
+   "pivot": [
+    30.2,
+    20.9
+   ],
+   "child": null,
+   "axisDeg": 22.8,
+   "scale": 1,
+   "fit": "none",
+   "offset": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "z": 12,
+   "shade": 0,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 124,
+    "h": 48,
+    "pivot": [
+     23,
+     24
+    ],
+    "child": null,
+    "len": 19,
+    "halfW": 6,
+    "material": "skin"
+   },
+   "note": "pivot = mắt cá; điểm lăn = khớp ngón",
+   "variants": []
+  },
+  {
+   "id": "thigh_f",
+   "name": "Đùi xa",
+   "bone": "thigh_f",
+   "image": "thu-rest/tt_thigh_f.png",
+   "pivot": [
+    57.7,
+    57.7
+   ],
+   "child": [
+    67.9,
+    221.4
+   ],
+   "axisDeg": 86.4,
+   "scale": 1,
+   "fit": "length",
+   "offset": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "z": 0,
+   "shade": 0.18,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 272,
+    "h": 108,
+    "pivot": [
+     54,
+     54
+    ],
+    "child": [
+     218,
+     54
+    ],
+    "len": 41,
+    "halfW": 13.5,
+    "material": "pants"
+   },
+   "note": "tối hơn một bậc",
+   "variants": []
+  },
+  {
+   "id": "shin_f",
+   "name": "Ống chân xa",
+   "bone": "shin_f",
+   "image": "thu-rest/tt_shin_f.png",
+   "pivot": [
+    143.1,
+    45.8
+   ],
+   "child": [
+    33.2,
+    162.1
+   ],
+   "axisDeg": 133.4,
+   "scale": 1,
+   "fit": "length",
+   "offset": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "z": 1,
+   "shade": 0.18,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 244,
+    "h": 84,
+    "pivot": [
+     42,
+     42
+    ],
+    "child": [
+     202,
+     42
+    ],
+    "len": 40,
+    "halfW": 10.5,
+    "material": "mixed"
+   },
+   "note": "",
+   "variants": []
+  },
+  {
+   "id": "foot_f",
+   "name": "Bàn chân xa",
+   "bone": "foot_f",
+   "image": "thu-rest/tt_foot_f.png",
+   "pivot": [
+    30.2,
+    20.9
+   ],
+   "child": null,
+   "axisDeg": 22.8,
+   "scale": 1,
+   "fit": "none",
+   "offset": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "z": 2,
+   "shade": 0.18,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 124,
+    "h": 48,
+    "pivot": [
+     23,
+     24
+    ],
+    "child": null,
+    "len": 19,
+    "halfW": 6,
+    "material": "skin"
+   },
+   "note": "",
+   "variants": []
+  },
+  {
+   "id": "hammer",
+   "name": "Búa tay (cán gỗ + đầu thép)",
+   "bone": "hammer",
+   "image": "thu-rest/tt_hammer.png",
+   "pivot": [
+    43.7,
+    12.4
+   ],
+   "child": null,
+   "axisDeg": 100,
+   "scale": 1,
+   "fit": "none",
+   "offset": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "z": 17,
+   "shade": 0,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 144,
+    "h": 48,
+    "pivot": [
+     8,
+     24
+    ],
+    "child": null,
+    "len": 24,
+    "halfW": 6,
+    "material": "mixed"
+   },
+   "note": "pivot = điểm nắm (70 % cán); mặt búa ở đầu xa",
+   "variants": []
+  },
+  {
+   "id": "chisel",
+   "name": "Đục tách (thép, đầu nở bè)",
+   "bone": "chisel",
+   "image": "thu-rest/tt_chisel.png",
+   "pivot": [
+    20.8,
+    20.8
+   ],
+   "child": [
+    124.7,
+    80.8
+   ],
+   "axisDeg": 30,
+   "scale": 1,
+   "fit": "length",
+   "offset": {
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   "z": 5,
+   "shade": 0,
+   "opacity": 1,
+   "visible": true,
+   "spec": {
+    "w": 148,
+    "h": 28,
+    "pivot": [
+     14,
+     14
+    ],
+    "child": [
+     134,
+     14
+    ],
+    "len": 30,
+    "halfW": 3.5,
+    "material": "steel"
+   },
+   "note": "pivot = chuôi; điểm con = mũi",
+   "showIf": {
+    "param": "chisel",
+    "gt": 0.5
+   },
+   "variants": []
+  }
+ ],
+ "images": {
+  "thu-rest/tt_head.png": {
+   "w": 123,
+   "h": 127,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  },
+  "thu-rest/tt_neck.png": {
+   "w": 94,
+   "h": 129,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  },
+  "thu-rest/tt_chest.png": {
+   "w": 194,
+   "h": 287,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  },
+  "thu-rest/tt_belly.png": {
+   "w": 173,
+   "h": 265,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  },
+  "thu-rest/tt_sash.png": {
+   "w": 135,
+   "h": 64,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  },
+  "thu-rest/tt_upperarm_n.png": {
+   "w": 132,
+   "h": 213,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  },
+  "thu-rest/tt_forearm_n.png": {
+   "w": 109,
+   "h": 190,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  },
+  "thu-rest/tt_hand_n_grip.png": {
+   "w": 75,
+   "h": 95,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  },
+  "thu-rest/tt_upperarm_f.png": {
+   "w": 202,
+   "h": 158,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  },
+  "thu-rest/tt_forearm_f.png": {
+   "w": 192,
+   "h": 99,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  },
+  "thu-rest/tt_hand_f_chisel.png": {
+   "w": 152,
+   "h": 76,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  },
+  "thu-rest/tt_thigh_n.png": {
+   "w": 134,
+   "h": 273,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  },
+  "thu-rest/tt_shin_n.png": {
+   "w": 188,
+   "h": 197,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  },
+  "thu-rest/tt_foot_n.png": {
+   "w": 88,
+   "h": 69,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  },
+  "thu-rest/tt_thigh_f.png": {
+   "w": 121,
+   "h": 274,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  },
+  "thu-rest/tt_shin_f.png": {
+   "w": 189,
+   "h": 196,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  },
+  "thu-rest/tt_foot_f.png": {
+   "w": 88,
+   "h": 69,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  },
+  "thu-rest/tt_hammer.png": {
+   "w": 59,
+   "h": 121,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  },
+  "thu-rest/tt_chisel.png": {
+   "w": 138,
+   "h": 94,
+   "bytes": null,
+   "type": "image/png",
+   "test": true
+  }
+ },
+ "atlas": null
+}
