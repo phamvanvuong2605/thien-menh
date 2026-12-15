@@ -1,4 +1,4 @@
-import {SIZE,SPAWN,SX,SY,props,tileAt,key} from './layout.js';
+import {SIZE,SPAWN,SX,SY,props,tileAt,streamBank,bridge} from './layout.js';
 
 const solid=(x,y)=>['edge','water'].includes(tileAt(x,y));
 export function walkable(p) {
@@ -32,10 +32,46 @@ export function walkingSpeed(previous,requested,dt){
   return requested===0?0:Math.min(requested,previous+38*dt);
 }
 export const between=(from,to,fraction)=>({x:from.x+(to.x-from.x)*fraction,y:from.y+(to.y-from.y)*fraction});
+// Segment clearance must match the traveller's collision radius.
+// Building circles are checked analytically. Stream sections are convex
+// strips; clip the five body probes against each strip outside the bridge.
+const probes=[[0,0],[.16,0],[-.16,0],[0,.16],[0,-.16]];
+function crossesWater(start,end){
+  if(Math.min(start.x,end.x)>4.2||Math.max(start.x,end.x)<1.3||
+     Math.min(start.y,end.y)>20.1||Math.max(start.y,end.y)<7.4)return false;
+  for(const [ox,oy] of probes){
+    const x=start.x+ox,y=start.y+oy,dx=end.x-start.x,dy=end.y-start.y;
+    for(let i=1;i<streamBank.length;i++){
+      const [y0,left0,right0]=streamBank[i-1], [y1,left1,right1]=streamBank[i];
+      const left=(left1-left0)/(y1-y0),right=(right1-right0)/(y1-y0);
+      for(const [lo,hi] of [[y0,Math.min(y1,bridge.minY)],[Math.max(y0,bridge.maxY),y1]]){
+        if(hi<=lo)continue;
+        let enter=0,exit=1;
+        // Each inequality is a+b*t >= 0. Treat tangencies conservatively.
+        const bounds=[[y-lo,dy],[hi-y,-dy],
+          [x-left0-left*(y-y0),dx-left*dy],
+          [right0+right*(y-y0)-x,right*dy-dx]];
+        for(const [v,slope] of bounds){
+          if(Math.abs(slope)<1e-12){if(v<0){enter=1;exit=0;break;}}
+          else if(slope>0)enter=Math.max(enter,-v/slope);
+          else exit=Math.min(exit,-v/slope);
+        }
+        if(enter<=exit)return true;
+      }
+    }
+  }
+  return false;
+}
 function clearSegment(start,end){
-  const samples=Math.max(1,Math.ceil(distance(start,end)/.06));
-  for(let i=1;i<=samples;i++)if(!walkable(between(start,end,i/samples)))return false;
-  return true;
+  if(!walkable(start)||!walkable(end))return false;
+  const dx=end.x-start.x,dy=end.y-start.y,len2=dx*dx+dy*dy;
+  if(!len2)return true;
+  for(const o of props){
+    if(!o.r)continue;
+    const t=Math.max(0,Math.min(1,((o.x-start.x)*dx+(o.y-start.y)*dy)/len2));
+    if(Math.hypot(start.x+t*dx-o.x,start.y+t*dy-o.y)<=o.r+.16)return false;
+  }
+  return !crossesWater(start,end);
 }
 function pruneRoute(start,steps){
   const result=[];
@@ -49,33 +85,86 @@ function pruneRoute(start,steps){
   }
   return result;
 }
-const center=(x,y)=>({x:x+.5,y:y+.5});
-export function route(start,destination) {
-  if (!Number.isFinite(destination.x)||!Number.isFinite(destination.y)) return [];
-  const a={x:Math.floor(start.x),y:Math.floor(start.y)};
-  const b={x:Math.floor(destination.x),y:Math.floor(destination.y)};
-  if (b.x<0||b.y<0||b.x>=SIZE||b.y>=SIZE) return [];
-  const queue=[a], previous=new Map([[key(a.x,a.y),null]]);
-  let best=a, bestDistance=distance(center(a.x,a.y),destination);
-  for (let i=0;i<queue.length;i++) {
-    const node=queue[i];
-    const d=distance(center(node.x,node.y),destination);
-    if (d<bestDistance) { best=node;bestDistance=d; }
-    if (node.x===b.x&&node.y===b.y) { best=node;break; }
-    for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
-      const x=node.x+dx,y=node.y+dy,k=key(x,y);
-      if (!previous.has(k)&&walkable(center(x,y))) {
-        previous.set(k,node);
-        queue.push({x,y});
-      }
-    }
+// Half-tile, eight-direction graph. Static terrain allows lazy caching;
+// start and destination remain exact positions rather than tile centres.
+const gridSize=SIZE*2, nodes=new Map(), edges=new Map();
+const nodeAt=(x,y)=>{
+  if(x<0||y<0||x>=gridSize||y>=gridSize)return null;
+  const id=y*gridSize+x;
+  if(!nodes.has(id)){
+    const p={id,gx:x,gy:y,x:(x+.5)/2,y:(y+.5)/2};
+    nodes.set(id,walkable(p)?p:null);
   }
-  const steps=[];
-  const end=center(best.x,best.y);
-  if (best.x===b.x&&best.y===b.y&&walkable(destination)&&
-      walkable({x:destination.x,y:end.y})&&walkable({x:end.x,y:destination.y})) steps.push(destination);
-  for (let node=best;node;node=previous.get(key(node.x,node.y))) steps.push(center(node.x,node.y));
-  return pruneRoute(start,steps.reverse().filter(point=>distance(point,start)>.015));
+  return nodes.get(id);
+};
+function neighbors(node){
+  if(!edges.has(node.id)){
+    const list=[];
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+      if(!dx&&!dy)continue;
+      const p=nodeAt(node.gx+dx,node.gy+dy);
+      if(p&&clearSegment(node,p))list.push(p);
+    }
+    edges.set(node.id,list);
+  }
+  return edges.get(node.id);
+}
+function heapPush(heap,item){
+  let i=heap.length;heap.push(item);
+  while(i>0){
+    const p=(i-1)>>1;
+    if(heap[p].f<=item.f)break;
+    heap[i]=heap[p];i=p;
+  }
+  heap[i]=item;
+}
+function heapPop(heap){
+  const first=heap[0],last=heap.pop();
+  if(heap.length){
+    let i=0;
+    while(i*2+1<heap.length){
+      let j=i*2+1;
+      if(j+1<heap.length&&heap[j+1].f<heap[j].f)j++;
+      if(heap[j].f>=last.f)break;
+      heap[i]=heap[j];i=j;
+    }
+    heap[i]=last;
+  }
+  return first;
+}
+export function route(start,destination){
+  if(!walkable(start)||!destination||!Number.isFinite(destination.x)||!Number.isFinite(destination.y)||
+     destination.x<0||destination.y<0||destination.x>=SIZE||destination.y>=SIZE)return [];
+  if(distance(start,destination)<.00001)return [];
+  const goalOK=walkable(destination);
+  if(goalOK&&clearSegment(start,destination))return [{x:destination.x,y:destination.y}];
+  const heap=[],cost=new Map(),parent=new Map(),closed=new Set();
+  const offer=(p,g,from)=>{
+    if(g>=(cost.get(p.id)??Infinity)-1e-9)return;
+    cost.set(p.id,g);parent.set(p.id,from);
+    heapPush(heap,{p,g,f:g+distance(p,destination)});
+  };
+  const gx=Math.floor(start.x*2),gy=Math.floor(start.y*2);
+  for(let y=gy-2;y<=gy+2;y++)for(let x=gx-2;x<=gx+2;x++){
+    const p=nodeAt(x,y);
+    if(p&&clearSegment(start,p))offer(p,distance(start,p),null);
+  }
+  let best=null,bestDistance=distance(start,destination),exact=false;
+  while(heap.length){
+    const {p,g}=heapPop(heap);
+    if(closed.has(p.id)||g>cost.get(p.id)+1e-9)continue;
+    closed.add(p.id);
+    const d=distance(p,destination);
+    if(d<bestDistance-1e-9){best=p;bestDistance=d;}
+    if(goalOK&&d<=1.5&&clearSegment(p,destination)){best=p;exact=true;break;}
+    for(const q of neighbors(p))if(!closed.has(q.id))offer(q,g+distance(p,q),p);
+  }
+  if(!best)return [];
+  const points=[];
+  for(let p=best;p;p=parent.get(p.id))points.push({x:p.x,y:p.y});
+  points.reverse();
+  if(exact)points.push({x:destination.x,y:destination.y});
+  return pruneRoute(start,points.filter(p=>distance(start,p)>.00001));
 }
 export function keyboardVector(keys) {
   const horizontal=Number(keys.has('d')||keys.has('arrowright'))-Number(keys.has('a')||keys.has('arrowleft'));

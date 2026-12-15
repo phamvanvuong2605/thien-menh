@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {spawn,spawnSync} from 'node:child_process';
 import {once} from 'node:events';
 import {existsSync} from 'node:fs';
-import {mkdir,mkdtemp,rm,writeFile} from 'node:fs/promises';
+import {mkdir,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -144,17 +144,40 @@ async function launchBrowser(executablePath,userDataDir){
   const proc=spawn(executablePath,args,{stdio:['ignore','ignore','pipe']});
   let ws;
   try{
-    const wsUrl=await new Promise((resolve,reject)=>{
-      let stderr='';
-      const timer=setTimeout(()=>reject(new Error('Trình duyệt không mở cổng DevTools trong 15s.\n'+stderr)),15000);
-      proc.stderr.on('data',chunk=>{
-        stderr+=chunk.toString();
-        const match=stderr.match(/DevTools listening on (ws:\/\/\S+)/);
-        if(match){clearTimeout(timer);resolve(match[1]);}
-      });
-      proc.once('exit',code=>{clearTimeout(timer);reject(new Error('Trình duyệt thoát sớm (code '+code+').\n'+stderr));});
-    });
-    proc.stderr.resume();
+    // Chrome may be slow on shared CI runners or report its port only
+    // through DevToolsActivePort. Accept neither source until CDP answers.
+    let stderr='',spawnError;
+    proc.stderr.on('data',chunk=>{stderr=(stderr+chunk.toString()).slice(-16000);});
+    proc.on('error',error=>{spawnError=error;});
+    const deadline=Date.now()+45000;
+    let wsUrl;
+    while(Date.now()<deadline){
+      if(spawnError)throw spawnError;
+      if(proc.exitCode!==null||proc.signalCode!==null)
+        throw new Error('Trình duyệt thoát sớm: '+(proc.exitCode??proc.signalCode)+'\n'+stderr);
+      const fromLog=stderr.match(/DevTools listening on (ws:\/\/\S+)/)?.[1];
+      let fromFile;
+      try{
+        const [port,route]=(await readFile(join(userDataDir,'DevToolsActivePort'),'utf8')).trim().split(/\r?\n/);
+        if(/^\d+$/.test(port)&&Number(port)>0&&Number(port)<=65535&&route?.startsWith('/devtools/browser/'))
+          fromFile='ws://127.0.0.1:'+port+route;
+      }catch(error){
+        if(error.code!=='ENOENT'&&error.code!=='EBUSY'&&error.code!=='EACCES')throw error;
+      }
+      const candidate=fromFile||fromLog;
+      if(candidate){
+        try{
+          const origin=new URL(candidate).origin.replace(/^ws/,'http');
+          const response=await fetch(origin+'/json/version',{signal:AbortSignal.timeout(1000)});
+          if(response.ok){
+            const version=await response.json();
+            if(version.webSocketDebuggerUrl){wsUrl=version.webSocketDebuggerUrl;break;}
+          }
+        }catch{}
+      }
+      await new Promise(resolve=>setTimeout(resolve,200));
+    }
+    if(!wsUrl)throw new Error('Không kết nối được DevTools trong 45s (cổng chưa sẵn sàng hoặc Chrome không phản hồi).\n'+stderr);
     const browserOrigin=new URL(wsUrl).origin.replace(/^ws/,'http');
     const pages=await (await fetch(browserOrigin+'/json/list')).json();
     const target=pages.find(item=>item.type==='page'&&item.url==='about:blank')??pages.find(item=>item.type==='page')??await (await fetch(browserOrigin+'/json/new?about:blank',{method:'PUT'})).json();
@@ -230,6 +253,45 @@ try{
   assert.equal(villageDesktop.overflowY,false,'Làng 1366x768 bị tràn dọc');
   assert.equal(villageDesktop.artAlertHidden,true,'Cảnh báo lỗi tải ảnh Làng không được hiện khi tài sản hợp lệ');
   await cdp.capture(screenshotDir,'01-desktop-village.png');
+
+  trace('click chính xác trong Ngắm cảnh, cạnh sạp hàng, rồi trở lại vị trí đầu');
+  await cdp.eval(`document.querySelector('[data-action="world-scenic"]').click()`);
+  await cdp.waitFor(`document.querySelector('.village-world')?.dataset.view==='scenic'`);
+  async function scenicClick(from,to){
+    // The smoke profile uses reduced motion; wait for the camera/resize
+    // before mapping the same ground coordinates used by the game.
+    await new Promise(r=>setTimeout(r,900));
+    const screen=await cdp.eval(`(async()=>{
+      const {project}=await import('/ui/world/layout.js');
+      const {panCamera}=await import('/ui/world/movement.js');
+      const canvas=document.querySelector('.village-canvas'),r=canvas.getBoundingClientRect();
+      const from=${JSON.stringify(from)},to=${JSON.stringify(to)};
+      const focus=project(from.x,from.y),zoom=Math.max(.62,.54,r.width/2530,r.height/1510);
+      const drift=Math.min(Math.abs(focus.x)*.55,r.width*.25/zoom)*Math.sign(focus.x);
+      const aim={x:focus.x-drift,y:focus.y*.55+202};
+      const camera=panCamera(focus,aim,r.width,r.height,zoom,100);
+      const target=project(to.x,to.y);
+      const x=r.left+r.width/2+(target.x-camera.x)*zoom;
+      const y=r.top+r.height*.52+(target.y-camera.y)*zoom;
+      return {x,y,hit:document.elementFromPoint(x,y)===canvas};
+    })()`);
+    assert.equal(screen.hit,true,'Điểm đích phải nằm trên canvas thực');
+    const {x,y}=screen;
+    await cdp.send('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1});
+    await cdp.send('Input.dispatchMouseEvent',{type:'mouseReleased',x,y,button:'left',clickCount:1});
+    await cdp.waitFor(`(()=>{
+      const key=Object.keys(localStorage).find(k=>k.startsWith('thien-menh.position.'));
+      const p=key?JSON.parse(localStorage.getItem(key)):null;
+      return p&&Math.hypot(p.x-${to.x},p.y-${to.y})<.08;
+    })()`,12000);
+  }
+  await scenicClick({x:11.5,y:13.5},{x:8.7,y:14.3});
+  await cdp.capture(screenshotDir,'01b-village-click-market.png');
+  const arrived=await cdp.eval(`JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>k.startsWith('thien-menh.position.'))))`);
+  await scenicClick(arrived,{x:11.5,y:13.5});
+  await cdp.eval(`document.querySelector('[data-action="world-scenic"]').click()`);
+  await cdp.waitFor(`document.querySelector('.village-world')?.dataset.view==='normal'`);
+
 
   trace('kiểm tra tương tác bàn phím (WASD, Escape) và hoàn thành mục tiêu');
   await cdp.pressKey('w','KeyW',87);
