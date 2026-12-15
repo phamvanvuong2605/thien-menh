@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {spawn,spawnSync} from 'node:child_process';
 import {once} from 'node:events';
 import {existsSync} from 'node:fs';
-import {mkdir,mkdtemp,rm,writeFile} from 'node:fs/promises';
+import {mkdir,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -144,17 +144,40 @@ async function launchBrowser(executablePath,userDataDir){
   const proc=spawn(executablePath,args,{stdio:['ignore','ignore','pipe']});
   let ws;
   try{
-    const wsUrl=await new Promise((resolve,reject)=>{
-      let stderr='';
-      const timer=setTimeout(()=>reject(new Error('Trình duyệt không mở cổng DevTools trong 15s.\n'+stderr)),15000);
-      proc.stderr.on('data',chunk=>{
-        stderr+=chunk.toString();
-        const match=stderr.match(/DevTools listening on (ws:\/\/\S+)/);
-        if(match){clearTimeout(timer);resolve(match[1]);}
-      });
-      proc.once('exit',code=>{clearTimeout(timer);reject(new Error('Trình duyệt thoát sớm (code '+code+').\n'+stderr));});
-    });
-    proc.stderr.resume();
+    // Chrome may be slow on shared CI runners or report its port only
+    // through DevToolsActivePort. Accept neither source until CDP answers.
+    let stderr='',spawnError;
+    proc.stderr.on('data',chunk=>{stderr=(stderr+chunk.toString()).slice(-16000);});
+    proc.on('error',error=>{spawnError=error;});
+    const deadline=Date.now()+45000;
+    let wsUrl;
+    while(Date.now()<deadline){
+      if(spawnError)throw spawnError;
+      if(proc.exitCode!==null||proc.signalCode!==null)
+        throw new Error('Trình duyệt thoát sớm: '+(proc.exitCode??proc.signalCode)+'\n'+stderr);
+      const fromLog=stderr.match(/DevTools listening on (ws:\/\/\S+)/)?.[1];
+      let fromFile;
+      try{
+        const [port,route]=(await readFile(join(userDataDir,'DevToolsActivePort'),'utf8')).trim().split(/\r?\n/);
+        if(/^\d+$/.test(port)&&Number(port)>0&&Number(port)<=65535&&route?.startsWith('/devtools/browser/'))
+          fromFile='ws://127.0.0.1:'+port+route;
+      }catch(error){
+        if(error.code!=='ENOENT'&&error.code!=='EBUSY'&&error.code!=='EACCES')throw error;
+      }
+      const candidate=fromFile||fromLog;
+      if(candidate){
+        try{
+          const origin=new URL(candidate).origin.replace(/^ws/,'http');
+          const response=await fetch(origin+'/json/version',{signal:AbortSignal.timeout(1000)});
+          if(response.ok){
+            const version=await response.json();
+            if(version.webSocketDebuggerUrl){wsUrl=version.webSocketDebuggerUrl;break;}
+          }
+        }catch{}
+      }
+      await new Promise(resolve=>setTimeout(resolve,200));
+    }
+    if(!wsUrl)throw new Error('Không kết nối được DevTools trong 45s (cổng chưa sẵn sàng hoặc Chrome không phản hồi).\n'+stderr);
     const browserOrigin=new URL(wsUrl).origin.replace(/^ws/,'http');
     const pages=await (await fetch(browserOrigin+'/json/list')).json();
     const target=pages.find(item=>item.type==='page'&&item.url==='about:blank')??pages.find(item=>item.type==='page')??await (await fetch(browserOrigin+'/json/new?about:blank',{method:'PUT'})).json();
