@@ -225,7 +225,9 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
     mode=running?'run':'walk';
     gait=(gait+traveled*Math.PI*2/(running?1.62:1.20))%(Math.PI*2);
     pos=next;
-    if(stateTime-lastSave>.55){onMove(pos);lastSave=stateTime;}
+    // Persist the actual endpoint immediately, not just an intermediate step.
+    const arrived=path.length===1&&distance(pos,path[0])<.00001;
+    if(arrived||stateTime-lastSave>.55){onMove(pos);lastSave=stateTime;}
   }
   function paint(dt,light,weather) {
     const active=movingCss()&&detailed();
