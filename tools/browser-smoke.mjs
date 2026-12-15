@@ -231,6 +231,45 @@ try{
   assert.equal(villageDesktop.artAlertHidden,true,'Cảnh báo lỗi tải ảnh Làng không được hiện khi tài sản hợp lệ');
   await cdp.capture(screenshotDir,'01-desktop-village.png');
 
+  trace('click chính xác trong Ngắm cảnh, cạnh sạp hàng, rồi trở lại vị trí đầu');
+  await cdp.eval(`document.querySelector('[data-action="world-scenic"]').click()`);
+  await cdp.waitFor(`document.querySelector('.village-world')?.dataset.view==='scenic'`);
+  async function scenicClick(from,to){
+    // The smoke profile uses reduced motion; wait for the camera/resize
+    // before mapping the same ground coordinates used by the game.
+    await new Promise(r=>setTimeout(r,900));
+    const screen=await cdp.eval(`(async()=>{
+      const {project}=await import('/ui/world/layout.js');
+      const {panCamera}=await import('/ui/world/movement.js');
+      const canvas=document.querySelector('.village-canvas'),r=canvas.getBoundingClientRect();
+      const from=${JSON.stringify(from)},to=${JSON.stringify(to)};
+      const focus=project(from.x,from.y),zoom=Math.max(.62,.54,r.width/2530,r.height/1510);
+      const drift=Math.min(Math.abs(focus.x)*.55,r.width*.25/zoom)*Math.sign(focus.x);
+      const aim={x:focus.x-drift,y:focus.y*.55+202};
+      const camera=panCamera(focus,aim,r.width,r.height,zoom,100);
+      const target=project(to.x,to.y);
+      const x=r.left+r.width/2+(target.x-camera.x)*zoom;
+      const y=r.top+r.height*.52+(target.y-camera.y)*zoom;
+      return {x,y,hit:document.elementFromPoint(x,y)===canvas};
+    })()`);
+    assert.equal(screen.hit,true,'Điểm đích phải nằm trên canvas thực');
+    const {x,y}=screen;
+    await cdp.send('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1});
+    await cdp.send('Input.dispatchMouseEvent',{type:'mouseReleased',x,y,button:'left',clickCount:1});
+    await cdp.waitFor(`(()=>{
+      const key=Object.keys(localStorage).find(k=>k.startsWith('thien-menh.position.'));
+      const p=key?JSON.parse(localStorage.getItem(key)):null;
+      return p&&Math.hypot(p.x-${to.x},p.y-${to.y})<.08;
+    })()`,12000);
+  }
+  await scenicClick({x:11.5,y:13.5},{x:8.7,y:14.3});
+  await cdp.capture(screenshotDir,'01b-village-click-market.png');
+  const arrived=await cdp.eval(`JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>k.startsWith('thien-menh.position.'))))`);
+  await scenicClick(arrived,{x:11.5,y:13.5});
+  await cdp.eval(`document.querySelector('[data-action="world-scenic"]').click()`);
+  await cdp.waitFor(`document.querySelector('.village-world')?.dataset.view==='normal'`);
+
+
   trace('kiểm tra tương tác bàn phím (WASD, Escape) và hoàn thành mục tiêu');
   await cdp.pressKey('w','KeyW',87);
   await cdp.eval(`document.querySelector('.hud-dock [data-target="tasks"]').click()`);
