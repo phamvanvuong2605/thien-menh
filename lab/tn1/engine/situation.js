@@ -3,13 +3,35 @@
 import {buildModel, capacityOn, daysSince, ratioFor} from './model.js';
 import {buildOptions, BUFFER, suppressed} from './options.js';
 import {dayType, round5, sum} from './util.js';
+import {traceCapacity} from './trace.js';
+import {horizon, margin, pFeasible, regime, selfCalibration} from './meta.js';
+import {buildRelease} from './commit.js';
+
+// Các loại bằng chứng TN1 dùng. Ở chế độ TN1, bằng chứng mới (dấu vết TN2) bị lọc để giữ nguyên hành vi đã kiểm định.
+const TN1_TYPES = new Set(['completion', 'actual', 'review', 'overload-day']);
 
 export const DEFAULT_UNESTIMATED = 45;
 export const STARVE_DAYS = 2; // trọn một ngày (hôm qua) mục tiêu không nhận phút nào thì hôm nay giữ một khối nhỏ (người chơi tắt được)
 
-export function resolveCapacity(obs, ledger, model, day, {allowAsked = true} = {}) {
+export function resolveCapacity(obs, ledger, model, day, {allowAsked = true, trace = null} = {}) {
   const asked = allowAsked && ledger.permissions?.checkins !== false ? ledger.answers?.[day]?.capacity : null;
-  if (asked) return {minutes: asked, basis: 'asked', evidence: ['answer:' + day + ':capacity']};
+  const rr = trace?.reportRatio && Math.abs(trace.reportRatio - 1) > 0.08 ? trace.reportRatio : null;
+  if (asked) return {minutes: rr ? Math.round(asked / rr) : asked, basis: 'asked', reported: asked, reportRatio: rr,
+    evidence: ['answer:' + day + ':capacity', ...(rr ? trace.evidence : [])]};
+  if (trace?.ready) {
+    const stated = obs.statedCapacity?.[dayType(day)];
+    // Lời hồi chiếu (đã trừ độ lệch tự báo đo được) là phép đo trực tiếp; dấu vết là phép đo gián tiếp.
+    // Gộp theo số lần đo của mỗi bên; khi có điểm đổi gần đây, dấu vết đi trước vì lời hồi chiếu cũ đã lỗi thời.
+    const rev = capacityOn(model, day);
+    const traced = trace.minutesOn(day);
+    let minutes = traced;
+    if (rev && !rev.retracted && rev.n >= 3 && !trace.change) {
+      const r = rev.minutes / (trace.reportRatio ?? 1);
+      minutes = Math.round((trace.n * traced + rev.n * r) / (trace.n + rev.n));
+    }
+    return {minutes, traced, basis: 'trace', n: trace.n, evidence: trace.evidence, hyp: 'cap:trace', stated: stated ?? null,
+      change: trace.change, reportRatio: rr};
+  }
   const learned = capacityOn(model, day);
   const stated = obs.statedCapacity?.[dayType(day)];
   if (learned && !learned.retracted && learned.n >= 3) {
@@ -35,14 +57,23 @@ function withAnswers(items, ledger, day) {
   return items.map(it => Object.hasOwn(hard, it.id) ? {...it, hard: hard[it.id]} : it);
 }
 
-export function read(obs, ledger) {
+export function read(obs0, ledger, opts = {}) {
+  const tn2 = Boolean(opts.tn2);
+  const obs = tn2 ? obs0 : {...obs0, evidence: obs0.evidence.filter(e => TN1_TYPES.has(e.type))};
   const day = obs.day;
   const goals = obs.goals.filter(g => !ledger.preferences?.goalsInactive?.[g.id]);
   const model = buildModel(obs.evidence, ledger, obs.goals);
-  const cap = resolveCapacity(obs, ledger, model, day);
+  const trace = tn2 && !opts.noTrace && ledger.permissions?.completions !== false ? traceCapacity(obs.evidence, model, ledger, day) : null;
+  if (trace?.ready) {
+    // Dao động sức làm: lấy mức lớn hơn giữa dấu vết và lời hồi chiếu (mô hình theo thứ dễ "khớp quá" khi ít mẫu).
+    const cv = model.variability.capN >= 4 ? Math.max(trace.cv, model.variability.capCV) : trace.cv;
+    model.variability = {...model.variability, capCV: cv, capN: Math.max(trace.n, model.variability.capN),
+      buffer: Math.min(0.3, Math.max(0.1, Math.sqrt(cv ** 2 + (model.variability.estSD / 2) ** 2)))};
+  }
+  const cap = resolveCapacity(obs, ledger, model, day, {trace});
   const items = withAnswers(obs.items, ledger, day).map(it => adjust(it, model, ledger, day));
   const upcoming = Object.fromEntries(Object.entries(obs.upcoming ?? {}).map(([d, xs]) => [d, xs.map(it => adjust(it, model, ledger, d))]));
-  const capacityFor = d => resolveCapacity(obs, ledger, model, d, {allowAsked: false}).minutes;
+  const capacityFor = d => resolveCapacity(obs, ledger, model, d, {allowAsked: false, trace}).minutes;
 
   const fixed = sum(items.filter(i => i.kind === 'fixed'), i => i.adj);
   const load = sum(items, i => i.adj);
@@ -71,19 +102,51 @@ export function read(obs, ledger) {
 
   const ctx = {day, items, upcoming, ledger, model, cap: cap.minutes, capacityFor, starvedGoals, flags, state, buffer};
   const options = cap.minutes ? buildOptions(ctx) : [];
-  const questions = chooseQuestions({ctx, obs, ledger, cap, dueToday, starvedGoals, options});
+  let meta = null;
+  if (tn2 && cap.minutes) {
+    // Tự tri: xác suất khả thi của từng phương án theo độ tin đã tự hiệu chỉnh; nhận ra khi sắp lại không còn đủ.
+    const calib = selfCalibration(ledger);
+    const hz = horizon(ctx);
+    const prob = o => pFeasible(margin(o.used, cap.minutes, o.decisions.filter(d => ['keep', 'minimal', 'add-block'].includes(d.action)).map(d => ({adj: d.minutes})), model.variability), calib);
+    for (const o of options) o.p = prob(o);
+    const rec0 = options.find(o => o.recommended);
+    let reg = regime({flags, state, horizon: hz, p: rec0?.p});
+    if (['over-horizon', 'rearrange-insufficient'].includes(reg.id) && !opts.noRelease && !suppressed(ledger, 'strategy:release', day)) {
+      const rel = buildRelease(ctx, hz);
+      if (rel) {
+        rel.p = prob(rel);
+        rel.recommended = false;
+        options.splice(0, 0, rel);
+        for (const o of options) o.recommended = false;
+        // Giảm cam kết được đề xuất khi nó thật sự làm kế hoạch khả thi hơn; người chơi vẫn chọn từng việc.
+        (rel.p > (rec0?.p ?? 0) + 0.05 ? rel : rec0 ?? rel).recommended = true;
+      } else reg = {...reg, noLever: true};
+    }
+    const rec = options.find(o => o.recommended);
+    meta = {calibration: calib, horizon: hz, regime: reg, p: rec?.p ?? null, margin: rec ? margin(rec.used, cap.minutes,
+      rec.decisions.filter(d => ['keep', 'minimal', 'add-block'].includes(d.action)).map(d => ({adj: d.minutes})), model.variability) : null};
+  }
+  const questions = chooseQuestions({ctx, obs, ledger, cap, dueToday, starvedGoals, options, tn2, meta, trace});
 
-  const judgment = judge({permissions: ledger.permissions, options, buffer, variability: v, day, cap, items, load, rawLoad, fixed, dueToday, mustLoad, state, flags, model, ledger, starvedGoals, goals});
-  return {day, state, buffer, capacity: cap, items, load, rawLoad, fixed, mustLoad, flags, model, judgment, options, questions, starvedGoals};
+  const judgment = judge({permissions: ledger.permissions, options, buffer, variability: v, day, cap, items, load, rawLoad, fixed, dueToday, mustLoad, state, flags, model, ledger, starvedGoals, goals, meta, trace});
+  return {day, state, buffer, capacity: cap, items, load, rawLoad, fixed, mustLoad, flags, model, judgment, options, questions, starvedGoals, meta, trace};
 }
 
 // Câu hỏi chỉ được hỏi khi câu trả lời có thể đổi phương án được đề xuất (giá trị thông tin > 0).
-function chooseQuestions({ctx, ledger, cap, dueToday, starvedGoals, options}) {
+function chooseQuestions({ctx, ledger, cap, dueToday, starvedGoals, options, tn2, meta, trace}) {
   const day = ctx.day, qs = [];
   const asked = ledger.answers?.[day] ?? {};
+  if (tn2 && meta && ['over-horizon', 'rearrange-insufficient'].includes(meta.regime.id)) {
+    // Khi phải giảm cam kết, điều đáng hỏi nhất là việc nào thật sự không lùi được.
+    const rel = options.find(o => o.strategy === 'release');
+    for (const r of (rel?.releases ?? []).filter(r => r.due && r.hard == null).slice(0, 2))
+      qs.push({id: 'hard:' + r.itemId, kind: 'hard', itemId: r.itemId, title: r.title, value: 30});
+  }
+  if (tn2 && trace?.change && !suppressed(ledger, 'ask-change:' + trace.change.since, day) && !ledger.answers?.[day]?.change)
+    qs.push({id: 'change', kind: 'change', since: trace.change.since, factor: trace.change.factor, value: 25});
   if (!cap.minutes) qs.push({id: 'capacity', kind: 'capacity', value: Infinity});
   else if (cap.basis === 'stated' && !asked.capacityDeclined) qs.push({id: 'capacity', kind: 'capacity', value: 1, soft: true});
-  else if (cap.basis === 'learned' && !asked.capacityDeclined && ['overload', 'tight'].includes(ctx.state)) {
+  else if (['learned', 'trace'].includes(cap.basis) && !asked.capacityDeclined && ['overload', 'tight'].includes(ctx.state)) {
     // Sức làm hôm nay có thể lệch khỏi trung vị. Hỏi khi lệch một độ lệch chuẩn đủ đổi phương án được chọn.
     const cv = ctx.model.variability.capCV;
     const rec0 = options.find(o => o.recommended);
@@ -111,7 +174,8 @@ function chooseQuestions({ctx, ledger, cap, dueToday, starvedGoals, options}) {
     if (daysSince(day, g.lastWorkedDay ?? g.created) >= 7 && !suppressed(ledger, 'ask-goal:' + g.id, day))
       qs.push({id: 'goal:' + g.id, kind: 'goal', goalId: g.id, title: g.title, value: 5});
   }
-  return qs.filter(q => !(q.kind === 'hard' && Object.hasOwn(asked.hard ?? {}, q.itemId)))
+  const seen = new Set();
+  return qs.filter(q => !(q.kind === 'hard' && Object.hasOwn(asked.hard ?? {}, q.itemId)) && !seen.has(q.id) && seen.add(q.id))
     .sort((a, b) => b.value - a.value).slice(0, 2);
 }
 
@@ -122,7 +186,18 @@ function judge(s) {
   if (cap.minutes) grounds.push({key: 'load', load, cap: cap.minutes, gap: load - cap.minutes, capBasis: cap.basis, capN: cap.n,
     evidence: [...itemEv(items), ...cap.evidence], sources: ['tasks', ['learned', 'asked'].includes(cap.basis) ? 'checkins' : 'setting']});
   else unknowns.push({key: 'capacity'});
-  if (cap.basis === 'learned' && cap.stated && Math.abs(cap.stated - cap.minutes) / cap.minutes > 0.15)
+  if (s.trace?.ready && cap.basis === 'trace') grounds.push({key: 'trace-capacity', minutes: cap.minutes, n: s.trace.n, cv: s.trace.cv,
+    profile: s.trace.profile, evidence: s.trace.evidence, sources: ['completions', 'focus'], hyp: 'cap:trace'});
+  if (cap.reportRatio) grounds.push({key: 'report-bias', ratio: cap.reportRatio, n: s.trace.reportN, evidence: s.trace.evidence,
+    sources: ['checkins', 'completions', 'focus'], hyp: 'cap:report'});
+  if (s.trace?.change) grounds.push({key: 'capacity-change', since: s.trace.change.since, factor: s.trace.change.factor, n: s.trace.change.n,
+    evidence: s.trace.change.evidence, sources: ['completions', 'focus'], hyp: 'cap:trace'});
+  if (s.meta?.regime.id === 'over-horizon') grounds.push({key: 'horizon', load: s.meta.horizon.load, cap: s.meta.horizon.cap,
+    ratio: s.meta.horizon.ratio, noLever: Boolean(s.meta.regime.noLever), evidence: itemEv(items), sources: ['tasks']});
+  if (s.meta?.regime.id === 'rearrange-insufficient') grounds.push({key: 'insufficient', p: s.meta.regime.p, evidence: [], sources: ['thienco']});
+  if (s.meta && s.meta.p != null) grounds.push({key: 'self-record', p: s.meta.p, n: s.meta.calibration.n, brier: s.meta.calibration.brier,
+    k: s.meta.calibration.k, evidence: [], sources: ['thienco']});
+  if (['learned', 'trace'].includes(cap.basis) && cap.stated && Math.abs(cap.stated - cap.minutes) / cap.minutes > 0.15)
     grounds.push({key: 'capacity-drift', stated: cap.stated, learned: cap.minutes, n: cap.n, evidence: cap.evidence, sources: ['checkins'], hyp: cap.hyp});
   if (cap.minutes) grounds.push({key: 'buffer', buffer: s.buffer, capCV: s.variability.capCV, capN: s.variability.capN,
     estSD: s.variability.estSD, estN: s.variability.estN, asked: cap.basis === 'asked',

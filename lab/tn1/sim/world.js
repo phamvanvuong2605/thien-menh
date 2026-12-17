@@ -19,7 +19,8 @@ export function makeWorld(persona) {
     const day = addDays(persona.start, i);
     const type = dayType(day);
     const capBase = persona.truth.capacityByWeekday?.[weekday(day)] ?? persona.truth.capacity[type];
-    const shift = persona.truth.capacityShift && i >= persona.truth.capacityShift.fromDay ? persona.truth.capacityShift.factor : 1;
+    const cs = persona.truth.capacityShift;
+    const shift = cs && i >= cs.fromDay && (cs.toDay == null || i < cs.toDay) ? cs.factor : 1;
     const cap = Math.round(capBase * shift * Math.exp(r.normal() * (persona.truth.capNoise ?? 0.08)));
     const arrivals = [], fixed = [];
     for (const f of persona.fixed?.[weekday(day)] ?? []) fixed.push({id: 'f' + (++n), title: f.title, field: 'Lịch cố định', kind: 'fixed',
@@ -58,3 +59,11 @@ export function goalItems(persona, w) {
 }
 
 export {round5};
+
+// Xúc xắc riêng cho từng việc (tất định theo id), để thêm hành vi mới mà không xáo trộn thế giới đã sinh.
+export function itemRoll(id, salt) {
+  let h = 2166136261;
+  const str = id + '#' + salt;
+  for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619) >>> 0;
+  return rng(h)();
+}

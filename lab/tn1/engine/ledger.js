@@ -19,6 +19,7 @@ export const newLedger = () => ({
   permissions: Object.fromEntries(Object.keys(SOURCES).map(k => [k, true])),
   answers: {}, reviews: {}, plans: {}, days: {}, hypotheses: {}, preferences: {protected: {}, minimal: {}, goalsInactive: {}},
   suppress: {}, decisions: [], deferCount: {}, feedback: [],
+  predictions: {}, insight: {aspirations: {}, diagnoses: {}, experiments: {}},
 });
 
 export function validLedger(l) {
@@ -53,6 +54,12 @@ export function answer(ledger, day, patch) {
     }
   }
   if (patch.capacityDeclined) a.capacityDeclined = true;
+  if (patch.change) {
+    // Người chơi trả lời câu hỏi "sức làm gần đây có đổi không?". Không hỏi lại cùng điểm đổi.
+    a.change = {since: patch.change.since, confirmed: Boolean(patch.change.confirmed), note: String(patch.change.note ?? '').slice(0, 280)};
+    l.suppress['ask-change:' + patch.change.since] = 'forever';
+    if (!patch.change.confirmed) (l.hypotheses['cap:change'] ??= {}).status = 'retracted';
+  }
   if (patch.fixed) {
     if (!Array.isArray(patch.fixed) || patch.fixed.length > 12 || patch.fixed.some(f => !String(f.title ?? '').trim() || !(f.minutes >= 5 && f.minutes <= 720)))
       throw Error('Lịch cố định cần tên và thời lượng 5–720 phút.');

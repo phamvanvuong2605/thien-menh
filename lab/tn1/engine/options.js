@@ -43,7 +43,7 @@ function findSlot(board, item, ctx) {
   return null;
 }
 
-function decide(strategy, ctx) {
+export function decide(strategy, ctx) {
   const {day, items, ledger, cap} = ctx;
   const target = cap * (1 - ctx.buffer);
   const board = futureBoard(ctx);
@@ -101,6 +101,12 @@ function decide(strategy, ctx) {
   // 3. Việc linh hoạt và bước mục tiêu còn lại: giữ theo hạn/ưu tiên khi còn chỗ, còn lại tìm ngày trống.
   const queue = [...goalSteps.filter(it => !goalPlaced.has(it.id)), ...flex];
   if (!strategy.overtime) queue.sort((a, b) => (a.due ?? '9999').localeCompare(b.due ?? '9999') || b.priority - a.priority);
+  // Khi bảy ngày tới đã vượt sức: việc có hạn (cứng hoặc chưa rõ) trong tầm nhìn được làm trước, việc không hạn nhường chỗ.
+  if (strategy.hardFirst) {
+    const horizonEnd = addDays(day, LOOKAHEAD);
+    const tier = it => it.due && it.due <= horizonEnd && it.hard !== false ? 0 : it.due ? 1 : 2;
+    queue.sort((a, b) => tier(a) - tier(b) || (a.due ?? '9999').localeCompare(b.due ?? '9999') || b.priority - a.priority);
+  }
   for (const it of queue) {
     const keepable = strategy.overtime || (!strategy.minimalDay && used + it.adj <= target) || suppressed(ledger, 'defer:' + it.id, day);
     if (keepable) { put(it, 'keep', it.adj, {why: strategy.overtime ? 'all' : suppressed(ledger, 'defer:' + it.id, day) ? 'no-defer' : 'fits'}); continue; }
@@ -130,7 +136,7 @@ function decide(strategy, ctx) {
   return {decisions, used, board};
 }
 
-function evaluate(option, ctx) {
+export function evaluate(option, ctx) {
   const {decisions, used, board} = option;
   const fits = used <= ctx.cap;
   const comfortable = used <= ctx.cap * (1 - ctx.buffer) + 1;

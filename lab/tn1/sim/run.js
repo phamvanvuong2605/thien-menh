@@ -1,7 +1,8 @@
 // Chạy một chiến lược trên một persona trong thế giới giả lập, rồi đo theo hợp đồng kiểm định.
-import {makeWorld, habitItems, goalItems, trueMinutes} from './world.js';
+import {makeWorld, habitItems, goalItems, trueMinutes, itemRoll} from './world.js';
+import {recordPrediction, scorePrediction} from '../engine/meta.js';
 import {read} from '../engine/situation.js';
-import {newLedger, answer, review, setCapacity} from '../engine/ledger.js';
+import {newLedger, answer, review, setCapacity, feedback} from '../engine/ledger.js';
 import {addDays, dayType, rng, sum, weekday} from '../engine/util.js';
 
 const remainingRaw = it => Math.max(0, it.estimate - (it.doneRaw ?? 0));
@@ -19,8 +20,12 @@ function knownLoadRaw(persona, day) {
   return sum(persona.fixed?.[weekday(day)] ?? [], f => f.minutes) + sum(persona.habits, h => h.estimate);
 }
 
-function planB({persona, day, today, board}, lookahead, pad = 1, buffer = 0) {
+function planB({persona, day, today: today0, board, mem}, lookahead, pad = 1, buffer = 0, dropRule = false) {
   const cap = persona.stated[dayType(day)] * (1 - buffer);
+  // B4: quy tắc phổ thông "việc bị dời ≥ 3 lần thì bỏ" (người chơi áp dụng quy tắc, nên tính là buông có chủ ý).
+  const released = [];
+  if (dropRule) for (const it of today0) if ((mem.deferB?.[it.id] ?? 0) >= 3 && it.kind !== 'fixed' && !it.daily && !it.hardTruth) released.push({item: it, kind: 'drop', accepted: true});
+  const today = today0.filter(it => !released.some(r => r.item === it));
   const remainingRaw = it => Math.max(0, it.estimate - (it.doneRaw ?? 0)) * (it.kind === 'fixed' ? 1 : pad);
   const must = today.filter(i => i.kind === 'fixed' || isDue(i, day));
   const rest = today.filter(i => !must.includes(i)).sort(tmSort);
@@ -43,8 +48,10 @@ function planB({persona, day, today, board}, lookahead, pad = 1, buffer = 0) {
     }
     board[to] = (board[to] ?? 0) + remainingRaw(it);
     defers.push({item: it, toDay: to});
+    if (mem) (mem.deferB ??= {})[it.id] = (mem.deferB[it.id] ?? 0) + 1;
   }
-  return {order: [...must, ...keep].map(item => ({item, raw: Math.max(0, item.estimate - (item.doneRaw ?? 0))})), defers};
+  for (const r of released) { r.item.released = 'drop'; r.item.done = false; r.item.droppedDay = day; }
+  return {order: [...must, ...keep].map(item => ({item, raw: Math.max(0, item.estimate - (item.doneRaw ?? 0))})), defers, released};
 }
 
 // ---------- Thiên Cơ TN1 ----------
@@ -66,24 +73,43 @@ function planC(ctx, variant) {
     goals: persona.goals.map(g => ({id: g.id, title: g.title, field: g.field, created: persona.start, lastWorkedDay: mem.goalLast[g.id] ?? null})),
     lastActiveDay: mem.lastActive, statedCapacity: persona.stated};
   let ledger = mem.ledger;
-  let reading = read(obs, ledger);
+  const ropts = {tn2: Boolean(variant.tn2), noTrace: variant.noTrace, noRelease: variant.noRelease};
+  let reading = read(obs, ledger, ropts);
   // Người chơi mô phỏng trả lời câu hỏi (không phải lúc nào cũng trả lời).
   if (variant.ask) {
     for (const q of reading.questions) {
       if (q.kind === 'capacity' && w.answerRoll < 0.6) ledger = answer(ledger, day, {capacity: Math.max(30, Math.round(w.cap * (persona.reportBias ?? 1) * (1 + (rand() - 0.5) * 0.1)))});
-      if (q.kind === 'hard' && rand() < 0.9) ledger = answer(ledger, day, {hard: {[q.itemId]: today.find(i => i.id === q.itemId).hardTruth}});
+      if (q.kind === 'hard' && rand() < 0.9) ledger = answer(ledger, day, {hard: {[q.itemId]: Boolean(today.find(i => i.id === q.itemId)?.hardTruth)}});
+      if (q.kind === 'change') ledger = answer(ledger, day, {change: {since: q.since, confirmed: true}});
     }
-    if (reading.questions.length) reading = read(obs, ledger);
+    if (reading.questions.length) reading = read(obs, ledger, ropts);
   }
   const option = reading.options.find(o => o.recommended);
-  const order = [], defers = [], negotiated = [];
+  const order = [], defers = [], negotiated = [], released = [];
   const byId = new Map(today.map(i => [i.id, i]));
+  // Giảm cam kết: người chơi mô phỏng tự quyết từng đề xuất theo "sự thật" của việc (có bỏ được, thu nhỏ được, hạn có lùi được không).
+  for (const d of (option?.decisions ?? []).filter(d => d.action === 'release')) {
+    const it = byId.get(d.itemId);
+    if (!it) continue;
+    const pr = it.priority ?? 1;
+    let ok = false;
+    if (d.release === 'drop') ok = !it.hardTruth && itemRoll(it.id, 'drop') < [0.7, 0.35, 0.05][pr];
+    if (d.release === 'shrink') ok = itemRoll(it.id, 'shrink') < 0.6;
+    if (d.release === 'renegotiate') ok = !it.hardTruth && itemRoll(it.id, 'reneg') < 0.85;
+    released.push({item: it, kind: d.release, accepted: ok});
+    if (!ok) continue;
+    if (d.release === 'drop') { it.released = 'drop'; it.droppedDay = day; }
+    if (d.release === 'shrink') { const left = remainingRaw(it); it.estimate = (it.doneRaw ?? 0) + left * 0.6; it.shrunk = true; }
+    if (d.release === 'renegotiate') { it.due = d.toDay; it.negotiated = true; it.plannedDay = undefined; }
+  }
+  for (const r of released.filter(r => !r.accepted && r.kind === 'renegotiate' && r.item.due && r.item.due <= day))
+    order.push({item: r.item, raw: remainingRaw(r.item), forced: true});
   for (const d of option?.decisions ?? []) {
     const it = byId.get(d.itemId);
     const ratio = it ? (reading.items.find(x => x.id === it.id)?.adj ?? 1) / Math.max(1, it.kind === 'fixed' ? it.estimate : remainingRaw(it)) : 1;
-    if (d.action === 'keep') order.push({item: it, raw: it.kind === 'fixed' ? it.estimate : remainingRaw(it)});
+    if (d.action === 'keep' && !it?.released) order.push({item: it, raw: it.kind === 'fixed' ? it.estimate : remainingRaw(it)});
     if (d.action === 'minimal') order.push({item: it, raw: Math.min(remainingRaw(it), d.minutes / ratio), minimal: true});
-    if (d.action === 'defer') defers.push({item: it, toDay: d.toDay});
+    if (d.action === 'defer' && !it?.released) defers.push({item: it, toDay: d.toDay});
     if (d.action === 'negotiate') negotiated.push({item: it, toDay: d.toDay});
     if (d.action === 'add-block') {
       const g = persona.goals.find(x => x.id === d.goalId);
@@ -97,8 +123,10 @@ function planC(ctx, variant) {
   ledger.plans[day] = {optionId: option?.id, decisions: option?.decisions ?? []};
   ledger.days[day] = {state: reading.state, load: reading.load, cap: reading.capacity.minutes};
   for (const d of defers) ledger.deferCount[d.item.base ?? d.item.id] = (ledger.deferCount[d.item.base ?? d.item.id] ?? 0) + 1;
+  if (variant.tn2 && reading.meta) ledger = recordPrediction(ledger, day, reading.meta.margin, reading.meta.p, option?.id);
+  for (const r of released.filter(r => !r.accepted)) ledger = feedback(ledger, day, {target: {key: 'release:' + r.item.id}, reason: 'dont-suggest'});
   mem.ledger = ledger;
-  return {order, defers, negotiated, reading, option};
+  return {order, defers, negotiated, reading, option, released};
 }
 
 export const STRATEGIES = {
@@ -109,6 +137,10 @@ export const STRATEGIES = {
   C: {label: 'Thiên Cơ TN1', plan: c => planC(c, {learn: true, ask: true}), tn1: true, review: true},
   'C-nolearn': {label: 'TN1 không học (chỉ tiên nghiệm)', plan: c => planC(c, {learn: false, ask: true}), tn1: true},
   'C-noask': {label: 'TN1 không hỏi, không hồi chiếu', plan: c => planC(c, {learn: true, ask: false}), tn1: true},
+  B4: {label: 'Phổ thông có đệm + bỏ việc dời ≥3 lần', plan: c => planB(c, true, 1.25, 0.1, true)},
+  C2: {label: 'Thiên Cơ TN2', plan: c => planC(c, {learn: true, ask: true, tn2: true}), tn1: true, review: true, tn2: true},
+  'C2-notrace': {label: 'TN2 không học từ dấu vết', plan: c => planC(c, {learn: true, ask: true, tn2: true, noTrace: true}), tn1: true, review: true, tn2: true},
+  'C2-norelease': {label: 'TN2 không giảm cam kết', plan: c => planC(c, {learn: true, ask: true, tn2: true, noRelease: true}), tn1: true, review: true, tn2: true},
 };
 
 export function runPersona(persona, key) {
@@ -123,7 +155,7 @@ export function runPersona(persona, key) {
     const day = w.day;
     mem.backlog.push(...w.arrivals.map(a => ({...a})));
     const today = [...w.fixed, ...habitItems(persona, w), ...goalItems(persona, w),
-      ...mem.backlog.filter(it => !it.done && (!it.plannedDay || it.plannedDay <= day))];
+      ...mem.backlog.filter(it => !it.done && !it.released && (!it.plannedDay || it.plannedDay <= day))];
     if (w.rest) { log.push({day, rest: true}); continue; }
     const scheduledTrue = sum(today.filter(it => it.kind === 'fixed' || it.daily || it.plannedDay === day || it.due === day),
       it => trueMinutes(persona, it, it.kind === 'fixed' ? it.estimate : remainingRaw(it)));
@@ -146,39 +178,57 @@ export function runPersona(persona, key) {
     const doneToday = [];
     const ordered = [...plan.order.filter(p => p.item.kind === 'fixed'), ...plan.order.filter(p => p.item.kind !== 'fixed')];
     let hourCursor = 8;
+    const stallSkip = p => {
+      const g = p.item.goalId && persona.goals.find(x => x.id === p.item.goalId);
+      const st = g?.stall;
+      if (!st || w.i < st.from || mem.unblocked?.[g.id] || mem.goalPaused?.[g.id]) return false;
+      const roll = itemRoll(p.item.id, 'stall');
+      if (st.cause === 'too-big') return p.raw > (st.okMinutes ?? 30) + 1 && roll < 0.85;
+      if (st.cause === 'not-wanted') return roll < 0.9;
+      if (st.cause === 'blocked') return true;
+      return false;
+    };
+    const lateSkip = p => persona.truth.style === 'late' && p.item.due && p.item.due >= addDays(day, 2) && itemRoll(p.item.id, 'late' + day) < 0.5;
     for (const p of ordered) {
       const need = trueMinutes(persona, p.item, p.raw);
       if (p.item.kind === 'fixed') { left -= need; continue; }
+      if (stallSkip(p) || lateSkip(p)) { p.skipped = true; continue; }
       if (left >= need) {
         left -= need;
-        if (p.minimal) { doneToday.push({item: p.item, minimal: true, minutes: need}); continue; }
+        if (p.minimal) { doneToday.push({item: p.item, minimal: true, minutes: need, raw: p.raw}); continue; }
         p.item.doneRaw = (p.item.doneRaw ?? 0) + p.raw;
         if (remainingRaw(p.item) <= 0.5) { p.item.done = true; p.item.doneDay = day; }
-        doneToday.push({item: p.item, minutes: need, complete: p.item.done || p.item.daily});
+        doneToday.push({item: p.item, minutes: need, complete: p.item.done || p.item.daily, raw: p.raw});
       } else if (left > 0) {
         const part = left / (need / p.raw);
         if (!p.minimal) p.item.doneRaw = (p.item.doneRaw ?? 0) + part;
-        doneToday.push({item: p.item, minutes: left, partial: true});
+        doneToday.push({item: p.item, minutes: left, partial: true, raw: part});
         left = 0;
       }
       hourCursor = Math.min(22, hourCursor + need / 60);
     }
     // Còn sức sau khi xong kế hoạch: người chơi làm tiếp việc kế tiếp (kể cả việc đã dời) — giống nhau cho mọi chiến lược.
     const planned = new Set(plan.order.map(p => p.item.id));
-    for (const it of today.filter(i => !planned.has(i.id) && i.kind !== 'fixed' && !i.done && !i.daily).sort(tmSort)) {
+    const pref = persona.truth.freePref, style = persona.truth.style;
+    const pullSort = (a, b) => (pref ? Number(b.field === pref) - Number(a.field === pref) : 0) ||
+      (style === 'early' ? (a.due ?? '9999').localeCompare(b.due ?? '9999') : style === 'late' ? Number(Boolean(a.due && a.due > day)) - Number(Boolean(b.due && b.due > day)) || (a.due ?? '0000').localeCompare(b.due ?? '0000') : 0) ||
+      tmSort(a, b);
+    for (const it of today.filter(i => !planned.has(i.id) && i.kind !== 'fixed' && !i.done && !i.daily && !i.released).sort(pullSort)) {
       if (left <= 0) break;
       const need = trueMinutes(persona, it, remainingRaw(it));
       if (left >= need) {
+        const rem = remainingRaw(it);
         left -= need; it.doneRaw = it.estimate; it.done = true; it.doneDay = day; it.plannedDay = undefined;
-        doneToday.push({item: it, minutes: need, complete: true, pulled: true});
-      } else { it.doneRaw = (it.doneRaw ?? 0) + left / (need / remainingRaw(it)); doneToday.push({item: it, minutes: left, partial: true}); left = 0; }
+        doneToday.push({item: it, minutes: need, complete: true, pulled: true, raw: rem});
+      } else { const part = left / (need / remainingRaw(it)); it.doneRaw = (it.doneRaw ?? 0) + part; doneToday.push({item: it, minutes: left, partial: true, raw: part, pulled: true}); left = 0; }
     }
     // Bằng chứng cho TN1 (chỉ những gì nền thật ghi được: hoàn thành, phút Bế quan gắn việc, hồi chiếu).
     let g = 0;
     for (const d of doneToday) {
       if (!d.complete && !d.minimal) continue;
       const it = d.item;
-      mem.evidence.push({id: 'c:' + it.id + ':' + day, type: 'completion', day, field: it.field, taskId: it.id, hour: Math.floor(9 + (g++ % 12))});
+      mem.evidence.push({id: 'c:' + it.id + ':' + day, type: 'completion', day, field: it.field, taskId: it.id, hour: Math.floor(9 + (g++ % 12)),
+        estimate: Math.round(d.raw ?? it.estimate), due: it.due ?? null, goalId: it.goalId ?? null, pulled: Boolean(d.pulled), minimal: Boolean(d.minimal)});
       if (it.goalId) mem.goalLast[it.goalId] = day;
       const tracked = w.trackRolls[g % 40] < 0.7;
       if (tracked && !d.minimal && !d.partial && it.kind !== 'fixed' && !(it.doneRaw > it.estimate + 1) && it.estimate >= 10)
@@ -186,6 +236,20 @@ export function runPersona(persona, key) {
           actual: Math.round(trueMinutes(persona, it, it.estimate))});
     }
     for (const d of doneToday) if (d.partial && d.item.goalId) mem.goalLast[d.item.goalId] = day;
+    // Dấu vết TN2 (nền thật ghi được): phút Bế quan của việc làm dở, lịch cố định, và kế hoạch hôm nay còn việc chưa xong không.
+    doneToday.filter(d => d.partial).forEach((d, j) => { if (w.trackRolls[(j + 7) % 40] < 0.7) mem.evidence.push({id: 'f:' + d.item.id + ':' + day, type: 'focus', day, taskId: d.item.id, field: d.item.field, minutes: Math.round(d.minutes), goalId: d.item.goalId ?? null}); });
+    const fixedMin = sum(plan.order.filter(p => p.item.kind === 'fixed'), p => p.raw);
+    if (fixedMin) mem.evidence.push({id: 'x:' + day, type: 'fixed', day, minutes: fixedMin});
+    const doneIds = new Set(doneToday.filter(d => d.complete || d.minimal).map(d => d.item.id));
+    const plannedWork = plan.order.filter(p => p.item.kind !== 'fixed');
+    const unfinished = plannedWork.filter(p => !doneIds.has(p.item.id)).length;
+    // Còn việc (không lặp lại) sẵn sàng mà người chơi đã dừng: ngày đó đã dùng hết sức làm.
+    const availableLeft = today.filter(it => it.kind !== 'fixed' && !it.daily && !it.done && !it.released).length;
+    mem.evidence.push({id: 'p:' + day, type: 'plan-outcome', day, planned: plannedWork.length, unfinished, availableLeft,
+      partial: doneToday.some(d => d.partial),
+      skipped: plannedWork.filter(p => p.skipped).map(p => ({id: p.item.id, goalId: p.item.goalId ?? null, minutes: Math.round(p.raw), due: p.item.due ?? null})),
+      started: plannedWork.filter(p => !p.skipped).map(p => p.item.id)});
+    if (strat.tn2) mem.ledger = scorePrediction(mem.ledger, day, unfinished === 0);
     if (strat.review && w.reviewRoll < 0.75) {
       mem.ledger = review(mem.ledger, day, {capacity: Math.round(w.cap * (persona.reportBias ?? 1) * (1 + (rand() - 0.5) * 0.1) / 15) * 15});
       mem.evidence = mem.evidence.filter(e => e.id !== 'r:' + day);
@@ -204,7 +268,16 @@ export function runPersona(persona, key) {
       hardDue: today.filter(it => it.due === day && it.hardTruth && !it.negotiated).map(it => it.id),
       doneIds: doneToday.filter(d => d.complete).map(d => d.item.id),
       learned: plan.reading ? Object.fromEntries(Object.entries(plan.reading.model.estimate.byField).map(([f, v]) => [f, {ratio: v.ratio, n: v.n}])) : null,
-      grounds: plan.reading?.judgment.grounds.length ?? 0});
+      grounds: plan.reading?.judgment.grounds.length ?? 0,
+      p: plan.reading?.meta?.p ?? null, regime: plan.reading?.meta?.regime?.id ?? null,
+      releaseOffered: (plan.reading?.options ?? []).some(o => o.strategy === 'release'), released: (plan.released ?? []).map(r => ({id: r.item.id, kind: r.kind, ok: r.accepted})),
+      diag: plan.reading ? {capEst: plan.reading.capacity.minutes, capSource: plan.reading.capacity.basis, buffer: plan.reading.buffer,
+        mustTrue: sum(today.filter(it => it.kind === 'fixed' || (isDue(it, day) && it.hardTruth)), it => trueMinutes(persona, it, it.kind === 'fixed' ? it.estimate : remainingRaw(it))),
+        forced: (plan.negotiated ?? []).length,
+        keepWhy: (plan.option?.decisions ?? []).filter(d => ['keep', 'minimal'].includes(d.action)).reduce((m, d) => {
+          const it = today.find(i => i.id === d.itemId); const k = d.why === 'due' && it && !it.hardTruth ? 'due-softTruth' : d.why ?? 'fits';
+          m[k] = (m[k] ?? 0) + (d.minutes ?? 0); return m; }, {}),
+        planAdj: sum((plan.option?.decisions ?? []).filter(d => ['keep', 'minimal', 'add-block'].includes(d.action)), d => d.minutes ?? 0), noSlot: (plan.option?.decisions ?? []).filter(d => d.noSlot).length} : null});
   }
   return {persona: persona.id, key, log, deferrals, backlog: mem.backlog, world, mem};
 }
@@ -243,6 +316,26 @@ export function metrics(run, persona) {
     }));
   }
   const totalDone = run.backlog.filter(it => it.done).length;
+  // K1: vỡ cam kết không chủ ý — việc có hạn đã qua mà chưa xong, không phải do người chơi chọn buông/lùi.
+  const lastDay = run.log.at(-1).day;
+  const dueItems = run.backlog.filter(it => it.due && it.due < lastDay);
+  const broken = dueItems.filter(it => !it.released && !(it.done && it.doneDay <= it.due));
+  const released = run.backlog.filter(it => it.released).length;
+  // K2: sai số sức ước từ ngày 15.
+  const capRows = days.filter((d, i) => i >= 14 && d.diag?.capEst);
+  const capErr = capRows.length ? capRows.reduce((s, d) => s + Math.abs(d.diag.capEst - d.cap) / d.cap, 0) / capRows.length : null;
+  // K4: chấm xác suất "kế hoạch khả thi" Thiên Cơ tự nêu.
+  const pr = days.filter(d => d.p != null);
+  const brier = pr.length ? pr.reduce((s, d) => s + (d.p - (d.feasible ? 1 : 0)) ** 2, 0) / pr.length : null;
+  let ece = null;
+  if (pr.length) {
+    ece = 0;
+    for (let b = 0; b < 5; b++) {
+      const bin = pr.filter(d => Math.min(4, Math.floor(d.p * 5)) === b);
+      if (bin.length) ece += bin.length / pr.length * Math.abs(bin.reduce((s, d) => s + d.p, 0) / bin.length - bin.filter(d => d.feasible).length / bin.length);
+    }
+  }
+  const overHorizon = days.filter(d => d.regime === 'over-horizon');
   return {
     days: days.length, overloadedDays: over.length,
     M1_feasible: over.length ? feasible / over.length : null,
@@ -254,6 +347,10 @@ export function metrics(run, persona) {
     M4_maxStarve: Math.max(...Object.values(starve)), starve,
     M5_calibration: calib,
     maxQuestions: Math.max(0, ...days.map(d => d.questions ?? 0)),
-    tasksDone: totalDone, backlogLeft: run.backlog.filter(it => !it.done).length,
+    tasksDone: totalDone, backlogLeft: run.backlog.filter(it => !it.done && !it.released).length,
+    K1_broken: broken.length, dueItems: dueItems.length, released,
+    K2_capErr: capErr, K4_brier: brier, K4_ece: ece, K4_n: pr.length,
+    K4_overHorizon: overHorizon.length, K4_overHorizonWithRelease: overHorizon.filter(d => d.releaseOffered).length,
+    valueDone: run.backlog.filter(it => it.done).reduce((s, it) => s + [1, 2, 4][it.priority ?? 1] * it.estimate, 0),
   };
 }
