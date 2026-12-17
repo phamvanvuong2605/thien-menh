@@ -6,6 +6,7 @@ import {dayType, round5, sum} from './util.js';
 import {traceCapacity} from './trace.js';
 import {horizon, margin, pFeasible, regime, selfCalibration} from './meta.js';
 import {buildRelease} from './commit.js';
+import {insight} from './insight.js';
 
 // Các loại bằng chứng TN1 dùng. Ở chế độ TN1, bằng chứng mới (dấu vết TN2) bị lọc để giữ nguyên hành vi đã kiểm định.
 const TN1_TYPES = new Set(['completion', 'actual', 'review', 'overload-day']);
@@ -126,15 +127,16 @@ export function read(obs0, ledger, opts = {}) {
     meta = {calibration: calib, horizon: hz, regime: reg, p: rec?.p ?? null, margin: rec ? margin(rec.used, cap.minutes,
       rec.decisions.filter(d => ['keep', 'minimal', 'add-block'].includes(d.action)).map(d => ({adj: d.minutes})), model.variability) : null};
   }
-  const questions = chooseQuestions({ctx, obs, ledger, cap, dueToday, starvedGoals, options, tn2, meta, trace});
+  const ins = tn2 && !opts.noInsight ? insight({obs, ledger, model, trace, flags, day}) : null;
+  const questions = chooseQuestions({ctx, obs, ledger, cap, dueToday, starvedGoals, options, tn2, meta, trace, extra: ins?.questions ?? []});
 
   const judgment = judge({permissions: ledger.permissions, options, buffer, variability: v, day, cap, items, load, rawLoad, fixed, dueToday, mustLoad, state, flags, model, ledger, starvedGoals, goals, meta, trace});
-  return {day, state, buffer, capacity: cap, items, load, rawLoad, fixed, mustLoad, flags, model, judgment, options, questions, starvedGoals, meta, trace};
+  return {day, state, buffer, capacity: cap, items, load, rawLoad, fixed, mustLoad, flags, model, judgment, options, questions, starvedGoals, meta, trace, insight: ins};
 }
 
 // Câu hỏi chỉ được hỏi khi câu trả lời có thể đổi phương án được đề xuất (giá trị thông tin > 0).
-function chooseQuestions({ctx, ledger, cap, dueToday, starvedGoals, options, tn2, meta, trace}) {
-  const day = ctx.day, qs = [];
+function chooseQuestions({ctx, ledger, cap, dueToday, starvedGoals, options, tn2, meta, trace, extra = []}) {
+  const day = ctx.day, qs = [...extra];
   const asked = ledger.answers?.[day] ?? {};
   if (tn2 && meta && ['over-horizon', 'rearrange-insufficient'].includes(meta.regime.id)) {
     // Khi phải giảm cam kết, điều đáng hỏi nhất là việc nào thật sự không lùi được.
@@ -171,7 +173,7 @@ function chooseQuestions({ctx, ledger, cap, dueToday, starvedGoals, options, tn2
     }
   }
   for (const g of starvedGoals) {
-    if (daysSince(day, g.lastWorkedDay ?? g.created) >= 7 && !suppressed(ledger, 'ask-goal:' + g.id, day))
+    if (daysSince(day, g.lastWorkedDay ?? g.created) >= 7 && !suppressed(ledger, 'ask-goal:' + g.id, day) && !extra.some(q => q.goalId === g.id))
       qs.push({id: 'goal:' + g.id, kind: 'goal', goalId: g.id, title: g.title, value: 5});
   }
   const seen = new Set();

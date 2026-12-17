@@ -27,24 +27,36 @@ export function dayTraces(evidence, model, ledger) {
       at(e.day).parts++;
     }
     if (e.type === 'focus' && e.minutes > 0) { at(e.day).worked += e.minutes; at(e.day).parts++; }
-    if (e.type === 'plan-outcome') at(e.day).exhausted = (e.availableLeft ?? e.unfinished) > 0 || Boolean(e.partial);
+    if (e.type === 'plan-outcome') at(e.day).exhausted = e.partial != null ? Boolean(e.partial) : e.unfinished > 0;
   }
   return Object.values(days).filter(d => d.exhausted !== null && d.parts > 0).sort((a, b) => a.day.localeCompare(b.day));
 }
 
-// Điểm thay đổi: ≥ 3 ngày cạn sức gần nhất cùng lệch một chiều so với mức trước đó, đủ lớn so với dao động thường.
+// Điểm thay đổi: tìm lần đổi mức rõ nhất trong chuỗi ngày cạn sức (so phần dư trước/sau điểm cắt),
+// chấp nhận khi chênh lệch đủ lớn so với dao động thường; rồi tìm tiếp trong đoạn sau (sức có thể tụt rồi hồi).
+function bestSplit(rs, cv) {
+  let best = null;
+  for (let k = 3; k <= rs.length - 3; k++) {
+    const a = rs.slice(0, k), b = rs.slice(k);
+    const ma = sum(a, x => x.r) / a.length, mb = sum(b, x => x.r) / b.length;
+    const diff = mb - ma, se = cv * Math.sqrt(1 / a.length + 1 / b.length);
+    const z = Math.abs(diff) / Math.max(se, 1e-6);
+    if (Math.abs(diff) >= 0.15 && z >= 2.5 && (!best || z > best.z)) best = {k, z, diff, ma, mb};
+  }
+  return best;
+}
 function changePoint(points, base, cv) {
   if (points.length < 6) return null;
-  const tail = [];
-  for (let i = points.length - 1; i >= 0 && tail.length < 6; i--) {
-    const r = points[i].worked / base(points[i]) - 1;
-    if (tail.length && Math.sign(r) !== Math.sign(tail[0].r)) break;
-    tail.unshift({...points[i], r});
+  let rs = points.map(p => ({...p, r: p.worked / base(p) - 1}));
+  let found = null;
+  for (let depth = 0; depth < 2; depth++) {
+    const sp = bestSplit(rs, cv);
+    if (!sp) break;
+    const tail = rs.slice(sp.k);
+    found = {since: tail[0].day, factor: (1 + sp.mb) / (1 + sp.ma) * (found?.factor ?? 1), level: 1 + sp.mb, n: tail.length, evidence: tail.slice(-8).map(t => 'trace:' + t.day)};
+    rs = tail;
   }
-  if (tail.length < 3) return null;
-  const mean = sum(tail, t => t.r) / tail.length;
-  if (Math.abs(mean) < Math.max(0.15, 2 * cv / Math.sqrt(tail.length))) return null;
-  return {since: tail[0].day, factor: 1 + mean, n: tail.length, evidence: tail.map(t => 'trace:' + t.day)};
+  return found;
 }
 
 export function traceCapacity(evidence, model, ledger, day) {
@@ -70,12 +82,15 @@ export function traceCapacity(evidence, model, ledger, day) {
   const resid = pts.filter(p => p.exhausted).map(p => p.worked / fit.at(p.day) - 1);
   const cv = clamp(Math.sqrt(sum(resid, r => r * r) / Math.max(1, resid.length - 1)), 0.05, 0.5);
   // Thay đổi gần đây: sau điểm đổi, mức cũ nhân hệ số đổi (giữ hình dạng theo thứ), dần thay bằng dữ liệu mới.
-  const change = changePoint(pts.filter(p => p.exhausted), fit.at, cv);
+  // Phát hiện đổi mức trên mức nhóm ngày (chưa nhân hệ số theo thứ), vì hệ số theo thứ có thể "nuốt" một lần đổi mức.
+  // Đổi mức được tìm trên mức nhóm ngày; hệ số theo thứ được ước lại sau khi đã tách đoạn.
+  const exAll = pts.filter(p => p.exhausted);
+  const change = changePoint(exAll, p => fit.g[dayType(p.day)] * (exAll.length >= 14 ? fit.f[weekday(p.day)] : 1), Math.max(cv, 0.08));
   let shift = 1;
   if (change) {
     const after = pts.filter(p => p.exhausted && p.day >= change.since);
-    shift = change.factor;
-    if (after.length >= 6) { pts = pts.filter(p => p.day >= change.since); fit = build(pts); shift = 1; }
+    if (after.length >= 6) { pts = pts.filter(p => p.day >= change.since); fit = build(pts); }
+    else shift = change.level; // mức mới so với mức đối chiếu (đã tính trên toàn bộ dữ liệu)
   }
   // Ngày không cạn sức mà đã làm nhiều hơn mức ước: sức làm ít nhất là chừng đó, nâng mức lên một phần.
   const lb = pts.filter(p => !p.exhausted && p.worked > fit.at(p.day) * shift);

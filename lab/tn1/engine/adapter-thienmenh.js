@@ -74,8 +74,33 @@ export function observe(state, ledger, day) {
   const evidence = [];
   for (const g of taskGrants) {
     const t = byId.get(taskOf(g.key));
+    const plan = ledger.plans?.[g.day];
+    const planned = plan ? plan.decisions.some(d => d.itemId === taskOf(g.key) && ['keep', 'minimal'].includes(d.action)) : null;
     evidence.push({id: 'c:' + g.key, type: 'completion', day: g.day, field: t?.field ?? g.group, taskId: taskOf(g.key),
-      ...(p.hours && g.hour !== undefined ? {hour: g.hour} : {}), source: 'completions'});
+      ...(p.hours && g.hour !== undefined ? {hour: g.hour} : {}), source: 'completions',
+      estimate: t?.minutes || null, due: t?.due || null, goalId: t?.goal || null, pulled: planned === false});
+  }
+  // TN2 — dấu vết: phút Bế quan của việc làm dở, lịch cố định đã khai, và kết quả kế hoạch từng ngày đã qua.
+  const doneOn = new Set(taskGrants.map(g => taskOf(g.key) + '|' + g.day));
+  if (p.focus) for (const f of focus) {
+    if (!f.task || doneOn.has(f.task + '|' + f.day) || !(f.minutes > 0)) continue;
+    const t = byId.get(f.task);
+    evidence.push({id: 'f:' + f.task + ':' + f.day + ':' + evidence.length, type: 'focus', day: f.day, taskId: f.task, field: t?.field ?? null,
+      minutes: f.minutes, goalId: t?.goal || null, source: 'focus'});
+  }
+  if (p.checkins) for (const [d, a] of Object.entries(ledger.answers ?? {})) {
+    const m = (a.fixed ?? []).reduce((x, f) => x + f.minutes, 0);
+    if (m && d < day) evidence.push({id: 'x:' + d, type: 'fixed', day: d, minutes: m, source: 'checkins'});
+  }
+  if (p.completions) for (const [d, plan] of Object.entries(ledger.plans ?? {})) {
+    if (d >= day) continue;
+    const work = (plan.decisions ?? []).filter(x => ['keep', 'minimal'].includes(x.action) && byId.has(x.itemId));
+    const unfinished = work.filter(x => !doneOn.has(x.itemId + '|' + d));
+    const touched = new Set(focus.filter(f => f.day === d).map(f => f.task));
+    evidence.push({id: 'p:' + d, type: 'plan-outcome', day: d, planned: work.length, unfinished: unfinished.length,
+      partial: p.focus ? focus.some(f => f.day === d && f.task && !doneOn.has(f.task + '|' + d)) : null,
+      skipped: unfinished.filter(x => !touched.has(x.itemId)).map(x => ({id: x.itemId, goalId: byId.get(x.itemId)?.goal || null, due: byId.get(x.itemId)?.due || null})),
+      source: 'completions'});
   }
   // Số phút thật: tổng phút Bế quan gắn việc trong ngày việc đó được hoàn thành.
   if (p.focus && p.completions) {

@@ -50,7 +50,7 @@ export function decide(strategy, ctx) {
   const decisions = [];
   let used = 0;
   const put = (item, action, minutes, extra = {}) => {
-    decisions.push({itemId: item.id, title: item.title, kind: item.kind, action, minutes, ...extra});
+    decisions.push({itemId: item.id, title: item.title, kind: item.kind, action, minutes, ...(item.goalId ? {goalId: item.goalId} : {}), ...extra});
     used += minutes;
   };
   const negotiated = strategy.negotiate;

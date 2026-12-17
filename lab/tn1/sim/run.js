@@ -2,7 +2,7 @@
 import {makeWorld, habitItems, goalItems, trueMinutes, itemRoll} from './world.js';
 import {recordPrediction, scorePrediction} from '../engine/meta.js';
 import {read} from '../engine/situation.js';
-import {newLedger, answer, review, setCapacity, feedback} from '../engine/ledger.js';
+import {newLedger, answer, answerInsight, review, setCapacity, feedback} from '../engine/ledger.js';
 import {addDays, dayType, rng, sum, weekday} from '../engine/util.js';
 
 const remainingRaw = it => Math.max(0, it.estimate - (it.doneRaw ?? 0));
@@ -81,9 +81,29 @@ function planC(ctx, variant) {
       if (q.kind === 'capacity' && w.answerRoll < 0.6) ledger = answer(ledger, day, {capacity: Math.max(30, Math.round(w.cap * (persona.reportBias ?? 1) * (1 + (rand() - 0.5) * 0.1)))});
       if (q.kind === 'hard' && rand() < 0.9) ledger = answer(ledger, day, {hard: {[q.itemId]: Boolean(today.find(i => i.id === q.itemId)?.hardTruth)}});
       if (q.kind === 'change') ledger = answer(ledger, day, {change: {since: q.since, confirmed: true}});
+      // Tri Nhân Đồ: người chơi mô phỏng trả lời theo sự thật ẩn, đúng 85% (có lúc trả lời sai hoặc qua loa).
+      const g = q.goalId && persona.goals.find(x => x.id === q.goalId);
+      const cause = g ? (g.stall && w.i >= g.stall.from ? g.stall.cause : 'no-slot') : null;
+      const honest = itemRoll(q.id + day, 'honest') < 0.85;
+      if (q.kind === 'goal-want') ledger = answerInsight(ledger, day, {diagnosis: {goalId: q.goalId, want: (cause === 'not-wanted') === honest ? 'no' : 'yes'}});
+      if (q.kind === 'goal-block') ledger = answerInsight(ledger, day, {diagnosis: {goalId: q.goalId, blocked: (cause === 'blocked') === honest ? 'yes' : 'no'}});
+      if (q.kind === 'aspiration') ledger = answerInsight(ledger, day, {aspiration: persona.aspirations?.length && itemRoll(persona.id + day, 'asp') < 0.8
+        ? {fields: persona.aspirations.map(a => a.field)} : {declined: true}});
     }
     if (reading.questions.length) reading = read(obs, ledger, ropts);
   }
+  // Cách chữa sau luận giải: người chơi mô phỏng nhận (80%) hoặc bác (20%, khi đó nguyên nhân bị loại khỏi lần luận sau).
+  for (const d of reading.insight?.diagnoses ?? []) {
+    if (!d.settled || mem.treated?.[d.goalId] === d.top) continue;
+    (mem.treated ??= {})[d.goalId] = d.top;
+    (mem.diagLog ??= []).push({day, i: w.i, goalId: d.goalId, top: d.top, asked: d.asked, posterior: d.posterior[d.top]});
+    if (itemRoll(d.goalId + day, 'accept') >= 0.8) { ledger = answerInsight(ledger, day, {diagnosis: {goalId: d.goalId, reject: d.top}}); continue; }
+    ledger = answerInsight(ledger, day, {diagnosis: {goalId: d.goalId, accept: d.top}});
+    if (d.top === 'too-big') (mem.smallStep ??= {})[d.goalId] = 20; // người chơi sửa bước của mục tiêu xuống 20 phút (thao tác nền bình thường)
+    if (d.top === 'not-wanted') ledger = answer(ledger, day, {goal: {[d.goalId]: 'inactive'}}), (mem.goalPaused ??= {})[d.goalId] = true;
+    if (d.top === 'blocked') (mem.unblockAt ??= {})[d.goalId] = addDays(day, 2);
+  }
+  for (const [gid, at] of Object.entries(mem.unblockAt ?? {})) if (day >= at) (mem.unblocked ??= {})[gid] = true;
   const option = reading.options.find(o => o.recommended);
   const order = [], defers = [], negotiated = [], released = [];
   const byId = new Map(today.map(i => [i.id, i]));
@@ -126,6 +146,7 @@ function planC(ctx, variant) {
   if (variant.tn2 && reading.meta) ledger = recordPrediction(ledger, day, reading.meta.margin, reading.meta.p, option?.id);
   for (const r of released.filter(r => !r.accepted)) ledger = feedback(ledger, day, {target: {key: 'release:' + r.item.id}, reason: 'dont-suggest'});
   mem.ledger = ledger;
+  if (reading.insight) mem.lastInsight = reading.insight;
   return {order, defers, negotiated, reading, option, released};
 }
 
@@ -154,7 +175,9 @@ export function runPersona(persona, key) {
   for (const w of world) {
     const day = w.day;
     mem.backlog.push(...w.arrivals.map(a => ({...a})));
-    const today = [...w.fixed, ...habitItems(persona, w), ...goalItems(persona, w),
+    const goalsToday = goalItems(persona, w).filter(it => !mem.goalPaused?.[it.goalId])
+      .map(it => mem.smallStep?.[it.goalId] ? {...it, estimate: mem.smallStep[it.goalId]} : it);
+    const today = [...w.fixed, ...habitItems(persona, w), ...goalsToday,
       ...mem.backlog.filter(it => !it.done && !it.released && (!it.plannedDay || it.plannedDay <= day))];
     if (w.rest) { log.push({day, rest: true}); continue; }
     const scheduledTrue = sum(today.filter(it => it.kind === 'fixed' || it.daily || it.plannedDay === day || it.due === day),
@@ -176,7 +199,11 @@ export function runPersona(persona, key) {
     // Thực thi: lịch cố định trước, rồi theo thứ tự kế hoạch. Làm dở thì giữ phần đã làm.
     let left = w.cap;
     const doneToday = [];
-    const ordered = [...plan.order.filter(p => p.item.kind === 'fixed'), ...plan.order.filter(p => p.item.kind !== 'fixed')];
+    // Người chơi tự chọn thứ tự làm trong ngày: lĩnh vực ưa thích trước; người làm sát hạn để việc còn xa hạn sau cùng.
+    const pref0 = persona.truth.freePref, late0 = persona.truth.style === 'late';
+    const orderKey = p => (pref0 && p.item.field === pref0 ? 0 : 1) * 2 + (late0 && p.item.due && p.item.due >= addDays(day, 2) ? 1 : 0);
+    const work = plan.order.filter(p => p.item.kind !== 'fixed').map((p, j) => ({p, j})).sort((a, b) => orderKey(a.p) - orderKey(b.p) || a.j - b.j).map(x => x.p);
+    const ordered = [...plan.order.filter(p => p.item.kind === 'fixed'), ...work];
     let hourCursor = 8;
     const stallSkip = p => {
       const g = p.item.goalId && persona.goals.find(x => x.id === p.item.goalId);
@@ -336,6 +363,42 @@ export function metrics(run, persona) {
     }
   }
   const overHorizon = days.filter(d => d.regime === 'over-horizon');
+  // K3: số ngày làm việc từ lúc sức làm đổi tới khi sức ước về trong ±15% mức mới (3 ngày liền).
+  const K3 = [];
+  const cs = persona.truth.capacityShift;
+  if (cs) {
+    const expected = d => {
+      const i = Math.round((Date.parse(d.day) - Date.parse(persona.start)) / 864e5);
+      const base = persona.truth.capacityByWeekday?.[weekday(d.day)] ?? persona.truth.capacity[dayType(d.day)];
+      return base * (i >= cs.fromDay && (cs.toDay == null || i < cs.toDay) ? cs.factor : 1);
+    };
+    for (const edge of [cs.fromDay, cs.toDay].filter(x => x != null)) {
+      const after = days.filter(d => Math.round((Date.parse(d.day) - Date.parse(persona.start)) / 864e5) >= edge && d.diag?.capEst);
+      let lag = null;
+      for (let j = 0; j + 2 < after.length; j++)
+        if ([0, 1, 2].every(k => Math.abs(after[j + k].diag.capEst / expected(after[j + k]) - 1) <= 0.15)) { lag = j; break; }
+      K3.push({edge, lag});
+    }
+  }
+  // K6: lần luận giải đầu tiên cho mỗi mục tiêu so với nguyên nhân thật ở thời điểm đó.
+  const diag = [];
+  for (const g of persona.goals) {
+    const first = (run.mem.diagLog ?? []).find(x => x.goalId === g.id);
+    if (!first) continue;
+    const truth = g.stall && first.i >= g.stall.from ? g.stall.cause : 'no-slot';
+    diag.push({goalId: g.id, day: first.day, guess: first.top, truth, ok: first.top === truth, asked: first.asked});
+  }
+  // K5: thiên hướng ở cuối kỳ so với đặc điểm ẩn.
+  const hyps = run.mem.lastInsight?.hypotheses ?? [];
+  const tend = [];
+  const style = persona.truth.style ?? null, pref = persona.truth.freePref ?? null;
+  for (const h of hyps.filter(h => h.layer === 'tendency')) {
+    const truth = h.key === 'deadline-style' ? style : pref;
+    tend.push({key: h.key, value: h.value, confidence: h.confidence, truth, ok: truth === h.value});
+  }
+  const traits = [style && {key: 'deadline-style', value: style}, pref && {key: 'free-choice', value: pref}].filter(Boolean);
+  const recovered = traits.filter(t => tend.some(h => h.key === t.key && h.value === t.value)).length;
+  const aspAsserted = hyps.filter(h => h.layer === 'aspiration' && h.key !== 'possible' && !h.confirmed).length;
   return {
     days: days.length, overloadedDays: over.length,
     M1_feasible: over.length ? feasible / over.length : null,
@@ -351,6 +414,9 @@ export function metrics(run, persona) {
     K1_broken: broken.length, dueItems: dueItems.length, released,
     K2_capErr: capErr, K4_brier: brier, K4_ece: ece, K4_n: pr.length,
     K4_overHorizon: overHorizon.length, K4_overHorizonWithRelease: overHorizon.filter(d => d.releaseOffered).length,
+    K3,
+    K5_traits: traits.length, K5_recovered: recovered, K5_claims: tend, K5_confidentWrong: tend.filter(h => !h.ok && h.confidence === 'cao').length,
+    K5_aspAsserted: aspAsserted, K6: diag,
     valueDone: run.backlog.filter(it => it.done).reduce((s, it) => s + [1, 2, 4][it.priority ?? 1] * it.estimate, 0),
   };
 }

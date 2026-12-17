@@ -2,9 +2,12 @@
 const work = {'Công việc': 'Việc công ty', 'Học tập': 'Bài học', 'Tài chính': 'Giấy tờ', 'Quan hệ xã hội': 'Việc gia đình', 'Sức khỏe': 'Khám/chạy việc'};
 const weekdayFixed = (list) => ({1: list, 2: list, 3: list, 4: list, 5: list});
 
+// Đặc điểm ẩn (style, freePref, stall, aspirations) được thêm cho P1–P4 khi bắt đầu TN2, để phát triển tầng Tri Nhân Đồ.
+// P5–P8 cố ý KHÔNG có đặc điểm: dùng để đo nhận định sai (dương tính giả).
 export const DEV = [
   {id: 'P1', name: 'Linh · nhân viên thiết kế, học cao học', seed: 101, start: '2026-11-09', days: 35,
-    truth: {bias: {'Công việc': 1.45, 'Học tập': 1.15, '*': 1.25}, noise: 0.15, capacity: {weekday: 480, weekend: 240}, capNoise: 0.08},
+    truth: {bias: {'Công việc': 1.45, 'Học tập': 1.15, '*': 1.25}, noise: 0.15, capacity: {weekday: 480, weekend: 240}, capNoise: 0.08, style: 'late', freePref: 'Học tập'},
+    aspirations: [{field: 'Sức khỏe'}],
     stated: {weekday: 600, weekend: 360},
     fixed: weekdayFixed([{title: 'Họp nhóm', minutes: 60}]),
     habits: [{id: 'h-gym', title: 'Tập thể dục', field: 'Sức khỏe', estimate: 45}, {id: 'h-en', title: 'Học tiếng Anh', field: 'Học tập', estimate: 30}],
@@ -16,27 +19,28 @@ export const DEV = [
       {title: 'Slide demo', field: 'Công việc', estimate: 150, dueOffset: 1, priority: 2, hardTruth: true},
       {title: 'Duyệt thiết kế', field: 'Công việc', estimate: 60, dueOffset: 2, priority: 1, hardTruth: false}]}}},
   {id: 'P2', name: 'Minh · sinh viên mùa thi', seed: 202, start: '2026-11-09', days: 35,
-    truth: {bias: {'Học tập': 1.6, '*': 1.2}, noise: 0.2, capacity: {weekday: 420, weekend: 360}, capNoise: 0.1},
+    truth: {bias: {'Học tập': 1.6, '*': 1.2}, noise: 0.2, capacity: {weekday: 420, weekend: 360}, capNoise: 0.1, style: 'early'},
     stated: {weekday: 480, weekend: 480},
     fixed: weekdayFixed([{title: 'Lên lớp', minutes: 180}]),
     habits: [{id: 'h-run', title: 'Chạy bộ', field: 'Sức khỏe', estimate: 30}],
-    goals: [{id: 'g-code', title: 'Dự án lập trình cá nhân', field: 'Học tập', step: 60}],
+    goals: [{id: 'g-code', title: 'Dự án lập trình cá nhân', field: 'Học tập', step: 60, stall: {cause: 'too-big', from: 0, okMinutes: 30}}],
     arrivals: {weekday: 1.3, weekend: 1.0, fields: ['Học tập', 'Học tập', 'Học tập', 'Quan hệ xã hội'], estimates: [30, 60, 90, 120],
       dueOffsets: [0, 1, 2, 4, 7, null], hardShare: 0.8, titles: work}},
   {id: 'P3', name: 'Hà · làm bán thời gian, chăm con nhỏ', seed: 303, start: '2026-11-09', days: 35,
-    truth: {bias: {'Công việc': 1.2, 'Quan hệ xã hội': 1.5, '*': 1.3}, noise: 0.15, capacity: {weekday: 300, weekend: 180}, capNoise: 0.15},
+    truth: {bias: {'Công việc': 1.2, 'Quan hệ xã hội': 1.5, '*': 1.3}, noise: 0.15, capacity: {weekday: 300, weekend: 180}, capNoise: 0.15, freePref: 'Tài chính'},
     stated: {weekday: 360, weekend: 240},
     fixed: {1: [{title: 'Đưa đón con', minutes: 60}], 3: [{title: 'Đưa đón con', minutes: 60}], 5: [{title: 'Đưa đón con', minutes: 60}]},
     habits: [{id: 'h-read', title: 'Đọc cùng con', field: 'Quan hệ xã hội', estimate: 20, priority: 2}],
-    goals: [{id: 'g-skill', title: 'Học kế toán', field: 'Học tập', step: 45}],
+    goals: [{id: 'g-skill', title: 'Học kế toán', field: 'Học tập', step: 45, stall: {cause: 'not-wanted', from: 10}}],
     arrivals: {weekday: 1.0, weekend: 0.6, fields: ['Công việc', 'Quan hệ xã hội', 'Tài chính'], estimates: [20, 30, 45, 60, 90],
       dueOffsets: [0, 1, 3, null, null], hardShare: 0.5, titles: work}},
   {id: 'P4', name: 'Quân · ước lượng chính xác', seed: 404, start: '2026-11-09', days: 35,
-    truth: {bias: {'*': 1.0}, noise: 0.12, capacity: {weekday: 480, weekend: 240}, capNoise: 0.06},
+    truth: {bias: {'*': 1.0}, noise: 0.12, capacity: {weekday: 480, weekend: 240}, capNoise: 0.06, style: 'early', freePref: 'Học tập'},
+    aspirations: [{field: 'Học tập'}],
     stated: {weekday: 480, weekend: 240},
     fixed: weekdayFixed([{title: 'Họp sáng', minutes: 30}]),
     habits: [{id: 'h-walk', title: 'Đi bộ', field: 'Sức khỏe', estimate: 30}],
-    goals: [{id: 'g-book', title: 'Viết sách', field: 'Học tập', step: 60}],
+    goals: [{id: 'g-book', title: 'Viết sách', field: 'Học tập', step: 60, stall: {cause: 'blocked', from: 8}}],
     arrivals: {weekday: 1.5, weekend: 0.4, fields: ['Công việc', 'Học tập'], estimates: [30, 60, 90, 120],
       dueOffsets: [0, 1, 2, 5, null], hardShare: 0.6, titles: work}},
 ];

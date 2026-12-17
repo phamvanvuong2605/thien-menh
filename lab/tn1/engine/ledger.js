@@ -124,6 +124,35 @@ export function feedback(ledger, day, {target, reason, note = ''}) {
   return l;
 }
 
+// Tri Nhân Đồ: câu trả lời về khát vọng, luận giải mục tiêu, và thử nghiệm khai lộ. Mọi thứ do người chơi quyết.
+export function answerInsight(ledger, day, patch) {
+  const l = clone(ledger);
+  l.insight ??= {aspirations: {}, diagnoses: {}, experiments: {}};
+  if (patch.aspiration) {
+    if (patch.aspiration.declined) l.suppress['ask-aspiration'] = addDays(day, 30);
+    for (const f of patch.aspiration.fields ?? []) l.insight.aspirations[String(f).slice(0, 40)] = {confirmed: true, day};
+    for (const f of patch.aspiration.remove ?? []) delete l.insight.aspirations[f];
+    l.suppress['ask-aspiration'] ??= addDays(day, 30);
+  }
+  if (patch.diagnosis) {
+    const {goalId, want, blocked, reject, accept} = patch.diagnosis;
+    const d = l.insight.diagnoses[goalId] ??= {answers: {}, rejected: []};
+    if (want) d.answers.want = want === 'yes' ? 'yes' : 'no';
+    if (blocked) d.answers.blocked = blocked === 'yes' ? 'yes' : 'no';
+    if (reject && !d.rejected.includes(reject)) d.rejected.push(reject);
+    if (accept) d.accepted = {cause: accept, day};
+  }
+  if (patch.experiment) {
+    const {id, state} = patch.experiment;
+    if (!['running', 'stopped', 'declined'].includes(state)) throw Error('Trạng thái thử nghiệm không hợp lệ.');
+    const e = l.insight.experiments[id] ??= {};
+    e.state = state;
+    if (state === 'running') e.start = day;
+    if (state !== 'running') e.end = day;
+  }
+  return l;
+}
+
 export function unprotect(ledger, kind, id) {
   const l = clone(ledger);
   if (kind === 'protected') delete l.preferences.protected[id];

@@ -50,8 +50,9 @@ export function horizon(ctx) {
 }
 
 export function regime({flags, state, horizon: h, p}) {
+  // Bảy ngày tới vượt sức là phép cộng trên chính số liệu của người chơi, nên vẫn nói được cả khi dữ liệu cá nhân còn mỏng.
+  if (h.ratio && h.ratio > 1.1) return {id: 'over-horizon', ratio: h.ratio, thin: Boolean(flags.thin)};
   if (flags.thin) return {id: 'thin'};
-  if (h.ratio && h.ratio > 1.1) return {id: 'over-horizon', ratio: h.ratio};
   if (['overload', 'tight'].includes(state) && p != null && p < 0.5) return {id: 'rearrange-insufficient', p};
   return {id: 'ok'};
 }
