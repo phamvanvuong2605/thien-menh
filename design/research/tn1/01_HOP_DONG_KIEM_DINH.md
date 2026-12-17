@@ -66,4 +66,11 @@ Nó thay đổi **quyết định cụ thể**: hôm nay giữ gì, hoãn gì sa
 
 ## 6. Nhật ký thay đổi tiêu chí
 
-*(trống khi khóa)*
+*(trống khi khóa)* — các thay đổi sau đây được ghi sau khi khóa. **Không ngưỡng nào bị hạ.**
+
+1. **Holdout 2 (P7, P8)** được tạo sau khi holdout 1 trượt ở P6, trước khi chạy lần nào, để còn một tập chưa nhìn. Kết quả holdout 1 gốc giữ nguyên; lần chạy lại P6 ghi là đã nhiễm.
+2. **M3 được vận hành hóa thêm M3c**: chỉ đếm các lần hoãn *do chính chiến lược quyết định* rơi vào ngày bị chính các việc hoãn đó làm quá tải trong 3 ngày. Thước đo nguyên văn vẫn được báo cạnh bên. Phán quyết dùng M3c; cả hai đều chưa đạt.
+3. **M12 so sánh theo ngữ nghĩa**: bỏ qua `log` (nhật ký thao tác của engine) và mảng `skips` rỗng mà engine để lại sau một lần bật/tắt bỏ qua. Mọi trường khác phải trùng khít.
+4. **Thêm đối chứng B3** (B2 có đệm +25%, chừa 10%) theo phản biện, để B2 không phải đối chứng yếu. Phán quyết M1 vẫn so với B2 như đã khóa; B3 được báo thêm.
+5. **Thêm chạy độ nhạy `--optimistic`** (lời tự báo lạc quan) theo phản biện. Chỉ để báo rủi ro, không thay kết quả chính.
+

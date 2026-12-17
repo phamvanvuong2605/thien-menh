@@ -18,12 +18,14 @@
           <option value="16h">Một ngày 16 giờ việc (Linh)</option>
           <option value="newcomer">Người mới, chưa có dữ liệu</option>
           <option value="return">Trở lại sau 12 ngày vắng</option>
+          <option value="mine" disabled>Dữ liệu của tôi (bản sao)</option>
         </select>
       </label>
       <div class="reg" role="group" aria-label="Giọng trình bày">
         <button type="button" data-reg="doi">Đời thường</button>
         <button type="button" data-reg="menh">Thiên Mệnh</button>
       </div>
+      <label class="file">Nạp bản sao lưu của tôi<input type="file" id="import" accept="application/json,.json"></label>
       <button type="button" id="reset" class="quiet">Bắt đầu lại</button>
     </div>
   </header>

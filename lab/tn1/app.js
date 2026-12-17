@@ -9,7 +9,8 @@ import {capacityPlan, currentList} from './engine/baselines.js';
 import {confidenceText, decisionText, groundText, headline, hypothesisText, optionSummary, optionTitle, questionText, term, unknownText} from './engine/voice.js';
 import {addDays, fmtDay, hours, sum} from './engine/util.js';
 import {apply as hostApply} from '../../game/engine.js';
-import {current, dayDate} from '../../game/tasks.js';
+import {current, dayDate, today as todayKey} from '../../game/tasks.js';
+import {decode} from '../../game/storage.js';
 
 const LAB_KEY = 'thien-menh.tn1-lab';
 const BUILDERS = {'16h': build16h, newcomer: buildNewcomer, return: buildReturn};
@@ -27,7 +28,8 @@ function save() {
 function load() {
   try {
     const raw = JSON.parse(localStorage.getItem(LAB_KEY));
-    if (raw?.state && raw.ledger?.version === 1) return {...fresh(raw.scenario ?? '16h', raw.reg), holder: {state: raw.state}, ledger: raw.ledger, day: raw.day};
+    if (raw?.state && raw.ledger?.version === 1) return {...fresh(raw.scenario === 'mine' ? '16h' : raw.scenario ?? '16h', raw.reg), scenario: raw.scenario ?? '16h',
+      holder: {state: raw.state}, ledger: raw.ledger, day: raw.day};
   } catch {}
   return fresh('16h');
 }
@@ -270,6 +272,7 @@ function render() {
   document.documentElement.dataset.reg = S.reg;
   for (const b of document.querySelectorAll('[data-reg]')) if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.reg === S.reg));
   $('#scenario').value = S.scenario;
+  if (S.scenario === 'mine') $('#scenario').querySelector('[value=mine]').disabled = false;
   let html;
   try {
     const {obs, r} = compute();
@@ -390,7 +393,22 @@ document.addEventListener('toggle', e => { if (e.target.dataset?.act === 'cmp') 
 document.addEventListener('submit', e => { if (e.target.dataset.form) { e.preventDefault(); submit(e.target, e.submitter); } });
 for (const b of document.querySelectorAll('button[data-reg]')) b.addEventListener('click', () => { S.reg = b.dataset.reg; render(); });
 $('#scenario').addEventListener('change', e => { S = fresh(e.target.value, S.reg); render(); });
-$('#reset').addEventListener('click', () => { S = fresh(S.scenario, S.reg); render(); toast('Đã dựng lại tình huống từ đầu.'); });
+// Thử với dữ liệu thật của chính mình: nạp tệp "Xuất dữ liệu" của Thiên Mệnh. Đây là BẢN SAO trong trang lab,
+// không ghi ngược vào bản lưu game. Mọi tính toán chạy trên máy, không gửi đi đâu.
+$('#import').addEventListener('change', async e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const state = decode(await file.text());
+    S = {...fresh('16h', S.reg), scenario: 'mine', holder: {state}, ledger: newLedger(), day: todayKey()};
+    $('#scenario').querySelector('[value=mine]').disabled = false;
+    render();
+    toast('Đã nạp bản sao. Bản lưu trong game không bị đụng tới.');
+  } catch (err) { toast('Không đọc được tệp: ' + err.message); }
+  e.target.value = '';
+});
+$('#reset').addEventListener('click', () => {
+  if (S.scenario === 'mine') { toast('Đang dùng bản sao dữ liệu của đạo hữu; chọn một tình huống mẫu để dựng lại.'); return; } S = fresh(S.scenario, S.reg); render(); toast('Đã dựng lại tình huống từ đầu.'); });
 
 S = load();
 render();
