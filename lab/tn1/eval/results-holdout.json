@@ -1,0 +1,290 @@
+{
+ "set": "holdout",
+ "generated": "tất định theo hạt giống; không có thời gian thực",
+ "personas": {
+  "P5": {
+   "name": "Trang · việc nhỏ luôn bị đánh giá thấp (lệch cộng)",
+   "A": {
+    "days": 35,
+    "overloadedDays": 14,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 0.8809523809523809,
+    "hardItems": 42,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": null,
+    "M3b_snowballCausal": null,
+    "deferrals": 0,
+    "M4_maxStarve": 0,
+    "starve": {
+     "g-lang": 0
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 112,
+    "backlogLeft": 1
+   },
+   "B1": {
+    "days": 35,
+    "overloadedDays": 13,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 1,
+    "hardItems": 42,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": null,
+    "M3b_snowballCausal": null,
+    "deferrals": 0,
+    "M4_maxStarve": 0,
+    "starve": {
+     "g-lang": 0
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 112,
+    "backlogLeft": 1
+   },
+   "B2": {
+    "days": 35,
+    "overloadedDays": 13,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 1,
+    "hardItems": 42,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": null,
+    "M3b_snowballCausal": null,
+    "deferrals": 0,
+    "M4_maxStarve": 0,
+    "starve": {
+     "g-lang": 0
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 112,
+    "backlogLeft": 1
+   },
+   "C": {
+    "days": 35,
+    "overloadedDays": 11,
+    "M1_feasible": 1,
+    "M2_hardOnTime": 1,
+    "hardItems": 42,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.36,
+    "M3b_snowballCausal": 0.08,
+    "deferrals": 26,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-lang": 1
+    },
+    "M5_calibration": null,
+    "maxQuestions": 1,
+    "tasksDone": 113,
+    "backlogLeft": 0
+   },
+   "C-nolearn": {
+    "days": 35,
+    "overloadedDays": 11,
+    "M1_feasible": 0.09090909090909091,
+    "M2_hardOnTime": 1,
+    "hardItems": 42,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": null,
+    "M3b_snowballCausal": null,
+    "deferrals": 1,
+    "M4_maxStarve": 0,
+    "starve": {
+     "g-lang": 0
+    },
+    "M5_calibration": null,
+    "maxQuestions": 1,
+    "tasksDone": 112,
+    "backlogLeft": 1
+   },
+   "C-noask": {
+    "days": 35,
+    "overloadedDays": 11,
+    "M1_feasible": 0.5454545454545454,
+    "M2_hardOnTime": 1,
+    "hardItems": 42,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.4,
+    "M3b_snowballCausal": 0,
+    "deferrals": 11,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-lang": 1
+    },
+    "M5_calibration": null,
+    "maxQuestions": 1,
+    "tasksDone": 112,
+    "backlogLeft": 1
+   }
+  },
+  "P6": {
+   "name": "Sơn · ước lượng bi quan, sức làm đổi theo thứ",
+   "A": {
+    "days": 35,
+    "overloadedDays": 32,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 0.8833333333333333,
+    "hardItems": 60,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": null,
+    "M3b_snowballCausal": null,
+    "deferrals": 0,
+    "M4_maxStarve": 2,
+    "starve": {
+     "g-cert": 2
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 98,
+    "backlogLeft": 4
+   },
+   "B1": {
+    "days": 35,
+    "overloadedDays": 29,
+    "M1_feasible": 0.7241379310344828,
+    "M2_hardOnTime": 1,
+    "hardItems": 60,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.8356164383561644,
+    "M3b_snowballCausal": 0.4246575342465753,
+    "deferrals": 75,
+    "M4_maxStarve": 2,
+    "starve": {
+     "g-cert": 2
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 100,
+    "backlogLeft": 2
+   },
+   "B2": {
+    "days": 35,
+    "overloadedDays": 27,
+    "M1_feasible": 0.7407407407407407,
+    "M2_hardOnTime": 0.9666666666666667,
+    "hardItems": 60,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.7741935483870968,
+    "M3b_snowballCausal": 0.27419354838709675,
+    "deferrals": 64,
+    "M4_maxStarve": 2,
+    "starve": {
+     "g-cert": 2
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 99,
+    "backlogLeft": 3
+   },
+   "C": {
+    "days": 35,
+    "overloadedDays": 23,
+    "M1_feasible": 0.6521739130434783,
+    "M2_hardOnTime": 1,
+    "hardItems": 60,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.6842105263157895,
+    "M3b_snowballCausal": 0.08771929824561403,
+    "deferrals": 59,
+    "M4_maxStarve": 2,
+    "starve": {
+     "g-cert": 2
+    },
+    "M5_calibration": {
+     "Học tập": {
+      "learned": 0.789,
+      "truth": 0.75,
+      "err": 0.052,
+      "n": 22
+     },
+     "Công việc": {
+      "learned": 0.724,
+      "truth": 0.75,
+      "err": 0.034,
+      "n": 29
+     },
+     "Tài chính": {
+      "learned": 0.742,
+      "truth": 0.75,
+      "err": 0.01,
+      "n": 25
+     },
+     "Sức khỏe": {
+      "learned": 0.751,
+      "truth": 0.75,
+      "err": 0.001,
+      "n": 11
+     }
+    },
+    "maxQuestions": 1,
+    "tasksDone": 100,
+    "backlogLeft": 2
+   },
+   "C-nolearn": {
+    "days": 35,
+    "overloadedDays": 23,
+    "M1_feasible": 0.8695652173913043,
+    "M2_hardOnTime": 1,
+    "hardItems": 60,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.6790123456790124,
+    "M3b_snowballCausal": 0.20987654320987653,
+    "deferrals": 89,
+    "M4_maxStarve": 3,
+    "starve": {
+     "g-cert": 3
+    },
+    "M5_calibration": {},
+    "maxQuestions": 2,
+    "tasksDone": 98,
+    "backlogLeft": 4
+   },
+   "C-noask": {
+    "days": 35,
+    "overloadedDays": 28,
+    "M1_feasible": 0.6071428571428571,
+    "M2_hardOnTime": 1,
+    "hardItems": 60,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.8928571428571429,
+    "M3b_snowballCausal": 0.21428571428571427,
+    "deferrals": 57,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-cert": 1
+    },
+    "M5_calibration": {
+     "Học tập": {
+      "learned": 0.735,
+      "truth": 0.75,
+      "err": 0.019,
+      "n": 33
+     },
+     "Công việc": {
+      "learned": 0.728,
+      "truth": 0.75,
+      "err": 0.03,
+      "n": 28
+     },
+     "Tài chính": {
+      "learned": 0.745,
+      "truth": 0.75,
+      "err": 0.006,
+      "n": 26
+     },
+     "Sức khỏe": {
+      "learned": 0.751,
+      "truth": 0.75,
+      "err": 0.001,
+      "n": 10
+     }
+    },
+    "maxQuestions": 1,
+    "tasksDone": 101,
+    "backlogLeft": 1
+   }
+  }
+ }
+}
