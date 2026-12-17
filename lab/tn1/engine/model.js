@@ -2,7 +2,7 @@
 // Mỗi hiểu biết là một GIẢ THUYẾT có căn cứ (id bằng chứng), cỡ mẫu, mức tin cậy,
 // và trạng thái do người chơi kiểm soát. Không có giả thuyết nào về cảm xúc, động cơ
 // hay tính cách: chỉ về cách làm việc quan sát được và điều người chơi tự nói.
-import {clamp, dayType, diffDays, sum} from './util.js';
+import {clamp, dayType, diffDays, sum, weekday} from './util.js';
 
 // Giả định chung khi chưa có dữ liệu của người chơi: mọi người thường ước lượng thiếu.
 // Chọn mức vừa phải 1,25 (nghiên cứu planning fallacy cho thấy hướng lệch ổn định,
@@ -65,7 +65,26 @@ function capacityModel(evidence, ledger) {
     out[type] = {minutes: median, n: rows.length, evidence: rows.map(r => r.id), hyp: id,
       retracted: ledger.hypotheses?.[id]?.status === 'retracted'};
   }
+  // Sức làm theo thứ trong tuần: chỉ tách riêng khi đủ 3 lần đo cho thứ đó và khác rõ (>12%) so với nhóm ngày.
+  for (let w = 0; w < 7; w++) {
+    const id = 'cap:dow' + w;
+    const rows = evidence.filter(e => e.type === 'review' && e.capacity > 0 && weekday(e.day) === w && usable(e, ledger, id))
+      .sort((a, b) => b.day.localeCompare(a.day)).slice(0, 6);
+    const group = out[[0, 6].includes(w) ? 'weekend' : 'weekday'];
+    if (rows.length < 3 || !group) continue;
+    const sorted = rows.map(r => r.capacity).sort((a, b) => a - b);
+    const median = sorted[Math.floor(sorted.length / 2)];
+    if (Math.abs(median - group.minutes) / group.minutes <= 0.12) continue;
+    out['dow' + w] = {minutes: median, n: rows.length, evidence: rows.map(r => r.id), hyp: id, dow: w, group: group.minutes,
+      retracted: ledger.hypotheses?.[id]?.status === 'retracted'};
+  }
   return out;
+}
+
+export function capacityOn(model, day) {
+  const dow = model.capacity['dow' + weekday(day)];
+  if (dow && !dow.retracted) return dow;
+  return model.capacity[dayType(day)];
 }
 
 function displacementModel(evidence, ledger, goals) {
@@ -106,7 +125,7 @@ export function buildModel(evidence, ledger, goals = []) {
     displacement: displacementModel(evidence, ledger, goals),
     timeOfDay: timeOfDayModel(evidence, ledger),
   };
-  model.variability = variabilityModel(evidence, ledger);
+  model.variability = variabilityModel(evidence, ledger, model.capacity);
   model.hypotheses = listHypotheses(model, ledger, goals);
   return model;
 }
@@ -124,7 +143,7 @@ function listHypotheses(model, ledger, goals) {
   if (g.n >= 3) hs.push({id: 'est:*', kind: 'estimate', subject: '*', value: g.ratio, n: g.n, confidence: confidenceOf(g.n),
     evidence: g.evidence, status: status('est:*')});
   for (const [type, c] of Object.entries(model.capacity)) {
-    hs.push({id: c.hyp, kind: 'capacity', subject: type, value: c.minutes, n: c.n,
+    hs.push({id: c.hyp, kind: 'capacity', subject: type, dow: c.dow, group: c.group, value: c.minutes, n: c.n,
       confidence: confidenceOf(c.n + 2), evidence: c.evidence, status: status(c.hyp)});
   }
   for (const [goalId, d] of Object.entries(model.displacement)) {
@@ -145,14 +164,17 @@ function listHypotheses(model, ledger, goals) {
 // Độ dao động: sức làm thay đổi theo ngày và việc thật lệch quanh ước lượng.
 // Dùng để chọn khoảng chừa (buffer) theo chính người chơi thay vì một hằng số.
 export const PRIOR_VAR = {capCV: 0.1, estSD: 0.3};
-function variabilityModel(evidence, ledger) {
+function variabilityModel(evidence, ledger, capacity) {
   const caps = evidence.filter(e => e.type === 'review' && e.capacity > 0 && !ledger.reviews?.[e.day]?.unusual);
   let capCV = PRIOR_VAR.capCV, capN = 0;
   for (const type of ['weekday', 'weekend']) {
-    const xs = caps.filter(e => dayType(e.day) === type).map(e => e.capacity);
-    if (xs.length < 4) continue;
-    const m = sum(xs) / xs.length, sd = Math.sqrt(sum(xs, x => (x - m) ** 2) / (xs.length - 1));
-    if (xs.length > capN) { capCV = (PRIOR_VAR.capCV * 3 + (sd / m) * xs.length) / (3 + xs.length); capN = xs.length; }
+    // Độ dao động tính quanh mức của chính thứ đó (nếu đã tách theo thứ), không quanh mức chung.
+    const rows = caps.filter(e => dayType(e.day) === type);
+    if (rows.length < 4) continue;
+    const ref = e => capacity['dow' + weekday(e.day)]?.minutes ?? capacity[type]?.minutes ?? e.capacity;
+    const rel = rows.map(e => e.capacity / ref(e) - 1);
+    const sd = Math.sqrt(sum(rel, x => x ** 2) / Math.max(1, rel.length - 1));
+    if (rows.length > capN) { capCV = (PRIOR_VAR.capCV * 3 + sd * rows.length) / (3 + rows.length); capN = rows.length; }
   }
   const lr = evidence.filter(e => e.type === 'actual' && e.estimate > 0 && e.actual > 0).map(e => clamp(Math.log(e.actual / e.estimate), LOG_MIN, LOG_MAX));
   let estSD = PRIOR_VAR.estSD;

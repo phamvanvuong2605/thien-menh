@@ -60,3 +60,25 @@ export const HOLDOUT = [
     arrivals: {weekday: 1.7, weekend: 0.3, fields: ['Công việc', 'Tài chính', 'Học tập'], estimates: [60, 90, 120, 180, 240],
       dueOffsets: [0, 1, 2, 3, 5, null], hardShare: 0.7, titles: work}},
 ];
+
+// HOLDOUT 2 — tạo SAU khi holdout 1 làm lộ lỗi sức làm theo thứ; chạy một lần sau bản sửa.
+export const HOLDOUT2 = [
+  {id: 'P7', name: 'Vy · đổi việc giữa chừng, sức làm tụt 30% từ ngày 18', seed: 707, start: '2026-11-09', days: 35,
+    truth: {bias: {'Công việc': 1.3, 'Học tập': 1.5, '*': 1.2}, noise: 0.15, capacity: {weekday: 480, weekend: 240}, capNoise: 0.1,
+      capacityShift: {fromDay: 17, factor: 0.7}},
+    stated: {weekday: 540, weekend: 300},
+    fixed: weekdayFixed([{title: 'Họp đầu ngày', minutes: 45}]),
+    habits: [{id: 'h-med', title: 'Thiền', field: 'Tinh thần', estimate: 15}, {id: 'h-gym2', title: 'Tập tạ', field: 'Sức khỏe', estimate: 60}],
+    goals: [{id: 'g-mba', title: 'Ôn thi MBA', field: 'Học tập', step: 60}],
+    arrivals: {weekday: 1.5, weekend: 0.5, fields: ['Công việc', 'Công việc', 'Học tập', 'Tài chính'], estimates: [30, 45, 60, 90, 120],
+      dueOffsets: [0, 1, 2, 3, null, null], hardShare: 0.6, titles: work}},
+  {id: 'P8', name: 'Khoa · lạc quan, thứ Hai–Ba dồi dào, thứ Năm–Sáu cạn', seed: 808, start: '2026-11-09', days: 35,
+    truth: {bias: {'*': 1.35}, noise: 0.2, capacity: {weekday: 420, weekend: 200},
+      capacityByWeekday: {1: 540, 2: 510, 3: 420, 4: 330, 5: 300, 6: 240, 0: 150}, capNoise: 0.1},
+    stated: {weekday: 480, weekend: 240},
+    fixed: {2: [{title: 'Họp khách', minutes: 90}], 4: [{title: 'Đào tạo', minutes: 120}]},
+    habits: [{id: 'h-run2', title: 'Chạy bộ', field: 'Sức khỏe', estimate: 40}],
+    goals: [{id: 'g-app', title: 'Ứng dụng riêng', field: 'Công việc', step: 60}],
+    arrivals: {weekday: 1.6, weekend: 0.3, fields: ['Công việc', 'Tài chính', 'Quan hệ xã hội'], estimates: [30, 60, 90, 120, 150],
+      dueOffsets: [0, 1, 2, 4, null], hardShare: 0.65, titles: work}},
+];

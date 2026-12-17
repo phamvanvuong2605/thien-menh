@@ -1,10 +1,10 @@
 // node lab/tn1/eval/run.mjs [dev|holdout] — chạy đối chứng trên thế giới giả lập, in bảng, ghi JSON.
 import {writeFileSync} from 'node:fs';
-import {DEV, HOLDOUT} from '../sim/personas.js';
+import {DEV, HOLDOUT, HOLDOUT2} from '../sim/personas.js';
 import {metrics, runPersona, STRATEGIES} from '../sim/run.js';
 
 const set = process.argv[2] ?? 'dev';
-const personas = set === 'holdout' ? HOLDOUT : set === 'all' ? [...DEV, ...HOLDOUT] : DEV;
+const personas = set === 'holdout' ? HOLDOUT : set === 'holdout2' ? HOLDOUT2 : set === 'all' ? [...DEV, ...HOLDOUT, ...HOLDOUT2] : DEV;
 const keys = Object.keys(STRATEGIES);
 const pct = v => v == null ? '—' : (v * 100).toFixed(0) + '%';
 const out = {set, generated: 'tất định theo hạt giống; không có thời gian thực', personas: {}};

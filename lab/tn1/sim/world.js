@@ -19,7 +19,8 @@ export function makeWorld(persona) {
     const day = addDays(persona.start, i);
     const type = dayType(day);
     const capBase = persona.truth.capacityByWeekday?.[weekday(day)] ?? persona.truth.capacity[type];
-    const cap = Math.round(capBase * Math.exp(r.normal() * (persona.truth.capNoise ?? 0.08)));
+    const shift = persona.truth.capacityShift && i >= persona.truth.capacityShift.fromDay ? persona.truth.capacityShift.factor : 1;
+    const cap = Math.round(capBase * shift * Math.exp(r.normal() * (persona.truth.capNoise ?? 0.08)));
     const arrivals = [], fixed = [];
     for (const f of persona.fixed?.[weekday(day)] ?? []) fixed.push({id: 'f' + (++n), title: f.title, field: 'Lịch cố định', kind: 'fixed',
       estimate: f.minutes, due: day, priority: 2, noise: 1, hardTruth: true});

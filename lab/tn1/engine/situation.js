@@ -1,6 +1,6 @@
 // LUẬN THẾ — đọc tình thế một ngày: sức làm, tải đã hiệu chỉnh theo chính người chơi,
 // nguyên nhân quá tải, điều chưa biết, câu hỏi đáng hỏi; rồi gọi KIẾN LỘ để sinh phương án.
-import {buildModel, daysSince, ratioFor} from './model.js';
+import {buildModel, capacityOn, daysSince, ratioFor} from './model.js';
 import {buildOptions, BUFFER, suppressed} from './options.js';
 import {dayType, round5, sum} from './util.js';
 
@@ -10,7 +10,7 @@ export const STARVE_DAYS = 2; // trọn một ngày (hôm qua) mục tiêu khôn
 export function resolveCapacity(obs, ledger, model, day, {allowAsked = true} = {}) {
   const asked = allowAsked ? ledger.answers?.[day]?.capacity : null;
   if (asked) return {minutes: asked, basis: 'asked', evidence: ['answer:' + day + ':capacity']};
-  const learned = model.capacity[dayType(day)];
+  const learned = capacityOn(model, day);
   const stated = obs.statedCapacity?.[dayType(day)];
   if (learned && !learned.retracted && learned.n >= 3) {
     return {minutes: learned.minutes, basis: 'learned', n: learned.n, evidence: learned.evidence, hyp: learned.hyp,

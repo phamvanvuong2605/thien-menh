@@ -111,6 +111,8 @@ export function hypothesisText(h, reg) {
   const y = T[reg].you;
   if (h.kind === 'estimate') return h.subject === '*' ? `Nhìn chung việc của ${y} mất gấp khoảng ${(h.value ?? 1).toFixed(2).replace('.', ',')} lần ước lượng.`
     : `Việc ${h.subject} thường mất gấp ${(h.value ?? 1).toFixed(2).replace('.', ',')} lần ước lượng.`;
+  const dn = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+  if (h.kind === 'capacity' && h.dow !== undefined) return `${dn[h.dow]}, ${y} thường làm được khoảng ${hours(h.value ?? 0)} (khác mức chung ${hours(h.group)}).`;
   if (h.kind === 'capacity') return `Ngày ${h.subject === 'weekday' ? 'làm việc' : 'cuối tuần'}, ${y} thường làm được khoảng ${hours(h.value ?? 0)}.`;
   if (h.kind === 'displacement') return `Khi quá tải, "${h.subject}" thường là thứ bị bỏ trước (${Math.round((h.value ?? 0) * 100)}% số ngày quá tải).`;
   if (h.kind === 'time-of-day') return `Việc ${h.subject} thường xong vào buổi ${h.value} (${Math.round((h.share ?? 0) * 100)}%).`;
