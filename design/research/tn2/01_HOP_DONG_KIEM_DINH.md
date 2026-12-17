@@ -63,4 +63,8 @@ Như TN1: thế giới giả lập do Claude viết, rủi ro vòng lặp, khôn
 
 ## 7. Nhật ký thay đổi tiêu chí
 
-*(trống khi khóa)*
+1. **Đặc điểm ẩn cho P1–P4** (bộ đã thấy) được thêm khi bắt đầu TN2, trước khi viết mã Tri Nhân Đồ. P5–P8 để trống làm ca âm tính.
+2. **K2 vận hành hóa**: sai số tuyệt đối trung bình giữa sức Thiên Cơ dùng và sức thật của ngày, từ ngày 15, chỉ các ngày làm việc.
+3. **K3 vận hành hóa**: độ trễ = số ngày làm việc từ điểm thay đổi tới ngày đầu tiên sức ước nằm trong ±15% mức mới. Áp cho cả P10 (holdout), mỗi cạnh thay đổi một lần đo.
+4. **Sau holdout lần 1** (làm nhiễm): loại thói quen khỏi tín hiệu thứ tự làm trong ngày. Mọi lần chạy holdout sau đó không được dùng để báo cáo. Tệp `-lan1` là kết quả chính thức.
+5. Không đổi ngưỡng nào.

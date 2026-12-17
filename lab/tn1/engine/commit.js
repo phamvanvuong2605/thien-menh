@@ -52,7 +52,7 @@ export function buildRelease(ctx, hz) {
   // Việc xin lùi hạn nằm ngoài kế hoạch hôm nay cho tới khi người chơi báo kết quả; không bị "dời" thêm lần nữa.
   const rest = {...rest0, decisions: rest0.decisions.filter(d => by.get(d.itemId)?.action !== 'renegotiate')};
   const releases = picked.map(c => ({itemId: c.item.id, title: c.item.title, kind: c.item.kind, action: 'release', release: c.action,
-    minutes: c.action === 'shrink' ? c.minutes : 0, freed: c.freed, toDay: c.toDay ?? null, external: Boolean(c.external), needsConsent: true,
+    minutes: 0, shrinkTo: c.action === 'shrink' ? c.minutes : null, full: c.item.adj, freed: c.freed, toDay: c.toDay ?? null, external: Boolean(c.external), needsConsent: true,
     due: c.item.due ?? null, hard: c.item.hard ?? null}));
   // Việc thu nhỏ vẫn nằm trong kế hoạch hôm nay ở kích thước mới (decide đã giữ hoặc dời nó).
   const raw = {...rest, decisions: [...releases, ...rest.decisions]};

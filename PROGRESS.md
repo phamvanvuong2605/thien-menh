@@ -446,3 +446,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Nguyên mẫu độc lập ở `lab/tn1/`, tài liệu ở `design/research/tn1/`. Không sửa `game/`, `ui/` hay bản lưu v2; phòng thử dùng khóa `thien-menh.tn1-lab`.
 - Đã kiểm thử: 14 kiểm thử hành vi TN1 (ca 16 giờ, hoàn tác, quyền, bị bác, dữ liệu mỏng, quay lại…); `npm test` 230/230; mô phỏng 8 persona với đối chứng A/B1/B2/B3; Playwright trên trình duyệt ở màn rộng và 390 px, 0 lỗi console.
 - Chưa đạt ngưỡng đã khóa ở M1, M3, M4; lợi ích phụ thuộc lời tự báo trung thực. Trạng thái đề xuất: Bảo lưu kỹ thuật. Chưa có người thật dùng.
+
+# Nghiên cứu TN2 · Tri Nhân Đồ, tự tri, bớt cam kết (nhánh nghiên cứu, chưa tích hợp)
+
+- Trạng thái đề xuất: Bảo lưu kỹ thuật, đạt từng phần. Chi tiết `design/research/tn2/`. Không đổi `game/`, `ui/`, bản lưu. GAME_VISION §7 được mở rộng theo duyệt của chủ dự án.
+- Đã kiểm thử: 23 kiểm thử lab (`tn1.test.js` + `tn2.test.js`); `npm test` 239/239; mô phỏng 8 persona đã thấy và holdout P9–P11 khóa trước (một lần chạy sạch); Playwright giao diện TN2 ở màn rộng và 390 px, 0 lỗi console, 0 yêu cầu mạng ra ngoài; bản độc lập qua file:// (nạp bản sao, bỏ nhật ký, giữ Tri Nhân Lục, xóa hai bước, không chạm `thien-menh.save`).
+- Chưa kiểm: người thật, thiết bị di động thật, nhánh Chấp Mệnh của Max.

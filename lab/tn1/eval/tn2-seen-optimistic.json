@@ -281,7 +281,7 @@
      {
       "key": "free-choice",
       "value": "Học tập",
-      "confidence": "cao",
+      "confidence": "vừa",
       "truth": "Học tập",
       "ok": true
      }
@@ -358,7 +358,7 @@
      {
       "key": "free-choice",
       "value": "Học tập",
-      "confidence": "cao",
+      "confidence": "vừa",
       "truth": "Học tập",
       "ok": true
      }
@@ -435,7 +435,7 @@
      {
       "key": "free-choice",
       "value": "Học tập",
-      "confidence": "cao",
+      "confidence": "vừa",
       "truth": "Học tập",
       "ok": true
      }
@@ -776,15 +776,7 @@
     "K3": [],
     "K5_traits": 1,
     "K5_recovered": 0,
-    "K5_claims": [
-     {
-      "key": "free-choice",
-      "value": "Quan hệ xã hội",
-      "confidence": "thấp",
-      "truth": null,
-      "ok": false
-     }
-    ],
+    "K5_claims": [],
     "K5_confidentWrong": 0,
     "K5_aspAsserted": 0,
     "K6": [],
@@ -1123,16 +1115,8 @@
     "K4_overHorizonWithRelease": 0,
     "K3": [],
     "K5_traits": 1,
-    "K5_recovered": 1,
-    "K5_claims": [
-     {
-      "key": "free-choice",
-      "value": "Tài chính",
-      "confidence": "vừa",
-      "truth": "Tài chính",
-      "ok": true
-     }
-    ],
+    "K5_recovered": 0,
+    "K5_claims": [],
     "K5_confidentWrong": 0,
     "K5_aspAsserted": 0,
     "K6": [
@@ -1273,16 +1257,8 @@
     "K4_overHorizonWithRelease": 0,
     "K3": [],
     "K5_traits": 1,
-    "K5_recovered": 1,
-    "K5_claims": [
-     {
-      "key": "free-choice",
-      "value": "Tài chính",
-      "confidence": "vừa",
-      "truth": "Tài chính",
-      "ok": true
-     }
-    ],
+    "K5_recovered": 0,
+    "K5_claims": [],
     "K5_confidentWrong": 0,
     "K5_aspAsserted": 0,
     "K6": [
@@ -2837,15 +2813,7 @@
     ],
     "K5_traits": 0,
     "K5_recovered": 0,
-    "K5_claims": [
-     {
-      "key": "free-choice",
-      "value": "Công việc",
-      "confidence": "thấp",
-      "truth": null,
-      "ok": false
-     }
-    ],
+    "K5_claims": [],
     "K5_confidentWrong": 0,
     "K5_aspAsserted": 0,
     "K6": [],

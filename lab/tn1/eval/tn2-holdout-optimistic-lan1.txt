@@ -1,0 +1,55 @@
+
+P9 · Ngọc · lạc quan về sức, làm sớm, mục tiêu bước quá lớn
+chiến lược                             M1    M2       M3c   M4  K1 vỡ  buông  K2 sức  K4 Brier/ECE  xong
+Thiên Mệnh hiện hành                   0%    100%     —     7   0      0      —       —             63
+Phổ thông: xếp theo sức chứa           0%    100%     —     7   0      0      —       —             63
+Phổ thông có đệm (+25%, chừa 10%)      0%    100%     0%    7   0      0      —       —             63
+Phổ thông có đệm + bỏ việc dời ≥3 lần  0%    100%     0%    7   0      0      —       —             63
+Thiên Cơ TN1                           47%   100%     0%    1   0      0      34%     —             63
+Thiên Cơ TN2                           73%   100%     0%    1   0      0      19%     0.16/0.21     63
+   K4 ngày "bảy ngày tới vượt sức": 0 · có phương án giảm cam kết: 0 · câu hỏi tối đa/ngày: 1
+   K5 thiên hướng: 1/2 nhận ra · ["free-choice=Học tập (vừa) đúng"] · khát vọng khẳng định khi chưa xác nhận: 0
+   K6 luận giải: []
+TN2 không học từ dấu vết               47%   100%     0%    1   0      0      34%     0.12/0.07     63
+TN2 không giảm cam kết                 73%   100%     0%    1   0      0      19%     0.16/0.21     63
+
+P10 · Bảo · sức đổi theo thứ, tụt rồi hồi, làm sát hạn, bỏ mục tiêu viết
+chiến lược                             M1    M2       M3c   M4  K1 vỡ  buông  K2 sức  K4 Brier/ECE  xong
+Thiên Mệnh hiện hành                   0%    97%      —     25  3      0      —       —             79
+Phổ thông: xếp theo sức chứa           0%    97%      74%   25  2      0      —       —             79
+Phổ thông có đệm (+25%, chừa 10%)      31%   97%      25%   25  2      0      —       —             79
+Phổ thông có đệm + bỏ việc dời ≥3 lần  32%   97%      28%   25  2      1      —       —             78
+Thiên Cơ TN1                           43%   97%      26%   25  2      0      17%     —             79
+Thiên Cơ TN2                           70%   97%      15%   21  2      0      21%     0.17/0.21     79
+   K3 độ trễ nhận ra thay đổi (ngày làm việc): [{"edge":19,"lag":9},{"edge":27,"lag":1}]
+   K4 ngày "bảy ngày tới vượt sức": 4 · có phương án giảm cam kết: 4 · câu hỏi tối đa/ngày: 2
+   K5 thiên hướng: 1/2 nhận ra · ["deadline-style=late (cao) đúng"] · khát vọng khẳng định khi chưa xác nhận: 0
+   K6 luận giải: ["g-blog: đoán not-wanted, thật not-wanted, hỏi 1"]
+TN2 không học từ dấu vết               55%   97%      26%   21  2      0      19%     0.15/0.09     79
+TN2 không giảm cam kết                 62%   97%      22%   21  2      0      19%     0.16/0.17     79
+
+P11 · Thu · quá tải kinh niên nặng, mục tiêu bị người khác chặn
+chiến lược                             M1    M2       M3c   M4  K1 vỡ  buông  K2 sức  K4 Brier/ECE  xong
+Thiên Mệnh hiện hành                   0%    59%      —     32  37     0      —       —             88
+Phổ thông: xếp theo sức chứa           9%    73%      47%   32  24     0      —       —             101
+Phổ thông có đệm (+25%, chừa 10%)      49%   73%      35%   31  25     0      —       —             99
+Phổ thông có đệm + bỏ việc dời ≥3 lần  49%   73%      40%   31  25     10     —       —             101
+Thiên Cơ TN1                           51%   83%      25%   31  14     0      7%      —             102
+Thiên Cơ TN2                           71%   95%      29%   31  5      5      8%      0.12/0.16     100
+   K4 ngày "bảy ngày tới vượt sức": 17 · có phương án giảm cam kết: 17 · câu hỏi tối đa/ngày: 2
+   K5 thiên hướng: 1/1 nhận ra · ["free-choice=Công việc (thấp) đúng"] · khát vọng khẳng định khi chưa xác nhận: 0
+   K6 luận giải: ["g-design: đoán no-slot, thật blocked, hỏi 2"]
+TN2 không học từ dấu vết               60%   93%      30%   19  7      5      9%      0.14/0.10     99
+TN2 không giảm cam kết                 40%   81%      29%   12  14     0      8%      0.07/0.04     101
+
+TỔNG K1 (vỡ cam kết không chủ ý) / số việc có hạn / buông có chủ ý / việc xong:
+   Thiên Mệnh hiện hành                   40 / 208 / 0 / 230
+   Phổ thông: xếp theo sức chứa           26 / 208 / 0 / 243
+   Phổ thông có đệm (+25%, chừa 10%)      27 / 208 / 0 / 241
+   Phổ thông có đệm + bỏ việc dời ≥3 lần  27 / 208 / 11 / 242
+   Thiên Cơ TN1                           16 / 208 / 0 / 244
+   Thiên Cơ TN2                           7 / 201 / 5 / 242
+   TN2 không học từ dấu vết               9 / 204 / 5 / 241
+   TN2 không giảm cam kết                 16 / 207 / 0 / 243
+
+K4 gộp mọi persona (Thiên Cơ TN2): Brier 0.148 · ECE 0.194 · 105 ngày

@@ -8,7 +8,7 @@ Phổ thông có đệm + bỏ việc dời ≥3 lần  23%   90%      57%   2  
 Thiên Cơ TN1                           65%   97%      35%   2   3      0      7%      —             71
 Thiên Cơ TN2                           75%   100%     41%   2   1      0      7%      0.17/0.26     70
    K4 ngày "bảy ngày tới vượt sức": 1 · có phương án giảm cam kết: 1 · câu hỏi tối đa/ngày: 2
-   K5 thiên hướng: 2/2 nhận ra · ["deadline-style=late (cao) đúng","free-choice=Học tập (cao) đúng"] · khát vọng khẳng định khi chưa xác nhận: 0
+   K5 thiên hướng: 2/2 nhận ra · ["deadline-style=late (cao) đúng","free-choice=Học tập (vừa) đúng"] · khát vọng khẳng định khi chưa xác nhận: 0
    K6 luận giải: []
 TN2 không học từ dấu vết               67%   100%     41%   2   1      0      7%      0.19/0.17     70
 TN2 không giảm cam kết                 72%   97%      21%   3   3      0      7%      0.16/0.25     70
@@ -36,7 +36,7 @@ Phổ thông có đệm + bỏ việc dời ≥3 lần  7%    95%      67%   16 
 Thiên Cơ TN1                           57%   95%      23%   16  1      0      13%     —             55
 Thiên Cơ TN2                           56%   95%      0%    18  1      0      14%     0.14/0.14     55
    K4 ngày "bảy ngày tới vượt sức": 0 · có phương án giảm cam kết: 0 · câu hỏi tối đa/ngày: 2
-   K5 thiên hướng: 1/1 nhận ra · ["free-choice=Tài chính (vừa) đúng"] · khát vọng khẳng định khi chưa xác nhận: 0
+   K5 thiên hướng: 0/1 nhận ra · [] · khát vọng khẳng định khi chưa xác nhận: 0
    K6 luận giải: ["g-skill: đoán not-wanted, thật not-wanted, hỏi 1"]
 TN2 không học từ dấu vết               56%   95%      0%    18  1      0      14%     0.15/0.18     55
 TN2 không giảm cam kết                 56%   95%      0%    18  1      0      14%     0.13/0.17     55
@@ -93,7 +93,7 @@ Thiên Cơ TN1                           77%   100%     39%   1   0      0      
 Thiên Cơ TN2                           96%   100%     16%   2   0      0      9%      0.03/0.02     85
    K3 độ trễ nhận ra thay đổi (ngày làm việc): [{"edge":17,"lag":3}]
    K4 ngày "bảy ngày tới vượt sức": 0 · có phương án giảm cam kết: 0 · câu hỏi tối đa/ngày: 1
-   K5 thiên hướng: 0/0 nhận ra · ["free-choice=Học tập (thấp) sai","free-choice=Công việc (vừa) sai"] · khát vọng khẳng định khi chưa xác nhận: 0
+   K5 thiên hướng: 0/0 nhận ra · ["free-choice=Công việc (vừa) sai"] · khát vọng khẳng định khi chưa xác nhận: 0
    K6 luận giải: []
 TN2 không học từ dấu vết               77%   100%     39%   1   0      0      23%     0.17/0.15     87
 TN2 không giảm cam kết                 96%   100%     16%   2   0      0      9%      0.03/0.02     85

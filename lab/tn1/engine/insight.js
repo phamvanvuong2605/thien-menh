@@ -46,7 +46,8 @@ function tendencies(evidence, ledger, day) {
   }
   // 2. Lĩnh vực được chọn làm trước: thứ tự hoàn thành trong ngày (giờ hoàn thành, M1.5) và việc tự chọn làm thêm.
   {
-    const comps = evidence.filter(e => e.type === 'completion' && e.hour != null && e.day < day && !e.goalId);
+    const isHabit = e => e.recurring || String(e.taskId).includes('@');
+    const comps = evidence.filter(e => e.type === 'completion' && e.hour != null && e.day < day && !e.goalId && !isHabit(e));
     const byDay = {};
     for (const e of comps) (byDay[e.day] ??= []).push(e);
     const ranks = {};

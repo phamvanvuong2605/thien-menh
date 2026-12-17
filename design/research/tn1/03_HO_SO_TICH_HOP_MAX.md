@@ -96,3 +96,7 @@ Không trường nào ở trên cần cho phiên bản thử; tất cả là đ�
 - Cờ tính năng tắt thẻ Thiên Cơ; dữ liệu nền không đổi.
 - Hoàn tác từng lô vẫn chạy kể cả khi tắt cờ (để người chơi lấy lại ngày đã dời).
 - Xóa khóa `thien-menh.tn1` là gỡ sạch; bản lưu v2 không mang dấu vết ngoài các `start`/`skip`/`due` người chơi đã đồng ý áp dụng (đều là thao tác game bình thường).
+
+## 11. Cập nhật sau TN2 (17/12/2026)
+
+Chủ dự án duyệt nghiên cứu `plannedDay` với điều kiện **thống nhất hợp đồng dữ liệu với Max trước khi đổi kiến trúc chính thức**. Đề xuất hợp đồng thống nhất (trường mới cho Chấp Mệnh, bằng chứng Thiên Cơ cần đọc, lệnh `release` mới, phần Tri Nhân Lục mở rộng, 6 câu hỏi mở) nằm ở [`../tn2/03_RFC_HOP_DONG_DU_LIEU.md`](../tn2/03_RFC_HOP_DONG_DU_LIEU.md). Mục §6 ở trên được thay bằng RFC đó. Chưa có thay đổi nào vào `game/` hay bản lưu.

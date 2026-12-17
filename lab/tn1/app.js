@@ -1,37 +1,46 @@
 // Giao diện nguyên mẫu TN1. Toàn bộ trạng thái nằm trong bộ nhớ và một khóa lab riêng
 // ('thien-menh.tn1-lab'); không đọc/ghi khóa bản lưu thật 'thien-menh.save'.
-import {build16h, buildNewcomer, buildReturn, focusGrant} from './sim/fixture-16h.js';
+import {build16h, buildNewcomer, buildReturn, buildTraces, focusGrant} from './sim/fixture-16h.js';
 import {observe, thienMenhPort} from './engine/adapter-thienmenh.js';
 import {read} from './engine/situation.js';
 import {compile, applyBatch, undoBatch} from './engine/commands.js';
-import {adviceKey, answer, exportLedger, feedback, newLedger, review, setPermission, SOURCES, unprotect} from './engine/ledger.js';
+import {adviceKey, answer, answerInsight, exportLedger, feedback, newLedger, review, setPermission, SOURCES, unprotect} from './engine/ledger.js';
+import {scoreExperiment} from './engine/insight.js';
 import {capacityPlan, currentList} from './engine/baselines.js';
-import {confidenceText, decisionText, groundText, headline, hypothesisText, optionSummary, optionTitle, questionText, term, unknownText} from './engine/voice.js';
+import {causeText, confidenceText, decisionText, diagnosisText, experimentText, groundText, headline, hypothesisText, insightText, LAYER, optionSummary, optionTitle, questionText, term, unknownText} from './engine/voice.js';
 import {addDays, fmtDay, hours, sum} from './engine/util.js';
 import {apply as hostApply} from '../../game/engine.js';
 import {current, dayDate, today as todayKey} from '../../game/tasks.js';
 import {decode} from '../../game/storage.js';
 
 const LAB_KEY = 'thien-menh.tn1-lab';
-const BUILDERS = {'16h': build16h, newcomer: buildNewcomer, return: buildReturn};
+// Bản sao dữ liệu của chính người chơi và Tri Nhân Lục của nó giữ riêng, để đổi sang tình huống mẫu
+// hay nạp lại bản sao mới mỗi ngày không xóa mất những gì Thiên Cơ đã học. Chỉ nằm trong trình duyệt này.
+const MINE_KEY = 'thien-menh.tn1-lab.mine';
+const loadMine = () => { try { const m = JSON.parse(localStorage.getItem(MINE_KEY)); return m?.state && m.ledger?.version === 1 ? m : null; } catch { return null; } };
+const BUILDERS = {'16h': build16h, traces: buildTraces, newcomer: buildNewcomer, return: buildReturn};
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 const $ = sel => document.querySelector(sel);
 
 let S;
 function fresh(scenario, reg = 'menh') {
   const f = BUILDERS[scenario]();
-  return {scenario, reg, holder: f.holder, ledger: f.ledger, day: f.day, selected: null, edits: {}, learned: null, showCompare: false, reviewOpen: false};
+  return {scenario, reg, engine: 'tn2', holder: f.holder, ledger: f.ledger, day: f.day, selected: null, edits: {}, learned: null, showCompare: false, reviewOpen: false};
 }
 function save() {
-  try { localStorage.setItem(LAB_KEY, JSON.stringify({scenario: S.scenario, reg: S.reg, state: S.holder.state, ledger: S.ledger, day: S.day})); } catch {}
+  try {
+    localStorage.setItem(LAB_KEY, JSON.stringify({scenario: S.scenario, reg: S.reg, engine: S.engine, state: S.holder.state, ledger: S.ledger, day: S.day}));
+    if (S.scenario === 'mine') localStorage.setItem(MINE_KEY, JSON.stringify({state: S.holder.state, ledger: S.ledger}));
+  } catch {}
 }
 function load() {
   try {
     const raw = JSON.parse(localStorage.getItem(LAB_KEY));
+    // Với dữ liệu của tôi, "hôm nay" là ngày thật trên máy: mở lại trang hôm sau là sang ngày mới.
     if (raw?.state && raw.ledger?.version === 1) return {...fresh(raw.scenario === 'mine' ? '16h' : raw.scenario ?? '16h', raw.reg), scenario: raw.scenario ?? '16h',
-      holder: {state: raw.state}, ledger: raw.ledger, day: raw.day};
+      holder: {state: raw.state}, ledger: {...newLedger(), ...raw.ledger}, day: raw.scenario === 'mine' ? todayKey() : raw.day, engine: raw.engine ?? 'tn2'};
   } catch {}
-  return fresh('16h');
+  return fresh('traces');
 }
 function toast(msg) {
   const t = $('#toast');
@@ -42,7 +51,7 @@ function toast(msg) {
 // ---------- tính ----------
 function compute() {
   const obs = observe(S.holder.state, S.ledger, S.day);
-  const r = read(obs, S.ledger);
+  const r = read(obs, S.ledger, {tn2: S.engine !== 'tn1'});
   return {obs, r};
 }
 function evidenceIndex(obs) {
@@ -53,12 +62,16 @@ function evidenceIndex(obs) {
     if (e.type === 'actual') idx.set(e.id, `${fmtDay(e.day)} · "${t?.title ?? e.taskId}" ước ${hours(e.estimate)}, Bế quan thật ${hours(e.actual)}`);
     if (e.type === 'review') idx.set(e.id, `${fmtDay(e.day)} · tự nhìn lại: làm được ${hours(e.capacity)}`);
     if (e.type === 'completion') idx.set(e.id, `${fmtDay(e.day)} · xong "${t?.title ?? e.taskId}"${e.hour !== undefined ? ' lúc ' + e.hour + 'h' : ''}`);
+    if (e.type === 'focus') idx.set(e.id, `${fmtDay(e.day)} · Bế quan ${hours(e.minutes)} cho "${t?.title ?? e.taskId}" (chưa xong)`);
+    if (e.type === 'plan-outcome') idx.set(e.id, `${fmtDay(e.day)} · kế hoạch ${e.planned} việc, còn ${e.unfinished} chưa xong`);
+    if (e.type === 'plan-outcome') idx.set('trace:' + e.day, `${fmtDay(e.day)} · ngày làm tới khi dừng mà vẫn còn việc: một lần đo sức làm`);
     if (e.type === 'overload-day') idx.set(e.id, `${fmtDay(e.day)} · ngày quá tải; mục tiêu nhận ${Object.values(e.goalMinutes).reduce((a, b) => a + b, 0)} phút`);
   }
   for (const i of obs.items) idx.set('item:' + i.id, `Hôm nay · ${i.title}${i.estimate ? ' · ước ' + hours(i.estimate) : ''}${i.due ? ' · hạn ' + fmtDay(i.due) : ''}`);
   for (const g of obs.goals) idx.set('goal:' + g.id, `Mục tiêu · ${g.title}${g.lastWorkedDay ? ' · lần cuối ' + fmtDay(g.lastWorkedDay) : ''}`);
   return idx;
 }
+const FIELDS = ['Công việc', 'Học tập', 'Sức khỏe', 'Tài chính', 'Quan hệ xã hội', 'Tinh thần'];
 const SOURCE_LABEL = {tasks: 'việc', completions: 'hoàn thành', hours: 'giờ', focus: 'Bế quan', checkins: 'tự nhìn lại', setting: 'cài đặt', thienco: 'sổ Thiên Cơ'};
 
 // Sửa phương án (người chơi được chỉnh trước khi áp dụng).
@@ -66,13 +79,23 @@ function editedOption(r, option) {
   if (!option) return null;
   const decisions = option.decisions.map(d => {
     const e = S.edits[d.itemId];
-    if (!e || e === d.action) return d;
     const item = r.items.find(i => i.id === d.itemId);
+    if (d.action === 'release') return e === 'release-yes' ? {...d, consent: true} : e === 'release-no' ? {...d, consent: false} : d;
+    // Người chơi không đồng ý bớt một việc: việc đó trở lại kế hoạch ở kích thước đầy đủ.
+    const rel = option.decisions.find(x => x.action === 'release' && x.itemId === d.itemId);
+    if (rel && S.edits[d.itemId] === 'release-no' && rel.release === 'shrink') return {...d, minutes: item?.adj ?? d.minutes, edited: true};
+    if (!e || e === d.action || e.startsWith('release')) return d;
     if (e === 'keep') return {...d, action: 'keep', minutes: item?.adj ?? d.full ?? d.minutes, toDay: undefined, edited: true};
     if (e === 'defer') return {...d, action: 'defer', minutes: 0, toDay: addDays(S.day, 1), edited: true};
     if (e === 'skip') return {...d, action: 'skip', minutes: 0, edited: true};
     return d;
   });
+  for (const rel of decisions.filter(d => d.action === 'release' && d.consent === false && d.release !== 'shrink')) {
+    const item = r.items.find(i => i.id === rel.itemId);
+    if (!item) continue;
+    decisions.push(item.due && item.due <= addDays(S.day, 1) ? {itemId: item.id, title: item.title, kind: item.kind, action: 'keep', minutes: item.adj, edited: true}
+      : {itemId: item.id, title: item.title, kind: item.kind, action: 'defer', minutes: 0, toDay: addDays(S.day, 1), edited: true});
+  }
   const used = sum(decisions, d => d.minutes ?? 0);
   return {...option, id: option.id + (Object.keys(S.edits).length ? '-sua' : ''), decisions, used, fits: used <= r.capacity.minutes,
     overtime: Math.max(0, used - r.capacity.minutes), edited: decisions.some(d => d.edited)};
@@ -104,7 +127,7 @@ function legend(parts) {
 function viewSituation(r, obs) {
   const reg = S.reg, idx = evidenceIndex(obs);
   const parts = loadParts(r);
-  const order = ['load', 'impossible', 'due', 'bias', 'goal-starved', 'overcommit', 'overdue', 'returning', 'capacity-drift', 'fixed', 'chronic', 'bias-global', 'bias-prior', 'buffer'];
+  const order = ['horizon', 'insufficient', 'load', 'impossible', 'due', 'capacity-change', 'trace-capacity', 'report-bias', 'bias', 'goal-starved', 'overcommit', 'overdue', 'returning', 'self-record', 'capacity-drift', 'fixed', 'chronic', 'bias-global', 'bias-prior', 'buffer'];
   const sorted = [...r.judgment.grounds].sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
   const groundsHtml = sorted.map((g, i) => {
     const ev = g.evidence.map(id => idx.get(id)).filter(Boolean);
@@ -121,7 +144,8 @@ function viewSituation(r, obs) {
     <h2>${term(reg, 'situation')} · ${fmtDay(S.day)}</h2>
     <p class="headline">${esc(headline(r, reg))}</p>
     ${r.capacity.minutes ? bar(r.load, r.capacity.minutes, parts) + legend(parts) : ''}
-    <p class="conf-line">${term(reg, 'confidence')} chung: <b>${confidenceText(r.judgment.confidence)}</b>${r.capacity.basis === 'learned' ? ` · sức làm học từ ${r.capacity.n} lần nhìn lại` : r.capacity.basis === 'stated' ? ' · sức làm theo cài đặt' : ''}</p>
+    <p class="conf-line">${term(reg, 'confidence')} chung: <b>${confidenceText(r.judgment.confidence)}</b>${r.capacity.basis === 'learned' ? ` · sức làm học từ ${r.capacity.n} lần nhìn lại` : r.capacity.basis === 'trace' ? ` · sức làm đo từ ${r.capacity.n} ngày dấu vết` : r.capacity.basis === 'stated' ? ' · sức làm theo cài đặt' : ''}${r.meta?.p != null ? ` · khả năng phương án đề xuất xong trọn: <b>${Math.round(r.meta.p * 100)}%</b>` : ''}</p>
+    ${r.meta?.regime.id === 'over-horizon' ? `<p class="regime">Sắp lại lịch không còn đủ cho bảy ngày tới. Thiên Cơ chuyển sang đề xuất bớt hoặc đổi cam kết; ${term(reg, 'you')} quyết từng việc.</p>` : ''}
     ${viewQuestions(r)}
     <h3>${term(reg, 'grounds')}</h3><ul class="grounds">${groundsHtml.slice(0, 5).join('')}</ul>
     ${groundsHtml.length > 5 ? `<details class="more"><summary>Thêm ${groundsHtml.length - 5} căn cứ</summary><ul class="grounds">${groundsHtml.slice(5).join('')}</ul></details>` : ''}
@@ -144,7 +168,12 @@ function viewQuestions(r) {
     if (q.kind === 'hard') input = `<button name="hard" value="true">Hạn cứng</button><button name="hard" value="false">Lùi được</button>`;
     if (q.kind === 'goal') input = `<button name="goal" value="still">Vẫn ưu tiên</button><button name="goal" value="inactive">Tạm gác</button>`;
     if (q.kind === 'estimate') input = `<input name="minutes" type="number" min="5" max="720" step="5" placeholder="phút" required><button>Trả lời</button>`;
-    return `<form class="q" data-form="answer" data-kind="${q.kind}" data-item="${esc(q.itemId ?? '')}" data-goal="${esc(q.goalId ?? '')}">
+    if (q.kind === 'change') input = `<input name="note" maxlength="120" placeholder="Nếu muốn, ghi ngắn (không bắt buộc)"><button name="change" value="yes">Đúng, có thay đổi</button><button name="change" value="no">Không, chỉ là trùng hợp</button>`;
+    if (q.kind === 'goal-want') input = `<button name="want" value="yes">Vẫn quan trọng</button><button name="want" value="no">Không còn như trước</button>`;
+    if (q.kind === 'goal-block') input = `<button name="blocked" value="yes">Có, đang bị chặn</button><button name="blocked" value="no">Không</button>`;
+    if (q.kind === 'aspiration') input = FIELDS.map(f => `<label class="pick"><input type="checkbox" name="asp" value="${esc(f)}"> ${esc(f)}</label>`).join('') +
+      `<button>Lưu</button><button type="button" class="quiet" data-act="asp-decline">Để sau</button>`;
+    return `<form class="q" data-form="answer" data-kind="${q.kind}" data-item="${esc(q.itemId ?? '')}" data-goal="${esc(q.goalId ?? '')}" data-since="${esc(q.since ?? '')}">
       <p>${esc(questionText(q, reg))}</p><div class="row">${input}</div></form>`;
   }).join('') + `<p class="note">Không trả lời vẫn có phương án; Thiên Cơ nói rõ nó đang tạm giả định điều gì.</p></div>`;
 }
@@ -177,6 +206,13 @@ function viewOptions(r) {
 
 function decisionRow(r, d) {
   const item = r.items.find(i => i.id === d.itemId);
+  if (d.action === 'release') {
+    const v = S.edits[d.itemId] ?? '';
+    return `<li class="dec release${v ? ' decided' : ''}"><span>${esc(decisionText(d, S.reg))}</span>
+      <select data-act="edit" data-id="${esc(d.itemId)}" aria-label="Đồng ý bớt ${esc(d.title)}?"><option value=""${v ? '' : ' selected'}>Chọn…</option>
+      <option value="release-yes"${v === 'release-yes' ? ' selected' : ''}>Đồng ý</option><option value="release-no"${v === 'release-no' ? ' selected' : ''}>Giữ lại</option></select>
+      <details class="fb"><summary>Không hợp?</summary><button type="button" data-act="fb" data-key="release:${esc(d.itemId)}" data-reason="dont-suggest">Đừng đề xuất bớt việc này (14 ngày)</button></details></li>`;
+  }
   const locked = !item || item.kind === 'fixed' || (item.due && item.due <= S.day) || d.action === 'add-block' || d.action === 'negotiate';
   const key = adviceKey(d);
   const choices = item?.kind === 'habit' ? [['keep', 'Giữ đủ'], [d.action === 'minimal' ? 'minimal' : '_', 'Bản ngắn'], ['skip', 'Nghỉ hôm nay']] :
@@ -202,7 +238,7 @@ function previewText(o) {
 
 function viewApplied(r, plan, batch) {
   const reg = S.reg;
-  const steps = batch.steps.map(s => `<li>${s.planOnly ? 'Kế hoạch' : 'Dữ liệu'} · ${esc(s.cmd.op)} ${esc(S.holder.state.tasks.find(t => t.id === s.cmd.taskId)?.title ?? s.cmd.goalId ?? '')}${s.cmd.toDay ? ' → ' + fmtDay(s.cmd.toDay) : ''}${s.why === 'needs-plannedDay' ? ' (nền cần trường ngày dự định)' : ''}</li>`).join('');
+  const steps = batch.steps.map(s => `<li>${s.planOnly ? 'Kế hoạch' : 'Dữ liệu'} · ${esc(OPS[s.cmd.op] ?? s.cmd.op)} ${esc(S.holder.state.tasks.find(t => t.id === s.cmd.taskId)?.title ?? s.cmd.goalId ?? '')}${s.cmd.toDay ? ' → ' + fmtDay(s.cmd.toDay) : ''}${s.why === 'needs-plannedDay' ? ' (nền cần trường ngày dự định)' : ''}</li>`).join('');
   const keep = plan.decisions.filter(d => ['keep', 'minimal', 'add-block'].includes(d.action));
   return `<section class="card options applied"><h2>Kế hoạch hôm nay đã chọn</h2>
     <ol class="plan">${keep.map(d => `<li>${esc(decisionText(d, reg))}</li>`).join('')}</ol>
@@ -256,6 +292,47 @@ function viewLedger(r) {
   </section>`;
 }
 
+const yt = (text, reg) => reg === 'doi' ? text : String(text).replace(/(^|[\s(])bạn(?=[\s,.;:)]|$)/g, (m, a) => a + term(reg, 'you'));
+const OPS = {release: 'bớt cam kết', minimal: 'làm bản tối thiểu', defer: 'dời', skip: 'bỏ qua hôm nay', 'add-block': 'giữ khối', negotiate: 'xin lùi hạn', keep: 'giữ'};
+
+function viewInsight(r) {
+  const reg = S.reg, ins = r.insight;
+  if (!ins) return S.engine === 'tn1' ? '' : `<section class="card insight"><h2>Tri Nhân Đồ</h2><p class="note">Cần quyền "Lượt hoàn thành" để Thiên Cơ hình thành hiểu biết nhiều tầng.</p></section>`;
+  const byLayer = l => ins.hypotheses.filter(h => h.layer === l);
+  const hypRow = h => `<li class="hyp ${h.status}"><p>${esc(insightText(h, reg))}</p><div class="meta"><span class="chip conf">${term(reg, 'confidence')}: ${confidenceText(h.confidence)}</span>
+    ${h.n ? `<span class="chip">${h.n} lần quan sát</span>` : ''}</div>
+    ${h.prediction ? `<p class="pred">Dự đoán để tự kiểm: ${esc(yt(h.prediction.text, reg))}</p>` : ''}
+    ${h.layer !== 'aspiration' && h.status !== 'question' ? `<div class="row small"><button type="button" data-act="hyp" data-reason="agree" data-id="${esc(h.id)}">Đúng</button>
+      <button type="button" data-act="hyp" data-reason="wrong" data-id="${esc(h.id)}">Sai</button><button type="button" data-act="hyp" data-reason="changed" data-id="${esc(h.id)}">Tôi đã thay đổi</button></div>` : ''}
+    ${h.key === 'possible' ? `<div class="row small"><button type="button" data-act="asp-add" data-id="${esc(h.value)}">Đúng, tôi muốn phát triển điều này</button></div>` : ''}
+    ${h.key === 'stated' ? `<div class="row small"><button type="button" data-act="asp-remove" data-id="${esc(h.value)}">Bỏ khỏi điều tôi muốn</button></div>` : ''}</li>`;
+  const sec = (l, list, empty) => `<h3>${LAYER[l][reg]}</h3>` + (list.length ? `<ul class="hyps">${list.map(hypRow).join('')}</ul>` : `<p class="note">${empty}</p>`);
+  const diag = ins.diagnoses.map(d => {
+    const t = diagnosisText(d, reg);
+    return `<li class="diag"><p><b>${esc(d.title)}</b>: ${esc(t.verdict)}</p><p class="note">${esc(t.facts)}</p>
+      <details><summary>Các nguyên nhân đang cân</summary><ul>${t.lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>
+      ${t.treatment ? `<p>Đề xuất: ${esc(yt(t.treatment, reg))}</p>` : ''}
+      <div class="row small">${d.settled ? `<button type="button" data-act="diag-accept" data-goal="${esc(d.goalId)}" data-cause="${esc(d.top)}">Đúng là vậy</button>
+        <button type="button" data-act="diag-reject" data-goal="${esc(d.goalId)}" data-cause="${esc(d.top)}">Không phải ${esc(causeText(d.top))}</button>` : '<span class="note">Thiên Cơ đang hỏi thêm ở phần câu hỏi.</span>'}</div></li>`;
+  }).join('');
+  const exps = ins.experiments.map(e => {
+    const st = S.ledger.insight?.experiments?.[e.id];
+    const sc = st?.state === 'running' ? scoreExperiment(e, compute().obs.evidence, st.start, S.day) : null;
+    return `<li class="exp"><p>${esc(yt(experimentText(e, reg), reg))}</p>
+      ${sc ? `<p class="note">Đang thử từ ${fmtDay(st.start)}: ${sc.sessions} buổi (dự kiến tới nay ${sc.expected}).${sc.held != null ? (sc.held ? ' Dự đoán đúng.' : ' Dự đoán sai: giả thuyết gốc cần xem lại.') : ''}</p>` : ''}
+      <div class="row small">${st?.state === 'running' ? `<button type="button" data-act="exp" data-id="${esc(e.id)}" data-state="stopped">Dừng thử</button>`
+        : `<button type="button" data-act="exp" data-id="${esc(e.id)}" data-state="running">Bắt đầu thử</button><button type="button" class="quiet" data-act="exp" data-id="${esc(e.id)}" data-state="declined">Không phải lúc này</button>`}</div></li>`;
+  }).join('');
+  return `<section class="card insight"><h2>${reg === 'menh' ? 'Tri Nhân Đồ' : 'Hiểu biết nhiều tầng'}</h2>
+    <p class="note">Mỗi điều dưới đây là giả thuyết có căn cứ và có dự đoán để tự kiểm, không phải phán xét. Thiên Cơ không suy diễn cảm xúc, động cơ hay sức khỏe; khát vọng chỉ do ${term(reg, 'you')} xác nhận.</p>
+    ${sec('circumstance', byLayer('circumstance'), 'Chưa đủ ngày để nói về nhịp gần đây.')}
+    ${sec('tendency', byLayer('tendency'), 'Chưa thấy thiên hướng nào đủ rõ. Thiên hướng cần những lần ' + term(reg, 'you') + ' được tự chọn.')}
+    ${sec('aspiration', byLayer('aspiration'), 'Chưa có. Thiên Cơ sẽ hỏi một lần khi đủ dữ liệu; ' + term(reg, 'you') + ' có thể bỏ qua.')}
+    <h3>${LAYER.diagnosis[reg]}</h3>${diag ? `<ul class="hyps">${diag}</ul>` : '<p class="note">Không có mục tiêu nào đình trệ.</p>'}
+    <h3>${LAYER.growth[reg]}</h3>${exps ? `<ul class="hyps">${exps}</ul>` : '<p class="note">Chưa có thử nghiệm nào được đề xuất.</p>'}
+  </section>`;
+}
+
 function viewCompare(r, obs) {
   const a = currentList(obs), b = capacityPlan(obs);
   const trueLoad = items => sum(items, i => r.items.find(x => x.id === i.id)?.adj ?? i.estimate ?? 0);
@@ -271,13 +348,14 @@ function viewCompare(r, obs) {
 function render() {
   document.documentElement.dataset.reg = S.reg;
   for (const b of document.querySelectorAll('[data-reg]')) if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.reg === S.reg));
+  for (const b of document.querySelectorAll('button[data-engine]')) b.setAttribute('aria-pressed', String(b.dataset.engine === S.engine));
   $('#scenario').value = S.scenario;
   if (S.scenario === 'mine') $('#scenario').querySelector('[value=mine]').disabled = false;
   let html;
   try {
     const {obs, r} = compute();
     S.last = r;
-    html = `<div class="grid"><div class="col">${viewSituation(r, obs)}${viewCompare(r, obs)}</div><div class="col">${viewOptions(r)}</div><div class="col">${viewLedger(r)}</div></div>`;
+    html = `<div class="grid"><div class="col">${viewSituation(r, obs)}${viewCompare(r, obs)}</div><div class="col">${viewOptions(r)}</div><div class="col">${viewInsight(r)}${viewLedger(r)}</div></div>`;
   } catch (error) {
     html = `<section class="card"><h2>Lỗi</h2><p>${esc(error.message)}</p></section>`;
     console.error(error);
@@ -298,6 +376,8 @@ function act(name, el) {
     case 'apply': {
       const o0 = r.options.find(o => o.id === el.dataset.id);
       const o = editedOption(r, o0);
+      if (o.decisions.some(d => d.action === 'release' && d.consent == null)) { toast('Hãy chọn Đồng ý hoặc Giữ lại cho từng đề xuất bớt cam kết trước khi áp dụng.'); return; }
+      o.decisions = o.decisions.filter(d => d.action !== 'release' || d.consent);
       try {
         const res = applyBatch(port(), S.ledger, compile(S.day, o), o.decisions, r);
         S.ledger = res.ledger; S.edits = {}; S.reviewOpen = false;
@@ -316,6 +396,12 @@ function act(name, el) {
     case 'unpref': S.ledger = unprotect(S.ledger, el.dataset.kind, el.dataset.id); break;
     case 'perm': S.ledger = setPermission(S.ledger, el.dataset.id, el.checked); toast(el.checked ? 'Đã cho phép nguồn này.' : 'Đã rút quyền: nguồn này không còn được dùng làm căn cứ.'); break;
     case 'skip-cap': S.ledger = answer(S.ledger, S.day, {capacityDeclined: true}); break;
+    case 'asp-decline': S.ledger = answerInsight(S.ledger, S.day, {aspiration: {declined: true}}); toast('Thiên Cơ sẽ không hỏi lại trong 30 ngày.'); break;
+    case 'asp-add': S.ledger = answerInsight(S.ledger, S.day, {aspiration: {fields: [el.dataset.id]}}); toast('Đã ghi điều đạo hữu muốn phát triển. Sửa hoặc bỏ được bất cứ lúc nào.'); break;
+    case 'asp-remove': S.ledger = answerInsight(S.ledger, S.day, {aspiration: {remove: [el.dataset.id]}}); break;
+    case 'diag-accept': S.ledger = answerInsight(S.ledger, S.day, {diagnosis: {goalId: el.dataset.goal, accept: el.dataset.cause}}); toast('Đã ghi. Cách chữa chỉ được thực hiện khi đạo hữu tự chọn.'); break;
+    case 'diag-reject': S.ledger = answerInsight(S.ledger, S.day, {diagnosis: {goalId: el.dataset.goal, reject: el.dataset.cause}}); toast('Đã loại nguyên nhân này; Thiên Cơ luận lại.'); break;
+    case 'exp': S.ledger = answerInsight(S.ledger, S.day, {experiment: {id: el.dataset.id, state: el.dataset.state}}); break;
     case 'export': {
       const blob = new Blob([exportLedger(S.ledger)], {type: 'application/json'});
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tri-nhan-luc.json'; a.click(); URL.revokeObjectURL(a.href); return;
@@ -342,6 +428,10 @@ function submit(form, submitter) {
       if (k === 'hard') S.ledger = answer(S.ledger, S.day, {hard: {[form.dataset.item]: sub.value === 'true'}});
       if (k === 'goal') S.ledger = answer(S.ledger, S.day, {goal: {[form.dataset.goal]: sub.value}});
       if (k === 'estimate') S.ledger = answer(S.ledger, S.day, {estimate: {[form.dataset.item]: Number(fd.get('minutes'))}});
+      if (k === 'change') S.ledger = answer(S.ledger, S.day, {change: {since: form.dataset.since, confirmed: sub.value === 'yes', note: fd.get('note') ?? ''}});
+      if (k === 'goal-want') S.ledger = answerInsight(S.ledger, S.day, {diagnosis: {goalId: form.dataset.goal, want: sub.value}});
+      if (k === 'goal-block') S.ledger = answerInsight(S.ledger, S.day, {diagnosis: {goalId: form.dataset.goal, blocked: sub.value}});
+      if (k === 'aspiration') S.ledger = answerInsight(S.ledger, S.day, {aspiration: {fields: fd.getAll('asp')}});
       S.selected = null; S.edits = {};
     }
     if (kind === 'fixed') {
@@ -392,7 +482,12 @@ document.addEventListener('change', e => {
 document.addEventListener('toggle', e => { if (e.target.dataset?.act === 'cmp') S.showCompare = e.target.open; }, true);
 document.addEventListener('submit', e => { if (e.target.dataset.form) { e.preventDefault(); submit(e.target, e.submitter); } });
 for (const b of document.querySelectorAll('button[data-reg]')) b.addEventListener('click', () => { S.reg = b.dataset.reg; render(); });
-$('#scenario').addEventListener('change', e => { S = fresh(e.target.value, S.reg); render(); });
+for (const b of document.querySelectorAll('button[data-engine]')) b.addEventListener('click', () => { S.engine = b.dataset.engine; S.selected = null; S.edits = {}; render(); });
+$('#scenario').addEventListener('change', e => {
+  const m = e.target.value === 'mine' ? loadMine() : null;
+  S = m ? {...fresh('16h', S.reg), scenario: 'mine', holder: {state: m.state}, ledger: {...newLedger(), ...m.ledger}, day: todayKey()} : fresh(e.target.value, S.reg);
+  render();
+});
 // Thử với dữ liệu thật của chính mình: nạp tệp "Xuất dữ liệu" của Thiên Mệnh. Đây là BẢN SAO trong trang lab,
 // không ghi ngược vào bản lưu game. Mọi tính toán chạy trên máy, không gửi đi đâu.
 $('#import').addEventListener('change', async e => {
@@ -400,15 +495,31 @@ $('#import').addEventListener('change', async e => {
   if (!file) return;
   try {
     const state = decode(await file.text());
-    S = {...fresh('16h', S.reg), scenario: 'mine', holder: {state}, ledger: newLedger(), day: todayKey()};
+    // Nhật ký cá nhân không bao giờ được đọc, nên cũng không giữ: bỏ hẳn khỏi bản sao trước khi lưu vào trình duyệt.
+    state.diary = {};
+    const prev = loadMine();
+    S = {...fresh('16h', S.reg), scenario: 'mine', holder: {state}, ledger: prev ? {...newLedger(), ...prev.ledger} : newLedger(), day: todayKey()};
     $('#scenario').querySelector('[value=mine]').disabled = false;
+    $('#scenario').value = 'mine';
     render();
-    toast('Đã nạp bản sao. Bản lưu trong game không bị đụng tới.');
+    toast(prev ? 'Đã nạp bản sao mới. Tri Nhân Lục cũ được giữ, Thiên Cơ học tiếp từ đó. Bản lưu trong game không bị đụng tới.'
+      : 'Đã nạp bản sao. Bản lưu trong game không bị đụng tới.');
   } catch (err) { toast('Không đọc được tệp: ' + err.message); }
   e.target.value = '';
 });
 $('#reset').addEventListener('click', () => {
-  if (S.scenario === 'mine') { toast('Đang dùng bản sao dữ liệu của đạo hữu; chọn một tình huống mẫu để dựng lại.'); return; } S = fresh(S.scenario, S.reg); render(); toast('Đã dựng lại tình huống từ đầu.'); });
+  if (S.scenario === 'mine') {
+    // Hai lần bấm trong 5 giây mới xóa, để không mất Tri Nhân Lục vì lỡ tay. Không dùng hộp thoại của trình duyệt.
+    if (Date.now() - (S.wipeArmed ?? 0) < 5000) {
+      try { localStorage.removeItem(MINE_KEY); } catch {}
+      S = fresh('traces', S.reg); $('#scenario').value = 'traces'; $('#scenario').querySelector('[value=mine]').disabled = true; render();
+      toast('Đã xóa bản sao dữ liệu và Tri Nhân Lục của nó khỏi trình duyệt này.'); return;
+    }
+    S.wipeArmed = Date.now(); toast('Bấm "Bắt đầu lại" lần nữa trong 5 giây để xóa bản sao dữ liệu của tôi và mọi điều Thiên Cơ đã học từ nó.'); return;
+  }
+  S = fresh(S.scenario, S.reg); render(); toast('Đã dựng lại tình huống từ đầu.'); });
 
 S = load();
+if (loadMine()) $('#scenario').querySelector('[value=mine]').disabled = false;
+$('#scenario').value = S.scenario;
 render();

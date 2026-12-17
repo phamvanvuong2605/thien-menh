@@ -78,7 +78,7 @@ export function observe(state, ledger, day) {
     const planned = plan ? plan.decisions.some(d => d.itemId === taskOf(g.key) && ['keep', 'minimal'].includes(d.action)) : null;
     evidence.push({id: 'c:' + g.key, type: 'completion', day: g.day, field: t?.field ?? g.group, taskId: taskOf(g.key),
       ...(p.hours && g.hour !== undefined ? {hour: g.hour} : {}), source: 'completions',
-      estimate: t?.minutes || null, due: t?.due || null, goalId: t?.goal || null, pulled: planned === false});
+      estimate: t?.minutes || null, due: t?.due || null, goalId: t?.goal || null, pulled: planned === false, recurring: t ? recurring(t) : false});
   }
   // TN2 — dấu vết: phút Bế quan của việc làm dở, lịch cố định đã khai, và kết quả kế hoạch từng ngày đã qua.
   const doneOn = new Set(taskGrants.map(g => taskOf(g.key) + '|' + g.day));

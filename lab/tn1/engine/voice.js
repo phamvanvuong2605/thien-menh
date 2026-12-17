@@ -28,7 +28,7 @@ export function headline(r, reg) {
   return `${reg === 'menh' ? 'Thế cục thong thả.' : 'Hôm nay còn chỗ.'} Khoảng ${hours(r.load)} việc trên ${hours(cap)} sức làm, dư khoảng ${hours(cap - r.load)}.`;
 }
 
-const capBasis = (g, reg) => g.capBasis === 'asked' ? `${T[reg].you} vừa cho biết` : g.capBasis === 'learned'
+const capBasis = (g, reg) => g.capBasis === 'asked' ? `${T[reg].you} vừa cho biết` : g.capBasis === 'trace' ? `đo từ những ngày ${T[reg].you} đã làm tới cạn sức` : g.capBasis === 'learned'
   ? `trung vị ${g.capN} lần nhìn lại gần nhất` : `giờ làm ${T[reg].you} đặt trong cài đặt`;
 
 export function groundText(g, reg) {
@@ -52,6 +52,15 @@ export function groundText(g, reg) {
     case 'overdue': return g.returning ? `Trong lúc vắng, ${g.titles.length} việc đã qua hạn (${g.titles.slice(0, 3).join(', ')}${g.titles.length > 3 ? '…' : ''}). Chúng không tự thành việc phải làm hôm nay: hãy quyết lại từng việc là làm, xin hạn mới hay bỏ.`
       : `Đã quá hạn: ${g.titles.join(', ')}.`;
     case 'returning': return `${Y} vừa trở lại sau một quãng nghỉ. Không có gì phải bù; chỉ cần chọn bước mở lại.`;
+    case 'trace-capacity': return `Sức làm được đo từ ${g.n} ngày ${y} đã làm tới khi dừng (lượt xong, phút Bế quan, việc làm dở): khoảng ${hours(g.minutes)} hôm nay.`;
+    case 'report-bias': return g.ratio > 1 ? `Những lần nhìn lại, ${y} thường ghi nhiều hơn khoảng ${Math.round((g.ratio - 1) * 100)}% so với số phút dấu vết cho thấy (${g.n} ngày). Thiên Cơ trừ phần chênh này khi dùng lời ${y} báo.`
+      : `Những lần nhìn lại, ${y} thường ghi ít hơn khoảng ${Math.round((1 - g.ratio) * 100)}% so với dấu vết (${g.n} ngày). Thiên Cơ cộng phần chênh này.`;
+    case 'capacity-change': return `Từ ${fmtDay(g.since)}, sức làm thật của ${y} ${g.factor < 1 ? 'thấp hơn' : 'cao hơn'} trước khoảng ${Math.abs(Math.round((g.factor - 1) * 100))}% (${g.n} ngày). Thiên Cơ không đoán lý do; nếu muốn, ${y} có thể cho biết.`;
+    case 'horizon': return `Bảy ngày tới có khoảng ${hours(g.load)} việc, trong khi sức làm cả tuần khoảng ${hours(g.cap)} (gấp ${g.ratio.toFixed(2).replace('.', ',')} lần). Sắp xếp lại không còn đủ: cần bớt hoặc đổi cam kết.` +
+      (g.noLever ? ` Thiên Cơ chưa tìm được việc nào an toàn để đề xuất bớt; ${y} là người biết rõ việc nào có thể buông.` : '');
+    case 'insufficient': return `Cả phương án tốt nhất chỉ có khoảng ${Math.round(g.p * 100)}% khả năng làm xong. Sắp lại trong ngày không đủ.`;
+    case 'self-record': return g.n >= 7 ? `Khả năng phương án đề xuất xong trọn: khoảng ${Math.round(g.p * 100)}%. Con số này đã được Thiên Cơ tự chấm với ${g.n} lần đoán trước (sai số bình phương ${g.brier.toFixed(2).replace('.', ',')}).`
+      : `Khả năng phương án đề xuất xong trọn: khoảng ${Math.round(g.p * 100)}%. Thiên Cơ mới đoán ${g.n} lần, chưa đủ để tự chấm độ đúng.`;
     default: return g.key;
   }
 }
@@ -72,6 +81,10 @@ export function questionText(q, reg) {
   if (q.kind === 'hard') return `Hạn "${q.title}" hôm nay là hạn cứng, hay có thể xin lùi một ngày? Câu trả lời đổi phương án được đề xuất.`;
   if (q.kind === 'estimate') return `"${q.title}" ${y} đoán mất bao lâu? Nó quyết định hôm nay có vừa hay không.`;
   if (q.kind === 'goal') return `"${q.title}" đã lâu chưa được đụng tới. Nó còn là ưu tiên của ${y} lúc này không?`;
+  if (q.kind === 'change') return `Từ ${fmtDay(q.since)}, sức làm của ${y} có vẻ đã ${q.factor < 1 ? 'giảm' : 'tăng'} khoảng ${Math.abs(Math.round((q.factor - 1) * 100))}%. Gần đây có điều gì thay đổi không? (Không bắt buộc trả lời.)`;
+  if (q.kind === 'goal-want') return `"${q.title}" chưa tiến triển. Nó còn quan trọng với ${y} lúc này không?`;
+  if (q.kind === 'goal-block') return `Có điều gì ngoài ${y} đang chặn "${q.title}" không (chờ người khác, thiếu công cụ, chưa đủ điều kiện)?`;
+  if (q.kind === 'aspiration') return `Trong vài tháng tới, ${y} muốn phát triển điều gì nhất? Thiên Cơ chỉ dùng câu trả lời này để đề xuất thử nghiệm nhỏ; ${y} sửa hoặc xóa được bất cứ lúc nào.`;
   return q.id;
 }
 
@@ -81,6 +94,7 @@ const OPT = {
   minimal: {doi: 'Ngày tối giản', menh: 'Tĩnh lộ · ngày tối giản'},
   keepAll: {doi: 'Giữ nguyên, chấp nhận làm thêm', menh: 'Cường lộ · giữ nguyên, làm quá sức'},
   room: {doi: 'Làm theo kế hoạch, dành chỗ cho mục tiêu', menh: 'Thuận lộ · thuận thế, nuôi mục tiêu'},
+  release: {doi: 'Bớt cam kết, giữ phần quan trọng', menh: 'Xả lộ · buông bớt để giữ cái chính'},
 };
 export const optionTitle = (o, reg) => OPT[o.strategy][reg];
 
@@ -94,6 +108,8 @@ export function optionSummary(o, cap, reg) {
   if (o.external) parts.push(`Cần ${y} nhắn người nhận để xin lùi hạn${o.conditional ? ' (chỉ khi hạn lùi được)' : ''}.`);
   if (o.snowball) parts.push(`Cảnh báo: ${o.snowball} việc chưa tìm được ngày trống trong 7 ngày tới.`);
   if (o.strategy === 'keepAll') parts.push(`Theo nhịp thật của ${y}, phần cuối danh sách nhiều khả năng không xong.`);
+  if (o.strategy === 'release') parts.push(`Đề xuất bớt ${o.releases.length} cam kết (giải phóng khoảng ${hours(o.freed)} trong tuần). ${T[reg].You} quyết từng việc; không gì tự xảy ra.`);
+  if (o.p != null) parts.push(`Khả năng xong trọn: khoảng ${Math.round(o.p * 100)}%.`);
   return parts.join(' ');
 }
 
@@ -105,6 +121,9 @@ export function decisionText(d, reg) {
     case 'defer': return `Dời · ${d.title} → ${fmtDay(d.toDay)}${d.noSlot ? ' (chưa có ngày trống)' : ''}`;
     case 'add-block': return `Thêm khối · ${d.title} · ${hours(d.minutes)}${d.when ? ' · buổi ' + d.when : ''}`;
     case 'negotiate': return `Xin lùi hạn · ${d.title} → ${fmtDay(d.toDay)}${d.conditional ? ' (nếu được)' : ''}`;
+    case 'release': return d.release === 'drop' ? `Buông · ${d.title} (bỏ khỏi danh sách nếu ${T[reg].you} đồng ý)`
+      : d.release === 'shrink' ? `Thu nhỏ · ${d.title} → bản đủ dùng ${hours(d.shrinkTo)} (thay vì ${hours(d.full)})`
+      : `Xin lùi hạn · ${d.title} → ${fmtDay(d.toDay)}${d.hard == null ? ' (nếu hạn lùi được)' : ''}`;
     default: return d.title;
   }
 }
@@ -123,3 +142,47 @@ export function hypothesisText(h, reg) {
 
 export const confidenceText = c => ({'thấp': 'thấp', 'vừa': 'vừa', 'cao': 'cao'})[c] ?? c;
 export {pct};
+
+// ---------- Tri Nhân Đồ ----------
+export const LAYER = {
+  circumstance: {doi: 'Hoàn cảnh', menh: 'Thời thế'},
+  tendency: {doi: 'Thiên hướng', menh: 'Thiên hướng'},
+  aspiration: {doi: 'Điều bạn muốn', menh: 'Chí hướng'},
+  diagnosis: {doi: 'Luận giải', menh: 'Luận giải'},
+  growth: {doi: 'Thử nghiệm nhỏ', menh: 'Khai lộ'},
+};
+const CAUSE = {'no-slot': 'không còn chỗ trong ngày', 'too-big': 'bước quá lớn', 'not-wanted': 'không còn quan trọng như trước', 'blocked': 'bị chặn bởi điều ngoài tầm tay'};
+export const causeText = c => CAUSE[c] ?? c;
+
+export function insightText(h, reg) {
+  const y = T[reg].you, Y = T[reg].You;
+  if (h.key === 'load-rhythm') return h.value === 'chronic' ? `${h.overDays} trong ${h.n} ngày gần nhất quá tải. Đây là nhịp, không phải một ngày xấu.`
+    : h.value === 'busy' ? `Tuần này bận: ${h.overDays} trong ${h.n} ngày quá tải.` : `Tuần này nhịp khá êm (${h.overDays}/${h.n} ngày quá tải).`;
+  if (h.key === 'capacity-change') return `Sức làm ${h.value === 'down' ? 'giảm' : 'tăng'} khoảng ${Math.abs(Math.round((h.factor - 1) * 100))}% từ ${fmtDay(h.since)}.${h.confirmed ? ` ${Y} đã xác nhận.` : ' Chưa rõ vì sao; Thiên Cơ không đoán.'}`;
+  if (h.key === 'returning') return `${Y} vừa trở lại sau quãng nghỉ.`;
+  if (h.key === 'deadline-style') return h.value === 'early'
+    ? `Khi được tự chọn, ${y} hay làm trước những việc còn xa hạn (${Math.round(h.share * 100)}% trong ${h.n} lần).`
+    : `Việc còn xa hạn thường chưa được bắt đầu cho tới sát hạn (${h.notStarted} lần đã xếp mà chưa bắt đầu).`;
+  if (h.key === 'free-choice') return h.signal === 'order'
+    ? `Trong ngày, việc ${h.value} thường được ${y} làm trước (${h.n} lần quan sát).`
+    : `Khi có thời gian dư, ${y} hay chọn việc ${h.value} (${Math.round(h.share * 100)}% số lần tự chọn).`;
+  if (h.key === 'stated') return `${Y} muốn phát triển: ${h.value}.` + (h.gap ? ` Hai tuần qua nó nhận dưới 10% thời gian.` : '');
+  if (h.key === 'possible') return `Có vẻ ${y} hay tìm tới ${h.value}. Đây có phải điều ${y} muốn phát triển không? (Chỉ là câu hỏi.)`;
+  return h.id;
+}
+
+export function diagnosisText(d, reg) {
+  const y = T[reg].you;
+  const order = Object.entries(d.posterior).sort((a, b) => b[1] - a[1]);
+  const lines = order.map(([c, p]) => `${causeText(c)}: ${Math.round(p * 100)}%${d.rejected.includes(c) ? ' (đã bị bác)' : ''}`);
+  const f = d.facts;
+  const facts = `Trong ${f.days} ngày: ${f.notPlanned} ngày không có chỗ trong kế hoạch, ${f.plannedFull} lần xếp bước đầy đủ (xong ${f.fullDone}), ${f.plannedSmall} lần xếp bước nhỏ (xong ${f.smallDone}), ${f.notStarted} lần đã xếp mà chưa bắt đầu.`;
+  return {facts, lines, verdict: d.settled ? `Khả năng lớn nhất: ${causeText(d.top)}.` : `Chưa đủ căn cứ để chọn một nguyên nhân.`,
+    treatment: d.treatment?.text ?? null};
+}
+
+export function experimentText(e, reg) {
+  const y = T[reg].you;
+  const what = e.goalId ? `bước ${e.action.minutes} phút cho mục tiêu, ${e.action.perWeek} lần/tuần` : `${e.action.minutes} phút ${e.field}, ${e.action.perWeek} buổi/tuần${e.action.part ? ', buổi ' + e.action.part : ''}`;
+  return `Thử ${e.days} ngày: ${what}. Dự đoán: ${e.prediction.text} ${e.stop}`;
+}

@@ -8,7 +8,7 @@ Phổ thông có đệm + bỏ việc dời ≥3 lần  23%   90%      57%   2  
 Thiên Cơ TN1                           30%   97%      49%   1   2      0      27%     —             70
 Thiên Cơ TN2                           70%   100%     28%   1   0      0      5%      0.18/0.28     69
    K4 ngày "bảy ngày tới vượt sức": 0 · có phương án giảm cam kết: 0 · câu hỏi tối đa/ngày: 2
-   K5 thiên hướng: 2/2 nhận ra · ["deadline-style=late (cao) đúng","free-choice=Học tập (cao) đúng"] · khát vọng khẳng định khi chưa xác nhận: 0
+   K5 thiên hướng: 2/2 nhận ra · ["deadline-style=late (cao) đúng","free-choice=Học tập (vừa) đúng"] · khát vọng khẳng định khi chưa xác nhận: 0
    K6 luận giải: []
 TN2 không học từ dấu vết               22%   97%      53%   1   2      0      27%     0.19/0.22     70
 TN2 không giảm cam kết                 68%   97%      18%   3   3      0      5%      0.18/0.28     71
@@ -36,7 +36,7 @@ Phổ thông có đệm + bỏ việc dời ≥3 lần  7%    95%      67%   16 
 Thiên Cơ TN1                           47%   95%      57%   16  1      0      26%     —             55
 Thiên Cơ TN2                           33%   95%      0%    18  1      0      15%     0.15/0.08     55
    K4 ngày "bảy ngày tới vượt sức": 0 · có phương án giảm cam kết: 0 · câu hỏi tối đa/ngày: 2
-   K5 thiên hướng: 1/1 nhận ra · ["free-choice=Tài chính (vừa) đúng"] · khát vọng khẳng định khi chưa xác nhận: 0
+   K5 thiên hướng: 0/1 nhận ra · [] · khát vọng khẳng định khi chưa xác nhận: 0
    K6 luận giải: ["g-skill: đoán not-wanted, thật not-wanted, hỏi 1"]
 TN2 không học từ dấu vết               11%   95%      0%    18  1      0      27%     0.13/0.07     55
 TN2 không giảm cam kết                 33%   95%      0%    18  1      0      15%     0.14/0.11     55

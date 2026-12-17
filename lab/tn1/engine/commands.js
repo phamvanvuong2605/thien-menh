@@ -19,7 +19,7 @@ export function compile(day, option) {
     if (d.action === 'add-block') commands.push({op: 'protect-block', goalId: d.goalId, day, minutes: d.minutes, when: d.when});
     if (d.action === 'negotiate') commands.push({op: 'negotiate', taskId: d.itemId, day, proposeDue: d.toDay, external: true});
     // TN2: giảm cam kết — chỉ ghi vào kế hoạch; người chơi tự thực hiện trên nền (xóa/sửa việc) sau khi đồng ý từng việc.
-    if (d.action === 'release') commands.push({op: 'release', taskId: d.itemId, day, kind: d.release, toDay: d.toDay ?? null, minutes: d.minutes ?? 0, external: d.external});
+    if (d.action === 'release') commands.push({op: 'release', taskId: d.itemId, day, kind: d.release, toDay: d.toDay ?? null, minutes: d.shrinkTo ?? 0, external: d.external});
   }
   const batchId = 'b-' + day + '-' + hash(option.id + JSON.stringify(commands));
   return {v: COMMAND_VERSION, batchId, day, optionId: option.id, commands};

@@ -32,7 +32,7 @@ export function focusGrant(holder, task, day, hour, minutes, key) {
 
 const find = (holder, title) => holder.state.tasks.find(t => t.title === title);
 
-export function build16h({truth = {'Công việc': 1.4, 'Học tập': 1.15}, seed = 7} = {}) {
+export function build16h({truth = {'Công việc': 1.4, 'Học tập': 1.15}, seed = 7, traces = false} = {}) {
   const r = rng(seed);
   const id = makeIds('t');
   const holder = {state: fresh()};
@@ -53,6 +53,8 @@ export function build16h({truth = {'Công việc': 1.4, 'Học tập': 1.15}, se
   let wi = 0;
   for (let d = start; d < TODAY; d = addDays(d, 1)) {
     const weekend = [0, 6].includes(weekday(d));
+    const doneToday = [];
+    let workedToday = 0;
     if (!weekend) {
       for (let k = 0; k < 2; k++) {
         const est = [60, 90, 120][Math.floor(r() * 3)];
@@ -62,6 +64,17 @@ export function build16h({truth = {'Công việc': 1.4, 'Học tập': 1.15}, se
         const actual = Math.round(est * truth['Công việc'] * Math.exp(r.normal() * 0.12) / 5) * 5;
         focusGrant(holder, t, d, 9 + k * 3, actual, t.id);
         hostStep(holder, {type: 'complete', id: t.id}, d, 10 + k * 3, id);
+        doneToday.push(t.id); workedToday += actual;
+      }
+      if (traces) {
+        // TN2: kế hoạch đã chọn hôm đó, và một việc làm dở tới khi hết sức (sức thật ~ 400 phút; lời tự báo ~ 480).
+        const title = 'Việc dở dang #' + d;
+        add({title, field: 'Công việc', period: 'once', minutes: 180, priority: 'Vừa'}, d);
+        const t = find(holder, title);
+        const capTrue = Math.round(400 * Math.exp(r.normal() * 0.08));
+        focusGrant(holder, t, d, 16, Math.max(15, capTrue - workedToday - 90), t.id + 'p');
+        ledger.plans[d] = {optionId: 'protect', decisions: [...doneToday, t.id].map(x => ({itemId: x, title: '', kind: 'flex', action: 'keep', minutes: 60}))};
+        hostStep(holder, {type: 'delete', id: t.id}, d, 23, id);
       }
       ledger = review(ledger, d, {capacity: Math.round((480 + r.normal() * 25) / 15) * 15, fit: 'quá nhiều'});
     }
@@ -108,4 +121,9 @@ export function buildNewcomer() {
 export function buildReturn() {
   const f = build16h();
   return {...f, day: addDays(TODAY, 12)};
+}
+
+// TN2: cùng ngày 16 giờ, nhưng có dấu vết kế hoạch từng ngày và việc làm dở (để thấy học từ dấu vết, tự tri, Tri Nhân Đồ).
+export function buildTraces() {
+  return build16h({traces: true});
 }
