@@ -172,7 +172,7 @@ export function buildOptions(ctx) {
     add(STRATEGIES.room);
   } else {
     add(STRATEGIES.protect);
-    const candidates = items.filter(it => it.kind === 'deadline' && it.due <= day && it.hard !== true);
+    const candidates = items.filter(it => it.kind !== 'fixed' && it.due && it.due <= day && it.hard !== true);
     let best = null;
     for (const c of candidates) {
       const raw = evaluate(decide({id: 'negotiate', negotiate: c}, ctx), ctx);

@@ -28,7 +28,9 @@ const usable = (ev, ledger, hypId) => {
 function estimateModel(evidence, ledger) {
   const rows = evidence.filter(e => e.type === 'actual' && e.estimate > 0 && e.actual > 0);
   const logs = rows.map(e => ({...e, lr: clamp(Math.log(e.actual / e.estimate), LOG_MIN, LOG_MAX)}));
-  const globalRows = logs.filter(e => usable(e, ledger, 'est:*'));
+  // Lĩnh vực có nhận định bị người chơi bác thì dữ liệu của nó cũng không được chảy vào nhịp chung.
+  const globalRows = logs.filter(e => usable(e, ledger, 'est:*') && ledger.hypotheses?.['est:' + e.field]?.status !== 'retracted' &&
+    !(ledger.hypotheses?.['est:' + e.field]?.since && e.day < ledger.hypotheses['est:' + e.field].since));
   const mu0 = Math.log(PRIOR.ratio);
   const gMu = (PRIOR.strength * mu0 + sum(globalRows, e => e.lr)) / (PRIOR.strength + globalRows.length);
   const byField = {};
@@ -61,7 +63,7 @@ function capacityModel(evidence, ledger) {
       .sort((a, b) => b.day.localeCompare(a.day)).slice(0, 12);
     if (!rows.length) continue;
     const sorted = rows.map(r => r.capacity).sort((a, b) => a - b);
-    const median = sorted[Math.floor(sorted.length / 2)];
+    const median = sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2;
     out[type] = {minutes: median, n: rows.length, evidence: rows.map(r => r.id), hyp: id,
       retracted: ledger.hypotheses?.[id]?.status === 'retracted'};
   }
@@ -165,7 +167,8 @@ function listHypotheses(model, ledger, goals) {
 // Dùng để chọn khoảng chừa (buffer) theo chính người chơi thay vì một hằng số.
 export const PRIOR_VAR = {capCV: 0.1, estSD: 0.3};
 function variabilityModel(evidence, ledger, capacity) {
-  const caps = evidence.filter(e => e.type === 'review' && e.capacity > 0 && !ledger.reviews?.[e.day]?.unusual);
+  const capOk = e => ['cap:weekday', 'cap:weekend'].every(id => ledger.hypotheses?.[id]?.status !== 'retracted' || dayType(e.day) !== id.slice(4));
+  const caps = evidence.filter(e => e.type === 'review' && e.capacity > 0 && !ledger.reviews?.[e.day]?.unusual && capOk(e));
   let capCV = PRIOR_VAR.capCV, capN = 0;
   for (const type of ['weekday', 'weekend']) {
     // Độ dao động tính quanh mức của chính thứ đó (nếu đã tách theo thứ), không quanh mức chung.

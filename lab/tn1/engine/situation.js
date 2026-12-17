@@ -8,7 +8,7 @@ export const DEFAULT_UNESTIMATED = 45;
 export const STARVE_DAYS = 2; // trọn một ngày (hôm qua) mục tiêu không nhận phút nào thì hôm nay giữ một khối nhỏ (người chơi tắt được)
 
 export function resolveCapacity(obs, ledger, model, day, {allowAsked = true} = {}) {
-  const asked = allowAsked ? ledger.answers?.[day]?.capacity : null;
+  const asked = allowAsked && ledger.permissions?.checkins !== false ? ledger.answers?.[day]?.capacity : null;
   if (asked) return {minutes: asked, basis: 'asked', evidence: ['answer:' + day + ':capacity']};
   const learned = capacityOn(model, day);
   const stated = obs.statedCapacity?.[dayType(day)];
@@ -22,7 +22,7 @@ export function resolveCapacity(obs, ledger, model, day, {allowAsked = true} = {
 
 function adjust(item, model, ledger, day) {
   if (item.kind === 'fixed') return {...item, adj: item.estimate, ratio: 1, basis: 'fixed'};
-  const own = ledger.answers?.[day]?.estimate?.[item.id];
+  const own = ledger.permissions?.checkins === false ? null : ledger.answers?.[day]?.estimate?.[item.id];
   if (own) return {...item, estimate: own, adj: own, ratio: 1, basis: 'answer'};
   if (!item.estimate) return {...item, adj: DEFAULT_UNESTIMATED, ratio: 1, basis: 'unestimated'};
   const r = ratioFor(model, item.field);
@@ -30,6 +30,7 @@ function adjust(item, model, ledger, day) {
 }
 
 function withAnswers(items, ledger, day) {
+  if (ledger.permissions?.checkins === false) return items;
   const hard = ledger.answers?.[day]?.hard ?? {};
   return items.map(it => Object.hasOwn(hard, it.id) ? {...it, hard: hard[it.id]} : it);
 }
@@ -46,7 +47,7 @@ export function read(obs, ledger) {
   const fixed = sum(items.filter(i => i.kind === 'fixed'), i => i.adj);
   const load = sum(items, i => i.adj);
   const rawLoad = sum(items, i => i.estimate ?? DEFAULT_UNESTIMATED);
-  const dueToday = items.filter(i => i.kind === 'deadline' && i.due <= day && !(daysSince(day, obs.lastActiveDay) >= 5 && obs.lastActiveDay && i.due < day));
+  const dueToday = items.filter(i => i.kind !== 'fixed' && i.due && i.due <= day && !(daysSince(day, obs.lastActiveDay) >= 5 && obs.lastActiveDay && i.due < day));
   const mustLoad = fixed + sum(dueToday, i => i.adj);
   const starvedGoals = goals.filter(g => daysSince(day, g.lastWorkedDay ?? g.created) >= STARVE_DAYS);
   const lastActive = obs.lastActiveDay;
@@ -72,7 +73,7 @@ export function read(obs, ledger) {
   const options = cap.minutes ? buildOptions(ctx) : [];
   const questions = chooseQuestions({ctx, obs, ledger, cap, dueToday, starvedGoals, options});
 
-  const judgment = judge({options, buffer, variability: v, day, cap, items, load, rawLoad, fixed, dueToday, mustLoad, state, flags, model, ledger, starvedGoals, goals});
+  const judgment = judge({permissions: ledger.permissions, options, buffer, variability: v, day, cap, items, load, rawLoad, fixed, dueToday, mustLoad, state, flags, model, ledger, starvedGoals, goals});
   return {day, state, buffer, capacity: cap, items, load, rawLoad, fixed, mustLoad, flags, model, judgment, options, questions, starvedGoals};
 }
 
@@ -119,7 +120,7 @@ function judge(s) {
   const grounds = [], unknowns = [];
   const itemEv = xs => xs.map(i => 'item:' + i.id);
   if (cap.minutes) grounds.push({key: 'load', load, cap: cap.minutes, gap: load - cap.minutes, capBasis: cap.basis, capN: cap.n,
-    evidence: [...itemEv(items), ...cap.evidence], sources: ['tasks', cap.basis === 'learned' ? 'checkins' : 'setting']});
+    evidence: [...itemEv(items), ...cap.evidence], sources: ['tasks', ['learned', 'asked'].includes(cap.basis) ? 'checkins' : 'setting']});
   else unknowns.push({key: 'capacity'});
   if (cap.basis === 'learned' && cap.stated && Math.abs(cap.stated - cap.minutes) / cap.minutes > 0.15)
     grounds.push({key: 'capacity-drift', stated: cap.stated, learned: cap.minutes, n: cap.n, evidence: cap.evidence, sources: ['checkins'], hyp: cap.hyp});
@@ -149,7 +150,7 @@ function judge(s) {
     grounds.push({key: 'goal-starved', goalId: g.id, title: g.title, since: g.lastWorkedDay ?? null,
       days: g.lastWorkedDay ? daysSince(s.day, g.lastWorkedDay) : null,
       displacement: d && !d.retracted && d.n >= 3 ? {rate: d.rate, n: d.n} : null,
-      evidence: ['goal:' + g.id, ...(d && !d.retracted ? d.evidence : [])], sources: ['tasks', 'completions'], hyp: d?.hyp});
+      evidence: ['goal:' + g.id, ...(d && !d.retracted ? d.evidence : [])], sources: ['tasks', ...(s.permissions?.completions !== false ? ['completions'] : []), ...(d && !d.retracted ? ['checkins'] : [])], hyp: d?.hyp});
   }
   for (const it of flags.chronic) grounds.push({key: 'chronic', itemId: it.id, title: it.title, count: it.deferCount,
     evidence: ['item:' + it.id], sources: ['thienco']});

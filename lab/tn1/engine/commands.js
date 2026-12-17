@@ -31,6 +31,7 @@ export function applyBatch(port, ledger, batch, decisions, reading = null) {
   const other = ledger.decisions.find(b => b.day === batch.day && !b.undone);
   if (other) throw Error('Hôm nay đã áp dụng một phương án. Hãy hoàn tác phương án đó trước khi chọn phương án khác.');
   const done = [];
+  const before = port.snapshot();
   try {
     for (const cmd of batch.commands) {
       const t = port.translate(cmd, port.snapshot());
@@ -39,7 +40,7 @@ export function applyBatch(port, ledger, batch, decisions, reading = null) {
       done.push({cmd, action: t.action, inverse: t.inverse});
     }
   } catch (error) {
-    for (const d of done.slice().reverse()) if (d.inverse) port.run(d.inverse);
+    port.restore(before);
     throw Error('Chưa áp dụng được phương án, mọi thay đổi đã được hoàn lại. Lý do: ' + error.message);
   }
   const l = structuredClone(ledger);
@@ -55,7 +56,14 @@ export function undoBatch(port, ledger, batchId) {
   const idx = ledger.decisions.findIndex(b => b.batchId === batchId && !b.undone);
   if (idx < 0) return {ledger, already: true};
   const record = ledger.decisions[idx];
-  for (const d of record.steps.slice().reverse()) if (d.inverse) port.run(d.inverse);
+  // Hoàn tác nguyên tử: lỗi ở một bước thì trả nền về như trước khi bấm hoàn tác, và báo lý do.
+  const before = port.snapshot();
+  try {
+    for (const d of record.steps.slice().reverse()) if (d.inverse) port.run(d.inverse);
+  } catch (error) {
+    port.restore(before);
+    throw Error('Chưa hoàn tác được, dữ liệu giữ nguyên. Lý do: ' + error.message);
+  }
   const l = structuredClone(ledger);
   l.decisions[idx].undone = true;
   if (l.plans[record.day]?.batchId === batchId) delete l.plans[record.day];

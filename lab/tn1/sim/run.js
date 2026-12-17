@@ -19,8 +19,9 @@ function knownLoadRaw(persona, day) {
   return sum(persona.fixed?.[weekday(day)] ?? [], f => f.minutes) + sum(persona.habits, h => h.estimate);
 }
 
-function planB({persona, day, today, board}, lookahead) {
-  const cap = persona.stated[dayType(day)];
+function planB({persona, day, today, board}, lookahead, pad = 1, buffer = 0) {
+  const cap = persona.stated[dayType(day)] * (1 - buffer);
+  const remainingRaw = it => Math.max(0, it.estimate - (it.doneRaw ?? 0)) * (it.kind === 'fixed' ? 1 : pad);
   const must = today.filter(i => i.kind === 'fixed' || isDue(i, day));
   const rest = today.filter(i => !must.includes(i)).sort(tmSort);
   let used = sum(must, remainingRaw);
@@ -36,14 +37,14 @@ function planB({persona, day, today, board}, lookahead) {
         const d = addDays(day, i);
         if (it.due && d > it.due) break;
         const load = knownLoadRaw(persona, d) + (board[d] ?? 0);
-        if (load + remainingRaw(it) <= persona.stated[dayType(d)]) { to = d; break; }
+        if (load * pad + remainingRaw(it) <= persona.stated[dayType(d)] * (1 - buffer)) { to = d; break; }
       }
       to ??= it.due && it.due > day ? it.due : addDays(day, 7);
     }
     board[to] = (board[to] ?? 0) + remainingRaw(it);
     defers.push({item: it, toDay: to});
   }
-  return {order: [...must, ...keep].map(item => ({item, raw: remainingRaw(item)})), defers};
+  return {order: [...must, ...keep].map(item => ({item, raw: Math.max(0, item.estimate - (item.doneRaw ?? 0))})), defers};
 }
 
 // ---------- Thiên Cơ TN1 ----------
@@ -69,7 +70,7 @@ function planC(ctx, variant) {
   // Người chơi mô phỏng trả lời câu hỏi (không phải lúc nào cũng trả lời).
   if (variant.ask) {
     for (const q of reading.questions) {
-      if (q.kind === 'capacity' && w.answerRoll < 0.6) ledger = answer(ledger, day, {capacity: Math.round(w.cap * (1 + (rand() - 0.5) * 0.1))});
+      if (q.kind === 'capacity' && w.answerRoll < 0.6) ledger = answer(ledger, day, {capacity: Math.max(30, Math.round(w.cap * (persona.reportBias ?? 1) * (1 + (rand() - 0.5) * 0.1)))});
       if (q.kind === 'hard' && rand() < 0.9) ledger = answer(ledger, day, {hard: {[q.itemId]: today.find(i => i.id === q.itemId).hardTruth}});
     }
     if (reading.questions.length) reading = read(obs, ledger);
@@ -86,7 +87,7 @@ function planC(ctx, variant) {
     if (d.action === 'negotiate') negotiated.push({item: it, toDay: d.toDay});
     if (d.action === 'add-block') {
       const g = persona.goals.find(x => x.id === d.goalId);
-      const block = {id: g.id + '-block@' + day, title: 'Khối mục tiêu', field: g.field, kind: 'goal-step', estimate: d.minutes / (reading.model ? 1.2 : 1),
+      const block = {id: g.id + '-block@' + day, title: 'Khối mục tiêu', field: g.field, kind: 'goal-step', estimate: d.minutes / (reading.model.estimate.global.ratio || 1),
         goalId: g.id, priority: 1, noise: 1, daily: true};
       order.push({item: block, raw: block.estimate});
     }
@@ -104,6 +105,7 @@ export const STRATEGIES = {
   A: {label: 'Thiên Mệnh hiện hành', plan: c => planA(c)},
   B1: {label: 'Phổ thông: đẩy sang mai', plan: c => planB(c, false)},
   B2: {label: 'Phổ thông: xếp theo sức chứa', plan: c => planB(c, true)},
+  B3: {label: 'Phổ thông có đệm (+25%, chừa 10%)', plan: c => planB(c, true, 1.25, 0.1)},
   C: {label: 'Thiên Cơ TN1', plan: c => planC(c, {learn: true, ask: true}), tn1: true, review: true},
   'C-nolearn': {label: 'TN1 không học (chỉ tiên nghiệm)', plan: c => planC(c, {learn: false, ask: true}), tn1: true},
   'C-noask': {label: 'TN1 không hỏi, không hồi chiếu', plan: c => planC(c, {learn: true, ask: false}), tn1: true},
@@ -125,6 +127,7 @@ export function runPersona(persona, key) {
     if (w.rest) { log.push({day, rest: true}); continue; }
     const scheduledTrue = sum(today.filter(it => it.kind === 'fixed' || it.daily || it.plannedDay === day || it.due === day),
       it => trueMinutes(persona, it, it.kind === 'fixed' ? it.estimate : remainingRaw(it)));
+    const deferredIn = sum(today.filter(it => it.plannedDay === day), it => trueMinutes(persona, it, remainingRaw(it)));
     const truthAll = sum(today, it => trueMinutes(persona, it, it.kind === 'fixed' ? it.estimate : remainingRaw(it)));
     const overloaded = truthAll > w.cap;
     const plan = strat.plan({persona, day, today, board, mem, w, rand});
@@ -184,7 +187,7 @@ export function runPersona(persona, key) {
     }
     for (const d of doneToday) if (d.partial && d.item.goalId) mem.goalLast[d.item.goalId] = day;
     if (strat.review && w.reviewRoll < 0.75) {
-      mem.ledger = review(mem.ledger, day, {capacity: Math.round(w.cap * (1 + (rand() - 0.5) * 0.1) / 15) * 15});
+      mem.ledger = review(mem.ledger, day, {capacity: Math.round(w.cap * (persona.reportBias ?? 1) * (1 + (rand() - 0.5) * 0.1) / 15) * 15});
       mem.evidence = mem.evidence.filter(e => e.id !== 'r:' + day);
       mem.evidence.push({id: 'r:' + day, type: 'review', day, capacity: mem.ledger.reviews[day].capacity});
     }
@@ -196,7 +199,7 @@ export function runPersona(persona, key) {
     mem.lastActive = day;
     const goalMinutes = {};
     for (const d of doneToday) if (d.item.goalId) goalMinutes[d.item.goalId] = (goalMinutes[d.item.goalId] ?? 0) + d.minutes;
-    log.push({day, cap: w.cap, truthAll, overloaded, scheduledOver: scheduledTrue > w.cap, planTrue, feasible: planTrue <= w.cap, goalMinutes,
+    log.push({day, cap: w.cap, truthAll, overloaded, scheduledOver: scheduledTrue > w.cap, causedOver: scheduledTrue > w.cap && scheduledTrue - deferredIn <= w.cap, planTrue, feasible: planTrue <= w.cap, goalMinutes,
       state: plan.reading?.state, option: plan.option?.id, questions: plan.reading?.questions?.length ?? 0,
       hardDue: today.filter(it => it.due === day && it.hardTruth && !it.negotiated).map(it => it.id),
       doneIds: doneToday.filter(d => d.complete).map(d => d.item.id),
@@ -220,6 +223,9 @@ export function metrics(run, persona) {
   const snow = landed.filter(d => overByDay.get(d.to)).length;
   const schedOver = new Map(days.map(d => [d.day, d.scheduledOver]));
   const snowCausal = landed.filter(d => schedOver.get(d.to)).length;
+  const caused = new Map(days.map(d => [d.day, d.causedOver]));
+  const near = run.deferrals.filter(d => overByDay.has(d.to) && (Date.parse(d.to) - Date.parse(d.from)) / 864e5 <= 3);
+  const snowContract = near.filter(d => caused.get(d.to)).length;
   // M4: chuỗi ngày dài nhất mục tiêu không nhận phút nào.
   const starve = {};
   for (const g of persona.goals) {
@@ -243,7 +249,8 @@ export function metrics(run, persona) {
     M2_hardOnTime: hardItems.length ? hardOnTime / hardItems.length : null, hardItems: hardItems.length,
     M2_selfDeferredHard: run.deferrals.filter(d => d.hard).length,
     M3_snowball: landed.length ? snow / landed.length : null,
-    M3b_snowballCausal: landed.length ? snowCausal / landed.length : null, deferrals: run.deferrals.length,
+    M3b_snowballCausal: landed.length ? snowCausal / landed.length : null,
+    M3c_contract: run.deferrals.length ? snowContract / run.deferrals.length : null, deferrals: run.deferrals.length,
     M4_maxStarve: Math.max(...Object.values(starve)), starve,
     M5_calibration: calib,
     maxQuestions: Math.max(0, ...days.map(d => d.questions ?? 0)),

@@ -102,7 +102,8 @@ export function observe(state, ledger, day) {
       evidence.push({id: 'o:' + d, type: 'overload-day', day: d, goalMinutes, source: 'checkins'});
     }
   }
-  const active = grantRows.map(g => g.day).filter(d => d < day).sort();
+  const permitted = [...taskGrants, ...focus, ...(p.completions ? grantRows.filter(g => g.type === 'milestone') : [])];
+  const active = permitted.map(g => g.day).filter(d => d < day).sort();
   return {day, items, upcoming, goals, evidence, lastActiveDay: active.at(-1) ?? null,
     statedCapacity: ledger.settings?.capacity ?? null, permissions: {...p}};
 }
@@ -111,21 +112,35 @@ export function observe(state, ledger, day) {
 export function thienMenhPort(holder, clock) {
   const hasRecords = (s, t) => Object.keys(s.grants).some(k => k.startsWith(t.id + ':') || k.startsWith('milestone:' + t.id + ':')) ||
     (s.journeyWork ?? []).some(r => r.links?.some(l => l.task === t.id));
+  // Mỗi thao tác chạy theo NGÀY của lệnh (không theo đồng hồ lúc bấm), để hoàn tác hôm sau vẫn trả đúng ngày cũ.
+  const at = (day, fallback) => day ? new Date(day + 'T09:00:00') : fallback();
   return {
     snapshot: () => holder.state,
-    run(action) { holder.state = applyHost(holder.state, action, clock()).state; },
+    restore(state) { holder.state = state; },
+    run(action) {
+      if (action.type === 'restore-start') {
+        // Hoàn tác chỉ trả lại đúng trường đã đổi, trên bản ghi HIỆN TẠI (giữ các sửa khác của người chơi).
+        const t = holder.state.tasks.find(x => x.id === action.id);
+        if (!t) throw Error('Việc đã bị xóa.');
+        if ((t.start ?? '') !== action.expect) throw Error('Người chơi đã tự đổi ngày bắt đầu của "' + t.title + '"; Thiên Cơ không ghi đè.');
+        holder.state = applyHost(holder.state, {type: 'edit', id: t.id, data: {...t, start: action.value}}, at(action.day, clock)).state;
+        return;
+      }
+      holder.state = applyHost(holder.state, action, at(action.day, clock)).state;
+    },
     translate(cmd, s) {
       const t = s.tasks.find(x => x.id === cmd.taskId);
       if (cmd.op === 'skip-today') {
         if (!t || !recurring(t)) return {planOnly: true, why: 'not-recurring'};
         if (t.skips?.includes(cmd.day)) return {planOnly: true, why: 'already-skipped'};
-        return {action: {type: 'skip', id: t.id}, inverse: {type: 'skip', id: t.id}};
+        return {action: {type: 'skip', id: t.id, day: cmd.day}, inverse: {type: 'skip', id: t.id, day: cmd.day}};
       }
       if (cmd.op === 'defer') {
         if (!t) return {planOnly: true, why: 'missing'};
         if (t.period !== 'once') return {planOnly: true, why: 'stays-available'};
         if ((t.progress ?? 0) > 0 || hasRecords(s, t)) return {planOnly: true, why: 'needs-plannedDay'};
-        return {action: {type: 'edit', id: t.id, data: {...t, start: cmd.toDay}}, inverse: {type: 'edit', id: t.id, data: {...t}}};
+        return {action: {type: 'edit', id: t.id, data: {...t, start: cmd.toDay}, day: cmd.day},
+          inverse: {type: 'restore-start', id: t.id, value: t.start ?? '', expect: cmd.toDay, day: cmd.day}};
       }
       return {planOnly: true, why: cmd.external ? 'external' : 'plan'};
     },

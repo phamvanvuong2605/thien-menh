@@ -13,10 +13,11 @@ import {groundText, headline, questionText} from '../engine/voice.js';
 
 const look = (f, ledger = f.ledger, day = f.day) => read(observe(f.holder.state, ledger, day), ledger);
 const rec = r => r.options.find(o => o.recommended);
-const traceable = (r, obs) => {
+const traceable = (r, obs, ledger) => {
   const ids = new Set([...obs.evidence.map(e => e.id), ...obs.items.map(i => 'item:' + i.id), ...obs.goals.map(g => 'goal:' + g.id),
-    ...Object.keys(r.capacity.evidence ?? {}).map(() => null)]);
-  return r.judgment.grounds.every(g => g.evidence.every(id => ids.has(id) || id.startsWith('answer:') || id.startsWith('setting:')));
+    ...Object.entries(ledger.answers).filter(([, a]) => a.capacity).map(([d]) => 'answer:' + d + ':capacity'),
+    ...(ledger.settings?.capacity ? ['setting:capacity:weekday', 'setting:capacity:weekend'] : [])]);
+  return r.judgment.grounds.every(g => g.evidence.every(id => ids.has(id)));
 };
 // So sánh ngữ nghĩa: bỏ nhật ký hoạt động (phải ghi cả áp dụng lẫn hoàn tác) và mảng `skips` rỗng
 // mà thao tác 'skip' của engine hiện hành để lại sau khi bật rồi tắt (không đổi ý nghĩa).
@@ -46,7 +47,9 @@ test('16 giờ: nhận ra quá tải, tách nguyên nhân, không tự hoãn vi�
   assert.ok(r.options.some(o => o.strategy === 'keepAll'), 'người chơi vẫn có quyền giữ nguyên');
   assert.ok(r.questions.length <= 2);
   assert.ok(r.questions.some(q => q.kind === 'hard'), 'hỏi hạn có lùi được không vì câu trả lời đổi phương án');
-  assert.ok(traceable(r, observe(f.holder.state, f.ledger, f.day)), 'mọi căn cứ truy được nguồn');
+  assert.ok(traceable(r, observe(f.holder.state, f.ledger, f.day), f.ledger), 'mọi căn cứ truy được nguồn');
+  const la = answer(f.ledger, f.day, {capacity: 600});
+  assert.ok(traceable(look(f, la), observe(f.holder.state, la, f.day), la));
   for (const reg of ['doi', 'menh']) {
     assert.ok(headline(r, reg).length > 40);
     for (const g of r.judgment.grounds) assert.ok(!groundText(g, reg).includes('undefined'), groundText(g, reg));
@@ -210,4 +213,53 @@ test('Tri Nhân Lục: xuất/nhập giữ nguyên; tệp hỏng bị từ chố
   const l = feedback(setCapacity(newLedger(), {weekday: 480, weekend: 240}), TODAY, {target: {type: 'hypothesis', id: 'est:*'}, reason: 'agree'});
   assert.deepEqual(importLedger(exportLedger(l)), l);
   assert.throws(() => importLedger('{"version":9}'));
+});
+
+test('Hoàn tác hôm sau: trả đúng ngày cũ, không bỏ qua nhầm ngày mới; giữ sửa đổi của người chơi', () => {
+  const f = build16h();
+  const r = look(f);
+  const option = rec(r);
+  const batch = compile(f.day, option);
+  const applied = applyBatch(thienMenhPort(f.holder, () => new Date(f.day + 'T09:00:00')), f.ledger, batch, option.decisions, r);
+  const deferred = option.decisions.find(d => d.action === 'defer' && f.holder.state.tasks.find(t => t.id === d.itemId)?.period === 'once');
+  const t = f.holder.state.tasks.find(x => x.id === deferred.itemId);
+  // Người chơi tự sửa tên và ghi chú việc đã dời.
+  const tomorrow = addDays(f.day, 1);
+  const port2 = thienMenhPort(f.holder, () => new Date(tomorrow + 'T09:00:00'));
+  port2.run({type: 'edit', id: t.id, data: {...t, title: t.title + ' (bản gọn)', notes: 'ghi chú của người chơi'}});
+  undoBatch(port2, applied.ledger, batch.batchId);
+  const after = f.holder.state.tasks.find(x => x.id === t.id);
+  assert.equal(after.title, t.title + ' (bản gọn)', 'giữ tên người chơi đã sửa');
+  assert.equal(after.notes, 'ghi chú của người chơi');
+  assert.equal(after.start, '', 'ngày bắt đầu trả về như cũ');
+  for (const h of f.holder.state.tasks.filter(x => x.period === 'daily')) assert.ok(!(h.skips ?? []).includes(tomorrow), 'không bỏ qua nhầm ' + h.title);
+  for (const h of f.holder.state.tasks.filter(x => x.period === 'daily')) assert.ok(!(h.skips ?? []).includes(f.day));
+});
+
+test('Hoàn tác không ghi đè khi người chơi đã tự đổi ngày; dữ liệu giữ nguyên', () => {
+  const f = build16h();
+  const r = look(f);
+  const option = rec(r);
+  const batch = compile(f.day, option);
+  const port = thienMenhPort(f.holder, () => new Date(f.day + 'T09:00:00'));
+  const {ledger} = applyBatch(port, f.ledger, batch, option.decisions, r);
+  const deferred = option.decisions.find(d => d.action === 'defer' && f.holder.state.tasks.find(t => t.id === d.itemId)?.period === 'once');
+  const t = f.holder.state.tasks.find(x => x.id === deferred.itemId);
+  port.run({type: 'edit', id: t.id, data: {...t, start: f.day}});
+  const snap = structuredClone(f.holder.state);
+  assert.throws(() => undoBatch(port, ledger, batch.batchId), /không ghi đè|giữ nguyên/);
+  assert.deepEqual(f.holder.state, snap);
+});
+
+test('Rút hết nguồn hoạt động: không suy ra ngày vắng mặt từ dữ liệu đã rút; rút tự nhìn lại thì bỏ cả câu trả lời', () => {
+  const f = build16h();
+  let l = f.ledger;
+  for (const k of ['completions', 'focus', 'hours', 'checkins']) l = setPermission(l, k, false);
+  const obs = observe(f.holder.state, l, addDays(TODAY, 12));
+  assert.equal(obs.lastActiveDay, null);
+  assert.ok(!read(obs, l).flags.returning);
+  const asked = setPermission(answer(f.ledger, f.day, {capacity: 700}), 'checkins', false);
+  assert.notEqual(look(f, asked).capacity.basis, 'asked');
+  const noComp = setPermission(f.ledger, 'completions', false);
+  assert.ok(look(f, noComp).judgment.grounds.every(g => !g.sources.includes('completions')));
 });
