@@ -68,9 +68,9 @@
     "M2_hardOnTime": 1,
     "hardItems": 42,
     "M2_selfDeferredHard": 0,
-    "M3_snowball": 0.36,
-    "M3b_snowballCausal": 0.08,
-    "deferrals": 26,
+    "M3_snowball": 0.3181818181818182,
+    "M3b_snowballCausal": 0,
+    "deferrals": 23,
     "M4_maxStarve": 1,
     "starve": {
      "g-lang": 1
@@ -180,42 +180,42 @@
    },
    "C": {
     "days": 35,
-    "overloadedDays": 23,
-    "M1_feasible": 0.6521739130434783,
+    "overloadedDays": 24,
+    "M1_feasible": 0.7083333333333334,
     "M2_hardOnTime": 1,
     "hardItems": 60,
     "M2_selfDeferredHard": 0,
-    "M3_snowball": 0.6842105263157895,
-    "M3b_snowballCausal": 0.08771929824561403,
-    "deferrals": 59,
+    "M3_snowball": 0.6851851851851852,
+    "M3b_snowballCausal": 0.05555555555555555,
+    "deferrals": 57,
     "M4_maxStarve": 2,
     "starve": {
      "g-cert": 2
     },
     "M5_calibration": {
      "Học tập": {
-      "learned": 0.789,
-      "truth": 0.75,
-      "err": 0.052,
-      "n": 22
-     },
-     "Công việc": {
-      "learned": 0.724,
+      "learned": 0.775,
       "truth": 0.75,
       "err": 0.034,
+      "n": 25
+     },
+     "Công việc": {
+      "learned": 0.728,
+      "truth": 0.75,
+      "err": 0.029,
       "n": 29
      },
      "Tài chính": {
-      "learned": 0.742,
+      "learned": 0.743,
       "truth": 0.75,
-      "err": 0.01,
-      "n": 25
+      "err": 0.009,
+      "n": 26
      },
      "Sức khỏe": {
-      "learned": 0.751,
+      "learned": 0.733,
       "truth": 0.75,
-      "err": 0.001,
-      "n": 11
+      "err": 0.022,
+      "n": 9
      }
     },
     "maxQuestions": 1,
