@@ -1,0 +1,87 @@
+
+P1 · Linh · nhân viên thiết kế, học cao học
+chiến lược                         ngày QT M1 khả thi M2 hạn cứng M3 h.đồng M3 rơi vào QT M4 bỏ đói việc xong tồn
+Thiên Mệnh hiện hành               26      0%         76% /29     — /0       —             1         64        7
+Phổ thông: đẩy sang mai            26      0%         100% /29    61% /18    100%          2         69        2
+Phổ thông: xếp theo sức chứa       26      0%         100% /29    64% /14    100%          2         69        2
+Phổ thông có đệm (+25%, chừa 10%)  26      19%        97% /29     49% /35    97%           2         69        2
+Thiên Cơ TN1                       20      25%        100% /29    68% /19    95%           1         71        0
+   M5 hiệu chỉnh: {"Công việc":{"learned":1.436,"truth":1.45,"err":0.01,"n":32},"Học tập":{"learned":1.15,"truth":1.15,"err":0,"n":33},"Tài chính":{"learned":1.209,"truth":1.25,"err":0.033,"n":11},"Sức khỏe":{"learned":1.25,"truth":1.25,"err":0,"n":15}}  câu hỏi tối đa/ngày: 1
+TN1 không học (chỉ tiên nghiệm)    20      20%        97% /29     59% /22    91%           1         71        0
+TN1 không hỏi, không hồi chiếu     21      38%        100% /29    52% /21    95%           1         71        0
+
+P2 · Minh · sinh viên mùa thi
+chiến lược                         ngày QT M1 khả thi M2 hạn cứng M3 h.đồng M3 rơi vào QT M4 bỏ đói việc xong tồn
+Thiên Mệnh hiện hành               34      0%         76% /38     — /0       —             6         56        7
+Phổ thông: đẩy sang mai            34      0%         100% /38    60% /30    100%          6         59        4
+Phổ thông: xếp theo sức chứa       34      0%         100% /38    60% /30    100%          6         59        4
+Phổ thông có đệm (+25%, chừa 10%)  34      21%        100% /38    67% /51    98%           6         59        4
+Thiên Cơ TN1                       29      48%        100% /38    54% /56    94%           2         60        3
+   M5 hiệu chỉnh: {"Học tập":{"learned":1.635,"truth":1.6,"err":0.022,"n":31},"Quan hệ xã hội":{"learned":1.22,"truth":1.2,"err":0.017,"n":14},"Sức khỏe":{"learned":1.185,"truth":1.2,"err":0.013,"n":8}}  câu hỏi tối đa/ngày: 1
+TN1 không học (chỉ tiên nghiệm)    29      41%        100% /38    57% /47    98%           1         59        4
+TN1 không hỏi, không hồi chiếu     29      52%        100% /38    59% /56    94%           3         62        1
+
+P3 · Hà · làm bán thời gian, chăm con nhỏ
+chiến lược                         ngày QT M1 khả thi M2 hạn cứng M3 h.đồng M3 rơi vào QT M4 bỏ đói việc xong tồn
+Thiên Mệnh hiện hành               16      0%         90% /20     — /0       —             1         53        2
+Phổ thông: đẩy sang mai            16      0%         95% /20     100% /1    100%          2         55        0
+Phổ thông: xếp theo sức chứa       16      0%         95% /20     100% /1    100%          2         55        0
+Phổ thông có đệm (+25%, chừa 10%)  16      6%         95% /20     67% /3     67%           2         55        0
+Thiên Cơ TN1                       16      19%        95% /20     56% /9     89%           1         55        0
+   M5 hiệu chỉnh: {"Quan hệ xã hội":{"learned":1.565,"truth":1.5,"err":0.043,"n":31},"Học tập":{"learned":1.367,"truth":1.3,"err":0.051,"n":16},"Công việc":{"learned":1.234,"truth":1.2,"err":0.028,"n":8},"Tài chính":{"learned":1.353,"truth":1.3,"err":0.041,"n":9}}  câu hỏi tối đa/ngày: 1
+TN1 không học (chỉ tiên nghiệm)    15      7%         95% /20     80% /5     80%           1         55        0
+TN1 không hỏi, không hồi chiếu     16      19%        95% /20     63% /8     88%           1         55        0
+
+P4 · Quân · ước lượng chính xác
+chiến lược                         ngày QT M1 khả thi M2 hạn cứng M3 h.đồng M3 rơi vào QT M4 bỏ đói việc xong tồn
+Thiên Mệnh hiện hành               0       —          100% /41    — /0       —             0         77        0
+Phổ thông: đẩy sang mai            0       —          100% /41    0% /1      0%            0         77        0
+Phổ thông: xếp theo sức chứa       0       —          100% /41    0% /1      0%            0         77        0
+Phổ thông có đệm (+25%, chừa 10%)  0       —          100% /41    0% /10     0%            1         77        0
+Thiên Cơ TN1                       0       —          100% /41    0% /4      0%            1         77        0
+   M5 hiệu chỉnh: {"Công việc":{"learned":1.024,"truth":1,"err":0.024,"n":25},"Sức khỏe":{"learned":0.986,"truth":1,"err":0.014,"n":23},"Học tập":{"learned":1.012,"truth":1,"err":0.012,"n":44}}  câu hỏi tối đa/ngày: 1
+TN1 không học (chỉ tiên nghiệm)    0       —          100% /41    0% /15     0%            1         77        0
+TN1 không hỏi, không hồi chiếu     0       —          100% /41    0% /4      0%            1         77        0
+
+P5 · Trang · việc nhỏ luôn bị đánh giá thấp (lệch cộng)
+chiến lược                         ngày QT M1 khả thi M2 hạn cứng M3 h.đồng M3 rơi vào QT M4 bỏ đói việc xong tồn
+Thiên Mệnh hiện hành               14      0%         88% /42     — /0       —             0         112       1
+Phổ thông: đẩy sang mai            13      0%         100% /42    — /0       —             0         112       1
+Phổ thông: xếp theo sức chứa       13      0%         100% /42    — /0       —             0         112       1
+Phổ thông có đệm (+25%, chừa 10%)  13      0%         100% /42    — /0       —             0         112       1
+Thiên Cơ TN1                       10      60%        100% /42    0% /10     22%           1         112       1
+TN1 không học (chỉ tiên nghiệm)    11      0%         100% /42    — /0       —             0         113       0
+TN1 không hỏi, không hồi chiếu     11      55%        100% /42    0% /11     40%           1         112       1
+
+P6 · Sơn · ước lượng bi quan, sức làm đổi theo thứ
+chiến lược                         ngày QT M1 khả thi M2 hạn cứng M3 h.đồng M3 rơi vào QT M4 bỏ đói việc xong tồn
+Thiên Mệnh hiện hành               32      0%         88% /60     — /0       —             2         98        4
+Phổ thông: đẩy sang mai            29      72%        100% /60    33% /75    84%           2         100       2
+Phổ thông: xếp theo sức chứa       27      74%        97% /60     22% /64    77%           2         99        3
+Phổ thông có đệm (+25%, chừa 10%)  24      96%        98% /60     4% /70     77%           4         99        3
+Thiên Cơ TN1                       25      68%        100% /60    6% /63     67%           3         100       2
+   M5 hiệu chỉnh: {"Học tập":{"learned":0.767,"truth":0.75,"err":0.022,"n":29},"Công việc":{"learned":0.726,"truth":0.75,"err":0.032,"n":27},"Tài chính":{"learned":0.736,"truth":0.75,"err":0.019,"n":25},"Sức khỏe":{"learned":0.736,"truth":0.75,"err":0.018,"n":10}}  câu hỏi tối đa/ngày: 1
+TN1 không học (chỉ tiên nghiệm)    24      88%        100% /60    12% /91    76%           3         98        4
+TN1 không hỏi, không hồi chiếu     28      61%        100% /60    14% /57    89%           1         101       1
+
+P7 · Vy · đổi việc giữa chừng, sức làm tụt 30% từ ngày 18
+chiến lược                         ngày QT M1 khả thi M2 hạn cứng M3 h.đồng M3 rơi vào QT M4 bỏ đói việc xong tồn
+Thiên Mệnh hiện hành               35      0%         83% /40     — /0       —             1         69        18
+Phổ thông: đẩy sang mai            32      0%         100% /40    42% /85    100%          1         78        9
+Phổ thông: xếp theo sức chứa       32      0%         100% /40    43% /76    100%          1         78        9
+Phổ thông có đệm (+25%, chừa 10%)  31      23%        100% /40    60% /87    99%           1         78        9
+Thiên Cơ TN1                       29      55%        100% /40    60% /50    100%          1         87        0
+   M5 hiệu chỉnh: {"Công việc":{"learned":1.276,"truth":1.3,"err":0.018,"n":32},"Sức khỏe":{"learned":1.173,"truth":1.2,"err":0.022,"n":7},"Học tập":{"learned":1.427,"truth":1.5,"err":0.049,"n":31},"Tài chính":{"learned":1.233,"truth":1.2,"err":0.027,"n":14},"Tinh thần":{"learned":1.195,"truth":1.2,"err":0.004,"n":12}}  câu hỏi tối đa/ngày: 1
+TN1 không học (chỉ tiên nghiệm)    29      59%        100% /40    55% /40    100%          1         87        0
+TN1 không hỏi, không hồi chiếu     29      28%        100% /40    34% /29    100%          2         87        0
+
+P8 · Khoa · lạc quan, thứ Hai–Ba dồi dào, thứ Năm–Sáu cạn
+chiến lược                         ngày QT M1 khả thi M2 hạn cứng M3 h.đồng M3 rơi vào QT M4 bỏ đói việc xong tồn
+Thiên Mệnh hiện hành               30      0%         73% /56     — /0       —             6         73        20
+Phổ thông: đẩy sang mai            30      0%         66% /56     70% /141   100%          11        80        13
+Phổ thông: xếp theo sức chứa       30      0%         66% /56     66% /98    100%          11        80        13
+Phổ thông có đệm (+25%, chừa 10%)  30      27%        66% /56     52% /86    99%           13        80        13
+Thiên Cơ TN1                       29      14%        70% /56     18% /91    98%           5         79        14
+   M5 hiệu chỉnh: {"Tài chính":{"learned":1.342,"truth":1.35,"err":0.006,"n":24},"Công việc":{"learned":1.309,"truth":1.35,"err":0.03,"n":21},"Sức khỏe":{"learned":1.261,"truth":1.35,"err":0.066,"n":8},"Quan hệ xã hội":{"learned":1.318,"truth":1.35,"err":0.024,"n":13}}  câu hỏi tối đa/ngày: 2
+TN1 không học (chỉ tiên nghiệm)    29      17%        77% /56     21% /95    98%           4         77        16
+TN1 không hỏi, không hồi chiếu     31      23%        70% /56     22% /93    99%           5         77        16

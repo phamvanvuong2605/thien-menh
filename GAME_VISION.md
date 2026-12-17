@@ -247,7 +247,7 @@ Thiên Mệnh kết hợp hai kiểu chiêm nghiệm: người chơi tự nhìn 
 **Nhật ký và nội dung riêng tư**
 
 - Nhật ký cá nhân thuộc về người chơi. Game **tuyệt đối không** đọc, đánh giá hoặc suy diễn nội dung nhật ký.
-- Thiên Mệnh không tự nhận mình hiểu người chơi hơn chính họ. Game tạo không gian, câu chuyện và câu hỏi để người chơi tự khám phá bản thân.
+- Thiên Cơ không coi nhận định của mình là chân lý về người chơi. Mọi hiểu biết là giả thuyết có căn cứ, người chơi xem, phản biện, sửa hoặc xóa được (xem *Nhận thức của Thiên Cơ* bên dưới).
 
 **Quyền im lặng**
 
@@ -258,12 +258,15 @@ Thiên Mệnh kết hợp hai kiểu chiêm nghiệm: người chơi tự nhìn 
 - Người chơi có quyền xem, xóa và xuất dữ liệu của mình, gồm cả từng lời đã khắc.
 - Không đưa mục tiêu, lời khắc hay nhật ký cá nhân của người chơi lên GitHub hoặc chia sẻ mặc định.
 
-**Giới hạn cá nhân hóa**
+**Nhận thức của Thiên Cơ** *(mở rộng ngày 17/12/2026, chủ dự án duyệt; thay cho mục "Giới hạn cá nhân hóa" cũ)*
 
-- Game có thể nhận biết **nhịp hành trình** qua dữ liệu hoạt động cần thiết mà người chơi đã chủ động ghi nhận: mục tiêu đã tạo hoặc hoàn thành, phiên tập trung đã xác nhận, lựa chọn trong game, thời điểm quay lại.
-- Game **không suy diễn cảm xúc, động cơ hay suy nghĩ** từ dữ liệu đó. Ví dụ, game có thể biết người chơi vắng mặt mười bốn ngày, nhưng không kết luận họ đã chán nản, lười biếng hay gặp khó khăn.
-- Phản hồi của thế giới dựa trên **điều đã xảy ra**, không dựa trên phỏng đoán về **con người** của người chơi.
-- Chỉ sử dụng dữ liệu hoạt động thực sự cần thiết và phù hợp với mục đích đã xác định. Không mở rộng thu thập dữ liệu cá nhân không cần thiết.
+- Thiên Cơ **được hình thành nhận định** về con người, hoàn cảnh, thiên hướng, khát vọng và khả năng phát triển của người chơi, từ **dữ liệu người chơi cho phép** và điều người chơi tự nói.
+- Mỗi nhận định là một **giả thuyết**: có căn cứ trỏ tới dữ liệu cụ thể, có độ tin, có điều kiện để bị bác (dự đoán kiểm chứng được), và có trạng thái do người chơi kiểm soát (xác nhận, bác, "tôi đã thay đổi", quên). Thiên Cơ không trình bày nhận định như chân lý bất biến, và không coi dự báo là định mệnh chắc chắn.
+- **Khát vọng** của người chơi do người chơi xác nhận. Thiên Cơ có thể nêu một khả năng ("có vẻ…") và hỏi, nhưng không tuyên bố thay người chơi họ muốn gì.
+- Với **cảm xúc, động cơ, sức khỏe**: Thiên Cơ không chẩn đoán. Khi những điều này có thể là nguyên nhân, Thiên Cơ hỏi, hoặc nêu như một khả năng để người chơi tự xác nhận; không đưa vào lời phán xét. Ví dụ, game biết người chơi vắng mặt mười bốn ngày, nhưng không kết luận họ chán nản hay lười biếng.
+- Thiên Cơ phải **biết giới hạn của chính mình**: nói rõ khi dữ liệu mỏng, khi cách giúp hiện tại không còn đủ, và theo dõi chính độ đúng của các dự đoán đã đưa ra.
+- Sự giúp đỡ cần thiết **không bị khóa sau truyện, kỳ ngộ hay nghi thức**. Thay đổi dữ liệu và kế hoạch quan trọng chỉ diễn ra khi người chơi chọn, và hoàn tác được.
+- Chỉ dùng dữ liệu cần cho mục đích đã nói. Không đọc nhật ký cá nhân, không đưa dữ liệu ra ngoài máy khi người chơi chưa cho phép.
 
 ## 8. Bốn câu hỏi suy xét tính năng mới
 

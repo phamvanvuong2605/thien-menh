@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi" data-reg="menh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thiên Cơ · Tri Nhân Kiến Mệnh — Nguyên mẫu TN2</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <strong data-t="brand">Thiên Cơ · Tri Nhân Kiến Mệnh</strong>
+      <span class="sim-tag">Nguyên mẫu nghiên cứu · chạy trên máy, không gửi dữ liệu đi đâu · không chạm bản lưu thật</span>
+    </div>
+    <div class="controls">
+      <label>Tình huống
+        <select id="scenario">
+          <option value="traces">Ngày 16 giờ, có 3 tuần dấu vết (TN2)</option>
+          <option value="16h">Một ngày 16 giờ việc (Linh)</option>
+          <option value="newcomer">Người mới, chưa có dữ liệu</option>
+          <option value="return">Trở lại sau 12 ngày vắng</option>
+          <option value="mine" disabled>Dữ liệu của tôi (bản sao)</option>
+        </select>
+      </label>
+      <div class="reg" role="group" aria-label="Phiên bản Thiên Cơ">
+        <button type="button" data-engine="tn1">TN1</button>
+        <button type="button" data-engine="tn2">TN2</button>
+      </div>
+      <div class="reg" role="group" aria-label="Giọng trình bày">
+        <button type="button" data-reg="doi">Đời thường</button>
+        <button type="button" data-reg="menh">Thiên Mệnh</button>
+      </div>
+      <label class="file">Nạp bản sao lưu của tôi<input type="file" id="import" accept="application/json,.json"></label>
+      <button type="button" id="reset" class="quiet">Bắt đầu lại</button>
+    </div>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

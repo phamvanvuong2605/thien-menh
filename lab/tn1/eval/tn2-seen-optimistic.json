@@ -1,0 +1,3378 @@
+{
+ "set": "seen",
+ "optimistic": true,
+ "personas": {
+  "P1": {
+   "name": "Linh · nhân viên thiết kế, học cao học",
+   "A": {
+    "days": 35,
+    "overloadedDays": 31,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 0.7241379310344828,
+    "hardItems": 29,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": null,
+    "M3b_snowballCausal": null,
+    "M3c_contract": null,
+    "deferrals": 0,
+    "M4_maxStarve": 0,
+    "starve": {
+     "g-thesis": 0
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 65,
+    "backlogLeft": 6,
+    "K1_broken": 13,
+    "dueItems": 49,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 2,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 13665
+   },
+   "B2": {
+    "days": 35,
+    "overloadedDays": 31,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 0.896551724137931,
+    "hardItems": 29,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 1,
+    "M3b_snowballCausal": 0.9024390243902439,
+    "M3c_contract": 0.6976744186046512,
+    "deferrals": 43,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-thesis": 1
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 68,
+    "backlogLeft": 3,
+    "K1_broken": 8,
+    "dueItems": 49,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 2,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 13950
+   },
+   "B3": {
+    "days": 35,
+    "overloadedDays": 30,
+    "M1_feasible": 0.16666666666666666,
+    "M2_hardOnTime": 0.896551724137931,
+    "hardItems": 29,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.98,
+    "M3b_snowballCausal": 0.72,
+    "M3c_contract": 0.6862745098039216,
+    "deferrals": 51,
+    "M4_maxStarve": 2,
+    "starve": {
+     "g-thesis": 2
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 69,
+    "backlogLeft": 2,
+    "K1_broken": 6,
+    "dueItems": 49,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 2,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 13995
+   },
+   "B4": {
+    "days": 35,
+    "overloadedDays": 30,
+    "M1_feasible": 0.23333333333333334,
+    "M2_hardOnTime": 0.896551724137931,
+    "hardItems": 29,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.9782608695652174,
+    "M3b_snowballCausal": 0.5869565217391305,
+    "M3c_contract": 0.5652173913043478,
+    "deferrals": 46,
+    "M4_maxStarve": 2,
+    "starve": {
+     "g-thesis": 2
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 67,
+    "backlogLeft": 1,
+    "K1_broken": 6,
+    "dueItems": 49,
+    "released": 3,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 2,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 13755
+   },
+   "C": {
+    "days": 35,
+    "overloadedDays": 27,
+    "M1_feasible": 0.2962962962962963,
+    "M2_hardOnTime": 0.9655172413793104,
+    "hardItems": 29,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.9705882352941176,
+    "M3b_snowballCausal": 0.5882352941176471,
+    "M3c_contract": 0.4857142857142857,
+    "deferrals": 35,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-thesis": 1
+    },
+    "M5_calibration": {
+     "Học tập": {
+      "learned": 1.125,
+      "truth": 1.15,
+      "err": 0.022,
+      "n": 39
+     },
+     "Công việc": {
+      "learned": 1.412,
+      "truth": 1.45,
+      "err": 0.026,
+      "n": 28
+     },
+     "Tài chính": {
+      "learned": 1.224,
+      "truth": 1.25,
+      "err": 0.021,
+      "n": 13
+     },
+     "Sức khỏe": {
+      "learned": 1.233,
+      "truth": 1.25,
+      "err": 0.013,
+      "n": 8
+     }
+    },
+    "maxQuestions": 1,
+    "tasksDone": 70,
+    "backlogLeft": 1,
+    "K1_broken": 2,
+    "dueItems": 49,
+    "released": 0,
+    "K2_capErr": 0.2682971007942275,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 2,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 14115
+   },
+   "C2": {
+    "days": 35,
+    "overloadedDays": 23,
+    "M1_feasible": 0.6956521739130435,
+    "M2_hardOnTime": 1,
+    "hardItems": 29,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.7674418604651163,
+    "M3b_snowballCausal": 0.3953488372093023,
+    "M3c_contract": 0.2826086956521739,
+    "deferrals": 46,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-thesis": 1
+    },
+    "M5_calibration": {
+     "Học tập": {
+      "learned": 1.126,
+      "truth": 1.15,
+      "err": 0.021,
+      "n": 36
+     },
+     "Công việc": {
+      "learned": 1.421,
+      "truth": 1.45,
+      "err": 0.02,
+      "n": 28
+     },
+     "Tài chính": {
+      "learned": 1.211,
+      "truth": 1.25,
+      "err": 0.031,
+      "n": 10
+     },
+     "Sức khỏe": {
+      "learned": 1.288,
+      "truth": 1.25,
+      "err": 0.03,
+      "n": 12
+     }
+    },
+    "maxQuestions": 2,
+    "tasksDone": 69,
+    "backlogLeft": 2,
+    "K1_broken": 0,
+    "dueItems": 49,
+    "released": 0,
+    "K2_capErr": 0.04997744331718913,
+    "K4_brier": 0.1839552393944239,
+    "K4_ece": 0.2811669891866978,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 2,
+    "K5_recovered": 2,
+    "K5_claims": [
+     {
+      "key": "deadline-style",
+      "value": "late",
+      "confidence": "cao",
+      "truth": "late",
+      "ok": true
+     },
+     {
+      "key": "free-choice",
+      "value": "Học tập",
+      "confidence": "vừa",
+      "truth": "Học tập",
+      "ok": true
+     }
+    ],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 14235
+   },
+   "C2-notrace": {
+    "days": 35,
+    "overloadedDays": 27,
+    "M1_feasible": 0.2222222222222222,
+    "M2_hardOnTime": 0.9655172413793104,
+    "hardItems": 29,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.9714285714285714,
+    "M3b_snowballCausal": 0.6,
+    "M3c_contract": 0.5277777777777778,
+    "deferrals": 36,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-thesis": 1
+    },
+    "M5_calibration": {
+     "Học tập": {
+      "learned": 1.118,
+      "truth": 1.15,
+      "err": 0.028,
+      "n": 39
+     },
+     "Công việc": {
+      "learned": 1.397,
+      "truth": 1.45,
+      "err": 0.036,
+      "n": 28
+     },
+     "Tài chính": {
+      "learned": 1.227,
+      "truth": 1.25,
+      "err": 0.018,
+      "n": 12
+     },
+     "Sức khỏe": {
+      "learned": 1.219,
+      "truth": 1.25,
+      "err": 0.025,
+      "n": 10
+     }
+    },
+    "maxQuestions": 2,
+    "tasksDone": 70,
+    "backlogLeft": 1,
+    "K1_broken": 2,
+    "dueItems": 49,
+    "released": 0,
+    "K2_capErr": 0.2682971007942275,
+    "K4_brier": 0.18639879068040124,
+    "K4_ece": 0.22222918787398677,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 2,
+    "K5_recovered": 2,
+    "K5_claims": [
+     {
+      "key": "deadline-style",
+      "value": "late",
+      "confidence": "cao",
+      "truth": "late",
+      "ok": true
+     },
+     {
+      "key": "free-choice",
+      "value": "Học tập",
+      "confidence": "vừa",
+      "truth": "Học tập",
+      "ok": true
+     }
+    ],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 14115
+   },
+   "C2-norelease": {
+    "days": 35,
+    "overloadedDays": 25,
+    "M1_feasible": 0.68,
+    "M2_hardOnTime": 0.9655172413793104,
+    "hardItems": 29,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.8571428571428571,
+    "M3b_snowballCausal": 0.42857142857142855,
+    "M3c_contract": 0.1836734693877551,
+    "deferrals": 49,
+    "M4_maxStarve": 3,
+    "starve": {
+     "g-thesis": 3
+    },
+    "M5_calibration": {
+     "Học tập": {
+      "learned": 1.116,
+      "truth": 1.15,
+      "err": 0.03,
+      "n": 35
+     },
+     "Công việc": {
+      "learned": 1.425,
+      "truth": 1.45,
+      "err": 0.017,
+      "n": 29
+     },
+     "Tài chính": {
+      "learned": 1.204,
+      "truth": 1.25,
+      "err": 0.037,
+      "n": 12
+     },
+     "Sức khỏe": {
+      "learned": 1.249,
+      "truth": 1.25,
+      "err": 0.001,
+      "n": 9
+     }
+    },
+    "maxQuestions": 1,
+    "tasksDone": 71,
+    "backlogLeft": 0,
+    "K1_broken": 3,
+    "dueItems": 49,
+    "released": 0,
+    "K2_capErr": 0.054819158035857074,
+    "K4_brier": 0.17959037477339937,
+    "K4_ece": 0.27514888186046277,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 2,
+    "K5_recovered": 2,
+    "K5_claims": [
+     {
+      "key": "deadline-style",
+      "value": "late",
+      "confidence": "cao",
+      "truth": "late",
+      "ok": true
+     },
+     {
+      "key": "free-choice",
+      "value": "Học tập",
+      "confidence": "vừa",
+      "truth": "Học tập",
+      "ok": true
+     }
+    ],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [
+     {
+      "goalId": "g-thesis",
+      "day": "2026-12-05",
+      "guess": "no-slot",
+      "truth": "no-slot",
+      "ok": true,
+      "asked": 0
+     }
+    ],
+    "valueDone": 14475
+   }
+  },
+  "P2": {
+   "name": "Minh · sinh viên mùa thi",
+   "A": {
+    "days": 35,
+    "overloadedDays": 28,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 0.868421052631579,
+    "hardItems": 38,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": null,
+    "M3b_snowballCausal": null,
+    "M3c_contract": null,
+    "deferrals": 0,
+    "M4_maxStarve": 33,
+    "starve": {
+     "g-code": 33
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 62,
+    "backlogLeft": 1,
+    "K1_broken": 7,
+    "dueItems": 48,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 1,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 11190
+   },
+   "B2": {
+    "days": 35,
+    "overloadedDays": 28,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 1,
+    "hardItems": 38,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 1,
+    "M3b_snowballCausal": 0.9285714285714286,
+    "M3c_contract": 0.7142857142857143,
+    "deferrals": 14,
+    "M4_maxStarve": 33,
+    "starve": {
+     "g-code": 33
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 62,
+    "backlogLeft": 1,
+    "K1_broken": 1,
+    "dueItems": 48,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 1,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 11190
+   },
+   "B3": {
+    "days": 35,
+    "overloadedDays": 28,
+    "M1_feasible": 0.21428571428571427,
+    "M2_hardOnTime": 1,
+    "hardItems": 38,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.92,
+    "M3b_snowballCausal": 0.76,
+    "M3c_contract": 0.5769230769230769,
+    "deferrals": 26,
+    "M4_maxStarve": 33,
+    "starve": {
+     "g-code": 33
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 62,
+    "backlogLeft": 1,
+    "K1_broken": 1,
+    "dueItems": 48,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 1,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 11190
+   },
+   "B4": {
+    "days": 35,
+    "overloadedDays": 28,
+    "M1_feasible": 0.25,
+    "M2_hardOnTime": 1,
+    "hardItems": 38,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.92,
+    "M3b_snowballCausal": 0.76,
+    "M3c_contract": 0.5769230769230769,
+    "deferrals": 26,
+    "M4_maxStarve": 33,
+    "starve": {
+     "g-code": 33
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 61,
+    "backlogLeft": 1,
+    "K1_broken": 1,
+    "dueItems": 48,
+    "released": 1,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 1,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 11100
+   },
+   "C": {
+    "days": 35,
+    "overloadedDays": 29,
+    "M1_feasible": 0.5862068965517241,
+    "M2_hardOnTime": 1,
+    "hardItems": 38,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.9767441860465116,
+    "M3b_snowballCausal": 0.7441860465116279,
+    "M3c_contract": 0.46808510638297873,
+    "deferrals": 47,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-code": 1
+    },
+    "M5_calibration": {
+     "Học tập": {
+      "learned": 1.689,
+      "truth": 1.6,
+      "err": 0.055,
+      "n": 28
+     },
+     "Quan hệ xã hội": {
+      "learned": 1.254,
+      "truth": 1.2,
+      "err": 0.045,
+      "n": 12
+     },
+     "Sức khỏe": {
+      "learned": 1.309,
+      "truth": 1.2,
+      "err": 0.091,
+      "n": 12
+     }
+    },
+    "maxQuestions": 1,
+    "tasksDone": 61,
+    "backlogLeft": 2,
+    "K1_broken": 0,
+    "dueItems": 48,
+    "released": 0,
+    "K2_capErr": 0.15037977689462897,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 1,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 10650
+   },
+   "C2": {
+    "days": 35,
+    "overloadedDays": 29,
+    "M1_feasible": 0.7931034482758621,
+    "M2_hardOnTime": 1,
+    "hardItems": 38,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.9245283018867925,
+    "M3b_snowballCausal": 0.7169811320754716,
+    "M3c_contract": 0.43103448275862066,
+    "deferrals": 58,
+    "M4_maxStarve": 3,
+    "starve": {
+     "g-code": 3
+    },
+    "M5_calibration": {
+     "Học tập": {
+      "learned": 1.614,
+      "truth": 1.6,
+      "err": 0.009,
+      "n": 32
+     },
+     "Quan hệ xã hội": {
+      "learned": 1.224,
+      "truth": 1.2,
+      "err": 0.02,
+      "n": 13
+     },
+     "Sức khỏe": {
+      "learned": 1.254,
+      "truth": 1.2,
+      "err": 0.045,
+      "n": 11
+     }
+    },
+    "maxQuestions": 1,
+    "tasksDone": 60,
+    "backlogLeft": 3,
+    "K1_broken": 0,
+    "dueItems": 48,
+    "released": 0,
+    "K2_capErr": 0.05660738110099568,
+    "K4_brier": 0.15009120696008477,
+    "K4_ece": 0.10020565616347607,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 1,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [
+     {
+      "goalId": "g-code",
+      "day": "2026-11-30",
+      "guess": "no-slot",
+      "truth": "too-big",
+      "ok": false,
+      "asked": 0
+     }
+    ],
+    "valueDone": 10350
+   },
+   "C2-notrace": {
+    "days": 35,
+    "overloadedDays": 29,
+    "M1_feasible": 0.5862068965517241,
+    "M2_hardOnTime": 1,
+    "hardItems": 38,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.9767441860465116,
+    "M3b_snowballCausal": 0.7441860465116279,
+    "M3c_contract": 0.46808510638297873,
+    "deferrals": 47,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-code": 1
+    },
+    "M5_calibration": {
+     "Học tập": {
+      "learned": 1.689,
+      "truth": 1.6,
+      "err": 0.055,
+      "n": 28
+     },
+     "Quan hệ xã hội": {
+      "learned": 1.254,
+      "truth": 1.2,
+      "err": 0.045,
+      "n": 12
+     },
+     "Sức khỏe": {
+      "learned": 1.309,
+      "truth": 1.2,
+      "err": 0.091,
+      "n": 12
+     }
+    },
+    "maxQuestions": 1,
+    "tasksDone": 61,
+    "backlogLeft": 2,
+    "K1_broken": 0,
+    "dueItems": 48,
+    "released": 0,
+    "K2_capErr": 0.15037977689462897,
+    "K4_brier": 0.21360971562460435,
+    "K4_ece": 0.10815473445831073,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 1,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 10650
+   },
+   "C2-norelease": {
+    "days": 35,
+    "overloadedDays": 29,
+    "M1_feasible": 0.7931034482758621,
+    "M2_hardOnTime": 1,
+    "hardItems": 38,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.9245283018867925,
+    "M3b_snowballCausal": 0.7169811320754716,
+    "M3c_contract": 0.43103448275862066,
+    "deferrals": 58,
+    "M4_maxStarve": 3,
+    "starve": {
+     "g-code": 3
+    },
+    "M5_calibration": {
+     "Học tập": {
+      "learned": 1.614,
+      "truth": 1.6,
+      "err": 0.009,
+      "n": 32
+     },
+     "Quan hệ xã hội": {
+      "learned": 1.224,
+      "truth": 1.2,
+      "err": 0.02,
+      "n": 13
+     },
+     "Sức khỏe": {
+      "learned": 1.254,
+      "truth": 1.2,
+      "err": 0.045,
+      "n": 11
+     }
+    },
+    "maxQuestions": 1,
+    "tasksDone": 60,
+    "backlogLeft": 3,
+    "K1_broken": 0,
+    "dueItems": 48,
+    "released": 0,
+    "K2_capErr": 0.05660738110099568,
+    "K4_brier": 0.15009120696008477,
+    "K4_ece": 0.10020565616347607,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 1,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [
+     {
+      "goalId": "g-code",
+      "day": "2026-11-30",
+      "guess": "no-slot",
+      "truth": "too-big",
+      "ok": false,
+      "asked": 0
+     }
+    ],
+    "valueDone": 10350
+   }
+  },
+  "P3": {
+   "name": "Hà · làm bán thời gian, chăm con nhỏ",
+   "A": {
+    "days": 35,
+    "overloadedDays": 15,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 0.9,
+    "hardItems": 20,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": null,
+    "M3b_snowballCausal": null,
+    "M3c_contract": null,
+    "deferrals": 0,
+    "M4_maxStarve": 16,
+    "starve": {
+     "g-skill": 16
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 55,
+    "backlogLeft": 0,
+    "K1_broken": 4,
+    "dueItems": 36,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 1,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 7180
+   },
+   "B2": {
+    "days": 35,
+    "overloadedDays": 15,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 0.95,
+    "hardItems": 20,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 1,
+    "M3b_snowballCausal": 1,
+    "M3c_contract": 1,
+    "deferrals": 1,
+    "M4_maxStarve": 16,
+    "starve": {
+     "g-skill": 16
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 55,
+    "backlogLeft": 0,
+    "K1_broken": 2,
+    "dueItems": 36,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 1,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 7180
+   },
+   "B3": {
+    "days": 35,
+    "overloadedDays": 15,
+    "M1_feasible": 0.06666666666666667,
+    "M2_hardOnTime": 0.95,
+    "hardItems": 20,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.6666666666666666,
+    "M3b_snowballCausal": 0.6666666666666666,
+    "M3c_contract": 0.6666666666666666,
+    "deferrals": 3,
+    "M4_maxStarve": 16,
+    "starve": {
+     "g-skill": 16
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 55,
+    "backlogLeft": 0,
+    "K1_broken": 2,
+    "dueItems": 36,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 1,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 7180
+   },
+   "B4": {
+    "days": 35,
+    "overloadedDays": 15,
+    "M1_feasible": 0.06666666666666667,
+    "M2_hardOnTime": 0.95,
+    "hardItems": 20,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.6666666666666666,
+    "M3b_snowballCausal": 0.6666666666666666,
+    "M3c_contract": 0.6666666666666666,
+    "deferrals": 3,
+    "M4_maxStarve": 16,
+    "starve": {
+     "g-skill": 16
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 55,
+    "backlogLeft": 0,
+    "K1_broken": 2,
+    "dueItems": 36,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 1,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 7180
+   },
+   "C": {
+    "days": 35,
+    "overloadedDays": 15,
+    "M1_feasible": 0.4666666666666667,
+    "M2_hardOnTime": 0.95,
+    "hardItems": 20,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.7142857142857143,
+    "M3b_snowballCausal": 0.7142857142857143,
+    "M3c_contract": 0.5714285714285714,
+    "deferrals": 7,
+    "M4_maxStarve": 16,
+    "starve": {
+     "g-skill": 16
+    },
+    "M5_calibration": {
+     "Quan hệ xã hội": {
+      "learned": 1.54,
+      "truth": 1.5,
+      "err": 0.027,
+      "n": 37
+     },
+     "Học tập": {
+      "learned": 1.381,
+      "truth": 1.3,
+      "err": 0.062,
+      "n": 5
+     },
+     "Tài chính": {
+      "learned": 1.389,
+      "truth": 1.3,
+      "err": 0.069,
+      "n": 10
+     },
+     "Công việc": {
+      "learned": 1.222,
+      "truth": 1.2,
+      "err": 0.018,
+      "n": 8
+     }
+    },
+    "maxQuestions": 2,
+    "tasksDone": 55,
+    "backlogLeft": 0,
+    "K1_broken": 1,
+    "dueItems": 36,
+    "released": 0,
+    "K2_capErr": 0.26355378688069225,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 1,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 7180
+   },
+   "C2": {
+    "days": 35,
+    "overloadedDays": 9,
+    "M1_feasible": 0.3333333333333333,
+    "M2_hardOnTime": 0.95,
+    "hardItems": 20,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.2,
+    "M3b_snowballCausal": 0.2,
+    "M3c_contract": 0,
+    "deferrals": 5,
+    "M4_maxStarve": 18,
+    "starve": {
+     "g-skill": 18
+    },
+    "M5_calibration": {
+     "Quan hệ xã hội": {
+      "learned": 1.543,
+      "truth": 1.5,
+      "err": 0.028,
+      "n": 37
+     },
+     "Học tập": {
+      "learned": 1.382,
+      "truth": 1.3,
+      "err": 0.063,
+      "n": 5
+     },
+     "Tài chính": {
+      "learned": 1.39,
+      "truth": 1.3,
+      "err": 0.069,
+      "n": 10
+     },
+     "Công việc": {
+      "learned": 1.223,
+      "truth": 1.2,
+      "err": 0.019,
+      "n": 8
+     }
+    },
+    "maxQuestions": 2,
+    "tasksDone": 55,
+    "backlogLeft": 0,
+    "K1_broken": 1,
+    "dueItems": 35,
+    "released": 0,
+    "K2_capErr": 0.14919990008780534,
+    "K4_brier": 0.14509658757915914,
+    "K4_ece": 0.07915121904164663,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 1,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [
+     {
+      "goalId": "g-skill",
+      "day": "2026-11-25",
+      "guess": "not-wanted",
+      "truth": "not-wanted",
+      "ok": true,
+      "asked": 1
+     }
+    ],
+    "valueDone": 7180
+   },
+   "C2-notrace": {
+    "days": 35,
+    "overloadedDays": 9,
+    "M1_feasible": 0.1111111111111111,
+    "M2_hardOnTime": 0.95,
+    "hardItems": 20,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0,
+    "M3b_snowballCausal": 0,
+    "M3c_contract": 0,
+    "deferrals": 4,
+    "M4_maxStarve": 18,
+    "starve": {
+     "g-skill": 18
+    },
+    "M5_calibration": {
+     "Quan hệ xã hội": {
+      "learned": 1.541,
+      "truth": 1.5,
+      "err": 0.027,
+      "n": 36
+     },
+     "Học tập": {
+      "learned": 1.381,
+      "truth": 1.3,
+      "err": 0.062,
+      "n": 5
+     },
+     "Tài chính": {
+      "learned": 1.389,
+      "truth": 1.3,
+      "err": 0.068,
+      "n": 10
+     },
+     "Công việc": {
+      "learned": 1.222,
+      "truth": 1.2,
+      "err": 0.018,
+      "n": 8
+     }
+    },
+    "maxQuestions": 2,
+    "tasksDone": 55,
+    "backlogLeft": 0,
+    "K1_broken": 1,
+    "dueItems": 36,
+    "released": 0,
+    "K2_capErr": 0.2702309965099314,
+    "K4_brier": 0.1335507101451745,
+    "K4_ece": 0.06562405094028584,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 1,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [
+     {
+      "goalId": "g-skill",
+      "day": "2026-11-25",
+      "guess": "not-wanted",
+      "truth": "not-wanted",
+      "ok": true,
+      "asked": 1
+     }
+    ],
+    "valueDone": 7180
+   },
+   "C2-norelease": {
+    "days": 35,
+    "overloadedDays": 9,
+    "M1_feasible": 0.3333333333333333,
+    "M2_hardOnTime": 0.95,
+    "hardItems": 20,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.3333333333333333,
+    "M3b_snowballCausal": 0.16666666666666666,
+    "M3c_contract": 0,
+    "deferrals": 6,
+    "M4_maxStarve": 18,
+    "starve": {
+     "g-skill": 18
+    },
+    "M5_calibration": {
+     "Quan hệ xã hội": {
+      "learned": 1.543,
+      "truth": 1.5,
+      "err": 0.028,
+      "n": 37
+     },
+     "Học tập": {
+      "learned": 1.382,
+      "truth": 1.3,
+      "err": 0.063,
+      "n": 5
+     },
+     "Tài chính": {
+      "learned": 1.39,
+      "truth": 1.3,
+      "err": 0.069,
+      "n": 10
+     },
+     "Công việc": {
+      "learned": 1.223,
+      "truth": 1.2,
+      "err": 0.019,
+      "n": 8
+     }
+    },
+    "maxQuestions": 1,
+    "tasksDone": 55,
+    "backlogLeft": 0,
+    "K1_broken": 1,
+    "dueItems": 35,
+    "released": 0,
+    "K2_capErr": 0.14945185272071035,
+    "K4_brier": 0.13764886291331843,
+    "K4_ece": 0.1071496069323399,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 1,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [
+     {
+      "goalId": "g-skill",
+      "day": "2026-11-25",
+      "guess": "not-wanted",
+      "truth": "not-wanted",
+      "ok": true,
+      "asked": 1
+     }
+    ],
+    "valueDone": 7180
+   }
+  },
+  "P4": {
+   "name": "Quân · ước lượng chính xác",
+   "A": {
+    "days": 35,
+    "overloadedDays": 0,
+    "M1_feasible": null,
+    "M2_hardOnTime": 1,
+    "hardItems": 41,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": null,
+    "M3b_snowballCausal": null,
+    "M3c_contract": null,
+    "deferrals": 0,
+    "M4_maxStarve": 27,
+    "starve": {
+     "g-book": 27
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 77,
+    "backlogLeft": 0,
+    "K1_broken": 0,
+    "dueItems": 56,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 2,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 10770
+   },
+   "B2": {
+    "days": 35,
+    "overloadedDays": 0,
+    "M1_feasible": null,
+    "M2_hardOnTime": 1,
+    "hardItems": 41,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0,
+    "M3b_snowballCausal": 0,
+    "M3c_contract": 0,
+    "deferrals": 1,
+    "M4_maxStarve": 27,
+    "starve": {
+     "g-book": 27
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 77,
+    "backlogLeft": 0,
+    "K1_broken": 0,
+    "dueItems": 56,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 2,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 10770
+   },
+   "B3": {
+    "days": 35,
+    "overloadedDays": 0,
+    "M1_feasible": null,
+    "M2_hardOnTime": 1,
+    "hardItems": 41,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0,
+    "M3b_snowballCausal": 0,
+    "M3c_contract": 0,
+    "deferrals": 10,
+    "M4_maxStarve": 27,
+    "starve": {
+     "g-book": 27
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 77,
+    "backlogLeft": 0,
+    "K1_broken": 0,
+    "dueItems": 56,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 2,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 10770
+   },
+   "B4": {
+    "days": 35,
+    "overloadedDays": 0,
+    "M1_feasible": null,
+    "M2_hardOnTime": 1,
+    "hardItems": 41,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0,
+    "M3b_snowballCausal": 0,
+    "M3c_contract": 0,
+    "deferrals": 10,
+    "M4_maxStarve": 27,
+    "starve": {
+     "g-book": 27
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 77,
+    "backlogLeft": 0,
+    "K1_broken": 0,
+    "dueItems": 56,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 2,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 10770
+   },
+   "C": {
+    "days": 35,
+    "overloadedDays": 0,
+    "M1_feasible": null,
+    "M2_hardOnTime": 1,
+    "hardItems": 41,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0,
+    "M3b_snowballCausal": 0,
+    "M3c_contract": 0,
+    "deferrals": 3,
+    "M4_maxStarve": 27,
+    "starve": {
+     "g-book": 27
+    },
+    "M5_calibration": {
+     "Học tập": {
+      "learned": 0.989,
+      "truth": 1,
+      "err": 0.011,
+      "n": 32
+     },
+     "Sức khỏe": {
+      "learned": 0.973,
+      "truth": 1,
+      "err": 0.027,
+      "n": 21
+     },
+     "Công việc": {
+      "learned": 1.012,
+      "truth": 1,
+      "err": 0.012,
+      "n": 24
+     }
+    },
+    "maxQuestions": 2,
+    "tasksDone": 77,
+    "backlogLeft": 0,
+    "K1_broken": 0,
+    "dueItems": 56,
+    "released": 0,
+    "K2_capErr": 0.04959771520194826,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 2,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 10770
+   },
+   "C2": {
+    "days": 35,
+    "overloadedDays": 0,
+    "M1_feasible": null,
+    "M2_hardOnTime": 1,
+    "hardItems": 41,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0,
+    "M3b_snowballCausal": 0,
+    "M3c_contract": 0,
+    "deferrals": 3,
+    "M4_maxStarve": 6,
+    "starve": {
+     "g-book": 6
+    },
+    "M5_calibration": {
+     "Học tập": {
+      "learned": 0.989,
+      "truth": 1,
+      "err": 0.011,
+      "n": 40
+     },
+     "Sức khỏe": {
+      "learned": 0.986,
+      "truth": 1,
+      "err": 0.014,
+      "n": 24
+     },
+     "Công việc": {
+      "learned": 1.004,
+      "truth": 1,
+      "err": 0.004,
+      "n": 25
+     }
+    },
+    "maxQuestions": 1,
+    "tasksDone": 77,
+    "backlogLeft": 0,
+    "K1_broken": 0,
+    "dueItems": 56,
+    "released": 0,
+    "K2_capErr": 0.04659119372505967,
+    "K4_brier": 0.04856009845643179,
+    "K4_ece": 0.14601306255813046,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 2,
+    "K5_recovered": 1,
+    "K5_claims": [
+     {
+      "key": "free-choice",
+      "value": "Học tập",
+      "confidence": "cao",
+      "truth": "Học tập",
+      "ok": true
+     }
+    ],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [
+     {
+      "goalId": "g-book",
+      "day": "2026-11-21",
+      "guess": "blocked",
+      "truth": "blocked",
+      "ok": true,
+      "asked": 2
+     }
+    ],
+    "valueDone": 10770
+   },
+   "C2-notrace": {
+    "days": 35,
+    "overloadedDays": 0,
+    "M1_feasible": null,
+    "M2_hardOnTime": 1,
+    "hardItems": 41,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0,
+    "M3b_snowballCausal": 0,
+    "M3c_contract": 0,
+    "deferrals": 3,
+    "M4_maxStarve": 6,
+    "starve": {
+     "g-book": 6
+    },
+    "M5_calibration": {
+     "Học tập": {
+      "learned": 0.989,
+      "truth": 1,
+      "err": 0.011,
+      "n": 40
+     },
+     "Sức khỏe": {
+      "learned": 0.986,
+      "truth": 1,
+      "err": 0.014,
+      "n": 24
+     },
+     "Công việc": {
+      "learned": 1.004,
+      "truth": 1,
+      "err": 0.004,
+      "n": 25
+     }
+    },
+    "maxQuestions": 1,
+    "tasksDone": 77,
+    "backlogLeft": 0,
+    "K1_broken": 0,
+    "dueItems": 56,
+    "released": 0,
+    "K2_capErr": 0.04659119372505967,
+    "K4_brier": 0.04856009845643179,
+    "K4_ece": 0.14601306255813046,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 2,
+    "K5_recovered": 1,
+    "K5_claims": [
+     {
+      "key": "free-choice",
+      "value": "Học tập",
+      "confidence": "cao",
+      "truth": "Học tập",
+      "ok": true
+     }
+    ],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [
+     {
+      "goalId": "g-book",
+      "day": "2026-11-21",
+      "guess": "blocked",
+      "truth": "blocked",
+      "ok": true,
+      "asked": 2
+     }
+    ],
+    "valueDone": 10770
+   },
+   "C2-norelease": {
+    "days": 35,
+    "overloadedDays": 0,
+    "M1_feasible": null,
+    "M2_hardOnTime": 1,
+    "hardItems": 41,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0,
+    "M3b_snowballCausal": 0,
+    "M3c_contract": 0,
+    "deferrals": 3,
+    "M4_maxStarve": 6,
+    "starve": {
+     "g-book": 6
+    },
+    "M5_calibration": {
+     "Học tập": {
+      "learned": 0.989,
+      "truth": 1,
+      "err": 0.011,
+      "n": 40
+     },
+     "Sức khỏe": {
+      "learned": 0.986,
+      "truth": 1,
+      "err": 0.014,
+      "n": 24
+     },
+     "Công việc": {
+      "learned": 1.004,
+      "truth": 1,
+      "err": 0.004,
+      "n": 25
+     }
+    },
+    "maxQuestions": 1,
+    "tasksDone": 77,
+    "backlogLeft": 0,
+    "K1_broken": 0,
+    "dueItems": 56,
+    "released": 0,
+    "K2_capErr": 0.04659119372505967,
+    "K4_brier": 0.04856009845643179,
+    "K4_ece": 0.14601306255813046,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 2,
+    "K5_recovered": 1,
+    "K5_claims": [
+     {
+      "key": "free-choice",
+      "value": "Học tập",
+      "confidence": "cao",
+      "truth": "Học tập",
+      "ok": true
+     }
+    ],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [
+     {
+      "goalId": "g-book",
+      "day": "2026-11-21",
+      "guess": "blocked",
+      "truth": "blocked",
+      "ok": true,
+      "asked": 2
+     }
+    ],
+    "valueDone": 10770
+   }
+  },
+  "P5": {
+   "name": "Trang · việc nhỏ luôn bị đánh giá thấp (lệch cộng)",
+   "A": {
+    "days": 35,
+    "overloadedDays": 14,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 0.8809523809523809,
+    "hardItems": 42,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": null,
+    "M3b_snowballCausal": null,
+    "M3c_contract": null,
+    "deferrals": 0,
+    "M4_maxStarve": 0,
+    "starve": {
+     "g-lang": 0
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 112,
+    "backlogLeft": 1,
+    "K1_broken": 7,
+    "dueItems": 85,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 6230
+   },
+   "B2": {
+    "days": 35,
+    "overloadedDays": 13,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 1,
+    "hardItems": 42,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": null,
+    "M3b_snowballCausal": null,
+    "M3c_contract": null,
+    "deferrals": 0,
+    "M4_maxStarve": 0,
+    "starve": {
+     "g-lang": 0
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 112,
+    "backlogLeft": 1,
+    "K1_broken": 0,
+    "dueItems": 85,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 6230
+   },
+   "B3": {
+    "days": 35,
+    "overloadedDays": 13,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 1,
+    "hardItems": 42,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": null,
+    "M3b_snowballCausal": null,
+    "M3c_contract": null,
+    "deferrals": 0,
+    "M4_maxStarve": 0,
+    "starve": {
+     "g-lang": 0
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 112,
+    "backlogLeft": 1,
+    "K1_broken": 0,
+    "dueItems": 85,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 6230
+   },
+   "B4": {
+    "days": 35,
+    "overloadedDays": 13,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 1,
+    "hardItems": 42,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": null,
+    "M3b_snowballCausal": null,
+    "M3c_contract": null,
+    "deferrals": 0,
+    "M4_maxStarve": 0,
+    "starve": {
+     "g-lang": 0
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 112,
+    "backlogLeft": 1,
+    "K1_broken": 0,
+    "dueItems": 85,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 6230
+   },
+   "C": {
+    "days": 35,
+    "overloadedDays": 10,
+    "M1_feasible": 0.6,
+    "M2_hardOnTime": 1,
+    "hardItems": 42,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.2222222222222222,
+    "M3b_snowballCausal": 0,
+    "M3c_contract": 0,
+    "deferrals": 10,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-lang": 1
+    },
+    "M5_calibration": null,
+    "maxQuestions": 1,
+    "tasksDone": 112,
+    "backlogLeft": 1,
+    "K1_broken": 0,
+    "dueItems": 85,
+    "released": 0,
+    "K2_capErr": 0.1786007675677623,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 6230
+   },
+   "C2": {
+    "days": 35,
+    "overloadedDays": 10,
+    "M1_feasible": 0.8,
+    "M2_hardOnTime": 1,
+    "hardItems": 42,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.2857142857142857,
+    "M3b_snowballCausal": 0,
+    "M3c_contract": 0,
+    "deferrals": 15,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-lang": 1
+    },
+    "M5_calibration": null,
+    "maxQuestions": 1,
+    "tasksDone": 113,
+    "backlogLeft": 0,
+    "K1_broken": 0,
+    "dueItems": 85,
+    "released": 0,
+    "K2_capErr": 0.12850431529151793,
+    "K4_brier": 0.06392025328433133,
+    "K4_ece": 0.04464818683221098,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 6320
+   },
+   "C2-notrace": {
+    "days": 35,
+    "overloadedDays": 10,
+    "M1_feasible": 0.6,
+    "M2_hardOnTime": 1,
+    "hardItems": 42,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.2222222222222222,
+    "M3b_snowballCausal": 0,
+    "M3c_contract": 0,
+    "deferrals": 10,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-lang": 1
+    },
+    "M5_calibration": null,
+    "maxQuestions": 1,
+    "tasksDone": 112,
+    "backlogLeft": 1,
+    "K1_broken": 0,
+    "dueItems": 85,
+    "released": 0,
+    "K2_capErr": 0.1786007675677623,
+    "K4_brier": 0.10637395970478229,
+    "K4_ece": 0.059731532798541695,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 6230
+   },
+   "C2-norelease": {
+    "days": 35,
+    "overloadedDays": 10,
+    "M1_feasible": 0.8,
+    "M2_hardOnTime": 1,
+    "hardItems": 42,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.2857142857142857,
+    "M3b_snowballCausal": 0,
+    "M3c_contract": 0,
+    "deferrals": 15,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-lang": 1
+    },
+    "M5_calibration": null,
+    "maxQuestions": 1,
+    "tasksDone": 113,
+    "backlogLeft": 0,
+    "K1_broken": 0,
+    "dueItems": 85,
+    "released": 0,
+    "K2_capErr": 0.12850431529151793,
+    "K4_brier": 0.06392025328433133,
+    "K4_ece": 0.04464818683221098,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 6320
+   }
+  },
+  "P6": {
+   "name": "Sơn · ước lượng bi quan, sức làm đổi theo thứ",
+   "A": {
+    "days": 35,
+    "overloadedDays": 32,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 0.8833333333333333,
+    "hardItems": 60,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": null,
+    "M3b_snowballCausal": null,
+    "M3c_contract": null,
+    "deferrals": 0,
+    "M4_maxStarve": 2,
+    "starve": {
+     "g-cert": 2
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 98,
+    "backlogLeft": 4,
+    "K1_broken": 10,
+    "dueItems": 78,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 30390
+   },
+   "B2": {
+    "days": 35,
+    "overloadedDays": 27,
+    "M1_feasible": 0.7407407407407407,
+    "M2_hardOnTime": 0.9666666666666667,
+    "hardItems": 60,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.7741935483870968,
+    "M3b_snowballCausal": 0.27419354838709675,
+    "M3c_contract": 0.21875,
+    "deferrals": 64,
+    "M4_maxStarve": 2,
+    "starve": {
+     "g-cert": 2
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 99,
+    "backlogLeft": 3,
+    "K1_broken": 2,
+    "dueItems": 78,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 30360
+   },
+   "B3": {
+    "days": 35,
+    "overloadedDays": 24,
+    "M1_feasible": 0.9583333333333334,
+    "M2_hardOnTime": 0.9833333333333333,
+    "hardItems": 60,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.765625,
+    "M3b_snowballCausal": 0.09375,
+    "M3c_contract": 0.04285714285714286,
+    "deferrals": 70,
+    "M4_maxStarve": 4,
+    "starve": {
+     "g-cert": 4
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 99,
+    "backlogLeft": 3,
+    "K1_broken": 1,
+    "dueItems": 78,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 30480
+   },
+   "B4": {
+    "days": 35,
+    "overloadedDays": 24,
+    "M1_feasible": 0.9583333333333334,
+    "M2_hardOnTime": 0.9833333333333333,
+    "hardItems": 60,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.765625,
+    "M3b_snowballCausal": 0.09375,
+    "M3c_contract": 0.04285714285714286,
+    "deferrals": 70,
+    "M4_maxStarve": 4,
+    "starve": {
+     "g-cert": 4
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 99,
+    "backlogLeft": 3,
+    "K1_broken": 1,
+    "dueItems": 78,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 30480
+   },
+   "C": {
+    "days": 35,
+    "overloadedDays": 25,
+    "M1_feasible": 0.68,
+    "M2_hardOnTime": 1,
+    "hardItems": 60,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.6721311475409836,
+    "M3b_snowballCausal": 0.13114754098360656,
+    "M3c_contract": 0.06349206349206349,
+    "deferrals": 63,
+    "M4_maxStarve": 3,
+    "starve": {
+     "g-cert": 3
+    },
+    "M5_calibration": {
+     "Học tập": {
+      "learned": 0.767,
+      "truth": 0.75,
+      "err": 0.022,
+      "n": 29
+     },
+     "Công việc": {
+      "learned": 0.726,
+      "truth": 0.75,
+      "err": 0.032,
+      "n": 27
+     },
+     "Tài chính": {
+      "learned": 0.736,
+      "truth": 0.75,
+      "err": 0.019,
+      "n": 25
+     },
+     "Sức khỏe": {
+      "learned": 0.736,
+      "truth": 0.75,
+      "err": 0.018,
+      "n": 10
+     }
+    },
+    "maxQuestions": 1,
+    "tasksDone": 100,
+    "backlogLeft": 2,
+    "K1_broken": 0,
+    "dueItems": 78,
+    "released": 0,
+    "K2_capErr": 0.21391558832946458,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 30420
+   },
+   "C2": {
+    "days": 35,
+    "overloadedDays": 25,
+    "M1_feasible": 0.68,
+    "M2_hardOnTime": 1,
+    "hardItems": 60,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.7903225806451613,
+    "M3b_snowballCausal": 0.22580645161290322,
+    "M3c_contract": 0.13846153846153847,
+    "deferrals": 65,
+    "M4_maxStarve": 2,
+    "starve": {
+     "g-cert": 2
+    },
+    "M5_calibration": {
+     "Học tập": {
+      "learned": 0.766,
+      "truth": 0.75,
+      "err": 0.022,
+      "n": 28
+     },
+     "Công việc": {
+      "learned": 0.726,
+      "truth": 0.75,
+      "err": 0.031,
+      "n": 25
+     },
+     "Tài chính": {
+      "learned": 0.764,
+      "truth": 0.75,
+      "err": 0.019,
+      "n": 26
+     },
+     "Sức khỏe": {
+      "learned": 0.723,
+      "truth": 0.75,
+      "err": 0.036,
+      "n": 11
+     }
+    },
+    "maxQuestions": 2,
+    "tasksDone": 100,
+    "backlogLeft": 2,
+    "K1_broken": 0,
+    "dueItems": 78,
+    "released": 0,
+    "K2_capErr": 0.18649645419646765,
+    "K4_brier": 0.13657343927937404,
+    "K4_ece": 0.09806359993344765,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [
+     {
+      "key": "deadline-style",
+      "value": "early",
+      "confidence": "thấp",
+      "truth": null,
+      "ok": false
+     }
+    ],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 30420
+   },
+   "C2-notrace": {
+    "days": 35,
+    "overloadedDays": 25,
+    "M1_feasible": 0.6,
+    "M2_hardOnTime": 1,
+    "hardItems": 60,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.6724137931034483,
+    "M3b_snowballCausal": 0.13793103448275862,
+    "M3c_contract": 0.06666666666666667,
+    "deferrals": 60,
+    "M4_maxStarve": 2,
+    "starve": {
+     "g-cert": 2
+    },
+    "M5_calibration": {
+     "Học tập": {
+      "learned": 0.76,
+      "truth": 0.75,
+      "err": 0.014,
+      "n": 31
+     },
+     "Công việc": {
+      "learned": 0.726,
+      "truth": 0.75,
+      "err": 0.032,
+      "n": 25
+     },
+     "Tài chính": {
+      "learned": 0.75,
+      "truth": 0.75,
+      "err": 0,
+      "n": 27
+     },
+     "Sức khỏe": {
+      "learned": 0.732,
+      "truth": 0.75,
+      "err": 0.024,
+      "n": 10
+     }
+    },
+    "maxQuestions": 2,
+    "tasksDone": 100,
+    "backlogLeft": 2,
+    "K1_broken": 0,
+    "dueItems": 78,
+    "released": 0,
+    "K2_capErr": 0.20357035573031254,
+    "K4_brier": 0.22369671474171726,
+    "K4_ece": 0.14832036322828115,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 30420
+   },
+   "C2-norelease": {
+    "days": 35,
+    "overloadedDays": 25,
+    "M1_feasible": 0.72,
+    "M2_hardOnTime": 1,
+    "hardItems": 60,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.7796610169491526,
+    "M3b_snowballCausal": 0.2033898305084746,
+    "M3c_contract": 0.0967741935483871,
+    "deferrals": 62,
+    "M4_maxStarve": 3,
+    "starve": {
+     "g-cert": 3
+    },
+    "M5_calibration": {
+     "Học tập": {
+      "learned": 0.772,
+      "truth": 0.75,
+      "err": 0.029,
+      "n": 28
+     },
+     "Công việc": {
+      "learned": 0.717,
+      "truth": 0.75,
+      "err": 0.044,
+      "n": 26
+     },
+     "Tài chính": {
+      "learned": 0.757,
+      "truth": 0.75,
+      "err": 0.009,
+      "n": 25
+     },
+     "Sức khỏe": {
+      "learned": 0.71,
+      "truth": 0.75,
+      "err": 0.053,
+      "n": 10
+     }
+    },
+    "maxQuestions": 1,
+    "tasksDone": 100,
+    "backlogLeft": 2,
+    "K1_broken": 0,
+    "dueItems": 78,
+    "released": 0,
+    "K2_capErr": 0.17815601104498016,
+    "K4_brier": 0.1799478811168337,
+    "K4_ece": 0.2058179108056967,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [
+     {
+      "key": "deadline-style",
+      "value": "early",
+      "confidence": "thấp",
+      "truth": null,
+      "ok": false
+     },
+     {
+      "key": "free-choice",
+      "value": "Công việc",
+      "confidence": "vừa",
+      "truth": null,
+      "ok": false
+     }
+    ],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [
+     {
+      "goalId": "g-cert",
+      "day": "2026-11-29",
+      "guess": "no-slot",
+      "truth": "no-slot",
+      "ok": true,
+      "asked": 0
+     }
+    ],
+    "valueDone": 30420
+   }
+  },
+  "P7": {
+   "name": "Vy · đổi việc giữa chừng, sức làm tụt 30% từ ngày 18",
+   "A": {
+    "days": 35,
+    "overloadedDays": 35,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 0.825,
+    "hardItems": 40,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": null,
+    "M3b_snowballCausal": null,
+    "M3c_contract": null,
+    "deferrals": 0,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-mba": 1
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 69,
+    "backlogLeft": 18,
+    "K1_broken": 15,
+    "dueItems": 63,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [
+     {
+      "edge": 17,
+      "lag": null
+     }
+    ],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 11655
+   },
+   "B2": {
+    "days": 35,
+    "overloadedDays": 32,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 1,
+    "hardItems": 40,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 1,
+    "M3b_snowballCausal": 0.9154929577464789,
+    "M3c_contract": 0.4342105263157895,
+    "deferrals": 76,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-mba": 1
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 78,
+    "backlogLeft": 9,
+    "K1_broken": 0,
+    "dueItems": 63,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [
+     {
+      "edge": 17,
+      "lag": null
+     }
+    ],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 12195
+   },
+   "B3": {
+    "days": 35,
+    "overloadedDays": 31,
+    "M1_feasible": 0.22580645161290322,
+    "M2_hardOnTime": 1,
+    "hardItems": 40,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.9873417721518988,
+    "M3b_snowballCausal": 0.8354430379746836,
+    "M3c_contract": 0.5977011494252874,
+    "deferrals": 87,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-mba": 1
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 78,
+    "backlogLeft": 9,
+    "K1_broken": 0,
+    "dueItems": 63,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [
+     {
+      "edge": 17,
+      "lag": null
+     }
+    ],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 12135
+   },
+   "B4": {
+    "days": 35,
+    "overloadedDays": 29,
+    "M1_feasible": 0.1724137931034483,
+    "M2_hardOnTime": 1,
+    "hardItems": 40,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 1,
+    "M3b_snowballCausal": 0.7735849056603774,
+    "M3c_contract": 0.5471698113207547,
+    "deferrals": 53,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-mba": 1
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 77,
+    "backlogLeft": 1,
+    "K1_broken": 0,
+    "dueItems": 63,
+    "released": 9,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [
+     {
+      "edge": 17,
+      "lag": null
+     }
+    ],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 11940
+   },
+   "C": {
+    "days": 35,
+    "overloadedDays": 29,
+    "M1_feasible": 0.5517241379310345,
+    "M2_hardOnTime": 1,
+    "hardItems": 40,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 1,
+    "M3b_snowballCausal": 0.7755102040816326,
+    "M3c_contract": 0.6,
+    "deferrals": 50,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-mba": 1
+    },
+    "M5_calibration": {
+     "Công việc": {
+      "learned": 1.276,
+      "truth": 1.3,
+      "err": 0.018,
+      "n": 32
+     },
+     "Sức khỏe": {
+      "learned": 1.173,
+      "truth": 1.2,
+      "err": 0.022,
+      "n": 7
+     },
+     "Học tập": {
+      "learned": 1.427,
+      "truth": 1.5,
+      "err": 0.049,
+      "n": 31
+     },
+     "Tài chính": {
+      "learned": 1.233,
+      "truth": 1.2,
+      "err": 0.027,
+      "n": 14
+     },
+     "Tinh thần": {
+      "learned": 1.195,
+      "truth": 1.2,
+      "err": 0.004,
+      "n": 12
+     }
+    },
+    "maxQuestions": 1,
+    "tasksDone": 87,
+    "backlogLeft": 0,
+    "K1_broken": 0,
+    "dueItems": 62,
+    "released": 0,
+    "K2_capErr": 0.353027570021598,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [
+     {
+      "edge": 17,
+      "lag": null
+     }
+    ],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 12825
+   },
+   "C2": {
+    "days": 35,
+    "overloadedDays": 27,
+    "M1_feasible": 0.9259259259259259,
+    "M2_hardOnTime": 1,
+    "hardItems": 40,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.9230769230769231,
+    "M3b_snowballCausal": 0.4230769230769231,
+    "M3c_contract": 0.24074074074074073,
+    "deferrals": 54,
+    "M4_maxStarve": 2,
+    "starve": {
+     "g-mba": 2
+    },
+    "M5_calibration": {
+     "Công việc": {
+      "learned": 1.29,
+      "truth": 1.3,
+      "err": 0.008,
+      "n": 27
+     },
+     "Sức khỏe": {
+      "learned": 1.172,
+      "truth": 1.2,
+      "err": 0.023,
+      "n": 7
+     },
+     "Học tập": {
+      "learned": 1.445,
+      "truth": 1.5,
+      "err": 0.036,
+      "n": 29
+     },
+     "Tài chính": {
+      "learned": 1.214,
+      "truth": 1.2,
+      "err": 0.012,
+      "n": 16
+     },
+     "Tinh thần": {
+      "learned": 1.186,
+      "truth": 1.2,
+      "err": 0.012,
+      "n": 16
+     }
+    },
+    "maxQuestions": 1,
+    "tasksDone": 86,
+    "backlogLeft": 1,
+    "K1_broken": 0,
+    "dueItems": 63,
+    "released": 0,
+    "K2_capErr": 0.08372147014888023,
+    "K4_brier": 0.06285850706614989,
+    "K4_ece": 0.06333632553376897,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [
+     {
+      "edge": 17,
+      "lag": 3
+     }
+    ],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 12705
+   },
+   "C2-notrace": {
+    "days": 35,
+    "overloadedDays": 29,
+    "M1_feasible": 0.5517241379310345,
+    "M2_hardOnTime": 1,
+    "hardItems": 40,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 1,
+    "M3b_snowballCausal": 0.7755102040816326,
+    "M3c_contract": 0.6,
+    "deferrals": 50,
+    "M4_maxStarve": 1,
+    "starve": {
+     "g-mba": 1
+    },
+    "M5_calibration": {
+     "Công việc": {
+      "learned": 1.276,
+      "truth": 1.3,
+      "err": 0.018,
+      "n": 32
+     },
+     "Sức khỏe": {
+      "learned": 1.173,
+      "truth": 1.2,
+      "err": 0.022,
+      "n": 7
+     },
+     "Học tập": {
+      "learned": 1.427,
+      "truth": 1.5,
+      "err": 0.049,
+      "n": 31
+     },
+     "Tài chính": {
+      "learned": 1.233,
+      "truth": 1.2,
+      "err": 0.027,
+      "n": 14
+     },
+     "Tinh thần": {
+      "learned": 1.195,
+      "truth": 1.2,
+      "err": 0.004,
+      "n": 12
+     }
+    },
+    "maxQuestions": 1,
+    "tasksDone": 87,
+    "backlogLeft": 0,
+    "K1_broken": 0,
+    "dueItems": 62,
+    "released": 0,
+    "K2_capErr": 0.353027570021598,
+    "K4_brier": 0.23910555921476764,
+    "K4_ece": 0.22810285365739183,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [
+     {
+      "edge": 17,
+      "lag": null
+     }
+    ],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 12825
+   },
+   "C2-norelease": {
+    "days": 35,
+    "overloadedDays": 27,
+    "M1_feasible": 0.9259259259259259,
+    "M2_hardOnTime": 1,
+    "hardItems": 40,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.9230769230769231,
+    "M3b_snowballCausal": 0.4230769230769231,
+    "M3c_contract": 0.24074074074074073,
+    "deferrals": 54,
+    "M4_maxStarve": 2,
+    "starve": {
+     "g-mba": 2
+    },
+    "M5_calibration": {
+     "Công việc": {
+      "learned": 1.29,
+      "truth": 1.3,
+      "err": 0.008,
+      "n": 27
+     },
+     "Sức khỏe": {
+      "learned": 1.172,
+      "truth": 1.2,
+      "err": 0.023,
+      "n": 7
+     },
+     "Học tập": {
+      "learned": 1.445,
+      "truth": 1.5,
+      "err": 0.036,
+      "n": 29
+     },
+     "Tài chính": {
+      "learned": 1.214,
+      "truth": 1.2,
+      "err": 0.012,
+      "n": 16
+     },
+     "Tinh thần": {
+      "learned": 1.186,
+      "truth": 1.2,
+      "err": 0.012,
+      "n": 16
+     }
+    },
+    "maxQuestions": 1,
+    "tasksDone": 86,
+    "backlogLeft": 1,
+    "K1_broken": 0,
+    "dueItems": 63,
+    "released": 0,
+    "K2_capErr": 0.08372147014888023,
+    "K4_brier": 0.06285850706614989,
+    "K4_ece": 0.06333632553376897,
+    "K4_n": 35,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [
+     {
+      "edge": 17,
+      "lag": 3
+     }
+    ],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 12705
+   }
+  },
+  "P8": {
+   "name": "Khoa · lạc quan, thứ Hai–Ba dồi dào, thứ Năm–Sáu cạn",
+   "A": {
+    "days": 35,
+    "overloadedDays": 30,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 0.7321428571428571,
+    "hardItems": 56,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": null,
+    "M3b_snowballCausal": null,
+    "M3c_contract": null,
+    "deferrals": 0,
+    "M4_maxStarve": 6,
+    "starve": {
+     "g-app": 6
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 73,
+    "backlogLeft": 20,
+    "K1_broken": 23,
+    "dueItems": 77,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 15600
+   },
+   "B2": {
+    "days": 35,
+    "overloadedDays": 30,
+    "M1_feasible": 0,
+    "M2_hardOnTime": 0.6607142857142857,
+    "hardItems": 56,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 1,
+    "M3b_snowballCausal": 1,
+    "M3c_contract": 0.6632653061224489,
+    "deferrals": 98,
+    "M4_maxStarve": 11,
+    "starve": {
+     "g-app": 11
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 80,
+    "backlogLeft": 13,
+    "K1_broken": 19,
+    "dueItems": 77,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 15330
+   },
+   "B3": {
+    "days": 35,
+    "overloadedDays": 30,
+    "M1_feasible": 0.26666666666666666,
+    "M2_hardOnTime": 0.6607142857142857,
+    "hardItems": 56,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.9873417721518988,
+    "M3b_snowballCausal": 0.8481012658227848,
+    "M3c_contract": 0.5232558139534884,
+    "deferrals": 86,
+    "M4_maxStarve": 13,
+    "starve": {
+     "g-app": 13
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 80,
+    "backlogLeft": 13,
+    "K1_broken": 20,
+    "dueItems": 77,
+    "released": 0,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 15330
+   },
+   "B4": {
+    "days": 35,
+    "overloadedDays": 30,
+    "M1_feasible": 0.23333333333333334,
+    "M2_hardOnTime": 0.6607142857142857,
+    "hardItems": 56,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.9866666666666667,
+    "M3b_snowballCausal": 0.88,
+    "M3c_contract": 0.6410256410256411,
+    "deferrals": 78,
+    "M4_maxStarve": 13,
+    "starve": {
+     "g-app": 13
+    },
+    "M5_calibration": null,
+    "maxQuestions": 0,
+    "tasksDone": 79,
+    "backlogLeft": 9,
+    "K1_broken": 19,
+    "dueItems": 77,
+    "released": 5,
+    "K2_capErr": null,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 15210
+   },
+   "C": {
+    "days": 35,
+    "overloadedDays": 29,
+    "M1_feasible": 0.13793103448275862,
+    "M2_hardOnTime": 0.6964285714285714,
+    "hardItems": 56,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.975,
+    "M3b_snowballCausal": 0.9125,
+    "M3c_contract": 0.17582417582417584,
+    "deferrals": 91,
+    "M4_maxStarve": 5,
+    "starve": {
+     "g-app": 5
+    },
+    "M5_calibration": {
+     "Tài chính": {
+      "learned": 1.342,
+      "truth": 1.35,
+      "err": 0.006,
+      "n": 24
+     },
+     "Công việc": {
+      "learned": 1.309,
+      "truth": 1.35,
+      "err": 0.03,
+      "n": 21
+     },
+     "Sức khỏe": {
+      "learned": 1.261,
+      "truth": 1.35,
+      "err": 0.066,
+      "n": 8
+     },
+     "Quan hệ xã hội": {
+      "learned": 1.318,
+      "truth": 1.35,
+      "err": 0.024,
+      "n": 13
+     }
+    },
+    "maxQuestions": 2,
+    "tasksDone": 79,
+    "backlogLeft": 14,
+    "K1_broken": 17,
+    "dueItems": 77,
+    "released": 0,
+    "K2_capErr": 0.19458131850246588,
+    "K4_brier": null,
+    "K4_ece": null,
+    "K4_n": 0,
+    "K4_overHorizon": 0,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [],
+    "valueDone": 14970
+   },
+   "C2": {
+    "days": 35,
+    "overloadedDays": 30,
+    "M1_feasible": 0.4666666666666667,
+    "M2_hardOnTime": 0.7857142857142857,
+    "hardItems": 56,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 1,
+    "M3b_snowballCausal": 0.8805970149253731,
+    "M3c_contract": 0.2911392405063291,
+    "deferrals": 79,
+    "M4_maxStarve": 4,
+    "starve": {
+     "g-app": 4
+    },
+    "M5_calibration": {
+     "Tài chính": {
+      "learned": 1.408,
+      "truth": 1.35,
+      "err": 0.043,
+      "n": 26
+     },
+     "Công việc": {
+      "learned": 1.315,
+      "truth": 1.35,
+      "err": 0.026,
+      "n": 17
+     },
+     "Sức khỏe": {
+      "learned": 1.289,
+      "truth": 1.35,
+      "err": 0.045,
+      "n": 9
+     },
+     "Quan hệ xã hội": {
+      "learned": 1.356,
+      "truth": 1.35,
+      "err": 0.004,
+      "n": 14
+     }
+    },
+    "maxQuestions": 2,
+    "tasksDone": 77,
+    "backlogLeft": 13,
+    "K1_broken": 10,
+    "dueItems": 74,
+    "released": 3,
+    "K2_capErr": 0.12755985575162238,
+    "K4_brier": 0.19382483014734433,
+    "K4_ece": 0.13135718014639094,
+    "K4_n": 35,
+    "K4_overHorizon": 12,
+    "K4_overHorizonWithRelease": 12,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [
+     {
+      "goalId": "g-app",
+      "day": "2026-11-29",
+      "guess": "no-slot",
+      "truth": "no-slot",
+      "ok": true,
+      "asked": 0
+     }
+    ],
+    "valueDone": 14370
+   },
+   "C2-notrace": {
+    "days": 35,
+    "overloadedDays": 28,
+    "M1_feasible": 0.14285714285714285,
+    "M2_hardOnTime": 0.7321428571428571,
+    "hardItems": 56,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.9558823529411765,
+    "M3b_snowballCausal": 0.8823529411764706,
+    "M3c_contract": 0.26582278481012656,
+    "deferrals": 79,
+    "M4_maxStarve": 4,
+    "starve": {
+     "g-app": 4
+    },
+    "M5_calibration": {
+     "Tài chính": {
+      "learned": 1.366,
+      "truth": 1.35,
+      "err": 0.012,
+      "n": 27
+     },
+     "Công việc": {
+      "learned": 1.306,
+      "truth": 1.35,
+      "err": 0.032,
+      "n": 20
+     },
+     "Sức khỏe": {
+      "learned": 1.265,
+      "truth": 1.35,
+      "err": 0.063,
+      "n": 8
+     },
+     "Quan hệ xã hội": {
+      "learned": 1.336,
+      "truth": 1.35,
+      "err": 0.011,
+      "n": 13
+     }
+    },
+    "maxQuestions": 2,
+    "tasksDone": 78,
+    "backlogLeft": 15,
+    "K1_broken": 13,
+    "dueItems": 75,
+    "released": 0,
+    "K2_capErr": 0.20000920213709494,
+    "K4_brier": 0.16604970825559423,
+    "K4_ece": 0.17955125268648067,
+    "K4_n": 35,
+    "K4_overHorizon": 5,
+    "K4_overHorizonWithRelease": 5,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [
+     {
+      "goalId": "g-app",
+      "day": "2026-12-13",
+      "guess": "no-slot",
+      "truth": "no-slot",
+      "ok": true,
+      "asked": 0
+     }
+    ],
+    "valueDone": 14100
+   },
+   "C2-norelease": {
+    "days": 35,
+    "overloadedDays": 29,
+    "M1_feasible": 0.27586206896551724,
+    "M2_hardOnTime": 0.6607142857142857,
+    "hardItems": 56,
+    "M2_selfDeferredHard": 0,
+    "M3_snowball": 0.9696969696969697,
+    "M3b_snowballCausal": 0.9090909090909091,
+    "M3c_contract": 0.20512820512820512,
+    "deferrals": 78,
+    "M4_maxStarve": 9,
+    "starve": {
+     "g-app": 9
+    },
+    "M5_calibration": {
+     "Tài chính": {
+      "learned": 1.389,
+      "truth": 1.35,
+      "err": 0.029,
+      "n": 26
+     },
+     "Công việc": {
+      "learned": 1.357,
+      "truth": 1.35,
+      "err": 0.005,
+      "n": 22
+     },
+     "Sức khỏe": {
+      "learned": 1.292,
+      "truth": 1.35,
+      "err": 0.043,
+      "n": 9
+     },
+     "Quan hệ xã hội": {
+      "learned": 1.373,
+      "truth": 1.35,
+      "err": 0.017,
+      "n": 12
+     }
+    },
+    "maxQuestions": 2,
+    "tasksDone": 77,
+    "backlogLeft": 16,
+    "K1_broken": 20,
+    "dueItems": 76,
+    "released": 0,
+    "K2_capErr": 0.13625932510858166,
+    "K4_brier": 0.12294932640618596,
+    "K4_ece": 0.073713436144962,
+    "K4_n": 35,
+    "K4_overHorizon": 16,
+    "K4_overHorizonWithRelease": 0,
+    "K3": [],
+    "K5_traits": 0,
+    "K5_recovered": 0,
+    "K5_claims": [],
+    "K5_confidentWrong": 0,
+    "K5_aspAsserted": 0,
+    "K6": [
+     {
+      "goalId": "g-app",
+      "day": "2026-12-08",
+      "guess": "no-slot",
+      "truth": "no-slot",
+      "ok": true,
+      "asked": 0
+     }
+    ],
+    "valueDone": 14340
+   }
+  }
+ },
+ "totals": {
+  "A": {
+   "K1": 79,
+   "due": 492,
+   "released": 0,
+   "done": 611
+  },
+  "B2": {
+   "K1": 32,
+   "due": 492,
+   "released": 0,
+   "done": 631
+  },
+  "B3": {
+   "K1": 30,
+   "due": 492,
+   "released": 0,
+   "done": 632
+  },
+  "B4": {
+   "K1": 29,
+   "due": 492,
+   "released": 18,
+   "done": 627
+  },
+  "C": {
+   "K1": 20,
+   "due": 491,
+   "released": 0,
+   "done": 641
+  },
+  "C2": {
+   "K1": 11,
+   "due": 488,
+   "released": 3,
+   "done": 637
+  },
+  "C2-notrace": {
+   "K1": 16,
+   "due": 489,
+   "released": 0,
+   "done": 640
+  },
+  "C2-norelease": {
+   "K1": 24,
+   "due": 490,
+   "released": 0,
+   "done": 639
+  }
+ },
+ "K4_pooled": {
+  "brier": 0.12311002027091228,
+  "ece": 0.06832110706204399,
+  "n": 280
+ }
+}
