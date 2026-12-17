@@ -182,6 +182,8 @@ test('Quay lại sau gián đoạn: có bước mở lại, không bắt bù', (
   const r = look(f, f.ledger, later);
   assert.ok(r.flags.returning);
   assert.ok(r.judgment.grounds.some(g => g.key === 'returning'));
+  assert.ok(r.judgment.grounds.some(g => g.key === 'overdue' && g.returning), 'việc quá hạn trong lúc vắng được đưa ra để quyết lại');
+  assert.ok(!r.flags.impossible, 'việc quá hạn không bị coi là bắt buộc hôm nay sau quãng vắng');
   for (const reg of ['doi', 'menh']) assert.ok(!/nợ|bù lại|phạt|thất bại/.test(groundText(r.judgment.grounds.find(g => g.key === 'returning'), reg)));
 });
 

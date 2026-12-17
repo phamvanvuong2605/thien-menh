@@ -54,7 +54,8 @@ function decide(strategy, ctx) {
     used += minutes;
   };
   const negotiated = strategy.negotiate;
-  const isMust = it => it.kind === 'fixed' || (it.due && it.due <= day && it.id !== negotiated?.id);
+  // Sau quãng vắng, việc đã quá hạn không còn là "phải làm hôm nay": nó cần được quyết lại (xem căn cứ 'overdue').
+  const isMust = it => it.kind === 'fixed' || (it.due && it.due <= day && it.id !== negotiated?.id && !(ctx.flags.returning && it.due < day));
   const must = items.filter(isMust);
   for (const it of must) put(it, 'keep', it.adj, {why: it.kind === 'fixed' ? 'fixed' : it.hard === false ? 'due-soft' : 'due'});
 

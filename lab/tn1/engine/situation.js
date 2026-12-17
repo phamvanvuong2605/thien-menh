@@ -46,7 +46,7 @@ export function read(obs, ledger) {
   const fixed = sum(items.filter(i => i.kind === 'fixed'), i => i.adj);
   const load = sum(items, i => i.adj);
   const rawLoad = sum(items, i => i.estimate ?? DEFAULT_UNESTIMATED);
-  const dueToday = items.filter(i => i.kind === 'deadline' && i.due <= day);
+  const dueToday = items.filter(i => i.kind === 'deadline' && i.due <= day && !(daysSince(day, obs.lastActiveDay) >= 5 && obs.lastActiveDay && i.due < day));
   const mustLoad = fixed + sum(dueToday, i => i.adj);
   const starvedGoals = goals.filter(g => daysSince(day, g.lastWorkedDay ?? g.created) >= STARVE_DAYS);
   const lastActive = obs.lastActiveDay;
@@ -157,6 +157,9 @@ function judge(s) {
   if (noSlot.length) grounds.push({key: 'overcommit', titles: noSlot.map(d => d.title), evidence: noSlot.map(d => 'item:' + d.itemId), sources: ['tasks']});
   if (flags.impossible) grounds.push({key: 'impossible', must: mustLoad, cap: cap.minutes, evidence: itemEv(dueToday), sources: ['tasks']});
   if (flags.returning) grounds.push({key: 'returning', evidence: [], sources: ['completions']});
+  const overdue = items.filter(i => i.due && i.due < s.day && i.kind !== 'fixed');
+  if (overdue.length) grounds.push({key: 'overdue', titles: overdue.map(i => i.title), returning: flags.returning,
+    evidence: itemEv(overdue), sources: ['tasks']});
   for (const it of flags.unestimated) unknowns.push({key: 'unestimated', itemId: it.id, title: it.title});
   for (const it of dueToday.filter(i => i.hard == null)) unknowns.push({key: 'hard', itemId: it.id, title: it.title});
 

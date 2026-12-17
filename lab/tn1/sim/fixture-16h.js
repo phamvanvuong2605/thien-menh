@@ -92,3 +92,20 @@ export function build16h({truth = {'Công việc': 1.4, 'Học tập': 1.15}, se
   ledger = answer(ledger, TODAY, {fixed: [{title: 'Họp nhóm sản phẩm', minutes: 90}, {title: 'Đón con và ăn tối gia đình', minutes: 90}]});
   return {holder, ledger, day: TODAY, goalId: goal.id};
 }
+
+export function buildNewcomer() {
+  const id = makeIds('n');
+  const holder = {state: fresh()};
+  hostStep(holder, {type: 'create', name: 'An', avatar: 'Mặc Vũ'}, TODAY, 8, id);
+  const add = data => hostStep(holder, {type: 'add', data: base(data)}, TODAY, 8, id);
+  add({title: 'Viết hồ sơ xin việc', field: 'Công việc', period: 'once', minutes: 180, due: TODAY, priority: 'Cao'});
+  add({title: 'Dọn nhà', field: 'Tùy chỉnh', period: 'once', minutes: 0});
+  add({title: 'Đi bộ buổi tối', field: 'Sức khỏe', period: 'daily', minutes: 30});
+  add({title: 'Gọi điện cho mẹ', field: 'Quan hệ xã hội', period: 'once', minutes: 20, priority: 'Cao'});
+  return {holder, ledger: newLedger(), day: TODAY};
+}
+
+export function buildReturn() {
+  const f = build16h();
+  return {...f, day: addDays(TODAY, 12)};
+}

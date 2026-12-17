@@ -49,6 +49,8 @@ export function groundText(g, reg) {
     case 'chronic': return `"${g.title}" đã bị dời ${g.count} lần. Có thể nó quá lớn, hoặc không còn quan trọng: đáng quyết dứt khoát.`;
     case 'overcommit': return `Bảy ngày tới đã kín: ${g.titles.join(', ')} không còn chỗ. Dời tiếp chỉ đẩy quá tải đi chỗ khác; đáng cân nhắc bỏ, chia nhỏ hoặc giao lại.`;
     case 'impossible': return `Chỉ riêng lịch cố định và việc đến hạn đã cần ${hours(g.must)}, nhiều hơn sức làm ${hours(g.cap)}.`;
+    case 'overdue': return g.returning ? `Trong lúc vắng, ${g.titles.length} việc đã qua hạn (${g.titles.slice(0, 3).join(', ')}${g.titles.length > 3 ? '…' : ''}). Chúng không tự thành việc phải làm hôm nay: hãy quyết lại từng việc là làm, xin hạn mới hay bỏ.`
+      : `Đã quá hạn: ${g.titles.join(', ')}.`;
     case 'returning': return `${Y} vừa trở lại sau một quãng nghỉ. Không có gì phải bù; chỉ cần chọn bước mở lại.`;
     default: return g.key;
   }
