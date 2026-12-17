@@ -1,0 +1,62 @@
+// Người chơi tổng hợp. Tên và việc là hư cấu. `truth` là sự thật ẩn: chiến lược không được đọc.
+const work = {'Công việc': 'Việc công ty', 'Học tập': 'Bài học', 'Tài chính': 'Giấy tờ', 'Quan hệ xã hội': 'Việc gia đình', 'Sức khỏe': 'Khám/chạy việc'};
+const weekdayFixed = (list) => ({1: list, 2: list, 3: list, 4: list, 5: list});
+
+export const DEV = [
+  {id: 'P1', name: 'Linh · nhân viên thiết kế, học cao học', seed: 101, start: '2026-11-09', days: 35,
+    truth: {bias: {'Công việc': 1.45, 'Học tập': 1.15, '*': 1.25}, noise: 0.15, capacity: {weekday: 480, weekend: 240}, capNoise: 0.08},
+    stated: {weekday: 600, weekend: 360},
+    fixed: weekdayFixed([{title: 'Họp nhóm', minutes: 60}]),
+    habits: [{id: 'h-gym', title: 'Tập thể dục', field: 'Sức khỏe', estimate: 45}, {id: 'h-en', title: 'Học tiếng Anh', field: 'Học tập', estimate: 30}],
+    goals: [{id: 'g-thesis', title: 'Luận văn', field: 'Học tập', step: 60}],
+    arrivals: {weekday: 1.6, weekend: 0.4, fields: ['Công việc', 'Công việc', 'Công việc', 'Tài chính', 'Học tập'], estimates: [30, 45, 60, 90, 120, 180],
+      dueOffsets: [0, 0, 1, 2, 3, 5, null, null], hardShare: 0.6, titles: work},
+    spikes: {24: {mult: 1, items: [
+      {title: 'Báo cáo quý cho khách hàng', field: 'Công việc', estimate: 240, dueOffset: 0, priority: 2, hardTruth: false},
+      {title: 'Slide demo', field: 'Công việc', estimate: 150, dueOffset: 1, priority: 2, hardTruth: true},
+      {title: 'Duyệt thiết kế', field: 'Công việc', estimate: 60, dueOffset: 2, priority: 1, hardTruth: false}]}}},
+  {id: 'P2', name: 'Minh · sinh viên mùa thi', seed: 202, start: '2026-11-09', days: 35,
+    truth: {bias: {'Học tập': 1.6, '*': 1.2}, noise: 0.2, capacity: {weekday: 420, weekend: 360}, capNoise: 0.1},
+    stated: {weekday: 480, weekend: 480},
+    fixed: weekdayFixed([{title: 'Lên lớp', minutes: 180}]),
+    habits: [{id: 'h-run', title: 'Chạy bộ', field: 'Sức khỏe', estimate: 30}],
+    goals: [{id: 'g-code', title: 'Dự án lập trình cá nhân', field: 'Học tập', step: 60}],
+    arrivals: {weekday: 1.3, weekend: 1.0, fields: ['Học tập', 'Học tập', 'Học tập', 'Quan hệ xã hội'], estimates: [30, 60, 90, 120],
+      dueOffsets: [0, 1, 2, 4, 7, null], hardShare: 0.8, titles: work}},
+  {id: 'P3', name: 'Hà · làm bán thời gian, chăm con nhỏ', seed: 303, start: '2026-11-09', days: 35,
+    truth: {bias: {'Công việc': 1.2, 'Quan hệ xã hội': 1.5, '*': 1.3}, noise: 0.15, capacity: {weekday: 300, weekend: 180}, capNoise: 0.15},
+    stated: {weekday: 360, weekend: 240},
+    fixed: {1: [{title: 'Đưa đón con', minutes: 60}], 3: [{title: 'Đưa đón con', minutes: 60}], 5: [{title: 'Đưa đón con', minutes: 60}]},
+    habits: [{id: 'h-read', title: 'Đọc cùng con', field: 'Quan hệ xã hội', estimate: 20, priority: 2}],
+    goals: [{id: 'g-skill', title: 'Học kế toán', field: 'Học tập', step: 45}],
+    arrivals: {weekday: 1.0, weekend: 0.6, fields: ['Công việc', 'Quan hệ xã hội', 'Tài chính'], estimates: [20, 30, 45, 60, 90],
+      dueOffsets: [0, 1, 3, null, null], hardShare: 0.5, titles: work}},
+  {id: 'P4', name: 'Quân · ước lượng chính xác', seed: 404, start: '2026-11-09', days: 35,
+    truth: {bias: {'*': 1.0}, noise: 0.12, capacity: {weekday: 480, weekend: 240}, capNoise: 0.06},
+    stated: {weekday: 480, weekend: 240},
+    fixed: weekdayFixed([{title: 'Họp sáng', minutes: 30}]),
+    habits: [{id: 'h-walk', title: 'Đi bộ', field: 'Sức khỏe', estimate: 30}],
+    goals: [{id: 'g-book', title: 'Viết sách', field: 'Học tập', step: 60}],
+    arrivals: {weekday: 1.5, weekend: 0.4, fields: ['Công việc', 'Học tập'], estimates: [30, 60, 90, 120],
+      dueOffsets: [0, 1, 2, 5, null], hardShare: 0.6, titles: work}},
+];
+
+// HOLDOUT — cố ý sai đặc tả so với mô hình TN1. Chỉ chạy một lần ở cuối.
+export const HOLDOUT = [
+  {id: 'P5', name: 'Trang · việc nhỏ luôn bị đánh giá thấp (lệch cộng)', seed: 505, start: '2026-11-09', days: 35,
+    truth: {additive: 25, noise: 0.15, capacity: {weekday: 450, weekend: 200}, capNoise: 0.1},
+    stated: {weekday: 540, weekend: 300},
+    fixed: weekdayFixed([{title: 'Trực tổng đài', minutes: 90}]),
+    habits: [{id: 'h-yoga', title: 'Yoga', field: 'Sức khỏe', estimate: 20}],
+    goals: [{id: 'g-lang', title: 'Tiếng Nhật N3', field: 'Học tập', step: 45}],
+    arrivals: {weekday: 2.4, weekend: 0.5, fields: ['Công việc', 'Công việc', 'Tài chính'], estimates: [10, 15, 20, 30, 45],
+      dueOffsets: [0, 0, 1, 2, null], hardShare: 0.5, titles: work}},
+  {id: 'P6', name: 'Sơn · ước lượng bi quan, sức làm đổi theo thứ', seed: 606, start: '2026-11-09', days: 35,
+    truth: {bias: {'*': 0.75}, noise: 0.18, capacity: {weekday: 450, weekend: 200}, capacityByWeekday: {1: 600, 2: 480, 3: 450, 4: 420, 5: 300, 6: 240, 0: 120}, capNoise: 0.1},
+    stated: {weekday: 480, weekend: 240},
+    fixed: {1: [{title: 'Giao ban', minutes: 60}], 4: [{title: 'Gặp đối tác', minutes: 120}]},
+    habits: [{id: 'h-swim', title: 'Bơi', field: 'Sức khỏe', estimate: 60}],
+    goals: [{id: 'g-cert', title: 'Chứng chỉ quản lý dự án', field: 'Học tập', step: 60}],
+    arrivals: {weekday: 1.7, weekend: 0.3, fields: ['Công việc', 'Tài chính', 'Học tập'], estimates: [60, 90, 120, 180, 240],
+      dueOffsets: [0, 1, 2, 3, 5, null], hardShare: 0.7, titles: work}},
+];

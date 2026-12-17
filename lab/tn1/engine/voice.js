@@ -1,0 +1,121 @@
+// GIỌNG — cùng một nhận định, hai cách nói. "doi": đời thường, bỏ hết thuật ngữ tu tiên
+// (phép thử: không có lớp áo vẫn phải đáng dùng). "menh": giọng Thiên Cơ trong Thiên Mệnh.
+// Giọng chỉ đổi lời, không đổi căn cứ, con số hay phương án.
+import {fmtDay, hours} from './util.js';
+
+const pct = r => Math.round((r - 1) * 100);
+const T = {
+  doi: {you: 'bạn', You: 'Bạn', situation: 'Tình hình hôm nay', grounds: 'Căn cứ', unknowns: 'Điều chưa biết', options: 'Phương án',
+    ledger: 'Hiểu biết về bạn', review: 'Nhìn lại cuối ngày', hyp: 'Nhận định', confidence: 'Độ chắc', recommend: 'Đề xuất'},
+  menh: {you: 'đạo hữu', You: 'Đạo hữu', situation: 'Thế cục hôm nay', grounds: 'Căn cứ', unknowns: 'Điều chưa tỏ', options: 'Các lộ',
+    ledger: 'Tri Nhân Lục', review: 'Hồi chiếu', hyp: 'Thiên hướng', confidence: 'Độ tin', recommend: 'Thiên Cơ chọn'},
+};
+export const term = (reg, k) => T[reg][k];
+
+export function headline(r, reg) {
+  const y = T[reg].you, Y = T[reg].You;
+  const cap = r.capacity.minutes;
+  if (r.state === 'unknown-capacity') return reg === 'menh'
+    ? `Thiên Cơ chưa biết hôm nay ${y} có bao nhiêu sức. Hỏi một câu trước khi luận.`
+    : `Chưa biết hôm nay ${y} có bao nhiêu giờ làm việc. Trả lời một câu để có phương án.`;
+  if (r.state === 'overload') {
+    const base = `Danh sách trông như ${hours(r.rawLoad)}, tính theo nhịp thật của ${y} là khoảng ${hours(r.load)}, trong khi sức làm khoảng ${hours(cap)}.`;
+    const tail = r.flags.impossible ? ` Kể cả chỉ giữ lịch cố định và việc đến hạn vẫn vượt sức: hôm nay cần một quyết định đánh đổi, không phải cố thêm.`
+      : ` Không làm hết được; nên chọn trước cái gì giữ, cái gì dời.`;
+    return (reg === 'menh' ? 'Thế cục quá tải. ' : 'Hôm nay quá tải. ') + base + tail;
+  }
+  if (r.state === 'tight') return `${reg === 'menh' ? 'Thế cục vừa sức, không còn chỗ dư.' : 'Hôm nay vừa khít.'} Khoảng ${hours(r.load)} việc trên ${hours(cap)} sức làm; một việc phát sinh là vỡ kế hoạch.`;
+  return `${reg === 'menh' ? 'Thế cục thong thả.' : 'Hôm nay còn chỗ.'} Khoảng ${hours(r.load)} việc trên ${hours(cap)} sức làm, dư khoảng ${hours(cap - r.load)}.`;
+}
+
+const capBasis = (g, reg) => g.capBasis === 'asked' ? `${T[reg].you} vừa cho biết` : g.capBasis === 'learned'
+  ? `trung vị ${g.capN} lần nhìn lại gần nhất` : `giờ làm ${T[reg].you} đặt trong cài đặt`;
+
+export function groundText(g, reg) {
+  const y = T[reg].you, Y = T[reg].You;
+  switch (g.key) {
+    case 'load': return `Tổng tải ${hours(g.load)} so với sức làm ${hours(g.cap)} (${capBasis(g, reg)}): ${g.gap > 0 ? 'vượt ' + hours(g.gap) : 'còn ' + hours(-g.gap)}.`;
+    case 'capacity-drift': return `${Y} đặt ${hours(g.stated)} mỗi ngày làm việc, nhưng ${g.n} lần nhìn lại gần nhất cho thấy thường làm được khoảng ${hours(g.learned)}. Thiên Cơ dùng con số thực tế.`;
+    case 'buffer': return g.asked ? `Vì ${y} vừa cho biết sức làm hôm nay, kế hoạch chỉ chừa ${Math.round(g.buffer * 100)}% cho việc lệch ước lượng.`
+      : g.capN >= 4 || g.estN >= 5 ? `Sức làm của ${y} dao động khoảng ±${Math.round(g.capCV * 100)}% giữa các ngày và thời gian thật lệch quanh ước lượng, nên kế hoạch chừa ${Math.round(g.buffer * 100)}% để không vỡ.`
+      : `Chưa đủ dữ liệu về độ dao động của ${y}; tạm chừa ${Math.round(g.buffer * 100)}% theo giả định chung.`;
+    case 'fixed': return `${g.count} lịch cố định chiếm ${hours(g.minutes)}, không dời được.`;
+    case 'due': return `Đến hạn hôm nay: ${g.titles.join(', ')} (khoảng ${hours(g.minutes)} sau hiệu chỉnh).`;
+    case 'bias': return `Việc ${g.field} của ${y} thường mất gấp ${g.ratio.toFixed(2).replace('.', ',')} lần ước lượng (${g.n} lần có số phút Bế quan thật), nên cộng thêm khoảng ${hours(g.extra)}.`;
+    case 'bias-global': return `Các việc ${g.fields.join(', ')} chưa có số đo riêng; dùng nhịp chung của ${y} (gấp ${g.ratio.toFixed(2).replace('.', ',')} lần, ${g.n} lần đo), cộng khoảng ${hours(g.extra)}.`;
+    case 'bias-prior': return `Chưa có số đo thời gian thật của ${y}; tạm dùng giả định chung là người ta thường ước lượng thiếu khoảng 25% (cộng ${hours(g.extra)}). Giả định này sẽ được thay khi có dữ liệu.`;
+    case 'goal-starved': return `Mục tiêu "${g.title}" ${g.days != null ? g.days + ' ngày chưa có phút nào' : 'chưa được bắt đầu'}.` +
+      (g.displacement ? ` Trong ${g.displacement.n} ngày quá tải gần đây, ${Math.round(g.displacement.rate * g.displacement.n)} ngày nó là thứ bị bỏ trước.` : '');
+    case 'chronic': return `"${g.title}" đã bị dời ${g.count} lần. Có thể nó quá lớn, hoặc không còn quan trọng: đáng quyết dứt khoát.`;
+    case 'overcommit': return `Bảy ngày tới đã kín: ${g.titles.join(', ')} không còn chỗ. Dời tiếp chỉ đẩy quá tải đi chỗ khác; đáng cân nhắc bỏ, chia nhỏ hoặc giao lại.`;
+    case 'impossible': return `Chỉ riêng lịch cố định và việc đến hạn đã cần ${hours(g.must)}, nhiều hơn sức làm ${hours(g.cap)}.`;
+    case 'returning': return `${Y} vừa trở lại sau một quãng nghỉ. Không có gì phải bù; chỉ cần chọn bước mở lại.`;
+    default: return g.key;
+  }
+}
+
+export function unknownText(u, reg) {
+  const y = T[reg].you;
+  if (u.key === 'capacity') return `Sức làm hôm nay của ${y}.`;
+  if (u.key === 'unestimated') return `"${u.title}" chưa có ước lượng; tạm tính 45 phút.`;
+  if (u.key === 'hard') return `Hạn của "${u.title}" là cứng hay lùi được. Tạm coi là cứng.`;
+  return u.key;
+}
+
+export function questionText(q, reg) {
+  const y = T[reg].you;
+  if (q.kind === 'capacity' && q.cv) return `Hôm nay ${y} có khoảng bao nhiêu giờ làm việc? Sức làm của ${y} dao động ±${Math.round(q.cv * 100)}% giữa các ngày, và con số hôm nay đổi phương án.`;
+  if (q.kind === 'capacity') return q.soft ? `Hôm nay ${y} thực sự có khoảng bao nhiêu giờ làm việc? (Đang dùng giờ trong cài đặt.)`
+    : `Hôm nay ${y} thực sự có khoảng bao nhiêu giờ làm việc?`;
+  if (q.kind === 'hard') return `Hạn "${q.title}" hôm nay là hạn cứng, hay có thể xin lùi một ngày? Câu trả lời đổi phương án được đề xuất.`;
+  if (q.kind === 'estimate') return `"${q.title}" ${y} đoán mất bao lâu? Nó quyết định hôm nay có vừa hay không.`;
+  if (q.kind === 'goal') return `"${q.title}" đã lâu chưa được đụng tới. Nó còn là ưu tiên của ${y} lúc này không?`;
+  return q.id;
+}
+
+const OPT = {
+  protect: {doi: 'Giữ hạn, dời phần còn lại', menh: 'Thủ lộ · giữ hạn, dời phần còn lại'},
+  negotiate: {doi: 'Xin lùi một hạn', menh: 'Hoán lộ · xin lùi một hạn'},
+  minimal: {doi: 'Ngày tối giản', menh: 'Tĩnh lộ · ngày tối giản'},
+  keepAll: {doi: 'Giữ nguyên, chấp nhận làm thêm', menh: 'Cường lộ · giữ nguyên, làm quá sức'},
+  room: {doi: 'Làm theo kế hoạch, dành chỗ cho mục tiêu', menh: 'Thuận lộ · thuận thế, nuôi mục tiêu'},
+};
+export const optionTitle = (o, reg) => OPT[o.strategy][reg];
+
+export function optionSummary(o, cap, reg) {
+  const y = T[reg].you;
+  const parts = [o.fits ? `Tải ${hours(o.used)} / ${hours(cap)}, ${o.comfortable ? 'còn chỗ cho việc phát sinh' : 'vừa khít'}.`
+    : `Tải ${hours(o.used)} / ${hours(cap)}: phải làm thêm khoảng ${hours(o.overtime)}.`];
+  if (o.deferredCount) parts.push(`Dời ${o.deferredCount} việc sang ngày còn chỗ trống.`);
+  if (o.goalsProtected) parts.push(`Giữ một khối nhỏ cho mục tiêu dài hạn.`);
+  if (o.minimals) parts.push(`${o.minimals} thói quen làm bản ngắn hoặc nghỉ hôm nay, không bị phạt.`);
+  if (o.external) parts.push(`Cần ${y} nhắn người nhận để xin lùi hạn${o.conditional ? ' (chỉ khi hạn lùi được)' : ''}.`);
+  if (o.snowball) parts.push(`Cảnh báo: ${o.snowball} việc chưa tìm được ngày trống trong 7 ngày tới.`);
+  if (o.strategy === 'keepAll') parts.push(`Theo nhịp thật của ${y}, phần cuối danh sách nhiều khả năng không xong.`);
+  return parts.join(' ');
+}
+
+export function decisionText(d, reg) {
+  switch (d.action) {
+    case 'keep': return `Giữ · ${d.title} · ${hours(d.minutes)}`;
+    case 'minimal': return `Bản ngắn · ${d.title} · ${hours(d.minutes)} (thay vì ${hours(d.full)})`;
+    case 'skip': return `Nghỉ hôm nay · ${d.title}`;
+    case 'defer': return `Dời · ${d.title} → ${fmtDay(d.toDay)}${d.noSlot ? ' (chưa có ngày trống)' : ''}`;
+    case 'add-block': return `Thêm khối · ${d.title} · ${hours(d.minutes)}${d.when ? ' · buổi ' + d.when : ''}`;
+    case 'negotiate': return `Xin lùi hạn · ${d.title} → ${fmtDay(d.toDay)}${d.conditional ? ' (nếu được)' : ''}`;
+    default: return d.title;
+  }
+}
+
+export function hypothesisText(h, reg) {
+  const y = T[reg].you;
+  if (h.kind === 'estimate') return h.subject === '*' ? `Nhìn chung việc của ${y} mất gấp khoảng ${(h.value ?? 1).toFixed(2).replace('.', ',')} lần ước lượng.`
+    : `Việc ${h.subject} thường mất gấp ${(h.value ?? 1).toFixed(2).replace('.', ',')} lần ước lượng.`;
+  if (h.kind === 'capacity') return `Ngày ${h.subject === 'weekday' ? 'làm việc' : 'cuối tuần'}, ${y} thường làm được khoảng ${hours(h.value ?? 0)}.`;
+  if (h.kind === 'displacement') return `Khi quá tải, "${h.subject}" thường là thứ bị bỏ trước (${Math.round((h.value ?? 0) * 100)}% số ngày quá tải).`;
+  if (h.kind === 'time-of-day') return `Việc ${h.subject} thường xong vào buổi ${h.value} (${Math.round((h.share ?? 0) * 100)}%).`;
+  return h.id;
+}
+
+export const confidenceText = c => ({'thấp': 'thấp', 'vừa': 'vừa', 'cao': 'cao'})[c] ?? c;
+export {pct};
