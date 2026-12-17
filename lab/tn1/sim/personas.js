@@ -82,3 +82,37 @@ export const HOLDOUT2 = [
     arrivals: {weekday: 1.6, weekend: 0.3, fields: ['Công việc', 'Tài chính', 'Quan hệ xã hội'], estimates: [30, 60, 90, 120, 150],
       dueOffsets: [0, 1, 2, 4, null], hardShare: 0.65, titles: work}},
 ];
+
+// HOLDOUT TN2 — khóa cùng hợp đồng TN2 (design/research/tn2/01), TRƯỚC khi viết mã TN2. Chỉ chạy một lần ở cuối.
+// Trường mới trong `truth` (thuật toán không được đọc): style (làm sớm/sát hạn), freePref (lĩnh vực ưa làm khi rảnh),
+// reportBias (độ lệch lời tự báo sức làm). Mục tiêu có `stall` (nguyên nhân đình trệ ẩn). `aspirations` là điều người chơi tự nói khi được hỏi.
+export const HOLDOUT_TN2 = [
+  {id: 'P9', name: 'Ngọc · lạc quan về sức, làm sớm, mục tiêu bước quá lớn', seed: 909, start: '2026-11-09', days: 35,
+    truth: {bias: {'*': 1.3}, noise: 0.15, capacity: {weekday: 400, weekend: 200}, capNoise: 0.1, style: 'early', freePref: 'Học tập'},
+    reportBias: 1.35, stated: {weekday: 540, weekend: 300},
+    fixed: weekdayFixed([{title: 'Họp sáng', minutes: 30}]),
+    habits: [{id: 'h-str', title: 'Giãn cơ', field: 'Sức khỏe', estimate: 15}],
+    goals: [{id: 'g-10k', title: 'Chạy 10 km', field: 'Sức khỏe', step: 90, stall: {cause: 'too-big', from: 0, okMinutes: 30}}],
+    aspirations: [{field: 'Sức khỏe'}],
+    arrivals: {weekday: 1.4, weekend: 0.4, fields: ['Công việc', 'Học tập', 'Tài chính'], estimates: [30, 45, 60, 90, 120],
+      dueOffsets: [0, 1, 2, 4, null], hardShare: 0.5, titles: work}},
+  {id: 'P10', name: 'Bảo · sức đổi theo thứ, tụt rồi hồi, làm sát hạn, bỏ mục tiêu viết', seed: 1010, start: '2026-11-09', days: 35,
+    truth: {bias: {'Công việc': 1.15, 'Tài chính': 1.6, '*': 1.25}, noise: 0.15, capacity: {weekday: 420, weekend: 200},
+      capacityByWeekday: {1: 300, 2: 380, 3: 420, 4: 480, 5: 520, 6: 240, 0: 150}, capNoise: 0.1,
+      capacityShift: {fromDay: 19, factor: 0.75, toDay: 27}, style: 'late', freePref: 'Công việc'},
+    stated: {weekday: 480, weekend: 240},
+    fixed: {3: [{title: 'Họp tuần', minutes: 90}]},
+    habits: [{id: 'h-walk2', title: 'Đi bộ', field: 'Sức khỏe', estimate: 30}],
+    goals: [{id: 'g-blog', title: 'Viết blog', field: 'Tinh thần', step: 45, stall: {cause: 'not-wanted', from: 7}}],
+    aspirations: [{field: 'Sức khỏe'}],
+    arrivals: {weekday: 1.5, weekend: 0.3, fields: ['Công việc', 'Công việc', 'Tài chính'], estimates: [30, 60, 90, 120],
+      dueOffsets: [0, 1, 2, 3, 5, null], hardShare: 0.6, titles: work}},
+  {id: 'P11', name: 'Thu · quá tải kinh niên nặng, mục tiêu bị người khác chặn', seed: 1111, start: '2026-11-09', days: 35,
+    truth: {bias: {'*': 1.2}, noise: 0.15, capacity: {weekday: 360, weekend: 180}, capNoise: 0.1, freePref: 'Công việc'},
+    stated: {weekday: 360, weekend: 180},
+    fixed: weekdayFixed([{title: 'Trực ca', minutes: 60}]),
+    habits: [{id: 'h-cook', title: 'Nấu ăn cho nhà', field: 'Quan hệ xã hội', estimate: 45, priority: 2}],
+    goals: [{id: 'g-design', title: 'Học thiết kế', field: 'Học tập', step: 45, stall: {cause: 'blocked', from: 5}}],
+    arrivals: {weekday: 2.4, weekend: 0.6, fields: ['Công việc', 'Công việc', 'Quan hệ xã hội', 'Tài chính'], estimates: [30, 45, 60, 90, 120],
+      dueOffsets: [0, 1, 2, 3, null], hardShare: 0.6, titles: work}},
+];
