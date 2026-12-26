@@ -120,3 +120,9 @@
 
 - `assets/sword/teal-*.webp` và `assets/grove/teal-flash.webp` do OpenAI Image Generation tạo cho dự án từ hình Thanh Vân đã có. Các atlas được đóng WebP và căn theo chân. [Điều khoản sử dụng ảnh tạo sinh](https://openai.com/policies/terms-of-use/)
 - Biểu tượng Kiếm kích và Kinh Hồng được vẽ cho bộ SVG của dự án. Âm Kinh Hồng được tổng hợp qua Web Audio.
+
+## Phòng thử Nghịch Thiên
+
+- `lab/nghich-thien/art/atlas.webp`: lông, sương, sóng, lau sậy và bóng được vẽ bằng mã trong `lab/nghich-thien/tools/bake-art.mjs`.
+- `nen-dem.webp`, `pine-dem.webp`, `rock-dem.webp`, `stele-dem.webp`: ghép và đổi sắc đêm từ tài sản sẵn có của Thiên Mệnh bằng `tools/bake-backdrop.py`. Nhân vật dùng khung hình sẵn có của dự án.
+- Âm thanh tổng hợp bằng Web Audio trong `ui/audio.js` của phòng thử. Không dùng bản ghi, dịch vụ trả phí hay tài sản bên ngoài.

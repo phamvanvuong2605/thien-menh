@@ -222,7 +222,7 @@ function stepHeron(w,dt){
       he.engaged=false;he.attention=0;he.respect=0;he.handled=0;he.poise=0;he.phase=1;he.hush=null;he.next=w.t+2.4;emit(w,'disengage');
     }
   }
-  he.look+=(he.engaged?[0,.6,.85,1][he.respect]:he.calmBy>2.5?.5:0-he.look)*Math.min(1,dt*4);
+  he.look+=((he.engaged?[0,.6,.85,1][he.respect]:he.calmBy>2.5?.5:0)-he.look)*Math.min(1,dt*4);
   const want=h.x>46?1:h.x<-46?-1:he.side;
   if(want!==he.side&&!he.act&&!he.hush&&w.t>he.openUntil&&he.engaged&&w.t-he.sideAt>.7){he.side=want;he.sideAt=w.t;}
   if(w.t-he.poiseAt>5)he.poise=Math.max(he.phase>1?LIMITS.phase*.9:0,he.poise-1.6*dt);
@@ -306,7 +306,7 @@ function stepHero(w,input,dt){
   h.x+=h.vx*dt;h.z+=h.vz*dt;confine(h);
   const speed=Math.hypot(h.vx,h.vz);
   h.running=!!input.run&&speed>s.walk*1.08;
-  h.noise=wet?Math.max(Math.pow(clamp(speed/250,0,1.6),1.2)*s.ripple*(h.dash?.8:1),h.tremble*.42*s.ripple,h.attack?.5*s.ripple+.1:0):0;
+  h.noise=wet?Math.max(Math.pow(clamp(speed/250,0,1.6),1.2)*s.ripple*(h.dash?.8:1),h.tremble*.42*s.ripple*s.ripple,h.attack?.5*s.ripple+.1:0):0;
   h.still=speed<9&&!h.attack&&!h.dash?h.still+dt:0;h.speed=speed;
   const regen=h.guarding?4:h.dash||h.attack?5:28;
   h.stamina=clamp(h.stamina+(excess>0?regen*.35-26*excess:regen)*dt-(h.running&&excess>0?6*dt:0),0,s.stamina);

@@ -440,3 +440,11 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - **Bằng chứng trình duyệt thật tự động (`node tools/browser-smoke.mjs`)**: Đạt trên `Chrome/158.0.8127.108` chạy từ `dist/` ở `1366×768`, `390×844`, `375×667` và `320×720` (tạo hồ sơ mới từ trắng, Làng, điều khiển bàn phím `W` / `Escape`, Sổ hành trình, Thử Kiếm đạo giải mã nền/quái và hồi chiêu không sửa bản lưu, Khám phá ẩn bãi thử, Lối dạo không cắt hướng dẫn/tiêu đề và 0 cảnh báo lỗi ảnh, Cài đặt không lộ nút backup rỗng, Mobile dock 7 nút `>=44×44px` + biểu mẫu 1 cột ở `390×844` và `320×720`, tải lại bảo toàn dữ liệu, 0 lỗi console/HTTP).
 - **Bằng chứng kiểm thử trực quan trình duyệt thật**: Xác minh trực tiếp bằng ảnh chụp thực tế ở cả `1366×768` và `390×844` (webview `http://127.0.0.1:4173` 50/50 HTTP 200 và bộ 7 ảnh chụp từ `browser-smoke.mjs` trên `Chrome/158.0.8127.108`).
 - **Giới hạn chưa xác minh**: Cảm giác cảm ứng tay, bàn phím ảo (iOS/Android) và FPS/nhiệt độ trên thiết bị di động vật lý chưa được kiểm thử.
+
+# Phòng thử Nghịch Thiên (nhánh riêng, chưa nghiệm thu)
+
+- Thêm `lab/nghich-thien/`, tách khỏi ứng dụng chính: không có trong `dist/`, không đọc hay ghi bản lưu thật, dùng khóa riêng `thien-menh.lab.nghich-thien.v1`. Không sửa tệp nào trong `game/`, `ui/`, `index.html`.
+- Bằng chứng logic: `npm test` 246/246 (30 của phòng thử). `npm run check:build` khớp 335 tệp.
+- Bằng chứng trình duyệt (Chromium, vẽ bằng CPU): trọn vòng bằng phím thật 10/10, lỗi thao tác 8/8, bản một tệp mở từ `file://`, `npm run test:smoke` của ứng dụng chính đạt.
+- Chưa có: người chơi thật, tốc độ khung hình trên máy có card đồ họa, Firefox, Safari, điện thoại thật, và tai người nghe âm thanh.
+- Hồ sơ: [hướng dẫn](lab/nghich-thien/README.md), [tám cổng](lab/nghich-thien/docs/03_TAM_CONG.md), [kiểm thử](lab/nghich-thien/docs/04_KIEM_THU.md).

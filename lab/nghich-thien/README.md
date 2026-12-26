@@ -31,7 +31,7 @@ rồi mở <http://localhost:4173/lab/nghich-thien/index.html>.
 
 Điện thoại: vòng tròn bên trái để đi, ba nút bên phải.
 
-**Nên trải nghiệm theo thứ tự này, khoảng 15 đến 20 phút:** đeo tai nghe, đi thẳng xuống đầm và thử hết sức mình. Ngã rồi thì đọc phiến đá, luyện dưới tán thông (trái), luyện ống trúc (phải), rồi quay lại đầm.
+**Nên trải nghiệm theo thứ tự này, khoảng 15 đến 20 phút:** đeo tai nghe, đi thẳng xuống đầm và thử hết sức mình. Ngã rồi thì đọc phiến đá, luyện dưới tán thông (trái), quay lại đầm thử lần nữa, luyện ống trúc (phải), rồi trở lại lần cuối.
 
 ## Kiểm duyệt nhanh
 
@@ -45,6 +45,10 @@ node --test tests/nghich-thien.test.js
 
 ```bash
 cd lab/nghich-thien && node tools/app-shot.mjs tools/e2e.mjs 640 360
+```
+
+```bash
+cd lab/nghich-thien && node tools/app-shot.mjs tools/e2e-loi.mjs 640 360
 ```
 
 ```bash

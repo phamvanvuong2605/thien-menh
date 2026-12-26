@@ -82,7 +82,7 @@ body.at-title #corner{opacity:0;visibility:hidden}
 .touch #told{width:min(420px,calc(100vw - 48px))}
 .touch #caption{bottom:206px}.touch #prompt{bottom:178px}
 .owner{margin-top:1.4em}.owner button{color:var(--dim);border-bottom:1px solid var(--line)}.owner button:hover{color:var(--mist)}
-.sheet>.row{position:sticky;bottom:calc(-1*clamp(22px,4vw,38px));background:linear-gradient(transparent,rgba(10,19,24,.97) 26%);padding:16px 0 14px}
+.sheet>.row{position:sticky;bottom:calc(-1*clamp(22px,4vw,38px));background:linear-gradient(transparent,#0a1318 22%);padding:16px 0 14px}
 #panel.dark .sheet>.row{background:none}
 @media (max-width:560px){.touch #told{top:calc(max(18px,env(safe-area-inset-top)) + 44px)}.touch.fight #caption,.touch.fight #told{max-width:none;width:calc(100vw - 40px)}.touch.fight #caption{top:calc(max(18px,env(safe-area-inset-top)) + 44px)}.touch.fight #told{top:calc(max(18px,env(safe-area-inset-top)) + 84px)}}
 @media (max-height:480px){.touch:not(.fight) #caption{bottom:20px;width:min(420px,calc(100vw - 380px))}.touch #prompt{bottom:70px}.touch.fight #caption{top:14px;max-width:calc(100vw - 420px)}.touch.fight #told{top:40px;font-size:14px;max-width:calc(100vw - 420px)}.sheet{padding:16px 24px;width:min(760px,100%)}.sheet h2{font-size:21px;margin-bottom:.4em}.choices{grid-template-columns:1fr 1fr;margin-top:.7em}#title{bottom:16px}#title h1{font-size:44px}#title .where{margin:.2em 0 .7em}#title .fine{margin-top:.7em}}

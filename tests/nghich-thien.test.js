@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
+import {drawHeron,heronPose} from '../lab/nghich-thien/ui/heron-rig.js';
 import {createWorld,step,drain,setState,beginActivity,nearSpot,rehearsePlant,threatens,heroDistance,LIMITS,HUSH,TINH} from '../lab/nghich-thien/game/world.js';
 import {createBot} from '../lab/nghich-thien/game/bot.js';
 import {STATES,FACTS,VOWS} from '../lab/nghich-thien/game/states.js';
@@ -109,6 +110,14 @@ test('Nghịch Thiên: người đang nằm không né được gì; lần sau v
 });
 test('Nghịch Thiên: không ai quấy nước thì không sợi đen nào lọt xuống thôn',()=>{for(let seed=1;seed<=30;seed++){const w=createWorld({seed});run(w,120);assert.equal(w.escaped,0,'hạt '+seed);}});
 test('Nghịch Thiên: xông vào rồi dừng lại không được tính là đứng cùng',()=>{const w=createWorld({state:2,seed:5});const ev=run(w,30,()=>({mx:-Math.sign(w.hero.x)*(Math.abs(w.hero.x)>20),mz:heroDistance(w)>140?-1:0,run:true}));assert.ok(!ev.some(e=>e.type==='stood'));});
+test('Nghịch Thiên: đi nhẹ tới đâu cũng được đứng cùng từ Luyện Khí, còn Phàm Nhân thì run',()=>{
+  for(const [state,want] of [[0,false],[1,true],[2,true]])for(const f of [.15,.3,.5]){const w=createWorld({state,seed:62});const ev=run(w,70,()=>{const d=heroDistance(w)||1,go=d>130;return {mx:go?-w.hero.x/d*f:0,mz:go?-w.hero.z/d*f:0};},e=>e.type==='stood'||e.type==='engage');assert.equal(ev.some(e=>e.type==='stood'),want,`${STATES[state].name} ${f}`);}
+});
+test('Nghịch Thiên: hình của hạc luôn hữu hạn và không văng khỏi khung, qua trọn trận và cảnh kết',()=>{
+  let far=0;const see=v=>{assert.ok(Number.isFinite(v));far=Math.max(far,Math.abs(v));},batch={quad:(t,c,...a)=>a.slice(0,8).forEach(see),sprite:(t,c,x,y)=>{see(x);see(y);}};
+  for(const seed of [1,3,6,9]){const w=createWorld({state:2,seed}),b=createBot({jitter:.02,seed:4});place(w,160,230);for(let i=0;i<60*75;i++){step(w,b(w),1/60);drain(w);assert.ok(w.heron.look>=0&&w.heron.look<=1.001);if(i%4)continue;for(const mirror of [1,-1]){const p=heronPose(w,mirror<0,w.t);drawHeron(batch,null,p,{x:0,y:0,scale:1,side:w.heron.side,mirror,time:w.t,aim:p.aim?[p.aim.x*w.heron.side,-p.aim.z*.35]:null});}}}
+  assert.ok(far<700,'xa nhất '+far);
+});
 test('Nghịch Thiên: phím đỡ bấm lúc đang lướt được giữ lại một nhịp',()=>{const w=duel(1,1);w.heron.next=w.t+99;run(w,.02,()=>({dash:true,mx:1}));run(w,.2);const ev=run(w,.02,()=>({guard:true}));run(w,.2,()=>({guardHeld:true}));assert.ok(w.hero.guarding||ev.some(e=>e.type==='guard'));assert.equal(w.hero.spam,false);});
 test('Nghịch Thiên: vùng đe dọa khớp với luật của từng đòn',()=>{
   const w=duel(2,3,200,0),t=(kind,x,z,more={})=>{place(w,x,z);return threatens(w,{kind,x:200,z:0,side:1,...more});};

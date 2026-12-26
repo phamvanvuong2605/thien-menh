@@ -171,7 +171,7 @@ function refresh(real){
   if(prompt.hidden===show)prompt.hidden=!show;if(show&&prompt.dataset.id!==id+coarse()){prompt.dataset.id=id+coarse();prompt.replaceChildren(...(coarse()?[]:[el('b',{textContent:'E'})]),PROMPTS[id]);}
   const hp=hud.querySelector('.hp');if(hp.children.length!==s.hp)hp.replaceChildren(...Array.from({length:s.hp},()=>el('i')));[...hp.children].forEach((n,i)=>n.classList.toggle('gone',i>=h.hp));
   const k=h.stamina/s.stamina,breath=hud.querySelector('.breath');breath.firstElementChild.style.transform=`scaleX(${k.toFixed(3)})`;breath.classList.toggle('low',k<.28);
-  document.body.classList.toggle('fight',w.heron.engaged||inWater(h.x,h.z)&&heroDistance(w)<620&&!w.activity);
+  document.body.classList.toggle('fight',!w.heron.scene&&(w.heron.engaged||inWater(h.x,h.z)&&heroDistance(w)<620&&!w.activity));
   hud.classList.toggle('on',(w.heron.engaged||!!w.activity||k<.97||h.hp<s.hp)&&!w.heron.scene&&h.mode!=='down');
   if(sayTimer>0&&(sayTimer-=real)<=0)caption.classList.remove('on');if(tellTimer>0&&(tellTimer-=real)<=0)told.classList.remove('on');
   const dark=lapsing||h.mode==='down'&&h.until-w.t<1.1;if(dark!==veiled){veiled=dark;veil.style.opacity=dark?1:0;}

@@ -50,15 +50,17 @@ Cô Ảnh **không có thanh máu và không thể bị giết**. Nếu nó ch�
 | **Điểm Thủy** (mổ) | Bóng mỏ đâm vào chân mình | Rời đúng chỗ ấy, hoặc đỡ đúng nhịp để lệch mỏ |
 | **Liên Điểm** | Hai, ba lần đâm có nhịp lệch | Nhớ nhịp trong bóng, trả lại đúng nhịp |
 | **Phất Dực** | Bóng cánh mở về phía mặt | Vòng ra sau lưng, ra ngoài tầm, hoặc lướt xuyên |
-| **Thủy Tuyến** | Bóng mỏ rạch một đường | Bước ngang khỏi đường nước |
+| **Thủy Tuyến** | Vết nứt sáng chạy trên mặt nước, từ chân nó xuyên qua chỗ mình | Bước ngang khỏi vết nứt; lùi thẳng vẫn trúng |
 | **Lặng Nước** | Sóng tắt, tiếng tắt, nó nhắm mắt | **Đứng yên.** Ai cử động, người đó bị mổ |
+
+Bậc 0 chỉ có Gạt. Ai bị gạt hai lần mà vẫn xông vào thì lần kế nó mổ, để không ai mắc trong vòng bị gạt mãi. Nhấn đỡ dồn dập thì không có nhịp đỡ nào cả. Né Thủy Tuyến không làm nó lung lay, nên chạy vòng ở xa không đưa tới đâu.
 
 Lặng Nước đảo ngược phản xạ chạy trốn. Đây là đòn duy nhất mà dũng khí có hình dạng là không làm gì.
 
 ## 6. Hai con đường và những việc làm được khi còn yếu
 
 - **Đối diện**: khiến nó đặt chân thứ hai xuống.
-- **Đứng cùng**: đi thật nhẹ tới sát chân nó rồi đứng yên. Nó để người chơi ở lại và tiếp tục công việc.
+- **Đứng cùng**: đi thật nhẹ tới sát chân nó rồi đứng yên. Nó để người chơi ở lại và tiếp tục công việc. Đường này mở từ Luyện Khí; Phàm Nhân còn run nên luôn bị để ý. Xông vào rồi mới đứng lại thì không tính.
 - Khi chưa đủ sức vẫn có thể: ngồi nhìn từ bờ (mỗi lần nó bắt vụ chính là một đòn mẫu), đọc phiến đá người trước để lại, khắc lời hẹn của mình, chém những sợi vụ lọt ra, thử xem mình bước được tới đâu.
 
 ## 7. Trưởng thành
@@ -72,7 +74,7 @@ Phòng thử có ba **trạng thái thử nghiệm**. Chúng thay cho nhiều th
 | Nhát mổ | Chỉ thấy nước nổ | Kịp nhìn một vệt | Thấy trọn đường mỏ |
 | Đỡ sai nhịp | Ngã | Bị đẩy lui | Giữ được chỗ |
 
-Hai bài luyện ở bờ dạy đúng hai kỹ năng thật mà trận đấu cần: **Đứng dưới tán thông** (tĩnh và đọc bóng) và **Đáp ống trúc** (đỡ theo nhịp bóng). Qua bài mới đổi trạng thái, nên thứ người chơi mang trở lại đầm gồm cả sức của nhân vật lẫn mắt của chính họ.
+Hai bài luyện ở bờ dạy đúng hai kỹ năng thật mà trận đấu cần: **Đứng dưới tán thông** (tĩnh và đọc bóng) và **Đỡ ống trúc** (đỡ theo nhịp bóng). Giữa hai bài phải quay lại đầm đối diện nó ít nhất một lần. Qua bài mới đổi trạng thái, nên thứ người chơi mang trở lại đầm gồm cả sức của nhân vật lẫn mắt của chính họ.
 
 Một người chơi rất giỏi vẫn có thể đi tới cuối ngay khi còn là Phàm Nhân. Con đường đó hẹp nhưng không bị khóa, để câu "không thể" luôn chỉ là "tưởng chừng".
 
