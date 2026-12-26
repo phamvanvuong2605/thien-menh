@@ -1,0 +1,75 @@
+#dialog:has(.tcw){width:min(570px,calc(100% - .8rem));max-height:calc(100dvh - .7rem);padding:clamp(.65rem,2vw,1.1rem);background:linear-gradient(152deg,#182f27,#14231e 52%,#172520);border-color:#658266;scrollbar-width:thin}
+#dialog:has(.tcw) [data-error]:empty,.tcw-foot:empty{display:none}
+.tcw,.tcw-story{display:grid;gap:.61rem;line-height:1.45;color:#dee9de;min-width:0;overflow-wrap:anywhere}
+.tcw>*{min-width:0}
+.tcw :is(h2,p){margin:0}
+.tcw h2{color:#ffe0a7;line-height:1.3;font-size:1.55rem}
+.tcw header{display:flex;align-items:center;justify-content:space-between;gap:.4rem}
+.tcw header span{font-size:.77rem;color:#b4d9c3;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.tcw header button{padding:.35rem .56rem;border:1px solid #80998869;color:#d5e5d5;flex-shrink:0}
+.tcw p{font-size:.95rem;color:#dee7de}
+.tcw b{color:#efd69c;font-weight:650}
+.tcw small{color:#b8cebd;font-size:.84rem;display:block}
+.tcw button,.tcw summary{font-size:.92rem;min-height:44px;line-height:1.4}
+.tcw summary{cursor:pointer;color:#e5ce98;align-content:center;padding:.56rem .18rem}
+.tcw summary:hover{color:#fff7e2}
+.tcw :is(button,summary):focus-visible{outline:2px solid #f5d8aa;outline-offset:2px}
+.tcw-stone{position:relative;isolation:isolate;overflow:hidden;border:1px solid #857654;border-radius:.45rem;background:linear-gradient(#0e211ca8,#0b211f8c 48%,#0a211df5 69%,#0b211f),url('/assets/cinematic/water.webp') center 47%/cover}
+.tcw-map{width:100%;height:auto;display:block}
+.tcw-banks,.tcw-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem}
+.tcw-banks{padding:0 .78rem .52rem;line-height:1.36}
+.tcw-banks span+span{text-align:right}
+.tcw-banks b{font-size:.95rem;color:#f5db9f}
+.tcw-banks small,.tcw-banks b,.tcw-pair button,.tcw h2{text-wrap:balance}
+.tcw-banks small{font-size:.81rem;color:#d9eadd}
+.tcw-face{display:flex;align-items:center;gap:.65rem;min-width:0}
+.tcw-face img{width:54px;height:58px;object-fit:cover;border:1px solid #96784f;border-radius:1.6rem 1.6rem .25rem .25rem;background:#325643}
+.tcw-face p{flex:1}
+.tcw .tcw-line{font:italic 1.09rem/1.39 var(--title);color:#f4dbad}
+.tcw-pair button,.tcw-offer button{padding:.58rem .5rem}
+.tcw-pair button:not(.primary),.tcw-offer button{background:linear-gradient(#2b4538,#1c352d);border-color:#67866d;color:#f2dfb3}
+.tcw-pair button:not(.primary):hover,.tcw-offer button:hover{border-color:#d5c597;background:#2e5142}
+.tcw-pair button b{display:block}
+.tcw-pair button small{color:#d2e7d9}
+.tcw .tcw-side,.tcw-imprints,.tcw-offer[open],.tcw-extras details[open]{padding:.55rem .7rem;background:#0d1a155e;border-left:2px solid #a99b70}
+.tcw :is(.tcw-offer,.tcw-extras details)[open]>:not(summary){margin-bottom:.4rem}
+.tcw .tcw-side,.tcw-imprints b{font-size:.88rem}
+.tcw-imprints div+div{margin-top:.48rem;padding-top:.48rem;border-top:1px dashed #cba66c6e}
+.tcw-banks span+span{border-left:1px solid #b9c29945;padding-left:.18rem}
+.tcw-banks b{display:block;margin-bottom:.12rem}
+.tcw-banks small+small{color:#ade6cb}
+.tcw-story .tcw-face p{line-height:1.43}
+.tcw .tcw-offer details[open]{padding:.1rem .25rem;border-left:none}
+.tcw-extras .tcw-offer details summary{color:#dee7de}
+.tcw-extras .tcw-offer details[open]>summary{color:#ffdfaa}
+.tcw-offer details button{width:100%}
+.tcw-imprints{background:linear-gradient(120deg,#13261eef,#141f18e8),url('/assets/cinematic/stone.webp') center/cover}
+
+.tcw-offer,.tcw-extras{border-top:1px solid #a2bc9d37}
+.tcw-extras details+details{border-top:1px solid #a2bc9d27}
+.tcw-foot{display:flex;gap:.25rem;flex-wrap:wrap;justify-content:end}
+.tcw-foot button{font-size:.82rem;color:#b3cab6;padding:.4rem .68rem}
+@media(max-width:480px){
+ .tcw,.tcw-story{gap:.5rem}
+ .tcw p{font-size:.9rem}
+ .tcw h2{font-size:1.38rem}
+ .tcw header span{font-size:.72rem}
+ .tcw :is(.tcw-pair,.tcw-banks){gap:.42rem}
+ .tcw-banks{padding:.1rem .5rem .48rem}
+ .tcw-banks b{font-size:.87rem}
+ .tcw-banks small{font-size:.78rem}
+ .tcw-face img{width:44px;height:51px}
+ .tcw-pair button{font-size:.88rem}
+}
+@media(max-width:365px){.tcw header button{font-size:.81rem}.tcw-banks b{font-size:.82rem}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-moving=false]) .tcw-current{animation:tcw-flow 4.2s linear 2}
+ html:not([data-moving=false]) .tcw-ripple{animation:tcw-mark 2s ease-in-out 3}
+}
+@keyframes tcw-flow{to{stroke-dashoffset:-130}}
+@keyframes tcw-mark{50%{opacity:.15}}
+.tcw-offer aside{display:grid;gap:.3rem;padding:.5rem 0}
+.tcw-offer aside+aside{border-top:1px solid #a2bc9d37}
+.tcw-fold{background:#1a332c;color:#ebeac6;border-left:2px solid #d1b881;padding:0 .55rem}
+.tcw-fold svg{display:block;width:100%;border-radius:5px;background:linear-gradient(103deg,#181c13b3,#0b241cd4),url('/assets/cinematic/stone.webp') center/cover}
+.tcw-fold p{padding:.52rem 0}

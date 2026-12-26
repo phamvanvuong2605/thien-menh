@@ -1,0 +1,5 @@
+PASS choose A or B today, exact omitted work, stale apply rejects, explicit B applies only schedule
+PASS H16:30–35 blocks A, warns, no auto-change or write; user can change to B
+PASS same-day reload, next-day neutral without rewriting task/plan/grant, explicit reselect, clear, safe legacy
+PASS existing GCL history untouched by changing today commitment
+PASS existing interruption sample retains same-day commitment

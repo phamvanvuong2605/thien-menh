@@ -1,0 +1,43 @@
+#dialog:has(.vd-stone){width:min(640px,calc(100% - .7rem));max-height:calc(100dvh - .8rem);padding:clamp(.7rem,2vw,1.15rem);background:linear-gradient(157deg,#273a31,#172821 65%,#17241c);border:1px solid #9c8b5c;scrollbar-width:thin}
+.vd-stone{display:grid;gap:.55rem;line-height:1.5}
+.vd-stone>*{min-width:0}
+.vd-stone p,.vd-stone h2{margin:0}
+.vd-stone header{display:flex;align-items:center;gap:.65rem;justify-content:space-between}
+.vd-stone header button{flex:none}
+.vd-stone small{color:#bfd8c9;display:block;font-size:.71rem;letter-spacing:.13em}
+.vd-stone h2{font:600 clamp(1.28rem,4.6vw,1.82rem) Georgia,serif;color:#f6d59b}
+.vd-stone b{color:#f2d597}
+.vdr-terrace{display:block;width:100%;background:linear-gradient(#10282605,#10282611),url('/assets/van-dao/go-da-v1.webp') center/100% 100%;border:1px solid #a39a72;border-radius:.38rem}
+.vdr-bands{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;font-size:.86rem;padding:.3rem .53rem;border-bottom:1px solid #c4b1825e}
+.vdr-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:.35rem}
+.vd-stone button{min-height:44px;font-size:.93rem}
+.vd-stone :focus-visible{outline:2px solid #ffdea1;outline-offset:2px}
+.vd-stone [data-action="vd-stone-ask"]{justify-self:start}
+.vdr-ask summary{min-height:44px;padding:.56rem .15rem;cursor:pointer;color:#e3c891;font-size:.9rem}
+.vdr-ask p{padding:.12rem .55rem .35rem;border-left:1px solid #c4b1825e}
+
+.vdf-motion{display:inline;opacity:0;animation:vdf-whisper var(--leg) linear var(--at) both}
+.vdf-motion path{stroke-dasharray:17 104;stroke-linecap:round;fill:none;animation:vdf-trace var(--leg) linear var(--at) both}
+.vdf-glaze{stroke:#a6b5a9;stroke-opacity:.38;stroke-width:13}
+.vdf-mantle{stroke:#c5cec3;stroke-opacity:.68;stroke-width:7.9}
+.vdf-line{stroke:#d9dfd3;stroke-opacity:.66;stroke-width:2.8}
+.vdf-still{display:none}
+.vdr-leaf{animation:vdr-lift var(--elapsed) ease-in-out var(--start) both}
+.vdr-leaf.two{animation-name:vdr-weigh}
+.vdr-lam{animation:vdr-lean .87s ease both}
+.vdr-pole{animation:vdr-set .87s ease both}
+@keyframes vdf-whisper{0%,100%{opacity:0}16%,80%{opacity:.92}}
+@keyframes vdf-trace{from{stroke-dashoffset:17}to{stroke-dashoffset:-99}}
+@keyframes vdr-lift{from{transform:translateY(var(--before))}to{transform:translateY(0)}}
+@keyframes vdr-weigh{0%{transform:translateY(var(--before))}45.34%,54.66%{transform:translateY(var(--mid))}100%{transform:translateY(0)}}
+@keyframes vdr-lean{0%{transform:translateX(-39px)}34%{transform:translateX(-4px) rotate(3deg)}62%{transform:rotate(7deg)}100%{transform:none}}
+@keyframes vdr-set{0%{transform:translate(-42px,19px) rotate(-10deg)}36%{transform:translate(-5px,-5px) rotate(-5deg)}62%{transform:translate(0,0)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){
+ .vdf-motion{display:none}.vdf-still{display:inline}
+ .vdr-leaf,.vdr-lam,.vdr-pole{animation:none}
+}
+html[data-moving="false"] .vdf-motion{display:none}
+html[data-moving="false"] .vdf-still{display:inline}
+html[data-moving="false"] :is(.vdr-leaf,.vdr-lam,.vdr-pole){animation:none}
+
+[data-stone-schematic] .vdr-terrace{background:#172c25}

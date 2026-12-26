@@ -1,0 +1,10 @@
+.vd-ledger header{display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+.vd-ledger header small{font-size:.7rem;letter-spacing:.12em;color:#bccbb6}
+.vd-ledger h2{margin:.15rem 0 .65rem}
+.vd-ledger svg{display:block;width:100%;height:auto;border-radius:8px}
+.vd-ledger-copies{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem;margin:.65rem 0}
+.vd-ledger-copies li{display:flex;flex-direction:column;background:#243a32;border:1px solid #8e9e7155;padding:.65rem;border-radius:5px}
+.vd-ledger-copies strong{font-family:Georgia,serif;color:#e9d6ab}
+.vd-ledger-copies small{margin-top:.4rem;line-height:1.4;color:#c9d0b9}
+.vd-ledger-voice{color:#ead3a0;font-family:Georgia,serif;font-style:italic;text-align:center;margin:.65rem 0}
+@media(min-width:1000px){#dialog:has(.vd-ledger){width:min(580px,calc(100% - 2rem))}}

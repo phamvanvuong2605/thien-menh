@@ -1,0 +1,225 @@
+/* Tu Thân · a work surface in the existing Sổ hành trình. */
+#village-panel[data-panel="tasks"]{width:min(1060px,calc(100% - 1rem));max-height:calc(100dvh - 1rem);padding:clamp(.48rem,1vw,.95rem)}
+#village-panel[data-panel="tasks"] .world-panel-bar{margin-bottom:.45rem;padding-bottom:.45rem}
+.journey-book .journey-header{align-items:center;padding:.75rem 1.05rem;gap:.4rem}
+.journey-book .journey-header p{margin:.12rem 0 0;font-size:.86rem}
+.journey-book .journey-header h1{font-size:1.65rem;display:inline-block;margin:0 .5rem 0 0}
+.journey-book .journey-header>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:.17rem}
+.journey-book .journey-header .eyebrow{order:1;letter-spacing:.08em;font-size:.76rem}
+.journey-book .journey-header p{order:2;width:100%}
+.journey-book :is(button,summary){min-height:44px}
+.journey-book .journey-tabs{margin:0;padding:0 .45rem;scrollbar-width:thin;scroll-padding:.45rem}
+.journey-book .journey-tabs button{padding:.48rem .65rem}
+.tt-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,29%);align-items:start;gap:1rem}
+.tt-board .tt-aside{display:block;min-width:0;background:linear-gradient(140deg,#2d473b7a,#0f2024);padding:.7rem .86rem;border-radius:6px;border:1px solid #8ba18947}
+.tt-aside button,.tt-path button,.tt-tools button{white-space:normal;overflow-wrap:anywhere;margin:.1rem .27rem .1rem 0}
+.tt-queue,.tt-calendar,.tt-search,.tt-path,.tt-row,.tt-mark,.tt-edit,.tt-rails,.tt-line,.tt-more,.tt-sub{min-width:0;overflow-wrap:anywhere}
+.journey-book :is(.tt-board,.tt-calendar,.tt-search) h2{font:620 1.05rem/1.45 var(--title);color:#f6dfae;margin:.7rem 0 .45rem}
+.journey-book .tt-aside h2:first-child{font-size:1.26rem;margin-top:.15rem}
+.tt-aside h3{font:620 1.08rem/1.25 var(--title);color:#fff1ce}
+.tt-aside p,.tt-path p{font-size:.9rem;margin:.18rem 0}
+.tt-path{border-left:2px solid #caaf75;padding:.18rem .68rem .45rem;margin:.65rem 0}
+.tt-path button[data-action="edit"]{background:transparent;border:0;color:#b9dbc9;text-decoration:underline;padding:.1rem .2rem}
+.tt-tools{display:flex;gap:.4rem;margin:0 0 .65rem;flex-wrap:wrap}
+.tt-capture{gap:0}
+.tt-capture>div:first-of-type{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem}
+.tt-capture button{margin:0;padding-inline:1.1rem}
+.tt-capture input,.tt-capture select,.tt-search input,.tt-edit input,.tt-edit select{font-size:1rem;min-height:44px;max-width:100%}
+.tt-capture input[name="title"]{border-color:#9ab7a9;background:#081817ad}
+.tt-capture input::placeholder,.tt-search input::placeholder{color:#b3c7bb}
+.tt-capture summary,.tt-checked summary,.tt-more summary{cursor:pointer;color:#c6d8cc;font-size:.88rem;padding:.65rem .1rem}
+.tt-capture [data-tt-error]:not(:empty){display:block;color:#f6b496;margin-top:.3rem}
+.tt-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:.6rem .45rem}
+.tt-fields label{min-width:0;align-content:end}
+.tt-capture small,.tt-edit small,.tt-calendar>small{display:block;margin:.4rem 0;color:#bacec3}
+.tt-row{padding:.62rem .85rem;margin:.42rem 0;background:linear-gradient(98deg,#2b453c8a,#11262b);border:1px solid #5e796455;border-radius:5px}
+.tt-row[data-high=true]:not(.tt-done){border-left:3px solid #edc27e}
+.tt-line{display:flex;align-items:center;justify-content:space-between;gap:.45rem}
+.tt-line h3{font:650 1.23rem/1.28 var(--title);color:#fcf1d7;margin:.25rem 0;overflow-wrap:anywhere}
+.tt-line button{flex:none;white-space:nowrap}
+.tt-row button,.tt-nav button,.tt-tools button,.tt-rails button,.tt-soft,.tt-aside button{font-size:.89rem;padding:.4rem .65rem}
+.tt-row button,.tt-nav button{margin:0}
+.tt-row .tt-finish,.journey-book .tt-soft{background:#334d40;border-color:#869e78;color:#f6edcc}
+.tt-row .tt-finish:hover,.journey-book .tt-soft:hover{background:#466450}
+.tt-row p.tt-sub{margin:.07rem 0;color:#c5d4c9;font-size:.85rem}
+.tt-row .tt-why,.tt-why{color:#e7dbb7;font:italic 1rem/1.45 var(--title);white-space:pre-wrap;margin:.25rem 0;overflow-wrap:anywhere}
+.tt-rails{display:flex;align-items:start;gap:.15rem .55rem;flex-wrap:wrap;margin-top:.15rem}
+.tt-rails>button,.tt-rails summary,.tt-purpose .tt-dest{margin:0;padding:.56rem .1rem;color:#e0c994;border-color:transparent;background:transparent}
+.tt-purpose,.tt-purpose small{font-size:.86rem;color:#bdd5c6}
+.tt-purpose .tt-dest{text-align:left;overflow-wrap:anywhere;white-space:normal;text-decoration:underline;text-decoration-color:#d2bc8077;max-width:100%;padding-block:.25rem}
+.tt-more[open]{width:100%}
+.tt-more[open]>div{display:flex;flex-wrap:wrap;gap:.35rem}
+.tt-more p{width:100%;white-space:pre-wrap}
+.tt-meter{display:flex;align-items:center;gap:.6rem;font-size:.85rem;color:#e8e1c6;margin:.28rem 0}
+.tt-meter progress{max-width:53%;margin:0}
+.tt-done{background:#122b28}
+.tt-done h3:before{content:'✓ ';color:#94d6a2}
+.tt-checked>summary{color:#b7dfbd}
+.tt-blank{padding:.5rem .14rem;color:#c0ccbf}
+.tt-days{display:grid;grid-template-columns:repeat(7,minmax(44px,1fr));gap:.25rem;margin:.5rem 0 .72rem;overflow:auto}
+.tt-days button{padding:.48rem .07rem;display:grid;gap:.1rem;place-items:center;margin:0}
+.tt-days button small{font-size:.73rem;color:#becfc3}
+.tt-days button b{font-size:.87rem;color:#efe3c9}
+.tt-days button[aria-pressed="true"]{background:#515438;border-color:#cdb36d}
+.tt-nav,.tt-nav form{display:flex;align-items:center;gap:.32rem;flex-wrap:wrap}
+.tt-nav button{min-width:44px}
+.tt-nav form input{width:auto}
+.tt-search input{margin:0 0 .55rem}
+.tt-search:has([data-tt-item]:not([hidden])) .tt-nohit{display:none}
+.tt-search [hidden]{display:none!important}
+.tt-mark{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem;border-bottom:1px solid #9484564d;padding:.5rem .2rem}
+.tt-mark span{font-size:.86rem;color:#bcd1be}
+@media(max-width:830px){
+ .tt-board{grid-template-columns:minmax(0,1fr);gap:.4rem}
+ .journey-book .journey-header{padding:.58rem .65rem;flex-wrap:wrap}
+ .journey-book .journey-header-actions{width:100%;gap:.36rem}
+ .journey-book .journey-header-actions button{font-size:.85rem;padding:.36rem .65rem}
+ .journey-book .journey-tabs button{font-size:.88rem;padding:.5rem}
+ .journey-book .journey-page{padding:.55rem}
+ .tt-nav form{order:1;flex:1 0 100%}
+ .tt-days button{padding:.35rem .12rem}
+ .tt-row{padding:.45rem .62rem}
+ .tt-line h3{font-size:1.09rem}
+ .tt-line button{padding:.34rem .48rem;font-size:.83rem}
+ .tt-rails{gap:0 .45rem}
+ .tt-board .tt-aside{padding:.65rem}
+}
+@media(max-width:365px){
+ .tt-capture summary{font-size:.82rem}
+ .tt-days{grid-template-columns:repeat(7,44px)}
+ .journey-book .journey-header h1{font-size:1.35rem}
+ .journey-book .journey-tabs button{font-size:.83rem;padding:.48rem .35rem}
+ .tt-line{flex-wrap:wrap}
+ .tt-line h3{max-width:100%}
+ .tt-capture button{padding-inline:.7rem}
+}
+
+.journey-tabs [data-action="tt-menu"]{display:none}
+@media(max-width:960px){
+ .journey-book .journey-tabs{display:flex;flex-wrap:wrap;padding:0 .2rem;gap:0;justify-content:flex-start}
+ .journey-book .journey-tabs [data-action="tt-menu"]{display:block;order:1;color:#efd8a5}
+ .journey-book .journey-tabs [data-more="true"]{order:2}
+ .journey-book .journey-tabs[data-expanded="false"] [data-more="true"]{display:none}
+ .journey-book .journey-tabs button{padding:.32rem .38rem}
+ .journey-book .journey-tabs [data-action="tt-menu"][aria-expanded="true"]{background:#304339}
+}
+@media(max-width:420px){
+ .journey-book .journey-tabs button{font-size:.82rem;padding:.32rem .3rem;min-width:44px}
+ .journey-book .journey-header .eyebrow{font-size:.69rem}
+ .journey-book .journey-header h1{font-size:1.35rem}
+ .tt-calendar .tt-days{gap:.1rem;grid-template-columns:repeat(7,minmax(39px,1fr))}
+ .tt-calendar .tt-days button b{font-size:.78rem}
+ .tt-board .tt-aside{margin-top:.1rem}
+}
+@media(max-width:365px){
+ .journey-book .journey-tabs button{padding-inline:.16rem}
+ .tt-calendar .tt-days{display:flex;flex-wrap:wrap}
+ .tt-calendar .tt-days button{min-width:47px;flex:1}
+}
+@media(min-width:720px){
+ .tt-row:not(:has(.tt-purpose,.tt-meter,.tt-more[open],.tt-why)) {display:grid;grid-template-columns:1fr auto;align-items:center}
+ .tt-row:not(:has(.tt-purpose,.tt-meter,.tt-more[open],.tt-why)) .tt-line{grid-column:1/-1}
+ .tt-row:not(:has(.tt-purpose,.tt-meter,.tt-more[open],.tt-why)) .tt-rails{justify-content:flex-end}
+ .tt-row:not(:has(.tt-purpose,.tt-meter,.tt-more[open],.tt-why)) .tt-sub{margin-right:.8rem}
+}
+
+[data-tt-capture-status]:empty{display:none}
+.tt-unsaved{border-left:2px solid #d9a871;padding:.45rem .65rem;color:#f2d4a7;margin:.4rem 0}
+.tt-unsaved>div{display:flex;gap:.3rem .7rem;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:.25rem 0}
+.tt-unsaved>div>span{overflow-wrap:anywhere}
+.tt-unsaved button{font-size:.85rem;padding-inline:.5rem}
+
+/* Văn Đạo: the note is the player's own sentence, not a suggested exercise. */
+.tt-resume-note{font:inherit;padding:.35rem .55rem;border-left:2px solid #b7a275;background:linear-gradient(90deg,#b7a27512,transparent);overflow-wrap:anywhere}
+.tt-resume-note b{font-weight:600;color:#ead6a8}
+
+/* Optional ordering, present only on linked tasks. Generous tap areas on
+   narrow phones without expanding the quick capture row. */
+.tt-flow{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.25rem;row-gap:.15rem}
+.tt-flow b{overflow-wrap:anywhere}
+.tt-flow-actions{display:inline-flex;gap:8px;align-items:center;margin-left:auto}
+.tt-flow-actions .tt-dest{min-width:44px;min-height:44px;text-align:center;padding:4px 6px;justify-content:center}
+@media(max-width:480px){.tt-flow-actions{width:100%;margin-left:0;justify-content:flex-start}}
+
+/* Văn Đạo: explicitly requested, local context for a pending date. */
+.tt-edit .vd-move-help{border-block:1px solid #b3c19955;margin:.35rem 0;color:#cce2cf;max-width:100%;overflow-wrap:anywhere}
+.vd-move-help summary{display:list-item;min-height:44px;align-content:center;padding:.4rem;cursor:pointer;color:#f0d99f}
+.vd-move-help [data-move-evidence]{padding:0 .45rem .4rem}
+.vd-move-help p{margin:.33rem 0;line-height:1.4}
+.vd-move-help ul{margin:.3rem 0;padding-inline-start:1.1rem}
+.vd-move-help li{padding-block:.3rem}
+.vd-move-help [data-more-relations] summary{padding-inline:.4rem;font-size:.88rem}
+.vd-move-help [data-move-evidence]>p:last-child{font-size:.86rem}
+
+/* Asked-for view of only the outgoing order links. No new table in the Sổ. */
+.vd-forward{overflow-wrap:anywhere}
+.vd-forward ul{list-style:none;padding:0;margin:.85rem 0}
+.vd-forward li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .6rem;align-items:center;padding:.65rem 0;border-block-start:1px solid #a68b615d}
+.vd-forward li:last-child{border-block-end:1px solid #a68b615d}
+.vd-forward li strong{grid-column:1/-1}
+.vd-forward li p{grid-column:1;margin:.2rem 0;font-size:.85rem;line-height:1.35;color:#cde0d1}
+.vd-forward-dates{display:flex;flex-wrap:wrap;gap:.05rem .55rem}
+.vd-forward-dates span{white-space:nowrap}
+.vd-forward li button{grid-column:2;grid-row:2 / span 2;min-height:44px;min-width:44px;white-space:nowrap}
+
+/* Explicit recovery, only when someone has actually skipped an occurrence. */
+.tt-skipped>p{margin:.4rem 0}
+.tt-skipped-row{display:flex;justify-content:space-between;align-items:center;gap:.55rem;padding:.4rem 0;border-top:1px solid #a68b6140}
+.tt-skipped-row span{overflow-wrap:anywhere;min-width:0}
+.tt-skipped-row button{min-height:44px;flex:none;max-width:60%;white-space:normal}
+
+.tt-practice-entry{display:grid;gap:.35rem;padding:.65rem;border:1px solid #8a7951;border-radius:.4rem;background:#203b31}.tt-practice-entry p{margin:0}.tt-practice-entry button{justify-self:start}
+
+/* A second tap where “Hoàn thành” was must not hit “Hoàn tác”. */
+.tt-row[data-tt-band].tt-done .tt-line{justify-content:flex-start}
+.tt-row[data-tt-band].tt-done .tt-line [data-action="undo"]{order:-1;color:#b6edd2;border-color:#72a88e}
+.tt-mark [data-action="undo"]{margin-left:auto}
+[data-tt-repeat]{display:block;grid-column:1/-1;color:#f2d4a7}
+
+.tt-analysis{margin:.15rem 0 .45rem;border-block:1px solid #9fbdab38}
+.tt-analysis>summary{display:list-item;align-content:center;cursor:pointer;min-height:44px;color:#f3dbab;padding:.4rem .1rem;font-size:.94rem}
+.tt-analysis .cm-insight{padding:.2rem .6rem .6rem;border-left:2px solid #95bd9a}
+.tt-analysis .cm-insight p{margin:.15rem 0 .5rem;color:#cce2cf;line-height:1.45}
+
+/* A short read-only bridge to the same reservations shown in Quỹ giờ. */
+.tt-slot-entry,.tt-held{margin:.25rem 0 .4rem}
+.tt-slot-entry button,.tt-held .tt-quy-gio{font-size:.86rem;padding:.35rem .55rem;margin:0;color:#d9eddc}
+.tt-held{border:1px solid #90ba9a60;background:#10251e;border-radius:6px;padding:.4rem .55rem;color:#e2e9d7}
+.tt-held header,.tt-held-task{display:flex;justify-content:space-between;align-items:center;gap:.55rem}
+.tt-held header strong,.tt-held-task span{min-width:0;overflow-wrap:anywhere}
+.tt-held ul{margin:0;padding:0;list-style:none}
+.tt-held li{border-top:1px solid #90ba9a42;padding:.38rem .05rem .25rem;font-size:.89rem}
+.tt-held li>div:first-child{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .55rem}
+.tt-held-task{min-height:2.7rem}
+.tt-held-task button{flex:none;padding:.32rem .48rem;font-size:.83rem;margin:0}
+.tt-held summary{cursor:pointer;align-content:center;color:#cfe3d3}
+.tt-held small{font-size:.78rem;color:#b3c2bc}
+.tt-held small:is([data-tt-slot-status="done"],[data-tt-slot-status="now"]){color:#a8e0b7}
+.tt-held small[data-tt-slot-status="stale"]{color:#f2d4a7}
+.tt-row .tt-booked{font-size:.83rem;color:#c3ddc7;margin:.25rem 0}
+.tt-row[data-task-row]:focus-visible,.tt-row[data-task-row]:focus{outline:2px solid #bad9c1;outline-offset:1px}
+@media(min-width:720px){.tt-row .tt-booked{grid-column:1/-1}}
+.tt-day-links{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.35rem;margin:.15rem 0 .45rem}
+.tt-day-links :is(.tt-analysis,.tt-slot-entry){margin:0}
+.tt-day-links .tt-slot-entry button{font-size:.8rem;padding-inline:.35rem}
+.tt-day-links:has(.tt-analysis[open]) .tt-analysis{grid-area:1/1/2/-1}
+.tt-day-links:has(.tt-analysis[open]) .tt-slot-entry{grid-area:2/2/3/3}
+.tt-row .tt-booked b{display:inline-block;white-space:nowrap}
+.tt-capture .tt-inbox-add{font-size:.88rem;justify-self:start;padding:.26rem .35rem}
+.tt-inbox{border:1px solid rgba(160,214,197,.23);border-radius:.55rem;padding:.6rem .65rem}
+.tt-inbox>summary{font-weight:650}
+.tt-inbox-row h3{overflow-wrap:anywhere}
+.tt-desk{border:1px solid rgba(165,219,201,.24);border-radius:.65rem;padding:.7rem .78rem;background:rgba(28,65,59,.28)}
+.tt-desk header{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.tt-desk h2,.tt-desk p{margin:.24rem 0;overflow-wrap:anywhere}
+.tt-desk [data-desk-setting]{margin-top:.35rem}
+.tt-desk [data-desk-setting] small{display:block;margin-top:.2rem}
+.tt-desk [hidden]{display:none!important}
+.tt-desk-cue{border:1px solid rgba(215,191,128,.42);border-radius:.52rem;margin-top:.55rem;padding:.55rem .6rem}
+.tt-desk-actions{display:flex;gap:.28rem;flex-wrap:wrap;margin-top:.35rem}
+.tt-visually-hidden{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+
+.tt-desk-decision:empty{display:none}
+.tt-desk-decision h3{margin:.12rem 0 .3rem;font-size:1rem}
+.tt-desk-decision small{display:block;margin-top:.22rem}
+.tt-desk-decision button{min-height:44px;margin-top:.25rem}

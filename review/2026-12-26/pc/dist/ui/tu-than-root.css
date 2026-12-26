@@ -1,0 +1,36 @@
+/* Root integration: keep the existing painted village, add only practical UI cues. */
+.tt-timer-dot { display:inline-block!important; width:.46rem!important;height:.46rem!important;min-width:.46rem;background:#9ed4b9;border-radius:50%;box-shadow:0 0 5px #8fbfa6;vertical-align:super;margin-left:.28rem; }
+.tt-moment { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.45rem; padding:.55rem .75rem; margin:.45rem 0; background:#27382d; border:1px solid #82907160; border-radius:10px; color:#efe1c1; font-size:.88rem; }
+.tt-moment button {min-height:44px;}
+.tt-echo header p,.tt-echo p {line-height:1.6;}
+.tt-echo form {display:grid;gap:.7rem;padding:.9rem;background:#172620;border:1px solid #6e896066;border-radius:12px;margin:1rem 0;}
+.tt-echo form label {display:grid;gap:.35rem;}
+.tt-echo form textarea {width:100%;min-height:92px;resize:vertical;}
+.tt-echo form button {justify-self:start;}
+.tt-echo-card {display:flex;justify-content:space-between;gap:1rem;align-items:start;padding:.8rem 0;border-bottom:1px solid #9ea88e33;}
+.tt-echo-card blockquote {white-space:pre-wrap;overflow-wrap:anywhere;margin:.4rem 0;line-height:1.6;}
+.tt-echo-ready {color:#a7d2b0;}
+.tt-hud-more {font-size:.78rem;}
+@media(max-width:500px) {.tt-echo-card {gap:.5rem}.tt-echo-card button{min-height:44px}.tt-moment {font-size:.82rem;}}
+
+/* Fast local shortcut: the full game remains one touch away; no giant chrome
+   or clipped navigation above the day list on a phone. */
+@media(max-width:760px){
+  .at-tu-than-desk .mast{display:none}
+  .at-tu-than-desk .layout{padding:.4rem .55rem 1.4rem;gap:.4rem}
+  .at-tu-than-desk #sidebar{display:grid;gap:.3rem}
+  .at-tu-than-desk #sidebar .profile{padding:.35rem .55rem;gap:.35rem .55rem}
+  .at-tu-than-desk #sidebar .profile .portrait{width:36px;height:36px;animation:none}
+  .at-tu-than-desk #sidebar .profile small{font-size:.72rem}
+  .at-tu-than-desk #sidebar .profile .xp progress{margin:.15rem 0}
+  .at-tu-than-desk #sidebar nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.15rem;overflow:visible;padding:.18rem}
+  .at-tu-than-desk #sidebar nav button{display:flex;align-items:center;justify-content:center;gap:.25rem;padding:.18rem;min-width:0;min-height:44px;font-size:.73rem;white-space:normal;line-height:1.15}
+  .at-tu-than-desk #sidebar nav button span{width:auto;text-align:center;font-size:.73rem}
+  .at-tu-than-desk #sidebar nav .glyph{flex:none;width:1.05rem;height:1.05rem}
+  .at-tu-than-desk #toast:not(:empty){bottom:1rem;left:.6rem;right:.6rem;max-width:none;font-size:.84rem;padding:.48rem .7rem}
+}
+@media(max-width:365px){
+  .at-tu-than-desk #sidebar nav button{flex-direction:column;gap:.05rem}
+}
+.hud-quest-done .tt-hud-undo{flex:none;width:44px;min-height:44px;font-size:1.15rem;padding:0;color:#d9d6b9;margin-left:auto}
+.tt-quick-status{font-size:.76rem;color:#b0d2bb;margin:.15rem 0}.tt-quick-failures{font-size:.8rem;color:#f2d3a4;overflow-wrap:anywhere}

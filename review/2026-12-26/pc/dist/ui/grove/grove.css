@@ -1,0 +1,114 @@
+.grove-entrance{
+  display:grid;align-items:center;min-height:218px;margin-bottom:1.2rem;overflow:hidden;
+  padding:1.5rem 2rem;background:#192820;
+  background-image:linear-gradient(90deg,#14251bf7 4%,#14251bd9 43%,#18251b35 92%),url('/assets/grove/forest.webp');
+  background-position:center,center 34%;background-size:cover;
+}
+.grove-entrance>div{max-width:35rem}
+.grove-entrance h2{font-size:clamp(1.6rem,4vw,2.7rem);margin:.25rem 0;color:#f2d7a4}
+.grove-entrance p{margin:.45rem 0 .85rem;color:#e3e9da}
+.at-grove .layout.solo{display:block;width:min(calc(100% - 2rem),1440px);max-width:1440px;margin:.75rem auto 0;padding:0}
+.at-grove #sidebar{display:none}
+.grove-world{
+  --field-ink:#14221dec;--field-gold:#d5b982;--field-line:#a38a546e;
+  overflow:hidden;border:1px solid var(--field-line);border-radius:11px;
+  background:#141e19;color:#efede0;box-shadow:0 14px 55px #050c08ba;
+}
+.grove-stage{
+  position:relative;isolation:isolate;height:clamp(440px,calc(100dvh - 205px),850px);
+  background:#14271e url('/assets/grove/forest.webp') center/cover;
+}
+.grove-stage canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.grove-title{position:absolute;inset:1rem auto auto 1.2rem;text-shadow:0 2px 8px #071009;background:#112019b3;padding:.45rem .85rem;border-left:2px solid var(--field-gold)}
+.grove-title .eyebrow{color:#e0d0a7}
+.grove-title h1{font-family:var(--title,serif);font-size:clamp(1.5rem,3.4vw,2.6rem);line-height:1.08;margin:.2rem 0;color:#f8e5bd}
+.grove-top{position:absolute;top:1rem;right:1rem;width:min(236px,34%);display:grid;gap:.48rem}
+.grove-vitals{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:.58rem;padding:.56rem .67rem;background:var(--field-ink);border:1px solid var(--field-line);border-radius:6px}
+.grove-vitals img{object-fit:cover;border:1px solid var(--field-line);border-radius:50%;background:#293831}
+.grove-vitals strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f3dfb6}
+.grove-vitals small{color:#c5e6dd}
+.grove-hp{display:grid;align-items:center;grid-template-columns:minmax(12px,1fr) auto;gap:.42rem;margin:.22rem 0}
+.grove-hp span{font-size:.73rem;font-variant-numeric:tabular-nums}
+.grove-world progress{display:block;width:100%;height:.34rem;accent-color:#c97563}
+.grove-world progress::-webkit-progress-value{background:#c97563}
+.grove-world progress::-moz-progress-bar{background:#c97563}
+.grove-roster{display:grid;grid-template-columns:1fr 1fr;gap:.36rem}
+.grove-world button{min-height:44px;background:var(--field-ink);border-color:var(--field-line)}
+.grove-roster button{padding:.38rem .42rem;font-size:.73rem}
+.grove-roster button span{display:block;margin-bottom:.24rem}
+.grove-roster button[aria-pressed=true],.grove-utility button[aria-pressed=true],.grove-skills button[aria-pressed=true]{border-color:#f3d097;color:#ffe0a8;background:#3c4936}
+.grove-utility{position:absolute;bottom:.8rem;right:1rem;display:flex;gap:.45rem}
+.grove-utility button{padding:.44rem .7rem}
+.grove-utility span{color:#c4e4d1}
+.grove-result{position:absolute;top:32%;left:50%;transform:translateX(-50%);width:min(400px,88%);padding:1.15rem 1.3rem;border:1px solid var(--field-gold);background:#17271ff7;text-align:center;box-shadow:0 16px 52px #0b1410b9}
+.grove-result h2{margin:.1rem 0 .4rem;color:#f5dba6}
+.grove-result .primary{background:#ddbb7e;color:#17241b}
+.grove-controls{padding:.56rem 1rem .4rem;background:linear-gradient(#1c2b22,#13211a)}
+.grove-skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.46rem}
+.grove-skills button{display:flex;min-height:55px;align-items:center;gap:.54rem;padding:.4rem .64rem;text-align:left;font-size:.9rem}
+.grove-skills button[aria-disabled=true]{border-color:#666f5d;color:#bcc5b7;background:#202823}
+.grove-skills .glyph{color:#d5bf88;width:1.35rem;height:1.35rem;flex:none}
+.grove-skills small{display:flex;align-items:center;gap:.42rem;min-height:1.23rem;font-size:.72rem;color:#dce4ce}
+.grove-skills kbd{color:#d4b783}
+.grove-hint,.grove-status{font-size:.8rem;line-height:1.3;margin:.36rem 0;color:#c6d1bf}
+.grove-status{min-height:1rem;color:#f4d79c}
+.grove-touch{position:absolute;bottom:.75rem;left:.7rem;display:none;grid-template-columns:repeat(3,44px);gap:3px;touch-action:none;user-select:none}
+.grove-touch button{padding:0;min-height:44px;font-size:1.3rem;touch-action:none}
+.grove-touch :is([data-grove-dir=up],[data-explore-dir=up]){grid-column:2}
+.grove-touch :is([data-grove-dir=left],[data-explore-dir=left]){grid-column:1}
+@media (max-width:650px){
+  .at-grove .layout.solo{width:100%;margin:.35rem auto 0}
+  .grove-world{border-right:0;border-left:0;border-radius:0}
+  .grove-stage{height:clamp(370px,calc(100dvh - 258px),680px)}
+  .grove-title{inset:.55rem auto auto .45rem;padding:.3rem .45rem}
+  .grove-title .eyebrow{font-size:.53rem;letter-spacing:.055em}
+  .grove-title h1{font-size:clamp(1.05rem,5vw,1.6rem)}
+  .grove-top{top:.5rem;right:.45rem;width:min(51%,198px)}
+  .grove-vitals{grid-template-columns:34px minmax(0,1fr);gap:.32rem;padding:.3rem .38rem}
+  .grove-vitals img{width:34px;height:34px}
+  .grove-vitals strong{font-size:.78rem}
+  .grove-vitals small,.grove-roster button{font-size:.64rem}
+  .grove-controls{padding:.4rem .48rem}
+  .grove-skills{grid-template-columns:repeat(2,minmax(0,1fr));gap:.24rem}
+  .grove-skills button{gap:.35rem;padding:.3rem .4rem;min-height:47px;font-size:.77rem}
+  .grove-skills .glyph{width:1rem;height:1rem}
+  .grove-utility{right:.46rem;bottom:.6rem;gap:.25rem}
+  .grove-utility button{font-size:.75rem;padding:.34rem .48rem}
+  .grove-hint,.grove-status{font-size:.71rem}
+}
+@media (pointer:coarse),(max-width:700px){.grove-touch{display:grid}}
+.grove-world .grove-condition{display:flex;gap:.22rem;align-items:center;flex-wrap:wrap;color:#c7eafa;font-size:.68rem;line-height:1.2;margin-top:.24rem}
+.grove-world .grove-condition span{display:inline;margin:0}
+.grove-condition .glyph{width:.88rem;height:.88rem;flex:none}
+.grove-world .grove-condition small{font-size:inherit;color:inherit}
+.grove-condition[data-grove-effect=stun]{color:#e1cef7}
+.grove-condition[data-grove-effect=ward]{color:#c2f1ca}
+.grove-skills{grid-template-columns:repeat(7,minmax(0,1fr))}
+.grove-empty-slot{min-height:52px;border:1px dashed #5e6d5373;border-radius:5px;color:#bcaa84;display:grid;place-items:center}
+.grove-skills small{flex-wrap:wrap}
+.martial-room h1,.martial-card h2,.martial-loadout h2{color:#f1d69e}
+.martial-loadout,.martial-card{padding:1.15rem}
+.martial-loadout{margin-bottom:1rem;background:linear-gradient(132deg,#223d32,#17231f 64%,#28382b);border-color:#a28b576d}
+.martial-slots,.martial-cards{display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))}
+.martial-slots label{display:grid;gap:.3rem;background:#1020199e;padding:.6rem;border:1px solid #70866862;border-radius:.4rem}
+.martial-slots label>span{font-size:.82rem;color:#c7d8bd}
+.martial-slots select{width:100%}
+.martial-card header,.martial-learned{display:flex;align-items:center;gap:.5rem}
+.martial-card h2{font-size:1.24rem}
+.martial-card .glyph{width:1.35rem;height:1.35rem;color:#d8c691;flex:none}
+.martial-card dl{display:grid;gap:.4rem;grid-template-columns:1fr 1fr}
+.martial-card dl div{padding:.35rem 0;border-bottom:1px solid #736b4b51}
+.martial-card dt{color:#c2ccbe;font-size:.78rem}
+.martial-card dd{font-size:.87rem;margin:0}
+.martial-learned{color:#b5e3c2}
+@media(max-width:1150px){.grove-skills{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.grove-skills{grid-template-columns:repeat(3,minmax(0,1fr))}.grove-empty-slot{min-height:42px}}
+.martial-loadout fieldset{display:flex;gap:.45rem 1rem;flex-wrap:wrap;margin:.7rem 0;border:1px solid #72856682;border-radius:5px}
+.martial-loadout .martial-check{display:flex;align-items:center;gap:.35rem}
+.grove-rank{display:block;color:#ead3a6!important}
+
+.grove-challenges {margin-top:.65rem}
+.grove-challenges summary {min-height:44px;display:flex;align-items:center;cursor:pointer;color:#f0d6a2}
+.grove-challenges p {font-size:.9rem}
+.grove-roster [data-grove-tell] {display:block;min-height:1.05rem;color:#f2cf9d;line-height:1.15}
+.grove-roster button:only-child {grid-column:1/-1}

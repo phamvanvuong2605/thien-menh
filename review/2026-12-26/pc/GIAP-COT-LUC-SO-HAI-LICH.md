@@ -1,0 +1,12 @@
+# Thiên Mệnh · Giáp Cốt Lục · So hai lịch (24/12)
+Bản thử PC độc lập từ Bù giờ gián đoạn SHA 3269b876. Node.js 24, giải nén riêng, chạy Bat-dau-Windows.cmd; cổng 4392, http://127.0.0.1:4392/?view=today. Dùng hồ sơ giả; không nhập Sổ thật. Không đổi repo/main/PR, không phát hành.
+
+## Đường thao tác
+1. Trong màn chào Bàn hôm nay, mở Thử tình huống mẫu → Thử Giáp Cốt Lục · So hai lịch. Đây là hồ sơ giả lập với ba dấu có kết quả (hai sau ngày hạn), một chưa rõ.
+2. Mở Xem phương án giữ Bước hồ sơ 5 · So hai lịch. Hai lịch đều xuất phát từ phương án native thật. Hôm nay 16–17, G25 hạn mai 09:30, B40 hạn hôm nay 17:00. Giữ G hôm nay thì B mất chỗ và không thể chuyển đến mai trước hạn; nếu G thực sự hoàn thành, D15 ngày mai có chỗ 09:00–09:15. Giữ B hôm nay thì G chưa có chỗ, nếu chuyển G qua mai: G 09:00–09:25, D 09:25–09:40. Cả hai có chỗ dự kiến, chưa chuyển gì. Việc G4 đã quá hạn, không được cả hai lịch giữ, vẫn được nêu riêng; không hứa gỡ việc này.
+3. Đổi riêng hạn D từ 09:40 sang 09:35 trong Sổ hoặc Quỹ giờ (ngày mai). Tổng G+D đúng 40 phút nhưng không còn thứ tự vừa cả hai hạn; nếu giữ G ngày mai, D chưa có chỗ. Nếu D20 thì thiếu ít nhất 5 phút. Hẹn chia cắt có thể chặn G dù tổng giờ đủ. Nếu ngày mai vốn quá tải, hệ thống tách nguyên nhân, không quy phần thiếu cho G.
+4. Bấm Chỉ áp dụng lịch hôm nay hoặc Áp dụng lịch & bắt đầu. Chỉ giữ khung hôm nay qua native, không ghi việc mai, không dời hạn, không tự hoàn thành. Xem trước/đóng thẻ không ghi. Nếu quyền hoặc lịch ngày mai đổi trước khi bấm, yêu cầu xem lại. Tải lại giữ lịch, Hoàn tác khung chưa làm giữ giờ công.
+5. Rút quyền trong Xem dấu đã ghi và quyền: ẩn so sánh từ lịch sử; công việc/khung/giờ công giữ nguyên. Mẫu cũ Thử Giáp Cốt Lục · Dấu vết lựa chọn còn nguyên.
+
+## Giới hạn
+Cửa so lịch hiện tại xét cả hạn giờ; dấu lịch sử vẫn chỉ dùng hạn và ngày hoàn thành theo ngày, không suy đúng giờ, nguyên nhân, giá trị con người, không xem nhật ký. Ưu tiên chính xác hai phương án có một đánh đổi khác nhau; việc chia, phụ thuộc, thời lượng chưa rõ, ngày mai chưa khai, hoặc phép tìm bị giới hạn thì không khẳng định. Chỉ so ngày mai, không hứa tìm tất cả ngày tới. Dự kiến giả định phần được xếp hôm nay thật sự hoàn thành; không tạo grant hoặc booking mai. Có thể dùng Nối tiếp nếu phù hợp sau khi áp dụng hôm nay; không tự chuyển sang mai. Kết quả Chromium Linux với hồ sơ giả 1366×768/1920×1080 và native; chưa kiểm trên Windows vật lý hoặc người thật; chưa phải hiệu quả dài hạn. Phần đối chiếu kết quả ở bản hợp nhất xem GIAP-COT-LUC-DOI-CHIEU.md.

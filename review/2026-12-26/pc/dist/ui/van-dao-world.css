@@ -1,0 +1,31 @@
+#dialog:has(.vd-stall){width:min(578px,calc(100% - .7rem));max-height:calc(100dvh - .8rem);padding:clamp(.6rem,2vw,1rem);background:linear-gradient(157deg,#24372f,#182620 63%,#172820);border:1px solid #978660;scrollbar-width:thin}
+#dialog:has(.vd-stall) [data-error]:empty,.vd-stall footer:empty{display:none}
+.vd-stall{display:grid;gap:.58rem;line-height:1.5;color:#f3e9ca;min-width:0}
+.vd-stall>*{min-width:0}
+.vd-stall :is(h2,p){margin:0}
+.vd-stall h2{font-size:clamp(1.21rem,5vw,1.56rem);color:#ffe2ad;line-height:1.23}
+.vd-stall header,.vds-inset{display:flex;align-items:center;justify-content:space-between;gap:.35rem}
+.vd-stall small{display:block;text-transform:uppercase;letter-spacing:.1em;color:#bad9c5;font-size:.72rem;font-weight:650}
+.vd-stall button{font-size:.92rem;min-height:44px;line-height:1.34;overflow-wrap:anywhere;max-width:100%;padding:.42rem .6rem}
+.vd-stall header button,.vd-stall .vds-inset button{flex:none;border-width:1px;background:#18261f9c;color:#ead6ac}
+.vds-pano{overflow:hidden;background:linear-gradient(#12261f47 0%,#3d452e13 48%,#43321c5e 91%,#1e271ee3),url('/assets/tan-sinh/landscape/valley.webp') center 64%/cover;border-radius:.35rem;border:1px solid #8d835e;box-shadow:0 3px 12px #0002;isolation:isolate}
+.vds-pano svg{display:block;width:100%;height:auto}
+.vds-inset{justify-content:center;margin-block:-.3rem;min-height:45px}
+.vds-tally{display:block;width:66%;max-width:305px;min-width:0;filter:drop-shadow(0 3px 5px #0a130e96)}
+.vds-story{display:grid;gap:.32rem}
+.vd-stall p{font-size:.98rem;line-height:1.48;color:#e8efdf}
+.vd-stall b{color:#f3ce8d;display:inline-block;margin-right:.2rem}
+.vd-stall .vds-voice+.vds-fact{color:#c0d8c6;font-size:.89rem}
+.vds-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,126px),1fr));gap:.38rem}
+.vds-actions button:not(.quiet){background:linear-gradient(#395b47,#2d4b3d);border:1px solid #98ac7b;color:#fff3d9}
+.vd-stall footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid #bfa47847}
+.vd-stall footer button{color:#c3ddc8;font-size:.86rem;padding:.35rem .48rem;background:none;box-shadow:none;border:none}
+.vd-stall button:hover{background:#405c46;color:white}
+.vd-stall button:focus-visible{outline:2px solid #f0d98f;outline-offset:2px}
+@media(max-width:360px){.vd-stall button{font-size:.88rem}.vd-stall p{font-size:.94rem}.vds-inset button{padding-inline:.28rem}}
+
+@media(max-width:430px){
+  .vds-inset:has(button){flex-direction:column;gap:0}
+  .vds-inset .vds-tally{width:100%;max-width:287px}
+  .vds-inset:has(button) button{background:none;border:0;box-shadow:none;text-decoration:underline;text-underline-offset:3px}
+}

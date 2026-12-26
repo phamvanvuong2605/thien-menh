@@ -1,0 +1,37 @@
+.hc-invite,.hc-trace {display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.68rem .8rem;border-left:2px solid #96cdb2;background:#192f26;margin:.65rem 0}
+.hc-invite span,.hc-trace span {flex:1 1 12rem}
+.hc-trace {margin:.12rem 0;padding:.56rem .65rem;color:#cfe5d3}
+.hc-trace b {color:#f3d296;flex-basis:100%}
+.hc-trace span {font-size:.88rem;flex-basis:100%}
+.hc-panel {display:grid;gap:.78rem;overflow-wrap:anywhere;line-height:1.53;min-width:0}
+.hc-panel>* {min-width:0}
+.hc-panel h2,.hc-panel h3,.hc-panel p {margin:0}
+.hc-panel .hc-hill {border-radius:.4rem;padding:1.2rem .95rem;background:linear-gradient(90deg,#0e221cea,#10221f71),url('/assets/grove/trail.webp') center 41% / cover}
+.hc-panel h2 {color:#fff2cb;margin-top:.22rem;font-size:1.58rem;text-wrap:balance;text-shadow:0 2px 4px #0d1f18}
+.hc-panel .hc-hill span {color:#d2ebd4}
+.hc-panel h3,.hc-panel b {color:#f4d79c}
+.hc-panel label,.hc-panel select {width:100%;min-width:0}
+.hc-panel select {min-height:44px;text-overflow:ellipsis}
+.hc-panel .row-actions {margin:0;gap:.42rem}
+.hc-panel p,.hc-trace span {color:#d5e1d4}
+.hc-panel small,.hc-panel .hc-instruction {color:#bad1c0;font-size:.86rem}
+.hc-panel details {color:#cce2cf}
+.hc-panel summary {min-height:44px;cursor:pointer;color:#c8ddcb;padding:.65rem 0}
+.hc-panel .hc-core {border-top:1px solid #abbe9e3a}
+.hc-panel .hc-core p {margin-bottom:.6rem;font-size:.9rem}
+.hc-memory,.hc-paths {display:grid;gap:.48rem;min-width:0}
+.hc-memory {background:linear-gradient(100deg,#30493588,#33503c14);padding:.8rem;border-left:2px solid #daba7e}
+.hc-memory h3,.hc-paths h3 {font-size:1.2rem}
+.hc-memory .hc-past {font-size:.84rem;color:#b5ddc4}
+.hc-memory .hc-thread {font-style:italic;color:#ffe8bd;white-space:pre-wrap}
+.hc-clue {display:grid;gap:.08rem;text-align:left;padding:.63rem .85rem;width:100%;background:linear-gradient(120deg,#233c30,#27433858);border:1px solid #8bab7f63;border-left:3px solid #c5be8d}
+.hc-clue+button {margin-top:0}
+.hc-clue[data-site=stream],.hc-clue[data-site=stele],.hc-clue[data-site=stillbridge] {border-left-color:#86d7d1}
+.hc-clue[data-site=oldpage],.hc-clue[data-site=injured],.hc-clue[data-site=dewbank] {border-left-color:#95c891}
+.hc-paths details .hc-clue {margin-bottom:.38rem}
+@media(max-width:550px){
+  #dialog:has(.hc-panel) {padding:.75rem;max-height:calc(100dvh - .8rem)}
+  .hc-panel {gap:.68rem;font-size:.94rem}
+  .hc-panel button,.hc-trace button {min-height:44px;padding:.55rem .69rem}
+  .hc-panel .row-actions button {flex-grow:1}
+}

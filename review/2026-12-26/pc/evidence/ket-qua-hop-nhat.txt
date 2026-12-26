@@ -1,0 +1,22 @@
+Thiên Mệnh Hợp nhất 26/12 — kiểm thử mới trong workspace độc lập
+v24.24.0
+=== xem-thu-chua-xep-ngay
+PASS read-only preview, elapsed reflow/stale confirmation, exact F5 and undo, touched/elapsed reject, H/grants preserved
+PASS generated HTML, prior native grant, rebook cannot revive undo, focus start rejects reversal
+=== cam-ket-hom-nay
+PASS choose A or B today, exact omitted work, stale apply rejects, explicit B applies only schedule
+PASS H16:30–35 blocks A, warns, no auto-change or write; user can change to B
+PASS same-day reload, next-day neutral without rewriting task/plan/grant, explicit reselect, clear, safe legacy
+PASS existing GCL history untouched by changing today commitment
+=== quay-lai-native
+PASS native: exact, reload, explicit confirmation, stale time, new slot, blocked by 39 min, active rejection, previous grants and appointments intact, ordinary undo distinct.
+=== kiem-hop-nhat
+PASS native: exact, reload, explicit confirmation, stale time, new slot, blocked by 39 min, active rejection, previous grants and appointments intact, ordinary undo distinct.
+PASS cross-branch: return option and inbox coexist safely, no overlapping receipt, own inventory task unaffected, markup and F5
+PASS Tri Nhân sample and both reading choices render read-only on merged engine
+PASS HTTP localhost index, 31 entrypoint resources and seven feature/game resources
+=== luong-bat-dau
+PASS khi đủ giờ: một hành động native áp dụng lịch và bắt đầu; reload giữ phiên, không nhận công sớm
+PASS quá tải: HTML sinh ra chỉ rõ việc chưa có chỗ và hiện hẹn; không ghi vào lịch khi xem
+Syntax check dist/game và dist/ui: PASS (đã chạy node --check toàn bộ các file JS).
+GUI Chromium: BLOCKED /usr/lib/chromium/chromium không tồn tại; chưa nghiệm thu 1366/1920.

@@ -1,0 +1,34 @@
+#dialog:has(.vd-oldpage){width:min(660px,calc(100% - .7rem));max-height:calc(100dvh - 1.15rem);padding:clamp(.7rem,2vw,1.15rem);border-color:#9c8962;background:linear-gradient(155deg,#25342d,#172620)}
+.vd-oldpage{display:grid;gap:.65rem;line-height:1.5}
+.vd-oldpage>*{min-width:0}
+.vd-oldpage header{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.vd-oldpage header small{display:block;font-size:.7rem;letter-spacing:.1em;color:#bbcab9}
+.vd-oldpage h2{font:600 clamp(1.25rem,4.8vw,1.8rem) Georgia,serif;color:#f6dda0;margin:0}
+.vd-oldpage p{margin:0}
+.vd-oldpage .vp-touch{padding:0;display:grid;overflow:hidden;text-align:center;gap:.1rem;background:#202d25;border:1px solid #b8a27466;border-radius:6px;color:#f5e2b9}
+.vd-oldpage .vp-touch:active:not(:disabled){transform:none}
+.vp-art-wrap{display:block;overflow:hidden;background:#2a2319}
+.vd-page-art{display:block;width:100%;height:auto;overflow:hidden}
+.vp-book{transform-origin:50% 65%;transform-box:view-box;transition:transform .45s ease}
+.vp-erased{opacity:.05;transition:opacity .45s}
+.vp-light{opacity:.12;transition:opacity .45s}
+.vd-oldpage[data-tilted=true] .vp-book{transform:rotate(-1.4deg) translateY(-1px) scale(1.015)}
+.vd-oldpage[data-tilted=true] .vp-erased{opacity:.78}
+.vd-oldpage[data-tilted=true] .vp-light{opacity:.92}
+.vp-command{display:block;min-height:44px;align-content:center;padding:.35rem .6rem}
+.vp-observation{font-size:.91rem;color:#dadac5;min-height:2.8em}
+.vp-memory{display:grid;grid-template-columns:52px 1fr;align-items:start;gap:.65rem;padding:.7rem;border-top:1px solid #99896266;color:#ecdcbb}
+.vp-memory img{border-radius:4px;object-fit:cover}
+.vp-memory b{color:#e8c98d}
+.vp-memory p{margin-top:.15rem}
+.vp-actions{display:flex;justify-content:flex-start}
+.vd-oldpage [hidden]{display:none!important}
+.vd-oldpage button{min-height:44px}
+.vd-oldpage button:focus-visible{outline:2px solid #ffe2a2;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.vp-book,.vp-erased,.vp-light{transition:none}}
+html[data-moving=false] :is(.vp-book,.vp-erased,.vp-light){transition:none}
+
+/* On a phone the page is already at reading distance: frame the right leaf, not a microscopic spread. */
+@media(max-width:480px){.vd-page-art{width:194%;max-width:none;margin-left:-94%}.vp-observation{min-height:0}}
+
+.vp-place{display:block;color:#c3cdb4;font-size:.82rem;line-height:1.45;margin-top:.45rem}

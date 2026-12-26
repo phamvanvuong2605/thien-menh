@@ -1,0 +1,12 @@
+# Thiên Mệnh · Nối tiếp · Giữ khung đã xem
+Bản thử riêng kế thừa So lịch ngày mai SHA 0d99bd8d. Giải nén thư mục mới, Node.js 24 (không npm install), chạy Bat-dau-Windows.cmd; cổng 4396, http://127.0.0.1:4396/?view=today. Chỉ dữ liệu giả.
+
+## Thao tác từ dự kiến tới hành động
+- Tình huống: G25 làm hôm nay hạn ngày mai 10:00; B40 hạn hôm nay. Khai đúng 60 phút còn lại hôm nay, và Quỹ giờ → Ngày sau → 09:00–10:00.
+- Hôm nay → So lịch ngày mai trước khi chọn. Giữ B hôm nay có dự kiến G09:00–09:25 vào ngày mai. Bấm Áp dụng lịch hôm nay hoặc Áp dụng lịch & bắt đầu B. Chỉ giữ khung hôm nay; ngày mai chưa thay đổi.
+- Bàn hôm nay hiện Nối tiếp · Giữ khung ngày mai đã xem. Nếu B đang ghi, có nút Xem khung ngày mai trong Sổ · phiên vẫn chạy ở màn Tập trung. Mở Sổ không dừng hoặc ghi giờ công B. Khung G tính lại từ dữ liệu hiện tại; vẫn chưa giữ. Đánh dấu xác nhận và bấm Chuyển & giữ để chuyển đúng việc G (ID và hạn cũ không đổi) và giữ chính xác khung. Có thể hoàn tác riêng về ngày cũ nếu khung còn nguyên, chưa bắt đầu; B và hẹn không đổi.
+- Nếu thêm một hẹn ngày mai 09:10–09:25, hệ thống chỉ rõ khung G09:00–09:25 không còn giữ được vì trùng hẹn, rồi đề xuất G09:25–09:50 nếu chứng minh còn chỗ cho mọi việc cũ. Khung khác chưa được giữ, checkbox không tự chọn; cần xác nhận lại. Nếu dữ kiện đổi trước khi bấm, từ chối stamp cũ và tính lại; không lấn hẹn hoặc tự đổi ngày. Nếu không chứng minh được, không có nút chuyển.
+- GCL chỉ dùng quyền cũ khi thực sự chọn lịch hôm nay. Tọa độ khung vừa xem là receipt vận hành của lựa chọn hôm nay, không phải dấu lịch sử hay dữ liệu dự báo lưu lâu dài. Chuyển G bằng lịch thường không tạo dấu thứ hai; không lưu D hay lịch sử khác. Rút quyền vẫn tách biệt và giữ nguyên lịch.
+
+## Minh chứng và giới hạn
+Native: khung cũ, B timer đang chạy nguyên id/owner/elapsed/state/giờ công và khung hôm nay; giữ, reload, undo, stale hẹn cũ từ chối, khung thay thế đúng, GCL không thêm dấu; dữ liệu giả. Chromium Linux 1366×768 và 1920×1080: hồ sơ trống, G/B tự ghi vào Sổ, khai quỹ mai, xem/áp dụng B, chạy qua nút trong màn tập trung, giữ/undo G, thêm hẹn thật bằng Ghi nhanh và Quỹ giờ, xem khung khác, xác nhận, F5/undo giữ B và cả hẹn, zero pageerrors. Đồng hồ trình duyệt dùng mốc 16:00 cố định cho tình huống giả; đồng hồ native không bị ngắt bởi thao tác. F5 có thể tạm dừng B theo quy tắc native hiện có. Không chứng minh Windows vật lý hay hiệu quả trên người thật. FULL chứa ảnh và test riêng của mốc này; các bản cũ giữ nguyên.

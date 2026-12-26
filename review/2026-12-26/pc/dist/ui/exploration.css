@@ -1,0 +1,205 @@
+.encounter-dialog {display:grid;grid-template-columns:minmax(80px,134px) minmax(0,1fr);gap:1rem}
+.encounter-dialog:not(:has(img)) {grid-template-columns:1fr}
+.encounter-portrait {width:100%;height:auto;align-self:start;border:1px solid #a88c577a;border-radius:6px;background:#273a2f}
+.encounter-dialog h2 {margin:.25rem 0;color:#f2d5a0}
+.encounter-dialog .speaker {color:#e3c897;font-weight:600;margin:.35rem 0}
+.encounter-dialog .speaker span {color:#b9cebc;font-weight:normal}
+.encounter-choices {display:grid;justify-items:start;gap:.45rem;margin-top:1rem}
+.encounter-choices button {text-align:left}
+.encounter-choices small {color:#c0cabd}
+.encounter-discovery {display:flex;align-items:baseline;gap:.6rem;border-left:2px solid #abcbb2;padding:0 .7rem;background:#2b473638;color:#d2e8d6}
+.encounter-discovery .glyph {width:1rem;height:1rem;flex:none}
+@media (max-width:520px){
+  .encounter-dialog {grid-template-columns:66px minmax(0,1fr);gap:.65rem}
+  .encounter-choices {grid-column:1/-1}
+}
+
+.grove-atlas {display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1280/824;
+  background:linear-gradient(#1c302c60,#15262354),url('/assets/grove/trail.webp') center/100% 100%;border-radius:5px}
+.atlas-veil {position:absolute;inset:0;background:radial-gradient(ellipse at 51% 59%,#20434400 17%,#101d22c9 67%,#0e1e24 91%)}
+.atlas-sign,.key-sign {display:inline-block;width:.64rem;height:.64rem;border:1px solid #152822;background:#e6d087}
+.atlas-sign {position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #19302c88}
+.atlas-sign.gate,.key-sign.gate {border-radius:2px;background:#e4bb7d}
+.atlas-sign.found,.key-sign.found {border-radius:50%;background:#89d3ac}
+.atlas-sign.rumor,.key-sign.rumor {transform:rotate(45deg);border:1px solid #f8dfa8;background:#b294527a}
+.atlas-sign.player {z-index:1;border-radius:50%;background:#fbf4de;border:2px solid #305e52;box-shadow:0 0 0 2px #f2ecd6b3}
+.key-sign.veil {border:1px solid #677e75;background:#22332f}
+.trail-atlas {margin-bottom:1.1rem}
+.trail-atlas header {margin-bottom:.6rem}
+.trail-atlas h2,.chronicle h2 {margin:.24rem 0 .65rem;color:#f2d5a2}
+.trail-columns {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;gap:1rem}
+.map-key,.chronicle ul {list-style:none;padding:0;margin:.35rem 0 .85rem}
+.map-key li {display:grid;grid-template-columns:1rem 1fr;align-items:baseline;gap:.5rem;margin:.6rem 0}
+.map-key li span {color:#d2e1d2}
+.chronicle {margin-bottom:1.2rem}
+.chronicle-pages {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem 1.5rem}
+.chronicle-pages section {border-top:1px solid #caae7645;padding-top:.6rem}
+.chronicle-pages p {margin:.28rem 0 .65rem}
+.chronicle-pages section>ul>li {margin:.64rem 0}
+.chronicle-status {display:inline-block;margin-left:.5rem;color:#afdbca;font-weight:500}
+.chronicle time {font-variant-numeric:tabular-nums;color:#b2c2b6;font-size:.85em}
+.chronicle-choices {padding-left:1.25rem}
+.chronicle-person {display:grid;grid-template-columns:56px 1fr;align-items:start;gap:.65rem}
+.chronicle-person img {object-fit:cover;border:1px solid #b79a6669;border-radius:5px;background:#23372e}
+.encounter-portrait.object {padding:.4rem;max-height:160px;object-fit:contain}
+.resident-title {color:#c9d6bf}
+@media (max-width:550px) {
+  .trail-columns,.chronicle-pages {grid-template-columns:1fr}
+}
+
+#dialog:has(.encounter-dialog) {
+  width:min(615px,calc(100% - 1.1rem));max-height:calc(100dvh - 1.1rem);
+  border-color:#a38a586e;background:linear-gradient(133deg,#233831,#15241f 58%,#121e1a);
+  box-shadow:0 20px 66px #030c08c7,inset 0 0 0 3px #c0a57714;
+  padding:clamp(.85rem,3vw,1.45rem);
+}
+.encounter-portrait {box-shadow:inset 0 0 22px #c9d4a714,0 7px 18px #07161180}
+.encounter-dialog .speaker {margin:.45rem 0;font-size:.94rem}
+.encounter-choices {justify-items:stretch}
+.encounter-choices button {background:#23372f;border-color:#79938068;min-height:44px}
+.encounter-choices button:hover:not(:disabled) {border-color:#d2b57d;background:#34483c}
+.encounter-choices button[data-action=close] {justify-self:start;background:#182a22;color:#dce6d6}
+.encounter-choices button:disabled {opacity:.70}
+.encounter-receipt,.encounter-recorded {display:flex;align-items:center;gap:.45rem;color:#f0dba4}
+.encounter-recorded {margin:.28rem 0;font-size:.8rem;color:#b6ddca}
+.encounter-receipt .glyph,.encounter-recorded .glyph,.exploration-controls .glyph,.trail-interaction .glyph {width:1rem;height:1rem;flex:none}
+.exploration-controls button {display:inline-flex;align-items:center;justify-content:center;gap:.42rem}
+.trail-interaction button[hidden] {display:none}
+.trail-interaction kbd {border:1px solid #443b326e;border-radius:3px;padding:0 .28rem}
+.exploration-world .atlas-sign.player {width:.72rem;height:.72rem}
+@media (max-width:700px),(pointer:coarse) {
+  .trail-interaction kbd {display:none}
+}
+@media (max-width:520px) {
+  .encounter-dialog:has(.encounter-portrait) {display:block}
+  .encounter-portrait {float:left;width:72px;margin:0 .65rem .4rem 0}
+  .encounter-choices,.encounter-discovery,.encounter-receipt {clear:both}
+  .encounter-dialog .encounter-recorded {display:block}
+  .encounter-recorded .glyph {margin-right:.33rem;vertical-align:middle}
+}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-moving=true] .encounter-dialog {animation:encounter-fade 200ms ease-out both}
+  html[data-moving=true] .encounter-recorded,
+  html[data-moving=true] .encounter-receipt {animation:encounter-beam 520ms ease-out both}
+}
+@keyframes encounter-fade {from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes encounter-beam {from{opacity:.28;filter:brightness(1.6)}to{opacity:1;filter:brightness(1)}}
+
+.at-trail .mast {display:none}
+.at-trail .layout.solo {width:min(calc(100% - 1rem),1440px);height:100vh;height:100dvh;margin:0 auto;padding:.5rem 0}
+.at-trail #main {height:100%}
+.at-trail .exploration-world {display:flex;flex-direction:column;height:100%;min-height:0}
+.exploration-world .grove-stage {flex:1 1 auto;height:auto;min-height:260px;
+  background:#14271e url('/assets/grove/trail.webp') center/cover}
+.at-trail #toast:not(:empty) {top:max(.65rem,env(safe-area-inset-top));bottom:auto;left:50%;right:auto;transform:translateX(-50%);max-width:min(32rem,calc(100% - 1.5rem))}
+.trail-profile,.trail-map-head {position:absolute;z-index:1;top:.8rem}
+.trail-profile {left:.8rem;display:grid;grid-template-columns:52px minmax(90px,1fr);align-items:start;gap:.65rem;
+  width:min(218px,54%);padding:.56rem .65rem;background:#112822e8;border:1px solid #bd9e656f;
+  border-radius:7px;box-shadow:0 3px 18px #0a1612aa}
+.trail-portrait {object-fit:cover;border-radius:50%;border:1px solid #c3a16b;background:#243931}
+.trail-summary {min-width:0}
+.trail-summary strong,.trail-summary small {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trail-summary strong {color:#f4dfae;font-size:.9rem}
+.trail-summary small {color:#c4dac8;font-size:.74rem}
+.trail-summary progress {margin:.35rem 0 .24rem}
+.trail-resources {display:flex;flex-wrap:wrap;gap:.15rem .65rem}
+.trail-resources span {display:flex;align-items:center;gap:.2rem;color:#e2e9d9;font-size:.74rem}
+.trail-resource-icon {width:18px;height:18px;object-fit:contain}
+.trail-map-head {right:.8rem;width:clamp(108px,16vw,188px);text-align:right;color:#f0e4c6;text-shadow:0 1px 5px #091610;pointer-events:none}
+.trail-map-head h1 {margin:.3rem 0 0;font-family:var(--title,serif);font-size:clamp(.92rem,2.6vw,1.16rem);
+  line-height:1.14;white-space:nowrap}
+.trail-map-head>span {font-size:.76rem;color:#e2edd8}
+.trail-map-head .walk-atlas {display:block;width:100%;padding:3px;pointer-events:auto;border-color:#bca37689;background:#152e27e8;box-shadow:0 4px 17px #07151095}
+.walk-atlas>span {display:block}
+.walk-atlas * {pointer-events:none}
+.walk-atlas:hover {border-color:#e4c98b}
+.trail-interaction {position:absolute;right:.8rem;bottom:1rem;max-width:calc(100% - 1.6rem)}
+.trail-interaction button.primary {display:inline-flex;align-items:center;gap:.43rem;min-height:44px;
+  padding:.45rem .68rem;background:#ecd397;color:#192820;border-color:#fff0bd;box-shadow:0 4px 15px #112319a6}
+.trail-interaction button[hidden] {display:none}
+.exploration-controls {flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.25rem .8rem;padding:.5rem .8rem}
+.exploration-controls p {margin:0}
+.exploration-controls .grove-hint {grid-column:1/-1}
+.trail-location {font-size:.88rem;color:#cce0cc}
+.exploration-world .trail-dock {position:static;display:flex;gap:.25rem}
+.trail-dock button {display:inline-flex;align-items:center;justify-content:center;gap:.3rem;white-space:nowrap;color:#efdfbd}
+.trail-dock button span {width:auto}
+.trail-dock button:hover:not(:disabled) {border-color:#d5b47c;background:#263f32}
+.grove-danger {margin-top:.9rem;border-left:2px solid #a77858;padding:.42rem .7rem;background:#201d18b0}
+.grove-danger strong {color:#f2c39f}
+.grove-danger p {margin:.28rem 0 .46rem}
+.grove-entrance {background-image:linear-gradient(90deg,#14251bf7 4%,#14251bd9 43%,#18251b30 92%),url('/assets/grove/trail.webp')}
+#dialog:has(.trail-atlas) {width:min(695px,calc(100% - 1rem))}
+#dialog .trail-atlas {padding:.4rem .2rem;border:0;background:transparent}
+
+@media (max-width:650px) {
+  .at-trail .layout.solo {width:100%;margin:0;padding:0}
+  .exploration-world .grove-stage {height:auto;min-height:240px}
+  .trail-profile,.trail-map-head {top:.45rem}
+  .trail-profile {left:.5rem;width:min(185px,50vw);grid-template-columns:37px minmax(0,1fr);gap:.36rem;padding:.42rem}
+  .trail-portrait {width:37px;height:37px}
+  .trail-map-head {right:.65rem;width:min(136px,37vw)}
+  .trail-map-head h1 {font-size:.9rem;white-space:normal}
+  .at-trail #toast:not(:empty) {top:7.8rem}
+  .exploration-controls {grid-template-columns:1fr;padding:.42rem .5rem}
+  .exploration-world .trail-dock {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .exploration-world .trail-dock:has([data-action="grove-enter"]) {grid-template-columns:repeat(5,minmax(0,1fr))}
+  .trail-dock button {flex-direction:column;gap:.12rem;font-size:.75rem;padding:.23rem .12rem;white-space:normal}
+  .trail-dock .glyph {width:1.05rem;height:1.05rem}
+  .trail-interaction {right:.48rem;bottom:.55rem;max-width:calc(100% - 148px)}
+  .trail-interaction button.primary {padding:.33rem .43rem;text-align:left;font-size:.78rem}
+}
+@media (max-height:480px) {
+  .at-trail .layout.solo {height:auto;min-height:100dvh}
+  .exploration-world .grove-stage {min-height:300px}
+}
+@media (pointer:coarse) {
+  .trail-interaction {max-width:calc(100% - 154px)}
+}
+
+
+.clue-note summary {color:#e8d6b0;font-weight:650;cursor:pointer;min-height:44px;padding:.65rem 0}
+.clue-note p {margin:.3rem 0 .55rem;color:#ccdfcc}
+.inheritance-award {margin:.65rem 0;padding:.55rem .72rem;border-left-color:#d7bd79;color:#fae4b5}
+.inheritance-award p {margin:.22rem 0;color:#d4e8d9}
+html[data-moving=true] .inheritance-award {animation:encounter-beam 650ms ease-out both}
+.encounter-wolf {width:134px;height:126px;background:url('/assets/grove/wolf-life.webp') -670px 0/1072px 126px no-repeat}
+
+/* Hành công: keep the trail free, never put a task title over the scene. */
+.trail-interaction:has(.hc-return:not([hidden])) {display:grid;justify-items:end;gap:.36rem}
+.trail-interaction .hc-return {min-height:44px;background:#1a4035ef;border-color:#abe5ce;color:#e1ffe7;box-shadow:0 4px 15px #112319a6}
+@media (max-width:760px){
+  .exploration-controls {grid-template-columns:1fr;padding:.42rem .5rem}
+  .exploration-world .trail-dock {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-width:0}
+  .exploration-world .trail-dock:has([data-action="grove-enter"]) {grid-template-columns:repeat(6,minmax(0,1fr))}
+  .trail-dock button {flex-direction:column;gap:.12rem;font-size:.74rem;line-height:1.15;padding:.26rem .08rem;white-space:normal;min-width:0;min-height:44px}
+  .trail-dock .glyph {width:1.05rem;height:1.05rem}
+  .trail-interaction .hc-return {font-size:.8rem;line-height:1.16;padding:.45rem .54rem}
+}
+@media(max-width:350px){
+  .exploration-world .trail-dock:has([data-action="grove-enter"]) {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* Quiet near-gate public view: neither a quest marker nor an unlocked chapter. */
+#dialog:has(.ridge-opening){width:min(93vw,920px);max-height:93dvh;padding:clamp(.5rem,2vw,1.1rem)}
+.ridge-opening header{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.ridge-opening h2{margin:0;color:#f2d0a3;font-size:clamp(1.16rem,2.6vw,1.65rem)}
+.ridge-opening button,.ridge-opening summary{min-height:44px}
+.ridge-view{overflow:hidden;border:1px solid #91836999;background:#122728;aspect-ratio:3/2}
+.ridge-art{position:relative;width:100%;height:100%;transform-origin:71.1% 50.2%;transition:transform .42s ease-out}
+.ridge-art img{display:block;width:100%;height:100%;object-fit:fill}
+.ridge-opening[data-ridge-phase=night] .ridge-art img{filter:brightness(.69) saturate(.80)}
+.ridge-near .ridge-art{transform:scale(1.8)}
+.ridge-green,.ridge-amber{position:absolute;display:block;pointer-events:none;border-radius:60% 60% 50% 50%;transform-origin:bottom}
+.ridge-green{left:70.98%;top:49.8%;width:max(2px,.24%);height:max(3px,.48%);background:#beebaf;box-shadow:0 0 4px #a1dd9f95;transform:rotate(0deg)}
+.ridge-amber{left:11.56%;top:27.05%;width:1%;height:1.35%;background:#ffe7a7a0;box-shadow:0 0 8px #ffd68584;transform:skewX(11deg);animation:ridge-breath 4s ease-in-out infinite}
+@keyframes ridge-breath{0%,100%{transform:skewX(9deg)}49%{transform:skewX(31deg) scaleY(.93)}}
+@media(prefers-reduced-motion:reduce){.ridge-art{transition:none}.ridge-amber{animation:none}}
+html[data-moving=false] .ridge-amber{animation:none}
+.ridge-under{display:flex;align-items:flex-start;gap:.65rem;margin-top:.55rem}
+.ridge-under details{flex:1;min-width:0}
+.ridge-under summary{cursor:pointer;align-content:center}
+.ridge-under blockquote{margin:.35rem 0;font-size:1.03rem;color:#ecdcbb}
+.ridge-under small{display:block;margin-bottom:.3rem}
+.ridge-voice{font-family:Georgia,serif;color:#f1dfbc;margin:.7rem .13rem .1rem;font-size:1.05rem}
+.ridge-voice small{font-family:system-ui,sans-serif;color:#c2aa83;margin-right:.35rem;font-size:.75rem}

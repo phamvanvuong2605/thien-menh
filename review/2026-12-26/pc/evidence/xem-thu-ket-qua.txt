@@ -1,0 +1,2 @@
+PASS read-only preview, elapsed reflow/stale confirmation, exact F5 and undo, touched/elapsed reject, H/grants preserved
+PASS generated HTML, prior native grant, rebook cannot revive undo, focus start rejects reversal

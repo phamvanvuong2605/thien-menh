@@ -1,0 +1,70 @@
+.vd-water header{display:flex;justify-content:space-between;align-items:center;gap:.55rem;margin:0 0 12px}
+.vd-water header small{font:600 10px/1.41 system-ui;letter-spacing:.13em;text-transform:uppercase;color:#a9c8b8}
+.vd-water h1{margin:.12em 0 0;font-size:clamp(25px,5.7vw,32px);line-height:1.14;font-weight:500}
+.vd-water #frame{border:1px solid #aaa17070;border-radius:8px;overflow:hidden;background:#102729}.vd-water svg{display:block;width:100%;height:auto}.vd-water svg text{paint-order:stroke;stroke:#051e20;stroke-width:4px}.vd-water svg path{transition:opacity .47s ease}
+.vd-water #what{min-height:36px;display:grid;place-items:center;text-align:center;text-wrap:balance;font:13px/1.42 system-ui;color:#e6ede1;padding:5px 10px}
+.vd-water #voice{min-height:3.3em;margin:.8rem auto .72rem;max-width:55ch;text-align:center;text-wrap:balance;line-height:1.44}
+.vd-water #voice[data-quiet]{display:none}
+.vd-water #tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem}
+.vd-water .band{grid-column:1/-1;margin:.22em 0 .12em;font:11px/1.38 system-ui;letter-spacing:.09em;text-transform:uppercase;color:#bed2be}
+.vd-water button{font:14px/1.35 system-ui;padding:.45rem .59rem;border-radius:.38rem;min-height:44px;border:1px solid #91b1a087;background:#193d40;color:#eff0e1;cursor:pointer;font-weight:480}
+.vd-water button:hover{background:#2a5757}
+.vd-water button:focus-visible,.vd-water summary:focus-visible{outline:2px solid #f6e5ac;outline-offset:2px}
+.vd-water button[data-soft]{background:#26362d;border-color:#aa875487;color:#ffe7b0}.vd-water button[data-soft]:hover{background:#405044}
+.vd-water button:disabled{opacity:.51;cursor:auto}
+.vd-water button[data-soft][data-do=leave]{grid-column:1/-1;background:transparent;border:0;text-decoration:underline}
+.vd-water details{padding:1em 0;color:#a9bbac;font:13px system-ui}
+.vd-water details summary{cursor:pointer;padding:.35rem 0}
+.vd-water #lab-actions{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center}
+.vd-water #lab label{font:12px system-ui;display:flex;gap:.25rem;align-items:center}
+.vd-water .vhide{opacity:0}
+.vd-water .notice{display:block;grid-column:1/-1;padding:.5rem .7rem;border:1px solid #b28c506e;background:#3438258f;color:#ffdfa7;border-radius:.35rem;margin-top:.15em}
+@media(prefers-reduced-motion:reduce){svg path{transition:none}}
+@media(max-width:360px){.vd-water button{font-size:13px;}header small{letter-spacing:.07em}}
+
+
+.vd-water .water-picture{position:relative}
+.vd-water button.bowl-spot{position:absolute;top:78.92%;left:46.35%;transform:translate(-50%,-50%);width:46px;height:46px;min-height:46px;border-radius:50%;padding:0;background:transparent;border:1px dashed #d1b987a8;box-shadow:inset 0 0 8px #d6b17b24;-webkit-tap-highlight-color:transparent}
+.vd-water button.bowl-spot:hover{background:#dfb37a25;border-color:#f6e0a8}
+.vd-water button.bowl-spot:focus-visible{outline-offset:1px}
+.vd-water #pulse{opacity:0;stroke-dasharray:13 100;stroke-dashoffset:100;pointer-events:none}
+#dialog:has(.vd-water){width:min(640px,calc(100% - .8rem));max-height:calc(100dvh - .6rem);padding:clamp(.62rem,2vw,1rem);background:linear-gradient(154deg,#233731,#0a1f22);border-color:#698079;scrollbar-width:thin}
+#dialog:has(.vd-water) [data-error]:empty{display:none}
+#dialog .vd-water{padding:0;overflow-wrap:anywhere}
+#dialog .vd-water h1:focus{outline:none}
+#dialog .vd-water button{min-height:46px}
+#dialog .vd-water header button{flex-shrink:0}
+
+#dialog .vd-water #voice{margin:.55rem auto .6rem;min-height:2.8em}
+#dialog .vd-water .band{margin:.12rem 0 .02rem}
+#dialog .vd-water #tools{gap:.42rem}
+#dialog .vd-water [hidden]{display:none!important}
+@media(max-width:350px){
+ #dialog .vd-water h1{font-size:23px}
+ #dialog .vd-water #voice{font-size:.94rem}
+ #dialog .vd-water #tools button{font-size:.8rem;line-height:1.15;padding:.34rem}
+ #dialog .vd-water #tools{gap:.33rem}
+}
+@media(min-width:740px){
+ #dialog:has(.vd-water){width:min(910px,calc(100% - .8rem))}
+ #dialog .vd-water{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(280px,1fr);column-gap:.9rem;align-items:start}
+ #dialog .vd-water header{grid-column:1/-1}
+ #dialog .vd-water #frame{grid-area:2/1/4/2}
+ #dialog .vd-water #voice{grid-area:2/2;margin:0 0 .47rem}
+ #dialog .vd-water #tools{grid-area:3/2}
+ #dialog .vd-water #tools .band{margin:.05rem 0}
+}
+/* Desktop experience: show object and every action without hiding the tail
+   behind a scroll. Small phones keep one continuous vertical rhythm. */
+@media(min-width:1000px) and (min-height:650px){
+ #dialog:has(.vd-water){width:min(1030px,calc(100% - 2rem));padding:1.15rem}
+ #dialog .vd-water{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:.75rem 1rem;align-items:start}
+ .vd-water header{grid-column:1/-1;margin:0}
+ .vd-water #frame{grid-column:1;grid-row:2}
+ .vd-water #voice{grid-column:1;grid-row:3;min-height:0;margin:.2rem .25rem .3rem}
+ .vd-water #tools{grid-column:2;grid-row:2/span 2;align-content:start;grid-template-columns:minmax(0,1fr)}
+ .vd-water .band{margin:.3em 0 .1em}
+}
+@media(max-height:660px) and (min-width:1000px){
+ #dialog:has(.vd-water){width:min(950px,calc(100% - 2rem))}
+}

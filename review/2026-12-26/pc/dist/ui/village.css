@@ -1,0 +1,448 @@
+.at-village .mast,.at-village #sidebar{display:none}
+.at-village .layout{display:block;max-width:none;padding:0;width:100%}
+.village-world{
+  --hud-edge:clamp(1rem,2.3vw,2.75rem);
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  min-height:560px;
+  height:100vh;
+  height:100svh;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+.village-world::after{display:none}
+
+.village-hud{
+  position:absolute;
+  z-index:2;
+  inset:0;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  display:grid;
+  grid-template-columns:minmax(215px,1fr) minmax(260px,2.4fr) minmax(215px,1fr);
+  grid-template-rows:auto 1fr auto;
+  grid-template-areas:"profile resources map" ". . tracker" "dock dock dock";
+  column-gap:1rem;
+  padding:var(--hud-edge);
+  align-items:start;
+  pointer-events:none;
+}
+.village-hud :is(button,nav,.hud-tracker){pointer-events:auto}
+.hud-profile{grid-area:profile;justify-self:start;width:min(100%,270px)}
+.hud-profile .profile{background:linear-gradient(135deg,#132123f5,#102025d9);border-color:#a98c598c;gap:.38rem .7rem}
+.hud-profile .portrait{height:54px;width:54px;border-radius:5px}
+.hud-profile :is(.hp,.xp){grid-column:1/-1}
+.hud-profile :is(.hp,.xp) progress{margin:.25rem 0 .15rem}
+.hud-profile .xp-label{margin:0}
+.hud-profile .hp .xp-label{color:#e2b7aa}
+.hud-profile .hp small{color:#d3beb6}
+.hud-profile .hp progress::-webkit-progress-value{background:linear-gradient(90deg,#9a514a,#d49380)}
+.hud-profile .hp progress::-moz-progress-bar{background:linear-gradient(90deg,#9a514a,#d49380)}
+.hud-resources{grid-area:resources;align-items:center;justify-content:center}
+.hud-resources .currency{background:linear-gradient(135deg,#162729f2,#0f1c21e0)}
+.hud-resources .world-time{border:1px solid #9d84528a;padding:.6rem .75rem;background:#122024dc;border-radius:4px;white-space:nowrap;min-height:44px}
+.hud-map{grid-area:map;justify-self:end;text-align:center;text-shadow:0 2px 7px #000}
+.hud-map h1{max-width:none;margin:.48rem 0 .22rem;font-size:clamp(.97rem,1.35vw,1.26rem)}
+.hud-map>span{font-size:.82rem;color:#e6e1cc}
+.mini-map{
+  display:grid;
+  place-items:center;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:0;
+  margin-inline:auto;
+  width:clamp(94px,11vw,148px);
+  aspect-ratio:1;
+  border-radius:50%;
+  border:2px solid #cfb679;
+  outline:1px solid #bcaa6e69;
+  outline-offset:4px;
+  background:#132827;
+  box-shadow:0 2px 25px #0009,inset 0 0 22px #101718;
+}
+.mini-map .glyph{color:#fff2b4;filter:drop-shadow(0 1px 4px #000);width:1.45rem;height:1.45rem}
+.hud-tracker{
+  grid-area:tracker;
+  justify-self:end;
+  width:min(100%,270px);
+  margin-top:.9rem;
+  padding:.85rem .95rem;
+  background:linear-gradient(125deg,#132325f6,#102026e6);
+  border-color:#a8895995;
+  box-shadow:0 9px 31px #040b0e70;
+  overflow:auto;
+  max-height:100%;
+}
+.hud-tracker-title{display:flex;justify-content:space-between;gap:.5rem;align-items:center;color:var(--gold);min-height:44px}
+.hud-tracker-title h2{display:flex;align-items:center;gap:.4rem;font-size:1.02rem}
+.hud-tracker-title>span{font-size:.88rem;white-space:nowrap}
+.hud-quests{list-style:none;padding:0;margin:.65rem 0;display:grid;gap:.4rem}
+.hud-quests li{display:flex;gap:.55rem;align-items:baseline;font-size:.88rem}
+.hud-quests li>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hud-quest-done{color:var(--jade)}
+.hud-chapter{padding-top:.7rem;border-top:1px solid #9a825569;margin-top:.72rem}
+.hud-chapter h3{font-size:1.03rem;color:#f4dfb3}
+.hud-tracker p{font-size:.875rem;margin:.42rem 0 .68rem}
+.hud-chapter button{max-width:100%;min-height:44px}
+.hud-dock{
+  grid-area:dock;
+  justify-self:center;
+  display:flex;
+  gap:.32rem;
+  max-width:100%;
+  margin:0;
+  padding:.36rem;
+  background:linear-gradient(140deg,#182a2cea,#0e1c20f0);
+  border:1px solid #ac905aaf;
+  border-radius:7px;
+  box-shadow:0 12px 26px #050b10ba;
+  overflow:auto;
+}
+.hud-dock button{
+  display:grid;
+  justify-items:center;
+  gap:.22rem;
+  margin:0;
+  padding:.38rem .68rem;
+  min-width:72px;
+  min-height:48px;
+  border-color:transparent;
+  line-height:1.32;
+  text-align:center;
+}
+.hud-dock button span{width:auto;color:#efe3c6;font-size:.79rem}
+.hud-dock button .glyph{color:#e2c182;width:1.45rem;height:1.45rem}
+.character-actions{margin-top:1rem}
+@media(max-width:760px){
+ .village-world{height:100vh;height:100dvh;min-height:0;display:grid}
+ .village-hud{
+   position:relative;inset:auto;min-height:100%;
+   grid-template-columns:minmax(0,1fr) auto;
+   grid-template-rows:auto auto minmax(110px,1fr) auto auto;
+   grid-template-areas:"profile map" "resources resources" ". ." "tracker tracker" "dock dock";
+   gap:.38rem;padding:.48rem;
+ }
+ .hud-profile,.hud-resources,.hud-map,.hud-tracker,.world-controls,.hud-dock{min-width:0;max-width:100%}
+ .hud-profile .profile{grid-template-columns:auto minmax(0,1fr);padding:.45rem .55rem;gap:.26rem .55rem}
+ .hud-profile .portrait{height:46px;width:46px}
+ .hud-map{max-width:120px}
+ .hud-map h1{font-size:.9rem;margin:.3rem 0 .12rem}
+ .mini-map{width:70px}
+ .hud-resources{justify-content:start}
+ .hud-resources .world-time{padding:.35rem .52rem;font-size:.76rem;min-height:44px}
+ .hud-tracker{margin:0;justify-self:stretch;width:auto;padding:.35rem .72rem;max-height:min(30dvh,235px)}
+ .hud-quests{margin:.32rem 0;gap:.22rem}
+ .hud-chapter{margin-top:.42rem;padding-top:.42rem}
+ .hud-tracker p{margin:.24rem 0 .42rem}
+ .hud-dock{width:100%;min-width:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.12rem;padding:.22rem;overflow:visible}
+ .hud-dock button{min-width:0;width:100%;min-height:48px;padding:.24rem .06rem;gap:.12rem;white-space:normal;line-height:1.12}
+ .hud-dock button span{font-size:.63rem}
+ .hud-dock button .glyph{width:1.18rem;height:1.18rem}
+ .at-village #toast:not(:empty){bottom:4.8rem;left:.65rem;right:.65rem;max-width:none}
+}
+@media(max-width:760px) and (max-height:700px){
+ .village-world{height:auto;min-height:100dvh}
+ .village-hud{grid-template-rows:auto auto minmax(76px,1fr) auto auto}
+ .hud-tracker{max-height:min(24dvh,180px)}
+}
+@media(max-width:380px){
+ .village-hud{padding:.32rem;gap:.28rem}
+ .hud-map{max-width:96px}
+ .hud-profile .portrait{width:42px;height:42px}
+ .hud-dock{grid-template-columns:repeat(7,minmax(44px,1fr));overflow-x:auto;scrollbar-width:thin}
+}
+nav.panel button>span{width:auto;color:inherit}
+.village-world .village-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;background:#244037}
+.mini-map canvas{width:100%;height:100%;display:block;object-fit:cover}
+.hud-tracker summary{cursor:pointer;list-style:none}
+.hud-tracker summary::-webkit-details-marker{display:none}
+.hud-tracker summary span:first-child{display:flex;align-items:center;gap:.42rem}
+.hud-tracker summary::after{content:'+';font-size:.9rem;color:var(--gold)}
+.hud-tracker[open] summary::after{content:'−'}
+.world-controls{grid-area:controls;align-self:end;justify-self:start;margin:0 0 .3rem;max-width:290px}
+.world-help{font-size:.78rem;color:#fff1d2;background:#122523de;padding:.42rem .58rem;border:1px solid #a68b6191;border-radius:4px;margin:0 0 .4rem;text-shadow:0 1px 3px #000}
+.world-actions{display:flex;flex-wrap:wrap;gap:.35rem}
+.world-actions button{background:#182e2cf0;min-width:44px;min-height:44px;padding:.35rem .6rem}
+.village-hud{grid-template-areas:"profile resources map" "controls . tracker" "dock dock dock"}
+#village-panel{width:min(1020px,calc(100% - 1.4rem));max-height:min(85vh,840px);overscroll-behavior:contain}
+.world-panel-bar{display:flex;justify-content:space-between;gap:.8rem;align-items:center;color:var(--gold);border-bottom:1px solid #8b795e6b;margin-bottom:.85rem;padding-bottom:.7rem}
+.place-dialog{display:grid;grid-template-columns:auto 1fr;gap:.85rem;align-items:center}
+.place-portrait{width:96px;height:118px;object-fit:contain;background:radial-gradient(#4b5c46,#172725);border:1px solid #a88b5880;border-radius:4px}
+@media(max-width:760px){
+ .village-hud{grid-template-areas:"profile map" "resources resources" "controls controls" "tracker tracker" "dock dock"}
+ .world-controls{max-width:min(260px,100%);margin:0}
+ .world-help{display:none}
+ .village-world .village-canvas{height:100%}
+ .village-world{background:#1d342d}
+ .place-dialog{grid-template-columns:65px 1fr}
+ .place-portrait{width:65px;height:88px}
+}
+#village-panel::backdrop{background:#08131672}
+
+
+/* Portraits use the same source drawings as the walk cycles. */
+.at-village .avatar-0{background-image:url(/assets/cinematic/teal-portrait.webp)}
+.at-village .avatar-1{background-image:url(/assets/cinematic/ink-portrait.webp)}
+.at-village .avatar-2{background-image:url(/assets/cinematic/amber-portrait.webp)}
+.hud-profile .profile,.hud-tracker,.hud-dock{
+  background:linear-gradient(128deg,#1e302dda,#111f22e8);
+  box-shadow:0 6px 24px #08161368,inset 0 0 0 2px #d4b57921;
+}
+.hud-profile .profile::before,.hud-tracker::before{
+  content:"";
+  position:absolute;
+  top:5px;right:5px;
+  width:9px;height:9px;
+  border-block-start:1px solid #dabb7baa;
+  border-inline-end:1px solid #dabb7baa;
+  pointer-events:none;
+}
+.hud-profile .profile,.hud-tracker{position:relative}
+
+.landscape-picker{position:relative;pointer-events:auto;z-index:4}
+.landscape-picker summary{cursor:pointer;list-style:none}
+.landscape-picker summary::-webkit-details-marker{display:none}
+.landscape-picker summary span,.landscape-popover strong{display:flex;align-items:center;gap:.4rem}
+.landscape-picker summary::after{content:'';width:.42rem;height:.42rem;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
+.landscape-picker summary:focus-visible{outline:2px solid var(--gold)}
+.landscape-popover{position:absolute;right:0;top:calc(100% + .45rem);width:min(15.5rem,85vw);border:1px solid #9a855c;border-radius:6px;background:#142729f7;padding:.85rem;box-shadow:0 8px 20px #07101287;color:var(--text)}
+.landscape-popover strong{color:var(--gold);padding-bottom:.5rem}
+.landscape-popover .setting-grid{display:grid;grid-template-columns:1fr;gap:.48rem}
+.landscape-popover label{font-size:.84rem;white-space:normal}
+.landscape-popover select{width:100%}
+@media(max-width:760px){
+ .hud-resources{flex-wrap:wrap;position:relative}
+ .landscape-picker{position:static}
+ .landscape-popover{right:auto;left:0}
+}
+
+/* Thin metal bands and recessed gauges keep the scenery visible between panels. */
+.hud-profile .profile{
+  background:linear-gradient(140deg,#25342bed 0%,#101e23f2 66%);
+  border-color:#ad8f5ca6;
+  padding:.55rem .65rem;
+}
+.hud-portrait-frame{
+  position:relative;isolation:isolate;padding:3px;
+  background:linear-gradient(140deg,#eedcb0 2%,#987b45 29%,#475c50 53%,#c3ae7c 87%);
+  border:1px solid #1b2727;
+  clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);
+}
+.hud-portrait-frame::after{
+  content:"";position:absolute;inset:4px;
+  box-shadow:inset 0 0 10px #071319bb;pointer-events:none;
+}
+.hud-profile .hud-portrait-frame .portrait{
+  display:block;border:0;border-radius:0;background-size:cover;margin:0;
+  box-shadow:inset 0 0 0 1px #172828;
+}
+.hud-profile :is(.hp,.xp) progress{
+  height:7px;border-radius:2px;box-shadow:0 0 0 1px #b2945d75,0 2px 5px #02090d92;
+}
+.hud-profile progress::-webkit-progress-bar{background:linear-gradient(#081316,#34433e)}
+.hud-profile .hp progress::-webkit-progress-value{background:linear-gradient(180deg,#e0ab95,#a85250 47%,#743332)}
+.hud-profile .hp progress::-moz-progress-bar{background:linear-gradient(180deg,#e0ab95,#a85250 47%,#743332)}
+.hud-profile .xp progress::-webkit-progress-value{background:linear-gradient(180deg,#c6e3c2,#6ea28a 52%,#36675b)}
+.hud-profile .xp progress::-moz-progress-bar{background:linear-gradient(180deg,#c6e3c2,#6ea28a 52%,#36675b)}
+.hud-resources{flex-wrap:wrap}
+.hud-resources .currency{box-shadow:inset 0 1px 0 #ddc29132,0 3px 12px #06121961}
+.hud-resources .currency-icon{filter:drop-shadow(0 1px 3px #080b08)}
+.hud-resources [data-reward="spirit"] b{color:#b8e5d0}
+.hud-map .mini-map{
+  border-color:#d5b982;
+  box-shadow:0 0 0 4px #112829,0 0 0 5px #b59a66a8,0 5px 22px #071215aa;
+}
+.hud-map .mini-map::after{
+  content:"";position:absolute;inset:0;border:3px double #dabc8166;border-radius:50%;
+  background:linear-gradient(140deg,#ead9ac12,transparent 43%,#070e1b40);
+  box-shadow:inset 0 0 10px #071919aa;
+}
+.hud-map .mini-map::before{
+  content:"";position:absolute;z-index:1;top:3px;left:calc(50% - 3px);
+  width:6px;height:6px;background:#e1c587;transform:rotate(45deg);
+  box-shadow:0 0 0 1px #26352d;
+}
+.hud-tracker{
+  background:linear-gradient(151deg,#1c2f2aee,#112126f2);
+  padding:.68rem .82rem;
+}
+.hud-tracker-title{color:#f5dfb0}
+.hud-tracker-title>span:last-child{color:#a9d7bd;font-variant-numeric:tabular-nums}
+.hud-chapter h3{font-size:.98rem}
+.hud-chapter p{color:#c8d0c3}
+.hud-dock{
+  gap:.18rem;padding:.28rem .4rem;
+  background:linear-gradient(#304035ee,#102329f7 58%,#132024);
+  border-radius:7px 7px 4px 4px;
+  box-shadow:0 5px 25px #030c14a8,inset 0 1px 0 #d4b57966,inset 0 -2px 0 #d4b57921;
+}
+.hud-dock button,.world-actions button,.mini-map{
+  transition:background-color .15s, border-color .15s, box-shadow .15s,transform .12s;
+}
+.hud-dock button{min-height:48px;border-radius:4px;background:#1a2a2a33}
+.hud-dock button .glyph{filter:drop-shadow(0 2px 1px #091b20)}
+.village-hud button:focus-visible{outline:2px solid #f9dda0;outline-offset:3px}
+.hud-dock button:focus-visible,.world-actions button:focus-visible,.world-actions button[aria-pressed="true"]{
+  background:#213c36;border-color:#bf9c61;
+}
+@media(hover:hover){
+ .hud-dock button:hover,.world-actions button:hover{
+   background:#233b34;border-color:#b69e6dbb;box-shadow:inset 0 1px 0 #e9cc852e;
+ }
+}
+:is(.hud-dock,.world-actions) button:active{transform:translateY(1px);box-shadow:inset 0 2px 6px #060d12ad}
+.world-controls{max-width:380px}
+.world-actions{align-items:center}
+.world-actions button{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;color:#f1d9a2}
+.world-actions button[hidden]{display:none}
+.world-actions .glyph{height:1.15rem;width:1.15rem}
+.world-actions .world-adjust{position:relative;width:44px}
+.world-actions .world-scenic{font-size:.84rem;white-space:nowrap}
+.world-actions [data-world-interact]{
+  flex-basis:100%;justify-content:flex-start;width:max-content;
+  color:#fff0c8;text-shadow:0 1px 3px #141915;border-color:#be9b62;
+  background:linear-gradient(125deg,#364336,#172c2d);
+}
+.hud-tip{
+  position:absolute;z-index:3;bottom:calc(100% + 7px);left:50%;
+  translate:-50% 4px;white-space:nowrap;
+  color:#fff0ce;background:#142628;border:1px solid #b09964;border-radius:4px;
+  padding:.28rem .47rem;font-size:.75rem;font-weight:600;
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .14s,translate .14s,visibility .14s;
+}
+.world-adjust:focus-visible .hud-tip{opacity:1;visibility:visible;translate:-50% 0}
+@media(hover:hover){.world-adjust:hover .hud-tip{opacity:1;visibility:visible;translate:-50% 0;transition-delay:.22s}}
+.village-world[data-view="scenic"]{height:100svh;min-height:0}
+.village-world[data-view="scenic"] .village-canvas{height:100%}
+.village-world[data-view="scenic"] .village-hud{
+  position:absolute;inset:0;grid-template:1fr auto / 1fr;
+  grid-template-areas:"." "controls";padding:clamp(.75rem,2vw,2rem);
+}
+.village-world[data-view="scenic"] :is(.hud-profile,.hud-resources,.hud-map,.hud-tracker,.hud-dock,.world-help,.world-actions button:not(.world-scenic)){display:none}
+.village-world[data-view="scenic"] .world-controls{justify-self:end}
+#village-panel[open]{animation:world-panel-reveal .18s ease-out both}
+@keyframes world-panel-reveal{from{opacity:0;transform:translateY(5px)}}
+.world-receipt{
+  display:flex;align-items:center;gap:.44rem .8rem;flex-wrap:wrap;
+  font-size:.85rem;padding:.38rem .55rem;margin:0 0 .72rem;color:#f6e4bc;
+  border-inline-start:2px solid #be9e63;background:linear-gradient(90deg,#6b653a65,#293b2f45);
+}
+.world-receipt span{display:inline-flex;gap:.32rem;align-items:center}
+.world-receipt .glyph,.world-receipt img{width:1.2rem;height:1.2rem}
+[data-moving="false"] .village-hud *,[data-moving="false"] #village-panel[open]{transition:none;animation:none}
+@media(max-width:760px){
+ .world-controls{max-width:100%}
+ .hud-dock{padding-inline:.22rem}
+}
+
+.village-world[data-rite] .village-hud{visibility:hidden}
+.village-world[data-rite] .village-canvas{height:min(100%,100svh)}
+.realm-reel{position:absolute;z-index:20;inset:0 0 auto;height:min(100%,100svh);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(1rem,5vh,3rem) 1rem 1.15rem;pointer-events:none;background:linear-gradient(#0d1b17bf,transparent 25%,transparent 79%,#10221979)}
+.realm-reel>div{text-align:center;text-shadow:0 2px 13px #071613}
+.realm-reel .eyebrow{color:#cfbc8b}
+.realm-reel p{margin:.23rem 0;color:#fff0c9;font-family:var(--title);font-size:clamp(1.5rem,4.5vw,3.1rem);line-height:1.2}
+.realm-reel button{pointer-events:auto;background:#142822e9;border-color:#cbb482;color:#f7e5b8}
+
+/* Resident conversations: keep the existing resident encounter grounded in the scene.
+   Native modal focus/keyboard semantics and all existing actions are preserved. */
+#dialog:has(.place-dialog),#dialog:has([data-scene-event="ironforge"][data-scene-site="forge"]) {
+  inset:auto 0 max(1.2rem,env(safe-area-inset-bottom)) 0;
+  margin:0 auto;
+  width:min(690px,calc(100% - 1.5rem));
+  max-height:min(420px,calc(100% - 2.4rem));
+  padding:1rem 1.2rem;
+  border:1px solid #a58b61;
+  background:linear-gradient(116deg,#1d2624fa,#142222fa 60%);
+  box-shadow:0 12px 40px #050907aa;
+  overflow:auto;
+}
+#dialog:has(.place-dialog)::backdrop,#dialog:has([data-scene-event="ironforge"][data-scene-site="forge"])::backdrop {
+  background:linear-gradient(0deg,#050c0cb3 0%,#050c0c42 34%,#050c0c16 80%);
+}
+.place-dialog {grid-template-columns:110px minmax(0,1fr);align-items:center;gap:1rem}
+.place-dialog h2 {margin:0 0 .18rem}
+.place-dialog .resident-title {color:#d4b480}
+.place-dialog .place-portrait {width:110px;height:142px;background:radial-gradient(at 40% 40%,#66523c,#1b2827 75%);border-color:#a68d63}
+.place-dialog .row-actions {gap:.4rem}
+.place-dialog .row-actions button {min-height:44px}
+#dialog:has(.place-dialog) .inline-error:empty,#dialog:has([data-scene-event="ironforge"][data-scene-site="forge"]) .inline-error:empty {display:none}
+@media(max-width:760px){
+  #dialog:has(.place-dialog),#dialog:has([data-scene-event="ironforge"][data-scene-site="forge"]){width:calc(100% - .8rem);inset:auto 0 max(.4rem,env(safe-area-inset-bottom)) 0;padding:.8rem;max-height:min(55dvh,420px)}
+  .place-dialog{display:block}
+  .place-dialog .place-portrait{float:left;width:68px;height:100px;margin:0 .65rem .4rem 0}
+  .place-dialog h2{font-size:1.25rem}
+  .place-dialog .row-actions{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
+  .place-dialog .row-actions button{white-space:normal;text-align:left;font-size:.86rem;padding:.45rem .5rem}
+}
+/* The modal already makes the background inert; remove redundant action bars,
+   without changing layout, saves, focus, or the resource readout. */
+body:has(#dialog[open] :is(.place-dialog,[data-scene-event="ironforge"][data-scene-site="forge"])) :is(.world-controls,.hud-tracker,.hud-dock) {
+  visibility:hidden;
+}
+
+/* Tân Sinh: the scenery is the primary surface. Give the working figures room
+   while leaving the live task form, completion actions and all navigation intact. */
+@media(min-width:761px){
+ .village-hud{--hud-edge:clamp(.8rem,1.7vw,1.65rem);column-gap:.75rem}
+ .hud-map .mini-map{width:clamp(86px,8.4vw,120px)}
+ .hud-map h1{font-size:1.05rem}
+ .hud-profile{width:min(100%,222px)}
+ .hud-profile .profile{gap:.22rem .55rem}
+ .hud-profile .portrait{width:44px;height:44px}
+ .village-world .village-hud .hud-tracker{width:min(100%,260px);margin-top:.45rem;padding:.45rem .65rem;max-height:min(42vh,320px)}
+ .hud-tracker-title{min-height:38px}
+ .hud-chapter{margin-top:.45rem;padding-top:.45rem}
+ .hud-tracker p{line-height:1.32;margin:.25rem 0 .4rem}
+ .hud-tracker .lamp-links button{min-height:32px}
+ .hud-dock{padding:.2rem .32rem}
+ .hud-dock button{min-height:47px}
+}
+
+@media(max-width:760px){
+ .village-world .village-hud .hud-tracker{justify-self:stretch;width:auto;padding:.15rem .6rem;max-height:min(29dvh,235px)}
+ .village-hud .hud-tracker:not([open]){max-height:none}
+ .village-hud .hud-tracker-title{min-height:44px}
+ .hud-profile .profile{padding:.3rem .45rem;gap:.08rem .4rem}
+ .hud-profile .portrait{width:36px;height:36px}
+ .hud-profile .profile small{font-size:.66rem}
+ .hud-profile .profile .xp-label{font-size:.67rem}
+ .hud-profile :is(.hp,.xp) progress{height:5px;margin:0 0 .06rem}
+ .hud-resources{gap:.3rem}
+ .hud-map .mini-map{width:60px}
+ .world-actions{gap:.24rem}
+ .world-actions button{min-height:44px}
+ .hud-dock{padding:.2rem;gap:.08rem}
+}
+@media(max-width:340px){
+ .hud-dock{grid-template-columns:repeat(4,minmax(44px,1fr));overflow:visible;gap:.08rem}
+ .hud-dock button{min-height:44px}
+ .hud-dock button span{font-size:.65rem}
+}
+@media(max-width:760px){.at-village #toast:not(:empty){top:clamp(9rem,25vh,13rem);bottom:auto;padding:.5rem .7rem;font-size:.84rem;max-width:31rem;left:.65rem;right:.65rem;margin:auto}}
+
+/* A keyboard equivalent for the nearby witness. Ordinary E and the
+   forge's own dialogue/sign retain their existing behavior. */
+.world-actions [data-vd-forge-touch]{
+  min-height:44px;min-width:44px;padding-inline:.65rem;
+  background:#29392d;color:#fff0cd;text-shadow:none;
+}
+.world-actions [data-vd-forge-touch][hidden]{display:none}
+
+/* Same native control and state; label the affordance without another tab stop. */
+.hud-tracker>summary::after,.hud-tracker[open]>summary::after{
+  content:"Mở";content:"Mở" / "";font-size:.72rem;font-weight:600;color:#f1dfb6;white-space:nowrap;
+  padding:.2rem .38rem;border:1px solid #b39a6670;border-radius:3px;line-height:1.22;
+}
+.hud-tracker[open]>summary::after{content:"Thu gọn";content:"Thu gọn" / ""}
+.hud-tracker>summary:focus-visible{outline:2px solid #f9dda0;outline-offset:2px}
+@media(min-width:761px){
+  .village-world .village-hud .hud-tracker:not([open]){width:max-content;max-width:100%}
+}
+@media(hover:hover) and (pointer:fine){
+  .village-world .village-canvas[data-world-hit]{cursor:pointer}
+}

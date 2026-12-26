@@ -1,0 +1,63 @@
+
+#dialog:has(.vd-khe){width:min(552px,calc(100% - .8rem));max-height:calc(100dvh - .7rem);padding:clamp(.65rem,2vw,1.1rem);background:linear-gradient(151deg,#19373b,#081519);border-color:#58746d;scrollbar-width:thin}
+#dialog:has(.vd-khe) [data-error]:empty{display:none}
+#dialog .vd-khe .dk{background:none;padding:0;border:0;overflow-wrap:anywhere}
+.vd-khe .dk header button{flex-shrink:0;padding-inline:9px;font-size:.85rem;}
+.vd-khe .dk :is(button,header,figure){box-shadow:none}
+.vd-khe .dk #dk-bird.west.follow{transform:translate(251px,310px)}
+.vd-khe .dk #dk-bird.east.follow{transform:translate(593px,311px) scaleX(-1)}
+.vd-khe .dk{width:min(100%,530px); margin:0 auto; color:#f5ecd6; font:16px/1.55 var(--title,serif);--stroke:#8e8262;--pale:#e8d19f}
+.dk *{box-sizing:border-box}
+.dk header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.dk header small{display:block;letter-spacing:1.5px;text-transform:uppercase;color:var(--pale);font:11px/1.6 system-ui,sans-serif}
+.dk h2{font-size:clamp(21px,5.8vw,28px);font-weight:500;color:#f8e8c7;margin:2px 0 0;line-height:1.24}
+.dk figure{margin:0;border:1px solid #967b4c8d;background:#092129;overflow:hidden;border-radius:7px}
+.dk figure>svg{width:100%;height:auto;display:block;}
+.dk figcaption{color:#d9e9df;padding:6px 4px;font:13px/1.45 system-ui,sans-serif;text-align:center;background:#071e24}
+.dk .dk-words{margin:12px auto 16px;max-width:32ch;min-height:3.1em;text-align:center;text-wrap:balance}
+.dk button{border-radius:7px; min-height:45px; padding:.45em .7em; font:500 14px/1.35 system-ui,sans-serif;color:#e5eee4;background:#17363c;border:1px solid #426361; cursor:pointer;}
+.dk button:hover{background:#24535b}
+.dk button:focus-visible{outline:2px solid #f7de8c;outline-offset:2px;}
+.dk .dk-pair{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0}
+.dk button:is([data-k=west],[data-k=east],[data-k=next]){color:#fce3a9;border-color:#93794d;background:#2c3028}
+.dk button:is([data-k=west],[data-k=east],[data-k=next]):hover{background:#393f34}
+.dk .dk-clean{display:block;background:transparent;border:0;margin:auto;text-decoration:underline;text-underline-offset:4px;color:#c0d2ca}
+.dk .dk-light{transform:translate(var(--x),var(--y));transition:transform .65s ease;}
+.dk #dk-left.cross{transform:translate(calc(var(--x) + 53px),calc(var(--y) - 10px))}
+.dk #dk-right.cross{transform:translate(calc(var(--x) - 53px),calc(var(--y) + 7px))}
+.dk .dk-glow{opacity:1;transition:opacity .3s ease}
+.dk .dim .dk-glow{opacity:0}
+.dk #dk-bird{transform:translate(318px,445px);transition:transform .75s ease;}
+.dk #dk-bird.west{transform:translate(199px,318px)}
+.dk #dk-bird.east{transform:translate(645px,303px) scaleX(-1)}
+.dk #dk-mark{stroke-dasharray:400;stroke-dashoffset:400;transition:none}
+.dk #dk-mark.written{stroke-dashoffset:0;transition:stroke-dashoffset .7s .35s ease}
+.dk [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.dk *{transition:none!important;animation:none!important}}
+
+@media(max-width:400px),(max-height:720px){
+ .vd-khe .dk header{margin-bottom:8px}
+ .vd-khe .dk header small{letter-spacing:.7px;font-size:10px}
+ .vd-khe .dk .dk-words{font-size:15px;margin:10px auto;min-height:2.9em}
+ .vd-khe .dk figcaption{font-size:12px}
+ .vd-khe .dk .dk-pair{margin:6px 0}
+ .vd-khe .dk button{padding:.35em;line-height:1.24}
+}
+
+#dialog .vd-khe .dk button {min-height:46px}
+#dialog .vd-khe .dk button:focus-visible {outline:2px solid #ffe59f;outline-offset:2px}
+#dialog .vd-khe #dk-title:focus {outline:none}
+.vd-khe .dk figcaption {text-wrap:balance}
+@media(max-width:364px){
+  #dialog .vd-khe .dk h2{font-size:clamp(16px,5.4vw,19px)}
+  #dialog .vd-khe .dk header button{padding-inline:.4rem;font-size:.8rem}
+  .vd-khe .dk figcaption {min-height:3.5em;display:grid;place-items:center;padding:3px 5px}
+}
+@media(max-height:640px) and (min-width:580px){
+  #dialog:has(.vd-khe){width:min(800px,calc(100% - .9rem));padding:.6rem}
+  #dialog .vd-khe .dk {width:100%;display:grid;grid-template-columns:minmax(0,1.24fr) minmax(254px,1fr);column-gap:14px;align-items:center}
+  .vd-khe .dk header{grid-column:1/-1;margin-bottom:8px}
+  .vd-khe .dk figure{grid-area:2/1/4/2;justify-self:center;width:min(100%,98dvh)}
+  .vd-khe .dk .dk-words{align-self:end;margin:4px 0}
+  .vd-khe .dk .dk-before,.vd-khe .dk .dk-after{align-self:start}
+}

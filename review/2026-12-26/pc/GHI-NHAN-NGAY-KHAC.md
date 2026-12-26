@@ -1,0 +1,10 @@
+# Thiên Mệnh · Bàn hôm nay · Ghi nhanh ngày khác
+Bản thử PC độc lập từ ứng viên Giáp Cốt Lục · Đối chiếu SHA 92b86f80. Node.js 24, giải nén riêng, chạy Bat-dau-Windows.cmd hoặc http://127.0.0.1:4394/?view=today. Không nhập Sổ thật.
+
+## Một việc duy nhất: bỏ đường vòng nhập hạn ngày mai
+Trong Bàn hôm nay → Ghi nhanh việc hoặc cuộc hẹn, công việc thường vẫn dùng đường cũ; thời lượng là dự tính, không tự tạo khung. Nếu cần ngày khác, mở **Ngày làm hoặc hạn vào ngày khác**. Ngày làm trống nghĩa hôm nay. Ngày hạn có thể để trống; nếu chỉ nhập giờ hạn thì giờ ấy thuộc ngày làm, nếu cả ngày hạn và giờ hạn trống thì việc không có hạn. Ví dụ hôm nay thêm G25, giờ hạn 09:30 và ngày hạn mai, không cần sửa mục tiêu sau khi ghi. D15 ngày mai chọn ngày làm và ngày hạn mai, giờ 09:40; việc được ghi trong Sổ ngày mai, chưa giữ khung. Hẹn cố định từ Ghi nhanh chỉ cho hôm nay; phải dùng Quỹ giờ nếu muốn tự giữ khung ngày khác. Không tự đổi hạn, không ghi một nửa nếu dữ liệu sai. Dùng Quỹ giờ để khai quỹ mai và xem việc ngày mai.
+
+## Bằng chứng
+Hồ sơ trống thực tế trên Chromium/Linux 1366×768 và 1920×1080: ghi liên tục G hôm nay/hạn mai 09:30, B hôm nay/hạn hôm nay, D kế hoạch/hạn mai 09:40 trong một biểu mẫu, chỉ mở hai disclosure nội bộ, **0 mở hộp Sửa mục tiêu, 0 chuyển màn hình, 3 ID riêng**, tải lại đúng cả ba ngày/hạn, không tự giữ giờ. Bản trước chỉ có giờ hạn hôm nay, muốn ghi G phải lưu rồi mở Tóm tắt, Sửa mục tiêu (hộp 17 mục), đổi ngày và giờ rồi lưu; D không vào được từ đường nhanh mà phải đổi ngày tương tự hoặc sang Quỹ giờ. Đây là phép thử thao tác có quan sát, không phải đo thời gian người thật.
+
+Native chứng minh năm trường hợp sai bị từ chối nguyên tử (ngày quá khứ, hạn trước ngày làm, hẹn cố định khác hôm nay, ngày sai, giờ sai); date-only, không hạn, giờ mặc định ngày làm chính xác; áp dụng/hoàn tác hôm nay giữ nguyên ID/giờ và ngày làm của D. Không thêm tính năng dự báo, không đổi dữ liệu lịch sử hoặc quyền. Chưa kiểm Windows vật lý và chưa có bằng chứng người thật.

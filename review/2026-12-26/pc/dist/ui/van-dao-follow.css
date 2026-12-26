@@ -1,0 +1,19 @@
+/* Inside the stable native nearby interaction holder, not the HUD center and
+   never absolutely overlaying Sổ capture or the path to another NPC. */
+.vd-follow-ambient{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem;margin-block-start:.32rem;max-width:100%;align-items:stretch}
+.vd-follow-ambient button,.vd-follow-note button,.vd-follow-settings button{min-height:44px}
+.vd-follow-ambient [data-pick="read"]{background:#243b32;color:#ead399;border-color:#b1a16a}
+.vd-follow-ambient [data-pick="dismiss"]{background:#182b2b;color:#cadae0}
+.vd-follow-settings p{margin:.4rem 0}
+.vd-follow-note .tc-fold{margin-top:.6rem}
+[data-follow-here]:not(:empty){max-width:min(22rem,100%);min-width:0}
+[data-follow-here] .vd-follow-ambient{color:#ead8a7;margin:.36rem 0 0}
+[data-follow-here] .vd-follow-ambient button{font-size:.85rem;white-space:normal;max-width:100%;min-width:0;overflow-wrap:anywhere}
+.vd-follow-topic+.vd-follow-topic{border-top:1px solid #728b78;margin-top:.6rem;padding-top:.55rem}
+.vd-follow-topic{min-width:0}
+.vd-follow-topic h3{font-size:1rem;margin:.3rem 0;color:#efdaa7}
+.vd-follow-settings .inline-error:empty{display:none}
+
+.vd-follow-ambient [data-pick="dismiss"]{width:auto;white-space:nowrap;padding-inline:.5rem}
+.place-dialog .row-actions>.vd-resident-follow{display:contents}
+.place-dialog .row-actions .vd-resident-follow button{min-height:44px;line-height:1.2;text-align:left;background:transparent;color:#e2cda1;text-decoration:underline;text-underline-offset:3px;padding:.25rem .45rem}
