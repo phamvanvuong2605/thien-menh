@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#22303a"><canvas id="c" width="1800" height="1500"></canvas>
+<script type="module">
+import {createGL,createBatch,imageTexture} from '../ui/gl.js';import {heronPose,drawHeron} from '../ui/heron-rig.js';import {createWorld} from '../game/world.js';
+const cv=document.getElementById('c'),gl=createGL(cv),b=createBatch(gl),img=new Image();img.src='../art/atlas.webp';await img.decode();const tex=imageTexture(gl,img);
+gl.viewport(0,0,1800,1500);gl.clearColor(.13,.19,.23,1);gl.clear(gl.COLOR_BUFFER_BIT);b.begin(1800,1500);
+const w=createWorld(),P=o=>({...heronPose(w,false,1.2),...o});
+const set=[P({}),P({look:1}),P({coil:1,look:1}),P({reach:1}),P({flung:1,near:.3,far:.38,ruffle:1}),P({near:1,swing:-.55}),P({near:1,swing:.75}),P({near:.78,far:.78,gaze:1,swing:.3}),P({near:1,far:1,swing:.35,lift:0,gaze:1}),P({bow:1,lid:1}),P({up:1,lift:0}),P({near:.5})];
+set.forEach((p,i)=>{const x=230+(i%4)*445,y=440+Math.floor(i/4)*490;drawHeron(b,tex,p,{x,y,scale:.95,side:1,time:1.2,light:1.1,aim:[210,-60]});});b.flush();window.done=true;
+</script>

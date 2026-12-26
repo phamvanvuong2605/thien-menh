@@ -71,3 +71,9 @@ Image.fromarray(np.uint8(np.clip(img, 0, 255))).save(out / 'nen-dem.webp', quali
 if (out / 'atlas.png').exists():
     Image.open(out / 'atlas.png').save(out / 'atlas.webp', quality=92, method=6, exact=True)
     (out / 'atlas.png').unlink()
+# Thông, đá, bia: đưa về sắc đêm cùng tông với nền
+for name, src, deep, light in (('pine', 'assets/world/pine.webp', (6, 16, 20), (150, 186, 186)), ('rock', 'assets/world/rock.webp', (8, 17, 22), (158, 186, 192)), ('stele', 'assets/cinematic/stele.webp', (10, 18, 23), (178, 200, 204))):
+    im = Image.open(root / src).convert('RGBA')
+    a = np.asarray(im, float)
+    g = night(a[..., :3], deep, light, 1.05)
+    Image.fromarray(np.uint8(np.clip(np.dstack([g, a[..., 3]]), 0, 255))).save(out / f'{name}-dem.webp', quality=88, method=6)
