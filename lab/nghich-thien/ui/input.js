@@ -6,8 +6,8 @@ export function createInput(canvas,touchRoot){
   addEventListener('keydown',e=>{const id=MAP[e.code];if(!enabled||!id||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;if(e.target.closest?.('button,input,a')&&(id==='use'||id==='dash'))return;e.preventDefault();if(e.repeat)return;keys.add(e.code);if(id in edge)edge[id]=true;});
   addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',clear);
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
-  canvas.addEventListener('pointerdown',e=>{if(!enabled||e.pointerType==='touch')return;if(e.button===0)edge.attack=true;if(e.button===2){edge.guard=true;mouseGuard=true;}});
-  addEventListener('pointerup',e=>{if(e.button===2)mouseGuard=false;});
+  canvas.addEventListener('mousedown',e=>{if(!enabled||touched)return;if(e.button===0)edge.attack=true;if(e.button===2){edge.guard=true;mouseGuard=true;}});
+  for(const n of ['mouseup','mousemove'])addEventListener(n,e=>{if(!(e.buttons&2))mouseGuard=false;});
   const pad=touchRoot.querySelector('.pad'),stick=touchRoot.querySelector('.stick'),R=46;
   const move=e=>{let x=e.clientX-st.cx,y=e.clientY-st.cy;const l=Math.hypot(x,y);if(l>R){x*=R/l;y*=R/l;}st.x=x/R;st.z=y/R;stick.style.transform=`translate(${x}px,${y}px)`;};
   pad.addEventListener('pointerdown',e=>{if(st.id!==null)return;e.preventDefault();st.id=e.pointerId;pad.setPointerCapture(e.pointerId);const r=pad.getBoundingClientRect();st.cx=r.left+r.width/2;st.cy=r.top+r.height/2;move(e);});

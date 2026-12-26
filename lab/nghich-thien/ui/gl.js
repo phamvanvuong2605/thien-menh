@@ -108,7 +108,7 @@ void main(){vec2 px=vec2(uv.x,1.-uv.y)*size;float a=(px.x-size.x*.5)/foc,b=(size
  vec2 off=vec2(n.x*78.,n.y*150.)*scale/size;off.y=-off.y;
  vec3 r=vec3(0.);float blur=min(.05,grad*.055)+.0009*wind;
  for(int i=-1;i<=1;i++){float k=float(i)*1.6;r+=texture(refl,clamp(uv+off+vec2(k*blur*.14*sin(w.x*.21+k),k*blur),.002,.998)).rgb*(i==0?.42:.29);}
- float fres=.50+.46*pow(1.-clamp(-dy*1.6,0.,1.),2.);
+ float fres=.62+.35*pow(1.-clamp(-dy*1.6,0.,1.),2.);
  vec3 deep=mix(vec3(.020,.052,.064),vec3(.030,.082,.094),fbm(w*.006));
  float sd=shore(w.x)-w.y+(fbm(w*.024)-.47)*58.;
  vec3 bed=texture(stone,w*vec2(.0021,.0030)).rgb*vec3(.30,.40,.45);
@@ -133,7 +133,7 @@ void main(){vec2 d=uv-.5;float r=length(d*vec2(1.05,1.));vec2 k=(uv-hub)*press*.
  c=c*c*(3.-2.*c)*.30+c*.74;c*=1.-smoothstep(.34,.92,r)*(.44+press*.62);c=mix(c,c*vec3(.55,.42,.44),hurt*smoothstep(.15,.75,r));
  c+=(hash(uv*size+fract(time)*61.)-.5)*.014;o=vec4(c*fade,1.);}`;
 const COPY_FS=`in vec2 uv;out vec4 o;uniform sampler2D img;uniform vec4 rect;uniform float flip;uniform vec3 below;void main(){vec2 p=vec2(uv.x,1.-uv.y);float y=flip>.5?2.*rect.w-p.y:p.y;
- vec2 q=vec2((p.x-rect.x)/rect.z,1.-(rect.w-y)/rect.y);vec3 c=texture(img,vec2(q.x,clamp(q.y,.002,.996))).rgb;o=vec4(q.y>.995?below:c,1.);}`;
+ vec2 q=vec2((p.x-rect.x)/rect.z,1.-(rect.w-y)/rect.y);vec3 c=texture(img,vec2(q.x,clamp(q.y,.002,.996))).rgb*(flip>.5?.80:1.);o=vec4(q.y>.995?below:c,1.);}`;
 export function createPasses(gl){
   const water=program(gl,SCREEN_VS,WATER_FS),post=program(gl,SCREEN_VS,POST_FS),copy=program(gl,SCREEN_VS,COPY_FS),empty=gl.createVertexArray();
   const draw=(prog,textures,set)=>{

@@ -11,8 +11,8 @@ export const STATES=Object.freeze([
 
 export const FACTS=Object.freeze({
   motchan:'Nó chỉ đứng một chân.',
-  vu:'Nó mổ những sợi đen dưới nước. Chưa sợi nào thoát khỏi mỏ nó.',
-  den:'Nước động, sợi đen lọt theo suối. Dưới thôn tắt một ngọn đèn.',
+  vu:'Nó mổ những sợi đen dưới nước, trước khi nước xuống thôn.',
+  den:'Nước động, một sợi đen hoảng chạy theo suối. Dưới thôn tắt một ngọn đèn.',
   khongroi:'Nó không đuổi theo.',
   bongtruoc:'Bóng dưới nước động trước. Hình động sau.',
   quaydau:'Nó đã quay đầu nhìn.',
@@ -32,5 +32,6 @@ export const STONE=Object.freeze([
   'Đừng nhìn nó. Nhìn nước.',
   'Bước mạnh thì nước đục. Nước đục thì mù.',
   'Nó chưa từng rời chỗ ấy. Bao giờ cũng lui được.',
+  'Dưới chân nó là một khe đá. Có thứ đen rỉ lên từ đó.',
   'Khi mọi thứ lặng đi, hãy lặng theo.'
 ]);

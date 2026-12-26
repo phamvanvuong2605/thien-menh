@@ -8,7 +8,7 @@ export const DEFAULTS=Object.freeze({volume:.8,sound:false,calm:false,cue:false,
 export function clean(raw){
   const o=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{},s=o.settings&&typeof o.settings==='object'?o.settings:{};
   return {v:1,state:int(o.state,0,2,0),trained:Array.isArray(o.trained)?['tinh','dap'].filter(id=>o.trained.includes(id)):[],facts:Array.isArray(o.facts)?Object.keys(FACTS).filter(id=>o.facts.includes(id)):[],
-    vow:Object.hasOwn(VOWS,o.vow)?o.vow:null,asked:!!o.asked,falls:int(o.falls,0,1e6,0),memory:[0,1,2].map(i=>int(o.memory?.[i],0,2,0)),last:attempt(o.last),first:attempt(o.first),outcomes:Array.isArray(o.outcomes)?['planted','cung'].filter(x=>o.outcomes.includes(x)):[],met:!!o.met,
+    vow:Object.hasOwn(VOWS,o.vow)?o.vow:null,asked:!!o.asked,falls:int(o.falls,0,1e6,0),memory:[0,1,2].map(i=>int(o.memory?.[i],0,2,0)),last:attempt(o.last),first:attempt(o.first),outcomes:Array.isArray(o.outcomes)?['planted','cung'].filter(x=>o.outcomes.includes(x)):[],met:!!o.met,faced:!!o.faced,lapse:int(o.lapse,1,2,null),
     settings:{volume:Number.isFinite(s.volume)?Math.max(0,Math.min(1,s.volume)):DEFAULTS.volume,sound:!!s.sound,calm:!!s.calm,cue:!!s.cue,light:!!s.light}};
 }
 export function load(store){try{return clean(JSON.parse(store.getItem(KEY)));}catch{return clean(null);}}

@@ -123,7 +123,7 @@ const {png,cells}=await page.evaluate(()=>{
   cell('leafbit',1060,1270,80,40,(w,h)=>{g.fillStyle='#cfd2bd';g.beginPath();g.moveTo(4,20);g.quadraticCurveTo(40,-4,76,20);g.quadraticCurveTo(40,38,4,20);g.fill();g.strokeStyle='#7b7f66';g.beginPath();g.moveTo(4,20);g.lineTo(76,20);g.stroke();});
   // Bóng khổng lồ: chỉ có mép tan, không có chi tiết
   // Bóng của kẻ lướt trên cao, nhìn từ dưới lên: cánh có ngón lông, cổ rụt, chân duỗi sau. Đầu hướng xuống dưới ô.
-  cell('vast',820,1420,1220,620,(w,h)=>{g.filter='blur(5px)';g.fillStyle='#fff';g.strokeStyle='#fff';g.lineCap='round';const cx=w/2;
+  cell('vast',820,1420,1220,620,(w,h)=>{g.filter='blur(9px)';g.fillStyle='#fff';g.strokeStyle='#fff';g.lineCap='round';const cx=w/2;
     const side=k=>{const X=v=>cx+v*k;g.beginPath();g.moveTo(X(0),250);g.bezierCurveTo(X(90),232,X(150),322,X(262),330);g.bezierCurveTo(X(350),334,X(420),300,X(470),262);
       const tips=[[592,300,470,246],[598,236,462,214],[578,176,440,186],[536,128,408,166],[480,98,372,150]];
       for(const [tx,ty,bx,by] of tips){g.quadraticCurveTo(X((tx+bx)/2+20),ty+10,X(tx),ty);g.quadraticCurveTo(X((tx+bx)/2),ty-4,X(bx),by);}
@@ -131,8 +131,7 @@ const {png,cells}=await page.evaluate(()=>{
       g.lineTo(X(0),190);g.closePath();g.fill();};
     side(1);side(-1);
     g.beginPath();g.ellipse(cx,262,46,104,0,0,7);g.fill();
-    g.beginPath();g.moveTo(cx-44,330);g.bezierCurveTo(cx-56,400,cx-24,430,cx-13,452);g.lineTo(cx,590);g.lineTo(cx+13,452);g.bezierCurveTo(cx+24,430,cx+56,400,cx+44,330);g.fill();
-    g.lineWidth=11;for(const k of [-1,1]){g.beginPath();g.moveTo(cx+k*12,190);g.lineTo(cx+k*9,52);g.lineTo(cx+k*15,14);g.stroke();}
+    g.beginPath();g.moveTo(cx-44,330);g.bezierCurveTo(cx-56,400,cx-24,430,cx-13,452);g.lineTo(cx,524);g.lineTo(cx+13,452);g.bezierCurveTo(cx+24,430,cx+56,400,cx+44,330);g.fill();
     g.filter='none';});
   return {png:c.toDataURL('image/png'),cells};
 });

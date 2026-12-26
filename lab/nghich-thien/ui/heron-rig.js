@@ -9,9 +9,10 @@ const ASH=[.80,.86,.89],PALE=[.97,1.0,1.0],SLATE=[.30,.38,.45],INK=[.045,.055,.0
 const HIP=198;
 const NEUTRAL={coil:0,reach:0,tu:0,tv:0,near:0,far:0,lift:1,lean:0,sink:0,lid:0,bow:0,gaze:0,ruffle:0,flung:0,look:0};
 
-function strike(x,wind,fast){ // x: giây so với lúc chạm; fast: thân chỉ hé ra ở 0,13 giây cuối
+function strike(x,wind,fast,hold=.10){ // hold: bóng giữ mỏ ở chỗ đã chốt cho tới gần lúc hình thật tới
+  // x: giây so với lúc chạm; fast: thân chỉ hé ra ở 0,13 giây cuối
   const from=fast?-.14:-wind,coil=smooth(from,fast?-.06:-.12,x)*(1-smooth(-.06,-.01,x));
-  const reach=x<-.075?0:x<0?Math.pow((x+.075)/.075,2.2):x<.10?1:1-smooth(.10,.52,x);
+  const reach=x<-.075?0:x<0?Math.pow((x+.075)/.075,2.2):x<hold?1:1-smooth(hold,hold+(fast?.42:.20),x);
   return {coil,reach};
 }
 // lead=0: thân. lead>0: bóng. Trả về tư thế cùng điểm mổ (tọa độ mặt đầm) nếu có.
@@ -19,14 +20,14 @@ export function heronPose(w,shadow,time){
   const he=w.heron,p={...NEUTRAL,aim:null},t=w.t,a=he.act;
   p.look=he.look;p.near=he.phase>1&&!he.scene?.placed?.13:0;p.far=p.near*.8;
   if(a){
-    for(const hit of a.hits){
-      const at=shadow?hit.ref:hit.at,x=t-at,sudden=a.sudden;
+    for(let i=0;i<a.hits.length;i++){
+      const hit=a.hits[i],next=a.hits[i+1],at=shadow?hit.ref:hit.at,x=t-at,sudden=a.sudden;
       if(a.kind==='sweep'||a.kind==='flick'){
         const fast=!shadow,open=smooth(fast?-.16:-hit.wind,fast?-.03:-.12,x)*(1-smooth(.16,.62,x)),throwing=smooth(-.10,.05,x);
         const size=a.kind==='flick'?.62:1;
         p.near=Math.max(p.near,open*size);p.swing=open>0?lerp(-.55,.75,throwing)*size:0;p.lean+=open*.10*(throwing-.3);p.ruffle+=open*.5;
       }else{
-        const s=strike(x,hit.wind,!shadow||sudden);
+        const s=strike(x,Math.min(hit.wind,i?.30:9),!shadow||sudden,shadow&&!sudden?Math.max(.06,Math.min(a.lead-.16,next?next.ref-hit.ref-.30:9)):.10);
         if(s.coil>p.coil)p.coil=s.coil;
         if(s.reach>p.reach){p.reach=s.reach;p.aim=hit.locked?hit:{x:a.thread?.x??w.hero.x,z:a.thread?.z??w.hero.z};}
         else if(!p.aim)p.aim=hit.locked?hit:{x:a.thread?.x??w.hero.x,z:a.thread?.z??w.hero.z};
@@ -119,9 +120,9 @@ export function drawHeron(batch,tex,pose,{x,y,scale,side,mirror=1,time,tint=[1,1
     limb(hip,knee,19,10);limb(knee,foot,10,9);const j=T(...knee);batch.sprite(tex,cells.joint,j[0],j[1],17*scale,16*scale,{color:tone,alpha});if(mirror>0)footAt(0,3,0,62,.9);};
   // ————— cổ và đầu —————
   const N0=body(.80,.42),reach=p.reach,coil=p.coil;
-  let P1=[N0[0]+78,N0[1]+30],P2=[N0[0]-66+p.sway*2,N0[1]+82],H=[N0[0]+20+p.sway*3,N0[1]+(140+p.breath*2)],ha=-7*rad-p.look*7*rad;
+  let P1=[N0[0]+78,N0[1]+30],P2=[N0[0]-66+p.sway*2,N0[1]+82],H=[N0[0]+20+p.sway*3,N0[1]+(140+p.breath*2)],ha=-7*rad;
   const blend=(k,a,b,c,ang)=>{P1=[lerp(P1[0],a[0],k),lerp(P1[1],a[1],k)];P2=[lerp(P2[0],b[0],k),lerp(P2[1],b[1],k)];H=[lerp(H[0],c[0],k),lerp(H[1],c[1],k)];ha=lerp(ha,ang,k);};
-  if(p.look)blend(p.look*.5,[N0[0]+80,N0[1]+12],[N0[0]-60,N0[1]+62],[N0[0]+42,N0[1]+104],-20*rad);
+  if(p.look)blend(p.look*.92,[N0[0]+84,N0[1]+14],[N0[0]-46,N0[1]+72],[N0[0]+50,N0[1]+84],-46*rad); // cúi nhìn người dưới chân
   if(p.bow)blend(p.bow,[N0[0]+66,N0[1]+30],[N0[0]+92,N0[1]-16],[N0[0]+62,N0[1]-96],-74*rad);
   if(p.up)blend(p.up,[N0[0]+44,N0[1]+36],[N0[0]-20,N0[1]+96],[N0[0]+12,N0[1]+164],42*rad);
   if(p.gaze)blend(p.gaze,[N0[0]+72,N0[1]+20],[N0[0]-34,N0[1]+84],[N0[0]+48,N0[1]+128],-16*rad);
@@ -143,7 +144,7 @@ export function drawHeron(batch,tex,pose,{x,y,scale,side,mirror=1,time,tint=[1,1
     feather(f.kind,u+15,v+1,ang,f.len*(1+p.ruffle*.12),f.wide,lit(mix(back,PALE,.25+rim*.4),k),lit(back,k*.80));
   }
   if(p.near<=.03)wing(0,false);
-  for(let i=0;i<13;i++){const b=body(-.10+(i%5)*.14,.62-(i/13)*.52);feather('plume',b[0]+20,b[1]+4,(194+i*1.5)*rad-lean+wind(i+120,1.5),118+rnd(i,9)*52,15,lit(PALE,.92),lit(PALE,.78),.88);} // lông mao lưng
+  for(let i=0;i<13;i++){const b=body(-.10+(i%5)*.14,.62-(i/13)*.52);feather('plume',b[0]+20,b[1]+4,(194+i*1.5)*rad-lean+wind(i+120,1.5),118+rnd(i,9)*52,15,lit(PALE,.74),lit(ASH,.62),.82);} // lông mao lưng
   if(p.near>.03)wing(p.near,false);
   for(const f of NECK){
     const [cu,cv]=bez(f.s),[nu,nv]=bez(Math.min(1,f.s+.02)),d=Math.atan2(nv-cv,nu-cu),half=lerp(23,7.6,Math.pow(f.s,.55))*(1-reach*.22);
@@ -153,12 +154,12 @@ export function drawHeron(batch,tex,pose,{x,y,scale,side,mirror=1,time,tint=[1,1
     const len=lerp(32,15,f.s)*f.len*(1+p.ruffle*.25);
     feather(f.seed%2?'contourA':'contourB',u+Math.cos(d)*len*.45,v+Math.sin(d)*len*.45,d+Math.PI+f.q*.24+wind(f.seed,.6),len,half*lerp(.98,1.2,f.s),lit(c,k),lit(c,k*.84));
   }
-  for(let i=0;i<12;i++){const s=.02+i*.018,[u,v]=bez(s);feather('plume',u+8,v-14,(268+i*2.4-reach*24)*rad+wind(i+150,1.8),72+rnd(i,3)*44,12,lit(PALE,.9),lit(PALE,.74),.85);} // lông mao ngực
+  for(let i=0;i<12;i++){const s=.02+i*.018,[u,v]=bez(s);feather('plume',u+8,v-14,(268+i*2.4-reach*24)*rad+wind(i+150,1.8),72+rnd(i,3)*44,12,lit(PALE,.76),lit(ASH,.62),.8);} // lông mao ngực
   // đầu
   const c=Math.cos(ha),s=Math.sin(ha),hs=.181,place=(px,py)=>{const a=(px-62)*hs,b=(128-py)*hs;return [H[0]+a*c-b*s,H[1]+a*s+b*c];};
   for(let i=0;i<3;i++){const b=place(44,96+i*5);feather('plume',b[0],b[1],ha+(180+7+i*5)*rad+wind(i+170,2.4),92-i*15,9,lit(INK,1.6),lit(INK,1.1));}
   const q=[place(0,0),place(660,0),place(660,230),place(0,230)].map(([u,v])=>T(u,v)),hc=lit(PALE,.98);
   batch.quad(tex,cells.head,q[0][0],q[0][1],q[1][0],q[1][1],q[2][0],q[2][1],q[3][0],q[3][1],hc,lit(PALE,.86),alpha);
   if(p.lid>.02){const e=[place(138,80),place(196,80),place(196,80+50*p.lid),place(138,80+50*p.lid)].map(([u,v])=>T(u,v));batch.quad(tex,cells.eyelid,e[0][0],e[0][1],e[1][0],e[1][1],e[2][0],e[2][1],e[3][0],e[3][1],hc,hc,alpha);}
-  return {head:T(...H),eye:T(...place(166,103)),bill:T(...place(630,129))};
+  return {head:T(...H),eye:T(...place(166,103)),bill:T(...place(630,129)),reach:aim?reach:0,aim:aim?T(...aim):null};
 }

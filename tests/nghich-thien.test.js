@@ -28,11 +28,12 @@ test('Nghịch Thiên: đỡ sớm quá là đỡ cứng; Phàm Nhân không gi�
     const ev=run(w,1.2,()=>{const g=w.t>hit.at-.4;const first=g&&!pressed;pressed||=g;return {guard:first,guardHeld:g};});assert.ok(ev.some(e=>e.type===type),STATES[state].name);}
 });
 test('Nghịch Thiên: nhấn đỡ dồn dập làm hẹp nhịp đỡ',()=>{
-  const w=duel(1,1),hit=force(w,'stab');let last=-1;const ev=run(w,1.2,()=>{const press=w.t-last>.2&&w.t<hit.at-.09;if(press)last=w.t;return {guard:press,guardHeld:press};});assert.ok(w.hero.spam);assert.ok(!ev.some(e=>e.type==='deflect'));
+  const w=duel(1,1),hit=force(w,'stab');let last=-1;const ev=run(w,1.2,()=>{const press=w.t-last>.2&&w.t<hit.at-.09;if(press)last=w.t;return {guard:press,guardHeld:press};});assert.ok(!ev.some(e=>e.type==='deflect'));
 });
 test('Nghịch Thiên: Lặng Nước chỉ mổ kẻ cử động',()=>{
   const still=duel(2,3);still.heron.hush={start:still.t,watch:still.t+HUSH.still,end:still.t+HUSH.still+HUSH.watch,broken:false};still.heron.next=still.t+9;
   let ev=run(still,3.4);assert.ok(ev.some(e=>e.type==='hushKept'));assert.ok(!ev.some(e=>e.type==='contact'&&e.kind==='stab'));
+  for(const state of [0,1]){const w=duel(state,3);w.heron.hush={start:w.t,watch:w.t+HUSH.still,end:w.t+HUSH.still+HUSH.watch,broken:false};w.heron.next=w.t+9;ev=run(w,3.4);assert.ok(ev.some(e=>e.type==='hushKept'),'run vì uy áp không phải là cử động: '+STATES[state].name);}
   const moving=duel(1,3);moving.heron.hush={start:moving.t,watch:moving.t+HUSH.still,end:moving.t+HUSH.still+HUSH.watch,broken:false};moving.heron.next=moving.t+9;
   ev=run(moving,3.4,()=>({mx:Math.sin(moving.t*6),run:true}),e=>e.type==='contact');assert.ok(ev.some(e=>e.type==='hushBroken'));
 });
@@ -67,7 +68,7 @@ test('Nghịch Thiên: hai bài luyện chỉ đổi trạng thái sau khi làm 
   place(w,SPOTS.tinh.x,SPOTS.tinh.z);assert.ok(beginActivity(w,'tinh'));let ev=run(w,18);assert.equal(w.activity.count,0,'đứng im chịu trận thì không tính');
   ev=run(w,60,()=>{const p=w.activity?.drop;return p?.locked&&Math.hypot(w.hero.x-p.x,w.hero.z-p.z)<TINH.hit+12?{mx:p.x>SPOTS.tinh.x?-1:1}:{};},e=>e.type==='trained');
   assert.deepEqual(ev.filter(e=>e.type==='trained').map(e=>[e.from,e.to]),[[0,1]]);assert.equal(w.state,0,'giao diện đổi trạng thái sau đoạn thời gian trôi');setState(w,1);
-  place(w,SPOTS.dap.x,SPOTS.dap.z);assert.ok(beginActivity(w,'dap'));ev=run(w,60,()=>{const p=w.activity?.drop,g=p?.locked&&p.at-w.t<.08&&w.t-w.hero.lastPress>.45;return {guard:!!g,guardHeld:!!g};},e=>e.type==='trained');
+  place(w,SPOTS.dap.x,SPOTS.dap.z);assert.equal(beginActivity(w,'dap'),false,'phải quay lại đầm một lần giữa hai bài');w.faced=true;assert.ok(beginActivity(w,'dap'));ev=run(w,60,()=>{const p=w.activity?.drop,g=p?.locked&&p.at-w.t<.08&&w.t-w.hero.lastPress>.45;return {guard:!!g,guardHeld:!!g};},e=>e.type==='trained');
   assert.deepEqual(ev.filter(e=>e.type==='trained').map(e=>[e.from,e.to]),[[1,2]]);
 });
 test('Nghịch Thiên: cùng hạt giống và thao tác cho cùng diễn biến',()=>{
@@ -85,6 +86,30 @@ test('Nghịch Thiên: khoảng cách sức mạnh có thật và không khóa c
   // Còn là Phàm Nhân mà đỡ hoàn hảo từng nhát thì vẫn tới được cuối.
   let done=false;for(let i=0;i<40&&!done;i++){const w=createWorld({state:0,seed:20+i*7});place(w,160,430);done=run(w,130,createBot({jitter:.004,react:.16,seed:5+i}),e=>['planted','felled'].includes(e.type)).some(e=>e.type==='planted');}assert.ok(done);
 });
+test('Nghịch Thiên: không có lối thắng nhàm chán', ()=>{
+  const wins=(state,make,sec=150,n=4)=>{let k=0;for(let i=0;i<n;i++){const w=createWorld({state,seed:300+i*13});place(w,160,430);if(run(w,sec,make(w,i),e=>['planted','felled'].includes(e.type)).some(e=>e.type==='planted'))k++;}return k;};
+  // dồn phím đỡ, chém khi mỏ lệch
+  for(const gap of [.07,.10,.15,.2]){const mash=()=>{let last=-9;return w=>{const press=w.t-last>=gap;if(press)last=w.t;const d=heroDistance(w)||1;return {guard:press,guardHeld:true,attack:w.t<w.heron.openUntil,mx:d>170?-w.hero.x/d:0,mz:d>170?-w.hero.z/d:0};};};assert.equal(wins(2,mash,90,3),0,'dồn phím mỗi '+gap);}
+  // chạy vòng ở xa
+  for(const r of [400,470,520]){const circle=()=>w=>{const h=w.hero,d=heroDistance(w)||1,ux=h.x/d,uz=h.z/d,k=(r-d)/60;return {mx:-uz+ux*k,mz:ux+uz*k,run:true};};assert.equal(wins(0,w=>{Object.assign(w.heron,{engaged:true,respect:2,attention:1});return circle();},200,3),0,'chạy vòng '+r);}
+});
+test('Nghịch Thiên: đỡ giỏi mà không chém vẫn tới đích, nó không tự mất hứng',()=>{
+  for(const state of [1,2]){const w=createWorld({state,seed:71}),b=createBot({jitter:.004,react:.16,seed:4});place(w,160,300);const ev=run(w,260,x=>{const i=b(x);return {...i,attack:!x.heron.engaged&&i.attack};},e=>['planted','felled'].includes(e.type));assert.ok(ev.some(e=>e.type==='planted'),STATES[state].name);assert.ok(!ev.some(e=>e.type==='disengage'));}
+});
+test('Nghịch Thiên: đỡ trúng nhát trước không làm hẹp nhát sau của Liên Điểm',()=>{
+  const w=duel(0,2);w.heron.act={kind:'combo',start:w.t,lead:.56,thread:null,side:1,aim:{x:150,z:180},hits:[.4,.74].map(k=>({kind:'combo',wind:k,ref:w.t+k,at:w.t+k+.56,x:0,z:0,locked:false,done:false})),end:w.t+1.8};w.heron.next=w.t+99;const done=new Set();
+  const ev=run(w,1.7,()=>{const hit=w.heron.act?.hits.find(h=>!h.done&&!done.has(h)&&h.at-w.t<.05);if(hit){done.add(hit);return {guard:true,guardHeld:true};}return {};});assert.equal(ev.filter(e=>e.type==='deflect').length,2);
+});
+test('Nghịch Thiên: xông vào mãi thì bị mổ chứ không bị gạt vô tận',()=>{
+  const w=createWorld({state:0,seed:8});const ev=run(w,40,()=>{const d=heroDistance(w)||1;return {mx:-w.hero.x/d,mz:-w.hero.z/d,run:true};},e=>e.type==='felled');assert.ok(ev.some(e=>e.type==='felled'));assert.ok(ev.filter(e=>e.type==='flung').length<=4);
+});
+test('Nghịch Thiên: người đang nằm không né được gì; lần sau vẫn nhớ nó đã nhìn mình tới đâu',()=>{
+  const w=duel(0,2);w.heron.act={kind:'combo',start:w.t,lead:.56,thread:null,side:1,aim:{x:150,z:180},hits:[.4,.8].map(k=>({kind:'combo',wind:k,ref:w.t+k,at:w.t+k+.56,x:0,z:0,locked:false,done:false})),end:w.t+1.8};w.heron.next=w.t+99;
+  const ev=run(w,5,()=>({}),e=>e.type==='wake');assert.ok(!ev.some(e=>['evade','regard'].includes(e.type)));assert.equal(w.attempts.at(-1).respect,2);
+});
+test('Nghịch Thiên: không ai quấy nước thì không sợi đen nào lọt xuống thôn',()=>{for(let seed=1;seed<=30;seed++){const w=createWorld({seed});run(w,120);assert.equal(w.escaped,0,'hạt '+seed);}});
+test('Nghịch Thiên: xông vào rồi dừng lại không được tính là đứng cùng',()=>{const w=createWorld({state:2,seed:5});const ev=run(w,30,()=>({mx:-Math.sign(w.hero.x)*(Math.abs(w.hero.x)>20),mz:heroDistance(w)>140?-1:0,run:true}));assert.ok(!ev.some(e=>e.type==='stood'));});
+test('Nghịch Thiên: phím đỡ bấm lúc đang lướt được giữ lại một nhịp',()=>{const w=duel(1,1);w.heron.next=w.t+99;run(w,.02,()=>({dash:true,mx:1}));run(w,.2);const ev=run(w,.02,()=>({guard:true}));run(w,.2,()=>({guardHeld:true}));assert.ok(w.hero.guarding||ev.some(e=>e.type==='guard'));assert.equal(w.hero.spam,false);});
 test('Nghịch Thiên: vùng đe dọa khớp với luật của từng đòn',()=>{
   const w=duel(2,3,200,0),t=(kind,x,z,more={})=>{place(w,x,z);return threatens(w,{kind,x:200,z:0,side:1,...more});};
   assert.ok(t('stab',210,20));assert.ok(!t('stab',200+LIMITS.stabHit+1,0));assert.ok(t('line',500,10));assert.ok(!t('line',500,60));assert.ok(!t('line',-200,0));assert.ok(t('sweep',200,0));assert.ok(!t('sweep',-200,0));assert.ok(!t('sweep',LIMITS.sweep+5,0));

@@ -15,13 +15,13 @@ const COMBOS=[[.40,.80],[.40,.74,1.34],[.40,.98,1.32],[.40,.86,1.60]];
 export const HUSH={still:1.0,watch:2.1};
 
 function random(w){w.seed=(w.seed*16807)%2147483647;return w.seed/2147483647;}
-export function createWorld({state=0,seed=20261226,memory=0,trained=[]}={}){
-  const w={t:0,seed:(seed%2147483646)+1,state,trained:[...trained],events:[],threads:[],escaped:0,lamps:VILLAGE_LAMPS,lampAt:0,
+export function createWorld({state=0,seed=20261226,memory=0,trained=[],faced=false}={}){
+  const w={t:0,seed:(seed%2147483646)+1,state,trained:[...trained],faced,events:[],threads:[],escaped:0,lamps:VILLAGE_LAMPS,lampAt:0,
     facts:new Set(),attempts:[],attempt:null,activity:null,outcome:null,timeScale:1,fished:0,seen:0,memory:Array.isArray(memory)?[0,1,2].map(i=>clamp(memory[i]|0,0,2)):[memory,memory,memory],
     hero:{x:SPOTS.fire.x-86,z:SPOTS.fire.z-14,vx:0,vz:0,face:{x:-.2,z:-1},mode:'free',until:0,dash:null,attack:null,guardAt:-9,lastPress:-9,guarding:false,
       hp:1,stamina:100,safeUntil:0,noise:0,tremble:0,pressure:0,still:0,buffer:null,wet:0},
     heron:{side:1,sideAt:-9,attention:0,engaged:false,respect:0,handled:0,poise:0,poiseAt:-9,phase:1,act:null,next:3.2,openUntil:0,
-      deflect:null,hushAt:-20,hush:null,calmBy:0,scene:null,struck:-9,awayFor:0,look:0,feet:1}};
+      deflect:null,hushAt:-20,hush:null,calmBy:0,scene:null,struck:-9,awayFor:0,look:0,feet:1,flicks:0}};
   resetHero(w);
   for(let i=0;i<4;i++)spawnThread(w,true);
   return w;
@@ -43,9 +43,10 @@ function stepThreads(w,dt){
   if(w.spawn<=0&&w.threads.length<8&&!he.scene){spawnThread(w);w.spawn=2.1+random(w)*1.8;}
   for(const s of w.threads){
     const d=Math.hypot(s.x-h.x,s.z-h.z);
-    if(h.noise>.35&&d<240&&inWater(h.x,h.z)){s.fear=1.3;s.dir=Math.atan2(s.z-h.z,s.x-h.x);}
+    if(h.noise>.35&&d<240&&inWater(h.x,h.z)){s.fear=1.3;s.scared=true;s.dir=Math.atan2(s.z-h.z,s.x-h.x);}
     s.fear=Math.max(0,s.fear-dt);
     s.dir+=Math.sin(w.t*.9+s.wave)*.55*dt+(s.fear?0:.10*dt);
+    if(!s.scared&&Math.hypot(s.x,s.z)>270){const home=Math.atan2(-s.z,-s.x),turn=Math.atan2(Math.sin(home-s.dir),Math.cos(home-s.dir));s.dir+=turn*1.6*dt;} // không ai quấy thì chưa sợi nào ra khỏi tầm mỏ nó
     const v=s.speed*(s.fear?4.2:1);
     s.x+=Math.cos(s.dir)*v*dt;s.z+=Math.sin(s.dir)*v*.85*dt;
     if(s.z>shoreZ(s.x)-26){s.z=shoreZ(s.x)-26;s.dir=Math.PI*(s.x<0?1:0);}
@@ -76,7 +77,9 @@ function decide(w){
     else gap(.5);
     return;
   }
-  if(he.respect===0){if(d<LIMITS.flick){start(w,'flick');he.next=he.act.end+1.15;}else gap(.25);return;}
+  if(he.respect===0){ // gạt mãi không đi thì nó mổ, vẫn không buồn quay đầu
+    if(he.flicks>=2&&d<REACH){he.flicks=0;start(w,'stab');he.next=he.act.end+1.15;}
+    else if(d<LIMITS.flick){start(w,'flick');he.next=he.act.end+1.15;}else gap(.25);return;}
   const far=d>REACH;
   if(far){
     if(he.respect>=2&&d<LIMITS.line&&r<.75){start(w,'line');he.next=he.act.end+.8+random(w)*.5;}else gap(.45);
@@ -94,7 +97,8 @@ function decide(w){
   he.next=he.act.end+(he.phase>1?.42:.62)+random(w)*.45;
 }
 function handled(w,how){
-  const he=w.heron;he.handled++;
+  const he=w.heron;he.handled++;he.attention=1; // còn trả được đòn thì nó còn để tâm
+ 
   if(w.attempt)w.attempt.handled++;
   const need=[1,2,3][he.respect];
   if(need&&he.handled>=need){
@@ -132,19 +136,20 @@ function stepScene(w){
 function heroHit(w,hit,strength){
   // Trả về cách người chơi xử lý đòn: evade, deflect, block, hurt
   const h=w.hero,s=stateOf(w),kind=hit.kind;
-  if(w.t<h.safeUntil||h.mode==='down')return 'evade';
+  if(h.mode==='down')return 'down';
+  if(w.t<h.safeUntil)return 'evade';
   if(h.dash&&w.t-h.dash.start<=s.dash.safe)return 'evade';
-  const since=w.t-h.guardAt,span=s.guard*(h.spam?.5:1);
+  const since=w.t-h.guardAt,span=h.spam?0:s.guard;
   if(h.guarding&&since<=span){
-    h.stamina=Math.min(s.stamina,h.stamina+26);h.safeUntil=w.t+.12;h.parryAt=w.t; // đỡ được một nhát, hơi thở trở lại
+    h.stamina=Math.min(s.stamina,h.stamina+26);h.safeUntil=w.t+.12;h.parryAt=h.pressUsed=w.t; // đỡ được một nhát, hơi thở trở lại
     emit(w,'deflect',{kind,x:h.x,z:h.z});return 'deflect';
   }
   const d=Math.hypot(h.x,h.z)||1,push=(k)=>{h.vx=h.x/d*k;h.vz=h.z/d*k;};
-  if(kind==='flick'){h.mode='stagger';h.until=w.t+1.0;h.attack=null;h.dash=null;h.guarding=false;push(620);emit(w,'flung',{x:h.x,z:h.z});return 'hurt';}
+  if(kind==='flick'){w.heron.flicks++;h.mode='stagger';h.until=w.t+1.0;h.attack=null;h.dash=null;h.guarding=false;push(620);emit(w,'flung',{x:h.x,z:h.z});return 'hurt';}
   if(h.guarding&&s.hold&&h.stamina>18){
-    h.stamina-=38;push(s.id==='khi'?430:210);h.mode='stagger';h.until=w.t+(s.id==='khi'?.36:.2);h.guarding=false;emit(w,'block',{x:h.x,z:h.z});return 'block';
+    h.stamina=Math.max(0,h.stamina-38);h.pressUsed=w.t;push(s.id==='khi'?430:210);h.mode='stagger';h.until=w.t+(s.id==='khi'?.36:.2);h.guarding=false;emit(w,'block',{x:h.x,z:h.z,spam:h.spam});return 'block';
   }
-  if(h.guarding)emit(w,'swordFails',{x:h.x,z:h.z});
+  if(h.guarding)emit(w,'swordFails',{x:h.x,z:h.z,spam:h.spam});
   h.hp-=strength;h.attack=null;h.dash=null;h.guarding=false;push(kind==='sweep'?680:460);
   if(h.hp<=0){h.hp=0;h.mode='down';h.until=w.t+2.6;emit(w,'felled',{kind,x:h.x,z:h.z});}
   else{h.mode='stagger';h.until=w.t+.62;h.safeUntil=w.t+1.1;emit(w,'hurt',{kind,x:h.x,z:h.z});}
@@ -188,7 +193,7 @@ function stepAct(w){
           if(last&&hit.kind!=='flick'){he.openUntil=w.t+1.0;he.openAt={x:hit.x*.55,z:hit.z*.55};he.next=Math.max(he.next,w.t+1.35);}
           handled(w,'deflect');unsettle(w,hit.kind==='flick'?1:GAIN.deflect);if(he.act!==a)return;
         }else if(how==='evade'){dodged(w,hit);}
-      }else if(hit.near)dodged(w,hit);
+      }else if(hit.near&&w.hero.mode!=='down')dodged(w,hit);
     }
   }
   if(w.t>=a.end)he.act=null;
@@ -196,7 +201,8 @@ function stepAct(w){
 function dodged(w,hit){
   w.dodges=(w.dodges??0)+1;if(hit.kind==='stab'||hit.kind==='combo')w.stabsRead=(w.stabsRead??0)+1;
   w.hero.stamina=Math.min(stateOf(w).stamina,w.hero.stamina+14);
-  emit(w,'evade',{kind:hit.kind,x:hit.x,z:hit.z});handled(w,'evade');unsettle(w,GAIN.evade);
+  emit(w,'evade',{kind:hit.kind,x:hit.x,z:hit.z});handled(w,'evade');if(hit.kind!=='line')unsettle(w,GAIN.evade); // chạy vòng ở xa không làm nó lung lay
+ 
   if(w.stabsRead>=4)learn(w,'bongtruoc');
 }
 function stepHeron(w,dt){
@@ -207,7 +213,7 @@ function stepHeron(w,dt){
   he.attention=clamp(he.attention+(rise-.10)*dt,0,1);
   if(he.struck>w.t-.05)he.attention=1;
   if(!he.engaged&&he.attention>=(he.peace?.97:.70)&&d<OUTER){
-    he.engaged=true;he.respect=Math.min(2,w.memory[w.state]);he.handled=0;he.awayFor=0;he.act=null;he.next=w.t+.35;he.peace=false;emit(w,'engage',{respect:he.respect});learn(w,'motchan');
+    he.engaged=true;he.respect=Math.min(2,w.memory[w.state]);he.handled=0;he.awayFor=0;he.act=null;he.next=w.t+.35;he.peace=false;he.flicks=0;w.faced=true;if(w.attempt)w.attempt.respect=Math.max(w.attempt.respect,he.respect);emit(w,'engage',{respect:he.respect});learn(w,'motchan');
   }
   if(he.engaged){
     he.awayFor=d>OUTER||!wet?he.awayFor+dt:0;
@@ -216,14 +222,14 @@ function stepHeron(w,dt){
       he.engaged=false;he.attention=0;he.respect=0;he.handled=0;he.poise=0;he.phase=1;he.hush=null;he.next=w.t+2.4;emit(w,'disengage');
     }
   }
-  he.look+=(clamp(he.engaged?1:smooth(.28,.5,he.attention),0,1)-he.look)*Math.min(1,dt*4);
+  he.look+=(he.engaged?[0,.6,.85,1][he.respect]:he.calmBy>2.5?.5:0-he.look)*Math.min(1,dt*4);
   const want=h.x>46?1:h.x<-46?-1:he.side;
-  if(want!==he.side&&!he.act&&!he.hush&&w.t>he.openUntil&&(he.engaged||he.look>.6)&&w.t-he.sideAt>.7){he.side=want;he.sideAt=w.t;}
+  if(want!==he.side&&!he.act&&!he.hush&&w.t>he.openUntil&&he.engaged&&w.t-he.sideAt>.7){he.side=want;he.sideAt=w.t;}
   if(w.t-he.poiseAt>5)he.poise=Math.max(he.phase>1?LIMITS.phase*.9:0,he.poise-1.6*dt);
   const q=he.hush;
   if(q){
     if(w.t>=q.watch&&w.t<q.end&&!q.broken){
-      if(d<REACH+40&&(h.noise>.045||h.mode==='attack'||h.dash)){
+      if(d<REACH+40&&(h.mode==='free'&&h.still<=0||h.mode==='attack'||h.dash)){
         q.broken=true;he.hush=null;he.act=null;
         he.act={kind:'stab',start:w.t-WIND.stab,lead:.16,side:he.side,aim:{x:h.x,z:h.z},hits:[{kind:'stab',wind:WIND.stab,ref:w.t,at:w.t+.16,locked:false,done:false}],end:w.t+.7,sudden:true};
         he.next=w.t+1.4;emit(w,'hushBroken');
@@ -235,9 +241,10 @@ function stepHeron(w,dt){
   stepAct(w);
   if(!he.act&&!he.hush&&!he.scene&&w.t>=he.next&&w.t>he.openUntil)decide(w);
   // Đứng cùng: tới thật gần, thật lặng
-  if(!he.engaged&&d<165&&h.noise<.05&&!h.tremble&&wet&&h.mode==='free'){
+  if(d>430)h.rushed=false;else if(!he.scene&&(h.running||h.dash||h.attack))h.rushed=true; // xông vào rồi mới đứng lại thì không tính
+  if(!he.engaged&&d<165&&h.still>0&&!h.rushed&&wet&&h.mode==='free'){
     he.calmBy+=dt;
-    if(he.calmBy>5&&!w.kept){w.kept=true;he.scene={id:'cung',start:w.t,vast:w.outcome==='planted'?Infinity:w.t+7,end:w.t+14};emit(w,'stood');}
+    if(he.calmBy>7&&!w.kept){w.kept=true;he.scene={id:'cung',start:w.t,vast:w.outcome==='planted'?Infinity:w.t+7,end:w.t+14};emit(w,'stood');}
   }else he.calmBy=0;
 }
 
@@ -258,9 +265,11 @@ function stepHero(w,input,dt){
   }
   if(input.attack)h.buffer={id:'attack',t:w.t};
   if(input.dash)h.buffer={id:'dash',t:w.t};
-  if(input.guard){
-    h.spam=w.t-h.lastPress<.42;h.lastPress=w.t;
-    if(!h.dash&&!(h.attack&&w.t<h.attack.impact)){h.attack=null;h.mode='free';h.guardAt=w.t;h.guarding=true;h.guardUntil=w.t+.24;emit(w,'guard');}
+  if(input.guard)h.buffer={id:'guard',t:w.t};
+  if(h.buffer?.id==='guard'){
+    if(!h.dash&&!(h.attack&&w.t<h.attack.impact)){
+      // nhấn dồn thì lưỡi kiếm chưa kịp về thế; nhát vừa đỡ được không tính là nhấn dồn
+      h.buffer=null;h.spam=w.t-h.lastPress<.42&&!((h.pressUsed??-9)>=h.lastPress);h.lastPress=w.t;h.attack=null;h.mode='free';h.guardAt=w.t;h.guarding=true;h.guardUntil=w.t+.24;emit(w,'guard');}
   }
   if(h.guarding&&!input.guardHeld&&w.t>h.guardUntil)h.guarding=false;
   if(h.buffer&&w.t-h.buffer.t>.28)h.buffer=null;
@@ -297,7 +306,7 @@ function stepHero(w,input,dt){
   h.x+=h.vx*dt;h.z+=h.vz*dt;confine(h);
   const speed=Math.hypot(h.vx,h.vz);
   h.running=!!input.run&&speed>s.walk*1.08;
-  h.noise=wet?Math.max(Math.pow(clamp(speed/250,0,1.6),1.2)*s.ripple*(h.dash?.8:1),h.tremble*.42,h.attack?.5*s.ripple+.1:0):0;
+  h.noise=wet?Math.max(Math.pow(clamp(speed/250,0,1.6),1.2)*s.ripple*(h.dash?.8:1),h.tremble*.42*s.ripple,h.attack?.5*s.ripple+.1:0):0;
   h.still=speed<9&&!h.attack&&!h.dash?h.still+dt:0;h.speed=speed;
   const regen=h.guarding?4:h.dash||h.attack?5:28;
   h.stamina=clamp(h.stamina+(excess>0?regen*.35-26*excess:regen)*dt-(h.running&&excess>0?6*dt:0),0,s.stamina);
@@ -322,10 +331,10 @@ function wakeAtFire(w){
 function stepAttempt(w,dt){
   const d=heroDistance(w),wet=inWater(w.hero.x,w.hero.z);
   if(w.activity)return;
-  if(!w.attempt&&wet&&d<560)w.attempt={state:w.state,closest:d,respect:0,handled:0,secs:0};
+  if(!w.attempt&&wet&&d<560&&!w.heron.scene&&!w.heron.peace)w.attempt={state:w.state,closest:d,respect:0,handled:0,secs:0};
   const a=w.attempt;if(!a)return;
   a.closest=Math.min(a.closest,d);a.secs+=dt;
-  if(w.heron.engaged)a.met=true;
+  if(w.heron.engaged){a.met=true;a.respect=Math.max(a.respect,w.heron.respect);}
   if(!wet&&w.hero.mode!=='down')finishAttempt(w,'left');
 }
 function finishAttempt(w,end){
@@ -347,14 +356,14 @@ export function nearSpot(w){
 }
 export function beginActivity(w,id){
   if(w.activity||w.heron.engaged||w.heron.scene||!['tinh','dap'].includes(id))return false;
-  if(id==='dap'&&!w.trained.includes('tinh')){emit(w,'notYet',{id});return false;}
+  if(id==='dap'&&!w.trained.includes('dap')&&(!w.trained.includes('tinh')||!w.faced)){emit(w,'notYet',{id,need:w.trained.includes('tinh')?'dam':'tinh'});return false;}
   w.activity={id,start:w.t,count:0,calm:0,drop:null,next:w.t+1.6};emit(w,'activity',{id});return true;
 }
 export function leaveActivity(w){if(w.activity){const id=w.activity.id;w.activity=null;emit(w,'activityEnd',{id,done:false});}}
 function complete(w){
   const id=w.activity.id,first=!w.trained.includes(id);w.activity=null;emit(w,'activityEnd',{id,done:true,first});
   if(id==='tinh')learn(w,'bongtruoc');
-  if(first){w.trained.push(id);emit(w,'trained',{id,from:w.state,to:Math.min(2,Math.max(w.state,w.trained.length))});}
+  if(first){w.trained.push(id);w.faced=false;emit(w,'trained',{id,from:w.state,to:Math.min(2,Math.max(w.state,w.trained.length))});}
 }
 function stepActivity(w,dt){
   const a=w.activity,h=w.hero;if(!a)return;
@@ -380,8 +389,8 @@ function stepActivity(w,dt){
       if(w.t>=p.at){
         const s=stateOf(w),close=away<120,ok=close&&h.guarding&&w.t-h.guardAt<=s.guard+.05&&!h.spam;
         emit(w,'tube',{ok,close});
-        if(ok){a.count++;h.parryAt=w.t;}else if(close){h.vx=-240;h.mode='stagger';h.until=w.t+.3;h.guarding=false;}
-        a.drop=null;a.next=w.t+[.5,1.1,.75,1.5][Math.floor(random(w)*4)];if(a.count>=DAP.need)complete(w);
+        if(ok){a.count++;h.parryAt=h.pressUsed=w.t;}else if(close){h.vx=-240;h.mode='stagger';h.until=w.t+.3;h.guarding=false;}
+        a.last=p;p.ok=ok;a.drop=null;a.next=w.t+[.5,1.1,.75,1.5][Math.floor(random(w)*4)];if(a.count>=DAP.need)complete(w);
       }
     }
   }

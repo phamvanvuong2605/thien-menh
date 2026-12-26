@@ -5,11 +5,11 @@ export const BOUNDS={cx:0,cz:150,rx:960,rz:820};
 export const SPOTS=Object.freeze({
   fire:{x:60,z:848,r:78},
   stone:{x:-190,z:838,r:92},
-  tinh:{x:-560,z:520,r:96},
+  tinh:{x:-560,z:350,r:96},
   dap:{x:560,z:510,r:96}
 });
 export const SOLIDS=Object.freeze([
-  {x:60,z:886,r:26},{x:-205,z:804,r:34},{x:-742,z:500,r:46},{x:668,z:494,r:30},{x:0,z:0,r:20},{x:300,z:852,r:54},{x:-420,z:846,r:44}
+  {x:60,z:886,r:26},{x:-205,z:804,r:34},{x:-742,z:324,r:46},{x:668,z:494,r:30},{x:0,z:0,r:40},{x:300,z:852,r:54},{x:-420,z:846,r:44}
 ]);
 export const VILLAGE_LAMPS=12;
 export function confine(p){

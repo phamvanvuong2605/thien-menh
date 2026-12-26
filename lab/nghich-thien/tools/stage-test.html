@@ -1,11 +1,11 @@
 <!doctype html><meta charset="utf-8"><body style="margin:0;background:#000"><canvas id="c"></canvas>
 <script type="module">
-import {createStage,loadArt} from '../ui/stage.js';import {createWorld,step,drain} from '../game/world.js';import {createBot} from '../game/bot.js';
+import {createStage,loadArt} from '../ui/stage.js';import {createWorld,step,drain,beginActivity} from '../game/world.js';import {createBot} from '../game/bot.js';
 const q=new URLSearchParams(location.search),cv=document.getElementById('c');cv.width=innerWidth;cv.height=innerHeight;
 const r=k=>({atlas:'../art/atlas.webp',sky:'../art/nen-dem.webp',pine:'../art/pine-dem.webp',rock:'../art/rock-dem.webp',stele:'../art/stele-dem.webp'})[k]??k;
 const st=createStage(cv,await loadArt(r));const w=createWorld({state:+(q.get('s')??0),seed:+(q.get('seed')??5)});
 if(q.get('x')){w.hero.x=+q.get('x');w.hero.z=+q.get('z');}
 const bot=q.get('bot')?createBot({eyes:'water',jitter:.02,seed:9}):()=>({mx:+(q.get('mx')??0),mz:+(q.get('mz')??0),run:!!q.get('run')});
-window.go=(until,stop)=>{let n=0;while(w.t<until){step(w,bot(w),1/120);const ev=drain(w);for(const e of ev)st.event(w,e);if(++n%2===0)st.update(w,1/60,1/60);if(stop&&ev.some(e=>eval(stop)))break;}const t=performance.now();st.draw(w);st.gl.finish();return {t:w.t,ms:performance.now()-t,...st.stats(),act:w.heron.act?.kind,respect:w.heron.respect};};
-window.w=w;window.st=st;window.ready=true;
+window.go=(until,stop)=>{let n=0;while(w.t<until){step(w,bot(w),1/120);const ev=drain(w);for(const e of ev)st.event(w,e);if(++n%2===0)st.update(w,1/60,1/60);if(stop&&(typeof stop==="function"?stop():ev.some(e=>eval(stop))))break;}const t=performance.now();st.draw(w);st.gl.finish();return {t:w.t,ms:performance.now()-t,...st.stats(),act:w.heron.act?.kind,respect:w.heron.respect};};
+if(q.get('act')){w.trained=['tinh'];w.faced=true;beginActivity(w,q.get('act'));}window.w=w;window.st=st;window.ready=true;
 </script>

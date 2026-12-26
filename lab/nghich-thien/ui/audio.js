@@ -57,7 +57,7 @@ export function createAudio(offline=null){
     case 'breathless':case 'kneel':hiss(bus(.24,0,.1),t,'bandpass',620,380,1.4,.42,.8,.12);break;
     case 'gaze':insects=0;tone(bus(.42,0,.6,.5),C.currentTime+.05,48,39,2.6,1,'sine',.5);break;
     case 'hush':hushed=C.currentTime;bed.all.gain.cancelScheduledValues(C.currentTime);bed.all.gain.setTargetAtTime(.012,C.currentTime,.16);break;
-    case 'hushBroken':case 'hushKept':bed.all.gain.cancelScheduledValues(C.currentTime);bed.all.gain.setTargetAtTime(1,C.currentTime+.1,e.type==='hushKept'?1.6:.3);break;
+    case 'hushBroken':case 'hushKept':hushed=0;bed.all.gain.cancelScheduledValues(C.currentTime);bed.all.gain.setTargetAtTime(1,C.currentTime+.1,e.type==='hushKept'?1.6:.3);break;
     case 'slip':{const b=bus(.8,0,.4,.3);hiss(b,t,'lowpass',90,420,.7,3.0,1.6,1.2,brown);tone(b,t,31,46,3,.6,'sine',1);break;}
     case 'planted':{const b=bus(1,0,.7,1);tone(b,t,92,21,2.6,1.5);tone(b,t,46,26,3.4,.9,'sine',.01);hiss(b,t,'bandpass',1500,180,.6,.9,.9);bed.all.gain.cancelScheduledValues(C.currentTime);bed.all.gain.setTargetAtTime(0,C.currentTime+.02,.10);insects=0;break;}
     case 'vast':{const b=bus(.6,0,.6,0);hiss(b,t,'lowpass',60,150,.8,7,2.2,3.2,brown);tone(b,t,29,33,7,.5,'sine',3);break;}
@@ -73,7 +73,8 @@ export function createAudio(offline=null){
   function splash(k,t=C.currentTime){hiss(bus(k,0,.25),t,'bandpass',700+Math.random()*500,1500,1.1,.17,.8,.02);tone(bus(k*.45,0,.2),t,170+Math.random()*60,90,.12,.5);}
   function frame(w,real,stage,paused){
     if(!ready||!offline&&C.state!=='running')return;const now=C.currentTime,h=w.hero,s=stateOf(w),wetNow=inWater(h.x,h.z);
-    const silent=w.heron.hush||w.heron.scene||h.pressure>.55||w.heron.phase>1;insects+=((silent?0:1-h.pressure*1.2)-insects)*Math.min(1,real*(silent?6:.35));insects=clamp(insects);
+    const silent=w.heron.hush||w.heron.scene||h.pressure>.55||w.heron.phase>1||w.heron.calmBy>2;insects+=((silent?0:1-h.pressure*1.2)-insects)*Math.min(1,real*(silent?6:.35));insects=clamp(insects);
+    if(hushed&&!w.heron.hush&&now-hushed>.4){hushed=0;bed.all.gain.cancelScheduledValues(now);bed.all.gain.setTargetAtTime(1,now,1.2);}
     bed.lap.f.frequency.value=780+260*Math.sin(now*.7)+120*Math.sin(now*1.9);bed.air.g.gain.value=.085+.04*Math.sin(now*.23)*Math.sin(now*.11);
     bed.press.g.gain.setTargetAtTime(clamp(h.pressure-s.steady*.5)*.36,now,.4);
     const fd=Math.hypot(h.x-SPOTS.fire.x,h.z-SPOTS.fire.z),f=clamp(1-fd/420);bed.fire.g.gain.setTargetAtTime(.10*f,now,.2);
