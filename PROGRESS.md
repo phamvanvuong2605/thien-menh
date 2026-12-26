@@ -444,8 +444,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 # Nhân Tướng · thí nghiệm hình tượng nhân vật (nhánh riêng, chưa nối vào game)
 
 - Dựng xưởng nhân vật 3D vẽ nét với bốn chặng cảnh giới. Chủ dự án nhận xét xấu hơn bản gốc, nên hướng này bị loại về mặt hình ảnh. Bộ xương và kho động tác được giữ.
-- Hướng thay thế trong `lab/nhan-tuong/`: cắt lớp tranh gốc của Thanh Vân rồi cho cử động bằng bộ xương đó. Đã có đứng, đi, chạy, đổi hướng, hai bộ áo.
-- Kiểm thử logic: `tests/nhan-tuong.test.js` có 15 bài, gồm đứng yên giữ đúng tranh gốc và ủng trụ không trượt ở sáu hướng (trung vị độ trượt trong pha chạm đất dưới 12% tốc độ thân). `npm test` qua 231/231.
-- Kiểm thử trình duyệt: Chromium không đầu, dựng bằng phần mềm, bước thời gian cố định, trong cảnh làng thật. Ảnh và phim ở `lab/nhan-tuong/bang-chung/`. Chưa đo tốc độ khung hình trên thiết bị thật và chưa có người chơi đánh giá.
+- Hướng thay thế trong `lab/nhan-tuong/`: cắt lớp tranh gốc của Thanh Vân rồi cho cử động bằng bộ xương đó. Đã có đứng, đi, chạy, đổi hướng, ba nhát kiếm, giữ thế, thu kiếm, né, trúng đòn, hai bộ áo.
+- Kiểm thử logic: `tests/nhan-tuong.test.js` có 21 bài, gồm đứng yên giữ đúng tranh gốc, ủng trụ không trượt khi đi và chạy (trung vị độ trượt dưới 12% tốc độ thân), mũi kiếm vươn tới nơi đúng lúc trúng, bấm một lần ra một nhát, chân trụ của thế kiếm không trượt. Đã phá thử bốn chỗ trong mã và các bài tương ứng đều báo lỗi. `npm test` qua 237/237.
+- Kiểm thử trình duyệt: Chromium không đầu, dựng bằng phần mềm, bước thời gian cố định, trong cảnh làng thật. Đã mở phòng ở 1280×760 và 390×800, bấm nút vận kiếm, phím né và trúng đòn, không có lỗi console. Ảnh và phim ở `lab/nhan-tuong/bang-chung/`. Chưa đo tốc độ khung hình trên thiết bị thật và chưa có người chơi đánh giá.
 - Không sửa tệp nào của game chính.
 

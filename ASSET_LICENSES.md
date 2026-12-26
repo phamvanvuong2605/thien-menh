@@ -124,5 +124,6 @@
 ## Nhân Tướng · phòng thí nghiệm
 
 - `lab/nhan-tuong/tranh/thanh.webp` và `thanh-tu.webp` cắt lớp từ `assets/cinematic/teal-*.webp` và `assets/cultivator/teal-*.webp` đã có của dự án. Phần bị tay che được ghép bù từ chính tranh đó.
+- `thanh-chay.webp`, `thanh-tu-chay.webp` cắt lớp từ tranh chạy gốc của dự án (`assets/motion/`, `assets/cultivator/`). `thanh-the.webp`, `thanh-tu-the.webp` cắt lớp từ `assets/grove/teal*.webp`. Không dùng tài sản ngoài.
 - Thân người và khung xương trong `lab/nhan-tuong/du-lieu/` dựng từ dữ liệu cơ thể MPFB2 của MakeHuman Community, giấy phép CC0. Y phục, tóc, đồ mang, ảnh mặt và động tác do mã trong `lab/nhan-tuong/xuong/` tạo ra.
 

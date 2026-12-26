@@ -10,7 +10,11 @@ Bức tranh nhân vật gốc của game giữ nguyên từng nét. Một bộ x
 2. `web/tranh.js` lấy tư thế từ bộ xương, kéo các lớp, thêm lò xo cho vải. Ở tư thế đứng, kết quả trùng với tranh gốc.
 3. `web/nhan-vat.js` giữ quán tính, nhịp chân, đổi hướng. `web/canh.js` đưa nhân vật vào cảnh làng thật.
 
+4. Dáng chạy (`xuong/tranh_chay.py`, `web/chay.js`) và bộ thế kiếm (`xuong/tranh_the.py`, `web/the.js`) dựng từ tranh chạy và mười một thế chiến đấu gốc. `web/dien-vien.js` chọn tranh theo việc đang làm và lo lúc chuyển.
+
 Thay trang phục là thay tranh: `thanh` (áo du hành) và `thanh-tu` (áo tu hành) dùng chung khớp và lớp.
+
+Chẩn đoán, nguyên tắc và giới hạn: [ho-so/HO_SO.md](ho-so/HO_SO.md). Phim và ảnh: `bang-chung/`.
 
 ## Hướng đã loại: khối 3D vẽ nét
 
@@ -22,11 +26,16 @@ Bốn chặng Phàm Nhân, Luyện Khí, Trúc Cơ, Kim Đan bằng khối 3D c�
 node lab/nhan-tuong/xuong/may-chu.mjs 4311
 ```
 
-Mở `/lab/nhan-tuong/index.html` trên máy chủ cục bộ. WASD để đi, giữ Shift để chạy, bấm vào mặt đất để đi tới.
+Mở http://127.0.0.1:4311/lab/nhan-tuong/index.html. WASD để đi, giữ Shift để chạy, bấm vào mặt đất để đi tới. J vận kiếm (bấm liên tiếp để ra ba nhát), K né, H trúng đòn.
+
+Chế độ "So với hiện tại" đặt bên trái nhân vật của game, vẽ bằng đúng hàm vẽ và bảng nhịp chiêu của trận đấu.
+
+Máy chủ `tools/serve.js` của game không phục vụ tệp `.json` nên không mở được phòng này.
 
 ## Giới hạn hiện tại
 
-- Mới có đứng, đi, chạy, đổi hướng. Chưa có vận kiếm, né, tĩnh tọa, chạm vật bằng tranh.
+- Có đứng, đi, chạy, đổi hướng, ba nhát kiếm, giữ thế, thu kiếm, né, trúng đòn. Chưa có tĩnh tọa, thi lễ, chạm vật bằng tranh.
+- Thế kiếm chỉ có mặt nghiêng.
 - Hai góc vẽ (trước ba phần tư, sau ba phần tư) và lật gương. Khi lật, vạt áo và tay kiếm đổi bên như game hiện nay.
 - Đi ngang hẳn thì cổ ủng trước lộ hơi dài. Khi chạy ra xa, lúc nhấc gót, mũi ủng còn xê dịch nhẹ.
 - Tranh gốc cao 460 điểm ảnh: nét ở cỡ trong game, bắt đầu mềm khi phóng cận cảnh.
