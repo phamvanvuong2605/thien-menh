@@ -1,0 +1,5 @@
+// Máy chủ tĩnh cho phòng thử (kèm .json và .bin).
+import {createServer} from 'node:http';import {readFile} from 'node:fs/promises';import {extname,resolve,sep} from 'node:path';import {fileURLToPath} from 'node:url';
+const goc=resolve(fileURLToPath(new URL('../../../',import.meta.url))),M={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.bin':'application/octet-stream','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2','.mp4':'video/mp4'};
+const cong=Number(process.argv[2]??4311);
+createServer(async(q,r)=>{try{const p=decodeURIComponent(new URL(q.url,'http://x').pathname),f=resolve(goc,'.'+(p.endsWith('/')?p+'index.html':p));if(!f.startsWith(goc+sep)||!M[extname(f)])throw 0;const d=await readFile(f);r.writeHead(200,{'Content-Type':M[extname(f)],'Cache-Control':'no-cache'});r.end(d);}catch{r.writeHead(404);r.end('Không tìm thấy');}}).listen(cong,'127.0.0.1',()=>console.log('http://127.0.0.1:'+cong+'/lab/nhan-tuong/'));

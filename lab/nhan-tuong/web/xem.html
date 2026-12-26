@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Bàn xem mẫu</title><style>body{margin:0;background:#7c8570}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import {HoaSi} from './hoa-si.js';import {taiHinh} from './hinh.js';import {BO,SANG} from './mau.js';
+const q=new URLSearchParams(location.search),ds=(q.get('c')??'pham').split(','),yaws=(q.get('y')??'0').split(',').map(Number),S=+(q.get('s')??300),W=+(q.get('w')??440),H=+(q.get('h')??620),doc=+(q.get('d')??.4),ss=+(q.get('ss')??2);
+const c=document.getElementById('c');const ts=(q.get('t')??'0').split(',').map(Number),clip=q.get('clip'),cols=Math.max(yaws.length,ts.length);c.width=W*cols;c.height=H*ds.length;const x=c.getContext('2d');x.fillStyle=q.get('bg')?'#'+q.get('bg'):'#7c8570';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';
+try{const hs=new HoaSi();let r=0;for(const k of ds){const h=await taiHinh('../du-lieu/'+k);const ve={...BO[(q.get('bo')??k).split('-').pop()]};
+  const im=new Image();im.src='../du-lieu/mat.webp';try{await im.decode();ve.mat=hs.tex(im);}catch{}
+  for(let i=0;i<cols;i++){const y=(yaws[i%yaws.length])*Math.PI/180;if(clip){h.rut=+(q.get('rut')??(/kiem|thu|ne|trung/.test(clip)?1:0));h.so=null;const t1=ts[i%ts.length],v=h.j.clip[clip].moc?.v??0;for(let k=24;k>=0;k--){const u=t1-k/40;h.dat([{clip,t:u,w:1}],y);h.dongSoi(1/40,[Math.sin(y)*v*u,Math.cos(y)*v*u],[.4,0,0]);}}else h.ma(y);
+   const cv=hs.ve(h,{rong:W*ss,cao:H*ss,tiLe:S*ss,doc,tam:[W*ss/2,(H-(+(q.get('oy')??40)))*ss],sang:SANG[q.get('sang')??'day'],ve});x.drawImage(cv,W*i,H*r,W,H);}r++;}
+document.title='xong';}catch(e){document.title='loi '+e.message;console.error(e);}
+</script>
