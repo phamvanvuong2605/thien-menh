@@ -16,7 +16,7 @@ export function createCamera(){
     if(w.activity){tx=h.x;depth=690;hy=215;pitch=.215;tz=h.z-30;}
     if(sc?.id==='plant'){const k=smooth(sc.start,sc.slip+1.2,w.t);tx=lerp(tx,h.x*.25,k);tz=lerp(tz,30,k);hy=lerp(hy,250,k);depth=lerp(depth,1080,k);pitch=lerp(pitch,.175,k);}
     if(sc?.id==='cung'){const k=smooth(sc.start,sc.start+3,w.t);tx=lerp(tx,h.x*.5,k);depth=lerp(depth,900,k);hy=lerp(hy,150,k);pitch=lerp(pitch,.085,k);tz=lerp(tz,40,k);}
-    if(c.mode==='title'){tx=70+Math.sin(time*.05)*40*motion;depth=1050;hy=168;pitch=.045;tz=440;}
+    if(c.mode==='title'){tx=-150+Math.sin(time*.05)*40*motion;depth=1050;hy=168;pitch=.045;tz=440;}
     const goal={x:tx,y:hy,z:tz+depth,pitch};
     const k=c.ready?1-Math.exp(-dt*(c.mode==='title'?1:sc?1.3:2.3)):1;c.ready=true;
     for(const id of ['x','y','z','pitch'])c['_'+id]=lerp(c['_'+id]??goal[id],goal[id],k);

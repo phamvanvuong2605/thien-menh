@@ -84,9 +84,10 @@ export const fullCell=t=>[0,0,t.w,t.h];
 export {ATLAS};
 
 const SCREEN_VS=`const vec2 P[3]=vec2[3](vec2(-1.,-1.),vec2(3.,-1.),vec2(-1.,3.));out vec2 uv;void main(){vec2 p=P[gl_VertexID];uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
-const NOISE=`float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+const HASH=`float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}`;
+const NOISE=HASH+`
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){return .5*noise(p)+.25*noise(p*2.03+7.)+.125*noise(p*4.1+3.)+.0625*noise(p*8.3);}`;
+float fbm(vec2 p){return .53*noise(p)+.27*noise(p*2.03+7.)+.14*noise(p*4.1+3.);}`;
 // Mặt nước và bờ. Mỗi điểm ảnh được chiếu ngược về mặt phẳng y=0 rồi đọc trường sóng thật.
 const WATER_FS=NOISE+`in vec2 uv;out vec4 o;uniform vec2 size;uniform float time,foc,pitch,horizon,calm,dark,light,moonX,far;uniform vec3 cam;uniform vec4 grid;
 uniform sampler2D sky,refl,wave,stone;
@@ -106,7 +107,7 @@ void main(){vec2 px=vec2(uv.x,1.-uv.y)*size;float a=(px.x-size.x*.5)/foc,b=(size
  float grad=length(n);
  vec2 off=vec2(n.x*78.,n.y*150.)*scale/size;off.y=-off.y;
  vec3 r=vec3(0.);float blur=min(.05,grad*.055)+.0009*wind;
- for(int i=-2;i<=2;i++){float k=float(i);r+=texture(refl,clamp(uv+off+vec2(k*blur*.14*sin(w.x*.21+k),k*blur),.002,.998)).rgb*(i==0?.32:(abs(i)==1?.21:.13));}
+ for(int i=-1;i<=1;i++){float k=float(i)*1.6;r+=texture(refl,clamp(uv+off+vec2(k*blur*.14*sin(w.x*.21+k),k*blur),.002,.998)).rgb*(i==0?.42:.29);}
  float fres=.50+.46*pow(1.-clamp(-dy*1.6,0.,1.),2.);
  vec3 deep=mix(vec3(.020,.052,.064),vec3(.030,.082,.094),fbm(w*.006));
  float sd=shore(w.x)-w.y+(fbm(w*.024)-.47)*58.;
@@ -118,14 +119,15 @@ void main(){vec2 px=vec2(uv.x,1.-uv.y)*size;float a=(px.x-size.x*.5)/foc,b=(size
  col+=vec3(.80,.92,.88)*path*smoothstep(.72,.98,sp+min(.16,grad*.5))*(.10+.30*min(1.,grad*4.))*light*1.;
  // bờ
  float land=smoothstep(7.,-9.,sd),wet=smoothstep(-95.,0.,sd);
- vec3 gr=texture(stone,w*vec2(.0026,.0037)).rgb;float lum=dot(gr,vec3(.33));float patchy=fbm(w*.013+9.);
+ vec3 gr=texture(stone,w*vec2(.0026,.0037)).rgb;
+ if(land>0.){float lum=dot(gr,vec3(.33));float patchy=fbm(w*.013+9.);
  vec3 soil=mix(vec3(.070,.092,.096),vec3(.150,.182,.170),patchy)*(.55+lum*.95);
- soil*=1.35;{vec2 fd=(w-vec2(60.,884.))*vec2(1.,1.35);float fl=.90+.10*sin(time*9.)*sin(time*5.3);soil+=lum*(.35+patchy)*vec3(1.15,.56,.22)*fl*(1.05*exp(-dot(fd,fd)/21000.)+.30*exp(-dot(fd,fd)/120000.));}soil=mix(soil,vec3(.030,.044,.048)+r*.14,wet*.62);col=mix(col,soil,land);
- float foam=smoothstep(10.,0.,abs(sd-4.-5.*sin(time*.7+w.x*.02)));col+=vec3(.22,.30,.31)*foam*.20*noise(w*.11+time*.15);
- col=mix(col,vec3(.028,.030,.040),dark*.82*smoothstep(560.,60.,length(w)*(1.+.35*fbm(w*.012+time*.3)))*(1.-land));
+ soil*=1.35;{vec2 fd=(w-vec2(60.,884.))*vec2(1.,1.35);float fl=.90+.10*sin(time*9.)*sin(time*5.3);soil+=lum*(.35+patchy)*vec3(1.15,.56,.22)*fl*(1.05*exp(-dot(fd,fd)/21000.)+.30*exp(-dot(fd,fd)/120000.));}soil=mix(soil,vec3(.030,.044,.048)+r*.14,wet*.62);col=mix(col,soil,land);}
+ float foam=smoothstep(10.,0.,abs(sd-4.-5.*sin(time*.7+w.x*.02)));if(foam>0.)col+=vec3(.22,.30,.31)*foam*.20*noise(w*.11+time*.15);
+ if(dark>.01)col=mix(col,vec3(.028,.030,.040),dark*.82*smoothstep(560.,60.,length(w)*(1.+.35*fbm(w*.012+time*.3)))*(1.-land));
  float haze=smoothstep(800.,far,t);col=mix(col,air,haze*.97);
  o=vec4(col,1.);}`;
-const POST_FS=NOISE+`in vec2 uv;out vec4 o;uniform sampler2D img;uniform vec2 size;uniform float time,press,fade,hurt,cold;uniform vec2 hub;
+const POST_FS=HASH+`in vec2 uv;out vec4 o;uniform sampler2D img;uniform vec2 size;uniform float time,press,fade,hurt,cold;uniform vec2 hub;
 void main(){vec2 d=uv-.5;float r=length(d*vec2(1.05,1.));vec2 k=(uv-hub)*press*.016*r;vec3 c=vec3(texture(img,uv-k).r,texture(img,uv).g,texture(img,uv+k).b);
  float l=dot(c,vec3(.3,.59,.11));c=mix(c,vec3(l)*vec3(.88,1.,1.08),press*.45+cold*.35);
  c=c*c*(3.-2.*c)*.30+c*.74;c*=1.-smoothstep(.34,.92,r)*(.44+press*.62);c=mix(c,c*vec3(.55,.42,.44),hurt*smoothstep(.15,.75,r));

@@ -27,7 +27,7 @@ export function createStage(canvas,art){
   gl.bindTexture(gl.TEXTURE_2D,wave);gl.texImage2D(gl.TEXTURE_2D,0,gl.R16F,NX,NZ,0,gl.RED,gl.FLOAT,null);
   for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
   const fx=[],opts={motion:1,quality:1,cue:false,debug:false};
-  let time=0,gait=0,acc=0,stepAt=0,dark=0,press=0,hurt=0,fade=1,calm=0,snap=0,vastAt=-99,lastHero={x:0,z:0},trail=[],info={};
+  let time=0,spotAt=0,gait=0,acc=0,stepAt=0,dark=0,press=0,hurt=0,fade=1,calm=0,snap=0,vastAt=-99,lastHero={x:0,z:0},trail=[],info={};
   const reeds=[];
   for(let i=0;i<54;i++){const x=-930+i*35+rnd(i)*22,near=rnd(i,1),z=shoreZ(x)+(near<.6?-18-rnd(i,2)*34:30+rnd(i,2)*40);
     if(Math.abs(x-20)<230||Math.abs(x-560)<120||Math.abs(x+560)<130||Math.hypot(x,z-150)>960)continue;reeds.push({x,z,k:i%3,s:.62+rnd(i,3)*.55,flip:rnd(i,4)<.5});}
@@ -78,6 +78,7 @@ export function createStage(canvas,art){
       if(h.tremble>.05&&Math.sin(time*31)>.75)ripples.push(h.x+(rnd(time*77|0)-.5)*18,h.z+4,17,.26*h.tremble*s.ripple);
     }
     if(rnd(time*60|0,9)<.010*opts.motion)ripples.push(-700+rnd(time*50|0,2)*1400,-500+rnd(time*50|0,3)*1000,12,.12);
+    if(w.t>spotAt&&!w.activity&&!w.heron.engaged&&!w.heron.scene){spotAt=w.t+2.4;for(const id of ['tinh','dap'])ripples.push(SPOTS[id].x,SPOTS[id].z,16,.42);}
     const he=w.heron,hushing=he.hush&&w.t>he.hush.start+.1,flat=he.scene?.id==='plant'&&he.scene.placed&&w.t<he.scene.end-3;
     if(he.scene?.id==='plant'&&!he.scene.placed&&w.t>he.scene.slip&&rnd(time*60|0,5)<.5)ripples.push((rnd(time*60|0,6)-.5)*170,(rnd(time*60|0,7)-.5)*120,30,.8*(rnd(time*60|0,8)-.3));
     ripples.still(flat?1:hushing?.75:0);calm+=((flat?1:hushing?.9:w.activity?.id==='tinh'?.75*w.activity.calm:0)-calm)*Math.min(1,dt*(flat?9:2.6));

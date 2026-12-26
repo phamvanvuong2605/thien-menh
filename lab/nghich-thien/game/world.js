@@ -17,8 +17,8 @@ export const HUSH={still:1.0,watch:2.1};
 function random(w){w.seed=(w.seed*16807)%2147483647;return w.seed/2147483647;}
 export function createWorld({state=0,seed=20261226,memory=0,trained=[]}={}){
   const w={t:0,seed:(seed%2147483646)+1,state,trained:[...trained],events:[],threads:[],escaped:0,lamps:VILLAGE_LAMPS,lampAt:0,
-    facts:new Set(),attempts:[],attempt:null,activity:null,outcome:null,timeScale:1,fished:0,seen:0,memory:[memory,memory,memory],
-    hero:{x:SPOTS.fire.x-10,z:SPOTS.fire.z-42,vx:0,vz:0,face:{x:-.2,z:-1},mode:'free',until:0,dash:null,attack:null,guardAt:-9,lastPress:-9,guarding:false,
+    facts:new Set(),attempts:[],attempt:null,activity:null,outcome:null,timeScale:1,fished:0,seen:0,memory:Array.isArray(memory)?[0,1,2].map(i=>clamp(memory[i]|0,0,2)):[memory,memory,memory],
+    hero:{x:SPOTS.fire.x-86,z:SPOTS.fire.z-14,vx:0,vz:0,face:{x:-.2,z:-1},mode:'free',until:0,dash:null,attack:null,guardAt:-9,lastPress:-9,guarding:false,
       hp:1,stamina:100,safeUntil:0,noise:0,tremble:0,pressure:0,still:0,buffer:null,wet:0},
     heron:{side:1,sideAt:-9,attention:0,engaged:false,respect:0,handled:0,poise:0,poiseAt:-9,phase:1,act:null,next:3.2,openUntil:0,
       deflect:null,hushAt:-20,hush:null,calmBy:0,scene:null,struck:-9,awayFor:0,look:0,feet:1}};
@@ -134,8 +134,8 @@ function heroHit(w,hit,strength){
   const h=w.hero,s=stateOf(w),kind=hit.kind;
   if(w.t<h.safeUntil||h.mode==='down')return 'evade';
   if(h.dash&&w.t-h.dash.start<=s.dash.safe)return 'evade';
-  const since=w.t-h.guardAt,window=s.guard*(h.spam?.5:1);
-  if(h.guarding&&since<=window){
+  const since=w.t-h.guardAt,span=s.guard*(h.spam?.5:1);
+  if(h.guarding&&since<=span){
     h.stamina=Math.min(s.stamina,h.stamina+26);h.safeUntil=w.t+.12;h.parryAt=w.t; // đỡ được một nhát, hơi thở trở lại
     emit(w,'deflect',{kind,x:h.x,z:h.z});return 'deflect';
   }
@@ -317,7 +317,7 @@ function swing(w,a){
   }else if(!cut)emit(w,'whiff');
 }
 function wakeAtFire(w){
-  const h=w.hero;h.x=SPOTS.fire.x-12;h.z=SPOTS.fire.z-40;h.vx=h.vz=0;h.face={x:0,z:-1};h.mode='free';h.dash=h.attack=null;h.guarding=false;h.buffer=null;h.safeUntil=w.t+1;resetHero(w);
+  const h=w.hero;h.x=SPOTS.fire.x-86;h.z=SPOTS.fire.z-14;h.vx=h.vz=0;h.face={x:0,z:-1};h.mode='free';h.dash=h.attack=null;h.guarding=false;h.buffer=null;h.safeUntil=w.t+1;resetHero(w);
 }
 function stepAttempt(w,dt){
   const d=heroDistance(w),wet=inWater(w.hero.x,w.hero.z);
@@ -332,7 +332,7 @@ function finishAttempt(w,end){
   const a=w.attempt;if(!a)return;w.attempt=null;
   if(end==='left'&&a.secs<2)return;
   const same=w.attempts.filter(x=>x.met);
-  const record={...a,end,previous:same.at(-1)??null};w.attempts.push(record);
+  const last=same.at(-1),record={...a,end,previous:last?{...last,previous:null}:null};w.attempts.push(record);
   if(w.attempts.length>60)w.attempts.shift();
   emit(w,'attempt',{record});
 }
@@ -399,3 +399,5 @@ export function step(w,input={},dt=1/120){
   return w;
 }
 export function drain(w){const e=w.events;w.events=[];return e;}
+// Chỉ dùng cho bảng kiểm chứng: dựng ngay cảnh đặt chân trong một thế giới tạm.
+export function rehearsePlant(w){w.hero.x=150;w.hero.z=190;w.hero.face={x:-.6,z:-.8};w.heron.engaged=true;w.heron.respect=3;w.heron.phase=2;w.heron.poise=LIMITS.poise;w.attempt={state:w.state,closest:120,respect:3,handled:9,secs:30,met:true};beginPlant(w);}
