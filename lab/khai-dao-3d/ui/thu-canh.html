@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Thử cảnh</title><style>html,body{margin:0;background:#111;height:100%;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style><canvas id="c"></canvas>
+<script type="module">
+import {taoMayVe,T} from './gfx/may-ve.js';import {dungNui} from './gfx/nui.js';
+const q=new URLSearchParams(location.search);
+const M=taoMayVe(document.getElementById('c'));M.coLai(innerWidth,innerHeight,1);
+await dungNui(M,{anh:{vach:'../assets/vach.webp',da:'../assets/da.webp',reu:'../assets/reu.webp'}});
+window.M=M;window.T=T;window.mods={};
+for(const m of (q.get('m')||'').split(',').filter(Boolean)){mods[m]=await import('./gfx/'+m+'.js');}
+window.chup=(e,l,t=0,fov=56)=>{M.cam.fov=fov;M.cam.updateProjectionMatrix();M.cam.position.set(...e);M.cam.lookAt(...l);M.U.uTime.value=t;const s=performance.now();M.ve(new T.Vector3(...l));M.gl.getContext().finish();return Math.round(performance.now()-s)};
+window.ok=1;
+</script>
