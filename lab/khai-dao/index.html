@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Khai Đạo · Thiên Mệnh, Nghịch Thiên II</title>
+<link rel="stylesheet" href="ui/khai-dao.css">
+</head>
+<body class="o-trang" data-nhap="phim">
+<canvas id="canh" aria-label="Khung cảnh ngọn núi"></canvas>
+<div id="man" aria-hidden="true"></div>
+<main id="trang">
+  <p class="tren">Thiên Mệnh · Nghịch Thiên II</p>
+  <h1>Khai Đạo</h1>
+  <p id="de-danh"></p>
+  <nav>
+    <button id="vao" class="chinh" disabled>Đang mở tranh…</button>
+    <button id="mo-am">Âm thanh: tắt</button>
+    <button id="mo-thu">Phòng thử</button>
+    <button id="mo-dat">Thiết đặt</button>
+  </nav>
+</main>
+<div id="hud" hidden>
+  <div class="mau" role="img" aria-label="Sinh lực"></div>
+  <div class="khi" role="img" aria-label="Khí"></div>
+  <div class="the" aria-hidden="true"></div>
+</div>
+<div id="tren" hidden><span id="nhan-thu" hidden>Phòng thử, không ghi vào hành trình</span><button id="nut-vong">Vọng</button><button id="nut-than">Thân</button></div>
+<div id="vung" aria-live="polite"><b></b><span></span></div>
+<div id="lon" aria-live="polite"><b></b><span></span><i></i></div>
+<p id="ke" aria-live="polite"></p>
+<div id="duoi"><p id="day" aria-live="polite"></p><button id="nhac" hidden></button></div>
+<section id="vong" hidden aria-label="Vọng"><div class="moc"></div><div class="loi"></div></section>
+<div id="cham" aria-hidden="true">
+  <div class="de"><i class="nut-can"></i></div>
+  <div class="cum"><button data-p="nhay" class="to">Nhảy</button><button data-p="nhe">Chém</button><button data-p="trong">Nặng</button><button data-p="thu">Thủ</button><button data-p="bo">Bộ</button><button data-p="bay" class="bay" hidden>Kiếm</button></div>
+</div>
+<div id="tam" hidden><section role="dialog" aria-modal="true" tabindex="-1"></section></div>
+<noscript>Cần bật JavaScript để vào núi.</noscript>
+<script type="module" src="ui/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Khai Đạo — bàn soát hình</title><style>html,body{margin:0;background:#111}canvas{display:block;width:100vw;height:100vh}</style><canvas id="c"></canvas>
+<script type="module">
+import {taiTranh,taoCanh} from './ui/canh.js';import {taoCoi,buoc,trong,laySu} from './game/loi.js';import {vetKiem,veVetKiem} from './ui/nguoi-ve.js';
+const q=new URLSearchParams(location.search),c=document.getElementById('c');c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;
+try{const S=taoCanh(c,await taiTranh()),w=taoCoi(),i=trong();window.S=S;window.w=w;window.i=i;w.lanDau['rong-mom']=true;
+window.dat=(x,y,z=1.2,dx=0,dy=140)=>{const g=w.dh.san(x,y+400,600,900,false);w.h.x=x;w.h.y=g?g.y:y;y=w.h.y;S.cam.x=x+dx;S.cam.y=y+dy;S.cam.z=z;window.theo=[dx,dy];};window.chay=(giay,f)=>{const n=Math.round(giay*60);for(let k=0;k<n;k++){buoc(w,i);buoc(w,i);for(const e of laySu(w)){if(e.k==='chem')vetKiem(S,e);if(e.k==='anh-cham-nuoc'||e.k==='bong-dong')S.themGon(e.x,1);}S.dt=1/60;f?.(k/60);const t=window.theo||[0,130];S.cam.x=w.h.x+t[0];S.cam.y=w.h.y+t[1];if(k%6===5||k===n-1)S.ve(w,k===n-1?(n%6||6)/60:6/60,{them:()=>veVetKiem(S,1/60)});}};
+dat(+q.get('x')||0,+q.get('y')||70);S.ve(w,1/60);window.ok=1;}catch(e){document.title='LỖI '+e.message;console.error(e);window.ok=1;}
+</script>
