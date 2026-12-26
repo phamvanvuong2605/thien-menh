@@ -1,17 +1,11 @@
 // Tranh biết cử động: bức tranh giữ nguyên nét, bộ xương 3D (đi, chạy, trọng tâm, chạm đất) kéo các lớp tranh.
 // Mỗi đỉnh lưới: vị trí đích theo xương 2D, cộng lò xo mềm cho tà áo, tay rủ, tóc và tua ngọc.
 import {goc} from './nhan-vat.js';
-export const PX=96/460;                    // một pixel tranh = PX đơn vị Canvas của game (người cao 96, đúng cỡ hiện tại)
+import {PX,S,NGANG,kep,tron,muot,cong,tru,doan,quanh,loXo} from './khop2d.js';
+export {PX,taiTranh} from './khop2d.js';
 const SAI=.84;                              // sải ngắn hơn khối 3D một chút: áo dài, bước vừa tà
 export const CO=250*PX/64*SAI;                 // người vẽ nhỏ hơn thước mặt đất, nên sải chân co theo tỉ lệ này để bàn chân không trượt
-const S=250,NGANG=.535,kep=(v,a,b)=>Math.max(a,Math.min(b,v)),tron=(a,b,u)=>a+(b-a)*u,muot=(a,b,x)=>{x=kep((x-a)/(b-a),0,1);return x*x*(3-2*x);};
-export async function taiTranh(url){const j=await fetch(url+'.json').then(r=>r.json()),im=new Image();im.src=url+'.webp';await im.decode();return {j,im};}
 const chieuP=(p,y,k=NGANG)=>{const c=Math.cos(y),s=Math.sin(y),X=c*p[0]+s*p[2],Z=-s*p[0]+c*p[2];return [X*S,(-p[1]+Z*k)*S];};
-// biến đổi 2D đưa đoạn a→b về a2→b2, co giãn dọc theo đoạn, giữ bề ngang
-function doan(a,b,a2,b2,m0=.6,m1=1.22){const ux=b[0]-a[0],uy=b[1]-a[1],l=Math.hypot(ux,uy)||1,vx=b2[0]-a2[0],vy=b2[1]-a2[1],m=Math.hypot(vx,vy)||1,k=kep(m/l,m0,m1),cx=ux/l,cy=uy/l,dx=vx/m,dy=vy/m;
-  const A=dx*k*cx+dy*cy,B=dx*k*cy-dy*cx,C=dy*k*cx-dx*cy,D=dy*k*cy+dx*cx;return [A,B,C,D,a2[0]-A*a[0]-B*a[1],a2[1]-C*a[0]-D*a[1]];}
-const quanh=(o,g,o2,sx=1,sy=1)=>{const c=Math.cos(g),s=Math.sin(g),A=c*sx,B=-s*sy,C=s*sx,D=c*sy;return [A,B,C,D,o2[0]-A*o[0]-B*o[1],o2[1]-C*o[0]-D*o[1]];};
-const cong=(a,b)=>[a[0]+b[0],a[1]+b[1]],tru=(a,b)=>[a[0]-b[0],a[1]-b[1]];
 // mép trái, mép phải của lớp thân theo từng hàng lưới
 function mepAo(l){if(l.ten!=='than')return {};let y0=1e9,y1=-1e9;for(let i=1;i<l.V.length;i+=2){y0=Math.min(y0,l.V[i]);y1=Math.max(y1,l.V[i]);}const m=Array.from({length:Math.round((y1-y0)/6)+1},()=>[1e9,-1e9]);for(let i=0;i<l.V.length;i+=2){const r=m[Math.round((l.V[i+1]-y0)/6)];r[0]=Math.min(r[0],l.V[i]);r[1]=Math.max(r[1],l.V[i]);}return {mep:m,y0};}
 export class NguoiTranh{
@@ -27,10 +21,10 @@ export class NguoiTranh{
     const di=n.wDi,chay=n.wChay,yen=1-di,O=C.goc,D0=this.dung;
     // chậu hông: lên xuống, sang ngang, tính so với dáng đứng trong tranh
     const pel=G('pelvis'),q=chieuP([pel[0]-D0.pelvis[0]*yen,pel[1],pel[2]-D0.pelvis[2]],yh,.25),q0=chieuP([0,D0.pelvis[1],0],yh,.25),tho=Math.sin(this.tg*1.55),tho2=Math.sin(this.tg*1.55-.5);
-    const dh=[(q[0]-q0[0])*.9,(q[1]-q0[1])*.9],H=cong(K.hong,dh);
+    const hoa=o.hoa??0,dh=[(q[0]-q0[0])*.9-16*hoa,(q[1]-q0[1])*.9+34*hoa],H=cong(K.hong,dh);
     // thân: độ ngả lấy từ cột sống của xương, chỉ dùng phần khác với lúc đứng
     const ne=G('neck_01'),v=chieuP([ne[0]-pel[0],ne[1]-pel[1],ne[2]-pel[2]],yh,.2),v0=chieuP([D0.neck_01[0]-D0.pelvis[0],D0.neck_01[1]-D0.pelvis[1],D0.neck_01[2]-D0.pelvis[2]],yh,.2);
-    const nghi=(Math.atan2(v[0],-v[1])-Math.atan2(v0[0],-v0[1]))*(.35+.4*chay)+.025*di+.19*chay,pt=2*Math.PI*n.pha,xoay=Math.cos(pt)*(.05*di+.05*chay*di);
+    const nghi=(Math.atan2(v[0],-v[1])-Math.atan2(v0[0],-v0[1]))*(.35+.4*chay)+.025*di+.19*chay+.46*hoa,pt=2*Math.PI*n.pha,xoay=Math.cos(pt)*(.05*di+.05*chay*di);
     const B=[];B[0]=quanh(K.hong,nghi*.25,H);const lung=[B[0][0]*K.lung[0]+B[0][1]*K.lung[1]+B[0][4],B[0][2]*K.lung[0]+B[0][3]*K.lung[1]+B[0][5]];
     B[1]=quanh(K.lung,nghi,lung,1-xoay*.35,1+.0055*tho);const N=p=>[B[1][0]*p[0]+B[1][1]*p[1]+B[1][4],B[1][2]*p[0]+B[1][3]*p[1]+B[1][5]];
     const dau=N(K.dau),ngoanh=kep(n.nhinY*this.guong,-.6,.6);B[2]=quanh(K.dau,nghi*.35-.012*tho2*yen,dau,1-Math.abs(ngoanh)*.05);
@@ -51,16 +45,11 @@ export class NguoiTranh{
       return {o:Y=>Y<=k1[1]?hx[0]+(k1[0]-hx[0])*kep((Y-hx[1])/Math.max(1,k1[1]-hx[1]),0,1):k1[0]+(a1[0]-k1[0])*kep((Y-k1[1])/Math.max(1,a1[1]-k1[1]),0,1),cang:doan(Q,A,k1,a1,.55,1.5),bchan:bc,d:[[dh[0],dh[1]],tru(k1,Q),tru(a1,A)]};};
     const Cp=chan('p','r'),Ct=chan('t','l');
     const I=[1,0,0,1,0,0],bo={than:[B[0],B[1],B[2],I,I,I,I,I,I],vo:[quanh(K.hong,nghi*.25+.05*Math.sin(pt)*di,H),I,I,I,I,I,I,I,I],tay_p:[I,I,I,Tp.tren,Tp.duoi,Tp.ban,Tp.ru,I,I],tay_t:[I,I,I,Tt.tren,Tt.duoi,Tt.ban,Tt.ru,I,I],chan_p:[I,I,I,I,I,I,I,Cp.cang,Cp.bchan],chan_t:[I,I,I,I,I,I,I,Ct.cang,Ct.bchan]};
-    const [ux,uy]=(o.vt??[0,0]),wx=ux*this.guong,gio=o.gio??.35,hh=Math.max(dt,1e-3),nb=this.t.j.xuong.length;
-    for(const l of this.lop[this.canh]){const M=bo[l.ten],{V0,W,D,E,U,P,mem,chan:c}=l;
+    const [ux,uy]=(o.vt??[0,0]),wx=ux*this.guong,gio=o.gio??.35,hh=Math.max(dt,1e-3),nb=this.t.j.xuong.length,c0={tg:this.tg,wx,uy,bien:1.6*gio+.9*di+1.6*chay,nhip:2.1+1.8*di+3.2*chay,h:hh};
+    for(const l of this.lop[this.canh]){const M=bo[l.ten],{V0,W,P,chan:c}=l;
       for(let i=0;i<l.n;i++){const x=V0[i*2],y=V0[i*2+1];let X=0,Y=0;for(let b=0;b<nb;b++){const w=W[i*nb+b];if(w){const m=M[b];X+=w*(m[0]*x+m[1]*y+m[4]);Y+=w*(m[2]*x+m[3]*y+m[5]);}}
         if(c){const w1=c[i*4],w2=c[i*4+2];if(w1+w2>.01){const f=(L,t)=>{const a=t<1?L.d[0]:L.d[1],b=t<1?L.d[1]:L.d[2],u=t<1?t:t-1;return [a[0]+(b[0]-a[0])*u-dh[0],a[1]+(b[1]-a[1])*u-dh[1]];},a=f(Cp,c[i*4+1]),b=f(Ct,c[i*4+3]);X+=.66*(w1*a[0]+w2*b[0]);Y+=.30*(w1*a[1]+w2*b[1]);}}
-        const s=mem[i];
-        if(s>.004){const o2=i*2;if(l.dau){E[o2]=E[o2+1]=U[o2]=U[o2+1]=0;}else{const vx=(X-D[o2])*.55+wx*.16,vy=(Y-D[o2+1])*.5+uy*.06;E[o2]-=kep(vx,-22,22)*s*.62;E[o2+1]-=kep(vy,-14,14)*s*.45;}
-          const om=tron(17,6.5,s),g=s*(1.6*gio+.9*di+1.6*chay),pha=this.tg*(2.1+1.8*di+3.2*chay)-y*.021+x*.027,fx=g*Math.sin(pha)*om*om*.9+g*Math.sin(pha*1.83+x*.05)*om*om*.35;
-          for(let k=0,m=Math.max(1,Math.round(hh/.0085)),e=hh/m;k<m;k++){U[o2]+=(-om*om*E[o2]-2*.42*om*U[o2]+fx)*e;U[o2+1]+=(-om*om*1.4*E[o2+1]-2*.55*om*U[o2+1])*e;E[o2]+=U[o2]*e;E[o2+1]+=U[o2+1]*e;}
-          E[o2]=kep(E[o2],-46,46);E[o2+1]=kep(E[o2+1],-22,22);D[o2]=X;D[o2+1]=Y;P[o2]=X+E[o2];P[o2+1]=Y+E[o2+1]-Math.abs(E[o2])*.16*s;}
-        else{P[i*2]=X;P[i*2+1]=Y;}}
+        loXo(l,i,X,Y,x,y,c0);}
       if(l.mep){ // tà áo luôn ôm ra ngoài đùi và gối vươn xa nhất: nới từng hàng vải, mép nới nhiều, giữa nới ít
         const nr=l.mep.length,xa=l.xa??=new Float32Array(nr*4),hang=l.hang??=Int32Array.from({length:l.n},(_,i)=>Math.round((V0[i*2+1]-l.y0)/6));xa.fill(0);for(let r=0;r<nr;r++){xa[r*4]=1e9;xa[r*4+1]=-1e9;}
         for(let i=0;i<l.n;i++){const r=hang[i]*4,x=P[i*2];if(x<xa[r])xa[r]=x;if(x>xa[r+1]){xa[r+1]=x;}}
@@ -80,13 +69,13 @@ export class HoaSiTranh{
     this.u=Object.fromEntries(['uM','uK','uT','tT','uC','uB'].map(k=>[k,gl.getUniformLocation(p,k)]));this.kho=new WeakMap();this.anh=new WeakMap();gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);}
   tex(im){let t=this.anh.get(im);const gl=this.gl;if(!t){t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);this.anh.set(im,t);}return t;}
   gpu(l,j){let m=this.kho.get(l);if(m)return m;const gl=this.gl;m={v:gl.createVertexArray(),p:gl.createBuffer()};gl.bindVertexArray(m.v);gl.bindBuffer(gl.ARRAY_BUFFER,m.p);gl.bufferData(gl.ARRAY_BUFFER,l.P,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-    const T=new Float32Array(l.n*2),ox=(l.o%j.cot)*j.o[0],oy=Math.floor(l.o/j.cot)*j.o[1];for(let i=0;i<l.n;i++){T[i*2]=ox+(l.V0[i*2]+j.pad)*j.k;T[i*2+1]=oy+(l.V0[i*2+1]+j.pad)*j.k;}const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,T,gl.STATIC_DRAW);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,0,0);
+    const T=new Float32Array(l.n*2),ox=(l.o%j.cot)*j.o[0],oy=Math.floor(l.o/j.cot)*j.o[1];for(let i=0;i<l.n;i++){T[i*2]=ox+(l.V[i*2]+j.pad)*j.k;T[i*2+1]=oy+(l.V[i*2+1]+j.pad)*j.k;}const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,T,gl.STATIC_DRAW);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,0,0);
     const i=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(l.F),gl.STATIC_DRAW);m.n=l.F.length;gl.bindVertexArray(null);this.kho.set(l,m);return m;}
   // rong, cao: khung px; tiLe: px màn hình trên một px tranh; chan: điểm chân (tỉ lệ khung)
   ve(g,{rong,cao,tiLe,chan=[.5,.84],bong=0,nghieng=-.5,bet=.34,mau=[1,1,1]}){const gl=this.gl,j=g.t.j,u=this.u,c=j.canh[g.canh];if(this.canvas.width!==rong||this.canvas.height!==cao){this.canvas.width=rong;this.canvas.height=cao;}
     gl.viewport(0,0,rong,cao);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(this.p);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.tex(g.t.im));gl.uniform1i(u.tT,0);gl.uniform2f(u.uT,1/j.anh[0],1/j.anh[1]);
     for(const l of g.lop[g.canh]){const m=this.gpu(l,j);gl.bindBuffer(gl.ARRAY_BUFFER,m.p);gl.bufferSubData(gl.ARRAY_BUFFER,0,l.P);}
-    const sx=tiLe/rong*g.guong,sy=tiLe/cao,luot=(B,my,kx)=>{gl.uniform4f(u.uM,sx,sy*my,c.goc[0],c.goc[1]);gl.uniform3f(u.uK,chan[0],chan[1],kx);gl.uniform1f(u.uB,B);for(const l of g.lop[g.canh]){const m=this.gpu(l,j);gl.bindVertexArray(m.v);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0);}};
+    const sx=tiLe/rong*g.guong,sy=tiLe/cao,luot=(B,my,kx)=>{gl.uniform4f(u.uM,sx,sy*my,c.goc[0],c.goc[1]);gl.uniform3f(u.uK,chan[0],chan[1],kx);gl.uniform1f(u.uB,B);for(const l of g.lop[g.canh]){const m=this.gpu(l,j),t=l.toi??1;if(!B)gl.uniform4f(u.uC,mau[0]*t,mau[1]*t,mau[2]*t,1);gl.bindVertexArray(m.v);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0);}};
     gl.uniform4f(u.uC,...mau,1);if(bong>0){gl.disable(gl.BLEND);gl.enable(gl.BLEND);gl.blendEquation(gl.MAX);luot(bong,bet,nghieng*tiLe/rong);gl.blendEquation(gl.FUNC_ADD);}
     luot(0,1,0);gl.bindVertexArray(null);return this.canvas;}
 }

@@ -13,25 +13,26 @@ import {HoaSi} from './hoa-si.js';
 import {taiHinh} from './hinh.js';
 import {BO,BO_MAC,SANG} from './mau.js';
 import {NhanVat,DOC,goc,raMet,raO} from './nhan-vat.js';
-import {CO,PX,HoaSiTranh,NguoiTranh,taiTranh} from './tranh.js';
+import {CO,PX,HoaSiTranh,taiTranh} from './tranh.js';
+import {DienVien,napDienVien} from './dien-vien.js';
 import {HIEN,MoiTruong,VET,VetKiem,chieu} from './moi-truong.js';
 export const CAP=['pham','khi','truc','dan'];
 // Một hình tượng = tệp dữ liệu + bảng màu + ảnh mặt. Thêm nhân vật mới là thêm một dòng ở đây.
 export const HINH={pham:{cap:'pham',bo:BO.pham},khi:{cap:'khi',bo:BO.khi},truc:{cap:'truc',bo:BO.truc},dan:{cap:'dan',bo:BO.dan},'mac-khi':{cap:'khi',bo:BO_MAC,mat:'mat-mac.webp'},
   // tranh gốc của game, cử động bằng bộ xương 'truc'
-  thanh:{cap:'truc',bo:BO.truc,tranh:'thanh',xuong:'truc'},'thanh-tu':{cap:'truc',bo:BO.truc,tranh:'thanh-tu',xuong:'truc'}};
+  thanh:{cap:'truc',bo:BO.truc,tranh:{di:'thanh',chay:'thanh-chay'},xuong:'truc'},'thanh-tu':{cap:'truc',bo:BO.truc,tranh:{di:'thanh-tu',chay:'thanh-tu-chay'},xuong:'truc'}};
 const TROI={day:[1,.99,.95],dawn:[1.02,.93,.86],dusk:[1.0,.86,.74],night:[.50,.60,.80]};
 const nhinNguoi={pham:0,khi:1.5,truc:2.6,dan:3.6};
 export async function taoCanh(canvas,o={}){
   const ctx=canvas.getContext('2d',{alpha:false}),hs=new HoaSi(),kho={},ve={};
   const anh={},tMat={},tMat2={};const layMat=async f=>{if(!anh[f]){const m=new Image();m.src=new URL('../du-lieu/'+f,import.meta.url).href;await m.decode();anh[f]=m;tMat[f]=hs.tex(m);}return f;};
   const hst=new HoaSiTranh();
-  const nap=async c=>{if(kho[c])return;if(HINH[c].tranh){const [h,t]=await Promise.all([taiHinh(new URL('../du-lieu/'+HINH[c].xuong,import.meta.url).href),taiTranh(new URL('../tranh/'+HINH[c].tranh,import.meta.url).href)]);h.tranh=t;kho[c]=h;return;}const f=await layMat(HINH[c].mat??'mat.webp');ve[c]={...HINH[c].bo,mat:tMat[f],f};kho[c]=await taiHinh(new URL('../du-lieu/'+c,import.meta.url).href);};
+  const nap=async c=>{if(kho[c])return;if(HINH[c].tranh){kho[c]=await napDienVien(HINH[c]);return;}const f=await layMat(HINH[c].mat??'mat.webp');ve[c]={...HINH[c].bo,mat:tMat[f],f};kho[c]=await taiHinh(new URL('../du-lieu/'+c,import.meta.url).href);};
   const st={cap:o.cap??'khi',phase:o.phase??'day',weather:o.weather??'clear',zoom:o.zoom??1.3,zoomDich:o.zoom??1.3,cu:!!o.cu,bon:false,styleCu:o.styleCu??0,rong:1,cao:1,dpr:1,tg:0,ho:null};
   const di=(x,z)=>{const p=raO(nv.x,nv.z),q=raO(x,z),r=move(p,q.x-p.x,q.y-p.y);return raMet(r);};
   const diTuDo=nvat=>(x,z)=>{const p=raO(nvat.x,nvat.z),q=raO(x,z),r=move(p,q.x-p.x,q.y-p.y);return raMet(r);};
   await nap(st.cap);
-  const bat=raMet({x:o.x??8.4,y:o.y??11.6});let nv,vet;const tao=(c,x,z,yaw)=>{const n=new NhanVat(HINH[c].cap,kho[c].j.clip,{x,z,yaw,co:kho[c].tranh?CO:1});n.ma=c;if(kho[c].tranh)n.nt=new NguoiTranh(kho[c].tranh,kho[c]);n.di=diTuDo(n);n.gocZ=(k,t)=>kho[c].gocZ(k,t);n.vet=new VetKiem();return n;};
+  const bat=raMet({x:o.x??8.4,y:o.y??11.6});let nv,vet;const tao=(c,x,z,yaw)=>{const n=new NhanVat(HINH[c].cap,kho[c].j.clip,{x,z,yaw,co:kho[c].tranh?CO:1});n.ma=c;if(kho[c].tranh)n.nt=new DienVien(kho[c].tranh,kho[c],n.clip.chay.moc.v*CO*n.dai('chay'));n.di=diTuDo(n);n.gocZ=(k,t)=>kho[c].gocZ(k,t);n.vet=new VetKiem();return n;};
   nv=tao(st.cap,bat.x,bat.z,o.yaw??.6);let bon=[];
   const mt=new MoiTruong({x:bat.x,z:bat.z});
   const cu={x:0,y:0,facing:{x:1,y:1},gait:0,phase:0,mode:'idle',truoc:null};
@@ -65,7 +66,7 @@ export async function taoCanh(canvas,o={}){
     const dt=Math.min(.05,Math.max(0,st.tg-(n.tve??st.tg)));n.tve=st.tg;const p=chieu(n.x,0,n.z),c=n.pc??p;n.pc=p;const w=skies[st.weather].wind;
     n.nt.buoc(n,dt||1/60,{gio:.25+w*.5,vt:[(p.x-c.x)/PX,(p.y-c.y)/PX]});const z=st.zoomDich,ss=z>3?1:1.5,tiLe=PX*z*st.dpr*ss,rong=Math.ceil(600*tiLe),cao=Math.ceil(620*tiLe),s=SANG[st.phase],bc=phases[st.phase].shadow;
     const L=localLightAt(p,vat,st.phase),m=TROI[st.phase].map((v,i)=>v+L*[.42,.26,.08][i]);
-    const cv=hst.ve(n.nt,{rong,cao,tiLe,chan:[.5,.80],bong:Math.min(.40,bc*1.05),nghieng:Math.max(-.46,s.huong[0]*.8),bet:.30,mau:m}),u=1/(z*st.dpr*ss);ctx.imageSmoothingQuality='high';ctx.drawImage(cv,-rong*u*.5,-cao*u*.80,rong*u,cao*u);
+    const u=1/(z*st.dpr*ss);ctx.imageSmoothingQuality='high';n.nt.ve(ctx,hst,{rong,cao,tiLe,chan:[.5,.80],bong:Math.min(.40,bc*1.05),nghieng:Math.max(-.46,s.huong[0]*.8),bet:.30,mau:m},cv=>ctx.drawImage(cv,-rong*u*.5,-cao*u*.80,rong*u,cao*u));
   }
   function veNguoi(n){
     if(n.nt)return veTranh(n);
