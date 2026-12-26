@@ -11,6 +11,8 @@ vec3 skin(vec3 q,float w){vec4 h=vec4(q,w);vec3 r=vec3(0);
 const VS_BONG=VS_CHUNG+`uniform mat4 uL;void main(){gl_Position=uL*vec4(skin(p,1.),1.);}`;
 const FS_BONG=`#version 300 es
 precision highp float;void main(){}`;
+const FS_DEN=`#version 300 es
+precision mediump float;out vec4 o;void main(){o=vec4(1.);}`;
 const VS=VS_CHUNG+`uniform mat4 uV,uP,uL;out vec3 vN,vR,vW;out vec2 vUV;out vec4 vL;flat out int vM;out float vAO;out float vZ;
 void main(){vec3 w=skin(p,1.);vec3 nn=normalize(skin(n,0.));vec4 v=uV*vec4(w,1.);gl_Position=uP*v;gl_Position.z+=(misc.z-misc.w)*255./4000.*2./5.9;vN=mat3(uV)*nn;vR=p;vW=w;vUV=uv;vL=uL*vec4(w,1.);vM=int(misc.x*255.+.5);vAO=misc.y;vZ=-v.z;}`;
 const FS=`#version 300 es
@@ -58,7 +60,7 @@ void main(){
 const VS2=`#version 300 es
 in vec2 a;out vec2 t;void main(){t=a*.5+.5;gl_Position=vec4(a,0,1);}`;
 const FS_NET=`#version 300 es
-precision highp float;in vec2 t;out vec4 o;uniform sampler2D tC,tN;uniform highp sampler2D tD;uniform vec2 uPx;uniform float uNet,uNep,uRung,uMo,uSo;uniform vec3 uMucNet;
+precision highp float;in vec2 t;out vec4 o;uniform sampler2D tC,tN;uniform highp sampler2D tD;uniform sampler2D tB;uniform float uBong,uNhoe;uniform vec2 uPx;uniform float uNet,uNep,uRung,uMo,uSo;uniform vec3 uMucNet;
 float hs(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
 float vn(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 void main(){
@@ -69,7 +71,7 @@ void main(){
  for(int i=0;i<8;i++){float a=float(i)*.7853982;vec2 d=vec2(cos(a),sin(a));vec4 gg=texture(tN,u+d*R);float zz=texture(tD,u+d*R).r;float ii=floor(gg.a*24.+.5);
   float lt=.55+.45*step(0.,dot(d,vec2(.55,-.75)));
   if(c.a<.5&&ii>0.5)e=max(e,lt);
-  if(c.a>.5&&ii>.5){ed=max(ed,smoothstep(uMo,uMo*2.2,z-zz)*lt);if(ii!=id)ei=max(ei,.62);}}
+  if(c.a>.5&&ii>.5){if(!(id==2.||id==18.||ii==2.||ii==18.))ed=max(ed,smoothstep(uMo,uMo*2.2,z-zz)*lt);if(ii!=id&&!(id==2.||id==18.||ii==2.||ii==18.))ei=max(ei,.62);}}
  float cur=0.;if(c.a>.5){vec2 S=uPx*uNet*1.5;vec4 l=texture(tN,u-vec2(S.x,0)),r=texture(tN,u+vec2(S.x,0)),b=texture(tN,u-vec2(0,S.y)),p=texture(tN,u+vec2(0,S.y));
   float ok=step(.5,l.a*24.)*step(.5,r.a*24.)*step(.5,b.a*24.)*step(.5,p.a*24.)*step(abs(texture(tD,u-vec2(S.x,0)).r-texture(tD,u+vec2(S.x,0)).r),uMo*3.)*step(abs(texture(tD,u-vec2(0,S.y)).r-texture(tD,u+vec2(0,S.y)).r),uMo*3.);
   cur=((r.x-l.x)+(p.y-b.y))*2.*ok;}
@@ -82,6 +84,7 @@ void main(){
  if(c.a<.5&&e>0.){al=e*.92;col=inkc;}
  col=col/(col*.10+.95);col=pow(clamp(col,0.,1.),vec3(1./2.2));
  o=vec4(col*al,al);
+ if(uBong>0.&&al<.98){float b=0.;for(int i=0;i<12;i++){float a=float(i)*.5236,r=(i%3==0?.35:i%3==1?.7:1.1);b+=texture(tB,t+vec2(cos(a),sin(a))*r*uNhoe*uPx).r;}b=b/12.*uBong*(1.-al);o=vec4(o.rgb+vec3(.035,.05,.075)*b,al+b);}
 }`;
 const lin=h=>[1,3,5].map(i=>Math.pow(parseInt(h.slice(i,i+2),16)/255,2.2));
 const mul=(a,b)=>{const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s;}return o;};
@@ -98,12 +101,13 @@ export class HoaSi{
     this.canvas=canvas??document.createElement('canvas');
     const gl=this.gl=this.canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:true});
     if(!gl)throw new Error('Trình duyệt không hỗ trợ WebGL2');
-    this.pB=this.prog(VS_BONG,FS_BONG);this.pG=this.prog(VS,FS);this.pN=this.prog(VS2,FS_NET);
+    this.pB=this.prog(VS_BONG,FS_BONG);this.pD=this.prog(VS_BONG,FS_DEN);this.pG=this.prog(VS,FS);this.pN=this.prog(VS2,FS_NET);
     this.quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     this.vq=gl.createVertexArray();gl.bindVertexArray(this.vq);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.bindVertexArray(null);
     const s=this.S=1024;this.tS=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.tS);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,s,s);
     for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
     this.fS=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,this.fS);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,this.tS,0);gl.drawBuffers([gl.NONE]);
+    this.kho=new WeakMap();
     this.trang=this.tex(new Uint8Array([233,198,170,255]),1,1);
   }
   prog(v,f){const gl=this.gl,p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(h));gl.attachShader(p,h);}
@@ -111,10 +115,11 @@ export class HoaSi{
   tex(src,w,h){const gl=this.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);if(w)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,src);else{gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,src);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.generateMipmap(gl.TEXTURE_2D);}
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,w?gl.NEAREST:gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);return t;}
   khung(w,h){const gl=this.gl;if(this.w===w&&this.h===h)return;this.w=w;this.h=h;this.canvas.width=w;this.canvas.height=h;
-    for(const t of [this.t0,this.t1,this.tD])if(t)gl.deleteTexture(t);if(this.fG)gl.deleteFramebuffer(this.fG);
+    for(const t of [this.t0,this.t1,this.tD,this.tB])if(t)gl.deleteTexture(t);if(this.fG){gl.deleteFramebuffer(this.fG);gl.deleteFramebuffer(this.fB);}
     const mk=(f,filter)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,1,f,w,h);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,filter);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filter);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t;};
     this.t0=mk(gl.RGBA8,gl.NEAREST);this.t1=mk(gl.RGBA8,gl.NEAREST);this.tD=mk(gl.DEPTH_COMPONENT24,gl.NEAREST);
-    this.fG=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,this.fG);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,this.t0,0);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT1,gl.TEXTURE_2D,this.t1,0);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,this.tD,0);gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1]);}
+    this.fG=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,this.fG);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,this.t0,0);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT1,gl.TEXTURE_2D,this.t1,0);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,this.tD,0);gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1]);
+    this.tB=mk(gl.RGBA8,gl.LINEAR);this.fB=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,this.fB);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,this.tB,0);}
   nap(hinh){ // đưa lưới của một hình tượng lên GPU
     const gl=this.gl,m={};m.vao=gl.createVertexArray();gl.bindVertexArray(m.vao);
     const b=(d,u)=>{const x=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,x);gl.bufferData(gl.ARRAY_BUFFER,d,u);return x;};
@@ -124,10 +129,10 @@ export class HoaSi{
     b(hinh.BI,gl.STATIC_DRAW);gl.enableVertexAttribArray(3);gl.vertexAttribIPointer(3,4,gl.UNSIGNED_BYTE,0,0);
     b(hinh.BW,gl.STATIC_DRAW);gl.enableVertexAttribArray(4);gl.vertexAttribPointer(4,4,gl.UNSIGNED_BYTE,true,0,0);
     b(hinh.MISC,gl.STATIC_DRAW);gl.enableVertexAttribArray(5);gl.vertexAttribPointer(5,4,gl.UNSIGNED_BYTE,true,0,0);
-    const i=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,hinh.I,gl.STATIC_DRAW);m.count=hinh.I.length;gl.bindVertexArray(null);hinh.gpu=m;return m;}
+    const i=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,hinh.I,gl.STATIC_DRAW);m.count=hinh.I.length;gl.bindVertexArray(null);this.kho.set(hinh,m);return m;}
   // v: {rong, cao, tam:[x,y] điểm chân trên khung (px), tiLe px/m, cao do camera (rad), sang:{...}, ve:{...}}
   ve(hinh,v){
-    const gl=this.gl,m=hinh.gpu??this.nap(hinh),{rong:w,cao:h,tiLe,doc=.4}=v,s=v.sang,st=v.ve;this.khung(w,h);
+    const gl=this.gl,m=this.kho.get(hinh)??this.nap(hinh),{rong:w,cao:h,tiLe,doc=.4}=v,s=v.sang,st=v.ve;this.khung(w,h);
     if(hinh.dongDinh){gl.bindBuffer(gl.ARRAY_BUFFER,m.p);gl.bufferSubData(gl.ARRAY_BUFFER,0,hinh.P,0,hinh.soDong*3);gl.bindBuffer(gl.ARRAY_BUFFER,m.n);gl.bufferSubData(gl.ARRAY_BUFFER,0,hinh.N,0,hinh.soDong*3);}
     const sun=s.huong,dl=Math.hypot(...sun),S=sun.map(x=>x/dl);
     const cy=Math.cos(doc),sy=Math.sin(doc); // camera nhìn xuống góc doc
@@ -144,8 +149,10 @@ export class HoaSi{
     gl.uniform1f(u.uNgan,st.ngan);gl.uniform1f(u.uNganMem,st.nganMem??.18);gl.uniform1f(u.uThuyBa,st.thuyBa??0);gl.uniform1f(u.uCu,st.cu??0);gl.uniform1f(u.uMatDo,st.mat?1:0);
     gl.uniform3fv(u.uMat,new Float32Array(hinh.matTam));gl.uniform1f(u.uMatR,hinh.matR);gl.uniform2fv(u.uNhin,v.nhin??[0,0]);
     gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_INT,0);
+    // bóng đổ xuống mặt đất: chiếu lưới theo hướng nắng lên mặt phẳng y=0
+    const D=v.bongDat??0;if(D>0){let a=Sw[0]/Sw[1],b=Sw[2]/Sw[1];{const l=Math.hypot(a,b),k=l>1.05?1.05/l:1;a*=k;b*=k;}gl.disable(gl.DEPTH_TEST);gl.bindFramebuffer(gl.FRAMEBUFFER,this.fB);gl.clearBufferfv(gl.COLOR,0,[0,0,0,0]);gl.useProgram(this.pD.p);gl.uniform4fv(this.pD.u.uB,hinh.B);gl.uniformMatrix4fv(this.pD.u.uL,false,mul(P,mul(V,new Float32Array([1,0,0,0,-a,0,-b,0,0,0,1,0,0,0,0,1]))));gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_INT,0);}
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.disable(gl.DEPTH_TEST);gl.useProgram(this.pN.p);const n=this.pN.u;
-    [this.t0,this.t1,this.tD].forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);});gl.uniform1i(n.tC,0);gl.uniform1i(n.tN,1);gl.uniform1i(n.tD,2);
+    [this.t0,this.t1,this.tD,this.tB].forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);});gl.uniform1i(n.tC,0);gl.uniform1i(n.tN,1);gl.uniform1i(n.tD,2);gl.uniform1i(n.tB,3);gl.uniform1f(n.uBong,D);gl.uniform1f(n.uNhoe,tiLe*.018);
     gl.uniform2f(n.uPx,1/w,1/h);gl.uniform1f(n.uNet,(v.net??1)*tiLe/300);gl.uniform1f(n.uNep,st.nep??1);gl.uniform1f(n.uRung,st.rung??1.2);gl.uniform1f(n.uMo,.035/5.9);gl.uniform1f(n.uSo,v.so??0);gl.uniform3fv(n.uMucNet,lin(st.mucNet??'#1c1a22'));
     gl.bindVertexArray(this.vq);gl.drawArrays(gl.TRIANGLES,0,3);gl.bindVertexArray(null);return this.canvas;
   }

@@ -1,0 +1,82 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {Hinh} from '../lab/nhan-tuong/web/hinh.js';
+import {NhanVat,TINH,raMet,raO} from '../lab/nhan-tuong/web/nhan-vat.js';
+
+const goc=new URL('../lab/nhan-tuong/du-lieu/',import.meta.url),CAP=['pham','khi','truc','dan'],kho={};
+const nap=k=>kho[k]??=(()=>{const b=readFileSync(new URL(k+'.bin',goc));return new Hinh(JSON.parse(readFileSync(new URL(k+'.json',goc),'utf8')),b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength));})();
+const DONG_TAC=['dung','di','chay','thu','kiem','ne','trung','bai','cham','ngoi'];
+const tao=k=>{const h=nap(k),n=new NhanVat(k,h.j.clip);n.gocZ=(c,t)=>h.gocZ(c,t);return {h,n};};
+const dat=(h,n)=>{h.rut=n.rut;h.dat(n.tron(),n.yaw);};
+
+for(const k of [...CAP,'mac-khi'])test('Nhân Tướng: gói dữ liệu '+k+' đủ động tác và hợp lệ',()=>{
+  const h=nap(k);for(const c of DONG_TAC)assert.ok(h.j.clip[c]?.khung>8,c);assert.equal(h.nb,54);
+  for(let i=0;i<h.I.length;i++)assert.ok(h.I[i]<h.j.dinh);
+  h.dat([{clip:'chay',t:.2,w:1}],0);let cao=-9;for(let i=0;i<h.P.length;i++)assert.ok(Number.isFinite(h.P[i]));for(let i=0;i<h.soVai*3;i+=3)cao=Math.max(cao,h.P[i+1]);assert.ok(cao<1.75&&cao>1.2,'áo nằm trong khổ người');
+  assert.ok(h.j.saiSo[0]<.004,'nén vải lệch trung bình dưới 4 mm: '+h.j.saiSo[0]);
+});
+
+test('Nhân Tướng: bàn chân trụ đứng yên trên đất khi đi và chạy',()=>{
+  for(const k of CAP)for(const chay of [false,true]){
+    const {h,n}=tao(k),dt=1/60;for(let i=0;i<120;i++)n.buoc(dt,{x:0,z:1,chay});
+    // theo dõi ức bàn chân phải (khớp ball) trong lúc nó ở thấp nhất: quãng trượt giữa hai khung liên tiếp
+    const vt=[];for(let i=0;i<120;i++){n.buoc(dt,{x:0,z:1,chay});dat(h,n);const p=h.diem(h.ten.ball_r,h.khop[h.ten.ball_r]);vt.push([p[2]+n.z,p[1]]);}
+    const thap=Math.min(...vt.map(v=>v[1])),tru=[];for(let i=1;i<vt.length;i++)if(vt[i][1]<Math.max(thap+.006,.011)&&vt[i-1][1]<Math.max(thap+.006,.011))tru.push(Math.abs(vt[i][0]-vt[i-1][0])/dt);
+    assert.ok(tru.length>10,k+' có pha trụ');tru.sort((a,b)=>a-b);const giua=tru[tru.length>>1];
+    assert.ok(giua<n.v*.12,`${k} ${chay?'chạy':'đi'}: trượt ${giua.toFixed(2)} m/s trên tốc độ ${n.v.toFixed(2)} m/s`);
+  }
+});
+
+test('Nhân Tướng: đầu càng lên cao cảnh giới càng ít nhấp nhô',()=>{
+  const bien=CAP.map(k=>{const {h,n}=tao(k);for(let i=0;i<90;i++)n.buoc(1/60,{x:0,z:1});let a=9,b=-9;for(let i=0;i<80;i++){n.buoc(1/60,{x:0,z:1});dat(h,n);const y=h.khopTG('head')[1];a=Math.min(a,y);b=Math.max(b,y);}return b-a;});
+  for(let i=1;i<4;i++)assert.ok(bien[i]<bien[i-1],'nhấp nhô '+bien.map(v=>(v*100).toFixed(1)+'cm').join(' > '));assert.ok(bien[0]>.045&&bien[3]<.015);
+});
+
+test('Nhân Tướng: chuỗi kiếm nối đoạn, dừng giữa chừng không làm thân nhảy chỗ',()=>{
+  const {h,n}=tao('khi'),dt=1/60;let truoc=null,max=0;const hong=()=>{dat(h,n);const p=h.khopTG('pelvis');return [p[0]+n.x,p[2]+n.z];};
+  let doan=0,trung=0;n.kiem();for(let i=0;i<260;i++){if(i===20||i===50)n.kiem();for(const e of n.buoc(dt,{x:0,z:0}))if(e.loai==='trung')trung++;doan=Math.max(doan,n.viec?.doan??0);const p=hong();if(truoc)max=Math.max(max,Math.hypot(p[0]-truoc[0],p[1]-truoc[1]));truoc=p;}
+  assert.equal(doan,2);assert.equal(trung,3);assert.ok(max<.13,'bước nhảy lớn nhất '+max.toFixed(3)+' m mỗi khung');assert.ok(n.z>.5,'thân tiến theo bước chân');
+  const m=tao('khi').n;m.kiem();for(let i=0;i<120;i++)m.buoc(dt);assert.equal(m.viec,null,'bấm một lần chỉ ra một chiêu');
+});
+
+test('Nhân Tướng: kiếm nằm trong vỏ khi nghỉ, nằm trong tay khi giao chiến',()=>{
+  const {h,n}=tao('khi');for(let i=0;i<30;i++)n.buoc(1/60);dat(h,n);const cach=()=>{const a=h.diem(h.ten.kiem,h.j.vo.nam),b=h.khopTG('hand_r');return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);};
+  assert.ok(cach()>.25);n.kiem();for(let i=0;i<20;i++)n.buoc(1/60);dat(h,n);assert.ok(cach()<.14);
+});
+
+test('Nhân Tướng: vạt áo trái đè phải ở mọi hướng nhìn (không lật gương)',()=>{
+  // dải cổ trên (co_t) chạy từ vai trái người mặc xuống sườn phải: đầu trên x>0, đầu dưới x<0
+  const h=nap('khi'),[,o,n]=h.j.manh.find(m=>m[0]==='co_t');const x=i=>h.P0[(o+i)*3],y=i=>h.P0[(o+i)*3+1];assert.ok(y(n-3)<y(Math.floor(n*.35)));assert.ok(x(n-3)<-.03);assert.ok(x(Math.floor(n*.3))>.02);
+});
+
+test('Nhân Tướng: mỗi cảnh giới có tính nết vận động riêng và đổi trục bản đồ khớp game',()=>{
+  assert.equal(new Set(CAP.map(k=>JSON.stringify(TINH[k]))).size,4);const p={x:8.3,y:11.2},m=raMet(p),q=raO(m.x,m.z);assert.ok(Math.hypot(p.x-q.x,p.y-q.y)<1e-9);
+});
+
+test('Nhân Tướng: tóc và chỉ đỏ không nổ khi quay gắt, dịch chuyển tức thời',()=>{
+  const h=nap('dan');let yaw=0;for(let i=0;i<200;i++){yaw+=i%40<20?.35:-.35;h.dat([{clip:'chay',t:i/60,w:1}],yaw);h.dongSoi(1/60,[i>100?50:0,0],[1,0,0]);}
+  for(const s of h.soi)for(let k=0;k<s.P.length*s.m;k++){const i=(s.o+k)*3;const d=Math.hypot(h.P[i],h.P[i+1]-1.5,h.P[i+2]);assert.ok(d<2.2,'sợi '+s.o+' xa '+d);}
+});
+
+// Tranh biết cử động: không cần trình duyệt, chỉ cần lưới và khớp.
+import {NguoiTranh,CO,PX} from '../lab/nhan-tuong/web/tranh.js';
+import {DOC} from '../lab/nhan-tuong/web/nhan-vat.js';
+const tranh=k=>({j:JSON.parse(readFileSync(new URL('../lab/nhan-tuong/tranh/'+k+'.json',import.meta.url),'utf8'))});
+const nguoiTranh=(k,yaw)=>{const h=(()=>{const b=readFileSync(new URL('truc.bin',goc));return new Hinh(JSON.parse(readFileSync(new URL('truc.json',goc),'utf8')),b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength));})();return {n:new NhanVat('truc',h.j.clip,{yaw,co:CO}),g:new NguoiTranh(tranh(k),h)};};
+const man=n=>[n.x*64/PX,n.z*64*Math.sin(DOC)/PX];
+
+for(const k of ['thanh','thanh-tu'])test('Tranh cử động: '+k+' đứng yên giữ đúng bức tranh gốc',()=>{
+  for(const yaw of [50,130]){const {n,g}=nguoiTranh(k,yaw*Math.PI/180);for(let i=0;i<90;i++){n.buoc(1/60);g.buoc(n,1/60,{gio:0});}
+    for(const l of g.lop[g.canh]){let s=0,m=0;for(let i=0;i<l.n*2;i++){const d=Math.abs(l.P[i]-l.V0[i]);s+=d;m=Math.max(m,d);}assert.ok(s/l.n/2<1.6&&m<7,`${l.ten} lệch trung bình ${(s/l.n/2).toFixed(2)}, lớn nhất ${m.toFixed(1)} px trên tranh cao 460 px`);}}
+});
+
+test('Tranh cử động: ủng trụ không trượt trên đất, đi và chạy, mọi hướng',()=>{
+  for(const yd of [35,50,90,130,-50,-130])for(const chay of [false,true]){
+    const y=yd*Math.PI/180,{n,g}=nguoiTranh('thanh',y),l0={x:Math.sin(y),z:Math.cos(y),chay},dt=1/120;for(let i=0;i<240;i++){n.buoc(dt,l0);g.buoc(n,dt);}
+    const vt=[];for(let i=0;i<160;i++){n.buoc(dt,l0);g.buoc(n,dt);const l=g.lop[g.canh].find(q=>q.ten==='chan_p'),w=man(n),c=g.t.j.canh[g.canh],K=c.khop,m=K.mui_p;let x=0,yy=0,k=0;for(let q=0;q<l.n;q++)if(Math.hypot(l.V0[q*2]-(m[0]+K.cochan_p[0])/2,l.V0[q*2+1]-m[1])<12){x+=l.P[q*2];yy+=l.P[q*2+1];k++;}
+      const G=g.x.G,ib=g.x.ten.ball_r*3;vt.push([w[0]+(x/k-c.goc[0])*g.guong,w[1]+yy/k,G[ib+1]]);}
+    const v=Math.hypot(...man({x:Math.sin(y)*n.v,z:Math.cos(y)*n.v})),tr=[];for(let i=1;i<vt.length;i++)if(vt[i][2]<.011&&vt[i-1][2]<.011)tr.push(Math.hypot(vt[i][0]-vt[i-1][0],vt[i][1]-vt[i-1][1])/dt);
+    tr.sort((a,b)=>a-b);assert.ok(tr.length>8,'có pha trụ '+yd+' '+chay+' '+tr.length);assert.ok(tr[tr.length>>1]<v*.12,`hướng ${yd} ${chay?'chạy':'đi'}: trượt ${(tr[tr.length>>1]/v*100).toFixed(0)}% tốc độ thân`);
+  }
+});

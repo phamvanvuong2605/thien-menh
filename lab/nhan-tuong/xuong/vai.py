@@ -139,6 +139,8 @@ class Vai:
                 k = (min(t[i], t[(i + 1) % 3]), max(t[i], t[(i + 1) % 3])); d.setdefault(k, []).append(t[(i + 2) % 3])
         b = np.array([v for v in d.values() if len(v) == 2], np.int32); E.append(b); L.append(np.linalg.norm(s.V[b[:, 0]] - s.V[b[:, 1]], axis=1) * o.get('no_uon', 1.0)); C.append(np.full(len(b), o.get('uon', 40.)))
         s.E = np.concatenate(E).astype(np.int32); s.L = np.concatenate(L); s.cE = np.concatenate(C)
+        # bắp tay may ôm hơn thân hình khối, để vai không phồng khi buông tay
+        k = np.concatenate([getattr(m, 'co', np.ones(len(m.V))) for m in manh]); s.L = s.L * np.minimum(k[s.E[:, 0]], k[s.E[:, 1]])
         rng = np.random.default_rng(5); p = rng.permutation(len(s.E)); s.E, s.L, s.cE = s.E[p], s.L[p], s.cE[p]
         s.cap = s._nang(manh)
 

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nhân Tướng · Phòng trải nghiệm</title>
+<link rel="stylesheet" href="web/phong.css">
+</head>
+<body>
+<canvas id="canh" tabindex="0" aria-label="Cảnh làng Thanh Vân với nhân vật thế hệ mới"></canvas>
+<header>
+  <h1>Nhân Tướng</h1>
+  <p id="loi"></p>
+</header>
+<aside id="hop-chan-dung"><canvas id="chan-dung" width="400" height="460"></canvas><b id="ten-cap"></b></aside>
+<nav id="cap" aria-label="Chọn cảnh giới"></nav>
+<section id="viec" aria-label="Động tác">
+  <button data-lam="kiem"><kbd>J</kbd>Vận kiếm</button>
+  <button data-lam="ne"><kbd>K</kbd>Né</button>
+  <button data-lam="chay" aria-pressed="false"><kbd>Shift</kbd>Chạy</button>
+  <button data-lam="ngoi"><kbd>M</kbd>Tĩnh tọa</button>
+  <button data-lam="tuongtac"><kbd>E</kbd>Chạm, thi lễ</button>
+  <button data-lam="trung"><kbd>H</kbd>Trúng đòn</button>
+</section>
+<section id="che-do" aria-label="Chế độ xem">
+  <fieldset><legend>Xem</legend><button data-xem="mot">Một mình</button><button data-xem="cu">So với hiện tại</button><button data-xem="khoi">Khối 3D (đã loại)</button></fieldset>
+  <fieldset id="ao"><legend>Trang phục</legend><button data-ao="thanh">Áo du hành</button><button data-ao="thanh-tu">Áo tu hành</button></fieldset>
+  <fieldset><legend>Khoảng cách</legend><button data-zoom="1.3">Trong game</button><button data-zoom="2.4">Gần</button><button data-zoom="4">Cận cảnh</button></fieldset>
+  <fieldset><legend>Ánh sáng</legend><button data-gio="dawn">Sớm</button><button data-gio="day">Ngày</button><button data-gio="dusk">Chiều</button><button data-gio="night">Đêm</button></fieldset>
+</section>
+<footer id="chi-dan">WASD hoặc phím mũi tên để đi. Bấm vào mặt đất để đi tới đó.</footer>
+<p id="tai" role="status">Đang mời nhân vật bước vào làng…</p>
+<script type="module" src="web/phong.js"></script>
+</body>
+</html>

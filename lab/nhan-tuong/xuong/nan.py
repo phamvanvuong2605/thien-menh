@@ -31,4 +31,7 @@ def nan(B, c, ten, out, che=True, co=64):
 
 
 if __name__ == '__main__':
-    B = Nguoi(); c = sys.argv[1]; nan(B, c, (sys.argv[2] if len(sys.argv) > 2 else ','.join(dt.TAT)).split(','), '../du-lieu/' + (sys.argv[3] if len(sys.argv) > 3 else c), che=len(sys.argv) <= 3)
+    # nan.py <cảnh giới> [động tác,...|-] [tên tệp ra] [người: thanh|mac]
+    from nguoi import CONG_THUC
+    a = sys.argv[1:] + ['-'] * 4; c = a[0]; ng = 'thanh' if a[3] == '-' else a[3]; B = Nguoi(**CONG_THUC[ng]); ten = list(dt.TAT) if a[1] == '-' else a[1].split(',')
+    nan(B, c, ten, '../du-lieu/' + ((c if ng == 'thanh' else ng + '-' + c) if a[2] == '-' else a[2]), che=a[2] == '-')

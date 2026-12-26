@@ -25,7 +25,7 @@ export class Hinh{
     const nb=this.nb,Q=this.Q,q=[0,0,0,1],acc=new Float32Array(nb*4),tr=[0,0,0];let W=0;if(this.K)this.cof.fill(0);
     for(const d of ds){if(d.w<=0)continue;const s=this.mau(d.clip,d.t),R=this.r(d.clip),T=this.tt(d.clip);W+=d.w;
       for(let i=0;i<nb;i++){nlerp(q,R,(s.a*nb+i)*4,R,(s.b*nb+i)*4,s.f);const o=i*4,sg=(acc[o]*q[0]+acc[o+1]*q[1]+acc[o+2]*q[2]+acc[o+3]*q[3])<0?-d.w:d.w;for(let k=0;k<4;k++)acc[o+k]+=q[k]*sg;}
-      for(let k=0;k<3;k++)tr[k]+=d.w*(T[s.a*3+k]*(1-s.f)+T[s.b*3+k]*s.f)/8000;
+      for(let k=0;k<3;k++)tr[k]+=d.w*(T[s.a*3+k]*(1-s.f)+T[s.b*3+k]*s.f)/8000;if(d.dz)tr[2]+=d.w*d.dz;
       if(this.K){const C=this.c(d.clip);for(let k=0;k<this.K;k++)this.cof[k]+=d.w*(C[s.a*this.K+k]*(1-s.f)+C[s.b*this.K+k]*s.f);}}
     for(let i=0;i<nb;i++){const o=i*4,l=1/(Math.hypot(acc[o],acc[o+1],acc[o+2],acc[o+3])||1);for(let k=0;k<4;k++)Q[o+k]=acc[o+k]*l;}
     if(sua)sua(this);
@@ -38,12 +38,19 @@ export class Hinh{
   c(k){return (this._c??={})[k]??=this.g('C_'+k);}
   dungKhop(root){const {Q,G,khop}=this,cha=this.j.cha;for(let i=0;i<this.nb;i++){const p=cha[i];if(p<0){G.set(root,i*3);continue;}const o=p*4,d=[khop[i][0]-khop[p][0],khop[i][1]-khop[p][1],khop[i][2]-khop[p][2]],r=this.xoay(Q,o,d);for(let k=0;k<3;k++)G[i*3+k]=G[p*3+k]+r[k];}}
   xoay(Q,o,v){const x=Q[o],y=Q[o+1],z=Q[o+2],w=Q[o+3],tx=2*(y*v[2]-z*v[1]),ty=2*(z*v[0]-x*v[2]),tz=2*(x*v[1]-y*v[0]);return [v[0]+w*tx+y*tz-z*ty,v[1]+w*ty+z*tx-x*tz,v[2]+w*tz+x*ty-y*tx];}
-  ma(yaw){const cy=Math.cos(yaw),sy=Math.sin(yaw),{B,Q,G,khop}=this;this.yaw=yaw;
+  // độ dời của gốc theo hướng trước mặt trong một động tác, tính từ khung đầu
+  gocZ(clip,t){const s=this.mau(clip,t),T=this.tt(clip);return (T[s.a*3+2]*(1-s.f)+T[s.b*3+2]*s.f-T[2])/8000;}
+  // quay đầu (và một phần cổ, ngực) theo hướng nhìn
+  quayDau(y,x=0){const f=(k,a,b)=>{const o=this.ten[k]*4,Q=this.Q,sy=Math.sin(a/2),cy=Math.cos(a/2),q=[Q[o],Q[o+1],Q[o+2],Q[o+3]];Q[o]=cy*q[0]+sy*q[2];Q[o+1]=cy*q[1]+sy*q[3];Q[o+2]=cy*q[2]-sy*q[0];Q[o+3]=cy*q[3]-sy*q[1];};if(Math.abs(y)<.002)return;f('head',y);f('neck_01',y*.6);f('spine_03',y*.16);}
+  ma(yaw){const cy=Math.cos(yaw),sy=Math.sin(yaw),{B,Q,G,khop}=this;this.yaw=yaw;const [np,nr]=this.nghieng??[0,0],cp=Math.cos(np),sp=Math.sin(np),cr=Math.cos(nr),sr=Math.sin(nr);
     for(let i=0;i<this.nb;i++){const o=i*4,h=khop[i],c=[this.xoay(Q,o,[1,0,0]),this.xoay(Q,o,[0,1,0]),this.xoay(Q,o,[0,0,1])],r=this.xoay(Q,o,h),t=[G[i*3]-r[0],G[i*3+1]-r[1],G[i*3+2]-r[2]];
-      const f=(a)=>[cy*a[0]+sy*a[2],a[1],-sy*a[0]+cy*a[2]],a=f(c[0]),b=f(c[1]),d=f(c[2]),e=f(t);for(let k=0;k<3;k++){B[i*12+k*4]=a[k];B[i*12+k*4+1]=b[k];B[i*12+k*4+2]=d[k];B[i*12+k*4+3]=e[k];}}
+      const f=v=>{const x=cr*v[0]-sr*v[1],y1=sr*v[0]+cr*v[1],y=cp*y1-sp*v[2],z=sp*y1+cp*v[2];return [cy*x+sy*z,y,-sy*x+cy*z];},a=f(c[0]),b=f(c[1]),d=f(c[2]),e=f(t);for(let k=0;k<3;k++){B[i*12+k*4]=a[k];B[i*12+k*4+1]=b[k];B[i*12+k*4+2]=d[k];B[i*12+k*4+3]=e[k];}}
   }
   // Kiếm: rut=1 nằm trong tay, rut=0 nằm ở chỗ mang (lưng hoặc hông).
-  traKiem(){const v=this.j.vo,k=this.ten.kiem;if(!v||k===undefined||this.rut>=1)return;const {Q,G,khop}=this,o=v.x*4,a=[Q[o],Q[o+1],Q[o+2],Q[o+3]],b=v.q;
+  // Vỏ kiếm mượn xương Root: đi theo hông, ngả ngang khi ngồi (vo = góc nâng đuôi vỏ, radian).
+  traKiem(){const v=this.j.vo,k=this.ten.kiem;if(!v||k===undefined)return;const {Q,G,khop}=this,o=v.x*4,p0q=[Q[o],Q[o+1],Q[o+2],Q[o+3]],sn=Math.sin((this.vo??0)/2),cs=Math.cos((this.vo??0)/2),a=[p0q[3]*sn+p0q[0]*cs,p0q[1]*cs+p0q[2]*sn,p0q[2]*cs-p0q[1]*sn,p0q[3]*cs-p0q[0]*sn],b=v.q;
+    {const h=khop[v.x],d=this.xoay(Q,o,[v.p[0]-h[0],v.p[1]-h[1],v.p[2]-h[2]]);for(let i=0;i<4;i++)Q[i]=a[i];const e=this.xoay(Q,0,[v.p[0]-khop[0][0],v.p[1]-khop[0][1],v.p[2]-khop[0][2]]);for(let i=0;i<3;i++)G[i]=G[v.x*3+i]+d[i]-e[i];}
+    if(this.rut>=1)return;
     const q=[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
     const h=khop[v.x],d=this.xoay(Q,o,[v.p[0]-h[0],v.p[1]-h[1],v.p[2]-h[2]]),p=[0,1,2].map(i=>G[v.x*3+i]+d[i]),r=this.rut,K=k*4;
     const nam=v.nam,hk=khop[k],e=[nam[0]-hk[0],nam[1]-hk[1],nam[2]-hk[2]],c0=this.xoay(Q,K,e),p0=[0,1,2].map(i=>G[k*3+i]+c0[i]);
@@ -56,17 +63,17 @@ export class Hinh{
     if(!moi&&Math.hypot(vt[0]-this.vtc[0],vt[1]-this.vtc[1])>1.2)moi=true;this.vtc=[vt[0],vt[1]];
     const W=(b,q)=>{const p=this.diem(b,q);p[0]+=vt[0];p[2]+=vt[1];return p;},hd=tn.head,c0=[(this.matTam[0][0]+this.matTam[1][0])/2,this.matTam[0][1]+.028,this.matTam[0][2]-.092];
     const khoi=[[W(hd,c0),W(hd,[c0[0],c0[1]-.045,c0[2]+.012]),.099],[W(tn.neck_01,[kh[tn.neck_01][0],kh[tn.neck_01][1]+.05,kh[tn.neck_01][2]]),W(tn.spine_03,[0,kh[tn.neck_01][1]-.05,kh[tn.neck_01][2]-.01]),.074],
-      [W(tn.clavicle_l,[.135,kh[tn.upperarm_l][1]-.015,kh[tn.upperarm_l][2]]),W(tn.clavicle_r,[-.135,kh[tn.upperarm_l][1]-.015,kh[tn.upperarm_l][2]]),.078],[W(tn.spine_03,[.075,kh[tn.spine_03][1]+.02,.02]),W(tn.spine_03,[-.075,kh[tn.spine_03][1]+.02,.02]),.142],
-      [W(tn.spine_01,[.05,kh[tn.spine_01][1]+.03,.02]),W(tn.spine_01,[-.05,kh[tn.spine_01][1]+.03,.02]),.125]];
+      [W(tn.clavicle_l,[.135,kh[tn.upperarm_l][1]-.015,kh[tn.upperarm_l][2]]),W(tn.clavicle_r,[-.135,kh[tn.upperarm_l][1]-.015,kh[tn.upperarm_l][2]]),.092],[W(tn.spine_03,[.075,kh[tn.spine_03][1]+.02,.02]),W(tn.spine_03,[-.075,kh[tn.spine_03][1]+.02,.02]),.162],
+      [W(tn.spine_01,[.05,kh[tn.spine_01][1]+.03,.02]),W(tn.spine_01,[-.05,kh[tn.spine_01][1]+.03,.02]),.150]];
     const chan=['l','r'].map(s=>[W(tn['thigh_'+s],kh[tn['thigh_'+s]]),W(tn['calf_'+s],kh[tn['calf_'+s]]),.142]).concat(['l','r'].map(s=>[W(tn['calf_'+s],kh[tn['calf_'+s]]),W(tn['foot_'+s],kh[tn['foot_'+s]]),.115]));
     const buoc=moi?50:Math.max(1,Math.min(10,Math.round(dt/h))),hh=moi?h:dt/buoc;
-    this.soi.forEach((s,i)=>{const S=this.so[i],n=s.P.length,{x,v,L}=S,toc=S.vai==='toc',g=s.P.map(q=>W(s.x,q)),K=toc?khoi:(s.x===hd?khoi:chan),can=toc?2.6:4.2;
+    this.soi.forEach((s,i)=>{const S=this.so[i],n=s.P.length,{x,v,L}=S,toc=S.vai==='toc',g=s.P.map(q=>W(s.x,q)),K=toc?khoi:(s.x===hd?khoi:chan),can=toc?4.2:4.6;
       if(moi)for(let k=0;k<n;k++){x.set(g[k],k*3);v.fill(0);}
       if(!S.g)S.g=g;const g0=S.g;S.g=g;
       for(let b=0;b<buoc;b++){const u=moi?1:(b+1)/buoc;this.tg+=hh/this.soi.length;
         for(let k=0;k<n;k++){const o=k*3;if(k<2){for(let a=0;a<3;a++)x[o+a]=(moi?g:g0)[k][a]*(1-u)+g[k][a]*u;continue;}
-          const t=k/(n-1),rung=toc?.25:1.1*t,w0=gio[0]+rung*Math.sin(this.tg*5.1+S.ph-k*.55),w1=gio[1]+rung*.5*Math.sin(this.tg*6.3+S.ph*1.7-k*.7),w2=gio[2]+rung*Math.sin(this.tg*4.3+S.ph*.6-k*.5),c=Math.min(1,can*hh*(.4+t));
-          v[o]+=(w0-v[o])*c;v[o+1]+=(w1-v[o+1])*c-9.8*hh;v[o+2]+=(w2-v[o+2])*c;const cu=(toc?.055:.02)*(1-t)*(1-t);
+          const t=k/(n-1),rung=toc?.25:.7*t,w0=gio[0]+rung*Math.sin(this.tg*5.1+S.ph-k*.55),w1=gio[1]+rung*.5*Math.sin(this.tg*6.3+S.ph*1.7-k*.7),w2=gio[2]+rung*Math.sin(this.tg*4.3+S.ph*.6-k*.5),c=Math.min(1,can*hh*(.4+t));
+          v[o]+=(w0-v[o])*c;v[o+1]+=(w1-v[o+1])*c-9.8*hh;v[o+2]+=(w2-v[o+2])*c;const cu=(toc?.085:.02)*(1-t)*(1-t);
           for(let a=0;a<3;a++){const q=x[o+a];x[o+a]+=v[o+a]*hh;x[o+a]+=((g0[k][a]*(1-u)+g[k][a]*u)-x[o+a])*cu;v[o+a]=q;}} // v tạm giữ vị trí cũ
         for(let r=0;r<2;r++)for(let k=1;k<n;k++){const a=k*3-3,c=k*3,dx=x[c]-x[a],dy=x[c+1]-x[a+1],dz=x[c+2]-x[a+2],l=Math.hypot(dx,dy,dz)||1e-6,e=(l-L[k-1])/l,wa=k-1<2?0:.35,wb=k<2?0:1-wa;x[a]+=dx*e*wa;x[a+1]+=dy*e*wa;x[a+2]+=dz*e*wa;x[c]-=dx*e*wb;x[c+1]-=dy*e*wb;x[c+2]-=dz*e*wb;}
         for(const [A,C,R] of K){const bx=C[0]-A[0],by=C[1]-A[1],bz=C[2]-A[2],bb=bx*bx+by*by+bz*bz||1e-9;for(let k=2;k<n;k++){const o=k*3,px=x[o]-A[0],py=x[o+1]-A[1],pz=x[o+2]-A[2],t=Math.max(0,Math.min(1,(px*bx+py*by+pz*bz)/bb)),dx=px-bx*t,dy=py-by*t,dz=pz-bz*t,d=Math.hypot(dx,dy,dz);if(d<R&&d>1e-6){const f=(R-d)/d;x[o]+=dx*f;x[o+1]+=dy*f;x[o+2]+=dz*f;}}}

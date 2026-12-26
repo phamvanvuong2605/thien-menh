@@ -52,11 +52,11 @@ def di(c):
 
 
 CHAY = {'pham': dict(T=.64, v=3.3, cui=16, bob=.045, cao=.20, s=.36, ha=.085), 'khi': dict(T=.66, v=4.1, cui=13, bob=.040, cao=.22, s=.33, ha=.09),
-        'truc': dict(T=.74, v=4.8, cui=10, bob=.030, cao=.19, s=.30, ha=.10), 'dan': dict(T=.96, v=5.6, cui=6, bob=.016, cao=.13, s=.27, ha=.09)}
+        'truc': dict(T=.74, v=4.8, cui=10, bob=.030, cao=.19, s=.30, ha=.10), 'dan': dict(T=.84, v=5.2, cui=6, bob=.020, cao=.13, s=.27, ha=.09)}
 
 
 def chay(c):
-    k = dict(KHI[c]); g = CHAY[c]; n = int(round(g['T'] * FPS)); s = g['s']; S0 = min(g['v'] * g['T'] * s, .86); out = []
+    k = dict(KHI[c]); g = CHAY[c]; n = int(round(g['T'] * FPS)); TT = n / FPS; s = min(g['s'], .86 / (g['v'] * TT)); S0 = g['v'] * TT * s; out = []   # chân chỉ với được 0,86 m: chạy nhanh hơn thì chạm đất ngắn hơn, phần dư là pha bay
     k.update(got=2, rong=k['rong'] * .7)
     for i in range(n):
         ph = i / n; q = C(2 * PI * ph)

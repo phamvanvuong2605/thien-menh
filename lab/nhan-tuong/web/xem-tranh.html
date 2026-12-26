@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Bàn xem tranh</title><style>body{margin:0;background:#7c8570}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import {taiHinh} from './hinh.js';import {NhanVat} from './nhan-vat.js';import {CO,taiTranh,NguoiTranh,HoaSiTranh} from './tranh.js';
+const q=new URLSearchParams(location.search),yaws=(q.get('y')??'50').split(',').map(Number),che=q.get('che')??'dung',N=+(q.get('n')??8),W=+(q.get('w')??260),H=+(q.get('h')??500),s=+(q.get('s')??1),cap=q.get('cap')??'truc';
+try{const c=document.getElementById('c');c.width=W*N;c.height=H*yaws.length;const x=c.getContext('2d');x.fillStyle='#7c8570';x.fillRect(0,0,c.width,c.height);const t=await taiTranh('../tranh/'+(q.get('t')??'thanh')),hs=new HoaSiTranh();
+yaws.forEach((yd,r)=>{});for(let r=0;r<yaws.length;r++){const h=await taiHinh('../du-lieu/'+cap),y=yaws[r]*Math.PI/180,n=new NhanVat(cap,h.j.clip,{yaw:y,co:CO}),g=new NguoiTranh(t,h),l=che==='dung'?{x:0,z:0}:{x:Math.sin(y),z:Math.cos(y),chay:che==='chay'};
+ const b=()=>{const a=[n.x,n.z];n.buoc(1/60,l);g.buoc(n,1/60,{vt:[(n.x-a[0])*64/.2087,(n.z-a[1])*64*.535/.2087]});};for(let i=0;i<110;i++)b();const buoc=che==='dung'?20:Math.round((che==='chay'?h.j.clip.chay.khung:h.j.clip.di.khung)*2/N);
+ for(let i=0;i<N;i++){const cv=hs.ve(g,{rong:W*2,cao:H*2,tiLe:s*2,bong:.35});x.drawImage(cv,W*i,H*r,W,H);for(let k=0;k<buoc;k++)b();}}
+document.title='xong';}catch(e){document.title='loi '+e.message;console.error(e);}
+</script>

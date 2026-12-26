@@ -15,8 +15,19 @@ NAM = [('macrodetails/asian-male-young', 1),
        ('mouth/mouth-scale-horiz-decr', .25), ('neck/neck-scale-horiz-decr', .25), ('neck/measure-neck-height-incr', .25)]
 
 
+# Mặc Vũ: cùng xưởng, khác công thức. Mặt thon, mắt dài, vai nhỏ.
+NU = [('macrodetails/asian-female-young', 1),
+      ('macrodetails/height/female-young-averagemuscle-averageweight-maxheight', .35),
+      ('macrodetails/proportions/female-young-averagemuscle-averageweight-idealproportions', .6),
+      ('hands/*-hand-scale-incr', .35), ('head/head-oval', .6), ('head/head-scale-horiz-decr', .25), ('head/head-fat-decr', .35), ('chin/chin-width-decr', .6), ('chin/chin-triangle', .45),
+      ('cheek/*-cheek-bones-incr', .25), ('eyes/*-eye-scale-incr', 1.0), ('eyes/*-eye-corner2-up', .6), ('eyes/*-eye-corner1-down', .2), ('nose/nose-scale-horiz-decr', .55), ('nose/nose-hump-decr', .4),
+      ('mouth/mouth-scale-horiz-decr', .3), ('neck/neck-scale-horiz-decr', .3), ('neck/measure-neck-height-incr', .3)]
+CONG_THUC = {'thanh': dict(recipe=NAM), 'mac': dict(recipe=NU, cao=1.67, than_gon=.04, chan_dai=1.05, dang_tay=8)}
+
+
 class Nguoi:
-    def __init__(self, recipe=NAM, dau=1.11, cao=1.76, chan_dai=1.055, than_gon=.11):
+    def __init__(self, recipe=NAM, dau=1.11, cao=1.76, chan_dai=1.055, than_gon=.15, dang_tay=5):
+        self.dang_tay = dang_tay
         from luoi import Gan
         v, vt, faces, fuv, groups = than.shaped(recipe)
         # chân dài hơn, thân gọn hơn: tỉ lệ dáng đứng thanh mà vẫn là người thật

@@ -81,4 +81,5 @@ def ve(B, out, n=1024, nu=False):
 
 
 if __name__ == '__main__':
-    ve(Nguoi(), '../du-lieu/mat.webp')
+    from nguoi import CONG_THUC
+    k = sys.argv[1] if len(sys.argv) > 1 else 'thanh'; ve(Nguoi(**CONG_THUC[k]), '../du-lieu/mat%s.webp' % ('' if k == 'thanh' else '-' + k), nu=k == 'mac')

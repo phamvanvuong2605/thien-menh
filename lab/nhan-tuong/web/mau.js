@@ -7,6 +7,8 @@ export const BO={
   truc:{mau:bo({3:'#d3d9d1',4:'#f4eee0',5:'#aeb4b2',6:'#2f3f49',7:'#34363c',13:'#4c6470'}),muc:'#22343f',ngan:.26,nganMem:.24,cu:0,nep:.75,rung:.9,thuyBa:.7},
   dan:{mau:bo({3:'#e6d9bd',4:'#f3e9d2',5:'#b9ab92',6:'#5b4a3c',7:'#4a4440',13:'#cdbd9b',2:'#2b2531',9:'#6f4b2e'}),muc:'#4a4038',ngan:.05,nganMem:.10,cu:0,nep:.55,rung:.5},
 };
+// Mặc Vũ: người mặc mực. Áo đen thâm, lót đỏ gạch, chỉ đỏ như mọi người đi con đường này.
+export const BO_MAC={...BO.khi,mau:bo({0:'#efcfb4',3:'#4a4e59',4:'#a5472f',5:'#33353d',6:'#8c3a28',7:'#26262b',13:'#24262e'}),muc:'#15171d',mucNet:'#0e0e12'};
 export const SANG={
   day:{huong:[-.55,.72,.55],nang:[1.05,.98,.84],troi:[.50,.56,.60],dat:[.34,.33,.27],vien:.5},
   dawn:{huong:[-.75,.42,.5],nang:[1.12,.86,.64],troi:[.44,.50,.60],dat:[.33,.30,.28],vien:.7},

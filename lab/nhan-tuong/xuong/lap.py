@@ -1,20 +1,20 @@
 """Ráp một hình tượng hoàn chỉnh theo cảnh giới: thân, đầu, tay, áo, vạt, đai, tóc, giày, đồ mang."""
 import numpy as np
 import ao, toc, do_mang
-from luoi import compact, smooth, normals, ss, edges, tris, Gan
+from luoi import compact, smooth, normals, ss, edges, tris, Gan, vuot_bien
 
 MAT = dict(da=0, mat=1, toc=2, ao=3, lot=4, quan=5, dai=6, giay=7, chi=8, go=9, thep=10, non=11, khoac=12, vai=13, day=14, dong=15, vo=16, mi=17)
 
 # Bốn chặng. Con số là số đo may mặc (m), không phải chỉ số sức mạnh.
 CHANG = {
-    'pham': dict(ten='Phàm Nhân', phong=.026, dai_tay=.80, r_vai=.066, r_khuyu=.058, r_tay=.062, tri=.012, det=.15,
+    'pham': dict(ten='Phàm Nhân', phong=.026, dai_tay=.80, r_vai=.060, r_khuyu=.058, r_tay=.062, tri=.012, det=.15,
                  gau=.62, xoe=.075, nep=.004, nv=22, hot=.0, dai_ao=.0, quan=.030, toc='bui', chan_dat=True, dai_dai=.050, kiem='go', mang='lung', vo=False, nai=True, dai_buong=[(.03, .20, .014)], khi=1.0, uon=22.),
-    'khi': dict(ten='Luyện Khí', phong=.024, dai_tay=.98, r_vai=.064, r_khuyu=.060, r_tay=.082, tri=.03, det=.5,
+    'khi': dict(ten='Luyện Khí', phong=.024, dai_tay=.98, r_vai=.058, r_khuyu=.060, r_tay=.082, tri=.03, det=.5,
                 gau=.33, xoe=.115, nep=.005, nv=30, hot=.03, quan=.024, toc='duoi', chan_dat=False, dai_dai=.066, kiem='thep', mang='hong', vo=True, nai=False, dai_buong=[(.055, .34, .017), (.075, .27, .017)], khi=2.0, uon=35.),
-    'truc': dict(ten='Trúc Cơ', phong=.022, dai_tay=1.0, r_vai=.064, r_khuyu=.072, r_tay=.125, tri=.07, det=.95,
-                 gau=.11, xoe=.15, nep=.006, nv=36, hot=.045, quan=.02, toc='xoa', chan_dat=False, dai_dai=.082, kiem='thep', mang='hong', vo=True, nai=False, dai_buong=[(.0, .58, .024), (.045, .50, .020)], khi=2.6, uon=50.),
-    'dan': dict(ten='Kim Đan', phong=.030, dai_tay=1.03, r_vai=.068, r_khuyu=.084, r_tay=.155, tri=.10, det=1.25,
-                gau=.055, xoe=.19, nep=.006, nv=38, hot=.05, quan=.02, toc='tha', chan_dat=True, dai_dai=.050, kiem='go', mang='hong', vo=False, nai=False, dai_buong=[(.045, .40, .013)], khi=3.4, uon=70.),
+    'truc': dict(ten='Trúc Cơ', phong=.022, dai_tay=1.0, r_vai=.058, r_khuyu=.072, r_tay=.125, tri=.07, det=.95,
+                 gau=.11, xoe=.15, nep=.006, nv=36, hot=.045, quan=.02, toc='xoa', chan_dat=False, dai_dai=.082, kiem='thep', mang='hong', vo=True, nai=False, dai_buong=[(.0, .58, .024), (.045, .50, .020)], khi=1.9, uon=50.),
+    'dan': dict(ten='Kim Đan', phong=.030, dai_tay=1.03, r_vai=.062, r_khuyu=.084, r_tay=.155, tri=.10, det=1.25,
+                gau=.055, xoe=.19, nep=.006, nv=38, hot=.05, quan=.02, toc='tha', chan_dat=True, dai_dai=.050, kiem='go', mang='hong', vo=False, nai=False, dai_buong=[(.045, .40, .013)], khi=1.7, uon=60.),
 }
 
 
@@ -53,7 +53,7 @@ def than_the(B, o):
         ef, eu = B.faces[f'helper-{s}-eye']; V, F, vi = compact(B.v, ef)
         uvm = np.zeros((len(B.v), 2)); uvm[ef.ravel()] = B.vt[eu.ravel()]
         out.append(Manh('mat_' + s, V, F, mot(B, len(V), 'head'), 'mat', uvm[vi]))
-        for q in (1, 2):
+        for q in (2,):
             V, F, vi = compact(B.v, B.faces[f'helper-{s}-eyelashes-{q}'][0]); out.append(Manh(f'mi_{s}{q}', V, F, mot(B, len(V), 'head'), 'mi'))
     # quần và giày từ lưới tất
     tf, _ = B.faces['helper-tights']; C = B.v[tf].mean(1)
@@ -63,7 +63,7 @@ def than_the(B, o):
     puff = o['quan'] * (.35 + .65 * np.exp(-((V[:, 1] - bt - .12) / .16) ** 2)) * ss(bt - .03, bt + .06, V[:, 1]) + .008
     # đáy quần: tránh hai ống chồng nhau
     N[:, 0] = np.where((V[:, 1] > .6 * B.J['thigh_l'][1]) & (N[:, 0] * V[:, 0] < 0), N[:, 0] * .25, N[:, 0])
-    V = V + N * puff[:, None]; V = smooth(V, F, 3)
+    V = V + N * puff[:, None]; V = smooth(V, F, 3); V = vuot_bien(V, F)
     out.append(Manh('quan', V, F, B.skin(V), 'quan', np.stack([V[:, 1] / B.waist, np.arctan2(V[:, 0], V[:, 2]) / 6.283 % 1], 1))); out[-1].lui[:] = .030
     if o['chan_dat']:   # chân đất
         V, F, W, uv = cut((C0[:, 1] < bt + .06) & (grp(('foot', 'ball', 'calf'))[f].mean(1) > .5), u); out.append(Manh('chan', V, F, W, 'da', uv)); return out
@@ -152,7 +152,7 @@ def rap(B, chang):
     # áo không theo xoắn của bàn tay: dồn trọng số bàn tay, ngón tay về cẳng tay
     for s in 'lr':
         ks = [i for i, k in enumerate(B.order) if k.endswith('_' + s) and k.startswith(('hand', 'index', 'middle', 'ring', 'pinky', 'thumb'))]; W[:, B.order.index('lowerarm_' + s)] += W[:, ks].sum(1); W[:, ks] = 0
-    M.than = Manh('than_ao', Va, Fa, W, 'ao', None, None, ghim); M.than.xa = np.where(arm > .02, .02 + arm * .05 + g ** 1.5 * (.05 + o['r_tay'] * .9 + o['tri']), .05)
+    M.than = Manh('than_ao', Va, Fa, W, 'ao', None, None, ghim); M.than.co = 1 - .09 * np.clip(ss(.0, .25, arm) * (1 - ss(.0, .35, g)), 0, 1); M.than.xa = np.where(arm > .02, .02 + arm * .05 + g ** 1.5 * (.05 + o['r_tay'] * .9 + o['tri']), .05)
     # cổ chữ V: khoét theo từng điểm ảnh; uv.x âm nghĩa là nằm trong lòng cổ
     n0 = J['neck_01']; yc = n0[1] - .150; h = (Va[:, 1] - yc) / (n0[1] + .005 - yc); co = (abs(Va[:, 0]) - .058 * np.clip(h, -.2, 1.4)) / .05
     g = np.where((Va[:, 2] > n0[2] + .012) & (Va[:, 1] > yc - .03) & (arm < .05), np.clip(co, -1, .2), g)

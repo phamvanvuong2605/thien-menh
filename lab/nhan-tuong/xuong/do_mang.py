@@ -55,8 +55,9 @@ def lam(B, o, Manh, mot):
     O = np.stack([ax, e, np.cross(ax, e)], 1); N = np.stack([d, w, np.cross(d, w)], 1); R = N @ O.T
     from dang import quat
     them['vo'] = dict(x=B.order.index(x), q=np.round(quat(R), 5).tolist(), p=np.round(g, 4).tolist(), nam=np.round(nam, 4).tolist())
+    them['kiem'] = dict(goc=np.round(nam + ax * .16, 4).tolist(), mui=np.round(nam + ax * (.058 + L), 4).tolist())
     if o['vo']:   # vỏ kiếm
-        mv = lambda v, f, u, m, ten: out.append(Manh(ten, v, f, mot(B, len(v), x), m, u)); n = np.cross(d, w)
+        mv = lambda v, f, u, m, ten: out.append(Manh(ten, v, f, mot(B, len(v), 'Root'), m, u)); n = np.cross(d, w)
         def bet(prof, m):
             v, f, u = tien(prof, g, d, w, 12); r = v - g; v = g + r - np.outer(r @ n, n) * .42; return v, f, u
         mv(*bet([(.001, .064), (.028, .064), (.029, .10), (.0275, .45), (.025, .84), (.020, .862), (.001, .866)], 12), 'vo', 'vo')

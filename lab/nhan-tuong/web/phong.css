@@ -1,0 +1,21 @@
+@import url('../../../ui/art.css');
+:root{--giay:#f1e7cf;--muc:#13211f;--chu:#c2371f;--mo:#b9b094;--nen:rgba(16,28,26,.78)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#132524;color:var(--giay);font:15px/1.5 "Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;overflow:hidden}
+#canh{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none;cursor:default}
+header{position:fixed;left:20px;top:16px;max-width:min(30rem,46vw);text-shadow:0 1px 6px #0b1514,0 0 2px #0b1514;pointer-events:none}
+h1{margin:0;font:600 1.7rem/1.1 "Noto Serif",serif;letter-spacing:.01em}header p{margin:.45rem 0 0;font-size:.94rem;color:#efe5cc}
+button{font:inherit;color:var(--giay);background:transparent;border:0;cursor:pointer;border-radius:5px;padding:.42rem .7rem;min-height:36px}button:hover{background:#ffffff14}button:focus-visible{outline:2px solid #f0d28c;outline-offset:1px}button[aria-pressed=true]{background:var(--giay);color:var(--muc)}
+kbd{font:600 .72rem/1 ui-monospace,Consolas,monospace;border:1px solid #ffffff4d;border-radius:3px;padding:.14rem .3rem;margin-right:.42rem;color:var(--mo)}button[aria-pressed=true] kbd{color:#4c4a3d;border-color:#0004}
+#hop-chan-dung{position:fixed;right:18px;top:16px;width:178px;text-align:center;background:linear-gradient(#8f9a80,#6f7b66);border:1px solid #e9dcb866;border-radius:4px;overflow:hidden}#chan-dung{display:block;width:100%;height:auto}#hop-chan-dung b{position:absolute;left:0;right:0;bottom:0;padding:1.4rem 0 .35rem;font:600 1rem "Noto Serif",serif;background:linear-gradient(transparent,#101c1ad9)}
+/* Bốn chặng đọc bằng ngấn mực: mực trên tà áo rút dần xuống gấu. */
+#cap{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);display:flex;gap:8px}#cap button{position:relative;width:148px;padding:.5rem .4rem .5rem;border-radius:4px;border:1px solid #f1e7cf40;background:var(--nen);text-align:left;padding-left:44px;line-height:1.2;font-size:.95rem}#cap button i{position:absolute;left:8px;top:7px;bottom:7px;width:26px;border-radius:2px;border-bottom:3px solid var(--chu)}#cap button small{display:block;color:var(--mo);font-size:.74rem}#cap button[aria-pressed=true]{border-color:var(--giay);background:#22352fee;color:var(--giay)}
+#viec{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;background:var(--nen);border-radius:6px;padding:4px;white-space:nowrap}
+#che-do{position:fixed;left:16px;bottom:16px;display:flex;flex-direction:column;gap:6px}#che-do fieldset{margin:0;border:0;padding:3px 4px;background:var(--nen);border-radius:6px;display:flex;align-items:center}#che-do legend{float:left;width:88px;padding:0 0 0 .5rem;color:var(--mo);font-size:.84rem}#che-do button{padding:.25rem .55rem;min-height:30px;font-size:.88rem}
+#chi-dan{position:fixed;right:18px;bottom:20px;max-width:19rem;font-size:.84rem;color:#e8dfc6;text-align:right;text-shadow:0 1px 5px #0b1514}
+#tai{position:fixed;inset:0;margin:0;display:grid;place-items:center;background:#132524;font:500 1.15rem "Noto Serif",serif;transition:opacity .5s}#tai.xong{opacity:0;pointer-events:none}
+body.trong header,body.trong nav,body.trong section,body.trong footer,body.trong aside{display:none!important}
+@media(max-width:1180px){#che-do{bottom:134px}#chi-dan{display:none}}
+@media(max-width:760px){header{max-width:58vw;left:12px;top:10px}header p{font-size:.82rem}h1{font-size:1.3rem}#hop-chan-dung{width:112px;right:10px;top:10px}#hop-chan-dung b{font-size:.85rem}#cap{left:8px;right:8px;transform:none;bottom:104px;gap:5px}#cap button{width:auto;flex:1;padding:.35rem .3rem .35rem 24px;font-size:.78rem}#cap button i{left:5px;width:13px}#cap small{display:none!important}#viec{left:8px;right:8px;transform:none;flex-wrap:wrap;justify-content:center}#viec kbd{display:none}#viec button{padding:.35rem .6rem;font-size:.86rem}#che-do{left:8px;bottom:158px;gap:4px}#che-do legend{display:none}#che-do button{padding:.2rem .45rem;font-size:.78rem}}
+
+body.tranh #hop-chan-dung,body.tranh #viec button:not([data-lam=chay]){display:none}#cap button{width:158px}
+body.tranh #cap,body:not(.tranh) #ao{display:none}

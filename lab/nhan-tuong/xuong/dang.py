@@ -85,7 +85,7 @@ class Xuong:
             a, e, w = J['upperarm_' + sd], J['lowerarm_' + sd], J['hand_' + sd]
             t = dict(tay[sd]); A = T[I['upperarm_' + sd]]
             if 'goc' in t:       # góc khớp: vung tới, dang ngang, gập khuỷu, khép cẳng tay (độ)
-                th, al, ep, kh = [v * D for v in t['goc']]; yw = Ry(np.arctan2(Rc[0, 2], Rc[2, 2]))
+                th, al, ep, kh = [v * D for v in t['goc']]; al += getattr(s.B, 'dang_tay', 5) * D; yw = Ry(np.arctan2(Rc[0, 2], Rc[2, 2]))
                 l1, l2 = np.linalg.norm(e - a), np.linalg.norm(w - e)
                 d1 = yw @ np.array([sg * np.sin(al), -np.cos(th) * np.cos(al), np.sin(th) * np.cos(al)])
                 d2 = yw @ np.array([-sg * np.sin(kh), -np.cos(th + ep) * np.cos(kh), np.sin(th + ep) * np.cos(kh)])
