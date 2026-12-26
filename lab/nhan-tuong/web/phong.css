@@ -17,5 +17,5 @@ body.trong header,body.trong nav,body.trong section,body.trong footer,body.trong
 @media(max-width:1180px){#che-do{bottom:134px}#chi-dan{display:none}}
 @media(max-width:760px){header{max-width:58vw;left:12px;top:10px}header p{font-size:.82rem}h1{font-size:1.3rem}#hop-chan-dung{width:112px;right:10px;top:10px}#hop-chan-dung b{font-size:.85rem}#cap{left:8px;right:8px;transform:none;bottom:104px;gap:5px}#cap button{width:auto;flex:1;padding:.35rem .3rem .35rem 24px;font-size:.78rem}#cap button i{left:5px;width:13px}#cap small{display:none!important}#viec{left:8px;right:8px;transform:none;flex-wrap:wrap;justify-content:center}#viec kbd{display:none}#viec button{padding:.35rem .6rem;font-size:.86rem}#che-do{left:8px;bottom:158px;gap:4px}#che-do legend{display:none}#che-do button{padding:.2rem .45rem;font-size:.78rem}}
 
-body.tranh #hop-chan-dung,body.tranh #viec button:not([data-lam=chay]){display:none}#cap button{width:158px}
+body.tranh #hop-chan-dung,body.tranh #viec [data-lam=ngoi],body.tranh #viec [data-lam=tuongtac]{display:none}#cap button{width:158px}
 body.tranh #cap,body:not(.tranh) #ao{display:none}

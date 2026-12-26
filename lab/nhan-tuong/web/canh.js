@@ -14,13 +14,13 @@ import {taiHinh} from './hinh.js';
 import {BO,BO_MAC,SANG} from './mau.js';
 import {NhanVat,DOC,goc,raMet,raO} from './nhan-vat.js';
 import {CO,PX,HoaSiTranh,taiTranh} from './tranh.js';
-import {DienVien,napDienVien} from './dien-vien.js';
+import {DienVien,clipTranh,napDienVien} from './dien-vien.js';
 import {HIEN,MoiTruong,VET,VetKiem,chieu} from './moi-truong.js';
 export const CAP=['pham','khi','truc','dan'];
 // Một hình tượng = tệp dữ liệu + bảng màu + ảnh mặt. Thêm nhân vật mới là thêm một dòng ở đây.
 export const HINH={pham:{cap:'pham',bo:BO.pham},khi:{cap:'khi',bo:BO.khi},truc:{cap:'truc',bo:BO.truc},dan:{cap:'dan',bo:BO.dan},'mac-khi':{cap:'khi',bo:BO_MAC,mat:'mat-mac.webp'},
   // tranh gốc của game, cử động bằng bộ xương 'truc'
-  thanh:{cap:'truc',bo:BO.truc,tranh:{di:'thanh',chay:'thanh-chay'},xuong:'truc'},'thanh-tu':{cap:'truc',bo:BO.truc,tranh:{di:'thanh-tu',chay:'thanh-tu-chay'},xuong:'truc'}};
+  thanh:{cap:'truc',bo:BO.truc,tranh:{di:'thanh',chay:'thanh-chay',the:'thanh-the'},xuong:'truc'},'thanh-tu':{cap:'truc',bo:BO.truc,tranh:{di:'thanh-tu',chay:'thanh-tu-chay',the:'thanh-tu-the'},xuong:'truc'}};
 const TROI={day:[1,.99,.95],dawn:[1.02,.93,.86],dusk:[1.0,.86,.74],night:[.50,.60,.80]};
 const nhinNguoi={pham:0,khi:1.5,truc:2.6,dan:3.6};
 export async function taoCanh(canvas,o={}){
@@ -32,7 +32,7 @@ export async function taoCanh(canvas,o={}){
   const di=(x,z)=>{const p=raO(nv.x,nv.z),q=raO(x,z),r=move(p,q.x-p.x,q.y-p.y);return raMet(r);};
   const diTuDo=nvat=>(x,z)=>{const p=raO(nvat.x,nvat.z),q=raO(x,z),r=move(p,q.x-p.x,q.y-p.y);return raMet(r);};
   await nap(st.cap);
-  const bat=raMet({x:o.x??8.4,y:o.y??11.6});let nv,vet;const tao=(c,x,z,yaw)=>{const n=new NhanVat(HINH[c].cap,kho[c].j.clip,{x,z,yaw,co:kho[c].tranh?CO:1});n.ma=c;if(kho[c].tranh)n.nt=new DienVien(kho[c].tranh,kho[c],n.clip.chay.moc.v*CO*n.dai('chay'));n.di=diTuDo(n);n.gocZ=(k,t)=>kho[c].gocZ(k,t);n.vet=new VetKiem();return n;};
+  const bat=raMet({x:o.x??8.4,y:o.y??11.6});let nv,vet;const tao=(c,x,z,yaw)=>{const n=new NhanVat(HINH[c].cap,kho[c].tranh?clipTranh(kho[c],kho[c].tranh):kho[c].j.clip,{x,z,yaw,co:kho[c].tranh?CO:1});n.ma=c;if(kho[c].tranh)n.nt=new DienVien(kho[c].tranh,kho[c],n.clip.chay.moc.v*CO*n.dai('chay'));n.di=diTuDo(n);n.gocZ=n.nt?.the?null:(k,t)=>kho[c].gocZ(k,t);n.vet=new VetKiem();return n;};
   nv=tao(st.cap,bat.x,bat.z,o.yaw??.6);let bon=[];
   const mt=new MoiTruong({x:bat.x,z:bat.z});
   const cu={x:0,y:0,facing:{x:1,y:1},gait:0,phase:0,mode:'idle',truoc:null};

@@ -36,15 +36,20 @@ def mat_na(dg, sh, mo=1.1):
 
 
 def dap(im, vung, nguon, toi=.78, tu=None):
-    """Đắp vải vào vùng trống: ghép ô từ chính mảng vải nguồn, chọn ô khớp mép."""
-    H, W = vung.shape; can_ = vung > 0; co = (nguon > 0) & ~can_; ra = im[..., :3].astype(np.float32).copy(); P, B = 22, 8; tu = im if tu is None else tu; ngu = cv2.erode((nguon > 0).astype(np.uint8), np.ones((3, 3), np.uint8)); N = [(j, i) for j in range(0, H - P, 2) for i in range(0, W - P, 2) if ngu[j:j + P, i:i + P].mean() > .93]
-    if not N: return im
-    ys, xs = np.where(can_)
+    """Đắp vải vào vùng trống: ghép ô từ chính mảng vải nguồn, chọn ô khớp mép (so khớp có mặt nạ, đủ nhanh cho cả bộ thế)."""
+    H, W = vung.shape; can_ = vung > 0; co = (nguon > 0) & ~can_; ra = im[..., :3].astype(np.float32).copy(); P, B = 22, 8; tu = (im if tu is None else tu)[..., :3].astype(np.float32); ngu = cv2.erode((nguon > 0).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32)
+    if not can_.any(): return im
+    ok = cv2.boxFilter(ngu, -1, (P, P), anchor=(0, 0), borderType=cv2.BORDER_CONSTANT)[:H - P + 1, :W - P + 1] > .93
+    if not ok.any(): return im
+    yy, xx = np.mgrid[:H - P + 1, :W - P + 1]; ys, xs = np.where(can_)
     for j in range(ys.min() - B, ys.max() + 1, P - B):
         for i in range(xs.min() - B, xs.max() + 1, P - B):
             j_, i_ = min(max(j, 0), H - P), min(max(i, 0), W - P)
             if not can_[j_:j_ + P, i_:i_ + P].any(): continue
-            c = co[j_:j_ + P, i_:i_ + P]; t = ra[j_:j_ + P, i_:i_ + P]; d = [(((tu[a:a + P, b:b + P, :3].astype(np.float32) - t) ** 2).sum(2) * c).sum() / max(1, c.sum()) + .5 * (abs(b - i_) + abs(a - j_)) for a, b in N]; a, b = N[int(np.argmin(d))]; q = tu[a:a + P, b:b + P, :3].astype(np.float32)
+            c = co[j_:j_ + P, i_:i_ + P]; t = ra[j_:j_ + P, i_:i_ + P]; y0, y1, x0, x1 = max(0, j_ - 150), min(H, j_ + P + 150), max(0, i_ - 150), min(W, i_ + P + 150)
+            if not ok[y0:y1 - P + 1, x0:x1 - P + 1].any(): y0, y1, x0, x1 = 0, H, 0, W
+            m = np.repeat(c[..., None].astype(np.float32), 3, 2); d = cv2.matchTemplate(tu[y0:y1, x0:x1], t.copy(), cv2.TM_SQDIFF, mask=m) / c.sum() if c.sum() > 4 else np.zeros((y1 - y0 - P + 1, x1 - x0 - P + 1), np.float32)
+            d = d + .5 * (np.abs(xx[y0:y1 - P + 1, x0:x1 - P + 1] - i_) + np.abs(yy[y0:y1 - P + 1, x0:x1 - P + 1] - j_)); d[~ok[y0:y1 - P + 1, x0:x1 - P + 1]] = 1e9; a, b = np.unravel_index(int(np.argmin(d)), d.shape); a += y0; b += x0; q = tu[a:a + P, b:b + P]
             g = np.minimum(np.minimum(np.arange(P) + 1, B), B) / B; al = np.where(c, np.where(can_[j_:j_ + P, i_:i_ + P], np.minimum(g[:, None], g[None]), 0), 1)[..., None]; ra[j_:j_ + P, i_:i_ + P] = t * (1 - al) + q * al; co[j_:j_ + P, i_:i_ + P] = True
     o = im.copy(); a = cv2.GaussianBlur(vung.astype(np.float32) / 255, (0, 0), 1.2)[..., None]; o[..., :3] = (o[..., :3] * (1 - a) + (ra * toi).clip(0, 255) * a); o[..., 3] = np.maximum(o[..., 3], cv2.GaussianBlur(vung, (0, 0), 1.0)); return o
 
@@ -103,4 +108,4 @@ def lam(ten, bo='motion'):
 
 
 if __name__ == '__main__':
-    A = lam(*(sys.argv[1:] or ['thanh-chay'])); r = Image.new('RGB', (A.shape[1], A.shape[0]), (170, 120, 120)); i = Image.fromarray(A); r.paste(i, (0, 0), i); r.resize((A.shape[1] * 2 // 3, A.shape[0] * 2 // 3)).save('/tmp/claude-0/s/567623727091/scratchpad/shots/lop.png')
+    lam(*(sys.argv[1:] or ['thanh-chay']))

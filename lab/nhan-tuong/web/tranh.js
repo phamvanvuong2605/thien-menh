@@ -21,10 +21,10 @@ export class NguoiTranh{
     const di=n.wDi,chay=n.wChay,yen=1-di,O=C.goc,D0=this.dung;
     // chậu hông: lên xuống, sang ngang, tính so với dáng đứng trong tranh
     const pel=G('pelvis'),q=chieuP([pel[0]-D0.pelvis[0]*yen,pel[1],pel[2]-D0.pelvis[2]],yh,.25),q0=chieuP([0,D0.pelvis[1],0],yh,.25),tho=Math.sin(this.tg*1.55),tho2=Math.sin(this.tg*1.55-.5);
-    const hoa=o.hoa??0,dh=[(q[0]-q0[0])*.9-16*hoa,(q[1]-q0[1])*.9+34*hoa],H=cong(K.hong,dh);
+    const hoa=o.hoa??0,tr=o.tran??0,ra=o.ra??0,dh=[(q[0]-q0[0])*.9-16*hoa+26*ra,(q[1]-q0[1])*.9+34*hoa+88*tr],H=cong(K.hong,dh);
     // thân: độ ngả lấy từ cột sống của xương, chỉ dùng phần khác với lúc đứng
     const ne=G('neck_01'),v=chieuP([ne[0]-pel[0],ne[1]-pel[1],ne[2]-pel[2]],yh,.2),v0=chieuP([D0.neck_01[0]-D0.pelvis[0],D0.neck_01[1]-D0.pelvis[1],D0.neck_01[2]-D0.pelvis[2]],yh,.2);
-    const nghi=(Math.atan2(v[0],-v[1])-Math.atan2(v0[0],-v0[1]))*(.35+.4*chay)+.025*di+.19*chay+.46*hoa,pt=2*Math.PI*n.pha,xoay=Math.cos(pt)*(.05*di+.05*chay*di);
+    const nghi=(Math.atan2(v[0],-v[1])-Math.atan2(v0[0],-v0[1]))*(.35+.4*chay)+.025*di+.19*chay+.46*hoa+.16*tr+.045*ra,pt=2*Math.PI*n.pha,xoay=Math.cos(pt)*(.05*di+.05*chay*di);
     const B=[];B[0]=quanh(K.hong,nghi*.25,H);const lung=[B[0][0]*K.lung[0]+B[0][1]*K.lung[1]+B[0][4],B[0][2]*K.lung[0]+B[0][3]*K.lung[1]+B[0][5]];
     B[1]=quanh(K.lung,nghi,lung,1-xoay*.35,1+.0055*tho);const N=p=>[B[1][0]*p[0]+B[1][1]*p[1]+B[1][4],B[1][2]*p[0]+B[1][3]*p[1]+B[1][5]];
     const dau=N(K.dau),ngoanh=kep(n.nhinY*this.guong,-.6,.6);B[2]=quanh(K.dau,nghi*.35-.012*tho2*yen,dau,1-Math.abs(ngoanh)*.05);
@@ -63,19 +63,35 @@ const VS=`#version 300 es
 in vec2 p;in vec2 t;uniform vec4 uM;uniform vec3 uK;uniform vec2 uT;out vec2 v;out float vy;void main(){v=t*uT;vec2 q=p-uM.zw;vy=q.y;q=vec2(q.x*uM.x+q.y*uK.z,q.y*uM.y);gl_Position=vec4(uK.x*2.-1.+q.x*2.,1.-uK.y*2.-q.y*2.,0,1);}`;
 const FS=`#version 300 es
 precision mediump float;in vec2 v;in float vy;out vec4 o;uniform sampler2D tT;uniform vec4 uC;uniform float uB;void main(){vec4 c=texture(tT,v);if(uB>0.){float a=c.a*uB*(1.-smoothstep(-330.,-60.,-(-vy))*0.);o=vec4(vec3(.05,.075,.09)*a,a);return;}o=vec4(c.rgb*uC.rgb,c.a)*uC.a;}`;
+// Vệt kiếm: nét bút lông khô kéo theo mũi kiếm. Sợi bút chạy dọc nét, mực cạn dần về đuôi, mép ngoài bắt sáng.
+const VV=`#version 300 es
+in vec4 a;uniform vec4 uM;uniform vec2 uK;out vec2 v;void main(){v=a.zw;vec2 q=a.xy*uM.xy;gl_Position=vec4(uK.x*2.-1.+q.x*2.,1.-uK.y*2.-q.y*2.,0,1);}`;
+const FV=`#version 300 es
+precision highp float;in vec2 v;out vec4 o;uniform vec3 uT;uniform vec3 uC;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){float s=v.x,f=v.y,t=uT.x,g=uT.y*90.;float soi=.55*n(vec2(s*2.6+g,f*34.))+.45*n(vec2(s*5.+g*2.,f*78.));
+ float can=mix(.34,.80,pow(1.-s,1.2))+.5*t;float muc=smoothstep(can-.10,can+.16,soi+.20*f);
+ float than=pow(f,1.5)*.62+.05,mep=smoothstep(.915,.965,f+.02*(soi-.5))*(1.-smoothstep(.985,1.,f))*mix(.35,1.,smoothstep(.25,.6,soi));
+ float a=(than*muc+mep*.72*smoothstep(.05,.75,s))*smoothstep(0.,.20,s)*pow(1.-t,1.7)*smoothstep(0.,.08,f);
+ vec3 c=mix(vec3(.62,.75,.68),vec3(.98,.98,.93),clamp(mep*.9+pow(f,2.5)*.55*muc,0.,1.))*uC;o=vec4(c*a,a)*uT.z;}`;
 export class HoaSiTranh{
   constructor(){const c=this.canvas=document.createElement('canvas'),gl=this.gl=c.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:true,preserveDrawingBuffer:true});if(!gl)throw new Error('Trình duyệt không hỗ trợ WebGL2');
     const p=this.p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(h));gl.attachShader(p,h);}gl.bindAttribLocation(p,0,'p');gl.bindAttribLocation(p,1,'t');gl.linkProgram(p);gl.useProgram(p);
     this.u=Object.fromEntries(['uM','uK','uT','tT','uC','uB'].map(k=>[k,gl.getUniformLocation(p,k)]));this.kho=new WeakMap();this.anh=new WeakMap();gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);}
+  // Vẽ riêng vệt kiếm lên khung trong suốt; trả null khi không có vệt
+  veVet(g,{rong,cao,tiLe,chan=[.5,.84],mau=[1,1,1],vet=1}){const l=g.luoiVet?.();if(!l)return null;const gl=this.gl;
+    if(!this.pv){const p=this.pv=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,VV],[gl.FRAGMENT_SHADER,FV]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(h));gl.attachShader(p,h);}gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);this.uv=Object.fromEntries(['uM','uK','uT','uC'].map(k=>[k,gl.getUniformLocation(p,k)]));this.vv=gl.createVertexArray();this.bv=gl.createBuffer();gl.bindVertexArray(this.vv);gl.bindBuffer(gl.ARRAY_BUFFER,this.bv);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,4,gl.FLOAT,false,0,0);}
+    if(this.canvas.width!==rong||this.canvas.height!==cao){this.canvas.width=rong;this.canvas.height=cao;}gl.viewport(0,0,rong,cao);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(this.pv);gl.bindVertexArray(this.vv);gl.bindBuffer(gl.ARRAY_BUFFER,this.bv);gl.bufferData(gl.ARRAY_BUFFER,l.o,gl.DYNAMIC_DRAW);
+    gl.uniform4f(this.uv.uM,tiLe/rong*g.guong,tiLe/cao,0,0);gl.uniform2f(this.uv.uK,...chan);gl.uniform3f(this.uv.uT,Math.min(1,l.tuoi),l.hat,vet);gl.uniform3f(this.uv.uC,...mau.map(v=>Math.min(1,v*1.05)));gl.drawArrays(gl.TRIANGLE_STRIP,0,l.n);gl.bindVertexArray(null);return this.canvas;}
   tex(im){let t=this.anh.get(im);const gl=this.gl;if(!t){t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);this.anh.set(im,t);}return t;}
   gpu(l,j){let m=this.kho.get(l);if(m)return m;const gl=this.gl;m={v:gl.createVertexArray(),p:gl.createBuffer()};gl.bindVertexArray(m.v);gl.bindBuffer(gl.ARRAY_BUFFER,m.p);gl.bufferData(gl.ARRAY_BUFFER,l.P,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
     const T=new Float32Array(l.n*2),ox=(l.o%j.cot)*j.o[0],oy=Math.floor(l.o/j.cot)*j.o[1];for(let i=0;i<l.n;i++){T[i*2]=ox+(l.V[i*2]+j.pad)*j.k;T[i*2+1]=oy+(l.V[i*2+1]+j.pad)*j.k;}const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,T,gl.STATIC_DRAW);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,0,0);
     const i=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,i);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(l.F),gl.STATIC_DRAW);m.n=l.F.length;gl.bindVertexArray(null);this.kho.set(l,m);return m;}
   // rong, cao: khung px; tiLe: px màn hình trên một px tranh; chan: điểm chân (tỉ lệ khung)
-  ve(g,{rong,cao,tiLe,chan=[.5,.84],bong=0,nghieng=-.5,bet=.34,mau=[1,1,1]}){const gl=this.gl,j=g.t.j,u=this.u,c=j.canh[g.canh];if(this.canvas.width!==rong||this.canvas.height!==cao){this.canvas.width=rong;this.canvas.height=cao;}
+  ve(g,{rong,cao,tiLe,chan=[.5,.84],bong=0,nghieng=-.5,bet=.34,mau=[1,1,1],canh=g.canh}){const gl=this.gl,j=g.t.j,u=this.u,c=j.canh[canh];if(this.canvas.width!==rong||this.canvas.height!==cao){this.canvas.width=rong;this.canvas.height=cao;}
     gl.viewport(0,0,rong,cao);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(this.p);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.tex(g.t.im));gl.uniform1i(u.tT,0);gl.uniform2f(u.uT,1/j.anh[0],1/j.anh[1]);
-    for(const l of g.lop[g.canh]){const m=this.gpu(l,j);gl.bindBuffer(gl.ARRAY_BUFFER,m.p);gl.bufferSubData(gl.ARRAY_BUFFER,0,l.P);}
-    const sx=tiLe/rong*g.guong,sy=tiLe/cao,luot=(B,my,kx)=>{gl.uniform4f(u.uM,sx,sy*my,c.goc[0],c.goc[1]);gl.uniform3f(u.uK,chan[0],chan[1],kx);gl.uniform1f(u.uB,B);for(const l of g.lop[g.canh]){const m=this.gpu(l,j),t=l.toi??1;if(!B)gl.uniform4f(u.uC,mau[0]*t,mau[1]*t,mau[2]*t,1);gl.bindVertexArray(m.v);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0);}};
+    for(const l of g.lop[canh]){const m=this.gpu(l,j);gl.bindBuffer(gl.ARRAY_BUFFER,m.p);gl.bufferSubData(gl.ARRAY_BUFFER,0,l.P);}
+    const sx=tiLe/rong*g.guong,sy=tiLe/cao,luot=(B,my,kx)=>{gl.uniform4f(u.uM,sx,sy*my,c.goc[0],c.goc[1]);gl.uniform3f(u.uK,chan[0],chan[1],kx);gl.uniform1f(u.uB,B);for(const l of g.lop[canh]){const m=this.gpu(l,j),t=l.toi??1;if(!B)gl.uniform4f(u.uC,mau[0]*t,mau[1]*t,mau[2]*t,1);gl.bindVertexArray(m.v);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0);}};
     gl.uniform4f(u.uC,...mau,1);if(bong>0){gl.disable(gl.BLEND);gl.enable(gl.BLEND);gl.blendEquation(gl.MAX);luot(bong,bet,nghieng*tiLe/rong);gl.blendEquation(gl.FUNC_ADD);}
     luot(0,1,0);gl.bindVertexArray(null);return this.canvas;}
 }

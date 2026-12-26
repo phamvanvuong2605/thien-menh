@@ -1,10 +1,10 @@
 <!doctype html><meta charset="utf-8"><title>Bàn xem tranh</title><style>body{margin:0;background:#7c8570}canvas{display:block}</style><canvas id="c"></canvas>
 <script type="module">
 // Bàn xem: nhiều khung liên tiếp trên nền trơn. ?cap=thanh&che=dung|di|chay&y=50,130&n=8&f=4 (số khung 1/60 giây giữa hai hình)&truoc=110&js=<lệnh chạy một lần trước khi ghi, có n, b>&moi=<lệnh trước mỗi hình>
-import {NhanVat} from './nhan-vat.js';import {CO,HoaSiTranh} from './tranh.js';import {DienVien,napDienVien} from './dien-vien.js';import {HINH} from './canh.js';
+import {NhanVat} from './nhan-vat.js';import {CO,HoaSiTranh} from './tranh.js';import {DienVien,clipTranh,napDienVien} from './dien-vien.js';import {HINH} from './canh.js';
 const q=new URLSearchParams(location.search),g=(k,d)=>q.get(k)??d,yaws=g('y','50').split(',').map(Number),che=g('che','dung'),N=+g('n',8),W=+g('w',260),H=+g('h',500),s=+g('s',1),cot=+g('cot',N),hang=Math.ceil(N/cot),chan=[+g('cx',.5),+g('cy',.84)];
 try{const c=document.getElementById('c');c.width=W*cot;c.height=H*hang*yaws.length;const x=c.getContext('2d');x.fillStyle='#7c8570';x.fillRect(0,0,c.width,c.height);const D=HINH[g('cap','thanh')],h=await napDienVien(D),hs=new HoaSiTranh();
-for(let r=0;r<yaws.length;r++){const y=yaws[r]*Math.PI/180,n=new NhanVat(D.cap,h.j.clip,{yaw:y,co:CO}),dv=new DienVien(h.tranh,h,n.clip.chay.moc.v*CO*n.dai('chay')),l=che==='dung'?{x:0,z:0}:{x:Math.sin(y),z:Math.cos(y),chay:che==='chay'};n.gocZ=(k,t)=>h.gocZ(k,t);
+for(let r=0;r<yaws.length;r++){const y=yaws[r]*Math.PI/180,n=new NhanVat(D.cap,clipTranh(h,h.tranh),{yaw:y,co:CO}),dv=new DienVien(h.tranh,h,n.clip.chay.moc.v*CO*n.dai('chay')),l=che==='dung'?{x:0,z:0}:{x:Math.sin(y),z:Math.cos(y),chay:che==='chay'};
  const X=()=>[n.x*64/.2087,n.z*64*.535/.2087],b=(k=1,L=l)=>{for(let i=0;i<k;i++){const a=X();n.buoc(1/60,L);const e=X();dv.buoc(n,1/60,{gio:.35,vt:[e[0]-a[0],e[1]-a[1]]});}};b(+g('truoc',110));new Function('n','b','dv',g('js',''))(n,b,dv);const moi=new Function('n','b','dv','i',g('moi',''));
  const f=+g('f',che==='dung'?20:che==='chay'?4:8);
  for(let i=0;i<N;i++){moi(n,b,dv,i);const px=W*(i%cot),py=H*(r*hang+Math.floor(i/cot));x.save();x.beginPath();x.rect(px,py,W,H);x.clip();

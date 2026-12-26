@@ -19,7 +19,7 @@ Bốn chặng Phàm Nhân, Luyện Khí, Trúc Cơ, Kim Đan bằng khối 3D c�
 ## Mở phòng thí nghiệm
 
 ```bash
-node tools/serve.js
+node lab/nhan-tuong/xuong/may-chu.mjs 4311
 ```
 
 Mở `/lab/nhan-tuong/index.html` trên máy chủ cục bộ. WASD để đi, giữ Shift để chạy, bấm vào mặt đất để đi tới.

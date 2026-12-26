@@ -80,3 +80,41 @@ test('Tranh cử động: ủng trụ không trượt trên đất, đi và ch�
     tr.sort((a,b)=>a-b);assert.ok(tr.length>8,'có pha trụ '+yd+' '+chay+' '+tr.length);assert.ok(tr[tr.length>>1]<v*.12,`hướng ${yd} ${chay?'chạy':'đi'}: trượt ${(tr[tr.length>>1]/v*100).toFixed(0)}% tốc độ thân`);
   }
 });
+
+// Diễn viên đủ ba bộ tranh: đi đứng, chạy, vận kiếm.
+import {DienVien,clipTranh} from '../lab/nhan-tuong/web/dien-vien.js';
+import {TRU,banChan} from '../lab/nhan-tuong/web/chay.js';
+const dienVien=(k,yaw)=>{const b=readFileSync(new URL('truc.bin',goc)),h=new Hinh(JSON.parse(readFileSync(new URL('truc.json',goc),'utf8')),b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)),kho={di:tranh(k),chay:tranh(k+'-chay'),the:tranh(k+'-the')},n=new NhanVat('truc',clipTranh(h,kho),{yaw,co:CO}),d=new DienVien(kho,h,n.clip.chay.moc.v*CO*n.dai('chay'));
+  return {n,d,buoc(l={x:0,z:0},dt=1/60){const a=man(n),e=n.buoc(dt,l),c=man(n);d.buoc(n,dt,{gio:.35,vt:[c[0]-a[0],c[1]-a[1]]});return e;}};};
+
+test('Tranh cử động: chạy có lúc chân ghim đất, có lúc cả người rời đất',()=>{
+  let bay=0;for(let i=0;i<100;i++)if(banChan(i/100,740,[60,70])[3]+banChan((i/100+.5)%1,740,[60,70])[3]===0)bay++;assert.ok(bay>25&&bay<60,'pha bay '+bay+'%');
+  for(const yd of [40,90,140,-90]){const y=yd*Math.PI/180,{n,d,buoc}=dienVien('thanh',y),l={x:Math.sin(y),z:Math.cos(y),chay:true},dt=1/120;for(let i=0;i<300;i++)buoc(l,dt);assert.equal(d.nay,d.chay,'đang dùng tranh chạy');
+    const vt=[];for(let i=0;i<160;i++){buoc(l,dt);const q=d.chay.lop[d.chay.canh].find(o=>o.ten==='cang_t'),m=q.khop.c,w=man(n);let x=0,yy=0,k=0;for(let j=0;j<q.n;j++)if(Math.hypot(q.V0[j*2]-m[0],q.V0[j*2+1]-m[1])<20){x+=q.P[j*2];yy+=q.P[j*2+1];k++;}assert.ok(k>0,'có điểm lưới ở mũi ủng');vt.push([w[0]+x/k*d.guong,w[1]+yy/k,n.pha]);}
+    const v=Math.hypot(...man({x:Math.sin(y)*n.v,z:Math.cos(y)*n.v})),tr=[];for(let i=1;i<vt.length;i++)if(vt[i][2]<TRU*.9&&vt[i-1][2]<vt[i][2]&&vt[i-1][2]>TRU*.05)tr.push(Math.hypot(vt[i][0]-vt[i-1][0],vt[i][1]-vt[i-1][1])/dt);
+    tr.sort((a,b)=>a-b);assert.ok(tr.length>8);assert.ok(tr[tr.length>>1]<v*.12,`hướng ${yd}: mũi ủng trượt ${(tr[tr.length>>1]/v*100).toFixed(0)}% tốc độ thân`);}
+});
+
+for(const k of ['thanh','thanh-tu'])test('Tranh cử động: '+k+' vận kiếm ba nhát, mũi kiếm tới nơi đúng lúc trúng',()=>{
+  for(const yd of [80,-80]){const {n,d,buoc}=dienVien(k,yd*Math.PI/180);for(let i=0;i<30;i++)buoc();n.kiem();let trung=0;const the=new Set();let truoc=null;
+    for(let i=0;i<150;i++){if(i===10||i===45)n.kiem();const e=buoc(),T=d.the;assert.ok(d.nay===T);the.add(T.nut.ten);
+      if(e.some(q=>q.loai==='trung')){trung++;const x=T.xuong,toi=x.G[0]+Math.cos(x.phi)*x.L;assert.ok(toi>150,`nhát ${trung}: mũi kiếm mới vươn ${toi.toFixed(0)} px`);assert.ok(T.nut.t<T.nut.T+.09,'chạm đúng lúc vung, không phải lúc giữ thế');}
+      for(const l of T.lop[T.canh])for(let j=0;j<l.n*2;j++)assert.ok(Number.isFinite(l.P[j])&&Math.abs(l.P[j])<900,'điểm lưới văng khỏi người');
+      // thân không nhảy chỗ trên đất
+      const w=man(n),g=[w[0]+T.xuong.H[0]*d.guong,w[1]+T.xuong.H[1]];if(truoc)assert.ok(Math.hypot(g[0]-truoc[0],g[1]-truoc[1])<62,'hông nhảy '+Math.hypot(g[0]-truoc[0],g[1]-truoc[1]).toFixed(0)+' px một khung');truoc=g;}
+    assert.equal(trung,3);for(const t of ['giau','dam','nang','chem','dan','tram'])assert.ok(the.has(t),t);assert.equal(d.guong,Math.sign(yd));}
+});
+
+test('Tranh cử động: bấm một lần ra một nhát, về thủ, thu kiếm rồi mới đứng yên',()=>{
+  const {n,d,buoc}=dienVien('thanh',1.4),thu=[];n.kiem();for(let i=0;i<420;i++){buoc();const t=d.nay===d.the?d.the.nut.ten:'dung';if(thu.at(-1)!==t)thu.push(t);}
+  assert.deepEqual(thu,['giau','dam','thu','tra','dung']);
+});
+
+test('Tranh cử động: đang ở thế thấp mà bước đi thì đứng dậy trước khi đổi tranh',()=>{
+  const {n,d,buoc}=dienVien('thanh',1.5);n.ne();let cuoi=null;for(let i=0;i<90;i++){buoc(i>20?{x:1,z:0}:{x:0,z:0});if(d.nay===d.the)cuoi={ten:d.the.nut.ten,xong:d.the.nut.t>=d.the.nut.T*.7};}
+  assert.equal(d.nay,d.di);assert.deepEqual(cuoi,{ten:'tra',xong:true});
+});
+
+test('Tranh cử động: chân trụ của thế kiếm không trượt khi thân đứng',()=>{
+  const {n,d,buoc}=dienVien('thanh',1.4);n.kiem();for(let i=0;i<60;i++)buoc();let max=0,p=null;for(let i=0;i<30;i++){buoc();const w=man(n),f=[w[0]+d.the.F[0],w[1]+d.the.F[1]];if(p&&!d.the.buocF)max=Math.max(max,Math.hypot(f[0]-p[0],f[1]-p[1]));p=d.the.buocF?null:f;}assert.ok(max<1.5,'trượt '+max.toFixed(2)+' px mỗi khung');
+});
