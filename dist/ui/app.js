@@ -37,7 +37,7 @@ import {chapterReader,congPhapPage,kyNgoReveal,ngamDenClosing,ngamDenPanel,story
 import {lampCount,lampsShown,litOn,slotOf} from '../game/tu-hanh.js';
 import {CHAPTERS} from '../game/tu-hanh.js';
 import {clockLabel} from '../game/doc-viec.js';
-import {itemOf,planDay,plannedDay,reliefs,shelves} from '../game/dong-ngay.js';
+import {daySnapshot,itemOf,planDay,plannedDay,shelves} from '../game/dong-ngay.js';
 import {altIndexes,dayBook,dayProgress,dayUI,draftMarkup,editForm,editPreview,hudDay,runningClock} from './dong-ngay.js';
 import {inWorldPanel,panelMarkup,placeMarkup} from './world/panels.js';
 
@@ -48,6 +48,9 @@ let profileUI, journeyTab='today';
 const planning={week:null,filter:'all'};
 const bagFilters={kind:'all',sort:'name'};
 const focusUI={client:crypto.randomUUID(),task:'',quiet:false,result:''};
+dayUI.client=focusUI.client;
+const guardFor=(s,ids)=>({ids,value:daySnapshot(s,ids)});
+const editGuards=new WeakMap();
 const cultivating=()=>state.timer?.phase==='focus'&&focusRunning(state.timer);
 let village, grove, groveId, walk, walkPosition, realmRitual, openPanel='', trackerOpen=true, cameraView='normal', returnView='normal';
 const toast=document.querySelector('#toast');
@@ -226,9 +229,11 @@ function moveBack(ids){
     return {id,to:item?.day??plannedDay(state,t,day),item:item??undefined};
   })};
 }
-async function moveTasks(moves){
+async function moveTasks(moves,relief=false){
   const back=moveBack(moves.map(m=>m.id));
-  return dispatch({type:'dayMove',moves},null,undefined,r=>({message:r.message,action:back}));
+  const ids=moves.map(m=>m.id);
+  return dispatch({type:'dayMove',moves,relief,guard:guardFor(state,ids)},null,undefined,
+    r=>({message:r.message,action:{...back,guard:guardFor(r.state,ids)}}));
 }
 function updateClock() {
   for(const el of document.querySelectorAll('[data-day-clock]'))if(state.timer)el.textContent=runningClock(state);
@@ -940,13 +945,12 @@ document.addEventListener('click',async event=>{
     }
     case 'day-move-all': return moveTasks(shelves(state).left.filter(t=>itemOf(state,t.id)?.at==null).map(t=>({id:t.id,to:today()})));
     case 'day-relief': {
-      const option=reliefs(state,planDay(state)).find(o=>o.type==='move');
-      return option&&moveTasks(option.moves);
+      return moveTasks(JSON.parse(button.dataset.moves),true);
     }
     case 'dayLate': return dispatch({type:action,end:Number(button.dataset.end)});
     case 'dayPace': return dispatch({type:action,on:button.dataset.on==='1'});
     case 'day-edit':
-      if(task){modal(editForm(state,task));dialog.querySelector('textarea').focus();}
+      if(task){modal(editForm(state,task));editGuards.set(dialog.querySelector('form'),guardFor(state,[id]));dialog.querySelector('textarea').focus();}
       return;
     case 'day-steps':
       if(worldDialog.open||screen==='tasks'){dayUI.shelves.all=true;return switchJourney('today');}
@@ -958,11 +962,12 @@ document.addEventListener('click',async event=>{
     case 'dayDone': {
       // Phiên có khoảng máy ngủ thì để người chơi tự xác nhận số phút trước.
       const t=state.timer,gap=t?.linked?.id===id&&(t.status==='review'?t.uncertain>=60000:focusRunning(t)&&Date.now()-t.at>MAX_GAP_MS);
+      if(t?.linked?.id===id&&focusRunning(t)&&t.owner!==focusUI.client)return navigate('focus');
       if(gap){
         if(t.status!=='review')await dispatch({type:'focusEnd',id:t.id});
         return navigate('focus');
       }
-      return dispatch({type:action,id},null,origin);
+      return dispatch({type:action,id,guard:guardFor(state,[id])},null,origin);
     }
     case 'story': return openStory();
     case 'story-index': modal(storyIndex(state));dialog.classList.add('reading');return dialog.querySelector('#story-title')?.focus({preventScroll:true});
@@ -1092,7 +1097,7 @@ document.addEventListener('submit',async event=>{
       const text=String(values.get('title')??'').trim(),alts=altIndexes(text),wide=!!form.querySelector('#day-lines');
       if(!text)return;
       dayUI.text='';
-      if(await dispatch({type:'dayAdd',text,alts},null,undefined,r=>({message:r.message,action:{type:'dayForget',ids:r.ids}}))){
+      if(await dispatch({type:'dayAdd',text,alts},null,undefined,r=>({message:r.message,action:{type:'dayForget',ids:r.ids,guard:guardFor(r.state,r.ids)}}))){
         dayUI.alts.clear();
         if(wide)(worldDialog.open?worldDialog:main).querySelector('#day-lines')?.focus({preventScroll:true});
         else main.querySelector('#quick-title')?.focus({preventScroll:true});
@@ -1101,7 +1106,7 @@ document.addEventListener('submit',async event=>{
     }
     if(type==='day-edit'){
       const text=String(values.get('text')??'').trim();
-      if(await dispatch({type:'dayEdit',id,text,alt:dayUI.alts.has(text),...(form.dataset.open==='true'?{keepDay:''}:{})})){
+      if(await dispatch({type:'dayEdit',id,text,guard:editGuards.get(form),alt:dayUI.alts.has(text),...(form.dataset.open==='true'?{keepDay:''}:{})})){
         dayUI.alts.clear();
         dialog.close();
       }
@@ -1236,7 +1241,7 @@ window.addEventListener('pagehide',()=>{
   else try {commit();} catch {}
 });
 window.addEventListener('pageshow',event=>{
-  if(event.persisted){focusUI.client=crypto.randomUUID();sync();void pulse();}
+  if(event.persisted){dayUI.client=focusUI.client=crypto.randomUUID();sync();void pulse();}
 });
 document.addEventListener('visibilitychange',()=>{
   applyGraphics(prefs);

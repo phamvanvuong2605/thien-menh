@@ -119,6 +119,8 @@ function confirm(s,t,action){
   s.grants[id]={type:'focus',day,...(s.noHours?{}:{hour:finished.getHours()}),seconds,minutes:whole,freeMinutes,applied,extra,
     ...(t.method?{method:t.method}:{}),
     mode:t.mode,stone:0,...reward,linkedXp:next.xp-before.xp,linkedSpirit:next.spirit-before.spirit,linkedStone:next.stone-before.stone,
+    // Keep rewards on the finish day, but attribute work to the linked occurrence.
+    ...(t.linked&&t.linked.day!==day?{taskDay:t.linked.day}:{}),
     ...(t.linked?{task:t.linked.id,taskTitle:t.linked.title,timeTask:t.linked.minutes}:{})};
   s.timer=null;
   const extraTuvi=t.method==='guide'?methodTuvi(s)-priorTuvi:0;

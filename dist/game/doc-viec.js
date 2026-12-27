@@ -1,7 +1,7 @@
 // Đọc việc: một câu tiếng Việt thường ngày thành một việc có ngày, giờ, thời lượng, hạn và lịch lặp.
 // Hàm thuần, không DOM. Chỉ bóc những cụm chắc nghĩa; phần không hiểu ở lại trong tên việc.
 // Chỗ mơ hồ ("họp 2h" là 14:00 hay 2 tiếng) trả về `alt` để người chơi đổi bằng một chạm.
-import {dayDate,shiftDay,today,validDay} from './tasks.js';
+import {dayDate,mondayOf,shiftDay,today,validDay} from './tasks.js';
 
 export const MAX_LINES=20;
 const fold=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D');
@@ -22,7 +22,7 @@ const LENGTHS=[
   [new RegExp(START+'(\\d{1,2})\\s*(?:h|giờ|tiếng)\\s*(\\d{1,2})\\s*(?:p|ph|phút)'+END,'iu'),m=>Number(m[1])*60+Number(m[2])],
   [new RegExp(START+NUMBER+'\\s*(?:tiếng|giờ đồng hồ)(?:\\s*(rưỡi))?'+END,'iu'),m=>Math.round(Number(m[1].replace(',','.'))*60)+(m[2]?30:0)],
   [new RegExp(START+'nửa (?:tiếng|giờ)'+END,'iu'),()=>30],
-  [new RegExp(START+'(\\d{1,3})\\s*(?:p|ph|phút|[\'’′])(?:'+END+'|$)','iu'),m=>Number(m[1])]
+  [new RegExp(START+'(\\d{1,4})\\s*(?:p|ph|phút|[\'’′])(?:'+END+'|$)','iu'),m=>Number(m[1])]
 ];
 const LEAD='(?:(?:trong|mất|khoảng|tầm|chừng|hết)\\s+)*';
 const WEEK={'hai':1,'2':1,'ba':2,'3':2,'tư':3,'4':3,'năm':4,'5':4,'sáu':5,'6':5,'bảy':6,'7':6};
@@ -93,8 +93,8 @@ export function parseLine(source,now=new Date()){
   if(everyPart){out.period='daily';anchor=word(everyPart[1]);}
   else if(take(START+'(?:mỗi ngày|hằng ngày|hàng ngày|ngày nào cũng)'+END))out.period='daily';
   else{
-    const gap=take(START+'mỗi\\s+(\\d{1,3})\\s+ngày'+END);
-    if(gap&&Number(gap[1])>=1&&Number(gap[1])<=365){out.period='interval';out.repeatEvery=Number(gap[1]);}
+    const gap=rx(new RegExp(START+'mỗi\\s+(\\d{1,3})\\s+ngày'+END,'iu')).exec(text);
+    if(gap&&Number(gap[1])>=1&&Number(gap[1])<=365){cut(gap);out.period='interval';out.repeatEvery=Number(gap[1]);}
     else if(take(START+'cách ngày'+END)){out.period='interval';out.repeatEvery=2;}
     else if(take(START+'(?:các ngày trong tuần|ngày thường|t2\\s*[-–]\\s*t6|thứ 2\\s*(?:-|–|đến)\\s*thứ 6)'+END)){out.period='weekdays';out.weekdays=[...WEEKDAYS];}
     else{
@@ -122,43 +122,55 @@ export function parseLine(source,now=new Date()){
       const year=Number(yyyy??now.getFullYear());
       const make=y=>String(y).padStart(4,'0')+'-'+mm.padStart(2,'0')+'-'+dd.padStart(2,'0');
       let value=make(year);
-      if(!validDay(value))return null;
+      if(!validDay(value)){
+        out.inputError='Ngày không hợp lệ. Kiểm tra lại '+dd+'/'+mm+'/'+year+' hoặc đặt phần tên trong ngoặc kép.';
+        return null;
+      }
       if(!yyyy&&value<day)value=make(year+1);
       return validDay(value)?value:null;
     }
     const target=weekdayOf([null,word(w1),w2,w3]);
     const ahead=(target-now.getDay()+7)%7||7;
-    if(!next||/này|nay/iu.test(next))return shiftDay(day,ahead);
+    if(!next)return shiftDay(day,ahead);
+    if(/tuần này|tuan nay/iu.test(next))return shiftDay(mondayOf(now),(target+6)%7);
+    if(/này|nay/iu.test(next))return shiftDay(day,target===now.getDay()?0:ahead);
     const monday=shiftDay(day,(8-now.getDay())%7||7);
     return shiftDay(monday,(target+6)%7);
   }
   const DUE='(?:trước|hạn chót|hạn|deadline|chậm nhất|muộn nhất)(?:\\s+(?:là|lúc|vào|ngày))?\\s*:?\\s*';
+  let implicitDue=false;
+  const deadlineClock=(h,m,part)=>{
+    const [hour,minute]=hourMinute(h,m);
+    let value=parsePart(hour,word(part));
+    if(!part&&hour>=1&&hour<=6&&!h.startsWith('0'))value+=12;
+    return okClock(value,minute)?clockOf(value,minute):null;
+  };
   const takeUntil=()=>{
     const m=rx(new RegExp('(?<=[\\p{L}\\u0002]\\s)(?:đến|tới)\\s+'+HOUR+PART+END,'iu')).exec(text);
     if(!m||rx(new RegExp('(?:từ|tuần|\\d(?:h|giờ)?\\d*)\\s*$','iu')).test(text.slice(0,m.index)))return false;
-    const [h,minute]=hourMinute(m[1],m[2]),spoken=word(m[3]);
-    let hour=parsePart(h,spoken);
-    if(!spoken&&hour>=1&&hour<=6&&!m[1].startsWith('0'))hour+=12;
-    if(!okClock(hour,minute))return false;
-    out.due=day;out.by=clockOf(hour,minute);cut(m);
+    const time=deadlineClock(m[1],m[2],m[3]);
+    if(time===null)return false;
+    implicitDue=true;out.due=day;out.by=time;cut(m);
     return true;
   };
   const dueClock=rx(new RegExp(START+DUE+HOUR+PART+'(?:\\s*,?\\s*'+DATE+')?'+END,'iu')).exec(text);
   if(dueClock){
-    const [h,m]=hourMinute(dueClock[1],dueClock[2]),part=word(dueClock[3]);
-    const date=dueClock.slice(4,14).some(Boolean)?resolveDate(dueClock,4):day;
-    let hour=parsePart(h,part);
-    if(!part&&hour>=1&&hour<=6&&!dueClock[1].startsWith('0'))hour+=12;
-    if(okClock(hour,m)&&date){out.due=date;out.by=clockOf(hour,m);cut(dueClock);}
+    const time=deadlineClock(dueClock[1],dueClock[2],dueClock[3]);
+    implicitDue=!dueClock.slice(4,14).some(Boolean);
+    const date=implicitDue?day:resolveDate(dueClock,4);
+    if(time!==null&&date){out.due=date;out.by=time;cut(dueClock);}
   }else if(out.at===null&&takeUntil()){
     // "làm báo cáo đến 5h" là phải xong trước 17:00.
   }else{
-    const dueDay=rx(new RegExp(START+DUE+DATE+END,'iu')).exec(text);
+    const dueDay=rx(new RegExp(START+DUE+DATE+'(?:\\s+(?:lúc\\s+)?'+HOUR+PART+')?'+END,'iu')).exec(text);
     const value=dueDay&&resolveDate(dueDay);
-    if(value){out.due=value;cut(dueDay);}
+    if(value){
+      const time=dueDay[11]===undefined?null:deadlineClock(dueDay[11],dueDay[12],dueDay[13]);
+      if(dueDay[11]===undefined||time!==null){out.due=value;out.by=time;cut(dueDay);}
+    }
     else{
       const noon=take(START+'trước (trưa|tối)(?: nay)?'+END);
-      if(noon){out.due=day;out.by=word(noon[1])==='trưa'?720:1080;}
+      if(noon){implicitDue=!/nay$/iu.test(noon[0]);out.due=day;out.by=word(noon[1])==='trưa'?720:1080;}
     }
   }
 
@@ -179,8 +191,12 @@ export function parseLine(source,now=new Date()){
   const later=rx(new RegExp(START+'sau\\s+(\\d{1,3})\\s*(phút|p|tiếng)(?:\\s+nữa)?'+END,'iu')).exec(text)??
     rx(new RegExp(START+'(\\d{1,3})\\s*(phút|p|tiếng)\\s+nữa'+END,'iu')).exec(text);
   if(later){
-    const target=Math.ceil((minuteNow+Number(later[1])*(word(later[2])==='tiếng'||lower(later[2])==='tieng'?60:1))/5)*5;
-    if(target<1440){out.from=target;cut(later);}
+    const delta=Number(later[1])*(lower(later[2])==='tiếng'||lower(later[2])==='tieng'?60:1);
+    // Cộng thời gian thực trước khi đọc ngày địa phương, kể cả khi đổi giờ mùa hè.
+    const target=new Date(now.getTime()+(delta+(5-(minuteNow+delta)%5)%5)*60000);
+    out.from=clockOf(target.getHours(),target.getMinutes());
+    if(!recurs)out.day=today(target);
+    cut(later);
   }
   // ---- Thời lượng nói rõ ----
   if(!out.minutes)for(const [pattern,read] of LENGTHS){
@@ -231,7 +247,7 @@ export function parseLine(source,now=new Date()){
     if(after){
       const [h,m]=hourMinute(after[1],after[2]);
       let hour=parsePart(h,word(after[3])??part);
-      if(!after[3]&&!part&&hour>=1&&hour<=6)hour+=12;
+      if(!after[3]&&!part&&!after[1].startsWith('0')&&hour>=1&&hour<=6)hour+=12;
       if(okClock(hour,m)){out.from=clockOf(hour,m);cut(after);}
     }
   }
@@ -271,6 +287,7 @@ export function parseLine(source,now=new Date()){
   if(part&&out.at===null&&out.from===null&&PARTS[part][0])out.from=PARTS[part][0];
 
   // Hạn xa mà không nói ngày làm: để hôm nay, người chơi dời khi cần. Hạn đã nói ngày làm sau hạn thì kéo về hạn.
+  if(!recurs&&implicitDue&&out.due)out.due=out.day;
   if(!recurs&&out.due&&out.day>out.due)out.day=out.due;
   if(recurs){out.day='';if(out.due&&out.by!==null&&out.due===day)out.due='';}
 
@@ -280,14 +297,17 @@ export function parseLine(source,now=new Date()){
     .replace(/\s*\.$/u,'').trim();
   text=text.replace(/\(\s*\)/gu,'').trim();
   const joined=literal?text.replace(/\u0001/gu,()=>literal).trim():text;
+  if(joined.length>100)out.inputError='Tên việc quá 100 ký tự. Hãy rút gọn hoặc chia thành nhiều việc.';
   out.title=(joined?joined[0].toLocaleUpperCase('vi')+joined.slice(1):'').slice(0,100).trim();
   return out;
 }
 const MEETING_TEST=(text,rx)=>rx(MEETING).test(text);
 
 export function parseLines(source,now=new Date()){
-  return String(source??'').split(/\r?\n/).map(line=>line.replace(/^\s*(?:[-*•▪◦]|\[[ x]?\]|\d{1,2}[.)](?=\s))\s*/u,'').trim())
-    .filter(Boolean).slice(0,MAX_LINES).map(line=>({source:line,...parseLine(line,now)}));
+  const lines=String(source??'').split(/\r?\n/).map(line=>line.replace(/^\s*(?:[-*•▪◦]|\[[ x]?\]|\d{1,2}[.)](?=\s))\s*/u,'').trim())
+    .filter(Boolean);
+  if(lines.length>MAX_LINES)return [{source:'',title:'',inputError:'Mỗi lần ghi tối đa '+MAX_LINES+' việc. Hãy chia danh sách thành nhiều lần.'}];
+  return lines.map(line=>({source:line,...parseLine(line,now)}));
 }
 
 // Viết ngược một việc thành câu, để sửa bằng chính ngôn ngữ đã dùng khi ghi.
@@ -304,6 +324,7 @@ export function writeLine(item,now=new Date()){
   else if(item.period==='interval')parts.push('mỗi '+item.repeatEvery+' ngày');
   else if(item.period==='weekdays')parts.push('mỗi '+item.weekdays.map(weekdayName).join(', '));
   else if(item.day&&item.day!==today(now))parts.push('ngày '+dateText(item.day));
+  if(!item.due&&item.by!=null)parts.push('hạn '+clockLabel(item.by));
   if(item.due)parts.push('hạn '+(item.by!==null&&item.by!==undefined?clockLabel(item.by)+' ':'')+(item.due===today(now)&&item.by!==null&&item.by!==undefined?'':dateText(item.due)));
   let line=parts.join(' ').trim();
   if(item.priority==='Cao')line+=' !';

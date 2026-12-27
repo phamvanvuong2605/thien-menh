@@ -29,11 +29,13 @@ function whenText(x,d){
   else if(x.from!==null)parts[0]+=', sau '+clockLabel(x.from);
   if(x.minutes)parts.push(spanLabel(x.minutes));
   if(x.due)parts.push('hạn '+(x.by!==null?clockLabel(x.by)+' ':'')+(x.due===today(d)?'hôm nay':dayName(x.due,d).toLocaleLowerCase('vi')));
+  if(!x.due&&x.by!=null)parts.push('hạn '+clockLabel(x.by));
   if(x.priority==='Cao')parts.push('gấp');
   return parts;
 }
 const altText=x=>x.alt.at===null?'Đổi thành làm '+spanLabel(x.alt.minutes):'Đổi thành lúc '+clockLabel(x.alt.at);
 function lineMarkup(x,source,d){
+  if(x.inputError)return '<li class="day-draft bad">'+esc(x.inputError)+'</li>';
   if(!x.title)return '<li class="day-draft bad"><b>'+esc(source)+'</b><span>Thiếu tên việc</span></li>';
   return '<li class="day-draft"><b>'+esc(x.title)+'</b>'+whenText(x,d).map(p=>'<span>'+esc(p)+'</span>').join('')+
     (x.alt?button(altText(x),'day-alt','class="link" data-source="'+esc(source)+'"'):'')+'</li>';
@@ -41,6 +43,8 @@ function lineMarkup(x,source,d){
 export function draftMarkup(s,text,d=new Date()){
   const lines=parseLines(text,d);
   if(!lines.length)return '';
+  const invalid=lines.find(x=>x.inputError);
+  if(invalid)return '<ul>'+lineMarkup(invalid,invalid.source,d)+'</ul>';
   const drafts=readDrafts(text,d,altIndexes(text,d)),result=preview(s,drafts,d),notes=[];
   const name=id=>'“'+esc(byId(result.state,id).title)+'”';
   if(result.clash.length)notes.push(name(result.clash[0])+' trùng giờ với một hẹn khác.');
@@ -51,7 +55,7 @@ export function draftMarkup(s,text,d=new Date()){
 export function composer(s,d=new Date(),wide=false){
   const id=wide?'day-lines':'quick-title';
   return '<form class="quick-add day-add" data-form="quick" autocomplete="off"><label class="sr-only" for="'+id+'">Ghi việc ngoài đời, mỗi dòng một việc</label>'+
-    '<textarea id="'+id+'" data-day-line name="title" rows="1" maxlength="2400" required enterkeyhint="done" aria-describedby="'+id+'-preview" placeholder="'+
+    '<textarea id="'+id+'" data-day-line name="title" rows="1" required enterkeyhint="done" aria-describedby="'+id+'-preview" placeholder="'+
     (wide?'Mỗi dòng một việc. Ví dụ: Họp nhóm 9h, Viết đề xuất 2 tiếng, Nộp báo cáo trước 17h, Mai khám răng 8h':'Hôm nay làm gì?')+'">'+esc(dayUI.text)+'</textarea>'+
     '<button class="primary" aria-label="Ghi việc">Ghi</button></form><div class="day-preview" id="'+id+'-preview" data-day-preview aria-live="polite">'+draftMarkup(s,dayUI.text,d)+'</div>';
 }
@@ -64,6 +68,10 @@ const finish=(t,label='Xong việc')=>modeOf(t)==='check'?button(icon('check')+'
   button('Ghi tiến độ',modeOf(t)==='steps'?'day-steps':'advance',idAttr(t.id));
 export function nowMarkup(s,plan,d=new Date(),short=false){
   const timer=s.timer,next=nextStep(s,plan);
+  if(timer?.phase==='focus'&&timer.status==='running'&&dayUI.client&&timer.owner!==dayUI.client){
+    return '<section class="day-now"><h2>'+esc(timer.linked?.title??'Bế quan')+'</h2><p>Phiên được mở ở tab khác. Nếu tab ấy đã đóng, hãy xem lại thời gian đã lưu.</p>'+
+      button('Xem lại phiên','nav','data-target="focus" class="primary"')+'</section>';
+  }
   if(timer?.phase==='focus'&&!plan.running){
     return '<section class="day-now"><span class="eyebrow">Đang bế quan</span><h2>'+esc(timer.linked?.title??'Phiên tự do')+'</h2><div class="row-actions">'+button('Mở phiên','nav','data-target="focus" class="primary"')+'</div></section>';
   }
@@ -154,9 +162,10 @@ function row(s,t,plan,d,{time='',end='',block=null,kind='',extra='',first=false,
     '<div class="day-what"><strong>'+esc(t.title)+'</strong><small>'+meta(s,t,plan,d,block)+'</small>'+extra+'</div>'+menuMarkup(s,t,plan,d,{first})+'</li>';
 }
 function reliefMarkup(s,plan,d){
+  const proposal=o=>'data-moves="'+esc(JSON.stringify(o.moves))+'"';
   const options=reliefs(s,plan,d),name=id=>'“'+esc(byId(s,id).title)+'”';
   const facts=plan.impossible.map(x=>'<p>'+name(x.id)+' cần '+spanLabel(x.need)+' mà trước '+clockLabel(x.limit)+' chỉ còn '+(x.have?spanLabel(x.have)+' trống':'không phút nào trống')+'.</p>').join('');
-  if(options[0]?.closing)return '<section class="day-relief"><h3>Khép ngày '+clockLabel(plan.end)+'</h3><p>'+(options[0].moves.length>1?'Còn '+options[0].moves.length+' việc':'Còn '+name(options[0].moves[0].id))+' chưa tới lượt. Việc lặp lại sẽ tự trở lại theo lịch.</p><div class="row-actions">'+button('Để sang ngày mai','day-relief')+'</div></section>';
+  if(options[0]?.closing)return '<section class="day-relief"><h3>Khép ngày '+clockLabel(plan.end)+'</h3><p>'+(options[0].moves.length>1?'Còn '+options[0].moves.length+' việc':'Còn '+name(options[0].moves[0].id))+' chưa tới lượt. Việc lặp lại sẽ tự trở lại theo lịch.</p><div class="row-actions">'+button('Để sang ngày mai','day-relief',proposal(options[0]))+'</div></section>';
   if(plan.end<=plan.start)return '';
   if(!plan.out.length&&!facts)return '';
   const out=plan.out.length?'<p>'+plan.out.slice(0,3).map(name).join(', ')+(plan.out.length>3?' và '+(plan.out.length-3)+' việc nữa':'')+' chưa có chỗ trước '+clockLabel(plan.end)+'.</p>':'';
@@ -164,9 +173,9 @@ function reliefMarkup(s,plan,d){
     if(o.type==='late')return '<li>'+button('Khép ngày lúc '+clockLabel(o.end),'dayLate','data-end="'+o.end+'"')+'<span>Thức thêm '+spanLabel(o.extra)+', riêng hôm nay. Mọi việc đủ chỗ.</span></li>';
     const label=o.moves.length>1?'Dời '+o.moves.length+' việc':'Dời '+name(o.moves[0].id);
     const text=o.moves.map(m=>name(m.id)+' '+(m.to?'sang '+dayName(m.to,d).toLocaleLowerCase('vi'):'vào Để ngỏ')).join(', ');
-    return '<li>'+button(label,'day-relief','')+'<span>'+text+'. '+(o.left?'Vẫn còn '+o.left+' việc chưa đủ chỗ.':'Phần còn lại vừa đủ.')+'</span></li>';
+    return '<li>'+button(label,'day-relief',proposal(o))+'<span>'+text+'. '+(o.left?'Vẫn còn '+o.left+' việc chưa đủ chỗ.':'Phần còn lại vừa đủ.')+'</span></li>';
   }).join('');
-  return '<section class="day-relief"><h3>Hôm nay nhiều hơn quỹ giờ</h3>'+facts+out+(choices?'<ul>'+choices+'</ul>':facts?'<p>Không cách xếp nào giữ được hạn này. Bạn có thể lùi hạn, hoặc thu nhỏ phần phải làm bằng Sửa câu ghi.</p>':'')+'</section>';
+  return '<section class="day-relief"><h3>Hôm nay nhiều hơn quỹ giờ</h3>'+facts+out+(choices?'<ul>'+choices+'</ul>':facts?'<p>Chưa tìm được cách xếp giữ hạn này. Bạn có thể lùi hạn, hoặc thu nhỏ phần phải làm bằng Sửa câu ghi.</p>':'')+'</section>';
 }
 function budget(s,plan){
   const total=Math.max(1,plan.room),used=Math.min(total,plan.need),over=plan.need>plan.room;
@@ -194,6 +203,9 @@ export function dayBook(s,d=new Date()){
   const held=t=>itemOf(s,t.id)?.at!=null,loose=g.left.filter(t=>!held(t));
   const left=[...loose,...g.left.filter(held)].map(t=>simple(s,t,d,(held(t)?finish(t,'Đã xong'):'')+move(t,'today','Hôm nay')+move(t,'tomorrow','Mai')+move(t,'','Để ngỏ')+(held(t)?'':finish(t,'Đã xong')),(held(t)?'Hẹn ':'Định làm ')+dayName(plannedDay(s,t,day),d).toLocaleLowerCase('vi')));
   const open=g.open.map(t=>simple(s,t,d,move(t,'today','Hôm nay')+move(t,'tomorrow','Mai')+button('Sửa','day-edit',id(t)),[t.minutes?spanLabel(t.minutes):'',t.due?'hạn '+dayName(t.due,d).toLocaleLowerCase('vi'):''].filter(Boolean).join(' · ')||'Chưa chọn ngày'));
+  const conflicts=g.ahead.filter(({task,day:when})=>task.due&&task.due<=day&&task.due<when);
+  const warning=conflicts.map(({task:t,day:when})=>simple(s,t,d,move(t,'today','Hôm nay')+button('Sửa','day-edit',id(t)),
+    'Hạn '+dayName(t.due,d)+' · Đã xếp '+dayName(when,d)));
   const ahead=g.ahead.map(({task:t,day:when})=>{
     const at=itemOf(s,t.id)?.at;
     return simple(s,t,d,move(t,'today','Hôm nay')+button('Sửa','day-edit',id(t)),dayName(when,d)+(at!=null?' '+clockLabel(at):'')+(t.minutes?' · '+spanLabel(t.minutes):''));
@@ -205,6 +217,7 @@ export function dayBook(s,d=new Date()){
   const settings='<label class="day-end">Khép ngày lúc <select data-day-end>'+ends.map(m=>'<option value="'+m+'"'+(m===base?' selected':'')+'>'+clockLabel(m)+'</option>').join('')+'</select></label>'+
     (dayEnd(s,day)!==base?'<small>Riêng hôm nay '+clockLabel(dayEnd(s,day))+'</small>':'');
   return '<div class="day-book" data-day-book>'+undoMarkup()+nowMarkup(s,plan,d)+
+    (warning.length?shelf('Ngày làm sau hạn',warning,{open:true}):'')+
     (left.length?'<section class="day-left">'+shelf('Còn từ hôm trước',left,{open:true,head:loose.length>1?'<div class="row-actions">'+button('Đưa '+loose.length+' việc vào hôm nay','day-move-all','')+'</div>':''})+'</section>':'')+
     reliefMarkup(s,plan,d)+
     (past.length?shelf('Đã qua giờ hẹn, chưa ghi kết quả',past,{open:true}):'')+

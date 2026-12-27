@@ -446,3 +446,7 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Thêm `game/doc-viec.js`, `game/dong-ngay.js`, `ui/dong-ngay.js`. Lịch không lưu, luôn tính lại từ giờ thật.
 - 244/244 kiểm thử đạt, gồm 1.000 ngày ngẫu nhiên. Bản dựng khớp nguồn. Kiểm thử trình duyệt đạt. Đã đi hết một ngày giả lập ở 1366×768, 1920×1080 và 390×844.
 - Chưa kiểm: Windows thật, điện thoại thật, người dùng thật qua nhiều ngày. Đánh giá đầy đủ ở `docs/HOI-THAM-CLAUDE-01.md`, tiếp quản ở `docs/TIEP-QUAN.md`.
+
+## Hội Thẩm 02 · review/codex-hoi-tham-02
+
+Từ Claude 5fd5fbb. [Kiểm toán, tái hiện, phương án hợp nhất và giới hạn](docs/HOI-THAM-CODEX-02.md). Chặn mất việc khi hoàn tác liên tab và nhập quá giới hạn. Sửa giờ hạn, lịch lặp, xung đột, phục hồi phiên, bảo vệ đổi ngày. Phiếu tập trung qua ngày thêm taskDay tùy chọn để giữ kỳ việc. Dữ liệu cũ dùng day. 265/265 ở từng múi giờ UTC, Việt Nam, Bangkok, New York. Build, check:build, smoke và ca Chromium khởi động lại đạt. Chưa thử thực tế bảy ngày.

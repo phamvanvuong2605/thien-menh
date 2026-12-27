@@ -31,18 +31,19 @@ export function plannedDay(s,t,now){
 
 // ---- Thời lượng ----
 const focusRows=(s,t)=>Object.values(s.grants).filter(g=>g.type==='focus'&&g.task===t.id);
+const workDay=g=>g.taskDay??g.day;
 const secondsOf=g=>g.seconds??(g.minutes??0)*60;
 export function spentMinutes(s,t,day,nowMs){
   let seconds=0;
-  for(const g of focusRows(s,t))if(!recurring(t)||g.day===day)seconds+=secondsOf(g);
+  for(const g of focusRows(s,t))if(!recurring(t)||workDay(g)===day)seconds+=secondsOf(g);
   const timer=s.timer;
-  if(timer?.linked?.id===t.id&&timer.phase==='focus'&&nowMs)seconds+=checkedMilliseconds(timer,nowMs)/1000;
+  if(timer?.linked?.id===t.id&&timer.phase==='focus'&&timer.linked.day===day&&nowMs)seconds+=checkedMilliseconds(timer,nowMs)/1000;
   return Math.floor(seconds/60);
 }
 function habitual(s,t){
   if(!recurring(t))return 0;
   const byDay={};
-  for(const g of focusRows(s,t))byDay[g.day]=(byDay[g.day]??0)+secondsOf(g)/60;
+  for(const g of focusRows(s,t))byDay[workDay(g)]=(byDay[workDay(g)]??0)+secondsOf(g)/60;
   const done=Object.entries(byDay).filter(([day])=>s.grants[t.id+':'+day]?.type==='task').map(([,m])=>m);
   return done.length>=3?Math.max(STEP,up(median(done))):0;
 }
@@ -55,8 +56,8 @@ export function paceOf(s){
     if(!rows.length)continue;
     if(t.period==='once'){
       if(s.grants[t.id+':all'])ratios.push(rows.reduce((n,g)=>n+secondsOf(g),0)/60/t.minutes);
-    }else for(const day of new Set(rows.map(g=>g.day)))if(s.grants[t.id+':'+day]?.type==='task')
-      ratios.push(rows.filter(g=>g.day===day).reduce((n,g)=>n+secondsOf(g),0)/60/t.minutes);
+    }else for(const day of new Set(rows.map(workDay)))if(s.grants[t.id+':'+day]?.type==='task')
+      ratios.push(rows.filter(g=>workDay(g)===day).reduce((n,g)=>n+secondsOf(g),0)/60/t.minutes);
   }
   if(ratios.length<PACE_MIN)return null;
   const percent=Math.round(Math.min(3,Math.max(.4,median(ratios)))*20)*5;
@@ -122,24 +123,33 @@ function arrange(jobs,fixed,from,to){
   let order=jobs,best=pack(order,fixed,from,to);
   for(const job of [...best.late].sort((a,b)=>a.limit-b.limit)){
     if(!best.late.includes(job))continue;
+    // Không thử mọi hoán vị khi riêng những việc phải giữ đúng hạn
+    // đã chiếm quá nhiều phút để nhận thêm việc này.
+    const locked=order.reduce((sum,j)=>sum+(j.limit!==null&&j.limit<=job.limit&&
+      best.placed.get(j.id)?.at(-1)[1]<=j.limit?j.need:0),0);
+    if(locked+job.need>freeBefore(fixed,from,Math.min(to,job.limit)))continue;
+    // Tráo hai việc liền kề giống hệt khung giờ chỉ chuyển trễ từ việc này sang việc kia.
+    let identical=true;
     for(let i=order.indexOf(job)-1;i>=0;i--){
-      if(order[i].limit!==null&&order[i].limit<=job.limit)continue;
+      const prior=order[i];
+      if(identical&&prior.limit===job.limit&&prior.need===job.need&&prior.from===job.from)continue;
+      identical=false;
+      // Cùng hạn vẫn có thể cần đổi chỗ vì độ dài từng khoảng trống khác nhau.
       const next=order.filter(j=>j!==job);
       next.splice(i,0,job);
       const tried=pack(next,fixed,from,to);
-      if(!tried.late.includes(job)&&tried.late.length<best.late.length){order=next;best=tried;job.pulled=true;break;}
+      if(!tried.late.includes(job)&&tried.late.every(j=>best.late.includes(j))){order=next;best=tried;job.pulled=true;break;}
     }
   }
   return {...best,order};
 }
-// Lùi từ hạn, bỏ qua giờ hẹn: mốc muộn nhất phải bắt tay vào làm.
-function latestStart(need,limit,fixed,from){
-  let left=need;
-  for(const [a,b] of gapsOf(fixed,from,limit).reverse()){
-    if(b-a>=left)return b-left;
-    left-=b-a;
-  }
-  return null;
+// Xếp ngược trên cùng các khoảng trống, giữ quy tắc chia nhỏ, giờ hẹn và các việc có hạn.
+function latestStart(job,plan){
+  const limit=Math.min(job.limit,plan.end);
+  const busy=plan.blocks.filter(b=>b.id!==job.id&&(b.kind==='fixed'||plan.jobs.get(b.id).limit!==null));
+  const gaps=gapsOf(busy,Math.max(plan.start,job.from??0),limit).reverse().map(([a,b])=>[limit-b,limit-a]);
+  const fit=placeJob({need:job.need},gaps);
+  return fit?limit-fit.parts.at(-1)[1]:null;
 }
 const freeBefore=(fixed,from,to)=>gapsOf(fixed,from,to).reduce((n,[a,b])=>n+b-a,0);
 
@@ -154,20 +164,25 @@ export function planDay(s,d=new Date(),day=today(d)){
   const isToday=day===today(d),at=isToday?d:dayDate(day),now=isToday?minuteOf(d):NEW_DAY_START;
   const end=dayEnd(s,day),start=isToday?up(now):NEW_DAY_START,pace=paceOf(s),nowMs=isToday?d.getTime():0;
   const fixed=[],past=[],jobs=[];
-  const running=isToday&&s.timer?.phase==='focus'&&s.timer.linked?s.timer.linked.id:null;
+  const running=isToday&&s.timer?.phase==='focus'&&s.timer.linked?.day===day?s.timer.linked.id:null;
+  let runningFixed=null;
   collect(s,d,day).forEach((t,index)=>{
     const item=itemOf(s,t.id),est=estimateOf(s,t,at,pace);
-    if(item?.at!=null&&running!==t.id){
+    if(item?.at!=null){
       const block={id:t.id,start:item.at,end:item.at+est.minutes,guess:est.guess};
       if(isToday&&block.end<=now)past.push(block);
       else fixed.push(block);
+      if(running===t.id){
+        const spent=est.credited?0:spentMinutes(s,t,day,nowMs);
+        runningFixed={id:t.id,spent,need:Math.max(0,est.minutes-spent),over:!est.guess&&spent>est.minutes};
+      }
       return;
     }
     const spent=est.credited?0:spentMinutes(s,t,day,nowMs);
     const dueNow=t.due&&t.due<=day;
     const due=dueNow?(t.due<day?0:item?.by??end):recurring(t)&&item?.by!=null?item.by:null;
     // Hạn đã trôi qua không còn là ràng buộc xếp giờ; việc vẫn cần một chỗ, càng sớm càng tốt.
-    const overdue=due!==null&&due<=start&&(t.due<day||item?.by!=null);
+    const overdue=due!==null&&(t.due&&t.due<day||isToday&&item?.by!=null&&due<=now);
     const rank=item?.rank?.day===day?item.rank.n:0;
     jobs.push({id:t.id,index,need:Math.max(STEP,up(est.minutes-spent)),over:!est.guess&&spent>est.minutes,guess:est.guess,spent,
       from:isToday&&item?.from!=null&&item.from>now?item.from:isToday?null:item?.from??null,
@@ -182,17 +197,18 @@ export function planDay(s,d=new Date(),day=today(d)){
   for(const job of jobs)(result.placed.get(job.id)??[]).forEach(([a,b],i,all)=>
     blocks.push({kind:'flow',id:job.id,start:a,end:b,part:all.length>1?[i+1,all.length]:null,guess:job.guess}));
   blocks.sort((a,b)=>a.start-b.start||a.end-b.end);
-  const impossible=result.late.map(job=>({id:job.id,need:job.need,limit:job.limit,have:freeBefore(fixed,start,job.limit)}));
+  const impossible=result.late.map(job=>({id:job.id,need:job.need,limit:job.limit,have:
+    freeBefore(blocks.filter(b=>b.id!==job.id),Math.max(start,job.from??0),Math.min(end,job.limit))}));
   const free=result.gaps.reduce((n,[a,b])=>n+b-a,0);
   return {day,isToday,now,start,end,blocks,past,jobs:new Map(jobs.map(j=>[j.id,j])),fixed,order:result.order,
-    out:result.out.filter(j=>!impossible.some(row=>row.id===j.id)).map(j=>j.id),impossible,free,gaps:result.gaps,running:jobs.some(j=>j.id===running)?running:null,
+    out:result.out.filter(j=>!impossible.some(row=>row.id===j.id)).map(j=>j.id),impossible,free,gaps:result.gaps,runningFixed,running:(runningFixed||jobs.some(j=>j.id===running))?running:null,
     need:jobs.reduce((n,j)=>n+j.need,0),room:freeBefore(fixed,start,Math.max(start,end)),pace};
 }
 
 const titleOf=(s,id)=>s.tasks.find(t=>t.id===id)?.title??'';
 export function nextStep(s,plan){
   const {blocks,start,now,running}=plan;
-  const job=running&&plan.jobs.get(running);
+  const job=plan.runningFixed??(running&&plan.jobs.get(running));
   if(job)return {id:running,kind:'running',why:'',job};
   const first=blocks[0];
   if(!first)return plan.past.length||plan.out.length||plan.impossible.length?
@@ -203,7 +219,7 @@ export function nextStep(s,plan){
   }
   if(first.start>start)return {id:first.id,kind:'wait',block:first,why:'Trống tới '+clockLabel(first.start)+'.'};
   const row=plan.jobs.get(first.id),t=s.tasks.find(x=>x.id===first.id);
-  const upcoming=plan.fixed.find(b=>b.start>=first.end),latest=row.limit===null?null:latestStart(row.need,row.limit,plan.fixed,start);
+  const upcoming=plan.fixed.find(b=>b.start>=first.end),latest=row.limit===null?null:latestStart(row,plan);
   let why='Việc đầu tiên trong thứ tự bạn ghi.';
   if(row.rank<0)why='Bạn chọn làm việc này trước.';
   else if(row.overdue)why='Đã qua hạn '+(t.due&&t.due<plan.day?Number(t.due.slice(8))+'/'+Number(t.due.slice(5,7)):clockLabel(itemOf(s,t.id).by))+'.';
@@ -232,8 +248,8 @@ export function roomyDay(s,t,d,after=today(d)){
   for(let i=1;i<=7;i++){
     const day=shiftDay(after,i);
     if(t.due&&day>t.due)return null;
-    const before=planDay(s,d,day),plan=planDay(withMoves(s,[{id:t.id,to:day}]),d,day);
-    if(plan.out.length+plan.impossible.length<=before.out.length+before.impossible.length&&!plan.out.includes(t.id))return day;
+    const plan=planDay(withMoves(s,[{id:t.id,to:day}]),d,day);
+    if(clean(plan)&&plan.blocks.some(b=>b.id===t.id&&!b.clash))return day;
   }
   return null;
 }
@@ -243,7 +259,7 @@ export function reliefs(s,plan,d=new Date()){
   if(plan.end<=plan.start){
     const to=shiftDay(plan.day,1);
     const moves=plan.out.filter(id=>s.tasks.find(t=>t.id===id).period==='once'&&id!==plan.running).map(id=>({id,to}));
-    return moves.length?[{type:'move',moves,left:0,closing:true}]:[];
+    return moves.length?[{type:'move',moves,left:plan.out.length+plan.impossible.length-moves.length,closing:true}]:[];
   }
   const options=[],troubles=plan.out.length+plan.impossible.length;
   const size=p=>p.out.length+p.impossible.length;
@@ -341,8 +357,15 @@ export function preview(s,drafts,d=new Date()){
   const plan=planDay(next,d);
   const bad=p=>[...p.out,...p.impossible.map(x=>x.id)];
   const before=new Set(bad(base));
+  // Kiểm tra cả những hẹn có ngày cụ thể trong bản nháp, không tính lại lịch cho từng dòng.
+  const clash=plan.fixed.filter(b=>ids.includes(b.id)&&b.clash).map(b=>b.id);
+  const future=new Set(ids.map(id=>itemOf(next,id)).filter(x=>x.at!==null&&x.day>plan.day).map(x=>x.day));
+  for(const day of future){
+    for(const b of planDay(next,d,day).fixed)
+      if(b.clash&&ids.includes(b.id)&&!clash.includes(b.id))clash.push(b.id);
+  }
   return {plan,ids,pushed:bad(plan).filter(id=>!before.has(id)&&!ids.includes(id)),unfit:bad(plan).filter(id=>ids.includes(id)),
-    clash:plan.fixed.filter(b=>ids.includes(b.id)&&b.clash).map(b=>b.id),state:next};
+    clash,state:next};
 }
 
 export const dayActions=new Set(['dayAdd','dayEdit','dayMove','dayForget','dayFirst','dayLater','dayClose','dayLate','dayPace','dayStart','dayStop','dayDone']);
@@ -360,13 +383,27 @@ export function keepWithinDue(s,id){
   const item=itemOf(s,id),due=s.tasks.find(t=>t.id===id)?.due;
   if(item?.day&&due&&item.day>due)item.day=due;
 }
+// Captured when opening an editor or offering undo. Compare inside the write lock.
+export function daySnapshot(s,ids){
+  const keys=new Set(ids);
+  return JSON.stringify([
+    s.tasks.filter(t=>keys.has(t.id)).map(t=>[t,itemOf(s,t.id)]),
+    Object.entries(s.grants).filter(([,g])=>keys.has(g.task)),
+    keys.has(s.timer?.linked?.id)?s.timer.id:null
+  ]);
+}
+
 // run(state, action) là bộ máy chung của game, để phần thưởng và liên kết mục tiêu giữ một luật duy nhất.
 export function applyDay(original,action,d,id,run){
   const s=structuredClone(original),day=today(d);
+  if(action.guard&&action.guard.value!==daySnapshot(s,action.guard.ids))
+    throw Error('Việc đã thay đổi ở nơi khác. Hãy kiểm tra lại trước khi sửa hoặc hoàn tác.');
   const book=()=>s.dongNgay??=fresh();
   switch(action.type){
     case 'dayAdd':{
       const drafts=readDrafts(action.text,d,action.alts);
+      const invalid=drafts.find(x=>x.inputError);
+      if(invalid)throw Error(invalid.inputError);
       if(!drafts.length)throw Error('Ghi ít nhất một việc.');
       if(drafts.some(x=>!x.title))throw Error(LIMIT_TITLE);
       let state=s;
@@ -381,6 +418,7 @@ export function applyDay(original,action,d,id,run){
     }
     case 'dayEdit':{
       const t=once(s,action.id),x=choose(parseLine(action.text,d),action.alt);
+      if(x.inputError)throw Error(x.inputError);
       if(!x.title)throw Error(LIMIT_TITLE);
       const old=itemOf(s,t.id);
       const state=run(s,{type:'edit',id:t.id,data:{...t,title:x.title,period:x.period,weekdays:x.weekdays,repeatEvery:x.repeatEvery,
@@ -395,6 +433,11 @@ export function applyDay(original,action,d,id,run){
     case 'dayMove':{
       const moves=action.moves??[];
       if(!Array.isArray(moves)||!moves.length)throw Error('Chọn việc cần dời.');
+      if(action.relief){
+        const live=reliefs(s,planDay(s,d),d).find(o=>o.type==='move');
+        if(!live||JSON.stringify(live.moves)!==JSON.stringify(moves))
+          throw Error('Lịch đã thay đổi. Hãy xem lại đề xuất dời việc.');
+      }
       let title='';
       for(const move of moves){
         const t=once(s,move.id);
@@ -417,7 +460,7 @@ export function applyDay(original,action,d,id,run){
       let state=s;
       for(const one of action.ids??[]){
         const t=once(state,one);
-        if(Object.keys(state.grants).some(k=>k.startsWith(one+':'))||t.progress)throw Error('Việc này đã có kết quả. Hãy xóa trong sổ nếu thật sự muốn bỏ.');
+        if(state.timer?.linked?.id===one||Object.entries(state.grants).some(([k,g])=>k.startsWith(one+':')||g.task===one)||t.progress)throw Error('Việc này đã có kết quả. Hãy xóa trong sổ nếu thật sự muốn bỏ.');
         state=run(state,{type:'delete',id:one}).state;
       }
       return {state,message:'Đã bỏ các dòng vừa ghi.'};
@@ -470,6 +513,8 @@ export function applyDay(original,action,d,id,run){
       const step=x=>{const r=run(state,x);state=r.state;results.push(r);};
       const timer=s.timer;
       if(timer?.phase==='focus'&&timer.linked?.id===t.id){
+        if(action.type==='dayDone'&&recurring(t)&&timer.linked.day!==day)
+          throw Error('Phiên thuộc ngày trước. Hãy khép phiên trước khi ghi việc của hôm nay.');
         if(timer.status!=='review')step({type:'focusEnd',id:timer.id,client:action.client});
         const ready=state.timer;
         if(ready.uncertain>=60000)throw Error('Có khoảng thời gian máy không chắc bạn đang làm. Hãy xem lại phiên trước.');
