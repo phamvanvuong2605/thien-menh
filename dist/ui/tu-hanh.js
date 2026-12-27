@@ -1,6 +1,7 @@
 // Giao diện tu hành: ghi nhanh, Ngọn Đèn, Thiên Mệnh truyện, Tàng Kinh Các.
 import {CONG_PHAP,CONG_PHAP_TIERS,STORY_PENDING_NOTE,STORY_TITLE,TANG_KINH_CAC_INTRO} from '../game/content.js';
 import {CHAPTERS,NGAM_DEN_HOUR,echoFor,lampCount,litOn,nextChapter,nextTier,openChapters,practiceDays,spacingDue,tierOf,unreadCount} from '../game/tu-hanh.js';
+import {canNgamDenNow} from '../game/nhan-tam.js';
 import {today} from '../game/tasks.js';
 import {inventory} from '../game/character.js';
 import {button,esc} from './markup.js';
@@ -9,7 +10,25 @@ import {icon} from './art.js';
 const CP=Object.fromEntries(CONG_PHAP.map(c=>[c.id,c]));
 const close='<button type="button" data-action="close">Đóng</button>';
 
-export function lampGuide(s,d=new Date()){
+// Dải Ngọn đèn gọn ngay đầu thẻ Hôm nay: Truyện, Tàng Kinh Các, Ngắm đèn luôn trong tầm mắt.
+export function lampStrip(s,plan=null,d=new Date()){
+  const day=today(d),litToday=litOn(s,day),total=lampCount(s),unread=unreadCount(s);
+  const actions=[];
+  if(s.tuHanh?.story.open.length){
+    actions.push(button(icon('book')+'<span>Truyện'+(unread?'<b class="badge" aria-label="'+unread+' chương chưa đọc">'+unread+'</b>':'')+'</span>','story','class="'+(unread?'primary glow':'')+'"'));
+  }
+  if(Object.keys(s.tuHanh?.cp??{}).length)actions.push(button(icon('scroll')+'<span>Tàng Kinh Các</span>','tkc'));
+  if(canNgamDenNow(s,plan,d))actions.push(button(icon('lantern')+'<span>Ngắm đèn</span>','ngam-den'));
+  const sword=!s.equipped.weapon&&!s.grants['battle:0']&&inventory(s).includes('sword')?
+    button('Đeo Mộc Kiếm','equip-sword','class="lamp-sword-btn"'):'';
+  if(!total&&!actions.length&&!sword)return '';
+  const countLabel=litToday?'Hôm nay '+litToday+' · Tổng '+total:total+' đèn đã thắp';
+  return '<div class="lamp-strip" aria-label="Ngọn đèn và Văn Đạo">'+
+    (total?'<span class="lamp-pill" title="Ngọn đèn đã thắp">'+icon('lantern')+'<span>'+countLabel+'</span></span>':'')+
+    (actions.length||sword?'<div class="lamp-strip-actions">'+actions.join('')+sword+'</div>':'')+'</div>';
+}
+
+export function lampGuide(s,d=new Date(),{compact=false}={}){
   const day=today(d),litToday=litOn(s,day),total=lampCount(s),hasTasks=s.tasks.length>0;
   const unread=unreadCount(s),next=nextChapter(s);
   let line;
@@ -17,11 +36,13 @@ export function lampGuide(s,d=new Date()){
   else if(!litToday)line=total?'Hôm nay chưa có ngọn đèn nào. Hoàn thành một việc ngoài đời để thắp.':'Hoàn thành việc đầu tiên để thắp ngọn đèn đầu tiên của bạn.';
   else line='Hôm nay bạn đã thắp '+litToday+' ngọn đèn.';
   const actions=[];
-  if(s.tuHanh?.story.open.length){
-    actions.push(button(icon('book')+'<span>Truyện'+(unread?'<b class="badge" aria-label="'+unread+' chương chưa đọc">'+unread+'</b>':'')+'</span>','story','class="'+(unread?'primary glow':'')+'"'));
+  if(!compact){
+    if(s.tuHanh?.story.open.length){
+      actions.push(button(icon('book')+'<span>Truyện'+(unread?'<b class="badge" aria-label="'+unread+' chương chưa đọc">'+unread+'</b>':'')+'</span>','story','class="'+(unread?'primary glow':'')+'"'));
+    }
+    if(Object.keys(s.tuHanh?.cp??{}).length)actions.push(button(icon('scroll')+'<span>Tàng Kinh Các</span>','tkc'));
+    if(d.getHours()>=NGAM_DEN_HOUR&&total)actions.push(button(icon('lantern')+'<span>Ngắm đèn</span>','ngam-den'));
   }
-  if(Object.keys(s.tuHanh?.cp??{}).length)actions.push(button(icon('scroll')+'<span>Tàng Kinh Các</span>','tkc'));
-  if(d.getHours()>=NGAM_DEN_HOUR&&total)actions.push(button(icon('lantern')+'<span>Ngắm đèn</span>','ngam-den'));
   const teaser=!unread&&next&&s.tuHanh?.story.open.length?'<p class="lamp-teaser">'+icon('lock')+' Chương sau: <i>'+esc(next.title)+'</i>. Mở vào ngày bạn thắp ngọn đèn tiếp theo.</p>':'';
   const tools=s.tuHanh?.cp??{};
   const vows=[];
@@ -33,8 +54,8 @@ export function lampGuide(s,d=new Date()){
     '<p class="lamp-teaser">Người giữ đèn gửi bạn Mộc Kiếm. '+button('Mở túi đồ','nav','data-target="bag" class="link"')+'</p>':'';
   const due=spacingDue(s,day);
   const review=due?'<p class="lamp-teaser">Ôn Cố Tri Tân · hôm nay đến lượt ôn “'+esc(due.topic)+'”.</p>':'';
-  return '<div class="hud-chapter lamp-guide"><h3>'+icon('lantern')+' Ngọn đèn trước sương</h3><p>'+line+'</p>'+
-    (total?'<p class="lamp-count">Đèn đã thắp · <b>'+total+'</b></p>':'')+vowLines+teaser+review+
+  return '<div class="hud-chapter lamp-guide">'+(compact&&hasTasks&&total?'':'<h3>'+icon('lantern')+' Ngọn đèn trước sương</h3><p>'+line+'</p>')+
+    (!compact&&total?'<p class="lamp-count">Đèn đã thắp · <b>'+total+'</b></p>':'')+vowLines+teaser+review+
     (actions.length?'<div class="lamp-actions">'+actions.join('')+'</div>':'')+sword+
     '<div class="lamp-links">'+(hasTasks?button('Mở bảng nhiệm vụ','nav','data-target="tasks" class="link"'):button('Thêm chi tiết','add','class="link"'))+'</div></div>';
 }

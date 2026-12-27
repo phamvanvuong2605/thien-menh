@@ -463,3 +463,19 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 ## Hội Thẩm 02.2
 
 - Sửa năm nhóm lỗi vận hành: mốc ngày của lịch lặp, trạng thái Bế quan và giờ nghỉ, hẹn kết thúc sau hạn, đồng hồ giữa nhiều tab, cảnh báo mất bản dự phòng. Nguyên nhân và bằng chứng ở [HOI-THAM-02-2](docs/HOI-THAM-02-2.md).
+
+# Hội Thẩm 03 · Nhân Tâm · nhánh assessment/gemini-01 (27/12/2026)
+
+- **Mốc đối chứng:** `integration/hoi-tham-02` @ `49f1ba341e12015b842fb87bd41647ba752877b2` (main `8b89d65` và nhánh tích hợp không bị sửa). Báo cáo độc lập đầy đủ: [HOI-THAM-03-GEMINI](docs/HOI-THAM-03-GEMINI.md).
+- **Thành quả:** Thêm mô-đun `game/nhan-tam.js` và nối liền mạch vào `game/dong-ngay.js`, `game/focus.js`, `ui/dong-ngay.js`, `ui/tu-hanh.js`, `ui/cultivation.js`, `ui/journey.js`, `ui/views.js`, `ui/app.js`:
+  - **Khởi thế 2 phút & Bước mở đầu:** hạ ma sát bắt đầu ngay tại thẻ *Bây giờ* cho việc nặng (>= 45 phút) hoặc việc bị dời nhiều lần (`nudges >= 2` / tồn >= 2 ngày); khi hết 2 phút mở ngã rẽ *Đà đã lên · Làm tiếp* (nâng cấp phiên `pomodoro 2p` sang `continuous` giữ trọn 120 giây, không mất phút, không tách 2 phiếu thưởng), *Xong việc* hoặc *Dừng ở đây · Đủ rồi*.
+  - **Hồi đầu khi trở lại / Gấp lại hôm qua:** tự nhận biết khi người chơi vắng >= 2 ngày hoặc có >= 3 việc sót từ hôm trước; đưa lối ra 1 chạm giữ 1 việc nhẹ nhất và cất phần còn lại vào *Để ngỏ* (hoàn tác được), *Cất hết*, hoặc *Để tôi tự chọn* (tôn trọng quyền im lặng).
+  - **Thấu kính Nhịp ngày (Thiên Cơ trung thực):** phản chiếu thuần sự kiện phân bổ 4 buổi (Sáng/Trưa/Chiều/Tối) từ giờ hoàn thành M1.5 (`grant.hour`, khi `>= 5` lần và `!noHours`), kèm tỷ lệ ước tính/thực tế, tuyệt đối không chấm điểm hay suy diễn cảm xúc.
+  - **Nối lại cây cầu trải nghiệm:** Dải Ngọn đèn đầu thẻ *Hôm nay* (Truyện, Tàng Kinh Các, Ngắm đèn khi xong việc/cuối ngày, Đeo Mộc Kiếm 1 chạm luôn hiện trên nếp gấp ở cả desktop & mobile); nút *Xong việc* trực tiếp trong *Bế quan*; sửa `Escape` đóng menu *Thao tác* trước khi đóng modal; sửa lọc *Mọi mục tiêu trong lịch hôm nay* không lẫn việc ngày mai; tách vị trí `#toast` và `.evolution-notice` khỏi thanh dock và làm gọn câu thông báo hoàn thành.
+- **Bằng chứng logic & DOM (`npm test`):** 318/318 bài đạt (gồm 8 ca mới ở `tests/nhan-tam.test.js`, bao gồm tương thích bản lưu hai chiều với cả `main` `8b89d65` và `49f1ba3`, chống XSS, hoàn tác, `noHours` / `hours-forget`) trên 3 múi giờ `Asia/Ho_Chi_Minh`, `UTC`, `America/New_York`.
+- **Bằng chứng dựng & toàn vẹn (`npm run build && npm run check:build`):** 153 đường dẫn tham chiếu, 340 tệp khớp 100% nguồn ↔ `dist/`.
+- **Bằng chứng trình duyệt thật (`Chrome/158.0.8127.36`):**
+  - `npm run test:smoke`: Đạt M0 (`1366×768`, `390×844`, `375×667`, `320×720`), M1 Vòng Ngọn Đèn (`1920×1080`, `1366×768`), M1.5 Ghi giờ (`1920×1080`, cổng 4176), 0 lỗi console/HTTP.
+  - Kiểm định kịch bản Nhân Tâm trực tiếp trên Chrome thật (`1366×768` và `390×844`) kèm ảnh chụp kiểm chứng trực quan: Escape đóng menu không đóng modal, Khởi thế 2 phút → Bước mở đầu → Ngã rẽ Đà lên → Làm tiếp → Xong việc từ Bế quan, Dải Ngọn đèn (Truyện + Đeo Mộc Kiếm) trên nếp gấp ở cả desktop & mobile, Hồi đầu sau 4 ngày vắng + Thấu kính Nhịp ngày 6 mốc giờ, mobile dock 1 dòng không tràn ngang/dọc, 0 lỗi.
+- **Chưa kiểm / giới hạn:** Người dùng thật qua nhiều tuần, thiết bị di động vật lý (iOS/Android), Windows thật, Firefox/Safari, và các bài thử `playwright` nhiều tab (`tools/review-tabs.cjs`) do gói `playwright` không nằm trong `package.json`.
+

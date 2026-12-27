@@ -17,7 +17,7 @@ import {character,inventory} from '../game/character.js';
 
 import {art,beast,environment,heroArt,heroSrc,icon} from './art.js';
 import {normalizePrefs} from './preferences.js';
-import {lampGuide} from './tu-hanh.js';
+import {lampGuide,lampStrip} from './tu-hanh.js';
 import {composer,dayProgress,hudDay} from './dong-ngay.js';
 
 const headings=(k,title,desc='')=>'<header class="section-title"><span class="eyebrow">'+k+'</span><h1>'+title+'</h1>'+(desc?'<p>'+desc+'</p>':'')+'</header>';
@@ -81,7 +81,7 @@ function landscapeOptions(p) {
 export function home(s,prefs=normalizePrefs()) {
   const c=character(s),day=hudDay(s),p=dayProgress(s,day.plan);
   const tracked='<details class="hud-tracker panel" data-tracker open><summary class="hud-tracker-title"><span>'+icon('tasks')+' Hôm nay</span><span data-day-count>'+p.done+' / '+p.total+'</span></summary>'+
-    '<div data-day-now>'+day.now+'</div>'+composer(s)+'<div data-day-list>'+day.list+'</div>'+lampGuide(s)+'</details>';
+    '<div data-lamp-strip>'+lampStrip(s,day.plan)+'</div><div data-day-now>'+day.now+'</div><div data-day-list>'+day.list+'</div>'+composer(s)+lampGuide(s,new Date(),{compact:true})+'</details>';
   const minimap='<div class="hud-map">'+button('<canvas width="144" height="144" data-world-minimap aria-hidden="true"></canvas>','nav','class="mini-map" data-target="map" aria-label="Mở bản đồ Thôn Khởi Nguyên" title="Mở bản đồ khu vực"')+
     '<h1>Thôn Khởi Nguyên</h1><span>Tây Lĩnh</span></div>';
   const controls='<div class="world-controls" aria-label="Điều khiển thế giới"><p class="world-help" id="world-help">WASD, phím mũi tên hoặc chạm để di chuyển · E để tương tác</p>'+

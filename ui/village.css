@@ -117,6 +117,7 @@
 }
 .hud-dock button span{width:auto;color:#efe3c6;font-size:.79rem}
 .hud-dock button .glyph{color:#e2c182;width:1.45rem;height:1.45rem}
+.at-village #toast:not(:empty){bottom:5.3rem;max-width:min(34rem,calc(100% - 2.5rem))}
 .character-actions{margin-top:1rem}
 @media(max-width:760px){
  .village-world{height:100vh;height:100dvh;min-height:0;display:grid}
@@ -140,8 +141,8 @@
  .hud-chapter{margin-top:.42rem;padding-top:.42rem}
  .hud-tracker p{margin:.24rem 0 .42rem}
  .hud-dock{width:100%;min-width:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.12rem;padding:.22rem;overflow:visible}
- .hud-dock button{min-width:0;width:100%;min-height:48px;padding:.24rem .06rem;gap:.12rem;white-space:normal;line-height:1.12}
- .hud-dock button span{font-size:.63rem}
+ .hud-dock button{min-width:0;width:100%;min-height:48px;padding:.24rem 0;gap:.12rem;white-space:nowrap;line-height:1.12}
+ .hud-dock button span{font-size:.58rem;letter-spacing:-.02em;max-width:100%;overflow:hidden;text-overflow:ellipsis}
  .hud-dock button .glyph{width:1.18rem;height:1.18rem}
  .at-village #toast:not(:empty){bottom:4.8rem;left:.65rem;right:.65rem;max-width:none}
 }

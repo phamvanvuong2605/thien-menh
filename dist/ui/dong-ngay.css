@@ -118,3 +118,39 @@ form[data-form="day-edit"] textarea{width:100%;margin-top:.35rem;min-height:4.2r
 .backup-state.bad{padding:.7rem .9rem;border:1px solid #c98f55;border-radius:6px;background:#3a2c1c80;color:#e6dcc5}
 .backup-state.bad p{margin:0 0 .5rem}
 .day-now .day-hold{color:#ffdca6}
+
+/* Nhân Tâm: Khởi thế 2 phút, Hồi đầu, Nhịp ngày */
+.day-spark-step{margin:.2rem 0 .4rem!important;padding:.35rem .6rem;border-left:2px solid #d4b068;background:#1c2d27aa;border-radius:0 4px 4px 0;color:#f3e4bf!important;font-size:.86rem}
+.day-spark-step b{color:#ffe8b3;font-weight:600}
+.day-friction{margin:.2rem 0 .45rem!important;color:#e6cfab!important;font-size:.85rem}
+.day-friction em{color:#f5c782;font-style:normal;font-weight:600}
+.day-now-links{display:flex;flex-wrap:wrap;gap:.15rem .9rem;margin-top:.35rem}
+.day-now.spark-done,.day-book .day-now.spark-done{border-color:#e0bc6c;background:linear-gradient(135deg,#3b4528c4,#182c2cf2);box-shadow:0 0 22px #d9b46526}
+.day-now.spark-run,.day-book .day-now.spark-run{border-color:#8cb99f}
+.day-reentry{padding:.78rem .95rem;border:1px solid #88b39a85;border-radius:6px;background:linear-gradient(135deg,#1d332ce8,#132427ee);margin-bottom:.2rem}
+.day-reentry .eyebrow{color:#9fd4b9;font-size:.76rem;letter-spacing:.04em}
+.day-reentry h3{margin:.15rem 0 .25rem;font-size:1.05rem;color:#f7ebd0}
+.day-reentry p{margin:0 0 .55rem;font-size:.88rem;line-height:1.45;color:#cfd9cd}
+.day-reentry .row-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin:0}
+.day-reentry .row-actions button{margin:0;min-height:40px;padding:.35rem .7rem;font-size:.85rem}
+.day-reentry.compact{padding:.55rem .65rem;margin-bottom:.45rem}
+.day-reentry.compact h3{font-size:.95rem}
+.day-reentry.compact p{font-size:.82rem;margin-bottom:.4rem}
+.day-reentry.compact .row-actions button{min-height:36px;padding:.28rem .58rem;font-size:.8rem}
+.day-rhythm .rhythm-body{padding:.25rem 0 .55rem}
+section.day-rhythm{padding:.95rem 1.1rem}
+section.day-rhythm h2{margin:0 0 .45rem;font-size:1.18rem;color:#f2dca8}
+.rhythm-summary{margin:0 0 .6rem;color:#dbe4d6;font-size:.9rem;line-height:1.45}
+.rhythm-bars{list-style:none;margin:0 0 .55rem;padding:0;display:grid;gap:.42rem}
+.rhythm-row{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 2.2rem;align-items:center;gap:.6rem;font-size:.85rem}
+.rhythm-row>span:first-child{display:flex;flex-direction:column;line-height:1.2}
+.rhythm-row b{color:#f0dfc0;font-weight:600}
+.rhythm-row small{color:#96a89c;font-size:.74rem}
+.rhythm-track{display:block;height:8px;border-radius:4px;background:#101f20;border:1px solid #3c5047;overflow:hidden}
+.rhythm-track i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#6e9b85,#dec082)}
+.rhythm-row em{font-style:normal;text-align:right;color:#e5ce98;font-variant-numeric:tabular-nums;font-weight:600}
+.rhythm-note{margin:0;font-size:.8rem;color:#9eb0a4;line-height:1.45}
+form[data-form="day-spark"] input{width:100%;margin-top:.35rem;min-height:44px;padding:.5rem .7rem;border-radius:5px;border:1px solid #6f6447;background:#0d1a1b;color:var(--text);font-size:.95rem}
+@media(max-width:560px){
+  .rhythm-row{grid-template-columns:5.6rem minmax(0,1fr) 1.8rem;gap:.4rem}
+}

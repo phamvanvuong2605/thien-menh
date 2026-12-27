@@ -15,6 +15,13 @@
 .hud-quest-button:hover .hud-check{background:#ffcf7a;box-shadow:0 0 10px #ffc46b99,inset 0 0 0 3px #0f1d1e}
 .hud-quest-done{padding:.35rem .5rem}
 .hud-quest-done .glyph{width:18px;height:18px}
+.lamp-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.32rem .45rem;padding:.35rem 0 .48rem;margin-bottom:.35rem;border-bottom:1px solid #9a825552}
+.lamp-pill{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;color:#f0d79f;white-space:nowrap}
+.lamp-pill .glyph{width:.95rem;height:.95rem;color:#ffd98a;flex:none}
+.lamp-strip-actions{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.lamp-strip-actions button{display:inline-flex;align-items:center;gap:.3rem;margin:0;padding:.24rem .55rem;min-height:34px;font-size:.78rem;border-radius:4px}
+.lamp-strip-actions .glyph{width:.92rem;height:.92rem}
+.lamp-sword-btn{border-color:#c9a45f!important;color:#ffe6af!important;background:#2b3625!important}
 .lamp-guide h3{display:flex;align-items:center;gap:.4rem}
 .lamp-guide h3 .glyph{width:1.15rem;height:1.15rem;color:#e9cf93}
 .lamp-count{color:#f0d79f!important;font-size:.84rem!important}

@@ -5,7 +5,7 @@ import {PARTS,clockLabel,parseLine,parseLines,spanLabel} from './doc-viec.js';
 import {quickTaskData} from './tu-hanh.js';
 import {MAX_GAP_MS,canLinkFocus,checkedMilliseconds} from './focus.js';
 
-export const DAY_END=22*60, NEW_DAY_START=8*60, GUESS=30;
+export const DAY_END=22*60, NEW_DAY_START=8*60, GUESS=30, SPARK_MINUTES=2;
 export const REST=[720,780];
 const STEP=5, CHUNK=25, SPLIT_FROM=50, LATE_MAX=90, PACE_MIN=4;
 // Làm liền tối đa chừng 90 phút rồi nghỉ 10 phút; việc từ 50 phút trở lên có 10 phút thở trước việc sau.
@@ -471,7 +471,7 @@ export function preview(s,drafts,d=new Date()){
     clash,state:next};
 }
 
-export const dayActions=new Set(['dayAdd','dayEdit','dayMove','dayForget','dayFirst','dayLater','dayClose','dayLate','dayPace','dayRest','dayStart','dayStop','dayDone']);
+export const dayActions=new Set(['dayAdd','dayEdit','dayMove','dayForget','dayFirst','dayLater','dayClose','dayLate','dayPace','dayRest','dayStart','daySpark','daySparkNote','dayContinue','dayFreshStart','dayDismissReturn','dayStop','dayDone']);
 const once=(s,id)=>{
   const t=s.tasks.find(row=>row.id===id);
   if(!t)throw Error('Không tìm thấy việc này.');
@@ -498,6 +498,7 @@ export function daySnapshot(s,ids){
 export function checkGuard(s,guard){
   if(guard&&guard.value!==daySnapshot(s,guard.ids))throw Error('Việc đã thay đổi ở nơi khác. Hãy kiểm tra lại trước khi sửa hoặc hoàn tác.');
 }
+const cleanSpark=value=>String(value??'').trim().replace(/\s+/g,' ').slice(0,120);
 // run(state, action) là bộ máy chung của game, để phần thưởng và liên kết mục tiêu giữ một luật duy nhất.
 export function applyDay(original,action,d,id,run){
   const s=structuredClone(original),day=today(d);
@@ -531,7 +532,8 @@ export function applyDay(original,action,d,id,run){
       const item=itemFrom(x);
       // Câu không nói tới ngày thì giữ ngày cũ: sửa tên không được âm thầm dời việc.
       if(action.keepDay!==undefined&&x.dayGuess&&x.day===day&&x.period==='once')item.day=action.keepDay;
-      (state.dongNgay??=fresh()).items[t.id]={...item,rank:old?.rank??null};
+      (state.dongNgay??=fresh()).items[t.id]={...item,rank:old?.rank??null,
+        ...(old?.spark?{spark:old.spark}:{}),...(old?.nudges?{nudges:old.nudges}:{})};
       return {state,message:'Đã sửa '+x.title+'.'};
     }
     case 'dayMove':{
@@ -549,11 +551,17 @@ export function applyDay(original,action,d,id,run){
         if(move.to!==''&&!validDay(move.to))throw Error('Chọn một ngày hợp lệ.');
         const over=t.due<day||t.due===day&&itemOf(s,t.id)?.by!=null&&itemOf(s,t.id).by<=minuteOf(d);
         if(move.to&&t.due&&move.to>t.due&&!over&&!(t.due===day&&minuteOf(d)>=dayEnd(s,day)))throw Error(t.title+' có hạn sớm hơn ngày này. Sửa hạn trước khi dời.');
+        const beforeDay=plannedDay(s,t,day);
         book();
         put(s,t,move.to);
         const item=s.dongNgay.items[t.id];
         if(move.item)s.dongNgay.items[t.id]={...blank(),...move.item,day:move.to};
-        else if(move.to===day&&item.at!==null&&item.at<minuteOf(d))item.at=null;
+        else{
+          if(move.to===day&&item.at!==null&&item.at<minuteOf(d))item.at=null;
+          if(!action.undo&&beforeDay&&beforeDay<=day&&(move.to===''||move.to>day)){
+            item.nudges=Math.min(999,(item.nudges??0)+1);
+          }
+        }
       }
       const to=moves[0].to,same=moves.every(m=>m.to===to);
       const where=!same?'sang ngày còn chỗ':to===''?'vào Để ngỏ':to===day?'vào hôm nay':to===shiftDay(day,1)?'sang ngày mai':'sang '+Number(to.slice(8))+'/'+Number(to.slice(5,7));
@@ -574,7 +582,7 @@ export function applyDay(original,action,d,id,run){
       const ranks=Object.values(items).filter(x=>x.rank?.day===day).map(x=>x.rank.n);
       const old=items[t.id]??blank(t.period==='once'?plannedDay(s,t,day):'');
       if(action.type==='dayFirst')return {state:lift(s,t,day),message:t.title+' được đưa lên đầu.'};
-      items[t.id]={...old,rank:{day,n:Math.max(0,...ranks)+1}};
+      items[t.id]={...old,rank:{day,n:Math.max(0,...ranks)+1},nudges:Math.min(999,(old.nudges??0)+1)};
       return {state:s,message:'Đã để '+t.title+' xuống sau.'};
     }
     case 'dayClose':{
@@ -602,8 +610,21 @@ export function applyDay(original,action,d,id,run){
       else delete book().pace;
       return {state:s,message:action.on?'Ước tính mới theo nhịp thật của bạn.':'Dùng lại đúng số phút bạn ghi.'};
     }
-    case 'dayStart':{
-      const t=once(s,action.id);
+    case 'daySparkNote':{
+      const t=once(s,action.id),items=book().items;
+      const old=items[t.id]??blank(t.period==='once'?plannedDay(s,t,day):'');
+      const spark=cleanSpark(action.spark);
+      if(spark)items[t.id]={...old,spark};
+      else{
+        const next={...old};
+        delete next.spark;
+        items[t.id]=next;
+      }
+      return {state:s,message:spark?'Đã ghi bước mở đầu cho '+t.title+'.':'Đã xóa bước mở đầu.'};
+    }
+    case 'dayStart':
+    case 'daySpark':{
+      const t=once(s,action.id),isSpark=action.type==='daySpark';
       if(!canLinkFocus(s,t,d))throw Error('Việc này đã xong hoặc không nằm trong hôm nay.');
       let state=s;
       if(state.timer?.phase==='rest')state={...state,timer:null};
@@ -617,12 +638,50 @@ export function applyDay(original,action,d,id,run){
         state=before.state;
       }
       const plan=state.focusPlan;
-      state=run(state,{type:'focusStart',minutes:120,mode:'continuous',task:t.id,client:action.client}).state;
-      // Bắt đầu nhanh không đổi thói quen đồng hồ người chơi đã chọn ở màn Tập trung.
+      state=run(state,{type:'focusStart',minutes:isSpark?SPARK_MINUTES:120,mode:isSpark?'pomodoro':'continuous',task:t.id,client:action.client}).state;
+      // Bắt đầu nhanh / Khởi thế không đổi thói quen đồng hồ người chơi đã chọn ở màn Tập trung.
       if(plan)state.focusPlan=plan;
       else delete state.focusPlan;
       if(t.period==='once'&&plannedDay(state,t,day)!==day)put(state,state.tasks.find(x=>x.id===t.id),day);
-      return {state,message:before?'Đã cất phần dở. Bắt đầu '+t.title+'.':'Bắt đầu '+t.title+'.',...(before?{tuHanh:before.tuHanh}:{})};
+      if(isSpark&&action.spark!==undefined){
+        const items=(state.dongNgay??=fresh()).items;
+        const old=items[t.id]??blank(t.period==='once'?plannedDay(state,t,day):'');
+        const spark=cleanSpark(action.spark);
+        if(spark)items[t.id]={...old,spark};
+        else{const next={...old};delete next.spark;items[t.id]=next;}
+      }
+      const msg=isSpark?'Khởi thế 2 phút · '+t.title+'.':before?'Đã cất phần dở. Bắt đầu '+t.title+'.':'Bắt đầu '+t.title+'.';
+      return {state,message:msg,...(before?{tuHanh:before.tuHanh}:{})};
+    }
+    case 'dayContinue':{
+      const timer=s.timer;
+      if(!timer||timer.phase!=='focus'||!timer.linked)throw Error('Không có phiên nào để nối tiếp.');
+      const res=run(s,{type:'focusContinue',id:timer.id,client:action.client});
+      return {state:res.state,message:'Đà đã lên · Tiếp tục '+timer.linked.title+'.'};
+    }
+    case 'dayFreshStart':{
+      const loose=shelves(s,d).left.filter(t=>itemOf(s,t.id)?.at==null);
+      const keep=action.keep?loose.find(t=>t.id===action.keep):null;
+      if(action.keep&&!keep)throw Error('Việc được chọn không còn nằm trong nhóm việc hôm trước.');
+      const moved=loose.map(t=>({id:t.id,to:plannedDay(s,t,day),item:structuredClone(itemOf(s,t.id)??blank(plannedDay(s,t,day)))}));
+      let state=s;
+      (state.dongNgay??=fresh()).reentry=day;
+      for(const t of loose){
+        if(keep&&t.id===keep.id){
+          put(state,state.tasks.find(x=>x.id===t.id),day);
+          state=lift(state,state.tasks.find(x=>x.id===t.id),day);
+        }else{
+          put(state,state.tasks.find(x=>x.id===t.id),'');
+        }
+      }
+      const shelved=loose.length-(keep?1:0);
+      const message=keep?(shelved?'Giữ “'+keep.title+'” cho hôm nay, cất '+shelved+' việc vào Để ngỏ.':'Đưa “'+keep.title+'” vào hôm nay.'):
+        shelved?'Đã cất '+shelved+' việc cũ vào Để ngỏ. Hôm nay là trang mới.':'Hôm nay là trang mới.';
+      return {state,message,moved};
+    }
+    case 'dayDismissReturn':{
+      book().reentry=day;
+      return {state:s,message:''};
     }
     case 'dayStop':
     case 'dayDone':{
@@ -641,8 +700,9 @@ export function applyDay(original,action,d,id,run){
       }
       if(action.type==='dayStop'&&!results.length)throw Error('Việc này chưa có phiên nào đang chạy.');
       const now=state.tasks.find(x=>x.id===t.id);
+      let completed=false;
       if(action.type==='dayDone'&&!current(state,now,d)){
-        if(modeOf(now)==='check')step({type:'complete',id:t.id,amount:1});
+        if(modeOf(now)==='check'){step({type:'complete',id:t.id,amount:1});completed=true;}
         else if(!results.length)throw Error('Việc này đo bằng số lượng. Hãy ghi tiến độ trong sổ.');
       }
       const tuHanh={lit:0,chapter:null,find:null};
@@ -651,7 +711,15 @@ export function applyDay(original,action,d,id,run){
         tuHanh.chapter??=r.tuHanh?.chapter??null;
         tuHanh.find??=r.tuHanh?.find??null;
       }
-      return {state,message:results.map(r=>r.message).filter(m=>m&&m!=='Xác nhận phần thời gian vừa tập trung.').join(' ').slice(0,300),tuHanh,worked};
+      const parts=results.map(r=>r.message).filter(m=>{
+        if(!m||m==='Xác nhận phần thời gian vừa tập trung.')return false;
+        if(completed&&m.startsWith('Đã ghi phiên Bế quan'))return false;
+        return true;
+      });
+      if(completed&&worked>=1&&parts.length){
+        parts[0]=parts[0].replace(/^Hoàn thành ([^.]+)\./,'Hoàn thành $1 ('+worked+' phút).');
+      }
+      return {state,message:parts.join(' ').slice(0,300),tuHanh,worked};
     }
   }
   throw Error('Thao tác không hợp lệ.');
@@ -663,10 +731,12 @@ export function validDongNgay(s){
   if(n===undefined)return true;
   const obj=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
   const minute=(v,max=1439)=>Number.isInteger(v)&&v>=0&&v<=max;
-  if(!obj(n)||n.v!==1||!minute(n.end)||n.end<360||(n.pace!==undefined&&n.pace!==true)||(n.rest!==undefined&&n.rest!==false&&!validRest(n.rest))||(n.noRest!==undefined&&!validDay(n.noRest))||!obj(n.items)||
+  if(!obj(n)||n.v!==1||!minute(n.end)||n.end<360||(n.pace!==undefined&&n.pace!==true)||(n.rest!==undefined&&n.rest!==false&&!validRest(n.rest))||(n.noRest!==undefined&&!validDay(n.noRest))||(n.reentry!==undefined&&!validDay(n.reentry))||!obj(n.items)||
     (n.late!==undefined&&!(obj(n.late)&&validDay(n.late.day)&&minute(n.late.end))))return false;
   const rows=Object.entries(n.items);
   return rows.length<=20000&&rows.every(([id,x])=>safeId(id)&&obj(x)&&(x.day===''||validDay(x.day))&&
     ['at','by','from'].every(k=>x[k]===null||minute(x[k]))&&(x.part===undefined||Object.hasOwn(PARTS,x.part))&&
+    (x.spark===undefined||(typeof x.spark==='string'&&x.spark.length<=120))&&
+    (x.nudges===undefined||(Number.isInteger(x.nudges)&&x.nudges>=0&&x.nudges<=999))&&
     (x.rank===null||obj(x.rank)&&validDay(x.rank.day)&&Number.isInteger(x.rank.n)&&Math.abs(x.rank.n)<=1e6));
 }

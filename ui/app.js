@@ -33,12 +33,12 @@ import {PREF_KEY,normalizePrefs,readPrefs} from './preferences.js';
 import {actionEffects,animateMeters,applyGraphics,chestContent,evolutionNotice,progressionChanges,rewardReceipt,rewardChanges,rewardEffects,setWorldTime,watchMotion} from './effects.js';
 
 import {createVillage,readPosition} from './world/scene.js';
-import {chapterReader,congPhapPage,kyNgoReveal,ngamDenClosing,ngamDenPanel,storyIndex,tangKinhCac} from './tu-hanh.js';
+import {chapterReader,congPhapPage,kyNgoReveal,lampStrip,ngamDenClosing,ngamDenPanel,storyIndex,tangKinhCac} from './tu-hanh.js';
 import {lampCount,lampsShown,litOn,slotOf} from '../game/tu-hanh.js';
 import {CHAPTERS} from '../game/tu-hanh.js';
 import {clockLabel} from '../game/doc-viec.js';
 import {checkGuard,daySnapshot,itemOf,planDay,plannedDay,shelves} from '../game/dong-ngay.js';
-import {LONG_RUN,altIndexes,runLength,dayBook,dayProgress,dayUI,draftMarkup,editForm,editPreview,hudDay,runningClock} from './dong-ngay.js';
+import {LONG_RUN,altIndexes,runLength,dayBook,dayProgress,dayUI,draftMarkup,editForm,editPreview,hudDay,runningClock,sparkForm} from './dong-ngay.js';
 import {inWorldPanel,panelMarkup,placeMarkup} from './world/panels.js';
 
 const main=document.querySelector('#main');
@@ -198,6 +198,7 @@ function refreshDay(){
   };
   if(screen==='home'){
     const day=hudDay(state,now),count=main.querySelector('[data-day-count]'),{done,total}=dayProgress(state,day.plan,now);
+    swap(main.querySelector('[data-lamp-strip]'),lampStrip(state,day.plan,now));
     swap(main.querySelector('[data-day-now]'),day.now);
     swap(main.querySelector('[data-day-list]'),day.list);
     if(count)count.textContent=done+' / '+total;
@@ -250,7 +251,7 @@ function remind(){
 }
 function moveBack(ids){
   const day=today();
-  return {type:'dayMove',moves:ids.map(id=>{
+  return {type:'dayMove',undo:true,moves:ids.map(id=>{
     const t=state.tasks.find(row=>row.id===id),item=itemOf(state,id);
     return {id,to:item?.day??plannedDay(state,t,day),item:item??undefined};
   })};
@@ -287,10 +288,10 @@ async function dispatch(action,next,origin,undo) {
     if(action.type==='meetResident'&&!result.message)return true;
     const beforeMeters=Array.from(document.querySelectorAll('[data-reward="xp"] progress,.hud-profile .hp progress'),bar=>bar.value);
     state=result.state;
-    if(['dayStart','rest','focusStart'].includes(action.type))dayUI.breath=false;
+    if(['dayStart','daySpark','dayContinue','rest','focusStart'].includes(action.type))dayUI.breath=false;
     else if(['dayDone','dayStop'].includes(action.type))dayUI.breath=result.worked>=25;
     if(['focusPause','focusResume'].includes(action.type))dayUI.since=state.timer?.elapsed??0;
-    else if(!state.timer||action.type==='dayStart'||action.type==='focusStart')dayUI.since=0;
+    else if(!state.timer||['dayStart','daySpark','focusStart'].includes(action.type))dayUI.since=0;
     if(undo||/^day|^(complete|edit|delete|undo|skip|add)$/.test(action.type)){const back=undo?.(result);dayUI.undo=back?{...back,at:Date.now()}:null;}
     const breakthrough=['realmBreakthrough','realmAdvance'].includes(action.type)&&!!result.message;
     if(breakthrough){
@@ -590,6 +591,17 @@ function goToPlace(place) {
   } else if(place.panel==='character') showWorldPanel('character');
   else navigate(place.panel);
 }
+const closeOpenMenu=event=>{
+  const menu=worldDialog.open?worldDialog.querySelector('.day-more[open],.quest-more[open]'):null;
+  if(!menu)return false;
+  event.preventDefault();
+  event.stopPropagation();
+  menu.open=false;
+  menu.querySelector('summary')?.focus({preventScroll:true});
+  return true;
+};
+window.addEventListener('keydown',event=>{if(event.key==='Escape')closeOpenMenu(event);},true);
+worldDialog.addEventListener('cancel',closeOpenMenu);
 worldDialog.addEventListener('close',()=>{
   if(worldDialog.open)return;
   openPanel='';
@@ -1012,10 +1024,22 @@ document.addEventListener('click',async event=>{
     case 'day-edit':
       if(task){modal(editForm(state,task));formGuards.set(dialog.querySelector('form'),guardFor(state,[id]));dialog.querySelector('textarea').focus();}
       return;
+    case 'day-spark-edit':
+      if(task){modal(sparkForm(state,task));formGuards.set(dialog.querySelector('form'),guardFor(state,[id]));dialog.querySelector('input[name="spark"]')?.focus();}
+      return;
+    case 'day-fresh-start':{
+      const keep=button.dataset.keep||'';
+      const looseIds=shelves(state).left.filter(t=>itemOf(state,t.id)?.at==null).map(t=>t.id);
+      return dispatch({type:'dayFreshStart',keep,guard:guardFor(state,looseIds)},null,origin,
+        r=>r.moved?.length?{message:r.message,action:{type:'dayMove',undo:true,moves:r.moved,guard:guardFor(r.state,r.moved.map(m=>m.id))}}:null);
+    }
+    case 'day-dismiss-return': return dispatch({type:'dayDismissReturn'});
+    case 'equip-sword': return dispatch({type:'equip',id:'sword',wear:true},null,origin);
     case 'day-steps':
       if(worldDialog.open||screen==='tasks'){dayUI.shelves.all=true;return switchJourney('today');}
       return navigate('tasks');
     case 'dayStart':
+    case 'daySpark':
       if(dialog.open)dialog.close();
       if(!await takeClock())return navigate('focus');
       if(state.timer?.linked&&sleptThrough(state.timer)){
@@ -1023,6 +1047,14 @@ document.addEventListener('click',async event=>{
         return navigate('focus');
       }
       return dispatch({type:action,id},null,origin);
+    case 'dayContinue':
+      if(dialog.open)dialog.close();
+      if(!await takeClock())return navigate('focus');
+      if(state.timer?.linked&&sleptThrough(state.timer)){
+        if(state.timer.status!=='review')await dispatch({type:'focusEnd',id:state.timer.id});
+        return navigate('focus');
+      }
+      return dispatch({type:'dayContinue',id},null,origin);
     case 'dayStop':
     case 'dayDone': {
       // Phiên có khoảng máy ngủ thì để người chơi tự xác nhận số phút trước.
@@ -1188,6 +1220,21 @@ document.addEventListener('submit',async event=>{
         dayUI.alts.clear();
         dialog.close();
       }
+      return;
+    }
+    if(type==='day-spark'){
+      const spark=String(values.get('spark')??'').trim();
+      const intent=event.submitter?.value??'start';
+      if(intent==='save'){
+        if(await dispatch({type:'daySparkNote',id,spark,guard:formGuards.get(form)}))dialog.close();
+        return;
+      }
+      if(!await takeClock()){dialog.close();navigate('focus');return;}
+      if(state.timer?.linked&&sleptThrough(state.timer)){
+        if(state.timer.status!=='review')await dispatch({type:'focusEnd',id:state.timer.id});
+        dialog.close();navigate('focus');return;
+      }
+      if(await dispatch({type:'daySpark',id,spark,guard:formGuards.get(form)}))dialog.close();
       return;
     }
     if(type==='cp-tool'){

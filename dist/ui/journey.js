@@ -7,7 +7,8 @@ import {heroSrc,icon} from './art.js';
 import {outfitOf} from '../game/identity.js';
 import {bar,button,esc} from './markup.js';
 import {displayNumber,formatDate,isPlan,planHint,units,weekContains,weekDate,weekLabel} from './journey-plans.js';
-import {composer,dayBook,dayUI} from './dong-ngay.js';
+import {plannedDay} from '../game/dong-ngay.js';
+import {composer,dayBook,dayUI,rhythmMarkup} from './dong-ngay.js';
 import {groveQuestPanel} from './grove/progression.js';
 
 const number=new Intl.NumberFormat('vi-VN');
@@ -124,7 +125,7 @@ function journal(s,d){
     '<textarea name="text" id="diary-notes" maxlength="1400" rows="3" placeholder="Điều gì đáng nhớ hôm nay?">'+esc(s.diary[day]??'')+'</textarea>'+
     '<button type="submit" class="primary">Lưu nhật ký</button></form>'+
     (s.realm?'<article class="panel block"><h3>Ngộ Linh</h3><p>Đã nhập Luyện Khí với '+s.realm.foundation.tuvi+' tu vi.</p>'+
-      (s.realm.traceAt?'<p>Đã ghi Dấu mạch Bạch Hoa.</p>':'')+'</article>':'')+statsMarkup(s,d)+
+      (s.realm.traceAt?'<p>Đã ghi Dấu mạch Bạch Hoa.</p>':'')+'</article>':'')+statsMarkup(s,d)+rhythmMarkup(s,{asDetails:false})+
     (oldNotes.length?'<section class="panel journey-stats"><h2>Ghi chép trước đây</h2>'+oldNotes.map(([date,note])=>
       '<details><summary>'+formatDate(date)+'</summary><p class="diary-saved">'+esc(note)+'</p></details>').join('')+'</section>':'')+
     '<details class="panel journey-stats"><summary>Lịch sử hoạt động</summary><ul>'+s.log.slice(0,30).map(item=>
@@ -141,7 +142,7 @@ export function tasks(s,tab='today',d=new Date(),planning={}){
     Object.entries({all:'Tất cả',...horizons}).map(([key,label])=>'<option value="'+key+'" '+(filter===key?'selected':'')+'>'+label+'</option>').join('')+
     '</select></label></div>':'';
   const filters={
-    today:t=>{const grant=current(s,t,d);return grant?grant.day===today(d):(countsToday(t)&&(t.period==='once'||available(t,d,s)))||Boolean(t.due&&t.due<=today(d));},
+    today:t=>{const day=today(d),grant=current(s,t,d);if(grant)return grant.day===day;if(t.period==='once'){const planned=plannedDay(s,t,day);if(planned&&planned>day)return false;}return (countsToday(t)&&(t.period==='once'||available(t,d,s)))||Boolean(t.due&&t.due<=day);},
     habits:t=>['daily','weekdays','monthly','interval'].includes(t.period),
     week:t=>weekContains(t,week),
     goals:t=>t.period==='long'&&(filter==='all'||t.horizon===filter)

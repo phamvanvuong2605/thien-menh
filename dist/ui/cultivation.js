@@ -1,6 +1,7 @@
 import {cultivationMethods,daoMethods,focusMilestones,focusPresets} from '../game/content.js';
 import {activeMethod} from '../game/dao-state.js';
 import {MAX_GAP_MS,canLinkFocus,suggestedFocus,focusThreads,checkedMilliseconds,focusPlan,focusReward,timerDisplay} from '../game/focus.js';
+import {sparkReady} from '../game/nhan-tam.js';
 import {outfitOf} from '../game/identity.js';
 import {dailySummary} from '../game/journey-stats.js';
 import {modeOf,today} from '../game/tasks.js';
@@ -37,20 +38,25 @@ function plan(s,ui,minutes){
 }
 function controls(s,t,client){
   const id='data-id="'+esc(t.id)+'"';
+  const linkedTask=t.phase==='focus'&&t.linked?s.tasks.find(row=>row.id===t.linked.id):null;
+  const canDone=Boolean(linkedTask&&modeOf(linkedTask)==='check'&&canLinkFocus(s,linkedTask,new Date())&&(t.linked.day===today()||linkedTask.period==='once'));
+  const doneBtn=canDone?button(icon('check')+' Xong việc','dayDone','data-id="'+esc(linkedTask.id)+'"'):'';
   if(!t.status)return '<p>Đang đọc phiên từ bản trước.</p>'+button('Xem lại phiên','focusRecover',id);
   if(t.status==='review'){
+    const continueBtn=sparkReady(t)?button('Đà đã lên · Làm tiếp','dayContinue','data-id="'+esc(t.linked.id)+'" class="primary"'):'';
     return '<div class="focus-review"><p>Đã lưu <strong>'+durationText(Math.floor(t.elapsed/1000))+'</strong>.</p>'+
       (t.uncertain?'<p>Phiên bị gián đoạn. Nếu bạn có làm việc trong khoảng chưa ghi, hãy nhập số phút thực sự đã tập trung.</p>':'<p>Xác nhận phần thời gian vừa tập trung để ghi nhận tiến trình.</p>')+
       '<form data-form="focus-confirm" '+id+'>'+
       (t.uncertain>=60000?'<label>Số phút bổ sung<input name="extra" type="number" min="0" max="'+Math.floor(t.uncertain/60000)+'" value="0" required></label>':'')+
-      '<button type="submit" class="primary"'+(!t.elapsed&&t.uncertain<60000?' disabled':'')+'>Xác nhận thời gian</button></form>'+
-      '<div class="focus-actions">'+button('Tiếp tục từ mốc đã lưu','focusResume',id+(t.elapsed>=(t.mode==='continuous'?120:t.duration)*60000?' disabled':''))+
+      '<button type="submit" class="'+(continueBtn?'':'primary')+'"'+(!t.elapsed&&t.uncertain<60000?' disabled':'')+'>Xác nhận thời gian</button></form>'+
+      '<div class="focus-actions">'+continueBtn+(t.uncertain<60000?doneBtn:'')+
+      button('Tiếp tục từ mốc đã lưu','focusResume',id+(t.elapsed>=(t.mode==='continuous'?120:t.duration)*60000?' disabled':''))+
       button('Bỏ phiên','focus-discard',id)+'</div></div>';
   }
   const other=t.status==='running'&&t.owner!==client,alive=Date.now()-t.at<=MAX_GAP_MS;
   return '<p class="detail">'+(other&&t.phase==='focus'?'Phiên đang chạy ở tab khác.':t.status==='paused'?'Đồng hồ đã tạm dừng.':t.phase==='rest'?'Đang tĩnh dưỡng.':'Đồng hồ có thể chạy ở tab nền khi trình duyệt vẫn hoạt động.')+'</p>'+
     '<div class="focus-actions">'+(other&&t.phase==='focus'?alive?button('Làm tiếp ở tab này','focusTake',id+' class="primary"'):button('Xem lại phiên','focusRecover',id):
-      button(t.status==='paused'?'Tiếp tục':'Tạm dừng',t.status==='paused'?'focusResume':'focusPause',id+' class="primary"')+
+      doneBtn+button(t.status==='paused'?'Tiếp tục':'Tạm dừng',t.status==='paused'?'focusResume':'focusPause',id+' class="primary"')+
       button(t.phase==='rest'?'Kết thúc nghỉ':'Kết thúc phiên','focusEnd',id))+'</div>'+
     '<details class="rest-adjust"><summary>Điều chỉnh giờ nghỉ</summary><form data-form="focus-rest-adjust" '+id+'>'+
       '<label>Số phút nghỉ<input name="minutes" type="number" min="1" max="30" value="'+focusPlan(s).rest+'" required></label><button>Lưu</button></form></details>';

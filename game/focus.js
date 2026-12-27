@@ -12,7 +12,7 @@ export const focusRunning=t=>t?.status==='running';
 const limit=t=>(t.phase==='focus'&&t.mode==='continuous'?120:t.duration)*MINUTE;
 const modes=['pomodoro','continuous'];
 const minutes=(n,max)=>Number.isInteger(n)&&n>=1&&n<=max;
-export const focusActions=new Set(['focusStart','rest','tick','focusPause','focusResume','focusEnd','focusRecover','focusTake','focusConfirm','focusCancel','focusRestAdjust']);
+export const focusActions=new Set(['focusStart','rest','tick','focusPause','focusResume','focusContinue','focusEnd','focusRecover','focusTake','focusConfirm','focusCancel','focusRestAdjust']);
 
 export function checkedMilliseconds(t,now){
   if(!t?.status)return 0;
@@ -191,6 +191,17 @@ export function applyFocus(s,action,d,id){
       resume(t,now,action.client);
       delete t.finished;
       return 'Tiếp tục từ thời gian đã lưu.';
+    case 'focusContinue':
+      if(t.phase!=='focus')return null;
+      if(focusRunning(t)&&t.owner!==action.client)throw Error('Hãy xem lại phiên đang chạy ở tab khác trước.');
+      if(focusRunning(t))checkpoint(t,now);
+      if(t.uncertain>=MINUTE)throw Error('Có khoảng thời gian máy không chắc bạn đang làm. Hãy xem lại phiên trước.');
+      if(t.elapsed>=120*MINUTE)throw Error('Phiên đã đạt giới hạn 120 phút. Hãy xác nhận thời gian.');
+      t.mode='continuous';
+      t.duration=120;
+      delete t.finished;
+      resume(t,now,action.client);
+      return 'Đã nối tiếp phiên tập trung.';
     case 'focusConfirm':return confirm(s,t,action);
     case 'focusCancel':
       s.timer=null;
