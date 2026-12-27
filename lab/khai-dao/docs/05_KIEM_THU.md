@@ -6,12 +6,12 @@ Bốn loại bằng chứng, không thay được cho nhau: **luật** (chạy l
 
 | Phép kiểm | Kết quả |
 |---|---|
-| Bài kiểm luật của Khai Đạo | 94/94 |
-| Toàn kho, gồm trò chơi chính và Kính Đầm | 340/340 |
+| Bài kiểm luật của Khai Đạo | 102/102 |
+| Toàn kho, gồm trò chơi chính và Kính Đầm | 348/348 |
 | `npm run check:build`, `npm run test:smoke` của trò chơi chính | Đạt: 335 tệp khớp, 148 đường dẫn, không có `lab/` trong `dist/`; Chrome 159 |
-| Trình duyệt, bản mã nguồn: chơi bằng phím thật, lưu và mở lại, đổi ý, màn chạm, khép ngày, các ca mất hành trình | @E2E@ |
-| Tìm đường ngẫu nhiên lên Vân Đài khi chưa ngự kiếm | 107.000 lượt ở Trúc Cơ, không lượt nào tới. Trước khi sửa: 5 lượt |
-| Trình duyệt, bản một tệp mở từ `file://` | @GOI@ |
+| Trình duyệt, bản mã nguồn: chơi bằng phím thật, lưu và mở lại, đổi ý, màn chạm, khép ngày, các ca mất hành trình | Đạt cả tám nhóm |
+| Lên Vân Đài khi chưa ngự kiếm | Không thể. Tầng hơi mỏng chặn đà lên, mỗi bước không vượt quá khoảng còn lại, và mép Vân Đài nằm ngoài tầm bám. Bài kiểm thử mọi cảnh giới với đà lên gấp chín lần cú nhảy. Trước đó 107.000 lượt dò ngẫu nhiên không tìm ra đường, nhưng người phản biện vẫn tìm ra một: dò ngẫu nhiên không phải chứng minh |
+| Trình duyệt, bản một tệp mở từ `file://` | Đạt cả tám nhóm. Một bài kiểm so tệp này với mã nguồn, nên nó không thể cũ hơn mã mà không ai biết |
 
 ## 2. Người máy đi trọn hành trình
 
@@ -43,7 +43,8 @@ Cột "Dồn chém" ở đây gõ một nhịp cố định; bảng dưới gõ 
 | Phàm nhân dồn chém | 21% | 3,2/5 |
 | Phàm nhân dồn chém nặng | 21% | 4,0 |
 | Phàm nhân nhảy rồi chém, nhảy rồi chém nặng, lao vào chém | 0% | |
-| 48 chuỗi phím lặp mù, Phàm nhân | trung bình 7%, mạnh nhất 50% (nhảy rồi chém nặng, đứng xa một khoảng) | 2,9 |
+| 48 chuỗi phím lặp mù, Phàm nhân | trung bình 7%, mạnh nhất trong số đó 50% (nhảy rồi chém nặng, đứng xa một khoảng) | 2,9 |
+| Nhịp mạnh nhất người phản biện dò được có chủ đích: K, giữ L, ↑, mỗi 0,6 giây | 80%, tay run thì 73% | 2,4 |
 | Luyện Khí đứng xa bắn (Thủy, Phong) | 29%, 42% | 2,4 |
 | Luyện Khí thả bóng rồi chạy | 46% | 3,0 |
 | Luyện Khí dồn chém với Phong và Thủy | 79% | 2,3 |
@@ -52,7 +53,7 @@ Chơi đúng nhưng chậm mắt 0,3 giây và lệch tay 0,12 giây vẫn thắ
 
 Dòng cuối là cố ý: người đã mạnh lên thì được phép thô bạo với kẻ từng làm mình sợ.
 
-**Chỗ còn dễ dãi, chấp nhận:** nhắm mắt thở đều 3 giây một nhịp vẫn qua được lòng thác khoảng một nửa số lần, qua gió rồng khoảng một phần ba. Nhịp ấy đúng là nhịp thở, nên không chặn.
+**Chỗ còn dễ dãi, chấp nhận:** một chuỗi phím dò kỹ vẫn hạ được sói bốn trên năm lần, tốn gần nửa sinh lực. Nhắm mắt thở đều 3 giây một nhịp vẫn qua được lòng thác khoảng một nửa số lần, qua gió rồng khoảng một phần ba. Nhịp ấy đúng là nhịp thở, nên không chặn.
 
 ## 4. Âm thanh
 
@@ -79,7 +80,18 @@ Dòng cuối là cố ý: người đã mạnh lên thì được phép thô b�
 
 **Kiểm lại hình ảnh, lần thứ nhất:** 8 trên 11 mục đạt, hết P0, vẫn chưa đạt. Còn ba chỗ: bóng báo đòn của Cô Ảnh chìm trong nước đêm (tương phản đo được chỉ 1,03 tới 1,08), vết cắt trên thân rồng ở 42,5, 351,5 và 354 giây, vệt chém rời lưỡi. Thêm một lỗ hổng: mở Vọng đúng lúc rồng đang tới thì khung vẫn vỡ.
 
-@LANBON@
+**Lần thứ hai:** ba chỗ trên đã xong, nhưng họ bác tiếp vì hai lỗi mới. Lệnh vẽ cả lớp cây tiền cảnh bị nuốt vào một chú thích giữa dòng, và bản một tệp cho Windows cũ hơn mã nguồn. Cả hai đã sửa và mỗi lỗi có một bài kiểm chặn tái diễn.
+
+**Lần thứ ba, chấm trên đúng tệp phát hành: đạt**, không còn lỗi chặn nào về hình ảnh. Họ để lại vài điểm nhỏ:
+
+- Quét, lướt và bổ của Cô Ảnh đều xòe cánh, phân biệt bằng vị trí và độ sâu nhiều hơn bằng dáng.
+- Ở 45 giây có một chùm lông rồng lơ lửng trên tảng đá bên trái mà không thấy thân nối vào.
+- Người nhảy rất cao ngay cạnh sói thì máy quay nâng theo, sói có lúc ra khỏi mép dưới khung.
+- Dáng chạy còn hơi giật, vì bộ tranh chỉ có tám khung.
+
+**Kiểm lại mã:** cả hai P0 và phần lớn P1 đã đóng, vẫn chưa đạt vì họ tìm ra hai đường mới. Card đồ họa khởi động lại đúng lúc trình duyệt không cho ghi thì trang tự mở lại và mất hành trình. Vân Đài vẫn tới được ở Trúc Cơ bằng cách xoay vòng hai chiêu Phong trong cột khí. Đã sửa cả hai, cùng năm lỗi nhỏ: rời trang khi chưa lưu được thì hỏi lại; nạp mã nhiều lần liền không làm rơi hành trình gốc; xóa rồi đi lại không bị thẻ cũ đè; bảng Vọng không nằm lại; dòng thứ 61 không đẩy dòng đầu tiên người chơi viết đi mất. Mỗi lỗi có bài kiểm, và kịch bản của chính người phản biện nay không tới Vân Đài được nữa.
+
+@MALAN3@
 
 Nguyên văn các báo cáo ở [phan-bien/](phan-bien/). Người phản biện là tác tử AI làm việc độc lập, **không phải người chơi**.
 

@@ -44,7 +44,7 @@ Vậy phần luật đã tách hẳn, phần trình bày thì chưa.
 | Người Ngồi Câu nhớ mọi chiêu đã thấy | Buộc thử nhiều cách, dồn một phím thì không tới đâu | [Giả thuyết ứng dụng] |
 | Không có phần trăm, cấp số, danh sách nhiệm vụ. Vọng chỉ hiện **điều còn chắn ở giữa** | Đo đếm có thể làm người ta làm nhiều hơn mà bớt thích | [Bằng chứng nghiên cứu], A mục 3 (Etkin 2016), mới đọc tóm tắt |
 | Độ cao vách, đòn và nhịp của mỗi thử thách giữ nguyên suốt trò chơi. Gió ở Mỏm Vọng vẫn là cơn gió đã ép quỳ; từ Trúc Cơ, cơn gió ấy **thêm một luồng nâng** vì người đã biết nương theo gió | Thấy mình đã đi xa bằng một nơi cũ, không bằng con số | [Giả thuyết ứng dụng], A mục 3 |
-| Cảnh giới không khóa đường bằng cửa. Trúc Cơ là con đường dễ lên Đỉnh Vân Hải, nhưng người Luyện Khí rất khéo tay vẫn leo tới được (người máy thử 20 lần chưa lần nào tới). Vân Đài thì chỉ ngự kiếm mới tới | Núi cao thật thì không có biển cấm | Quyết định thiết kế; đo ở hồ sơ 05 |
+| Cảnh giới không khóa đường bằng cửa. Trúc Cơ là con đường dễ lên Đỉnh Vân Hải, nhưng người Luyện Khí rất khéo tay vẫn leo tới được (người máy thử 20 lần chưa lần nào tới). Vân Đài thì chỉ ngự kiếm mới tới: từ độ cao 3500 hơi mỏng dần, đà lên nhỏ dần rồi hết ở 4000, dù ghép chiêu thế nào | Núi cao thật thì không có biển cấm, nhưng lên đủ cao thì không còn gì để đạp | Quyết định thiết kế; đo ở hồ sơ 05 |
 | Kẻ địch nhớ sự lặp lại. Sói bị chém nhiều lần lúc còn vững chân thì thấy vung tay là nhảy lùi rồi vồ ngay. Né dồn dập thì hụt hơi, lần né sau không lách được đòn; né trúng nhịp thì lấy lại hơi | Phạt sự lặp lại, không cấm sự liều: chuỗi phím mù mạnh nhất vẫn thắng một nửa số lần, nhưng mất hơn nửa máu | Phép đo, hồ sơ 05 |
 | Triều Dâng chỉ nâng người **một lần** mỗi lần rời đất. Trên lưng rồng, gió nhẹ ở sát lưng và dữ dần khi lên cao | Động từ mới không được xóa mất địa hình: không leo trời bằng một chiêu, không lướt từ đuôi tới đầu rồng | Phản biện vòng hai; `tests/tu-luyen.test.js` |
 | Kính Đầm có đêm riêng khi Cô Ảnh bước ra; trăng chỉ có trong nước | Dồn mắt người chơi xuống mặt nước, nơi đòn được báo trước | [Giả thuyết ứng dụng] |
@@ -75,6 +75,8 @@ Trò chơi không bao giờ đè lên thứ nó không đọc được.
 | Trình duyệt không cho ghi | Báo ngay, giữ hành trình trong trang, đưa mã để chép |
 | Bản lưu hỏng | Cất nguyên văn sang khóa `.hong`, dùng bản ngay trước đó nếu có |
 | Bản lưu do phiên bản mới hơn ghi | Không mở, không đè |
-| Hai thẻ cùng mở một hành trình | Dừng lại hỏi giữ bên nào |
-| Nạp mã | Hỏi lại, cho thấy trong mã có gì, cất bản cũ trước khi thay |
+| Hai thẻ cùng mở một hành trình | Dừng lại hỏi giữ bên nào. Mỗi hành trình có mã riêng, nên hành trình cũ đã xóa không đè được lên hành trình mới |
+| Đóng hay mở lại trang khi chưa lưu được | Trình duyệt hỏi lại |
+| Card đồ họa khởi động lại | Lưu xong mới tự mở lại trang. Không lưu được thì ở lại và đưa mã |
+| Nạp mã | Hỏi lại, cho thấy trong mã có gì, cất bản cũ trước khi thay. Giữ hai bản: bản ngay trước đó, và bản đi xa nhất từng bị thay |
 | Đang nhảy, bay hay trên lưng rồng thì thoát | Lần sau thức dậy ở chỗ đứng vững gần nhất, hoặc trên Đỉnh Vân Hải |

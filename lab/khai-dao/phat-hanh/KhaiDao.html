@@ -329,7 +329,7 @@ const m_game_nhan_vat_js=(()=>{
 const {kep,toi,dau,giao}=m_game_toan_js;
 const {CAO,RONG,BIEN}=m_game_the_gioi_js;
 const {chieu}=m_game_y_the_js;
-const G=2050,CHAY=335,NHAY=800,RONG_DON=30;
+const G=2050,CHAY=335,NHAY=800,RONG_DON=30,TROI_MONG=4000;
 const NHE=[{mo:.10,ra:.07,thu:.17,x:112,y0:6,y1:104,dmg:1,luc:70,buoc:150},{mo:.09,ra:.07,thu:.17,x:122,y0:20,y1:86,dmg:1,luc:70,buoc:170},{mo:.15,ra:.08,thu:.26,x:124,y0:0,y1:128,dmg:1.5,luc:150,buoc:120}];
 const TRONG={mo:.34,ra:.09,thu:.34,x:138,y0:-8,y1:140,dmg:3,luc:240,buoc:220,nang:true};
 function taoNguoi(x,y){
@@ -470,6 +470,9 @@ function buocNguoi(w,inp,dt){
     if(luot){if(h.tt!=='luot'){doi(h,'luot');w.bao('luot',{x:h.x,y:h.y});}const roi=h.dong==='nghenh'&&w.canh<2?-105:-84;h.vy=toi(h.vy,gio.y>0?gio.y*.95:roi+Math.min(0,gio.y),2600*dt);}
     else{if(h.tt==='luot')doi(h,'roi');h.vy-=G*dt*(h.treo>0?.18:h.vy<0?1.12:1);if(gio.y>0)h.vy+=gio.y*(w.canh>=1?2.2:1.2)*dt;h.vy=Math.max(h.vy,h.vach?-130:-1250);}
   }else if(h.dat)h.vy=0;
+  // Trên cao hơi mỏng: càng gần TROI_MONG đà lên càng nhỏ, tới đó thì hết. Mỗi bước không bao giờ vượt quá khoảng còn lại,
+  // nên dù ghép chiêu thế nào người chưa ngự kiếm cũng không lên quá TROI_MONG. Vân Đài nằm trên mức ấy, xa hơn tầm bám mép.
+  if(w.noi==='nui'&&w.canh<3&&h.y>TROI_MONG-500){const tran=Math.max(0,TROI_MONG-h.y)*5;if(h.vy>tran){if(h.vy>tran+60&&w.dauTien('troi-mong'))w.bao('troi-mong',{x:h.x,y:h.y});h.vy=tran;}}
   dichChuyen(w,h,inp,hx,dt);
   if(!h.dat&&!h.don&&!h.lao&&!cung(h)&&h.tt!=='luot')doi(h,h.vy>40?'nhay':'roi');
   else if(h.dat&&!h.don&&!h.lao&&!cung(h)&&h.tt!=='toa')doi(h,h.thuLa?'thu':Math.abs(h.vx)>40&&hx?'chay':'dung');
@@ -518,7 +521,7 @@ function dichChuyen(w,h,inp,hx,dt){
 function matDoc(dh,v,nx,y){return v.trong&&v.h-y<16;}
 function chamDat(w,h){if(h.tt!=='danh'&&!cung(h)&&h.tt!=='lao')h.tt='dung';}
 
-return {CHAY,G,NHAY,NHE,RONG_DON,TRONG,buocNguoi,cung,danhNguoi,hopDon,roiTay,taoNguoi,than,thuong};
+return {CHAY,G,NHAY,NHE,RONG_DON,TROI_MONG,TRONG,buocNguoi,cung,danhNguoi,hopDon,roiTay,taoNguoi,than,thuong};
 })();
 const m_game_tinh_tam_js=(()=>{
 // Nhịp thở: ngồi yên và thở cùng một nơi. Giữ phím xuống là hít vào, thả ra là thở ra.
@@ -1168,6 +1171,7 @@ const {Y,THE}=m_game_y_the_js;
 const {NOI,MOC}=m_game_the_gioi_js;
 const {VONG}=m_game_hanh_trinh_js;
 const {taoCoi,capNhatKhi,O_Y,soY}=m_game_loi_js;
+const {TROI_MONG}=m_game_nhan_vat_js;
 const PHIEN_BAN=1;
 const HUYET=NOI.filter(n=>n.loai==='huyet').map(n=>n.id);
 const so=(v,a,b,m=a)=>Number.isFinite(v)?Math.min(b,Math.max(a,v)):m;
@@ -1203,7 +1207,8 @@ function nhap(o,{seed=7}={}){
   w.choi=so(o.choi,0,1e8,0);w.caoNhat=so(o.caoNhat,0,5000,0);
   for(const m of THU_THACH)m.nap?.(w.thach[m.id],o.thach?.[m.id]||{});
   capNhatKhi(w);w.h.non=o.non!==false&&w.canh<1;w.h.khi=w.h.khiMax;
-  const v=o.viTri;let cho=MOC.am;if(v&&Number.isFinite(v.x)&&Number.isFinite(v.y)){const s=w.dh.san(v.x,v.y,40,60,false);if(s&&!w.dh.vuong(v.x,s.y+2))cho={x:v.x,y:s.y};}
+  const v=o.viTri;let cho=MOC.am;if(v&&Number.isFinite(v.x)&&Number.isFinite(v.y)&&(w.canh>2||v.y<=TROI_MONG)){ // chưa ngự kiếm thì không có lối nào lên quá mức ấy
+    const s=w.dh.san(v.x,v.y,40,60,false);if(s&&!w.dh.vuong(v.x,s.y+2))cho={x:v.x,y:s.y};}
   w.h.x=cho.x;w.h.y=cho.y;w.choDung={...cho};return w;
 }
 
@@ -2064,6 +2069,7 @@ const DAY=[
 const KE={
   'thac-som':()=>'Nước đè xuống. Trong người còn rỗng quá.',
   'anh-vao':(e,s)=>!s.trang&&(s.trang=1,'Trên trời không có trăng.'),
+  'troi-mong':()=>'Hơi mỏng dần. Lên nữa thì dưới chân phải có thứ gì để đứng.',
   'gio-cao':()=>'Trên cao gió nó thổi bạt cả người. Sát lưng thì lặng.',
   'rong-som':()=>'Hơi nó dài quá, theo không kịp. Trong người phải có sẵn hai thứ đã: nước, gió, núi, hay bóng.',
   'mat-non':()=>'Gió lấy mất cái nón.',
@@ -2219,7 +2225,7 @@ function taoCanh(canvas,anhTai){
       b.batDau(W,H);hat.ve(b,T.hat,cam,2);b.xa();
       if(cam.y<1000)suongDai(1.0,cam.x>1500&&cam.x<4000?150:30,120,cam.x>1100&&cam.x<4200?.40:.22,null,.55,S.gioX/600);
       if(cam.y>1350&&cam.y<2400)suongDai(1.0,1250,170,.7,null,1,S.gioX/600);if(cam.y>2900)suongDai(1.05,3130,130,.92,S.sac.suong.map(v=>v*.93),1);
-      b.batDau(W,H);S.nhinXa=toi(S.nhinXa||0,S.vong?1:yen(w)?0:.72,(S.dt||0)*1.6);lop(bay.tien,1.3,1,1-S.nhinXa);b.xa(); // nhìn ra xa hay đang giao chiến thì không để cành lá trước mắt che mất
+      b.batDau(W,H);S.nhinXa=toi(S.nhinXa||0,S.dangVong?1:yen(w)?0:.72,(S.dt||0)*1.6);lop(bay.tien,1.3,1,1-S.nhinXa);b.xa(); // nhìn ra xa hay đang giao chiến thì không để cành lá trước mắt che mất
     }else if(w.noi==='lung-rong')veLung(S,w,{nen,suongDai});else veRoi(S,w,{nen,suongDai});
     if(o.them){b.batDau(W,H);o.them(S);b.xa();}
     // hậu kỳ
@@ -2443,21 +2449,25 @@ const KHOA='thien-menh.lab.khai-dao.v1',KHOA_THU='thien-menh.lab.khai-dao.phong-
 const layChu=k=>{try{return localStorage.getItem(k);}catch{return null;}},ghiChu=(k,v)=>{try{localStorage.setItem(k,v);return true;}catch{return false;}},hieu=c=>{try{return JSON.parse(c);}catch{return null;}};
 const doc1=k=>{const c=layChu(k);if(c===null)return {tt:'trong'};const o=hieu(c);if(o&&Number.isInteger(o.phienBan)&&o.phienBan>PHIEN_BAN)return {tt:'moi-hon',c};const q=nangCap(o);return hopLe(q)?{tt:'duoc',o:q}:{tt:'hong',c};};
 const catHong=(k,c)=>{const cu=layChu(k+'.hong');if(cu===c)return true;if(cu!==null)ghiChu(k+'.hong-cu',cu);return ghiChu(k+'.hong',c);};
-let thayLan=0; // số lần ghi mà thẻ này thấy gần nhất; 0 là chưa có bản nào
+let thayLan=0,thayMa=''; // số lần ghi và mã riêng của hành trình mà thẻ này thấy gần nhất; 0 là chưa có bản nào
+const xaTheNao=c=>{const o=hieu(c)||{};return (o.canh|0)*100+(o.huyet?.length||0)*10+(o.y?.length||0)+Math.min(9,(o.moc?.length||0)/20);};
 const luuTru={
   // {tt: 'trong' | 'duoc' | 'cuu' (đọc từ bản kề trước) | 'moi-hon' | 'hong', o, daCat}. nhin: chỉ xem, không coi là thẻ này đã nhận bản ấy
-  xem(thu=false,nhin=false){const k=thu?KHOA_THU:KHOA,a=doc1(k),nho=n=>{if(!thu&&!nhin)thayLan=n;};if(a.tt==='duoc'){nho(a.o.lan|0);return a;}if(a.tt==='moi-hon')return a;nho(0);
+  xem(thu=false,nhin=false){const k=thu?KHOA_THU:KHOA,a=doc1(k),nho=(n,ma='')=>{if(!thu&&!nhin){thayLan=n;thayMa=ma;}};if(a.tt==='duoc'){nho(a.o.lan|0,a.o.ma||'');return a;}if(a.tt==='moi-hon')return a;nho(0);
     if(a.tt==='hong'){a.daCat=catHong(k,a.c);const b=doc1(k+'.truoc');if(b.tt==='duoc')return {tt:'cuu',o:b.o,daCat:a.daCat};}return a;},
   doc(thu=false){return this.xem(thu).o||null;},
   // 'duoc' | 'loi' (bộ nhớ đầy hoặc bị chặn) | 'the-khac' (thẻ khác vừa ghi) | 'moi-hon'
   ghi(o,thu=false){const k=thu?KHOA_THU:KHOA,cu=layChu(k),c=cu===null?null:hieu(cu);if(c&&c.phienBan>PHIEN_BAN)return 'moi-hon';
-    if(!thu){if(hopLe(c)&&(c.lan|0)!==thayLan)return 'the-khac';o={...o,lan:Math.max(c?.lan|0,thayLan)+1};}
+    if(!thu){if(hopLe(c)&&((c.lan|0)!==thayLan||(c.ma||'')!==thayMa))return 'the-khac';o={...o,lan:Math.max(c?.lan|0,thayLan)+1,ma:thayMa||Math.random().toString(36).slice(2,12)};}
     if(cu!==null&&!hopLe(c)&&!catHong(k,cu))return 'loi';
-    if(!ghiChu(k,JSON.stringify(o)))return 'loi';if(!thu){thayLan=o.lan;if(cu&&hopLe(c))ghiChu(k+'.truoc',cu);}return 'duoc';},
-  catTruocKhiNap(){const c=layChu(KHOA);return c===null||ghiChu(KHOA+'.truoc-khi-nap',c);},
+    if(!ghiChu(k,JSON.stringify(o)))return 'loi';if(!thu){thayLan=o.lan;thayMa=o.ma;if(cu&&hopLe(c))ghiChu(k+'.truoc',cu);}return 'duoc';},
+  // Giữ hai bản: bản ngay trước lần nạp gần nhất, và bản đi xa nhất trong những bản từng bị thay. Nạp mã bao nhiêu lần cũng không làm rơi hành trình gốc.
+  catTruocKhiNap(){const c=layChu(KHOA),K1=KHOA+'.truoc-khi-nap',K2=KHOA+'.xa-nhat',cu=layChu(K1),xa=layChu(K2);if(c===null)return true;
+    if(cu!==null&&(xa===null||xaTheNao(cu)>=xaTheNao(xa))&&!ghiChu(K2,cu))return false;return ghiChu(K1,c);},
   docTruocKhiNap(){return layChu(KHOA+'.truoc-khi-nap');},
-  giuBan(){const a=doc1(KHOA);thayLan=a.o?a.o.lan|0:0;}, // sau khi người chơi chọn thẻ này
-  xoa(thu=false){const k=thu?KHOA_THU:KHOA;for(const d of ['','.truoc','.truoc-khi-nap','.hong','.hong-cu'])try{localStorage.removeItem(k+d);}catch{}if(!thu)thayLan=0;},
+  docXaNhat(){const c=layChu(KHOA+'.xa-nhat');return c===layChu(KHOA+'.truoc-khi-nap')?null:c;},
+  giuBan(){const a=doc1(KHOA);thayLan=a.o?a.o.lan|0:0;thayMa=a.o?.ma||'';}, // sau khi người chơi chọn thẻ này
+  xoa(thu=false){const k=thu?KHOA_THU:KHOA;for(const d of ['','.truoc','.truoc-khi-nap','.xa-nhat','.hong','.hong-cu'])try{localStorage.removeItem(k+d);}catch{}if(!thu){thayLan=0;thayMa='';}},
   docDat(){const o=hieu(layChu(KHOA_DAT))||{},it=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;return {am:Number.isFinite(o.am)?Math.max(0,Math.min(1,o.am)):0,rung:typeof o.rung==='boolean'?o.rung:!it,chuLon:!!o.chuLon,nheTay:!!o.nheTay,daHoiAm:!!o.daHoiAm};},
   ghiDat(o){ghiChu(KHOA_DAT,JSON.stringify(o));}
 };
@@ -2510,13 +2520,13 @@ let S=null,w=null,may,phim,hieu,am=taoAmThanh(),kieu='trang',thu=false,cuoi=0,du
 const datTk=()=>{tk={di:0,chem:0,gan:null,quaLua:0,lap:0,gat:0,truot:0,hat:0,tinh:0,runChan:0,chai:0,hut:0};};
 
 // ── Lưu
-let mocDaLuu=0,hongLuu=null; // lý do lần ghi gần nhất không thành; còn khác null thì hành trình chỉ đang nằm trong bộ nhớ của thẻ này
+let mocDaLuu=0,mauMat=false,hongLuu=null; // lý do lần ghi gần nhất không thành; còn khác null thì hành trình chỉ đang nằm trong bộ nhớ của thẻ này
 const luu=()=>{if(!w||kieu==='trang')return 'duoc';const k=luuTru.ghi(xuat(w),thu);luuLuc=0;mocDaLuu=w.moc.length; // có ký sự mới thì vòng lặp chính gọi lưu ngay
  
-  if(k==='duoc'){if(hongLuu)noi('Đã lưu lại được.');hongLuu=null;}else if(k==='the-khac'){hongLuu=k;theKhac();}else if(hongLuu!==k){hongLuu=k;noi(k==='loi'?'Trình duyệt không cho lưu. Vào Thân, Thiết đặt, bấm Lấy mã để giữ hành trình.':'Trên máy đã có bản lưu của phiên bản mới hơn nên bản này không ghi được. Vào Thân, Thiết đặt, bấm Lấy mã để giữ.',9,true);}
+  if(k==='duoc'){if(hongLuu)noi('Đã lưu lại được.');hongLuu=null;if(mauMat)setTimeout(()=>location.reload(),900);}else if(k==='the-khac'){hongLuu=k;theKhac();}else if(hongLuu!==k){hongLuu=k;noi(k==='loi'?'Trình duyệt không cho lưu. Vào Thân, Thiết đặt, bấm Lấy mã để giữ hành trình.':'Trên máy đã có bản lưu của phiên bản mới hơn nên bản này không ghi được. Vào Thân, Thiết đặt, bấm Lấy mã để giữ.',9,true);}
   return k;};
 function theKhac(){ // cùng một hành trình đang mở ở hai thẻ: dừng lại hỏi, không đè lên nhau
-  if(document.body.classList.contains('o-trang'))return;const kia=luuTru.xem(false,true),giu=tao('button',{class:kia.o?'nhe':'chinh',chu:'Giữ hành trình ở thẻ này',onclick:()=>{luuTru.giuBan();hongLuu=null;dongTam();luu();}});
+  if(document.body.classList.contains('o-trang'))return;dongVongNeuMo();const kia=luuTru.xem(false,true),giu=tao('button',{class:kia.o?'nhe':'chinh',chu:'Giữ hành trình ở thẻ này',onclick:()=>{luuTru.giuBan();hongLuu=null;dongTam();luu();}});
   if(kia.tt==='moi-hon'){khongLuuDuoc('Thẻ kia đang chạy một phiên bản mới hơn và vừa lưu. Thẻ này không đè lên bản ấy.');return;}
   tam.hidden=true;truocTam=null;if(kieu==='tam')kieu='choi';
   if(kia.o)moTam([tao('h2',{chu:'Hành trình này đang mở ở một thẻ khác'}),tao('p',{chu:`Thẻ kia vừa lưu: ${taBan(kia.o)}. Thẻ này: ${taBan(xuat(w))}. Chọn một bên để không bên nào đè lên bên nào.`}),tao('div',{class:'hang'},tao('button',{class:'chinh',chu:'Lấy bản vừa lưu ở thẻ kia',onclick:()=>{const o=luuTru.doc();if(!o){theKhac();return;}hongLuu=null;tam.hidden=true;truocTam=null;batDau(nhap(o),false);}}),giu)]);
@@ -2525,6 +2535,8 @@ function theKhac(){ // cùng một hành trình đang mở ở hai thẻ: dừng
 const taBan=o=>`${CANH[Math.min(3,o.canh|0)]}, ${o.huyet?.length||0} linh huyệt`;
 addEventListener('storage',e=>{if(e.key!==KHOA&&e.key!==null)return;if(document.body.classList.contains('o-trang')){if(S&&tam.hidden)chuanTrang();}else if(!thu&&S)hongLuu='the-khac',theKhac();});
 addEventListener('visibilitychange',()=>{if(document.hidden){luu();am.ngung();if(kieu==='choi')moMenu();}else am.tiep();});addEventListener('pagehide',luu);
+// Chỉ hỏi lại khi rời trang mà hành trình thật sự chưa nằm yên trong máy
+addEventListener('beforeunload',e=>{if(kieu!=='trang'&&!thu&&luu()!=='duoc'){e.preventDefault();e.returnValue='';}});
 
 // ── Chữ trên màn hình
 const noi=(chu,lau=4.6,ngay=false)=>{if(!chu)return;if(ngay){ke.unshift([chu,lau,1]);lucKe=0;}else ke.push([chu,lau]);};
@@ -2616,7 +2628,8 @@ function moMenu(m){
   moTam([the,...MUC[muc][1](),tao('div',{class:'hang'},tao('button',{class:'chinh',chu:'Đi tiếp',onclick:dongTam}),tao('button',{class:'nhe',chu:'Lưu và về trang mở',onclick:()=>luuRoiVe()}))]);
 }
 const luuRoiVe=()=>{const k=luu();if(k==='duoc')veTrang();else if(k!=='the-khac')khongLuuDuoc();}; // không bao giờ rời trang chơi khi hành trình chưa nằm yên trong máy
-function khongLuuDuoc(vi){const o=tao('textarea',{rows:4,readonly:true,'aria-label':'Mã bản lưu'});o.value=JSON.stringify(xuat(w));tam.hidden=true;kieu='choi';
+const dongVongNeuMo=()=>{if(kieu==='vong')dongVong();};
+function khongLuuDuoc(vi){dongVongNeuMo();const o=tao('textarea',{rows:4,readonly:true,'aria-label':'Mã bản lưu'});o.value=JSON.stringify(xuat(w));tam.hidden=true;kieu='choi';
   moTam([tao('h2',{chu:'Chưa lưu được'}),tao('p',{chu:(vi||'Trình duyệt không cho ghi: bộ nhớ đầy, hoặc đang ở chế độ ẩn danh.')+' Hành trình vẫn còn trong trang này. Hãy chép đoạn mã dưới đây ra một chỗ rồi hãy đóng trang; lần sau dán vào Thiết đặt, Nạp mã.'}),o,tao('div',{class:'hang'},tao('button',{class:'chinh',chu:'Đi tiếp',onclick:dongTam}),tao('button',{class:'nhe',chu:'Đã chép, về trang mở',onclick:veTrang}))]);o.focus();o.select();}
 function tamY(){
   const co=O_Y[w.canh],ds=[tao('h2',{chu:CANH[w.canh]})];
@@ -2635,13 +2648,15 @@ function tamNgay(){ // sổ ngày: chỉ chép lại chuyện đã xảy ra, m�
   const ds=[...(w.ngay||[])].filter(n=>n.viec.length).reverse();
   return [tao('h2',{chu:'Những ngày đã khép'}),...(ds.length?ds.flatMap(n=>[tao('h3',{chu:n.luc?new Date(n.luc).toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase()):'Một ngày'}),tao('ul',{class:'chuyen'},...n.viec.map(c=>tao('li',{chu:c})))]):[tao('p',{class:'phu',chu:'Chưa khép ngày nào. Về am, ngồi xuống, là khép được.'})])];
 }
+const MAX_LOI=60,dayLoi=()=>(w.loi?.length||0)>=MAX_LOI; // không bao giờ tự xóa dòng người chơi đã viết
 function tamKhac(){
+  const het=tao('p',{class:'phu',role:'status'});
   const n=w.ngoaiKia,cau=n&&(n.khi?`Khi ${n.khi}, tôi sẽ `:'Tôi sẽ ')+n.chu.replace(/\.$/,'')+'.',lai=()=>{luu();tam.hidden=true;kieu='choi';moMenu('khac');};
-  const nk=n?[tao('h3',{chu:'Câu bạn để lại trong am'}),tao('p',{class:'chuyen',chu:cau}),tao('div',{class:'hang'},tao('button',{class:'nhe',chu:'Khắc thành một dòng',onclick:()=>{w.loi=[...(w.loi||[]),{chu:cau,luc:Date.now()}].slice(-60);w.ngoaiKia=null;lai();}}),tao('button',{class:'nhe',chu:'Cất đi',onclick:()=>{w.ngoaiKia=null;lai();}}))]:[];
+  const nk=n?[tao('h3',{chu:'Câu bạn để lại trong am'}),tao('p',{class:'chuyen',chu:cau}),tao('div',{class:'hang'},tao('button',{class:'nhe',chu:'Khắc thành một dòng',disabled:dayLoi(),onclick:()=>{w.loi=[...(w.loi||[]),{chu:cau,luc:Date.now()}];w.ngoaiKia=null;lai();}}),tao('button',{class:'nhe',chu:'Cất đi',onclick:()=>{w.ngoaiKia=null;lai();}}))]:[];
   const o=tao('input',{type:'text',maxlength:200,placeholder:'Một dòng, cho chính mình','aria-label':'Dòng muốn khắc'}),ds=tao('ul',{class:'ds'});
   const ve=()=>ds.replaceChildren(...[...(w.loi||[])].map((l,i)=>[l,i]).reverse().map(([l,i])=>tao('li',{},tao('span',{chu:l.chu}),tao('button',{class:'nhe',chu:'Xóa','aria-label':'Xóa dòng: '+l.chu,onclick:()=>{w.loi.splice(i,1);ve();luu();}}))));ve();
-  const them=()=>{const c=o.value.trim();if(!c)return;w.loi=[...(w.loi||[]),{chu:c.slice(0,200),luc:Date.now()}].slice(-60);o.value='';ve();luu();};
-  return [tao('h2',{chu:'Vết khắc của bạn'}),tao('p',{class:'phu',chu:'Chỉ nằm trên máy này. Không ai đọc, không ai chấm, xóa lúc nào cũng được.'}),tao('form',{class:'hang',onsubmit:e=>{e.preventDefault();them();}},o,tao('button',{class:'nhe',type:'submit',chu:'Khắc'})),...nk,tao('h3',{chu:w.loi?.length?'Đã khắc':''}),ds];
+  const them=()=>{const c=o.value.trim();if(!c)return;if(dayLoi()){het.textContent=`Đã đủ ${MAX_LOI} dòng. Xóa bớt một dòng thì khắc thêm được.`;return;}w.loi=[...(w.loi||[]),{chu:c.slice(0,200),luc:Date.now()}];o.value='';het.textContent='';ve();luu();};
+  return [tao('h2',{chu:'Vết khắc của bạn'}),tao('p',{class:'phu',chu:'Chỉ nằm trên máy này. Không ai đọc, không ai chấm, xóa lúc nào cũng được.'}),tao('form',{class:'hang',onsubmit:e=>{e.preventDefault();them();}},o,tao('button',{class:'nhe',type:'submit',chu:'Khắc'})),het,...nk,tao('h3',{chu:w.loi?.length?'Đã khắc':''}),ds];
 }
 function apDat(){document.body.classList.toggle('chu-lon',dat.chuLon);am.datTo(dat.am);if(w)w.nheTay=dat.nheTay;$('#mo-am').textContent='Âm thanh: '+(dat.am>0?'bật':'tắt');luuTru.ghiDat(dat);}
 function tamDat(trong=false){
@@ -2653,7 +2668,7 @@ function tamDat(trong=false){
     trong?tao('h3',{chu:'Bản lưu'}):null,trong?tao('p',{class:'phu',chu:'Hành trình nằm trong trình duyệt này. Chép mã để mang sang máy khác.'}):null,trong?ban:null,trong?tao('div',{class:'hang'},tao('button',{class:'nhe',chu:'Lấy mã',onclick:()=>{ban.value=JSON.stringify(xuat(w));ban.select();navigator.clipboard?.writeText(ban.value).then(()=>{bao.textContent='Đã chép.';},()=>{bao.textContent='Đã bôi đen, bấm Ctrl+C để chép.';});}}),
       tao('button',{class:'nhe',chu:'Nạp mã',onclick:()=>{let q=null;try{q=nangCap(JSON.parse(ban.value));}catch{}if(!duCot(q)){bao.textContent='Mã này không đúng hoặc thiếu. Hành trình hiện tại vẫn nguyên.';return;}
         if(ban.dataset.chac!==ban.value){ban.dataset.chac=ban.value;bao.textContent=`Trong mã: ${CANH[nhap(q).canh]}, ${q.huyet.length} linh huyệt. Bấm Nạp mã lần nữa để thay hành trình đang có (${CANH[w.canh]}, ${w.huyet.length} linh huyệt).`;return;}
-        if(!thu&&!luuTru.catTruocKhiNap()){bao.textContent='Không cất được bản cũ nên chưa nạp.';return;}w=nhap(q);datTk();may.dat();apDat();dongTam();if(luu()==='duoc')noi('Đã nạp bản lưu. Muốn quay lại bản cũ: Thiết đặt, Bản trước khi nạp.',7);}}),!thu&&luuTru.docTruocKhiNap()?tao('button',{class:'nhe',chu:'Bản trước khi nạp',onclick:()=>{ban.value=luuTru.docTruocKhiNap()||'';delete ban.dataset.chac;bao.textContent='Đây là hành trình trước lần nạp gần nhất. Bấm Nạp mã để lấy lại.';}}):null):null,trong?bao:null];
+        if(!thu&&!luuTru.catTruocKhiNap()){bao.textContent='Không cất được bản cũ nên chưa nạp.';return;}w=nhap(q);datTk();may.dat();apDat();dongTam();if(luu()==='duoc')noi('Đã nạp bản lưu. Muốn quay lại bản cũ: Thiết đặt, Bản trước khi nạp.',7);}}),!thu&&luuTru.docTruocKhiNap()?tao('button',{class:'nhe',chu:'Bản trước khi nạp',onclick:()=>{ban.value=luuTru.docTruocKhiNap()||'';delete ban.dataset.chac;bao.textContent='Đây là hành trình trước lần nạp gần nhất. Bấm Nạp mã để lấy lại.';}}):null,!thu&&luuTru.docXaNhat()?tao('button',{class:'nhe',chu:'Bản cũ đi xa nhất',onclick:()=>{ban.value=luuTru.docXaNhat()||'';delete ban.dataset.chac;bao.textContent='Đây là hành trình đi xa nhất trong những bản từng bị thay. Bấm Nạp mã để lấy lại.';}}):null):null,trong?bao:null];
 }
 function moKhep(){
   const chuyen=chuyenHomNay(w),viec=viecToi(w),tuViet=tao('input',{type:'text',maxlength:120,placeholder:'hoặc tự viết','aria-label':'Việc đầu tiên của lần tới, tự viết'}),khi=tao('input',{type:'text',id:'nk-khi',maxlength:80,value:w.ngoaiKia?.khi||''}),lam=tao('input',{type:'text',id:'nk-lam',maxlength:120,value:w.ngoaiKia?.chu||''});
@@ -2673,6 +2688,7 @@ function batDau(coi,laThu){
   if(!thu&&w.viec)noi('Để dành từ lần trước: '+w.viec.chu,6);
 }
 function veTrang(){
+  if(mauMat){kieu='trang';location.reload();return;}
   tam.hidden=true;truocTam=null;$('#vong').hidden=true;document.body.classList.add('o-trang');document.body.classList.remove('dang-choi','phim-canh','dang-vong');for(const i of ['#hud','#tren'])$(i).hidden=true;for(const i of ['#ke','#day','#vung','#lon'])$(i).classList.remove('hien');$('#nhac').hidden=true;$('#nhac').dataset.chu='';kieu='trang';thu=false;phim.bat=false;chuanTrang();may.dat();$('#vao').focus({preventScroll:true});
 }
 function chuanTrang(){
@@ -2720,7 +2736,7 @@ function tien(that){
     if(nangChu>0&&choi){const t0=nangChu;nangChu+=that;if(t0<1&&nangChu>=1)noi(NANG[0],3.4);if(t0<4&&nangChu>=4){noi(NANG[1],4);}if(nangChu>5)nangChu=0;}}
   const den=w.cho?muot(1.3,2.4,w.cho.t):0;man=Math.max(0,man-that*.9);S.den=Math.max(den,man);S.dt=kieu==='tam'?0:S.khung>0?dt*.15:dt;S.doLuc??=-9;
   const v=kieu==='vong'?VONG.find(q=>q.id===vongId):null;
-  S.vong=kieu==='vong'?vongId:null;may.buoc(S,w,kieu==='tam'?0:dt,{trang:kieu==='trang',vong:kieu==='vong'?(v?{x:v.x,y:v.y+(NHIN[v.id]?.[1]??-110),z:NHIN[v.id]?.[0]}:{x:w.h.x+300,y:w.h.y+300}):null,toLe:innerWidth/innerHeight});
+  S.dangVong=kieu==='vong';S.vong=S.dangVong?vongId:null;may.buoc(S,w,kieu==='tam'?0:dt,{trang:kieu==='trang',vong:kieu==='vong'?(v?{x:v.x,y:v.y+(NHIN[v.id]?.[1]??-110),z:NHIN[v.id]?.[0]}:{x:w.h.x+220,y:w.h.y+150,z:.86}):null,toLe:innerWidth/innerHeight});
   S.ve(w,kieu==='tam'?0:(S.khung>0?dt*.15:dt),{itRung:!dat.rung,them:()=>veVetKiem(S,dt)});document.body.classList.toggle('troi-sang',kieu!=='trang'&&w.canhPhim?.ten!=='mat-rong'&&(S.sac?.tr>.55||w.noi!=='nui'));if(kieu==='vong')datMoc();am.khung(w,S.cam,kieu==='tam');
 }
 const RONG={};let bang=null; // băng phím để phát lại một hành trình khi kiểm thử
@@ -2731,7 +2747,8 @@ async function mo(){
     const nhung=window.__KHAI_DAO_TRANH__,anh=await taiTranh(nhung?k=>nhung[k]:undefined,p=>{b.textContent=`Đang mở tranh… ${Math.round(p*100)}%`;});
     phim=taoDieuKhien(canvas,$('#cham'),lenh);S=taoCanh(canvas,anh);if(!S)throw Object.assign(Error('Trình duyệt này không mở được đồ họa cần thiết (WebGL2). Hãy thử Edge, Chrome hoặc Firefox bản mới.'),{viet:true});
     may=taoMayQuay();hieu=taoHieuUng(S);datTk();chuanTrang();b.focus({preventScroll:true});$('#man').classList.add('di');coLai();
-    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();luu();setTimeout(()=>location.reload(),900);});
+    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();mauMat=true; // phải mở lại trang mới vẽ được, nhưng chỉ mở lại khi hành trình đã nằm yên trong máy
+      const k=luu();if(kieu==='trang')setTimeout(()=>location.reload(),900);else if(k!=='duoc'&&k!=='the-khac')khongLuuDuoc('Card đồ họa vừa khởi động lại nên phải mở lại trang, mà trình duyệt lại không cho ghi.');});
     window.khaiDao={get w(){return w;},get S(){return S;},get kieu(){return kieu;},am,tien,batDau,nhap,dungGiaiDoan,phim,may,tua,set bang(f){bang=f;}};
     if(!new URLSearchParams(location.search).has('tay'))requestAnimationFrame(t=>{cuoi=t;khungHinh(t);});window.ok=1;
   }catch(e){b.textContent='Chưa mở được';$('#de-danh').textContent=e.viet?e.message:'Có gì đó không mở được. Thử tải lại trang, hoặc dùng Edge, Chrome bản mới.';$('#man').classList.add('di');window.loiMo=String(e.stack||e);window.ok=1;}

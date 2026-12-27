@@ -4,6 +4,7 @@ import {Y,THE} from './y-the.js';
 import {NOI,MOC} from './the-gioi.js';
 import {VONG} from './hanh-trinh.js';
 import {taoCoi,capNhatKhi,O_Y,soY} from './loi.js';
+import {TROI_MONG} from './nhan-vat.js';
 export const PHIEN_BAN=1;
 const HUYET=NOI.filter(n=>n.loai==='huyet').map(n=>n.id);
 const so=(v,a,b,m=a)=>Number.isFinite(v)?Math.min(b,Math.max(a,v)):m;
@@ -39,6 +40,7 @@ export function nhap(o,{seed=7}={}){
   w.choi=so(o.choi,0,1e8,0);w.caoNhat=so(o.caoNhat,0,5000,0);
   for(const m of THU_THACH)m.nap?.(w.thach[m.id],o.thach?.[m.id]||{});
   capNhatKhi(w);w.h.non=o.non!==false&&w.canh<1;w.h.khi=w.h.khiMax;
-  const v=o.viTri;let cho=MOC.am;if(v&&Number.isFinite(v.x)&&Number.isFinite(v.y)){const s=w.dh.san(v.x,v.y,40,60,false);if(s&&!w.dh.vuong(v.x,s.y+2))cho={x:v.x,y:s.y};}
+  const v=o.viTri;let cho=MOC.am;if(v&&Number.isFinite(v.x)&&Number.isFinite(v.y)&&(w.canh>2||v.y<=TROI_MONG)){ // chưa ngự kiếm thì không có lối nào lên quá mức ấy
+    const s=w.dh.san(v.x,v.y,40,60,false);if(s&&!w.dh.vuong(v.x,s.y+2))cho={x:v.x,y:s.y};}
   w.h.x=cho.x;w.h.y=cho.y;w.choDung={...cho};return w;
 }

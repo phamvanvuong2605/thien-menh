@@ -453,8 +453,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 - Thêm `lab/khai-dao/`, tách khỏi ứng dụng chính: không có trong `dist/`, không đọc hay ghi bản lưu thật, dùng khóa riêng `thien-menh.lab.khai-dao.*`. Không sửa tệp nào trong `game/`, `ui/`, `index.html`. Kính Đầm (`lab/nghich-thien/`) giữ nguyên.
 - `lab/khai-dao-3d/` là thử nghiệm 3D đã gác lại theo quyết định của chủ dự án.
-- Bằng chứng logic: `node --test` toàn kho 340/340, trong đó 94 bài của Khai Đạo. Người máy đi trọn hành trình bằng phím giả lập với ba hạt giống, không ngã. `npm run check:build` khớp 335 tệp, 148 đường dẫn.
-- Bằng chứng trình duyệt (Chromium, vẽ bằng CPU): bảy nhóm kiểm thử bằng phím thật của Khai Đạo đạt; `npm run test:smoke` của ứng dụng chính đạt.
+- Bằng chứng logic: `node --test` toàn kho 348/348, trong đó 102 bài của Khai Đạo. Người máy đi trọn hành trình bằng phím giả lập với ba hạt giống, không ngã. `npm run check:build` khớp 335 tệp, 148 đường dẫn.
+- Bằng chứng trình duyệt (Chromium, vẽ bằng CPU): tám nhóm kiểm thử bằng phím thật của Khai Đạo đạt, trên cả mã nguồn và bản một tệp; `npm run test:smoke` của ứng dụng chính đạt.
 - Hai vòng phản biện độc lập, lượt nào cũng có quyền bác bỏ; phát hiện nghiêm trọng đã sửa và thử lại.
 - Chưa có: người chơi thật, tốc độ khung hình trên máy có card đồ họa, Firefox, Safari, điện thoại và tay cầm thật, tai người nghe âm thanh.
 - Hồ sơ: [hướng dẫn](lab/khai-dao/README.md), [kiến trúc](lab/khai-dao/docs/02_KIEN_TRUC.md), [kiểm thử và phản biện](lab/khai-dao/docs/05_KIEM_THU.md), [đường về trò chơi chính](lab/khai-dao/docs/09_DUONG_VE.md).

@@ -2,7 +2,7 @@
 import {kep,toi,dau,giao} from './toan.js';
 import {CAO,RONG,BIEN} from './the-gioi.js';
 import {chieu} from './y-the.js';
-export const G=2050,CHAY=335,NHAY=800,RONG_DON=30;
+export const G=2050,CHAY=335,NHAY=800,RONG_DON=30,TROI_MONG=4000;
 export const NHE=[{mo:.10,ra:.07,thu:.17,x:112,y0:6,y1:104,dmg:1,luc:70,buoc:150},{mo:.09,ra:.07,thu:.17,x:122,y0:20,y1:86,dmg:1,luc:70,buoc:170},{mo:.15,ra:.08,thu:.26,x:124,y0:0,y1:128,dmg:1.5,luc:150,buoc:120}];
 export const TRONG={mo:.34,ra:.09,thu:.34,x:138,y0:-8,y1:140,dmg:3,luc:240,buoc:220,nang:true};
 export function taoNguoi(x,y){
@@ -143,6 +143,9 @@ export function buocNguoi(w,inp,dt){
     if(luot){if(h.tt!=='luot'){doi(h,'luot');w.bao('luot',{x:h.x,y:h.y});}const roi=h.dong==='nghenh'&&w.canh<2?-105:-84;h.vy=toi(h.vy,gio.y>0?gio.y*.95:roi+Math.min(0,gio.y),2600*dt);}
     else{if(h.tt==='luot')doi(h,'roi');h.vy-=G*dt*(h.treo>0?.18:h.vy<0?1.12:1);if(gio.y>0)h.vy+=gio.y*(w.canh>=1?2.2:1.2)*dt;h.vy=Math.max(h.vy,h.vach?-130:-1250);}
   }else if(h.dat)h.vy=0;
+  // Trên cao hơi mỏng: càng gần TROI_MONG đà lên càng nhỏ, tới đó thì hết. Mỗi bước không bao giờ vượt quá khoảng còn lại,
+  // nên dù ghép chiêu thế nào người chưa ngự kiếm cũng không lên quá TROI_MONG. Vân Đài nằm trên mức ấy, xa hơn tầm bám mép.
+  if(w.noi==='nui'&&w.canh<3&&h.y>TROI_MONG-500){const tran=Math.max(0,TROI_MONG-h.y)*5;if(h.vy>tran){if(h.vy>tran+60&&w.dauTien('troi-mong'))w.bao('troi-mong',{x:h.x,y:h.y});h.vy=tran;}}
   dichChuyen(w,h,inp,hx,dt);
   if(!h.dat&&!h.don&&!h.lao&&!cung(h)&&h.tt!=='luot')doi(h,h.vy>40?'nhay':'roi');
   else if(h.dat&&!h.don&&!h.lao&&!cung(h)&&h.tt!=='toa')doi(h,h.thuLa?'thu':Math.abs(h.vx)>40&&hx?'chay':'dung');

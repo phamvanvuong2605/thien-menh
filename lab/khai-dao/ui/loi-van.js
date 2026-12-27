@@ -27,6 +27,7 @@ export const DAY=[
 export const KE={
   'thac-som':()=>'Nước đè xuống. Trong người còn rỗng quá.',
   'anh-vao':(e,s)=>!s.trang&&(s.trang=1,'Trên trời không có trăng.'),
+  'troi-mong':()=>'Hơi mỏng dần. Lên nữa thì dưới chân phải có thứ gì để đứng.',
   'gio-cao':()=>'Trên cao gió nó thổi bạt cả người. Sát lưng thì lặng.',
   'rong-som':()=>'Hơi nó dài quá, theo không kịp. Trong người phải có sẵn hai thứ đã: nước, gió, núi, hay bóng.',
   'mat-non':()=>'Gió lấy mất cái nón.',
