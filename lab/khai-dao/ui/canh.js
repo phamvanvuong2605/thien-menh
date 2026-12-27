@@ -77,7 +77,7 @@ export function taoCanh(canvas,anhTai){
   const dat_=(l,tuong)=>L.luoi(l,{da:T['dat-da'],reu:T['dat-reu'],nh:T.nh},{size:[cam.W,cam.H],cam:[cam.x,cam.y,cam.k],anh:S.sac.anh,suong:S.sac.suong,vien:S.sac.vien,tuong,t:S.t,den:[60,130]});
   function rongXa(w,lopF){
     const s=w.thach.rong;if(w.noi!=='nui')return;
-    if(s.gd==='xa'){S.vongMo=toi(S.vongMo||0,S.vong==='rong'?1:0,(S.dt||0)*1.6);if(S.vongMo>.01){const s=DR.mom.luc(6.3+Math.sin(S.t*.25)*.12),q=DR.mom.tai(s),goc={x:3420-q[0],y:2440-q[1]};S.vongDau={x:3420,y:2440}; // đầu nó nằm ở khoảng trời trống phía trên lời, thân cuộn về bên phải
+    S.vongMo=toi(S.vongMo||0,S.vong==='rong'?1:0,(S.dt||0)*(s.gd==='xa'?1.6:4));if(s.gd==='xa'||S.vongMo>.3||S.vong==='rong'){if(S.vongMo>.01){const s=DR.mom.luc(6.3+Math.sin(S.t*.25)*.12),q=DR.mom.tai(s),goc={x:3420-q[0],y:2440-q[1]};S.vongDau={x:3420,y:2440}; // đầu nó nằm ở khoảng trời trống phía trên lời, thân cuộn về bên phải
       veRong(b,R,cam,{duong:DR.mom,s,goc,t:S.t,anh:S.sac.anh,lop:lopF,suong:.50,mo:S.vongMo*.95});}return;}const d=DR[s.kieu]||DR.bong;if(!S.dGoc||S.dLan!==s.lan||S.dKieu!==s.kieu){S.dGoc=s.kieu==='mom'?{x:Math.max(cam.x,-200),y:w.h.y+100}:s.kieu==='dinh'?{x:0,y:3300}:{x:cam.x,y:cam.y};S.dKieu=s.kieu;}S.dLan=s.lan;
     const tq=s.gd==='bao'?s.t-s.baoDai:s.gd==='qua'?s.t*13/s.quaDai:13+s.t;
     veRong(b,R,cam,{duong:d,s:d.luc(tq),goc:S.dGoc,t:S.t,anh:S.sac.anh.map((v,i)=>v*[1.05,1.05,1.05][i]+.10),lop:lopF,suong:0});
@@ -106,16 +106,16 @@ export function taoCanh(canvas,anhTai){
   }
   // Vầng trăng chỉ có trong nước: vẽ vào ảnh phản chiếu, không vẽ lên trời
   function trang_(){
-    const q=S.dem||0;if(q<.05)return;const n=cam.k,x=cam.X(cam.x+250),y=cam.Y(196),r=43*n,m=[1.5,1.5,1.36,q];b.khung(T.hat,[...O.cham,64,64],x,y,4.8*n,{mau:[.55,.66,.74],mo:.55*q,cong:1});
-    for(let i=0;i<28;i++){const a=i/28*Math.PI*2,c=(i+1)/28*Math.PI*2,p=[x+Math.cos(a)*r,y+Math.sin(a)*r],e=[x+Math.cos(c)*r,y+Math.sin(c)*r];b.tu(R.trang,60,60,68,68,x,y,p[0],p[1],e[0],e[1],x,y,m,m,0,0,0,0);}
-    for(const [u,v,s] of [[-.30,-.18,.34],[.22,.10,.42],[-.05,.42,.26],[.38,-.36,.20]])b.khung(T.hat,[...O.cham,64,64],x+u*r,y+v*r,s*r/40,{mau:[.52,.58,.60],mo:.42*q});
+    const q=S.dem||0;if(q<.05)return;const n=cam.k,x=cam.X(cam.x+250),y=cam.Y(196),r=43*n,m=[.98,1.02,.98,q];b.khung(T.hat,[...O.cham,64,64],x,y,4.8*n,{mau:[.55,.66,.74],mo:.55*q,cong:1});
+    for(let i=0;i<26;i++){const a=i/26*Math.PI*2,c=(i+1)/26*Math.PI*2,m0=[...m.slice(0,3),0],e=(g,u)=>[x+Math.cos(g)*r*u,y+Math.sin(g)*r*u],[ax,ay]=e(a,.86),[cx,cy]=e(c,.86),[fx,fy]=e(c,1.10),[gx,gy]=e(a,1.10);b.tu(R.trang,60,60,68,68,x,y,ax,ay,cx,cy,x,y,m,m,0,0,0,0);b.tu4(R.trang,60,60,68,60,68,68,60,68,[ax,ay],[gx,gy],[fx,fy],[cx,cy],m,m0,0);}
+    for(const [dx,dy,c,mo] of [[-.34,-.22,.95,.30],[.18,-.40,.62,.24],[-.02,.12,1.05,.26],[.38,.20,.70,.22],[-.42,.34,.5,.20],[.10,.52,.55,.20]])b.khung(T.hat,[...O.cham,64,64],x+dx*r,y+dy*r,c*n,{mau:[.42,.52,.60],mo:mo*q,cong:0});
   }
   function ve(w,dt,o={}){
     S.nguoiX=w.h.x;S.t+=dt;const dpr=o.dpr||1,W=canvas.width,H=canvas.height;cam.W=W;cam.H=H;cam.k=cam.z*H/720;
     const g=w.gioTai(w.h.x,w.h.y+50);S.gioX=tron(S.gioX||0,g.x+18,Math.min(1,dt*3));sac(w);giot(w,dt);hat.buoc(dt,w.gioTai);
     b.lenh=b.hinh=0;const x0=cam.x,y0=cam.y;
     const guong=w.noi==='nui'&&cam.x-W/2/cam.k<-1600&&cam.y-H/2/cam.k<0;
-    if(guong){const k=cam.k,sw=W>>1,sh=H>>1;soi.co(sw,sh);gl.bindFramebuffer(gl.FRAMEBUFFER,soi.f);gl.viewport(0,0,sw,sh);cam.W=sw;cam.H=sh;cam.k=k/2;nen(sw,sh);b.batDau(sw,sh);trang_();lop(bay.giua,.72);b.xa();suongDai(.72,40,150,.5);choi(w,true);cam.W=W;cam.H=H;cam.k=k;}
+    if(guong){const k=cam.k,sw=W>>1,sh=H>>1;soi.co(sw,sh);gl.bindFramebuffer(gl.FRAMEBUFFER,soi.f);gl.viewport(0,0,sw,sh);cam.W=sw;cam.H=sh;cam.k=k/2;nen(sw,sh);b.batDau(sw,sh);lop(bay.giua,.72);b.xa();suongDai(.72,40,150,.5);b.batDau(sw,sh);trang_();b.xa();choi(w,true);cam.W=W;cam.H=H;cam.k=k;}
     chinh.co(W,H);gl.bindFramebuffer(gl.FRAMEBUFFER,chinh.f);gl.viewport(0,0,W,H);
     if(w.noi==='nui'){
       nen(W,H);b.khi(S.sac.vien,S.sac.suong);b.batDau(W,H);rongXa(w,c=>1-muot(.80,.94,c));b.xa();
@@ -123,8 +123,8 @@ export function taoCanh(canvas,anhTai){
       b.batDau(W,H);lop(bay.giua,.72,1,xaDan());b.xa();if(cam.y<1400)suongDai(.8,40,150,.62);if(cam.y>900)suongDai(.6,1150,260,.55,null,.8);
       if(cam.y>2100)suongDai(.8,2620,240,.95,S.sac.suong.map(v=>v*1.04),1);
       choi(w,false);
-      if(guong){const n=NUOC[0];L.o('nuoc',{soi,nh:T.nh},{size:[W,H],cam:[cam.x,cam.y,cam.k],mat:n.y,t:S.t,x0:n.x0,x1:n.x1,mau:S.sac.suong.map((v,i)=>v*[.20,.30,.34][i]),sang:S.sac.vien.map(v=>v*.7),toi:w.thach['co-anh'].mo},n.x0,-420,n.x1,n.y,S.gon);}
-      {const n=NUOC[1];if(Math.abs(cam.x-4800)<W/cam.k/2+400&&cam.y<700){const sw=W>>1,sh=H>>1;soi.co(sw,sh);gl.bindFramebuffer(gl.READ_FRAMEBUFFER,chinh.f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,soi.f);gl.blitFramebuffer(0,0,W,H,0,0,sw,sh,gl.COLOR_BUFFER_BIT,gl.LINEAR);gl.bindFramebuffer(gl.FRAMEBUFFER,chinh.f);S.gonT.set([4850+30*Math.sin(S.t*3),0,S.t-(S.t*1.7%1)*.9,.9]);L.o('nuoc',{soi,nh:T.nh},{size:[W,H],cam:[cam.x,cam.y,cam.k],mat:n.y,t:S.t*2.2,x0:n.x0,x1:n.x1,mau:S.sac.suong.map((v,i)=>v*[.28,.44,.48][i]),sang:S.sac.vien.map(v=>v*.9),toi:0},n.x0,-40,n.x1,n.y,S.gonT);dat_(dat,0,1);}}
+      if(guong){const n=NUOC[0];L.o('nuoc',{soi,nh:T.nh},{size:[W,H],cam:[cam.x,cam.y,cam.k],mat:n.y,t:S.t,x0:n.x0,x1:n.x1,mau:S.sac.suong.map((v,i)=>v*[.20,.30,.34][i]+(S.dem||0)*[.050,.085,.110][i]),sang:S.sac.vien.map(v=>v*.7),toi:w.thach['co-anh'].mo*(1-.7*(S.dem||0)),dem:S.dem||0},n.x0,-420,n.x1,n.y,S.gon);}
+      {const n=NUOC[1];if(Math.abs(cam.x-4800)<W/cam.k/2+400&&cam.y<700){const sw=W>>1,sh=H>>1;soi.co(sw,sh);gl.bindFramebuffer(gl.READ_FRAMEBUFFER,chinh.f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,soi.f);gl.blitFramebuffer(0,0,W,H,0,0,sw,sh,gl.COLOR_BUFFER_BIT,gl.LINEAR);gl.bindFramebuffer(gl.FRAMEBUFFER,chinh.f);S.gonT.set([4850+30*Math.sin(S.t*3),0,S.t-(S.t*1.7%1)*.9,.9]);L.o('nuoc',{soi,nh:T.nh},{size:[W,H],cam:[cam.x,cam.y,cam.k],mat:n.y,t:S.t*2.2,x0:n.x0,x1:n.x1,mau:S.sac.suong.map((v,i)=>v*[.28,.44,.48][i]),sang:S.sac.vien.map(v=>v*.9),toi:0,dem:0},n.x0,-40,n.x1,n.y,S.gonT);dat_(dat,0,1);}}
       b.batDau(W,H);hat.ve(b,T.hat,cam,2);b.xa();
       if(cam.y<1000)suongDai(1.0,cam.x>1500&&cam.x<4000?150:30,120,cam.x>1100&&cam.x<4200?.40:.22,null,.55,S.gioX/600);
       if(cam.y>1350&&cam.y<2400)suongDai(1.0,1250,170,.7,null,1,S.gioX/600);if(cam.y>2900)suongDai(1.05,3130,130,.92,S.sac.suong.map(v=>v*.93),1);

@@ -61,7 +61,7 @@ body[data-nhap=cham] #hud .the{display:none}
 #vong .moc button[aria-current=true]{font-size:1.45em}#vong .moc button[aria-current=true]::before{background:var(--son);border-color:#ffd9c9;width:14px;height:14px}
 #vong .loi{position:absolute;left:clamp(20px,6.5vw,110px);right:20px;bottom:clamp(20px,6vh,64px);max-width:620px;pointer-events:auto;color:var(--sang)}
 #vong .loi h2{font:400 clamp(28px,3.4vw,46px)/1.25 var(--serif);color:#f7fbf6}
-#vong .loi p{margin:.35em 0}#vong .loi .chan{color:var(--mo);font-family:var(--serif);font-size:1.08em}
+#vong .loi p{margin:.35em 0}#vong .loi .chan{color:#d3dfd7;text-shadow:0 1px 6px #06100f;font-family:var(--serif);font-size:1.08em}
 #vong .loi .hang{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:1em;align-items:center}
 .nhe{color:var(--sang);border-bottom:1px solid var(--vach)!important;padding:.2em .1em}
 .nhe:hover{border-color:var(--sang)!important}
@@ -98,6 +98,7 @@ body[data-nhap=cham].dang-choi #cham{display:block}
 .cum button:active{background:rgba(143,214,196,.5)}
 body[data-nhap=cham] #duoi{bottom:auto;top:max(56px,10vh)}body[data-nhap=cham] #ke{top:max(108px,24vh)}
 @media (max-width:640px){.bang{border-spacing:3px}.bang td button{font-size:.84em;padding:.4em .3em}.bang th{font-size:.86em}.bang th:first-child{width:4.6em}.cum{grid-template-columns:repeat(3,60px);grid-auto-rows:60px;gap:6px}.cum button{font-size:12px}.de{width:124px;height:124px}#nhan-thu{position:fixed;left:50%;top:46px;transform:translateX(-50%);white-space:nowrap}}
+@media (max-height:600px){.tam{padding:18px 26px}.tam h2{font-size:1.6em}.bang td button{min-height:42px;padding:.25em .5em}.bang{border-spacing:4px}#ta-chieu{min-height:3.2em;margin-top:.5em}.tam>.hang:last-child{bottom:-18px;margin:.6em -26px -18px;padding:9px 26px 11px}.the-muc{margin-bottom:.7em}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
 
 body.dang-vong #hud,body.dang-vong #duoi{opacity:0}#hud,#duoi{transition:opacity .3s}

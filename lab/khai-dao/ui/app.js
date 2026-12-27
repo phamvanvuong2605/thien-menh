@@ -15,7 +15,7 @@ import {manhRong} from '../game/thu-thach/rong.js';
 import {veVetKiem} from './nguoi-ve.js';
 import {luuTru,KHOA} from './luu-tru.js';
 import {taoDoNet,coAnh} from './do-net.js';
-import {TEN_VUNG,PHU_VUNG,CANH_CHU,NGO_CHU,NGO_HOI,DAY,KE,MAT_RONG,NANG} from './loi-van.js';
+import {TEN_VUNG,PHU_VUNG,CANH_CHU,NGO_CHU,NGO_HOI,DAY,KE,MAT_RONG,NANG,yen} from './loi-van.js';
 const $=s=>document.querySelector(s),tao=(the,o={},...con)=>{const e=document.createElement(the);for(const [k,v] of Object.entries(o))if(k==='chu')e.textContent=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k.startsWith('aria'))e.setAttribute(k,String(v));else if(v===true)e.setAttribute(k,'');else if(v!==false&&v!=null)e.setAttribute(k,v);e.append(...con.filter(c=>c!=null));return e;};
 const css=m=>`rgb(${m.map(v=>Math.round(Math.min(1,v)*255)).join(' ')})`;
 const canvas=$('#canh'),trang=$('#trang'),tam=$('#tam'),hop=$('#tam>section'),dat=luuTru.docDat();
@@ -55,7 +55,7 @@ function chiDan(){
   const n=choPhep(w)&&w.h.tt!=='toa'?tk.gan:null,b=$('#nhac');
   const chu=!n?null:n.loai==='khac'?'Đọc vết khắc':n.loai==='am'&&chuyenHomNay(w).length?'Khép lại hôm nay':null;
   if(b.dataset.chu!==(chu||'')){b.dataset.chu=chu||'';b.hidden=!chu;if(chu)b.replaceChildren(...(phim.kieu==='cham'?[]:[tao('kbd',{chu:phim.kieu==='tay'?'RB':'E'})]),chu);}
-  if(!dayNay&&n&&(n.loai==='thac'&&w.canh===0||n.loai==='huyet'&&!w.huyet.includes(n.id)&&w.huyet.length)&&w.h.tt!=='toa'){if(e.dataset.ngoi!=='1'){e.dataset.ngoi='1';e.textContent={phim:'Giữ ↓ để ngồi xuống',cham:'Kéo cần xuống để ngồi',tay:'Giữ xuống để ngồi'}[phim.kieu];e.classList.add('hien');}}
+  if(!dayNay&&n&&yen(w)&&(n.loai==='thac'&&w.canh===0||n.loai==='huyet'&&!w.huyet.includes(n.id)&&w.huyet.length)&&w.h.tt!=='toa'){if(e.dataset.ngoi!=='1'){e.dataset.ngoi='1';e.textContent={phim:'Giữ ↓ để ngồi xuống',cham:'Kéo cần xuống để ngồi',tay:'Giữ xuống để ngồi'}[phim.kieu];e.classList.add('hien');}}
   else if(e.dataset.ngoi==='1'){e.dataset.ngoi='';if(!dayNay)e.classList.remove('hien');}
 }
 $('#nhac').addEventListener('click',()=>{const n=tk.gan;if(n)cham_(n);canvas.focus?.();});

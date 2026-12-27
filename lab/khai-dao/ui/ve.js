@@ -104,13 +104,14 @@ void main(){vec4 n=texture(nh,w/430.),n2=texture(nh,w/90.);float d=k.x,le=k.y-(n
  a*=1.-smoothstep(.55,1.,1.-smoothstep(-60.,120.,day))*.0;o=vec4(c*a,a);}`;
 // Mặt nước nhìn ngang: soi lại phần cảnh bên trên, có gợn và vệt sáng
 const NUOC_VS=`layout(location=0) in vec2 a;uniform vec2 size;uniform vec3 cam;out vec2 w;void main(){w=a;gl_Position=vec4((a-cam.xy)*cam.z/size*2.,0.,1.);}`;
-const NUOC_FS=`in vec2 w;out vec4 o;uniform sampler2D soi,nh;uniform vec2 size;uniform vec3 cam,mau,sang;uniform float mat,t,toi,x0,x1;uniform vec4 gon[8];
+const NUOC_FS=`in vec2 w;out vec4 o;uniform sampler2D soi,nh;uniform vec2 size;uniform vec3 cam,mau,sang;uniform float mat,t,toi,x0,x1,dem;uniform vec4 gon[8];
 void main(){float s=mat-w.y;if(s<0.)discard;float xa=1./(1.+s*.030);
  vec2 g=vec2(w.x/210.,s*xa/16.);float n=texture(nh,g*vec2(.5,.5)+vec2(t*.013,t*.05)).g-.5,m=texture(nh,g*vec2(1.6,1.1)+vec2(-t*.02,t*.09)).b-.5;float bien=n*.8+m*.5;
  float vong=0.;for(int i=0;i<8;i++){if(gon[i].w<=0.)continue;float r=length(vec2(w.x-gon[i].x,(s-14.)*3.4)),v=(t-gon[i].z)*190.;vong+=gon[i].w*sin((r-v)*.11)*exp(-abs(r-v)*.035)*exp(-(t-gon[i].z)*1.3);}
  bien+=vong*1.7;float dx=bien*(5.+s*.16),dy=bien*(3.+s*.10);
  vec2 p=vec2(w.x+dx,mat+s*1.18+dy+2.);vec2 u=(p-cam.xy)*cam.z/size+.5;vec3 r=texture(soi,clamp(u,vec2(.002),vec2(.998))).rgb;
- vec3 c=mix(r*.86,mau,.16+.34*smoothstep(0.,210.,s));c+=sang*smoothstep(.20,.52,bien+.10*sin(w.x*.013+t*.4))*exp(-s*.012)*.55;c+=sang*max(0.,vong)*.34;
+ vec3 c=mix(r*.86,mau,.16+.34*smoothstep(0.,210.,s));float lr=dot(r,vec3(.3,.59,.11));c=mix(c,r,dem*smoothstep(.30,.62,lr)*.92); // ban đêm, thứ gì sáng trong nước thì giữ nguyên độ sáng: trăng, viền bóng
+c+=sang*smoothstep(.20,.52,bien+.10*sin(w.x*.013+t*.4))*exp(-s*.012)*.55;c+=sang*max(0.,vong)*.34;
  c+=sang*smoothstep(5.,0.,s)*.35;c=mix(c,vec3(.012,.022,.035),toi*.5*smoothstep(0.,90.,s));
  float a=smoothstep(x0-4.,x0+26.,w.x)*(1.-smoothstep(x1-26.,x1+4.,w.x));o=vec4(c*a,a);}`;
 const THAC_FS=`in vec2 w;out vec4 o;uniform sampler2D nh;uniform float t,x0,x1,mat,dinh;uniform vec3 mau,cho;

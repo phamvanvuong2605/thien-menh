@@ -34,9 +34,10 @@ export function khungNguoi(h,t,S){
   }
   if(!h.dat){ // bật: đạp thẳng chân sau; tới đỉnh: hai chân co; rơi: chân trước dò đất; rơi lâu: dang tay
     if(h.vach)return {k:'n2c',xoay:-.25,dx:4,lat:true};
+    if(Math.abs(h.vx)<70&&h.vy<-60&&h.vy>-1000)return {k:'nhun',xoay:.02*Math.sin(t*9),dan:1.05,dy:2}; // nhảy tại chỗ thì rơi hai chân, không rơi trong dáng chạy
     if(h.vy>330)return {k:'chay6',xoay:-.16,dy:3,dan:1.03};if(h.vy>-60)return {k:'chay7',xoay:-.05+.0002*h.vy,dy:2};
     return h.vy<-1000?{k:'troi',dy:2}:{k:'chay0',xoay:.04+.06*muot(-500,-1000,h.vy),dy:3,dan:1.02+.02*muot(-500,-1000,h.vy)};}
-  if(h.nhun>0&&h.tt!=='danh'){const q=h.nhun/.17;if(h.nhunNang)return {k:'quy',dan:.98-.06*Math.sin(Math.PI*q)};if(v<140)return {k:'nhun',dan:1-.07*q};}
+  if(h.nhun>0&&h.tt!=='danh'){const q=h.nhun/.17;if(h.nhunNang)return {k:'quy',dan:.98-.06*Math.sin(Math.PI*q)};if(v<40)return {k:'dung',dan:1-.11*Math.sin(Math.PI*q)};if(v<140)return {k:'nhun',dan:1-.07*q};}
   if(v>40&&h.tt==='chay')return dangChay(h,v);
   if(h.thuLa)return {k:'thu'};
   return {k:'dung',tho:true};
@@ -85,12 +86,12 @@ export function veVat(S,w,truoc){
 }
 // Vệt kiếm gọi từ sự kiện
 export function vetKiem(S,e){
-  const c=mauY(e.yt),m=e.mat,o={0:{x:24,y:56,xoay:.12,co:172,dan:.86},1:{x:54,y:54,xoay:0,co:176,dam:true},2:{x:26,y:60,xoay:.55,co:196,dan:1},3:{x:34,y:58,xoay:.2,co:236,dan:.94}}[e.cap];
+  const c=mauY(e.yt),m=e.mat,o={0:{x:12,y:58,xoay:.12,co:150,dan:.86},1:{x:44,y:54,xoay:0,co:160,dam:true},2:{x:12,y:62,xoay:.55,co:166,dan:1},3:{x:12,y:68,xoay:.2,co:204,dan:.88}}[e.cap];
   S.bayT.push({t:0,song:e.cap===3?.30:.20,x:e.x+o.x*m,y:e.y+o.y,m,c,...{xoay:o.xoay,co:o.co,dan:o.dan||1,dam:o.dam},trung:e.trung});
 }
 export function veVetKiem(S,dt){
   const {b,T,cam}=S,n=cam.k;for(const v of S.bayT){v.t+=dt;const q=kep(v.t/v.song),mo=(1-q)**1.2,cell=v.dam?O.chemd:O.chem,s=v.co/cell[2]*n*(1+.10*q);b.khung(T.hat,[...cell,v.dam?120:192,cell[3]/2],cam.X(v.x),cam.Y(v.y),s,{lat:v.m<0,xoay:(v.xoay+.5*q)*v.m*(v.dam?0:1),mau:v.c,mo:mo*.95,cong:.65,dan:v.dan});b.khung(T.hat,[...cell,v.dam?120:192,cell[3]/2],cam.X(v.x),cam.Y(v.y),s*.93,{lat:v.m<0,xoay:(v.xoay+.4*q)*v.m*(v.dam?0:1),mau:[1,1,1],mo:mo*.6,cong:1,dan:v.dan*.98});
     // hơi kiếm lấp từ lưỡi ra tới mép vòng, để vệt sáng dính vào thanh kiếm chứ không trôi riêng
-    for(let i=1;i<4;i++)b.khung(T.hat,[...cell,v.dam?120:192,cell[3]/2],cam.X(v.x-i*5*v.m),cam.Y(v.y-i*2),s*(1-.15*i),{lat:v.m<0,xoay:(v.xoay+(.5-.10*i)*q-.05*i)*v.m*(v.dam?0:1),mau:v.c,mo:mo*(.50-.10*i),cong:.8,dan:v.dan*(1-.02*i)});}
+    for(let i=1;i<6;i++)b.khung(T.hat,[...cell,v.dam?120:192,cell[3]/2],cam.X(v.x-i*2*v.m),cam.Y(v.y-i*3),s*(1-.12*i),{lat:v.m<0,xoay:(v.xoay+(.5-.10*i)*q-.05*i)*v.m*(v.dam?0:1),mau:v.c,mo:mo*(.52-.07*i),cong:.8,dan:v.dan*(1-.02*i)});}
   S.bayT=S.bayT.filter(v=>v.t<v.song);
 }

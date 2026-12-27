@@ -52,9 +52,15 @@ export function veCau(S,w){
 }
 export function veAnh(S,w,phan){
   const s=w.thach['co-anh'],{b,T,cam}=S,n=cam.k;if(Math.abs(s.x-cam.x)>cam.W/n/2+700||cam.y>1400)return;
-  const o=phan?s.anh:s,p=tuThe(o,S.t,s),k=.74*n,mau=S.sac.anh.map((v,i)=>v*[1.10,1.12,1.14][i]);
+  // Dưới nước, bóng ra đòn trước rồi nán lại ở thế đòn cho mắt kịp đọc; bóng bổ từ trên cao vẫn nằm trong khung
+  const bao=phan&&s.dau&&s.ke.some(q=>q.bong),giu={mo:.17,quet:.25}[s.anh.tt];let o=phan?s.anh:s;
+  if(bao){const san=cam.H/2/n-cam.y;o={...o,tg:giu&&o.tg>giu?giu+(o.tg-giu)*.08:o.tg,y:Math.min(o.y,Math.max(20,san*.84-330))};}
+  const dem=S.dem||0,p=tuThe(o,S.t,s),k=.74*n,mau=S.sac.anh.map((v,i)=>v*[1.10,1.12,1.14][i]*(phan?1+.55*dem:1));
   let mo=1,sg=0;if(!phan){mo=1-s.mo*.93;}else if(s.dau)sg=0;
   if(!phan)bongDat(S,s.x,0,60,.25*mo);
+  if(bao){ // viền sáng lạnh quanh bóng: đây mới là chỗ phải nhìn
+    const q=muot(0,.07,s.anh.tg),r=(3.2+1.4*Math.sin(S.t*16))*n*1.6;b.khung(T.hat,[...O.cham,64,64],cam.X(o.x),cam.Y(o.y+130),4.6*n,{mau:[.32,.60,.80],mo:.34*q,cong:1});
+    for(let i=0;i<6;i++){const a=i*Math.PI/3;veHac(b,T.hac,p,{x:cam.X(o.x)+Math.cos(a)*r,y:cam.Y(o.y)+Math.sin(a)*r,scale:k,side:o.mat,time:S.t,tint:[.6,1.5,2.2],alpha:.80*q,vien:0,chop:.62,suong:0});}
+  }
   veHac(b,T.hac,p,{x:cam.X(o.x),y:cam.Y(o.y+(['bo','luot'].includes(o.tt)?0:0)),scale:k,side:o.mat,time:S.t,tint:mau,alpha:mo,vien:0,chop:!phan&&s.chop>0?.55:0,suong:sg});
-  if(phan&&s.dau&&s.ke.some(q=>q.bong))b.khung(T.hat,[...O.cham,64,64],cam.X(o.x),cam.Y(o.y+110),3.4*n,{mau:[.55,.85,1],mo:.28,cong:1});
 }

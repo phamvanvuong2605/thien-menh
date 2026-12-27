@@ -26,14 +26,14 @@ export function veRong(b,T,cam,{duong:d,s,goc,dai=6200,t,anh=[1,1,1],vien=1,suon
   for(let i=0;i<=N;i++){const a=P[Math.max(0,i-1)],c=P[Math.min(N,i+1)],dx=a[0]-c[0],dy=a[1]-c[1],l=Math.hypot(dx,dy)||1,p=P[i],nx=-dy/l,ny=dx/l;p[0]+=nx*p[4]*p[2];p[1]+=ny*p[4]*p[2];}
   for(let i=0;i<=N;i++){const a=P[Math.max(0,i-1)],c=P[Math.min(N,i+1)],dx=a[0]-c[0],dy=a[1]-c[1],l=Math.hypot(dx,dy)||1;D.push([dx/l,dy/l]);}
   // Thân cuộn quanh trục: lưng cố ở phía trên; khi đổi chiều bay thì lăn dần qua mặt lưng, không lật đột ngột
-  const R=140,k=cam.k,V=v=>3+506*v,tho=D.map(d=>kep(d[0]*2.1,-1,1)),lan=tho.map((_,i)=>{let s=0,n=0;for(let j=-8;j<=8;j++){const g=9-Math.abs(j);s+=tho[Math.max(0,Math.min(N,i+j))]*g;n+=g;}return Math.PI/2*Math.sin(Math.PI/2*s/n);});
+  const R=140,k=cam.k,V=v=>3+506*v,tho=D.map(d=>kep(d[0]*1.5,-1,1)),lan=tho.map((_,i)=>{let s=0,n=0;for(let j=-13;j<=13;j++){const g=14-Math.abs(j);s+=tho[Math.max(0,Math.min(N,i+j))]*g;n+=g;}return Math.PI/2*Math.sin(Math.PI/2*s/n);});
   // độ cong có dấu (dương: tâm cong nằm về phía +n); chỗ quanh gắt thì mép trong thu lại trước tâm cong, da không bị gấp chồng lên nhau
   const cong=P.map((_,i)=>{const j=Math.max(0,i-3),l=Math.min(N,i+3);let g=Math.atan2(D[j][1],D[j][0])-Math.atan2(D[l][1],D[l][0]);g=Math.atan2(Math.sin(g),Math.cos(g));let q=0;for(let h=j;h<l;h++)q+=Math.hypot(P[h][0]-P[h+1][0],P[h][1]-P[h+1][1]);return g/Math.max(1,q);}),
     trong=cong.map((_,i)=>{let m=[1e9,1e9];for(let j=-5;j<=5;j++){const c=cong[Math.max(0,Math.min(N,i+j))],w=1+Math.abs(j)*.16,a=c>0?0:1;m[a]=Math.min(m[a],.86*w/Math.max(1e-6,Math.abs(c)));}return m;});
   const cat=i=>{const p=P[i],r=R*daThan(i/N)*p[2],nx=-D[i][1],ny=D[i][0],g=lan[i],c=Math.sin(g),lt=trong[i],d=q=>{const e=q>0?Math.min(r*q,lt[0]):-Math.min(-r*q,lt[1]);return [X(p)+nx*e*k,Y(p)-ny*e*k];};return {p,r,nx,ny,g,c,d,i,fg:kep(Math.max(p[3],suong)),u:i*ds*1.35,va:(Math.PI/2+g)/Math.PI,vb:(Math.PI/2-g)/Math.PI};};
   const C=P.map((_,i)=>cat(i)),ngoai=(a,b)=>{const [x0,y0]=a.d(0),[x1,y1]=b.d(0);return Math.max(x0,x1)<-900||Math.min(x0,x1)>cam.W+900||Math.max(y0,y1)<-900||Math.min(y0,y1)>cam.H+900;},la=q=>lop?+lop(q.p[2]):1,co=(a,b)=>la(a)+la(b)>.02&&!ngoai(a,b); // lop trả độ hiện 0..1 để phần gần và phần xa hòa vào nhau
   const bom=(i,truoc)=>{const a=C[i],c=C[i+1];if(!co(a,c)||(Math.abs(a.c)<.9)!==truoc)return;const m_=Math.sign(a.c)||1,goc_=q=>{const cao=(1.05+.12*Math.sin(t*3-q.i*G*.5))*daThan(q.i/N)**.5*150*q.p[2]*(.38+.62*Math.abs(q.c)),nghi=70*q.p[2],[x,y]=q.d(q.c*(1-.18*Math.abs(q.c)));return [x+(q.nx*m_*cao-D[q.i][0]*nghi)*k,y-(q.ny*m_*cao-D[q.i][1]*nghi)*k,x,y];};
-    const e=goc_(a),f=goc_(c),m=[...anh,mo*Math.min(1,i*G/1.2)*la(a)],m1=[...anh,mo*la(c)];b.tu(T.bom,a.u,116,c.u,318,e[0],e[1],f[0],f[1],f[2],f[3],e[2],e[3],m,m1,0,0,0,a.fg);};
+    const e=goc_(a),f=goc_(c),kin=q=>1-muot(.55,.95,q.r/trong[q.i][m_>0?0:1]),m=[...anh,mo*Math.min(1,i*G/1.2)*la(a)*kin(a)],m1=[...anh,mo*la(c)*kin(c)];b.tu(T.bom,a.u,116,c.u,318,e[0],e[1],f[0],f[1],f[2],f[3],e[2],e[3],m,m1,0,0,0,a.fg);};
   for(let i=N-1;i>=0;i--)bom(i,false);
   for(let i=N-1;i>=0;i--){const a=C[i],c=C[i+1];if(!co(a,c))continue;const toi=.80+.20*Math.sin(i*G*.30-t*2.0+1.2),mm=j=>mo*Math.min(1,j*G/1.2),m=[anh[0]*toi,anh[1]*toi,anh[2]*toi,mm(i)*la(a)],m1=[m[0],m[1],m[2],mm(i+1)*la(c)];
     // nách cong: càng gấp càng khuất sáng
@@ -45,8 +45,8 @@ export function veRong(b,T,cam,{duong:d,s,goc,dai=6200,t,anh=[1,1,1],vien=1,suon
   }
   for(let i=N-1;i>=0;i--)bom(i,true);
   // túm lông chót đuôi
-  {const q=C[N-3],hi=la(q);if(hi>.02&&!ngoai(C[N-4],q)){const g=Math.atan2(D[N-3][1],-D[N-3][0]),[x,y]=q.d(0),k_=q.p[2]*k;for(let j=0;j<17;j++){const h=((j*7919)%17)/17,f=(j-8)/8,l=(150+110*h)*(1-.45*f*f)*k_,w=Math.sin(t*2.6+j*.5)*.10+f*.34,sg=.55+.4*h,e=(u,v)=>[x+Math.cos(g+w*v)*l*u,y+Math.sin(g+w*v)*l*u];
-    daiUon(b,T.trang,[[...e(0,0),6*k_],[...e(.35,.7),5*k_],[...e(.72,1.1),2.6*k_],[...e(1,1.6),.2]],62,.0001,62,66,[sg*.62*anh[0],sg*.86*anh[1],sg*.90*anh[2],mo*hi],q.fg);}}}
+  {const q=C[N-3],hi=la(q);if(hi>.02&&!ngoai(C[N-4],q)){const g=Math.atan2(D[N-3][1],-D[N-3][0]),[x,y]=q.d(0),k_=q.p[2]*k;for(let j=0;j<34;j++){const h=((j*7919)%34)/34,f=(j-16.5)/16.5,l=(120+190*h)*(1-.35*f*f)*k_,w=Math.sin(t*2.6+j*.37)*.13+f*.20+(h-.5)*.16,sg=.24+.72*h*h,e=(u,v)=>[x+Math.cos(g+w*v)*l*u,y+Math.sin(g+w*v)*l*u];
+    daiUon(b,T.trang,[[...e(-.12,0),4.6*k_],[...e(.30,.5),4.2*k_],[...e(.68,1.0),2.2*k_],[...e(1,1.9),.2]],62,.0001,62,66,[sg*.80*anh[0],(.10+sg*.86)*anh[1],(.13+sg*.86)*anh[2],mo*hi*(.70+.30*h)],q.fg,5);}}}
   for(const n of [49,12]){const i=o_(n),p=P[i];const hien=lop?+lop(p[2]):1;if(hien<.02||Math.abs(X(p)-cam.W/2)>cam.W||Math.abs(Y(p)-cam.H/2)>cam.H)continue;vuot(b,T,cam,p,D[i],lat(D,i),R*daThan(i/N)*p[2],anh,kep(Math.max(p[3],suong)),mo*hien,t,n);}
   // đầu
   const p=P[0],hien0=lop?+lop(p[2]):1;if(hien0>.02){

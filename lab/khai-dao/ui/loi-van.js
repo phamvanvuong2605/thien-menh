@@ -9,7 +9,7 @@ export const CANH_CHU=[null,
 export const NGO_CHU={thuy:'Ngộ ra Thủy',phong:'Ngộ ra Phong',son:'Ngộ ra Sơn',anh:'Ngộ ra Ảnh'};
 export const NGO_HOI={thuy:'Đỡ những đòn thật nặng, đúng lúc.',phong:'Có một khe núi thở theo nhịp.',son:'Có một cơn gió không ai đứng vững được.',anh:'Có một sinh linh mà bóng đi trước hình.'};
 // Chỉ dẫn hiện đúng lúc cần và tự biến mất khi đã làm được. {phím, chạm, tay cầm}
-const yen=w=>w.noi==='nui'&&THU_THACH.every(m=>!m.yen||m.yen(w.thach[m.id])); // không thử thách nào đang giao chiến
+export const yen=w=>w.noi==='nui'&&THU_THACH.every(m=>!m.yen||m.yen(w.thach[m.id])); // không thử thách nào đang giao chiến
 export const DAY=[
   {id:'di',khi:w=>w.t>1.2&&w.h.tt!=='quy'&&!w.lanDau['vung-rung-suong'],xong:(w,s)=>s.di>260,chu:{phim:'← → để đi. Đường vào núi ở bên phải.',cham:'Kéo cần trái để đi. Đường vào núi ở bên phải.',tay:'Cần trái để đi. Đường vào núi ở bên phải.'}},
   {id:'nhay',khi:w=>!w.lanDau['rong-mom']&&w.h.x>3880&&w.h.y<420&&w.vung==='chan-thac',xong:w=>w.h.y>560,chu:{phim:'↑ để nhảy. Chạm tới mép đá thì tự bám lên.',cham:'Nhảy. Chạm tới mép đá thì tự bám lên.',tay:'A để nhảy. Chạm tới mép đá thì tự bám lên.'}},
