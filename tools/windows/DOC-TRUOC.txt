@@ -1,4 +1,4 @@
-THIÊN MỆNH · BẢN DÒNG NGÀY (nhánh assessment/claude-01)
+THIÊN MỆNH · BẢN DÒNG NGÀY (Hội Thẩm 02, dùng thử bảy ngày)
 
 1. Giải nén cả thư mục ra ổ đĩa (đừng mở thẳng trong tệp nén).
 2. Bấm đúp Mo-Thien-Menh.cmd. Trình duyệt mở http://localhost:4427
@@ -11,4 +11,5 @@ THIÊN MỆNH · BẢN DÒNG NGÀY (nhánh assessment/claude-01)
 
 Bản này dùng địa chỉ riêng nên không đụng tới bản Thiên Mệnh bạn đang chơi.
 Muốn dùng tiến trình cũ: ở bản cũ vào Cài đặt, Xuất bản sao; ở bản này vào Cài đặt, Nhập bản sao.
-Dữ liệu chỉ nằm trong trình duyệt trên máy này.
+Đã dùng bản Dòng ngày trước đó: tắt cửa sổ cũ, mở bản này trong cùng trình duyệt, dữ liệu vẫn còn.
+Dữ liệu chỉ nằm trong trình duyệt trên máy này. Vài ngày một lần, vào Cài đặt, bấm Xuất bản sao.

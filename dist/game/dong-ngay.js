@@ -216,7 +216,7 @@ export function planDay(s,d=new Date(),day=today(d)){
     const due=dueNow?(t.due<day?0:item?.by??end):recurring(t)&&item?.by!=null?item.by:null;
     // Hạn đã trôi qua không còn là ràng buộc xếp giờ; việc vẫn cần một chỗ, càng sớm càng tốt.
     const overdue=due!==null&&due<=start&&(t.due<day||item?.by!=null);
-    const [open,shut]=PARTS[item?.part]??[null,null],begin=item?.from??open,until=shut;
+    const [open,shut]=PARTS[item?.part]??[null,null],begin=item?.from??open,until=item?.part?shut??end:null;
     const rank=item?.rank?.day===day?item.rank.n:0;
     jobs.push({id:t.id,index,need:Math.max(STEP,up(est.minutes-spent)),over:!est.guess&&spent>est.minutes,guess:est.guess,spent,
       from:begin!==null&&(!isToday||begin>now)?begin:null,until:until!==null&&until>start?until:null,
@@ -311,7 +311,7 @@ export function reliefs(s,plan,d=new Date()){
   const movable=plan.order.filter(j=>{
     const t=s.tasks.find(x=>x.id===j.id);
     return t.period==='once'&&j.limit===null&&!j.overdue&&j.rank>=0&&j.id!==plan.running;
-  }).reverse().sort((a,b)=>b.priority-a.priority);
+  }).reverse().sort((a,b)=>(a.until!==null)-(b.until!==null)||b.priority-a.priority); // việc đã hẹn một buổi thì dời sau cùng
   // Ít việc phải dời nhất trước; trong cùng số việc, dời việc người chơi xếp sau và ít gấp hơn.
   let chosen=null;
   const test=set=>planDay(withMoves(s,set.map(j=>({id:j.id,to:''}))),d);

@@ -4,6 +4,9 @@
 
 - Ghi việc bằng câu tiếng Việt thường, nhiều dòng một lần: ngày, giờ, thời lượng, hạn, lịch lặp. Việc không nói lịch là việc một lần, không còn mặc định lặp hằng ngày.
 - Trang Hôm nay tự xếp theo giờ hiện tại, chỉ ra việc nên làm bây giờ, bắt đầu và xong bằng một chạm, gỡ quá tải, giữ việc sót chờ quyết định.
+- Đọc câu theo cụm: đổi thứ tự chữ không đổi hạn, hiểu thêm viết tắt và tiếng miền Nam, nói rõ phần chưa hiểu.
+- Giữ buổi đã chọn và việc "Làm trước", giữ giờ nghỉ trưa, chèn quãng nghỉ vào việc dài, không còn khuyên khép ngày muộn hơn.
+- Đổi việc giữa chừng, mời nghỉ 5 phút, việc còn dang dở trong Bế quan, bản sao đầu ngày trong Cài đặt.
 - Bản lưu có thêm trường tùy chọn `dongNgay`. Mã cũ vẫn đọc được. Danh sách và biểu mẫu đầy đủ vẫn giữ nguyên.
 
 ## 0.4.1 · Lấy kiếm chứng đạo

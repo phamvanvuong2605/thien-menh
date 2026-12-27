@@ -450,3 +450,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Mốc đối chứng 8b89d65, hồ sơ 441f1de. [Đánh giá và quy trình thử lại](docs/assessment-codex-01.md).
 - Thêm đường vào trực tiếp từ Mục tiêu, thẻ việc dang dở và xác nhận chủ động trong Tập trung. Giữ định dạng lưu, cơ chế thưởng, canon và tài sản.
 - Node 24.22.3, Linux, 218/218 ở UTC và Asia/Bangkok. Build, check:build và smoke M0/M1/M1.5 qua Chromium 156. Thử thêm hai phiên và tải lại ở 320, 390, 1280 px. Chưa nghiệm thu người chơi hay Windows.
+
+# Hội Thẩm 02 · bản dùng bảy ngày
+
+- Hợp nhất Claude 01 và Codex 01, viết lại bộ đọc câu, thêm luật giữ cam kết và giờ nghỉ. Số đo và quyết định ở [HOI-THAM-02](docs/HOI-THAM-02.md).
+- Mô phỏng bảy ngày trong Chromium ở 1366x768 và 390x844, không lỗi trang, không tràn ngang. Chưa có người dùng thật và chưa thử trên Windows.

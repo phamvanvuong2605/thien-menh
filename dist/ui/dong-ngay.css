@@ -106,3 +106,7 @@ form[data-form="day-edit"] textarea{width:100%;margin-top:.35rem;min-height:4.2r
 .day-pause{color:#b5cbb9}
 .day-relief details{margin-top:.5rem;font-size:.9rem;color:#cfd8cb}
 .day-relief summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+@media(max-width:560px){
+  [data-journey-tab="today"] .journey-header>div>.eyebrow,[data-journey-tab="today"] .journey-header-actions [data-action="new-group"]{display:none}
+  [data-journey-tab="today"] .journey-header-actions{flex-wrap:nowrap}
+}

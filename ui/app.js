@@ -268,7 +268,7 @@ async function dispatch(action,next,origin,undo) {
     else if(['dayDone','dayStop'].includes(action.type))dayUI.breath=result.worked>=25;
     if(action.type==='focusPause')dayUI.since=state.timer?.elapsed??0;
     else if(!state.timer||action.type==='dayStart'||action.type==='focusStart')dayUI.since=0;
-    if(undo||/^day|^(complete|edit|delete|undo|skip|add)$/.test(action.type))dayUI.undo=undo?.(result)??null;
+    if(undo||/^day|^(complete|edit|delete|undo|skip|add)$/.test(action.type)){const back=undo?.(result);dayUI.undo=back?{...back,at:Date.now()}:null;}
     const breakthrough=['realmBreakthrough','realmAdvance'].includes(action.type)&&!!result.message;
     if(breakthrough){
       if(dialog.open)dialog.close();
@@ -976,6 +976,9 @@ document.addEventListener('click',async event=>{
       return moveTasks([{id,to:to==='today'?today():to==='tomorrow'?shiftDay(today(),1):to}]);
     }
     case 'day-rest': return dispatch({type:'rest',minutes:5});
+    case 'day-held-done':
+      for(const t of shelves(state).left.filter(t=>itemOf(state,t.id)?.at!=null&&modeOf(t)==='check'))if(!await dispatch({type:'dayDone',id:t.id}))return;
+      return;
     case 'day-no-rest': return dispatch({type:'dayRest',today:false});
     case 'day-move-all': return moveTasks(shelves(state).left.filter(t=>itemOf(state,t.id)?.at==null).map(t=>({id:t.id,to:button.dataset.to===''?'':today()})));
     case 'day-relief': {

@@ -254,3 +254,8 @@ test('Đổi việc giữa chừng: phần đã làm được ghi cho việc cũ
   assert.equal(planDay(s,at(8,22)).jobs.get(who(s,'Viết')).spent,12);
   decode(JSON.stringify(s));
 });
+test('Cuộc gọi đã hẹn buổi tối không bị việc dài lấn mất chỗ, và là việc cuối cùng được đề nghị dời',()=>{
+  const s=write('Viết báo cáo 5 tiếng trước 18h\nSửa slide 4 tiếng\nGọi mẹ tối nay',at(15)),plan=planDay(s,at(15));
+  assert.ok(plan.blocks.find(b=>b.id===who(s,'Gọi mẹ'))?.start>=1110);
+  assert.deepEqual(reliefs(s,plan,at(15))[0].moves.map(m=>m.id),[who(s,'Sửa slide')]);
+});

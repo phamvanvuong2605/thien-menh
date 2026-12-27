@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {clockLabel,parseLine,parseLines,writeLine} from '../game/doc-viec.js';
@@ -100,19 +101,26 @@ test('Cùng một ngày và một giờ hạn thì cùng một hạn, dù viết
     assert.deepEqual([x.title,x.due,x.by],['Gửi hồ sơ','2026-12-28',540],line);
   }
 });
+test('Ngày đứng riêng là ngày làm, ngày dính với hạn là hạn; hai nghĩa đổi qua lại bằng một nút',()=>{
+  const sunday=moments[0],a=parseLine('Thứ hai gửi hồ sơ trước 9h',sunday),b=parseLine('Gửi hồ sơ trước 9h thứ hai',sunday);
+  assert.deepEqual([a.day,a.alt.set.day,b.day,b.alt.set.day],['2026-12-28','2026-12-27','2026-12-27','2026-12-28']);
+});
 test('Mọi cách sắp cùng các mẩu thông tin cho ra đúng một việc',()=>{
   const dates=['thứ hai','thứ 5','mai','15/1','tuần sau','ngày kia'],clocks=['trước 9h','trước 17h','hạn 14h30','trước 9h sáng'];
   let count=0;
-  const same=(pieces,at)=>{
+  const same=(pieces,at,read=meaning)=>{
     let first=null;
     for(const order of orders(pieces)){
-      const line=order.join(' '),x=meaning(parseLine(line,at));count++;
+      const line=order.join(' '),x=read(parseLine(line,at));count++;
       first??={line,x};
       assert.equal(x,first.x,at+': "'+line+'" khác "'+first.line+'"');
     }
   };
   for(const at of moments)for(const name of ['gửi hồ sơ','đón khách'])for(const date of dates){
-    for(const clock of clocks)same([name,date,clock],at);
+    for(const clock of clocks)same([name,date,clock],at,x=>{
+      assert.ok(x.day===x.due||x.day<x.due&&x.dayGuess);
+      return meaning({...x,day:''});
+    });
     for(const hour of ['lúc 9h','14h30','7h tối'])same([name,date,hour],at);
     same([name,date,'45 phút'],at);same([name,date,'lúc 9h','trong 45 phút'],at);
     same([name,'mỗi ngày','lúc 9h','trong 45 phút'],at);same([name,'mỗi T2, T4','trước 9h'],at);
@@ -129,4 +137,13 @@ test('Cụm thời gian chưa dùng tới được nói rõ, không lặng lẽ 
   assert.deepEqual(parseLine('Trả tiền nhà hằng tháng',now).doubt,['hằng tháng']);
   assert.deepEqual(parseLine('Họp 9h và 15h30',now).doubt,['15h30']);
   assert.deepEqual(parseLine('Họp nhóm 9h mai',now).doubt,[]);
+});
+// Ba bộ câu do người chấm độc lập viết khi chưa thấy bộ đọc. Chỉ giữ câu mà nhãn ghi là rõ nghĩa.
+test('Các câu do người chấm độc lập viết vẫn được đọc đúng',()=>{
+  const corpus=JSON.parse(readFileSync(new URL('./cau-doc-lap.json',import.meta.url),'utf8')),clock=v=>v===null?null:clockLabel(v);
+  for(const c of corpus){
+    const x=parseLine(c.line,new Date(c.now)),repeat=x.period==='once'?null:x.period==='weekdays'?'weekdays:'+x.weekdays:x.period==='interval'?'interval:'+x.repeatEvery:x.period;
+    assert.deepEqual([x.title,clock(x.at),x.minutes,x.due||null,clock(x.by),repeat],[c.title,c.at??null,c.minutes??0,c.due??null,c.by??null,c.repeat??null],c.line);
+    if(!repeat)assert.ok(c.day?x.day===c.day:x.day===c.now.slice(0,10)||x.dayGuess,c.line+' '+x.day);
+  }
 });
