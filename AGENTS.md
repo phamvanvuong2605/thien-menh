@@ -1,5 +1,13 @@
 # Làm việc với dự án Thiên Mệnh
 
+## Chỉ dẫn chung của chủ dự án (27/12/2026)
+
+- Mọi AI trước khi bắt đầu công trình Thiên Mệnh phải đọc [CHUẨN NGHỆ NHÂN](CREATIVE_STANDARD.md) cùng [GAME_VISION.md](GAME_VISION.md). Đây là chuẩn làm việc chung, không chỉ dành cho Blender; không lấy công nghệ hoặc số lượng tính năng/kiểm thử làm mục tiêu.
+- Từ bản sắc và trải nghiệm đích → thiết kế độc lập → chế tác → trải nghiệm → phản biện độc lập/chéo → tinh luyện → kiểm định trong bối cảnh thật. Giữ bản đối chứng tốt, nguồn và tài sản đã duyệt; nói rõ giới hạn bằng chứng. Max chịu trách nhiệm tổng thể.
+- Bàn giao mã, tài sản nguồn, đầu ra và cách phục hồi. Chỉ dùng tài nguyên trong phạm vi cấp quyền; làm trên bản sao/nhánh riêng, không tự merge main, triển khai hoặc dùng dữ liệu thật. Không tự xem đề xuất là canon/đã nghiệm thu.
+
+## Quy tắc mã nguồn và hệ thống
+
 - Đọc [PROJECT_RULES.md](PROJECT_RULES.md) và [PROJECT_STATE.md](PROJECT_STATE.md) để nắm quyết định hiện hành. Cập nhật phần liên quan khi thay đổi kiến trúc hoặc tiêu chuẩn nghiệm thu.
 
 - Đọc README.md, GAME_DESIGN.md, BALANCE.md và PROGRESS.md trước khi sửa hệ thống.
