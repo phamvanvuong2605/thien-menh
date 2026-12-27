@@ -10,6 +10,12 @@ Thiên Mệnh là RPG tiên hiệp nơi mục tiêu ngoài đời và thời gia
 - Tách nội dung, phép tính, lưu trữ và giao diện. Giữ thuật toán chiến đấu độc lập với khung hình. Bãi thử so sánh dùng bộ nhớ riêng.
 - Mở rộng theo khả năng giải thích cho người chơi. Các ô, nút và mốc tiến trình gắn với chức năng đang hoạt động. Ghi giới hạn và thay đổi đã kiểm chứng trong báo cáo phiên bản.
 
+## Chuẩn sáng tạo và nghiệm thu (27/12/2026)
+
+- [CHUẨN NGHỆ NHÂN](CREATIVE_STANDARD.md) là chỉ dẫn sáng tạo chung của Vương cho toàn bộ đội AI. Công nghệ phục vụ bản sắc, giá trị và trải nghiệm; không chạy theo công nghệ.
+- Thực hiện bảy bước nghiên cứu, thiết kế độc lập, chế tác, trải nghiệm, phản biện độc lập/chéo, tinh luyện và kiểm định thực tế. Chỉ thay điều tốt cũ khi có lý do rõ ràng và đối chứng; lưu nguồn, tri thức và công cụ kế thừa.
+- Max chịu trách nhiệm chất lượng tổng thể; phân biệt nguyên mẫu, ứng viên, bằng chứng kỹ thuật, trải nghiệm thật và nghiệm thu của chủ dự án. Giữ quyền duyệt, ngân sách, nhánh chính và dữ liệu thật của Vương.
+
 ## Mỹ thuật và tương tác
 
 - Giữ phong cách tiên hiệp 2.5D, ánh sáng dịu, biểu tượng riêng và bảng gọn để cảnh vật còn khoảng thở. Dùng tiếng Việt nhất quán và giữ nguồn, giấy phép của tài sản.
