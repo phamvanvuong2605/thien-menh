@@ -1569,8 +1569,9 @@ function veRong(b,T,cam,{duong:d,s,goc,dai=6200,t,anh=[1,1,1],vien=1,suong=0,mo=
 const lat=(D,i)=>D[Math.min(D.length-1,i)][0]>=0?1:-1;
 function veDau(b,T,x,y,s,xoay,lt,anh,fg,mo,t,mat=null,vien=1,can=0){ // mat: {khep} khi bay, {he} từ 0 nhắm tới 2 mở ở cận cảnh
   const k=[0,0,...DAU,...NOI_CO],c=Math.cos(xoay),q=Math.sin(xoay),L=lt?-1:1,at=(px,py)=>{const u=(px-NOI_CO[0])*s*L,v=(py-NOI_CO[1])*s;return [x+u*c-v*q,y+u*q+v*c];};
-  // ria: hai dải dài uốn theo gió, gốc ở mũi
-  const ria=(px,py,dai,da,pha,gh)=>{let [a,d]=at(px,py),g=(lt?Math.PI:0)+xoay+gh*L;const N=26;let r=da*s;for(let i=0;i<N;i++){const u=i/N,g2=g+(Math.sin(t*2.2-i*.34+pha)*.20+.10*Math.sin(t*1.1+pha))*L*(.35+u)+(-2.72*L)*.045*(1-u)*1.5,l=dai*s/N,a2=a+Math.cos(g2)*l,d2=d+Math.sin(g2)*l,w0=r*(1-u)**.8,w1=r*(1-(i+1)/N)**.8,nx=-Math.sin(g2),ny=Math.cos(g2),m=[.86*anh[0],.92*anh[1],.88*anh[2],mo];b.tu(T.trang,60,60,68,68,a+nx*w0,d+ny*w0,a2+nx*w1,d2+ny*w1,a2-nx*w1,d2-ny*w1,a-nx*w0,d-ny*w0,m,m,0,0,0,fg);a=a2;d=d2;g=g2;}};
+  // ria: hai dải dài uốn theo gió, gốc ở mũi, thuôn và ngả màu da ở chỗ mọc ra
+  const ria=(px,py,dai,da,pha,gh)=>{let [a,d]=at(px,py),g=(lt?Math.PI:0)+xoay+gh*L;const N=26;let r=da*s;for(let i=0;i<N;i++){const u=i/N,g2=g+(Math.sin(t*2.2-i*.34+pha)*.20+.10*Math.sin(t*1.1+pha))*L*(.35+u)+(-2.72*L)*.045*(1-u)*1.5,l=dai*s/N,a2=a+Math.cos(g2)*l,d2=d+Math.sin(g2)*l,day=v=>r*(1-v)**.8*(.30+.70*muot(0,.13,v)),w0=day(u),w1=day((i+1)/N),nx=-Math.sin(g2),ny=Math.cos(g2),sac=v=>{const k=muot(0,.16,v);return [(.20+.66*k)*anh[0],(.38+.54*k)*anh[1],(.38+.50*k)*anh[2],mo*muot(-.03,.03,v)];};for(const [r1,mm] of [[1.1,.38],[0,1]]){const p=w0+r1,q1=w1+r1,A=sac(u),C=sac((i+1)/N);A[3]*=mm;C[3]*=mm;b.tu(T.trang,60,60,68,68,a+nx*p,d+ny*p,a2+nx*q1,d2+ny*q1,a2-nx*q1,d2-ny*q1,a-nx*p,d-ny*p,A,C,0,0,0,fg);} // lớp ngoài mờ để mép khỏi răng cưa
+    a=a2;d=d2;g=g2;}};
   ria(1682,716,1500,10,.7,.55);
   b.khung(T.dau,k,x,y,s,{xoay,lat:lt,mau:anh,mo,suong:fg,vien:.0});
   const chong=(tranh,[x0,y0,w,h],m,o=0)=>{if(m>0){const [mx,my]=at(x0+w/2,y0+h/2);b.khung(tranh,[o*w*2,0,w*2,h*2,w,h],mx,my,s/2,{xoay,lat:lt,mau:anh,mo:mo*m,suong:fg});}};
