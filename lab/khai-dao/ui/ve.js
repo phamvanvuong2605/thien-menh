@@ -53,6 +53,10 @@ export function boGom(gl){
   b.khi=(v,s)=>{b.xa();if(v)vien=v;if(s)suong=s;};
   b.xa=()=>{if(!n)return;gl.useProgram(p);gl.uniform2f(u.size,w,h);gl.uniform2f(u.px,1/tex.w,1/tex.h);gl.uniform3fv(u.vien,vien);gl.uniform3fv(u.suong,suong);gl.uniform3fv(u.chop,chop);gl.uniform1i(u.tex,0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex.t);gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferSubData(gl.ARRAY_BUFFER,0,d,0,n*4*B);gl.drawElements(gl.TRIANGLES,n*6,gl.UNSIGNED_SHORT,0);gl.bindVertexArray(null);b.lenh++;b.hinh+=n;n=0;};
   // bốn góc: gốc-trên, ngọn-trên, ngọn-dưới, gốc-dưới; ca/cb là màu [r,g,b,a] ở đầu u0 và u1
+  // tứ giác với bốn góc kết cấu tự do; điểm là [x,y]
+  b.tu4=(T,ua,va,ub,vb,uc,vc,ud,vd,A,B_,C,D,ca,cb,suo=0)=>{
+    if(T!==tex){b.xa();tex=T;}if(n>=MAX)b.xa();let i=n*4*B;for(const [q,U,V,c] of [[A,ua,va,ca],[B_,ub,vb,cb],[C,uc,vc,cb],[D,ud,vd,ca]]){d[i++]=q[0];d[i++]=q[1];d[i++]=U/T.w;d[i++]=V/T.h;d[i++]=c[0];d[i++]=c[1];d[i++]=c[2];d[i++]=c[3];d[i++]=0;d[i++]=0;d[i++]=0;d[i++]=suo;}n++;
+  };
   b.tu=(T,u0,v0,u1,v1,x0,y0,x1,y1,x2,y2,x3,y3,ca,cb,cong=0,vie=0,cho=0,suo=0)=>{
     if(T!==tex){b.xa();tex=T;}if(n>=MAX)b.xa();let i=n*4*B;const U0=u0/T.w,V0=v0/T.h,U1=u1/T.w,V1=v1/T.h;
     const g=(x,y,U,V,c)=>{d[i++]=x;d[i++]=y;d[i++]=U;d[i++]=V;d[i++]=c[0];d[i++]=c[1];d[i++]=c[2];d[i++]=c[3];d[i++]=cong;d[i++]=vie;d[i++]=cho;d[i++]=suo;};
@@ -111,7 +115,7 @@ const THAC_FS=`in vec2 w;out vec4 o;uniform sampler2D nh;uniform float t,x0,x1,m
 void main(){float u=(w.x-x0)/(x1-x0),y=w.y;float cong=(texture(nh,vec2(u*.6,y/900.)).r-.5)*.16;float v=t*1.05;
  float uu=u+cong*.5+.012*sin(y*.013+t*1.7);float s1=texture(nh,vec2(uu*.55,y/2600.+v*.40)).g,s2=texture(nh,vec2(uu*1.5+.3,y/1900.+v*.66)).b,s3=texture(nh,vec2(uu*3.4,y/1200.+v*1.02)).a;
  float le=smoothstep(0.,.16,u+cong*.8-.04*s1)*(1.-smoothstep(.84,1.,u+cong*.8+.04*s2));float d=smoothstep(.36,.72,s1*.38+s2*.36+s3*.32);
- float bot=smoothstep(170.,0.,y-mat)*(.35+s2*.7);float a=le*(.52+.40*d)+bot*.3*le;a=min(a,1.)*(1.-smoothstep(dinh-160.,dinh,y));vec3 c=mix(mau*vec3(.62,.80,.86),mau*1.35+.10,d*.86+bot*.35);o=vec4(c*a,a)*.93;}`;
+ float bot=smoothstep(170.,0.,y-mat)*(.35+s2*.7);float a=le*(.52+.40*d)+bot*.3*le;a=min(a,1.)*(1.-smoothstep(dinh-160.,dinh,y));vec3 c=mix(mau*vec3(.62,.80,.86),mau*1.35+.10,d*.86+bot*.35);c=min(c,vec3(.84,.92,.94));o=vec4(c*a,a)*.93;}`;
 const CHEP_FS=`in vec2 uv;out vec4 o;uniform sampler2D img;uniform float nguong;void main(){vec3 c=texture(img,uv).rgb;float l=max(c.r,max(c.g,c.b));o=vec4(c*smoothstep(nguong,nguong+.28,l),1.);}`;
 const NHOE_FS=`in vec2 uv;out vec4 o;uniform sampler2D img;uniform vec2 d;void main(){vec3 c=texture(img,uv).rgb*.227;for(int i=1;i<5;i++){float f=float(i)*1.42,g=i==1?.194:i==2?.121:i==3?.054:.018;c+=(texture(img,uv+d*f).rgb+texture(img,uv-d*f).rgb)*g;}o=vec4(c,1.);}`;
 const TIA_FS=`in vec2 uv;out vec4 o;uniform sampler2D img;uniform vec2 mt;void main(){vec2 d=(uv-mt)/22.;vec2 p=uv;float g=1.;vec3 c=vec3(0.);for(int i=0;i<22;i++){p-=d*.92;c+=texture(img,clamp(p,0.,1.)).rgb*g;g*=.94;}o=vec4(c/13.,1.);}`;

@@ -6,6 +6,7 @@ const X=2968,Y=1563,MAU=6;
 const doi=(s,tt)=>{s.tt=tt;s.tg=0;};
 export const khoa=d=>[d.loai,d.y||'-',d.khong?'khong':d.ta?'ta':d.vat&&d.vat!=='song'?'vat':'dat'].join('.');
 // Lưỡi gió, bóng kiếm… bay ra từ một nhát chém vẫn là nhát chém ấy: một lần bấm không thể thành hai chiêu khác nhau
+const HOP_LE=/^((nhe|trong)\.(-|thuy|phong|son|anh)\.(dat|khong|ta|vat)|thu\.(-|thuy|phong|son|anh)\.dung-luc|bo\.(-|thuy|phong|son|anh)\.ne)$/;
 const goc=k=>k.split('.').slice(0,2).join('.');
 const cungChieu=(a,b)=>a===b||!!b&&(a.endsWith('.vat')||b.endsWith('.vat'))&&goc(a)===goc(b);
 export const ongCau={
@@ -42,7 +43,7 @@ export const ongCau={
   },
   lamLai(w,s){if(s.dau){s.dau=false;s.nghiTran=true;}s.x=X;s.mat=-1;s.mau=MAU;doi(s,'ngoi');},
   luu:s=>({loai:s.loai,nhich:s.nhich,xong:s.xong}),
-  nap(s,o){s.loai=Array.isArray(o.loai)?[...new Set(o.loai.filter(k=>typeof k==='string'&&k.length<40))].slice(0,60):[];s.nhich=s.loai.length;s.xong=!!o.xong;},vong:()=>({x:X,y:Y+60})
+  nap(s,o){s.loai=Array.isArray(o.loai)?[...new Set(o.loai.filter(k=>typeof k==='string'&&HOP_LE.test(k)))]:[];s.nhich=s.loai.length;s.xong=!!o.xong;},vong:()=>({x:X,y:Y+60})
 };
 function them(w,s,k){if(s.loai.includes(k))return;s.loai.push(k);s.nhich=s.loai.length;w.ghi('cau-moi');w.bao('cau-nhich',{n:s.nhich,k});if(s.nhich===1)w.kySu('cau-nhich');}
 function daiChien(w,s,dt,h,gan){

@@ -61,7 +61,7 @@ const MOC_CHU={huyet:m=>'Thở trọn một hơi ở '+(noi(m.id)?.ten||'một l
 export function chuyenHomNay(w){
   const l=[];for(const m of w.moc.slice(w.mocNgay)){const f=MOC_CHU[m.k],c=f&&f(m);if(c&&!l.includes(c))l.push(c);}
   const n=w.homNay,lan=(k,mot,nhieu)=>{const c=n[k]||0;if(c===1)l.push(mot);else if(c>1)l.push(nhieu.replace('#',c));};
-  lan('nga','Ngã một lần, rồi dậy.','Ngã # lần, rồi dậy cả # lần.'.replace('cả #','cả'));lan('do-dung','Đỡ đúng lúc một đòn.','Đỡ đúng lúc # đòn.');lan('roi-khe','Rơi khỏi Khe Gió một lần.','Rơi khỏi Khe Gió # lần.');lan('hong-thac','Bị thác đẩy ra một lần.','Bị thác đẩy ra # lần.');lan('cau-moi','Đưa cho ông câu một điều mới.','Đưa cho ông câu # điều mới.');
+  lan('nga','Ngã một lần, rồi dậy.','Ngã # lần. Lần nào cũng dậy.');lan('do-dung','Đỡ đúng lúc một đòn.','Đỡ đúng lúc # đòn.');lan('roi-khe','Rơi khỏi Khe Gió một lần.','Rơi khỏi Khe Gió # lần.');lan('hong-thac','Bị thác đẩy ra một lần.','Bị thác đẩy ra # lần.');lan('cau-moi','Đưa cho ông câu một điều mới.','Đưa cho ông câu # điều mới.');
   return l.slice(-9);
 }
 export function khepNgay(w,{viec=null,ngoaiKia,luc=0}={}){

@@ -13,7 +13,7 @@ const PHIM=['trai','phai','len','xuong','nhay','nhe','trong','thu','bo','tt','ba
 export const trong=()=>Object.fromEntries(PHIM.map(k=>[k,false]));
 export function taoCoi({seed=7,nap=null}={}){
   const w={t:0,dem:0,rng:taoNgauNhien(seed),dh:null,h:null,noi:'nui',canh:0,huyet:[],y:[],the:{nhe:null,trong:null,thu:null,bo:null},vat:[],su:[],truoc:trong(),nhip:null,canhPhim:null,cho:null,
-    thach:{},ky:{},homNay:{},moc:[],dauChan:new Set(),dauMoi:null,vong:null,nang:false,lanDau:{},mocNgay:0,ngoaiKia:null,am:{...MOC.am},anToan:{...MOC.am}};
+    thach:{},ky:{},homNay:{},moc:[],dauChan:new Set(),dauMoi:null,vong:null,nang:false,lanDau:{},mocNgay:0,ngoaiKia:null,nheTay:false,am:{...MOC.am},anToan:{...MOC.am}};
   w.nuiDat=taoDiaHinh();w.dh=w.nuiDat;w.h=taoNguoi(MOC.am.x-40,MOC.am.y);
   w.bao=(k,o={})=>{w.su.push({k,t:w.t,...o});};
   w.ghi=(k,o)=>{w.ky[k]=(w.ky[k]||0)+1;w.homNay[k]=(w.homNay[k]||0)+1;return w.ky[k];};
@@ -76,18 +76,18 @@ function buocTinhTam(w,inp,dt){
   if(!w.nhip){
     if(h.tg<.35)return;
     const n=w.noi==='nui'&&noiGan(w,'huyet',80);
-    if(n&&!w.huyet.includes(n.id))w.nhip={...taoNhip(n.id,n.nhip,{can:8.5}),loai:'huyet'};
+    if(n&&!w.huyet.includes(n.id))w.nhip={...taoNhip(n.id,n.nhip,{can:8.5,mat:1.6}),loai:'huyet'};
     else if(w.canh===0&&w.noi==='nui'&&h.x>THAC.x0-6&&h.x<THAC.x1+6&&h.y<80){
-      if(w.huyet.length>=2)w.nhip={...taoNhip('thac',[1.6,1.6,1.25,1.25,.95,1.5,1.5,.9,1.1,1.1],{can:13,mat:1.25,truot:true}),loai:'thac'};
+      if(w.huyet.length>=2)w.nhip={...taoNhip('thac',[1.6,1.6,1.25,1.25,.95,1.5,1.5,.9,1.1,1.1],{can:13,mat:1.8,truot:true}),loai:'thac'};
       else if(!w.daBaoThac){w.daBaoThac=true;w.bao('thac-som',{can:2-w.huyet.length});}
     }
     else for(const m of THU_THACH){const r=m.nhip?.(w,w.thach[m.id]);if(r){w.nhip=r;break;}}
     if(w.nhip)w.bao('vao-nhip',{ten:w.nhip.ten,loai:w.nhip.loai});
     return;
   }
-  const n=w.nhip,truoc=n.i,hop=n.hop;buocNhip(n,!!inp.xuong,dt);
+  const n=w.nhip,truoc=n.i,hop=n.hop;buocNhip(n,!!inp.xuong,dt,w.nheTay?1.35:1);
   if(n.i!==truoc)w.bao('doi-hoi',{hit:n.i%2===0,hop:n.hop,loai:n.loai});if(hop&&!n.hop)w.bao('lac-nhip',{});
-  const thoat=['trai','phai','nhay','bo'].some(k=>inp[k]&&!w.truoc[k]);
+  const thoat=['trai','phai','nhay','bo','thu','nhe','trong'].some(k=>inp[k]&&!w.truoc[k]);
   if(n.xong){
     w.nhip=null;
     if(n.loai==='huyet'){w.huyet.push(n.ten);capNhatKhi(w);h.khi=h.khiMax;h.mau=h.mauMax;w.kySu('huyet',{id:n.ten});w.bao('mo-huyet',{id:n.ten,x:h.x,y:h.y,so:w.huyet.length});h.tt='dung';h.tg=0;}

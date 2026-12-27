@@ -19,7 +19,7 @@ function trung(w,s,o,d){
   else if(d.gay||d.nang&&['thu-vo','thu-can'].includes(o.tt)){doi(o,'gay');o.gay=.95;}
   if(o===s){o.dem=(o.dem||0)+1;if(o.tt==='rinh'&&o.dem>=3){o.dem=0;doi(o,'lui');o.vx=m*560;o.bay=true;o.vy=330;}
     if(o.mau<=0){nhuong(w,s);}
-    else{const p=o.mau<=8?2:o.mau<=15?1:0;if(p>s.pha){s.pha=p;doi(o,'hu');w.bao('soi-hu',{x:o.x,y:o.y});for(const k of [-1,1])s.dan.push({x:kep(o.x+k*330,BO.x0,BO.x1),y:o.y,vx:0,vy:0,mat:-k,tt:'toi',tg:0,mau:3,cho:.8+w.rng()*1.4,chop:0});}}}
+    else{const p=o.mau<=8?2:o.mau<=15?1:0;if(p>s.pha){s.pha=p;doi(o,'hu');o.vx=m*760;w.bao('soi-hu',{x:o.x,y:o.y});for(const k of [-1,1])s.dan.push({x:kep(o.x+k*330,BO.x0,BO.x1),y:o.y,vx:0,vy:0,mat:-k,tt:'toi',tg:0,mau:3,cho:.8+w.rng()*1.4,chop:0});}}}
   else if(o.mau<=0){doi(o,'chay');o.vx=m*620;w.bao('soi-con-lui',{x:o.x,y:o.y});}
 }
 function nhuong(w,s){s.mau=0;s.dau=false;doi(s,'nhuong');s.vx=0;s.bay=false;s.dan.forEach(o=>{if(o.tt!=='chay')doi(o,'chay');o.vx=dau(o.x-w.h.x)*600;});w.ghi('thang-soi');s.thang++;if(!s.quen){s.quen=true;w.kySu('soi-nhuong');}w.bao('soi-nhuong',{x:s.x,y:s.y});}
@@ -57,7 +57,7 @@ export const soi={
       case 'hoi':s.vx=toi(s.vx,0,1400*dt);dungDat(w,s,dt);if(s.tg>s.nghi){doi(s,'lui');s.vx=-s.mat*520;s.vy=300;s.bay=true;}break;
       case 'lui':if(dungDat(w,s,dt)||s.tg>.8){doi(s,'rinh');s.cho=1.3+w.rng()*1.5-s.pha*.3;}break;
       case 'gay':s.vx=toi(s.vx,0,700*dt);dungDat(w,s,dt);if(s.tg>s.gay&&!s.bay){doi(s,'lui');s.vx=-s.mat*460;s.vy=290;s.bay=true;}break;
-      case 'hu':s.vx=0;dungDat(w,s,dt);if(s.tg>1.25){doi(s,'rinh');s.cho=1.2;}break;
+      case 'hu':s.vx=toi(s.vx,0,1100*dt);dungDat(w,s,dt);if(s.tg>1.25){doi(s,'rinh');s.cho=1.2;}break;
     }
     for(const o of s.dan){
       o.tg+=dt;o.chop=Math.max(0,o.chop-dt);const x=Math.abs(m.x-o.x);

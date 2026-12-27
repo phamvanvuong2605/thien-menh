@@ -166,3 +166,15 @@ export function cuoiRong(m,{kieu='goc',han=240}={}){
   }
   m.nghe=nghe;m.nhin(null);m.tha();return {thang:w.noi==='nui'&&w.canh>=3&&m.nga===nga0,t:w.t-t0,nga:m.nga>nga0,truot};
 }
+// Băng qua rừng khi con sói còn rình: cứ đi, thấy nó sắp chạm thì quay lại đỡ
+export function quaRung(m,x,han=60){
+  const w=m.w,h=m.h,d=new Do(m),t0=w.t,nga0=m.nga;let ma='',truoc='';m.nhin(chupSoi);
+  while(w.t-t0<han&&m.nga===nga0&&Math.abs(h.x-x)>24){
+    const z=m.thay;m.tha();if(z.tt!==truoc){if(z.tt==='thu-can')m.canDau=truoc!=='can';truoc=z.tt;ma=z.tt.includes('vo')?'vo'+(z.tt==='thu-vo'?w.t:ma.slice(2)):z.tt+w.t;}
+    if(d.giu()){m.mat(d.x);m.buoc();continue;}
+    const c=soiSapCham(m,z,false,z.pha);
+    if(c<.4){m.mat(z.x);if(d.nham(ma,c,z.x))m.i.thu=true;m.buoc();continue;}
+    m.huong(x-h.x);m.buoc();
+  }
+  m.nhin(null);m.tha();return m.nga===nga0;
+}

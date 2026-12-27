@@ -27,7 +27,7 @@ export function taoCanh(canvas,anhTai){
   // Sắc trời theo độ cao, theo cơn gió rồng và theo vết rách mây còn lại
   function sac(w){
     const y=cam.y,g=muot(700,1500,y),tr=muot(2550,3150,y),r=w.thach.rong,mr=manhRong(r),tan=r.gd==='tan'?Math.min(1,r.t/1.1)*(1-muot(4.2,6,r.t)):0;
-    const day=w.nang?.75:0;S.nang=toi(S.nang,Math.max(day,tan)*(1-tr*.5),.03);S.sam=toi(S.sam,mr*(1-tr*.55),.02);
+    const day=w.nang?.75:0;if(w.noi!=='nui')S.nang=S.sam=0;else S.nang=toi(S.nang,Math.max(day,tan)*(1-tr*.5),.03);S.sam=toi(S.sam,w.noi==='nui'?mr*(1-tr*.55):0,.02);
     let anh=pha(pha([.74,.87,.90],[.90,.98,.98],g),[1.08,1.,.90],tr),vien=pha(pha([.42,.62,.66],[.66,.80,.78],g),[1.25,.92,.55],tr),suong=pha(pha([.44,.565,.585],[.66,.765,.775],g),[.97,.89,.82],tr);
     anh=pha(anh,[1.10,1.03,.86],S.nang*.62);vien=pha(vien,[1.35,1.05,.62],S.nang*.8);suong=pha(suong,[.80,.78,.68],S.nang*.45);
     anh=pha(anh,anh.map((v,i)=>v*[.56,.64,.74][i]),S.sam*.8);suong=pha(suong,suong.map((v,i)=>v*[.55,.62,.70][i]),S.sam*.8);vien=pha(vien,[.5,.7,.85],S.sam*.6);
@@ -90,7 +90,7 @@ export function taoCanh(canvas,anhTai){
     if(!phan)b.khi(S.sac.vien,S.sac.suong);
     dat_(sau,1);
     if(!phan)L.o('thac',{nh:T.nh},{size:[cam.W,cam.H],cam:[cam.x,cam.y,cam.k],t:S.t,x0:THAC.x0-26,x1:THAC.x1+26,mat:THAC.y0,dinh:THAC.y1,mau:S.sac.suong},THAC.x0-26,THAC.y0-8,THAC.x1+26,THAC.y1);
-    b.batDau(cam.W,cam.H);lop(bay.sau,1);b.xa();
+    b.batDau(cam.W,cam.H);if(!phan)rongXa(w,c=>muot(.80,.94,c));lop(bay.sau,1);b.xa();
     dat_(dat,0);b.batDau(cam.W,cam.H);go();co(MAT_CO,false);
     if(!phan){veCau(S,w);veSoi(S,w);}
     veAnh(S,w,phan);veVat(S,w,false);veNguoi(S,w,phan);if(!phan)veVat(S,w,true);
@@ -104,9 +104,9 @@ export function taoCanh(canvas,anhTai){
     if(guong){const k=cam.k,sw=W>>1,sh=H>>1;soi.co(sw,sh);gl.bindFramebuffer(gl.FRAMEBUFFER,soi.f);gl.viewport(0,0,sw,sh);cam.W=sw;cam.H=sh;cam.k=k/2;nen(sw,sh);b.batDau(sw,sh);lop(bay.giua,.72);b.xa();suongDai(.72,40,150,.5);choi(w,true);cam.W=W;cam.H=H;cam.k=k;}
     chinh.co(W,H);gl.bindFramebuffer(gl.FRAMEBUFFER,chinh.f);gl.viewport(0,0,W,H);
     if(w.noi==='nui'){
-      nen(W,H);b.khi(S.sac.vien,S.sac.suong);b.batDau(W,H);rongXa(w,c=>c<.8);b.xa();
+      nen(W,H);b.khi(S.sac.vien,S.sac.suong);b.batDau(W,H);rongXa(w,c=>1-muot(.80,.94,c));b.xa();
       if(cam.y<1500)suongDai(.35,230,190,.75);b.batDau(W,H);lop(bay.xa,.45,1,xaDan());b.xa();if(cam.y<1500)suongDai(.55,120,170,.85,null,.9);
-      b.batDau(W,H);lop(bay.giua,.72,1,xaDan());rongXa(w,c=>c>=.8);b.xa();if(cam.y<1400)suongDai(.8,40,150,.62);if(cam.y>900)suongDai(.6,1150,260,.55,null,.8);
+      b.batDau(W,H);lop(bay.giua,.72,1,xaDan());b.xa();if(cam.y<1400)suongDai(.8,40,150,.62);if(cam.y>900)suongDai(.6,1150,260,.55,null,.8);
       if(cam.y>2100)suongDai(.8,2620,240,.95,S.sac.suong.map(v=>v*1.04),1);
       choi(w,false);
       if(guong){const n=NUOC[0];L.o('nuoc',{soi,nh:T.nh},{size:[W,H],cam:[cam.x,cam.y,cam.k],mat:n.y,t:S.t,x0:n.x0,x1:n.x1,mau:S.sac.suong.map((v,i)=>v*[.20,.30,.34][i]),sang:S.sac.vien.map(v=>v*.7),toi:w.thach['co-anh'].mo},n.x0,-420,n.x1,n.y,S.gon);}

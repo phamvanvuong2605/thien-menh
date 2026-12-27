@@ -1,6 +1,6 @@
 // Thân người chơi: di chuyển, bám đá, chém, đỡ, chịu gió. Mỗi cảnh giới mở thêm một động từ.
 import {kep,toi,dau,giao} from './toan.js';
-import {CAO,RONG} from './the-gioi.js';
+import {CAO,RONG,BIEN} from './the-gioi.js';
 import {chieu} from './y-the.js';
 export const G=2050,CHAY=335,NHAY=800,RONG_DON=30;
 export const NHE=[{mo:.10,ra:.07,thu:.17,x:112,y0:6,y1:104,dmg:1,luc:70,buoc:150},{mo:.09,ra:.07,thu:.17,x:122,y0:20,y1:86,dmg:1,luc:70,buoc:170},{mo:.15,ra:.08,thu:.26,x:124,y0:0,y1:128,dmg:1.5,luc:150,buoc:120}];
@@ -40,6 +40,8 @@ function batLao(w,h,inp){
   h.lao={dx:h.mat,dy:0,con:.25,tu:0,v:660,y:co?w.the.bo:null};h.laoCho=.42;h.don=null;h.thuLa=false;h.vy=0;
   if(co&&c.lao)c.lao(w,h,inp);h.lao.dai=h.lao.con;doi(h,'lao');w.bao('lao',{x:h.x,y:h.y,mat:h.mat,dx:h.lao.dx,dy:h.lao.dy,yt:h.lao.y});
 }
+// Mọi vết thương đều đi qua đây. nheTay là lựa chọn dễ chịu hơn của người chơi: đau một nửa, không đổi gì khác
+export function thuong(w,n){const d=n*(w.nheTay?.5:1);w.h.mau-=d;return d;}
 // Đòn của thế giới lên người chơi. Trả về: 'ne' | 'dung-luc' | 'do' | 'trung' | null
 export function danhNguoi(w,d){
   const h=w.h;if(h.mienDon>0||h.tt==='nga'||w.canhPhim)return null;if(!giao(than(h),d))return null;
@@ -53,15 +55,16 @@ export function danhNguoi(w,d){
     const phi=d.phi??(d.nang?1.5:.75);if(h.khi>=phi){h.khi-=phi;h.vx=-h.mat*(d.nang?420:240);w.bao('do',{x:h.x+h.mat*40,y:h.y+60,nang:d.nang});return 'do';}
     h.khi=0;w.bao('vo-the',{x:h.x,y:h.y});
   }
-  h.mau-=d.dmg;h.mienDon=.85;h.don=null;h.bam=null;h.lao=null;h.thuLa=false;h.tran=null;h.dong=null;h.vach=0;
+  const mat_=thuong(w,d.dmg);h.mienDon=.85;h.don=null;h.bam=null;h.lao=null;h.thuLa=false;h.tran=null;h.dong=null;h.vach=0;
   const m=d.x===undefined?-h.mat:dau(h.x-d.x);h.vx=m*(d.nang?430:270);h.vy=d.nang?330:190;h.dat=false;
-  w.bao('trung',{x:h.x,y:h.y+60,dmg:d.dmg,nguon:d.nguon});
+  w.bao('trung',{x:h.x,y:h.y+60,dmg:mat_,nguon:d.nguon});
   if(h.mau<=0){h.mau=0;doi(h,'nga');h.tg=0;w.guc(d.nguon);}else doi(h,'choang');
   return 'trung';
 }
 export function buocNguoi(w,inp,dt){
   const h=w.h,tr=w.truoc,dh=w.dh,vua=k=>inp[k]&&!tr[k];
   for(const k of ['laoCho','mienDon','treo','dapNuoc','coyote','demNhay','demNhe','demTrong','demBo','noiHan'])h[k]=Math.max(0,h[k]-dt);
+  if(h.tran&&!h.don)h.tran=null; // nhát Trấn Sơn bị ngắt giữa chừng thì cú rơi cũng hết
   if(h.noiHan<=0)h.noi=0;h.tg+=dt;h.vung=false;h.dong=null;
   if(h.neo){h.neo.con-=dt;if(h.neo.con<=0)h.neo=null;}
   if(vua('nhay'))h.demNhay=.13;if(vua('nhe'))h.demNhe=.2;if(vua('trong'))h.demTrong=.2;if(vua('bo'))h.demBo=.14;
@@ -92,10 +95,10 @@ export function buocNguoi(w,inp,dt){
   const ngoi=h.tt==='toa';
   // Thủ
   const thuGiu=inp.thu&&!khoa&&!ngoi&&!cung(h)&&!h.don&&!h.lao&&!h.bam;
-  if(thuGiu){if(!h.thuLa){h.thuLa=true;h.thuTu=w.t;w.bao('thu',{x:h.x,y:h.y});}const c=chieu('thu',w.the.thu);if(c?.giu&&w.canh>=1&&h.khi>0)c.giu(w,h,dt);}else h.thuLa=false;
+  if(thuGiu){if(!h.thuLa){h.thuLa=true;h.thuTu=w.t;w.bao('thu',{x:h.x,y:h.y});}const c=chieu('thu',w.the.thu);if(c?.giu&&w.canh>=1&&h.khi>0&&!h.kiet){c.giu(w,h,dt);if(h.khi<=0)h.kiet=true;}}else{h.thuLa=false;h.kiet=false;}
   // Bộ (và về lại bóng cũ)
   if(h.demBo>0&&!khoa&&!cung(h)&&!h.bam&&!ngoi){
-    if(h.neo&&h.neo.con<2.72){w.bao('quy-anh',{x:h.x,y:h.y,x2:h.neo.x,y2:h.neo.y});h.x=h.neo.x;h.y=h.neo.y;h.vx=0;h.vy=0;h.neo=null;h.demBo=0;h.lao=null;h.don=null;h.mienDon=.2;h.laoCho=.3;h.sauSan=null;w.ghi('quy-anh');}
+    if(h.neo&&h.neo.con<2.72){w.bao('quy-anh',{x:h.x,y:h.y,x2:h.neo.x,y2:h.neo.y});h.x=h.neo.x;h.y=h.neo.y;h.vx=0;h.vy=0;h.neo=null;h.demBo=0;h.lao=null;h.don=null;h.mienDon=.2;h.laoCho=.3;h.sauSan=null;if(dh.dong){const s=dh.san(h.x,h.y,400,0);if(s)h.y=s.y;}w.ghi('quy-anh');}
     else if(h.laoCho<=0&&(!h.don||h.don.xong)){batLao(w,h,inp);h.demBo=0;}
   }
   // Chém
@@ -122,9 +125,9 @@ export function buocNguoi(w,inp,dt){
   if(h.bam){const b=h.bam;b.t+=dt;const k=kep(b.t/.3,0,1);h.x=b.x0+(b.x-b.x0)*Math.max(0,k*1.6-.6);h.y=b.y0+(b.y-b.y0)*Math.min(1,k*1.35);if(k>=1){h.x=b.x;h.y=b.y;h.bam=null;h.dat=true;h.vx=h.vy=0;doi(h,'dung');}return;}
   // Vận tốc ngang
   let vMax=CHAY*(h.thuLa?.38:1)*(h.uot?.72:1);
-  const luot=!h.dat&&!khoa&&!cung(h)&&!h.lao&&!h.don&&h.vy<=60&&(w.canh>=2&&inp.nhay&&(h.tt==='luot'||h.tg>.05)||h.dong==='nghenh');
+  const luot=!h.dat&&!khoa&&!cung(h)&&!h.lao&&!h.don&&(h.tt==='luot'||h.vy<=Math.max(60,gio.y*.95))&&(w.canh>=2&&inp.nhay&&(h.tt==='luot'||h.tg>.05)||h.dong==='nghenh');
   if(h.lao){const l=h.lao;l.tu+=dt;l.con-=dt;const v=l.v*(1-.45*kep(l.tu/l.dai,0,1)**2);h.vx=l.dx*v;h.vy=l.dy*v;if(l.con<=0){h.lao=null;h.vx*=.55;h.vy*=.4;doi(h,h.dat?'dung':'roi');}}
-  else if(h.vung){h.vx=0;}
+  else if(h.vung||h.tran){h.vx=0;}
   else if(h.dat){
     const muc=(cung(h)||ngoi||khoa&&!w.tuDi)?(h.tt==='quy'?h.vx:0):h.don?h.vx*.0:hx*vMax,day=gio.x*(h.tt==='quy'||ngoi||h.thuLa?0:hx?.30:.05)*(w.canh>=1?.8:1);
     if(h.tt!=='quy')h.vx=toi(h.vx,muc+day,(h.don?900:hx?3000:2600)*dt);
@@ -148,8 +151,8 @@ function bay(w,h,inp,hx,gio,dt){
   h.vx=toi(h.vx,(w.canhPhim?0:hx/l*v)+gio.x*g,1500*dt);h.vy=toi(h.vy,(w.canhPhim?0:hy/l*v)+gio.y*g,1500*dt);if(hx)h.mat=hx;
   const n=Math.max(1,Math.ceil(Math.max(Math.abs(h.vx),Math.abs(h.vy))*dt/9)),d=dt/n;
   for(let i=0;i<n;i++){
-    const nx=kep(h.x+h.vx*d,-3480,5170),vg=w.dh.vuong(nx,h.y,8);if(vg)h.vx=0;else h.x=nx;
-    const ny=Math.min(4420,h.y+h.vy*d);if(h.vy<=0){const s=w.dh.san(h.x,h.y,4,h.y-ny+1,!inp.xuong);if(s&&ny<=s.y){h.y=s.y;h.vy=0;if(inp.xuong){h.ngu=false;h.dat=true;h.sauSan=s;doi(h,'dung');w.bao('dap-kiem',{x:h.x,y:h.y});return;}h.y=s.y+2;}else h.y=ny;}
+    const nx=kep(h.x+h.vx*d,BIEN.x0,BIEN.x1),vg=w.dh.vuong(nx,h.y,8);if(vg)h.vx=0;else h.x=nx;
+    const ny=Math.min(BIEN.y1,h.y+h.vy*d);if(h.vy<=0){const s=w.dh.san(h.x,h.y,10,h.y-ny+1,!inp.xuong);if(s&&ny<=s.y){h.y=s.y;h.vy=0;if(inp.xuong){h.ngu=false;h.dat=true;h.sauSan=s;doi(h,'dung');w.bao('dap-kiem',{x:h.x,y:h.y});return;}h.y=s.y+2;}else h.y=ny;}
     else{const t=w.dh.vuong(h.x,ny,6);if(t&&t.khoi.day>h.y+CAO*.5&&t.khoi.day<=ny+CAO+2)h.vy=0;else h.y=ny;}
   }
 }
@@ -157,7 +160,7 @@ function dichChuyen(w,h,inp,hx,dt){
   const dh=w.dh,n=Math.max(1,Math.ceil(Math.max(Math.abs(h.vx),Math.abs(h.vy))*dt/9)),d=dt/n;
   let vach=0;
   for(let i=0;i<n;i++){
-    const nx=h.x+h.vx*d,len=h.dat?16:6,v=dh.vuong(nx,h.y,len);
+    const nx=w.noi==='nui'?kep(h.x+h.vx*d,BIEN.x0,BIEN.x1):h.x+h.vx*d,len=h.dat?16:6,v=dh.vuong(nx,h.y,len);
     if(v&&!(h.dat&&matDoc(dh,v,nx,h.y))){vach=dau(h.vx)||0;h.vx=0;}else h.x=nx;
     if(h.dat){
       const s=dh.san(h.x,h.y,18,h.lao?26:20,false);
@@ -165,13 +168,14 @@ function dichChuyen(w,h,inp,hx,dt){
     }else{
       const y0=h.y,y1=h.y+h.vy*d;
       if(h.vy<=0){
-        const s=dh.san(h.x,y0,4,y0-y1+1,h.boKe>0);let mat=s?.y??-1e9;
+        const s=dh.san(h.x,y0,8,y0-y1+1,h.boKe>0);let mat=s?.y??-1e9;
         const nuoc=h.dapNuoc>0?w.matNuoc(h.x):null;if(nuoc!==null&&y0>=nuoc-2&&y1<=nuoc&&nuoc>mat){h.y=nuoc;h.dat=true;h.vy=0;h.sauSan={y:nuoc,nuoc:true};chamDat(w,h);h.dat=false;h.coyote=.1;continue;}
         if(s&&y1<=mat){const roi=-h.vy;h.y=mat;h.dat=true;h.sauSan=s;h.vy=0;h.nhayHai=w.canh>=1;h.vach=0;w.bao('cham-dat',{x:h.x,y:h.y,roi});chamDat(w,h);}
         else h.y=y1;
       }else{const t=dh.vuong(h.x,y1,6);if(t&&t.khoi.day>y0+CAO*.5&&t.khoi.day<=y1+CAO+2){h.vy=0;}else h.y=y1;}
     }
   }
+  if(w.noi==='nui'&&h.y>BIEN.y1){h.y=BIEN.y1;h.vy=Math.min(0,h.vy);}
   // Trượt vách và bám mép
   const huong=hx||0;h.vach=0;
   if(!h.dat&&!h.lao&&!cung(h)&&huong&&!w.canhPhim){

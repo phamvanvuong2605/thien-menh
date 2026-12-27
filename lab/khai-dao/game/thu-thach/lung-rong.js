@@ -1,5 +1,6 @@
 // Trên lưng rồng: thử thách kết hợp. Mặt đất là một sống lưng đang bay; gió, sét và những đoạn thân lặn xuống mây cùng lúc.
 import {kep,muot} from '../toan.js';
+import {thuong} from '../nhan-vat.js';
 export const DAI=6900,KIEM=6780;
 export const VUC=[[1750,2320],[3550,4330],[5350,5900]];
 // Sống lưng tại vị trí x (0 ở đuôi) và thời điểm t
@@ -9,7 +10,7 @@ export function song(x,t){
   return y+muot(DAI-600,DAI,x)*90;
 }
 const lan=(x)=>VUC.some(([a,b])=>x>a+40&&x<b-40);
-const dhRong=s=>({san(x,y,len,xuong){if(x<0||x>DAI||lan(x))return null;const h=song(x,s.t);return h<=y+len&&h>=y-xuong?{y:h,khoi:{id:'rong'},ke:null}:null;},vuong:()=>null,mepBam:()=>null,doc:()=>0,K:[],ke:[]});
+const dhRong=s=>({dong:true,san(x,y,len,xuong){if(x<0||x>DAI||lan(x))return null;const h=song(x,s.t);return h<=y+len&&h>=y-xuong?{y:h,khoi:{id:'rong'},ke:null}:null;},vuong:()=>null,mepBam:()=>null,doc:()=>0,K:[],ke:[]});
 const NEO=[300,900,1500,2420,3000,3450,4430,5000,5300,6000,6400];
 export const lungRong={
   id:'lung-rong',ten:'Trên lưng rồng',loai:'ket-hop',
@@ -28,7 +29,7 @@ export const lungRong={
 };
 function vaoLung(w,s){
   const h=w.h;Object.assign(s,{t:0,gd:'chay',lua:0,luaT:4.5,set:[],choSet:9,keo:0,nac:0,neo:300});s.lanLen++;
-  w.noi='lung-rong';w.dh=dhRong(s);w.vat=[];h.x=260;h.y=560;h.vx=120;h.vy=-300;h.dat=false;h.don=h.lao=h.bam=null;h.neo=null;h.mat=1;h.tt='roi';h.mau=h.mauMax;h.khi=h.khiMax;
+  w.noi='lung-rong';w.dh=dhRong(s);w.vat=[];h.x=260;h.y=560;h.vx=120;h.vy=-300;h.dat=false;h.don=h.lao=h.bam=h.tran=null;h.neo=null;h.ngu=false;h.mat=1;h.tt='roi';h.mau=h.mauMax;h.khi=h.khiMax;
   w.ghi('len-lung');if(w.dauTien('len-lung'))w.kySu('len-lung');w.bao('len-lung',{lan:s.lanLen});
 }
 function chayLung(w,s,dt,inp){
@@ -43,8 +44,8 @@ function chayLung(w,s,dt,inp){
   if(h.dat)for(const n of NEO)if(h.x>n&&n>s.neo)s.neo=n;
   // Rơi khỏi thân: gió của chính nó hất trở lại chỗ bám gần nhất
   const thap=h.x<0||h.x>DAI?-900:-560;
-  if(h.y<song(s.neo,s.t)+thap){h.x=s.neo;h.y=song(s.neo,s.t)+330;h.vx=0;h.vy=0;h.lao=null;h.don=null;h.tran=null;h.dat=false;h.mienDon=1;h.mau-=1;w.ghi('truot-lung');w.bao('hat-lai',{x:h.x,y:h.y});if(h.mau<=0){h.mau=0;h.tt='nga';h.tg=0;w.guc('rong');}}
-  h.x=kep(h.x,40,KIEM+30);
+  if(!w.cho&&h.y<song(s.neo,s.t)+thap){h.x=s.neo;h.y=song(s.neo,s.t)+330;h.vx=0;h.vy=0;h.lao=null;h.don=null;h.tran=null;h.dat=false;h.mienDon=1;thuong(w,1);w.ghi('truot-lung');w.bao('hat-lai',{x:h.x,y:h.y});if(h.mau<=0){h.mau=0;h.tt='nga';h.tg=0;w.guc('rong');}}
+  h.x=kep(h.x,40,KIEM+30);if(s.gd==='mat')h.tt='giu-kiem';
   if(s.gd==='chay'&&h.x>KIEM-150&&h.dat){s.gd='rut';s.luaT=1e9;s.baoLua=false;s.set=[];w.bao('thay-kiem',{});}
   if(s.gd==='rut'){
     const gan=h.dat&&Math.abs(h.x-KIEM)<64&&!s.lua&&!s.baoLua;
@@ -64,7 +65,7 @@ function roi(w,s,dt){
   k.x=(250*Math.sin(s.t*1.05+.8)+90*Math.sin(s.t*2.3))*bien+(1-bien)*h.x;h.x=kep(h.x,-420,420);
   if(s.t>2&&Math.abs(h.x-k.x)<52)k.bat+=dt;else k.bat=Math.max(0,k.bat-dt*.5);
   if(k.bat>.62){
-    s.gd=null;s.xong=true;w.noi='nui';w.dh=w.nuiDat;Object.assign(h,{x:700,y:4150,vx:260,vy:-240,dat:false,tt:'ngu',tg:0,ngu:true});
+    s.gd=null;s.xong=true;w.noi='nui';w.dh=w.nuiDat;Object.assign(h,{x:700,y:4150,vx:260,vy:-240,dat:false,tt:'ngu',tg:0,ngu:true,don:null,lao:null,tran:null});
     const dau_=!w.nang;w.nang=true;w.lenCanh(3);if(dau_)w.kySu('nang');w.bao('ngu-kiem',{dau:dau_});
   }
 }

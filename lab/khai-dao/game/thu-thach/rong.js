@@ -11,7 +11,7 @@ export const rong={
   tao:()=>({gd:'xa',t:0,cho:62,kieu:'bong',lan:0,dung:0,giu:0,quaDai:DAI.qua,baoDai:DAI.bao,ngoiCho:0}),
   buoc(w,s,dt){
     const h=w.h;s.t+=dt;if(w.noi!=='nui'){return;}
-    const cao=h.y>CAO_GIO&&h.dat;
+    const cao=h.y>CAO_GIO&&h.dat;if(h.dat)s.tuDinh=h.y>3215;
     if(s.gd==='xa'){
       s.cho-=dt;
       const oMom=h.dat&&h.y>1500&&h.x>3380&&h.x<4345;
@@ -41,7 +41,7 @@ export const rong={
   nhip(w,s){
     if(w.canh!==1||w.h.y<CAO_GIO||s.gd!=='qua'&&!(s.gd==='bao'&&s.t>s.baoDai-1.5))return null;
     if(w.y.length<2){if(!s.daBao){s.daBao=true;w.bao('rong-som',{can:2-w.y.length});}return null;}
-    const n=taoNhip('rong',[1.8,1.8,1.5,1.5,2.1,1.2],{can:8.5,mat:1.15,truot:true});n.loai='rong';return n;
+    const n=taoNhip('rong',[1.8,1.8,1.5,1.5,2.1,1.2],{can:8.5,mat:1.7,truot:true});n.loai='rong';return n;
   },
   xongNhip(w,s,n){if(n.loai!=='rong')return;w.lenCanh(2);const h=w.h;h.dat=false;h.vy=1180;h.tt='nhay';h.tg=0;w.kySu('cuoi-gio');},
   lamLai(w,s){if(s.gd!=='xa'){s.gd='xa';s.t=0;s.cho=40;}s.daQuy=s.daDung=false;},
@@ -49,6 +49,6 @@ export const rong={
 };
 // "Mai ta nhảy": rời mép Vân Hải khi gió đang tới, không nhìn thấy gì bên dưới
 function nhayTheo(w,s){
-  const h=w.h;if(w.canh<2||h.dat||h.y>3215||h.y<2350||!(h.x>535||h.x<-655)||!s.kieu||s.gd==='bao'&&s.t<1.2)return false;
+  const h=w.h;if(w.canh<2||h.dat||h.ngu||!s.tuDinh||h.y>3215||h.y<2350||!(h.x>535||h.x<-655)||!s.kieu||s.gd==='bao'&&s.t<1.2)return false;
   s.gd='tan';s.t=0;w.thach['lung-rong'].vao=true;return true;
 }

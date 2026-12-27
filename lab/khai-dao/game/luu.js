@@ -2,6 +2,7 @@
 import {THU_THACH} from './thu-thach/index.js';
 import {Y,THE} from './y-the.js';
 import {NOI,MOC} from './the-gioi.js';
+import {VONG} from './hanh-trinh.js';
 import {taoCoi,capNhatKhi,O_Y,soY} from './loi.js';
 export const PHIEN_BAN=1;
 const HUYET=NOI.filter(n=>n.loai==='huyet').map(n=>n.id);
@@ -19,7 +20,7 @@ export function nhap(o,{seed=7}={}){
   w.huyet=Array.isArray(o.huyet)?HUYET.filter(k=>o.huyet.includes(k)):[];
   w.y=Array.isArray(o.y)?Object.keys(Y).filter(k=>o.y.includes(k)):[];if(w.canh<1)w.y=[];
   for(const k of Object.keys(THE)){const y=o.the?.[k];if(y&&w.y.includes(y)&&soY(w)<O_Y[w.canh])w.the[k]=y;}
-  w.nang=!!o.nang&&w.canh>=3;w.vong=typeof o.vong==='string'?o.vong.slice(0,24):null;
+  w.nang=!!o.nang&&w.canh>=3;w.vong=VONG.some(v=>v.id===o.vong)?o.vong:null;
   w.ky={};for(const [k,v] of Object.entries(o.ky||{}))if(/^[a-z-]{2,30}$/.test(k)&&Number.isFinite(v)&&v>=0)w.ky[k]=Math.floor(v);
   for(const [k,v] of Object.entries(o.homNay||{}))if(/^[a-z-]{2,30}$/.test(k)&&Number.isFinite(v)&&v>=0)w.homNay[k]=Math.floor(v);
   w.moc=Array.isArray(o.moc)?o.moc.filter(m=>m&&typeof m.k==='string').slice(-200).map(m=>m.id?{k:m.k.slice(0,30),id:String(m.id).slice(0,30)}:{k:m.k.slice(0,30)}):[];
@@ -27,7 +28,7 @@ export function nhap(o,{seed=7}={}){
   if(typeof o.dau==='string')for(const k of o.dau.split(';'))if(/^-?\d{1,4},-?\d{1,4}$/.test(k)&&w.dauChan.size<6000)w.dauChan.add(k);
   w.loi=Array.isArray(o.loi)?o.loi.filter(l=>l&&typeof l.chu==='string').slice(-60).map(l=>({chu:l.chu.slice(0,200),luc:so(l.luc,0,4e12,0)})):[];
   w.viec=o.viec&&typeof o.viec.chu==='string'?{id:String(o.viec.id||'tu-viet').slice(0,30),chu:o.viec.chu.slice(0,120)}:null;
-  w.ngay=Array.isArray(o.ngay)?o.ngay.filter(n=>n&&Array.isArray(n.viec)).slice(-60).map(n=>({luc:so(n.luc,0,4e12,0),viec:n.viec.filter(v=>typeof v==='string').slice(0,8).map(v=>v.slice(0,160))})):[];
+  w.ngay=Array.isArray(o.ngay)?o.ngay.filter(n=>n&&Array.isArray(n.viec)).slice(-60).map(n=>({luc:so(n.luc,0,4e12,0),viec:n.viec.filter(v=>typeof v==='string').slice(0,9).map(v=>v.slice(0,160))})):[];
   w.mocNgay=so(o.mocNgay|0,0,w.moc.length);w.ngoaiKia=o.ngoaiKia&&typeof o.ngoaiKia.chu==='string'?{khi:String(o.ngoaiKia.khi||'').slice(0,80),chu:o.ngoaiKia.chu.slice(0,120),luc:so(o.ngoaiKia.luc,0,4e12,0)}:null;
   w.choi=so(o.choi,0,1e8,0);w.caoNhat=so(o.caoNhat,0,5000,0);
   for(const m of THU_THACH)m.nap?.(w.thach[m.id],o.thach?.[m.id]||{});

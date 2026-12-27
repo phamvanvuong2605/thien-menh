@@ -27,7 +27,7 @@ export const BANG={
   'thu.phong':{ten:'Nghênh Phong',phi:0,ta:'Mở tà áo đón gió. Đang rơi mà thủ thì trôi, gió đi đâu theo tới đó.',
     giu(w,h){if(!h.dat)h.dong='nghenh';}},
   'bo.phong':{ten:'Thừa Phong',phi:.5,ta:'Lướt được tám hướng giữa trời. Thuận gió thì không tốn hơi.',
-    lao(w,h,inp){const dx=(inp.phai?1:0)-(inp.trai?1:0),dy=(inp.len?1:0)-(inp.xuong?1:0);if(dx||dy){const l=Math.hypot(dx,dy);h.lao.dx=dx/l;h.lao.dy=dy/l;}
+    lao(w,h,inp){const dx=(inp.phai?1:0)-(inp.trai?1:0),dy=(inp.len?1:0)-(inp.xuong?1:0);if(dx||dy){const l=Math.hypot(dx,dy);h.lao.dx=dx/l;h.lao.dy=dy/l;if(dy>0)h.dat=false;}
       const g=w.gioTai(h.x,h.y+50);if(g.x*h.lao.dx+g.y*h.lao.dy>120)h.khi=Math.min(h.khiMax,h.khi+.5);}},
   'nhe.son':{ten:'Thạch Kích',phi:.4,ta:'Chậm hẳn lại, nặng hẳn đi. Đánh gãy cả đòn đang ra của đối phương.',cham(w,h,d){d.dmg+=1;d.gay=true;d.luc*=2;},cham_he:1.75},
   'trong.son':{ten:'Trấn Sơn',phi:1,ta:'Trên không thì rơi thẳng như đá, xuyên mọi cơn gió; càng cao càng nặng.',

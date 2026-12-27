@@ -22,7 +22,7 @@ export function taoAmThanh(ngoai=null){
   function su(w,e){
     if(!san||to<=0||!ngoai&&C.state!=='running')return;const t=C.currentTime+.004,h=w.h,p=kep(((e.x??h.x)-h.x)/620,-1,1),gan=kep(1.15-Math.abs((e.x??h.x)-h.x)/1000,.15,1);daPhat.push(e.k);if(daPhat.length>300)daPhat.shift();
     switch(e.k){
-      case 'vung':xi(kenh(.2,p*.3,.15),t+(e.loai==='trong'?.22:.04),'bandpass',e.loai==='trong'?420:800+e.cap*150,e.loai==='trong'?1700:2300,1.5,e.loai==='trong'?.26:.16,.8,.05);break;
+      case 'vung':if(e.loai)xi(kenh(.2,p*.3,.15),t+(e.loai==='trong'?.22:.04),'bandpass',e.loai==='trong'?420:800+e.cap*150,e.loai==='trong'?1700:2300,1.5,e.loai==='trong'?.26:.16,.8,.05);break;
       case 'trung-dich':{const k=kenh(e.dmg>=3?.6:.4,p,.3);xi(k,t,'bandpass',820,240,1,.16,1,.002);tieng(k,t,e.dmg>=3?130:170,52,.2,.8);break;}
       case 'do-dung':{const k=kenh(.5,p*.4,1);thep(k,t,.94+Math.random()*.1);xi(k,t,'highpass',3800,2600,.6,.05,.4,.001);tieng(k,t,150,52,.22,.7);break;}
       case 'do':{const k=kenh(.5,p*.4,.5);thep(k,t,1,[[290,.4,.36],[771,.2,.24]]);tieng(k,t,96,38,.3,.8);break;}

@@ -4,26 +4,32 @@ import {kep,muot} from '../game/toan.js';
 import {veNguoi,veVat} from './nguoi-ve.js';
 import {veKiemCam,veDau} from './rong-ve.js';
 import {O} from './hat.js';
+// Mốc x cách đều 26 đơn vị dọc theo thân (chỉ tính những chỗ thân lặn, để kết cấu không trôi theo nhịp lượn)
+const D=26,CUNG=(()=>{const lan=x=>{let y=0;for(const [a,b] of VUC){const m=(a+b)/2,r=(b-a)/2;y-=900*(1-muot(r*.55,r,Math.abs(x-m)));}return y;},o=[];let x=0,L=0;while(x<DAI+440){o.push([x,L]);const gap=VUC.some(v=>v.some(e=>Math.abs(e-x)<46)),d=gap?7:D;x+=d/Math.hypot(1,(lan(x+1)-lan(x-1))/2);L+=d;}return o;})();
+const gapMep=x=>{let k=1;for(const [a,b] of VUC){const d=x<=(a+b)/2?a-x:x-b;k=Math.min(k,muot(-20,230,d));}return k;}; // 0 ở chỗ thân gập xuống mây, 1 ở giữa khúc
 export function veLung(S,w,{nen,suongDai}){
   const {b,T,R,cam}=S,s=w.thach['lung-rong'],n=cam.k,W=cam.W,H=cam.H,t=S.t,cy=cam.y,cx=cam.x;
   cam.x=1000+cx*.35;cam.y=3500+cy*.25;nen(W,H);cam.x=cx;cam.y=cy;
   suongDai(.25,-900,240,.9,S.sac.suong,1,.5);
   const sac=S.sac.anh.map(v=>v*1.04);b.khi(S.sac.vien,S.sac.suong);b.batDau(W,H);
-  const x0=cx-W/2/n-60,x1=cx+W/2/n+60,D=26,r=230;
-  // thân phía xa của chính nó lượn sau mây
-  for(let i=0;i<60;i++){const u=i/60,a=cx+(u-.5)*W/n*2.4,f=x=>380+260*Math.sin(x*.0011+t*.22)+cy*.7,y0=cam.Y(f(a)),y1=cam.Y(f(a+W/n*2.4/60)),X0=cam.X(a),X1=cam.X(a+W/n*2.4/60);b.tu(R.than,a*1.4,3,(a+W/n*2.4/60)*1.4,509,X0,y0-54*n,X1,y1-54*n,X1,y1+54*n,X0,y0+54*n,[...sac,1],[...sac,1],0,0,0,.74);}
+  const x0=cx-W/2/n-60,x1=cx+W/2/n+60,r=230;
   b.xa();suongDai(.5,-420,220,.85,S.sac.suong,1,.7);b.batDau(W,H);
-  const cot=(x,f)=>{for(let q=Math.floor(x/D)*D;q<x1;q+=D){if(q<0||q>DAI+420)continue;f(q,q+D);}},Yl=x=>song(Math.min(x,DAI),s.t)-(x>DAI?(x-DAI)*.12:0),cuoi=x=>1-muot(DAI+130,DAI+400,x),thon=x=>1-.42*muot(DAI-300,DAI+380,x);
-  // bờm phía sau
-  cot(x0,(a,c)=>{const ya=cam.Y(Yl(a)),yc=cam.Y(Yl(c)),h=x=>(118+16*Math.sin(t*4-x*.02))*n,g=(-52-Math.abs(S.gioX)*.10)*n;b.tu(R.bom,a*1.6,116,c*1.6,318,cam.X(a)+g,ya-h(a),cam.X(c)+g,yc-h(c),cam.X(c),yc+16*n,cam.X(a),ya+16*n,[sac[0]*.86,sac[1]*.9,sac[2]*.94,cuoi(a)],[sac[0]*.86,sac[1]*.9,sac[2]*.94,cuoi(c)]);});
-  cot(x0,(a,c)=>{const ya=cam.Y(Yl(a)+8),yc=cam.Y(Yl(c)+8),day=(r*1.9)*n,k=v=>.86+.14*Math.sin(v*.006-t);b.tu(R.than,a*1.15,3,c*1.15,509,cam.X(a),ya,cam.X(c),yc,cam.X(c),yc+day*thon(c),cam.X(a),ya+day*thon(a),[...sac.map(v=>v*k(a)),cuoi(a)],[...sac.map(v=>v*k(c)),cuoi(c)]);});
+  // sống lưng lấy mẫu theo độ dài cung: chỗ thân lặn xuống mây thì vảy và bờm uốn theo, không bị kéo dãn
+  const Yl=x=>song(Math.min(x,DAI),s.t)-(x>DAI?(x-DAI)*.12:0),cuoi=x=>1-muot(DAI+130,DAI+400,x),thon=x=>1-.42*muot(DAI-300,DAI+380,x),Q=[];
+  {const het=Math.min(x1,DAI+420);let i=0;while(i<CUNG.length-1&&CUNG[i+1][0]<x0)i++;for(;i<CUNG.length&&Q.length<700;i++){const [x,L]=CUNG[i];if(x>het)break;const y=Yl(x),dy=(Yl(x+3)-Yl(x-3))/6,l=Math.hypot(1,dy);Q.push({x,y,L,nx:-dy/l,ny:1/l,doc:Math.min(1,Math.abs(dy)/2.6)});}}
+  const cot=f=>{for(let i=0;i<Q.length-1;i++){const a=Q[i],c=Q[i+1];if(Math.max(a.y,c.y)<cy-H/2/n-160&&Math.min(a.y,c.y)<cy-H/2/n-560)continue;f(a,c);}},qua=(q,cao,lui)=>[cam.X(q.x+q.nx*cao-q.ny*lui),cam.Y(q.y+q.ny*cao+q.nx*lui)];
+  const bom=(tyLe,lech,cao,sau,lui,m)=>cot((a,c)=>{const h=q=>cao(q.x),A=qua(a,h(a),lui),C=qua(c,h(c),lui),E=qua(c,-sau,0),F=qua(a,-sau,0);b.tu(R.bom,a.L*tyLe+lech,116,c.L*tyLe+lech,318,A[0],A[1],C[0],C[1],E[0],E[1],F[0],F[1],[...m,cuoi(a.x)],[...m,cuoi(c.x)]);});
+  bom(1.6,0,x=>118+16*Math.sin(t*4-x*.02),16,52+Math.abs(S.gioX)*.10,[sac[0]*.86,sac[1]*.9,sac[2]*.94]);
+  // khúc dốc vẽ trước, khúc nằm vẽ sau: thân gập khuất ra phía sau thay vì đè lên mình
+  const than=[];cot((a,c)=>than.push([a,c]));const gay=([a,c])=>Math.abs(a.nx*c.ny-a.ny*c.nx)>.035;than.sort((p,q)=>(gay(q)?2:q[0].doc)-(gay(p)?2:p[0].doc));
+  for(const [a,c] of than){const g=gay([a,c])?.34:1,day=q=>r*1.9*thon(q.x)*(1-.5*q.doc),k=q=>(.86+.14*Math.sin(q.x*.006-t))*(.58+.42*gapMep(q.x))*g,v1=3+506*(1-.42*Math.max(a.doc,c.doc)),A=qua(a,8,0),C=qua(c,8,0),E=qua(c,8-day(c),0),F=qua(a,8-day(a),0);b.tu(R.than,a.L*1.15,3,c.L*1.15,v1,A[0],A[1],C[0],C[1],E[0],E[1],F[0],F[1],[...sac.map(v=>v*k(a)),cuoi(a.x)],[...sac.map(v=>v*k(c)),cuoi(c.x)]);}
   // sét chạy trong bờm
   for(const c of s.set){const y=song(c.x,s.t);for(let i=0;i<7;i++){const a=(S.hat.r()-.5)*70,h=S.hat.r()*60;b.khung(T.hat,[...O.lua,32,32],cam.X(c.x+a),cam.Y(y+h),(.7+S.hat.r()*1.3)*n,{mau:[.72,.92,1],mo:.95,cong:1});}b.khung(T.hat,[...O.cham,64,64],cam.X(c.x),cam.Y(y+20),1.7*n,{mau:[.45,.75,1],mo:.55,cong:1});}
   // đầu rồng ở cuối sống lưng
   if(cx>KIEM-1800){const x=cam.X(DAI+330),y=cam.Y(song(DAI,s.t)+40);veDau(b,R,x,y,.78*n,.05*Math.sin(t*.7)-.02*s.nac,false,sac,.0,1,t,0);}
   if(s.gd!=='mat'){const x=cam.X(KIEM),y=cam.Y(song(KIEM,s.t));veKiemCam(b,R,cam,x,y,-Math.PI/2-.16+.02*Math.sin(t*30)*(s.keo>0?1:0),1.05,sac,0,1,1+.10*(s.nac+s.keo));if(s.gd==='rut')b.khung(T.hat,[...O.cham,64,64],x,y-60*n,(1.3+s.keo*2)*n,{mau:[1,.92,.7],mo:.22+.4*s.keo,cong:1});}
   veVat(S,w,false);veNguoi(S,w,false);veVat(S,w,true);
-  cot(x0,(a,c)=>{const ya=cam.Y(Yl(a)-10),yc=cam.Y(Yl(c)-10),h=x=>(44+8*Math.sin(t*5-x*.03))*n,g=(-30-Math.abs(S.gioX)*.05)*n;b.tu(R.bom,a*2.1+500,116,c*2.1+500,318,cam.X(a)+g,ya-h(a),cam.X(c)+g,yc-h(c),cam.X(c),yc+14*n,cam.X(a),ya+14*n,[...sac,cuoi(a)],[...sac,cuoi(c)]);});
+  bom(2.1,500,x=>34+8*Math.sin(t*5-x*.03),24,30+Math.abs(S.gioX)*.05,sac);
   if(S.hat.r()<.9)S.hat.them({loai:'vet',x:cx+(S.hat.r()*2-1)*W/n*.6+300,y:cy+(S.hat.r()*2-1)*H/n*.5,co:160+S.hat.r()*300,song:.5,vx:-1300-Math.abs(S.gioX)*1.6,mau:[1,.97,.9],mo:.12+Math.min(.35,Math.abs(S.gioX)/1600),dan:.4});
   S.hat.ve(b,T.hat,cam,1);S.hat.ve(b,T.hat,cam,2);b.xa();
   suongDai(1.0,-560,170,.98,S.sac.suong.map(v=>v*1.05),1,1.2);

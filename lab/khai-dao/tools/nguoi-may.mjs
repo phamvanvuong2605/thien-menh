@@ -7,9 +7,12 @@ import {song,VUC,KIEM} from '../game/thu-thach/lung-rong.js';
 import {manhRong} from '../game/thu-thach/rong.js';
 import {dangHit,doDai} from '../game/tinh-tam.js';
 import {lechCua} from '../game/thu-thach/co-anh.js';
+// Băng phím: mỗi bước một số nguyên, bit thứ j là phím thứ j. Phát lại trên ván cùng hạt giống thì ra đúng hành trình ấy.
+export const TEN_PHIM=Object.keys(trong());
+export const moPhim=n=>Object.fromEntries(TEN_PHIM.map((t,j)=>[t,!!(n>>j&1)]));
 export class NguoiMay{
-  constructor({seed=7,w=null,tre=.16,tay=.03}={}){this.tay=tay;this.w=w||taoCoi({seed});this.i=trong();this.su=[];this.nhat=[];this.tre=tre;this.hanh=null;this.rng=taoNgauNhien(seed*977+13);this.ao=[];this.chup=null;this.dem={};this.nga=0;}
-  buoc(n=1){for(let k=0;k<n;k++){buoc(this.w,this.i);for(const e of laySu(this.w)){this.dem[e.k]=(this.dem[e.k]||0)+1;if(e.k==='nga')this.nga++;this.su.push(e);if(this.su.length>4000)this.su.splice(0,2000);this.nghe?.(e);}
+  constructor({seed=7,w=null,tre=.16,tay=.03}={}){this.tay=tay;this.w=w||taoCoi({seed});this.i=trong();this.su=[];this.nhat=[];this.tre=tre;this.hanh=null;this.rng=taoNgauNhien(seed*977+13);this.ao=[];this.chup=null;this.dem={};this.nga=0;this.phim=null;}
+  buoc(n=1){for(let k=0;k<n;k++){this.phim?.push(TEN_PHIM.reduce((a,t,j)=>a|(this.i[t]?1<<j:0),0));buoc(this.w,this.i);for(const e of laySu(this.w)){this.dem[e.k]=(this.dem[e.k]||0)+1;if(e.k==='nga')this.nga++;this.su.push(e);if(this.su.length>4000)this.su.splice(0,2000);this.nghe?.(e);}
     if(this.chup){this.ao.push(this.chup(this.w));if(this.ao.length>Math.round(this.tre/DT)+1)this.ao.shift();}}}
   // Nhìn: từ đây `thay` là ảnh của thế giới cách nay đúng một khoảng trễ
   nhin(chup){this.chup=chup;this.ao=chup?[chup(this.w)]:[];}
@@ -58,6 +61,25 @@ export class NguoiMay{
     }
     return false;
   }
+  // Từ Đoạn Kiều: cột khí thứ nhất → cột khí thứ hai → vòng ra mép ngoài, đạp vách mà lên Đỉnh Vân Hải.
+  // duong 'gờ': từ đầu cột thứ nhất đạp khí lên gờ mây thứ ba rồi bật vách
+  lenDinh(duong='cot'){
+    const h=this.h,w=this.w,i=this.i,toi=(x,le=14)=>{i.phai=x-h.x>le;i.trai=x-h.x<-le;},dap=()=>{i.nhay=false;this.buoc(2);i.nhay=true;this.buoc(3);};
+    const con=()=>!h.dat&&w.noi==='nui';
+    if(h.y<2000&&h.dat){this.di(500,8);this.tha();i.phai=true;i.nhay=true;this.buoc(8);}
+    this.den(()=>{toi(590);i.nhay=true;return h.y>2530||h.dat&&h.tg>.02;},14);if(!con())return false;
+    if(duong==='cot'){
+      this.den(()=>{toi(370);i.nhay=true;return h.y>3010||h.dat&&h.tg>.02;},14);if(!con())return h.y>3280;
+      this.den(()=>{toi(572);i.nhay=true;return h.x>548||h.dat&&h.tg>.02;},5);if(!con())return h.y>3280;
+    }else{
+      this.den(()=>{toi(600);i.nhay=true;return h.vy<10&&h.y>2560||h.dat&&h.tg>.02;},5);dap();
+      this.den(()=>{i.phai=true;i.trai=false;return h.dat&&h.tg>.05;},4);if(h.y<2780)return false;
+      this.di(720,3);this.tha();i.trai=true;i.nhay=true;this.buoc(8);this.den(()=>h.vy<30,1);
+    }
+    if(h.nhayHai&&h.khi>=.75)dap();
+    // ép vào vách rồi bật, tới khi bám được mép
+    this.den(()=>{i.phai=false;i.trai=true;i.nhay=h.vy>0;if(h.vach&&h.vy<60){i.nhay=false;this.buoc(1);i.nhay=true;this.buoc(16);}else if(!h.vach&&h.vy<0&&h.nhayHai&&h.khi>=.75&&h.x<640)dap();return h.dat&&h.tg>.05;},6);
+    this.tha();this.buoc(6);return h.y>3280;}
   giuGio(huong){const f=GIO.find(g=>g.id==='khe-gio');if(this.h.y>1460&&this.h.x>700&&this.h.x<2990&&huong<0)this.den(()=>{const p=this.w.t%f.chu;return p>f.thoi&&p<f.thoi+.35;},8);}
   // Ngồi và thở theo nhịp, với độ trễ của người thật
   tho(han=60,lechNguoi=this.tre){const w=this.w;this.tha();this.den(()=>w.h.dat,3);this.i.xuong=true;this.den(()=>w.nhip,2.5);if(!w.nhip){this.tha();return false;}const ten=w.nhip.ten,t=w.t;let cu=[];

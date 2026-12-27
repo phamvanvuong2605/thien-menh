@@ -28,6 +28,8 @@ export const GIO=[
   {id:'cot-2',kieu:'cot',x0:300,x1:440,y0:2380,y1:3420,vx:0,vy:560},
   {id:'cot-khe',kieu:'cot',x0:960,x1:1120,y0:1300,y1:1980,vx:0,vy:430}
 ];
+// Bờ của thế giới: đi bộ, đạp vách hay ngự kiếm đều dừng ở đây; ngoài kia không có gì để đứng lên
+export const BIEN={x0:-3480,x1:5170,y1:4420};
 export const VUNG=[
   {id:'kinh-dam',ten:'Kính Đầm',x0:-3700,x1:-1500,y0:-900,y1:900},
   {id:'am',ten:'Am Vọng Vân',x0:-1500,x1:900,y0:-900,y1:1100},
