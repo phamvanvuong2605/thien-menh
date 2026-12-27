@@ -126,3 +126,22 @@
 - `lab/nghich-thien/art/atlas.webp`: lông, sương, sóng, lau sậy và bóng được vẽ bằng mã trong `lab/nghich-thien/tools/bake-art.mjs`.
 - `nen-dem.webp`, `pine-dem.webp`, `rock-dem.webp`, `stele-dem.webp`: ghép và đổi sắc đêm từ tài sản sẵn có của Thiên Mệnh bằng `tools/bake-backdrop.py`. Nhân vật dùng khung hình sẵn có của dự án.
 - Âm thanh tổng hợp bằng Web Audio trong `ui/audio.js` của phòng thử. Không dùng bản ghi, dịch vụ trả phí hay tài sản bên ngoài.
+
+## Phòng thử Khai Đạo
+
+Tất cả nằm trong `lab/khai-dao/assets/`, chỉ dùng cho phòng thử. Không mua hay tạo tranh mới từ dịch vụ ngoài. Mỗi tệp được cắt, phóng nét, đổi ánh sáng từ tranh đã có trong kho bằng mã ở `lab/khai-dao/tools/tranh/`.
+
+| Tệp | Dẫn xuất từ |
+|---|---|
+| `nguoi.webp`, `soi.webp`, `cau.webp` | `assets/motion/`, `assets/grove/`, `assets/cinematic/` (Thanh Vân, Thanh Lang, người câu) |
+| `vat.webp`, `dat-da.webp`, `dat-reu.webp`, `co.webp` | `assets/cinematic/`, `assets/grove/`, `assets/world/`; đèn đá từ `assets/cot-dai/` (nhánh `claude/art-lab01-hien-hinh`) |
+| `xa.webp`, `go.webp` | Vách từ `assets/cot-dai/linh-canh/` (cùng nhánh trên); thông, trúc tiền cảnh từ `assets/tay-linh/` (nhánh `exp/tl2-huyen-do-dan`) |
+| `toan-canh.webp` | `assets/cinematic/vista.webp`, `assets/art/tay-linh.webp`; `assets/tay-linh/` (nhánh `exp/tl2-huyen-do-dan`); tranh thử của nhánh `research/astra04-khai-thien` và `research/astra01-thien-canh` |
+| `rong-dau.webp`, `rong-mat.webp` | **Nắn lại từ đầu của Quy Lão trong tranh `QL-MASTER-01`** (nhánh `claude/art-lab01-hien-hinh`, tranh ChatGPT do chủ dự án cung cấp cho nhóm Quy Lão). Cần chủ dự án đồng ý trước khi dùng ngoài phòng thử, vì con rồng này sẽ mang nét của Quy Lão |
+| `rong-than.webp`, `rong-bom.webp` | Vảy, bụng, bờm vẽ bằng mã (`rong-4-than.py`), lấy sắc từ tranh đầu rồng |
+| `hac.webp` | Atlas lông của Kính Đầm, vẽ bằng mã |
+| Kiếm, hạt, nước, thác, sương, nắng | Vẽ bằng mã trong `lab/khai-dao/ui/` |
+
+- Công cụ xử lý chạy trên máy, không đi kèm sản phẩm: Real-ESRGAN và RIFE (bản ncnn), MiDaS và ISNet (ONNX).
+- Âm thanh tổng hợp bằng Web Audio trong `lab/khai-dao/ui/am-thanh.js`. Không nhạc nền, không bản ghi.
+- `lab/khai-dao-3d/` là thử nghiệm đã gác lại: three.js (MIT), mô hình của Quaternius (CC0).
