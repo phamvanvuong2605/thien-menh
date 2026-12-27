@@ -6,15 +6,16 @@ Bốn loại bằng chứng, không thay được cho nhau: **luật** (chạy l
 
 | Phép kiểm | Kết quả |
 |---|---|
-| Bài kiểm luật của Khai Đạo | 87/87 |
-| Toàn kho, gồm trò chơi chính và Kính Đầm | @TOANKHO@ |
-| `npm run check:build`, `npm run test:smoke` của trò chơi chính | @CHINH@ |
+| Bài kiểm luật của Khai Đạo | 94/94 |
+| Toàn kho, gồm trò chơi chính và Kính Đầm | 340/340 |
+| `npm run check:build`, `npm run test:smoke` của trò chơi chính | Đạt: 335 tệp khớp, 148 đường dẫn, không có `lab/` trong `dist/`; Chrome 159 |
 | Trình duyệt, bản mã nguồn: chơi bằng phím thật, lưu và mở lại, đổi ý, màn chạm, khép ngày, các ca mất hành trình | @E2E@ |
+| Tìm đường ngẫu nhiên lên Vân Đài khi chưa ngự kiếm | 107.000 lượt ở Trúc Cơ, không lượt nào tới. Trước khi sửa: 5 lượt |
 | Trình duyệt, bản một tệp mở từ `file://` | @GOI@ |
 
 ## 2. Người máy đi trọn hành trình
 
-Chỉ bấm phím, chậm mắt 0,2 giây, lệch tay 0,05 giây. Ba hạt giống đều tới Ngự Kiếm trong 5 phút, không ngã. Đi hết mọi ngả mất 6 phút 57 giây. Người máy biết trước mọi thứ, nên con số này **không** phải độ dài của trò chơi với người thật.
+Chỉ bấm phím, chậm mắt 0,2 giây, lệch tay 0,05 giây. Ba hạt giống đều tới Ngự Kiếm trong 5 phút, không ngã. Đi hết mọi ngả mất 6 phút 55 giây. Người máy biết trước mọi thứ, nên con số này **không** phải độ dài của trò chơi với người thật.
 
 ## 3. Chơi đúng thì thắng, làm bừa thì không
 
@@ -22,10 +23,12 @@ Chỉ bấm phím, chậm mắt 0,2 giây, lệch tay 0,05 giây. Ba hạt giố
 
 | Thử thách | Chơi đúng | Khơi trận rồi thôi chém | Không chém | Dồn chém | Khác |
 |---|---|---|---|---|---|
-| Thanh Lang Vương | 100% (23,6 s, mất 0,6 máu) | 0% | 0% | 25% | Dồn thủ 0% |
+| Thanh Lang Vương | 100% (23,3 s, mất 0,6 máu) | 0% | 0% | 0% | Dồn thủ 0% |
 | Người Ngồi Câu, từ đầu | 100% | 0% | 0% | 0% | |
 | Người Ngồi Câu, khi ông đứng dậy | 100% | 0% | 0% | 0% | |
 | Cô Ảnh | 100% (10,9 s) | 0% | 0% | 0% | Chỉ nhìn hình 0%; vừa nhìn hình vừa thủ sẵn 38% |
+
+Cột "Dồn chém" ở đây gõ một nhịp cố định; bảng dưới gõ nhiều nhịp khác nhau nên có lúc thắng.
 
 | Việc thở | Đúng nhịp | Không làm | Giữ mãi | Buông mãi | Gõ loạn |
 |---|---|---|---|---|---|
@@ -33,25 +36,27 @@ Chỉ bấm phím, chậm mắt 0,2 giây, lệch tay 0,05 giây. Ba hạt giố
 | Trong gió rồng | 100% | 0% | 0% | 0% | 0% |
 | Lưng rồng tới Ngự Kiếm | 100% | 0% | | | 0% |
 
-**Dồn phím với sói**, 24 hạt giống. Trước khi sửa, các lối này thắng từ 53% tới 93%.
+**Dồn phím với sói**, 24 hạt giống. Trước khi sửa, các lối này thắng từ 53% tới 100%.
 
-| Lối | Thắng | Máu mất |
+| Lối | Thắng | Máu mất khi thắng |
 |---|---|---|
-| Phàm nhân dồn chém | 8% | 3,0/5 |
-| Phàm nhân dồn chém nặng | 4% | 4,0 |
-| Phàm nhân nhảy rồi chém | 0% | |
-| Phàm nhân lao vào chém | 42% | 3,2 |
-| Luyện Khí đứng xa bắn (Thủy, Phong) | 33%, 42% | 2,5 |
-| Luyện Khí thả bóng rồi chạy | 58% | 2,9 |
-| Luyện Khí dồn chém với Phong và Thủy | 63% | 2,0 |
+| Phàm nhân dồn chém | 21% | 3,2/5 |
+| Phàm nhân dồn chém nặng | 21% | 4,0 |
+| Phàm nhân nhảy rồi chém, nhảy rồi chém nặng, lao vào chém | 0% | |
+| 48 chuỗi phím lặp mù, Phàm nhân | trung bình 7%, mạnh nhất 50% (nhảy rồi chém nặng, đứng xa một khoảng) | 2,9 |
+| Luyện Khí đứng xa bắn (Thủy, Phong) | 29%, 42% | 2,4 |
+| Luyện Khí thả bóng rồi chạy | 46% | 3,0 |
+| Luyện Khí dồn chém với Phong và Thủy | 79% | 2,3 |
 
-Hai dòng cuối là cố ý: người đã mạnh lên thì được phép thô bạo với kẻ từng làm mình sợ.
+Chơi đúng nhưng chậm mắt 0,3 giây và lệch tay 0,12 giây vẫn thắng 66%. Chỉ né rồi chém, không đỡ lần nào, thắng 25 tới 45% tùy tay.
+
+Dòng cuối là cố ý: người đã mạnh lên thì được phép thô bạo với kẻ từng làm mình sợ.
 
 **Chỗ còn dễ dãi, chấp nhận:** nhắm mắt thở đều 3 giây một nhịp vẫn qua được lòng thác khoảng một nửa số lần, qua gió rồng khoảng một phần ba. Nhịp ấy đúng là nhịp thở, nên không chặn.
 
 ## 4. Âm thanh
 
-Đo bằng máy: không mẫu nào vỡ tiếng, đỉnh 0,29 tới 0,63. Tai người **chưa** nghe.
+Đo bằng máy: không mẫu nào vỡ tiếng, đỉnh 0,33 tới 0,62. Tai người **chưa** nghe.
 
 ## 5. Phản biện độc lập
 

@@ -128,7 +128,7 @@ export function taoCanh(canvas,anhTai){
       b.batDau(W,H);hat.ve(b,T.hat,cam,2);b.xa();
       if(cam.y<1000)suongDai(1.0,cam.x>1500&&cam.x<4000?150:30,120,cam.x>1100&&cam.x<4200?.40:.22,null,.55,S.gioX/600);
       if(cam.y>1350&&cam.y<2400)suongDai(1.0,1250,170,.7,null,1,S.gioX/600);if(cam.y>2900)suongDai(1.05,3130,130,.92,S.sac.suong.map(v=>v*.93),1);
-      b.batDau(W,H);lop(bay.tien,1.3);b.xa();
+      b.batDau(W,H);S.nhinXa=toi(S.nhinXa||0,S.vong?1:0,(S.dt||0)*1.6);lop(bay.tien,1.3,1,1-S.nhinXa); // nhìn ra xa thì không để cành lá trước mắt che mấtb.xa();
     }else if(w.noi==='lung-rong')veLung(S,w,{nen,suongDai});else veRoi(S,w,{nen,suongDai});
     if(o.them){b.batDau(W,H);o.them(S);b.xa();}
     // hậu kỳ

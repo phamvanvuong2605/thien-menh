@@ -24,7 +24,7 @@ export function veSoi(S,w){
   for(const [o,vua] of ds){
     const f=khungSoi(o,S.t,vua),k=KHUNG.soi[f.k],xa=Math.abs(o.x-h.x),rinh=vua&&!s.quen&&['an','rinh'].includes(o.tt);
     // trong sương, càng xa càng chỉ còn đôi mắt
-    const sg=rinh?muot(170,470,xa)*.80:vua&&s.quen&&!s.dau?.12:muot(300,700,xa)*.5,mo=rinh?1-muot(300,560,xa)*.62:o.tt==='chay'?1-muot(.9,1.7,o.tg):1;
+    const sg=rinh?muot(170,470,xa)*(S.vong==='soi'?.52:.80):vua&&s.quen&&!s.dau?.12:muot(300,700,xa)*.5,mo=rinh?1-muot(300,560,xa)*(S.vong==='soi'?.25:.62):o.tt==='chay'?1-muot(.9,1.7,o.tg):1;
     if(!o.bay)bongDat(S,o.x,o.y,vua?96:62,.42*mo);
     const x=cam.X(o.x)+(f.rung?Math.sin(S.t*60)*1.2*n:0),y=cam.Y(o.y)-(f.dy||0)*n;
     b.khung(T.soi,k,x,y,k[6]*n*(vua?1.26:1.08),{lat:o.mat>0,xoay:(f.xoay||0)*(o.mat>0?1:-1),mau:S.sac.anh.map(v=>v*1.08*(f.toi||1)),vien:.5,suong:sg,mo,chop:o.chop>0?.65:0,dan:f.dan||1});

@@ -22,6 +22,10 @@ Kính Đầm là một trận đấu. Khai Đạo là một nơi để sống tr
 - Thắng là được thừa nhận, không phải giết.
 - Lõi luật tách khỏi màn hình, cùng hạt giống và phím thì cùng kết quả.
 
+## Chỗ Kính Đầm vẫn hơn
+
+- Trận Cô Ảnh ở đây ngắn và gọn, không có đủ các pha của trận gốc. Ai muốn một trận đấu sâu với riêng nó thì bản cũ vẫn là nơi để tới.
+
 ## Điều báo cáo này không khẳng định
 
 - Chưa có người chơi thật nào. Khát vọng, động lực qua nhiều ngày, giá trị ngoài đời và âm thanh nghe bằng tai đều còn là **giả thuyết**.

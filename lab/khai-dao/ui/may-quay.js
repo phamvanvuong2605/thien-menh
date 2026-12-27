@@ -25,13 +25,14 @@ export function taoMayQuay(){
       if(m>0&&h.tt!=='toa'){const cao=h.y>1380,k=r.kieu==='mom'&&cao?[.72,250]:r.kieu==='dinh'&&h.y>3000?[.72,70]:cao?[.80,170]:[1.02,205];if(cao||r.kieu==='bong'){z+=(k[0]-z)*m;y+=(h.y+k[1]-y)*m;x+=(h.x-x)*m*.6;}}
     }
     if(trang){z=1.02;x=-330+40*Math.sin(S.t*.07);y=262;}
-    if(vong){z=.52;x=vong.x;y=vong.y;mem=.55;}
+    if(vong){z=vong.z||.52;x=vong.x;y=vong.y;mem=.55;}
     z/=hep;if(w.canhPhim?.ten==='cau-dung')z*=1.1;
     const k=q.tuc?1:1-Math.exp(-dt*3.4*mem),kz=q.tuc?1:1-Math.exp(-dt*(vong?1.5:1.35)),ky=q.tuc?1:1-Math.exp(-dt*(Math.abs(h.vy)>700?7:4)*mem);q.tuc=false;
     q.x+=(x-q.x)*k;q.y+=(y-q.y)*ky;q.z+=(z-q.z)*kz;
     // người luôn ở trong khung: đầu cách mép trên, chân cách mép dưới, dù nhảy cao hay rơi nhanh tới đâu
     if(!vong&&!trang&&!w.canhPhim){const v=360/q.z;q.y=kep(q.y,h.y+104-v*.80,h.y+v*.78);const n=v*toLe;q.x=kep(q.x,h.x-n*.8,h.x+n*.8);}
     if(w.noi==='nui'&&!vong){const nua=cam.W/2/(q.z*cam.H/720||1);q.x=kep(q.x,-3560+nua*.72,5330-nua*.6);}
+    if(w.noi==='nui'&&vong){const nua=cam.W/2/(q.z*cam.H/720||1);q.x=Math.max(q.x,-3690+nua);} // không nhìn quá mép đất phía tây
     cam.x=q.x;cam.y=q.y;cam.z=q.z;
     if(manhRong(w.thach.rong)>.6&&w.noi==='nui'&&h.y>1300)S.rung=Math.max(S.rung,.35);
   };

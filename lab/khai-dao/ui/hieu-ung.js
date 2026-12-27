@@ -27,7 +27,7 @@ export function taoHieuUng(S){
       case 'anh-cham-nuoc':S.themGon(e.x,1);nuoc(e.x,4,e.loai==='bo'?26:12,e.loai==='bo'?1.4:.9);if(e.loai==='bo')S.rung=.5;break;
       case 'bong-dong':S.themGon(e.x,.55);break;case 'hinh-dong':S.themGon(e.x,.35);nuoc(e.x,0,5,.6);break;
       case 'anh-truot':nuoc(x,20,14);S.themGon(x,.8);break;
-      case 'soi-dap':bui(x,y,9,1.2);S.rung=Math.max(S.rung,.3);break;case 'soi-vo':bui(x,y,6);break;case 'soi-hu':S.rung=.5;break;case 'soi-chai':for(let i=0;i<4;i++)H.them({loai:'cham',x:x+(r()-.5)*50,y:y+50+r()*30,co:4+r()*4,song:.35,vx:(r()-.5)*220,vy:60+r()*120,g:700,mau:[.62,.72,.74],mo:.8});break;case 'soi-gay':chop(x,y+50,160,[1,.95,.8]);break;
+      case 'soi-dap':bui(x,y,9,1.2);S.rung=Math.max(S.rung,.3);break;case 'soi-vo':case 'soi-ne':bui(x,y,6);break;case 'soi-hu':S.rung=.5;break;case 'soi-chai':for(let i=0;i<4;i++)H.them({loai:'cham',x:x+(r()-.5)*50,y:y+50+r()*30,co:4+r()*4,song:.35,vx:(r()-.5)*220,vy:60+r()*120,g:700,mau:[.62,.72,.74],mo:.8});break;case 'soi-gay':chop(x,y+50,160,[1,.95,.8]);break;
       case 'tran-son':bui(x,y,18,1.8);S.rung=1.2;S.khung=.08;lua(x,y+8,12,1,Y.son.mau);lua(x,y+8,12,-1,Y.son.mau);break;
       case 'hoan-vi':case 'quy-anh':vong(x,y+50,70,Y.anh.mau,.4,1.6);vong(e.x2,(e.y2??y)+50,70,Y.anh.mau,.4,1.6);break;case 'vo-bong':vong(x,y+50,80,Y.anh.mau,.45,2);lua(x,y+50,8,1,Y.anh.mau);lua(x,y+50,8,-1,Y.anh.mau);break;
       case 'ta-luc':vong(x,y+56,60,Y.thuy.mau,.4,-.6);break;case 'tra-luc':vong(x+e.mat*60,y+56,60,Y.thuy.mau,.4,2.2);break;

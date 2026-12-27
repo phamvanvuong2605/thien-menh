@@ -107,7 +107,16 @@ function veVong(){
   l.querySelector('button').focus({preventScroll:true});
 }
 const doiVong=d=>{const ds=vongThay(w);if(!ds.length)return;const i=ds.findIndex(v=>v.id===vongId);vongId=ds[(i+d+ds.length)%ds.length].id;veVong();};
-function datMoc(){const tran=$('#vong .loi').getBoundingClientRect().top||innerHeight*.6;for(const b of document.querySelectorAll('#vong .moc button')){const v=VONG.find(q=>q.id===b.dataset.id),k=1/(canvas.height/innerHeight),o=v.id==='rong'&&S.vong==='rong'&&S.vongDau?{x:S.vongDau.x,y:S.vongDau.y+250}:v,x=S.cam.X(o.x)*k,y=S.cam.Y(o.y)*k;b.style.left=kep(x,b.offsetWidth/2+14,innerWidth-b.offsetWidth/2-14)+'px';b.style.top=kep(y,64,Math.max(70,tran-46))+'px';}}
+// Nhìn ra xa: kẻ nhỏ thì nhìn gần lại. [cỡ, máy quay lệch bao nhiêu, nhãn lệch bao nhiêu] so với mốc của khát vọng
+const NHIN={soi:[.92,-190,20],'ong-cau':[.92,-165,40],'co-anh':[.66,-197,165]};
+function datMoc(){
+  const tran=$('#vong .loi').getBoundingClientRect().top||innerHeight*.6,duoi=Math.max(70,tran-46),k=innerHeight/canvas.height,cho=[],nut=[...document.querySelectorAll('#vong .moc button')].sort((a,b)=>(b.dataset.id===S.vong)-(a.dataset.id===S.vong));
+  for(const b of nut){
+    const v=VONG.find(q=>q.id===b.dataset.id),o=v.id!==S.vong?v:v.id==='rong'&&S.vongDau?{x:S.vongDau.x,y:S.vongDau.y+250}:{x:v.x,y:v.y+(NHIN[v.id]?.[2]||0)},r=b.offsetWidth/2,x=kep(S.cam.X(o.x)*k,r+14,innerWidth-r-14);let y=kep(S.cam.Y(o.y)*k,64,duoi);
+    for(let i=0;i<6;i++){const c=cho.find(c=>Math.abs(c.x-x)<c.r+r+8&&Math.abs(c.y-y)<50);if(!c)break;y=c.y+52<=duoi?c.y+52:c.y-52;} // nhãn nào chạm nhau thì xếp chồng xuống
+    cho.push({x,y,r});b.style.left=x+'px';b.style.top=y+'px';
+  }
+}
 
 // ── Tấm giấy: thân, khép ngày, phòng thử, thiết đặt
 function moTam(dung,{dong=dongTam}={}){if(kieu==='vong')dongVong();truocTam={kieu,focus:document.activeElement,dong};if(kieu==='choi')kieu='tam';phim.bat=false;hop.className='tam';hop.replaceChildren(...dung.filter(Boolean));tam.hidden=false;hop.scrollTop=0;hop.focus({preventScroll:true});}
@@ -224,7 +233,7 @@ function tien(that){
     if(nangChu>0&&choi){const t0=nangChu;nangChu+=that;if(t0<1&&nangChu>=1)noi(NANG[0],3.4);if(t0<4&&nangChu>=4){noi(NANG[1],4);}if(nangChu>5)nangChu=0;}}
   const den=w.cho?muot(1.3,2.4,w.cho.t):0;man=Math.max(0,man-that*.9);S.den=Math.max(den,man);S.dt=kieu==='tam'?0:S.khung>0?dt*.15:dt;S.doLuc??=-9;
   const v=kieu==='vong'?VONG.find(q=>q.id===vongId):null;
-  S.vong=kieu==='vong'?vongId:null;may.buoc(S,w,kieu==='tam'?0:dt,{trang:kieu==='trang',vong:kieu==='vong'?(v?{x:v.x,y:v.y-110}:{x:w.h.x+300,y:w.h.y+300}):null,toLe:innerWidth/innerHeight});
+  S.vong=kieu==='vong'?vongId:null;may.buoc(S,w,kieu==='tam'?0:dt,{trang:kieu==='trang',vong:kieu==='vong'?(v?{x:v.x,y:v.y+(NHIN[v.id]?.[1]??-110),z:NHIN[v.id]?.[0]}:{x:w.h.x+300,y:w.h.y+300}):null,toLe:innerWidth/innerHeight});
   S.ve(w,kieu==='tam'?0:(S.khung>0?dt*.15:dt),{itRung:!dat.rung,them:()=>veVetKiem(S,dt)});document.body.classList.toggle('troi-sang',kieu!=='trang'&&w.canhPhim?.ten!=='mat-rong'&&(S.sac?.tr>.55||w.noi!=='nui'));if(kieu==='vong')datMoc();am.khung(w,S.cam,kieu==='tam');
 }
 const RONG={};let bang=null; // băng phím để phát lại một hành trình khi kiểm thử
