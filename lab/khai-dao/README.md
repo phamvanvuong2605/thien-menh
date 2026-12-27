@@ -2,7 +2,7 @@
 
 Phòng thử thứ hai của Nghịch Thiên. Một thế giới nhỏ vẽ tay, nơi có một kẻ đi trên trời mà gió của nó đủ ép người ta quỳ xuống, và có đường để một ngày đứng lên lưng nó.
 
-Mọi sáng tác ở đây (con rồng, Người Ngồi Câu, tên cảnh giới, câu chữ) là **đề xuất**, chờ chủ dự án duyệt. Đầu con rồng nắn từ tranh Quy Lão `QL-MASTER-01`, chỉ dùng trong phòng thử cho tới khi chủ dự án đồng ý. Phòng thử không nằm trong bản dựng của Thiên Mệnh và không đọc hay ghi bản lưu thật.
+Mọi sáng tác ở đây (con rồng, Người Ngồi Câu, tên cảnh giới, câu chữ) là **đề xuất**, chờ chủ dự án duyệt. Đầu con rồng vẽ mới cho Khai Đạo, không lấy nét từ tranh nào. Phòng thử không nằm trong bản dựng của Thiên Mệnh và không đọc hay ghi bản lưu thật.
 
 ## Chơi
 

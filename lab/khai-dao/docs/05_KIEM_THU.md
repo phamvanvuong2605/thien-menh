@@ -6,8 +6,8 @@ Bốn loại bằng chứng, không thay được cho nhau: **luật** (chạy l
 
 | Phép kiểm | Kết quả |
 |---|---|
-| Bài kiểm luật của Khai Đạo | 102/102 |
-| Toàn kho, gồm trò chơi chính và Kính Đầm | 348/348 |
+| Bài kiểm luật của Khai Đạo | 104/104 |
+| Toàn kho, gồm trò chơi chính và Kính Đầm | 350/350 |
 | `npm run check:build`, `npm run test:smoke` của trò chơi chính | Đạt: 335 tệp khớp, 148 đường dẫn, không có `lab/` trong `dist/`; Chrome 159 |
 | Trình duyệt, bản mã nguồn: chơi bằng phím thật, lưu và mở lại, đổi ý, màn chạm, khép ngày, các ca mất hành trình | Đạt cả tám nhóm |
 | Lên Vân Đài khi chưa ngự kiếm | Không thể. Tầng hơi mỏng chặn đà lên, mỗi bước không vượt quá khoảng còn lại, và mép Vân Đài nằm ngoài tầm bám. Bài kiểm thử mọi cảnh giới với đà lên gấp chín lần cú nhảy. Trước đó 107.000 lượt dò ngẫu nhiên không tìm ra đường, nhưng người phản biện vẫn tìm ra một: dò ngẫu nhiên không phải chứng minh |
@@ -99,6 +99,6 @@ Nguyên văn các báo cáo ở [phan-bien/](phan-bien/). Người phản biện
 
 - **Người chơi thật**: khao khát sau lần quỳ đầu tiên, có quay lại hôm sau không, câu "Khi…, tôi sẽ…" có ích hay phiền, độ khó.
 - **Tai người** nghe âm thanh.
-- **Tốc độ khung hình** trên máy có card đồ họa. Máy ở đây vẽ bằng CPU nên không nói được gì. Tranh chiếm khoảng 227 MB bộ nhớ đồ họa, máy yếu có thể nặng.
+- **Tốc độ khung hình** trên máy có card đồ họa. Máy ở đây vẽ bằng CPU nên không nói được gì. Tranh chiếm khoảng 243 MB bộ nhớ đồ họa, máy yếu có thể nặng.
 - Firefox, Safari, điện thoại thật, tay cầm thật.
 - Bộ gõ tiếng Việt khi chơi bằng W A S D, và Sticky Keys của Windows khi bấm Shift năm lần liền. Dùng phím mũi tên và K, L thì tránh được phần lớn.

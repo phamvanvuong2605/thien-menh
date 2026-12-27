@@ -1,6 +1,9 @@
 // Vẽ con rồng: một đường đi trong không gian, thân uốn theo đường ấy, đầu luôn ở trước.
 import {kep,muot,tron} from '../game/toan.js';
-export const DAU=[0,0,1803,1086],NOI_CO=[560,640],MAT=[850,486,300,180];
+// Tranh đầu rồng 1920×1240: chỗ nối cổ, tâm con mắt, khung con mắt và khung cận cảnh (hai tranh sau vẽ nét gấp đôi)
+export const DAU=[1920,1240],NOI_CO=[655,752],TAM_MAT=[1065,621],O_MAT=[945,531,240,180],CAN=[585,351,960,540];
+// Ba trạng thái mắt xếp cạnh nhau: 0 nhắm, 1 hé, 2 mở và nhìn thẳng. Chớp mắt: vài giây một lần, trả về độ khép 0..1
+export const chop=(t,chuKy=5.3,lau=.30)=>{const x=((t%chuKy)+chuKy)%chuKy;return x<lau?1-Math.abs(x/lau*2-1):0;};
 // Đường đi: [x, y, cỡ, sương, lớp] — toạ độ tương đối so với nơi người chơi đứng
 // phần tử cuối là giây đầu rồng tới điểm ấy, tính từ lúc cơn gió đổ xuống
 export const DUONG={
@@ -18,7 +21,7 @@ export function duong(P){ // mẫu đều theo độ dài
     let a=0,b=l.length-1;while(b-a>1){const c=a+b>>1;if(l[c]<=s)a=c;else b=c;}const k=(s-l[a])/(l[b]-l[a]||1);return [0,1,2,3].map(c=>tron(m[a][c],m[b][c],k));}};
 }
 const daThan=u=>(.60+.40*muot(0,.13,u))*(1-.88*muot(.42,1,u))*Math.min(1,(1-u)/.10)**.75; // độ dày: cổ thon, ngực đầy, đuôi nhọn
-export function veRong(b,T,cam,{duong:d,s,goc,dai=6200,t,anh=[1,1,1],vien=1,suong=0,mo=1,nhin=0,lop=null,kiem=true,song=1}){
+export function veRong(b,T,cam,{duong:d,s,goc,dai=6200,t,anh=[1,1,1],vien=1,suong=0,mo=1,lop=null,kiem=true,song=1}){
   // s: vị trí đầu trên đường; goc: gốc toạ độ thế giới; lop(cỡ) lọc phần gần/xa
   const N=160,G=92/N,o_=n=>Math.round(n/G),ds=dai/N,P=[]; // G: đổi số khúc về thước 92 khúc mà các nhịp uốn được chỉnh theo
   for(let i=0;i<=N;i++){const u=i/N,q=d.tai(s-i*ds),w=Math.sin(i*G*.30-t*2.0)*58*song*Math.min(1,i*G/7)*(1-.3*u);P.push([goc.x+q[0],goc.y+q[1],q[2],q[3],w]);}
@@ -50,20 +53,23 @@ export function veRong(b,T,cam,{duong:d,s,goc,dai=6200,t,anh=[1,1,1],vien=1,suon
   for(const n of [49,12]){const i=o_(n),p=P[i];const hien=lop?+lop(p[2]):1;if(hien<.02||Math.abs(X(p)-cam.W/2)>cam.W||Math.abs(Y(p)-cam.H/2)>cam.H)continue;vuot(b,T,cam,p,D[i],lat(D,i),R*daThan(i/N)*p[2],anh,kep(Math.max(p[3],suong)),mo*hien,t,n);}
   // đầu
   const p=P[0],hien0=lop?+lop(p[2]):1;if(hien0>.02){
-    const e=P[o_(2)],goc_=Math.atan2(p[1]-e[1],p[0]-e[0]),f=lat(D,1),sc=.64*p[2]*cam.k*.62,x=X(p)-D[0][0]*46*p[2]*cam.k,y=Y(p)+D[0][1]*46*p[2]*cam.k,fg=kep(Math.max(p[3],suong)),xo=f>0?-goc_:-(goc_-Math.PI),lt=f<0;
-    veDau(b,T,x,y,sc,xo-.10*(lt?-1:1)+.05*Math.sin(t*1.3),lt,anh,fg,mo*hien0,t,nhin,vien);
+    const e=P[o_(2)],goc_=Math.atan2(p[1]-e[1],p[0]-e[0]),f=lat(D,1),sc=.45*p[2]*cam.k,x=X(p)-D[0][0]*46*p[2]*cam.k,y=Y(p)+D[0][1]*46*p[2]*cam.k,fg=kep(Math.max(p[3],suong)),xo=f>0?-goc_:-(goc_-Math.PI),lt=f<0;
+    veDau(b,T,x,y,sc,xo-.10*(lt?-1:1)+.05*Math.sin(t*1.3),lt,anh,fg,mo*hien0,t,{khep:chop(t)},vien);
   }
   return {dau:P[0],co:P[o_(8)]};
 }
 const lat=(D,i)=>D[Math.min(D.length-1,i)][0]>=0?1:-1;
-export function veDau(b,T,x,y,s,xoay,lt,anh,fg,mo,t,nhin,vien=1){
-  const k=[0,0,1803,1086,NOI_CO[0],NOI_CO[1]],c=Math.cos(xoay),q=Math.sin(xoay),L=lt?-1:1,at=(px,py)=>{const u=(px-NOI_CO[0])*s*L,v=(py-NOI_CO[1])*s;return [x+u*c-v*q,y+u*q+v*c];};
+export function veDau(b,T,x,y,s,xoay,lt,anh,fg,mo,t,mat=null,vien=1,can=0){ // mat: {khep} khi bay, {he} từ 0 nhắm tới 2 mở ở cận cảnh
+  const k=[0,0,...DAU,...NOI_CO],c=Math.cos(xoay),q=Math.sin(xoay),L=lt?-1:1,at=(px,py)=>{const u=(px-NOI_CO[0])*s*L,v=(py-NOI_CO[1])*s;return [x+u*c-v*q,y+u*q+v*c];};
   // ria: hai dải dài uốn theo gió, gốc ở mũi
   const ria=(px,py,dai,da,pha,gh)=>{let [a,d]=at(px,py),g=(lt?Math.PI:0)+xoay+gh*L;const N=26;let r=da*s;for(let i=0;i<N;i++){const u=i/N,g2=g+(Math.sin(t*2.2-i*.34+pha)*.20+.10*Math.sin(t*1.1+pha))*L*(.35+u)+(-2.72*L)*.045*(1-u)*1.5,l=dai*s/N,a2=a+Math.cos(g2)*l,d2=d+Math.sin(g2)*l,w0=r*(1-u)**.8,w1=r*(1-(i+1)/N)**.8,nx=-Math.sin(g2),ny=Math.cos(g2),m=[.86*anh[0],.92*anh[1],.88*anh[2],mo];b.tu(T.trang,60,60,68,68,a+nx*w0,d+ny*w0,a2+nx*w1,d2+ny*w1,a2-nx*w1,d2-ny*w1,a-nx*w0,d-ny*w0,m,m,0,0,0,fg);a=a2;d=d2;g=g2;}};
-  ria(1560,640,1500,11,.7,.55);
+  ria(1682,716,1500,10,.7,.55);
   b.khung(T.dau,k,x,y,s,{xoay,lat:lt,mau:anh,mo,suong:fg,vien:.0});
-  if(nhin>0){const [mx,my]=at(MAT[0]+150,MAT[1]+90);b.khung(T.mat,[0,0,300,180,150,90],mx,my,s,{xoay,lat:lt,mau:anh,mo:mo*nhin,suong:fg});}
-  ria(1590,690,1750,13,0,.75);
+  const chong=(tranh,[x0,y0,w,h],m,o=0)=>{if(m>0){const [mx,my]=at(x0+w/2,y0+h/2);b.khung(tranh,[o*w*2,0,w*2,h*2,w,h],mx,my,s/2,{xoay,lat:lt,mau:anh,mo:mo*m,suong:fg});}};
+  chong(T.can,CAN,can);
+  if(mat?.khep>0){chong(T.mat,O_MAT,Math.min(1,mat.khep*2),1);chong(T.mat,O_MAT,mat.khep*2-1,0);}
+  else if(mat?.he!==undefined){const o=Math.min(1,Math.floor(mat.he));chong(T.mat,O_MAT,1,o);chong(T.mat,O_MAT,mat.he-o,o+1);}
+  ria(1552,704,1750,12,0,.75);
 }
 // Dải uốn: nối các điểm [x,y,bề rộng] thành một dải mềm phủ kết cấu T (u theo chiều dài, v ngang thân)
 function daiUon(b,T,ds,u0,tyLe,v0,v1,m,fg,goc_=0){

@@ -15,8 +15,8 @@ Cập nhật: 27/12/2026. Nhánh `claude/nghich-thien-ii-khai-dao`.
 ## Chờ chủ dự án
 
 1. Chơi thử và chấm mỹ thuật, độ khó, câu chữ.
-2. Duyệt hoặc đổi các sáng tác đề xuất, nhất là con rồng: đầu nắn từ tranh Quy Lão `QL-MASTER-01`.
-3. Ba câu hỏi ở cuối [hồ sơ 09](09_DUONG_VE.md).
+2. Duyệt hoặc đổi các sáng tác đề xuất, nhất là hình tượng con rồng. Đầu rồng đã vẽ mới, không còn nét Quy Lão.
+3. Hai câu hỏi còn lại ở cuối [hồ sơ 09](09_DUONG_VE.md).
 4. Nghe âm thanh bằng tai và cho biết tốc độ trên máy thật.
 
 ## Việc tiếp theo, nếu được duyệt

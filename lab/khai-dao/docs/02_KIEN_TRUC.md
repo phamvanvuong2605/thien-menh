@@ -1,6 +1,6 @@
 # 02 · Kiến trúc và quyết định thiết kế
 
-Mọi sáng tác ở đây (tên cảnh giới, ý, câu chữ, con rồng, Vân Đài) là **đề xuất**, chờ chủ dự án duyệt trước khi trở thành một phần của Thiên Mệnh. Đầu con rồng nắn từ tranh Quy Lão `QL-MASTER-01` mà chủ dự án giao cho một nhóm khác; dùng ngoài phòng thử thì cần chủ dự án đồng ý.
+Mọi sáng tác ở đây (tên cảnh giới, ý, câu chữ, con rồng, Vân Đài) là **đề xuất**, chờ chủ dự án duyệt trước khi trở thành một phần của Thiên Mệnh. Đầu con rồng vẽ mới theo quyết định của chủ dự án ngày 27/12/2026, không lấy nét từ tranh nào; hình tượng cuối vẫn chờ duyệt.
 
 Kim chỉ nam của chủ dự án: "Hữu ích là nền móng. Tu tiên là động lực. Văn Đạo là linh hồn. Thiên Cơ là trí tuệ dẫn đường." Khai Đạo mới làm phần **động lực**. Ba phần kia nằm ở trò chơi chính, và đường nối về đó ở [hồ sơ 09](09_DUONG_VE.md).
 

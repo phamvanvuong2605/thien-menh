@@ -8,7 +8,7 @@ Chụp trong Chromium thật ở 1280×720, độ nét gấp đôi, vẽ bằng 
 |---|---|---|
 | [01-rung-truc](01-rung-truc.webp) | Rừng Sương, đi lần đầu | 8,0 s |
 | [02-tho-ben-thac](02-tho-ben-thac.webp) | Thở ở linh huyệt đầu tiên, trên Chân Thác | 24,5 s |
-| [03-rong-ep-quy](03-rong-ep-quy.webp) | Mỏm Vọng: gió rồng ép quỳ | 41,9 s |
+| [03-rong-ep-quy](03-rong-ep-quy.webp) | Mỏm Vọng: gió rồng ép quỳ | 39,3 s |
 | [04-rong-di-qua](04-rong-di-qua.webp) | Đuôi rồng đi qua, trời sáng lại | 47,5 s |
 | [05-vong](05-vong.webp) | Vọng: chọn điều mình muốn tới | dựng |
 | [06-bay-soi](06-bay-soi.webp) | Thanh Lang Vương và hai con sói con | 79,8 s |
@@ -26,3 +26,4 @@ Chụp trong Chromium thật ở 1280×720, độ nét gấp đôi, vẽ bằng 
 | [18-ngu-kiem](18-ngu-kiem.webp) | Ngự Kiếm trở lại Vân Hải | 405,0 s |
 | [19-bay-qua-nui](19-bay-qua-nui.webp) | Bay xuống qua sườn núi | 412,0 s |
 | [20-van-dai](20-van-dai.webp) | Vân Đài, nơi chỉ người ngự kiếm tới được | dựng |
+| [21-rong-troi-len](21-rong-troi-len.webp) | Rồng trồi lên khỏi biển mây, ngay trước cú nhảy | 349,4 s |

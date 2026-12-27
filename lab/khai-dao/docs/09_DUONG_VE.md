@@ -19,7 +19,7 @@ Hồ sơ này là **đề xuất**. Chưa có dòng nào của trò chơi chính
 2. **Một thử thách đứng riêng**: đề xuất Khe Gió, vì nó không cần cảnh giới mới và không đụng hệ vật phẩm.
 3. **Điều còn chắn ở giữa**: thay danh sách bằng một câu, trỏ vào mục tiêu thật đang mở.
 4. **Mở động từ mới theo cảnh giới thật**: Luyện Khí của trò chơi chính mở nhảy trên không. Việc ngoài đời khi ấy đổi được cách người ta đi trong thế giới, đúng vòng lặp gốc.
-5. **Con rồng**: sau cùng, và chỉ khi chủ dự án duyệt hình tượng lẫn nguồn tranh (đầu rồng nắn từ Quy Lão `QL-MASTER-01`).
+5. **Con rồng**: sau cùng, và chỉ khi chủ dự án duyệt hình tượng. Tranh thân và đầu đều là của Khai Đạo, không vướng nguồn của nhóm khác.
 
 ## Phải giữ khi mang về
 
@@ -31,4 +31,5 @@ Hồ sơ này là **đề xuất**. Chưa có dòng nào của trò chơi chính
 
 1. Việc ngoài đời có nên tiếp tục đổi thành tu vi ở trò chơi chính không, hay chỉ mở đường như bước 4?
 2. Tên cảnh giới sau Luyện Khí là gì?
-3. Con rồng có được dùng nét mặt của Quy Lão không, hay cần vẽ mới?
+
+Đã quyết ngày 27/12/2026: con rồng có mặt riêng, vẽ mới, không dùng nét Quy Lão.

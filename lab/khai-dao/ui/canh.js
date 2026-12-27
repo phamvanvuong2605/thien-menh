@@ -12,13 +12,13 @@ import {veNguoi,veVat} from './nguoi-ve.js';
 import {veSoi,veCau,veAnh} from './sinh-linh-ve.js';
 import {veLung,veRoi} from './lung-ve.js';
 import {yen} from './loi-van.js';
-export const TEP=['toan-canh','nguoi','soi','cau','vat','xa','go','co','dat-da','dat-reu','rong-dau','rong-mat','rong-than','rong-bom','hac'];
+export const TEP=['toan-canh','nguoi','soi','cau','vat','xa','go','co','dat-da','dat-reu','rong-dau','rong-can','rong-mat','rong-than','rong-bom','hac'];
 export async function taiTranh(duongDan=k=>new URL(`../assets/${k}.webp`,import.meta.url).href,bao=()=>{}){let n=0;const o={};await Promise.all(TEP.map(async k=>{const i=new Image();i.src=duongDan(k);await i.decode();o[k]=i;bao(++n/TEP.length);}));return o;}
 const pha=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
 export function taoCanh(canvas,anhTai){
   const gl=taoGL(canvas);if(!gl)return null;
   const T={nh:taoNhieu(gl)};for(const [k,i] of Object.entries(anhTai))T[k]=tranh(gl,i,{lap:k.startsWith('dat')?true:['co','rong-than','rong-bom'].includes(k)?'x':false});
-  T.hat=tranh(gl,tranhHat());const R={than:T['rong-than'],bom:T['rong-bom'],dau:T['rong-dau'],mat:T['rong-mat'],trang:T.hat};
+  T.hat=tranh(gl,tranhHat());const R={than:T['rong-than'],bom:T['rong-bom'],dau:T['rong-dau'],can:T['rong-can'],mat:T['rong-mat'],trang:T.hat};
   const b=boGom(gl),L=taoLuot(gl),chinh=dem(gl),soi=dem(gl),b1=dem(gl),b2=dem(gl),t1=dem(gl),t2=dem(gl),bay=bayCanh();
   const dat=(()=>{const q=dungLuoi(khoiVe());return taoLuoi(gl,q.v,q.ix);})(),sau=(()=>{const q=dungLuoi(VACH_SAU);return taoLuoi(gl,q.v,q.ix);})();
   const hat=taoHat(),DR=Object.fromEntries(Object.entries(DUONG).map(([k,v])=>[k,duong(v)]));
@@ -78,7 +78,7 @@ export function taoCanh(canvas,anhTai){
   const dat_=(l,tuong)=>L.luoi(l,{da:T['dat-da'],reu:T['dat-reu'],nh:T.nh},{size:[cam.W,cam.H],cam:[cam.x,cam.y,cam.k],anh:S.sac.anh,suong:S.sac.suong,vien:S.sac.vien,tuong,t:S.t,den:[60,130]});
   function rongXa(w,lopF){
     const s=w.thach.rong;if(w.noi!=='nui')return;
-    S.vongMo=toi(S.vongMo||0,S.vong==='rong'?1:0,(S.dt||0)*(s.gd==='xa'?1.6:4));if(s.gd==='xa'||S.vongMo>.3||S.vong==='rong'){if(S.vongMo>.01){const s=DR.mom.luc(6.3+Math.sin(S.t*.25)*.12),q=DR.mom.tai(s),goc={x:3420-q[0],y:2440-q[1]};S.vongDau={x:3420,y:2440}; // đầu nó nằm ở khoảng trời trống phía trên lời, thân cuộn về bên phải
+    S.vongMo=toi(S.vongMo||0,S.vong==='rong'?1:0,(S.dt||0)*(s.gd==='xa'?1.6:4));if(s.gd==='xa'||S.vongMo>.3||S.vong==='rong'){if(S.vongMo>.01){const s=DR.mom.luc(6.3+Math.sin(S.t*.25)*.12),q=DR.mom.tai(s),goc={x:3420-q[0],y:2440-q[1]};S.vongDau={x:3090,y:2440}; // nhãn tên nằm trên khoảng trời trước trán, không đè lên gạc; đầu nó nằm ở khoảng trời trống phía trên lời, thân cuộn về bên phải
       veRong(b,R,cam,{duong:DR.mom,s,goc,t:S.t,anh:S.sac.anh,lop:lopF,suong:.50,mo:S.vongMo*.95});}return;}const d=DR[s.kieu]||DR.bong;if(!S.dGoc||S.dLan!==s.lan||S.dKieu!==s.kieu){S.dGoc=s.kieu==='mom'?{x:Math.max(cam.x,-200),y:w.h.y+100}:s.kieu==='dinh'?{x:0,y:3300}:{x:cam.x,y:cam.y};S.dKieu=s.kieu;}S.dLan=s.lan;
     const tq=s.gd==='bao'?s.t-s.baoDai:s.gd==='qua'?s.t*13/s.quaDai:13+s.t;
     veRong(b,R,cam,{duong:d,s:d.luc(tq),goc:S.dGoc,t:S.t,anh:S.sac.anh.map((v,i)=>v*[1.05,1.05,1.05][i]+.10),lop:lopF,suong:0});

@@ -15,3 +15,4 @@
 | Sói gãy choáng mỗi lần trúng đòn nặng | Một chiêu lặp lại khóa nó tới hết trận. Nay gãy một lần thì nó xuống tấn ba giây |
 | Tiếng chim tạo ngẫu nhiên | Nghe giả và dễ chán |
 | Dạy bằng một màn hướng dẫn riêng | Chỉ dẫn hiện đúng chỗ cần và biến mất khi đã làm được |
+| Đầu rồng nắn từ tranh Quy Lão | Chủ dự án quyết định vẽ mới. Mặt cũ mang nét rùa hiền, lại là nhân vật của nhóm khác |

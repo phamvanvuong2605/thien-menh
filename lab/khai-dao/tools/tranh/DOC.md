@@ -7,4 +7,4 @@ Mã ở đây chỉ chạy khi cần làm lại tệp trong `assets/`. Trò chơ
 | `KD_ML` | Thư mục chứa mô hình và bản chạy của Real-ESRGAN, RIFE (ncnn), ISNet, MiDaS (ONNX) |
 | `KD_TRANH` | Thư mục chứa tranh gốc lấy từ các nhánh nêu trong `ASSET_LICENSES.md` |
 
-Thứ tự cho con rồng: `rong-1-cat.py` (tách nền), `rong-2-nan.py` (nắn hình), `rong-3-son.py` (sơn sắc), `rong-4-than.py` (vảy, bụng, bờm). Khung nhân vật và sinh linh: `khung.py <assets của kho> <thư mục mô hình> <thư mục ra> <nhóm>`; dáng chạy lấy từ `chay.py`.
+Con rồng: `rong-dau/dung.sh` dựng đầu (nặn khối, lợp vảy, trồng bờm, dựng sáng, tô cọ; khoảng 10 phút, cần `bpy`), `rong-than.py` vẽ vảy thân, bụng và bờm lưng. Khung nhân vật và sinh linh: `khung.py <assets của kho> <thư mục mô hình> <thư mục ra> <nhóm>`; dáng chạy lấy từ `chay.py`.
