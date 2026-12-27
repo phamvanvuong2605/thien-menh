@@ -301,7 +301,7 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
         }
         if(levelFlash>0)drawLevelCircle(ctx,levelFlash);
         drawActor(ctx,style,ritual?{x:1,y:1}:facing,mode==='walk'||mode==='run'?gait:time?phase:0,ritual?'meditate':mode,
-          {phase:light,weather,outfit,inspection:!!ritual||view==='close',localLight:Math.max(actorLight(feet),ritual?riteFade(riteTime)*.31:0)});
+          {at:feet,phase:light,weather,outfit,inspection:!!ritual||view==='close',localLight:Math.max(actorLight(feet),ritual?riteFade(riteTime)*.31:0)});
         if(ritual||realm)drawRealmAura(ctx,riteTime,detailed(),Boolean(ritual));
         if(ritual)drawRiteAir(ctx,riteTime,detailed(),movingCss());
         ctx.shadowBlur=0;

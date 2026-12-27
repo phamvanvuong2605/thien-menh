@@ -5,6 +5,7 @@ const LOI={thanh:['Tranh cử động','bức tranh gốc, bước đi mới','G
  truc:['Trúc Cơ','một tay sau lưng','Tà dài, tay rộng, đai rủ. Người ít động, vải động thay. Lá cuốn theo gót.'],
  dan:['Kim Đan','lại chân trần, lại kiếm gỗ','Lụa mộc, gần như không còn mực. Đầu không nhấp nhô, chỉ ra một nhát. Lá tự dạt ra, chim vẫn đậu.']};
 LOI['thanh-tu']=['Áo tu hành','cùng dáng vẽ, khác tranh','Đổi trang phục chỉ là đổi bức tranh: khớp, bước chân, tà áo dùng chung.'];
+LOI['thanh-y']=['Thanh Y','tranh mới, bốn hướng vẽ riêng','Tranh mẫu do ChatGPT vẽ. Mỗi hướng là một bức riêng, kiếm luôn ở tay trái, không lật gương.'];
 const MAC='Mặc Vũ, dựng từ cùng một xưởng: đổi công thức thân mặt và bảng màu, giữ nguyên bộ động tác Luyện Khí.';
 const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),canvas=$('#canh');
 let canh;try{canh=await taoCanh(canvas,{cap:q.get('cap')??'thanh',phase:q.get('gio')??'day',weather:q.get('troi')??'clear',zoom:+(q.get('zoom')??1.3),cu:q.get('cu')!=='0'&&(q.has('cu')||!q.has('cap')),x:q.get('x')?+q.get('x'):undefined,y:q.get('y')?+q.get('y'):undefined,yaw:q.get('yaw')?+q.get('yaw'):undefined,dpr:q.get('dpr')?+q.get('dpr'):undefined,nhan:!q.has('khongnhan')});}
@@ -18,7 +19,7 @@ let chayLuon=false;const phim=new Set();
 const huong=()=>{const p=(...k)=>k.some(x=>phim.has(x))?1:0;return {x:p('d','arrowright')-p('a','arrowleft'),z:p('s','arrowdown')-p('w','arrowup'),chay:phim.has('shift')||chayLuon,nhanh:1};};
 const LAM={kiem:()=>canh.kiem(),ne:()=>{const h=huong();canh.ne(h.x,h.z);},ngoi:()=>canh.ngoi(),tuongtac:()=>canh.tuongTac(),trung:()=>canh.trung(),truc:()=>{canh.datTruc();hien();},chay:()=>{chayLuon=!chayLuon;hien();}};
 const PHIM={j:'kiem',k:'ne',' ':'ne',m:'ngoi',e:'tuongtac',h:'trung',t:'truc'};
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(['1','2','3','4','5'].includes(k))return chon(['thanh',...CAP][k-1]);if(PHIM[k]&&!(['ngoi','tuongtac'].includes(PHIM[k])&&canh.st.cap.startsWith('thanh')&&!canh.st.bon)){if(e.target.closest?.('button')&&k===' ')return;e.preventDefault();if(!e.repeat)LAM[PHIM[k]]();return;}phim.add(k);if(k.startsWith('arrow'))e.preventDefault();});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(['1','2','3','4','5'].includes(k))return chon(['thanh',...CAP][k-1]);if(PHIM[k]&&!(['ngoi','tuongtac'].includes(PHIM[k])&&['thanh','thanh-tu'].includes(canh.st.cap)&&!canh.st.bon)){if(e.target.closest?.('button')&&k===' ')return;e.preventDefault();if(!e.repeat)LAM[PHIM[k]]();return;}phim.add(k);if(k.startsWith('arrow'))e.preventDefault();});
 addEventListener('keyup',e=>phim.delete(e.key.toLowerCase()));addEventListener('blur',()=>phim.clear());
 document.querySelectorAll('[data-lam]').forEach(b=>b.onclick=()=>{LAM[b.dataset.lam]();if(b.dataset.lam!=='chay')canvas.focus({preventScroll:true});});
 document.querySelectorAll('[data-xem]').forEach(b=>b.onclick=async()=>{const x=b.dataset.xem;canh.st.cu=x==='cu';await canh.datBon(false);if(x==='khoi')await canh.doiCap('truc');else if(!canh.st.cap.startsWith('thanh'))await canh.doiCap('thanh');hien();});

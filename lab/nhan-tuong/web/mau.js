@@ -15,3 +15,5 @@ export const SANG={
   dusk:{huong:[-.78,.36,.45],nang:[1.18,.74,.46],troi:[.38,.38,.50],dat:[.34,.26,.22],vien:.7},
   night:{huong:[-.45,.8,.35],nang:[.42,.55,.78],troi:[.20,.27,.40],dat:[.12,.14,.19],vien:1.1},
 };
+// Sắc trời phủ lên tranh vẽ, theo buổi trong ngày
+export const TROI={day:[1,.99,.95],dawn:[1.03,.97,.91],dusk:[1.04,.93,.84],night:[.54,.65,.86]};

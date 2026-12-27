@@ -75,7 +75,7 @@ export function drawTrail(ctx,width,height,camera,hero,appearance,spots,clock,de
       const pose=hero.move?hero.running?'run':'walk':hero.meditating?'meditate':'idle';
       const localLight=metric(hero,trailWaypoints.herbs)<130?.31:.20;
       drawActor(ctx,appearance.style,hero.face,hero.move?hero.gait:detail.animated?clock:0,pose,
-        {outfit:appearance.outfit,localLight});
+        {at:item,outfit:appearance.outfit,localLight});
     }else if(typeof item.known==='boolean')drawEncounter(ctx,item,metric(item,hero)<86,clock,detail);
     else paintProp(ctx,item,hero,clock,detail);
     ctx.restore();

@@ -55,7 +55,7 @@ export class NhanVat{
     if(this.v>.25)for(const m of [0,.5])if((p0<=m&&this.pha>m&&this.pha-p0<.5)||(m===0&&this.pha<p0))s.push({loai:'cham',chan:m?'l':'r',v:this.v});
     this.giu=Math.max(0,this.giu-dt);if(this.v>.6&&!this.viec)this.giu=Math.min(this.giu,.35);
     const rut=this.giu>0?1:0;if(rut!==this._r){this._r=rut;if(!rut)s.push({loai:'tra'});}this.rut=rut?Math.min(1,this.rut+dt/.11):Math.max(0,this.rut-dt/.22);
-    const f=(k,m,r)=>this[k]=muot(this[k],m,r,dt);f('wDi',kep(this.v/(vd*.75),0,1),16);f('wChay',u,12);f('wThu',this.giu>0?1:0,9);f('wNgoi',this.ngoi?1:0,this.ngoi?3.2:6);
+    const f=(k,m,r)=>this[k]=muot(this[k],m,r,dt);f('wDi',kep(this.v/(vd*.75),0,1),16);f('wChay',u,12);f('wThu',this.giu>0?1:0,9);f('wNgoi',this.ngoi&&!this.ngoiRieng?1:0,this.ngoi?3.2:6);
     // ánh mắt đi trước, thân theo sau
     const d=this.nhinDich??(this.nhin?kep(goc(Math.atan2(this.nhin.x-this.x,this.nhin.z-this.z)-this.yaw),-1,1)*(Math.abs(goc(Math.atan2(this.nhin.x-this.x,this.nhin.z-this.z)-this.yaw))<2?.9:0):0);this.nhinY=muot(this.nhinY,this.viec?0:d,this.cap==='dan'?3:6,dt);
     for(const l of this.lop)if(l.tat){l.w-=dt/.20;l.t+=dt;}this.lop=this.lop.filter(l=>l.w>0);

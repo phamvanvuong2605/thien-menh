@@ -11,19 +11,21 @@ import {phases,skies} from '../../../ui/world/climate.js';
 import {newResident,updateResident} from '../../../ui/world/routines.js';
 import {HoaSi} from './hoa-si.js';
 import {taiHinh} from './hinh.js';
-import {BO,BO_MAC,SANG} from './mau.js';
+import {BO,BO_MAC,SANG,TROI} from './mau.js';
 import {NhanVat,DOC,goc,raMet,raO} from './nhan-vat.js';
-import {CO,PX,HoaSiTranh,taiTranh} from './tranh.js';
-import {DienVien,clipTranh,napDienVien} from './dien-vien.js';
+import {CO,PX,HoaSiTranh,datVaoCanh} from './tranh.js';
+import {DienVien,THANH_Y,clipTranh,napDienVien} from './dien-vien.js';
 import {picture} from '../../../ui/world/artwork.js';import {duelSword,duelDodge} from '../../../game/content.js';import {drawDuelActor,warmDuelArt} from '../../../ui/grove/duel-paint.js';import {combatEffects,effectDuration} from '../../../ui/grove/vfx.js';
 import {HIEN,MoiTruong,VET,VetKiem,chieu} from './moi-truong.js';
 import {TrucThu} from './truc.js';
+import {YAW_NGOI} from './nguoi-dan.js';
 export const CAP=['pham','khi','truc','dan'];
 // Một hình tượng = tệp dữ liệu + bảng màu + ảnh mặt. Thêm nhân vật mới là thêm một dòng ở đây.
 export const HINH={pham:{cap:'pham',bo:BO.pham},khi:{cap:'khi',bo:BO.khi},truc:{cap:'truc',bo:BO.truc},dan:{cap:'dan',bo:BO.dan},'mac-khi':{cap:'khi',bo:BO_MAC,mat:'mat-mac.webp'},
   // tranh gốc của game, cử động bằng bộ xương 'truc'
-  thanh:{cap:'truc',bo:BO.truc,tranh:{di:'thanh',chay:'thanh-chay',the:'thanh-the'},xuong:'truc'},'thanh-tu':{cap:'truc',bo:BO.truc,tranh:{di:'thanh-tu',chay:'thanh-tu-chay',the:'thanh-tu-the'},xuong:'truc'}};
-const TROI={day:[1,.99,.95],dawn:[1.02,.93,.86],dusk:[1.0,.86,.74],night:[.50,.60,.80]};
+  thanh:{cap:'truc',bo:BO.truc,tranh:{di:'thanh',chay:'thanh-chay',the:'thanh-the'},xuong:'truc'},'thanh-tu':{cap:'truc',bo:BO.truc,tranh:{di:'thanh-tu',chay:'thanh-tu-chay',the:'thanh-tu-the'},xuong:'truc'},
+  // bốn bức vẽ cho bốn hướng, không lật gương
+  'thanh-y':{cap:'truc',bo:BO.truc,...THANH_Y}};
 const nhinNguoi={pham:0,khi:1.5,truc:2.6,dan:3.6};
 export async function taoCanh(canvas,o={}){
   const ctx=canvas.getContext('2d',{alpha:false}),hs=new HoaSi(),kho={},ve={};
@@ -52,7 +54,7 @@ export async function taoCanh(canvas,o={}){
     st.tg+=dt;st.loe=Math.max(0,(st.loe??0)-dt);st.rung=Math.max(0,st.rung-dt);for(const t of st.truc)t.buoc(dt);
     if(lenh.x||lenh.z)duong=[];
     if(!lenh.x&&!lenh.z&&duong.length){const m=raMet(duong[0]),dx=m.x-nv.x,dz=m.z-nv.z,d=Math.hypot(dx,dz);if(d<.16){duong.shift();}else lenh={x:dx/d,z:dz/d,chay:lenh.chay||duong.chay,nhanh:lenh.nhanh};}
-    for(const n of ds()){
+    for(const n of ds()){if(n.quay!=null){const l=goc(n.quay-n.yaw);if(!n.ngoi||Math.abs(l)<.12)n.quay=null;else n.yaw=goc(n.yaw+l*(1-Math.exp(-12*dt)));}
       const h=kho[n.ma];
       if(n===nv||st.bon){let gan=null,g=3.2;if(n.cap!=='truc')for(const b of mt.chim){const d=Math.hypot(b.x-n.x,b.z-n.z);if(d<g&&b.y<1.6){g=d;gan=b;}}n.nhin=n.cap==='pham'||(Math.sin(st.tg*.35+1)>.2)?gan:null;}
       for(const e of n.buoc(dt,n.nt?{...lenh,nhanh:.9}:lenh)){if(e.loai==='cham')mt.cham(n,e);else if(e.loai==='trung'){mt.chem(n);if(n.nt)chamDat(n,e.doan);if(n===nv)trungTruc(e.doan);}else if(e.loai==='ne'&&HIEN[n.cap].bui)mt.bui(n.x,n.z,HIEN[n.cap].bui,-Math.sin(n.yaw)*2,-Math.cos(n.yaw)*2,8);}
@@ -86,9 +88,8 @@ export async function taoCanh(canvas,o={}){
   // Người bằng tranh: cùng cỡ, cùng sắc trời, cùng bóng với nhân vật hiện tại của game.
   function veTranh(n){
     const dt=Math.min(.05,Math.max(0,st.tg-(n.tve??st.tg)));n.tve=st.tg;const p=chieu(n.x,0,n.z),c=n.pc??p;n.pc=p;const w=skies[st.weather].wind;
-    n.nt.buoc(n,dt||1/60,{gio:.25+w*.5,vt:[(p.x-c.x)/PX,(p.y-c.y)/PX]});const z=st.zoomDich,ss=z>3?1:1.5,tiLe=PX*z*st.dpr*ss,rong=Math.ceil(600*tiLe),tam=n.nt.the?.vet.length?760:620,cao=Math.ceil(tam*tiLe),san=1-124/tam,s=SANG[st.phase],bc=phases[st.phase].shadow;
-    const L=localLightAt(p,vat,st.phase),m=TROI[st.phase].map((v,i)=>v+L*[.42,.26,.08][i]);
-    const u=1/(z*st.dpr*ss);ctx.imageSmoothingQuality='high';n.nt.ve(ctx,hst,{rong,cao,tiLe,chan:[.5,san],bong:Math.min(.40,bc*1.05),nghieng:Math.max(-.46,s.huong[0]*.8),bet:.30,mau:m},cv=>ctx.drawImage(cv,-rong*u*.5,-cao*u*san,rong*u,cao*u));
+    n.nt.buoc(n,dt||1/60,{gio:.25+w*.5,vt:[(p.x-c.x)/PX,(p.y-c.y)/PX]});const T=st.zoomDich*st.dpr,L=localLightAt(p,vat,st.phase);
+    datVaoCanh(ctx,n.nt,hst,{q:T*(st.zoomDich>3?1:1.5),ph:phases[st.phase],troi:skies[st.weather],mau:TROI[st.phase].map((v,i)=>v+L*[.42,.26,.08][i]),cao:n.nt.the?.vet.length?636:496});
   }
   function veNguoi(n){
     if(n.nt)return veTranh(n);
@@ -107,7 +108,7 @@ export async function taoCanh(canvas,o={}){
     const feet=chieu(nv.x,0,nv.z),thay=p=>p.x*zoom+dx>-320&&p.x*zoom+dx<w+320&&p.y*zoom+dy>-100&&p.y*zoom+dy<h+345;
     for(const v of vat){if(!thay(v.p))continue;const img=scenery(v.art);if(ready(img)&&!['steps','garden'].includes(v.art)){ctx.save();ctx.translate(v.p.x,v.p.y);const hh=v.width*img.naturalHeight/img.naturalWidth;if(v.r&&v.width>150)pool(ctx,0,3,v.width*.37,v.width*.09,'#393728',.24);if(v.art==='spirit-tree')pool(ctx,0,-7,86,21,'#b7dcad',phase==='night'?.22:.10);shadow(ctx,v.width*.43,Math.min(21,v.width*.10),.53);castShadow(ctx,img,v.width,phase,weather);fixtureLight(ctx,v.art,v.width,hh,phase,st.tg,true);if(v.art==='pine')canopyLight(ctx,0,0,v.width,phase,weather,st.tg+v.y);ctx.restore();}}
     const L=[...vat.map(v=>({p:v.p,f:()=>veVat(v,dt,feet)})),...npcs.map(n=>{const p=project(n.pos.x,n.pos.y);return {p,f:()=>drawActor(ctx,n.style,n.direction,n.phase,n.pose,{phase,weather,localLight:localLightAt(p,vat,phase)})};}),...mt.chim.map(b=>({p:chieu(b.x,0,b.z),f:()=>{const p=chieu(b.x,0,b.z);ctx.translate(-p.x,-p.y);mt.veChim(ctx,b,toi);}})),
-      ...ds().map(n=>{const p=chieu(n.x,0,n.z);return {p,f:()=>{pool(ctx,2,1,20,8,'#121e25',.42);veNguoi(n);ctx.translate(-p.x,-p.y);if(!n.nt)n.vet.ve(ctx,n.cap,phase==='night'?.8:1);}};})];
+      ...ds().map(n=>{const p=chieu(n.x,0,n.z);return {p,f:()=>{if(!n.nt)pool(ctx,2,1,20,8,'#121e25',.42);veNguoi(n);ctx.translate(-p.x,-p.y);if(!n.nt)n.vet.ve(ctx,n.cap,phase==='night'?.8:1);}};})];
     for(const t of st.truc)if(!t.cu||(st.cu&&!st.bon)){const p=chieu(t.x,0,t.z);L.push({p,f:()=>{pool(ctx,3,1,9,3.4,'#121e25',.42);t.ve(ctx,propImage(anhTruc,phase),toi);}});}
     if(st.cu){const p=project(cu.x,cu.y);L.push({p,f:()=>veCu(p)});}
     L.sort((a,b)=>a.p.y-b.p.y);for(const q of L)if(thay(q.p)){ctx.save();ctx.translate(q.p.x,q.p.y);q.f();ctx.restore();}
@@ -123,5 +124,5 @@ export async function taoCanh(canvas,o={}){
   function tuongTac(){const p=raO(nv.x,nv.z);if(st.bon){for(const n of bon)n.lam('bai');return 'bai';}let ten='bai',t=null,g=1.7;for(const n of npcs){const d=distance(n.pos,p);if(d<g){g=d;t=n.pos;}}if(!t){g=1.6;for(const v of vat)if(['pine','spirit-tree','rock','shrine','board'].includes(v.art)){const d=distance(v,p)-(v.r||0);if(d<Math.min(g,.75)){g=d;t=v;ten='cham';}}}
     if(t){const m=raMet(t);nv.yaw=Math.atan2(m.x-nv.x,m.z-nv.z);}nv.lam(ten);return ten;}
   const moi=(f)=>{for(const n of ds())f(n);};
-  return {st,buoc,ve:veCanh,co,doiCap,datBon,chanDung,toiDiem,tuongTac,datTruc,mt,get nv(){return nv;},get bon(){return bon;},kho,nap,kiem:()=>moi(n=>n.kiem()),ne:(x,z)=>moi(n=>x||z?n.ne(x,z):n.ne()),ngoi:()=>moi(n=>n.tinhToa()),trung:()=>moi(n=>n.trung()),bai:()=>moi(n=>n.lam('bai')),cat(){const f=chieu(nv.x,0,nv.z);cam={x:f.x,y:f.y-46};}};
+  return {st,buoc,ve:veCanh,co,doiCap,datBon,chanDung,toiDiem,tuongTac,datTruc,mt,get nv(){return nv;},get bon(){return bon;},kho,nap,kiem:()=>moi(n=>n.kiem()),ne:(x,z)=>moi(n=>x||z?n.ne(x,z):n.ne()),ngoi:()=>moi(n=>{n.tinhToa();if(n.ngoi&&n.nt?.ngoi)n.quay=YAW_NGOI;}),trung:()=>moi(n=>n.trung()),bai:()=>moi(n=>n.lam('bai')),cat(){const f=chieu(nv.x,0,nv.z);cam={x:f.x,y:f.y-46};}};
 }

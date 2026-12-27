@@ -1,0 +1,6 @@
+#ty-tai{position:fixed;inset:0;display:grid;place-items:center;margin:0;background:#122226;color:#e8dcc0;font:500 16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;z-index:90}
+#ty-thanh{position:fixed;left:50%;bottom:calc(112px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:2px;max-width:calc(100vw - 16px);overflow-x:auto;padding:4px;border-radius:8px;background:#101c1ee6;box-shadow:0 0 0 1px #d9c08a40,0 6px 20px #0006;scrollbar-width:none}
+#ty-thanh button{all:unset;box-sizing:border-box;cursor:pointer;flex:none;min-height:34px;padding:7px 11px;border-radius:5px;color:#d9d3bf;font:500 13px/20px "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap}
+#ty-thanh button:hover{background:#ffffff14}#ty-thanh button[aria-pressed=true]{background:#d9c08a;color:#17211f}#ty-thanh button:focus-visible{outline:2px solid #f3e6c4;outline-offset:-2px}#ty-thanh button:disabled{opacity:.4;cursor:default}
+#ty-thanh i{flex:none;width:1px;height:18px;margin:0 5px;background:#d9c08a40}
+@media (max-width:620px){#ty-thanh{left:8px;right:auto;top:calc(214px + env(safe-area-inset-top));bottom:auto;transform:none}#ty-thanh button{min-height:40px;padding:10px 12px}}

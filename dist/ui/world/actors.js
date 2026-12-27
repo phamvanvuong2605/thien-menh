@@ -27,6 +27,9 @@ const heroImage=(name,pose,outfit,motion=false)=>{
 };
 const first=(img)=>({img,x:0,y:0,w:img.naturalWidth,h:img.naturalHeight});
 let layer;
+// Bản thử hình tượng có thể đăng ký một người vẽ riêng cho nhân vật chính. Mặc định để trống: game vẽ như cũ.
+let heroPainter=null;
+export const setHeroPainter=painter=>{heroPainter=painter;};
 
 export function combatMovementArt(style,outfit){
   if(style===0&&outfit==='swordrobe')return [swordArt('world'),swordArt('motion')];
@@ -145,6 +148,7 @@ function drawFrame(ctx,sprite,mirror,progress,phase,weather,localLight,inspectio
 export function drawActor(ctx,style,direction,progress,pose='idle',options={}){
   const {phase='day',weather='clear',localLight=0,outfit='traveler',inspection=false}=options;
   const hero=style<heroes.length;
+  if(hero&&heroPainter&&options.at&&heroPainter(ctx,direction,pose,options))return;
   const sprite=hero?heroFrame(heroes[style],pose,direction,progress,outfit):residentFrame(villagers[style-heroes.length],pose,progress);
   const light=phases[phase],coverage=skies[weather].cover;
   // Tight contact shadow plus a softer penumbra in the same direction as the trees.

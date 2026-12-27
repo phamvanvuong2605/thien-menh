@@ -1,6 +1,6 @@
 # Hồ sơ Nhân Tướng
 
-Trạng thái: đề xuất, chờ chủ dự án duyệt. Nghiên cứu tư liệu và nguồn nằm ở [MY_THUAT.md](MY_THUAT.md). Tài liệu đó dựa trên trích đoạn tìm kiếm, chưa đọc toàn văn nguồn nào.
+Trạng thái: đề xuất, chờ chủ dự án duyệt. Nghiên cứu tư liệu và nguồn nằm ở [MY_THUAT.md](MY_THUAT.md). Tài liệu đó dựa trên trích đoạn tìm kiếm, chưa đọc toàn văn nguồn nào. Nhân vật Thanh Y có hồ sơ riêng: [THANH_Y.md](THANH_Y.md).
 
 ## Chẩn đoán
 
@@ -17,6 +17,7 @@ Tranh nhân vật của game đẹp. Cái làm nhân vật chưa sống nằm �
 |---|---|
 | Khối 3D vẽ nét, bốn chặng cảnh giới | Loại. Chủ dự án nhận xét xấu hơn bản gốc. Mặt vải trơn, viền đều, lạc khỏi làng vẽ tay. |
 | Tranh gốc cắt lớp, cử động bằng xương ẩn | Đang theo. Giữ nguyên nét vẽ. |
+| Bộ tranh mới Thanh Y, cùng cách cử động | Đang thử trong game thật. Tranh đẹp hơn, thiếu dáng chạy, ngồi, đánh. |
 
 ## Nguyên tắc vận động của hướng tranh
 
@@ -44,7 +45,7 @@ Phim so sánh giao lần trước vẽ bản hiện tại hơi thiệt: thiếu 
 
 ## Đối chiếu bảy câu hỏi nghiệm thu
 
-Tôi chưa coi phần nào là đạt về nghệ thuật cho tới khi chủ dự án và người chơi xem. Phần đã có bằng chứng: trọng lượng, chạm đất, liền mạch giữa các động tác, giữ đúng phong cách tranh. Phần chưa làm xong bằng tranh: tĩnh tọa, thi lễ, chạm vào cảnh vật, các chặng trưởng thành.
+Tôi chưa coi phần nào là đạt về nghệ thuật cho tới khi chủ dự án và người chơi xem. Phần đã có bằng chứng: trọng lượng, chạm đất, liền mạch giữa các động tác, giữ đúng phong cách tranh. Tĩnh tọa và thi lễ đã có ở Thanh Y, trong đó tranh ngồi là bản ghép. Phần chưa làm: chạm vào cảnh vật, các chặng trưởng thành.
 
 ## Giới hạn thật
 

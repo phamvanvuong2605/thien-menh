@@ -448,5 +448,13 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Kiểm thử logic: `tests/nhan-tuong.test.js` có 24 bài, gồm đứng yên giữ đúng tranh gốc, ủng trụ không trượt khi đi và chạy (trung vị độ trượt dưới 12% tốc độ thân), mũi kiếm vươn tới nơi đúng lúc trúng, bấm một lần ra một nhát, chân trụ của thế kiếm không trượt. Thêm ba bài cho vòng sửa kiếm: không có hai hình chồng nhau khi đánh, lấy đà và dồn người không đứng im, trúc đứt đúng chỗ rồi mọc lại. Đã phá thử tám chỗ trong mã và các bài tương ứng đều báo lỗi. `npm test` qua 240/240.
 - Kiểm thử trình duyệt: Chromium không đầu, dựng bằng phần mềm, bước thời gian cố định, trong cảnh làng thật. Đã mở phòng ở 1280×760 và 390×800, bấm nút vận kiếm, phím né, trúng đòn, trúc thử kiếm và phím T, không có lỗi console. Ảnh và phim ở `lab/nhan-tuong/bang-chung/`. Chưa đo tốc độ khung hình trên thiết bị thật và chưa có người chơi đánh giá.
 - Vòng sửa kiếm: hai nhát đầu đổi sang thế đứng cao của `teal-benchmark.webp`, nhát hai thành nhát hất lên, thêm trúc để chém, sắc áo khi đánh khớp với lúc đứng. Nhân vật "Hiện tại" trong phòng so sánh trước đây thiếu vệt kiếm và tia trúng đòn của trận thật, nay đã vẽ đúng.
-- Không sửa tệp nào của game chính.
+- Vòng này không sửa tệp nào của game chính.
 
+## Thanh Y · thử trong trang game thật (cùng nhánh, chưa duyệt)
+
+- Dùng gói tài sản Thanh Y 01 của chủ dự án. Bốn hướng là bốn tranh riêng, không lật gương. Có đứng, đi, chạy, thi lễ, tĩnh tọa. Tranh ngồi là bản ghép và chỉ có hướng Đông Nam. Chưa có vận kiếm, nên trong trận game vẫn vẽ nhân vật hiện tại. Đánh giá, điểm thua nhân vật cũ và đơn đặt tranh: `lab/nhan-tuong/ho-so/THANH_Y.md`.
+- Sửa game chính: `ui/world/actors.js` thêm chỗ đăng ký người vẽ nhân vật chính (`setHeroPainter`, mặc định trống), `ui/world/scene.js` và `ui/grove/trail-paint.js` truyền thêm chỗ đứng. Không nơi nào trong game gọi hàm đăng ký. Cân bằng, bản lưu, va chạm, điều khiển giữ nguyên.
+- Trang `lab/nhan-tuong/trong-game.html` chạy đúng mã game với bộ nhớ tạm thay cho `localStorage`. Nếu trình duyệt không cho thay, trang dừng lại.
+- Kiểm thử logic: thêm tám bài trong `tests/nhan-tuong.test.js`, gồm nhịp chân theo tốc độ thật của game ở năm hướng, không lật gương, thi lễ rồi về đúng dáng, đầu trùng chỗ khi ngồi, game mặc định không đổi. Phá thử sáu chỗ trong mã đều bị báo lỗi. `npm test` qua 248/248. `npm run build` và `npm run check:build` đạt, 335 tệp khớp.
+- Kiểm thử trình duyệt: Chromium không đầu, dựng hình bằng phần mềm. Đã đi và chạy bằng phím ở bốn hướng, thi lễ, tĩnh tọa, đứng sau cây và nhà, bốn buổi, trời mưa, đường dạo Thanh Trúc Lâm, ở 1280×800 và 390×844. Không có lỗi trang. `tools/browser-smoke.mjs` của game vẫn đạt sau khi thêm chỗ đăng ký. Phim và ảnh ở `lab/nhan-tuong/bang-chung/thanh-y-*`.
+- Chưa làm: đo tốc độ khung hình trên máy thật, thử cảm ứng bằng tay, đánh giá của người chơi.

@@ -20,6 +20,6 @@ export function loXo(l,i,X,Y,x,y,c){const s=l.mem[i],o=i*2,{D,E,U,P}=l;
   if(l.dau){E[o]=E[o+1]=U[o]=U[o+1]=0;}else{const vx=(X-D[o])*.55+c.wx*.16,vy=(Y-D[o+1])*.5+c.uy*.06;E[o]-=kep(vx,-22,22)*s*.62;E[o+1]-=kep(vy,-14,14)*s*.45;}
   const om=tron(17,6.5,s),g=s*c.bien,pha=c.tg*c.nhip-y*.021+x*.027,fx=g*Math.sin(pha)*om*om*.9+g*Math.sin(pha*1.83+x*.05)*om*om*.35;
   for(let k=0,m=Math.max(1,Math.round(c.h/.0085)),e=c.h/m;k<m;k++){U[o]+=(-om*om*E[o]-2*.42*om*U[o]+fx)*e;U[o+1]+=(-om*om*1.4*E[o+1]-2*.55*om*U[o+1]+fx*(c.doc??0))*e;E[o]+=U[o]*e;E[o+1]+=U[o+1]*e;}
-  E[o]=kep(E[o],-46,46);E[o+1]=kep(E[o+1],-22,22);D[o]=X;D[o+1]=Y;P[o]=X+E[o];P[o+1]=Y+E[o+1]-Math.abs(E[o])*.16*s;}
+  const gh=c.gh??46;E[o]=kep(E[o],-gh,gh);E[o+1]=kep(E[o+1],-22,22);D[o]=X;D[o+1]=Y;P[o]=X+E[o];P[o+1]=Y+E[o+1]-Math.abs(E[o])*.16*s;}
 // Đặt cả lớp theo ma trận khớp M (số khớp = l.nb), rồi cho vải mềm đuổi theo
 export function datLop(l,M,c){const {V0,W,nb}=l;for(let i=0;i<l.n;i++){const x=V0[i*2],y=V0[i*2+1];let X=0,Y=0;for(let b=0;b<nb;b++){const w=W[i*nb+b];if(w){const m=M[b];X+=w*(m[0]*x+m[1]*y+m[4]);Y+=w*(m[2]*x+m[3]*y+m[5]);}}loXo(l,i,X,Y,x,y,c);}l.dau=false;}

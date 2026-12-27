@@ -137,3 +137,64 @@ test('Trúc thử kiếm: đâm thì rung, chém thì đứt đúng chỗ, khúc
     for(const k of t.khuc){assert.ok(Math.abs(Math.sin(k.q))>.95,'khúc trúc phải nằm xuống, đang nghiêng '+k.q.toFixed(2));assert.ok(k.cy>0&&k.cy<8,'nằm trên mặt đất: '+k.cy.toFixed(1));assert.equal(Math.sign(k.cx),huong,'đổ ra xa người chém');}
     chay(3);assert.equal(t.dinh,CAO);assert.ok(t.dung,'mọc lại để thử tiếp');}
 });
+
+// Thanh Y: bốn bức tranh cho bốn hướng, thi lễ, tĩnh tọa, và người dẫn trong game thật.
+import {NguoiDan,YAW_NGOI} from '../lab/nhan-tuong/web/nguoi-dan.js';
+import {project} from '../ui/world/layout.js';
+const RAD=Math.PI/180,HUONG_Y={se:50,ne:130,sw:-50,nw:-130};
+const nguonY=()=>{const b=readFileSync(new URL('truc.bin',goc)),h=new Hinh(JSON.parse(readFileSync(new URL('truc.json',goc),'utf8')),b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength));return {h,kho:{di:tranh('thanh-y'),ngoi:tranh('thanh-y-ngoi')}};};
+const thanhY=yaw=>{const {h,kho}=nguonY(),n=new NhanVat('truc',h.j.clip,{yaw,co:CO}),d=new DienVien(kho,h,n.clip.chay.moc.v*CO*n.dai('chay'));
+  return {n,d,buoc(l={x:0,z:0},dt=1/60){const a=man(n),e=n.buoc(dt,l),c=man(n);d.buoc(n,dt,{gio:.35,vt:[c[0]-a[0],c[1]-a[1]]});return e;}};};
+const moiDiem=(g,f)=>{for(const l of g.lop[g.canh])if(!l.an)for(let i=0;i<l.n;i++)f(l.P[i*2],l.P[i*2+1],l,i);};
+const tam=(l,dk)=>{let x=0,y=0,k=0;for(let i=0;i<l.n;i++)if(dk(l.V0[i*2],l.V0[i*2+1])){x+=l.P[i*2];y+=l.P[i*2+1];k++;}assert.ok(k>0,'có điểm lưới để đo');return [x/k,y/k];};
+
+test('Thanh Y: đủ bốn bức cho bốn hướng, trọng số hợp lệ, ảnh vừa thẻ đồ họa',()=>{
+  for(const k of ['thanh-y','thanh-y-ngoi']){const {j}=tranh(k);assert.equal(j.canh.length,k==='thanh-y'?4:1);assert.ok(Math.max(...j.anh)<=4096);
+    for(const c of j.canh)for(const l of c.lop){const n=l.mem.length,nb=l.W.length/n;assert.equal(l.V.length,n*2);assert.ok(Number.isInteger(nb));assert.ok(n<65536);for(let i=0;i<n;i++){let t=0;for(let b=0;b<nb;b++)t+=l.W[i*nb+b];assert.ok(Math.abs(t-1)<.02,l.ten+' tổng trọng số '+t);}for(const f of l.F)assert.ok(f<n);}}
+});
+
+test('Thanh Y: mỗi hướng một bức riêng, không dùng tranh lật gương',()=>{
+  const canh={};for(const [k,yd] of Object.entries(HUONG_Y)){const {d,buoc}=thanhY(yd*RAD);for(let i=0;i<30;i++)buoc();canh[k]=d.canh;}
+  assert.equal(new Set(Object.values(canh)).size,4,JSON.stringify(canh));
+});
+
+// quãng trượt của mũi ủng phải trên mặt đất trong lúc xương bàn chân chạm đất
+const truotChan=(n,g,dt,cho,so)=>{const vt=[];for(let i=0;i<so;i++){cho();const l=g.lop[g.canh].find(q=>q.ten==='chan_p'),w=man(n),c=g.t.j.canh[g.canh],K=c.khop,m=K.mui_p;let x=0,yy=0,k=0;for(let q=0;q<l.n;q++)if(Math.hypot(l.V0[q*2]-(m[0]+K.cochan_p[0])/2,l.V0[q*2+1]-m[1])<12){x+=l.P[q*2];yy+=l.P[q*2+1];k++;}vt.push([w[0]+(x/k-c.goc[0])*g.guong,w[1]+yy/k,g.x.G[g.x.ten.ball_r*3+1]]);}
+  const thap=Math.min(...vt.map(v=>v[2])),tr=[];for(let i=1;i<vt.length;i++)if(vt[i][2]<thap+.011&&vt[i-1][2]<thap+.011)tr.push(Math.hypot(vt[i][0]-vt[i-1][0],vt[i][1]-vt[i-1][1])/dt);tr.sort((a,b)=>a-b);assert.ok(tr.length>8,'có pha trụ '+tr.length);return tr[tr.length>>1];};
+const maiV=(y,v)=>Math.hypot(...man({x:Math.sin(y)*v,z:Math.cos(y)*v}));
+
+test('Thanh Y: đi và chạy bốn hướng, lưới không văng, chân trụ bám đất',()=>{
+  for(const chay of [false,true])for(const [k,yd] of Object.entries(HUONG_Y)){const y=yd*RAD,{n,d,buoc}=thanhY(y),l={x:Math.sin(y),z:Math.cos(y),chay},dt=1/120;for(let i=0;i<240;i++)buoc(l,dt);
+    const tr=truotChan(n,d.di,dt,()=>{buoc(l,dt);moiDiem(d.di,(x,yy)=>assert.ok(Number.isFinite(x)&&x>-190&&x<720&&yy>-70&&yy<560,k+' lưới văng tới '+x.toFixed(0)+','+yy.toFixed(0)));},150)/maiV(y,n.v);assert.ok(tr<.14,`${k} ${chay?'chạy':'đi'}: lúc trụ trượt ${(tr*100).toFixed(0)}%`);}
+});
+
+test('Thanh Y: thi lễ cúi mình, tay rảnh tìm tới tay cầm kiếm, xong thì về đúng dáng đứng',()=>{
+  for(const k of ['se','sw']){const {n,d,buoc}=thanhY(HUONG_Y[k]*RAD);for(let i=0;i<60;i++)buoc();const dau=()=>{const g=d.di,l=g.lop[g.canh].find(o=>o.ten==='than');return tam(l,(x,y)=>y>25&&y<60&&Math.abs(x-g.t.j.canh[g.canh].khop.co[0])<30);},h0=dau();n.lam('bai');let lon=0,h1=null,ban=null;
+    for(let i=0;i<220;i++){buoc();if(d.le>lon){lon=d.le;h1=dau();const g=d.di,C=g.t.j.canh[g.canh],l=g.lop[g.canh].find(o=>!o.an&&(o.ten==='tay_tr'||o.ten==='tay_'+C.le.tay));const V=C.khop['ban_'+C.le.tay]??null;ban={dich:C.le.dich,ten:l.ten,V};}}
+    assert.ok(lon>.95,'lễ tới '+lon);assert.ok(h1[1]>h0[1]&&Math.hypot(h1[0]-h0[0],h1[1]-h0[1])>25,'đầu cúi về trước '+Math.hypot(h1[0]-h0[0],h1[1]-h0[1]).toFixed(1));assert.ok(ban.ten.startsWith('tay'));assert.equal(d.le,0);const h2=dau();assert.ok(Math.hypot(h2[0]-h0[0],h2[1]-h0[1])<6,'về dáng đứng, lệch '+Math.hypot(h2[0]-h0[0],h2[1]-h0[1]).toFixed(1));}
+});
+
+test('Thanh Y: ngồi xuống liền mạch, đầu của hai bức tranh trùng chỗ lúc đổi, ngồi thì chỉ thở',()=>{
+  const {n,d,buoc}=thanhY(YAW_NGOI);for(let i=0;i<30;i++)buoc();n.tinhToa();let doi=null;const dauDi=()=>{const g=d.di,l=g.lop[g.canh].find(o=>o.ten==='than'),C=g.t.j.canh[g.canh],m=tam(l,(x,y)=>y>30&&y<75&&x>240&&x<282);return [m[0]-C.goc[0],m[1]-C.goc[1]];},dauNgoi=()=>{const l=d.ngoi.lop[0][0],C=d.ngoi.t.j.canh[0],m=tam(l,(x,y)=>y>66&&y<114&&x>155&&x<196);return [m[0]-C.goc[0],m[1]-C.goc[1]];};
+  for(let i=0;i<90;i++){buoc();if(d.nay===d.ngoi&&!doi){doi=i;const a=dauDi(),b=dauNgoi();assert.ok(Math.hypot(a[0]-b[0],a[1]-b[1])<26,'hai đầu lệch '+Math.hypot(a[0]-b[0],a[1]-b[1]).toFixed(0)+' px');}}
+  assert.ok(doi>20&&doi<50,'đổi tranh ở khung '+doi);let min=1e9,max=-1e9,dat=0;const l=d.ngoi.lop[0][0];for(let i=0;i<340;i++){buoc();const y=dauNgoi()[1];min=Math.min(min,y);max=Math.max(max,y);for(let j=0;j<l.n;j++)if(l.V0[j*2+1]>280)dat=Math.max(dat,Math.abs(l.P[j*2+1]-l.V0[j*2+1]));}
+  assert.ok(max-min>1&&max-min<7,'hơi thở nhấc đầu '+(max-min).toFixed(1)+' px');assert.ok(dat<.01,'nền ngồi phải nằm yên');for(let i=0;i<60;i++)buoc({x:1,z:0});assert.equal(d.nay,d.di);assert.equal(d.ha,0);
+});
+
+test('Thanh Y: trong game, nhịp chân theo đúng tốc độ mà game quyết định, chân trụ không trượt',()=>{
+  const {h,kho}=nguonY();for(const [toc,dang] of [[3.15,'walk'],[4.5,'run']])for(const [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1],[.7071,-.7071]]){const n=new NguoiDan(clipTranh(h,kho),{co:CO,yaw:.87}),d=new DienVien(kho,h,n.clip.chay.moc.v*CO*n.dai('chay')),dt=1/60;let c={x:40,y:40},p=project(c.x,c.y),pha=0,so=0;
+    const cho=()=>{c={x:c.x+dx*toc*dt,y:c.y+dy*toc*dt};const q=project(c.x,c.y),t=n.pha;n.theo(dt,q,{x:1,y:1},dang);n.x=q.x/64;n.z=q.y/64/Math.sin(DOC);d.buoc(n,dt,{gio:.3,vt:[(q.x-p.x)/PX,(q.y-p.y)/PX]});pha+=(n.pha-t+1)%1;so++;p=q;};for(let i=0;i<60;i++)cho();pha=so=0;
+    const tr=truotChan(n,d.di,dt,cho,120),a=project(dx,dy),that=toc*Math.hypot(a.x/64,a.y/64/Math.sin(DOC)),y=Math.atan2(a.x/64,a.y/64/Math.sin(DOC));assert.ok(Math.abs(n.v-that)<.08,`tốc độ đọc được ${n.v.toFixed(2)}, thật ${that.toFixed(2)}`);assert.ok(Math.abs(Math.sin(n.yaw-y))<.05&&Math.cos(n.yaw-y)>0,'nhìn theo hướng đi');
+    const nhip=pha/so/dt;assert.ok(nhip>1.1&&nhip<2.4,dang+' '+nhip.toFixed(2)+' vòng chân mỗi giây');const ti=tr/maiV(y,that);assert.ok(ti<.20,`${dang} ${dx},${dy}: lúc trụ trượt ${(ti*100).toFixed(0)}%`);}
+});
+
+test('Thanh Y: trong game, đứng thì yên, gặp người thì thi lễ, tĩnh tọa thì quay về hướng có tranh',()=>{
+  const {h,kho}=nguonY(),n=new NguoiDan(clipTranh(h,kho),{co:CO,yaw:.87}),at={x:100,y:200},b=(k,dang,f={x:1,y:1},s=k)=>{for(let i=0;i<s;i++)n.theo(1/60,at,f,dang);};b(30,'idle');assert.equal(n.v,0);assert.equal(n.pha,0);
+  b(40,'talk',{x:-1,y:-1});assert.equal(n.viec?.ten,'bai');assert.ok(Math.abs(n.yaw+2.27)<.2,'quay về phía người đối diện');b(200,'idle',{x:-1,y:-1});assert.equal(n.viec,null);
+  b(60,'meditate');assert.ok(n.ngoi&&n.quay===null&&Math.abs(n.yaw-YAW_NGOI)<.16);n.theo(1/60,{x:9000,y:200},{x:1,y:1},'idle');assert.ok(n.v<.2,'đổi chỗ đột ngột không thành bước chạy');assert.equal(n.ngoi,false);
+});
+
+test('Thanh Y: game mặc định vẽ như cũ, trang thử không chạm bản lưu thật',()=>{
+  const doc=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');for(const f of ['ui/app.js','ui/world/scene.js','ui/grove/trail-paint.js','ui/grove/paint.js','index.html'])assert.ok(!/setHeroPainter|nhan-tuong/.test(doc(f)),f+' không được tự bật bản thử');assert.match(doc('ui/world/actors.js'),/let heroPainter=null;/);
+  const t=doc('lab/nhan-tuong/web/trang-thu.js'),che=t.indexOf("Object.defineProperty(window,'localStorage'");assert.ok(che>0&&che<t.indexOf('import('),'bộ nhớ tạm phải thay trước khi nạp mã game');assert.ok(!/^import /m.test(t),'không nạp tĩnh mã game trước bộ nhớ tạm');
+});

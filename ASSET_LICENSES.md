@@ -125,5 +125,6 @@
 
 - `lab/nhan-tuong/tranh/thanh.webp` và `thanh-tu.webp` cắt lớp từ `assets/cinematic/teal-*.webp` và `assets/cultivator/teal-*.webp` đã có của dự án. Phần bị tay che được ghép bù từ chính tranh đó.
 - `thanh-chay.webp`, `thanh-tu-chay.webp` cắt lớp từ tranh chạy gốc của dự án (`assets/motion/`, `assets/cultivator/`). `thanh-the.webp`, `thanh-tu-the.webp` cắt lớp từ `assets/grove/teal*.webp`; bản áo tu hành nhuộm theo các cặp tranh `teal*.webp` và `teal*-cultivator.webp` có sẵn. `truc-thu.webp` tách từ `assets/world/bamboo.webp`. Không dùng tài sản ngoài.
+- `lab/nhan-tuong/nguon/thanh-y/goc/` là ba ảnh trong gói `Thien-Menh-Nhan-Tuong-Thanh-Y-Asset-Pack-01` do chủ dự án cung cấp, tạo bằng ChatGPT, đóng lại thành WebP. `nguon/thanh-y/sach/`, `tranh/thanh-y.webp` và `tranh/thanh-y-chan-dung.webp` làm sạch và cắt lớp từ ba ảnh đó. [Điều khoản sử dụng ảnh tạo sinh](https://openai.com/policies/terms-of-use/)
+- `tranh/thanh-y-ngoi.webp` là bản ghép: thân từ `assets/cinematic/teal-meditate.webp` đã có của dự án, nhuộm lại, đầu từ tranh Thanh Y.
 - Thân người và khung xương trong `lab/nhan-tuong/du-lieu/` dựng từ dữ liệu cơ thể MPFB2 của MakeHuman Community, giấy phép CC0. Y phục, tóc, đồ mang, ảnh mặt và động tác do mã trong `lab/nhan-tuong/xuong/` tạo ra.
-
