@@ -7,8 +7,8 @@ const da=(w,k)=>!!w.lanDau[k],noi=id=>NOI.find(n=>n.id===id);
 const DINH={id:'dinh',ten:'Đỉnh Vân Hải',x:60,y:3420,thay:w=>da(w,'vung-mom-vong'),xong:w=>da(w,'vung-van-hai'),cau:'Chỗ cao nhất nhìn thấy được. Có một cây mai trên đó.',sau:'Từ trên đó nhìn ra, chân trời lại dời xa hơn.',
   chan:(w,len)=>len()||{id:'vach-may',x:620,y:1900,chu:'Ở Vách Mây có những cột khí bốc lên. Giữ gió dưới tà áo thì nó đưa đi.',viec:'Theo cột khí mà lên Vách Mây.'}};
 export const VONG=[];
-const VAN_DAI={id:'van-dai',ten:'Ngọn đèn trên mây',x:4480,y:4000,thay:w=>w.nang,xong:w=>da(w,'vung-van-dai'),goi:w=>w.nang,cau:'Mây rách rồi mới thấy: xa lắm, có một ngọn đèn. Ban ngày vẫn sáng.',sau:'Ngọn đèn vẫn sáng. Người thắp nó thì không ở đó.',
-  chan:()=>({id:'van-dai',x:4480,y:3900,chu:'Không có đường nào đi bộ tới đó.',viec:'Bay tới chỗ có ngọn đèn trên mây.'})};
+const VAN_DAI={id:'van-dai',ten:'Ngọn đèn trên mây',x:4480,y:4300,thay:w=>w.nang,xong:w=>da(w,'vung-van-dai'),goi:w=>w.nang,cau:'Mây rách rồi mới thấy: xa lắm, có một ngọn đèn. Ban ngày vẫn sáng.',sau:'Ngọn đèn vẫn sáng. Người thắp nó thì không ở đó.',
+  chan:()=>({id:'van-dai',x:4480,y:4200,chu:'Không có đường nào đi bộ tới đó.',viec:'Bay tới chỗ có ngọn đèn trên mây.'})};
 export function gomVong(){const l=THU_THACH.filter(m=>m.khatVong).map(m=>({id:m.id,...m.khatVong}));l.splice(1,0,DINH);l.push(VAN_DAI);VONG.splice(0,VONG.length,...l);return VONG;}
 gomVong();
 const huyetGan=w=>{const h=w.h;return ['huyet-am','huyet-suong','huyet-thac'].filter(k=>!w.huyet.includes(k)).map(noi).sort((a,b)=>Math.hypot(a.x-h.x,a.y-h.y)-Math.hypot(b.x-h.x,b.y-h.y))[0];};
@@ -34,10 +34,10 @@ export const vongThay=w=>VONG.filter(v=>v.thay(w));
 export const vongXong=(w,id=w.vong)=>!!VONG.find(v=>v.id===id)?.xong(w);
 // Những việc có thể là "việc đầu tiên" của lần tới: tối đa ba, lấy từ chỗ đang dở
 export function viecToi(w){
-  const ra=[],them=(id,chu,x=null,y=null)=>{if(chu&&!ra.some(r=>r.id===id))ra.push({id,chu,x,y});};
-  const c=chan(w);if(c)them(c.id,c.viec,c.x,c.y);
+  const ra=[],them=(id,chu,x=null,y=null,vong=null)=>{if(chu&&!ra.some(r=>r.id===id))ra.push({id,chu,x,y,vong});};
+  const c=chan(w);if(c)them(c.id,c.viec,c.x,c.y,w.vong);
   if(!da(w,'rong-mom'))them('mom','Leo lên chỗ cao sau thác xem cái gì bay qua.',3900,1523);
-  for(const v of VONG)if(v.goi?.(w)&&!v.xong(w)){const k=v.chan(w,()=>null);if(k)them(k.id,k.viec,k.x,k.y);}
+  for(const v of VONG)if(v.goi?.(w)&&!v.xong(w)){const k=v.chan(w,()=>null);if(k)them(k.id,k.viec,k.x,k.y,v.id);}
   const n=w.canh===0&&huyetGan(w);if(n)them(n.id,'Tìm một chỗ đất biết thở nữa.',n.x,n.y);
   if(w.canh>=1&&w.y.length<4)them('y','Tìm một ý mới.');
   if(w.nang){them('cho-rong','Ngồi ở Mỏm Vọng, chờ nó bay qua lần nữa.',3900,1523);them('bay-lai','Bay một vòng, ghé lại chỗ từng quỳ.',3900,1523);}
@@ -47,8 +47,9 @@ export function viecToi(w){
 // Việc để dành từ lần trước đã xong chưa: chỉ nhìn điều đã xảy ra trong thế giới. Việc tự viết thì chỉ người chơi biết.
 export function viecXong(w,v=w.viec){
   if(!v)return false;if(v.id.startsWith('huyet-'))return w.huyet.includes(v.id);if(v.id.startsWith('ngo-'))return w.y.includes(v.id.slice(4));
-  const x={'loi-thac':()=>w.canh>=1,'gio-rong':()=>w.canh>=2,'len-dinh':()=>da(w,'vung-van-hai'),'vach-may':()=>da(w,'vung-van-hai'),nhay:()=>da(w,'len-lung'),mom:()=>da(w,'rong-mom'),y:()=>w.y.length>=4}[v.id];
-  return x?x():!!VONG.find(q=>q.id===v.id)?.xong(w);
+  const x={'loi-thac':()=>w.canh>=1,'gio-rong':()=>w.canh>=2,'len-dinh':()=>da(w,'vung-van-hai'),'vach-may':()=>da(w,'vung-van-hai'),nhay:()=>da(w,'len-lung'),mom:()=>da(w,'rong-mom'),y:()=>w.y.length>=4,'cho-rong':()=>w.thach.rong.gd==='qua'&&w.vung==='mom-vong','bay-lai':()=>w.h.tt==='ngu'&&Math.hypot(w.h.x-3900,w.h.y-1523)<700,di:()=>Math.abs(w.h.x-w.am.x)>900}[v.id];
+  if(x)return x();const q=VONG.find(q=>q.id===(v.vong||v.id)); // việc do một thử thách đặt ra: xong khi khát vọng ấy đã thành, hoặc khi điều chắn ấy không còn chắn nữa
+  return !!q&&(q.xong(w)||!!v.vong&&q.chan(w,()=>null)?.id!==v.id);
 }
 const Y_TEN={thuy:'Thủy',phong:'Phong',son:'Sơn',anh:'Ảnh'};
 const CHUYEN={__proto__:null,huyet:m=>'Thở trọn một hơi ở '+(noi(m.id)?.ten||'một linh huyệt')+'.','canh-1':()=>'Ngồi được dưới thác. Vào Luyện Khí.','canh-2':()=>'Thở cùng cơn gió của rồng. Vào Trúc Cơ.','canh-3':()=>'Bắt được thanh kiếm giữa trời. Biết ngự kiếm.',
@@ -63,7 +64,7 @@ export function chuyenHomNay(w){
   return l.slice(-9);
 }
 export function khepNgay(w,{viec=null,ngoaiKia,luc=0}={}){
-  const l=chuyenHomNay(w);w.ngay=[...(w.ngay||[]),{luc,viec:l}].slice(-60);w.viec=viec&&viec.chu?{id:viec.id||'tu-viet',chu:String(viec.chu).slice(0,120),x:viec.x??null,y:viec.y??null}:null;
+  const l=chuyenHomNay(w);w.ngay=[...(w.ngay||[]),{luc,viec:l}].slice(-60);w.viec=viec&&viec.chu?{id:viec.id||'tu-viet',chu:String(viec.chu).slice(0,120),x:viec.x??null,y:viec.y??null,vong:viec.vong??null}:null;
   if(ngoaiKia!==undefined)w.ngoaiKia=ngoaiKia&&ngoaiKia.chu?{khi:String(ngoaiKia.khi||'').slice(0,80),chu:String(ngoaiKia.chu).slice(0,120),luc}:null;
   w.homNay={};w.mocNgay=w.moc.length;w.am={...MOC.am};return l;
 }

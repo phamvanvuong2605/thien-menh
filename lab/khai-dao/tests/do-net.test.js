@@ -1,0 +1,7 @@
+// Máy giả: khung hình tốn a + b·(số điểm ảnh), làm tròn lên theo nhịp quét của màn hình.
+import test from 'node:test';import assert from 'node:assert/strict';import {taoDoNet,coAnh} from '../ui/do-net.js';
+function chay({w,h,dpr=1,hz=60,ms,giay=300,them=()=>0}){const n=taoDoNet(),q=1/hz;let t=0,doi=0,truoc=null,doiCuoi=0;const goc=coAnh(w,h,dpr,1),day=goc[0]*goc[1];while(t<giay){const [W,H]=coAnh(w,h,dpr,n.tyLe),c=(ms*W*H/day+them(t))/1000,dt=Math.max(1,Math.ceil(c/q-1e-6))*q;n.them(dt);t+=dt;if(truoc!==null&&W!==truoc){doi++;if(t>giay/2)doiCuoi++;}truoc=W;var cuoi=dt;}return {tl:n.tyLe,dt:cuoi,doi,doiCuoi};}
+test('máy chậm thì hạ nét tới khi mượt, kể cả màn lớn hơn trần điểm ảnh',()=>{for(const [w,h,dpr] of [[1920,1080,1],[1440,900,2],[2560,1440,1],[3840,2160,1],[1366,768,1]]){const r=chay({w,h,dpr,ms:30});assert.ok(r.dt<.018,`${w}×${h}@${dpr}: ${r.dt}`);assert.ok(r.doi<=12,`nhấp nháy ${r.doi} lần`);assert.ok(r.doiCuoi<=2);}});
+test('màn 30 Hz và 50 Hz: máy khỏe thì giữ nét trọn vẹn, không nhấp nháy',()=>{for(const hz of [30,50]){const r=chay({w:1920,h:1080,hz,ms:8});assert.equal(r.tl,1,hz+' Hz');assert.equal(r.doiCuoi,0);}});
+test('chậm một lúc rồi hết thì độ nét trở lại, ở cả 50, 60 và 144 Hz',()=>{for(const hz of [50,60,144]){const r=chay({w:1920,h:1080,hz,ms:5,them:t=>t<12?35:0});assert.ok(r.tl>.98,`${hz} Hz: ${r.tl}`);}});
+test('đủ nhanh từ đầu thì không đụng gì',()=>{for(const hz of [60,120,144])assert.equal(chay({w:1920,h:1080,hz,ms:5}).doi,0);});

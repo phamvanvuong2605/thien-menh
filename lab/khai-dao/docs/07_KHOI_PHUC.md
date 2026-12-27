@@ -13,7 +13,7 @@ Mở `http://127.0.0.1:4180/lab/khai-dao/`. Hoặc nhấp đúp vào `phat-hanh/
 ## Kiểm tra
 
 ```bash
-node --test lab/khai-dao/tests/
+node --test lab/khai-dao/tests/*.test.js
 ```
 
 ```bash
@@ -21,8 +21,24 @@ node lab/khai-dao/tools/e2e.mjs
 ```
 
 ```bash
+node lab/khai-dao/tools/do-thu-thach.mjs
+```
+
+```bash
+node lab/khai-dao/tools/do-nhoi.mjs 24
+```
+
+```bash
+node lab/khai-dao/tools/hanh-trinh-may.mjs 7 23 11
+```
+
+Đóng gói bản một tệp:
+
+```bash
 node lab/khai-dao/tools/goi.mjs
 ```
+
+`node --test lab/khai-dao/tests/` (không có dấu sao) sẽ báo lỗi ở Node 22, đừng dùng.
 
 ## Khi tiếp tục ở phiên mới
 

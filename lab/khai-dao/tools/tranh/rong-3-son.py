@@ -1,6 +1,7 @@
+import os
 import numpy as np,cv2
 from PIL import Image
-D='/tmp/claude-0/s/822811412030/scratchpad/ml/t/'
+D=os.environ['KD_ML']+'/t/'
 R=np.load(D+'R.npy').astype('f4');M=np.load(D+'M.npy').astype('f4')
 # nới khung: thêm bên trái 500, trên 420
 PL,PT=520,440

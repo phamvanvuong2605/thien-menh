@@ -10,7 +10,7 @@ const HOP_LE=/^((nhe|trong)\.(-|thuy|phong|son|anh)\.(dat|khong|ta|vat)|thu\.(-|
 const goc=k=>k.split('.').slice(0,2).join('.');
 const cungChieu=(a,b)=>a===b||!!b&&(a.endsWith('.vat')||b.endsWith('.vat'))&&goc(a)===goc(b);
 export const ongCau={
-  id:'ong-cau',ten:'Người Ngồi Câu',loai:'cuong-gia',
+  id:'ong-cau',ten:'Người Ngồi Câu',loai:'cuong-gia',yen:s=>!s.dau,
   tao:()=>({x:X,y:Y,mat:-1,loai:[],nhich:0,tt:'ngoi',tg:0,cho:0,mau:MAU,xong:false,chop:0,truoc:null,luot:0,vx:0}),
   trungDon(w,s,d){
     if(w.noi!=='nui'||!giao({x0:s.x-44,x1:s.x+44,y0:s.y,y1:s.y+100},d))return false;

@@ -10,7 +10,7 @@ export const KHOI=[
   {id:'tru-3',day:1320,top:[[1370,1650],[1470,1656],[1570,1650]],chan:true},
   {id:'doan-kieu',day:1500,top:[[-420,1800],[-300,1768],[0,1760],[300,1760],[540,1752]],chan:true},
   {id:'van-hai',day:3120,top:[[-640,3330],[-460,3308],[-100,3300],[300,3300],[520,3296]],chan:true},
-  {id:'van-dai',day:3800,top:[[4240,3892],[4330,3902],[4470,3900],[4640,3900],[4720,3890]]} // chỉ ngự kiếm mới tới: cao hơn mọi cột khí, xa hơn mọi cú lướt
+  {id:'van-dai',day:4100,top:[[4240,4192],[4330,4202],[4470,4200],[4640,4200],[4720,4190]]} // chỉ ngự kiếm mới tới: cao hơn mọi cột khí, xa hơn mọi cú lướt
 ];
 export const KE=[
   {id:'bac-1',x0:4110,x1:4390,y:400},{id:'bac-2',x0:4450,x1:4660,y:592},{id:'bac-3',x0:4160,x1:4380,y:784},
@@ -30,7 +30,7 @@ export const GIO=[
   {id:'cot-khe',kieu:'cot',x0:960,x1:1120,y0:1300,y1:1980,vx:0,vy:430}
 ];
 // Bờ của thế giới: đi bộ, đạp vách hay ngự kiếm đều dừng ở đây; ngoài kia không có gì để đứng lên
-export const BIEN={x0:-3480,x1:5170,y1:4420};
+export const BIEN={x0:-3480,x1:5170,y1:4720};
 export const VUNG=[
   {id:'kinh-dam',ten:'Kính Đầm',x0:-3700,x1:-1500,y0:-900,y1:900},
   {id:'am',ten:'Am Vọng Vân',x0:-1500,x1:900,y0:-900,y1:1100},
@@ -40,8 +40,8 @@ export const VUNG=[
   {id:'khe-gio',ten:'Khe Gió',x0:600,x1:2800,y0:1100,y1:1990},
   {id:'doan-kieu',ten:'Đoạn Kiều',x0:-1500,x1:600,y0:1100,y1:2100},
   {id:'vach-may',ten:'Vách Mây',x0:-1500,x1:2800,y0:1990,y1:3000},
-  {id:'van-hai',ten:'Đỉnh Vân Hải',x0:-2000,x1:2800,y0:3000,y1:4600},
-  {id:'van-dai',ten:'Vân Đài',x0:3800,x1:5200,y0:3400,y1:4600}
+  {id:'van-hai',ten:'Đỉnh Vân Hải',x0:-2000,x1:2800,y0:3000,y1:4900},
+  {id:'van-dai',ten:'Vân Đài',x0:3800,x1:5200,y0:3700,y1:4900}
 ];
 // Nơi chốn chạm tới được. Lời khắc là của một người đã leo núi này từ rất lâu, theo thứ tự ông đi.
 export const NOI=[
@@ -57,7 +57,7 @@ export const NOI=[
   {id:'loi-4',loai:'khac',x:1400,y:1652,ten:'Vết khắc cũ',loi:'Tới đây là hết sức.'},
   {id:'loi-5',loai:'khac',x:180,y:1760,ten:'Vết khắc cũ',loi:'Hóa ra câu trước viết hơi sớm.'},
   {id:'loi-6',loai:'khac',x:-420,y:3306,ten:'Vết khắc cuối',loi:'Mai ta nhảy.'},
-  {id:'loi-7',loai:'khac',x:4590,y:3900,ten:'Bàn trà',loi:'Hai cái chén. Một cái còn ấm.'}
+  {id:'loi-7',loai:'khac',x:4590,y:4200,ten:'Bàn trà',loi:'Hai cái chén. Một cái còn ấm.'}
 ];
 export const MOC={am:{x:0,y:70},mom:{x:3900,y:1523},cau:{x:2968,y:1563},dinh:{x:80,y:3300},ho:{x:-1500,y:28}};
 export const vungTai=(x,y)=>VUNG.find(v=>x>=v.x0&&x<v.x1&&y>=v.y0&&y<v.y1)||VUNG[1];

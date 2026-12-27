@@ -2,7 +2,7 @@
 
 Phòng thử thứ hai của Nghịch Thiên. Một thế giới nhỏ vẽ tay, nơi có một kẻ đi trên trời mà gió của nó đủ ép người ta quỳ xuống, và có đường để một ngày đứng lên lưng nó.
 
-Mọi sáng tác ở đây (con rồng, Người Ngồi Câu, tên cảnh giới, câu chữ) là **đề xuất**, chờ chủ dự án duyệt. Phòng thử không nằm trong bản dựng của Thiên Mệnh và không đọc hay ghi bản lưu thật.
+Mọi sáng tác ở đây (con rồng, Người Ngồi Câu, tên cảnh giới, câu chữ) là **đề xuất**, chờ chủ dự án duyệt. Đầu con rồng nắn từ tranh Quy Lão `QL-MASTER-01`, chỉ dùng trong phòng thử cho tới khi chủ dự án đồng ý. Phòng thử không nằm trong bản dựng của Thiên Mệnh và không đọc hay ghi bản lưu thật.
 
 ## Chơi
 
@@ -36,4 +36,4 @@ Trên màn hình cảm ứng có nút tương ứng. Trong **Thiết đặt** c�
 
 ## Hồ sơ
 
-[01 Mục tiêu](docs/01_MUC_TIEU.md) · [02 Kiến trúc](docs/02_KIEN_TRUC.md) · [03 Kế hoạch](docs/03_KE_HOACH.md) · [04 Tiến độ](docs/04_TIEN_DO.md) · [05 Kiểm thử và phản biện](docs/05_KIEM_THU.md) · [06 Đã loại](docs/06_DA_LOAI.md) · [07 Khôi phục phiên](docs/07_KHOI_PHUC.md) · [Báo cáo so với Kính Đầm](docs/08_BAO_CAO.md) · [Nghiên cứu](docs/nghien-cuu/) · [Ảnh](bang-chung/)
+[01 Mục tiêu](docs/01_MUC_TIEU.md) · [02 Kiến trúc](docs/02_KIEN_TRUC.md) · [03 Kế hoạch](docs/03_KE_HOACH.md) · [04 Tiến độ](docs/04_TIEN_DO.md) · [05 Kiểm thử và phản biện](docs/05_KIEM_THU.md) · [06 Đã loại](docs/06_DA_LOAI.md) · [07 Khôi phục phiên](docs/07_KHOI_PHUC.md) · [Báo cáo so với Kính Đầm](docs/08_BAO_CAO.md) · [09 Đường về trò chơi chính](docs/09_DUONG_VE.md) · [Nghiên cứu](docs/nghien-cuu/) · [Ảnh](bang-chung/)

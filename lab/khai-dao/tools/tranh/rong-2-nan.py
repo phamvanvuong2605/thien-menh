@@ -1,6 +1,7 @@
+import os
 import numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFilter
-D='/tmp/claude-0/s/822811412030/scratchpad/ml/t/'
+D=os.environ['KD_ML']+'/t/'
 im=np.asarray(Image.open(D+'dau4.png').convert('RGB')).astype('f4')/255;m=np.asarray(Image.open(D+'dau4m.png')).astype('f4')/255
 H,W=im.shape[:2];yy,xx=np.mgrid[0:H,0:W].astype('f4')
 sm=lambda a,b,v:(lambda t:t*t*(3-2*t))(np.clip((v-a)/(b-a),0,1))

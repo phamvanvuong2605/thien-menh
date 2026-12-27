@@ -1,3 +1,4 @@
+import {THU_THACH} from '../game/thu-thach/index.js';
 // Toàn bộ chữ người chơi đọc trong lúc đi. Giữ ngắn; nói điều đang có, không dạy đời.
 export const TEN_VUNG={'kinh-dam':'Kính Đầm',am:'Am Vọng Vân','rung-suong':'Rừng Sương','chan-thac':'Chân Thác','mom-vong':'Mỏm Vọng','khe-gio':'Khe Gió','doan-kieu':'Đoạn Kiều','vach-may':'Vách Mây','van-hai':'Đỉnh Vân Hải','van-dai':'Vân Đài'};
 export const PHU_VUNG={'kinh-dam':'Mặt nước không soi đúng những gì ở trên nó.',am:'Trời vừa sáng.','rung-suong':'Trong sương có thứ gì đi cùng.','chan-thac':'Phía trên còn cao.','mom-vong':'Từ đây nhìn thấy gần hết thung lũng.','khe-gio':'Gió thổi rồi nghỉ, thổi rồi nghỉ.','doan-kieu':'Cầu gãy đã lâu.','vach-may':'Khí bốc lên từ dưới sâu.','van-hai':'Hết núi. Còn mây.','van-dai':'Đèn còn sáng.'};
@@ -8,7 +9,7 @@ export const CANH_CHU=[null,
 export const NGO_CHU={thuy:'Ngộ ra Thủy',phong:'Ngộ ra Phong',son:'Ngộ ra Sơn',anh:'Ngộ ra Ảnh'};
 export const NGO_HOI={thuy:'Đỡ những đòn thật nặng, đúng lúc.',phong:'Có một khe núi thở theo nhịp.',son:'Có một cơn gió không ai đứng vững được.',anh:'Có một sinh linh mà bóng đi trước hình.'};
 // Chỉ dẫn hiện đúng lúc cần và tự biến mất khi đã làm được. {phím, chạm, tay cầm}
-const yen=w=>!w.thach['co-anh'].dau&&!w.thach['ong-cau'].dau&&['an','ngoi','di','nhuong'].includes(w.thach.soi.tt)&&w.noi==='nui';
+const yen=w=>w.noi==='nui'&&THU_THACH.every(m=>!m.yen||m.yen(w.thach[m.id])); // không thử thách nào đang giao chiến
 export const DAY=[
   {id:'di',khi:w=>w.t>1.2&&w.h.tt!=='quy'&&!w.lanDau['vung-rung-suong'],xong:(w,s)=>s.di>260,chu:{phim:'← → để đi',cham:'Kéo cần trái để đi',tay:'Cần trái để đi'}},
   {id:'nhay',khi:w=>!w.lanDau['rong-mom']&&w.h.x>3880&&w.h.y<420&&w.vung==='chan-thac',xong:w=>w.h.y>560,chu:{phim:'↑ để nhảy. Chạm tới mép đá thì tự bám lên.',cham:'Nhảy. Chạm tới mép đá thì tự bám lên.',tay:'A để nhảy. Chạm tới mép đá thì tự bám lên.'}},
@@ -29,6 +30,7 @@ export const KE={
   'mat-non':()=>'Gió lấy mất cái nón.',
   'dung-vung':()=>'Lần này không quỳ.',
   'nhay-som':()=>'Nó bay ngay dưới chân. Nhưng nhảy bây giờ thì chỉ là rơi.',
+  'hut-hoi':(e,s)=>s.hut++%6===0?'Né dồn dập quá, hụt hơi rồi. Chậm lại một nhịp thì mới lách được.':null,
   'soi-chai':(e,s)=>s.chai++%14===5?'Lông nó dày quá. Lúc nó còn vững chân thì chém chẳng thấm.':null,
   'rong-tan':(e,s)=>e.kieu==='mom'&&e.canh===0&&!s.runChan?(s.runChan=1,'Chân còn run. Trong núi có những chỗ đất biết thở, nghe nói ngồi ở đó thì khác đi.'):null,
   'tinh-lai':(e,s)=>s.tinh++%3===0?'Tỉnh lại. Trà vẫn còn ấm.':null,

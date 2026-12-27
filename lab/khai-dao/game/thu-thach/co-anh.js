@@ -5,7 +5,7 @@ export const DON={mo:{mo:.16,ra:.10,hoi:.46,phi:1.5},quet:{mo:.18,ra:.16,hoi:.50
 const doi=(o,tt)=>{o.tt=tt;o.tg=0;};
 export const lechCua=s=>[.62,.54,.60][s.pha];
 export const coAnh={
-  id:'co-anh',ten:'Cô Ảnh',loai:'linh',
+  id:'co-anh',ten:'Cô Ảnh',loai:'linh',yen:s=>!s.dau,
   tao:()=>({x:-2560,y:NEN,mat:1,mau:MAU,tt:'dung',tg:0,pha:0,cho:1.6,dau:false,thang:false,ke:[],anh:{x:-2560,y:NEN,mat:1,tt:'dung',tg:0},chop:0,mo:0,lan:0,than:0}),
   trungDon(w,s,d){
     if(w.noi!=='nui'||s.tt==='cui'||!giao({x0:s.x-46,x1:s.x+46,y0:s.y,y1:s.y+150},d))return false;

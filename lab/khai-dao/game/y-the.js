@@ -14,8 +14,8 @@ const vat=(w,o)=>{w.vat.push({t:0,id:++w.dem,...o});return w.vat[w.vat.length-1]
 export const BANG={
   'nhe.thuy':{ten:'Liên Ba',phi:.5,ta:'Nhát chém đẩy đi một con sóng, bò theo mặt đất và leo cả dốc.',
     cham(w,h){vat(w,{loai:'song',x:h.x+h.mat*60,y:h.y,vx:h.mat*560,song:1,dmg:1,mat:h.mat});}},
-  'trong.thuy':{ten:'Triều Dâng',phi:1,ta:'Dựng một cột nước ngay dưới chân: hất địch lên và nâng cả mình theo.',
-    cham(w,h){vat(w,{loai:'cot-nuoc',x:h.x+h.mat*46,y:h.y,song:.55,dmg:2});h.vy=1080;h.dat=false;h.nhayHai=true;}},
+  'trong.thuy':{ten:'Triều Dâng',phi:1,ta:'Dựng một cột nước ngay dưới chân: hất địch lên và nâng cả mình theo, mỗi lần rời đất một lần.',
+    cham(w,h){vat(w,{loai:'cot-nuoc',x:h.x+h.mat*46,y:h.y,song:.55,dmg:2});if(!h.trieu){h.vy=1080;h.dat=false;h.nhayHai=true;h.trieu=true;}else h.vy=Math.max(h.vy,240);}},
   'thu.thuy':{ten:'Tá Lực',phi:0,ta:'Lực đỡ được không mất đi. Nhát chém kế tiếp trả lại nguyên vẹn.',
     do(w,h,d){h.ta=kep(h.ta+(d.nang?2:1),0,3);w.bao('ta-luc',{x:h.x,y:h.y,n:h.ta});}},
   'bo.thuy':{ten:'Đạp Thủy',phi:.5,ta:'Lướt dài hơn, và mặt nước đỡ được bàn chân.',

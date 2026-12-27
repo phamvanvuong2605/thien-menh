@@ -1,9 +1,10 @@
-import sys;sys.path.insert(0,'/tmp/claude-0/s/822811412030/scratchpad/ml')
+import os
+import sys;sys.path.insert(0,os.environ['KD_ML'])
 from net import *;import onnxruntime as ort,cv2,glob
-A='/tmp/claude-0/s/822811412030/scratchpad/art/'
+A=os.environ['KD_TRANH']+'/'
 im=Image.open(glob.glob(A+'*QL-MASTER-01.png')[0]).convert('RGB').crop((860,10,1340,450))
 up=phong(im,'realesrgan-x4plus',4,128,10);up.save(A+'../ml/t/dau4.png')
-s=ort.InferenceSession('/tmp/claude-0/s/822811412030/scratchpad/ml/dl/isnet.onnx');i=s.get_inputs()[0]
+s=ort.InferenceSession(os.environ['KD_ML']+'/dl/isnet.onnx');i=s.get_inputs()[0]
 x=np.asarray(up.resize((1024,1024),Image.LANCZOS)).astype('f4')/255-.5;r=s.run(None,{i.name:x.transpose(2,0,1)[None]})[0][0][0];r=(r-r.min())/np.ptp(r);m=Image.fromarray((r*255).astype('u1')).resize(up.size,Image.BICUBIC);m.save(A+'../ml/t/dau4m.png')
 from PIL import ImageDraw
 v=up.convert('RGB').copy();d=ImageDraw.Draw(v)

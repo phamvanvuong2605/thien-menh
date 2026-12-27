@@ -37,7 +37,8 @@ function batLao(w,h,inp){
   if(!h.dat){if(w.canh<1)return;if(!co){if(h.khi<1)return;h.khi-=1;}}
   if(co)h.khi-=c.phi;
   const hx=(inp.phai?1:0)-(inp.trai?1:0);if(hx)h.mat=hx;
-  h.lao={dx:h.mat,dy:0,con:.25,tu:0,v:660,y:co?w.the.bo:null};h.laoCho=.42;h.don=null;h.thuLa=false;h.vy=0;
+  // Né tới lần thứ ba dồn dập thì chỉ còn là chạy, không lách được đòn; lách được một đòn thật thì lấy lại hơi
+  h.met=(h.met||0)+1;h.lao={dx:h.mat,dy:0,con:.25,tu:0,v:660,y:co?w.the.bo:null,hut:h.met>2.3};h.laoCho=.42;h.don=null;h.thuLa=false;h.vy=0;
   if(co&&c.lao)c.lao(w,h,inp);h.lao.dai=h.lao.con;doi(h,'lao');w.bao('lao',{x:h.x,y:h.y,mat:h.mat,dx:h.lao.dx,dy:h.lao.dy,yt:h.lao.y});
 }
 // Mọi vết thương đều đi qua đây. nheTay là lựa chọn dễ chịu hơn của người chơi: đau một nửa, không đổi gì khác
@@ -45,11 +46,11 @@ export function thuong(w,n){const d=n*(w.nheTay?.5:1);w.h.mau-=d;return d;}
 // Đòn của thế giới lên người chơi. Trả về: 'ne' | 'dung-luc' | 'do' | 'trung' | null
 export function danhNguoi(w,d){
   const h=w.h;if(h.mienDon>0||h.tt==='nga'||w.canhPhim)return null;if(!giao(than(h),d))return null;
-  if(h.lao){if(h.lao.pha){if(h.lao.da!==d.nguon){h.lao.da=d.nguon;d.vaVao?.(1.5);w.bao('huc',{x:h.x,y:h.y});}return 'ne';}if(h.lao.tu<h.lao.dai*.86){if(!h.lao.ne){h.lao.ne=true;w.ghi('ne');w.bao('ne',{x:h.x,y:h.y});}return 'ne';}}
+  if(h.lao){if(h.lao.pha){if(h.lao.da!==d.nguon){h.lao.da=d.nguon;d.vaVao?.(1.5);w.bao('huc',{x:h.x,y:h.y});}return 'ne';}if(h.lao.hut)w.bao('hut-hoi',{x:h.x,y:h.y});else if(h.lao.tu<h.lao.dai*.86){if(!h.lao.ne){h.lao.ne=true;h.met=Math.max(0,h.met-1);h.mienDon=.28;w.ghi('ne');w.bao('ne',{x:h.x,y:h.y});}return 'ne';}}
   const mat=d.x===undefined||dau(d.x-h.x)===h.mat||Math.abs(d.x-h.x)<14;
   if(h.thuLa&&mat){
     const c=chieu('thu',w.the.thu),co=w.canh>=1&&c;
-    if(w.t-h.thuTu<(w.nheTay?.25:.17)){h.khi=Math.min(h.khiMax,h.khi+1);h.mienDon=.25;w.ghi('do-dung');w.bao('do-dung',{x:h.x+h.mat*40,y:h.y+64,mat:h.mat,nguon:d.nguon});d.bat?.();if(co){c.do?.(w,h,d);if(c.dungLuc&&h.khi>=c.phi)c.dungLuc(w,h,d);}w.sauDo?.(d);return 'dung-luc';}
+    if(w.t-h.thuTu<(w.nheTay?.27:.20)){h.khi=Math.min(h.khiMax,h.khi+1);h.mienDon=.25;w.ghi('do-dung');w.bao('do-dung',{x:h.x+h.mat*40,y:h.y+64,mat:h.mat,nguon:d.nguon});d.bat?.();if(co){c.do?.(w,h,d);if(c.dungLuc&&h.khi>=c.phi)c.dungLuc(w,h,d);}w.sauDo?.(d);return 'dung-luc';}
     h.mienDon=.22;if(co)c.do?.(w,h,d);
     if(h.vung&&h.khi>=(d.nang?1:.5)){h.khi-=d.nang?1:.5;w.bao('do',{x:h.x+h.mat*40,y:h.y+60,vung:true});return 'do';}
     const phi=d.phi??(d.nang?1.5:.75);if(h.khi>=phi){h.khi-=phi;h.vx=-h.mat*(d.nang?420:240);w.bao('do',{x:h.x+h.mat*40,y:h.y+60,nang:d.nang});return 'do';}
@@ -63,7 +64,7 @@ export function danhNguoi(w,d){
 }
 export function buocNguoi(w,inp,dt){
   const h=w.h,tr=w.truoc,dh=w.dh,vua=k=>inp[k]&&!tr[k];
-  for(const k of ['laoCho','mienDon','treo','dapNuoc','coyote','demNhay','demNhe','demTrong','demBo','noiHan'])h[k]=Math.max(0,h[k]-dt);
+  for(const k of ['laoCho','mienDon','treo','dapNuoc','coyote','demNhay','demNhe','demTrong','demBo','noiHan'])h[k]=Math.max(0,h[k]-dt);h.met=Math.max(0,(h.met||0)-dt*.9);
   if(h.tran&&!h.don)h.tran=null; // nhát Trấn Sơn bị ngắt giữa chừng thì cú rơi cũng hết
   if(h.noiHan<=0)h.noi=0;h.tg+=dt;h.vung=false;h.dong=null;
   if(h.neo){h.neo.con-=dt;if(h.neo.con<=0)h.neo=null;}
@@ -113,16 +114,17 @@ export function buocNguoi(w,inp,dt){
     else{if(!h.don.xong&&h.tg>=b.mo){raDon(w,h);if(h.dat)h.vx=h.mat*(hx===h.mat?b.buoc*1.7:b.buoc);}if(h.tg>b.mo+b.ra+b.thu){h.don=null;doi(h,h.dat?'dung':'roi');}}
   }
   // Nhảy: đất → đạp vách → đạp khí
-  if(h.demNhay>0&&!khoa&&!cung(h)&&!h.bam&&!ngoi&&!h.tran){
+  const nang=h.don&&h.dat&&h.don.loai==='trong'&&h.don.xong&&h.tg<h.don.b.mo+h.don.b.ra+h.don.b.thu*.6; // vung nặng xong phải thu tay đã rồi mới bật lên được
+  if(h.demNhay>0&&!khoa&&!cung(h)&&!h.bam&&!ngoi&&!h.tran&&!nang){
     if((h.dat||h.coyote>0)&&!(inp.xuong&&h.sauSan?.ke)){h.vy=NHAY;h.dat=false;h.coyote=0;h.demNhay=0;h.lao=null;if(h.don?.xong)h.don=null;h.nhayHai=w.canh>=1;h.vx+=gio.x*.12;doi(h,h.don?'danh':'nhay');w.bao('nhay',{x:h.x,y:h.y});}
     else if(h.dat&&inp.xuong&&h.sauSan?.ke){h.y-=10;h.dat=false;h.boKe=.2;h.demNhay=0;h.vy=-60;doi(h,'roi');}
-    else if(h.vach&&w.canh>=1){h.vy=NHAY*.95;h.vx=-h.vach*400;h.mat=-h.vach;h.vach=0;h.demNhay=0;h.nhayHai=true;h.khoaVach=.14;doi(h,'nhay');w.bao('dap-vach',{x:h.x,y:h.y,mat:h.mat});}
+    else if(h.vach&&w.canh>=1){h.vy=NHAY*.95;h.vx=-h.vach*400;h.mat=-h.vach;h.vach=0;h.demNhay=0;h.nhayHai=true;h.trieu=false;h.khoaVach=.14;doi(h,'nhay');w.bao('dap-vach',{x:h.x,y:h.y,mat:h.mat});}
     else if(w.canh>=1&&h.nhayHai&&h.khi>=.75){h.khi-=.75;h.vy=NHAY*.93;h.nhayHai=false;h.demNhay=0;if(h.don?.xong)h.don=null;if(hx)h.mat=hx;doi(h,h.don?'danh':'nhay');w.bao('dap-khi',{x:h.x,y:h.y});}
   }
   h.boKe=Math.max(0,(h.boKe||0)-dt);h.khoaVach=Math.max(0,(h.khoaVach||0)-dt);
   if(!inp.nhay&&h.vy>330&&h.tt==='nhay'&&!h.dat)h.vy=toi(h.vy,330,5200*dt);
   // Bám mép đá
-  if(h.bam){const b=h.bam;b.t+=dt;const k=kep(b.t/.3,0,1);h.x=b.x0+(b.x-b.x0)*Math.max(0,k*1.6-.6);h.y=b.y0+(b.y-b.y0)*Math.min(1,k*1.35);if(k>=1){h.x=b.x;h.y=b.y;h.bam=null;h.dat=true;h.vx=h.vy=0;doi(h,'dung');}return;}
+  if(h.bam){const b=h.bam;b.t+=dt;const k=kep(b.t/.3,0,1);h.x=b.x0+(b.x-b.x0)*Math.max(0,k*1.6-.6);h.y=b.y0+(b.y-b.y0)*Math.min(1,k*1.35);if(k>=1){h.x=b.x;h.y=b.y;h.bam=null;h.dat=true;h.trieu=false;h.vx=h.vy=0;doi(h,'dung');}return;}
   // Vận tốc ngang
   let vMax=CHAY*(h.thuLa?.38:1)*(h.uot?.72:1);
   const luot=!h.dat&&!khoa&&!cung(h)&&!h.lao&&!h.don&&(h.tt==='luot'||h.vy<=Math.max(60,gio.y*.95))&&(w.canh>=2&&inp.nhay&&(h.tt==='luot'||h.tg>.05)||h.dong==='nghenh');
@@ -147,7 +149,7 @@ export function buocNguoi(w,inp,dt){
 }
 // Ngự kiếm: đi được mọi hướng. Đáp xuống bằng cách giữ xuống khi chạm đất.
 function bay(w,h,inp,hx,gio,dt){
-  const hy=(inp.len||inp.nhay?1:0)-(inp.xuong?1:0),l=Math.hypot(hx,hy)||1,v=inp.bo?980:640,g=.35;h.khi=Math.min(h.khiMax,h.khi+dt*.5);h.tt='ngu';h.nhayHai=true;
+  const hy=(inp.len||inp.nhay?1:0)-(inp.xuong?1:0),l=Math.hypot(hx,hy)||1,v=inp.bo?980:640,g=.35;h.khi=Math.min(h.khiMax,h.khi+dt*.5);h.tt='ngu';h.nhayHai=true;h.trieu=false;
   h.vx=toi(h.vx,(w.canhPhim?0:hx/l*v)+gio.x*g,1500*dt);h.vy=toi(h.vy,(w.canhPhim?0:hy/l*v)+gio.y*g,1500*dt);if(hx)h.mat=hx;
   const n=Math.max(1,Math.ceil(Math.max(Math.abs(h.vx),Math.abs(h.vy))*dt/9)),d=dt/n;
   for(let i=0;i<n;i++){
@@ -170,7 +172,7 @@ function dichChuyen(w,h,inp,hx,dt){
       if(h.vy<=0){
         const s=dh.san(h.x,y0,8,y0-y1+1,h.boKe>0);let mat=s?.y??-1e9;
         const nuoc=h.dapNuoc>0?w.matNuoc(h.x):null;if(nuoc!==null&&y0>=nuoc-2&&y1<=nuoc&&nuoc>mat){h.y=nuoc;h.dat=true;h.vy=0;h.sauSan={y:nuoc,nuoc:true};chamDat(w,h);h.dat=false;h.coyote=.1;continue;}
-        if(s&&y1<=mat){const roi=-h.vy;h.y=mat;h.dat=true;h.sauSan=s;h.vy=0;h.nhayHai=w.canh>=1;h.vach=0;w.bao('cham-dat',{x:h.x,y:h.y,roi});chamDat(w,h);}
+        if(s&&y1<=mat){const roi=-h.vy;h.y=mat;h.dat=true;h.trieu=false;h.sauSan=s;h.vy=0;h.nhayHai=w.canh>=1;h.vach=0;w.bao('cham-dat',{x:h.x,y:h.y,roi});chamDat(w,h);}
         else h.y=y1;
       }else{const t=dh.vuong(h.x,y1,6);if(t&&t.khoi.day>y0+CAO*.5&&t.khoi.day<=y1+CAO+2){h.vy=0;}else h.y=y1;}
     }

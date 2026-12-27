@@ -1,7 +1,8 @@
 # phóng nét bằng Real-ESRGAN (ncnn, CPU) theo ô có đệm
+import os
 import ncnn,numpy as np,time
 from PIL import Image
-D='/tmp/claude-0/s/822811412030/scratchpad/ml/x/esr/models/'
+D=os.environ['KD_ML']+'/x/esr/models/'
 _c={}
 def net(name):
     if name not in _c:

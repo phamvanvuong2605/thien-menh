@@ -38,7 +38,7 @@ export const rong={
   gio(w,s,x,y,g){
     if(w.noi!=='nui')return;const m=manhRong(s);if(m<=.01)return;
     const k=y>CAO_GIO?1:.42*kep((y+400)/900,.35,1);g.ap+=m*k;const song=.8+.2*Math.sin(s.t*2.3);
-    g.x+=(y>CAO_GIO?300:130)*m*song;if(w.canh>=2&&y>CAO_GIO)g.y+=230*m;
+    g.x+=(y>CAO_GIO?300:130)*m*song;if(w.canh>=2&&y>CAO_GIO)g.y+=230*m*(1-kep((y-2500)/500,0,1)); // nó bay ngang tầm Mỏm Vọng: lên quá tầm ấy thì không còn gì nâng
   },
   nhip(w,s){
     if(w.canh!==1||w.h.y<CAO_GIO||s.gd!=='qua'&&!(s.gd==='bao'&&s.t>s.baoDai-1.5))return null;
