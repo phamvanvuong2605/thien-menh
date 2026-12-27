@@ -1,0 +1,5 @@
+
+> thien-menh@0.4.1 test:smoke
+> node tools/browser-smoke.mjs
+
+Browser Smoke PASS (Chrome/156.0.8078.79) · M0 (1366x768, 390x844, 375x667, 320x720), M1 Vòng Ngọn Đèn (1920x1080, 1366x768) & M1.5 Ghi giờ (1920x1080, cổng 4176) đều đạt (0 lỗi).

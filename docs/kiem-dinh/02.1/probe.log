@@ -1,0 +1,30 @@
+Đọc sách từ ngày 30/12/2026 mỗi ngày  hạn 16h Đọc sách mỗi ngày từ ngày 30/12/2026 hạn 16:00 [ [ 'due', '', '2026-12-30' ], [ 'start', '2026-12-30', '' ] ]
+error Đọc sách từ ngày 30/12/2026 mỗi ngày  hạn mai 17h Kiểm tra tên, lịch, kiểu hoàn thành và chỉ tiêu của mục tiêu.
+Đọc sách từ ngày 30/12/2026 mỗi ngày  trước 04:00 Đọc sách mỗi ngày từ ngày 30/12/2026 hạn 04:00 [ [ 'due', '', '2026-12-30' ], [ 'start', '2026-12-30', '' ] ]
+Đọc sách từ ngày 30/12/2026 mỗi ngày buổi sáng hạn 16h Đọc sách buổi sáng mỗi ngày từ ngày 30/12/2026 hạn 16:00 [ [ 'due', '', '2026-12-30' ], [ 'start', '2026-12-30', '' ] ]
+error Đọc sách từ ngày 30/12/2026 mỗi ngày buổi sáng hạn mai 17h Kiểm tra tên, lịch, kiểu hoàn thành và chỉ tiêu của mục tiêu.
+Đọc sách từ ngày 30/12/2026 mỗi ngày buổi sáng trước 04:00 Đọc sách buổi sáng mỗi ngày từ ngày 30/12/2026 hạn 04:00 [ [ 'due', '', '2026-12-30' ], [ 'start', '2026-12-30', '' ] ]
+Đọc sách từ ngày 30/12/2026 mỗi ngày sau 05:00 hạn 16h Đọc sách sau 05:00 mỗi ngày từ ngày 30/12/2026 hạn 16:00 [ [ 'due', '', '2026-12-30' ], [ 'start', '2026-12-30', '' ] ]
+error Đọc sách từ ngày 30/12/2026 mỗi ngày sau 05:00 hạn mai 17h Kiểm tra tên, lịch, kiểu hoàn thành và chỉ tiêu của mục tiêu.
+Đọc sách từ ngày 30/12/2026 mỗi ngày sau 05:00 trước 04:00 Đọc sách sau 05:00 mỗi ngày từ ngày 30/12/2026 hạn 04:00 [ [ 'due', '', '2026-12-30' ], [ 'start', '2026-12-30', '' ] ]
+error Đọc sách từ ngày 30/12/2026 mỗi ngày lúc 05:15 hạn mai 17h Kiểm tra tên, lịch, kiểu hoàn thành và chỉ tiêu của mục tiêu.
+error Đọc sách từ ngày 30/12/2026 mỗi ngày lúc 12:30 hạn mai 17h Kiểm tra tên, lịch, kiểu hoàn thành và chỉ tiêu của mục tiêu.
+error Đọc sách từ ngày 30/12/2026 mỗi ngày từ 9h đến 10h hạn mai 17h Kiểm tra tên, lịch, kiểu hoàn thành và chỉ tiêu của mục tiêu.
+error Đọc sách từ ngày 30/12/2026 mỗi ngày sau 30 phút hạn mai 17h Kiểm tra tên, lịch, kiểu hoàn thành và chỉ tiêu của mục tiêu.
+{ total: 336, n: 14 }
+paused Mon Dec 28 2026 12:10:00 GMT+0700 (Indochina Time) null [ [ 730, 760 ], [ 760, 780 ] ] running
+paused Mon Dec 28 2026 12:56:00 GMT+0700 (Indochina Time) null [ [ 780, 810 ], [ 810, 830 ] ] running
+open/save Đọc sách mỗi ngày từ ngày 30/12/2026 hạn 16:00
+2026-12-30  [ [ 960, false ] ]
+2026-12-30 2026-12-30 [ [ null, true ] ]
+Gửi hồ sơ lúc 15h 30p hạn 14h 2026-12-28 { day: '2026-12-28', at: 900, by: 840, from: null, rank: null } [ [ 900, 930 ] ] [] [ 720, 780 ]
+Họp từ 11h30 đến 12h30  { day: '2026-12-28', at: 690, by: null, from: null, rank: null } [ [ 690, 750 ] ] [] [ 720, 780 ]
+Viết bài 30p trước 12h30 2026-12-28 { day: '2026-12-28', at: null, by: 750, from: null, rank: null } [ [ 780, 810 ] ] [
+  {
+    id: '1515db42-f7ed-44e5-9a24-06e4bb7e1291',
+    need: 30,
+    limit: 750,
+    have: 10
+  }
+] [ 720, 780 ]
+Mai nộp báo cáo hạn hôm nay 17h 2026-12-28 { day: '2026-12-28', at: null, by: 1020, from: null, rank: null } [ [ 780, 810 ] ] [] [ 720, 780 ]

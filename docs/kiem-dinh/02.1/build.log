@@ -1,0 +1,5 @@
+
+> thien-menh@0.4.1 check:build
+> node tools/check-build.js
+
+Đã kiểm tra 152 đường dẫn tham chiếu và xác minh nội dung 339 tệp khớp 100% nguồn ↔ dist.

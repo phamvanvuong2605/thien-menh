@@ -1,0 +1,66 @@
+✔ Bảy ngày qua giao thừa, tải lại, hoàn tác và bấm Xong hai lần vẫn chỉ có một thưởng mỗi kỳ (271.202711ms)
+✔ Trao đổi bản lưu v2 hai chiều với mã main 8b89d65, ghi tiếp ở cả hai bản (96.161299ms)
+✔ Chuyển năm và ngày nhuận giữ mốc sớm nhất, không biến thành thời lượng (205.441984ms)
+✖ Hạn giờ theo ngày làm, hạn ghi rõ ngày giữ riêng với giờ bắt đầu (7.081226ms)
+✔ Mở sửa giữ hạn lịch lặp, nhiều thứ trong tuần và thời lượng dài (36.255104ms)
+✔ Hẹn sau 30 phút vào ngày chuyển giờ mùa hè dùng thời gian trôi thực (1.815327ms)
+✔ Muộn nhất phải đủ chỗ thật, không ghép mẩu 15 phút vào việc 45 phút (171.878487ms)
+✔ Cùng hạn, đổi thứ tự khi việc dài cần khoảng liền trước cuộc họp (5.9967ms)
+✔ Hạn không kịp phải trừ giờ đã dành cho việc khác và không tính sau giờ khép (12.232131ms)
+✔ Bấm Bắt đầu không biến hẹn cố định thành việc chia nhỏ hay xoá cảnh báo trùng (12.724154ms)
+✔ Cảnh báo trùng ngay khi gõ hẹn ngày mai, không gắn nhầm sang hôm nay (38.49782ms)
+✔ Đổi ngày, đồng hồ thói quen hôm qua không trừ vào định mức hôm nay (1.877731ms)
+✔ Ngày có cuộc hẹn trùng không phải ngày còn chỗ cho hẹn được dời (2.014608ms)
+✔ Khép ngày còn công việc lặp không được báo hết toàn bộ việc chưa có chỗ (1.554053ms)
+✔ Giờ bắt đầu làm tròn không làm hạn chưa tới thành quá hạn (0.991885ms)
+✔ Hạn sáng sớm mai chưa trôi qua, không gợi ý dời vào khung không đủ sớm (1.131906ms)
+✔ Hoàn tác cả lô không được xóa sửa đổi ở tab khác, cả khi chỉ đổi giờ (139.648552ms)
+✔ Chặn xóa nhanh khi đang tập trung hoặc đã có phiếu tập trung (3.974041ms)
+✔ Giao thừa không tự hoàn thành lượt mới hoặc trừ thời gian nhầm kỳ (3.681259ms)
+✔ Không âm thầm cắt danh sách hoặc tên, không nhận ngày vô hiệu (101.681667ms)
+✔ Đề xuất dời việc phải còn khớp chính xác khi ghi, kể cả khi tab khác thêm việc (29.226613ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 20
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 963.056693
+
+✖ failing tests:
+
+test at ../HT021/original/tests/review-parser.test.js:22:1
+✖ Hạn giờ theo ngày làm, hạn ghi rõ ngày giữ riêng với giờ bắt đầu (7.081226ms)
+  AssertionError [ERR_ASSERTION]: Mai trả tiền hạn 17h → Trả tiền ngày 1/1/2027 hạn 17:00 1/1/2027
+  + actual - expected
+
+    {
+  +   alt: null,
+  -   alt: {
+  -     set: {
+  -       day: '2026-12-31'
+  -     },
+  -     text: 'Làm được từ hôm nay'
+  -   },
+      at: null,
+      by: 1020,
+      day: '2027-01-01',
+      dayGuess: false,
+      doubt: [],
+
+      at check (./original/tests/review-parser.test.js:11:10)
+      at TestContext.<anonymous> (./original/tests/review-parser.test.js:23:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { title: 'Trả tiền', day: '2027-01-01', at: null, minutes: 0, from: null, part: null, due: '2027-01-01', by: 1020, period: 'once', weekdays: [], repeatEvery: 1, start: '', priority: 'Vừa', alt: null, dayGuess: false, doubt: [] },
+    expected: { title: 'Trả tiền', day: '2027-01-01', at: null, minutes: 0, from: null, part: null, due: '2027-01-01', by: 1020, period: 'once', weekdays: [], repeatEvery: 1, start: '', priority: 'Vừa', alt: { set: [Object], text: 'Làm được từ hôm nay' }, dayGuess: false, doubt: [] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,6 @@
+Đọc sách từ ngày 30/12/2026 mỗi ngày hạn 16h { start: '2026-12-30', due: '', scheduledToday: false }
+Đọc sách mỗi ngày từ ngày 30/12/2026 hạn 16h { start: '', due: '2026-12-30', scheduledToday: true }
+paused at noon paused null
+PASS 3 focus grants 180 seconds, including 120 on A, no rest credit, stale guard blocked
+foreign tick -1s running -> review owner  elapsed 60000
+Quota exhausted: active save intact, morning copy present? false
