@@ -3,7 +3,7 @@
 import {taoCoi,buoc,trong,laySu,datY,capNhatKhi,DT} from '../game/loi.js';
 export {DT,datY};
 export function dung({seed=7,canh=0,x=0,tu=900,cao=null,huyet=[],ngo=[],the={},rong=1e9,mat=1,khi=null}={}){
-  const w=taoCoi({seed});w.canh=canh;w.huyet=[...huyet];w.y=[...ngo];for(const k in the)datY(w,k,the[k]);capNhatKhi(w);w.lanDau['rong-mom']=true;w.thach.rong.cho=rong;
+  const w=taoCoi({seed});w.canh=canh;w.huyet=[...huyet];w.y=[...ngo];for(const k in the)datY(w,k,the[k]);capNhatKhi(w);for(const k of ['','-1','-2','-3'])w.lanDau['rong-mom'+k]=true;w.thach.rong.cho=rong;
   const s=w.dh.san(x,tu,60,4000,false);Object.assign(w.h,{x,y:cao??s.y,mat,khi:khi??w.h.khiMax,non:canh<1,dat:cao===null});if(!w.h.dat)w.h.tt='roi';else buoc(w,trong());laySu(w);return w;
 }
 // Giữ các phím trong `giay`, trả về mọi sự kiện xảy ra

@@ -41,9 +41,12 @@ export const ongCau={
     if(s.tt==='cuoi'&&s.tg>4){doi(s,'ve');}
     if(s.tt==='ve'){s.vx=toi(s.vx,kep((X-s.x)*3,-160,160),600*dt);s.x+=s.vx*dt;if(Math.abs(s.x-X)<6){s.x=X;s.mat=-1;doi(s,'ngoi');}}
   },
+  khatVong:{ten:'Người Ngồi Câu',x:X,y:Y+137,thay:w=>!!w.lanDau['gap-cau'],xong:w=>w.thach['ong-cau'].xong,goi:w=>!!w.lanDau['gap-cau'],cau:'Ông không đỡ. Ông chỉ không ở đó.',sau:'Ông đã đứng dậy, và đã cười.',
+    chan:w=>({id:'ong-cau',x:X,y:Y,chu:w.thach['ong-cau'].nhich?'Điều ông đã thấy rồi thì không làm ông nhúc nhích nữa. Phải là điều chưa từng đưa ra.':'Thử chạm vào ông một lần. Chỉ một lần thôi.',viec:'Đưa cho Người Ngồi Câu một điều ông chưa từng thấy.'})},
+  chuyen:{'cau-nhich':'Người Ngồi Câu nhúc nhích.','cau-dung':'Người Ngồi Câu đứng dậy.','thang-cau':'Người Ngồi Câu cười.'},
   lamLai(w,s){if(s.dau){s.dau=false;s.nghiTran=true;}s.x=X;s.mat=-1;s.mau=MAU;doi(s,'ngoi');},
   luu:s=>({loai:s.loai,nhich:s.nhich,xong:s.xong}),
-  nap(s,o){s.loai=Array.isArray(o.loai)?[...new Set(o.loai.filter(k=>typeof k==='string'&&HOP_LE.test(k)))]:[];s.nhich=s.loai.length;s.xong=!!o.xong;},vong:()=>({x:X,y:Y+60})
+  nap(s,o){s.loai=Array.isArray(o.loai)?[...new Set(o.loai.filter(k=>typeof k==='string'&&HOP_LE.test(k)))]:[];s.nhich=s.loai.length;s.xong=!!o.xong;}
 };
 function them(w,s,k){if(s.loai.includes(k))return;s.loai.push(k);s.nhich=s.loai.length;w.ghi('cau-moi');w.bao('cau-nhich',{n:s.nhich,chieu:k});if(s.nhich===1)w.kySu('cau-nhich');}
 function daiChien(w,s,dt,h,gan){

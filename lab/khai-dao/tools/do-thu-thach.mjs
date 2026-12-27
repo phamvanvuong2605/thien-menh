@@ -4,7 +4,7 @@ import {NguoiMay,manhRong} from './nguoi-may.mjs';
 import {dauSoi,dauCoAnh,moiCau,dauCau,cuoiRong} from './tac-tu.mjs';
 import {datY,capNhatKhi} from '../game/loi.js';
 function dung(seed,{canh=0,x,y,huyet=[],ngo=[],the={},rong=1e9,tre,tay}){
-  const m=new NguoiMay({seed,tre,tay}),w=m.w;w.lanDau['rong-mom']=true;w.canh=canh;w.huyet=huyet;w.y=ngo;for(const k in the)datY(w,k,the[k]);capNhatKhi(w);
+  const m=new NguoiMay({seed,tre,tay}),w=m.w;for(const k of ['','-1','-2','-3'])w.lanDau['rong-mom'+k]=true;w.canh=canh;w.huyet=huyet;w.y=ngo;for(const k in the)datY(w,k,the[k]);capNhatKhi(w);
   const s=w.dh.san(x,y+40,60,200,false);Object.assign(w.h,{x,y:s?s.y:y,khi:w.h.khiMax,non:canh<1});w.thach.rong.cho=rong;m.cho(.2+m.rng()*1.4);return m;
 }
 const HAI=['huyet-am','huyet-suong'],BO=[m=>datY(m.w,'nhe','phong'),m=>datY(m.w,'trong','thuy'),m=>datY(m.w,'nhe','thuy')];

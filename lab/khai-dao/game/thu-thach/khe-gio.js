@@ -4,7 +4,7 @@ import {taoNhip} from '../tinh-tam.js';
 const F=()=>GIO.find(g=>g.id==='khe-gio');
 const trongKhe=h=>h.x>620&&h.x<2880&&h.y>1460&&h.y<2300;
 export const kheGio={
-  id:'khe-gio',ten:'Khe Gió',loai:'hiem-dia',
+  id:'khe-gio',chuyen:{'qua-khe':'Qua được Khe Gió.'},ten:'Khe Gió',loai:'hiem-dia',
   tao:()=>({qua:0,roi:0,tu:null}),
   buoc(w,s,dt){
     const h=w.h;if(w.noi!=='nui')return;
@@ -21,5 +21,5 @@ export const kheGio={
     const f=F(),p=w.t%f.chu,n=taoNhip('phong',[f.thoi,f.chu-f.thoi],{can:10,mat:1.5});n.loai='khe-gio';if(p<f.thoi){n.i=0;n.t=p;}else{n.i=1;n.t=p-f.thoi;}return n;
   },
   xongNhip(w,s,n){if(n.loai==='khe-gio'){w.ngo('phong');w.h.tt='dung';}},
-  luu:s=>({qua:s.qua,roi:s.roi}),nap(s,o){s.qua=o.qua|0;s.roi=o.roi|0;},vong:()=>({x:300,y:1800})
+  luu:s=>({qua:s.qua,roi:s.roi}),nap(s,o){s.qua=o.qua|0;s.roi=o.roi|0;}
 };

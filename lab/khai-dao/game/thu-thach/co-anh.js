@@ -47,8 +47,11 @@ export const coAnh={
     if(s.tt==='lui'){s.x=toi(s.x,s.dich,900*dt);if(Math.abs(s.x-s.dich)<4||s.tg>.7){doi(s,'dung');s.mat=dau(h.x-s.x)||1;}}
     if(!s.ke.some(q=>q.bong)&&['dung','lui','hoi','gay'].includes(s.tt))chep(s);
   },
+  khatVong:{ten:'Cô Ảnh',x:-2560,y:240,thay:w=>!!w.lanDau['vung-kinh-dam'],xong:w=>w.thach['co-anh'].thang,goi:()=>true,cau:'Bóng nó động trước khi nó động.',sau:'Nó đã cúi đầu, một lần, bên mặt nước.',
+    chan:()=>({id:'co-anh',x:-1900,y:0,chu:'Đừng nhìn hình. Nhìn dưới nước.',viec:'Ra Kính Đầm, nhìn dưới nước.'})},
+  chuyen:{'anh-cui':'Cô Ảnh cúi đầu.','anh-gan':'Ngồi yên bên đầm. Cô Ảnh lại gần.'},
   lamLai(w,s){s.dau=false;s.ke=[];s.pha=0;s.mau=MAU;s.x=-2560;s.y=NEN;doi(s,'dung');chep(s);},
-  luu:s=>({thang:s.thang,lan:s.lan}),nap(s,o){s.thang=!!o.thang;s.lan=o.lan|0;},vong:(w,s)=>({x:s.x,y:90})
+  luu:s=>({thang:s.thang,lan:s.lan}),nap(s,o){s.thang=!!o.thang;s.lan=o.lan|0;}
 };
 const chep=s=>{s.anh={x:s.x,y:s.y,mat:s.mat,tt:s.tt,tg:s.tg,dich:s.dich,tu:s.tu};};
 // Đường bay của đòn bổ và đòn lướt, dùng chung cho hình và bóng

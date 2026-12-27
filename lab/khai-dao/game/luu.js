@@ -27,7 +27,7 @@ export function nhap(o,{seed=7}={}){
   for(const k of Object.keys(o.lanDau||{}))if(/^[a-z0-9-]{2,40}$/.test(k)&&o.lanDau[k]===true)w.lanDau[k]=true;
   if(typeof o.dau==='string')for(const k of o.dau.split(';'))if(/^-?\d{1,4},-?\d{1,4}$/.test(k)&&w.dauChan.size<6000)w.dauChan.add(k);
   w.loi=Array.isArray(o.loi)?o.loi.filter(l=>l&&typeof l.chu==='string').slice(-60).map(l=>({chu:l.chu.slice(0,200),luc:so(l.luc,0,4e12,0)})):[];
-  w.viec=o.viec&&typeof o.viec.chu==='string'?{id:String(o.viec.id||'tu-viet').slice(0,30),chu:o.viec.chu.slice(0,120)}:null;
+  w.viec=o.viec&&typeof o.viec.chu==='string'?{id:String(o.viec.id||'tu-viet').slice(0,30),chu:o.viec.chu.slice(0,120),...(Number.isFinite(o.viec.x)&&Number.isFinite(o.viec.y)?{x:so(o.viec.x,-3500,5200),y:so(o.viec.y,-100,4500)}:{x:null,y:null})}:null;
   w.ngay=Array.isArray(o.ngay)?o.ngay.filter(n=>n&&Array.isArray(n.viec)).slice(-60).map(n=>({luc:so(n.luc,0,4e12,0),viec:n.viec.filter(v=>typeof v==='string').slice(0,9).map(v=>v.slice(0,160))})):[];
   w.mocNgay=so(o.mocNgay|0,0,w.moc.length);w.ngoaiKia=o.ngoaiKia&&typeof o.ngoaiKia.chu==='string'?{khi:String(o.ngoaiKia.khi||'').slice(0,80),chu:o.ngoaiKia.chu.slice(0,120),luc:so(o.ngoaiKia.luc,0,4e12,0)}:null;
   w.choi=so(o.choi,0,1e8,0);w.caoNhat=so(o.caoNhat,0,5000,0);

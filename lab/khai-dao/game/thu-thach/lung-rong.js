@@ -26,8 +26,9 @@ export const lungRong={
     if(s.gd==='chay'||s.gd==='rut'){g.x-=110;if(s.lua>0){const m=Math.min(1,s.lua/.4)*Math.min(1,(s.luaDai-s.lua)/.3);g.x-=(w.h.tt==='toa'?0:s.luaManh)*kep(m,0,1);}}
     for(const [a,b] of VUC)if(x>a-60&&x<b+20)g.y+=y<song(a-60,s.t)+140?250:60; // hơi nóng bốc lên từ chỗ thân lặn
   },
+  chuyen:{'len-lung':'Nhảy khỏi Vân Hải. Đáp xuống lưng rồng.','rut-kiem':'Rút được thanh kiếm cũ.'},
   lamLai(w,s){s.gd=null;s.set=[];s.lua=0;},
-  luu:s=>({lanLen:s.lanLen,xong:s.xong}),nap(s,o){s.lanLen=o.lanLen|0;s.xong=!!o.xong;},vong:()=>({x:2000,y:3200})
+  luu:s=>({lanLen:s.lanLen,xong:s.xong}),nap(s,o){s.lanLen=o.lanLen|0;s.xong=!!o.xong;}
 };
 function vaoLung(w,s){
   const h=w.h;Object.assign(s,{t:0,gd:'chay',lua:0,luaT:4.5,set:[],choSet:9,keo:0,nac:0,neo:300});s.lanLen++;

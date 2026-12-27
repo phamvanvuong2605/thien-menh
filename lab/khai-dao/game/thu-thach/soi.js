@@ -69,6 +69,9 @@ export const soi={
     }
     s.dan=s.dan.filter(o=>!o.het);
   },
+  khatVong:{ten:'Thanh Lang Vương',x:2950,y:260,thay:w=>w.thach.soi.gap,xong:w=>w.thach.soi.quen,goi:w=>w.thach.soi.gap,cau:'Hai đốm sáng trong sương. Rừng này có chủ.',sau:'Nó nhường đường. Không phải vì sợ.',
+    chan:()=>({id:'soi',x:2950,y:90,chu:'Nó đợi ta quay lưng. Đừng quay lưng. Cú vồ nặng, nhưng vồ xong nó phải gượng lại.',viec:'Vào rừng, và không quay lưng.'})},
+  chuyen:{'soi-nhuong':'Con sói đầu đàn nhường đường.'},
   lamLai(w,s){if(s.quen){s.dau=false;s.tt='ngoi';s.x=3270;}else doi(s,'an');s.mau=MAU;s.pha=0;s.dan=[];s.bay=false;s.vx=0;},
-  luu:s=>({quen:s.quen,thang:s.thang,gap:s.gap}),nap(s,o){s.quen=!!o.quen;s.gap=!!o.gap;s.thang=o.thang|0;if(s.quen){s.x=3270;s.y=100;s.tt='ngoi';}},vong:(w,s)=>({x:s.x,y:s.y+50})
+  luu:s=>({quen:s.quen,thang:s.thang,gap:s.gap}),nap(s,o){s.quen=!!o.quen;s.gap=!!o.gap;s.thang=o.thang|0;if(s.quen){s.x=3270;s.y=100;s.tt='ngoi';}}
 };

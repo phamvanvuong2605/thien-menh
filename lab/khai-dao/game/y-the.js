@@ -2,7 +2,7 @@
 // Hàm trong bảng chỉ chạm vào thế giới qua các thao tác của lõi: thêm vật, đặt vận tốc, phát sự kiện.
 import {kep,dau} from './toan.js';
 export const THE={
-  nhe:{ten:'Kiếm nhẹ',phim:'J'},trong:{ten:'Kiếm trọng',phim:'K'},thu:{ten:'Thủ',phim:'L'},bo:{ten:'Bộ',phim:'Shift'}
+  nhe:{ten:'Chém',phim:'J'},trong:{ten:'Chém nặng',phim:'K'},thu:{ten:'Thủ',phim:'L'},bo:{ten:'Né',phim:'Shift'}
 };
 export const Y={
   thuy:{ten:'Thủy',mau:[.42,.86,.92],cau:'Nước không đánh trả. Nước mượn.'},

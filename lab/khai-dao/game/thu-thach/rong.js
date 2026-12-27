@@ -16,6 +16,8 @@ export const rong={
       s.cho-=dt;
       const oMom=h.dat&&h.y>1500&&h.x>3380&&h.x<4345;
       if(oMom&&w.dauTien('rong-mom')){batDau(w,s,'mom',3.6);return;}
+      // Lần đầu trở lại Mỏm Vọng ở một cảnh giới mới: nó tới ngay, để người chơi thấy mình đứng khác trước
+      if(oMom&&w.canh>0&&w.dauTien('rong-mom-'+w.canh)){batDau(w,s,'mom',4.2);return;}
       // Ngồi đợi trên cao thì cơn gió kế tiếp tới sớm
       if(h.tt==='toa'&&!w.nhip&&h.y>1480){s.ngoiCho+=dt;if(s.ngoiCho>2.2&&s.cho>1){s.cho=.5;w.bao('ngoi-doi',{});}}else s.ngoiCho=0;
       if(s.cho<=0)batDau(w,s,h.y>3000?'dinh':h.y>CAO_GIO?'mom':'bong');
@@ -30,7 +32,7 @@ export const rong={
       }
       if(w.nhip?.loai==='rong'&&s.t>s.quaDai-2.6&&s.keoDai<9){s.quaDai+=dt;s.keoDai+=dt;}
       if(nhayTheo(w,s))return;
-      if(s.t>=s.quaDai){s.gd='tan';s.t=0;s.daQuy=s.daDung=false;w.bao('rong-tan',{kieu:s.kieu});}
+      if(s.t>=s.quaDai){s.gd='tan';s.t=0;s.daQuy=s.daDung=false;w.bao('rong-tan',{kieu:s.kieu,canh:w.canh});}
     }else if(s.t>=DAI.tan){s.gd='xa';s.t=0;s.cho=w.nang?420:w.canh?170:200;}
   },
   gio(w,s,x,y,g){
@@ -44,8 +46,11 @@ export const rong={
     const n=taoNhip('rong',[1.8,1.8,1.5,1.5,2.1,1.2],{can:8.5,mat:1.7,truot:true});n.loai='rong';return n;
   },
   xongNhip(w,s,n){if(n.loai!=='rong')return;w.lenCanh(2);const h=w.h;h.dat=false;h.vy=1180;h.tt='nhay';h.tg=0;w.kySu('cuoi-gio');},
+  khatVong:{ten:'Kẻ đi trên trời',x:3300,y:2250,thay:w=>!!w.lanDau['rong-mom'],xong:w=>w.nang,cau:'Nó đi qua, và ta quỳ.',sau:'Nắng vẫn ở lại từ hôm ấy.',
+    chan:(w,len)=>len()||(w.lanDau['vung-van-hai']?{id:'nhay',x:470,y:3296,chu:'Đợi nó trồi lên khỏi biển mây. Rồi bước khỏi mép đá.',viec:'Ra mép Vân Hải. Nhảy.'}:{id:'len-dinh',x:60,y:3300,chu:'Trên Đỉnh Vân Hải, nó bay ngay dưới chân.',viec:'Tìm đường lên Đỉnh Vân Hải.'})},
+  chuyen:{quy:'Lần đầu thấy nó bay qua. Đã quỳ.','mat-non':'Gió lấy mất cái nón.','dung-vung':'Nó bay qua, và lần này không quỳ.'},
   lamLai(w,s){if(s.gd!=='xa'){s.gd='xa';s.t=0;s.cho=40;}s.daQuy=s.daDung=false;},
-  luu:s=>({lan:s.lan}),nap(s,o){s.lan=o.lan|0;s.cho=s.lan?90:62;},vong:()=>({x:2000,y:3000})
+  luu:s=>({lan:s.lan}),nap(s,o){s.lan=o.lan|0;s.cho=s.lan?90:62;}
 };
 // "Mai ta nhảy": rời mép Vân Hải khi gió đang tới, không nhìn thấy gì bên dưới
 function nhayTheo(w,s){
