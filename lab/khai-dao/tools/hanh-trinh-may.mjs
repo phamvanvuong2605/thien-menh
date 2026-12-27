@@ -7,7 +7,7 @@ import {chan} from '../game/hanh-trinh.js';
 const BAC=['bac-1','bac-2','bac-3','hang-thac','bac-5','bac-6'];
 // bang:true thì trả thêm `phim` (băng phím từng bước, xem moPhim) để phát lại ở nơi khác, kể cả trong trình duyệt
 export function diTron({seed=7,het=false,bang=false,ghi=()=>{}}={}){
-  const m=new NguoiMay({seed,tre:.2,tay:.045}),w=m.w,h=m.h,chang=[],may0=performance.now();if(bang)m.phim=[];let gocT=0,gocNga=0;
+  const m=new NguoiMay({seed,tre:.2,tay:.045}),w=m.w,h=m.h,chang=[],may0=performance.now();if(bang){m.phim=[];m.dat=[];}let gocT=0,gocNga=0;
   const xong=(ten,ok=true)=>{const c={ten,ok,t:w.t,dai:w.t-gocT,nga:m.nga-gocNga,mau:h.mau,canh:w.canh};gocT=w.t;gocNga=m.nga;chang.push(c);ghi(`${ok?'  ':'✗ '}${ten.padEnd(46)} ${phut(c.t)}  (+${c.dai.toFixed(0)}s)${c.nga?'  ngã '+c.nga:''}`);return ok;};
   const lap=(ten,dat,lam,lan=8)=>{while(!dat()&&lan--){tinh();lam();}tinh();return xong(ten,dat());};
   // Ngã rồi thì nằm đó tới khi được đưa về; ngồi nghỉ khi máu ít
@@ -54,7 +54,7 @@ export function diTron({seed=7,het=false,bang=false,ghi=()=>{}}={}){
   lap('Đứng thủ giữa gió rồng → ngộ Sơn',()=>w.y.includes('son'),doiGioThu);
   lap('Ngồi thở cùng gió rồng → TRÚC CƠ',()=>w.canh>=2,()=>{if(!len())return;m.di(3900,14);nghi();goiRong();m.tha();m.i.xuong=true;m.den(()=>w.nhip,30);m.tho(40);m.den(()=>h.dat,6);});
   if(het)lap('Người Ngồi Câu đứng dậy, rồi cười',()=>w.thach['ong-cau'].xong,()=>{if(!len())return;m.di(3200,14);nghi();
-    const mac=(...l)=>()=>{for(const [t,y] of l)datY(w,t,y);};
+    const mac=(...l)=>()=>{for(const [t,y] of l){datY(w,t,y);m.dat?.push([m.phim.length,t,y]);}};
     moiCau(m,{doi:[mac(['nhe','thuy'],['trong','son'],['thu','phong'],['bo','anh']),mac(['nhe','anh'],['trong','phong'],['thu','thuy'],['bo','son']),mac(['nhe','son'],['trong','anh'])]});
     dauCau(m,{han:90});m.cho(1);},6);
   const quaKhe=()=>{if(h.y<1500||h.x>2880)if(!len())return;for(const t of ['tru-1','tru-2','tru-3','doan-kieu']){const k=khoi(t);if(h.x<k.top[k.top.length-1][0]+20)continue;if(!m.leo(k,2))return;}};
@@ -66,7 +66,7 @@ export function diTron({seed=7,het=false,bang=false,ghi=()=>{}}={}){
   let len_=0;lap('Rút kiếm, rơi, bắt được nó → NGỰ KIẾM',()=>w.nang&&w.canh===3,()=>{if(w.noi==='nui'&&len_++){m.di(470,8);nghi();goiRong();m.den(()=>w.thach.rong.gd==='qua'&&w.thach.rong.t>1,14);m.tha();m.i.phai=true;m.den(()=>w.noi!=='nui',9);m.tha();}cuoiRong(m);});
   // Bay về Am và đáp xuống
   lap('Bay về Am, bước xuống kiếm',()=>!h.ngu&&h.dat&&Math.abs(h.x)<220&&h.y<120,()=>{if(!h.ngu)m.bam('bay',.03);const t=w.t;while(h.ngu&&w.t-t<60){m.tha();const dx=-60-h.x;if(h.x>-700&&h.y>3000&&Math.abs(dx)<900&&h.y<3700)m.huong(-1);else if(h.y>200&&h.x>-760&&h.x<620&&h.y>1400)m.huong(-1);else if(Math.abs(dx)>40)m.huong(dx);if(Math.abs(dx)<700||h.y>1400||h.y>300)m.i.xuong=true;m.buoc();}m.tha();m.cho(.3);});
-  return {ok:chang.every(c=>c.ok),t:w.t,nga:m.nga,chang,may:(performance.now()-may0)/1000,phim:m.phim,m};
+  return {ok:chang.every(c=>c.ok),t:w.t,nga:m.nga,chang,may:(performance.now()-may0)/1000,phim:m.phim,dat:m.dat,m};
 }
 const phut=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 if(globalThis.process?.argv?.[1]&&import.meta.url===new URL('file://'+process.argv[1]).href){

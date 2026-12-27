@@ -46,7 +46,9 @@ export function taoCanh(canvas,anhTai){
     for(const o of ds){
       const dx=(o.x-cam.x)*p;if(Math.abs(dx)>half)continue;const k=K[o.ten]||KX[o.ten],T_=K[o.ten]?T.vat:T.xa,x=cam.W/2+dx*n,y=cam.H/2-(o.y-cam.y)*p*n,s=k[6]*o.s*n*co;if(y-k[3]*s>cam.H+80||y<-120)continue;
       const g=(o.gio||0)*(Math.sin(S.t*1.1+o.pha)*7+Math.sin(S.t*2.7+o.pha*2)*3+S.gioX*.075)*n*o.s;
-      const f=o.suong||0;b.khung(T_,k,x,y,s,{lat:o.lat,mau:p>1?[.30,.36,.38]:S.sac.anh,suong:p>1?.10:f,nga:g,vien:f>.3?.15:p>1?0:.5,mo:p>1?.96:mo});
+      const f=o.suong||0;let hien=mo;
+      if(p>1){hien=.93*(.10+.90*muot(270,560,Math.abs(x-cam.X(S.nguoiX))/n));} // bụi cây tiền cảnh tan ra khi người đi tới, không che mất người
+      b.khung(T_,k,x,y,s,{lat:o.lat,mau:p>1?[.34,.42,.42]:S.sac.anh,suong:p>1?.26:f,nga:g,vien:f>.3?.15:p>1?0:.5,mo:hien});
     }
   }
   function co(ds,truoc){ // cỏ mép đất, ngả theo gió
@@ -97,7 +99,7 @@ export function taoCanh(canvas,anhTai){
     lop(bay.truoc,1);co(MAT_CO,true);if(!phan)hat.ve(b,T.hat,cam,1);b.xa();
   }
   function ve(w,dt,o={}){
-    S.t+=dt;const dpr=o.dpr||1,W=canvas.width,H=canvas.height;cam.W=W;cam.H=H;cam.k=cam.z*H/720;
+    S.nguoiX=w.h.x;S.t+=dt;const dpr=o.dpr||1,W=canvas.width,H=canvas.height;cam.W=W;cam.H=H;cam.k=cam.z*H/720;
     const g=w.gioTai(w.h.x,w.h.y+50);S.gioX=tron(S.gioX||0,g.x+18,Math.min(1,dt*3));sac(w);giot(w,dt);hat.buoc(dt,w.gioTai);
     b.lenh=b.hinh=0;const x0=cam.x,y0=cam.y;
     const guong=w.noi==='nui'&&cam.x-W/2/cam.k<-1600&&cam.y-H/2/cam.k<0;
