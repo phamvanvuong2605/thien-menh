@@ -27,6 +27,24 @@ Mở đúng tên [**Thien-Menh-Main-8b89d65-Dist-Offline.zip**](https://chatgpt.
 3. `npm run test:smoke` chạy script chính từ commit đã khoá, bao gồm tạo hồ sơ synthetic. Browser executable phải cài sẵn. Có thể đặt CHROMIUM_PATH hoặc CHROME_PATH, cổng 4176 phải trống (M1.5 dùng cố định). Không kèm Node hay browser trong ZIP.
 4. **Không chạy npm run build hoặc check:build/npm test toàn repo trong gói dist-only**. Muốn chỉnh source hợp lệ hoặc CI, cần GitHub full clone/ZIP nguồn đúng SHA. `game/` ở gốc gói chỉ sao y `dist/game/` để smoke import SAVE_KEY; package.json là wrapper khác package.json nguồn.
 
+### Xử lý thiếu Chromium executable trong cloud Linux
+Lượt tiếp nhận AI mới phát hiện `/usr/bin/chromium` có wrapper nhưng binary bên dưới bị thiếu; Playwright CDN trả 403 trong môi trường ấy. Không coi đây là lỗi game. Kiểm `chromium --version`, `command -v chromium`, hoặc browser được cài sẵn. Nếu binary thật hoạt động, đặt CHROMIUM_PATH trỏ trực tiếp tới nó. Nếu không, có thể dùng trình duyệt hợp lệ khác hoặc cài phần phụ thuộc qua kho hệ điều hành được phép.
+
+Remediation đã kiểm ngay ngày 27/12 trên Debian 13 amd64: tải từ kho Debian chính thức hai package **chromium-headless-shell** và **chromium-common** cùng phiên bản `156.0.8078.159-1~deb13u1`, giải nén cục bộ vào cùng thư mục, không thay hệ thống, không dùng sudo. Trên môi trường tương ứng có mạng được phép:
+```sh
+mkdir -p browser-local/extracted
+cd browser-local
+BASE=https://deb.debian.org/debian/pool/main/c/chromium
+curl -fL "$BASE/chromium-common_156.0.8078.159-1~deb13u1_amd64.deb" -o chromium-common.deb
+curl -fL "$BASE/chromium-headless-shell_156.0.8078.159-1~deb13u1_amd64.deb" -o chromium-headless-shell.deb
+dpkg-deb -x chromium-common.deb extracted
+dpkg-deb -x chromium-headless-shell.deb extracted
+./extracted/usr/lib/chromium/chromium-headless-shell --version
+cd ..
+CHROMIUM_PATH="$PWD/browser-local/extracted/usr/lib/chromium/chromium-headless-shell" npm run test:smoke
+```
+Lệnh cuối chạy từ **gốc gói offline hoặc checkout đúng SHA**. Kho gói có thể thay phiên bản theo thời gian; nếu đường dẫn cũ không còn, tra [kho Debian chính thức](https://deb.debian.org/debian/pool/main/c/chromium/), chọn cả hai gói cùng phiên bản/kiến trúc phù hợp, không dùng mirror không xác minh; nếu thiếu thư viện hệ thống hoặc môi trường khác, dùng browser hỗ trợ đã được cấp quyền và ghi rõ blocker. Không đóng gói/giả định binary cloud này có thể chạy trên Windows. Chỉ báo PASS khi script thực sự chạy.
+
 ## B. Cổng kỹ thuật chính thức trên full checkout
 
 ```sh
