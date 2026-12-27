@@ -2,13 +2,13 @@
 import {kep,muot} from '../game/toan.js';
 import {manhRong} from '../game/thu-thach/rong.js';
 import {song,KIEM} from '../game/thu-thach/lung-rong.js';
-const KIEU={am:[1.24,0],'kinh-dam':[1.12,0],'rung-suong':[1.24,0],'chan-thac':[1.10,40],'mom-vong':[1.14,20],'khe-gio':[.98,20],'doan-kieu':[1.08,30],'vach-may':[.94,40],'van-hai':[1.06,10]};
+const KIEU={am:[1.24,0],'kinh-dam':[1.12,0],'rung-suong':[1.24,0],'chan-thac':[1.10,40],'mom-vong':[1.14,20],'khe-gio':[.98,20],'doan-kieu':[1.08,30],'vach-may':[.94,40],'van-hai':[1.06,10],'van-dai':[1.06,20]};
 export function taoMayQuay(){
   const q={x:0,y:200,z:1.2,nhin:0,ngam:null,tuc:true};
   q.dat=()=>{q.tuc=true;};
   q.buoc=(S,w,dt,{vong=null,trang=false,toLe=16/9}={})=>{
     const h=w.h,cam=S.cam,hep=kep(1.45/toLe,1,1.7);let x,y,z,mem=1;
-    if(w.noi==='lung-rong'){const s=w.thach['lung-rong'];x=h.x+210;const cao=h.y-song(Math.min(h.x,KIEM),s.t),l=muot(160,760,cao);z=.92-.24*l;y=h.y-cao*(.72-.22*l)+70;if(s.gd==='rut'||s.gd==='mat'){x=KIEM+130;y=song(KIEM,s.t)+120;z=1.12;}}
+    if(w.noi==='lung-rong'){const s=w.thach['lung-rong'];x=h.x+210;const cao=h.y-song(Math.min(h.x,KIEM),s.t),l=muot(200,760,cao);z=1-.14*l;y=h.y-8-160*l;if(s.gd==='rut'||s.gd==='mat'){x=KIEM+130;y=song(KIEM,s.t)+120;z=1.12;}}
     else if(w.noi==='roi'){x=h.x*.6;y=h.y-40;z=1.0;mem=6;}
     else{
       const [z0,dy]=KIEU[w.vung]||KIEU.am,s=w.thach.soi,a=w.thach['co-anh'],c=w.thach['ong-cau'],r=w.thach.rong;

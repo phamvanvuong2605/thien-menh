@@ -9,9 +9,10 @@ export function buocNhip(n,giu,dt,noi=1){
   if(n.xong||n.hong)return n;
   n.t+=dt;n.tong+=dt;
   const d=doDai(n),lech=n.lech*noi,gan=n.t<lech||d-n.t<lech*.6;
+  if(giu!==n.giu&&n.nin<.35&&n.tong>.4)n.voi=.6;n.voi=Math.max(0,(n.voi||0)-dt); // hơi thở gấp như gõ phím thì chưa phải là thở
   n.nin=giu===n.giu?n.nin+dt:0;n.giu=giu; // giữ mãi hay buông mãi là nín thở, không phải thở
   if(n.t>=d){n.t-=d;n.i++;}
-  n.hop=(giu===dangHit(n)||gan)&&n.nin<Math.max(...n.mau)*1.35+lech;n.lien=n.hop?n.lien+dt:0;
+  n.hop=(giu===dangHit(n)||gan)&&n.nin<Math.max(...n.mau)*1.35+lech&&!(n.voi>0);n.lien=n.hop?n.lien+dt:0;
   n.hoa=kep(n.hoa+dt/n.can*(n.hop?1+Math.min(.5,n.lien*.05):-n.mat),0,1);
   if(n.hoa>=1)n.xong=true;else if(n.truot&&n.hoa<=0)n.hong=true;
   return n;

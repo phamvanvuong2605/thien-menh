@@ -26,8 +26,8 @@ export function taoCanh(canvas,anhTai){
   S.themGon=(x,m=1)=>{const i=S.gonI++%8;S.gon.set([x,0,S.t,m],i*4);};
   // Sắc trời theo độ cao, theo cơn gió rồng và theo vết rách mây còn lại
   function sac(w){
-    const y=cam.y,g=muot(700,1500,y),tr=muot(2550,3150,y),r=w.thach.rong,mr=manhRong(r),tan=r.gd==='tan'?Math.min(1,r.t/1.1)*(1-muot(4.2,6,r.t)):0;
-    const day=w.nang?.75:0;if(w.noi!=='nui')S.nang=S.sam=0;else S.nang=toi(S.nang,Math.max(day,tan)*(1-tr*.5),.03);S.sam=toi(S.sam,w.noi==='nui'?mr*(1-tr*.55):0,.02);
+    const y=w.noi==='lung-rong'?3300:cam.y,g=muot(700,1500,y),tr=muot(2550,3150,y),r=w.thach.rong,mr=manhRong(r),tan=r.gd==='tan'?Math.min(1,r.t/1.1)*(1-muot(4.2,6,r.t)):0;
+    const day=w.nang?.75:0;if(w.noi!=='nui')S.nang=S.sam=0;else {const k=(S.dt||0)*60;S.nang=toi(S.nang,Math.max(day,tan)*(1-tr*.5),.03*k);S.sam=toi(S.sam,mr*(1-tr*.55),.02*k);}
     let anh=pha(pha([.74,.87,.90],[.90,.98,.98],g),[1.08,1.,.90],tr),vien=pha(pha([.42,.62,.66],[.66,.80,.78],g),[1.25,.92,.55],tr),suong=pha(pha([.44,.565,.585],[.66,.765,.775],g),[.97,.89,.82],tr);
     anh=pha(anh,[1.10,1.03,.86],S.nang*.62);vien=pha(vien,[1.35,1.05,.62],S.nang*.8);suong=pha(suong,[.80,.78,.68],S.nang*.45);
     anh=pha(anh,anh.map((v,i)=>v*[.56,.64,.74][i]),S.sam*.8);suong=pha(suong,suong.map((v,i)=>v*[.55,.62,.70][i]),S.sam*.8);vien=pha(vien,[.5,.7,.85],S.sam*.6);
@@ -57,14 +57,14 @@ export function taoCanh(canvas,anhTai){
       const a=Math.max(x0,k.x0+4),c=Math.min(x1,k.x1-4);if(a>=c)continue;
       for(let x=Math.floor(a/D)*D;x<c;x+=D){
         const xa=Math.max(x,k.x0+4),xb=Math.min(x+D,k.x1-4),ya=k.y(xa),yb=k.y(xb);if(ya<-20&&xa<-1600||Math.abs(yb-ya)>D*1.5||ya>4600)continue;const Y0=cam.Y(ya),Y1=cam.Y(yb);if(Math.min(Y0,Y1)>cam.H+90||Math.max(Y0,Y1)<-20)continue;
-        const h=(truoc?26:36)*n,l=(truoc?11:4)*n,g=x=>(Math.sin(S.t*1.6+x*.011)*3.2+Math.sin(S.t*3.3+x*.031)*1.4+S.gioX*.030)*n,u=truoc?700:0,m=[S.sac.anh[0]*(truoc?.86:.68),S.sac.anh[1]*(truoc?.86:.68),S.sac.anh[2]*(truoc?.86:.68),1];
-        b.tu(T.co,xa*2.6+u,72,xb*2.6+u,178,cam.X(xa)+g(xa),Y0-h+l,cam.X(xb)+g(xb),Y1-h+l,cam.X(xb),Y1+l,cam.X(xa),Y0+l,m,m,0,0,0,0);
+        const h=(truoc?26:36)*n,ngan=u=>k.ngan?muot(-6,52,Math.min(u-k.x0,k.x1-u)):1,ha=h*ngan(xa),hb=h*ngan(xb),l=(truoc?11:4)*n,g=x=>(Math.sin(S.t*1.6+x*.011)*3.2+Math.sin(S.t*3.3+x*.031)*1.4+S.gioX*.030)*n,u=truoc?700:0,m=[S.sac.anh[0]*(truoc?.86:.68),S.sac.anh[1]*(truoc?.86:.68),S.sac.anh[2]*(truoc?.86:.68),1];
+        b.tu(T.co,xa*2.6+u,72,xb*2.6+u,178,cam.X(xa)+g(xa),Y0-ha+l,cam.X(xb)+g(xb),Y1-hb+l,cam.X(xb),Y1+l,cam.X(xa),Y0+l,m,m,0,0,0,0);
       }
     }
   }
-  const MAT_CO=KHOI.map(k=>({id:k.id,x0:k.top[0][0],x1:k.top[k.top.length-1][0],y:x=>matTren(k,x)??-1e4}));
+  const MAT_CO=[...KHOI,...KE.map(k=>({id:k.id,ngan:true,top:[[k.x0,k.y],[k.x1,k.y]]}))].map(k=>({id:k.id,ngan:k.ngan,x0:k.top[0][0],x1:k.top[k.top.length-1][0],y:x=>matTren(k,x)??-1e4}));
   function go(){ // gờ đá leo núi và mép các khối treo
-    const n=cam.k;KE.forEach((k,i)=>{const kieu=i%2,cell=kieu?[0,480,1470,427]:[0,0,970,427],rong=(k.x1-k.x0)*(kieu?1.10:1.13),s=rong/cell[2],top=kieu?66:62,x=cam.X((k.x0+k.x1)/2),y=cam.Y(k.y);if(Math.abs(x-cam.W/2)>cam.W||Math.abs(y-cam.H/2)>cam.H)return;b.khung(T.go,[...cell,cell[2]/2,top],x,y,s*n,{lat:i%3===1,mau:S.sac.anh.map(v=>v*1.45),vien:.55,dan:.92});});
+    const n=cam.k;
     for(const k of KHOI)if(k.id!=='thung-lung'&&k.id!=='nui'){const x0=k.top[0][0],x1=k.top[k.top.length-1][0],y0=k.top[0][1],y1=k.top[k.top.length-1][1],r=Math.min(x1-x0,470),s=r/1470*1.12,m=S.sac.anh.map(v=>v*1.4);
       if((x1-x0)<330){b.khung(T.go,[0,480,1470,427,735,64],cam.X((x0+x1)/2),cam.Y((y0+y1)/2),s*n,{mau:m,vien:.55});}
       else{const q=.34*n,mep=(x,y,d)=>{const ax=cam.X(x-22*d),ay=cam.Y(y)-64*q,h=427*q,u=d>0?0:1470,r=k=>[ax+d*k*q,u+d*k],c1=[...m,1],c0=[...m,0];const [a,ua]=r(0),[e,ub]=r(360),[f,uc]=r(700);b.tu(T.go,ua,480,ub,907,a,ay,e,ay,e,ay+h,a,ay+h,c1,c1,0,.5*d);b.tu(T.go,ub,480,uc,907,e,ay,f,ay,f,ay+h,e,ay+h,c1,c0,0,0);};mep(x0,y0,1);mep(x1,y1,-1);}}
@@ -72,7 +72,7 @@ export function taoCanh(canvas,anhTai){
   const dat_=(l,tuong)=>L.luoi(l,{da:T['dat-da'],reu:T['dat-reu'],nh:T.nh},{size:[cam.W,cam.H],cam:[cam.x,cam.y,cam.k],anh:S.sac.anh,suong:S.sac.suong,vien:S.sac.vien,tuong,t:S.t,den:[60,130]});
   function rongXa(w,lopF){
     const s=w.thach.rong;if(w.noi!=='nui')return;
-    if(s.gd==='xa'){S.vongMo=toi(S.vongMo||0,S.vong==='rong'?1:0,.02);if(S.vongMo>.01)veRong(b,R,cam,{duong:DR.mom,s:DR.mom.luc(6+Math.sin(S.t*.12)*1.2),goc:{x:3300,y:1690},t:S.t,anh:S.sac.anh,lop:lopF,suong:.55,mo:S.vongMo*.9});return;}const d=DR[s.kieu]||DR.bong;if(!S.dGoc||S.dLan!==s.lan||S.dKieu!==s.kieu){S.dGoc=s.kieu==='mom'?{x:Math.max(cam.x,-200),y:w.h.y+100}:s.kieu==='dinh'?{x:0,y:3300}:{x:cam.x,y:cam.y};S.dKieu=s.kieu;}S.dLan=s.lan;
+    if(s.gd==='xa'){S.vongMo=toi(S.vongMo||0,S.vong==='rong'?1:0,(S.dt||0)*1.6);if(S.vongMo>.01)veRong(b,R,cam,{duong:DR.mom,s:DR.mom.luc(6+Math.sin(S.t*.12)*1.2),goc:{x:3300,y:1690},t:S.t,anh:S.sac.anh,lop:lopF,suong:.55,mo:S.vongMo*.9});return;}const d=DR[s.kieu]||DR.bong;if(!S.dGoc||S.dLan!==s.lan||S.dKieu!==s.kieu){S.dGoc=s.kieu==='mom'?{x:Math.max(cam.x,-200),y:w.h.y+100}:s.kieu==='dinh'?{x:0,y:3300}:{x:cam.x,y:cam.y};S.dKieu=s.kieu;}S.dLan=s.lan;
     const tq=s.gd==='bao'?s.t-s.baoDai:s.gd==='qua'?s.t*13/s.quaDai:13+s.t;
     veRong(b,R,cam,{duong:d,s:d.luc(tq),goc:S.dGoc,t:S.t,anh:S.sac.anh.map((v,i)=>v*[1.05,1.05,1.05][i]+.10),lop:lopF,suong:0});
   }
@@ -85,7 +85,7 @@ export function taoCanh(canvas,anhTai){
       if(Math.abs(g)>90)for(let i=0;i<Math.min(5,Math.abs(g)/90);i++)hat.them({loai:'vet',x:cam.x+(r()*2-1)*W2*1.2,y:cam.y+(r()*2-1)*H2,co:120+r()*260,song:.55+r()*.35,vx:g*(1.7+r()),vy:(r()-.5)*40,mau:[.94,.98,1.],mo:.10+r()*.18,dan:.45,xoay:0,lop:r()<.5?2:1});
       if(cam.y<700&&r()<.4)hat.them({loai:'cham',x,y:cam.y-H2*.2+r()*H2*.6,co:2.5+r()*3,song:5,vx:8,vy:6,theoGio:.1,pha:r()*9,mau:[.95,1,.8],mo:.5,cong:1,vao:1.5,lop:2});}
     for(const f of GIO)if(f.kieu==='cot'&&Math.abs((f.x0+f.x1)/2-cam.x)<W2+100&&r2(dt*26))hat.them({loai:'vet',x:f.x0+hat.r()*(f.x1-f.x0),y:Math.max(f.y0,cam.y-H2)+hat.r()*H2*2,co:130+hat.r()*150,song:.8,vy:f.vy*1.4,xoay:-Math.PI/2,mau:[.95,1,.98],mo:.26,dan:.4,cong:.3,lop:1});
-    const xt=(THAC.x0+THAC.x1)/2;if(Math.abs(xt-cam.x)<W2+200&&Math.abs(60-cam.y)<H2+200)for(let i=0;i<2;i++)hat.them({loai:'khoi',x:xt+(hat.r()-.5)*170,y:52,co:90+hat.r()*90,song:1.8,vx:(hat.r()-.5)*70,vy:46+hat.r()*40,no:.8,mau:[.86,.94,.96],mo:.20,vao:.4,quay:(hat.r()-.5)*.5,lop:2});
+    const xt=(THAC.x0+THAC.x1)/2;if(Math.abs(xt-cam.x)<W2+200&&Math.abs(60-cam.y)<H2+200)for(S.noKhoi=(S.noKhoi||0)+dt*110;S.noKhoi>1;S.noKhoi--)hat.them({loai:'khoi',x:xt+(hat.r()-.5)*170,y:52,co:90+hat.r()*90,song:1.8,vx:(hat.r()-.5)*70,vy:46+hat.r()*40,no:.8,mau:[.86,.94,.96],mo:.20,vao:.4,quay:(hat.r()-.5)*.5,lop:2});
   }
   const r2=p=>hat.r()<p;
   function choi(w,phan){ // các lớp ở mặt phẳng chơi; phan=true là lượt soi bóng xuống nước
@@ -125,7 +125,7 @@ export function taoCanh(canvas,anhTai){
     vao(b1,'chep',{img:chinh},{nguong:.80});vao(b2,'nhoe',{img:b1},{d:[1/sw,0]});vao(b1,'nhoe',{img:b2},{d:[0,1/sh]});vao(b2,'nhoe',{img:b1},{d:[2.2/sw,0]});vao(b1,'nhoe',{img:b2},{d:[0,2.2/sh]});
     const tia=Math.max(S.nang*.75,S.sac.tr*.24);if(tia>.02){vao(t1,'chep',{img:chinh},{nguong:.66});vao(t2,'tia',{img:t1},{mt:o.mt||[.72,1.12]});}
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);
-    const rg=S.rung*(o.itRung?.25:1);L.day('hau',{img:chinh,bl:b1,tia:t2,nh:T.nh},{size:[W,H],rung:[Math.sin(S.t*71)*rg*.004,Math.cos(S.t*63)*rg*.004],t:S.t,toi:S.sam,dau_:S.dau||0,lanh:S.lanh||0,tiaM:tia*.62,den:S.den,rach:S.chop,nhanh:S.nhanh||0,mauTia:[1.,.86,.60]});
+    const rg=o.itRung?0:S.rung;L.day('hau',{img:chinh,bl:b1,tia:t2,nh:T.nh},{size:[W,H],rung:[Math.sin(S.t*71)*rg*.004,Math.cos(S.t*63)*rg*.004],t:S.t,toi:S.sam,dau_:S.dau||0,lanh:S.lanh||0,tiaM:tia*.62,den:S.den,rach:S.chop*(o.itRung?.3:1),nhanh:S.nhanh||0,mauTia:[1.,.86,.60]});
     S.rung=Math.max(0,S.rung-dt*2.4);S.chop=Math.max(0,S.chop-dt*1.4);S.dau=Math.max(0,(S.dau||0)-dt*1.8);
   }
   S.ve=ve;S.matDay=matDay;return S;

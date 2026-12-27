@@ -7,7 +7,9 @@ const da=(w,k)=>!!w.lanDau[k],noi=id=>NOI.find(n=>n.id===id);
 const DINH={id:'dinh',ten:'Đỉnh Vân Hải',x:60,y:3420,thay:w=>da(w,'vung-mom-vong'),xong:w=>da(w,'vung-van-hai'),cau:'Chỗ cao nhất nhìn thấy được. Có một cây mai trên đó.',sau:'Từ trên đó nhìn ra, chân trời lại dời xa hơn.',
   chan:(w,len)=>len()||{id:'vach-may',x:620,y:1900,chu:'Ở Vách Mây có những cột khí bốc lên. Giữ gió dưới tà áo thì nó đưa đi.',viec:'Theo cột khí mà lên Vách Mây.'}};
 export const VONG=[];
-export function gomVong(){const l=THU_THACH.filter(m=>m.khatVong).map(m=>({id:m.id,...m.khatVong}));l.splice(1,0,DINH);VONG.splice(0,VONG.length,...l);return VONG;}
+const VAN_DAI={id:'van-dai',ten:'Ngọn đèn trên mây',x:4480,y:4000,thay:w=>w.nang,xong:w=>da(w,'vung-van-dai'),goi:w=>w.nang,cau:'Mây rách rồi mới thấy: xa lắm, có một ngọn đèn. Ban ngày vẫn sáng.',sau:'Ngọn đèn vẫn sáng. Người thắp nó thì không ở đó.',
+  chan:()=>({id:'van-dai',x:4480,y:3900,chu:'Không có đường nào đi bộ tới đó.',viec:'Bay tới chỗ có ngọn đèn trên mây.'})};
+export function gomVong(){const l=THU_THACH.filter(m=>m.khatVong).map(m=>({id:m.id,...m.khatVong}));l.splice(1,0,DINH);l.push(VAN_DAI);VONG.splice(0,VONG.length,...l);return VONG;}
 gomVong();
 const huyetGan=w=>{const h=w.h;return ['huyet-am','huyet-suong','huyet-thac'].filter(k=>!w.huyet.includes(k)).map(noi).sort((a,b)=>Math.hypot(a.x-h.x,a.y-h.y)-Math.hypot(b.x-h.x,b.y-h.y))[0];};
 const loi=(id,x,y,chu,viec)=>({id,x,y,chu,viec});
@@ -49,10 +51,10 @@ export function viecXong(w,v=w.viec){
   return x?x():!!VONG.find(q=>q.id===v.id)?.xong(w);
 }
 const Y_TEN={thuy:'Thủy',phong:'Phong',son:'Sơn',anh:'Ảnh'};
-const CHUYEN={huyet:m=>'Thở trọn một hơi ở '+(noi(m.id)?.ten||'một linh huyệt')+'.','canh-1':()=>'Ngồi được dưới thác. Vào Luyện Khí.','canh-2':()=>'Thở cùng cơn gió của rồng. Vào Trúc Cơ.','canh-3':()=>'Bắt được thanh kiếm giữa trời. Biết ngự kiếm.',
+const CHUYEN={__proto__:null,huyet:m=>'Thở trọn một hơi ở '+(noi(m.id)?.ten||'một linh huyệt')+'.','canh-1':()=>'Ngồi được dưới thác. Vào Luyện Khí.','canh-2':()=>'Thở cùng cơn gió của rồng. Vào Trúc Cơ.','canh-3':()=>'Bắt được thanh kiếm giữa trời. Biết ngự kiếm.',
   'ngo-thuy':()=>'Đỡ được mấy đòn nặng. Có thêm ý Thủy.','ngo-phong':()=>'Thở cùng Khe Gió. Có thêm ý Phong.','ngo-son':()=>'Đứng thủ trong gió rồng. Có thêm ý Sơn.','ngo-anh':()=>'Đứng gần Cô Ảnh. Có thêm ý Ảnh.',nang:()=>'Mây rách. Nắng xuống thung lũng.',
-  vung:m=>m.id==='am'?null:'Lần đầu tới '+({'kinh-dam':'Kính Đầm','rung-suong':'Rừng Sương','chan-thac':'Chân Thác','mom-vong':'Mỏm Vọng','khe-gio':'Khe Gió','doan-kieu':'Đoạn Kiều','vach-may':'Vách Mây','van-hai':'Đỉnh Vân Hải'}[m.id]||'một nơi mới')+'.'};
-const chuyenCua=k=>CHUYEN[k]||THU_THACH.find(m=>m.chuyen?.[k])?.chuyen[k];
+  vung:m=>m.id==='am'?null:'Lần đầu tới '+({'kinh-dam':'Kính Đầm','rung-suong':'Rừng Sương','chan-thac':'Chân Thác','mom-vong':'Mỏm Vọng','khe-gio':'Khe Gió','doan-kieu':'Đoạn Kiều','vach-may':'Vách Mây','van-hai':'Đỉnh Vân Hải','van-dai':'Vân Đài'}[m.id]||'một nơi mới')+'.'};
+const chuyenCua=k=>CHUYEN[k]||THU_THACH.find(m=>m.chuyen&&Object.hasOwn(m.chuyen,k))?.chuyen[k];
 // Chuyện có thật từ lần khép ngày trước tới giờ. Việc không thành cũng là chuyện có thật, ghi như nó là.
 export function chuyenHomNay(w){
   const l=[];for(const m of w.moc.slice(w.mocNgay)){const f=chuyenCua(m.k),c=typeof f==='string'?f:f&&f(m);if(c&&!l.includes(c))l.push(c);}

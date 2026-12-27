@@ -54,6 +54,7 @@ export const rong={
 };
 // "Mai ta nhảy": rời mép Vân Hải khi gió đang tới, không nhìn thấy gì bên dưới
 function nhayTheo(w,s){
-  const h=w.h;if(w.canh<2||h.dat||h.ngu||!s.tuDinh||h.y>3215||h.y<2350||!(h.x>521||h.x<-641)||!s.kieu||s.gd==='bao'&&s.t<1.2)return false;
+  const h=w.h;if(w.canh<2&&!h.dat&&h.y<3180&&h.y>3000&&(h.x>521||h.x<-641)&&h.x>-1100&&h.x<1000&&s.tuDinh&&s.gd!=='xa'){s.tuDinh=false;w.bao('nhay-som',{});}
+  if(w.canh<2||h.dat||h.ngu||!s.tuDinh||h.y>3215||h.y<2350||!(h.x>521||h.x<-641)||!s.kieu||s.gd==='bao'&&s.t<1.2)return false;
   s.gd='tan';s.t=0;w.thach['lung-rong'].vao=true;return true;
 }

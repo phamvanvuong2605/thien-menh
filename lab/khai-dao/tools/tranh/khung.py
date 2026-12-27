@@ -3,7 +3,7 @@
 import sys,os,json,glob
 import numpy as np,cv2
 from PIL import Image,ImageDraw
-A,ML,RA,NHOM=sys.argv[1:5];sys.path.insert(0,ML)
+A,ML,RA,NHOM=sys.argv[1:5];sys.path[:0]=[ML,os.path.dirname(os.path.abspath(__file__))]
 from giua import giua
 def mo(f):return Image.open(A+f).convert('RGBA')
 def sach(im,giu=.03):
@@ -44,13 +44,15 @@ def xanh(im):  # khung "polish" áo nhạt hơn: kéo về sắc xanh của bộ
 if NHOM=='nguoi':
     g=Goi(2400);U=106/364;B=358
     def cot(im,dv,ten,**k):g.them(ten,im,dv,**k)
-    r=[o('motion/teal-run.webp',i,280,364) for i in range(8)];w=[o('motion/teal-walk.webp',i,280,364) for i in (0,1,2,4,5,6)]
-    for i in range(8):g.them(f'chay{i*2}',r[i],U,B);g.them(f'chay{i*2+1}',giua_(r[i],r[(i+1)%8]),U,B)
-    for i in range(6):g.them(f'di{i*2}',w[i],U,B);g.them(f'di{i*2+1}',giua_(w[i],w[(i+1)%6]),U,B)
-    for t,f in (('dung','cinematic/teal-idle.webp'),('lung','cinematic/teal-back.webp')):im=mo(f);g.them(t,im,98/460,456,co=.74)
+    r=[o('motion/teal-run.webp',i,280,364) for i in range(8)];phong=lambda im,k:(lambda q:q.crop((q.width//2-140,round(358*k)-358,q.width//2+140,round(358*k)+6)))(im.resize((round(280*k),round(364*k)),Image.LANCZOS))
+    r[0]=phong(r[0],1.06);from chay import tat_ca,nhun
+    for i,(q,_) in enumerate(tat_ca(r)):g.them(f'chay{i}',q,U,B)
+    g.them('nhun',nhun(r[2]),U,B)
+    for t,f in (('dung','cinematic/teal-idle.webp'),):im=mo(f);g.them(t,im,98/460,456,co=.74)
     im=mo('cinematic/teal-meditate.webp');g.them('toa',im,.196,im.getbbox()[3]-6,co=.68)
     b=[o('grove/teal.webp',i,280,364) for i in range(4)];c=[o('grove/teal-combo.webp',i,280,364) for i in range(4)];f=[o('grove/teal-follow.webp',i,280,364) for i in range(3)];d=[o('grove/teal-defense.webp',i,280,364) for i in range(4)];s=[o('grove/teal-spells.webp',i,280,364) for i in range(4)];p=[xanh(o('grove/teal-polish.webp',i,400,364)) for i in range(8)]
-    for t,im in dict(thu=b[0],n1a=b[1],n1m=giua_(b[1],b[2],.3),n1b=b[2],n1c=f[0],n2a=c[0],n2b=c[1],n2c=f[1],n3a=c[2],n3m=giua_(c[2],c[3],.28),n3b=c[3],n3c=f[2],khi=b[3],lao=d[0],do=d[1],choang=d[2],quy=d[3],t0=s[0],t1=s[1],troi=s[2],t2=s[3],nga0=p[5],nga1=p[6],nga2=p[7]).items():g.them(t,im,U,B)
+    CO=dict(thu=1.04,n1a=.96,n1b=1.07,n1c=1.26,n2a=.93,n2b=1.13,n2c=1.28,n3a=1.05,n3c=1.18,lao=1.03,do=1.12,quy=.92,t0=1.09,t1=1.17,troi=1.12) # đo từ đỉnh búi tóc tới cằm, để người không to nhỏ thất thường khi chém
+    for t,im in dict(thu=b[0],n1a=b[1],n1b=b[2],n1c=f[0],n2a=c[0],n2b=c[1],n2c=f[1],n3a=c[2],n3b=c[3],n3c=f[2],khi=b[3],lao=d[0],do=d[1],choang=d[2],quy=d[3],t0=s[0],t1=s[1],troi=s[2],t2=s[3],nga0=p[5],nga1=p[6],nga2=p[7]).items():g.them(t,im,U*CO.get(t,1),B)
     g.xuat('nguoi',86)
 elif NHOM=='soi':
     g=Goi(2400)

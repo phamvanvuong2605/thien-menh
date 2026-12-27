@@ -49,9 +49,9 @@ export function danhNguoi(w,d){
   const mat=d.x===undefined||dau(d.x-h.x)===h.mat||Math.abs(d.x-h.x)<14;
   if(h.thuLa&&mat){
     const c=chieu('thu',w.the.thu),co=w.canh>=1&&c;
-    if(w.t-h.thuTu<.17){h.khi=Math.min(h.khiMax,h.khi+1);h.mienDon=.25;w.ghi('do-dung');w.bao('do-dung',{x:h.x+h.mat*40,y:h.y+64,mat:h.mat,nguon:d.nguon});d.bat?.();if(co){c.do?.(w,h,d);if(c.dungLuc&&h.khi>=c.phi)c.dungLuc(w,h,d);}w.sauDo?.(d);return 'dung-luc';}
+    if(w.t-h.thuTu<(w.nheTay?.25:.17)){h.khi=Math.min(h.khiMax,h.khi+1);h.mienDon=.25;w.ghi('do-dung');w.bao('do-dung',{x:h.x+h.mat*40,y:h.y+64,mat:h.mat,nguon:d.nguon});d.bat?.();if(co){c.do?.(w,h,d);if(c.dungLuc&&h.khi>=c.phi)c.dungLuc(w,h,d);}w.sauDo?.(d);return 'dung-luc';}
     h.mienDon=.22;if(co)c.do?.(w,h,d);
-    if(h.vung){w.bao('do',{x:h.x+h.mat*40,y:h.y+60,vung:true});return 'do';}
+    if(h.vung&&h.khi>=(d.nang?1:.5)){h.khi-=d.nang?1:.5;w.bao('do',{x:h.x+h.mat*40,y:h.y+60,vung:true});return 'do';}
     const phi=d.phi??(d.nang?1.5:.75);if(h.khi>=phi){h.khi-=phi;h.vx=-h.mat*(d.nang?420:240);w.bao('do',{x:h.x+h.mat*40,y:h.y+60,nang:d.nang});return 'do';}
     h.khi=0;w.bao('vo-the',{x:h.x,y:h.y});
   }

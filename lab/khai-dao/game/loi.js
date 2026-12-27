@@ -113,6 +113,9 @@ export function buoc(w,inp,dt=DT){
   const h=w.h;
   if(h.tt==='toa'&&!w.nhip&&h.tg>.5)h.mau=Math.min(h.mauMax,h.mau+dt*.7);
   // Dấu chân thật: chỉ ghi nơi bàn chân đã chạm, gom theo ô để nhớ được lâu
+  // Lưới đỡ: lọt ra ngoài thế giới bằng bất cứ cách nào thì về lại chỗ đứng vững gần nhất
+  if(w.noi==='nui'&&!(h.y>-700)){const c=w.choDung||w.am;Object.assign(h,{x:c.x,y:c.y,vx:0,vy:0,neo:null,lao:null,tran:null,don:null});w.ghi('luoi-do');}
+  if(h.dat&&w.noi==='nui'&&h.tt!=='nga'&&!w.cho)w.choDung={x:h.x,y:h.y};
   if(h.dat&&w.noi==='nui'){const k=Math.round(h.x/36)+','+Math.round(h.y/36);if(k!==w.dauMoi){w.dauMoi=k;if(!w.dauChan.has(k)&&w.dauChan.size<6000)w.dauChan.add(k);}
     const v=vungTai(h.x,h.y).id;if(w.vung!==v){w.vung=v;const moi=w.dauTien('vung-'+v);w.bao('vung',{id:v,moi});if(moi)w.kySu('vung',{id:v});}
     if(h.y>(w.caoNhat||0)){w.caoNhat=h.y;}

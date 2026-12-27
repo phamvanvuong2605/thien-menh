@@ -9,10 +9,16 @@ const HUYET=NOI.filter(n=>n.loai==='huyet').map(n=>n.id);
 const so=(v,a,b,m=a)=>Number.isFinite(v)?Math.min(b,Math.max(a,v)):m;
 const maDau=d=>[...d].join(';');
 export function xuat(w){
-  const v=w.noi==='nui'&&w.h.dat&&w.h.tt!=='nga'?{x:Math.round(w.h.x),y:Math.round(w.h.y)}:{...w.am};
+  // đang nhảy hay đang bay thì nhớ chỗ đứng vững gần nhất; đang trên lưng rồng hoặc đang rơi thì nhớ Đỉnh Vân Hải; ngã thì về am
+  const d=w.noi!=='nui'?MOC.dinh:w.cho||w.h.tt==='nga'?w.am:w.choDung||w.am,v={x:Math.round(d.x),y:Math.round(d.y)};
   return {phienBan:PHIEN_BAN,canh:w.canh,huyet:[...w.huyet],y:[...w.y],the:{...w.the},viTri:v,nang:w.nang,vong:w.vong,non:w.h.non,ky:{...w.ky},moc:w.moc.slice(-200),lanDau:{...w.lanDau},caoNhat:Math.round(w.caoNhat||0),dau:maDau(w.dauChan),
     thach:Object.fromEntries(THU_THACH.map(m=>[m.id,m.luu?.(w.thach[m.id])??{}])),loi:w.loi||[],viec:w.viec||null,choi:Math.round((w.choi||0)+w.t),ngay:w.ngay||[],homNay:{...w.homNay},mocNgay:Math.max(0,w.mocNgay-Math.max(0,w.moc.length-200)),ngoaiKia:w.ngoaiKia||null};
 }
+// Đường chuyển đổi: NANG[n] đổi bản lưu phiên bản n thành n+1. Hiện mới có phiên bản 1 nên bảng còn trống; tăng PHIEN_BAN thì phải thêm một hàm ở đây.
+export const NANG={};
+export function nangCap(o){let q=o;for(let k=0;k<20&&q&&typeof q==='object'&&Number.isInteger(q.phienBan)&&q.phienBan<PHIEN_BAN;k++){const f=NANG[q.phienBan];if(!f)return null;q=f(q);}return q??null;}
+// Một mã dán vào phải có đủ xương sống của một hành trình thì mới được thay hành trình đang có
+export const duCot=o=>hopLe(o)&&Number.isInteger(o.canh)&&Array.isArray(o.huyet)&&Array.isArray(o.y)&&!!o.thach&&typeof o.thach==='object'&&!!o.lanDau&&typeof o.lanDau==='object';
 export function hopLe(o){return !!o&&typeof o==='object'&&!Array.isArray(o)&&o.phienBan===PHIEN_BAN;}
 export function nhap(o,{seed=7}={}){
   const w=taoCoi({seed});if(!hopLe(o))return w;
@@ -34,5 +40,5 @@ export function nhap(o,{seed=7}={}){
   for(const m of THU_THACH)m.nap?.(w.thach[m.id],o.thach?.[m.id]||{});
   capNhatKhi(w);w.h.non=o.non!==false&&w.canh<1;w.h.khi=w.h.khiMax;
   const v=o.viTri;let cho=MOC.am;if(v&&Number.isFinite(v.x)&&Number.isFinite(v.y)){const s=w.dh.san(v.x,v.y,40,60,false);if(s&&!w.dh.vuong(v.x,s.y+2))cho={x:v.x,y:s.y};}
-  w.h.x=cho.x;w.h.y=cho.y;return w;
+  w.h.x=cho.x;w.h.y=cho.y;w.choDung={...cho};return w;
 }

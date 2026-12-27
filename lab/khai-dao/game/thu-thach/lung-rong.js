@@ -60,7 +60,7 @@ function rutDuoc(w,s){
   s.gd='mat';w.h.tt='giu-kiem';w.kySu('rut-kiem');w.bao('rut-kiem',{});
   w.canhPhim={ten:'mat-rong',t:0,dai:8.5,xong:()=>{
     w.noi='roi';s.gd='roi';s.t=0;const h=w.h;w.dh={san:()=>null,vuong:()=>null,mepBam:()=>null,doc:()=>0,K:[],ke:[]};
-    Object.assign(h,{x:0,y:9000,vx:0,vy:-700,dat:false,tt:'roi',tg:0});s.kiem={x:190,y:-150,bat:0};w.bao('roi',{});}};
+    Object.assign(h,{x:0,y:9000,vx:0,vy:-700,dat:false,tt:'roi',tg:0,neo:null});s.kiem={x:190,y:-150,bat:0};w.bao('roi',{});}};
 }
 // Cú rơi: thanh kiếm rơi cùng; với tới nó là học được cách đứng lên nó
 function roi(w,s,dt){
@@ -68,7 +68,7 @@ function roi(w,s,dt){
   k.x=(250*Math.sin(s.t*1.05+.8)+90*Math.sin(s.t*2.3))*bien+(1-bien)*h.x;h.x=kep(h.x,-420,420);
   if(s.t>2&&Math.abs(h.x-k.x)<52)k.bat+=dt;else k.bat=Math.max(0,k.bat-dt*.5);
   if(k.bat>.62){
-    s.gd=null;s.xong=true;w.noi='nui';w.dh=w.nuiDat;Object.assign(h,{x:700,y:4150,vx:260,vy:-240,dat:false,tt:'ngu',tg:0,ngu:true,don:null,lao:null,tran:null});
+    s.gd=null;s.xong=true;w.noi='nui';w.dh=w.nuiDat;Object.assign(h,{x:700,y:4150,vx:260,vy:-240,dat:false,tt:'ngu',tg:0,ngu:true,don:null,lao:null,tran:null,neo:null});
     const dau_=!w.nang;w.nang=true;w.lenCanh(3);if(dau_)w.kySu('nang');w.bao('ngu-kiem',{dau:dau_});
   }
 }

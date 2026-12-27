@@ -95,9 +95,9 @@ void main(){vec4 n=texture(nh,w/430.),n2=texture(nh,w/90.);float d=k.x,le=k.y-(n
  vec2 q=vec2(w.x+w.y*.18,-w.y)/640.;vec3 r=texture(da,q).rgb,r2=texture(da,q*.43+.31).rgb;r=r*(.55+.9*dot(r2,vec3(.4)));float l=dot(r,vec3(.3,.59,.11));r=mix(vec3(l),r,.62)*vec3(.93,1.,1.03);
  float tang=.82+.30*n.b;vec3 c=r*tang*1.5;
  float rk=smoothstep(46.+50.*(n.r-.5)+26.*(n2.b-.5),8.,d)*(1.-tuong);vec3 g=texture(reu,vec2(w.x,-w.y*1.7)/520.).rgb*1.55;c=mix(c,g,rk*.92);
- c*=mix(1.,.20,smoothstep(8.,250.,d+(n.r-.5)*90.));c*=mix(.62,1.,smoothstep(0.,46.,le+10.));
- c*=anh;c+=vien*(1.-tuong)*(smoothstep(9.,0.,d)*.30+smoothstep(12.,1.,le)*.12*smoothstep(260.,0.,d))*(.5+n2.r);
- float s=tuong>.5?.40+.32*n.r:smoothstep(160.,820.,d)*.82;s=max(s,1.-smoothstep(-30.,190.,day)*1.);c=mix(c,suong*(.82+.3*n.r),clamp(s,0.,1.)*k.w);
+ float dl=min(d,max(le,0.)*1.7+46.);c*=mix(1.,.20,smoothstep(8.,250.,dl+(n.r-.5)*90.));c*=mix(.62,1.,smoothstep(0.,46.,le+10.));
+ c*=anh;c+=vien*(1.-tuong)*(smoothstep(9.,0.,d)*.30+smoothstep(12.,1.,le)*(.07+.07*smoothstep(260.,0.,d)))*(.5+n2.r);
+ float s=tuong>.5?.40+.32*n.r:smoothstep(160.,820.,min(d,max(le,0.)*2.6+120.))*.82;s=max(s,1.-smoothstep(-30.,190.,day)*1.);c=mix(c,suong*(.82+.3*n.r),clamp(s,0.,1.)*k.w);
  vec2 ld=(w-den)/vec2(260.,190.);c+=vec3(.50,.27,.09)*exp(-dot(ld,ld))*l*1.6;
  a*=1.-smoothstep(.55,1.,1.-smoothstep(-60.,120.,day))*.0;o=vec4(c*a,a);}`;
 // Mặt nước nhìn ngang: soi lại phần cảnh bên trên, có gợn và vệt sáng
@@ -122,7 +122,7 @@ const TIA_FS=`in vec2 uv;out vec4 o;uniform sampler2D img;uniform vec2 mt;void m
 const HAU_FS=`in vec2 uv;out vec4 o;uniform sampler2D img,bl,tia,nh;uniform vec2 size,rung;uniform float t,toi,dau_,lanh,tiaM,den,rach,nhanh;uniform vec3 mauTia;
 void main(){vec2 d=uv-.5;float r=length(d*vec2(1.,.92));vec2 k=d*(.0014+.006*dau_)*r;vec2 q=uv+rung;
  if(nhanh>0.){q+=normalize(d+1e-4)*(texture(nh,vec2(atan(d.y,d.x)*1.6,t*.9)).a-.5)*.016*nhanh*smoothstep(.15,.6,r);}
- vec3 c=vec3(texture(img,q-k).r,texture(img,q).g,texture(img,q+k).b);c+=texture(bl,uv).rgb*.62;c+=texture(tia,uv).rgb*mauTia*tiaM;
+ vec3 c=vec3(texture(img,q-k).r,texture(img,q).g,texture(img,q+k).b);{vec3 sg=texture(bl,uv).rgb*.62;c+=sg*(1.-.62*smoothstep(.55,1.,dot(c,vec3(.3,.59,.11))));}c+=texture(tia,uv).rgb*mauTia*tiaM;
  float l=dot(c,vec3(.3,.59,.11));c=mix(c,vec3(l)*vec3(.86,.97,1.08),lanh);c=mix(c,c*c*(3.-2.*c),.32);
  c*=1.-smoothstep(.40,.98,r)*(.40+.35*toi);c=mix(c,c*vec3(.95,.40,.36),dau_*smoothstep(.20,.75,r));
  float g=fract(sin(dot(uv*size+fract(t)*91.,vec2(12.9898,78.233)))*43758.5453);c+=(g-.5)*.012;c=mix(c,vec3(1.,.97,.90),rach);o=vec4(c*(1.-den),1.);}`;

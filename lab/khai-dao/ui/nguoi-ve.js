@@ -3,8 +3,18 @@ import {kep,muot,tron} from '../game/toan.js';
 import {Y} from '../game/y-the.js';
 import {O} from './hat.js';
 import {veKiemCam} from './rong-ve.js';
-const NHE=[['n1a','n1m','n1b','n1c'],['n2a','n2a','n2b','n2c'],['n3a','n3m','n3b','n3c']],TRONG=['t0','t0','t1','t2'];
+const NHE=[['n1a','n1a','n1b','n1c'],['n2a','n2a','n2b','n2c'],['n3a','n3a','n3b','n3c']],TRONG=['t0','t0','t1','t2'];
 const mauY=y=>y?Y[y].mau:[.90,.97,1];
+// Nhịp chạy theo quãng đường, không theo thời gian: bàn chân chạm đất phía trước thân 13 đơn vị rồi lùi đúng bằng quãng thân đi tới,
+// đạp đất ở −35, sau đó cả người rời đất cho tới bước kế. Mỗi bước tám thế, hai bước một vòng.
+const CHAM=[4,10,17,24,33,43,53]; // quãng đã đi kể từ lúc chạm đất, tới đó thì sang thế kế
+export const daiBuoc=v=>kep(50+v*.18,58,118);
+export function nhipChay(h,v,dt){const L=daiBuoc(v),truoc=h.phaChay||0;h.phaChay=truoc+v*dt/L;h.vuaCham=Math.floor(h.phaChay)!==Math.floor(truoc);return h.phaChay;}
+function dangChay(h,v){
+  const L=daiBuoc(v),p=h.phaChay||0,b=(Math.floor(p)%2+2)%2,s=(p-Math.floor(p))*L;let i=CHAM.findIndex(q=>s<q);
+  if(i>=0)return {k:'chay'+(b*8+i)};
+  const u=(s-53)/Math.max(1,L-53),cao=4*u*(1-u)*(3+3.5*kep((L-60)/50));return u<.62?{k:'chay'+(b*8+7),dy:-cao}:{k:'chay'+((1-b)*8),dy:-cao,xoay:-.03};
+}
 // Trả về {k: tên khung, xoay, dx, dy, dan}
 export function khungNguoi(h,t,S){
   const v=Math.abs(h.vx);
@@ -21,15 +31,21 @@ export function khungNguoi(h,t,S){
     case 'luot':return {k:'lao',xoay:-.30+kep(-h.vy/600,-.35,.35)+.05*Math.sin(t*2.6),dy:16};
     case 'ngu':return {k:v>60||Math.abs(h.vy)>60?'khi':'dung',xoay:kep(v/2600,0,.22)};
   }
-  if(!h.dat){if(h.vach)return {k:'n2c',xoay:-.25,dx:4,lat:true};if(h.vy>40)return {k:'chay6',xoay:-.10,dy:4};return {k:h.vy<-520?'troi':'chay14',xoay:h.vy<-520?0:.06,dy:4};}
-  if(v>40&&h.tt==='chay')return {k:'chay'+(((h.buocX||0)/17|0)%16+16)%16};
+  if(!h.dat){ // bật: đạp thẳng chân sau; tới đỉnh: hai chân co; rơi: chân trước dò đất; rơi lâu: dang tay
+    if(h.vach)return {k:'n2c',xoay:-.25,dx:4,lat:true};
+    if(h.vy>330)return {k:'chay6',xoay:-.16,dy:3,dan:1.03};if(h.vy>-60)return {k:'chay7',xoay:-.05+.0002*h.vy,dy:2};
+    return h.vy<-640?{k:'troi',dy:2}:{k:'chay0',xoay:.04,dy:3,dan:1.02};}
+  if(h.nhun>0&&h.tt!=='danh'){const q=h.nhun/.17;if(h.nhunNang)return {k:'t2',dan:1-.10*Math.sin(Math.PI*q)};if(v<140)return {k:'nhun',dan:1-.07*q};}
+  if(v>40&&h.tt==='chay')return dangChay(h,v);
   if(h.thuLa)return {k:'thu'};
   return {k:'dung',tho:true};
 }
 export function veNguoi(S,w,phan){
-  const {b,T,cam,KHUNG}=S,h=w.h,n=cam.k,t=S.t;if(h.tt==='chay'||h.tt==='dung')h.buocX=(h.buocX||0)+(phan?0:Math.abs(h.vx)*(S.dt||.016));
+  const {b,T,cam,KHUNG}=S,h=w.h,n=cam.k,t=S.t,dt=S.dt||0;
+  if(!phan){h.vuaCham=false;if(h.dat&&(h.tt==='chay'||h.tt==='dung')){if(Math.abs(h.vx)>40)nhipChay(h,Math.abs(h.vx),dt);else h.phaChay=0;}
+    if(h.dat&&h.troiTruoc>0){if(h.vyRoi<-160){h.nhun=.17;h.nhunNang=h.vyRoi<-760;}h.phaChay=0;}h.nhun=Math.max(0,(h.nhun||0)-dt);h.troiTruoc=h.dat?0:(h.troiTruoc||0)+dt;h.vyRoi=h.dat?0:h.vy;}
   h.sapDo=Math.max(0,(S.doLuc??-9)+.18-w.t);
-  const f=khungNguoi(h,t,S),k=KHUNG.nguoi[f.k],lat=(h.mat<0)!==!!f.lat,L=lat?-1:1,s=k[6]*n,mau=S.sac.anh.map((v,i)=>Math.min(1.12,v*[1.34,1.27,1.22][i])*(w.canh===0?[.94,.92,.88][i]:w.canh>=2?[1.06,1.08,1.08][i]:1));
+  const f=khungNguoi(h,t,S),k=KHUNG.nguoi[f.k],lat=(h.mat<0)!==!!f.lat,L=lat?-1:1,s=k[6]*n,sang=S.sac.tr||0,mau=S.sac.anh.map((v,i)=>Math.min(1.12-.24*sang,v*[1.34,1.27,1.22][i])*(w.canh===0?[.94,.92,.88][i]:w.canh>=2?[1.06,1.08,1.08][i]:1));
   const x=cam.X(h.x)+(f.dx||0)*L*n,y=cam.Y(h.y)-(f.dy||0)*n,nhay=h.mienDon>0&&h.tt!=='nga'&&w.t*18%2<.7&&S.trungLuc>w.t-.8?.35:0;
   // bóng dưới chân
   if(!phan){const g=w.dh.san(h.x,h.y,4,340,false);if(g){const q=1-kep((h.y-g.y)/340);b.khung(T.hat,[...O.cham,64,64],cam.X(h.x),cam.Y(g.y)+4*n,(h.tt==='toa'?.92:.66)*n*(.5+.5*q),{mau:[0,.02,.03],mo:.48*q,dan:.20});}}
@@ -38,13 +54,16 @@ export function veNguoi(S,w,phan){
   if(h.neo&&!phan){const m=Y.anh.mau,q=.45+.2*Math.sin(t*7);b.khung(T.nguoi,KHUNG.nguoi.dung,cam.X(h.neo.x),cam.Y(h.neo.y),KHUNG.nguoi.dung[6]*n,{lat,mau:m,mo:q,chop:.55});}
   // nón lá đeo sau lưng: còn cho tới ngày gió lấy mất
   if(h.non&&!['nga','toa','bam'].includes(h.tt)){const c=KHUNG.cau.non,g=h.tt==='quy'?[-20,44]:h.tt==='chay'?[-10,62]:[-9,64];b.khung(T.cau,c,x+g[0]*L*n,y-g[1]*n,c[6]*n*.60,{xoay:(-1.32+.03*Math.sin(t*2))*L,mau:mau.map(v=>v*.72),vien:.25});}
+  // khí quanh thân nằm sau lưng người: người ngoài nhìn thấy cảnh giới qua ánh sáng, không qua con số
+  if(w.canh>=1&&!phan){const q=(.05+.045*w.canh)*(h.khi/h.khiMax);b.khung(T.hat,[...O.cham,64,64],x,y-50*n,1.5*n,{mau:[.72,.95,.92],mo:q*(1-.6*sang)*(.85+.15*Math.sin(t*2.2)),cong:1});}
+  if(w.nhip&&!phan){const p=w.nhip,c=p.hop?[.70,1,.92]:[1,.70,.52];b.khung(T.hat,[...O.cham,64,64],x,y-50*n,(.9+p.hoa*2.2)*n,{mau:c,mo:.12+.36*p.hoa,cong:1});}
+  // trên nền trời sáng, một vệt mây sẫm mỏng sau lưng tách người khỏi cảnh
+  if(sang>.4&&!phan)b.khung(T.hat,[...O.cham,64,64],x,y-50*n,1.7*n,{mau:[.13,.22,.27],mo:.34*muot(.4,.9,sang)});
   const tho=f.tho?1+.008*Math.sin(t*1.7):1;
   const non=h.non&&h.tt==='toa';
-  b.khung(T.nguoi,k,x,y,s,{lat,xoay:(f.xoay||0)*L,mau,vien:.42,chop:nhay+(S.nguoiChop||0),dan:tho,nga:f.tho||h.tt==='toa'?S.gioX*.01*n:0});
+  b.khung(T.nguoi,k,x,y,s,{lat,xoay:(f.xoay||0)*L,mau,vien:.42,chop:nhay+(S.nguoiChop||0),dan:tho*(f.dan||1),nga:f.tho||h.tt==='toa'?S.gioX*.01*n:0});
   if(non){const c=KHUNG.cau.non;b.khung(T.cau,c,x-24*L*n,y-6*n,c[6]*n*.8,{mau,vien:.5});}
-  // khí quanh thân: người ngoài nhìn thấy cảnh giới qua ánh sáng, không qua con số
-  if(w.canh>=1&&!phan){const q=(.05+.045*w.canh)*(h.khi/h.khiMax)+(w.nhip?w.nhip.hoa*.30:0);b.khung(T.hat,[...O.cham,64,64],x,y-50*n,1.5*n,{mau:[.72,.95,.92],mo:q*(.85+.15*Math.sin(t*2.2)),cong:1});}
-  if(w.nhip&&!phan){const p=w.nhip,d=p.mau[p.i%p.mau.length],u=p.t/d,hit=p.i%2===0,r=hit?tron(1.5,.52,muot(0,1,u)):tron(.52,1.5,muot(0,1,u)),c=p.hop?[.70,1,.92]:[1,.70,.52];b.khung(T.hat,[...O.vong,128,128],x,y-44*n,r*n,{mau:c,mo:.30+.5*p.hoa,cong:1});b.khung(T.hat,[...O.vong,128,128],x,y-44*n,.52*n,{mau:c,mo:.14,cong:1});b.khung(T.hat,[...O.cham,64,64],x,y-44*n,(.6+p.hoa*2.4)*n,{mau:c,mo:.10+.42*p.hoa,cong:1});}
+  if(w.nhip&&!phan){const p=w.nhip,d=p.mau[p.i%p.mau.length],u=p.t/d,hit=p.i%2===0,r=hit?tron(1.5,.52,muot(0,1,u)):tron(.52,1.5,muot(0,1,u)),c=p.hop?[.70,1,.92]:[1,.70,.52];b.khung(T.hat,[...O.vong,128,128],x,y-44*n,r*n,{mau:c,mo:.34+.34*p.hoa,cong:1});b.khung(T.hat,[...O.vong,128,128],x,y-44*n,.52*n,{mau:c,mo:.10,cong:1});}
   if(h.dong==='nghenh'||h.tt==='luot'){}
   if(h.ta&&!phan)for(let i=0;i<h.ta;i++){const a=t*3+i*2.1;b.khung(T.hat,[...O.cham,64,64],x+Math.cos(a)*36*n,y-(56+Math.sin(a)*14)*n,.16*n,{mau:Y.thuy.mau,mo:.9,cong:1});}
   if(h.vung&&!phan){b.khung(T.hat,[...O.vong,128,128],x,y-46*n,.58*n,{mau:Y.son.mau,mo:.45+.15*Math.sin(t*9),cong:1});}

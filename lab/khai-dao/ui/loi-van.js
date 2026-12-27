@@ -1,6 +1,6 @@
 // Toàn bộ chữ người chơi đọc trong lúc đi. Giữ ngắn; nói điều đang có, không dạy đời.
-export const TEN_VUNG={'kinh-dam':'Kính Đầm',am:'Am Vọng Vân','rung-suong':'Rừng Sương','chan-thac':'Chân Thác','mom-vong':'Mỏm Vọng','khe-gio':'Khe Gió','doan-kieu':'Đoạn Kiều','vach-may':'Vách Mây','van-hai':'Đỉnh Vân Hải'};
-export const PHU_VUNG={'kinh-dam':'Mặt nước không soi đúng những gì ở trên nó.',am:'Trời vừa sáng.','rung-suong':'Trong sương có thứ gì đi cùng.','chan-thac':'Phía trên còn cao.','mom-vong':'Từ đây nhìn thấy gần hết thung lũng.','khe-gio':'Gió thổi rồi nghỉ, thổi rồi nghỉ.','doan-kieu':'Cầu gãy đã lâu.','vach-may':'Khí bốc lên từ dưới sâu.','van-hai':'Hết núi. Còn mây.'};
+export const TEN_VUNG={'kinh-dam':'Kính Đầm',am:'Am Vọng Vân','rung-suong':'Rừng Sương','chan-thac':'Chân Thác','mom-vong':'Mỏm Vọng','khe-gio':'Khe Gió','doan-kieu':'Đoạn Kiều','vach-may':'Vách Mây','van-hai':'Đỉnh Vân Hải','van-dai':'Vân Đài'};
+export const PHU_VUNG={'kinh-dam':'Mặt nước không soi đúng những gì ở trên nó.',am:'Trời vừa sáng.','rung-suong':'Trong sương có thứ gì đi cùng.','chan-thac':'Phía trên còn cao.','mom-vong':'Từ đây nhìn thấy gần hết thung lũng.','khe-gio':'Gió thổi rồi nghỉ, thổi rồi nghỉ.','doan-kieu':'Cầu gãy đã lâu.','vach-may':'Khí bốc lên từ dưới sâu.','van-hai':'Hết núi. Còn mây.','van-dai':'Đèn còn sáng.'};
 export const CANH_CHU=[null,
   {ten:'Luyện Khí',cau:'Giữa không trung vẫn còn một bước nữa.',day:{phim:'Nhảy thêm một lần khi đang ở trên không. Áp vào vách đá rồi nhảy để bật ra. Shift lướt được cả trên không.',cham:'Chạm Nhảy thêm một lần khi đang ở trên không. Áp vào vách đá rồi nhảy để bật ra. Né dùng được cả trên không.',tay:'Nhảy thêm một lần khi đang ở trên không. Áp vào vách đá rồi nhảy để bật ra. Né dùng được cả trên không.'}},
   {ten:'Trúc Cơ',cau:'Gió không còn xô người nữa. Gió đỡ người.',day:{phim:'Giữ phím nhảy khi đang rơi để cưỡi gió. Gặp cột khí thì cứ giữ.',cham:'Giữ Nhảy khi đang rơi để cưỡi gió. Gặp cột khí thì cứ giữ.',tay:'Giữ nút nhảy khi đang rơi để cưỡi gió. Gặp cột khí thì cứ giữ.'}},
@@ -28,6 +28,8 @@ export const KE={
   'rong-som':()=>'Muốn thở cùng nó thì phải hiểu trước đã. Gió, nước, đá, bóng. Ít nhất là hai.',
   'mat-non':()=>'Gió lấy mất cái nón.',
   'dung-vung':()=>'Lần này không quỳ.',
+  'nhay-som':()=>'Nó bay ngay dưới chân. Nhưng nhảy bây giờ thì chỉ là rơi.',
+  'soi-chai':(e,s)=>s.chai++%14===5?'Lông nó dày quá. Lúc nó còn vững chân thì chém chẳng thấm.':null,
   'rong-tan':(e,s)=>e.kieu==='mom'&&e.canh===0&&!s.runChan?(s.runChan=1,'Chân còn run. Trong núi có những chỗ đất biết thở, nghe nói ngồi ở đó thì khác đi.'):null,
   'tinh-lai':(e,s)=>s.tinh++%3===0?'Tỉnh lại. Trà vẫn còn ấm.':null,
   'mo-huyet':e=>({'huyet-am':'Gốc mai già và một hơi thở. Khí trong người nhiều thêm một phần.'}[e.id]||'Đất thở, người thở. Khí trong người nhiều thêm một phần.'),

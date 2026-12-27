@@ -27,7 +27,8 @@ export function bayCanh(){
   them('sau','tung',2560,1578,.52,{lat:false,gio:.7});them('sau','da0',1520,1646,.42);
   const kieu=khoi('doan-kieu');them('sau','tung',-250,matTren(kieu,-250)-6,.95,{lat:false,gio:.6});them('sau','da2',420,matTren(kieu,420)-8,.6);them('sau','da0',-380,1796,.5);
   const dinh=khoi('van-hai');them('sau','mai',-330,matTren(dinh,-330)-6,1.0,{lat:true,gio:.5});them('sau','da0',260,matTren(dinh,260)-8,.7);them('sau','den',60,3298,.95,{lat:false});them('sau','hoa',-190,3300,.9);
-  for(const n of NOI)if(n.loai==='khac')them('sau','bia',n.x,n.y-6,.62,{lat:false,id:n.id});else if(n.loai==='huyet'&&n.id!=='huyet-am')them('sau','hoa',n.x+34,n.y-4,1.0,{lat:false,id:n.id});
+  const dai=khoi('van-dai');them('sau','am',4590,matTren(dai,4590)-2,.86,{lat:true});them('sau','den',4400,matTren(dai,4400)-2,1.0,{lat:false});them('sau','tung',4310,matTren(dai,4310)-6,.8,{lat:false,gio:.6});
+  for(const n of NOI)if(n.id==='loi-7')continue;else if(n.loai==='khac')them('sau','bia',n.x,n.y-6,.62,{lat:false,id:n.id});else if(n.loai==='huyet'&&n.id!=='huyet-am')them('sau','hoa',n.x+34,n.y-4,1.0,{lat:false,id:n.id});
   // tiền cảnh mờ trôi nhanh hơn người
   // hai nửa bụi trúc úp mép vào nhau nên không lộ chỗ cắt của tranh gốc
   for(const [x,t,s] of [[1420,'truc-trai',1.34],[2560,'truc-phai',1.42],[3380,'truc-trai',1.3]]){const d=(2*672-64)*.45*s/1.3*(t==='truc-trai'?-1:1);them('tien',t,x,-300,s,{lat:false,gio:.6});them('tien',t,x+d,-352,s,{lat:true,gio:.6});}
@@ -43,20 +44,22 @@ export function dungLuoi(ds){
     const xs=[];for(let i=0;i<=n;i++)xs.push(x0+W*i/n);
     let m=0;const cot=[];
     for(const x of xs){
-      const y=matTren(k,x),u=(x-x0)/W,phinh=k.phinh??0,dy=(k.dayVe??k.day)-phinh*Math.sin(Math.PI*u)**.6,cao=y-dy,le=Math.min(x-x0,x1-x)+(k.leThem??0);
+      const y=matTren(k,x),u=(x-x0)/W,phinh=k.phinh??0,dy=(k.dayVe??k.day)-phinh*Math.sin(Math.PI*u**(k.lech||1))**.6*(k.lech?.80+.20*Math.sin(u*11+k.goc)+.10*Math.sin(u*23+k.goc*2):1),cao=y-dy,le=Math.min(x-x0,x1-x)+(k.leThem??0);
       const row=[];for(const h of hang){const s=Math.min(h,cao),Y=y-s,lom=k.lom?(34+30*Math.sin(Y*.0093)+20*Math.sin(Y*.031+1))*Math.max(0,1-(x-x0)/420):0;row.push(v.length/6);v.push(x-lom,Y,k.sauMax?Math.min(s,k.sauMax+60*Math.sin(Y*.006+x*.004)):s,le,cao-s,k.mo??1);if(h>=cao)break;}while(row.length<hang.length)row.push(row[row.length-1]);cot.push(row);m++;
     }
     for(let i=0;i<cot.length-1;i++)for(let j=0;j<hang.length-1;j++){const a=cot[i][j],b=cot[i+1][j],c=cot[i+1][j+1],d=cot[i][j+1];if(a!==d||b!==c)ix.push(a,b,c,a,c,d);}
   }
   return {v,ix};
 }
+// Bậc đá leo núi: khối đá thật cùng chất với núi, mỗi bậc một dáng theo hạt giống riêng; mặt đứng được vẫn đúng y của luật
+const bacDa=(k,i)=>{const r=taoNgauNhien(900+i*37),w=k.x1-k.x0,a=()=>-2-r()*5;return {id:k.id,top:[[k.x0-16,k.y-13-r()*8],[k.x0+2,k.y-2],[k.x0+w*(.22+.12*r()),k.y+a()*.3],[k.x0+w*(.62+.14*r()),k.y+a()*.3],[k.x1-2,k.y-2],[k.x1+15,k.y-12-r()*9]],day:k.y-34-r()*10,phinh:34+w*(.17+.10*r()),lech:.62+r()*.9,goc:r()*9,mo:.35};};
 export function khoiVe(){
-  return KHOI.map(k=>{
-    if(k.id==='thung-lung')return {...k,leThem:200};
+  return [...KHOI.map(k=>{
+    if(k.id==='thung-lung'){const c=k.top[k.top.length-1];return {...k,top:[...k.top,[c[0]+320,c[1]]],leThem:200};} // kéo dài vào trong vách phải để không hở khe
     if(k.id==='nui')return {...k,leThem:0,day:-900,lom:true,sauMax:300};
     if(k.chan)return {...k,dayVe:k.day-({'doan-kieu':420,'van-hai':300}[k.id]||560),phinh:k.id==='van-hai'?160:90};
     return {...k,dayVe:k.day-60,phinh:150};
-  });
+  }),...KE.map(bacDa)];
 }
 // Vách phía sau người chơi: mặt núi tối, mép tan vào sương
 export const VACH_SAU=[

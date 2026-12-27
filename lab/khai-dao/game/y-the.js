@@ -32,7 +32,7 @@ export const BANG={
   'nhe.son':{ten:'Thạch Kích',phi:.4,ta:'Chậm hẳn lại, nặng hẳn đi. Đánh gãy cả đòn đang ra của đối phương.',cham(w,h,d){d.dmg+=1;d.gay=true;d.luc*=2;},cham_he:1.75},
   'trong.son':{ten:'Trấn Sơn',phi:1,ta:'Trên không thì rơi thẳng như đá, xuyên mọi cơn gió; càng cao càng nặng.',
     batDau(w,h){if(!h.dat){h.tran={y:h.y};h.vy=-1500;h.vx=0;}},cham(w,h,d){d.dmg+=1;d.gay=true;if(h.dat)vat(w,{loai:'chan',x:h.x+h.mat*60,y:h.y,song:.35,r:170,dmg:2});}},
-  'thu.son':{ten:'Bất Động',phi:0,ta:'Gió không xô được, đòn nặng không lay được. Đổi lại, không bước đi đâu cả.',giu(w,h,dt){h.vung=true;h.khi=Math.max(0,h.khi-dt*.55);}},
+  'thu.son':{ten:'Bất Động',phi:0,ta:'Gió không xô được, đòn nặng không lay được. Mỗi đòn đỡ vẫn tốn hơi, và không bước đi đâu cả.',giu(w,h,dt){h.vung=true;h.khi=Math.max(0,h.khi-dt*.55);}},
   'bo.son':{ten:'Phá Bộ',phi:.5,ta:'Không né qua mà đi xuyên qua: húc văng thứ đang chắn đường.',
     lao(w,h){h.lao.con*=.85;h.lao.pha=true;}},
   'nhe.anh':{ten:'Tàn Kiếm',phi:.5,ta:'Nửa nhịp sau, cái bóng chém lại đúng nhát ấy, đúng chỗ ấy.',

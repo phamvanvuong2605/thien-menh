@@ -18,7 +18,7 @@ test('kiến trúc: lõi không gọi tên thử thách nào; thêm một mô-đ
   for(const m of THU_THACH)assert.ok(typeof m.tao==='function'&&m.id&&m.ten&&m.loai,m.id);assert.equal(new Set(THU_THACH.map(m=>m.id)).size,THU_THACH.length);
 });
 test('cùng hạt giống và cùng phím thì cùng một thế giới; khác hạt giống thì khác',()=>{
-  const chay=seed=>{const w=taoCoi({seed}),r=taoNgauNhien(99),i=trong();w.h.x=2300;let vet='';for(let n=0;n<120*40;n++){if(n%9===0)for(const k of ['trai','phai','nhay','nhe','trong','thu','bo'])i[k]=r()<(k==='phai'||k==='trai'?.4:.25);buoc(w,i);const su=laySu(w);if(n%240===0||su.length)vet+=su.map(e=>e.k).join()+[w.h.x,w.h.y,w.h.mau,w.thach.soi.x,w.thach.soi.mau].join('|');}return vet;};
+  const chay=seed=>{const w=taoCoi({seed}),r=taoNgauNhien(99),i=trong();w.h.x=2300;let vet='';for(let n=0;n<120*40;n++){if(n%60===0){w.h.mau=5;if(w.h.x<2000||w.h.x>3500)w.h.x=2300;}if(n%9===0)for(const k of ['trai','phai','nhay','nhe','trong','thu','bo'])i[k]=r()<(k==='phai'||k==='trai'?.4:.25);buoc(w,i);const su=laySu(w);if(n%240===0||su.length)vet+=su.map(e=>e.k).join()+[w.h.x,w.h.y,w.h.mau,w.thach.soi.x,w.thach.soi.mau].join('|');}return vet;};
   assert.equal(chay(5),chay(5));assert.notEqual(chay(5),chay(6));
 });
 // ── Nhịp thở

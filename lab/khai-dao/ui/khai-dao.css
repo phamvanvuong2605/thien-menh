@@ -43,7 +43,7 @@ body[data-nhap=cham] #hud .the{display:none}
 #lon{top:24vh}#lon b{display:block;font:400 clamp(44px,7.4vw,96px)/1.15 var(--serif)}#lon span{display:block;font:400 clamp(18px,1.9vw,24px)/1.5 var(--serif)}#lon i{display:block;font-style:normal;margin:1em auto 0;max-width:min(560px,86vw);color:var(--sang)}
 #vung.hien,#lon.hien{opacity:1}
 #ke{position:fixed;left:50%;top:max(12vh,84px);transform:translateX(-50%);width:min(680px,calc(100vw - 40px));text-align:center;font:400 clamp(18px,1.75vw,23px)/1.5 var(--serif);color:#f7fbf6;opacity:0;transition:opacity .5s;pointer-events:none;text-shadow:0 0 3px rgba(4,14,16,.95),0 1px 16px rgba(4,14,16,.95),0 0 34px rgba(4,14,16,.7)}
-#ke.hien{opacity:1}
+#ke.hien{opacity:1}body.chu-lon #ke{font-size:clamp(23px,2.2vw,30px)}
 /* trên mây trời sáng: chữ mực đậm thay cho chữ sáng */
 .troi-sang #ke,.troi-sang #vung,.troi-sang #lon,.troi-sang #lon i{color:#10262b;text-shadow:0 0 4px rgba(255,250,240,.9),0 0 18px rgba(255,250,240,.9),0 0 40px rgba(255,250,240,.7)}
 .troi-sang #tren button,.troi-sang #hud .the{color:#10262b;text-shadow:0 0 4px rgba(255,250,240,.95),0 0 12px rgba(255,250,240,.8)}.troi-sang #tren button:hover{border-color:#10262b}

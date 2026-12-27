@@ -22,6 +22,7 @@ function soiSapCham(m,o,con,pha){
   if(o.tt==='vo')return Math.max(0,(Math.abs(o.x+o.vx*m.tre-h.x)-107)/Math.max(60,Math.abs(o.vx)));
   if(o.tt==='thu-can')return (m.canDau===false?.24:.40)-t;
   if(o.tt==='can'&&t<.13)return 0;
+  if(o.tt==='thu-len')return .24-t+.08;if(o.tt==='vuon'&&t<.42)return 0;
   return 9;
 }
 export function dauSoi(m,{kieu='goc',han=150,dung=null}={}){
