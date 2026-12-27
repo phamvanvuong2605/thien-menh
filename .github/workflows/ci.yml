@@ -2,7 +2,7 @@ name: CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'integration/**']
     paths-ignore:
       - '**/*.md'
   workflow_dispatch:
@@ -16,32 +16,29 @@ concurrency:
 
 jobs:
   verify:
-    name: Node 22 · Test, Build & Browser Smoke
+    name: npm run verify
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          # Bài tương thích cần mã của các bản đã giao.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
           cache-dependency-path: package-lock.json
       - run: npm ci
-      - name: Test (UTC)
-        env:
-          TZ: UTC
-        run: npm test
-      - name: Test (Asia/Bangkok)
-        env:
-          TZ: Asia/Bangkok
-        run: npm test
-      - name: Verify committed dist matches source
-        run: npm run check:build
-      - run: npm run build
-      - run: npm run check:build
-      - name: Ensure dist has no uncommitted drift after build
-        run: test -z "$(git status --porcelain -- dist/)"
-      - name: Browser Smoke (Chromium 1366x768, 390x844, 375x667 & 320x720)
-        run: npm run test:smoke
+      - name: Verify
+        run: npm run verify -- --day-du
+      - name: Summary
+        if: always()
+        run: cat work/kiem-tra/*/ket-qua.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kiem-tra
+          path: work/kiem-tra
+          retention-days: 14

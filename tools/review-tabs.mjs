@@ -1,7 +1,7 @@
 // Kiểm nhiều tab, qua ngày, giới hạn nhập và khôi phục trong Chromium thật. Chỉ dùng hồ sơ tạm và dữ liệu giả.
 // Chạy: node tools/review-tabs.mjs [cổng]. ANH=thư-mục để lưu ảnh.
 import {launch,report,site,until} from './trinh-duyet.mjs';
-const {url:U,close}=await site(),b=await launch(),errs=[],{ok,broken,end}=report();
+const {url:U,close}=await site(process.argv[2]),b=await launch(),errs=[],{ok,broken,end}=report();
 // Không chờ theo giây. Mỗi lần chờ: xếp hàng sau thao tác đang giữ khóa của bản lưu, rồi đưa một tin qua localStorage
 // và đợi mọi tab cùng hồ sơ nhận được. Khi tin tới nơi thì mọi thay đổi gửi trước nó cũng đã tới.
 let ping=0;

@@ -31,7 +31,7 @@ export async function launch(options={}){
 }
 
 // Có cổng thì dùng máy chủ đang chạy; không có thì tự mở một máy chủ ở cổng trống.
-export async function site(port=process.argv[2]){
+export async function site(port){
   if(port)return {url:'http://127.0.0.1:'+Number(port)+'/',close(){}};
   const server=serve({port:0});
   if(!server.listening)await once(server,'listening');

@@ -65,6 +65,8 @@ for(const s of chosen){
     const {code,why,seconds}=await run(s),text=await readFile(join(folder,s.id+'.log'),'utf8');
     const total=text.match(/^KẾT QUẢ (.+)$/m)?.[1]??text.match(/^(?:#|ℹ) pass (\d+)$/m)?.[0].replace(/^\S+ pass /,'')?.concat(' đạt');
     const lines=text.split('\n').filter(l=>/^(HỎNG|not ok|✖)/.test(l)).slice(0,12);
+    // Bài dừng vì lỗi lạ thì đưa đoạn cuối nhật ký ra ngay, không bắt người đọc đi tìm.
+    if(code&&!lines.length)lines.push(...text.trimEnd().split('\n').slice(-8));
     r={state:code?'HỎNG':'ĐẠT',seconds,note:code?why||s.hint||total||'':total??'',lines};
     // Bài kiểm không để lại kết luận thì không được tính là đạt.
     if(!code&&s.args[0]==='--test'&&!total)r={...r,state:'HỎNG',note:'Không đọc được số phép kiểm đã chạy.'};

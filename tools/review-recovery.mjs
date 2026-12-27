@@ -6,7 +6,7 @@ import {decode} from '../game/storage.js';
 import {launch,report,site,until} from './trinh-duyet.mjs';
 
 const MAIN='thien-menh.save',DAY='thien-menh.dau-ngay',PREVIOUS=MAIN+'.previous',OLDER=PREVIOUS+'.2',DAMAGED=MAIN+'.hong';
-const {url,close}=await site();
+const {url,close}=await site(process.argv[2]);
 const browser=await launch();
 const {ok,broken,end}=report();
 const errors=[];

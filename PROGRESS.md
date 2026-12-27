@@ -463,3 +463,7 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 ## Hội Thẩm 02.2
 
 - Sửa năm nhóm lỗi vận hành: mốc ngày của lịch lặp, trạng thái Bế quan và giờ nghỉ, hẹn kết thúc sau hạn, đồng hồ giữa nhiều tab, cảnh báo mất bản dự phòng. Nguyên nhân và bằng chứng ở [HOI-THAM-02-2](docs/HOI-THAM-02-2.md).
+
+## Hội Thẩm 02.3
+
+- Sửa R22-01 và R22-02 của Codex, gom công cụ kiểm vào `npm run verify`, lập quy ước giao việc. Bằng chứng và giới hạn ở [HOI-THAM-02-3](docs/HOI-THAM-02-3.md).

@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {chromium} from 'playwright-core';
 import {findBrowser,report,site,until} from './trinh-duyet.mjs';
 
-const {url,close}=await site(),{ok,broken,end}=report(),errors=[];
+const {url,close}=await site(process.argv[2]),{ok,broken,end}=report(),errors=[];
 const profile=await mkdtemp(join(tmpdir(),'thien-menh-mo-lai-'));
 // Chọn múi giờ để lúc nào chạy cũng là khoảng chín giờ sáng, giữ nguyên sau khi mở lại trình duyệt.
 const offset=(9-new Date().getUTCHours()+36)%24-12;
