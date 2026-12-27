@@ -29,12 +29,14 @@ Một lệnh: `npm run verify` (vòng nhanh, chừng một phút), `-- --day-du`
 ## Kết quả
 - `tools/review-recovery.mjs`, thao tác thật trong Chromium, gồm bộ nhớ đầy thật: 28/28. Cùng bộ ấy chạy trên `49f1ba3`: 11 hỏng, 3 đạt.
 - `tests/phuc-hoi.test.js`: 11 ca, gồm lỗi ghi ở từng bước và từng mức dung lượng.
-- `npm run verify -- --day-du`: xem dòng trạng thái ở `docs/TIEP-QUAN.md`.
+- `npm run verify -- --day-du` trên `86837896a4a951a6d0cbf42aab613504c4785dce`: đạt cả 13 bài ở máy phát triển (Linux, Chromium) và ở [máy của GitHub](https://github.com/phamvanvuong2605/thien-menh/actions/runs/52132604205) (Ubuntu 24.04, Chrome). Lần chạy đầu trên `f6838f5` hỏng hai bài mô phỏng bảy ngày vì công cụ đọc nhầm bề rộng màn hình thành số cổng, đã sửa công cụ.
+- Mỗi lần chạy trên GitHub tốn chừng 8 phút của kho riêng, nên chỉ chạy cho pull request, không chạy cho mọi lần đẩy.
+- Kịch bản `release.mjs` của Codex, bản chính hỏng rồi nhập tệp: bản dự phòng đầu ngày vẫn đọc được, trước đây thì không.
 
 **Chưa kiểm:** Windows thật, Firefox, Safari, điện thoại thật. Xóa dữ liệu trình duyệt vẫn mất mọi bản nằm trong trình duyệt, chỉ tệp đã xuất mới còn.
 
 ## Điều kiện thay bản bảy ngày
-1. Vòng đầy đủ đạt ở đây và trên máy của GitHub.
+1. Vòng đầy đủ đạt ở đây và trên máy của GitHub. **Đã đạt.**
 2. Codex kiểm hẹp: `restore`, `write`, `keepMorning`, `archive`, `rollback` trong `game/storage.js`. Câu hỏi: còn chuỗi thao tác nào làm mất bản đọc được cuối cùng không?
 3. Đóng gói Windows giữ cổng 4427, mở được dữ liệu đang dùng của bản `49f1ba3`.
 4. Vương đồng ý thay.
