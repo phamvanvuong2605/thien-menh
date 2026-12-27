@@ -21,6 +21,12 @@ const BACKUP_NOTE='thien-menh.du-phong';
 // Mỗi trình duyệt đặt một tên cho lỗi hết chỗ.
 export const isFull=error=>['QuotaExceededError','NS_ERROR_DOM_QUOTA_REACHED'].includes(error?.name)||[22,1014].includes(error?.code);
 const PREVIOUS=SAVE_KEY+'.previous';
+// Hai lần nhập liền nhau không được làm mất trạng thái trước lần đầu.
+const OLDER=PREVIOUS+'.2';
+// Dấu vân của bản vừa nhập, để biết người chơi đã làm gì trên đó chưa.
+const IMPORTED=SAVE_KEY+'.nhap';
+// Bản lưu không đọc được để riêng một chỗ cho việc cứu thủ công, không bao giờ nằm vào chỗ của bản đọc được.
+export const DAMAGED=SAVE_KEY+'.hong';
 export const LEGACY_BACKUP=SAVE_KEY+'.v1';
 export const PRE_GROVE_BACKUP=SAVE_KEY+'.pre-grove';
 export const PRE_PLANS_BACKUP=SAVE_KEY+'.pre-plans';
@@ -206,7 +212,7 @@ export function write(storage,state) {
   const trouble=keepMorning(storage,raw);
   const text=JSON.stringify(state);
   let given=false;
-  try{storage.setItem(SAVE_KEY,text);}
+  try{put(storage,SAVE_KEY,text);}
   catch(error){
     // Bản lưu đang dùng quan trọng hơn bản dự phòng: hết chỗ thì nhường chỗ rồi ghi lại.
     const spare=storage.getItem(DAY_BACKUP);
@@ -225,7 +231,15 @@ export function write(storage,state) {
 // Trước lần ghi đầu tiên của mỗi ngày, giữ nguyên bản lưu cuối cùng của hôm trước.
 // Giữ không được thì việc đang ghi vẫn phải ghi được; lý do được trả về để nói cho người chơi, không nuốt đi.
 function keepMorning(storage,raw,day=today()){
-  if(raw===null||storage.getItem(DAY_BACKUP)?.startsWith(day))return '';
+  if(raw===null){
+    // Bản chính biến mất mà bản dự phòng còn: cất bản dự phòng trước khi hồ sơ mới thế chỗ nó.
+    const spare=morning(storage);
+    if(usable(spare))archive(storage,spare);
+    return '';
+  }
+  if(storage.getItem(DAY_BACKUP)?.startsWith(day))return '';
+  // Chỉ bản đọc được mới được thay bản dự phòng.
+  if(!readable(raw))return noteOf(storage)?.reason??'';
   // Trong ngày đã một lần không đủ chỗ thì không thử lại ở mỗi lần ghi; "Thử giữ lại" mới thử.
   const known=noteOf(storage)??memory.get(storage);
   if(known?.day===day)return known.reason;
@@ -233,7 +247,7 @@ function keepMorning(storage,raw,day=today()){
 }
 function saveMorning(storage,raw,day){
   try{
-    storage.setItem(DAY_BACKUP,day+raw);
+    put(storage,DAY_BACKUP,day+raw);
     return storage.getItem(DAY_BACKUP)===day+raw?'':'blocked';
   }catch(error){return isFull(error)?'full':'blocked';}
 }
@@ -269,16 +283,96 @@ export function seenBackupTrouble(storage){
 export function retryBackup(storage){
   const raw=storage.getItem(SAVE_KEY);
   if(raw===null)return true;
+  if(!readable(raw))return false;
   const reason=saveMorning(storage,raw,today());
   noteBackup(storage,reason);
   return !reason;
 }
 export const morning=storage=>storage.getItem(DAY_BACKUP)?.slice(10)??null;
-export function restore(storage,raw) {
-  const state=decode(raw);
-  const old=storage.getItem(SAVE_KEY);
-  if (old!==null) storage.setItem(PREVIOUS,old);
-  write(storage,state);
+const readable=raw=>{try{return raw===null?null:decode(raw);}catch{return null;}};
+const usable=raw=>readable(raw)?.profile?true:false;
+// Hết chỗ thì bản trước nữa nhường trước, rồi mới tới bản dự phòng đầu ngày.
+function put(storage,key,text){
+  try{storage.setItem(key,text);}
+  catch(error){
+    if(!isFull(error)||storage.getItem(OLDER)===null)throw error;
+    storage.removeItem(OLDER);
+    storage.setItem(key,text);
+  }
+}
+function archive(storage,raw){
+  const last=storage.getItem(PREVIOUS);
+  if(raw===last)return;
+  if(usable(last)){
+    try{storage.setItem(OLDER,last);}
+    catch(error){if(!isFull(error))throw error;storage.removeItem(OLDER);}
+  }
+  put(storage,PREVIOUS,raw);
+}
+function fingerprint(text){
+  let n=5381;
+  for(let i=0;i<text.length;i++)n=(n*33^text.charCodeAt(i))>>>0;
+  return text.length+'.'+n;
+}
+// Thử lần lượt nhiều tệp: bản người chơi thật sự đang dùng đứng yên ở PREVIOUS, các tệp chỉ mới nhập thử nằm ở OLDER.
+function archiveCurrent(storage,main){
+  if(storage.getItem(IMPORTED)!==fingerprint(main)||!usable(storage.getItem(PREVIOUS)))return archive(storage,main);
+  if(main===storage.getItem(PREVIOUS))return;
+  try{storage.setItem(OLDER,main);}
+  catch(error){if(!isFull(error))throw error;storage.removeItem(OLDER);}
+}
+const GUARDED=[DAY_BACKUP,BACKUP_NOTE,PREVIOUS,OLDER,IMPORTED,DAMAGED];
+function rollback(storage,before,main){
+  for(const [key,value] of before)if(storage.getItem(key)!==value)storage.removeItem(key);
+  if(storage.getItem(SAVE_KEY)!==main){
+    if(main===null)storage.removeItem(SAVE_KEY);
+    else storage.setItem(SAVE_KEY,main);
+  }
+  for(const [key,value] of before)if(value!==null&&storage.getItem(key)===null)storage.setItem(key,value);
+}
+// Khôi phục là một giao dịch: hoặc xong và mọi bản đọc được vẫn còn, hoặc không có gì thay đổi.
+// "exported" là đúng chuỗi bản chính mà người chơi đã tải ra tệp; chỉ khi ấy mới được bỏ qua việc cất nó lại.
+export function restore(storage,raw,{exported=null}={}) {
+  const state=decode(raw),text=JSON.stringify(state),main=storage.getItem(SAVE_KEY),current=readable(main);
+  const before=GUARDED.map(key=>[key,storage.getItem(key)]),note=memory.get(storage);
+  const run=keep=>{
+    try{
+      if(keep&&current?.profile)archiveCurrent(storage,main);
+      else if(!current?.profile){
+        if(keep&&main!==null&&!current)put(storage,DAMAGED,today()+main);
+        const spare=morning(storage);
+        if(usable(spare)&&JSON.stringify(readable(spare))!==text)archive(storage,spare);
+      }
+      write(storage,state);
+      try{put(storage,IMPORTED,fingerprint(text));}catch{storage.removeItem(IMPORTED);}
+      if(storage.getItem(SAVE_KEY)!==text)throw Error('Trình duyệt không giữ được bản vừa khôi phục. Tiến trình hiện tại chưa thay đổi.');
+    }catch(error){
+      rollback(storage,before,main);
+      if(note)memory.set(storage,note);else memory.delete(storage);
+      throw error;
+    }
+  };
+  try{run(true);}
+  catch(error){
+    if(!isFull(error))throw error;
+    if(main===null||exported!==main)throw Object.assign(Error('Bộ nhớ trình duyệt không đủ chỗ để giữ lại dữ liệu hiện tại. Chưa có gì thay đổi. Hãy tải dữ liệu hiện tại ra tệp, rồi xác nhận lại.'),{needsExport:main!==null});
+    run(false);
+  }
   return state;
 }
 export const previous=storage=>storage.getItem(PREVIOUS);
+export const damaged=storage=>storage.getItem(DAMAGED)?.slice(10)??null;
+export const dropDamaged=storage=>storage.removeItem(DAMAGED);
+export function describe(raw){
+  const state=readable(raw);
+  return state&&{name:state.profile?.name??'',tasks:state.tasks.length,at:state.log[0]?.at??''};
+}
+// Mọi bản còn đọc được trên trình duyệt này, mới nhất trước, bỏ bản trùng với bản đang dùng.
+export function copies(storage){
+  const seen=new Set([storage.getItem(SAVE_KEY)]);
+  return [['morning',morning(storage)],['previous',previous(storage)],['older',storage.getItem(OLDER)]].flatMap(([id,raw])=>{
+    if(!usable(raw)||seen.has(raw))return [];
+    seen.add(raw);
+    return [{id,raw,...(id==='morning'?{day:backupDay(storage)}:{}),...describe(raw)}];
+  }).sort((a,b)=>a.at<b.at?1:a.at>b.at?-1:0);
+}

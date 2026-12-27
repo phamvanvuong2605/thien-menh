@@ -31,6 +31,14 @@ function backupState(safety){
   if(safety.trouble)return '<div class="backup-state bad"><p><strong>Bản dự phòng đang không được giữ.</strong> '+whyNoBackup(safety.trouble)+' từ ngày '+dayText(safety.trouble.day)+'. '+lastBackup(safety.day)+' Xuất một bản ra tệp, rồi thử giữ lại.</p>'+button('Thử giữ lại','backup-retry')+'</div>';
   return '<p class="backup-state">'+(safety.day?'Bản dự phòng gần nhất: ngày '+dayText(safety.day)+'.':'Chưa có bản dự phòng. Bản đầu tiên được giữ ở lần ghi kế tiếp.')+'</p>';
 }
+const copyNames={memory:'Bản đang mở trong tab này',morning:'Bản dự phòng',previous:'Bản trước khi nhập',older:'Bản cũ hơn'};
+const stamp=at=>at?new Date(at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric',year:'numeric'}):'chưa rõ';
+export const describeCopy=c=>(c.name?'“'+esc(c.name)+'” · ':'chưa có nhân vật · ')+c.tasks+' việc · ghi lần cuối '+stamp(c.at);
+export const copyList=list=>'<ul class="copy-list">'+list.map(c=>'<li><div><strong>'+copyNames[c.id]+(c.day?' ngày '+dayText(c.day):'')+'</strong><small>'+describeCopy(c)+'</small></div><div class="row-actions">'+
+  button('Khôi phục bản này','recover','data-id="'+c.id+'"')+button('Tải về','copy-save','data-id="'+c.id+'"')+'</div></li>').join('')+'</ul>';
+export const recovery=list=>'<section class="panel block recovery"><h1>Cần khôi phục tiến trình</h1><p>Bản đang dùng không đọc được. '+
+  (list.length?'Trình duyệt này còn '+list.length+' bản đọc được, bản mới nhất đứng đầu. Chọn một bản để tiếp tục.':'Không tìm thấy bản dự phòng nào đọc được trên trình duyệt này. Hãy nhập tệp bạn đã xuất.')+
+  ' Dữ liệu hỏng sẽ được cất riêng, không bị xóa.</p>'+copyList(list)+'<div class="row-actions">'+button('Nhập bản sao từ tệp','import')+button('Tải dữ liệu hiện tại','raw')+'</div></section>';
 const portrait=profile=>'<img class="portrait" src="'+heroSrc(profile.avatar,'portrait',outfitOf(profile))+'" alt="" width="64" height="64">';
 const options=(list,value)=>list.map(([key,label])=>'<option value="'+esc(key)+'" '+(String(value)===String(key)?'selected':'')+'>'+esc(label)+'</option>').join('');
 const time=d=>new Date(d).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});
@@ -68,9 +76,10 @@ const scene=(content,character='',mode='')=>'<section class="hero world '+mode+'
 const tip=(symbol,label,action,extra='')=>button(icon(symbol)+'<span class="hud-tip" aria-hidden="true">'+label+'</span>',action,'aria-label="'+label+'" '+extra);
 const worldTime='<span class="world-time" data-world-time></span>';
 
-export function welcome() {
+export function welcome(list=[]) {
+  const found=list.length?'<section class="panel welcome recovery"><h2>Còn bản dự phòng trên trình duyệt này</h2><p>Không thấy bản đang dùng, nhưng vẫn còn bản đọc được. Khôi phục trước khi tạo nhân vật mới.</p>'+copyList(list)+'</section>':'';
   const setup='<section class="panel welcome"><h2>Thắp ngọn đèn đầu tiên</h2><div class="keeper">'+art('keeper','keeper-image','width="400" height="650"')+'<p><strong>Người giữ đèn</strong>“Mỗi việc ngươi hoàn thành ngoài đời sẽ thắp thêm ánh sáng cho thôn.”</p></div><form data-form="create"><label>Tên lữ khách<input name="name" maxlength="24" required placeholder="Nhập tên nhân vật" autocomplete="off"></label><fieldset><legend>Ngoại hình</legend><div class="avatar-options">'+avatars.map((a,i)=>'<label><input type="radio" name="avatar" value="'+a+'" '+(i===0?'checked':'')+'>'+heroArt(a,'traveler','avatar-preview')+'<span>'+a+'</span></label>').join('')+'</div></fieldset><button class="primary">Bắt đầu hành trình</button></form><button type="button" class="quiet" data-action="import">Khôi phục từ bản sao lưu</button></section>';
-  return scene('<div class="welcome-layout"><div class="hero-copy">'+worldTime+'<h1>Thôn Khởi Nguyên</h1><p>Hắc Vụ đã phủ kín đường lên đền cổ. Một ngọn đèn vẫn sáng dưới chân núi Tây Lĩnh.</p></div>'+setup+'</div>','','world-welcome');
+  return scene('<div class="welcome-layout"><div class="hero-copy">'+worldTime+'<h1>Thôn Khởi Nguyên</h1><p>Hắc Vụ đã phủ kín đường lên đền cổ. Một ngọn đèn vẫn sáng dưới chân núi Tây Lĩnh.</p></div>'+(found?'<div>'+found+setup+'</div>':setup)+'</div>','','world-welcome');
 }
 const labeledOptions=data=>Object.entries(data).map(([id,v])=>[id,v.label]);
 function landscapeOptions(p) {
@@ -149,7 +158,7 @@ export function settings(s,p=normalizePrefs(),backups,safety) {
     button(s.noHours?'Ghi giờ trở lại':'Tạm dừng ghi giờ','hours-toggle')+
     (hoursCount>0?button('Xoá giờ đã ghi','hours-forget'):'')+'</div></div>';
   return headings('DỮ LIỆU CỤC BỘ','Cài đặt','Thiên Mệnh 0.4.1')+
-    '<section class="panel block"><h2>Sao lưu tiến trình</h2><p>Tải tệp JSON để giữ một bản sao. Khi khôi phục, trò chơi giữ lại dữ liệu ngay trước lần nhập gần nhất.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Nhập bản sao','import')+button('Tải bản trước lần nhập','previous')+(safety&&!safety.day?'':button(safety?'Tải bản dự phòng '+dayText(safety.day):'Tải bản dự phòng','morning'))+'</div>'+backupState(safety)+'<p class="detail">Mỗi ngày, trước lần ghi đầu tiên, trò chơi tự giữ một bản của hôm trước trên trình duyệt này. Bản ấy mất nếu bạn xóa dữ liệu trình duyệt, nên thỉnh thoảng hãy xuất một bản ra tệp.</p>'+
+    '<section class="panel block"><h2>Sao lưu tiến trình</h2><p>Tải tệp JSON để giữ một bản sao. Khi khôi phục, trò chơi giữ lại bản bạn đang dùng trước khi nhập, và thêm một bản cũ hơn khi còn chỗ.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Nhập bản sao','import')+button('Tải bản trước lần nhập','previous')+(safety&&!safety.day?'':button(safety?'Tải bản dự phòng '+dayText(safety.day):'Tải bản dự phòng','morning'))+'</div>'+backupState(safety)+(safety?.copies?.length?'<details class="backup-archive"><summary>Quay lại một bản cũ ('+safety.copies.length+')</summary>'+copyList(safety.copies)+'</details>':'')+(safety?.damaged?'<div class="backup-archive"><p class="detail">Còn giữ một bản lưu hỏng từ lần khôi phục trước.</p><div class="row-actions">'+button('Tải bản hỏng','damaged-save')+button('Bỏ bản hỏng','damaged-drop')+'</div></div>':'')+'<p class="detail">Mỗi ngày, trước lần ghi đầu tiên, trò chơi tự giữ một bản của hôm trước trên trình duyệt này. Bản ấy mất nếu bạn xóa dữ liệu trình duyệt, nên thỉnh thoảng hãy xuất một bản ra tệp.</p>'+
     archive+hoursBlock+'</section>'+
     '<section class="panel block"><h2>Âm thanh</h2><div class="setting-grid"><label>Âm lượng <input data-pref="volume" type="range" min="0" max="100" value="'+p.volume+'"></label><label>Nền âm thanh<select data-pref="ambience">'+options([['off','Tắt'],['forest','Gió, suối và rừng'],['music','Nhạc nền'],['both','Thiên nhiên và nhạc nền']],p.ambience)+'</select></label></div>'+button(s.muted?'Bật âm thanh':'Tắt âm thanh','sound','aria-pressed="'+!s.muted+'"')+'</section>'+
     '<section class="panel block"><h2>Thôn Khởi Nguyên</h2>'+landscapeOptions(p)+'</section>'+

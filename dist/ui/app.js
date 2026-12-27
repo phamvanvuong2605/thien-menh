@@ -26,8 +26,8 @@ import {outfitFits,outfitOf,positionIdentity} from '../game/identity.js';
 import {profileSelection} from './profile.js';
 import {climate} from './world/climate.js';
 import {apply,fresh} from '../game/engine.js';
-import {LEGACY_BACKUP,PRE_COMBAT_BACKUP,PRE_DAO_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PATHS_BACKUP,PRE_PLANS_BACKUP,backupDay,backupTrouble,isFull,morning,previous,read,restore,retryBackup,SAVE_KEY,seenBackupTrouble,write} from '../game/storage.js';
-import {backupAlert,characterPanel,esc,renderView,shell,taskForm,views,welcome} from './views.js';
+import {LEGACY_BACKUP,PRE_COMBAT_BACKUP,PRE_DAO_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PATHS_BACKUP,PRE_PLANS_BACKUP,backupDay,backupTrouble,copies,damaged,decode,describe,dropDamaged,isFull,morning,previous,read,restore,retryBackup,SAVE_KEY,seenBackupTrouble,write} from '../game/storage.js';
+import {backupAlert,characterPanel,describeCopy,recovery,esc,renderView,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
 import {PREF_KEY,normalizePrefs,readPrefs} from './preferences.js';
 import {actionEffects,animateMeters,applyGraphics,chestContent,evolutionNotice,progressionChanges,rewardReceipt,rewardChanges,rewardEffects,setWorldTime,watchMotion} from './effects.js';
@@ -63,6 +63,23 @@ let prefs=readPrefs(localStorage), animationScreen='', lastHour=-1, chestTimer;
 const sound=(gesture=false)=>configureAudio({...prefs,...climate(prefs),muted:state.muted,cultivating:cultivating()},gesture);
 const atomically=fn=>navigator.locks?navigator.locks.request(SAVE_KEY,fn):fn();
 const errorMessage=error=>isFull(error)?'Bộ nhớ trình duyệt đã đầy. Hãy xuất bản sao để giữ tiến trình.':error.message;
+// Bản chính hỏng giữa chừng mà tab còn giữ trạng thái cuối đọc được thì đó cũng là một bản cứu được.
+function localCopies(){
+  let list=[];
+  try{list=copies(localStorage);}catch{}
+  const open=failed&&state.profile?JSON.stringify(state):null;
+  return open?[{id:'memory',raw:open,...describe(open)},...list.filter(c=>c.raw!==open)]:list;
+}
+// Chuỗi bản chính đã được tải ra tệp trong lần mở này.
+let exported=null;
+function askRestore(raw,from){
+  const next=describe(raw);
+  if(!next){decode(raw);return;}
+  const now=!failed&&state.profile?describe(JSON.stringify(state)):null;
+  picker.pendingBackup=raw;
+  modal('<h2>Khôi phục tiến trình</h2><p>'+from+': '+describeCopy(next)+'.</p>'+(now?'<p>Bản đang dùng: '+describeCopy(now)+'. Bản này được giữ lại trong Cài đặt.</p>':'')+
+    '<form data-form="restore"><div class="row-actions"><button class="primary">Xác nhận khôi phục</button><button type="button" data-action="raw" data-needs-export hidden>Tải dữ liệu hiện tại</button><button type="button" data-action="close">Hủy</button></div></form>');
+}
 // Bản dự phòng không giữ được thì báo ở mọi màn và đứng yên tới khi người chơi đã thấy; không chỉ là một dòng thoáng qua.
 let alertShown='';
 function showBackupAlert(){
@@ -130,7 +147,8 @@ function render() {
     'equipment-backup':PRE_EQUIPMENT_BACKUP,'dao-backup':PRE_DAO_BACKUP,'paths-backup':PRE_PATHS_BACKUP
   };
   const backups=screen==='settings'?Object.entries(backupKeys).filter(([,key])=>localStorage.getItem(key)!==null).map(([action])=>action):undefined;
-  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="morning">Tải bản đầu ngày</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?renderView(screen,state,{prefs,journeyTab,focusUI,planning,bagFilters,pathTrial,backups,safety:{day:backupDay(localStorage),trouble:backupTrouble(localStorage)}}):welcome();
+  main.innerHTML=failed?recovery(localCopies()):state.profile?renderView(screen,state,{prefs,journeyTab,focusUI,planning,bagFilters,pathTrial,backups,
+    safety:screen==='settings'?{day:backupDay(localStorage),trouble:backupTrouble(localStorage),copies:localCopies(),damaged:damaged(localStorage)!==null}:undefined}):welcome(localCopies());
   setWorldTime(new Date(),prefs);
   if(realmRitual&&(view!=='home'||failed||state.realm?.at!==realmRitual.at))realmRitual=null;
   if (view==='home'&&!failed) {
@@ -1077,7 +1095,18 @@ document.addEventListener('click',async event=>{
       notify(kept?'Đã giữ một bản dự phòng của lúc này.':'Vẫn chưa đủ chỗ. Hãy xuất bản sao ra tệp.');
       return render();
     }
-    case 'raw': return download(localStorage.getItem(SAVE_KEY),'thien-menh-du-lieu.json');
+    case 'raw':
+      exported=localStorage.getItem(SAVE_KEY);
+      return download(exported,'thien-menh-du-lieu.json');
+    case 'recover':
+    case 'copy-save': {
+      const copy=localCopies().find(c=>c.id===id);
+      if(!copy)return notify('Bản này không còn trên trình duyệt.');
+      return action==='recover'?askRestore(copy.raw,'Bản được chọn'):download(copy.raw,'thien-menh-'+id+'-'+(copy.day??today())+'.json');
+    }
+    case 'damaged-save': return download(damaged(localStorage),'thien-menh-ban-hong.json');
+    case 'damaged-drop':
+      return modal('<h2>Bỏ bản hỏng</h2><p>Bản lưu hỏng sẽ bị xóa hẳn khỏi trình duyệt này. Tiến trình đang dùng không bị ảnh hưởng.</p><form data-form="damaged-drop"><div class="row-actions"><button class="primary">Xóa bản hỏng</button><button type="button" data-action="close">Hủy</button></div></form>');
     case 'legacy-backup': return download(localStorage.getItem(LEGACY_BACKUP),'thien-menh-truoc-0.2.7.json');
     case 'morning': return morning(localStorage)?download(morning(localStorage),'thien-menh-du-phong-'+backupDay(localStorage)+'.json'):notify('Trình duyệt này chưa có bản dự phòng nào.');
     case 'previous': return download(previous(localStorage),'thien-menh-truoc-khi-nhap.json');
@@ -1203,16 +1232,21 @@ document.addEventListener('submit',async event=>{
     const data=type==='task'?taskFormValues(values,!id):Object.fromEntries(values);
     if (type==='restore') {
       try {
-        state=await atomically(()=>restore(localStorage,picker.pendingBackup));
+        state=await atomically(()=>restore(localStorage,picker.pendingBackup,{exported}));
+        exported=null;
         picker.pendingBackup=null;
         failed=false;
         dialog.close();
         navigate('home');
         sound();
-        notify('Đã khôi phục tiến trình.');
-      } catch (error) { dialog.querySelector('[data-error]').textContent=errorMessage(error); }
+        notify('Đã khôi phục tiến trình. Bản trước đó còn trong Cài đặt.');
+      } catch (error) {
+        dialog.querySelector('[data-error]').textContent=errorMessage(error);
+        if(error.needsExport)dialog.querySelector('[data-needs-export]').hidden=false;
+      }
       return;
     }
+    if(type==='damaged-drop'){dropDamaged(localStorage);dialog.close();return render();}
     const amount=['advance','decrease'].includes(type)?enteredAmount(state.tasks.find(task=>task.id===id)??{},data.amount):undefined;
     const action=({
       'realm-breakthrough':{type:'realmBreakthrough',insight:data.insight},
@@ -1246,8 +1280,7 @@ picker.addEventListener('change',async()=>{
   if (!file) return;
   if (file.size>5*1024*1024) return notify('Tệp sao lưu tối đa 5 MB.');
   try {
-    picker.pendingBackup=await file.text();
-    modal('<h2>Khôi phục tiến trình</h2><p>Nhập thay thế tiến trình hiện tại từ “'+esc(file.name)+'”?</p><form data-form="restore"><div class="row-actions"><button class="primary">Xác nhận khôi phục</button><button type="button" data-action="close">Hủy</button></div></form>');
+    askRestore(await file.text(),'Tệp “'+esc(file.name)+'”');
   } catch (error) { notify(errorMessage(error)); }
 });
 window.addEventListener('storage',event=>{

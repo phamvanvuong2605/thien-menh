@@ -8,9 +8,11 @@
     "test": "node --test",
     "build": "node tools/build.js",
     "check:build": "node tools/check-build.js",
-    "test:smoke": "node tools/browser-smoke.mjs"
+    "test:smoke": "node tools/browser-smoke.mjs",
+    "verify": "node tools/verify.mjs"
   },
   "devDependencies": {
-    "linkedom": "0.18.15"
+    "linkedom": "0.18.15",
+    "playwright-core": "^1.63.0"
   }
 }

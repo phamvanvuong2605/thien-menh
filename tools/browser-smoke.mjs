@@ -1,33 +1,13 @@
 import assert from 'node:assert/strict';
 import {spawn,spawnSync} from 'node:child_process';
 import {once} from 'node:events';
-import {existsSync} from 'node:fs';
 import {mkdir,mkdtemp,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {SAVE_KEY} from '../game/storage.js';
 import {serve} from './serve.js';
-
-function findBrowser(){
-  const candidates=[
-    process.env.CHROMIUM_PATH,
-    process.env.CHROME_PATH,
-    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
-    process.env.LOCALAPPDATA&&join(process.env.LOCALAPPDATA,'Google','Chrome','Application','chrome.exe'),
-    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
-    '/usr/bin/google-chrome',
-    '/usr/bin/google-chrome-stable',
-    '/usr/bin/chromium',
-    '/usr/bin/chromium-browser',
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-  ].filter(Boolean);
-  const found=candidates.find(path=>existsSync(path));
-  if(!found)throw new Error('Không tìm thấy Chrome/Chromium/Edge. Đặt biến môi trường CHROMIUM_PATH tới trình duyệt cần chạy.');
-  return found;
-}
+import {findBrowser} from './trinh-duyet.mjs';
 
 function killProcess(proc){
   if(!proc)return;
