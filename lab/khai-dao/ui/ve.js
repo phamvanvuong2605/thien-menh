@@ -82,7 +82,9 @@ void main(){vec2 p=vec2(uv.x,1.-uv.y);vec2 q=khung.xy+p*khung.zw;vec2 lu=(textur
  // trời sầm: mất nắng, ngả chàm; trời rách mây: nắng tràn xuống
  vec3 toi=l*vec3(.60,.80,.92)*.72;c=mix(c,toi,sam*.72);
  float chieu=smoothstep(.25,.95,q.y);c=mix(c,c*vec3(1.16,1.06,.86)+vec3(.09,.066,.02)*l,nang*(.5+.5*chieu));
- c*=1.-.13*am;c=mix(c,pow(c,vec3(1.45))*.93,am2);o=vec4(c*xoa,1.);}`;
+ c*=1.-.13*am;c=mix(c,pow(c,vec3(1.45))*.93,am2);
+ float ld=dot(c,vec3(.3,.59,.11));c=mix(c,pow(ld,1.25)*vec3(.40,.53,.70)*.80,dem_*.92); // đêm của riêng Kính Đầm
+ o=vec4(c*xoa,1.);}`;
 // Dải sương nằm ngang theo độ cao thế giới
 const SUONG_FS=CAM+`in vec2 uv;out vec4 o;uniform sampler2D nh;uniform vec3 mau;uniform vec4 dai;uniform float p,gio;
 void main(){vec2 w=cam.xy*p+(uv-.5)*size/cam.z;vec2 q=vec2(w.x/1500.-t*(.010+gio*.05),w.y/760.);float n=texture(nh,q+vec2(0.,t*.0016)).r*.6+texture(nh,q*2.7+vec2(-t*.013-gio*t*.05,.37)).g*.4;
@@ -111,11 +113,11 @@ void main(){float s=mat-w.y;if(s<0.)discard;float xa=1./(1.+s*.030);
  vec3 c=mix(r*.86,mau,.16+.34*smoothstep(0.,210.,s));c+=sang*smoothstep(.20,.52,bien+.10*sin(w.x*.013+t*.4))*exp(-s*.012)*.55;c+=sang*max(0.,vong)*.34;
  c+=sang*smoothstep(5.,0.,s)*.35;c=mix(c,vec3(.012,.022,.035),toi*.5*smoothstep(0.,90.,s));
  float a=smoothstep(x0-4.,x0+26.,w.x)*(1.-smoothstep(x1-26.,x1+4.,w.x));o=vec4(c*a,a);}`;
-const THAC_FS=`in vec2 w;out vec4 o;uniform sampler2D nh;uniform float t,x0,x1,mat,dinh;uniform vec3 mau;
+const THAC_FS=`in vec2 w;out vec4 o;uniform sampler2D nh;uniform float t,x0,x1,mat,dinh;uniform vec3 mau,cho;
 void main(){float u=(w.x-x0)/(x1-x0),y=w.y;float cong=(texture(nh,vec2(u*.6,y/900.)).r-.5)*.16;float v=t*1.05;
  float uu=u+cong*.5+.012*sin(y*.013+t*1.7);float s1=texture(nh,vec2(uu*.55,y/2600.+v*.40)).g,s2=texture(nh,vec2(uu*1.5+.3,y/1900.+v*.66)).b,s3=texture(nh,vec2(uu*3.4,y/1200.+v*1.02)).a;
  float le=smoothstep(0.,.16,u+cong*.8-.04*s1)*(1.-smoothstep(.84,1.,u+cong*.8+.04*s2));float d=smoothstep(.36,.72,s1*.38+s2*.36+s3*.32);
- float bot=smoothstep(170.,0.,y-mat)*(.35+s2*.7);float a=le*(.52+.40*d)+bot*.3*le;a=min(a,1.)*(1.-smoothstep(dinh-160.,dinh,y));vec3 c=mix(mau*vec3(.62,.80,.86),mau*1.35+.10,d*.86+bot*.35);c=min(c,vec3(.84,.92,.94));o=vec4(c*a,a)*.93;}`;
+ float bot=smoothstep(170.,0.,y-mat)*(.35+s2*.7);float a=le*(.52+.40*d)+bot*.3*le;a=min(a,1.)*(1.-smoothstep(dinh-160.,dinh,y));vec3 c=mix(mau*vec3(.62,.80,.86),mau*1.35+.10,d*.86+bot*.35);c=min(c,vec3(.84,.92,.94));vec2 e=(w-cho.xy)/vec2(50.,74.);float re=dot(e,e);a*=1.-cho.z*exp(-re);c+=cho.z*.16*exp(-pow((sqrt(re)-1.25)*4.,2.))*step(0.,e.y);o=vec4(c*a,a)*.93;}` // nước rẽ quanh vai người ngồi;
 const CHEP_FS=`in vec2 uv;out vec4 o;uniform sampler2D img;uniform float nguong;void main(){vec3 c=texture(img,uv).rgb;float l=max(c.r,max(c.g,c.b));o=vec4(c*smoothstep(nguong,nguong+.28,l),1.);}`;
 const NHOE_FS=`in vec2 uv;out vec4 o;uniform sampler2D img;uniform vec2 d;void main(){vec3 c=texture(img,uv).rgb*.227;for(int i=1;i<5;i++){float f=float(i)*1.42,g=i==1?.194:i==2?.121:i==3?.054:.018;c+=(texture(img,uv+d*f).rgb+texture(img,uv-d*f).rgb)*g;}o=vec4(c,1.);}`;
 const TIA_FS=`in vec2 uv;out vec4 o;uniform sampler2D img;uniform vec2 mt;void main(){vec2 d=(uv-mt)/22.;vec2 p=uv;float g=1.;vec3 c=vec3(0.);for(int i=0;i<22;i++){p-=d*.92;c+=texture(img,clamp(p,0.,1.)).rgb*g;g*=.94;}o=vec4(c/13.,1.);}`;

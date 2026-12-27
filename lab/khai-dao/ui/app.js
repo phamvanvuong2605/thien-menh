@@ -47,10 +47,10 @@ const phatKe=dt=>{lucKe-=dt;const e=$('#ke');if(lucKe<.45)e.classList.remove('hi
 let henVung=0,henLon=0;
 const hienVung=(b,s)=>{const e=$('#vung');e.children[0].textContent=b;e.children[1].textContent=s||'';e.classList.add('hien');clearTimeout(henVung);henVung=setTimeout(()=>e.classList.remove('hien'),3600);};
 const hienLon=(b,s,i,lau=6.5)=>{const e=$('#lon');e.children[0].textContent=b;e.children[1].textContent=s||'';e.children[2].textContent=i||'';e.classList.add('hien');$('#vung').classList.remove('hien');clearTimeout(henLon);henLon=setTimeout(()=>e.classList.remove('hien'),lau*1000);};
-let dayNay=null,dayTu=0,dayNghi={}; // chỉ dẫn hiện 13 giây rồi lui, một phút sau mới hiện lại nếu vẫn cần
+let dayNay=null,dayTu=0,dayNghi={},dayDem={}; // chỉ dẫn hiện 13 giây rồi lui; mỗi lần bị bỏ qua thì đợi lâu hơn mới nhắc lại
 function chiDan(){
   const e=$('#day');if(dayNay&&(dayNay.xong(w,tk)||!dayNay.khi(w,tk)&&(w.t-dayTu>4||!choPhep(w)))){if(dayNay.xong(w,tk))w.lanDau['day-'+dayNay.id]=true;dayNay=null;e.classList.remove('hien');}
-  if(dayNay&&!dayNay.giu&&w.t-dayTu>13){dayNghi[dayNay.id]=w.t+60;dayNay=null;e.classList.remove('hien');}
+  if(dayNay&&!dayNay.giu&&w.t-dayTu>13){const l=dayDem[dayNay.id]=(dayDem[dayNay.id]||0)+1;dayNghi[dayNay.id]=w.t+60*l*l;dayNay=null;e.classList.remove('hien');}
   if(!dayNay&&choPhep(w)){dayNay=DAY.find(d=>!w.lanDau['day-'+d.id]&&!(dayNghi[d.id]>w.t)&&d.khi(w,tk)&&!d.xong(w,tk))||null;if(dayNay){dayTu=w.t;e.textContent=dayNay.chu[phim.kieu];e.classList.add('hien');}}
   const n=choPhep(w)&&w.h.tt!=='toa'?tk.gan:null,b=$('#nhac');
   const chu=!n?null:n.loai==='khac'?'Đọc vết khắc':n.loai==='am'&&chuyenHomNay(w).length?'Khép lại hôm nay':null;
@@ -71,7 +71,10 @@ function hud(){
 }
 
 // ── Sự kiện của lõi
+const hen=[]; // câu hẹn giờ theo đồng hồ của trò chơi: [lúc nói, câu, bao lâu]
 function nghe(e){
+  // đuôi rồng ra khỏi trời rồi mới có chữ
+  if(e.k==='rong-tan'&&e.kieu==='mom'&&e.canh===0&&!tk.runChan){tk.runChan=1;hen.push([w.t+5.6,'Chân còn run.',3],[w.t+9.2,'Nghe nói trong núi có những chỗ đất biết thở. Ngồi ở đó thì khác đi.',6]);}
   hieu(w,e);am.su(w,e);if(KE[e.k])noi(KE[e.k](e,tk),4.6,NGAY.has(e.k));
   switch(e.k){
     case 'chem':tk.chem++;break;case 'lua':tk.quaLua++;break;
@@ -104,7 +107,7 @@ function veVong(){
   l.querySelector('button').focus({preventScroll:true});
 }
 const doiVong=d=>{const ds=vongThay(w);if(!ds.length)return;const i=ds.findIndex(v=>v.id===vongId);vongId=ds[(i+d+ds.length)%ds.length].id;veVong();};
-function datMoc(){const tran=$('#vong .loi').getBoundingClientRect().top||innerHeight*.6;for(const b of document.querySelectorAll('#vong .moc button')){const v=VONG.find(q=>q.id===b.dataset.id),k=1/(canvas.height/innerHeight),x=S.cam.X(v.x)*k,y=S.cam.Y(v.y)*k;b.style.left=kep(x,b.offsetWidth/2+14,innerWidth-b.offsetWidth/2-14)+'px';b.style.top=kep(y,64,Math.max(70,tran-46))+'px';}}
+function datMoc(){const tran=$('#vong .loi').getBoundingClientRect().top||innerHeight*.6;for(const b of document.querySelectorAll('#vong .moc button')){const v=VONG.find(q=>q.id===b.dataset.id),k=1/(canvas.height/innerHeight),o=v.id==='rong'&&S.vong==='rong'&&S.vongDau?{x:S.vongDau.x,y:S.vongDau.y+250}:v,x=S.cam.X(o.x)*k,y=S.cam.Y(o.y)*k;b.style.left=kep(x,b.offsetWidth/2+14,innerWidth-b.offsetWidth/2-14)+'px';b.style.top=kep(y,64,Math.max(70,tran-46))+'px';}}
 
 // ── Tấm giấy: thân, khép ngày, phòng thử, thiết đặt
 function moTam(dung,{dong=dongTam}={}){if(kieu==='vong')dongVong();truocTam={kieu,focus:document.activeElement,dong};if(kieu==='choi')kieu='tam';phim.bat=false;hop.className='tam';hop.replaceChildren(...dung.filter(Boolean));tam.hidden=false;hop.scrollTop=0;hop.focus({preventScroll:true});}
@@ -170,7 +173,7 @@ function moThu(){moTam([tao('h2',{chu:'Phòng thử'}),tao('p',{chu:'Vào thẳn
 
 // ── Vào, ra
 function batDau(coi,laThu){
-  w=coi;thu=laThu;datTk();ke=[];lucKe=0;dayNay=null;dayNghi={};$('#day').classList.remove('hien');apDat();document.body.classList.remove('o-trang');document.body.classList.add('dang-choi');for(const i of ['#hud','#tren'])$(i).hidden=false;$('#nhan-thu').hidden=!thu;tam.hidden=true;truocTam=null;kieu='choi';phim.bat=true;phim.xoa();may.dat();S.hat.ds.length=0;man=.001;document.activeElement?.blur?.();if(dat.am>0)am.mo();
+  w=coi;thu=laThu;datTk();ke=[];hen.length=0;lucKe=0;dayNay=null;dayNghi={};dayDem={};$('#day').classList.remove('hien');apDat();document.body.classList.remove('o-trang');document.body.classList.add('dang-choi');for(const i of ['#hud','#tren'])$(i).hidden=false;$('#nhan-thu').hidden=!thu;tam.hidden=true;truocTam=null;kieu='choi';phim.bat=true;phim.xoa();may.dat();S.hat.ds.length=0;man=.001;document.activeElement?.blur?.();if(dat.am>0)am.mo();
   if(!thu&&w.viec)noi('Để dành từ lần trước: '+w.viec.chu,6);
 }
 function veTrang(){
@@ -216,7 +219,7 @@ function tien(that){
     while(du>=DT&&n<8){du-=DT;n++;const x0=w.h.x;buoc(w,kieu==='trang'?RONG:bang?bang():o);phim.haChot();if(w.h.dat)tk.di+=Math.abs(w.h.x-x0)<20?Math.abs(w.h.x-x0):0;for(const e of laySu(w))if(kieu!=='trang')nghe(e);else if(e.k==='rong-bao'||e.k==='bong-dong')hieu(w,e);if(kieu!=='choi'&&kieu!=='trang')break;}
     if(du>.1)du=0;
   }
-  if(kieu!=='trang'){tk.gan=noiQuanh(w);if(choi){chiDan();dan(that);luuLuc+=that;if(luuLuc>8&&w.h.dat||w.moc.length!==mocDaLuu)luu();}hud();phatKe(that);
+  if(kieu!=='trang'){tk.gan=noiQuanh(w);if(choi){chiDan();dan(that);while(hen.length&&w.t>=hen[0][0]){const [,c,l]=hen.shift();noi(c,l);}luuLuc+=that;if(luuLuc>8&&w.h.dat||w.moc.length!==mocDaLuu)luu();}hud();phatKe(that);
     const cp=w.canhPhim;document.body.classList.toggle('phim-canh',!!cp);if(cp?.ten==='mat-rong')for(const [t,c] of MAT_RONG)if(cp.t>=t&&cp.t-that<t)noi(c,2.8);
     if(nangChu>0&&choi){const t0=nangChu;nangChu+=that;if(t0<1&&nangChu>=1)noi(NANG[0],3.4);if(t0<4&&nangChu>=4){noi(NANG[1],4);}if(nangChu>5)nangChu=0;}}
   const den=w.cho?muot(1.3,2.4,w.cho.t):0;man=Math.max(0,man-that*.9);S.den=Math.max(den,man);S.dt=kieu==='tam'?0:S.khung>0?dt*.15:dt;S.doLuc??=-9;

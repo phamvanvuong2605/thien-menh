@@ -8,7 +8,7 @@ export function taoMayQuay(){
   q.dat=()=>{q.tuc=true;};
   q.buoc=(S,w,dt,{vong=null,trang=false,toLe=16/9}={})=>{
     const h=w.h,cam=S.cam,hep=kep(1.45/toLe,1,1.7);let x,y,z,mem=1;
-    if(w.noi==='lung-rong'){const s=w.thach['lung-rong'];x=h.x+210;const cao=h.y-song(Math.min(h.x,KIEM),s.t),l=muot(200,760,cao);z=1-.14*l;y=h.y-8-160*l;if(s.gd==='rut'||s.gd==='mat'){x=KIEM+130;y=song(KIEM,s.t)+120;z=1.12;}}
+    if(w.noi==='lung-rong'){const s=w.thach['lung-rong'];x=h.x+210;const cao=h.y-song(Math.min(h.x,KIEM),s.t),l=muot(150,640,cao);z=1-.24*l;y=h.y+20-Math.min(210,cao*.42)*muot(60,260,cao);if(s.gd==='rut'||s.gd==='mat'){x=KIEM+130;y=song(KIEM,s.t)+120;z=1.12;}}
     else if(w.noi==='roi'){x=h.x*.6;y=h.y-40;z=1.0;mem=6;}
     else{
       const [z0,dy]=KIEU[w.vung]||KIEU.am,s=w.thach.soi,a=w.thach['co-anh'],c=w.thach['ong-cau'],r=w.thach.rong;
@@ -24,7 +24,7 @@ export function taoMayQuay(){
       const m=r.gd==='xa'?0:r.gd==='bao'?.75*muot(.5,2.6,r.t):r.gd==='qua'?1-.0*r.t:1-muot(0,3,r.t);
       if(m>0&&h.tt!=='toa'){const cao=h.y>1380,k=r.kieu==='mom'&&cao?[.72,250]:r.kieu==='dinh'&&h.y>3000?[.72,70]:cao?[.80,170]:[1.02,205];if(cao||r.kieu==='bong'){z+=(k[0]-z)*m;y+=(h.y+k[1]-y)*m;x+=(h.x-x)*m*.6;}}
     }
-    if(trang){z=1.02;x=-110+40*Math.sin(S.t*.07);y=262;}
+    if(trang){z=1.02;x=-330+40*Math.sin(S.t*.07);y=262;}
     if(vong){z=.52;x=vong.x;y=vong.y;mem=.55;}
     z/=hep;if(w.canhPhim?.ten==='cau-dung')z*=1.1;
     const k=q.tuc?1:1-Math.exp(-dt*3.4*mem),kz=q.tuc?1:1-Math.exp(-dt*(vong?1.5:1.35)),ky=q.tuc?1:1-Math.exp(-dt*(Math.abs(h.vy)>700?7:4)*mem);q.tuc=false;

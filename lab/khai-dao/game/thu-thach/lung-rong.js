@@ -11,6 +11,8 @@ export function song(x,t){
   for(const [a,b] of VUC)if(x>a&&x<b)y-=chui(Math.min(x-a,b-x));
   return y+muot(DAI-600,DAI,x)*90;
 }
+// Sát lưng thì lặng, càng lên cao gió càng dữ: lướt qua được một đoạn thân lặn, không lướt được từ đuôi tới đầu
+const gioCao=(x,y,t)=>VUC.some(([a,b])=>x>a-40&&x<b+60)?0:muot(110,340,y-song(x,t));
 export const lan=(x)=>VUC.some(([a,b])=>x>a+40&&x<b-40);
 const dhRong=s=>({dong:true,san(x,y,len,xuong){if(x<0||x>DAI||lan(x))return null;const h=song(x,s.t);return h<=y+len&&h>=y-xuong?{y:h,khoi:{id:'rong'},ke:null}:null;},vuong:()=>null,mepBam:()=>null,doc:()=>0,K:[],ke:[]});
 const NEO=[300,900,1500,2420,3000,3450,4430,5000,5300,6000,6400];
@@ -23,7 +25,7 @@ export const lungRong={
   },
   gio(w,s,x,y,g){
     if(w.noi!=='lung-rong')return;
-    if(s.gd==='chay'||s.gd==='rut'){g.x-=110;if(s.lua>0){const m=Math.min(1,s.lua/.4)*Math.min(1,(s.luaDai-s.lua)/.3);g.x-=(w.h.tt==='toa'?0:s.luaManh)*kep(m,0,1);}}
+    if(s.gd==='chay'||s.gd==='rut'){g.x-=110+430*gioCao(x,y,s.t);if(s.lua>0){const m=Math.min(1,s.lua/.4)*Math.min(1,(s.luaDai-s.lua)/.3);g.x-=(w.h.tt==='toa'?0:s.luaManh)*kep(m,0,1);}}
     for(const [a,b] of VUC)if(x>a-60&&x<b+20)g.y+=y<song(a-60,s.t)+140?250:60; // hơi nóng bốc lên từ chỗ thân lặn
   },
   chuyen:{'len-lung':'Nhảy khỏi Vân Hải. Đáp xuống lưng rồng.','rut-kiem':'Rút được thanh kiếm cũ.'},
@@ -48,6 +50,7 @@ function chayLung(w,s,dt,inp){
   // Rơi khỏi thân: gió của chính nó hất trở lại chỗ bám gần nhất
   const thap=h.x<0||h.x>DAI?-900:-560;
   if(!w.cho&&h.y<song(s.neo,s.t)+thap){h.x=s.neo;h.y=song(s.neo,s.t)+330;h.vx=0;h.vy=0;h.lao=null;h.don=null;h.tran=null;h.dat=false;h.mienDon=1;thuong(w,1);w.ghi('truot-lung');w.bao('hat-lai',{x:h.x,y:h.y});if(h.mau<=0){h.mau=0;h.tt='nga';h.tg=0;w.guc('rong');}}
+  if(!h.dat&&s.gd==='chay'&&gioCao(h.x,h.y,s.t)>.6){if((s.troi=(s.troi||0)+dt)>.7&&w.dauTien('gio-cao'))w.bao('gio-cao',{});}else s.troi=0;
   h.x=kep(h.x,40,KIEM+30);if(s.gd==='mat')h.tt='giu-kiem';
   if(s.gd==='chay'&&h.x>KIEM-150&&h.dat){s.gd='rut';s.luaT=1e9;s.baoLua=false;s.set=[];w.bao('thay-kiem',{});}
   if(s.gd==='rut'){

@@ -1,6 +1,6 @@
 // Trên lưng rồng và cú rơi: hai cảnh riêng, cùng bộ dựng hình.
 import {song,chui,lan,VUC,KIEM,DAI} from '../game/thu-thach/lung-rong.js';
-import {kep,muot} from '../game/toan.js';
+import {kep,muot,toi} from '../game/toan.js';
 import {veNguoi,veVat} from './nguoi-ve.js';
 import {veKiemCam,veDau} from './rong-ve.js';
 import {O} from './hat.js';
@@ -24,7 +24,8 @@ export function veLung(S,w,{nen,suongDai}){
     KH.push(Q);
   }
   const cot=f=>{for(const Q of KH)for(let i=0;i<Q.length-1;i++)f(Q[i],Q[i+1]);},qua=(q,cao,lui)=>[cam.X(q.x+q.nx*cao-q.ny*lui),cam.Y(q.y+q.ny*cao+q.nx*lui)];
-  const bom=(tyLe,lech,cao,sau,lui,m)=>cot((a,c)=>{const h=q=>cao(q.x),A=qua(a,h(a),lui),C=qua(c,h(c),lui),E=qua(c,-sau,0),F=qua(a,-sau,0);b.tu(R.bom,a.L*tyLe+lech,116,c.L*tyLe+lech,318,A[0],A[1],C[0],C[1],E[0],E[1],F[0],F[1],[...m,a.mo],[...m,c.mo]);});
+  // bờm rạp xuống quanh chỗ người đứng: thấy bàn chân đặt trên vảy
+  const rap=S.rap=toi(S.rap||0,w.h.dat?1:0,(S.dt||0)*7),bom=(tyLe,lech,cao,sau,lui,m)=>cot((a,c)=>{const h=q=>cao(q.x)*(1-.72*rap*Math.exp(-(((q.x-w.h.x)/74)**2))),A=qua(a,h(a),lui),C=qua(c,h(c),lui),E=qua(c,-sau,0),F=qua(a,-sau,0);b.tu(R.bom,a.L*tyLe+lech,116,c.L*tyLe+lech,318,A[0],A[1],C[0],C[1],E[0],E[1],F[0],F[1],[...m,a.mo],[...m,c.mo]);});
   bom(1.6,0,x=>118+16*Math.sin(t*4-x*.02),16,52+Math.abs(S.gioX)*.10,[sac[0]*.86,sac[1]*.9,sac[2]*.94]);
   cot((a,c)=>{const day=q=>r*1.9*thon(q.x)*(1-.30*muot(0,LAN,q.d)),k=q=>(.86+.14*Math.sin(q.x*.006-t)),A=qua(a,8,0),C=qua(c,8,0),E=qua(c,8-day(c),0),F=qua(a,8-day(a),0);b.tu(R.than,a.L*1.15,3,c.L*1.15,509,A[0],A[1],C[0],C[1],E[0],E[1],F[0],F[1],[...sac.map(v=>v*k(a)),a.mo],[...sac.map(v=>v*k(c)),c.mo]);});
   // sét chạy trong bờm

@@ -22,7 +22,7 @@ export function bayCanh(){
   // Kính Đầm
   them('sau','tung',-1420,matDay(-1420)-6,1.05,{lat:false,gio:.4});them('sau','da0',-1560,matDay(-1560)-10,.9);them('sau','da2',-3190,matDay(-3190)-12,1.1);them('truoc','da2',-1660,-34,.5);
   // Chân thác, mỏm, khe
-  them('sau','da0',4440,matDay(4440)-16,.8);them('sau','da0',5075,matDay(5075)-10,1.1);them('truoc','da0',4560,40,.55);them('truoc','da2',4990,20,.5);
+  them('sau','da0',4440,matDay(4440)-16,.8);them('sau','da0',4996,matDay(4996)-12,.92);them('truoc','da0',4560,40,.55);them('truoc','da2',4990,20,.5);
   const mom=khoi('mom-vong');them('sau','tung',2975,matTren(mom,2975)-8,1.12,{lat:true,gio:.6});them('sau','da0',3300,matTren(mom,3300)-10,.6);them('sau','da0',3650,matTren(mom,3650)-10,.5);them('sau','truc1',4290,matTren(mom,4290)-6,.5,{gio:1});
   them('sau','tung',2560,1578,.52,{lat:false,gio:.7});them('sau','da0',1520,1646,.42);
   const kieu=khoi('doan-kieu');them('sau','tung',-250,matTren(kieu,-250)-6,.95,{lat:false,gio:.6});them('sau','da2',420,matTren(kieu,420)-8,.6);them('sau','da0',-380,1796,.5);

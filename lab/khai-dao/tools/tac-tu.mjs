@@ -160,7 +160,7 @@ export function cuoiRong(m,{kieu='goc',han=240}={}){
       m.buoc();continue;
     }
     // Trên không: giữ gió dưới tà áo cho tới bờ bên kia; thiếu cao thì đạp khí
-    m.i.phai=true;m.i.nhay=true;
+    m.i.phai=true;m.i.nhay=!!vuc||h.vy>0||h.y-song(h.x,s.t)<70;
     if(vuc&&h.x>vuc[0]&&h.nhayHai&&h.vy<-60&&h.y<song(vuc[1],s.t)+40&&h.khi>=.75){m.i.nhay=false;m.buoc(2);m.i.nhay=true;m.buoc(4);continue;}
     if(vuc&&h.x>vuc[1]-120&&h.y<song(vuc[1],s.t)-20&&h.laoCho<=0&&h.khi>=1)m.i.bo=true;
     m.buoc();

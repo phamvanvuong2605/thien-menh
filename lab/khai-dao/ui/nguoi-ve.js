@@ -25,7 +25,8 @@ export function khungNguoi(h,t,S){
     case 'toa':return {k:'toa'};
     case 'bam':{const q=h.bam?h.bam.t/.3:1;return {k:q<.55?'n2c':'quy',dy:q<.55?-26:0,xoay:q<.55?-.35:0};}
     case 'lao':return {k:'lao',xoay:h.lao?-Math.atan2(h.lao.dy,Math.abs(h.lao.dx)||.01)*.7:0};
-    case 'danh':{const d=h.don;if(!d)break;if(h.tran)return {k:'n3b',xoay:.42,dy:10};const b=d.b,g=h.tg,q=g<b.mo*.7?0:g<b.mo+.015?1:g<b.mo+b.ra+.05?2:3;return {k:(d.loai==='nhe'?NHE[d.cap]:TRONG)[q],dx:q>=2?6:q===0?-3-5*kep(g/b.mo):0,xoay:q===0&&d.loai==='trong'?-.09*muot(0,1,kep(g/(b.mo*.7))):0,dan:q===0&&d.loai==='trong'?1-.04*kep(g/b.mo):1};}
+    case 'danh':{const d=h.don;if(!d)break;if(h.tran)return {k:'n3b',xoay:.42,dy:10};const b=d.b,g=h.tg,q=g<b.mo*.55?0:g<b.mo-.03?1:g<b.mo+b.ra+.05?2:3;if(d.loai==='trong'&&q<2){const u=kep(g/(b.mo-.03)),len=muot(0,.38,u),dan=muot(.38,.9,u),bat=muot(.9,1,u);return {k:u<.40?'n3a':'t0',xoay:-.05*len-.15*dan+.22*bat,dx:-4*len-13*dan+16*bat,dan:1+.03*len*(1-dan)-.09*dan+.05*bat,dy:0,rung:u>.6?(u-.6)*1.8:0};}
+      return {k:(d.loai==='nhe'?NHE[d.cap]:TRONG)[q],dx:(q===2?(d.loai==='trong'?18:9):q===3?6:-6*kep(g/b.mo)),xoay:q===2&&d.loai==='trong'?.07:0,dan:1};}
     case 'thu':return {k:h.sapDo>0?'do':'thu'};
     case 'rut':return {k:'quy'};case 'giu-kiem':return {k:'troi'};
     case 'luot':return {k:'lao',xoay:-.30+kep(-h.vy/600,-.35,.35)+.05*Math.sin(t*2.6),dy:16};
@@ -34,8 +35,8 @@ export function khungNguoi(h,t,S){
   if(!h.dat){ // bật: đạp thẳng chân sau; tới đỉnh: hai chân co; rơi: chân trước dò đất; rơi lâu: dang tay
     if(h.vach)return {k:'n2c',xoay:-.25,dx:4,lat:true};
     if(h.vy>330)return {k:'chay6',xoay:-.16,dy:3,dan:1.03};if(h.vy>-60)return {k:'chay7',xoay:-.05+.0002*h.vy,dy:2};
-    return h.vy<-640?{k:'troi',dy:2}:{k:'chay0',xoay:.04,dy:3,dan:1.02};}
-  if(h.nhun>0&&h.tt!=='danh'){const q=h.nhun/.17;if(h.nhunNang)return {k:'t2',dan:1-.10*Math.sin(Math.PI*q)};if(v<140)return {k:'nhun',dan:1-.07*q};}
+    return h.vy<-1000?{k:'troi',dy:2}:{k:'chay0',xoay:.04+.06*muot(-500,-1000,h.vy),dy:3,dan:1.02+.02*muot(-500,-1000,h.vy)};}
+  if(h.nhun>0&&h.tt!=='danh'){const q=h.nhun/.17;if(h.nhunNang)return {k:'quy',dan:.98-.06*Math.sin(Math.PI*q)};if(v<140)return {k:'nhun',dan:1-.07*q};}
   if(v>40&&h.tt==='chay')return dangChay(h,v);
   if(h.thuLa)return {k:'thu'};
   return {k:'dung',tho:true};
@@ -43,10 +44,10 @@ export function khungNguoi(h,t,S){
 export function veNguoi(S,w,phan){
   const {b,T,cam,KHUNG}=S,h=w.h,n=cam.k,t=S.t,dt=S.dt||0;
   if(!phan){h.vuaCham=false;if(h.dat&&(h.tt==='chay'||h.tt==='dung')){if(Math.abs(h.vx)>40)nhipChay(h,Math.abs(h.vx),dt);else h.phaChay=0;}
-    if(h.dat&&h.troiTruoc>0){if(h.vyRoi<-160){h.nhun=.17;h.nhunNang=h.vyRoi<-760;}h.phaChay=0;}h.nhun=Math.max(0,(h.nhun||0)-dt);h.troiTruoc=h.dat?0:(h.troiTruoc||0)+dt;h.vyRoi=h.dat?0:h.vy;}
+    if(h.dat&&h.troiTruoc>0){if(h.vyRoi<-160){h.nhun=.17;h.nhunNang=h.vyRoi<-1050;}h.phaChay=0;}h.nhun=Math.max(0,(h.nhun||0)-dt);h.troiTruoc=h.dat?0:(h.troiTruoc||0)+dt;h.vyRoi=h.dat?0:h.vy;}
   h.sapDo=Math.max(0,(S.doLuc??-9)+.18-w.t);
-  const f=khungNguoi(h,t,S),k=KHUNG.nguoi[f.k],lat=(h.mat<0)!==!!f.lat,L=lat?-1:1,s=k[6]*n,sang=S.sac.tr||0,mau=S.sac.anh.map((v,i)=>Math.min(1.12-.24*sang,v*[1.34,1.27,1.22][i])*(w.canh===0?[.94,.92,.88][i]:w.canh>=2?[1.06,1.08,1.08][i]:1));
-  const x=cam.X(h.x)+(f.dx||0)*L*n,y=cam.Y(h.y)-(f.dy||0)*n,nhay=h.mienDon>0&&h.tt!=='nga'&&w.t*18%2<.7&&S.trungLuc>w.t-.8?.35:0;
+  const f=khungNguoi(h,t,S),k=KHUNG.nguoi[f.k],lat=(h.mat<0)!==!!f.lat,L=lat?-1:1,s=k[6]*n,sang=S.sac.tr||0,mau=S.sac.anh.map((v,i)=>Math.min(1.12-.34*sang,v*[1.34,1.27,1.22][i])*(w.canh===0?[.94,.92,.88][i]:w.canh>=2?[1.06,1.08,1.08][i]:1));
+  const x=cam.X(h.x)+((f.dx||0)*L+(f.rung?Math.sin(t*80)*f.rung:0))*n,y=cam.Y(h.y)-(f.dy||0)*n,nhay=h.mienDon>0&&h.tt!=='nga'&&w.t*18%2<.7&&S.trungLuc>w.t-.8?.35:0;
   // bóng dưới chân
   if(!phan){const g=w.dh.san(h.x,h.y,4,340,false);if(g){const q=1-kep((h.y-g.y)/340);b.khung(T.hat,[...O.cham,64,64],cam.X(h.x),cam.Y(g.y)+4*n,(h.tt==='toa'?.92:.66)*n*(.5+.5*q),{mau:[0,.02,.03],mo:.48*q,dan:.20});}}
   // tàn ảnh khi lướt
@@ -58,7 +59,7 @@ export function veNguoi(S,w,phan){
   if(w.canh>=1&&!phan){const q=(.05+.045*w.canh)*(h.khi/h.khiMax);b.khung(T.hat,[...O.cham,64,64],x,y-50*n,1.5*n,{mau:[.72,.95,.92],mo:q*(1-.6*sang)*(.85+.15*Math.sin(t*2.2)),cong:1});}
   if(w.nhip&&!phan){const p=w.nhip,c=p.hop?[.70,1,.92]:[1,.70,.52];b.khung(T.hat,[...O.cham,64,64],x,y-50*n,(.9+p.hoa*2.2)*n,{mau:c,mo:.12+.36*p.hoa,cong:1});}
   // trên nền trời sáng, một vệt mây sẫm mỏng sau lưng tách người khỏi cảnh
-  if(sang>.4&&!phan)b.khung(T.hat,[...O.cham,64,64],x,y-50*n,1.7*n,{mau:[.13,.22,.27],mo:.34*muot(.4,.9,sang)});
+  if(sang>.4&&!phan)b.khung(T.hat,[...O.cham,64,64],x,y-50*n,1.7*n,{mau:[.13,.22,.27],mo:.50*muot(.4,.9,sang)});
   const tho=f.tho?1+.008*Math.sin(t*1.7):1;
   const non=h.non&&h.tt==='toa';
   b.khung(T.nguoi,k,x,y,s,{lat,xoay:(f.xoay||0)*L,mau,vien:.42,chop:nhay+(S.nguoiChop||0),dan:tho*(f.dan||1),nga:f.tho||h.tt==='toa'?S.gioX*.01*n:0});
@@ -67,7 +68,7 @@ export function veNguoi(S,w,phan){
   if(h.dong==='nghenh'||h.tt==='luot'){}
   if(h.ta&&!phan)for(let i=0;i<h.ta;i++){const a=t*3+i*2.1;b.khung(T.hat,[...O.cham,64,64],x+Math.cos(a)*36*n,y-(56+Math.sin(a)*14)*n,.16*n,{mau:Y.thuy.mau,mo:.9,cong:1});}
   if(h.vung&&!phan){b.khung(T.hat,[...O.vong,128,128],x,y-46*n,.58*n,{mau:Y.son.mau,mo:.45+.15*Math.sin(t*9),cong:1});}
-  if(h.tt==='ngu'&&!phan){const g=(lat?Math.PI:0)-Math.atan2(h.vy,Math.max(200,Math.abs(h.vx)))*(lat?-1:1)*.5;b.xa();const dx=Math.cos(g),dy=Math.sin(g);veKiemCam(b,S.R,cam,x+dx*72*n,y+dy*72*n+3*n,g+Math.PI,1.45,mau.map(v=>v*1.1),0,1);b.khung(T.hat,[...O.vet,128,32],x-dx*120*n,y-dy*120*n+4*n,1.2*n,{xoay:g,mau:[.7,.95,1],mo:.55,cong:1,dan:.5});}
+  if(h.tt==='ngu'&&!phan){const g=(lat?Math.PI:0)-Math.atan2(h.vy,Math.max(200,Math.abs(h.vx)))*(lat?-1:1)*.5;b.xa();const dx=Math.cos(g),dy=Math.sin(g);veKiemCam(b,S.R,cam,x+dx*84*n,y+dy*84*n+2*n,g+Math.PI,1.95,mau.map(v=>v*1.1),0,1);b.khung(T.hat,[...O.vet,128,32],x-dx*120*n,y-dy*120*n+4*n,1.2*n,{xoay:g,mau:[.7,.95,1],mo:.55,cong:1,dan:.5});}
 }
 export function veVat(S,w,truoc){
   const {b,T,cam,KHUNG}=S,n=cam.k,t=S.t;
@@ -84,10 +85,12 @@ export function veVat(S,w,truoc){
 }
 // Vệt kiếm gọi từ sự kiện
 export function vetKiem(S,e){
-  const c=mauY(e.yt),m=e.mat,o={0:{x:34,y:58,xoay:.12,co:210,dan:.86},1:{x:62,y:54,xoay:0,co:200,dam:true},2:{x:36,y:62,xoay:.55,co:250,dan:1},3:{x:52,y:62,xoay:.2,co:320,dan:.94}}[e.cap];
+  const c=mauY(e.yt),m=e.mat,o={0:{x:24,y:56,xoay:.12,co:172,dan:.86},1:{x:54,y:54,xoay:0,co:176,dam:true},2:{x:26,y:60,xoay:.55,co:196,dan:1},3:{x:34,y:58,xoay:.2,co:236,dan:.94}}[e.cap];
   S.bayT.push({t:0,song:e.cap===3?.30:.20,x:e.x+o.x*m,y:e.y+o.y,m,c,...{xoay:o.xoay,co:o.co,dan:o.dan||1,dam:o.dam},trung:e.trung});
 }
 export function veVetKiem(S,dt){
-  const {b,T,cam}=S,n=cam.k;for(const v of S.bayT){v.t+=dt;const q=kep(v.t/v.song),mo=(1-q)**1.2,cell=v.dam?O.chemd:O.chem,s=v.co/cell[2]*n*(1+.10*q);b.khung(T.hat,[...cell,v.dam?120:192,cell[3]/2],cam.X(v.x),cam.Y(v.y),s,{lat:v.m<0,xoay:(v.xoay+.5*q)*v.m*(v.dam?0:1),mau:v.c,mo:mo*.95,cong:.65,dan:v.dan});b.khung(T.hat,[...cell,v.dam?120:192,cell[3]/2],cam.X(v.x),cam.Y(v.y),s*.93,{lat:v.m<0,xoay:(v.xoay+.4*q)*v.m*(v.dam?0:1),mau:[1,1,1],mo:mo*.6,cong:1,dan:v.dan*.98});}
+  const {b,T,cam}=S,n=cam.k;for(const v of S.bayT){v.t+=dt;const q=kep(v.t/v.song),mo=(1-q)**1.2,cell=v.dam?O.chemd:O.chem,s=v.co/cell[2]*n*(1+.10*q);b.khung(T.hat,[...cell,v.dam?120:192,cell[3]/2],cam.X(v.x),cam.Y(v.y),s,{lat:v.m<0,xoay:(v.xoay+.5*q)*v.m*(v.dam?0:1),mau:v.c,mo:mo*.95,cong:.65,dan:v.dan});b.khung(T.hat,[...cell,v.dam?120:192,cell[3]/2],cam.X(v.x),cam.Y(v.y),s*.93,{lat:v.m<0,xoay:(v.xoay+.4*q)*v.m*(v.dam?0:1),mau:[1,1,1],mo:mo*.6,cong:1,dan:v.dan*.98});
+    // hơi kiếm lấp từ lưỡi ra tới mép vòng, để vệt sáng dính vào thanh kiếm chứ không trôi riêng
+    for(let i=1;i<4;i++)b.khung(T.hat,[...cell,v.dam?120:192,cell[3]/2],cam.X(v.x-i*5*v.m),cam.Y(v.y-i*2),s*(1-.15*i),{lat:v.m<0,xoay:(v.xoay+(.5-.10*i)*q-.05*i)*v.m*(v.dam?0:1),mau:v.c,mo:mo*(.50-.10*i),cong:.8,dan:v.dan*(1-.02*i)});}
   S.bayT=S.bayT.filter(v=>v.t<v.song);
 }

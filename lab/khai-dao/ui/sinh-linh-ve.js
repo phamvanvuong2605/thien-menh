@@ -9,7 +9,10 @@ function khungSoi(o,t,vua){
     case 'thu-vo':return {k:vua?'vthu0':'cvo0',dan:.96,rung:1};case 'vo':return {k:vua?(o.vy>120?'vvo0':'vphi2'):'cphi2',xoay:kep(-o.vy/2600,-.22,.22)};
     case 'thu-len':return {k:'vhu0',dan:.93,rung:1};case 'vuon':return {k:'vvo0',xoay:o.vy>0?.55:.1};
     case 'thu-can':return {k:p+'can0',rung:1};case 'can':return {k:vua?(o.tg<.12?'vcan1':'vcan2'):(o.bay?'cphi2':'ccan1')};
-    case 'hu':return {k:o.tg<.3?'vhu0':'vhu1'};case 'gay':return {k:vua?'vgay':'ccan2',xoay:.10*Math.sin(t*20)*Math.exp(-o.tg*4)+(vua?.20*Math.exp(-o.tg*1.8):0),dan:vua?1-.07*Math.exp(-o.tg*2.5):1};
+    case 'hu':return {k:o.tg<.3?'vhu0':'vhu1'};case 'gay':{if(!vua)return {k:'ccan2',xoay:.12*Math.sin(t*20)*Math.exp(-o.tg*4)};
+      // bật ngửa đầu, chúi xuống, khuỵu hai chân trước, rồi mới gượng dậy
+      const g=o.tg,het=o.gay-g;if(g<.13)return {k:'vgay',xoay:-.30*Math.sin(Math.PI*kep(g/.16)),dan:1.02};if(g<.30)return {k:'vphi4',xoay:.05+.17*muot(.13,.26,g),dan:.95,dy:-3};
+      if(het>.16)return {k:'vthu0',xoay:.15+.035*Math.sin(g*13),dan:.90+.02*Math.sin(g*13),dy:-5,toi:.80,choang:1};return {k:'vphi4',xoay:.08,dan:.97,toi:.9};}
     case 'nhuong':return {k:'vthu0',dan:.92};case 'ngoi':return {k:'vthu0'};case 'lui':return {k:p+'phi4'};
     case 'ap':case 'chay':case 'toi':return v>200?{k:f(o.bx/52)}:{k:d(o.bx/22)};
     default:return v>24?{k:v>330?f(o.bx/52):d(o.bx/20)}:{k:vua?'vdung':'cdi0'};
@@ -23,8 +26,10 @@ export function veSoi(S,w){
     // trong sương, càng xa càng chỉ còn đôi mắt
     const sg=rinh?muot(170,470,xa)*.80:vua&&s.quen&&!s.dau?.12:muot(300,700,xa)*.5,mo=rinh?1-muot(300,560,xa)*.62:o.tt==='chay'?1-muot(.9,1.7,o.tg):1;
     if(!o.bay)bongDat(S,o.x,o.y,vua?96:62,.42*mo);
-    const x=cam.X(o.x)+(f.rung?Math.sin(S.t*60)*1.2*n:0),y=cam.Y(o.y);
-    b.khung(T.soi,k,x,y,k[6]*n*(vua?1.26:1.08),{lat:o.mat>0,xoay:(f.xoay||0)*(o.mat>0?1:-1),mau:S.sac.anh.map(v=>v*1.08),vien:.5,suong:sg,mo,chop:o.chop>0?.65:0,dan:f.dan||1});
+    const x=cam.X(o.x)+(f.rung?Math.sin(S.t*60)*1.2*n:0),y=cam.Y(o.y)-(f.dy||0)*n;
+    b.khung(T.soi,k,x,y,k[6]*n*(vua?1.26:1.08),{lat:o.mat>0,xoay:(f.xoay||0)*(o.mat>0?1:-1),mau:S.sac.anh.map(v=>v*1.08*(f.toi||1)),vien:.5,suong:sg,mo,chop:o.chop>0?.65:0,dan:f.dan||1});
+    // choáng: bụi sáng quay quanh đầu, để biết đây là lúc tới gần
+    if(f.choang)for(let i=0;i<5;i++){const a=S.t*5.2+i*1.257,cx=x+(o.mat>0?1:-1)*k[2]*k[6]*n*.44,cy=y-k[3]*k[6]*n*1.10;b.khung(T.hat,[...O.cham,64,64],cx+Math.cos(a)*30*n,cy+Math.sin(a)*8*n,(.11+.03*Math.sin(a))*n,{mau:[1,.93,.70],mo:.75+.25*Math.sin(a),cong:1});}
     if(rinh&&xa>200){const m=muot(200,420,xa)*(.75+.25*Math.sin(S.t*2.1)),ex=x+(o.mat>0?1:-1)*k[2]*k[6]*n*.50,ey=y-k[3]*k[6]*n*.68;for(const q of [-5,6])b.khung(T.hat,[...O.cham,64,64],ex+q*n,ey+(q>0?1:0)*n,.13*n,{mau:[1,.86,.42],mo:m,cong:1});b.khung(T.hat,[...O.cham,64,64],ex,ey,.5*n,{mau:[1,.7,.3],mo:.25*m,cong:1});}
   }
 }
