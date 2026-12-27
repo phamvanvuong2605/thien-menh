@@ -3,13 +3,15 @@ import {kep,muot} from '../toan.js';
 import {thuong} from '../nhan-vat.js';
 export const DAI=6900,KIEM=6780;
 export const VUC=[[1750,2320],[3550,4330],[5350,5900]];
+// Thân chúi dần vào mây khi đi vào chỗ lặn; quá 40 đơn vị thì không còn gì để đứng
+export const chui=d=>d*d*.0013;
 // Sống lưng tại vị trí x (0 ở đuôi) và thời điểm t
 export function song(x,t){
   let y=120*Math.sin(x*.0021-t*.55)+34*Math.sin(x*.0055+t*.8);
-  for(const [a,b] of VUC){const m=(a+b)/2,r=(b-a)/2;y-=900*(1-muot(r*.55,r,Math.abs(x-m)));}
+  for(const [a,b] of VUC)if(x>a&&x<b)y-=chui(Math.min(x-a,b-x));
   return y+muot(DAI-600,DAI,x)*90;
 }
-const lan=(x)=>VUC.some(([a,b])=>x>a+40&&x<b-40);
+export const lan=(x)=>VUC.some(([a,b])=>x>a+40&&x<b-40);
 const dhRong=s=>({dong:true,san(x,y,len,xuong){if(x<0||x>DAI||lan(x))return null;const h=song(x,s.t);return h<=y+len&&h>=y-xuong?{y:h,khoi:{id:'rong'},ke:null}:null;},vuong:()=>null,mepBam:()=>null,doc:()=>0,K:[],ke:[]});
 const NEO=[300,900,1500,2420,3000,3450,4430,5000,5300,6000,6400];
 export const lungRong={
@@ -39,7 +41,7 @@ function chayLung(w,s,dt,inp){
   else if((s.luaT-=dt)<=0){if(!s.baoLua){s.baoLua=true;s.luaT=.95;w.bao('sap-lua',{});}else{s.baoLua=false;s.luaDai=s.lua=1.9;s.luaManh=s.gd==='rut'?760:620;s.luaT=s.gd==='rut'?1e9:4.6+w.rng()*1.6;w.bao('lua',{});}}
   // Sét chạy dọc bờm từ đầu về đuôi
   if(s.gd==='chay'&&h.x>1100&&(s.choSet-=dt)<=0){s.choSet=3.4+w.rng()*1.8;s.set.push({x:Math.min(h.x+980,DAI),v:-640});w.bao('set',{x:h.x+980});}
-  for(const c of s.set){c.x+=c.v*dt;if(lan(c.x))c.v=-900;else if(c.v<-640)c.v=-640;const y=song(c.x,s.t);if(!c.da&&w.danh({x0:c.x-26,x1:c.x+26,y0:y-10,y1:y+44,dmg:1,x:c.x+40,nguon:'set'}))c.da=true;}
+  for(const c of s.set){c.x+=c.v*dt;if(lan(c.x))c.v=-900;else if(c.v<-640)c.v=-640;const y=song(c.x,s.t);if(!c.da&&!lan(c.x)&&w.danh({x0:c.x-26,x1:c.x+26,y0:y-10,y1:y+44,dmg:1,x:c.x+40,nguon:'set'}))c.da=true;}
   s.set=s.set.filter(c=>c.x>h.x-900&&c.x>20);
   if(h.dat)for(const n of NEO)if(h.x>n&&n>s.neo)s.neo=n;
   // Rơi khỏi thân: gió của chính nó hất trở lại chỗ bám gần nhất

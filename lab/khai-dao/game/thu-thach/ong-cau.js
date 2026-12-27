@@ -45,7 +45,7 @@ export const ongCau={
   luu:s=>({loai:s.loai,nhich:s.nhich,xong:s.xong}),
   nap(s,o){s.loai=Array.isArray(o.loai)?[...new Set(o.loai.filter(k=>typeof k==='string'&&HOP_LE.test(k)))]:[];s.nhich=s.loai.length;s.xong=!!o.xong;},vong:()=>({x:X,y:Y+60})
 };
-function them(w,s,k){if(s.loai.includes(k))return;s.loai.push(k);s.nhich=s.loai.length;w.ghi('cau-moi');w.bao('cau-nhich',{n:s.nhich,k});if(s.nhich===1)w.kySu('cau-nhich');}
+function them(w,s,k){if(s.loai.includes(k))return;s.loai.push(k);s.nhich=s.loai.length;w.ghi('cau-moi');w.bao('cau-nhich',{n:s.nhich,chieu:k});if(s.nhich===1)w.kySu('cau-nhich');}
 function daiChien(w,s,dt,h,gan){
   if(!gan&&(h.y<1200||Math.abs(h.x-s.x)>900)){s.dau=false;s.x=X;s.mat=-1;doi(s,'ngoi');w.bao('cau-ngoi-lai',{});return;}
   const m=w.mucTieu(),x=Math.abs(m.x-s.x);

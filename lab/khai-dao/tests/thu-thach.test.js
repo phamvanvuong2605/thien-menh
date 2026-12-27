@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {dung,giu,bam,co,donToi,DT} from './dung.mjs';
-import {taoCoi} from '../game/loi.js';import {lechCua} from '../game/thu-thach/co-anh.js';import {manhRong} from '../game/thu-thach/rong.js';import {KIEM,VUC,song} from '../game/thu-thach/lung-rong.js';import {CAN} from '../game/thu-thach/ong-cau.js';
+import {taoCoi,laySu} from '../game/loi.js';import {lechCua} from '../game/thu-thach/co-anh.js';import {manhRong} from '../game/thu-thach/rong.js';import {KIEM,VUC,song} from '../game/thu-thach/lung-rong.js';import {CAN} from '../game/thu-thach/ong-cau.js';
 import {doBai} from '../tools/do-thu-thach.mjs';
 const MOM={x:3900,tu:1700},HAI=['huyet-am','huyet-suong'],chem=(w,x,them={})=>w.chem({loai:'nhe',y:null,dmg:1,luc:70,x:x-60,mat:1,x0:x-30,x1:x+30,y0:-900,y1:4000,...them});
 // ── Rồng
@@ -30,7 +30,7 @@ test('thanh kiếm chỉ nhúc nhích giữa hai cơn gió, đứng sát nó và
     w.h.x=KIEM;w.h.y=song(KIEM,s.t);giu(w,[],.8);const su=giu(w,phim,1.3);assert.ok(co(su,'nhich-kiem'));}
 });
 test('sau khi rút kiếm: cảnh mắt rồng giữ nguyên tư thế, rồi rơi; không chạm gì cuối cùng thanh kiếm vẫn tới tay',()=>{
-  const w=lung(),s=w.thach['lung-rong'];w.h.x=KIEM;w.h.y=song(KIEM,s.t);giu(w,[],.2);let su=[];for(let k=0;k<60&&!w.canhPhim;k++)su.push(...giu(w,s.lua||s.baoLua?[]:'trong',.4));assert.ok(co(su,'rut-kiem'));giu(w,['phai','nhay'],1);assert.equal(w.h.tt,'giu-kiem');
+  const w=lung(),s=w.thach['lung-rong'];w.h.x=KIEM;w.h.y=song(KIEM,s.t);giu(w,[],.2);let su=[];for(let k=0;k<300&&!w.canhPhim;k++)su.push(...giu(w,s.lua||s.baoLua?'xuong':w.h.x<KIEM-40?'phai':'trong',s.lua||s.baoLua||w.h.x<KIEM-40?.1:.4));assert.ok(co(su,'rut-kiem'));giu(w,['phai','nhay'],1);assert.equal(w.h.tt,'giu-kiem');
   su=giu(w,[],8);assert.equal(w.noi,'roi');su=giu(w,[],24,w=>w.nang);assert.ok(co(su,'ngu-kiem',e=>e.dau));assert.equal(w.canh,3);assert.ok(w.h.ngu&&w.noi==='nui');
 });
 test('chém Trấn Sơn đúng lúc rời mép vẫn đáp xuống lưng rồng bình thường',()=>{const w=dung({canh:2,x:500,tu:3400,ngo:['son','phong'],the:{trong:'son'},rong:.1,huyet:HAI});giu(w,[],8);giu(w,'phai',.45);bam(w,'trong');giu(w,'phai',1.5,w=>w.noi!=='nui');assert.equal(w.noi,'lung-rong');giu(w,[],2);assert.ok(w.h.dat);const y=w.h.y;giu(w,'nhay',.25);assert.ok(w.h.y>y+60);});
@@ -43,7 +43,7 @@ test('sói bị chém tới cùng thì nhường đường, không chết: còn 
 test('ra khỏi rừng thì sói thôi đuổi; ngã trong rừng thì nó trở về rình từ đầu',()=>{const w=dung({x:2300}),s=w.thach.soi;giu(w,[],4);assert.notEqual(s.tt,'an');w.h.x=1200;w.h.y=130;giu(w,[],1);assert.equal(s.tt,'an');giu(w,[],12);assert.equal(s.mau,22);});
 // ── Ông câu
 test('ông câu: lặp chiêu không tính, điều mới mới tính, đủ chín thì đứng dậy',()=>{
-  const w=dung({x:3060,tu:1700,canh:1,ngo:['thuy','phong']}),s=w.thach['ong-cau'];const dua=them=>{const su=[];w.h.mienDon=9;chem(w,s.x,them);su.push(...giu(w,[],1.1));return su;};
+  const w=dung({x:3060,tu:1700,canh:1,ngo:['thuy','phong']}),s=w.thach['ong-cau'];const dua=them=>{const su=[];w.h.mienDon=9;chem(w,s.x,them);su.push(...laySu(w),...giu(w,[],1.1));return su;};
   let su=dua({});assert.ok(co(su,'cau-nhich'));assert.equal(s.nhich,1);for(let k=0;k<4;k++){su=dua({});assert.ok(co(su,'cau-lap'));}assert.equal(s.nhich,1);
   const moi=[{loai:'trong'},{khong:true},{loai:'trong',khong:true},{y:'phong'},{y:'phong',vat:'nhan'},{y:'phong',khong:true},{loai:'trong',y:'thuy'},{y:'thuy',ta:1}];assert.equal(moi.length,CAN-1);
   moi.forEach((m,i)=>{assert.ok(!s.dau&&!w.canhPhim);dua(m);assert.equal(s.nhich,i+2);});assert.ok(w.canhPhim?.ten==='cau-dung');giu(w,[],4.5);assert.ok(s.dau);
@@ -55,7 +55,7 @@ test('đấu với ông câu: cùng một chiêu không chạm được hai lầ
 // ── Cô Ảnh
 test('Cô Ảnh: đòn nào bóng cũng động trước, đúng loại đòn ấy, sớm hơn hình chừng nửa giây',()=>{
   for(const seed of [3,8]){const w=dung({x:-2300,seed}),s=w.thach['co-anh'];chem(w,s.x);assert.ok(s.dau);let n=0;const bong=[];
-    for(const pha of [0,1,2]){s.pha=pha;s.mau=[12,8,4][pha];s.ke=[];for(let k=0;k<120*14;k++){w.h.mau=5;w.h.mienDon=1;const l0=s.anh.tt;for(const e of giu(w,[],DT)){if(e.k==='bong-dong'){bong.push({...e,pha});assert.equal(s.anh.tt,e.loai);assert.notEqual(s.tt,e.loai,'hình còn chưa động');}
+    for(const pha of [0,1,2]){s.pha=pha;s.mau=[12,8,4][pha];s.ke=[];bong.length=0;for(let k=0;k<120*14;k++){w.h.mau=5;w.h.mienDon=1;const l0=s.anh.tt;for(const e of giu(w,[],DT)){if(e.k==='bong-dong'){bong.push({...e,pha});assert.equal(s.anh.tt,e.loai);assert.notEqual(s.tt,e.loai,'hình còn chưa động');}
       if(e.k==='hinh-dong'){const b=bong.shift();assert.ok(b,'hình động mà bóng chưa động');assert.equal(b.loai,e.loai);if(b.pha===pha)assert.ok(e.t-b.t>=lechCua(s)-.02&&e.t-b.t<3,`${(e.t-b.t).toFixed(2)}s`);n++;}}}}
     assert.ok(n>15,n+' đòn');assert.ok([0,1,2].every(p=>lechCua({pha:p})>=.5));}
 });

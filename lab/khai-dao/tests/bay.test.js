@@ -9,7 +9,7 @@ test('bước lên, đứng yên giữa trời, đi mọi hướng, bước xu�
 });
 test('giữ xuống thì đáp hẳn xuống đất và xuống gờ đá; không giữ thì lướt sát mặt đất',()=>{
   const w=dung({canh:3,x:-900});bam(w,'bay',.4);const su=giu(w,'xuong',2);assert.ok(co(su,'dap-kiem'));assert.ok(w.h.dat&&!w.h.ngu);
-  const v=dung({canh:3,x:800,cao:2300});bam(v,'bay',.3);giu(v,'xuong',2);assert.ok(v.h.dat&&Math.abs(v.h.y-2060)<2,'gờ mây '+v.h.y);
+  const v=dung({canh:3,x:800,cao:2300});bam(v,'bay',.3);v.h.x=800;v.h.vx=0;giu(v,['xuong','trai'],.12);giu(v,'xuong',2);assert.ok(v.h.dat&&Math.abs(v.h.y-2060)<2,'gờ mây '+v.h.y);
 });
 test('đánh thì rời kiếm; trúng đòn thì rơi khỏi kiếm',()=>{const w=dung({canh:3,x:-900,cao:900});bam(w,'bay',.3);bam(w,'nhe',.05);assert.ok(!w.h.ngu&&w.h.don);const v=dung({canh:3,x:-900,cao:900});bam(v,'bay',.3);v.danh({x0:v.h.x-50,x1:v.h.x+50,y0:v.h.y,y1:v.h.y+90,x:v.h.x+30,dmg:1,nguon:'thu'});giu(v,[],4);assert.ok(!v.h.ngu&&v.h.dat);});
 test('bay hết tốc lực ở đâu cũng không xuyên núi, không ra khỏi trời',()=>{

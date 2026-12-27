@@ -1,7 +1,8 @@
 // Phát lại trong trình duyệt hành trình do người máy bấm phím, chụp ở những mốc chọn trước.
 // node tools/chup-hanh-trinh.mjs <tiền tố ảnh> <rộng> <cao> <giây 1> <giây 2> …   (bỏ trống giây: in các chặng)
+// HET=1: đi cả sói, ông câu, Cô Ảnh trước khi lên đỉnh. DPR=2: ảnh nét gấp đôi
 import {createRequire} from 'node:module';import {chay} from './may-chu.mjs';import {diTron} from './hanh-trinh-may.mjs';
-const {chromium}=createRequire(import.meta.url)('playwright'),[,,ra,W,H,...giay]=process.argv,r=diTron({seed:7,bang:true});
+const {chromium}=createRequire(import.meta.url)('playwright'),[,,ra,W,H,...giay]=process.argv,r=diTron({seed:7,bang:true,het:!!process.env.HET});
 if(!giay.length){for(const c of r.chang)console.log(c.ten,c.t.toFixed(1));process.exit(0);}
 const s=await chay(),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:+W,height:+H},deviceScaleFactor:+(process.env.DPR||1)});let loi=0;
 p.on('pageerror',e=>{loi++;console.log('LỖI',e.message.slice(0,500));});await p.goto(`http://127.0.0.1:${s.address().port}/lab/khai-dao/index.html?tay`);await p.waitForFunction('window.ok===1',null,{timeout:40000});

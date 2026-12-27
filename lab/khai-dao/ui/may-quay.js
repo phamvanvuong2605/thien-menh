@@ -8,7 +8,7 @@ export function taoMayQuay(){
   q.dat=()=>{q.tuc=true;};
   q.buoc=(S,w,dt,{vong=null,trang=false,toLe=16/9}={})=>{
     const h=w.h,cam=S.cam,hep=kep(1.45/toLe,1,1.7);let x,y,z,mem=1;
-    if(w.noi==='lung-rong'){const s=w.thach['lung-rong'];x=h.x+210;y=song(Math.min(h.x,KIEM),s.t)*.75+h.y*.25+70;z=.92;if(s.gd==='rut'||s.gd==='mat'){x=KIEM+130;y=song(KIEM,s.t)+120;z=1.12;}}
+    if(w.noi==='lung-rong'){const s=w.thach['lung-rong'];x=h.x+210;const cao=h.y-song(Math.min(h.x,KIEM),s.t),l=muot(160,760,cao);z=.92-.24*l;y=h.y-cao*(.72-.22*l)+70;if(s.gd==='rut'||s.gd==='mat'){x=KIEM+130;y=song(KIEM,s.t)+120;z=1.12;}}
     else if(w.noi==='roi'){x=h.x*.6;y=h.y-40;z=1.0;mem=6;}
     else{
       const [z0,dy]=KIEU[w.vung]||KIEU.am,s=w.thach.soi,a=w.thach['co-anh'],c=w.thach['ong-cau'],r=w.thach.rong;
@@ -29,6 +29,8 @@ export function taoMayQuay(){
     z/=hep;if(w.canhPhim?.ten==='cau-dung')z*=1.1;
     const k=q.tuc?1:1-Math.exp(-dt*3.4*mem),kz=q.tuc?1:1-Math.exp(-dt*(vong?1.5:1.35)),ky=q.tuc?1:1-Math.exp(-dt*(Math.abs(h.vy)>700?7:4)*mem);q.tuc=false;
     q.x+=(x-q.x)*k;q.y+=(y-q.y)*ky;q.z+=(z-q.z)*kz;
+    // người luôn ở trong khung: đầu cách mép trên, chân cách mép dưới, dù nhảy cao hay rơi nhanh tới đâu
+    if(!vong&&!trang&&!w.canhPhim){const v=360/q.z;q.y=kep(q.y,h.y+104-v*.80,h.y+v*.78);const n=v*toLe;q.x=kep(q.x,h.x-n*.8,h.x+n*.8);}
     if(w.noi==='nui'&&!vong){const nua=cam.W/2/(q.z*cam.H/720||1);q.x=kep(q.x,-3560+nua*.72,5330-nua*.6);}
     cam.x=q.x;cam.y=q.y;cam.z=q.z;
     if(manhRong(w.thach.rong)>.6&&w.noi==='nui'&&h.y>1300)S.rung=Math.max(S.rung,.35);
