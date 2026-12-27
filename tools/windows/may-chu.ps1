@@ -17,7 +17,7 @@ catch {
 }
 Write-Host "Thien Menh dang chay tai $url"
 Write-Host 'Dong cua so nay de tat.'
-if (-not $NoOpen) { Start-Process $url }
+if (-not $NoOpen) { try { Start-Process $url } catch { Write-Host "Hay tu mo trinh duyet va vao $url" } }
 while ($listener.IsListening) {
   $context = $listener.GetContext()
   $response = $context.Response
