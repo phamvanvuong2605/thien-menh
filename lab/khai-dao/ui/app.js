@@ -99,7 +99,7 @@ function veVong(){
   l.querySelector('button').focus({preventScroll:true});
 }
 const doiVong=d=>{const ds=vongThay(w);if(!ds.length)return;const i=ds.findIndex(v=>v.id===vongId);vongId=ds[(i+d+ds.length)%ds.length].id;veVong();};
-function datMoc(){for(const b of document.querySelectorAll('#vong .moc button')){const v=VONG.find(q=>q.id===b.dataset.id),k=1/(canvas.height/innerHeight),x=S.cam.X(v.x)*k,y=S.cam.Y(v.y)*k;b.style.left=kep(x,70,innerWidth-70)+'px';b.style.top=kep(y,60,innerHeight*.62)+'px';}}
+function datMoc(){const tran=$('#vong .loi').getBoundingClientRect().top||innerHeight*.6;for(const b of document.querySelectorAll('#vong .moc button')){const v=VONG.find(q=>q.id===b.dataset.id),k=1/(canvas.height/innerHeight),x=S.cam.X(v.x)*k,y=S.cam.Y(v.y)*k;b.style.left=kep(x,b.offsetWidth/2+14,innerWidth-b.offsetWidth/2-14)+'px';b.style.top=kep(y,64,Math.max(70,tran-46))+'px';}}
 
 // ── Tấm giấy: thân, khép ngày, phòng thử, thiết đặt
 function moTam(dung,{dong=dongTam}={}){truocTam={kieu,focus:document.activeElement,dong};if(kieu==='choi'||kieu==='vong')kieu='tam';phim.bat=false;hop.className='tam';hop.replaceChildren(...dung.filter(Boolean));tam.hidden=false;hop.scrollTop=0;hop.focus({preventScroll:true});}

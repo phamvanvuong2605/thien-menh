@@ -14,7 +14,7 @@ export function taoHieuUng(S){
     switch(e.k){
       case 'chem':vetKiem(S,e);break;
       case 'trung-dich':{const yy=e.yy??y,m=h.mat;lua(e.xx??x,yy,9,m,e.y&&Y[e.y]?Y[e.y].mau:undefined);chop(e.xx??x,yy,130,[1,.97,.88]);S.khung=Math.max(S.khung,e.dmg>=3?.075:.04);S.rung=Math.max(S.rung,e.dmg>=3?.55:.25);break;}
-      case 'do-dung':S.doLuc=w.t;chop(x,y,230,[1,.98,.86],1,.2);vong(x,y,60,[1,.95,.8],.35,2.2);lua(x,y,16,e.mat,[1,.9,.62],1.3);S.khung=.09;S.rung=.6;S.chop=Math.max(S.chop,.10);break;
+      case 'do-dung':S.doLuc=w.t;chop(x,y,150,[1,.98,.86],.8,.16);vong(x,y,60,[1,.95,.8],.35,2.2);lua(x,y,16,e.mat,[1,.9,.62],1.3);S.khung=.09;S.rung=.6;S.chop=Math.max(S.chop,.10);break;
       case 'do':chop(x,y,120,[.8,.95,1],.8);lua(x,y,6,h.mat,[.8,.92,1],.7);S.rung=Math.max(S.rung,.35);bui(h.x,h.y,4);break;
       case 'vo-the':S.rung=.7;lua(x,y+60,10,h.mat,[.7,.8,.9]);break;
       case 'trung':S.trungLuc=w.t;S.dau=1;S.rung=1;S.khung=.07;lua(x,y,12,-h.mat,[1,.5,.42]);break;

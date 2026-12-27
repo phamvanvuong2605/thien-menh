@@ -20,32 +20,32 @@ export function duong(P){ // mẫu đều theo độ dài
 const daThan=u=>(.60+.40*muot(0,.13,u))*(1-.90*muot(.42,1,u)); // độ dày: cổ thon, ngực đầy, đuôi nhọn
 export function veRong(b,T,cam,{duong:d,s,goc,dai=6200,t,anh=[1,1,1],vien=1,suong=0,mo=1,nhin=0,lop=null,kiem=true,song=1}){
   // s: vị trí đầu trên đường; goc: gốc toạ độ thế giới; lop(cỡ) lọc phần gần/xa
-  const N=92,ds=dai/N,P=[];
-  for(let i=0;i<=N;i++){const u=i/N,q=d.tai(s-i*ds),w=Math.sin(i*.30-t*2.0)*58*song*Math.min(1,i/7)*(1-.3*u);P.push([goc.x+q[0],goc.y+q[1],q[2],q[3],w]);}
+  const N=160,G=92/N,o_=n=>Math.round(n/G),ds=dai/N,P=[]; // G: đổi số khúc về thước 92 khúc mà các nhịp uốn được chỉnh theo
+  for(let i=0;i<=N;i++){const u=i/N,q=d.tai(s-i*ds),w=Math.sin(i*G*.30-t*2.0)*58*song*Math.min(1,i*G/7)*(1-.3*u);P.push([goc.x+q[0],goc.y+q[1],q[2],q[3],w]);}
   const X=p=>cam.W/2+(p[0]-cam.x)*cam.k,Y=p=>cam.H/2-(p[1]-cam.y)*cam.k,D=[];
   for(let i=0;i<=N;i++){const a=P[Math.max(0,i-1)],c=P[Math.min(N,i+1)],dx=a[0]-c[0],dy=a[1]-c[1],l=Math.hypot(dx,dy)||1,p=P[i],nx=-dy/l,ny=dx/l;p[0]+=nx*p[4]*p[2];p[1]+=ny*p[4]*p[2];}
   for(let i=0;i<=N;i++){const a=P[Math.max(0,i-1)],c=P[Math.min(N,i+1)],dx=a[0]-c[0],dy=a[1]-c[1],l=Math.hypot(dx,dy)||1;D.push([dx/l,dy/l]);}
   // Thân cuộn quanh trục: lưng cố ở phía trên; khi đổi chiều bay thì lăn dần qua mặt lưng, không lật đột ngột
-  const R=140,k=cam.k,V=v=>3+506*v,tho=D.map(d=>kep(d[0]*2.1,-1,1)),lan=tho.map((_,i)=>{let s=0,n=0;for(let j=-4;j<=4;j++){const g=5-Math.abs(j);s+=tho[Math.max(0,Math.min(N,i+j))]*g;n+=g;}return Math.PI/2*Math.sin(Math.PI/2*s/n);});
+  const R=140,k=cam.k,V=v=>3+506*v,tho=D.map(d=>kep(d[0]*2.1,-1,1)),lan=tho.map((_,i)=>{let s=0,n=0;for(let j=-8;j<=8;j++){const g=9-Math.abs(j);s+=tho[Math.max(0,Math.min(N,i+j))]*g;n+=g;}return Math.PI/2*Math.sin(Math.PI/2*s/n);});
   const cat=i=>{const p=P[i],r=R*daThan(i/N)*p[2],nx=-D[i][1],ny=D[i][0],g=lan[i],c=Math.sin(g),d=q=>[X(p)+nx*r*q*k,Y(p)-ny*r*q*k];return {p,r,nx,ny,g,c,d,i,fg:kep(Math.max(p[3],suong)),u:i*ds*1.35,va:(Math.PI/2+g)/Math.PI,vb:(Math.PI/2-g)/Math.PI};};
   const C=P.map((_,i)=>cat(i)),ngoai=(a,b)=>{const [x0,y0]=a.d(0),[x1,y1]=b.d(0);return Math.max(x0,x1)<-900||Math.min(x0,x1)>cam.W+900||Math.max(y0,y1)<-900||Math.min(y0,y1)>cam.H+900;},la=q=>lop?+lop(q.p[2]):1,co=(a,b)=>la(a)+la(b)>.02&&!ngoai(a,b); // lop trả độ hiện 0..1 để phần gần và phần xa hòa vào nhau
-  const bom=(i,truoc)=>{const a=C[i],c=C[i+1];if(!co(a,c)||(Math.abs(a.c)<.9)!==truoc)return;const m_=Math.sign(a.c)||1,goc_=q=>{const cao=(1.05+.12*Math.sin(t*3-q.i*.5))*daThan(q.i/N)**.5*150*q.p[2]*(.38+.62*Math.abs(q.c)),nghi=70*q.p[2],[x,y]=q.d(q.c*(1-.18*Math.abs(q.c)));return [x+(q.nx*m_*cao-D[q.i][0]*nghi)*k,y-(q.ny*m_*cao-D[q.i][1]*nghi)*k,x,y];};
-    const e=goc_(a),f=goc_(c),m=[...anh,mo*Math.min(1,i/1.2)*la(a)],m1=[...anh,mo*la(c)];b.tu(T.bom,a.u,116,c.u,318,e[0],e[1],f[0],f[1],f[2],f[3],e[2],e[3],m,m1,0,0,0,a.fg);};
+  const bom=(i,truoc)=>{const a=C[i],c=C[i+1];if(!co(a,c)||(Math.abs(a.c)<.9)!==truoc)return;const m_=Math.sign(a.c)||1,goc_=q=>{const cao=(1.05+.12*Math.sin(t*3-q.i*G*.5))*daThan(q.i/N)**.5*150*q.p[2]*(.38+.62*Math.abs(q.c)),nghi=70*q.p[2],[x,y]=q.d(q.c*(1-.18*Math.abs(q.c)));return [x+(q.nx*m_*cao-D[q.i][0]*nghi)*k,y-(q.ny*m_*cao-D[q.i][1]*nghi)*k,x,y];};
+    const e=goc_(a),f=goc_(c),m=[...anh,mo*Math.min(1,i*G/1.2)*la(a)],m1=[...anh,mo*la(c)];b.tu(T.bom,a.u,116,c.u,318,e[0],e[1],f[0],f[1],f[2],f[3],e[2],e[3],m,m1,0,0,0,a.fg);};
   for(let i=N-1;i>=0;i--)bom(i,false);
-  for(let i=N-1;i>=0;i--){const a=C[i],c=C[i+1];if(!co(a,c))continue;const toi=.80+.20*Math.sin(i*.30-t*2.0+1.2),mm=j=>mo*Math.min(1,j/1.2),m=[anh[0]*toi,anh[1]*toi,anh[2]*toi,mm(i)*la(a)],m1=[m[0],m[1],m[2],mm(i+1)*la(c)];
+  for(let i=N-1;i>=0;i--){const a=C[i],c=C[i+1];if(!co(a,c))continue;const toi=.80+.20*Math.sin(i*G*.30-t*2.0+1.2),mm=j=>mo*Math.min(1,j*G/1.2),m=[anh[0]*toi,anh[1]*toi,anh[2]*toi,mm(i)*la(a)],m1=[m[0],m[1],m[2],mm(i+1)*la(c)];
     // hai nửa: từ sống lưng ra mép phía +n và phía -n; v chạy từ lưng (0) xuống bụng (1)
     const nua=(e,v)=>{if(Math.max(v(a),v(c))<.02)return;b.tu4(T.than,a.u,V(0),c.u,V(0),c.u,V(v(c)),a.u,V(v(a)),a.d(a.c),c.d(c.c),c.d(e),a.d(e),m,m1,a.fg);};
     nua(1,q=>q.vb);nua(-1,q=>q.va);
-    if(kiem&&i===8){const n=Math.sign(a.c)||1,[x,y]=a.d(a.c*.92);veKiemCam(b,T,cam,x,y,Math.atan2(-a.ny*n,a.nx*n),a.p[2],anh,a.fg,mo*la(a));}
+    if(kiem&&i===o_(8)){const n=Math.sign(a.c)||1,[x,y]=a.d(a.c*.92);veKiemCam(b,T,cam,x,y,Math.atan2(-a.ny*n,a.nx*n),a.p[2],anh,a.fg,mo*la(a));}
   }
   for(let i=N-1;i>=0;i--)bom(i,true);
-  for(const i of [49,12]){const p=P[i];const hien=lop?+lop(p[2]):1;if(hien<.02||Math.abs(X(p)-cam.W/2)>cam.W||Math.abs(Y(p)-cam.H/2)>cam.H)continue;vuot(b,T,cam,p,D[i],lat(D,i),R*daThan(i/N)*p[2],anh,kep(Math.max(p[3],suong)),mo*hien,t,i);}
+  for(const n of [49,12]){const i=o_(n),p=P[i];const hien=lop?+lop(p[2]):1;if(hien<.02||Math.abs(X(p)-cam.W/2)>cam.W||Math.abs(Y(p)-cam.H/2)>cam.H)continue;vuot(b,T,cam,p,D[i],lat(D,i),R*daThan(i/N)*p[2],anh,kep(Math.max(p[3],suong)),mo*hien,t,n);}
   // đầu
   const p=P[0],hien0=lop?+lop(p[2]):1;if(hien0>.02){
-    const e=P[2],goc_=Math.atan2(p[1]-e[1],p[0]-e[0]),f=lat(D,1),sc=.64*p[2]*cam.k*.62,x=X(p)-D[0][0]*46*p[2]*cam.k,y=Y(p)+D[0][1]*46*p[2]*cam.k,fg=kep(Math.max(p[3],suong)),xo=f>0?-goc_:-(goc_-Math.PI),lt=f<0;
+    const e=P[o_(2)],goc_=Math.atan2(p[1]-e[1],p[0]-e[0]),f=lat(D,1),sc=.64*p[2]*cam.k*.62,x=X(p)-D[0][0]*46*p[2]*cam.k,y=Y(p)+D[0][1]*46*p[2]*cam.k,fg=kep(Math.max(p[3],suong)),xo=f>0?-goc_:-(goc_-Math.PI),lt=f<0;
     veDau(b,T,x,y,sc,xo-.10*(lt?-1:1)+.05*Math.sin(t*1.3),lt,anh,fg,mo*hien0,t,nhin,vien);
   }
-  return {dau:P[0],co:P[8]};
+  return {dau:P[0],co:P[o_(8)]};
 }
 const lat=(D,i)=>D[Math.min(D.length-1,i)][0]>=0?1:-1;
 export function veDau(b,T,x,y,s,xoay,lt,anh,fg,mo,t,nhin,vien=1){
@@ -73,7 +73,8 @@ function vuot(b,T,cam,p,d,f,r,anh,fg,mo,t,i){
       dai(b,T.than,[P(bx-8*c,by-8*q,11),P(bx+22*c,by+22*q,9.5),P(bx+46*Math.cos(a+.3+mg),by+46*Math.sin(a+.3+mg),7.5)],300+j*70,1.6/k,20,240,m2,fg);
       dai(b,T.trang,[P(bx+42*Math.cos(a+.3+mg),by+42*Math.sin(a+.3+mg),6.5),P(bx+66*Math.cos(a+.52+mg),by+66*Math.sin(a+.52+mg),4.6),P(bx+84*Math.cos(a+.86+mg),by+84*Math.sin(a+.86+mg),.4)],62,.0001,62,66,sung,fg);}
     // túm lông khuỷu
-    const n=P(-104+lx,r_+40+ly+ng*.6,1);for(let j=0;j<5;j++)dai(b,T.trang,[[n[0],n[1],5*k],P(-150-j*9+lx,r_+18+j*17+ly+ng*.6,4),P(-205-j*7+lx+Math.sin(t*2+j)*8,r_-4+j*26+ly+ng*.6,.3)],62,.0001,62,66,[.36*m2[0],.50*m2[1],.56*m2[2],mo],fg);
+    const n=P(-104+lx,r_+40+ly+ng*.6,1);for(let j=0;j<15;j++){const h=((j*7919)%13)/13,q=(j-7)/7,w=Math.sin(t*2.2+j*.7)*(5+4*h),sg=.42+.34*h,xa=1-.38*q*q; // từng sợi, dài ngắn và sáng tối khác nhau, rũ về sau
+      dai(b,T.trang,[[n[0]+h*5*k,n[1]+q*9*k,3.4*k],P(-104-34*xa+lx,r_+40+q*20+ly+ng*.6,2.7),P(-104-(72+20*h)*xa+lx,r_+38+q*40-10*xa+ly+ng*.6+w*.5,1.6),P(-104-(112+44*h)*xa+lx,r_+46+q*52-30*xa+ly+ng*.6+w,.2)],62,.0001,62,66,[sg*.70*m2[0],sg*.92*m2[1],sg*m2[2],mo*(.72+.28*h)],fg);}
   };
   ban(74,-6,toi);ban(0,0,m);
 }

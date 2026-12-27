@@ -98,3 +98,5 @@ body[data-nhap=cham].dang-choi #cham{display:block}
 body[data-nhap=cham] #duoi{bottom:auto;top:max(56px,10vh)}body[data-nhap=cham] #ke{top:max(108px,24vh)}
 @media (max-width:640px){.bang{border-spacing:3px}.bang td button{font-size:.84em;padding:.4em .3em}.bang th{font-size:.86em}.bang th:first-child{width:4.6em}.cum{grid-template-columns:repeat(3,60px);grid-auto-rows:60px;gap:6px}.cum button{font-size:12px}.de{width:124px;height:124px}#nhan-thu{position:fixed;left:50%;top:46px;transform:translateX(-50%);white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+
+body.dang-vong #hud,body.dang-vong #duoi{opacity:0}#hud,#duoi{transition:opacity .3s}

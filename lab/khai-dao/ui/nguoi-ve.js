@@ -25,7 +25,7 @@ export function khungNguoi(h,t,S){
     case 'toa':return {k:'toa'};
     case 'bam':{const q=h.bam?h.bam.t/.3:1;return {k:q<.55?'n2c':'quy',dy:q<.55?-26:0,xoay:q<.55?-.35:0};}
     case 'lao':return {k:'lao',xoay:h.lao?-Math.atan2(h.lao.dy,Math.abs(h.lao.dx)||.01)*.7:0};
-    case 'danh':{const d=h.don;if(!d)break;if(h.tran)return {k:'n3b',xoay:.42,dy:10};const b=d.b,g=h.tg,q=g<b.mo*.7?0:g<b.mo+.015?1:g<b.mo+b.ra+.05?2:3;return {k:(d.loai==='nhe'?NHE[d.cap]:TRONG)[q],dx:q>=2?6:q===0?-4:0};}
+    case 'danh':{const d=h.don;if(!d)break;if(h.tran)return {k:'n3b',xoay:.42,dy:10};const b=d.b,g=h.tg,q=g<b.mo*.7?0:g<b.mo+.015?1:g<b.mo+b.ra+.05?2:3;return {k:(d.loai==='nhe'?NHE[d.cap]:TRONG)[q],dx:q>=2?6:q===0?-3-5*kep(g/b.mo):0,xoay:q===0&&d.loai==='trong'?-.09*muot(0,1,kep(g/(b.mo*.7))):0,dan:q===0&&d.loai==='trong'?1-.04*kep(g/b.mo):1};}
     case 'thu':return {k:h.sapDo>0?'do':'thu'};
     case 'rut':return {k:'quy'};case 'giu-kiem':return {k:'troi'};
     case 'luot':return {k:'lao',xoay:-.30+kep(-h.vy/600,-.35,.35)+.05*Math.sin(t*2.6),dy:16};

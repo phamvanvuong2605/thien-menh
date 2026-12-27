@@ -22,7 +22,7 @@ export function taoCanh(canvas,anhTai){
   const dat=(()=>{const q=dungLuoi(khoiVe());return taoLuoi(gl,q.v,q.ix);})(),sau=(()=>{const q=dungLuoi(VACH_SAU);return taoLuoi(gl,q.v,q.ix);})();
   const hat=taoHat(),DR=Object.fromEntries(Object.entries(DUONG).map(([k,v])=>[k,duong(v)]));
   const cam={x:0,y:200,z:1,k:1,W:1,H:1,X:x=>cam.W/2+(x-cam.x)*cam.k,Y:y=>cam.H/2-(y-cam.y)*cam.k};
-  const S={gl,b,T,L,R,hat,cam,KHUNG,O,t:0,sac:null,gon:new Float32Array(32),gonT:new Float32Array(32),gonI:0,dich:{x:0,y:0},den:0,sam:0,nang:0,tia:0,rung:0,chop:0,DR,bayT:[]};
+  const S={gl,b,T,L,R,hat,cam,KHUNG,O,t:0,sac:{anh:[.8,.85,.9],vien:[1,1,1],suong:[.6,.7,.74],tr:0,g:0},gon:new Float32Array(32),gonT:new Float32Array(32),gonI:0,dich:{x:0,y:0},den:0,sam:0,nang:0,tia:0,rung:0,chop:0,DR,bayT:[]};
   S.themGon=(x,m=1)=>{const i=S.gonI++%8;S.gon.set([x,0,S.t,m],i*4);};
   // Sắc trời theo độ cao, theo cơn gió rồng và theo vết rách mây còn lại
   function sac(w){
@@ -31,6 +31,7 @@ export function taoCanh(canvas,anhTai){
     let anh=pha(pha([.74,.87,.90],[.90,.98,.98],g),[1.08,1.,.90],tr),vien=pha(pha([.42,.62,.66],[.66,.80,.78],g),[1.25,.92,.55],tr),suong=pha(pha([.44,.565,.585],[.66,.765,.775],g),[.97,.89,.82],tr);
     anh=pha(anh,[1.10,1.03,.86],S.nang*.62);vien=pha(vien,[1.35,1.05,.62],S.nang*.8);suong=pha(suong,[.80,.78,.68],S.nang*.45);
     anh=pha(anh,anh.map((v,i)=>v*[.56,.64,.74][i]),S.sam*.8);suong=pha(suong,suong.map((v,i)=>v*[.55,.62,.70][i]),S.sam*.8);vien=pha(vien,[.5,.7,.85],S.sam*.6);
+    if(w.noi==='lung-rong')suong=suong.map((v,i)=>v*[.80,.84,.88][i]); // biển mây dưới bụng rồng nằm trong bóng của nó
     S.sac={anh,vien,suong,tr,g};return S.sac;
   }
   const PW=2700,PH=1800;

@@ -9,7 +9,7 @@ function khungSoi(o,t,vua){
     case 'thu-vo':return {k:vua?'vthu0':'cvo0',dan:.96,rung:1};case 'vo':return {k:vua?(o.vy>120?'vvo0':'vphi2'):'cphi2',xoay:kep(-o.vy/2600,-.22,.22)};
     case 'thu-len':return {k:'vhu0',dan:.93,rung:1};case 'vuon':return {k:'vvo0',xoay:o.vy>0?.55:.1};
     case 'thu-can':return {k:p+'can0',rung:1};case 'can':return {k:vua?(o.tg<.12?'vcan1':'vcan2'):(o.bay?'cphi2':'ccan1')};
-    case 'hu':return {k:o.tg<.3?'vhu0':'vhu1'};case 'gay':return {k:vua?'vgay':'ccan2',xoay:.10*Math.sin(t*20)*Math.exp(-o.tg*4)};
+    case 'hu':return {k:o.tg<.3?'vhu0':'vhu1'};case 'gay':return {k:vua?'vgay':'ccan2',xoay:.10*Math.sin(t*20)*Math.exp(-o.tg*4)+(vua?.20*Math.exp(-o.tg*1.8):0),dan:vua?1-.07*Math.exp(-o.tg*2.5):1};
     case 'nhuong':return {k:'vthu0',dan:.92};case 'ngoi':return {k:'vthu0'};case 'lui':return {k:p+'phi4'};
     case 'ap':case 'chay':case 'toi':return v>200?{k:f(o.bx/52)}:{k:d(o.bx/22)};
     default:return v>24?{k:v>330?f(o.bx/52):d(o.bx/20)}:{k:vua?'vdung':'cdi0'};

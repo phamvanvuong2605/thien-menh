@@ -10,7 +10,7 @@ export const NGO_HOI={thuy:'Đỡ những đòn thật nặng, đúng lúc.',pho
 // Chỉ dẫn hiện đúng lúc cần và tự biến mất khi đã làm được. {phím, chạm, tay cầm}
 const yen=w=>!w.thach['co-anh'].dau&&!w.thach['ong-cau'].dau&&['an','ngoi','di','nhuong'].includes(w.thach.soi.tt)&&w.noi==='nui';
 export const DAY=[
-  {id:'di',khi:w=>w.t>1.2&&!w.lanDau['vung-rung-suong'],xong:(w,s)=>s.di>260,chu:{phim:'← → để đi',cham:'Kéo cần trái để đi',tay:'Cần trái để đi'}},
+  {id:'di',khi:w=>w.t>1.2&&w.h.tt!=='quy'&&!w.lanDau['vung-rung-suong'],xong:(w,s)=>s.di>260,chu:{phim:'← → để đi',cham:'Kéo cần trái để đi',tay:'Cần trái để đi'}},
   {id:'nhay',khi:w=>!w.lanDau['rong-mom']&&w.h.x>3880&&w.h.y<420&&w.vung==='chan-thac',xong:w=>w.h.y>560,chu:{phim:'↑ để nhảy. Chạm tới mép đá thì tự bám lên.',cham:'Nhảy. Chạm tới mép đá thì tự bám lên.',tay:'A để nhảy. Chạm tới mép đá thì tự bám lên.'}},
   {id:'danh',khi:w=>['rinh','thu-vo','thu-can','vo','ap'].includes(w.thach.soi.tt),xong:(w,s)=>s.chem>3||w.thach.soi.quen,chu:{phim:'Đừng quay lưng. J chém, K chém nặng, L thủ, Shift né.',cham:'Đừng quay lưng. Chém, Nặng, Thủ, hoặc Né.',tay:'Đừng quay lưng. X chém, Y chém nặng, LB thủ, B né.'}},
   {id:'do',khi:w=>w.thach.soi.gap&&!w.thach.soi.quen&&['thu-vo','thu-can','rinh'].includes(w.thach.soi.tt)&&w.lanDau['day-danh'],xong:w=>(w.ky['do-dung']||0)>0||w.thach.soi.quen,chu:{phim:'Bấm L đúng lúc nó tới, nó sẽ mất đà. Vồ hụt thì nó phải gượng lại.',cham:'Chạm Thủ đúng lúc nó tới, nó sẽ mất đà.',tay:'LB đúng lúc nó tới, nó sẽ mất đà.'}},
