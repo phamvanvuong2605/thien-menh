@@ -89,12 +89,15 @@ with TemporaryDirectory() as profile, sync_playwright() as pw:
     assert state(p)['timer']['id'] == timer['id']
     if state(p)['timer']['status'] == 'running':
         assert 'tab khác' in p.locator('[data-day-now]').inner_text()
-        p.locator('[data-day-now] [data-target=focus]').click()
-        action(p, "focusRecover")
-        assert state(p)['timer']['status'] == 'review'
+        # Phiên còn mới dưới 75 giây: nhận đồng hồ một chạm, không phải xác nhận lại rồi mới tiếp tục.
+        action(p, "focusTake")
+        assert state(p)['timer']['status'] == 'running'
+        assert state(p)['timer']['uncertain'] == 0
+        p.keyboard.press('Escape')
+        p.locator('.hud-dock [data-target=focus]').click()
     else:
         p.locator('.hud-dock [data-target=focus]').click()
-    action(p, "focusResume")
+        action(p, "focusResume")
     print("Resumed", state(p)['timer']['status'], zone)
     assert state(p)['timer']['status'] == 'running', p.locator("body").inner_text()[-650:]
     p.wait_for_timeout(1500)

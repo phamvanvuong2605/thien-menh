@@ -17,6 +17,9 @@ import {validTuHanh} from './tu-hanh.js';
 import {validDongNgay} from './dong-ngay.js';
 export const SAVE_KEY='thien-menh.save';
 export const DAY_BACKUP='thien-menh.dau-ngay';
+const BACKUP_NOTE='thien-menh.du-phong';
+// Mỗi trình duyệt đặt một tên cho lỗi hết chỗ.
+export const isFull=error=>['QuotaExceededError','NS_ERROR_DOM_QUOTA_REACHED'].includes(error?.name)||[22,1014].includes(error?.code);
 const PREVIOUS=SAVE_KEY+'.previous';
 export const LEGACY_BACKUP=SAVE_KEY+'.v1';
 export const PRE_GROVE_BACKUP=SAVE_KEY+'.pre-grove';
@@ -132,7 +135,7 @@ export function write(storage,state) {
     // The upgrade remains in memory until a save succeeds. Keep one legacy snapshot for rollback.
     if(v===1&&state.version===2){
       try{storage.setItem(LEGACY_BACKUP,raw);}
-      catch(error){if(error.name!=='QuotaExceededError')throw error;}
+      catch(error){if(!isFull(error))throw error;}
     }
   }
   if(raw!==null&&state.groveBattle&&storage.getItem(PRE_GROVE_BACKUP)===null){
@@ -140,7 +143,7 @@ export function write(storage,state) {
     try {before=decode(raw);} catch {}
     if(before&&!before.groveBattle&&!Object.hasOwn(before.grants,'grove:wolf')&&!Object.hasOwn(before.grants,'grove:wraith')){
       try{storage.setItem(PRE_GROVE_BACKUP,raw);}
-      catch(error){if(error.name!=='QuotaExceededError')throw error;}
+      catch(error){if(!isFull(error))throw error;}
     }
   }
   if(raw!==null&&hasPlanning(state)&&storage.getItem(PRE_PLANS_BACKUP)===null){
@@ -148,7 +151,7 @@ export function write(storage,state) {
     try{before=decode(raw);}catch{}
     if(before&&!hasPlanning(before)){
       try{storage.setItem(PRE_PLANS_BACKUP,raw);}
-      catch(error){if(error.name!=='QuotaExceededError')throw error;}
+      catch(error){if(!isFull(error))throw error;}
     }
   }
   if(raw!==null&&state.chronicle&&storage.getItem(PRE_EXPLORATION_BACKUP)===null){
@@ -156,7 +159,7 @@ export function write(storage,state) {
     try{before=decode(raw);}catch{}
     if(before&&!before.chronicle){
       try{storage.setItem(PRE_EXPLORATION_BACKUP,raw);}
-      catch(error){if(error.name!=='QuotaExceededError')throw error;}
+      catch(error){if(!isFull(error))throw error;}
     }
   }
   if(raw!==null&&state.groveBattle?.expedition&&storage.getItem(PRE_COMBAT_BACKUP)===null){
@@ -164,7 +167,7 @@ export function write(storage,state) {
     try{before=decode(raw);}catch{}
     if(before&&!before.groveBattle?.expedition&&!before.groveProgress){
       try{storage.setItem(PRE_COMBAT_BACKUP,raw);}
-      catch(error){if(error.name!=='QuotaExceededError')throw error;}
+      catch(error){if(!isFull(error))throw error;}
     }
   }
   const newChronicle=Object.keys(state.chronicle?.events??{}).some(id=>encounters[id]?.release==='0.3.7');
@@ -173,7 +176,7 @@ export function write(storage,state) {
     try{before=decode(raw);}catch{}
     if(before&&!Object.keys(before.chronicle?.events??{}).some(id=>encounters[id]?.release==='0.3.7')){
       try{storage.setItem(PRE_DESTINY_BACKUP,raw);}
-      catch(error){if(error.name!=='QuotaExceededError')throw error;}
+      catch(error){if(!isFull(error))throw error;}
     }
   }
   if(raw!==null&&state.equipmentOrders&&storage.getItem(PRE_EQUIPMENT_BACKUP)===null){
@@ -181,7 +184,7 @@ export function write(storage,state) {
     try{before=decode(raw);}catch{}
     if(before?.profile&&!before.equipmentOrders){
       try{storage.setItem(PRE_EQUIPMENT_BACKUP,raw);}
-      catch(error){if(error.name!=='QuotaExceededError')throw error;}
+      catch(error){if(!isFull(error))throw error;}
     }
   }
   if(raw!==null&&(state.dao||state.realm?.stage!==undefined)&&storage.getItem(PRE_DAO_BACKUP)===null){
@@ -189,7 +192,7 @@ export function write(storage,state) {
     try{before=JSON.parse(raw);decode(raw);}catch{before=null;}
     if(before?.profile&&!before.dao&&before.realm?.stage===undefined){
       try{storage.setItem(PRE_DAO_BACKUP,raw);}
-      catch(error){if(error.name!=='QuotaExceededError')throw error;}
+      catch(error){if(!isFull(error))throw error;}
     }
   }
   if(raw!==null&&state.paths&&storage.getItem(PRE_PATHS_BACKUP)===null){
@@ -197,24 +200,78 @@ export function write(storage,state) {
     try{before=decode(raw);}catch{before=null;}
     if(before?.profile&&!before.paths){
       try{storage.setItem(PRE_PATHS_BACKUP,raw);}
-      catch(error){if(error.name!=='QuotaExceededError')throw error;}
+      catch(error){if(!isFull(error))throw error;}
     }
   }
-  keepMorning(storage,raw);
+  const trouble=keepMorning(storage,raw);
   const text=JSON.stringify(state);
+  let given=false;
   try{storage.setItem(SAVE_KEY,text);}
   catch(error){
     // Bản lưu đang dùng quan trọng hơn bản dự phòng: hết chỗ thì nhường chỗ rồi ghi lại.
-    if(error.name!=='QuotaExceededError'||storage.getItem(DAY_BACKUP)===null)throw error;
+    const spare=storage.getItem(DAY_BACKUP);
+    if(!isFull(error)||spare===null)throw error;
     storage.removeItem(DAY_BACKUP);
-    storage.setItem(SAVE_KEY,text);
+    try{storage.setItem(SAVE_KEY,text);}
+    catch(second){
+      // Nhường chỗ rồi vẫn không đủ: bản lưu cũ còn nguyên, trả bản dự phòng về chỗ cũ.
+      try{storage.setItem(DAY_BACKUP,spare);}catch{}
+      throw second;
+    }
+    given=true;
   }
+  noteBackup(storage,given?'full':trouble);
 }
 // Trước lần ghi đầu tiên của mỗi ngày, giữ nguyên bản lưu cuối cùng của hôm trước.
+// Giữ không được thì việc đang ghi vẫn phải ghi được; lý do được trả về để nói cho người chơi, không nuốt đi.
 function keepMorning(storage,raw,day=today()){
-  if(raw===null||storage.getItem(DAY_BACKUP)?.startsWith(day))return;
-  try{storage.setItem(DAY_BACKUP,day+raw);}
-  catch(error){if(error.name!=='QuotaExceededError')throw error;}
+  if(raw===null||storage.getItem(DAY_BACKUP)?.startsWith(day))return '';
+  // Trong ngày đã một lần không đủ chỗ thì không thử lại ở mỗi lần ghi; "Thử giữ lại" mới thử.
+  const known=noteOf(storage)??memory.get(storage);
+  if(known?.day===day)return known.reason;
+  return saveMorning(storage,raw,day);
+}
+function saveMorning(storage,raw,day){
+  try{
+    storage.setItem(DAY_BACKUP,day+raw);
+    return storage.getItem(DAY_BACKUP)===day+raw?'':'blocked';
+  }catch(error){return isFull(error)?'full':'blocked';}
+}
+function noteOf(storage){
+  const [day,reason,seen]=storage.getItem(BACKUP_NOTE)?.split('|')??[];
+  return validDay(day)&&['full','blocked'].includes(reason)?{day,reason,seen:seen==='seen'}:null;
+}
+// Ghi chú nhỏ để tab khác và lần mở sau cùng biết. Không ghi nổi thì tab này vẫn giữ trong bộ nhớ.
+const memory=new WeakMap();
+function noteBackup(storage,reason,seen){
+  const old=backupTrouble(storage),day=today();
+  if(!reason){
+    memory.delete(storage);
+    try{if(storage.getItem(BACKUP_NOTE)!==null)storage.removeItem(BACKUP_NOTE);}catch{}
+    return;
+  }
+  const note={day,reason,seen:seen??(old?.day===day&&old.seen)};
+  memory.set(storage,note);
+  const text=day+'|'+reason+(note.seen?'|seen':'');
+  try{if(storage.getItem(BACKUP_NOTE)!==text)storage.setItem(BACKUP_NOTE,text);}catch{}
+}
+export const backupDay=storage=>storage.getItem(DAY_BACKUP)?.slice(0,10)??'';
+// Trục trặc còn hiệu lực: chừng nào chưa giữ lại được một bản mới hơn thì vẫn còn.
+export function backupTrouble(storage){
+  const note=noteOf(storage)??memory.get(storage)??null;
+  return note&&backupDay(storage)<note.day?note:null;
+}
+export function seenBackupTrouble(storage){
+  const note=backupTrouble(storage);
+  if(note)noteBackup(storage,note.reason,true);
+}
+// Người chơi đã dọn chỗ: giữ một bản của lúc này.
+export function retryBackup(storage){
+  const raw=storage.getItem(SAVE_KEY);
+  if(raw===null)return true;
+  const reason=saveMorning(storage,raw,today());
+  noteBackup(storage,reason);
+  return !reason;
 }
 export const morning=storage=>storage.getItem(DAY_BACKUP)?.slice(10)??null;
 export function restore(storage,raw) {

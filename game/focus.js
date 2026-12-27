@@ -12,12 +12,13 @@ export const focusRunning=t=>t?.status==='running';
 const limit=t=>(t.phase==='focus'&&t.mode==='continuous'?120:t.duration)*MINUTE;
 const modes=['pomodoro','continuous'];
 const minutes=(n,max)=>Number.isInteger(n)&&n>=1&&n<=max;
-export const focusActions=new Set(['focusStart','rest','tick','focusPause','focusResume','focusEnd','focusRecover','focusConfirm','focusCancel','focusRestAdjust']);
+export const focusActions=new Set(['focusStart','rest','tick','focusPause','focusResume','focusEnd','focusRecover','focusTake','focusConfirm','focusCancel','focusRestAdjust']);
 
 export function checkedMilliseconds(t,now){
   if(!t?.status)return 0;
   if(!focusRunning(t))return t.elapsed;
-  return Math.min(limit(t),t.elapsed+Math.max(0,Math.min(now,t.end,t.at+MAX_GAP_MS)-t.at));
+  const known=t.phase==='rest'?t.end:Math.min(t.end,t.at+MAX_GAP_MS);
+  return Math.min(limit(t),t.elapsed+Math.max(0,Math.min(now,known)-t.at));
 }
 export function timerDisplay(t,now){
   if(!t?.status)return 0;
@@ -48,14 +49,16 @@ function migrateOldTimer(t,now){
   return {...t,mode:'pomodoro',status:'review',at:Math.max(1,t.end-t.duration*MINUTE),
     elapsed:0,uncertain:elapsed,owner:'',finished:now,linked:null};
 }
+const anchor=(t,now)=>{t.at=now;t.end=now+limit(t)-t.elapsed;};
 function checkpoint(t,now){
-  if(now<t.at||now-t.at>MAX_GAP_MS){
-    const possible=Math.max(0,Math.min(t.end,now)-t.at);
-    if(t.phase==='rest'){
-      t.status='paused';t.owner='';
-    }else review(t,Math.min(t.end,now),possible);
-    return;
+  // Đồng hồ máy bị chỉnh lùi: phần đã ghi vẫn đúng, chỉ neo lại mốc. Không cộng thêm phút nào nên không cần hỏi.
+  if(now<t.at)return anchor(t,now);
+  if(t.phase==='rest'){
+    // Nghỉ là rời máy. Máy ngủ hay thẻ bị đóng thì thời gian nghỉ vẫn trôi, không có gì để xác nhận.
+    t.elapsed=Math.min(limit(t),t.elapsed+now-t.at);
+    return anchor(t,now);
   }
+  if(now-t.at>MAX_GAP_MS)return review(t,Math.min(t.end,now),Math.max(0,Math.min(t.end,now)-t.at));
   t.elapsed=checkedMilliseconds(t,now);
   t.at=now;
   if(t.elapsed>=limit(t)&&t.phase==='focus')review(t,now);
@@ -148,10 +151,13 @@ export function applyFocus(s,action,d,id){
     case 'tick':{
       if(!focusRunning(t))return null;
       const gap=now-t.at;
-      if(gap>=0&&gap<=MAX_GAP_MS&&(t.owner!==action.client||gap<CHECKPOINT_MS&&now<t.end))return null;
+      const over=t.phase==='rest'&&now>=t.end;
+      // Tab không giữ đồng hồ chỉ lên tiếng khi tab kia đã im quá lâu. Mốc "ở tương lai" là tab kia vừa ghi xong, không phải gián đoạn.
+      if(t.owner!==action.client&&gap<=MAX_GAP_MS&&!over)return null;
+      if(gap>=0&&gap<CHECKPOINT_MS&&now<t.end)return null;
       checkpoint(t,now);
       if(t.phase==='rest'&&t.elapsed>=limit(t)){s.timer=null;return 'Kỳ nghỉ đã kết thúc.';}
-      if(!focusRunning(t))return t.phase==='rest'?'Kỳ nghỉ đã tạm dừng.':'Phiên đang chờ bạn xác nhận thời gian.';
+      if(!focusRunning(t))return 'Phiên đang chờ bạn xác nhận thời gian.';
       return '';
     }
     case 'focusRecover':
@@ -159,10 +165,18 @@ export function applyFocus(s,action,d,id){
       if(t.phase==='rest'){t.owner='';t.status='paused';}
       else review(t,Math.min(t.end,now),Math.max(0,Math.min(t.end,now)-t.at));
       return 'Đã mở phiên để xem lại thời gian.';
+    // Tab kia còn sống thì thời gian là chắc chắn: nhận luôn đồng hồ, không bắt người chơi xác nhận lại.
+    case 'focusTake':
+      if(!focusRunning(t)||t.owner===action.client)return null;
+      validateClient(action.client);
+      checkpoint(t,now);
+      if(!focusRunning(t))return 'Phiên đang chờ bạn xác nhận thời gian.';
+      t.owner=action.client;
+      return 'Đồng hồ đã chuyển sang tab này.';
     case 'focusPause':
     case 'focusEnd':{
       if(focusRunning(t)){
-        if(t.owner!==action.client)throw Error('Hãy xem lại phiên đang chạy ở tab khác trước.');
+        if(t.owner!==action.client&&t.phase==='focus')throw Error('Hãy xem lại phiên đang chạy ở tab khác trước.');
         checkpoint(t,now);
       }
       if(t.phase==='rest'&&(action.type==='focusEnd'||t.elapsed>=limit(t))){s.timer=null;return 'Đã kết thúc kỳ nghỉ.';}
@@ -185,7 +199,6 @@ export function applyFocus(s,action,d,id){
       const rest=Number(action.minutes);
       if(!minutes(rest,30))throw Error('Chọn thời gian nghỉ 1–30 phút.');
       if(t.phase==='rest'&&focusRunning(t)){
-        if(action.client!==t.owner)throw Error('Kỳ nghỉ đang chạy ở tab khác.');
         checkpoint(t,now);
       }
       s.focusPlan={...focusPlan(s),rest};

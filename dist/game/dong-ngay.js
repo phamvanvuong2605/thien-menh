@@ -1,9 +1,9 @@
 // Dòng ngày: chỉ lưu điều người chơi đã nói (ngày, giờ, hạn, thứ tự), KHÔNG lưu lịch đã xếp.
 // Lịch luôn được tính lại từ giờ hiện tại, nên không bao giờ cũ và không cần khôi phục khi có biến cố.
-import {available,current,dayDate,isRest,modeOf,pausedAt,progressOf,recurring,safeId,shiftDay,today,validDay} from './tasks.js';
+import {available,current,dayDate,daysBetween,isRest,modeOf,pausedAt,progressOf,recurring,safeId,shiftDay,today,validDay} from './tasks.js';
 import {PARTS,clockLabel,parseLine,parseLines,spanLabel} from './doc-viec.js';
 import {quickTaskData} from './tu-hanh.js';
-import {canLinkFocus,checkedMilliseconds} from './focus.js';
+import {MAX_GAP_MS,canLinkFocus,checkedMilliseconds} from './focus.js';
 
 export const DAY_END=22*60, NEW_DAY_START=8*60, GUESS=30;
 export const REST=[720,780];
@@ -33,7 +33,8 @@ export function plannedDay(s,t,now){
   let day=item?item.day:t.start||(t.created===now?now:'');
   if(t.start&&day&&t.start>day)day=t.start;
   // Hạn còn phía trước thì ngày làm không được vượt hạn; hạn đã qua thì theo ngày người chơi chọn.
-  if(t.due&&(day>t.due&&t.due>now||!day&&t.due<=now))day=t.due;
+  // Buổi hẹn thì đứng yên ở ngày đã hẹn: mâu thuẫn với hạn được báo ra, không tự kéo cuộc hẹn sang ngày khác.
+  if(t.due&&(day>t.due&&t.due>now&&item?.at==null||!day&&t.due<=now))day=t.due;
   return day;
 }
 
@@ -80,6 +81,14 @@ export function estimateOf(s,t,d,pace=null){
   }
   const learned=habitual(s,t);
   return {minutes:learned||GUESS,guess:!learned};
+}
+
+// Buổi hẹn có giờ kết thúc nằm sau hạn. Mọi mốc tính bằng phút từ 0 giờ của ngày hẹn, nên ca qua nửa đêm vẫn so đúng.
+export function pastDue({day,at,minutes,due,by,period},guess=GUESS){
+  if(at===null||at===undefined)return null;
+  const end=at+(minutes||guess),clock=by??null;
+  const limit=period!=='once'?clock===null?null:clock+(end>1440&&clock<=at?1440:0):due?daysBetween(day,due)*1440+(clock??1440):null;
+  return limit!==null&&end>limit?{end,limit,day,over:end-limit,starts:at>=limit,guess:!minutes}:null;
 }
 
 // ---- Xếp một ngày ----
@@ -203,10 +212,19 @@ function latestStart(job,plan){
 }
 const freeBefore=(fixed,from,to)=>gapsOf(fixed,from,to).reduce((n,[a,b])=>n+b-a,0);
 
+const ended=(t,day)=>recurring(t)&&Boolean(t.due)&&day>t.due;
+// Phiên của ngày này đang ở trạng thái nào. Chỉ 'running' là người chơi đang thật sự làm;
+// tạm dừng và chờ xác nhận không được tính là đang làm, nên không được lấy mất giờ nghỉ.
+function sessionOf(s,day,nowMs){
+  const t=s.timer;
+  if(t?.phase!=='focus'||t.linked?.day!==day)return null;
+  const silent=t.status==='running'&&nowMs-t.at>MAX_GAP_MS;
+  return {id:t.linked.id,status:!t.status||silent?'review':t.status};
+}
 function collect(s,d,day){
   const isToday=day===today(d),at=isToday?d:dayDate(day);
   return s.tasks.filter(t=>{
-    if(!inDay(t)||current(s,t,at)||!available(t,at,s))return false;
+    if(!inDay(t)||current(s,t,at)||!available(t,at,s)||ended(t,day))return false;
     return t.period!=='once'||plannedDay(s,t,today(d))===day;
   });
 }
@@ -214,12 +232,14 @@ export function planDay(s,d=new Date(),day=today(d)){
   const isToday=day===today(d),at=isToday?d:dayDate(day),now=isToday?minuteOf(d):NEW_DAY_START;
   const end=dayEnd(s,day),start=isToday?up(now):NEW_DAY_START,pace=paceOf(s),nowMs=isToday?d.getTime():0;
   const fixed=[],past=[],jobs=[];
-  const running=isToday&&s.timer?.phase==='focus'&&s.timer.linked?.day===day?s.timer.linked.id:null;
+  const session=isToday?sessionOf(s,day,nowMs):null,running=session?.id??null,active=session?.status==='running';
   let runningFixed=null;
   collect(s,d,day).forEach((t,index)=>{
     const item=itemOf(s,t.id),est=estimateOf(s,t,at,pace);
     if(item?.at!=null){
       const block={id:t.id,start:item.at,end:item.at+est.minutes,guess:est.guess};
+      const late=t.due&&t.due<today(d)&&!recurring(t)?null:pastDue({day,at:item.at,minutes:est.minutes,due:t.due,by:item.by,period:t.period});
+      if(late)block.late={...late,guess:est.guess};
       if(isToday&&block.end<=now)past.push(block);
       else fixed.push(block);
       if(running===t.id){
@@ -239,12 +259,15 @@ export function planDay(s,d=new Date(),day=today(d)){
     jobs.push({id:t.id,index,need:Math.max(STEP,up(est.minutes-spent)),over:!est.guess&&spent>est.minutes,guess:est.guess,spent,
       from:begin!==null&&(!isToday||begin>now)?begin:null,until:until!==null&&until>start?until:null,
       limit:overdue?null:due,overdue,
-      rank:running===t.id?-1e9:rank,priority:priorityRank[t.priority]??1});
+      rank:running!==t.id?rank:active?-1e9:rank||-.5,priority:priorityRank[t.priority]??1});
   });
   fixed.sort((a,b)=>a.start-b.start||a.end-b.end);
   fixed.forEach((b,i)=>{if(fixed.some((o,j)=>j!==i&&o.start<b.end&&b.start<o.end))b.clash=true;});
   let rest=restOf(s,day);
-  if(rest&&(rest[1]<=start||isToday&&running&&rest[0]<=start))rest=null;
+  if(rest&&rest[1]<=(isToday?now:start))rest=null;
+  // Đang làm lấn vào giờ nghỉ thì chỉ việc đang chạy được lấn, và chỉ đúng phần nó còn cần.
+  const job=active&&jobs.find(j=>j.id===running);
+  if(rest&&job&&rest[0]<=start)rest=start+job.need+STEP<=rest[1]?[start+job.need,rest[1]]:null;
   const walls=rest?[...fixed,{start:rest[0],end:rest[1]}].sort((a,b)=>a.start-b.start||a.end-b.end):fixed;
   jobs.sort((a,b)=>a.rank-b.rank||b.overdue-a.overdue||a.priority-b.priority||a.index-b.index);
   const result=arrange(jobs,walls,start,Math.max(start,end));
@@ -255,8 +278,8 @@ export function planDay(s,d=new Date(),day=today(d)){
   const impossible=result.late.map(job=>({id:job.id,need:job.need,limit:job.limit,have:
     freeBefore([...blocks.filter(b=>b.id!==job.id),...(rest?[{start:rest[0],end:rest[1]}]:[])].sort((a,b)=>a.start-b.start),Math.max(start,job.from??0),Math.min(end,job.limit))}));
   const free=result.gaps.reduce((n,[a,b])=>n+b-a,0);
-  return {day,isToday,now,start,end,blocks,past,rest,walls,resting:Boolean(isToday&&rest&&rest[0]<=now&&!running&&!fixed.some(b=>b.start<=now&&b.end>now)),jobs:new Map(jobs.map(j=>[j.id,j])),fixed,order:result.order,
-    out:result.out.filter(j=>!impossible.some(row=>row.id===j.id)).map(j=>j.id),impossible,free,gaps:result.gaps,runningFixed,running:runningFixed||jobs.some(j=>j.id===running)?running:null,
+  return {day,isToday,now,start,end,blocks,past,rest,walls,resting:Boolean(isToday&&rest&&rest[0]<=now&&!active&&!fixed.some(b=>b.start<=now&&b.end>now)),jobs:new Map(jobs.map(j=>[j.id,j])),fixed,order:result.order,
+    out:result.out.filter(j=>!impossible.some(row=>row.id===j.id)).map(j=>j.id),impossible,free,gaps:result.gaps,runningFixed,...(runningFixed||jobs.some(j=>j.id===running)?{running,session}:{running:null,session:null}),
     need:jobs.reduce((n,j)=>n+spanOf(j.need,true),0),room:freeBefore(walls,start,Math.max(start,end)),pace};
 }
 
@@ -264,7 +287,7 @@ const titleOf=(s,id)=>s.tasks.find(t=>t.id===id)?.title??'';
 export function nextStep(s,plan){
   const {blocks,start,now,running}=plan;
   const job=plan.runningFixed??(running&&plan.jobs.get(running));
-  if(job)return {id:running,kind:'running',why:'',job};
+  if(job)return {id:running,kind:plan.session.status,why:'',job};
   const first=blocks[0];
   if(!first)return plan.past.length||plan.out.length||plan.impossible.length?
     {id:plan.past[0]?.id??plan.impossible[0]?.id??plan.out[0],kind:plan.past.length?'past':'late',why:''}:null;
@@ -379,13 +402,15 @@ export function reliefs(s,plan,d=new Date()){
 
 // ---- Các nhóm việc ngoài dòng ngày ----
 export function shelves(s,d=new Date()){
-  const day=today(d),left=[],open=[],ahead=[],done=[],rested=[];
+  const day=today(d),left=[],open=[],ahead=[],done=[],rested=[],over=[];
   for(const t of s.tasks){
     if(!inDay(t))continue;
     const grant=current(s,t,d);
     if(grant){if(grant.day===day)done.push(t);continue;}
     if(t.period!=='once'){
-      if(!available(t,d,s)&&(t.skips?.includes(day)||isRest(s,day)&&!pausedAt(t,day)))rested.push(t);
+      if(ended(t,day))over.push(t);
+      else if(t.start>day&&!pausedAt(t,day))ahead.push({task:t,day:t.start});
+      else if(!available(t,d,s)&&(t.skips?.includes(day)||isRest(s,day)&&!pausedAt(t,day)))rested.push(t);
       continue;
     }
     if(pausedAt(t,day)){open.push(t);continue;}
@@ -396,7 +421,7 @@ export function shelves(s,d=new Date()){
   }
   ahead.sort((a,b)=>a.day<b.day?-1:a.day>b.day?1:(itemOf(s,a.task.id)?.at??1440)-(itemOf(s,b.task.id)?.at??1440));
   done.sort((a,b)=>(current(s,a,d).hour??24)-(current(s,b,d).hour??24));
-  return {left,open,ahead,done,rested};
+  return {left,open,ahead,done,rested,over};
 }
 
 // ---- Ghi, sửa, dời ----
@@ -407,6 +432,13 @@ export function choose(item,useAlt){
   if(!useAlt||!item.alt)return item;
   const back=Object.fromEntries(Object.keys(item.alt.set).map(k=>[k,item[k]]));
   return {...item,...item.alt.set,dayGuess:false,alt:{set:back,text:'Đổi lại như cũ'}};
+}
+// Câu sửa hiện ngày bắt đầu khi nó còn ảnh hưởng tới lịch; đã hiện mà người chơi xoá đi thì là muốn bỏ.
+export const shownStart=(t,day)=>recurring(t)&&t.start&&(t.start>day||t.period==='interval')?t.start:'';
+function startAfterEdit(t,x,day){
+  if(x.start)return x.start;
+  if(x.period==='once')return t.start&&(recurring(t)||x.day&&t.start>x.day)?'':t.start;
+  return recurring(t)&&t.start<=day?t.start:'';
 }
 const LIMIT_TITLE='Mỗi dòng cần một tên việc.';
 export function draftTask(x){
@@ -452,7 +484,7 @@ export function prune(s){
 }
 export function keepWithinDue(s,id){
   const item=itemOf(s,id),due=s.tasks.find(t=>t.id===id)?.due;
-  if(item?.day&&due&&item.day>due)item.day=due;
+  if(item?.day&&item.at===null&&due&&item.day>due)item.day=due;
 }
 // Ảnh chụp lúc mở biểu mẫu hoặc mời hoàn tác; so lại trong khóa ghi để không đè lên sửa đổi ở tab khác.
 export function daySnapshot(s,ids){
@@ -495,7 +527,7 @@ export function applyDay(original,action,d,id,run){
       const old=itemOf(s,t.id);
       const state=run(s,{type:'edit',id:t.id,data:{...t,title:x.title,period:x.period,weekdays:x.weekdays,repeatEvery:x.repeatEvery,
         minutes:modeOf(t)==='minutes'?t.minutes:x.minutes,due:x.due,priority:x.priority==='Cao'?'Cao':t.priority==='Thấp'?'Thấp':'Vừa',
-        start:x.start||(t.start&&x.day&&t.start>x.day?'':t.start)}}).state;
+        start:startAfterEdit(t,x,day)}}).state;
       const item=itemFrom(x);
       // Câu không nói tới ngày thì giữ ngày cũ: sửa tên không được âm thầm dời việc.
       if(action.keepDay!==undefined&&x.dayGuess&&x.day===day&&x.period==='once')item.day=action.keepDay;

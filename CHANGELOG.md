@@ -8,6 +8,9 @@
 - Giữ buổi đã chọn và việc "Làm trước", giữ giờ nghỉ trưa, chèn quãng nghỉ vào việc dài, không còn khuyên khép ngày muộn hơn.
 - Đổi việc giữa chừng, mời nghỉ 5 phút, việc còn dang dở trong Bế quan, bản sao đầu ngày trong Cài đặt.
 - Không cắt lặng lẽ danh sách dài hay tên dài. Sửa, xoá, hoàn tác không đè lên thay đổi ở tab khác. Phiên qua nửa đêm tính cho lượt đã bắt đầu.
+- Lịch lặp có ngày bắt đầu, ngày kết thúc và giờ hạn riêng, viết theo thứ tự nào cũng đọc như nhau.
+- Tạm dừng và chờ xác nhận được nói rõ, không còn làm mất giờ nghỉ. Kỳ nghỉ trôi theo giờ thật.
+- Báo khi giờ hẹn kết thúc sau hạn. Làm tiếp hoặc bấm Xong ở tab nào cũng được. Cảnh báo khi trình duyệt không giữ được bản dự phòng.
 - Bản lưu có thêm trường tùy chọn `dongNgay`. Mã cũ vẫn đọc được. Danh sách và biểu mẫu đầy đủ vẫn giữ nguyên.
 
 ## 0.4.1 · Lấy kiếm chứng đạo

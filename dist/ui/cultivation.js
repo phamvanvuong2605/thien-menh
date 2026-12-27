@@ -1,6 +1,6 @@
 import {cultivationMethods,daoMethods,focusMilestones,focusPresets} from '../game/content.js';
 import {activeMethod} from '../game/dao-state.js';
-import {canLinkFocus,suggestedFocus,focusThreads,checkedMilliseconds,focusPlan,focusReward,timerDisplay} from '../game/focus.js';
+import {MAX_GAP_MS,canLinkFocus,suggestedFocus,focusThreads,checkedMilliseconds,focusPlan,focusReward,timerDisplay} from '../game/focus.js';
 import {outfitOf} from '../game/identity.js';
 import {dailySummary} from '../game/journey-stats.js';
 import {modeOf,today} from '../game/tasks.js';
@@ -47,9 +47,9 @@ function controls(s,t,client){
       '<div class="focus-actions">'+button('Tiếp tục từ mốc đã lưu','focusResume',id+(t.elapsed>=(t.mode==='continuous'?120:t.duration)*60000?' disabled':''))+
       button('Bỏ phiên','focus-discard',id)+'</div></div>';
   }
-  const other=t.status==='running'&&t.owner!==client;
-  return '<p class="detail">'+(other?'Phiên đang chạy ở tab khác.':t.status==='paused'?'Đồng hồ đã tạm dừng.':t.phase==='rest'?'Đang tĩnh dưỡng.':'Đồng hồ có thể chạy ở tab nền khi trình duyệt vẫn hoạt động.')+'</p>'+
-    '<div class="focus-actions">'+(other?button('Xem lại phiên','focusRecover',id):
+  const other=t.status==='running'&&t.owner!==client,alive=Date.now()-t.at<=MAX_GAP_MS;
+  return '<p class="detail">'+(other&&t.phase==='focus'?'Phiên đang chạy ở tab khác.':t.status==='paused'?'Đồng hồ đã tạm dừng.':t.phase==='rest'?'Đang tĩnh dưỡng.':'Đồng hồ có thể chạy ở tab nền khi trình duyệt vẫn hoạt động.')+'</p>'+
+    '<div class="focus-actions">'+(other&&t.phase==='focus'?alive?button('Làm tiếp ở tab này','focusTake',id+' class="primary"'):button('Xem lại phiên','focusRecover',id):
       button(t.status==='paused'?'Tiếp tục':'Tạm dừng',t.status==='paused'?'focusResume':'focusPause',id+' class="primary"')+
       button(t.phase==='rest'?'Kết thúc nghỉ':'Kết thúc phiên','focusEnd',id))+'</div>'+
     '<details class="rest-adjust"><summary>Điều chỉnh giờ nghỉ</summary><form data-form="focus-rest-adjust" '+id+'>'+

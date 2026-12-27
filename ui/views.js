@@ -21,6 +21,16 @@ import {lampGuide} from './tu-hanh.js';
 import {composer,dayProgress,hudDay} from './dong-ngay.js';
 
 const headings=(k,title,desc='')=>'<header class="section-title"><span class="eyebrow">'+k+'</span><h1>'+title+'</h1>'+(desc?'<p>'+desc+'</p>':'')+'</header>';
+const dayText=day=>day?Number(day.slice(8))+'/'+Number(day.slice(5,7))+'/'+day.slice(0,4):'';
+const whyNoBackup=trouble=>trouble.reason==='full'?'Bộ nhớ trình duyệt đã đầy':'Trình duyệt không cho ghi thêm';
+const lastBackup=day=>day?'Bản gần nhất còn giữ là của ngày '+dayText(day)+'.':'Hiện không còn bản dự phòng nào trên trình duyệt này.';
+export const backupAlert=(trouble,day)=>'<p><strong>Không giữ được bản dự phòng ngày '+dayText(trouble.day)+'.</strong> '+whyNoBackup(trouble)+'. '+lastBackup(day)+
+  ' Việc bạn vừa ghi vẫn được lưu. Hãy xuất một bản ra tệp cho chắc.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Để sau','backup-seen')+'</div>';
+function backupState(safety){
+  if(!safety)return '';
+  if(safety.trouble)return '<div class="backup-state bad"><p><strong>Bản dự phòng đang không được giữ.</strong> '+whyNoBackup(safety.trouble)+' từ ngày '+dayText(safety.trouble.day)+'. '+lastBackup(safety.day)+' Xuất một bản ra tệp, rồi thử giữ lại.</p>'+button('Thử giữ lại','backup-retry')+'</div>';
+  return '<p class="backup-state">'+(safety.day?'Bản dự phòng gần nhất: ngày '+dayText(safety.day)+'.':'Chưa có bản dự phòng. Bản đầu tiên được giữ ở lần ghi kế tiếp.')+'</p>';
+}
 const portrait=profile=>'<img class="portrait" src="'+heroSrc(profile.avatar,'portrait',outfitOf(profile))+'" alt="" width="64" height="64">';
 const options=(list,value)=>list.map(([key,label])=>'<option value="'+esc(key)+'" '+(String(value)===String(key)?'selected':'')+'>'+esc(label)+'</option>').join('');
 const time=d=>new Date(d).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});
@@ -126,7 +136,7 @@ export const versionBackups=[
   ['dao-backup','Tải bản trước tu đạo 0.3.9'],
   ['paths-backup','Tải bản trước Vấn Đạo 0.4.0']
 ];
-export function settings(s,p=normalizePrefs(),backups) {
+export function settings(s,p=normalizePrefs(),backups,safety) {
   const shown=backups===undefined?versionBackups:versionBackups.filter(([action])=>backups.includes(action));
   const archive=shown.length
     ?'<details class="backup-archive"><summary>Bản sao lưu các phiên bản cũ'+(backups===undefined?'':' ('+shown.length+')')+'</summary><div class="row-actions">'+shown.map(([action,label])=>button(label,action)).join('')+'</div></details>'
@@ -139,7 +149,7 @@ export function settings(s,p=normalizePrefs(),backups) {
     button(s.noHours?'Ghi giờ trở lại':'Tạm dừng ghi giờ','hours-toggle')+
     (hoursCount>0?button('Xoá giờ đã ghi','hours-forget'):'')+'</div></div>';
   return headings('DỮ LIỆU CỤC BỘ','Cài đặt','Thiên Mệnh 0.4.1')+
-    '<section class="panel block"><h2>Sao lưu tiến trình</h2><p>Tải tệp JSON để giữ một bản sao. Khi khôi phục, trò chơi giữ lại dữ liệu ngay trước lần nhập gần nhất.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Nhập bản sao','import')+button('Tải bản trước lần nhập','previous')+button('Tải bản đầu ngày hôm nay','morning')+'</div><p class="detail">Mỗi ngày, trước lần ghi đầu tiên, trò chơi tự giữ một bản của hôm trước trên trình duyệt này. Bản ấy mất nếu bạn xóa dữ liệu trình duyệt, nên thỉnh thoảng hãy xuất một bản ra tệp.</p>'+
+    '<section class="panel block"><h2>Sao lưu tiến trình</h2><p>Tải tệp JSON để giữ một bản sao. Khi khôi phục, trò chơi giữ lại dữ liệu ngay trước lần nhập gần nhất.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Nhập bản sao','import')+button('Tải bản trước lần nhập','previous')+(safety&&!safety.day?'':button(safety?'Tải bản dự phòng '+dayText(safety.day):'Tải bản dự phòng','morning'))+'</div>'+backupState(safety)+'<p class="detail">Mỗi ngày, trước lần ghi đầu tiên, trò chơi tự giữ một bản của hôm trước trên trình duyệt này. Bản ấy mất nếu bạn xóa dữ liệu trình duyệt, nên thỉnh thoảng hãy xuất một bản ra tệp.</p>'+
     archive+hoursBlock+'</section>'+
     '<section class="panel block"><h2>Âm thanh</h2><div class="setting-grid"><label>Âm lượng <input data-pref="volume" type="range" min="0" max="100" value="'+p.volume+'"></label><label>Nền âm thanh<select data-pref="ambience">'+options([['off','Tắt'],['forest','Gió, suối và rừng'],['music','Nhạc nền'],['both','Thiên nhiên và nhạc nền']],p.ambience)+'</select></label></div>'+button(s.muted?'Bật âm thanh':'Tắt âm thanh','sound','aria-pressed="'+!s.muted+'"')+'</section>'+
     '<section class="panel block"><h2>Thôn Khởi Nguyên</h2>'+landscapeOptions(p)+'</section>'+
@@ -147,11 +157,11 @@ export function settings(s,p=normalizePrefs(),backups) {
 }
 export const views={home,tasks,bag,map,grove,explore,martial,focus,log,settings};
 
-export function renderView(screen,state,{prefs,journeyTab,focusUI,planning,bagFilters,pathTrial,backups}){
+export function renderView(screen,state,{prefs,journeyTab,focusUI,planning,bagFilters,pathTrial,backups,safety}){
   if(screen==='grove')return views.grove(state,pathTrial);
   if(screen==='tasks')return views.tasks(state,journeyTab,new Date(),planning);
   if(screen==='focus')return views.focus(state,prefs,focusUI);
   if(screen==='bag')return views.bag(state,bagFilters);
-  if(screen==='settings')return views.settings(state,prefs,backups);
+  if(screen==='settings')return views.settings(state,prefs,backups,safety);
   return views[screen](state,prefs);
 }

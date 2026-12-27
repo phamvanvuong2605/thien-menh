@@ -26,8 +26,8 @@ import {outfitFits,outfitOf,positionIdentity} from '../game/identity.js';
 import {profileSelection} from './profile.js';
 import {climate} from './world/climate.js';
 import {apply,fresh} from '../game/engine.js';
-import {LEGACY_BACKUP,PRE_COMBAT_BACKUP,PRE_DAO_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PATHS_BACKUP,PRE_PLANS_BACKUP,morning,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
-import {characterPanel,esc,renderView,shell,taskForm,views,welcome} from './views.js';
+import {LEGACY_BACKUP,PRE_COMBAT_BACKUP,PRE_DAO_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PATHS_BACKUP,PRE_PLANS_BACKUP,backupDay,backupTrouble,isFull,morning,previous,read,restore,retryBackup,SAVE_KEY,seenBackupTrouble,write} from '../game/storage.js';
+import {backupAlert,characterPanel,esc,renderView,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
 import {PREF_KEY,normalizePrefs,readPrefs} from './preferences.js';
 import {actionEffects,animateMeters,applyGraphics,chestContent,evolutionNotice,progressionChanges,rewardReceipt,rewardChanges,rewardEffects,setWorldTime,watchMotion} from './effects.js';
@@ -62,7 +62,17 @@ let state=fresh(), screen='home', failed=false, localDay=today(), toastTimeout, 
 let prefs=readPrefs(localStorage), animationScreen='', lastHour=-1, chestTimer;
 const sound=(gesture=false)=>configureAudio({...prefs,...climate(prefs),muted:state.muted,cultivating:cultivating()},gesture);
 const atomically=fn=>navigator.locks?navigator.locks.request(SAVE_KEY,fn):fn();
-const errorMessage=error=>error.name==='QuotaExceededError'?'Bộ nhớ trình duyệt đã đầy. Hãy xuất bản sao để giữ tiến trình.':error.message;
+const errorMessage=error=>isFull(error)?'Bộ nhớ trình duyệt đã đầy. Hãy xuất bản sao để giữ tiến trình.':error.message;
+// Bản dự phòng không giữ được thì báo ở mọi màn và đứng yên tới khi người chơi đã thấy; không chỉ là một dòng thoáng qua.
+let alertShown='';
+function showBackupAlert(){
+  const box=document.querySelector('#backup-alert');
+  let trouble=null;
+  try{trouble=state.profile&&!failed?backupTrouble(localStorage):null;}catch{}
+  const text=trouble&&!trouble.seen?backupAlert(trouble,backupDay(localStorage)):'';
+  if(text===alertShown)return;
+  alertShown=text;box.hidden=!text;box.innerHTML=text;
+}
 function notify(message) {
   if (!message) return;
   toast.textContent=message;
@@ -71,6 +81,7 @@ function notify(message) {
 }
 const canStayInGrove=()=>pathTrial||grovePractice(state)||!!activeWeapon(state);
 function render() {
+  showBackupAlert();
   if(walk&&screen==='explore'&&!failed&&state.profile&&!state.battle){
     walk.update(visibleSpots(state),cultivating());
     main.querySelector('[data-trail-vitals]').innerHTML=trailVitals(state);
@@ -119,7 +130,7 @@ function render() {
     'equipment-backup':PRE_EQUIPMENT_BACKUP,'dao-backup':PRE_DAO_BACKUP,'paths-backup':PRE_PATHS_BACKUP
   };
   const backups=screen==='settings'?Object.entries(backupKeys).filter(([,key])=>localStorage.getItem(key)!==null).map(([action])=>action):undefined;
-  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="morning">Tải bản đầu ngày</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?renderView(screen,state,{prefs,journeyTab,focusUI,planning,bagFilters,pathTrial,backups}):welcome();
+  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="morning">Tải bản đầu ngày</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?renderView(screen,state,{prefs,journeyTab,focusUI,planning,bagFilters,pathTrial,backups,safety:{day:backupDay(localStorage),trouble:backupTrouble(localStorage)}}):welcome();
   setWorldTime(new Date(),prefs);
   if(realmRitual&&(view!=='home'||failed||state.realm?.at!==realmRitual.at))realmRitual=null;
   if (view==='home'&&!failed) {
@@ -214,6 +225,12 @@ const pageTitle=document.title;
 let reminded='',nudged='';
 // Máy ngủ giữa phiên: số phút phải do người chơi xác nhận.
 const elsewhere=()=>state.timer?.phase==='focus'&&focusRunning(state.timer)&&state.timer.owner!==focusUI.client;
+// Đồng hồ đang ở tab khác mà người chơi bấm ở tab này: nhận đồng hồ rồi làm đúng điều được bấm.
+async function takeClock(){
+  if(!elsewhere())return true;
+  await dispatch({type:'focusTake',id:state.timer.id});
+  return !state.timer||state.timer.status!=='review'&&!elsewhere();
+}
 const sleptThrough=t=>t.status==='review'?t.uncertain>=60000:focusRunning(t)&&Date.now()-t.at>MAX_GAP_MS;
 function remind(){
   if(failed||!state.profile)return;
@@ -272,7 +289,7 @@ async function dispatch(action,next,origin,undo) {
     state=result.state;
     if(['dayStart','rest','focusStart'].includes(action.type))dayUI.breath=false;
     else if(['dayDone','dayStop'].includes(action.type))dayUI.breath=result.worked>=25;
-    if(action.type==='focusPause')dayUI.since=state.timer?.elapsed??0;
+    if(['focusPause','focusResume'].includes(action.type))dayUI.since=state.timer?.elapsed??0;
     else if(!state.timer||action.type==='dayStart'||action.type==='focusStart')dayUI.since=0;
     if(undo||/^day|^(complete|edit|delete|undo|skip|add)$/.test(action.type)){const back=undo?.(result);dayUI.undo=back?{...back,at:Date.now()}:null;}
     const breakthrough=['realmBreakthrough','realmAdvance'].includes(action.type)&&!!result.message;
@@ -1000,7 +1017,7 @@ document.addEventListener('click',async event=>{
       return navigate('tasks');
     case 'dayStart':
       if(dialog.open)dialog.close();
-      if(elsewhere())return navigate('focus');
+      if(!await takeClock())return navigate('focus');
       if(state.timer?.linked&&sleptThrough(state.timer)){
         if(state.timer.status!=='review')await dispatch({type:'focusEnd',id:state.timer.id});
         return navigate('focus');
@@ -1009,7 +1026,7 @@ document.addEventListener('click',async event=>{
     case 'dayStop':
     case 'dayDone': {
       // Phiên có khoảng máy ngủ thì để người chơi tự xác nhận số phút trước.
-      if(state.timer?.linked?.id===id&&elsewhere())return navigate('focus');
+      if(state.timer?.linked?.id===id&&!await takeClock())return navigate('focus');
       const t=state.timer,gap=t?.linked?.id===id&&sleptThrough(t);
       if(gap){
         if(t.status!=='review')await dispatch({type:'focusEnd',id:t.id});
@@ -1050,10 +1067,19 @@ document.addEventListener('click',async event=>{
         (modeOf(task)==='percent'?'Số điểm phần trăm':inHours(task)?'Số giờ':task.unit?'Số '+esc(task.unit):'Số đơn vị')+
         '<input name="amount" type="number" min="'+(inHours(task)?'0.016666':'1')+'" step="'+(inHours(task)?'any':'1')+'" max="'+(inHours(task)?task.target/60:task.target)+'" value="'+(inHours(task)?Math.min(1,task.target/60):1)+'" required></label><div class="row-actions"><button class="primary">Xác nhận</button><button type="button" data-action="close">Hủy</button></div></form>');
     case 'import': return picker.click();
-    case 'export': return download(JSON.stringify(state,null,2),'thien-menh-'+today()+'.json');
+    case 'export':
+      download(JSON.stringify(state,null,2),'thien-menh-'+today()+'.json');
+      seenBackupTrouble(localStorage);showBackupAlert();
+      return;
+    case 'backup-seen': seenBackupTrouble(localStorage);return showBackupAlert();
+    case 'backup-retry': {
+      const kept=await atomically(()=>retryBackup(localStorage));
+      notify(kept?'Đã giữ một bản dự phòng của lúc này.':'Vẫn chưa đủ chỗ. Hãy xuất bản sao ra tệp.');
+      return render();
+    }
     case 'raw': return download(localStorage.getItem(SAVE_KEY),'thien-menh-du-lieu.json');
     case 'legacy-backup': return download(localStorage.getItem(LEGACY_BACKUP),'thien-menh-truoc-0.2.7.json');
-    case 'morning': return morning(localStorage)?download(morning(localStorage),'thien-menh-dau-ngay.json'):notify('Chưa có bản đầu ngày. Bản đầu tiên được giữ từ ngày mai.');
+    case 'morning': return morning(localStorage)?download(morning(localStorage),'thien-menh-du-phong-'+backupDay(localStorage)+'.json'):notify('Trình duyệt này chưa có bản dự phòng nào.');
     case 'previous': return download(previous(localStorage),'thien-menh-truoc-khi-nhap.json');
     case 'hours-toggle': return dispatch({type:'hours-toggle'});
     case 'hours-forget': {
@@ -1239,6 +1265,7 @@ window.addEventListener('storage',event=>{
 });
 async function pulse() {
   const now=new Date();
+  if(!document.hidden)showBackupAlert();
   if(!document.hidden && now.getHours()!==lastHour) {
     lastHour=now.getHours();
     setWorldTime(now,prefs);
@@ -1253,15 +1280,15 @@ async function pulse() {
   const timer=state.timer,stamp=now.getTime();
   if(failed||ticking||!timer)return;
   const gap=stamp-(timer.at??stamp);
-  const due=!timer.status||focusRunning(timer)&&(gap<0||gap>MAX_GAP_MS||
-    timer.owner===focusUI.client&&(gap>=CHECKPOINT_MS||stamp>=timer.end));
+  const due=!timer.status||focusRunning(timer)&&(gap>MAX_GAP_MS||timer.phase==='rest'&&stamp>=timer.end||
+    timer.owner===focusUI.client&&(gap<0||gap>=CHECKPOINT_MS||stamp>=timer.end));
   if(!due)return;
   ticking=true;
   try{
     const next=await atomically(()=>{
       const live=read(localStorage);
       if(!live.profile||live.timer?.id!==timer.id)return live;
-      const r=apply(live,{type:'tick',id:timer.id,client:focusUI.client},now);
+      const r=apply(live,{type:'tick',id:timer.id,client:focusUI.client},new Date());
       if(r.state!==live)write(localStorage,r.state);
       return r.state;
     });
@@ -1281,7 +1308,8 @@ async function pulse() {
 }
 window.addEventListener('pagehide',()=>{
   const {timer}=state;
-  if(!focusRunning(timer)||timer.owner!==focusUI.client)return;
+  // Kỳ nghỉ không cần tab nào giữ: đóng tab đi nghỉ thì giờ nghỉ vẫn trôi.
+  if(!focusRunning(timer)||timer.phase==='rest'||timer.owner!==focusUI.client)return;
   const at=new Date();
   const commit=()=>{
     const live=read(localStorage);

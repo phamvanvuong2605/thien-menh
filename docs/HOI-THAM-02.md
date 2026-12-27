@@ -3,7 +3,7 @@
 **Mục tiêu:** một bản Thiên Mệnh thống nhất để Vương dùng mỗi ngày trong bảy ngày liên tiếp.
 **Nhánh:** `integration/hoi-tham-02`. **Nền:** `assessment/claude-01` @ `5fd5fbb`, hợp nhất `assessment/codex-01` @ `b05c46b`. Gốc chung main `8b89d65`.
 **Phụ trách:** Claude. **Kiểm định độc lập:** Codex. **Nghiệm thu:** Vương. Main không bị sửa.
-**Trạng thái (27/12/2026):** đã hợp nhất Codex 02, xem `HOI-THAM-02-1.md`. Chờ Codex kiểm lại và Vương dùng thử. Không có khu vực nào đang sửa dở.
+**Trạng thái (27/12/2026):** đã hợp nhất Codex 02 (`HOI-THAM-02-1.md`) và sửa năm nhóm lỗi vận hành (`HOI-THAM-02-2.md`). Chờ Codex kiểm lại và Vương dùng thử. Không có khu vực nào đang sửa dở.
 
 ## Đã quyết
 | Từ đâu | Quyết định |
