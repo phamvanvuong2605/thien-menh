@@ -446,3 +446,7 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Thêm `game/doc-viec.js`, `game/dong-ngay.js`, `ui/dong-ngay.js`. Lịch không lưu, luôn tính lại từ giờ thật.
 - 244/244 kiểm thử đạt, gồm 1.000 ngày ngẫu nhiên. Bản dựng khớp nguồn. Kiểm thử trình duyệt đạt. Đã đi hết một ngày giả lập ở 1366×768, 1920×1080 và 390×844.
 - Chưa kiểm: Windows thật, điện thoại thật, người dùng thật qua nhiều ngày. Đánh giá đầy đủ ở `docs/HOI-THAM-CLAUDE-01.md`, tiếp quản ở `docs/TIEP-QUAN.md`.
+## assessment/codex-01 · Từ Bế quan về việc đang làm
+- Mốc đối chứng 8b89d65, hồ sơ 441f1de. [Đánh giá và quy trình thử lại](docs/assessment-codex-01.md).
+- Thêm đường vào trực tiếp từ Mục tiêu, thẻ việc dang dở và xác nhận chủ động trong Tập trung. Giữ định dạng lưu, cơ chế thưởng, canon và tài sản.
+- Node 24.22.3, Linux, 218/218 ở UTC và Asia/Bangkok. Build, check:build và smoke M0/M1/M1.5 qua Chromium 156. Thử thêm hai phiên và tải lại ở 320, 390, 1280 px. Chưa nghiệm thu người chơi hay Windows.

@@ -16,7 +16,7 @@ import {mountGrove} from './grove/scene.js';
 import {activeWeapon,character} from '../game/character.js';
 import {bagKinds,bagSorts} from './bag.js';
 import {gearTrader} from './gear-trader.js';
-import {CHECKPOINT_MS,MAX_GAP_MS,focusRunning,timerDisplay} from '../game/focus.js';
+import {CHECKPOINT_MS,MAX_GAP_MS,focusThreads,focusRunning,timerDisplay} from '../game/focus.js';
 import {clockText,updateFocusPreview} from './cultivation.js';
 import {journeyTabs} from './journey.js';
 import {enteredAmount,inHours,planDetails} from './journey-plans.js';
@@ -242,7 +242,13 @@ async function dispatch(action,next,origin,undo) {
   try {
     const result=await atomically(()=>{
       const original=read(localStorage);
-      const result=apply(original,{...action,client:focusUI.client});
+      const now=new Date();
+      if(action.thread){
+        const row=focusThreads(original,now).find(r=>r.task.id===action.id);
+        if(original.timer||row?.mode!=='check'||row.day!==action.thread.day||row.task.title!==action.thread.title)
+          throw Error('Việc hoặc ngày đã thay đổi. Hãy mở lại Sổ để kiểm tra.');
+      }
+      const result=apply(original,{...action,client:focusUI.client},now);
       if (result.state!==original) write(localStorage,result.state);
       const task=original.tasks.find(t=>t.id===action.id);
       const important=task&&(task.priority==='Cao'||task.difficulty>=3)&&!current(original,task)&&current(result.state,task);
@@ -260,11 +266,16 @@ async function dispatch(action,next,origin,undo) {
         kind:action.type==='realmAdvance'?'Khai Mạch':'Ngộ Linh'};
     }
     if(action.type==='focusStart'||action.type==='rest'){focusUI.result='';focusUI.quiet=false;}
-    if(action.type==='focusConfirm'&&result.message){focusUI.result='focus:'+action.id;focusUI.quiet=false;}
+    if(action.type==='focusConfirm'&&result.message){focusUI.result='focus:'+action.id;focusUI.task='';focusUI.quiet=false;}
     if (next) screen=next;
     const active=document.activeElement?.closest('button[data-action]');
     const selector=active?['action','id','move','i'].filter(k=>active.dataset[k]).map(k=>'[data-'+k+'="'+CSS.escape(active.dataset[k])+'"]').join(''):'';
     render();
+    if(action.type==='focusConfirm'&&result.message){
+      const resultPanel=document.querySelector('.cultivation-result');
+      resultPanel?.setAttribute('tabindex','-1');
+      resultPanel?.focus();
+    }
     if (selector && !next && !dialog.open) (worldDialog.open?worldDialog:main).querySelector(selector)?.focus({preventScroll:true});
     sound(action.type==='sound');
     const reward=result.reward;
@@ -868,6 +879,21 @@ document.addEventListener('click',async event=>{
         worldDialog.querySelector('[data-action="profile-tab"][data-id="looks"]')?.focus({preventScroll:true});
       }
       return;
+    case 'focus-done':
+      return dispatch({type:'complete',id,thread:{day:button.dataset.day,title:button.dataset.title}},null,origin);
+    case 'focus-again':{
+      const row=focusThreads(state).find(r=>r.task.id===id&&r.day===button.dataset.day);
+      const form=button.closest('.cultivation').querySelector('[data-form="focus"]');
+      if(!row||!form)return render();
+      focusUI.task=id;
+      form.elements.task.value=id;
+      form.elements.minutes.value=row.minutes;
+      form.querySelector('[value="pomodoro"]').checked=true;
+      updatePresets(form.elements.minutes);
+      updateClock();
+      form.querySelector('[type="submit"]').focus();
+      return;
+    }
     case 'focus-for':
       focusUI.task=id;
       return navigate('focus');
