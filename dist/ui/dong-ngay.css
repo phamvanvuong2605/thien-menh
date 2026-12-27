@@ -101,3 +101,8 @@ form[data-form="day-edit"] textarea{width:100%;margin-top:.35rem;min-height:4.2r
   .at-village #toast:not(:empty){top:13rem;bottom:auto}
   [data-journey-tab="today"] .journey-header-actions button{padding:.3rem .55rem;font-size:.8rem}
 }
+.day-doubt{flex-basis:100%;color:#ffcf9a;font-style:normal;font-size:.82rem}
+.day-now.resting,.day-book .day-now.resting{border-color:#6f9d8a8c}
+.day-pause{color:#b5cbb9}
+.day-relief details{margin-top:.5rem;font-size:.9rem;color:#cfd8cb}
+.day-relief summary{cursor:pointer;min-height:44px;display:flex;align-items:center}

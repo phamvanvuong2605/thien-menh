@@ -11,11 +11,12 @@ import {destinyStock,validDewHaul} from './destiny-stock.js';
 import {validEquipmentOrders} from './equipment-stock.js';
 import {fresh} from './engine.js';
 import {inventory} from './character.js';
-import {safeId,validDay} from './tasks.js';
+import {safeId,today,validDay} from './tasks.js';
 import {upgradeJourney,validateJourney} from './journey-save.js';
 import {validTuHanh} from './tu-hanh.js';
 import {validDongNgay} from './dong-ngay.js';
 export const SAVE_KEY='thien-menh.save';
+export const DAY_BACKUP='thien-menh.dau-ngay';
 const PREVIOUS=SAVE_KEY+'.previous';
 export const LEGACY_BACKUP=SAVE_KEY+'.v1';
 export const PRE_GROVE_BACKUP=SAVE_KEY+'.pre-grove';
@@ -199,8 +200,23 @@ export function write(storage,state) {
       catch(error){if(error.name!=='QuotaExceededError')throw error;}
     }
   }
-  storage.setItem(SAVE_KEY,JSON.stringify(state));
+  keepMorning(storage,raw);
+  const text=JSON.stringify(state);
+  try{storage.setItem(SAVE_KEY,text);}
+  catch(error){
+    // Bản lưu đang dùng quan trọng hơn bản dự phòng: hết chỗ thì nhường chỗ rồi ghi lại.
+    if(error.name!=='QuotaExceededError'||storage.getItem(DAY_BACKUP)===null)throw error;
+    storage.removeItem(DAY_BACKUP);
+    storage.setItem(SAVE_KEY,text);
+  }
 }
+// Trước lần ghi đầu tiên của mỗi ngày, giữ nguyên bản lưu cuối cùng của hôm trước.
+function keepMorning(storage,raw,day=today()){
+  if(raw===null||storage.getItem(DAY_BACKUP)?.startsWith(day))return;
+  try{storage.setItem(DAY_BACKUP,day+raw);}
+  catch(error){if(error.name!=='QuotaExceededError')throw error;}
+}
+export const morning=storage=>storage.getItem(DAY_BACKUP)?.slice(10)??null;
 export function restore(storage,raw) {
   const state=decode(raw);
   const old=storage.getItem(SAVE_KEY);

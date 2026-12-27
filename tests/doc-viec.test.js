@@ -7,7 +7,7 @@ const now=new Date(2026,11,28,8,10); // Thứ Hai 28/12/2026, 08:10
 const cases=[
   ['Họp nhóm 9h','Họp nhóm','2026-12-28','09:00',0],
   ['Họp 09h','Họp','2026-12-28','09:00',0],
-  ['Giao ca 07h','Giao ca','2026-12-28','07:00',0],
+  ['Giao ca 07h','Giao ca','2026-12-29','07:00',0],
   ['Họp 09h, 20p','Họp','2026-12-28','09:00',20],
   ['Họp 9h 30p','Họp','2026-12-28','09:00',30],
   ['Họp 2h 30p','Họp','2026-12-28','14:00',30],
@@ -25,7 +25,7 @@ const cases=[
   ['Chiều 4h đón con','Đón con','2026-12-28','16:00',0],
   ['Sáng mai 8h họp','Họp','2026-12-29','08:00',0],
   ['Tuần sau nộp hồ sơ','Nộp hồ sơ','2027-01-04',null,0],
-  ['Dậy 5h','Dậy','2026-12-28','05:00',0],
+  ['Dậy 5h','Dậy','2026-12-29','05:00',0],
   ['Đọc 1h','Đọc','2026-12-28',null,60],
   ['Họp 2h','Họp','2026-12-28','14:00',0],
   ['Nộp báo cáo quý trước 17h','Nộp báo cáo quý','2026-12-28',null,0,'2026-12-28','17:00'],
@@ -62,7 +62,7 @@ test('Câu tiếng Việt thường ngày được đọc đúng ngày, giờ, t
 });
 test('Viết ngược thành câu rồi đọc lại cho đúng cùng một việc',()=>{
   for(const [line] of cases){
-    const {alt,...x}=parseLine(line,now),{alt:_,...y}=parseLine(writeLine(x,now),now);
+    const {alt,dayGuess,...x}=parseLine(line,now),{alt:_,dayGuess:__,...y}=parseLine(writeLine(x,now),now);
     assert.deepEqual(y,x,line+' → '+writeLine(x,now));
   }
 });
@@ -71,11 +71,14 @@ test('Sau 30 phút, 2 tiếng nữa tính từ lúc ghi',()=>{
   assert.equal(parseLine('Tưới cây 2 tiếng nữa',now).from,610);
 });
 test('Chỗ mơ hồ có sẵn cách hiểu thứ hai',()=>{
-  assert.deepEqual(parseLine('Họp 2h',now).alt,{at:null,minutes:120});
-  assert.deepEqual(parseLine('Đọc 1h',now).alt,{at:780,minutes:0});
+  assert.deepEqual(parseLine('Họp 2h',now).alt,{set:{at:null,minutes:120},text:'Đổi thành làm 2 giờ'});
+  assert.deepEqual(parseLine('Đọc 1h',now).alt,{set:{at:780,minutes:0,part:null},text:'Đổi thành lúc 13:00'});
   const late=new Date(2026,11,28,15,0);
   assert.equal(parseLine('Gọi mẹ 8h',late).at,1200);
-  assert.deepEqual(parseLine('Gọi mẹ 8h',late).alt,{at:480,minutes:0});
+  assert.deepEqual(parseLine('Gọi mẹ 8h',late).alt.set,{at:480,day:'2026-12-29'});
+  assert.equal(parseLine('Họp thứ hai 9h',now).day,'2027-01-04');
+  assert.deepEqual(parseLine('Họp thứ hai 9h',now).alt.set,{day:'2026-12-28'});
+  assert.deepEqual(parseLine('Nộp bài trước thứ 5',now).alt.set,{due:'2026-12-30',day:'2026-12-28'});
 });
 test('Dán nhiều dòng bỏ ký hiệu đầu dòng; câu hỏng hoặc rất dài không làm vỡ',()=>{
   assert.deepEqual(parseLines('- Mua sữa\n\n2. Gọi mẹ\n[ ] Đọc sách',now).map(x=>x.title),['Mua sữa','Gọi mẹ','Đọc sách']);
@@ -84,4 +87,46 @@ test('Dán nhiều dòng bỏ ký hiệu đầu dòng; câu hỏng hoặc rất 
   assert.equal(parseLine('9h',now).title,'');
   assert.equal(parseLine('a'.repeat(500),now).title.length,100);
   assert.equal(parseLine('25h họp',now).at,null);
+});
+
+// ---- Đổi thứ tự chữ không đổi nghĩa ----
+const moments=[new Date(2026,11,27,15,0),new Date(2026,11,28,8,10),new Date(2026,11,30,22,30),new Date(2027,0,31,6,5)];
+const orders=list=>list.length<2?[list]:list.flatMap((x,i)=>orders([...list.slice(0,i),...list.slice(i+1)]).map(rest=>[x,...rest]));
+const meaning=x=>JSON.stringify([x.title,x.day,x.at,x.minutes,x.from,x.part,x.due,x.by,x.period,x.weekdays,x.repeatEvery,x.doubt]);
+test('Cùng một ngày và một giờ hạn thì cùng một hạn, dù viết trước hay sau',()=>{
+  const sunday=moments[0];
+  for(const line of ['Gửi hồ sơ thứ hai trước 9h','Gửi hồ sơ trước 9h thứ hai','Thứ hai gửi hồ sơ trước 9h','Trước 9h thứ hai gửi hồ sơ','Thứ hai trước 9h gửi hồ sơ']){
+    const x=parseLine(line,sunday);
+    assert.deepEqual([x.title,x.due,x.by],['Gửi hồ sơ','2026-12-28',540],line);
+  }
+});
+test('Mọi cách sắp cùng các mẩu thông tin cho ra đúng một việc',()=>{
+  const dates=['thứ hai','thứ 5','mai','15/1','tuần sau','ngày kia'],clocks=['trước 9h','trước 17h','hạn 14h30','trước 9h sáng'];
+  let count=0;
+  const same=(pieces,at)=>{
+    let first=null;
+    for(const order of orders(pieces)){
+      const line=order.join(' '),x=meaning(parseLine(line,at));count++;
+      first??={line,x};
+      assert.equal(x,first.x,at+': "'+line+'" khác "'+first.line+'"');
+    }
+  };
+  for(const at of moments)for(const name of ['gửi hồ sơ','đón khách'])for(const date of dates){
+    for(const clock of clocks)same([name,date,clock],at);
+    for(const hour of ['lúc 9h','14h30','7h tối'])same([name,date,hour],at);
+    same([name,date,'45 phút'],at);same([name,date,'lúc 9h','trong 45 phút'],at);
+    same([name,'mỗi ngày','lúc 9h','trong 45 phút'],at);same([name,'mỗi T2, T4','trước 9h'],at);
+  }
+  assert.ok(count>3000);
+});
+test('Chữ giống thời gian mà không phải thời gian thì ở lại trong tên',()=>{
+  for(const line of ['Đọc chương thứ hai','Gọi cho người thứ ba','Mua đồ ăn sáng','Nấu bữa tối','Tối ưu trang web','Sáng tác nhạc','Gửi ảnh cho cô Chiều','Đọc 1/2 quyển sách','Đặt tour 3 ngày 2 đêm']){
+    const x=parseLine(line,now);
+    assert.deepEqual([x.title,x.day,x.at,x.due,x.period,x.part],[line,'2026-12-28',null,'','once',null],line);
+  }
+});
+test('Cụm thời gian chưa dùng tới được nói rõ, không lặng lẽ bỏ qua',()=>{
+  assert.deepEqual(parseLine('Trả tiền nhà hằng tháng',now).doubt,['hằng tháng']);
+  assert.deepEqual(parseLine('Họp 9h và 15h30',now).doubt,['15h30']);
+  assert.deepEqual(parseLine('Họp nhóm 9h mai',now).doubt,[]);
 });

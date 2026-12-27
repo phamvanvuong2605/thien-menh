@@ -26,7 +26,7 @@ import {outfitFits,outfitOf,positionIdentity} from '../game/identity.js';
 import {profileSelection} from './profile.js';
 import {climate} from './world/climate.js';
 import {apply,fresh} from '../game/engine.js';
-import {LEGACY_BACKUP,PRE_COMBAT_BACKUP,PRE_DAO_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PATHS_BACKUP,PRE_PLANS_BACKUP,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
+import {LEGACY_BACKUP,PRE_COMBAT_BACKUP,PRE_DAO_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PATHS_BACKUP,PRE_PLANS_BACKUP,morning,previous,read,restore,SAVE_KEY,write} from '../game/storage.js';
 import {characterPanel,esc,renderView,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
 import {PREF_KEY,normalizePrefs,readPrefs} from './preferences.js';
@@ -38,7 +38,7 @@ import {lampCount,lampsShown,litOn,slotOf} from '../game/tu-hanh.js';
 import {CHAPTERS} from '../game/tu-hanh.js';
 import {clockLabel} from '../game/doc-viec.js';
 import {itemOf,planDay,plannedDay,reliefs,shelves} from '../game/dong-ngay.js';
-import {altIndexes,dayBook,dayProgress,dayUI,draftMarkup,editForm,editPreview,hudDay,runningClock} from './dong-ngay.js';
+import {LONG_RUN,altIndexes,runLength,dayBook,dayProgress,dayUI,draftMarkup,editForm,editPreview,hudDay,runningClock} from './dong-ngay.js';
 import {inWorldPanel,panelMarkup,placeMarkup} from './world/panels.js';
 
 const main=document.querySelector('#main');
@@ -115,7 +115,7 @@ function render() {
     'equipment-backup':PRE_EQUIPMENT_BACKUP,'dao-backup':PRE_DAO_BACKUP,'paths-backup':PRE_PATHS_BACKUP
   };
   const backups=screen==='settings'?Object.entries(backupKeys).filter(([,key])=>localStorage.getItem(key)!==null).map(([action])=>action):undefined;
-  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?renderView(screen,state,{prefs,journeyTab,focusUI,planning,bagFilters,pathTrial,backups}):welcome();
+  main.innerHTML=failed?'<section class="panel block"><h1>Cần khôi phục tiến trình</h1><p>Trò chơi gặp lỗi khi đọc dữ liệu cục bộ.</p><div class="row-actions"><button data-action="import">Nhập bản sao</button><button data-action="raw">Tải dữ liệu hiện tại</button><button data-action="morning">Tải bản đầu ngày</button><button data-action="previous">Tải bản trước lần nhập</button></div></section>':state.profile?renderView(screen,state,{prefs,journeyTab,focusUI,planning,bagFilters,pathTrial,backups}):welcome();
   setWorldTime(new Date(),prefs);
   if(realmRitual&&(view!=='home'||failed||state.realm?.at!==realmRitual.at))realmRitual=null;
   if (view==='home'&&!failed) {
@@ -207,9 +207,16 @@ function drawDraft(field){
 }
 // Nhắc trước giờ hẹn năm phút, ngay trên trang và ở tiêu đề thẻ trình duyệt khi người chơi đang ở cửa sổ khác.
 const pageTitle=document.title;
-let reminded='';
+let reminded='',nudged='';
+// Máy ngủ giữa phiên: số phút phải do người chơi xác nhận.
+const sleptThrough=t=>t.status==='review'?t.uncertain>=60000:focusRunning(t)&&Date.now()-t.at>MAX_GAP_MS;
 function remind(){
   if(failed||!state.profile)return;
+  if(!state.timer)dayUI.since=0;
+  if(runLength(state)>=LONG_RUN&&nudged!==state.timer.id+dayUI.since){
+    nudged=state.timer.id+dayUI.since;
+    notify('Bạn đã làm liền 90 phút. Nghỉ một lát rồi tiếp.');
+  }
   const soon=planDay(state).fixed.map(b=>({...b,left:b.start-new Date().getHours()*60-new Date().getMinutes()})).find(b=>b.left>=0&&b.left<=5);
   const text=soon?clockLabel(soon.start)+' '+state.tasks.find(t=>t.id===soon.id).title:'';
   document.title=text?text+' · Thiên Mệnh':pageTitle;
@@ -257,6 +264,10 @@ async function dispatch(action,next,origin,undo) {
     if(action.type==='meetResident'&&!result.message)return true;
     const beforeMeters=Array.from(document.querySelectorAll('[data-reward="xp"] progress,.hud-profile .hp progress'),bar=>bar.value);
     state=result.state;
+    if(['dayStart','rest','focusStart'].includes(action.type))dayUI.breath=false;
+    else if(['dayDone','dayStop'].includes(action.type))dayUI.breath=result.worked>=25;
+    if(action.type==='focusPause')dayUI.since=state.timer?.elapsed??0;
+    else if(!state.timer||action.type==='dayStart'||action.type==='focusStart')dayUI.since=0;
     if(undo||/^day|^(complete|edit|delete|undo|skip|add)$/.test(action.type))dayUI.undo=undo?.(result)??null;
     const breakthrough=['realmBreakthrough','realmAdvance'].includes(action.type)&&!!result.message;
     if(breakthrough){
@@ -964,7 +975,9 @@ document.addEventListener('click',async event=>{
       const to=button.dataset.to;
       return moveTasks([{id,to:to==='today'?today():to==='tomorrow'?shiftDay(today(),1):to}]);
     }
-    case 'day-move-all': return moveTasks(shelves(state).left.filter(t=>itemOf(state,t.id)?.at==null).map(t=>({id:t.id,to:today()})));
+    case 'day-rest': return dispatch({type:'rest',minutes:5});
+    case 'day-no-rest': return dispatch({type:'dayRest',today:false});
+    case 'day-move-all': return moveTasks(shelves(state).left.filter(t=>itemOf(state,t.id)?.at==null).map(t=>({id:t.id,to:button.dataset.to===''?'':today()})));
     case 'day-relief': {
       const option=reliefs(state,planDay(state)).find(o=>o.type==='move');
       return option&&moveTasks(option.moves);
@@ -979,11 +992,15 @@ document.addEventListener('click',async event=>{
       return navigate('tasks');
     case 'dayStart':
       if(dialog.open)dialog.close();
+      if(state.timer?.linked&&sleptThrough(state.timer)){
+        if(state.timer.status!=='review')await dispatch({type:'focusEnd',id:state.timer.id});
+        return navigate('focus');
+      }
       return dispatch({type:action,id},null,origin);
     case 'dayStop':
     case 'dayDone': {
       // Phiên có khoảng máy ngủ thì để người chơi tự xác nhận số phút trước.
-      const t=state.timer,gap=t?.linked?.id===id&&(t.status==='review'?t.uncertain>=60000:focusRunning(t)&&Date.now()-t.at>MAX_GAP_MS);
+      const t=state.timer,gap=t?.linked?.id===id&&sleptThrough(t);
       if(gap){
         if(t.status!=='review')await dispatch({type:'focusEnd',id:t.id});
         return navigate('focus');
@@ -1024,6 +1041,7 @@ document.addEventListener('click',async event=>{
     case 'export': return download(JSON.stringify(state,null,2),'thien-menh-'+today()+'.json');
     case 'raw': return download(localStorage.getItem(SAVE_KEY),'thien-menh-du-lieu.json');
     case 'legacy-backup': return download(localStorage.getItem(LEGACY_BACKUP),'thien-menh-truoc-0.2.7.json');
+    case 'morning': return morning(localStorage)?download(morning(localStorage),'thien-menh-dau-ngay.json'):notify('Chưa có bản đầu ngày. Bản đầu tiên được giữ từ ngày mai.');
     case 'previous': return download(previous(localStorage),'thien-menh-truoc-khi-nhap.json');
     case 'hours-toggle': return dispatch({type:'hours-toggle'});
     case 'hours-forget': {
@@ -1067,6 +1085,7 @@ document.addEventListener('change',event=>{
     setWorldTime(new Date(),prefs);
     sound(true);
   }
+  if(event.target.hasAttribute('data-day-rest')){void dispatch({type:'dayRest',rest:event.target.value?event.target.value.split(',').map(Number):false});return;}
   if(event.target.hasAttribute('data-day-end')){void dispatch({type:'dayClose',end:Number(event.target.value)});return;}
   if(event.target.name==='task'&&event.target.closest('[data-form="focus"]'))updateClock();
   if(event.target.hasAttribute('data-journey-filter')){

@@ -27,7 +27,7 @@ test('Biến cố: đang làm thì có việc chen vào, ngày tự xếp lại 
   let s=write(six);
   s=act(s,{type:'dayAdd',text:'Họp khẩn 10h-12h'},at(9,50));
   const plan=planDay(s,at(9,50));
-  assert.deepEqual(shape(s,plan).slice(0,3),['10:00–12:00 Họp khẩn','12:00–12:30 Nộp báo cáo quý','12:30–13:00 Đọc sách']);
+  assert.deepEqual(shape(s,plan).slice(0,3),['10:00–12:00 Họp khẩn','13:00–13:30 Nộp báo cáo quý','13:30–14:00 Đọc sách']);
   // Bỏ máy tới 16:00: giờ hẹn cũ thành việc cần hỏi lại, phần còn lại dồn từ 16:00.
   const late=planDay(s,at(16));
   assert.equal(late.past.length,3);
@@ -43,7 +43,7 @@ test('Việc có hạn chỉ được kéo lên khi giữ nguyên thứ tự s�
 });
 test('Việc dài được chia quanh giờ hẹn, không có mẩu dưới 25 phút',()=>{
   const s=write('Viết luận văn 3 tiếng\nHọp 9h 30p'),plan=planDay(s,at(8,10));
-  assert.deepEqual(shape(s,plan),['08:10–09:00 Viết luận văn','09:00–09:30 Họp','09:30–11:40 Viết luận văn']);
+  assert.deepEqual(shape(s,plan),['08:10–09:00 Viết luận văn','09:00–09:30 Họp','09:30–11:50 Viết luận văn']);
 });
 test('Hai giờ hẹn trùng nhau được chỉ ra, không tự ý xoá bên nào',()=>{
   const s=write('Họp A 9h 60p\nHọp B 9h30 60p'),plan=planDay(s,at(8,10));
@@ -169,7 +169,7 @@ test('Một nghìn ngày ngẫu nhiên: không chồng giờ, không mất việ
     const now=at(6+rnd(16),rnd(60)),lines=[];
     for(let i=0,n=1+rnd(12);i<n;i++){
       const h=7+rnd(15),kind=rnd(5);
-      lines.push('Việc '+String.fromCharCode(97+i)+(kind===0?' lúc '+clockLabel(h*60):kind===1?' trước '+clockLabel(h*60):kind===2?' sau '+clockLabel(h*60):'')+' '+(5+rnd(36)*5)+' phút');
+      lines.push('Việc '+String.fromCharCode(97+i)+(kind===0?' lúc '+clockLabel(h*60):kind===1?' trước '+clockLabel(h*60):kind===2?' sau '+clockLabel(h*60):'')+(kind<2?' hôm nay':'')+' '+(5+rnd(36)*5)+' phút');
     }
     const s=write(lines.join('\n'),now),plan=planDay(s,now),flow=plan.blocks.filter(b=>b.kind==='flow');
     const seen=new Set([...plan.blocks.map(b=>b.id),...plan.past.map(b=>b.id),...plan.out,...plan.impossible.map(x=>x.id)]);
@@ -179,11 +179,78 @@ test('Một nghìn ngày ngẫu nhiên: không chồng giờ, không mất việ
       for(const o of plan.blocks)if(o!==b)assert.ok(o.end<=b.start||o.start>=b.end,lines.join(' | '));
     }
     for(const [task,job] of plan.jobs){
-      const sum=flow.filter(b=>b.id===task).reduce((n,b)=>n+b.end-b.start,0);
+      const sum=flow.filter(b=>b.id===task).reduce((n,b)=>n+b.work,0);
       assert.ok(sum===0||sum===job.need);
+      if(plan.rest)for(const b of flow)assert.ok(b.end<=plan.rest[0]||b.start>=plan.rest[1],'không xếp việc vào giờ nghỉ');
       if(job.limit!==null&&!plan.impossible.some(x=>x.id===task))assert.ok(sum&&flow.filter(b=>b.id===task).at(-1).end<=job.limit);
     }
     for(const option of reliefs(s,plan,now))if(option.type==='move')
       assert.ok(option.moves.every(m=>plan.jobs.get(m.id).limit===null)&&option.left<plan.out.length+plan.impossible.length);
   }
+});
+
+// ---- Hội Thẩm 02: cam kết và giờ nghỉ ----
+test('Buổi đã chọn được giữ: việc buổi chiều không bị kéo lên sáng, việc buổi sáng không trôi sang chiều',()=>{
+  const s=write('Viết báo cáo 3 tiếng\nGọi khách sáng nay 30p\nĐi chợ chiều nay 40p'),plan=planDay(s,at(8,10));
+  const of=title=>plan.blocks.find(b=>b.id===who(s,title));
+  assert.ok(of('Gọi khách').end<=690);assert.ok(of('Đi chợ').start>=780);
+  // Lỡ mất buổi thì việc vẫn có chỗ, không biến mất.
+  assert.ok(planDay(s,at(14)).blocks.some(b=>b.id===who(s,'Gọi khách')));
+});
+test('Việc đã bấm Làm trước không bị hạn của việc khác lặng lẽ chen lên; va chạm được nói ra kèm lối gỡ',()=>{
+  let s=write('Viết đề xuất 2 tiếng\nNộp báo cáo 1 tiếng trước 17h',at(15,30));
+  assert.equal(nextStep(s,planDay(s,at(15,30))).id,who(s,'Nộp báo cáo'));
+  s=act(s,{type:'dayFirst',id:who(s,'Viết đề xuất')},at(15,30));
+  const plan=planDay(s,at(15,30));
+  assert.equal(nextStep(s,plan).id,who(s,'Viết đề xuất'));
+  assert.deepEqual(plan.impossible.map(x=>x.id),[who(s,'Nộp báo cáo')]);
+  const lift=reliefs(s,plan,at(15,30)).find(o=>o.type==='first');
+  s=act(s,{type:'dayFirst',id:lift.id},at(15,30));
+  assert.equal(planDay(s,at(15,30)).impossible.length,0);
+});
+test('Lựa chọn của người chơi sống qua mọi lần tính lại trong ngày',()=>{
+  let s=write('Việc A 30p\nViệc B 30p\nViệc C 30p\nViệc D 30p');
+  s=act(s,{type:'dayFirst',id:who(s,'Việc C')},at(8,10));
+  s=act(s,{type:'dayLater',id:who(s,'Việc A')},at(8,11));
+  const order=d=>planDay(s,d).order.map(j=>s.tasks.find(t=>t.id===j.id).title.slice(-1)).join('');
+  for(const d of [at(8,12),at(10,3),at(14,47),at(19)])assert.equal(order(d),'CBDA');
+  s=act(s,{type:'dayAdd',text:'Họp khẩn 9h 60p\nViệc E 20p'},at(8,40));
+  assert.equal(order(at(8,40)),'CBDEA');
+  // Sang ngày khác thứ tự tạm ấy hết hiệu lực.
+  assert.equal(planDay(s,at(8,0,29)).order.length,0);
+});
+test('Giờ nghỉ trưa được giữ; chỉ bỏ khi người chơi chọn, và chỉ trong hôm nay',()=>{
+  let s=write('Nộp hồ sơ 90p trước 13h',at(11,20));
+  const plan=planDay(s,at(11,20));
+  assert.equal(plan.impossible.length,1);
+  assert.ok(reliefs(s,plan,at(11,20)).some(o=>o.type==='rest'));
+  s=act(s,{type:'dayRest',today:false},at(11,20));
+  assert.equal(planDay(s,at(11,20)).impossible.length,0);
+  assert.deepEqual(planDay(s,at(8,0,29)).rest,[720,780]);
+  s=act(s,{type:'dayRest',rest:[690,750]},at(11,20));
+  assert.deepEqual(planDay(s,at(8,0,29)).rest,[690,750]);
+  s=act(s,{type:'dayRest',rest:false},at(11,20));
+  assert.equal(planDay(s,at(8,0,29)).rest,null);
+  assert.throws(()=>act(s,{type:'dayRest',rest:[700,705]},at(11)),/giờ nghỉ/);
+  decode(JSON.stringify(s));
+});
+test('Trong giờ nghỉ, màn hình nói là đang nghỉ chứ không giục việc',()=>{
+  const s=write('Viết báo cáo 2 tiếng');
+  assert.equal(nextStep(s,planDay(s,at(12,20))).kind,'rest');
+  const busy=act(s,{type:'dayStart',id:who(s,'Viết báo cáo'),client:'tab'},at(12,20));
+  assert.equal(nextStep(busy,planDay(busy,at(12,21))).kind,'running');
+});
+test('Quá tải: dời việc đứng trước, thức khuya không bao giờ là lối đầu tiên khi còn việc dời được',()=>{
+  const s=write('Viết A 4 tiếng\nViết B 4 tiếng\nViết C 3 tiếng',at(13)),options=reliefs(s,planDay(s,at(13)),at(13));
+  assert.equal(options[0].type,'move');
+  assert.ok(options.findIndex(o=>o.type==='late')!==0);
+});
+test('Đổi việc giữa chừng: phần đã làm được ghi cho việc cũ, việc mới bắt đầu ngay',()=>{
+  let s=write('Viết 60p\nGọi điện 15p');
+  s=act(s,{type:'dayStart',id:who(s,'Viết'),client:'tab'},at(8,10));
+  for(let m=11;m<=22;m++)s=act(s,{type:'tick',id:s.timer.id,client:'tab'},at(8,m));
+  s=act(s,{type:'dayStart',id:who(s,'Gọi điện'),client:'tab'},at(8,22));
+  assert.equal(s.timer.linked.id,who(s,'Gọi điện'));
+  assert.equal(planDay(s,at(8,22)).jobs.get(who(s,'Viết')).spent,12);
+  decode(JSON.stringify(s));
 });
