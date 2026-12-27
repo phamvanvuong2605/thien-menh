@@ -91,7 +91,7 @@ Dòng cuối là cố ý: người đã mạnh lên thì được phép thô b�
 
 **Kiểm lại mã:** cả hai P0 và phần lớn P1 đã đóng, vẫn chưa đạt vì họ tìm ra hai đường mới. Card đồ họa khởi động lại đúng lúc trình duyệt không cho ghi thì trang tự mở lại và mất hành trình. Vân Đài vẫn tới được ở Trúc Cơ bằng cách xoay vòng hai chiêu Phong trong cột khí. Đã sửa cả hai, cùng năm lỗi nhỏ: rời trang khi chưa lưu được thì hỏi lại; nạp mã nhiều lần liền không làm rơi hành trình gốc; xóa rồi đi lại không bị thẻ cũ đè; bảng Vọng không nằm lại; dòng thứ 61 không đẩy dòng đầu tiên người chơi viết đi mất. Mỗi lỗi có bài kiểm, và kịch bản của chính người phản biện nay không tới Vân Đài được nữa.
 
-@MALAN3@
+**Kiểm lại mã, lần ba: đạt.** Không còn P0 hay P1. 260 lượt bấm loạn với khí vô hạn, xuất phát ngay dưới trần, cao nhất 3994. Không mép nào của Vân Đài bám được từ dưới 4082. Ba lỗi nhỏ họ nêu thêm đã sửa ngay sau đó, hai lỗi đầu có bài kiểm: dán liền nhiều mã đi xa hơn từng đẩy được hành trình gốc còn non; màn hình đen vài giây khi mất đồ họa lúc đang chọn giữa hai thẻ; một câu báo sai lý do. Ba chỗ sửa sau cùng này chưa qua mắt người phản biện.
 
 Nguyên văn các báo cáo ở [phan-bien/](phan-bien/). Người phản biện là tác tử AI làm việc độc lập, **không phải người chơi**.
 

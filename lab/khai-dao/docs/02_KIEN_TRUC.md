@@ -78,5 +78,5 @@ Trò chơi không bao giờ đè lên thứ nó không đọc được.
 | Hai thẻ cùng mở một hành trình | Dừng lại hỏi giữ bên nào. Mỗi hành trình có mã riêng, nên hành trình cũ đã xóa không đè được lên hành trình mới |
 | Đóng hay mở lại trang khi chưa lưu được | Trình duyệt hỏi lại |
 | Card đồ họa khởi động lại | Lưu xong mới tự mở lại trang. Không lưu được thì ở lại và đưa mã |
-| Nạp mã | Hỏi lại, cho thấy trong mã có gì, cất bản cũ trước khi thay. Giữ hai bản: bản ngay trước đó, và bản đi xa nhất từng bị thay |
+| Nạp mã | Hỏi lại, cho thấy trong mã có gì, cất bản cũ trước khi thay. Mã dán vào mà chưa đi thì không cất, nên dán nhầm nhiều lần không đẩy hành trình thật ra |
 | Đang nhảy, bay hay trên lưng rồng thì thoát | Lần sau thức dậy ở chỗ đứng vững gần nhất, hoặc trên Đỉnh Vân Hải |

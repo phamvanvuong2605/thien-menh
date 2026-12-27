@@ -10,7 +10,7 @@ Cập nhật: 27/12/2026. Nhánh `claude/nghich-thien-ii-khai-dao`.
 - Lưu nhiều lần chơi, khép ngày, việc để dành, sổ ngày đã khép. Phòng thử nhanh dùng khóa lưu riêng.
 - Bàn phím, chuột, tay cầm, màn hình chạm. Âm thanh mặc định tắt.
 - Bản một tệp cho Windows: `phat-hanh/KhaiDao.html`.
-- Hai vòng phản biện độc lập và phần xử lý: [hồ sơ 05](05_KIEM_THU.md).
+- Hai vòng phản biện độc lập, kiểm lại tới khi cả phần hình ảnh và phần mã đều được chấm đạt: [hồ sơ 05](05_KIEM_THU.md).
 
 ## Chờ chủ dự án
 
