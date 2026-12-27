@@ -1,19 +1,13 @@
 // Giao diện tu hành: ghi nhanh, Ngọn Đèn, Thiên Mệnh truyện, Tàng Kinh Các.
 import {CONG_PHAP,CONG_PHAP_TIERS,STORY_PENDING_NOTE,STORY_TITLE,TANG_KINH_CAC_INTRO} from '../game/content.js';
 import {CHAPTERS,NGAM_DEN_HOUR,echoFor,lampCount,litOn,nextChapter,nextTier,openChapters,practiceDays,spacingDue,tierOf,unreadCount} from '../game/tu-hanh.js';
-import {current,today} from '../game/tasks.js';
+import {today} from '../game/tasks.js';
 import {inventory} from '../game/character.js';
 import {button,esc} from './markup.js';
 import {icon} from './art.js';
 
 const CP=Object.fromEntries(CONG_PHAP.map(c=>[c.id,c]));
 const close='<button type="button" data-action="close">Đóng</button>';
-
-export function quickForm(placeholder='Hôm nay bạn muốn làm gì?'){
-  return '<form class="quick-add" data-form="quick" autocomplete="off"><label class="sr-only" for="quick-title">Ghi một việc ngoài đời</label>'+
-    '<input id="quick-title" name="title" maxlength="100" required placeholder="'+placeholder+'" enterkeyhint="done">'+
-    '<button class="primary" aria-label="Ghi việc">Ghi</button></form>';
-}
 
 export function lampGuide(s,d=new Date()){
   const day=today(d),litToday=litOn(s,day),total=lampCount(s),hasTasks=s.tasks.length>0;
@@ -43,15 +37,6 @@ export function lampGuide(s,d=new Date()){
     (total?'<p class="lamp-count">Đèn đã thắp · <b>'+total+'</b></p>':'')+vowLines+teaser+review+
     (actions.length?'<div class="lamp-actions">'+actions.join('')+'</div>':'')+sword+
     '<div class="lamp-links">'+(hasTasks?button('Mở bảng nhiệm vụ','nav','data-target="tasks" class="link"'):button('Thêm chi tiết','add','class="link"'))+'</div></div>';
-}
-
-// Danh sách việc hằng ngày trong HUD: bấm để hoàn thành ngay (việc đánh dấu); việc đo số lượng mở bảng nhiệm vụ.
-export function hudQuest(s,t){
-  const done=!!current(s,t);
-  if(done)return '<li class="hud-quest-done"><span role="img" aria-label="Đã hoàn thành">'+icon('check')+'</span><span>'+esc(t.title)+'</span></li>';
-  const quick=t.mode==='check';
-  return '<li><button type="button" class="hud-quest-button" data-action="'+(quick?'hud-complete':'nav')+'" '+(quick?'data-id="'+esc(t.id)+'"':'data-target="tasks"')+
-    ' aria-label="'+(quick?'Hoàn thành: ':'Ghi tiến độ: ')+esc(t.title)+'"><span class="hud-check" aria-hidden="true"></span><span>'+esc(t.title)+'</span></button></li>';
 }
 
 const chapterNo=c=>{const list=CHAPTERS.filter(x=>x.book===c.book);return list.findIndex(x=>x.id===c.id)+1;};

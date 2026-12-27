@@ -12,6 +12,7 @@ import {applyFocus,focusActions} from './focus.js';
 import {isJourneyAction,journeyAction} from './journey.js';
 import {today} from './tasks.js';
 import {encounter,turn} from './combat.js';
+import {applyDay,dayActions,prune} from './dong-ngay.js';
 import {afterAction,applyTuHanh,isTuHanhAction} from './tu-hanh.js';
 
 export const fresh = () => ({version:2,profile:null,tasks:[],grants:{},groups:[],rest:[],diary:{},spent:0,equipped:{},battle:null,result:null,
@@ -26,8 +27,10 @@ export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
   const {type}=action;
   let message='';
   if (!s.profile && type!=='create') throw Error('Hãy tạo nhân vật trước.');
+  if(dayActions.has(type))return applyDay(s,action,d,id,(state,next,nextId=id)=>apply(state,next,d,nextId));
   if(isJourneyAction(type)){
     message=journeyAction(s,action,d,id);
+    if(type==='delete')prune(s);
     const day=today(d),hour=d.getHours();
     for(const [k,grant] of Object.entries(s.grants)){
       if(!['task','milestone'].includes(grant.type))continue;

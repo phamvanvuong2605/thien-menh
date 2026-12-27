@@ -7,6 +7,7 @@ import {button} from '../markup.js';
 import {gearTraderLink} from '../gear-trader.js';
 import {residentLine} from './routines.js';
 import {icon} from '../art.js';
+import {keeperBrief} from '../dong-ngay.js';
 import {esc,renderView} from '../views.js';
 
 const titles={tasks:'Bảng nhiệm vụ',bag:'Trang bị',focus:'Tu luyện',log:'Thiên Địa Ký'};
@@ -35,6 +36,6 @@ export function placeMarkup(place,unlocked,climate,state) {
     button(eventNode(state,id).label,'resident-event','data-id="'+id+'" data-target="'+place.id+'"')).join(''):'';
   const lesson=state&&place.id==='shrine'?button('Hỏi về Dẫn Khí Quyết','dao-visit','data-target="shrine"'):
     state&&place.id==='forge'?button('Hỏi về Thiết Cốt Công','dao-visit','data-target="forge"')+pathLessonPrompt(state,'body'):'';
-  return '<article class="place-dialog" data-gear-site="'+place.id+'">'+portrait+'<div><h2>'+esc(place.npc)+'</h2><small class="resident-title">'+resident.role+'</small><p>'+esc(dialogue)+'</p>'+
+  return '<article class="place-dialog" data-gear-site="'+place.id+'">'+portrait+'<div><h2>'+esc(place.npc)+'</h2><small class="resident-title">'+resident.role+'</small><p>'+esc(dialogue)+'</p>'+(state&&place.id==='shrine'?keeperBrief(state):'')+
     '<div class="row-actions">'+follow+lesson+(state?gearTraderLink(place.id):'')+cta+(place.id==='shrine'?rite:'')+'<button type="button" data-action="close">Rời đi</button></div></div></article>';
 }

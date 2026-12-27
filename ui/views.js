@@ -14,11 +14,11 @@ export {characterPanel} from './profile.js';
 import {phases,skies} from './world/climate.js';
 import {avatars,enemies} from '../game/content.js';
 import {character,inventory} from '../game/character.js';
-import {available,current,dailyProgress} from '../game/tasks.js';
 
 import {art,beast,environment,heroArt,heroSrc,icon} from './art.js';
 import {normalizePrefs} from './preferences.js';
-import {hudQuest,lampGuide,quickForm} from './tu-hanh.js';
+import {lampGuide} from './tu-hanh.js';
+import {composer,dayProgress,hudDay} from './dong-ngay.js';
 
 const headings=(k,title,desc='')=>'<header class="section-title"><span class="eyebrow">'+k+'</span><h1>'+title+'</h1>'+(desc?'<p>'+desc+'</p>':'')+'</header>';
 const portrait=profile=>'<img class="portrait" src="'+heroSrc(profile.avatar,'portrait',outfitOf(profile))+'" alt="" width="64" height="64">';
@@ -69,13 +69,9 @@ function landscapeOptions(p) {
     '<label>Hiệu ứng thời tiết<select data-pref="weatherFx">'+options([['full','Đầy đủ'],['light','Nhẹ'],['off','Tắt']],p.weatherFx)+'</select></label></div>';
 }
 export function home(s,prefs=normalizePrefs()) {
-  const p=dailyProgress(s);
-  const c=character(s);
-  const daily=s.tasks.filter(t=>['daily','weekdays','interval'].includes(t.period)&&(available(t,new Date(),s)||current(s,t)))
-    .sort((a,b)=>Number(!!current(s,a))-Number(!!current(s,b))).slice(0,5);
-  const list=daily.length?'<ul class="hud-quests">'+daily.map(t=>hudQuest(s,t)).join('')+'</ul>':'';
-  const tracked='<details class="hud-tracker panel" data-tracker open><summary class="hud-tracker-title"><span>'+icon('tasks')+' Mục tiêu hôm nay</span><span>'+p.done+' / '+p.total+'</span></summary>'+
-    bar(p.done,p.total,'Tiến độ hằng ngày')+quickForm()+list+lampGuide(s)+'</details>';
+  const c=character(s),day=hudDay(s),p=dayProgress(s,day.plan);
+  const tracked='<details class="hud-tracker panel" data-tracker open><summary class="hud-tracker-title"><span>'+icon('tasks')+' Hôm nay</span><span data-day-count>'+p.done+' / '+p.total+'</span></summary>'+
+    '<div data-day-now>'+day.now+'</div>'+composer(s)+'<div data-day-list>'+day.list+'</div>'+lampGuide(s)+'</details>';
   const minimap='<div class="hud-map">'+button('<canvas width="144" height="144" data-world-minimap aria-hidden="true"></canvas>','nav','class="mini-map" data-target="map" aria-label="Mở bản đồ Thôn Khởi Nguyên" title="Mở bản đồ khu vực"')+
     '<h1>Thôn Khởi Nguyên</h1><span>Tây Lĩnh</span></div>';
   const controls='<div class="world-controls" aria-label="Điều khiển thế giới"><p class="world-help" id="world-help">WASD, phím mũi tên hoặc chạm để di chuyển · E để tương tác</p>'+

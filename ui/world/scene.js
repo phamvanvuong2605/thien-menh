@@ -121,7 +121,7 @@ function paintMinimap(canvas,pos,landmarks) {
   for(const place of landmarks)pin(place,2.3,'#d0a86a');
   pin(pos,5,'#172827');pin(pos,3.4,'#f9f4cd');
 }
-export function createVillage(canvas,{location,style,outfit,onMove,onInteract,onNearby,blocked,minimap,onLeaveScenic,realm=false,ritual,onRitual,view:initialView,zoom:initialZoom,guest,lampCount=()=>0}) {
+export function createVillage(canvas,{location,style,outfit,onMove,onInteract,onNearby,blocked,minimap,onLeaveScenic,realm=false,ritual,onRitual,view:initialView,zoom:initialZoom,guest,lampCount=()=>0,waiting=()=>1}) {
   const slots=lampSlots();
   let flare={slot:-1,t:0},look=null,tour=null,bubble=null;
   const ctx=canvas.getContext('2d',{alpha:false});
@@ -282,7 +282,7 @@ export function createVillage(canvas,{location,style,outfit,onMove,onInteract,on
         o.opacity=movingCss()?alpha+(o.opacity-alpha)*Math.exp(-dt*14):alpha;
         drawProp(ctx,o,time,active,light,weather);
       }})),
-      ...slots.slice(0,Math.min(slots.length,lampCount()+1)).map((slot,i)=>{
+      ...slots.slice(0,Math.min(slots.length,lampCount()+Math.max(1,waiting()))).map((slot,i)=>{
         const p=project(slot.x,slot.y);
         const lit=i<lampCount();
         return {p,draw:()=>drawLantern(ctx,{lit,energy:i*.37,phase:light,time:movingCss()?stateTime:0,

@@ -7,6 +7,7 @@ import {heroSrc,icon} from './art.js';
 import {outfitOf} from '../game/identity.js';
 import {bar,button,esc} from './markup.js';
 import {displayNumber,formatDate,isPlan,planHint,units,weekContains,weekDate,weekLabel} from './journey-plans.js';
+import {composer,dayBook,dayUI} from './dong-ngay.js';
 import {groveQuestPanel} from './grove/progression.js';
 
 const number=new Intl.NumberFormat('vi-VN');
@@ -152,13 +153,15 @@ export function tasks(s,tab='today',d=new Date(),planning={}){
     '<p class="journey-guide">Mộc Kiếm đã vào túi. '+button('Mở túi đồ','nav','data-target="bag"')+'</p>':'';
   return '<section class="journey-book" data-journey-tab="'+active+'"><header class="journey-header"><div>'+
     '<span class="eyebrow">'+formatDate(day)+'</span><h1>Sổ hành trình</h1><p>'+motto+'</p></div><div class="journey-header-actions">'+
-    (active==='roleplay'?'':button(add,'add','class="primary"')+button('Lịch nghỉ','plan-rest')+button('Thêm nhóm','new-group'))+'</div></header>'+
+    (active==='roleplay'?'':button(add,'add',active==='today'?'':'class="primary"')+button('Lịch nghỉ','plan-rest')+button('Thêm nhóm','new-group'))+'</div></header>'+
     '<nav class="journey-tabs" aria-label="Trang sổ hành trình">'+Object.entries(journeyTabs).map(([id,label])=>
       button(label,'journey-tab','data-id="'+id+'" aria-pressed="'+(active===id)+'"')).join('')+'</nav>'+toolbar+
-    '<div class="journey-page">'+guide+(active==='today'||active==='habits'?restList(s,d):'')+
-    (active==='roleplay'?groveQuestPanel(s):active==='done'?historyList(s,d):active==='journal'?journal(s,d):
+    '<div class="journey-page">'+(active==='today'?'':guide)+(active==='today'||active==='habits'?restList(s,d):'')+
+    (active==='roleplay'?groveQuestPanel(s):active==='today'?composer(s,d,true)+dayBook(s,d)+
+      '<details class="day-shelf day-all" data-shelf="all"'+(dayUI.shelves.all?' open':'')+'><summary>Mọi mục tiêu trong lịch hôm nay</summary>'+
+      taskList(s,s.tasks.filter(filters.today),d,'Chưa có mục tiêu nào cần ghi hôm nay.',null,d)+'</details>'+guide:active==='done'?historyList(s,d):active==='journal'?journal(s,d):
       taskList(s,s.tasks.filter(filters[active]),active==='week'?weekDate(week,d):d,
-        active==='today'?'Chưa có mục tiêu nào cần ghi hôm nay.':active==='week'||active==='goals'?
+        active==='week'||active==='goals'?
           '<p>'+(active==='week'?'Đặt một chỉ tiêu vừa sức cho tuần đã chọn. Bạn có thể góp từng ngày hoặc ghi trực tiếp.':'Chọn một mục tiêu và chia thành các mốc có thể theo dõi.')+'</p>'+
           button(add,'add','class="primary"'):'Trang sổ này đang trống.',active==='week'?week:null,d))+'</div></section>';
 }

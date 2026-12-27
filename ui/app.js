@@ -34,8 +34,11 @@ import {actionEffects,animateMeters,applyGraphics,chestContent,evolutionNotice,p
 
 import {createVillage,readPosition} from './world/scene.js';
 import {chapterReader,congPhapPage,kyNgoReveal,ngamDenClosing,ngamDenPanel,storyIndex,tangKinhCac} from './tu-hanh.js';
-import {lampCount,lampsShown,litOn,quickTaskData,slotOf} from '../game/tu-hanh.js';
+import {lampCount,lampsShown,litOn,slotOf} from '../game/tu-hanh.js';
 import {CHAPTERS} from '../game/tu-hanh.js';
+import {clockLabel} from '../game/doc-viec.js';
+import {itemOf,planDay,plannedDay,reliefs,shelves} from '../game/dong-ngay.js';
+import {altIndexes,dayBook,dayProgress,dayUI,draftMarkup,editForm,editPreview,hudDay,runningClock} from './dong-ngay.js';
 import {inWorldPanel,panelMarkup,placeMarkup} from './world/panels.js';
 
 const main=document.querySelector('#main');
@@ -165,14 +168,77 @@ function sync(event) {
   }
   sound();
 }
+// Ngày được tính lại theo giờ thật: mỗi phút chỉ thay phần hiển thị, không đụng ô đang gõ hay menu đang mở.
+let dayMinute=-1;
+function refreshDay(){
+  const now=new Date(),minute=now.getHours()*60+now.getMinutes();
+  if(minute===dayMinute||failed||!state.profile)return;
+  dayMinute=minute;
+  const swap=(node,html)=>{
+    if(!node||node.querySelector('.day-more[open]')||node.innerHTML===html)return;
+    const held=node.contains(document.activeElement)?document.activeElement.closest('[data-action]'):null;
+    const {action,id}=held?.dataset??{};
+    node.innerHTML=html;
+    if(held)node.querySelector('[data-action="'+action+'"]'+(id?'[data-id="'+CSS.escape(id)+'"]':''))?.focus({preventScroll:true});
+  };
+  if(screen==='home'){
+    const day=hudDay(state,now),count=main.querySelector('[data-day-count]'),{done,total}=dayProgress(state,day.plan,now);
+    swap(main.querySelector('[data-day-now]'),day.now);
+    swap(main.querySelector('[data-day-list]'),day.list);
+    if(count)count.textContent=done+' / '+total;
+  }
+  const book=document.querySelector('[data-day-book]');
+  if(book&&!book.querySelector('select:focus')){
+    const holder=document.createElement('div');
+    holder.innerHTML=dayBook(state,now);
+    swap(book,holder.firstElementChild.innerHTML);
+  }
+}
+function drawDraft(field){
+  const box=field.closest('form').parentElement.querySelector('[data-day-preview]');
+  if(!box)return;
+  if(field.closest('[data-form="day-edit"]'))box.innerHTML=editPreview(field.value);
+  else{
+    dayUI.text=field.value;
+    try{box.innerHTML=draftMarkup(state,field.value);}catch{box.innerHTML='';}
+  }
+  field.style.height='auto';
+  field.style.height=Math.min(field.scrollHeight+2,220)+'px';
+}
+// Nhắc trước giờ hẹn năm phút, ngay trên trang và ở tiêu đề thẻ trình duyệt khi người chơi đang ở cửa sổ khác.
+const pageTitle=document.title;
+let reminded='';
+function remind(){
+  if(failed||!state.profile)return;
+  const soon=planDay(state).fixed.map(b=>({...b,left:b.start-new Date().getHours()*60-new Date().getMinutes()})).find(b=>b.left>=0&&b.left<=5);
+  const text=soon?clockLabel(soon.start)+' '+state.tasks.find(t=>t.id===soon.id).title:'';
+  document.title=text?text+' · Thiên Mệnh':pageTitle;
+  if(text&&reminded!==today()+text){
+    reminded=today()+text;
+    notify((soon.left?soon.left+' phút nữa tới giờ: ':'Tới giờ: ')+text.slice(6));
+    cue('focusBell');
+  }
+}
+function moveBack(ids){
+  const day=today();
+  return {type:'dayMove',moves:ids.map(id=>{
+    const t=state.tasks.find(row=>row.id===id),item=itemOf(state,id);
+    return {id,to:item?.day??plannedDay(state,t,day),item:item??undefined};
+  })};
+}
+async function moveTasks(moves){
+  const back=moveBack(moves.map(m=>m.id));
+  return dispatch({type:'dayMove',moves},null,undefined,r=>({message:r.message,action:back}));
+}
 function updateClock() {
+  for(const el of document.querySelectorAll('[data-day-clock]'))if(state.timer)el.textContent=runningClock(state);
   const clock=document.querySelector('#clock');
   if(!clock)return;
   const set=Math.max(1,Math.min(120,Number(document.querySelector('#focus-minutes')?.value)||25));
   clock.textContent=clockText(state.timer?timerDisplay(state.timer,Date.now()):set*60);
   if(!state.timer)updateFocusPreview(state,set);
 }
-async function dispatch(action,next,origin) {
+async function dispatch(action,next,origin,undo) {
   try {
     const result=await atomically(()=>{
       const original=read(localStorage);
@@ -185,6 +251,7 @@ async function dispatch(action,next,origin) {
     if(action.type==='meetResident'&&!result.message)return true;
     const beforeMeters=Array.from(document.querySelectorAll('[data-reward="xp"] progress,.hud-profile .hp progress'),bar=>bar.value);
     state=result.state;
+    if(undo||/^day|^(complete|edit|delete|undo|skip|add)$/.test(action.type))dayUI.undo=undo?.(result)??null;
     const breakthrough=['realmBreakthrough','realmAdvance'].includes(action.type)&&!!result.message;
     if(breakthrough){
       if(dialog.open)dialog.close();
@@ -373,7 +440,8 @@ function mountVillage(zoom) {
       },
       blocked:()=>dialog.open||worldDialog.open||!!realmRitual||!!ngamDen,
       minimap:main.querySelector('[data-world-minimap]'),
-      lampCount:()=>lampsShown(state)
+      lampCount:()=>lampsShown(state),
+      waiting:()=>{const {done,total}=dayProgress(state,planDay(state));return total-done;}
     });
     if(cultivating()){
       village.setPose('meditate');
@@ -851,7 +919,51 @@ document.addEventListener('click',async event=>{
     case 'add': return openTaskForm();
     case 'edit': if(task)openTaskForm(task); return;
     case 'close': return dialog.close();
-    case 'hud-complete': return dispatch({type:'complete',id});
+    case 'day-open':
+      if(dialog.open)dialog.close();
+      journeyTab='today';
+      return navigate('tasks');
+    case 'day-alt': {
+      const {source}=button.dataset,field=(button.closest('dialog')??main).querySelector('[data-day-line]');
+      if(!dayUI.alts.delete(source))dayUI.alts.add(source);
+      if(field){drawDraft(field);field.focus({preventScroll:true});}
+      return;
+    }
+    case 'day-undo': {
+      const back=dayUI.undo?.action;
+      if(back)await dispatch(back);
+      return;
+    }
+    case 'day-move': {
+      const to=button.dataset.to;
+      return moveTasks([{id,to:to==='today'?today():to==='tomorrow'?shiftDay(today(),1):to}]);
+    }
+    case 'day-move-all': return moveTasks(shelves(state).left.map(t=>({id:t.id,to:today()})));
+    case 'day-relief': {
+      const option=reliefs(state,planDay(state)).find(o=>o.type==='move');
+      return option&&moveTasks(option.moves);
+    }
+    case 'dayLate': return dispatch({type:action,end:Number(button.dataset.end)});
+    case 'dayPace': return dispatch({type:action,on:button.dataset.on==='1'});
+    case 'day-edit':
+      if(task){modal(editForm(state,task));dialog.querySelector('textarea').focus();}
+      return;
+    case 'day-steps':
+      if(worldDialog.open||screen==='tasks'){dayUI.shelves.all=true;return switchJourney('today');}
+      return navigate('tasks');
+    case 'dayStart':
+      if(dialog.open)dialog.close();
+      return dispatch({type:action,id},null,origin);
+    case 'dayStop':
+    case 'dayDone': {
+      // Phiên có khoảng máy ngủ thì để người chơi tự xác nhận số phút trước.
+      const t=state.timer,gap=t?.linked?.id===id&&(t.status==='review'?t.uncertain>=60000:focusRunning(t)&&Date.now()-t.at>MAX_GAP_MS);
+      if(gap){
+        if(t.status!=='review')await dispatch({type:'focusEnd',id:t.id});
+        return navigate('focus');
+      }
+      return dispatch({type:action,id},null,origin);
+    }
     case 'story': return openStory();
     case 'story-index': modal(storyIndex(state));dialog.classList.add('reading');return dialog.querySelector('#story-title')?.focus({preventScroll:true});
     case 'story-read': return openChapter(id);
@@ -929,6 +1041,7 @@ document.addEventListener('change',event=>{
     setWorldTime(new Date(),prefs);
     sound(true);
   }
+  if(event.target.hasAttribute('data-day-end')){void dispatch({type:'dayClose',end:Number(event.target.value)});return;}
   if(event.target.name==='task'&&event.target.closest('[data-form="focus"]'))updateClock();
   if(event.target.hasAttribute('data-journey-filter')){
     const value=event.target.value;
@@ -947,7 +1060,23 @@ function updatePresets(input){
 }
 document.addEventListener('input',event=>{
   if(event.target.id==='focus-minutes'){updateClock();updatePresets(event.target);}
+  if(event.target.matches('[data-day-line]'))drawDraft(event.target);
 });
+// Enter ghi ngay, Shift+Enter xuống dòng. Bộ gõ đang ghép chữ thì Enter thuộc về bộ gõ.
+document.addEventListener('keydown',event=>{
+  if(event.key!=='Enter'||event.shiftKey||event.isComposing||event.keyCode===229||!event.target.matches?.('[data-day-line]'))return;
+  event.preventDefault();
+  event.target.form.requestSubmit();
+});
+document.addEventListener('toggle',event=>{
+  const shelf=event.target.dataset?.shelf;
+  if(shelf)dayUI.shelves[shelf]=event.target.open;
+  if(event.target.open&&event.target.matches('.day-more'))
+  {
+    for(const other of document.querySelectorAll('.day-more[open]'))if(other!==event.target)other.open=false;
+    event.target.querySelector('div').scrollIntoView({block:'nearest'});
+  }
+},true);
 document.addEventListener('submit',async event=>{
   const form=event.target;
   const type=form.dataset.form;
@@ -960,11 +1089,21 @@ document.addEventListener('submit',async event=>{
     const values=new FormData(form);
     const id=form.dataset.id;
     if(type==='quick'){
-      const title=String(values.get('title')??'').trim();
-      if(!title)return;
-      if(await dispatch({type:'add',data:quickTaskData(title)})){
-        notify('Đã ghi: '+title+'. Làm xong thì chạm vào việc này để thắp đèn.');
-        main.querySelector('#quick-title')?.focus({preventScroll:true});
+      const text=String(values.get('title')??'').trim(),alts=altIndexes(text),wide=!!form.querySelector('#day-lines');
+      if(!text)return;
+      dayUI.text='';
+      if(await dispatch({type:'dayAdd',text,alts},null,undefined,r=>({message:r.message,action:{type:'dayForget',ids:r.ids}}))){
+        dayUI.alts.clear();
+        if(wide)(worldDialog.open?worldDialog:main).querySelector('#day-lines')?.focus({preventScroll:true});
+        else main.querySelector('#quick-title')?.focus({preventScroll:true});
+      }else dayUI.text=text;
+      return;
+    }
+    if(type==='day-edit'){
+      const text=String(values.get('text')??'').trim();
+      if(await dispatch({type:'dayEdit',id,text,alt:dayUI.alts.has(text),...(form.dataset.open==='true'?{keepDay:''}:{})})){
+        dayUI.alts.clear();
+        dialog.close();
       }
       return;
     }
@@ -1052,6 +1191,7 @@ async function pulse() {
     localDay=today();
     if(['home','tasks','focus'].includes(screen))render();
   }
+  if(!document.hidden)refreshDay();
   updateClock();
   const timer=state.timer,stamp=now.getTime();
   if(failed||ticking||!timer)return;
@@ -1115,3 +1255,5 @@ applyGraphics(prefs);
 sync();
 void pulse();
 setInterval(()=>{if(!document.hidden||state.timer)void pulse();},500);
+remind();
+setInterval(remind,10000);
