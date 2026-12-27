@@ -1,0 +1,9 @@
+Concurrent edit survived undo
+No page overflow 320 720
+No page overflow 390 844
+No page overflow 1366 768
+Traceback (most recent call last):
+  File "./tools/review-browser.py", line 78, in <module>
+    assert state(a)['timer']['status'] == 'paused'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

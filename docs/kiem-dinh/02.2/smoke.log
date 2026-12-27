@@ -1,0 +1,17 @@
+
+> thien-menh@0.4.1 test:smoke
+> node tools/browser-smoke.mjs
+
+./tools/browser-smoke.mjs:602
+  throw new Error('Smoke test lỗi ở bước: '+step+(errors.length?'\n'+errors.join('\n'):''),{cause:error});
+        ^
+
+Error: Smoke test lỗi ở bước: mở bản dựng 1366x768 và tạo hồ sơ mới
+    at ./tools/browser-smoke.mjs:602:9 {
+  [cause]: Error: CDP timeout: Runtime.evaluate
+      at Timeout._onTimeout (./tools/browser-smoke.mjs:83:66)
+      at listOnTimeout (node:internal/timers:685:17)
+      at process.processTimers (node:internal/timers:618:7)
+}
+
+Node.js v24.22.3

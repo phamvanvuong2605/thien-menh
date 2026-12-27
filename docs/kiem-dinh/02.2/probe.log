@@ -1,0 +1,17 @@
+{ total: 322, n: 0 }
+paused Mon Dec 28 2026 12:10:00 GMT+0700 (Indochina Time) [ 720, 780 ] [ [ 780, 810 ], [ 810, 830 ] ] paused
+paused Mon Dec 28 2026 12:56:00 GMT+0700 (Indochina Time) [ 720, 780 ] [ [ 780, 810 ], [ 810, 830 ] ] paused
+open/save Đọc sách mỗi ngày từ ngày 30/12/2026 hạn 16:00
+2026-12-30  [ [ 960, false ] ]
+2026-12-30  [ [ 960, false ] ]
+Gửi hồ sơ lúc 15h 30p hạn 14h 2026-12-28 { day: '2026-12-28', at: 900, by: 840, from: null, rank: null } [ [ 900, 930 ] ] [] [ 720, 780 ]
+Họp từ 11h30 đến 12h30  { day: '2026-12-28', at: 690, by: null, from: null, rank: null } [ [ 690, 750 ] ] [] [ 720, 780 ]
+Viết bài 30p trước 12h30 2026-12-28 { day: '2026-12-28', at: null, by: 750, from: null, rank: null } [ [ 780, 810 ] ] [
+  {
+    id: '79ffe61c-2e43-4eaa-be23-579f2cb39756',
+    need: 30,
+    limit: 750,
+    have: 10
+  }
+] [ 720, 780 ]
+Mai nộp báo cáo hạn hôm nay 17h 2026-12-28 { day: '2026-12-28', at: null, by: 1020, from: null, rank: null } [ [ 780, 810 ] ] [] [ 720, 780 ]
