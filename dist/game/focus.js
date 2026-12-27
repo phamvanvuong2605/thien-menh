@@ -2,7 +2,7 @@ import {totals} from './economy.js';
 import {activeMethod,methodTuvi} from './dao-state.js';
 import {daoMethods} from './dao-content.js';
 import {advanceFocusTask} from './journey.js';
-import {available,current,cycle,dayDate,modeOf,safeId,today} from './tasks.js';
+import {available,current,cycle,dayDate,modeOf,progressOf,safeId,today} from './tasks.js';
 
 export const CHECKPOINT_MS=5000;
 export const MAX_GAP_MS=75000;
@@ -196,4 +196,33 @@ export function applyFocus(s,action,d,id){
     }
   }
   return null;
+}
+
+export function suggestedFocus(s,task,d,seconds=0){
+  if(!task)return 25;
+  if(modeOf(task)==='minutes')return Math.max(1,Math.min(25,task.target-progressOf(s,task,d)));
+  const estimate=task.minutes-(task.period==='daily'?Math.floor(seconds/60):0);
+  return estimate>0?Math.min(25,estimate):25;
+}
+
+// Group by stable task ID and the local finish day recorded on the grant.
+// Elapsed time is evidence of effort, never proof of completion.
+export function focusThreads(s,d=new Date()){
+  const day=today(d), totals=new Map();
+  for(const g of Object.values(s.grants)){
+    if(g.type!=='focus'||!g.task||g.day!==day)continue;
+    const row=totals.get(g.task)??{seconds:0,count:0};
+    row.seconds+=g.seconds??g.minutes*60;
+    row.count++;
+    totals.set(g.task,row);
+  }
+  const rows=[];
+  for(const task of s.tasks){
+    const effort=totals.get(task.id);
+    if(!effort||!canLinkFocus(s,task,d))continue;
+    const mode=modeOf(task);
+    const remaining=mode==='minutes'?task.target-progressOf(s,task,d):null;
+    rows.push({...effort,task,day,mode,remaining,minutes:suggestedFocus(s,task,d,effort.seconds)});
+  }
+  return rows;
 }

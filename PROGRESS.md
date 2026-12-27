@@ -440,3 +440,8 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - **Bằng chứng trình duyệt thật tự động (`node tools/browser-smoke.mjs`)**: Đạt trên `Chrome/158.0.8127.108` chạy từ `dist/` ở `1366×768`, `390×844`, `375×667` và `320×720` (tạo hồ sơ mới từ trắng, Làng, điều khiển bàn phím `W` / `Escape`, Sổ hành trình, Thử Kiếm đạo giải mã nền/quái và hồi chiêu không sửa bản lưu, Khám phá ẩn bãi thử, Lối dạo không cắt hướng dẫn/tiêu đề và 0 cảnh báo lỗi ảnh, Cài đặt không lộ nút backup rỗng, Mobile dock 7 nút `>=44×44px` + biểu mẫu 1 cột ở `390×844` và `320×720`, tải lại bảo toàn dữ liệu, 0 lỗi console/HTTP).
 - **Bằng chứng kiểm thử trực quan trình duyệt thật**: Xác minh trực tiếp bằng ảnh chụp thực tế ở cả `1366×768` và `390×844` (webview `http://127.0.0.1:4173` 50/50 HTTP 200 và bộ 7 ảnh chụp từ `browser-smoke.mjs` trên `Chrome/158.0.8127.108`).
 - **Giới hạn chưa xác minh**: Cảm giác cảm ứng tay, bàn phím ảo (iOS/Android) và FPS/nhiệt độ trên thiết bị di động vật lý chưa được kiểm thử.
+
+## assessment/codex-01 · Từ Bế quan về việc đang làm
+- Mốc đối chứng 8b89d65, hồ sơ 441f1de. [Đánh giá và quy trình thử lại](docs/assessment-codex-01.md).
+- Thêm đường vào trực tiếp từ Mục tiêu, thẻ việc dang dở và xác nhận chủ động trong Tập trung. Giữ định dạng lưu, cơ chế thưởng, canon và tài sản.
+- Node 24.22.3, Linux, 218/218 ở UTC và Asia/Bangkok. Build, check:build và smoke M0/M1/M1.5 qua Chromium 156. Thử thêm hai phiên và tải lại ở 320, 390, 1280 px. Chưa nghiệm thu người chơi hay Windows.

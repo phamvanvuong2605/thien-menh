@@ -126,3 +126,11 @@ body:has(#village-panel[data-panel="focus"][open]) .village-hud{visibility:hidde
  .cultivation .world-back{background-image:url(/assets/art/khoi-nguyen-small.webp)}
  .cultivation[data-light="night"] .world-back{background-image:url(/assets/art/tay-linh-small.webp)}
 }
+
+.focus-threads{margin:.8rem 0;border-bottom:1px solid var(--hall-line);padding-bottom:.65rem}
+.focus-threads h2{font-size:1rem;color:#f2d596}
+.focus-thread{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem;padding:.55rem 0}
+.focus-thread p{margin:.2rem 0;font-size:.9rem}
+.focus-thread>div,.cultivation-result>div{min-width:0;overflow-wrap:anywhere}
+.focus-thread button{min-height:44px;margin:0}
+.focus-threads summary{cursor:pointer;padding:.5rem 0}

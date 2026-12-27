@@ -4,7 +4,7 @@ import {apply,fresh} from '../game/engine.js';
 import {character} from '../game/character.js';
 import {decode} from '../game/storage.js';
 import {progressOf} from '../game/tasks.js';
-import {focusReward,timerDisplay} from '../game/focus.js';
+import {focusReward,focusThreads,timerDisplay} from '../game/focus.js';
 
 const morning=new Date(2026,10,27,8);
 const at=(seconds)=>new Date(morning.getTime()+seconds*1000);
@@ -158,4 +158,43 @@ test('bản lưu đọc lại phần thưởng 16 linh lực từ phiên Bế qu
   g.send('focusConfirm',{},7201);
   assert.equal(character(g.state).spirit,16);
   assert.equal(g.state.seconds,7200);
+});
+
+test('việc dang dở cộng phiên theo ID, giữ giây lẻ qua tải lại, tách ngày và đóng một lần',()=>{
+  const g=run();
+  const data={title:'Đọc sách',field:'Học tập',period:'daily',minutes:12,priority:'Vừa',difficulty:1};
+  g.send('add',{data});
+  const task=g.state.tasks[0].id;
+  g.send('add',{data});
+  for(const start of [0,70]){
+    g.send('focusStart',{minutes:25,task},start);
+    g.send('focusEnd',{},start+63);
+    g.send('focusConfirm',{},start+64);
+  }
+  const rows=focusThreads(g.state,morning);
+  assert.equal(rows.length,1);
+  assert.equal(rows[0].task.id,task);
+  assert.equal(rows[0].count,2);
+  assert.equal(rows[0].seconds,126);
+  assert.equal(rows[0].minutes,10);
+  assert.deepEqual(focusThreads(g.state,at(86400)),[]);
+  g.send('complete',{id:task},140);
+  assert.deepEqual(focusThreads(g.state,morning),[]);
+  assert.equal(g.state.seconds,126);
+});
+
+test('phiên tiếp theo dựa vào tiến độ phút đã ghi và không vượt phần còn lại',()=>{
+  const g=run();
+  g.send('add',{data:{title:'Ôn từ',field:'Học tập',period:'once',mode:'minutes',target:2,priority:'Vừa',difficulty:1}});
+  const task=g.state.tasks[0].id;
+  for(const start of [0,70]){
+    g.send('focusStart',{minutes:25,task},start);
+    g.send('focusEnd',{},start+61);
+    g.send('focusConfirm',{},start+62);
+    const rows=focusThreads(g.state,morning);
+    if(!start){
+      assert.equal(rows[0].remaining,1);
+      assert.equal(rows[0].minutes,1);
+    }else assert.deepEqual(rows,[]);
+  }
 });

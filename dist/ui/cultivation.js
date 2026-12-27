@@ -1,6 +1,6 @@
 import {cultivationMethods,daoMethods,focusMilestones,focusPresets} from '../game/content.js';
 import {activeMethod} from '../game/dao-state.js';
-import {canLinkFocus,checkedMilliseconds,focusPlan,focusReward,timerDisplay} from '../game/focus.js';
+import {canLinkFocus,suggestedFocus,focusThreads,checkedMilliseconds,focusPlan,focusReward,timerDisplay} from '../game/focus.js';
 import {outfitOf} from '../game/identity.js';
 import {dailySummary} from '../game/journey-stats.js';
 import {modeOf,today} from '../game/tasks.js';
@@ -19,15 +19,15 @@ function preview(s,minutes=25){
   return ['Tối đa +'+xp+' EXP','+'+spirit+' linh lực'].join(' · ');
 }
 const timeChoice=(n,selected)=>'<option value="'+n+'"'+(n===selected?' selected':'')+'>'+n+' phút</option>';
-function plan(s,ui){
+function plan(s,ui,minutes){
   const p=focusPlan(s),pending=s.tasks.filter(t=>canLinkFocus(s,t,new Date()));
   const taskOptions=pending.map(t=>'<option value="'+esc(t.id)+'"'+(ui.task===t.id?' selected':'')+'>'+
     esc(t.title)+(modeOf(t)==='minutes'?' · tự cộng phút':' · ghi liên kết')+'</option>').join('');
   return '<form class="cultivation-form" data-form="focus"><fieldset class="focus-modes"><legend>Chế độ</legend>'+
     '<label><input type="radio" name="mode" value="pomodoro" '+(p.mode==='pomodoro'?'checked':'')+'>Pomodoro</label>'+
     '<label><input type="radio" name="mode" value="continuous" '+(p.mode==='continuous'?'checked':'')+'>Liên tục</label></fieldset>'+
-    '<div class="focus-presets" aria-label="Chọn mốc phút">'+focusPresets.map(n=>button(String(n),'focus-preset','data-i="'+n+'" aria-label="'+n+' phút" aria-pressed="'+(n===25)+'"')).join('')+'</div>'+
-    '<div class="cultivation-fields"><label>Mốc tập trung (phút)<input id="focus-minutes" type="number" name="minutes" min="1" max="120" value="25" required></label>'+
+    '<div class="focus-presets" aria-label="Chọn mốc phút">'+focusPresets.map(n=>button(String(n),'focus-preset','data-i="'+n+'" aria-label="'+n+' phút" aria-pressed="'+(n===minutes)+'"')).join('')+'</div>'+
+    '<div class="cultivation-fields"><label>Mốc tập trung (phút)<input id="focus-minutes" type="number" name="minutes" min="1" max="120" value="'+minutes+'" required></label>'+
     '<label>Nghỉ sau phiên (phút)<input type="number" name="rest" min="1" max="30" value="'+p.rest+'" required></label></div>'+
     '<label>Nhiệm vụ<select name="task"><option value="">Không liên kết</option>'+taskOptions+'</select></label>'+
     '<p class="detail">Pomodoro dừng ở mốc đã chọn. Liên tục đếm lên đến khi bạn kết thúc, tối đa 120 phút.</p>'+
@@ -55,12 +55,30 @@ function controls(s,t,client){
     '<details class="rest-adjust"><summary>Điều chỉnh giờ nghỉ</summary><form data-form="focus-rest-adjust" '+id+'>'+
       '<label>Số phút nghỉ<input name="minutes" type="number" min="1" max="30" value="'+focusPlan(s).rest+'" required></label><button>Lưu</button></form></details>';
 }
+function unfinished(s,id,rows){
+  if(!rows.length)return '';
+  const last=s.grants[id]?.task;
+  rows.sort((a,b)=>Number(b.task.id===last)-Number(a.task.id===last));
+  const cards=rows.map(({task,day,mode,seconds,count,remaining,minutes})=>{
+    const attrs='data-id="'+esc(task.id)+'" data-day="'+day+'"';
+    const detail=remaining!==null?'Còn '+remaining+' phút theo mục tiêu':
+      task.minutes?'Dự kiến cho cả việc · '+task.minutes+' phút':'';
+    return '<article class="focus-thread"><div><strong>'+esc(task.title)+'</strong>'+
+      '<p>'+count+' phiên hôm nay · '+durationText(seconds)+'</p>'+
+      (detail?'<p>'+detail+'</p>':'')+'</div><div class="row-actions">'+
+      button('Chọn Pomodoro · '+minutes+' phút','focus-again',attrs)+
+      (mode==='check'?button('Đã làm xong','focus-done',attrs+' data-title="'+esc(task.title)+'"'):'')+
+      '</div></article>';
+  });
+  return '<section class="focus-threads"><h2>Việc còn dang dở</h2>'+cards[0]+
+    (cards.length>1?'<details><summary>Còn '+(cards.length-1)+' việc đã tập trung hôm nay</summary>'+cards.slice(1).join('')+'</details>':'')+'</section>';
+}
 function latest(s,id){
   const row=s.grants[id];
   if(!row||row.type!=='focus')return '';
   return '<aside class="cultivation-result" role="status"><div><strong>Đã ghi phiên Bế quan</strong>'+
     '<p>'+durationText(row.seconds??row.minutes*60)+' · +'+(row.xp+(row.linkedXp??0))+' EXP · +'+(row.spirit+(row.linkedSpirit??0))+' linh lực</p>'+
-    (row.applied?'<p>+'+row.applied+' phút vào “'+esc(row.taskTitle)+'”</p>':'')+'</div>'+button('Đóng','focus-result-close')+'</aside>';
+    (row.taskTitle?'<p>'+(row.applied?'+'+row.applied+' phút vào ':'')+'“'+esc(row.taskTitle)+'”</p>':'')+'</div>'+button('Đóng','focus-result-close')+'</aside>';
 }
 function archive(s){
   const records=Object.entries(s.grants).filter(([,g])=>g.type==='focus').reverse()
@@ -91,8 +109,12 @@ function soundControls(s,prefs){
       (prefs?.[id]!==false?' checked':'')+'>'+label+'</label>').join('')+'</div></details>';
 }
 export function focus(s,prefs={},ui={}){
-  const t=s.timer,daily=dailySummary(s),seconds=t?timerDisplay(t,Date.now()):1500;
-  const minutes=t?(t.status==='review'?Math.floor(checkedMilliseconds(t,Date.now())/60000):t.duration):25;
+  const t=s.timer,daily=dailySummary(s),now=new Date();
+  const rows=t?[]:focusThreads(s,now);
+  const selected=s.tasks.find(task=>task.id===ui.task&&canLinkFocus(s,task,now));
+  const suggested=rows.find(row=>row.task===selected)?.minutes??suggestedFocus(s,selected,now);
+  const seconds=t?timerDisplay(t,Date.now()):suggested*60;
+  const minutes=t?(t.status==='review'?Math.floor(checkedMilliseconds(t,Date.now())/60000):t.duration):suggested;
   const title=t?.phase==='rest'?'Tĩnh dưỡng':ui.rite&&s.realm?.traceAt?'Dẫn khí Bạch Hoa':'Bế quan';
   const source=heroSrc(s.profile.avatar,'meditate',outfitOf(s.profile));
   const quiet=Boolean(ui.quiet&&t?.status==='running');
@@ -111,7 +133,7 @@ export function focus(s,prefs={},ui={}){
     (t?.phase==='rest'?'':'<p class="focus-preview" data-focus-preview>'+preview(s,minutes)+
       (t?.linked?.minutes?' · Chia theo phần thời gian ghi vào nhiệm vụ':'')+'</p>')+
     '</div></div>'+
-    '<div class="cultivation-controls">'+(t?controls(s,t,ui.client):plan(s,ui))+latest(s,ui.result)+button('Xem công pháp','dao-visit')+'<p class="inline-error" data-focus-error role="alert"></p></div>'+
+    '<div class="cultivation-controls">'+(t?controls(s,t,ui.client):latest(s,ui.result)+unfinished(s,ui.result,rows)+plan(s,ui,suggested))+button('Xem công pháp','dao-visit')+'<p class="inline-error" data-focus-error role="alert"></p></div>'+
     archive(s)+'</section>';
 }
 export function updateFocusPreview(s,minutes){
