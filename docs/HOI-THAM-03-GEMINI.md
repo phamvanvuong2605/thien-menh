@@ -70,7 +70,25 @@ Thay vì thêm tính năng rời rạc hay chỉ số thưởng mới (dễ gây
 | Kiểm thử đơn vị & tương thích bản lưu | 310/310 đạt | **318/318 đạt** trên `Asia/Ho_Chi_Minh`, `UTC`, `America/New_York`; tương thích 2 chiều với cả `main` (`8b89d65`) và `49f1ba3` | `npm test` |
 | Dựng tĩnh & Smoke trình duyệt | Đạt (`339` tệp) | Đạt (**340 tệp** khớp 100%, Smoke M0/M1/M1.5 0 lỗi trên Chrome 158) | `npm run build`, `check:build`, `test:smoke` |
 
-## 5. Hạn chế còn tồn tại & giả thuyết cần kiểm với người dùng thật
+## 5. Ảnh chụp, video trải nghiệm và gói Windows độc lập
+
+- **Video trải nghiệm luồng Nhân Tâm (1280×720, WebM):** [`docs/evidence/hoi-tham-03/demo-nhan-tam.webm`](evidence/hoi-tham-03/demo-nhan-tam.webm)
+- **Gói chạy độc lập trên Windows (không cần cài Node.js):** [`releases/Thien-Menh-Hoi-Tham-03-Nhan-Tam-Windows.zip`](../releases/Thien-Menh-Hoi-Tham-03-Nhan-Tam-Windows.zip)
+  - Cổng mặc định `4427` (tương thích `tools/windows/may-chu.ps1`), kèm `MANIFEST.json` và 340 tệp `dist/` khớp 100% nguồn.
+  - SHA-256: `5796696ac564d294bb4d05937d31933e50257707dfb81cd43a03fdbde1872ec0`
+  - Tái dựng gói bất cứ lúc nào bằng: `npm run build && node tools/package-windows.js`
+- **Ảnh chụp kiểm chứng trực tiếp trên Chrome thật (`1366×768` & `390×844`):**
+  1. [Khởi thế 2 phút trên việc nặng (`01-khoi-the-2-phut.webp`)](evidence/hoi-tham-03/01-khoi-the-2-phut.webp)
+  2. [Đồng hồ Khởi thế 2 phút đang chạy (`02-dang-khoi-the.webp`)](evidence/hoi-tham-03/02-dang-khoi-the.webp)
+  3. [Ngã rẽ khi hết 2 phút — Đà đã lên (`03-nga-re-da-len.webp`)](evidence/hoi-tham-03/03-nga-re-da-len.webp)
+  4. [Bế quan nối liền nút Xong việc (`04-be-quan-xong-viec.webp`)](evidence/hoi-tham-03/04-be-quan-xong-viec.webp)
+  5. [Thôn Khởi Nguyên — Dải Ngọn đèn trên nếp gấp (`05-thon-dai-ngon-den.webp`)](evidence/hoi-tham-03/05-thon-dai-ngon-den.webp)
+  6. [Hồi đầu sau 4 ngày vắng (`06-hoi-dau-tro-lai.webp`)](evidence/hoi-tham-03/06-hoi-dau-tro-lai.webp)
+  7. [Sau 1 chạm Gấp lại hôm qua kèm Hoàn tác (`07-sau-gap-lai-hom-qua.webp`)](evidence/hoi-tham-03/07-sau-gap-lai-hom-qua.webp)
+  8. [Thấu kính Nhịp ngày từ dữ liệu M1.5 (`08-thau-kinh-nhip-ngay.webp`)](evidence/hoi-tham-03/08-thau-kinh-nhip-ngay.webp)
+  9. [Di động 390×844 sạch gọn, dock 1 dòng (`09-di-dong-390.webp`)](evidence/hoi-tham-03/09-di-dong-390.webp)
+
+## 6. Hạn chế còn tồn tại & giả thuyết cần kiểm với người dùng thật
 
 - **[Giả thuyết chưa kiểm chứng trên người thật]:** Khởi thế 2 phút và Hồi đầu 1 chạm được thiết kế từ bằng chứng tâm lý học hành vi, nhưng hiệu quả duy trì dài hạn (tỷ lệ quay lại sau ngày thứ 7, ngày thứ 14) chỉ có thể xác nhận khi chính chủ dự án và người dùng thật trải nghiệm nhiều ngày liên tiếp.
 - **Tàng Kinh Các ↔ Khởi thế:** Hiện người chơi có thể dùng Khởi thế 2 phút ngay từ ngày 1, còn ngày luyện của cuộn *Vi Bộ Khởi Thế* trong Tàng Kinh Các vẫn để người chơi tự ghi theo quy tắc gốc (chưa tự động nối để tránh chấm điểm thay người chơi; cần chủ dự án quyết định xem có muốn gợi ý nhẹ hay không).
