@@ -56,3 +56,5 @@ cd lab/nhan-tuong/xuong && python ty_sach.py && python ty_cat.py && python ty_ng
 ```
 
 Cần numpy, scipy, opencv-python, pillow, pymatting. Nguồn nằm ở `nguon/thanh-y/goc/`. Quay phim trong game: `xuong/quay-game.cjs`.
+
+Đóng trang thử thành một thư mục tự chạy với đường dẫn tương đối: `node lab/nhan-tuong/xuong/dong-ban-choi.mjs <thư mục trống>`.

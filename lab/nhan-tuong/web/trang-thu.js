@@ -10,7 +10,7 @@ try{
   document.body.prepend(...[...trang.body.children].filter(e=>e.tagName!=='SCRIPT'));
   const [{apply,fresh},{write},{positionIdentity},{PREF_KEY},{moThanhY}]=await Promise.all([import('../../../game/engine.js'),import('../../../game/storage.js'),import('../../../game/identity.js'),import('../../../ui/preferences.js'),import('./trong-game.js')]);
   const dau=apply(fresh(),{type:'create',name:'Thanh Y',avatar:'Thanh Vân'}).state;write(tam,dau);
-  tam.setItem(PREF_KEY,JSON.stringify({time:q.get('gio')??'day',weather:q.get('troi')??'clear'}));if(q.has('x'))tam.setItem('thien-menh.position.'+positionIdentity(dau.profile),JSON.stringify({x:+q.get('x'),y:+q.get('y')}));
+  tam.setItem(PREF_KEY,JSON.stringify({time:q.get('gio')??'day',weather:q.get('troi')??'clear'}));tam.setItem('thien-menh.position.'+positionIdentity(dau.profile),JSON.stringify({x:+(q.get('x')??9.8),y:+(q.get('y')??12.4)})); // khoảng sân trống trước bảng nhiệm vụ, không khuất sau cây
   const ty=await moThanhY();let bat=q.get('nguoi')!=='cu';ty.bat(bat);
   await import('../../../ui/app.js');
   const thanh=document.createElement('section');thanh.id='ty-thanh';thanh.setAttribute('aria-label','Bản thử Thanh Y');
