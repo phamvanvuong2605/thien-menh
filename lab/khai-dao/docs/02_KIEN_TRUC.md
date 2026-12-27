@@ -45,7 +45,9 @@ Vậy phần luật đã tách hẳn, phần trình bày thì chưa.
 | Không có phần trăm, cấp số, danh sách nhiệm vụ. Vọng chỉ hiện **điều còn chắn ở giữa** | Đo đếm có thể làm người ta làm nhiều hơn mà bớt thích | [Bằng chứng nghiên cứu], A mục 3 (Etkin 2016), mới đọc tóm tắt |
 | Độ cao vách, đòn và nhịp của mỗi thử thách giữ nguyên suốt trò chơi. Gió ở Mỏm Vọng vẫn là cơn gió đã ép quỳ; từ Trúc Cơ, cơn gió ấy **thêm một luồng nâng** vì người đã biết nương theo gió | Thấy mình đã đi xa bằng một nơi cũ, không bằng con số | [Giả thuyết ứng dụng], A mục 3 |
 | Cảnh giới không khóa đường bằng cửa. Trúc Cơ là con đường dễ lên Đỉnh Vân Hải, nhưng người Luyện Khí rất khéo tay vẫn leo tới được (người máy thử 20 lần chưa lần nào tới). Vân Đài thì chỉ ngự kiếm mới tới | Núi cao thật thì không có biển cấm | Quyết định thiết kế; đo ở hồ sơ 05 |
-| Dồn một phím không thắng đều được sói, nhưng lao vào chém liều thì vẫn thắng khoảng bốn trên mười lần và mất hơn nửa máu | Phạt sự lặp lại, không cấm sự liều | Phép đo, hồ sơ 05 |
+| Kẻ địch nhớ sự lặp lại. Sói bị chém nhiều lần lúc còn vững chân thì thấy vung tay là nhảy lùi rồi vồ ngay. Né dồn dập thì hụt hơi, lần né sau không lách được đòn; né trúng nhịp thì lấy lại hơi | Phạt sự lặp lại, không cấm sự liều: chuỗi phím mù mạnh nhất vẫn thắng một nửa số lần, nhưng mất hơn nửa máu | Phép đo, hồ sơ 05 |
+| Triều Dâng chỉ nâng người **một lần** mỗi lần rời đất. Trên lưng rồng, gió nhẹ ở sát lưng và dữ dần khi lên cao | Động từ mới không được xóa mất địa hình: không leo trời bằng một chiêu, không lướt từ đuôi tới đầu rồng | Phản biện vòng hai; `tests/tu-luyen.test.js` |
+| Kính Đầm có đêm riêng khi Cô Ảnh bước ra; trăng chỉ có trong nước | Dồn mắt người chơi xuống mặt nước, nơi đòn được báo trước | [Giả thuyết ứng dụng] |
 | Sói vương nhường đường, Cô Ảnh cúi đầu, ông câu cười. Không ai chết | Thắng là được thừa nhận | Tầm nhìn Thiên Mệnh |
 
 ## Cây cầu sang đời thực
@@ -62,7 +64,7 @@ Dạng câu "khi… thì…" có [bằng chứng nghiên cứu](nghien-cuu/A-don
 
 WebGL2, không thư viện ngoài. Tranh vẽ có sẵn của dự án được cắt lớp, đặt vào không gian có chiều sâu, rồi chiếu chung một ánh sáng: trời, sương, nước soi ngược, thác chảy, viền sáng, tia nắng. Rồng là một dải thân uốn theo đường bay, đầu vẽ riêng, râu và vuốt uốn bằng mã. Cô Ảnh dựng từ từng chiếc lông của Kính Đầm.
 
-Khi máy chậm, độ phân giải tự hạ dần tới một nửa; hạ mà không nhanh hơn thì trả lại độ nét.
+Khi máy chậm, độ phân giải tự hạ dần tới một nửa; hạ mà không nhanh hơn thì trả lại độ nét. Phép này nằm riêng ở `ui/do-net.js`, có bài kiểm cho màn lớn, màn 30 và 50 Hz, và lúc máy nhanh trở lại.
 
 ## Lưu
 
