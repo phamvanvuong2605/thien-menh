@@ -455,3 +455,7 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 
 - Hợp nhất Claude 01 và Codex 01, viết lại bộ đọc câu, thêm luật giữ cam kết và giờ nghỉ. Số đo và quyết định ở [HOI-THAM-02](docs/HOI-THAM-02.md).
 - Mô phỏng bảy ngày trong Chromium ở 1366x768 và 390x844, không lỗi trang, không tràn ngang. Chưa có người dùng thật và chưa thử trên Windows.
+
+## Hội Thẩm 02.1
+
+- Hợp nhất kiểm định Codex 02 (`3d1aac6`) vào bản dùng bảy ngày. Bảng đối chiếu ở [HOI-THAM-02-1](docs/HOI-THAM-02-1.md).

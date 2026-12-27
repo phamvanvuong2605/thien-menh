@@ -114,6 +114,7 @@ export function taskInput(raw){
   const hour=mode==='minutes'&&raw.displayUnit==='hours';
   const weekStart=raw.weekStart||'';
   const validInt=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+  if(title.length>100)throw Error('Tên mục tiêu dài '+title.length+' ký tự, tối đa 100 ký tự.');
   if(!title||title.length>100||notes.length>1000||description.length>1000||unit.length>20||
     !Object.hasOwn(fields,field)||!Object.hasOwn(periods,period)||!priorities.includes(priority)||
     !validInt(difficulty,0,difficulties.length-1)||!Object.hasOwn(modes,mode)||!validInt(target,1,600000)||

@@ -1,0 +1,52 @@
+// Kiểm nhiều tab, qua ngày, giới hạn nhập và khôi phục trong Chromium thật. Chỉ dùng hồ sơ tạm và dữ liệu giả.
+// Chạy: npm run dev ở cửa sổ khác, rồi node tools/review-tabs.cjs [cổng] (cần gói playwright).
+const {chromium}=require('playwright');let bad=0;(async()=>{const b=await chromium.launch();const errs=[];
+const U='http://127.0.0.1:'+(process.argv[2]??4173)+'/';const ok=(n,x,e='')=>{if(!x)bad++;console.log(x?'ĐẠT ':'HỎNG',n,x?'':e);};
+const S=p=>p.evaluate(()=>JSON.parse(localStorage['thien-menh.save']));
+const boot=async iso=>{const c=await b.newContext({viewport:{width:1366,height:768},locale:'vi-VN',timezoneId:'Asia/Ho_Chi_Minh'});const p=await tab(c,iso);await p.fill('input[name=name]','An');await p.keyboard.press('Enter');await p.waitForSelector('#quick-title');return [c,p];};
+const tab=async(c,iso)=>{const p=await c.newPage();await p.addInitScript(()=>window.addEventListener('storage',e=>{if(window.deaf)e.stopImmediatePropagation();},true));p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date(iso)});await p.goto(U);return p;};
+const add=async(p,t)=>{await p.fill('#quick-title',t);await p.waitForTimeout(100);await p.press('#quick-title','Enter');await p.waitForTimeout(350);};
+const toast=p=>p.locator('#toast').innerText();
+const T='2026-12-28T09:00:00+07:00';
+const other=(p,a)=>p.evaluate(async a=>{const {apply}=await import('/game/engine.js');const {read,write}=await import('/game/storage.js');const s=read(localStorage);const act=typeof a==='string'?JSON.parse(a.replace('$0',s.tasks[0].id)):a;write(localStorage,apply(s,act).state);},a);
+await Promise.all([
+(async()=>{const [c,p]=await boot(T);const lines=Array.from({length:21},(_,i)=>'Việc số '+(i+1)).join('\n');
+ await p.fill('#quick-title',lines);await p.waitForTimeout(150);const pv=await p.locator('[data-day-preview]').innerText();await p.press('#quick-title','Enter');await p.waitForTimeout(400);
+ ok('21 dòng: báo rõ, không ghi, giữ nguyên chữ',/21 dòng/.test(pv)&&(await S(p)).tasks.length===0&&(await p.inputValue('#quick-title'))===lines,pv);await p.reload();await p.waitForSelector('#quick-title');
+ await add(p,'Mua sữa\n'+'rất dài '.repeat(15)+'hết');ok('tên quá dài chặn cả lô, giữ chữ',(await S(p)).tasks.length===0&&(await p.inputValue('#quick-title')).endsWith('hết'));
+ const big=Array.from({length:20},(_,i)=>'Soạn phần '+(i+1)+' '+'của tài liệu hướng dẫn nội bộ dành cho nhân viên mới vào làm '.repeat(1).padEnd(70,'x')+' '+(i+1)+'0p').join('\n');await add(p,big);const s=await S(p);ok('20 dòng dài trên 2400 ký tự vào đủ',s.tasks.length===20&&s.tasks[0].minutes>0&&s.tasks.some(t=>t.minutes===200),s.tasks.length);})(),
+(async()=>{const [c,p]=await boot(T);await add(p,'Đọc sách 20p');const q=await tab(c,T);await q.waitForSelector('#quick-title');
+ await p.click('[data-action=day-open]');await p.waitForTimeout(300);
+ await other(q,'{"type":"dayEdit","id":"$0","text":"Đã sửa ở tab hai 35p"}');await p.waitForTimeout(200);
+ await p.locator('[data-action=day-undo]').first().click();await p.waitForTimeout(300);
+ ok('hoàn tác không xoá sửa đổi của tab khác',(await S(p)).tasks[0]?.title==='Đã sửa ở tab hai'&&/thay đổi/.test(await toast(p)),await toast(p));
+ // biểu mẫu câu ghi mở sẵn, tab kia sửa
+ await p.locator('.day-more summary').first().click();await p.locator('.day-more[open] [data-action=day-edit]').click();await p.fill('dialog textarea[name=text]','Bản cũ đè lên');
+ await other(q,'{"type":"dayEdit","id":"$0","text":"Lần hai 40p"}');await p.waitForTimeout(200);
+ const still=await p.locator('dialog textarea[name=text]').inputValue().catch(()=>'');await p.locator('#dialog button.primary').click();await p.waitForTimeout(300);
+ ok('biểu mẫu câu ghi cũ bị chặn, chữ còn nguyên',(await S(p)).tasks[0].title==='Lần hai'&&still==='Bản cũ đè lên'&&await p.locator('dialog textarea[name=text]').inputValue()==='Bản cũ đè lên',still);
+ await p.locator('#dialog [data-action=close]').click();
+ await p.locator('.day-more summary').first().click();await p.locator('.day-more[open] [data-action=edit]').click();await p.fill('#dialog input[name=title]','Đầy đủ bản cũ');
+ await other(q,'{"type":"dayEdit","id":"$0","text":"Lần ba 50p"}');await p.waitForTimeout(200);await p.locator('#dialog button.primary').first().click();await p.waitForTimeout(300);
+ ok('biểu mẫu đầy đủ cũ bị chặn',(await S(p)).tasks[0].title==='Lần ba');
+ // xoá
+ await p.locator('#dialog [data-action=close]').first().click();await p.locator('.day-more summary').first().click();await p.locator('.day-more[open] [data-action=delete]').click();
+ await other(q,'{"type":"dayEdit","id":"$0","text":"Lần bốn"}');await p.waitForTimeout(200);await p.locator('#dialog button.primary').click();await p.waitForTimeout(300);ok('xoá theo hộp thoại cũ bị chặn',(await S(p)).tasks.length===1);})(),
+(async()=>{const [c,p]=await boot('2026-12-28T21:00:00+07:00');await add(p,'Viết A 2 tiếng\nViết B 2 tiếng');await p.click('[data-action=day-open]');await p.waitForTimeout(300);
+ const html=await p.locator('.day-relief [data-action=day-relief]').first().getAttribute('data-moves');await p.evaluate(()=>{window.deaf=true;});
+ const q=await tab(c,'2026-12-28T21:00:00+07:00');await q.waitForSelector('#quick-title');await add(q,'Việc mới 2 tiếng');
+ await p.locator('.day-relief [data-action=day-relief]').first().click();await p.waitForTimeout(300);const s=await S(p);ok('đề xuất dời lỗi thời bị chặn',Object.values(s.dongNgay.items).every(x=>x.day==='2026-12-28'),await toast(p));})(),
+(async()=>{const iso='2026-12-31T23:58:30+07:00';const [c,p]=await boot(iso);await add(p,'Ôn văn mỗi ngày 20p');await p.click('.hud-tracker [data-action=dayStart]');await p.waitForTimeout(200);
+ for(let i=0;i<6;i++){await p.clock.fastForward(20000);await p.waitForTimeout(60);}
+ const n=(await p.locator('.hud-tracker .day-now').innerText()).replace(/\n+/g,' | ');await p.locator('.hud-tracker .day-now button').first().click();await p.waitForTimeout(400);
+ await p.locator('[data-action=focusEnd]').first().click();await p.waitForTimeout(300);await p.locator('[data-form=focus-confirm] button.primary').click();await p.waitForTimeout(400);
+ const s=await S(p),g=Object.values(s.grants);ok('phiên qua giao thừa thuộc về lượt hôm trước',g.length===1&&g[0].taskDay==='2026-12-31'&&g[0].day==='2027-01-01',JSON.stringify(g)+n);})(),
+(async()=>{const [c,p]=await boot(T);await add(p,'Viết 60p');await p.click('.hud-tracker [data-action=dayStart]');await p.waitForTimeout(200);for(let i=0;i<3;i++){await p.clock.fastForward(30000);await p.waitForTimeout(80);}
+ const q=await tab(c,'2026-12-28T09:01:42+07:00');await q.waitForSelector('#quick-title');const n=(await q.locator('.hud-tracker .day-now').innerText()).replace(/\n+/g,' | ');ok('tab không giữ phiên dẫn sang xem lại',/tab khác/.test(n),n);
+ ok('phiên của tab đầu vẫn chạy',(await S(p)).timer.status==='running');})(),
+(async()=>{const [c,p]=await boot(T);await add(p,'Việc ngày một');await p.clock.setSystemTime(new Date('2026-12-29T08:00:00+07:00'));await p.clock.fastForward(1000);await add(p,'Việc ngày hai');
+ const [m,cur]=await p.evaluate(()=>[localStorage['thien-menh.dau-ngay'],localStorage['thien-menh.save']]);const back=JSON.parse(m.slice(10));ok('bản đầu ngày là trạng thái cuối hôm trước',m.startsWith('2026-12-29')&&back.tasks.length===1);
+ await p.setInputFiles('input[type=file]',{name:'bk.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(back))});await p.waitForTimeout(300);await p.locator('[data-form=restore] button.primary').click();await p.waitForTimeout(500);
+ ok('khôi phục từ bản đầu ngày',(await S(p)).tasks.length===1);ok('bản trước lần nhập còn giữ',await p.evaluate(()=>Object.keys(localStorage).some(k=>k!=='thien-menh.save'&&k!=='thien-menh.dau-ngay'&&localStorage[k].includes('Việc ngày hai'))));})()
+].map(x=>x.catch(e=>{bad++;console.log('LỖI KỊCH BẢN',e.message.split('\n').slice(0,3).join(' '));})));
+console.log('lỗi trang',errs);await b.close();process.exit(bad||errs.length?1:0);})()

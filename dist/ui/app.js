@@ -37,7 +37,7 @@ import {chapterReader,congPhapPage,kyNgoReveal,ngamDenClosing,ngamDenPanel,story
 import {lampCount,lampsShown,litOn,slotOf} from '../game/tu-hanh.js';
 import {CHAPTERS} from '../game/tu-hanh.js';
 import {clockLabel} from '../game/doc-viec.js';
-import {itemOf,planDay,plannedDay,reliefs,shelves} from '../game/dong-ngay.js';
+import {checkGuard,daySnapshot,itemOf,planDay,plannedDay,shelves} from '../game/dong-ngay.js';
 import {LONG_RUN,altIndexes,runLength,dayBook,dayProgress,dayUI,draftMarkup,editForm,editPreview,hudDay,runningClock} from './dong-ngay.js';
 import {inWorldPanel,panelMarkup,placeMarkup} from './world/panels.js';
 
@@ -48,6 +48,10 @@ let profileUI, journeyTab='today';
 const planning={week:null,filter:'all'};
 const bagFilters={kind:'all',sort:'name'};
 const focusUI={client:crypto.randomUUID(),task:'',quiet:false,result:''};
+dayUI.client=focusUI.client;
+const guardFor=(s,ids)=>({ids,value:daySnapshot(s,ids)});
+// Mỗi biểu mẫu sửa hay xoá nhớ việc trông ra sao lúc nó mở.
+const formGuards=new WeakMap();
 const cultivating=()=>state.timer?.phase==='focus'&&focusRunning(state.timer);
 let village, grove, groveId, walk, walkPosition, realmRitual, openPanel='', trackerOpen=true, cameraView='normal', returnView='normal';
 const toast=document.querySelector('#toast');
@@ -209,6 +213,7 @@ function drawDraft(field){
 const pageTitle=document.title;
 let reminded='',nudged='';
 // Máy ngủ giữa phiên: số phút phải do người chơi xác nhận.
+const elsewhere=()=>state.timer?.phase==='focus'&&focusRunning(state.timer)&&state.timer.owner!==focusUI.client;
 const sleptThrough=t=>t.status==='review'?t.uncertain>=60000:focusRunning(t)&&Date.now()-t.at>MAX_GAP_MS;
 function remind(){
   if(failed||!state.profile)return;
@@ -233,9 +238,9 @@ function moveBack(ids){
     return {id,to:item?.day??plannedDay(state,t,day),item:item??undefined};
   })};
 }
-async function moveTasks(moves){
-  const back=moveBack(moves.map(m=>m.id));
-  return dispatch({type:'dayMove',moves},null,undefined,r=>({message:r.message,action:back}));
+async function moveTasks(moves,relief=false){
+  const ids=moves.map(m=>m.id),back=moveBack(ids);
+  return dispatch({type:'dayMove',moves,relief,guard:guardFor(state,ids)},null,undefined,r=>({message:r.message,action:{...back,guard:guardFor(r.state,ids)}}));
 }
 function updateClock() {
   for(const el of document.querySelectorAll('[data-day-clock]'))if(state.timer)el.textContent=runningClock(state);
@@ -255,6 +260,7 @@ async function dispatch(action,next,origin,undo) {
         if(original.timer||row?.mode!=='check'||row.day!==action.thread.day||row.task.title!==action.thread.title)
           throw Error('Việc hoặc ngày đã thay đổi. Hãy mở lại Sổ để kiểm tra.');
       }
+      checkGuard(original,action.guard);
       const result=apply(original,{...action,client:focusUI.client},now);
       if (result.state!==original) write(localStorage,result.state);
       const task=original.tasks.find(t=>t.id===action.id);
@@ -532,7 +538,9 @@ function openTaskForm(task,field){
   const defaults=field?{field}:journeyTab==='goals'?{period:'long'}:journeyTab==='week'?
     {period:'weekly',mode:'count',weekStart:week,start:week===mondayOf(new Date())?today():week,due:shiftDay(week,6),unit:'lần'}:{};
   modal(taskForm(task??defaults,state));
-  updateTaskForm(dialog.querySelector('[data-form="task"]'));
+  const form=dialog.querySelector('[data-form="task"]');
+  if(task)formGuards.set(form,guardFor(state,[task.id]));
+  updateTaskForm(form);
 }
 const trailPanel=next=>['tasks','focus','log'].includes(next);
 function showWorldPanel(next,characterTab) {
@@ -981,20 +989,18 @@ document.addEventListener('click',async event=>{
       return;
     case 'day-no-rest': return dispatch({type:'dayRest',today:false});
     case 'day-move-all': return moveTasks(shelves(state).left.filter(t=>itemOf(state,t.id)?.at==null).map(t=>({id:t.id,to:button.dataset.to===''?'':today()})));
-    case 'day-relief': {
-      const option=reliefs(state,planDay(state)).find(o=>o.type==='move');
-      return option&&moveTasks(option.moves);
-    }
+    case 'day-relief': return moveTasks(JSON.parse(button.dataset.moves),true);
     case 'dayLate': return dispatch({type:action,end:Number(button.dataset.end)});
     case 'dayPace': return dispatch({type:action,on:button.dataset.on==='1'});
     case 'day-edit':
-      if(task){modal(editForm(state,task));dialog.querySelector('textarea').focus();}
+      if(task){modal(editForm(state,task));formGuards.set(dialog.querySelector('form'),guardFor(state,[id]));dialog.querySelector('textarea').focus();}
       return;
     case 'day-steps':
       if(worldDialog.open||screen==='tasks'){dayUI.shelves.all=true;return switchJourney('today');}
       return navigate('tasks');
     case 'dayStart':
       if(dialog.open)dialog.close();
+      if(elsewhere())return navigate('focus');
       if(state.timer?.linked&&sleptThrough(state.timer)){
         if(state.timer.status!=='review')await dispatch({type:'focusEnd',id:state.timer.id});
         return navigate('focus');
@@ -1003,12 +1009,13 @@ document.addEventListener('click',async event=>{
     case 'dayStop':
     case 'dayDone': {
       // Phiên có khoảng máy ngủ thì để người chơi tự xác nhận số phút trước.
+      if(state.timer?.linked?.id===id&&elsewhere())return navigate('focus');
       const t=state.timer,gap=t?.linked?.id===id&&sleptThrough(t);
       if(gap){
         if(t.status!=='review')await dispatch({type:'focusEnd',id:t.id});
         return navigate('focus');
       }
-      return dispatch({type:action,id},null,origin);
+      return dispatch({type:action,id,guard:guardFor(state,[id])},null,origin);
     }
     case 'story': return openStory();
     case 'story-index': modal(storyIndex(state));dialog.classList.add('reading');return dialog.querySelector('#story-title')?.focus({preventScroll:true});
@@ -1033,7 +1040,9 @@ document.addEventListener('click',async event=>{
       cue('chest');
       return;
     case 'delete':
-      return modal('<h2>Xóa mục tiêu</h2><p>Xóa “'+esc(task?.title)+'”? Phần thưởng đã ghi nhận vẫn được giữ.</p><form data-form="delete" data-id="'+esc(id)+'"><div class="row-actions"><button class="primary">Xác nhận xóa</button><button type="button" data-action="close">Hủy</button></div></form>');
+      modal('<h2>Xóa mục tiêu</h2><p>Xóa “'+esc(task?.title)+'”? Phần thưởng đã ghi nhận vẫn được giữ.</p><form data-form="delete" data-id="'+esc(id)+'"><div class="row-actions"><button class="primary">Xác nhận xóa</button><button type="button" data-action="close">Hủy</button></div></form>');
+      formGuards.set(dialog.querySelector('form'),guardFor(state,[id]));
+      return;
     case 'advance':
     case 'decrease':
       if(!task)return;
@@ -1140,7 +1149,7 @@ document.addEventListener('submit',async event=>{
       const text=String(values.get('title')??'').trim(),alts=altIndexes(text),wide=!!form.querySelector('#day-lines');
       if(!text)return;
       dayUI.text='';
-      if(await dispatch({type:'dayAdd',text,alts},null,undefined,r=>({message:r.message,action:{type:'dayForget',ids:r.ids}}))){
+      if(await dispatch({type:'dayAdd',text,alts},null,undefined,r=>({message:r.message,action:{type:'dayForget',ids:r.ids,guard:guardFor(r.state,r.ids)}}))){
         dayUI.alts.clear();
         if(wide)(worldDialog.open?worldDialog:main).querySelector('#day-lines')?.focus({preventScroll:true});
         else main.querySelector('#quick-title')?.focus({preventScroll:true});
@@ -1149,7 +1158,7 @@ document.addEventListener('submit',async event=>{
     }
     if(type==='day-edit'){
       const text=String(values.get('text')??'').trim();
-      if(await dispatch({type:'dayEdit',id,text,alt:dayUI.alts.has(text),...(form.dataset.open==='true'?{keepDay:''}:{})})){
+      if(await dispatch({type:'dayEdit',id,text,guard:formGuards.get(form),alt:dayUI.alts.has(text),...(form.dataset.open==='true'?{keepDay:''}:{})})){
         dayUI.alts.clear();
         dialog.close();
       }
@@ -1181,7 +1190,7 @@ document.addEventListener('submit',async event=>{
     const amount=['advance','decrease'].includes(type)?enteredAmount(state.tasks.find(task=>task.id===id)??{},data.amount):undefined;
     const action=({
       'realm-breakthrough':{type:'realmBreakthrough',insight:data.insight},
-      create:{type,...data}, task:{type:id?'edit':'add',id,data}, delete:{type,id},
+      create:{type,...data}, task:{type:id?'edit':'add',id,data,guard:formGuards.get(form)}, delete:{type,id,guard:formGuards.get(form)},
       advance:{type:'complete',id,amount}, decrease:{type:'undo',id,amount},
       focus:{type:'focusStart',minutes:data.minutes,mode:data.mode,rest:data.rest,task:data.task},rest:{type,minutes:data.minutes},
       'focus-confirm':{type:'focusConfirm',id,extra:data.extra},'focus-discard':{type:'focusCancel',id},
@@ -1284,7 +1293,7 @@ window.addEventListener('pagehide',()=>{
   else try {commit();} catch {}
 });
 window.addEventListener('pageshow',event=>{
-  if(event.persisted){focusUI.client=crypto.randomUUID();sync();void pulse();}
+  if(event.persisted){dayUI.client=focusUI.client=crypto.randomUUID();sync();void pulse();}
 });
 document.addEventListener('visibilitychange',()=>{
   applyGraphics(prefs);

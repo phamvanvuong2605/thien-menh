@@ -119,6 +119,8 @@ function confirm(s,t,action){
   s.grants[id]={type:'focus',day,...(s.noHours?{}:{hour:finished.getHours()}),seconds,minutes:whole,freeMinutes,applied,extra,
     ...(t.method?{method:t.method}:{}),
     mode:t.mode,stone:0,...reward,linkedXp:next.xp-before.xp,linkedSpirit:next.spirit-before.spirit,linkedStone:next.stone-before.stone,
+    // Thưởng thuộc ngày khép phiên, còn phút làm thuộc về lượt việc đã bắt đầu.
+    ...(t.linked&&t.linked.day!==day?{taskDay:t.linked.day}:{}),
     ...(t.linked?{task:t.linked.id,taskTitle:t.linked.title,timeTask:t.linked.minutes}:{})};
   s.timer=null;
   const extraTuvi=t.method==='guide'?methodTuvi(s)-priorTuvi:0;
@@ -208,9 +210,9 @@ export function suggestedFocus(s,task,d,seconds=0){
 // Group by stable task ID and the local finish day recorded on the grant.
 // Elapsed time is evidence of effort, never proof of completion.
 export function focusThreads(s,d=new Date()){
-  const day=today(d), totals=new Map();
+  const day=today(d), totals=new Map(), once=new Set(s.tasks.filter(t=>t.period==='once').map(t=>t.id));
   for(const g of Object.values(s.grants)){
-    if(g.type!=='focus'||!g.task||g.day!==day)continue;
+    if(g.type!=='focus'||!g.task||(once.has(g.task)?g.day:g.taskDay??g.day)!==day)continue;
     const row=totals.get(g.task)??{seconds:0,count:0};
     row.seconds+=g.seconds??g.minutes*60;
     row.count++;

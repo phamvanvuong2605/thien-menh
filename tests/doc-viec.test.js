@@ -86,7 +86,9 @@ test('Dán nhiều dòng bỏ ký hiệu đầu dòng; câu hỏng hoặc rất 
   for(const text of ['9h','trước 17h','!!!','""','25h họp','Họp 9h75','31/2 đi chơi','thứ 9','a'.repeat(500),'🙂 9h','\u0001 \u0002','(((','<img src=x onerror=alert(1)>'])
     assert.doesNotThrow(()=>parseLine(text,now),text);
   assert.equal(parseLine('9h',now).title,'');
-  assert.equal(parseLine('a'.repeat(500),now).title.length,100);
+  // Không cắt lặng lẽ: giữ nguyên chữ và báo lý do, bước ghi sẽ chặn.
+  assert.equal(parseLine('a'.repeat(500),now).title.length,500);
+  assert.match(parseLine('a'.repeat(500),now).inputError,/500 ký tự/);
   assert.equal(parseLine('25h họp',now).at,null);
 });
 
@@ -146,4 +148,17 @@ test('Các câu do người chấm độc lập viết vẫn được đọc đ�
     assert.deepEqual([x.title,clock(x.at),x.minutes,x.due||null,clock(x.by),repeat],[c.title,c.at??null,c.minutes??0,c.due??null,c.by??null,c.repeat??null],c.line);
     if(!repeat)assert.ok(c.day?x.day===c.day:x.day===c.now.slice(0,10)||x.dayGuess,c.line+' '+x.day);
   }
+});
+test('Ngày gõ nhầm bị chặn và nói rõ; tỉ số không phải ngày; thứ và ngày lệch nhau thì hiện cả hai',()=>{
+  for(const line of ['31/4 đi chơi','Họp 31/2/2027 9h','Khám 30/2'])assert.match(parseLine(line,now).inputError,/Ngày không hợp lệ/,line);
+  assert.equal(parseLine('Tỉ số 50/60',now).title,'Tỉ số 50/60');
+  assert.equal(parseLine('Xem "31/2" lúc 9h tối',now).inputError,undefined);
+  assert.deepEqual(parseLine('T5 21/5 họp phụ huynh',now).doubt,['21/5']);
+  assert.deepEqual([parseLine('Nộp bài thứ hai tuần sau',now).title,parseLine('Nộp bài thứ hai tuần sau',now).day],['Nộp bài','2027-01-04']);
+});
+test('Ghi quá 20 dòng: báo số dòng thừa, không trả về danh sách bị cắt',()=>{
+  const many=Array.from({length:21},(_,i)=>'Việc '+(i+1)).join('\n'),read=parseLines(many,now);
+  assert.equal(read.length,1);
+  assert.match(read[0].inputError,/21 dòng.*Tách bớt 1 dòng/);
+  assert.equal(parseLines(many.split('\n').slice(1).join('\n'),now).length,20);
 });

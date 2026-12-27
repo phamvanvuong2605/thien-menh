@@ -17,7 +17,7 @@ export function taskForm(task={},state={groups:[],tasks:[]}){
   const title=task.id?'Sửa mục tiêu':period==='weekly'?'Thêm nhiệm vụ tuần':period==='long'?'Thêm mục tiêu dài hạn':'Ghi mục tiêu mới';
   return '<h2>'+title+'</h2><form class="journey-form" data-form="task" data-id="'+esc(task.id)+'">'+
     (task.weekStart?'<input type="hidden" name="weekScope" value="fixed">':'')+
-    '<label>Tên mục tiêu<input name="title" maxlength="100" required value="'+esc(task.title)+'" placeholder="Ví dụ: Đọc 20 trang sách"></label>'+
+    '<label>Tên mục tiêu<input name="title" required value="'+esc(task.title)+'" placeholder="Ví dụ: Đọc 20 trang sách"></label>'+
     '<div class="form-grid"><label>Nhóm<select name="field">'+opts(groups,field)+'</select></label>'+
     '<label>Lịch<select name="period">'+opts(Object.entries(periods),period)+'</select></label>'+
     '<label>Cách hoàn thành<select name="mode">'+opts(Object.entries(modes),mode)+'</select></label>'+

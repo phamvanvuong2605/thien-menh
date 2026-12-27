@@ -5,7 +5,8 @@
 // Nhờ vậy đổi thứ tự chữ không đổi nghĩa. Cụm nào không dùng tới thì ở lại trong tên việc và báo ở `doubt`.
 import {dayDate,shiftDay,today,validDay} from './tasks.js';
 
-export const MAX_LINES=20;
+// Giới hạn được nói ra bằng inputError và chặn trước khi ghi; không bao giờ cắt bớt chữ người chơi đã gõ.
+export const MAX_LINES=20, MAX_TITLE=100, MAX_REPEAT=365;
 export const PARTS={'sáng':[null,690],'trưa':[690,810],'chiều':[780,1080],'tối':[1110,null],'đêm':[1260,null]};
 const fold=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D');
 const low=value=>value?.toLocaleLowerCase('vi');
@@ -30,7 +31,7 @@ const NOUN='(?:quyển|cuốn|số|phần|trang|bài|câu|cái|lít|kg|ký|cốc
 const FILL='(?:vào lúc|vào khoảng|trong vòng|trong khoảng|kéo dài|khoảng|lúc|vào|từ|trong|mất|tầm|chừng|cỡ|độ|suốt|buổi)';
 const LEX=[
   // Cụm trông giống thời gian nhưng không phải.
-  ['LIT','(?:lần|bài|chương|người|tập|phần|cuốn|quyển|vòng|đợt|bản|câu|ý|điều|mục|đứa|con|hàng|hạng)\\s+thứ\\s+\\p{L}*\\d*'],
+  ['LIT','(?:lần|bài|chương|người|tập|phần|cuốn|quyển|vòng|đợt|bản|câu|ý|điều|mục|đứa|con|hàng|hạng)\\s+thứ\\s+[\\p{L}\\d]+(?!\\s+(?:tuần|này|tới|lúc|trước|sau|\\d))',(m,c)=>/(?:nộp|gửi|trả|chấm)\s+$/iu.test(c.before)?null:{}],
   ['LIT','(?:ăn|bữa|cơm|món|đồ ăn|nấu|ngủ|nghỉ|trực)\\s+'+P+END+'(?!\\s*(?:nay|mai))'],
   ['LIT','(?:ca|lớp)\\s+'+P+END+'(?!\\s*(?:nay|mai|ngày|\\d(?!\\d?\\s*h\\s*[-–])|'+WD+'))'],
   ['LIT',N+'\\s*(?:tiếng|giờ|h|phút|p)\\s+(?:một|1|mỗi)\\s+lần'+END],
@@ -46,12 +47,12 @@ const LEX=[
   ['REP','(?:mỗi|hằng|hàng)\\s+'+P+END,(m,c)=>({period:'daily',part:c.word(m[1])})],
   ['REP',P+'\\s+nào(?:\\s+cũng)?'+END,(m,c)=>({period:'daily',part:c.word(m[1])})],
   ['REP','(?:(?:mỗi|hằng|hàng)\\s+ngày|ngày nào(?:\\s+cũng)?)'+END,()=>({period:'daily'})],
-  ['REP','(?:mỗi|cứ)\\s+'+N+'\\s+ngày(?:\\s+(?:một|1)\\s+lần)?'+END,(m,c)=>({period:'interval',every:c.num(m[1])})],
-  ['REP',N+'\\s+ngày\\s+(?:một|1)\\s+lần'+END,(m,c)=>({period:'interval',every:c.num(m[1])})],
-  ['REP','cách\\s+'+N+'\\s+ngày(?:\\s+(?:một|1)\\s+lần)?'+END,(m,c)=>({period:'interval',every:c.num(m[1])})],
+  ['REP','(?:mỗi|cứ)\\s+'+N+'\\s+ngày(?:\\s+(?:một|1)\\s+lần)?'+END,(m,c)=>c.every(c.num(m[1]))],
+  ['REP',N+'\\s+ngày\\s+(?:một|1)\\s+lần'+END,(m,c)=>c.every(c.num(m[1]))],
+  ['REP','cách\\s+'+N+'\\s+ngày(?:\\s+(?:một|1)\\s+lần)?'+END,(m,c)=>c.every(c.num(m[1]))],
   ['REP','[2-7](?:\\s*-\\s*[2-7]){2,}'+END,(m,c)=>({period:'weekdays',days:c.days(m[0])})],
   ['REP','tuần nào(?:\\s+cũng)?'+END,()=>({period:'weekdays',days:null})],
-  ['REP',N+'\\s+tuần\\s+(?:một|1)\\s+lần'+END,(m,c)=>({period:'interval',every:7*c.num(m[1])})],
+  ['REP',N+'\\s+tuần\\s+(?:một|1)\\s+lần'+END,(m,c)=>c.every(7*c.num(m[1]))],
   ['REP','cách ngày'+END,()=>({period:'interval',every:2})],
   ['REP','(?:các\\s+)?(?:ngày thường|ngày trong tuần|ngày làm việc)'+END,()=>({period:'weekdays',days:[1,2,3,4,5]})],
   ['REP','(?:mỗi|hằng|hàng|các)\\s+cuối tuần'+END,()=>({period:'weekdays',days:[0,6]})],
@@ -70,7 +71,7 @@ const LEX=[
   ['DATE','(?:ngày\\s+)?(\\d{1,2})\\s*[/.]\\s*(\\d{1,2})[/.](\\d{4})'+END,(m,c)=>c.date(m[1],m[2],m[3])],
   ['DATE','(?:ngày\\s+)?(\\d{1,2})\\s+tháng\\s+(\\d{1,2})(?:\\s+(?:năm\\s+)?(\\d{4}))?'+END,(m,c)=>c.date(m[1],m[2],m[3])],
   ['DATE','ngày\\s+(\\d{1,2})[/-](\\d{1,2})'+END,(m,c)=>c.date(m[1],m[2])],
-  ['DATE','(\\d{1,2})/(\\d{1,2})'+END+'(?!\\s*'+NOUN+END+')',(m,c)=>({...c.date(m[1],m[2]),fraction:/^(1\/[2345]|2\/[35]|3\/[45]|4\/5|9\/10)$/.test(m[0])})],
+  ['DATE','(\\d{1,2})/(\\d{1,2})'+END+'(?!\\s*'+NOUN+END+')',(m,c)=>{const found=c.date(m[1],m[2]);return found&&{...found,fraction:/^(1\/[2345]|2\/[35]|3\/[45]|4\/5|9\/10)$/.test(m[0])};}],
   ['DATE','(?:ngày\\s+(?:mùng\\s+|mồng\\s+)?|mùng\\s+|mồng\\s+)'+N+'\\s+tháng\\s+(sau|tới|này|\\d{1,2})'+END,(m,c)=>{
     const n=c.num(m[1]),which=c.word(m[2]);
     if(/^\d/.test(which))return c.date(String(n),which);
@@ -109,7 +110,7 @@ const LEX=[
   ['LEN',H+'\\s*tiếng\\s*(?:(rưỡi)|(\\d{1,2})(?:\\s*(?:p|ph|phút))?)?'+END,(m,c)=>({minutes:c.num(m[1])*60+(m[2]?30:Number(m[3]??0))})],
   ['LEN',H+'\\s*giờ đồng hồ(?:\\s*(rưỡi))?'+END,(m,c)=>({minutes:c.num(m[1])*60+(m[2]?30:0)})],
   ['LEN','nửa\\s+(?:tiếng|giờ)(?:\\s+đồng hồ)?'+END,()=>({minutes:30})],
-  ['LEN',N+'\\s*(?:phút|ph|p)'+END,(m,c)=>({minutes:c.num(m[1])})],
+  ['LEN','(\\d{4}|'+N.slice(1)+'\\s*(?:phút|ph|p)'+END,(m,c)=>({minutes:c.num(m[1])})],
   ['LEN','(\\d{1,3})\\s*[\'’′](?!\\p{L})',m=>({minutes:Number(m[1])})],
   // Giờ.
   ['HOUR',H+'\\s*(?:h|giờ)\\s*kém\\s*(\\d{1,2})(?:\\s*phút)?'+END,(m,c)=>({h:(c.num(m[1])+23)%24,m:60-Number(m[2])})],
@@ -143,14 +144,18 @@ function context(text,now,plain){
   const oneDay=value=>{
     const v=low(value).replace(/\s+/gu,' ');
     if(/^(?:cn|chủ nhật|chu nhat)$/u.test(v))return 0;
-    return WEEK[word(v.replace(/^(?:thứ|thu|t)\s*/u,''))];
+    return WEEK[word(v.replace(/^(?:thứ|thu|t(?=\s*\d))\s*/u,''))];
   };
-  return {now,day,monday,word,num,
+  const every=n=>n>=1&&n<=MAX_REPEAT?{period:'interval',every:n}:null;
+  return {now,day,monday,word,num,every,wrong:'',
     date(d,m,y){
       const make=year=>String(year).padStart(4,'0')+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0');
       let value=make(y??now.getFullYear());
       if(!y&&(!validDay(value)||value<day))value=make(now.getFullYear()+1);
-      return validDay(value)?{day:value}:null;
+      if(validDay(value))return {day:value};
+      // 31/02 là gõ nhầm ngày; 24/7 hay 50/60 thì không phải ngày.
+      if(y||Number(d)<=31&&Number(m)<=12)this.wrong||=Number(d)+'/'+Number(m)+(y?'/'+y:'');
+      return null;
     },
     dayOfMonth(n){
       if(n<1||n>31)return null;
@@ -162,7 +167,7 @@ function context(text,now,plain){
       const target=oneDay(name),s=suffix&&word(low(suffix).replace(/^(?:tuần|tuan)\s+/u,''));
       const inWeek=shiftDay(monday,(target+6)%7),ahead=(target-now.getDay()+7)%7;
       if(suffix&&/^(?:tuần|tuan)/iu.test(suffix)&&s!=='này')return {day:shiftDay(inWeek,7)};
-      if(s==='này')return {day:inWeek>=day?inWeek:shiftDay(inWeek,7)};
+      if(s==='này')return {day:inWeek>=day||/^(?:tuần|tuan)/iu.test(suffix)?inWeek:shiftDay(inWeek,7)};
       return {day:shiftDay(day,ahead||7),same:ahead===0};
     },
     days(list){
@@ -258,6 +263,7 @@ export function parseLine(source,now=new Date()){
     const written=x=>/^(?:ngày\s+)?\d/iu.test(text.slice(x.start,x.end));
     if(!(spoken(a)&&written(t)||written(a)&&spoken(t)))return true;
     const [keep,drop]=spoken(a)?[t,a]:[a,t];
+    if(dayDate(keep.day).getDay()!==dayDate(drop.day).getDay())return true; // "T5 21/5" mà 21/5 là thứ sáu: để người chơi thấy, không tự chọn
     keep.start=Math.min(a.start,t.start);keep.end=Math.max(a.end,t.end);keep.length=keep.end-keep.start;keep.same=false;drop.gone=true;
     return true;
   }).filter(t=>!t.gone);
@@ -323,7 +329,7 @@ export function parseLine(source,now=new Date()){
   const dates=of('DATE').filter(t=>!t.owner);
   if(rep){
     out.period=rep.period;use(rep);
-    if(rep.period==='interval')out.repeatEvery=Math.min(365,Math.max(1,rep.every));
+    if(rep.period==='interval')out.repeatEvery=rep.every;
     if(rep.period==='weekdays'&&!rep.days&&dates[0]){out.weekdays=[dayDate(dates[0].day).getDay()];use(dates.shift());}
     else if(rep.period==='weekdays')out.weekdays=rep.days??[now.getDay()];
     part=rep.part??null;
@@ -351,8 +357,10 @@ export function parseLine(source,now=new Date()){
   // Giờ hẹn, khoảng giờ, thời lượng.
   const relative=of('REL')[0];
   if(relative){
-    const target=Math.ceil((minuteNow+relative.after)/5)*5;
-    if(target<1440){out.from=target;use(relative);}
+    // Cộng thời gian trôi thật rồi mới đọc ngày giờ địa phương: qua nửa đêm, cuối năm hay đổi giờ mùa hè đều đúng.
+    const lands=minuteNow+relative.after,target=new Date(now.getTime()+(relative.after+(5-lands%5)%5)*60000);
+    out.from=clockOf(target.getHours(),target.getMinutes());use(relative);
+    if(!recurs&&!said&&today(target)!==day){out.day=today(target);out.dayGuess=false;}
   }
   const cued=t=>/(?:lúc|vào|hẹn|từ|luc|vao|hen|tu)\s+$/iu.test(text.slice(0,t.start));
   const within=t=>/(?:trong|suốt|mất|suot|mat|kéo dài)\s+$/iu.test(text.slice(0,t.start));
@@ -472,13 +480,17 @@ export function parseLine(source,now=new Date()){
     .replace(/^[\s,;:.–-]+|[\s,;:–-]+$/gu,'').replace(/\s+/gu,' ').replace(/\s*\.$/u,'').trim();
   title=title.replace(/^(?:nhớ là|nhớ|đừng quên|không quên|ko quên|k quên|nhắc tôi)\s+(?=\p{L})/iu,'');
   if(literal)title=title.replace(/\u0001/gu,()=>literal).trim();
-  out.title=(title?title[0].toLocaleUpperCase('vi')+title.slice(1):'').slice(0,100).trim();
+  out.title=title?title[0].toLocaleUpperCase('vi')+title.slice(1):'';
+  if(c.wrong)out.inputError='Ngày không hợp lệ: '+c.wrong+'. Sửa lại, hoặc đặt phần tên trong ngoặc kép.';
+  else if(out.title.length>MAX_TITLE)out.inputError='Tên việc dài '+out.title.length+' ký tự, tối đa '+MAX_TITLE+' ký tự. Rút gọn hoặc chia thành nhiều việc.';
   return out;
 }
 
 export function parseLines(source,now=new Date()){
-  return String(source??'').split(/\r?\n/).map(line=>line.replace(/^\s*(?:[-*•▪◦]|\[[ x]?\]|\d{1,2}[.)](?=\s))\s*/u,'').trim())
-    .filter(Boolean).slice(0,MAX_LINES).map(line=>({source:line,...parseLine(line,now)}));
+  const lines=String(source??'').split(/\r?\n/).map(line=>line.replace(/^\s*(?:[-*•▪◦]|\[[ x]?\]|\d{1,2}[.)](?=\s))\s*/u,'').trim())
+    .filter(Boolean);
+  if(lines.length>MAX_LINES)return [{source:'',title:'',inputError:'Bạn đang ghi '+lines.length+' dòng, mỗi lần tối đa '+MAX_LINES+' việc. Chưa có gì được ghi, chữ của bạn vẫn còn nguyên. Tách bớt '+(lines.length-MAX_LINES)+' dòng sang lần sau.'}];
+  return lines.map(line=>({source:line,...parseLine(line,now)}));
 }
 
 // Viết ngược một việc thành câu, để sửa bằng chính ngôn ngữ đã dùng khi ghi.
@@ -497,6 +509,7 @@ export function writeLine(item,now=new Date()){
   else if(item.period==='weekdays')parts.push('mỗi '+item.weekdays.map(weekdayName).join(', '));
   else if(item.day&&item.day!==today(now))parts.push('ngày '+dateText(item.day));
   if(item.period!=='once'&&item.start)parts.push('từ ngày '+dateText(item.start));
+  if(!item.due&&item.by!==null&&item.by!==undefined)parts.push('hạn '+clockLabel(item.by));
   if(item.due)parts.push('hạn '+(item.by!==null&&item.by!==undefined?clockLabel(item.by)+' ':'')+(item.due===today(now)&&item.by!==null&&item.by!==undefined?'':dateText(item.due)));
   let line=parts.join(' ').trim();
   if(item.priority==='Cao')line+=' !';

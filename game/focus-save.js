@@ -22,6 +22,7 @@ export function validateFocus(s,check){
       validDay(t.linked.day)&&(t.linked.cycle==='all'||validDay(t.linked.cycle))&&typeof t.linked.minutes==='boolean'));
 }
 export function validFocusGrant(g){
+  if(g.taskDay!==undefined&&(!validDay(g.taskDay)||!safeId(g.task)))return false;
   if(g.seconds===undefined)return g.minutes===undefined||int(g.minutes,1,120);
   return int(g.seconds,1,7200)&&g.minutes===Math.floor(g.seconds/60)&&
     int(g.freeMinutes,0,g.minutes)&&g.applied===g.minutes-g.freeMinutes&&int(g.extra,0,g.minutes)&&mode(g.mode)&&

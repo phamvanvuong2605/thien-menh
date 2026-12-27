@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {apply,fresh} from '../game/engine.js';
-import {decode} from '../game/storage.js';
+import {decode,morning,write as writeSave} from '../game/storage.js';
+import {focusThreads} from '../game/focus.js';
 import {clockLabel} from '../game/doc-viec.js';
 import {nextStep,paceOf,planDay,preview,readDrafts,reliefs,shelves} from '../game/dong-ngay.js';
 
@@ -258,4 +259,31 @@ test('Cuộc gọi đã hẹn buổi tối không bị việc dài lấn mất c
   const s=write('Viết báo cáo 5 tiếng trước 18h\nSửa slide 4 tiếng\nGọi mẹ tối nay',at(15)),plan=planDay(s,at(15));
   assert.ok(plan.blocks.find(b=>b.id===who(s,'Gọi mẹ'))?.start>=1110);
   assert.deepEqual(reliefs(s,plan,at(15))[0].moves.map(m=>m.id),[who(s,'Sửa slide')]);
+});
+test('Phiên qua nửa đêm: phút làm và thẻ dang dở thuộc về lượt đã bắt đầu, đổi việc vẫn được',()=>{
+  let s=write('Ôn văn 20p mỗi ngày\nGọi điện 10p mỗi ngày',at(23,50));
+  const a=who(s,'Ôn văn'),b=who(s,'Gọi điện');
+  s=act(s,{type:'dayStart',id:a,client:'tab'},new Date(2026,11,28,23,59,30));
+  s=act(s,{type:'dayStart',id:b,client:'tab'},new Date(2026,11,29,0,0,10));
+  assert.equal(Object.values(s.grants)[0].taskDay,'2026-12-28');
+  assert.equal(planDay(s,at(0,1,29)).jobs.get(a).spent,0);
+  assert.equal(focusThreads(s,at(0,1,29)).length,0);
+  assert.equal(planDay(s,at(0,1,29)).running,b);
+  decode(JSON.stringify(s));
+});
+test('Bản sao đầu ngày giữ trạng thái cuối hôm trước, và nhường chỗ khi bộ nhớ đầy',()=>{
+  const map=new Map();let quota=Infinity;
+  const store={getItem:k=>map.get(k)??null,removeItem:k=>map.delete(k),setItem:(k,v)=>{
+    const size=[...map].reduce((n,[key,x])=>n+(key===k?0:x.length),0)+v.length;
+    if(size>quota)throw Object.assign(Error('đầy'),{name:'QuotaExceededError'});
+    map.set(k,v);
+  }};
+  const s=born(),next=write('Mua sữa',at(8),s);
+  writeSave(store,s);writeSave(store,next);
+  assert.equal(morning(store),JSON.stringify(s));
+  map.set('thien-menh.dau-ngay','2000-01-01'+morning(store));
+  quota=JSON.stringify(next).length+200;
+  writeSave(store,next);
+  assert.equal(map.get('thien-menh.save'),JSON.stringify(next));
+  assert.equal(morning(store),null);
 });
