@@ -102,7 +102,7 @@ for(const k of ['thanh','thanh-tu'])test('Tranh cử động: '+k+' vận kiếm
       for(const l of T.lop[T.canh])for(let j=0;j<l.n*2;j++)assert.ok(Number.isFinite(l.P[j])&&Math.abs(l.P[j])<900,'điểm lưới văng khỏi người');
       // thân không nhảy chỗ trên đất
       const w=man(n),g=[w[0]+T.xuong.H[0]*d.guong,w[1]+T.xuong.H[1]];if(truoc)assert.ok(Math.hypot(g[0]-truoc[0],g[1]-truoc[1])<62,'hông nhảy '+Math.hypot(g[0]-truoc[0],g[1]-truoc[1]).toFixed(0)+' px một khung');truoc=g;}
-    assert.equal(trung,3);for(const t of ['giau','dam','nang','chem','dan','tram'])assert.ok(the.has(t),t);assert.equal(d.guong,Math.sign(yd));}
+    assert.equal(trung,3);for(const t of ['giau','dam','ha','lieu','dan','tram'])assert.ok(the.has(t),t);assert.equal(d.guong,Math.sign(yd));}
 });
 
 test('Tranh cử động: bấm một lần ra một nhát, về thủ, thu kiếm rồi mới đứng yên',()=>{
@@ -117,4 +117,23 @@ test('Tranh cử động: đang ở thế thấp mà bước đi thì đứng d�
 
 test('Tranh cử động: chân trụ của thế kiếm không trượt khi thân đứng',()=>{
   const {n,d,buoc}=dienVien('thanh',1.4);n.kiem();for(let i=0;i<60;i++)buoc();let max=0,p=null;for(let i=0;i<30;i++){buoc();const w=man(n),f=[w[0]+d.the.F[0],w[1]+d.the.F[1]];if(p&&!d.the.buocF)max=Math.max(max,Math.hypot(f[0]-p[0],f[1]-p[1]));p=d.the.buocF?null:f;}assert.ok(max<1.5,'trượt '+max.toFixed(2)+' px mỗi khung');
+});
+
+test('Tranh cử động: suốt ba nhát kiếm chỉ có một người, không hình bóng chồng',()=>{
+  for(const k of ['thanh','thanh-tu']){const {n,d,buoc}=dienVien(k,1.4);for(let i=0;i<30;i++)buoc();n.kiem();for(let i=0;i<100;i++){if(i===10||i===45)n.kiem();buoc();assert.equal(d.cu,null,'khung '+i+': còn tranh cũ mờ');if(!d.the.nut.nghi)assert.equal(d.the.xua,null,'khung '+i+': hai thế chồng nhau');}}
+});
+
+test('Tranh cử động: lấy đà vẫn kéo kiếm, đánh xong thân còn dồn tới, chân sau không bị kéo dãn',()=>{
+  const {n,d,buoc}=dienVien('thanh',1.4),T=d.the;for(let i=0;i<30;i++)buoc();n.kiem();let lay=0,H=null,don=0,dan=0;
+  for(let i=0;i<115;i++){if(i===10||i===45)n.kiem();const p=T.xuong&&{...T.xuong};buoc();const m=T.nut,x=T.xuong;if(['ha','dan'].includes(m.ten)&&m.t>m.T&&p){lay++;assert.ok(Math.abs(x.phi-p.phi)+Math.hypot(x.G[0]-p.G[0],x.G[1]-p.G[1])>.02,'thế '+m.ten+' đứng im lúc lấy đà');}
+    if(m.danh&&m.t>=m.T){H??=x.H[0];don=Math.max(don,x.H[0]-H);}else H=null;for(const c of ['F','B'])if(!T['buoc'+c])dan=Math.max(dan,Math.abs(T[c][0]-m.b[c][0]));}
+  assert.ok(lay>=3);assert.ok(don>8,'hông dồn thêm '+don.toFixed(1)+' px sau khi chạm');assert.ok(dan<47,'chân lệch thế '+dan.toFixed(0)+' px');
+});
+
+test('Trúc thử kiếm: đâm thì rung, chém thì đứt đúng chỗ, khúc trên nằm xuống đất rồi mọc lại',async()=>{
+  const {TrucThu,NHAT,CAO}=await import('../lab/nhan-tuong/web/truc.js');
+  for(const huong of [1,-1]){const t=new TrucThu(0,0,huong),chay=s=>{for(let i=0;i<Math.round(s*60);i++)t.buoc(1/60);};assert.equal(t.trung(1),false,'chưa mọc xong thì không chém được');chay(1);assert.ok(t.dung);
+    assert.ok(t.trung(0));assert.equal(t.dinh,CAO);assert.ok(t.lac);assert.equal(t.khuc.length,0);chay(.45);assert.ok(t.trung(1));assert.equal(t.dinh,NHAT[1][0]);chay(.55);assert.ok(t.trung(2));assert.equal(t.dinh,NHAT[2][0]);assert.equal(t.khuc.length,2);assert.equal(t.trung(2),false,'gốc thấp hơn đường kiếm');chay(1.2);
+    for(const k of t.khuc){assert.ok(Math.abs(Math.sin(k.q))>.95,'khúc trúc phải nằm xuống, đang nghiêng '+k.q.toFixed(2));assert.ok(k.cy>0&&k.cy<8,'nằm trên mặt đất: '+k.cy.toFixed(1));assert.equal(Math.sign(k.cx),huong,'đổ ra xa người chém');}
+    chay(3);assert.equal(t.dinh,CAO);assert.ok(t.dung,'mọc lại để thử tiếp');}
 });

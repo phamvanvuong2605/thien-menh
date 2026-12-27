@@ -22,10 +22,25 @@ Tranh nhân vật của game đẹp. Cái làm nhân vật chưa sống nằm �
 
 1. **Tranh gốc là chuẩn.** Đứng yên thì hình trên màn trùng với bức tranh. Mỗi thế vẽ tay là một mốc, máy chỉ lo quãng ở giữa.
 2. **Chân thật với mặt đất.** Chân trụ ghim xuống đất. Muốn dời thì phải bước.
-3. **Chậm, nhanh, dừng.** Lấy đà 0,16 giây, vung 0,08 giây, rồi dừng hẳn. Tay dừng trước, tóc và tà áo đến sau.
-4. **Đổi tranh giấu trong lúc nhanh nhất.** Khi vung, tranh đổi giữa cú vung và không tan mờ. Khi chậm, hai tranh hạ người cho trùng nhau rồi mới tan trong khoảng 0,1 giây.
-5. **Một người, một cỡ.** Cỡ mọi tranh chỉnh theo cỡ đầu của tranh đứng.
-6. **Giữ thế rồi mới thu.** Sau chiêu, nhân vật về thế thủ, thu kiếm, đứng lại. Khí chất nằm ở quãng lặng này.
+3. **Chậm, nhanh, lắng.** Lấy đà 0,15 đến 0,3 giây, vung dưới 0,1 giây. Không thế nào đứng im hẳn: lấy đà thì kiếm còn kéo về sau, đánh xong thì người còn dồn tới một nhịp rồi mới lắng.
+4. **Lực đi từ hông.** Hông chuyển trước, tới vai, tới tay, mũi kiếm đến sau cùng.
+5. **Đổi tranh giấu trong lúc nhanh nhất.** Khi vung, tranh đổi ngay khung đầu của cú vung và không tan mờ. Khi chậm, hai tranh hạ người cho trùng nhau rồi mới tan trong khoảng 0,1 giây.
+6. **Một người, một cỡ, một màu áo.** Cỡ mọi tranh chỉnh theo cỡ đầu của tranh đứng. Sắc tranh đánh kéo về gần tranh đứng, vì tranh đánh gốc nhạt hơn và đổi thế là áo đổi màu.
+7. **Giữ thế rồi mới thu.** Sau chiêu, nhân vật về thế thủ, thu kiếm, đứng lại. Khí chất nằm ở quãng lặng này.
+
+## Vận kiếm, vòng hai
+
+Bản đầu có ba điểm yếu khi đặt cạnh game hiện tại: nhát một và nhát hai khom người nên trông nhỏ và kém uy, hai nhát chém gần giống nhau, chém vào khoảng không nên không thấy lực.
+
+| Nhát | Bản đầu | Bây giờ |
+|---|---|---|
+| Một | Khom người đâm thấp | Đứng tấn cao, tay duỗi thẳng, đâm ngang ngực |
+| Hai | Bổ từ trên xuống | Hạ kiếm rồi hất từ dưới lên |
+| Ba | Bổ hai tay | Giữ, thêm quãng dồn người |
+
+Năm thế của hai nhát đầu lấy từ bộ tranh kiếm mới nhất trong game (`teal-benchmark.webp`). Bộ này không có bản áo tu hành. Xưởng học phép nhuộm từ các cặp tranh có đủ hai bản trong game rồi áp cho nó, giữ nguyên màu tóc, da, kiếm, giày và vải lót.
+
+Phim so sánh giao lần trước vẽ bản hiện tại hơi thiệt: thiếu vệt kiếm và tia trúng đòn của trận thật, và nhân vật về dáng nghỉ giữa các nhát. Phòng thử đã sửa cho đúng trận thật và phim đã quay lại.
 
 ## Đối chiếu bảy câu hỏi nghiệm thu
 
@@ -36,6 +51,7 @@ Tôi chưa coi phần nào là đạt về nghệ thuật cho tới khi chủ d�
 - Thế kiếm gốc chỉ vẽ mặt nghiêng. Đánh lên hay đánh xuống màn hình vẫn thấy mặt nghiêng, lật trái phải. Muốn hơn phải vẽ thêm tranh góc sau.
 - Khi lật, vạt áo và tay cầm kiếm đổi bên, giống game hiện nay.
 - Tranh thế kiếm chỉ cao khoảng 300 điểm ảnh. Cỡ trong game thì nét, phóng gần thì mềm hơn tranh đứng.
-- Mỗi bộ áo thêm khoảng 5,5 MB tranh và lưới trong bãi thử, chưa nén.
+- Phần thân khuất sau tay là vải ghép bù. Ở một hai khung giữa cú vung, phóng thật gần có thể thấy hoa văn lệch.
+- Mỗi bộ áo thêm khoảng 5,6 MB tranh và lưới trong bãi thử, chưa nén.
 - Mới làm cho Thanh Vân. Hai nhân vật còn lại có đủ tranh gốc cùng loại nhưng phải đặt khớp riêng.
 - Chưa đo tốc độ khung hình trên máy thật.

@@ -12,7 +12,7 @@ export const clipTranh=(h,co)=>co.the?{...h.j.clip,...Object.fromEntries(Object.
 export class DienVien{
   constructor(kho,xuong,sai){this.di=new NguoiTranh(kho.di,xuong);this.chay=kho.chay?new NguoiChay(kho.chay):null;this.the=kho.the?new NguoiThe(kho.the):null;this.nay=this.di;this.cu=null;this.u=1;this.L=sai*64/PX;this.traLau=this.roi=0;}
   get guong(){return this.nay.guong;}get canh(){return this.nay.canh;}
-  doi(k){if(k===this.nay)return;this.cu=this.nay;this.nay=k;this.u=0;k.moi?.();k.guong=this.cu.guong;if(k!==this.the)k.canh=Math.min(this.cu===this.the?0:this.cu.canh,1);}
+  doi(k){if(k===this.nay)return;this.cu=this.nay;this.nay=k;this.u=k===this.the?1:0;k.moi?.();k.guong=this.cu.guong;if(k!==this.the)k.canh=Math.min(this.cu===this.the?0:this.cu.canh,1);}
   chon(n,dt){const w=n.viec?.ten,T=this.the;
     if(T&&(w==='kiem'||w==='ne'||w==='trung')){if(w!=='kiem')n.giu=Math.max(n.giu,1.3);this.traLau=.62;this.roi=.15;return T;}
     if(T&&this.nay===T&&n.v<.5&&!w){if(n.giu>0)return T;this.traLau-=dt;if(this.traLau>0)return T;}

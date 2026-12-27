@@ -35,7 +35,7 @@ export class NhanVat{
     if(this.viec){const w=this.viec,t0=w.t;w.t+=dt;const c=C[w.ten];
       for(const m of c.moc.trung??[])if(t0<m&&w.t>=m)s.push({loai:'trung',t:m,doan:w.doan??0});
       for(const [a,b,d] of c.moc.tien??[]){const e=q=>1-(1-kep((q-a)/(b-a),0,1))**2.4,m=d*(e(w.t)-e(t0));if(m){const q=this.di(this.x+Math.sin(this.yaw)*m,this.z+Math.cos(this.yaw)*m);this.x=q.x;this.z=q.z;}}
-      if(w.ten==='kiem'){const d=c.moc.doan;this.giu=n.giu;if(w.tiep&&w.t>=w.ket-.10){w.doan++;w.ket=d[w.doan][1];w.tiep=false;}
+      if(w.ten==='kiem'){const d=c.moc.doan;this.giu=n.giu;if(w.tiep&&w.t>=(d[w.doan][2]??w.ket-.10)){if(d[w.doan][2])w.t=d[w.doan+1][0];w.doan++;w.ket=d[w.doan][1];w.tiep=false;}
         else if(w.t>=w.ket)this.chotGoc();}
       else if(w.ten==='ne'){const u=w.t/this.dai('ne'),p=kep(1-u,0,1),v=n.ne*2.6/this.dai('ne')*p*p*p*1.55;const q=this.di(this.x+w.hx*v*dt,this.z+w.hz*v*dt);this.x=q.x;this.z=q.z;if(u>=.92)this.chotGoc();}
       else if(w.t>=this.dai(w.ten)||(co>.01&&(w.ten==='bai'||w.ten==='cham')))this.chotGoc();

@@ -67,13 +67,13 @@ precision mediump float;in vec2 v;in float vy;out vec4 o;uniform sampler2D tT;un
 const VV=`#version 300 es
 in vec4 a;uniform vec4 uM;uniform vec2 uK;out vec2 v;void main(){v=a.zw;vec2 q=a.xy*uM.xy;gl_Position=vec4(uK.x*2.-1.+q.x*2.,1.-uK.y*2.-q.y*2.,0,1);}`;
 const FV=`#version 300 es
-precision highp float;in vec2 v;out vec4 o;uniform vec3 uT;uniform vec3 uC;
+precision highp float;in vec2 v;out vec4 o;uniform vec4 uT;uniform vec3 uC;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-void main(){float s=v.x,f=v.y,t=uT.x,g=uT.y*90.;float soi=.55*n(vec2(s*2.6+g,f*34.))+.45*n(vec2(s*5.+g*2.,f*78.));
- float can=mix(.34,.80,pow(1.-s,1.2))+.5*t;float muc=smoothstep(can-.10,can+.16,soi+.20*f);
- float than=pow(f,1.5)*.62+.05,mep=smoothstep(.915,.965,f+.02*(soi-.5))*(1.-smoothstep(.985,1.,f))*mix(.35,1.,smoothstep(.25,.6,soi));
- float a=(than*muc+mep*.72*smoothstep(.05,.75,s))*smoothstep(0.,.20,s)*pow(1.-t,1.7)*smoothstep(0.,.08,f);
- vec3 c=mix(vec3(.62,.75,.68),vec3(.98,.98,.93),clamp(mep*.9+pow(f,2.5)*.55*muc,0.,1.))*uC;o=vec4(c*a,a)*uT.z;}`;
+void main(){float s=v.x,f=v.y,t=uT.x,g=uT.y*90.;float to=n(vec2(s*2.2+g,f*17.)),min_=n(vec2(s*4.+g*2.,f*47.)),soi=.6*to+.4*min_;float a,sang;
+ if(uT.w>1.5){float day=sin(3.1416*pow(s,2.1))*mix(1.,.45,t)+.02,d=abs(2.*f-1.)/day,loi=smoothstep(.30,.04,d),toa=smoothstep(1.,.3,d)*smoothstep(.46,.72,n(vec2(s*5.+g,f*38.))*.7+n(vec2(s*9.,f*80.))*.3);a=max(loi,toa*.6);sang=loi;a*=smoothstep(mix(-.05,1.05,t)-.10,mix(.35,1.35,t),s+.22*(soi-.5));}
+ else{float kho=mix(.36,.70,pow(1.-s,1.1))+.34*t,than=smoothstep(.0,.6,f)*smoothstep(kho-.07,kho+.10,soi+.26*f-.04),loi=smoothstep(.70,.90,f)*smoothstep(1.,.965,f)*smoothstep(kho-.30,kho-.02,soi+.10);
+  a=than*mix(.10,.44,f*f)+loi*.86*smoothstep(0.,.45,s);sang=loi*.95+than*f*f*.45;a*=smoothstep(mix(-.30,1.02,t),mix(.12,1.42,t),s+.34*(soi-.5));}
+ a=clamp(a,0.,1.)*pow(1.-t,.7);vec3 c=mix(vec3(.70,.81,.74),vec3(1.,.995,.95),clamp(sang,0.,1.))*uC;o=vec4(c*a,a)*uT.z;}`;
 export class HoaSiTranh{
   constructor(){const c=this.canvas=document.createElement('canvas'),gl=this.gl=c.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:true,preserveDrawingBuffer:true});if(!gl)throw new Error('Trình duyệt không hỗ trợ WebGL2');
     const p=this.p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(h));gl.attachShader(p,h);}gl.bindAttribLocation(p,0,'p');gl.bindAttribLocation(p,1,'t');gl.linkProgram(p);gl.useProgram(p);
@@ -82,7 +82,7 @@ export class HoaSiTranh{
   veVet(g,{rong,cao,tiLe,chan=[.5,.84],mau=[1,1,1],vet=1}){const l=g.luoiVet?.();if(!l)return null;const gl=this.gl;
     if(!this.pv){const p=this.pv=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHADER,VV],[gl.FRAGMENT_SHADER,FV]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(h));gl.attachShader(p,h);}gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);this.uv=Object.fromEntries(['uM','uK','uT','uC'].map(k=>[k,gl.getUniformLocation(p,k)]));this.vv=gl.createVertexArray();this.bv=gl.createBuffer();gl.bindVertexArray(this.vv);gl.bindBuffer(gl.ARRAY_BUFFER,this.bv);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,4,gl.FLOAT,false,0,0);}
     if(this.canvas.width!==rong||this.canvas.height!==cao){this.canvas.width=rong;this.canvas.height=cao;}gl.viewport(0,0,rong,cao);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(this.pv);gl.bindVertexArray(this.vv);gl.bindBuffer(gl.ARRAY_BUFFER,this.bv);gl.bufferData(gl.ARRAY_BUFFER,l.o,gl.DYNAMIC_DRAW);
-    gl.uniform4f(this.uv.uM,tiLe/rong*g.guong,tiLe/cao,0,0);gl.uniform2f(this.uv.uK,...chan);gl.uniform3f(this.uv.uT,Math.min(1,l.tuoi),l.hat,vet);gl.uniform3f(this.uv.uC,...mau.map(v=>Math.min(1,v*1.05)));gl.drawArrays(gl.TRIANGLE_STRIP,0,l.n);gl.bindVertexArray(null);return this.canvas;}
+    gl.uniform4f(this.uv.uM,tiLe/rong*g.guong,tiLe/cao,0,0);gl.uniform2f(this.uv.uK,...chan);gl.uniform4f(this.uv.uT,Math.min(1,l.tuoi),l.hat,vet,l.kieu??1);gl.uniform3f(this.uv.uC,...mau.map(v=>Math.min(1,v*1.05)));gl.drawArrays(gl.TRIANGLE_STRIP,0,l.n);gl.bindVertexArray(null);return this.canvas;}
   tex(im){let t=this.anh.get(im);const gl=this.gl;if(!t){t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);this.anh.set(im,t);}return t;}
   gpu(l,j){let m=this.kho.get(l);if(m)return m;const gl=this.gl;m={v:gl.createVertexArray(),p:gl.createBuffer()};gl.bindVertexArray(m.v);gl.bindBuffer(gl.ARRAY_BUFFER,m.p);gl.bufferData(gl.ARRAY_BUFFER,l.P,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
     const T=new Float32Array(l.n*2),ox=(l.o%j.cot)*j.o[0],oy=Math.floor(l.o/j.cot)*j.o[1];for(let i=0;i<l.n;i++){T[i*2]=ox+(l.V[i*2]+j.pad)*j.k;T[i*2+1]=oy+(l.V[i*2+1]+j.pad)*j.k;}const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,T,gl.STATIC_DRAW);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,0,0);

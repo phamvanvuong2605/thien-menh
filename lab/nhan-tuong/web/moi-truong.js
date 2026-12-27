@@ -10,6 +10,8 @@ export const HIEN={
   dan:{bui:0,dau:0,la:.35,day:1,chim:0,hat:0,ngung:.55},
 };
 const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(77);
+// một cụm bụi: tâm đặc, mép tan
+let cumBui;function khoiBui(){if(cumBui)return cumBui;const k=cumBui=document.createElement('canvas');k.width=k.height=64;const c=k.getContext('2d'),g=c.createRadialGradient(32,32,2,32,32,31);g.addColorStop(0,'rgba(208,192,158,1)');g.addColorStop(.45,'rgba(205,187,149,.55)');g.addColorStop(1,'rgba(205,187,149,0)');c.fillStyle=g;c.fillRect(0,0,64,64);return k;}
 export class MoiTruong{
   constructor(tam){this.hat=[];this.dau=[];this.tam=tam;this.la=Array.from({length:95},()=>{const a=rnd()*6.28,r=.3+Math.sqrt(rnd())*4.6;return {x:tam.x+Math.cos(a)*r,z:tam.z+Math.sin(a)*r,y:0,vx:0,vy:0,vz:0,q:rnd()*6.28,w:0,c:rnd(),s:.75+rnd()*.5};});this.treo=0;
     this.chim=[];this.datChim([{x:tam.x-2.0,z:tam.z+1.6},{x:tam.x-1.6,z:tam.z+1.9},{x:tam.x-2.35,z:tam.z+2.05},{x:tam.x+1.5,z:tam.z+2.3},{x:tam.x+1.85,z:tam.z+2.0}]);}
@@ -42,7 +44,7 @@ export class MoiTruong{
   veLa(c,l,toi){const p=chieu(l.x,l.y,l.z);if(l.y>.02){c.globalAlpha=.16;c.fillStyle='#16201c';const g=chieu(l.x,0,l.z);c.beginPath();c.ellipse(g.x,g.y,2.4,1.1,0,0,6.3);c.fill();}
     c.save();c.translate(p.x,p.y);c.rotate(l.q);c.scale(1,.45+.35*Math.abs(Math.sin(l.q*1.7)));c.globalAlpha=.8;c.fillStyle=toi<.6?(l.c<.6?'#8f98a8':'#747f92'):l.c<.62?'#ddd0bb':l.c<.85?'#d9aa9a':'#a98f4e';c.beginPath();c.ellipse(0,0,2.5*l.s,1.5*l.s,0,0,6.3);c.fill();c.restore();}
   veTren(c,toi=1){for(const l of this.la)if(l.y>.01)this.veLa(c,l,toi);c.globalAlpha=1;
-    for(const p of this.hat){const u=p.t/p.l,q=chieu(p.x,p.y,p.z);c.globalAlpha=p.a*(1-u)*(1-u)*toi;c.fillStyle='#cdbb95';c.beginPath();c.ellipse(q.x,q.y,(p.r+.16*u)*S,(p.r+.16*u)*S*.62,0,0,6.3);c.fill();}c.globalAlpha=1;}
+    for(const p of this.hat){const u=p.t/p.l,q=chieu(p.x,p.y,p.z);c.globalAlpha=p.a*(1-u)*(1-u)*toi;const r=(p.r+.20*u)*S*1.5;c.drawImage(khoiBui(),q.x-r,q.y-r*.62,r*2,r*1.24);}c.globalAlpha=1;}
   veChim(c,b,toi=1){const p=chieu(b.x,b.y,b.z),g=chieu(b.x,0,b.z);c.save();c.globalAlpha=Math.max(0,.3-b.y*.12);c.fillStyle='#141c18';c.beginPath();c.ellipse(g.x,g.y,5,2,0,0,6.3);c.fill();
     c.globalAlpha=b.bay?Math.max(0,1-(b.ve-3.5)/1.5):1;c.translate(p.x,p.y);c.scale(b.huong,1);const lum=toi<.6?['#3b3f49','#6c7280']:['#5d4634','#cbb592'];
     if(b.bay){const f=Math.sin(b.t*34);c.fillStyle=lum[0];c.beginPath();c.moveTo(-1,-5);c.quadraticCurveTo(-7,-5-9*f,-11,-4-13*f);c.quadraticCurveTo(-4,-3-3*f,3,-4);c.fill();c.beginPath();c.moveTo(1,-5);c.quadraticCurveTo(2,-6-8*f,-3,-6-13*f);c.quadraticCurveTo(4,-5-4*f,5,-4);c.fill();c.fillStyle=lum[0];c.beginPath();c.ellipse(0,-4,5.6,2.4,-.2,0,6.3);c.fill();}
