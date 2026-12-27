@@ -42,3 +42,6 @@ Sáu trạng thái trong CURRENT_STATE phải giữ nguyên ngữ nghĩa. Một 
 - Báo rõ từng điều đã đọc, phiên bản xác định, đã khởi chạy hay chỉ đọc, cách lấy ít nhất một asset repo và một archive ngoài repo. Mô tả phần còn thiếu hoặc không có quyền. 
 - Khi chủ dự án giao việc mới: dùng nhánh riêng từ mốc được chỉ định, giữ code/tài sản gốc, không chạm main; xác lập đầu ra có thể kiểm định trước. Nếu đang có Claude/Codex/AI làm riêng, không dừng hoặc giao trùng.
 - Trước bất kỳ triển khai, đọc PROJECT_RULES/AGENTS, Chuẩn Nghệ Nhân và hồ sơ công trình. Đừng vận hành công cụ chỉ để tạo thành tích. Đích là Thiên Mệnh hữu ích, thú vị, có chiều sâu và đáng chiêm nghiệm.
+
+## 6. Minh chứng tiếp nhận độc lập
+Đọc [INDEPENDENT_ONBOARDING.md](INDEPENDENT_ONBOARDING.md) để biết kết quả thử bằng AI ngữ cảnh mới và nút thắt thực tế. AI mới đã dùng hồ sơ thay vì lịch sử hội thoại. Việc AI có quyền đọc Library ở phiên thử không chứng minh Claude/Gemini độc lập có quyền; luôn dùng phương thức chuyển file của chủ dự án ở mục 3.
