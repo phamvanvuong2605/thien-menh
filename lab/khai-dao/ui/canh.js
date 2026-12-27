@@ -11,6 +11,7 @@ import {DUONG,duong,veRong} from './rong-ve.js';
 import {veNguoi,veVat} from './nguoi-ve.js';
 import {veSoi,veCau,veAnh} from './sinh-linh-ve.js';
 import {veLung,veRoi} from './lung-ve.js';
+import {yen} from './loi-van.js';
 export const TEP=['toan-canh','nguoi','soi','cau','vat','xa','go','co','dat-da','dat-reu','rong-dau','rong-mat','rong-than','rong-bom','hac'];
 export async function taiTranh(duongDan=k=>new URL(`../assets/${k}.webp`,import.meta.url).href,bao=()=>{}){let n=0;const o={};await Promise.all(TEP.map(async k=>{const i=new Image();i.src=duongDan(k);await i.decode();o[k]=i;bao(++n/TEP.length);}));return o;}
 const pha=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
@@ -51,7 +52,7 @@ export function taoCanh(canvas,anhTai){
       const dx=(o.x-cam.x)*p;if(Math.abs(dx)>half)continue;const k=K[o.ten]||KX[o.ten],T_=K[o.ten]?T.vat:T.xa,x=cam.W/2+dx*n,y=cam.H/2-(o.y-cam.y)*p*n,s=k[6]*o.s*n*co;if(y-k[3]*s>cam.H+80||y<-120)continue;
       const g=(o.gio||0)*(Math.sin(S.t*1.1+o.pha)*7+Math.sin(S.t*2.7+o.pha*2)*3+S.gioX*.075)*n*o.s;
       const f=o.suong||0;let hien=mo;
-      if(p>1){hien=.93*(.10+.90*muot(270,560,Math.abs(x-cam.X(S.nguoiX))/n));} // bụi cây tiền cảnh tan ra khi người đi tới, không che mất người
+      if(p>1){hien=mo*.93*(.10+.90*muot(270,560,Math.abs(x-cam.X(S.nguoiX))/n));} // bụi cây tiền cảnh tan ra khi người đi tới, không che mất người
       b.khung(T_,k,x,y,s,{lat:o.lat,mau:p>1?[.34,.42,.42]:S.sac.anh,suong:p>1?.26:f,nga:g,vien:f>.3?.15:p>1?0:.5,mo:hien});
     }
   }
@@ -105,8 +106,8 @@ export function taoCanh(canvas,anhTai){
     lop(bay.truoc,1);co(MAT_CO,true);if(!phan)hat.ve(b,T.hat,cam,1);b.xa();
   }
   // Vầng trăng chỉ có trong nước: vẽ vào ảnh phản chiếu, không vẽ lên trời
-  function trang_(){
-    const q=S.dem||0;if(q<.05)return;const n=cam.k,x=cam.X(cam.x+250),y=cam.Y(196),r=43*n,m=[.98,1.02,.98,q];b.khung(T.hat,[...O.cham,64,64],x,y,4.8*n,{mau:[.55,.66,.74],mo:.55*q,cong:1});
+  function trang_(do_=1){
+    const q=(S.dem||0)*do_;if(q<.02)return;const n=cam.k,x=cam.X(cam.x+250),y=cam.Y(196),r=43*n,m=[.98,1.02,.98,q];b.khung(T.hat,[...O.cham,64,64],x,y,4.8*n,{mau:[.55,.66,.74],mo:.55*q,cong:1});
     for(let i=0;i<26;i++){const a=i/26*Math.PI*2,c=(i+1)/26*Math.PI*2,m0=[...m.slice(0,3),0],e=(g,u)=>[x+Math.cos(g)*r*u,y+Math.sin(g)*r*u],[ax,ay]=e(a,.86),[cx,cy]=e(c,.86),[fx,fy]=e(c,1.10),[gx,gy]=e(a,1.10);b.tu(R.trang,60,60,68,68,x,y,ax,ay,cx,cy,x,y,m,m,0,0,0,0);b.tu4(R.trang,60,60,68,60,68,68,60,68,[ax,ay],[gx,gy],[fx,fy],[cx,cy],m,m0,0);}
     for(const [dx,dy,c,mo] of [[-.34,-.22,.95,.30],[.18,-.40,.62,.24],[-.02,.12,1.05,.26],[.38,.20,.70,.22],[-.42,.34,.5,.20],[.10,.52,.55,.20]])b.khung(T.hat,[...O.cham,64,64],x+dx*r,y+dy*r,c*n,{mau:[.42,.52,.60],mo:mo*q,cong:0});
   }
@@ -115,7 +116,7 @@ export function taoCanh(canvas,anhTai){
     const g=w.gioTai(w.h.x,w.h.y+50);S.gioX=tron(S.gioX||0,g.x+18,Math.min(1,dt*3));sac(w);giot(w,dt);hat.buoc(dt,w.gioTai);
     b.lenh=b.hinh=0;const x0=cam.x,y0=cam.y;
     const guong=w.noi==='nui'&&cam.x-W/2/cam.k<-1600&&cam.y-H/2/cam.k<0;
-    if(guong){const k=cam.k,sw=W>>1,sh=H>>1;soi.co(sw,sh);gl.bindFramebuffer(gl.FRAMEBUFFER,soi.f);gl.viewport(0,0,sw,sh);cam.W=sw;cam.H=sh;cam.k=k/2;nen(sw,sh);b.batDau(sw,sh);lop(bay.giua,.72);b.xa();suongDai(.72,40,150,.5);b.batDau(sw,sh);trang_();b.xa();choi(w,true);cam.W=W;cam.H=H;cam.k=k;}
+    if(guong){const k=cam.k,sw=W>>1,sh=H>>1;soi.co(sw,sh);gl.bindFramebuffer(gl.FRAMEBUFFER,soi.f);gl.viewport(0,0,sw,sh);cam.W=sw;cam.H=sh;cam.k=k/2;nen(sw,sh);b.batDau(sw,sh);trang_();lop(bay.giua,.72);b.xa();suongDai(.72,40,150,.5);b.batDau(sw,sh);trang_(.38);b.xa();b.khi(S.sac.vien.map(v=>v*(1-.85*(S.dem||0))),S.sac.suong);choi(w,true);cam.W=W;cam.H=H;cam.k=k;}
     chinh.co(W,H);gl.bindFramebuffer(gl.FRAMEBUFFER,chinh.f);gl.viewport(0,0,W,H);
     if(w.noi==='nui'){
       nen(W,H);b.khi(S.sac.vien,S.sac.suong);b.batDau(W,H);rongXa(w,c=>1-muot(.80,.94,c));b.xa();
@@ -128,7 +129,7 @@ export function taoCanh(canvas,anhTai){
       b.batDau(W,H);hat.ve(b,T.hat,cam,2);b.xa();
       if(cam.y<1000)suongDai(1.0,cam.x>1500&&cam.x<4000?150:30,120,cam.x>1100&&cam.x<4200?.40:.22,null,.55,S.gioX/600);
       if(cam.y>1350&&cam.y<2400)suongDai(1.0,1250,170,.7,null,1,S.gioX/600);if(cam.y>2900)suongDai(1.05,3130,130,.92,S.sac.suong.map(v=>v*.93),1);
-      b.batDau(W,H);S.nhinXa=toi(S.nhinXa||0,S.vong?1:0,(S.dt||0)*1.6);lop(bay.tien,1.3,1,1-S.nhinXa); // nhìn ra xa thì không để cành lá trước mắt che mấtb.xa();
+      b.batDau(W,H);S.nhinXa=toi(S.nhinXa||0,S.vong?1:yen(w)?0:.72,(S.dt||0)*1.6);lop(bay.tien,1.3,1,1-S.nhinXa);b.xa(); // nhìn ra xa hay đang giao chiến thì không để cành lá trước mắt che mất
     }else if(w.noi==='lung-rong')veLung(S,w,{nen,suongDai});else veRoi(S,w,{nen,suongDai});
     if(o.them){b.batDau(W,H);o.them(S);b.xa();}
     // hậu kỳ

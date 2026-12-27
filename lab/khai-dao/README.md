@@ -36,4 +36,4 @@ Trên màn hình cảm ứng có nút tương ứng. Trong **Thiết đặt** c�
 
 ## Hồ sơ
 
-[01 Mục tiêu](docs/01_MUC_TIEU.md) · [02 Kiến trúc](docs/02_KIEN_TRUC.md) · [03 Kế hoạch](docs/03_KE_HOACH.md) · [04 Tiến độ](docs/04_TIEN_DO.md) · [05 Kiểm thử và phản biện](docs/05_KIEM_THU.md) · [06 Đã loại](docs/06_DA_LOAI.md) · [07 Khôi phục phiên](docs/07_KHOI_PHUC.md) · [Báo cáo so với Kính Đầm](docs/08_BAO_CAO.md) · [09 Đường về trò chơi chính](docs/09_DUONG_VE.md) · [Nghiên cứu](docs/nghien-cuu/) · [Ảnh](bang-chung/)
+[01 Mục tiêu](docs/01_MUC_TIEU.md) · [02 Kiến trúc](docs/02_KIEN_TRUC.md) · [03 Kế hoạch](docs/03_KE_HOACH.md) · [04 Tiến độ](docs/04_TIEN_DO.md) · [05 Kiểm thử và phản biện](docs/05_KIEM_THU.md) · [06 Đã loại](docs/06_DA_LOAI.md) · [07 Khôi phục phiên](docs/07_KHOI_PHUC.md) · [Báo cáo so với Kính Đầm](docs/08_BAO_CAO.md) · [09 Đường về trò chơi chính](docs/09_DUONG_VE.md) · [Nghiên cứu](docs/nghien-cuu/) · [Phản biện, nguyên văn](docs/phan-bien/) · [Ảnh](bang-chung/)

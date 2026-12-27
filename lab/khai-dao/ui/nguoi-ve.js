@@ -34,7 +34,7 @@ export function khungNguoi(h,t,S){
   }
   if(!h.dat){ // bật: đạp thẳng chân sau; tới đỉnh: hai chân co; rơi: chân trước dò đất; rơi lâu: dang tay
     if(h.vach)return {k:'n2c',xoay:-.25,dx:4,lat:true};
-    if(Math.abs(h.vx)<70&&h.vy<-60&&h.vy>-1000)return {k:'nhun',xoay:.02*Math.sin(t*9),dan:1.05,dy:2}; // nhảy tại chỗ thì rơi hai chân, không rơi trong dáng chạy
+    if(!S.roiDai&&Math.abs(h.vx)<70&&h.vy<-60&&h.vy>-1000)return {k:'dung',xoay:.03*Math.sin(t*7),dan:1.05,dy:2}; // nhảy tại chỗ thì buông người rơi thẳng, không rơi trong dáng chạy
     if(h.vy>330)return {k:'chay6',xoay:-.16,dy:3,dan:1.03};if(h.vy>-60)return {k:'chay7',xoay:-.05+.0002*h.vy,dy:2};
     return h.vy<-1000?{k:'troi',dy:2}:{k:'chay0',xoay:.04+.06*muot(-500,-1000,h.vy),dy:3,dan:1.02+.02*muot(-500,-1000,h.vy)};}
   if(h.nhun>0&&h.tt!=='danh'){const q=h.nhun/.17;if(h.nhunNang)return {k:'quy',dan:.98-.06*Math.sin(Math.PI*q)};if(v<40)return {k:'dung',dan:1-.11*Math.sin(Math.PI*q)};if(v<140)return {k:'nhun',dan:1-.07*q};}
@@ -86,7 +86,7 @@ export function veVat(S,w,truoc){
 }
 // Vệt kiếm gọi từ sự kiện
 export function vetKiem(S,e){
-  const c=mauY(e.yt),m=e.mat,o={0:{x:12,y:58,xoay:.12,co:150,dan:.86},1:{x:44,y:54,xoay:0,co:160,dam:true},2:{x:12,y:62,xoay:.55,co:166,dan:1},3:{x:12,y:68,xoay:.2,co:204,dan:.88}}[e.cap];
+  const c=mauY(e.yt),m=e.mat,o={0:{x:12,y:58,xoay:.12,co:150,dan:.86},1:{x:44,y:54,xoay:0,co:160,dam:true},2:{x:12,y:62,xoay:.55,co:166,dan:1},3:{x:2,y:78,xoay:.2,co:168,dan:.92}}[e.cap];
   S.bayT.push({t:0,song:e.cap===3?.30:.20,x:e.x+o.x*m,y:e.y+o.y,m,c,...{xoay:o.xoay,co:o.co,dan:o.dan||1,dam:o.dam},trung:e.trung});
 }
 export function veVetKiem(S,dt){

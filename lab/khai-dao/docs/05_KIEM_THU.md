@@ -70,7 +70,18 @@ Dòng cuối là cố ý: người đã mạnh lên thì được phép thô b�
 | Mã, lưu, hiệu năng | Ghi hỏng mà không báo. Bản lưu hỏng hay mới hơn bị đè. Hai thẻ đè nhau. Dán mã rỗng xóa hành trình. Tay cầm kẹt trong bảng | Viết lại phần lưu (hồ sơ 02, mục Lưu). Tay cầm mở, đóng, chọn được trong mọi bảng. Mỗi ca có bài kiểm |
 | Nhất quán, kế thừa | Tài liệu nói quá về việc cắm thêm thử thách. Chưa có đường về trò chơi chính. Chưa nói rõ nguồn đầu rồng. Có câu nghe như phán người chơi "hiểu ra" | Khát vọng và chuyện kể dời vào mô-đun, có bài kiểm bằng thử thách giả. Viết hồ sơ 09. Ghi nguồn ở README, 02 và ASSET_LICENSES. Bỏ câu ấy |
 
-@VONGHAI@
+### Vòng hai: hai người mới, cả hai kết luận chưa đạt
+
+| Mặt | Điều nghiêm trọng họ tìm ra | Đã xử lý |
+|---|---|---|
+| Mã, lưu, luật | Khép ngày đúng lúc máy không ghi được thì mất cả ngày chơi mà không báo (P0). Hai thẻ mở lúc chưa có bản lưu, thẻ bỏ không đè mất hành trình thật (P0). Sói thua chuỗi "nhảy rồi chém nặng" 95–100%. Vân Đài tới được khi chưa ngự kiếm. Tự hạ độ nét không chạy trên màn lớn. Nút B đóng bảng rồi thành né | Ghi hỏng thì ở lại và đưa mã sao lưu. Thẻ mở lúc kho trống cũng phải so trước khi ghi. Sói nhớ lối vừa dùng, đánh liền nhiều đòn thì hụt hơi. Vân Đài dời lên cao, dò lại 107.000 lượt không lượt nào tới. Tách riêng phần chọn độ nét và viết bài kiểm. Bảng nuốt nút vừa đóng nó |
+| Hình ảnh, trải nghiệm | Tiếp đất hiện sai dáng, nón dựng ngược (P0). Vọng để chữ đè đầu rồng, chấm chỉ vào mây (P0). Chữ đè rồng ở Mỏm Vọng. Sói bị đỡ gãy trông vẫn oai. Vệt chém rời lưỡi. Thân rồng còn vết cắt. Lưng rồng chỉ thấy lướt, chân lơ lửng. Bụi nước che người lúc đột phá. Đá đối xứng giả. Cô Ảnh kém bản cũ | Dựng lại dáng rơi và tiếp đất. Vọng có khung riêng cho từng kẻ. Câu chữ đợi rồng đi hết. Sói gục đầu, khuỵu chân. Mép thân rồng không gấp chồng. Gió mạnh dần trên lưng rồng, máy quay giữ lưng rồng. Nước rẽ quanh người. Mép đá bất đối xứng. Trời tối dần, trăng chỉ có trong nước |
+
+**Kiểm lại hình ảnh, lần thứ nhất:** 8 trên 11 mục đạt, hết P0, vẫn chưa đạt. Còn ba chỗ: bóng báo đòn của Cô Ảnh chìm trong nước đêm (tương phản đo được chỉ 1,03 tới 1,08), vết cắt trên thân rồng ở 42,5, 351,5 và 354 giây, vệt chém rời lưỡi. Thêm một lỗ hổng: mở Vọng đúng lúc rồng đang tới thì khung vẫn vỡ.
+
+@LANBON@
+
+Nguyên văn các báo cáo ở [phan-bien/](phan-bien/). Người phản biện là tác tử AI làm việc độc lập, **không phải người chơi**.
 
 ## 6. Chưa kiểm chứng được
 

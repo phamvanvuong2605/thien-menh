@@ -49,11 +49,11 @@ export function veLung(S,w,{nen,suongDai}){
 }
 export function veRoi(S,w,{nen,suongDai}){
   const {b,T,R,cam}=S,s=w.thach['lung-rong'],h=w.h,n=cam.k,W=cam.W,H=cam.H,t=S.t,y=cam.y;
-  cam.y=4600-s.t*240;const x=cam.x;cam.x=1000+x*.3;S.sac.anh=S.sac.anh;nen(W,H);cam.x=x;cam.y=y;const p=s.t*760;
+  S.roiDai=true;cam.y=4600-s.t*240;const x=cam.x;cam.x=1000+x*.3;S.sac.anh=S.sac.anh;nen(W,H);cam.x=x;cam.y=y;const p=s.t*760;
   for(const [q,d,m] of [[.5,300,.42],[.8,240,.46]])suongDai(q,(y+((p*q*1.3)%1500)-750)/q*q,d,m,S.sac.suong.map(v=>v*.9),0,0);
   b.khi(S.sac.vien,S.sac.suong);b.batDau(W,H);
   for(let i=0;i<3;i++)S.hat.them({loai:'vet',x:x+(S.hat.r()*2-1)*W/n*.55,y:y-H/n*.6,co:150+S.hat.r()*260,song:.55,vy:1500,xoay:Math.PI/2,mau:[1,.98,.94],mo:.16+.2*S.hat.r(),dan:.35});
   S.hat.ve(b,T.hat,cam,2);
-  if(s.kiem){const kx=cam.X(s.kiem.x),ky=cam.Y(h.y+s.kiem.y),q=Math.min(1,s.kiem.bat/.62);b.khung(T.hat,[...O.cham,64,64],kx,ky,(1.2+q*1.8)*n,{mau:[1,.94,.74],mo:.10+.4*q,cong:1});veKiemCam(b,R,cam,kx+Math.sin(.45*Math.sin(t*2.1))*54*n,ky-54*n,Math.PI/2+.45*Math.sin(t*2.1),1.25,S.sac.anh.map(v=>v*1.1),0,1);}
-  veNguoi(S,w,false);S.hat.ve(b,T.hat,cam,1);b.xa();suongDai(1.1,(y+((p*1.6)%1700)-850),170,.34,S.sac.suong.map(v=>v*.92),0,0);
+  if(s.kiem){const kx=cam.X(s.kiem.x),ky=cam.Y(h.y+s.kiem.y),q=Math.min(1,s.kiem.bat/.62);b.khung(T.hat,[...O.cham,64,64],kx,ky,(1.1+q*1.1)*n,{mau:[1,.80,.46],mo:.08+.20*q,cong:1});veKiemCam(b,R,cam,kx+Math.sin(.45*Math.sin(t*2.1))*54*n,ky-54*n,Math.PI/2+.45*Math.sin(t*2.1),1.25,S.sac.anh.map(v=>v*1.1),0,1);}
+  veNguoi(S,w,false);S.roiDai=false;S.hat.ve(b,T.hat,cam,1);b.xa();suongDai(1.1,(y+((p*1.6)%1700)-850),170,.34,S.sac.suong.map(v=>v*.92),0,0);
 }
