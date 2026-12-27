@@ -1,5 +1,11 @@
 # Lịch sử cập nhật
 
+## Chưa phát hành · Dòng ngày
+
+- Ghi việc bằng câu tiếng Việt thường, nhiều dòng một lần: ngày, giờ, thời lượng, hạn, lịch lặp. Việc không nói lịch là việc một lần, không còn mặc định lặp hằng ngày.
+- Trang Hôm nay tự xếp theo giờ hiện tại, chỉ ra việc nên làm bây giờ, bắt đầu và xong bằng một chạm, gỡ quá tải, giữ việc sót chờ quyết định.
+- Bản lưu có thêm trường tùy chọn `dongNgay`. Mã cũ vẫn đọc được. Danh sách và biểu mẫu đầy đủ vẫn giữ nguyên.
+
 ## 0.4.1 · Lấy kiếm chứng đạo
 
 - Tách cấu hình Kiếm đạo và giữ cấu hình chung khi đổi chủ tu.

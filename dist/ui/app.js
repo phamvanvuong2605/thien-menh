@@ -938,7 +938,7 @@ document.addEventListener('click',async event=>{
       const to=button.dataset.to;
       return moveTasks([{id,to:to==='today'?today():to==='tomorrow'?shiftDay(today(),1):to}]);
     }
-    case 'day-move-all': return moveTasks(shelves(state).left.map(t=>({id:t.id,to:today()})));
+    case 'day-move-all': return moveTasks(shelves(state).left.filter(t=>itemOf(state,t.id)?.at==null).map(t=>({id:t.id,to:today()})));
     case 'day-relief': {
       const option=reliefs(state,planDay(state)).find(o=>o.type==='move');
       return option&&moveTasks(option.moves);

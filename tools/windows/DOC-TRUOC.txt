@@ -1,0 +1,14 @@
+THIÊN MỆNH · BẢN DÒNG NGÀY (nhánh assessment/claude-01)
+
+1. Giải nén cả thư mục ra ổ đĩa (đừng mở thẳng trong tệp nén).
+2. Bấm đúp Mo-Thien-Menh.cmd. Trình duyệt mở http://localhost:4427
+   Nếu Windows hỏi vì tệp tải từ mạng: chọn More info, rồi Run anyway.
+3. Tạo nhân vật, rồi ghi thử vào ô "Hôm nay làm gì?", mỗi dòng một việc:
+     Họp nhóm 9h
+     Nộp báo cáo trước 17h
+     Viết đề xuất 2 tiếng
+     Mai đi khám răng 8h
+
+Bản này dùng địa chỉ riêng nên không đụng tới bản Thiên Mệnh bạn đang chơi.
+Muốn dùng tiến trình cũ: ở bản cũ vào Cài đặt, Xuất bản sao; ở bản này vào Cài đặt, Nhập bản sao.
+Dữ liệu chỉ nằm trong trình duyệt trên máy này.

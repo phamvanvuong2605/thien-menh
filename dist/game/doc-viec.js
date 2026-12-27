@@ -81,6 +81,9 @@ export function parseLine(source,now=new Date()){
       return (cue??'')+h+'h'+(spaced?', '+m+' phút':m.padStart(2,'0'));
     });
 
+  // "7 rưỡi tối", "lúc 7 rưỡi" là 7:30.
+  text=text.replace(rx(new RegExp('(?<![\\p{L}\\p{N}.,])(\\d{1,2})\\s+rưỡi'+END,'giu')),'$1h30');
+
   if(/(?:^!|!{1,3}$)/u.test(text)){out.priority='Cao';text=text.replace(/^!+\s*|\s*!+$/gu,'');}
   if(take('\\((?:gấp|quan trọng)\\)|[,.]\\s*(?:gấp|quan trọng)$|'+START+'ưu tiên cao'+END))out.priority='Cao';
 
@@ -109,7 +112,7 @@ export function parseLine(source,now=new Date()){
   const recurs=out.period!=='once';
 
   // ---- Hạn: "trước 17h", "hạn thứ 6", "chậm nhất 17h mai" ----
-  const DATE='(?:(hôm nay|nay)|(ngày kia|ngày mốt|mốt)|(ngày mai|mai)|'+WEEKDAY+'(\\s+tuần (?:sau|tới))?|(?:ngày\\s+)?(\\d{1,2})[/.](\\d{1,2})(?:[/.](\\d{4}))?)';
+  const DATE='(?:(hôm nay|nay)|(ngày kia|ngày mốt|mốt)|(ngày mai|mai)|'+WEEKDAY+'(\\s+tuần (?:sau|tới)|\\s+(?:tuần )?này)?|(?:ngày\\s+)?(\\d{1,2})[/.](\\d{1,2})(?:[/.](\\d{4}))?)';
   function resolveDate(m,offset=1){
     const [today_,after,tomorrow,w1,w2,w3,next,dd,mm,yyyy]=m.slice(offset,offset+10);
     if(today_)return day;
@@ -125,11 +128,21 @@ export function parseLine(source,now=new Date()){
     }
     const target=weekdayOf([null,word(w1),w2,w3]);
     const ahead=(target-now.getDay()+7)%7||7;
-    if(!next)return shiftDay(day,ahead);
+    if(!next||/này|nay/iu.test(next))return shiftDay(day,ahead);
     const monday=shiftDay(day,(8-now.getDay())%7||7);
     return shiftDay(monday,(target+6)%7);
   }
   const DUE='(?:trước|hạn chót|hạn|deadline|chậm nhất|muộn nhất)(?:\\s+(?:là|lúc|vào|ngày))?\\s*:?\\s*';
+  const takeUntil=()=>{
+    const m=rx(new RegExp('(?<=[\\p{L}\\u0002]\\s)(?:đến|tới)\\s+'+HOUR+PART+END,'iu')).exec(text);
+    if(!m||rx(new RegExp('(?:từ|tuần|\\d(?:h|giờ)?\\d*)\\s*$','iu')).test(text.slice(0,m.index)))return false;
+    const [h,minute]=hourMinute(m[1],m[2]),spoken=word(m[3]);
+    let hour=parsePart(h,spoken);
+    if(!spoken&&hour>=1&&hour<=6&&!m[1].startsWith('0'))hour+=12;
+    if(!okClock(hour,minute))return false;
+    out.due=day;out.by=clockOf(hour,minute);cut(m);
+    return true;
+  };
   const dueClock=rx(new RegExp(START+DUE+HOUR+PART+'(?:\\s*,?\\s*'+DATE+')?'+END,'iu')).exec(text);
   if(dueClock){
     const [h,m]=hourMinute(dueClock[1],dueClock[2]),part=word(dueClock[3]);
@@ -137,6 +150,8 @@ export function parseLine(source,now=new Date()){
     let hour=parsePart(h,part);
     if(!part&&hour>=1&&hour<=6&&!dueClock[1].startsWith('0'))hour+=12;
     if(okClock(hour,m)&&date){out.due=date;out.by=clockOf(hour,m);cut(dueClock);}
+  }else if(out.at===null&&takeUntil()){
+    // "làm báo cáo đến 5h" là phải xong trước 17:00.
   }else{
     const dueDay=rx(new RegExp(START+DUE+DATE+END,'iu')).exec(text);
     const value=dueDay&&resolveDate(dueDay);
@@ -154,9 +169,18 @@ export function parseLine(source,now=new Date()){
     const p2=word(range[6]),p1=word(range[3])??(h1<=h2||h1===12?p2:undefined);
     let a=parsePart(h1,p1),b=parsePart(h2,p2);
     if(!p1&&!p2&&a>=1&&a<=5&&!range[1].startsWith('0')&&a<b&&b<=11){a+=12;b+=12;}
-    if(!p2&&b<a&&b+12<=23)b+=12;
-    const start=clockOf(a,m1),end=clockOf(b,m2);
+    if(!p2&&b<a&&b+12<=23&&b+12>a)b+=12;
+    const start=clockOf(a,m1);
+    let end=clockOf(b,m2);
+    if(end<start&&a>=18&&b<=11)end+=1440; // ca đêm qua nửa đêm
     if(okClock(a,m1)&&okClock(b,m2)&&end>start){out.at=start;out.minutes=end-start;cut(range);}
+  }
+  // ---- "sau 30 phút", "sau 2 tiếng": tính từ lúc ghi ----
+  const later=rx(new RegExp(START+'sau\\s+(\\d{1,3})\\s*(phút|p|tiếng)(?:\\s+nữa)?'+END,'iu')).exec(text)??
+    rx(new RegExp(START+'(\\d{1,3})\\s*(phút|p|tiếng)\\s+nữa'+END,'iu')).exec(text);
+  if(later){
+    const target=Math.ceil((minuteNow+Number(later[1])*(word(later[2])==='tiếng'||lower(later[2])==='tieng'?60:1))/5)*5;
+    if(target<1440){out.from=target;cut(later);}
   }
   // ---- Thời lượng nói rõ ----
   if(!out.minutes)for(const [pattern,read] of LENGTHS){
@@ -174,14 +198,17 @@ export function parseLine(source,now=new Date()){
     return !rx(/(?:chị|anh|cô|em|bạn|bà|bé|hoa|ban|sáng|sớm)\s*$/iu).test(text.slice(0,at))||rx(/(?:sáng|sớm)\s*$/iu).test(text.slice(0,at));
   };
   let part=anchor;
-  const partDay=take(START+'(sáng|trưa|chiều|tối|đêm)\\s+(nay|mai|mốt)(?!\\s+\\p{Lu})'+END,plain?'iu':'u')??
+  // "tối thứ 6", "chiều 4h": buổi đi kèm ngày hoặc giờ ngay sau nó.
+  const lead=take(START+'(?:buổi\\s+)?(sáng|trưa|chiều|tối|đêm)(?=\\s+(?:'+WEEKDAY+'|\\d{1,2}\\s*(?:h|giờ|:|g\\d)))');
+  if(lead&&!part)part=word(lead[1]);
+  const partDay=lead?null:take(START+'(sáng|trưa|chiều|tối|đêm)\\s+(nay|mai|mốt)(?!\\s+\\p{Lu})'+END,plain?'iu':'u')??
     take('^(Sáng|Trưa|Chiều|Tối|Đêm)\\s+(nay|mai|mốt)'+END,'u');
   if(partDay&&!recurs){
     part=word(partDay[1]);out.day=shiftDay(day,{nay:0,mai:1,'mốt':2,mot:2}[lower(partDay[2])]);says.day=true;
   }else if(!recurs){
     const dates=rx(new RegExp('(?:^|(?<=[\\s,;(]))(?:vào\\s+|hôm\\s+)?'+DATE+'(?=$|[\\s,;.)])','giu'));
     for(const m of text.matchAll(dates)){
-      if(!notName(m))continue;
+      if(!notName(m)||/^\s*nay$/iu.test(m[0])&&rx(/(?:năm|tháng|tuần|xưa|lâu|đến|tới)\s*$/iu).test(text.slice(0,m.index)))continue;
       // Ngày viết bằng số phải đứng cuối câu hoặc trước một mốc giờ, để "đọc 1/2 quyển" không thành ngày 1/2.
       const after=text.slice(m.index+m[0].length).trim();
       if(m[8]&&!/ngày|hôm/iu.test(m[0])&&!m[10]&&after&&!/^[\u0002,;.\d]|^(?:lúc|vào)/iu.test(after))continue;
@@ -189,6 +216,12 @@ export function parseLine(source,now=new Date()){
       if(!value)continue;
       out.day=value;says.day=true;cut(m);
       break;
+    }
+    if(!says.day){
+      const dated=rx(new RegExp('(?<!\\d\\s*)'+START+'(?:vào\\s+)?ngày\\s+(\\d{1,2})'+END+'(?!\\s*[/.,-]\\s*\\d)','iu')).exec(text),n=Number(dated?.[1]);
+      if(n>=1&&n<=31){
+        for(let i=0;i<62;i++)if(Number(shiftDay(day,i).slice(8))===n){out.day=shiftDay(day,i);says.day=true;cut(dated);break;}
+      }else if(take(START+'(?:trong\\s+)?tuần (?:sau|tới)'+END)){out.day=shiftDay(day,(8-now.getDay())%7||7);says.day=true;}
     }
     if(!says.day&&take(START+'cuối tuần(?: này)?$')){out.day=shiftDay(day,(6-now.getDay()+7)%7);says.day=true;}
   }
@@ -203,7 +236,7 @@ export function parseLine(source,now=new Date()){
     }
   }
   if(out.at===null&&out.from===null){
-    const m=rx(new RegExp('(?<![\\p{L}\\p{N}.,/])((?:lúc|vào|hẹn|từ)\\s+)?((?:tầm|khoảng|trong|suốt)\\s+)?'+HOUR+PART+END,'iu')).exec(text);
+    const m=rx(new RegExp('(?<![\\p{L}\\p{N}.,/])((?:lúc|vào|hẹn|từ|đến)\\s+)?((?:tầm|khoảng|trong|suốt)\\s+)?'+HOUR+PART+END,'iu')).exec(text);
     if(m){
       const cue=Boolean(m[1]),within=/trong|suốt/iu.test(m[2]??''),spoken=word(m[5]);
       const [h,minute]=hourMinute(m[3],m[4]);
@@ -211,11 +244,12 @@ export function parseLine(source,now=new Date()){
       const small=h>=1&&h<=4&&!m[3].startsWith('0')&&!colon&&!spoken&&!part&&!cue&&!out.minutes;
       const length=h*60+minute;
       const asLength=within&&!out.minutes||small&&!MEETING_TEST(text,rx);
-      let hour=parsePart(h,spoken??part);
-      if(!spoken&&!part&&!m[3].startsWith('0')&&!colon&&hour<=4&&hour>=1)hour+=12;
+      const waking=rx(new RegExp(START+'(?:dậy|thức dậy)'+END,'iu')).test(text);
+      let hour=parsePart(h,spoken??(part||(waking?'sáng':undefined)));
+      if(!waking&&!spoken&&!part&&!m[3].startsWith('0')&&!colon&&hour<=4&&hour>=1)hour+=12;
       const early=clockOf(hour,minute);
       // Gõ "gọi mẹ 8h" lúc ba giờ chiều nghĩa là tám giờ tối.
-      if(!spoken&&!part&&!recurs&&!colon&&!m[3].startsWith('0')&&out.day===day&&hour>=5&&hour<=11&&early+60<minuteNow&&early+720>minuteNow)hour+=12;
+      if(!waking&&!spoken&&!part&&!recurs&&!colon&&!m[3].startsWith('0')&&out.day===day&&hour>=5&&hour<=11&&early+60<minuteNow&&early+720>minuteNow)hour+=12;
       if(okClock(hour,minute)){
         const clock=clockOf(hour,minute);
         if(asLength){

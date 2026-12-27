@@ -100,6 +100,32 @@ test('Sửa bằng câu giữ tiến trình, giữ ngày Để ngỏ; dời và 
   assert.equal(s.dongNgay.items[task].at,510);
   assert.throws(()=>act(write('Nộp thuế hạn 29/12'),{type:'dayMove',moves:[{id:'n'+serial,to:'2026-12-30'}]},at(8)),/hạn sớm hơn/);
 });
+test('Hạn đã trôi qua: việc vẫn có chỗ sớm nhất, vẫn dời được, không kẹt lại ở ngày cũ',()=>{
+  let s=write('Nộp hồ sơ 60p trước 16h');
+  const task=who(s,'Nộp hồ sơ'),plan=planDay(s,at(17));
+  assert.deepEqual(shape(s,plan),['17:00–18:00 Nộp hồ sơ']);
+  assert.match(nextStep(s,plan).why,/Đã qua hạn 16:00/);
+  assert.deepEqual(shelves(s,at(9,0,29)).left.map(t=>t.id),[task]);
+  s=act(s,{type:'dayMove',moves:[{id:task,to:'2026-12-29'}]},at(9,0,29));
+  assert.equal(planDay(s,at(9,0,29)).blocks[0].id,task);
+  // Sửa hạn sớm hơn ở biểu mẫu đầy đủ thì ngày làm đi theo hạn.
+  let x=write('Viết bài ngày 30');
+  const id=x.tasks[0].id;
+  x=act(x,{type:'edit',id,data:{...x.tasks[0],due:'2026-12-29'}},at(9));
+  assert.equal(x.dongNgay.items[id].day,'2026-12-29');
+});
+test('Tới giờ khép ngày: một chạm để việc còn lại sang mai, việc lặp lại không bị đụng',()=>{
+  let s=write('Mua sữa\nSửa xe 40p\nĐọc sách 30p mỗi tối');
+  const [option]=reliefs(s,planDay(s,at(22,30)),at(22,30));
+  assert.equal(option.moves.length,2);
+  s=act(s,{type:'dayMove',moves:option.moves},at(22,30));
+  assert.equal(shelves(s,at(22,30)).ahead.length,2);
+});
+test('Phiên đo của hôm qua không làm lệch ngày mới',()=>{
+  let s=write('Viết 40p');
+  s=act(s,{type:'dayStart',id:who(s,'Viết'),client:'tab'},at(21));
+  assert.equal(planDay(s,at(7,0,29)).running,null);
+});
 test('Việc sót từ hôm trước chờ người chơi quyết, không tự dồn vào hôm nay',()=>{
   const s=write('Mua sữa\nTập 20p mỗi ngày',at(8,10,27));
   assert.deepEqual(shelves(s,at(8)).left.map(t=>t.title),['Mua sữa']);

@@ -24,7 +24,8 @@ export function plannedDay(s,t,now){
   const item=itemOf(s,t.id);
   let day=item?item.day:t.start||(t.created===now?now:'');
   if(t.start&&day&&t.start>day)day=t.start;
-  if(t.due&&(day>t.due||!day&&t.due<=now))day=t.due;
+  // Hạn còn phía trước thì ngày làm không được vượt hạn; hạn đã qua thì theo ngày người chơi chọn.
+  if(t.due&&(day>t.due&&t.due>now||!day&&t.due<=now))day=t.due;
   return day;
 }
 
@@ -164,11 +165,13 @@ export function planDay(s,d=new Date(),day=today(d)){
     }
     const spent=est.credited?0:spentMinutes(s,t,day,nowMs);
     const dueNow=t.due&&t.due<=day;
-    const limit=dueNow?(t.due<day?start:item?.by??end):recurring(t)&&item?.by!=null?item.by:null;
+    const due=dueNow?(t.due<day?0:item?.by??end):recurring(t)&&item?.by!=null?item.by:null;
+    // Hạn đã trôi qua không còn là ràng buộc xếp giờ; việc vẫn cần một chỗ, càng sớm càng tốt.
+    const overdue=due!==null&&due<=start&&(t.due<day||item?.by!=null);
     const rank=item?.rank?.day===day?item.rank.n:0;
     jobs.push({id:t.id,index,need:Math.max(STEP,up(est.minutes-spent)),over:!est.guess&&spent>est.minutes,guess:est.guess,spent,
       from:isToday&&item?.from!=null&&item.from>now?item.from:isToday?null:item?.from??null,
-      limit:limit===null||t.due&&t.due<day?null:limit,overdue:Boolean(t.due&&t.due<day),
+      limit:overdue?null:due,overdue,
       rank:running===t.id?-1e9:rank,priority:priorityRank[t.priority]??1});
   });
   fixed.sort((a,b)=>a.start-b.start||a.end-b.end);
@@ -182,7 +185,7 @@ export function planDay(s,d=new Date(),day=today(d)){
   const impossible=result.late.map(job=>({id:job.id,need:job.need,limit:job.limit,have:freeBefore(fixed,start,job.limit)}));
   const free=result.gaps.reduce((n,[a,b])=>n+b-a,0);
   return {day,isToday,now,start,end,blocks,past,jobs:new Map(jobs.map(j=>[j.id,j])),fixed,order:result.order,
-    out:result.out.filter(j=>!impossible.some(row=>row.id===j.id)).map(j=>j.id),impossible,free,gaps:result.gaps,running,
+    out:result.out.filter(j=>!impossible.some(row=>row.id===j.id)).map(j=>j.id),impossible,free,gaps:result.gaps,running:jobs.some(j=>j.id===running)?running:null,
     need:jobs.reduce((n,j)=>n+j.need,0),room:freeBefore(fixed,start,Math.max(start,end)),pace};
 }
 
@@ -203,7 +206,7 @@ export function nextStep(s,plan){
   const upcoming=plan.fixed.find(b=>b.start>=first.end),latest=row.limit===null?null:latestStart(row.need,row.limit,plan.fixed,start);
   let why='Việc đầu tiên trong thứ tự bạn ghi.';
   if(row.rank<0)why='Bạn chọn làm việc này trước.';
-  else if(row.overdue)why='Đã qua hạn '+Number(t.due.slice(8))+'/'+Number(t.due.slice(5,7))+'.';
+  else if(row.overdue)why='Đã qua hạn '+(t.due&&t.due<plan.day?Number(t.due.slice(8))+'/'+Number(t.due.slice(5,7)):clockLabel(itemOf(s,t.id).by))+'.';
   else if(row.limit!==null&&latest!==null)why='Cần xong trước '+clockLabel(row.limit)+'. Muộn nhất '+clockLabel(latest)+' phải bắt tay vào.';
   else if(t.priority==='Cao')why='Bạn đánh dấu việc này là gấp.';
   else if(first.part)why='Làm phần đầu '+spanLabel(first.end-first.start)+', phần còn lại sau '+titleOf(s,upcoming?.id)+'.';
@@ -236,6 +239,12 @@ export function roomyDay(s,t,d,after=today(d)){
 }
 export function reliefs(s,plan,d=new Date()){
   if(!plan.isToday||clean(plan))return [];
+  // Tới giờ khép ngày thì không gỡ từng việc nữa: để mọi việc một lần còn lại sang mai.
+  if(plan.end<=plan.start){
+    const to=shiftDay(plan.day,1);
+    const moves=plan.out.filter(id=>s.tasks.find(t=>t.id===id).period==='once'&&id!==plan.running).map(id=>({id,to}));
+    return moves.length?[{type:'move',moves,left:0,closing:true}]:[];
+  }
   const options=[],troubles=plan.out.length+plan.impossible.length;
   const size=p=>p.out.length+p.impossible.length;
   const movable=plan.order.filter(j=>{
@@ -347,6 +356,10 @@ export function prune(s){
   const ids=new Set(s.tasks.map(t=>t.id));
   for(const id of Object.keys(s.dongNgay.items))if(!ids.has(id))delete s.dongNgay.items[id];
 }
+export function keepWithinDue(s,id){
+  const item=itemOf(s,id),due=s.tasks.find(t=>t.id===id)?.due;
+  if(item?.day&&due&&item.day>due)item.day=due;
+}
 // run(state, action) là bộ máy chung của game, để phần thưởng và liên kết mục tiêu giữ một luật duy nhất.
 export function applyDay(original,action,d,id,run){
   const s=structuredClone(original),day=today(d);
@@ -388,7 +401,8 @@ export function applyDay(original,action,d,id,run){
         title=t.title;
         if(t.period!=='once')throw Error('Việc lặp lại chỉ có thể bỏ qua một buổi hoặc sửa lịch.');
         if(move.to!==''&&!validDay(move.to))throw Error('Chọn một ngày hợp lệ.');
-        if(move.to&&t.due&&move.to>t.due&&t.due>=day)throw Error(t.title+' có hạn sớm hơn ngày này. Sửa hạn trước khi dời.');
+        const over=t.due<day||t.due===day&&itemOf(s,t.id)?.by!=null&&itemOf(s,t.id).by<=minuteOf(d);
+        if(move.to&&t.due&&move.to>t.due&&!over&&!(t.due===day&&minuteOf(d)>=dayEnd(s,day)))throw Error(t.title+' có hạn sớm hơn ngày này. Sửa hạn trước khi dời.');
         book();
         put(s,t,move.to);
         const item=s.dongNgay.items[t.id];

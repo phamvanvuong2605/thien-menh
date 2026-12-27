@@ -15,6 +15,17 @@ const cases=[
   ['8 giờ 30 phút họp giao ban','Họp giao ban','2026-12-28','08:30',0],
   ['Làm bài 1h30p','Làm bài','2026-12-28',null,90],
   ['Làm bài 1h 30p','Làm bài','2026-12-28',null,90],
+  ['Trực đêm 22h-6h','Trực đêm','2026-12-28','22:00',480],
+  ['Nhắc mẹ uống thuốc lúc 7 rưỡi tối','Nhắc mẹ uống thuốc','2026-12-28','19:30',0],
+  ['Về quê thứ 7 này','Về quê','2027-01-02',null,0],
+  ['Làm báo cáo đến 5h','Làm báo cáo','2026-12-28',null,0,'2026-12-28','17:00'],
+  ['Trả tiền nhà ngày 5','Trả tiền nhà','2027-01-05',null,0],
+  ['Năm nay học bơi','Năm nay học bơi','2026-12-28',null,0],
+  ['Tối thứ 6 xem phim 2 tiếng','Xem phim','2027-01-01',null,120],
+  ['Chiều 4h đón con','Đón con','2026-12-28','16:00',0],
+  ['Sáng mai 8h họp','Họp','2026-12-29','08:00',0],
+  ['Tuần sau nộp hồ sơ','Nộp hồ sơ','2027-01-04',null,0],
+  ['Dậy 5h','Dậy','2026-12-28','05:00',0],
   ['Đọc 1h','Đọc','2026-12-28',null,60],
   ['Họp 2h','Họp','2026-12-28','14:00',0],
   ['Nộp báo cáo quý trước 17h','Nộp báo cáo quý','2026-12-28',null,0,'2026-12-28','17:00'],
@@ -54,6 +65,10 @@ test('Viết ngược thành câu rồi đọc lại cho đúng cùng một vi�
     const {alt,...x}=parseLine(line,now),{alt:_,...y}=parseLine(writeLine(x,now),now);
     assert.deepEqual(y,x,line+' → '+writeLine(x,now));
   }
+});
+test('Sau 30 phút, 2 tiếng nữa tính từ lúc ghi',()=>{
+  assert.equal(parseLine('Gọi lại sau 30 phút',now).from,520);
+  assert.equal(parseLine('Tưới cây 2 tiếng nữa',now).from,610);
 });
 test('Chỗ mơ hồ có sẵn cách hiểu thứ hai',()=>{
   assert.deepEqual(parseLine('Họp 2h',now).alt,{at:null,minutes:120});
