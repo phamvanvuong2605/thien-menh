@@ -47,7 +47,9 @@ Bản lưu vẫn chỉ nằm trong `localStorage`, cấu trúc không đổi. Kh
 
 **Lần hỏng khi sửa:** vòng đầu trên `6b8ea8a` làm hai bài bảy ngày treo. Kịch bản tua một phút mỗi 6 ms; một lần ghi qua cửa mới thường mất 1 ms nhưng khi máy bận có lúc lên 75 ms, nên đồng hồ giả tưởng máy đã ngủ. Kịch bản nay chờ lần ghi xong rồi mới tua, tiêu chí chấm giữ nguyên. Ngoài đời ngưỡng ấy là 75 giây.
 
-**Còn lại:** có Web Locks mà IndexedDB không mở được thì chỉ chờ 150 ms trước khi đọc, tức là thu hẹp chứ không đóng khe. Một tab chạy bản cũ của trò chơi mở cùng lúc không đi qua cửa này. Chưa kiểm mất điện thật, Windows, Firefox, Safari.
+**CI đỏ trên `5d9064c`:** hai ca hai tab mới hỏng trên máy chậm. Ca thứ nhất đóng tab một khi nó chưa ghi và chưa báo gì; dựng lại được 2/6 lượt với tab chậm 12 lần, còn khi chờ cả hai tab báo "Đã ghi" thì không lượt nào thiếu. Ca thứ hai ghi 4/4, không mất, chỉ thua ngưỡng số lượt. Nay ca một đòi cả hai tab phải báo đã ghi, ca hai ghi đủ 40 lượt cố định. Trên cửa ghi kiểu cũ cả hai ca vẫn hỏng. Thêm 139 tab mở giữa lúc tab khác ghi dồn, 16.549 lượt: mất 0.
+
+**Còn lại:** có Web Locks mà kho nhận việc xong mà không lưu nổi dấu (đĩa đầy), lại thêm cửa sổ kia chưa kịp thấy bản mới, thì cửa sổ kia vẫn có thể ghi đè; suy ra từ mã, chưa dựng lại được. Có Web Locks mà IndexedDB không mở được thì chỉ chờ 150 ms trước khi đọc, tức là thu hẹp chứ không đóng khe. Một tab chạy bản cũ của trò chơi mở cùng lúc không đi qua cửa này. Chưa kiểm mất điện thật, Windows, Firefox, Safari.
 
 ## C-02 · Đọc hiểu lịch
 Đáp án của G-05 giữ nguyên từng chữ, chỉ gỡ dấu `dang_sai` ở câu đã đạt. Điểm dưới đây là **điểm sau sửa trên đề đã biết**, không phải điểm mù.

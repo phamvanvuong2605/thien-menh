@@ -109,6 +109,8 @@ for(const lock of [true,false])steps.push(async(_,opened)=>{
     if(!lock)Object.defineProperty(Navigator.prototype,'locks',{get:()=>undefined});
     const set=Storage.prototype.setItem;
     Storage.prototype.setItem=function(k,v){if(k==='thien-menh.save'&&window.hold){const t=Date.now()+window.hold;window.hold=0;while(Date.now()<t);}return set.call(this,k,v);};
+    document.addEventListener('DOMContentLoaded',()=>{const box=document.querySelector('#toast');window.said=[];
+      new MutationObserver(()=>{if(box.textContent)window.said.push(box.textContent);}).observe(box,{childList:true,characterData:true,subtree:true});});
   },lock);
   const page=async()=>{const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(U);return p;};
   const list=p=>p.evaluate(()=>JSON.parse(localStorage['thien-menh.save']).tasks.map(t=>t.title).sort().join());
@@ -116,18 +118,19 @@ for(const lock of [true,false])steps.push(async(_,opened)=>{
   const q=await page();await q.waitForSelector('#quick-title');
   await p.fill('#quick-title','Ghi chép');await q.fill('#quick-title','Nộp bài');await p.evaluate(()=>{window.hold=700;});
   const first=p.press('#quick-title','Enter');await new Promise(r=>setTimeout(r,120));await Promise.all([first,q.press('#quick-title','Enter')]);
-  await until(()=>list(q),v=>v.includes('Nộp bài'));await until(()=>list(p),v=>v.includes('Nộp bài'));
+  // Máy chậm thì tab hai có thể ghi trước. Chỉ đóng khi từng tab đã tự báo xong việc của nó.
+  const says=[];for(const [x,title] of [[p,'Ghi chép'],[q,'Nộp bài']])says.push((await until(()=>x.evaluate(()=>window.said),v=>v.some(t=>t.includes(title)),15000)).join(' / '));
   await p.close();await q.close();const fresh=await page();
-  ok('hai tab cùng thêm việc, '+name+': mở lại còn đủ cả hai',await list(fresh)==='Ghi chép,Nộp bài',await list(fresh));
+  ok('hai tab cùng thêm việc, '+name+': cả hai báo đã ghi, mở lại còn đủ cả hai',says[0].includes('Đã ghi Ghi chép')&&says[1].includes('Đã ghi Nộp bài')&&await list(fresh)==='Ghi chép,Nộp bài',await list(fresh)+' « '+says.join(' » « '));
   // Ghi dồn dập qua đúng cửa của giao diện, bản lưu cỡ lớn.
   const other=await page(),hammer=x=>x.evaluate(async()=>{
-    const {saveGate}=await import('/game/khoa-luu.js'),K='thien-menh.save',gate=saveGate({storage:localStorage,locks:navigator.locks,idb:indexedDB});let n=0;
-    for(const end=Date.now()+1500;Date.now()<end;n++)await gate(()=>{const s=JSON.parse(localStorage[K]);s.dem=(s.dem??0)+1;s.dem2='x'.repeat(60000);localStorage[K]=JSON.stringify(s);});
-    return n;
+    const {saveGate}=await import('/game/khoa-luu.js'),K='thien-menh.save',gate=saveGate({storage:localStorage,locks:navigator.locks,idb:indexedDB});let slow=0;
+    for(let i=0;i<20;i++){const t=performance.now();await gate(()=>{const s=JSON.parse(localStorage[K]);s.dem=(s.dem??0)+1;s.dem2='x'.repeat(60000);localStorage[K]=JSON.stringify(s);});slow=Math.max(slow,performance.now()-t);}
+    return Math.round(slow);
   });
-  const wrote=(await Promise.all([fresh,other].map(hammer))).reduce((a,x)=>a+x);await fresh.close();await other.close();
+  const slow=Math.max(...await Promise.all([fresh,other].map(hammer)));await fresh.close();await other.close();
   const last=await page(),kept=await last.evaluate(()=>JSON.parse(localStorage['thien-menh.save']).dem);
-  ok('ghi dồn dập từ hai tab, '+name+': không lượt nào mất',kept===wrote&&wrote>4,kept+'/'+wrote);
+  ok('ghi dồn dập từ hai tab, '+name+': đủ 40 lượt',kept===40,kept+'/40, lượt chậm nhất '+slow+' ms');
 });
 const queue=steps.map((run,i)=>[i+1,run]);
 await Promise.all([1,2,3].map(async()=>{for(let next;next=queue.shift();){
