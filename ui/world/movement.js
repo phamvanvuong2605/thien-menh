@@ -1,10 +1,11 @@
-import {SIZE,SPAWN,SX,SY,props,tileAt,key} from './layout.js';
+import {SIZE,SPAWN,SX,SY,props,tileAt,streamBank,bridge} from './layout.js';
 
 const solid=(x,y)=>['edge','water'].includes(tileAt(x,y));
+const obstacles=props.filter(o=>o.r).map(o=>({x:o.x,y:o.y,r:o.r+.16,rr:(o.r+.16)**2}));
 export function walkable(p) {
   return p && Number.isFinite(p.x) && Number.isFinite(p.y) &&
     [[0,0],[.16,0],[-.16,0],[0,.16],[0,-.16]].every(([dx,dy])=>!solid(p.x+dx,p.y+dy)) &&
-    props.every(o=>!o.r || Math.hypot(o.x-p.x,o.y-p.y)>o.r+.16);
+    obstacles.every(o=>(o.x-p.x)**2+(o.y-p.y)**2>o.rr);
 }
 export const recoverPosition=p=>walkable(p)?{x:p.x,y:p.y}:{...SPAWN};
 export const distance=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
@@ -32,50 +33,200 @@ export function walkingSpeed(previous,requested,dt){
   return requested===0?0:Math.min(requested,previous+38*dt);
 }
 export const between=(from,to,fraction)=>({x:from.x+(to.x-from.x)*fraction,y:from.y+(to.y-from.y)*fraction});
+
+// Segment clearance must match the traveller's collision radius.
+// Building circles are checked analytically. Stream sections are convex
+// strips; clip the five body probes against each strip outside the bridge.
+const probes=[[0,0],[.16,0],[-.16,0],[0,.16],[0,-.16]];
+const streamStrips=[];
+for(let i=1;i<streamBank.length;i++){
+  const [y0,left0,right0]=streamBank[i-1],[y1,left1,right1]=streamBank[i];
+  const left=(left1-left0)/(y1-y0),right=(right1-right0)/(y1-y0);
+  for(const [lo,hi] of [[y0,Math.min(y1,bridge.minY)],[Math.max(y0,bridge.maxY),y1]]){
+    if(hi>lo)streamStrips.push({y0,lo,hi,left0,right0,left,right});
+  }
+}
+function crossesWater(sx,sy,ex,ey){
+  if(Math.min(sx,ex)>4.2||Math.max(sx,ex)<1.3||
+     Math.min(sy,ey)>20.1||Math.max(sy,ey)<7.4)return false;
+  const dx=ex-sx,dy=ey-sy;
+  for(let p=0;p<probes.length;p++){
+    const x=sx+probes[p][0],y=sy+probes[p][1];
+    for(let i=0;i<streamStrips.length;i++){
+      const s=streamStrips[i];
+      let enter=0,exit=1;
+      // Clip against 4 half-planes a+b*t >= 0. Treat tangencies conservatively.
+      let v=y-s.lo,slope=dy;
+      if(Math.abs(slope)<1e-12){if(v<0)continue;}
+      else if(slope>0){const t=-v/slope;if(t>enter)enter=t;}
+      else{const t=-v/slope;if(t<exit)exit=t;}
+      if(enter>exit)continue;
+
+      v=s.hi-y;slope=-dy;
+      if(Math.abs(slope)<1e-12){if(v<0)continue;}
+      else if(slope>0){const t=-v/slope;if(t>enter)enter=t;}
+      else{const t=-v/slope;if(t<exit)exit=t;}
+      if(enter>exit)continue;
+
+      v=x-s.left0-s.left*(y-s.y0);slope=dx-s.left*dy;
+      if(Math.abs(slope)<1e-12){if(v<0)continue;}
+      else if(slope>0){const t=-v/slope;if(t>enter)enter=t;}
+      else{const t=-v/slope;if(t<exit)exit=t;}
+      if(enter>exit)continue;
+
+      v=s.right0+s.right*(y-s.y0)-x;slope=s.right*dy-dx;
+      if(Math.abs(slope)<1e-12){if(v<0)continue;}
+      else if(slope>0){const t=-v/slope;if(t>enter)enter=t;}
+      else{const t=-v/slope;if(t<exit)exit=t;}
+      if(enter<=exit)return true;
+    }
+  }
+  return false;
+}
+function clearSegmentCoords(sx,sy,ex,ey){
+  const dx=ex-sx,dy=ey-sy,len2=dx*dx+dy*dy;
+  if(!len2)return true;
+  const minX=sx<ex?sx:ex,maxX=sx>ex?sx:ex,minY=sy<ey?sy:ey,maxY=sy>ey?sy:ey;
+  for(let i=0;i<obstacles.length;i++){
+    const o=obstacles[i];
+    if(maxX<o.x-o.r||minX>o.x+o.r||maxY<o.y-o.r||minY>o.y+o.r)continue;
+    let t=((o.x-sx)*dx+(o.y-sy)*dy)/len2;
+    if(t<0)t=0;else if(t>1)t=1;
+    const rx=sx+t*dx-o.x,ry=sy+t*dy-o.y;
+    if(rx*rx+ry*ry<=o.rr)return false;
+  }
+  return !crossesWater(sx,sy,ex,ey);
+}
 function clearSegment(start,end){
-  const samples=Math.max(1,Math.ceil(distance(start,end)/.06));
-  for(let i=1;i<=samples;i++)if(!walkable(between(start,end,i/samples)))return false;
-  return true;
+  return walkable(start)&&walkable(end)&&clearSegmentCoords(start.x,start.y,end.x,end.y);
 }
 function pruneRoute(start,steps){
   const result=[];
   let i=0,from=start;
   while(i<steps.length){
     let next=steps.length-1;
-    while(next>i&&!clearSegment(from,steps[next]))next--;
+    while(next>i&&!clearSegmentCoords(from.x,from.y,steps[next].x,steps[next].y))next--;
     from=steps[next];
     result.push(from);
     i=next+1;
   }
   return result;
 }
-const center=(x,y)=>({x:x+.5,y:y+.5});
-export function route(start,destination) {
-  if (!Number.isFinite(destination.x)||!Number.isFinite(destination.y)) return [];
-  const a={x:Math.floor(start.x),y:Math.floor(start.y)};
-  const b={x:Math.floor(destination.x),y:Math.floor(destination.y)};
-  if (b.x<0||b.y<0||b.x>=SIZE||b.y>=SIZE) return [];
-  const queue=[a], previous=new Map([[key(a.x,a.y),null]]);
-  let best=a, bestDistance=distance(center(a.x,a.y),destination);
-  for (let i=0;i<queue.length;i++) {
-    const node=queue[i];
-    const d=distance(center(node.x,node.y),destination);
-    if (d<bestDistance) { best=node;bestDistance=d; }
-    if (node.x===b.x&&node.y===b.y) { best=node;break; }
-    for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
-      const x=node.x+dx,y=node.y+dy,k=key(x,y);
-      if (!previous.has(k)&&walkable(center(x,y))) {
-        previous.set(k,node);
-        queue.push({x,y});
-      }
+
+// Half-tile, eight-direction graph backed by flat typed arrays.
+// Static terrain allows lazy caching; start and destination remain exact positions.
+const gridSize=SIZE*2,totalNodes=gridSize*gridSize;
+const nodeX=new Float64Array(totalNodes),nodeY=new Float64Array(totalNodes);
+for(let y=0;y<gridSize;y++)for(let x=0;x<gridSize;x++){
+  const id=y*gridSize+x;
+  nodeX[id]=(x+.5)/2;nodeY[id]=(y+.5)/2;
+}
+const nodeState=new Int8Array(totalNodes); // 0: unknown, 1: walkable, -1: blocked
+const edgeCache=new Array(totalNodes);
+function isNodeWalkable(x,y){
+  if(x<0||y<0||x>=gridSize||y>=gridSize)return -1;
+  const id=y*gridSize+x;
+  let st=nodeState[id];
+  if(st===0){
+    st=walkable({x:nodeX[id],y:nodeY[id]})?1:-1;
+    nodeState[id]=st;
+  }
+  return st===1?id:-1;
+}
+const DIRS=[[-1,-1,Math.SQRT2/2],[0,-1,.5],[1,-1,Math.SQRT2/2],[-1,0,.5],[1,0,.5],[-1,1,Math.SQRT2/2],[0,1,.5],[1,1,Math.SQRT2/2]];
+function neighbors(id){
+  let list=edgeCache[id];
+  if(list)return list;
+  const gx=id%gridSize,gy=(id-gx)/gridSize,sx=nodeX[id],sy=nodeY[id];
+  const ids=[],ws=[];
+  for(let d=0;d<8;d++){
+    const nid=isNodeWalkable(gx+DIRS[d][0],gy+DIRS[d][1]);
+    if(nid>=0&&clearSegmentCoords(sx,sy,nodeX[nid],nodeY[nid])){
+      ids.push(nid);ws.push(DIRS[d][2]);
     }
   }
-  const steps=[];
-  const end=center(best.x,best.y);
-  if (best.x===b.x&&best.y===b.y&&walkable(destination)&&
-      walkable({x:destination.x,y:end.y})&&walkable({x:end.x,y:destination.y})) steps.push(destination);
-  for (let node=best;node;node=previous.get(key(node.x,node.y))) steps.push(center(node.x,node.y));
-  return pruneRoute(start,steps.reverse().filter(point=>distance(point,start)>.015));
+  list={ids,ws};
+  edgeCache[id]=list;
+  return list;
+}
+
+// Reusable A* search scratchpad (zero Map/Set allocations per route call).
+let runStamp=0;
+const seenStamp=new Uint32Array(totalNodes);
+const closedStamp=new Uint32Array(totalNodes);
+const costArr=new Float64Array(totalNodes);
+const parentArr=new Int32Array(totalNodes);
+const heapId=new Int32Array(totalNodes*8);
+const heapG=new Float64Array(totalNodes*8);
+const heapF=new Float64Array(totalNodes*8);
+
+export function route(start,destination){
+  if(!walkable(start)||!destination||!Number.isFinite(destination.x)||!Number.isFinite(destination.y)||
+     destination.x<0||destination.y<0||destination.x>=SIZE||destination.y>=SIZE)return [];
+  const destX=destination.x,destY=destination.y;
+  if(Math.hypot(start.x-destX,start.y-destY)<.00001)return [];
+  const goalOK=walkable(destination);
+  if(goalOK&&clearSegmentCoords(start.x,start.y,destX,destY))return [{x:destX,y:destY}];
+
+  if(++runStamp===0){seenStamp.fill(0);closedStamp.fill(0);runStamp=1;}
+  let heapLen=0;
+  const offer=(id,g,from)=>{
+    if(seenStamp[id]===runStamp&&g>=costArr[id]-1e-9)return;
+    seenStamp[id]=runStamp;
+    costArr[id]=g;
+    parentArr[id]=from;
+    const f=g+Math.hypot(nodeX[id]-destX,nodeY[id]-destY);
+    let i=heapLen++;
+    while(i>0){
+      const p=(i-1)>>1;
+      if(heapF[p]<=f)break;
+      heapId[i]=heapId[p];heapG[i]=heapG[p];heapF[i]=heapF[p];
+      i=p;
+    }
+    heapId[i]=id;heapG[i]=g;heapF[i]=f;
+  };
+
+  const gx=Math.floor(start.x*2),gy=Math.floor(start.y*2);
+  for(let y=gy-2;y<=gy+2;y++)for(let x=gx-2;x<=gx+2;x++){
+    const id=isNodeWalkable(x,y);
+    if(id>=0&&clearSegmentCoords(start.x,start.y,nodeX[id],nodeY[id])){
+      offer(id,Math.hypot(start.x-nodeX[id],start.y-nodeY[id]),-1);
+    }
+  }
+
+  let best=-1,bestDistance=Math.hypot(start.x-destX,start.y-destY),exact=false;
+  while(heapLen>0){
+    const id=heapId[0],g=heapG[0];
+    const last=--heapLen;
+    if(heapLen>0){
+      const lid=heapId[last],lg=heapG[last],lf=heapF[last];
+      let i=0;
+      while(i*2+1<heapLen){
+        let j=i*2+1;
+        if(j+1<heapLen&&heapF[j+1]<heapF[j])j++;
+        if(heapF[j]>=lf)break;
+        heapId[i]=heapId[j];heapG[i]=heapG[j];heapF[i]=heapF[j];
+        i=j;
+      }
+      heapId[i]=lid;heapG[i]=lg;heapF[i]=lf;
+    }
+    if(closedStamp[id]===runStamp||g>costArr[id]+1e-9)continue;
+    closedStamp[id]=runStamp;
+    const d=Math.hypot(nodeX[id]-destX,nodeY[id]-destY);
+    if(d<bestDistance-1e-9){best=id;bestDistance=d;}
+    if(goalOK&&d<=1.5&&clearSegmentCoords(nodeX[id],nodeY[id],destX,destY)){best=id;exact=true;break;}
+    const {ids,ws}=neighbors(id);
+    for(let k=0;k<ids.length;k++){
+      const nid=ids[k];
+      if(closedStamp[nid]!==runStamp)offer(nid,g+ws[k],id);
+    }
+  }
+  if(best<0)return [];
+  const points=[];
+  for(let id=best;id>=0;id=parentArr[id])points.push({x:nodeX[id],y:nodeY[id]});
+  points.reverse();
+  if(exact)points.push({x:destX,y:destY});
+  return pruneRoute(start,points.filter(p=>distance(start,p)>.00001));
 }
 export function keyboardVector(keys) {
   const horizontal=Number(keys.has('d')||keys.has('arrowright'))-Number(keys.has('a')||keys.has('arrowleft'));
