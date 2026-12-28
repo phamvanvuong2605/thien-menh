@@ -21,6 +21,10 @@ Tách yếu tố tu tiên ra, quản lý thời gian vẫn phải đủ tốt đ
 - Lập Chí nối khát vọng dài hạn với việc hôm nay. Thiên Cơ chỉ ra cơ hội, điểm nghẽn và điều cần học. Phân biệt ngày bận rộn với ngày thật sự tiến bộ.
 
 ## 3. Thiên Đạo, Thiên Luật và trách nhiệm
+**Thiên Luật không được tự ý thay đổi những tư tưởng cốt lõi.** Khi một điều luật mâu thuẫn với tư tưởng cốt lõi, phải sửa điều luật và giữ nguyên nguyên tắc.
+
+**Thiên Mệnh có toàn quyền tự chủ, miễn là tuân theo Thiên Đạo và tư tưởng cốt lõi.** Bảy hành động dưới đây minh họa cách thực hiện quyền tự chủ. Mỗi quyết định vẫn phải có căn cứ và chịu kiểm chứng.
+
 Thiên Đạo vận hành thế giới độc lập. Thiên Luật quy định điều kiện, hậu quả và quyền hạn. Thiên Cơ quan sát, luận giải, đề xuất, chất vấn và hành động trong quyền đã trao. Thiên Mệnh được quyền bất đồng với chính người sáng tạo. Thay đổi cam kết cho tương lai vẫn giữ dấu vết điều đã xảy ra. Phân biệt sửa dữ liệu sai với thay đổi ý định.
 
 Bảy hành động được định hướng nghiên cứu, theo đúng danh sách Vương nêu:
