@@ -467,3 +467,14 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 ## Hội Thẩm 02.3
 
 - Sửa R22-01 và R22-02 của Codex, gom công cụ kiểm vào `npm run verify`, lập quy ước giao việc. Bằng chứng và giới hạn ở [HOI-THAM-02-3](docs/HOI-THAM-02-3.md).
+
+## Việc G-02 · Nối bản sửa đi lại Thôn Khởi Nguyên (PR #47) vào nền 600efca
+
+- Nối giải thuật tìm đường nửa ô 8 hướng kèm kiểm tra va chạm giải tích (`ui/world/movement.js`) và lưu ngay tọa độ đích khi tới nơi (`ui/world/scene.js`) từ PR #47 (`afba58e`) vào nền `600efca04b87fa0a54a056e530694b57f4dd1617`; tối ưu lưới và A* bằng mảng phẳng typed array và tiền lọc `streamStrips`/`obstacles` để khử đỉnh trễ lạnh `40,65 ms` của bản gốc PR #47. Giữ nguyên `game/**`, `ui/world/layout.js`, mỹ thuật và bản lưu.
+- **Bằng chứng logic & đối chứng 642 tuyến trên cùng máy (Linux DevBox, Node v22.23.5):**
+  - Mã nền `600efca`: 65 sai đích, 5 đoạn chạm vật cản (bước lấy mẫu 0,015), 69 tuyến `move()` không tới đích, tổng dài `6966,08`, tổng thời gian `635,71 ms` lạnh / `588,84 ms` ấm, **cực đại `6,137 ms` lạnh / `4,438 ms` ấm**.
+  - Bản sửa G-02: **0 sai đích, 0 đoạn chạm vật cản, 0 tuyến `move()` lỡ đích**, tổng dài `6355,84` (~8,76% ngắn hơn), tổng thời gian `33,61 ms` lạnh / `26,10 ms` ấm, **cực đại `3,050 ms` lạnh / `2,447 ms` ấm** (thấp hơn mã nền ở cả lạnh lẫn ấm).
+  - Kiểm thử đơn vị: `tests/village-navigation-quality.test.js` (3/3) và `tests/world.test.js` (11/11) đạt; hoàn tác `ui/world/movement.js` về `600efca` làm hỏng ngay 2/3 bài mới.
+- **Bằng chứng trình duyệt thật (`node tools/browser-smoke.mjs`, Google Chrome 158.0.8127.36):** Đạt 0 lỗi ở cả `1366×768` và `390×844` với đủ 5 tình huống nhấn chuột trong Ngắm cảnh (nhấn sát sạp hàng, nhấn sau vật cản sạp hàng, đổi đích giữa đường, nhấn vào giữa vật cản, tải lại ngay khi tới nơi), kèm đi bằng phím `W` và mở bảng từng địa điểm.
+- **Giới hạn:** Đã kiểm trên Linux DevBox + Chrome 158 không màn hình; chưa kiểm cảm ứng tay trên điện thoại vật lý hay Windows thật.
+

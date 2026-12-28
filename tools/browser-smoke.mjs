@@ -211,8 +211,114 @@ try{
   assert.equal(villageDesktop.artAlertHidden,true,'Cảnh báo lỗi tải ảnh Làng không được hiện khi tài sản hợp lệ');
   await cdp.capture(screenshotDir,'01-desktop-village.png');
 
-  trace('kiểm tra tương tác bàn phím (WASD, Escape) và hoàn thành mục tiêu');
-  await cdp.pressKey('w','KeyW',87);
+  async function runVillageNavChecks(label,mobile=false){
+    trace(`kiểm tra điều hướng click trong Ngắm cảnh (${label}): sát sạp hàng, sau vật cản, đổi đích giữa đường, chỗ bị chặn, tải lại ngay`);
+    await cdp.eval(`document.querySelector('[data-action="world-scenic"]').click()`);
+    await cdp.waitFor(`document.querySelector('.village-world')?.dataset.view==='scenic'`);
+
+    const readPos=()=>cdp.eval(`(()=>{
+      const key=Object.keys(localStorage).find(k=>k.startsWith('thien-menh.position.'));
+      return key?JSON.parse(localStorage.getItem(key)):{x:11.5,y:13.5};
+    })()`);
+
+    async function mapGroundToScreen(from,to){
+      return cdp.eval(`(async()=>{
+        const {project}=await import('/ui/world/layout.js');
+        const {panCamera}=await import('/ui/world/movement.js');
+        const canvas=document.querySelector('.village-canvas'),r=canvas.getBoundingClientRect();
+        const from=${JSON.stringify(from)},to=${JSON.stringify(to)};
+        const focus=project(from.x,from.y),zoom=Math.max(.62,.54,r.width/2530,r.height/1510);
+        const drift=Math.min(Math.abs(focus.x)*.55,r.width*.25/zoom)*Math.sign(focus.x);
+        const aim={x:focus.x-drift,y:focus.y*.55+202};
+        const camera=panCamera(focus,aim,r.width,r.height,zoom,100);
+        const target=project(to.x,to.y);
+        const x=r.left+r.width/2+(target.x-camera.x)*zoom;
+        const y=r.top+r.height*.52+(target.y-camera.y)*zoom;
+        return {x,y,hit:document.elementFromPoint(x,y)===canvas};
+      })()`);
+    }
+
+    async function clickGround(from,to){
+      await new Promise(r=>setTimeout(r,850));
+      const pt=await mapGroundToScreen(from,to);
+      assert.equal(pt.hit,true,`Điểm đích (${to.x},${to.y}) ở ${label} phải nằm trên canvas thực: ${JSON.stringify(pt)}`);
+      await cdp.send('Input.dispatchMouseEvent',{type:'mousePressed',x:pt.x,y:pt.y,button:'left',clickCount:1});
+      await cdp.send('Input.dispatchMouseEvent',{type:'mouseReleased',x:pt.x,y:pt.y,button:'left',clickCount:1});
+      return pt;
+    }
+
+    async function waitArrival(to,tol=.08){
+      await cdp.waitFor(`(()=>{
+        const key=Object.keys(localStorage).find(k=>k.startsWith('thien-menh.position.'));
+        const p=key?JSON.parse(localStorage.getItem(key)):null;
+        return p&&Math.hypot(p.x-${to.x},p.y-${to.y})<${tol};
+      })()`,12000);
+      return readPos();
+    }
+
+    // 1. Nhấn sát sạp hàng (từ vị trí hiện tại)
+    const start=await readPos();
+    const nearMarket={x:8.7,y:14.3};
+    await clickGround(start,nearMarket);
+    const atMarket=await waitArrival(nearMarket);
+    if(!mobile)await cdp.capture(screenshotDir,'01b-village-click-market.png');
+
+    // 2. Nhấn sau vật cản (phía sau sạp hàng x=7.3, y=14.5, r=1.05 -> bắt buộc vòng tránh)
+    const behindMarket={x:5.9,y:14.6};
+    await clickGround(atMarket,behindMarket);
+    const atBehind=await waitArrival(behindMarket);
+
+    // 3. Đổi đích giữa đường: nhấn về tâm thôn (11.5, 13.5), giữa chừng đổi sang điểm trống (9.8, 15.2)
+    const midDest={x:11.5,y:13.5};
+    const midSwitch={x:9.8,y:15.2};
+    await new Promise(r=>setTimeout(r,850));
+    const ptFar=await mapGroundToScreen(atBehind,midDest);
+    const ptSwitch=await mapGroundToScreen(atBehind,midSwitch);
+    assert.equal(ptFar.hit&&ptSwitch.hit,true,`Điểm đổi đích ở ${label} phải nằm trên canvas`);
+    await cdp.send('Input.dispatchMouseEvent',{type:'mousePressed',x:ptFar.x,y:ptFar.y,button:'left',clickCount:1});
+    await cdp.send('Input.dispatchMouseEvent',{type:'mouseReleased',x:ptFar.x,y:ptFar.y,button:'left',clickCount:1});
+    await new Promise(r=>setTimeout(r,180));
+    await cdp.send('Input.dispatchMouseEvent',{type:'mousePressed',x:ptSwitch.x,y:ptSwitch.y,button:'left',clickCount:1});
+    await cdp.send('Input.dispatchMouseEvent',{type:'mouseReleased',x:ptSwitch.x,y:ptSwitch.y,button:'left',clickCount:1});
+    const afterSwitch=await waitArrival(midSwitch,.45);
+    assert.ok(Math.hypot(afterSwitch.x-midDest.x,afterSwitch.y-midDest.y)>1.2,`Đổi đích giữa đường ở ${label} không được đi tới đích cũ`);
+
+    // 4. Nhấn chỗ không tới được (giữa vật cản sạp hàng 7.3, 14.5): giữ chân trên đất hợp lệ, không kẹt
+    await clickGround(afterSwitch,{x:7.3,y:14.5});
+    await new Promise(r=>setTimeout(r,650));
+    const afterBlocked=await readPos();
+    const blockedWalkable=await cdp.eval(`(async()=>{const {walkable}=await import('/ui/world/movement.js');return walkable(${JSON.stringify(afterBlocked)});})()`);
+    assert.equal(blockedWalkable,true,`Nhấn vào vật cản ở ${label} phải giữ nhân vật trên ô đi được`);
+
+    // 5. Đi về điểm đích cuối rồi tải lại trang NGAY KHI TỚI NƠI để xác nhận đã lưu chính xác đích cuối
+    const reloadTarget={x:11.5,y:13.5};
+    await clickGround(afterBlocked,reloadTarget);
+    await waitArrival(reloadTarget);
+    await cdp.reloadAndWait();
+    await cdp.waitFor(`Boolean(document.querySelector('.village-canvas'))`);
+    const persisted=await readPos();
+    assert.ok(Math.hypot(persisted.x-reloadTarget.x,persisted.y-reloadTarget.y)<.08,`Tải lại ngay khi tới nơi ở ${label} phải giữ đúng đích cuối: ${JSON.stringify(persisted)}`);
+  }
+
+  await runVillageNavChecks('1366x768',false);
+
+  trace('kiểm tra tương tác bàn phím (WASD, Escape), mở bảng địa điểm và hoàn thành mục tiêu');
+  const beforeKey=await cdp.eval(`(()=>{const k=Object.keys(localStorage).find(x=>x.startsWith('thien-menh.position.'));return k?JSON.parse(localStorage.getItem(k)):{x:11.5,y:13.5};})()`);
+  await cdp.send('Input.dispatchKeyEvent',{type:'keyDown',key:'w',code:'KeyW',windowsVirtualKeyCode:87,nativeVirtualKeyCode:87});
+  await new Promise(r=>setTimeout(r,700));
+  await cdp.send('Input.dispatchKeyEvent',{type:'keyUp',key:'w',code:'KeyW',windowsVirtualKeyCode:87,nativeVirtualKeyCode:87});
+  const afterKey=await cdp.eval(`(()=>{const k=Object.keys(localStorage).find(x=>x.startsWith('thien-menh.position.'));return k?JSON.parse(localStorage.getItem(k)):null;})()`);
+  assert.ok(afterKey&&Math.hypot(afterKey.x-beforeKey.x,afterKey.y-beforeKey.y)>.05,'Đi bằng phím W phải làm nhân vật dịch chuyển');
+  for(const placeTarget of ['tasks','home','forge','market','elder']){
+    const btnSel=`.hud-dock [data-target="${placeTarget}"]`;
+    const exists=await cdp.eval(`Boolean(document.querySelector('${btnSel}'))`);
+    if(exists){
+      await cdp.eval(`document.querySelector('${btnSel}').click()`);
+      await cdp.waitFor(`Boolean(document.querySelector('#village-panel[open]'))`);
+      await cdp.eval(`document.querySelector('#village-panel [data-action="close-world"]').click()`);
+      await cdp.waitFor(`!document.querySelector('#village-panel')?.open`);
+    }
+  }
   await cdp.eval(`document.querySelector('.hud-dock [data-target="tasks"]').click()`);
   await cdp.waitFor(`Boolean(document.querySelector('#village-panel[open] [data-action="add"]'))`);
   await cdp.eval(`document.querySelector('#village-panel [data-action="add"]').click()`);
@@ -306,6 +412,7 @@ try{
   assert.equal(villageMobile.count,7);
   assert.equal(villageMobile.allVisible,true,'Thanh dock 7 nút ở Làng 390x844 bị cắt hoặc nhỏ hơn 44x44px');
   await cdp.capture(screenshotDir,'05-mobile-village.png');
+  await runVillageNavChecks('390x844',true);
 
   await cdp.setViewport(375,667,true);
   const villageShort=await cdp.eval(`(() => {
