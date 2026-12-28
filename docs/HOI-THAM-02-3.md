@@ -64,6 +64,7 @@ Con số sau **không còn là điểm độc lập**, vì đã nhìn đề khi 
 
 **Nhóm nguyên nhân đã sửa:** hạn viết tắt và nói bằng "kịp", "không quá", "cùng lắm"; giờ viết "10g rưỡi", "9g kém 15"; "ni" miền Trung và "hnay", "nmai"; "đầu tuần", "cuối tuần" đứng cạnh một ngày rõ hơn; ngày nằm trong lời kể ("cho 3 ngày tới", "cho buổi hẹn 31/12"); "thứ 6 ngày 1/1"; "moi" không dấu là "mới" hay "mỗi".
 Tìm thêm khi viết đối chứng: "Mua 5g vàng" từng thành hẹn 17:00, "Đặt vé cho thứ 7" từng thành "Đặt vé cho".
+So bộ đọc cũ và mới trên 12.600 câu ghép tự động còn ra một lỗi cũ: "Dọn kho ngày 5 hạn thứ 6" từng bị lặng lẽ dời ngày làm về hạn. Nay chữ được giữ trong tên và có báo chưa hiểu.
 
 **Ba câu cố ý để khác đáp án,** còn mang dấu `dang_sai` kèm lý do:
 - 13, "Rà soát 3 bản thiết kế giao diện 1h chiều nay": vẫn hiểu là 13:00, có nút đổi sang làm 1 giờ trong buổi chiều.

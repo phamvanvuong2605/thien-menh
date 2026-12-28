@@ -61,7 +61,9 @@ test('Đầu tuần, cuối tuần: ngày nói rõ hơn thắng, chữ bối c�
     ['Rửa xe cuối tuần','Rửa xe','01-02']
   ]);
   // Gõ ngày khác thì "đầu tuần" vẫn là thứ hai sắp tới.
-  check([['Báo cáo đầu tuần 14h','Báo cáo','01-04',{gio:'14:00'}]],new Date(2026,11,30,9,0));
+  check([['Báo cáo đầu tuần 14h','Báo cáo','01-04',{gio:'14:00'}],['Đầu tuần soạn hồ sơ trước 16h thứ 4','Soạn hồ sơ','01-04',{han:'01-06 16:00'}]],new Date(2026,11,30,9,0));
+  // Đầu câu là lời chỉ ngày, không thuộc tên. Giờ đã qua thì là thứ hai tới, không phải tối nay.
+  check([['Đầu tuần gửi bảng lương','Gửi bảng lương',T],['Giao ban đầu tuần 7h','Giao ban đầu tuần','01-04',{gio:'07:00'}]],new Date(2026,11,28,9,0));
 });
 test('Ngày nằm trong lời kể không cướp ngày làm và không biến mất khỏi tên',()=>{
   check([
@@ -75,6 +77,14 @@ test('Ngày nằm trong lời kể không cướp ngày làm và không biến m
   ]);
   const x=parseLine('Đặt vé cho thứ 7',now);
   assert.deepEqual([x.title,x.day,choose(x,true).day],['Đặt vé cho thứ 7','2027-01-02','2026-12-28']);
+});
+test('Ngày làm nằm sau hạn mà không phải lời kể thì giữ chữ và báo',()=>{
+  check([['Dọn kho thứ 2 hạn thứ 6','Dọn kho',T,{han:'01-01'}]]);
+  for(const [line,left] of [['Dọn kho ngày 5 hạn thứ 6','ngày 5'],['Tuần sau dọn kho hạn thứ 6','Tuần sau']]){
+    const x=parseLine(line,now);
+    assert.deepEqual([x.doubt,x.due,x.title.includes(left)],[[left],'2027-01-01',true],line);
+  }
+  assert.deepEqual(parseLine('Thuê loa trước 12h mai cho tiệc tất niên 31/12',now).doubt,[]);
 });
 test('Thứ và ngày cách nhau bằng chữ "ngày" là một ngày; lệch nhau thì báo',()=>{
   check([

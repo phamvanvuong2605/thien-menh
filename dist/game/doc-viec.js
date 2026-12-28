@@ -94,10 +94,10 @@ const LEX=[
     const next=m[1]&&!['này','ni'].includes(c.word(m[1])),base=c.now.getDay();
     return {day:next?shiftDay(c.monday,12):base===0?c.day:shiftDay(c.monday,5),vague:2};
   }],
-  // Sáng thứ hai mà nói "đầu tuần" là nói chính hôm nay; cụm ấy khi đó là tên gọi nên ở lại trong tên việc.
+  // Thứ hai mà nói "đầu tuần" là nói chính hôm nay. Đứng sau tên việc ("họp giao ban đầu tuần") thì nó là một phần của tên.
   ['DATE','đầu tuần(?:\\s+(này|ni|sau|tới))?'+END,(m,c)=>{
     const here=c.now.getDay()===1&&!/^(?:sau|t[ớo]i)$/iu.test(m[1]??'');
-    return {day:here?c.day:shiftDay(c.monday,7),vague:7,...(here&&!m[1]?{named:true}:{})};
+    return {day:here?c.day:shiftDay(c.monday,7),vague:7,...(here&&!m[1]?{here:true}:{})};
   }],
   ['DATE','(?:ngày\\s+)?(cuối|đầu)\\s+tháng\\s+(\\d{1,2})'+END,(m,c)=>{
     const month=Number(m[2]),edge=y=>today(/^c/iu.test(m[1])?new Date(y,month,0,12):new Date(y,month-1,1,12));
@@ -257,8 +257,10 @@ export function parseLine(source,now=new Date()){
   const meeting=MEETING[P0].test(text);
 
   // Một câu có hai ngày: "cho 3 ngày tới", "cuối tuần" chỉ là bối cảnh khi ngày kia nói rõ hơn. Bối cảnh ở lại trong tên việc.
-  const isContext=(t,all)=>t.type==='DATE'&&all.some(x=>x!==t&&x.type==='DATE'&&!about(x)&&(about(t)||t.vague&&!x.vague&&x.day>=t.day&&x.day<shiftDay(t.day,t.vague)));
+  const isContext=(t,all)=>t.type==='DATE'&&all.some(x=>x!==t&&x.type==='DATE'&&!about(x)&&(about(t)||t.vague&&!x.vague&&!bound(x,all)&&x.day>=t.day&&x.day<shiftDay(t.day,t.vague)));
   const about=t=>/(?:^|\s)(?:cho|về|của|dịp|ve|cua|dip)\s+$/iu.test(text.slice(0,t.start));
+  // Ngày thuộc về một chữ hạn không làm cho ngày làm thành bối cảnh.
+  const bound=(x,all)=>{for(let i=all.indexOf(x);i>0&&near(all[i-1],all[i]);i--)if(all[i-1].type==='DUE')return true;return false;};
   // 1/2 chỉ là ngày khi có dấu hiệu ngày; "mai sang nhà" không dấu không phải buổi sáng.
   let list=tokens.filter((t,i)=>!t.fraction||!text.slice(0,t.start).trim()||i>0&&near(tokens[i-1],t)&&tokens[i-1].type!=='LEN'||!text.slice(t.end).trim()||near(t,tokens[i+1])&&tokens[i+1]);
   list=list.filter((t,i)=>{
@@ -267,8 +269,8 @@ export function parseLine(source,now=new Date()){
     if(plain)return near(t,b)&&by(b)||near(a,t)&&a.type==='HOUR'||a&&near(a,t)&&['DUE','AFTER'].includes(a.type);
     return near(t,b)&&by(b)||near(a,t)&&by(a)||near(t,b)&&b.type==='LEN'||!text.slice(0,t.start).trim()||!text.slice(t.end).trim();
   });
-  const opening=list.find(t=>t.named);
-  list=list.filter((t,i,all)=>!t.named&&!isContext(t,all));
+  const opening=list.find(t=>t.here);
+  list=list.filter((t,i,all)=>!(t.here&&t.start>0)&&!isContext(t,all));
   // Gõ không dấu, "hop dong moi t5" có thể là "mới" hoặc "mỗi". Có hạn chót đi kèm thì là "mới"; còn lại hiểu là "mỗi" và mời đổi.
   const newer=list.find(t=>t.newish&&t.start>0),asNew=t=>({...c.weekday(text.slice(t.start+t.newish,t.end)),type:'DATE',start:t.start+t.newish,end:t.end,length:t.length-t.newish});
   if(newer&&list.some(t=>t.type==='DUE'))list=list.map(t=>t===newer?asNew(t):t);
@@ -399,8 +401,12 @@ export function parseLine(source,now=new Date()){
 
   // Ngày làm.
   const said=dates.find(since)??dates[0],begun=Boolean(said&&since(said));
+  // Gõ vào thứ hai "Dọn kho thứ 2 hạn thứ 6": thứ hai tới đã quá hạn, vậy là nói hôm nay.
+  if(said?.same&&!recurs&&due?.date&&said.day>due.date.day&&day<=due.date.day){said.day=day;said.same=false;}
   // "Đặt bàn trước 18h thứ 4 cho buổi hẹn 31/12": ngày nằm sau hạn không thể là ngày làm, để nguyên trong tên.
+  // Kể thêm sau hạn thì đó là bối cảnh; đứng chỗ khác ("Dọn kho thứ 2 hạn thứ 6") thì là hai ngày lệch nhau, phải báo.
   const beyond=said&&!recurs&&due?.date&&said.day>due.date.day&&!list.some(t=>['HOUR','PART'].includes(t.type)&&!inDue(t)&&(near(t,said)||near(said,t)));
+  const aside=beyond&&said.start>due.date.end&&!near(due.date,said);
   // "Đặt vé cho thứ 7": thứ 7 vừa có thể là ngày làm, vừa là ngày dùng vé. Giữ chữ trong tên và mời đổi.
   const meant=said&&!beyond&&!recurs&&/(?:^|\s)cho\s+$/iu.test(text.slice(0,said.start));
   if(said&&!beyond){
@@ -415,7 +421,8 @@ export function parseLine(source,now=new Date()){
     }
     else{
       out.day=said.day;
-      if(said.same||meant&&said.day>day)out.alt={set:{day},text:meant?'Đổi thành làm từ hôm nay':'Đổi thành hôm nay'};
+      if(said.here)out.alt={set:{day:shiftDay(day,7)},text:'Đổi thành thứ hai tuần sau'};
+      else if(said.same||meant&&said.day>day)out.alt={set:{day},text:meant?'Đổi thành làm từ hôm nay':'Đổi thành hôm nay'};
     }
   }
   // Giờ hẹn, khoảng giờ, thời lượng.
@@ -473,13 +480,15 @@ export function parseLine(source,now=new Date()){
     if(t.part==='đêm'&&t.h===12)hour=24;
     // "Gõ 8h" lúc ba giờ chiều nghĩa là tám giờ tối; gõ "9h" lúc mười giờ đêm nghĩa là sáng mai.
     let shifted=null;
-    const gone=!recurs&&!said&&!t.part&&!part?minuteNow-clockOf(hour,t.m):0;
+    const gone=!recurs&&(!said||said.here)&&!t.part&&!part?minuteNow-clockOf(hour,t.m):0;
     if(gone>0){
       if(!waking&&!t.zero&&!t.colon&&hour<=11&&clockOf(hour+12,t.m)>minuteNow)shifted={at:clockOf(hour+12,t.m),day};
       else shifted={at:clockOf(hour,t.m),day:shiftDay(day,1)};
+      // "Giao ban đầu tuần 7h" ghi lúc chín giờ thứ hai là chuyện của thứ hai tới.
+      if(opening)shifted={at:clockOf(hour,t.m),day:shiftDay(day,7)};
     }
     // Vừa qua chưa tới một giờ thì có thể đang ghi việc đang làm: giữ giờ đã gõ, mời đổi sang lần tới.
-    if(shifted&&gone<60){out.alt={set:shifted,text:'Đổi thành '+clockLabel(shifted.at)+(shifted.day===day?'':' ngày mai')};out.at=clockOf(hour,t.m);}
+    if(shifted&&gone<60){out.alt={set:shifted,text:'Đổi thành '+clockLabel(shifted.at)+(shifted.day===day?'':' '+dayName(shifted.day,now).toLocaleLowerCase('vi'))};out.at=clockOf(hour,t.m);}
     else if(hour===24){out.at=0;if(!recurs)out.day=shiftDay(out.day,1);}
     else if(shifted){
       const plainAt=clockOf(hour,t.m);
@@ -544,7 +553,7 @@ export function parseLine(source,now=new Date()){
 
   // Cụm thời gian không dùng tới: để nguyên trong tên và nói rõ là chưa hiểu.
   const meaningful=['HOUR','DATE','REP','LEN','REL','MONTHLY',...(recurs?['WEEK']:[])];
-  out.doubt=list.filter(t=>!used.has(t)&&!((beyond||meant)&&t===said)&&t.length&&meaningful.includes(t.type)&&!(t.type==='REP'&&t.glue)).map(t=>text.slice(t.start,t.end));
+  out.doubt=list.filter(t=>!used.has(t)&&!((aside||meant)&&t===said)&&t.length&&meaningful.includes(t.type)&&!(t.type==='REP'&&t.glue)).map(t=>text.slice(t.start,t.end));
 
   let title='',at=0;
   for(const t of [...used].filter(t=>t.length).sort((a,b)=>a.start-b.start)){
