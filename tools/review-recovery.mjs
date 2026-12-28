@@ -202,6 +202,22 @@ const cases={
     ok('tải lại vẫn là bản vừa nhập',count(await get(p,MAIN))===2);
     await p.context().close();
   },
+  async 'hai nhánh chỉ khác giờ nghỉ, nhật ký giống hệt'(){
+    // Giờ nghỉ không ghi nhật ký, nên hai bản này có cùng dòng nhật ký cuối.
+    const now=new Date('2026-12-26T21:00:00+07:00');
+    const rest=minutes=>JSON.stringify(apply(decode(mine),{type:'dayRest',rest:minutes},now).state);
+    const noon=rest([720,780]),half=rest([750,810]);
+    ok('hai nhánh có nhật ký giống nhau',JSON.stringify(decode(noon).log)===JSON.stringify(decode(half).log)&&noon!==half);
+    const p=await open({[MAIN]:half,[DAY]:'2026-12-26'+noon});
+    await write(p,'Việc mới một');
+    await p.locator('.day-end [data-day-rest], [data-day-rest]').first().evaluate(select=>{select.value='690,750';select.dispatchEvent(new Event('change',{bubbles:true}));});
+    await until(async()=>decode(await get(p,MAIN)).dongNgay?.rest?.[0]===690);
+    const kept=JSON.parse(await all(p)).map(([,value])=>value);
+    ok('nhánh nghỉ 12:00 còn nguyên',kept.some(value=>value.endsWith(noon)));
+    await settings(p);
+    ok('nhánh ấy có trong danh sách quay lại',await (await older(p)).count()>=2);
+    await p.context().close();
+  },
   async 'bản chính hỏng khi trang đang mở'(){
     const p=await open({[MAIN]:mine});
     const q=await p.context().newPage();

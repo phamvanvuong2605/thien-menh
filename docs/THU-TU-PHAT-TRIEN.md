@@ -6,7 +6,8 @@ Lập 27/12/2026 trong lúc Vương dùng thử `49f1ba3`. Đây là đề xuấ
 | Thứ tự | Việc | Vì sao trước | Ai |
 |---|---|---|---|
 | 1 | Đưa bản sửa phục hồi dữ liệu thay bản đang thử | Lỗi duy nhất còn biết có thể làm mất dữ liệu | Claude, Codex kiểm hẹp |
-| 2 | Bộ câu ghi việc mới do bên độc lập viết (G-01) | Đọc sai câu là lỗi người dùng gặp mỗi ngày, và bộ hiện có do Claude tự viết | Gemini |
+| 2 | Bộ câu ghi việc mới do bên độc lập viết (G-01) | Đọc sai câu là lỗi người dùng gặp mỗi ngày, và bộ hiện có do Claude tự viết | Gemini, **đã nhận 28/12** |
+| 2b | Bộ câu mù thứ hai, chấm bộ đọc sau khi sửa (G-05) | G-01 đã nhận, nhưng điểm sau khi sửa không còn độc lập | Gemini |
 | 3 | Nối bản sửa đi lại trong thôn, PR 47 (G-02) | Trong 642 tuyến thử, mã hiện nay dừng sai chỗ 65 tuyến, bản sửa 0. Đã có từ 15/12 mà chưa vào | Gemini, Claude nhận |
 | 4 | Hai câu thoại Thợ rèn Đào, PR 33 (G-03) | Câu chữ Vương đã duyệt 09/12, chưa có trong mã | Gemini |
 | 5 | Kiểm trên Windows thật và Firefox (G-04) | Khoảng trống lớn nhất của mọi vòng kiểm | Gemini nếu có máy, không thì Vương |

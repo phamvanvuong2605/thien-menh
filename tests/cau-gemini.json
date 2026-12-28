@@ -7,8 +7,7 @@
     "phut": 45,
     "lap": "once",
     "vung": "chung",
-    "nhom": "công sở",
-    "dang_sai": "sai im lặng: \"đầu tuần\" đẩy sang thứ 2 tuần sau (2027-01-04) dù mới 07:00 sáng thứ 2 và cuộc họp 08:30 còn phía trước, đồng thời cắt \"đầu tuần\" khỏi tên"
+    "nhom": "công sở"
   },
   {
     "cau": "Nộp báo cáo tổng kết năm trước 17h thứ 4",
@@ -27,8 +26,7 @@
     "han_gio": 690,
     "lap": "once",
     "vung": "chung",
-    "nhom": "công sở",
-    "dang_sai": "sai im lặng: không nhận viết tắt \"hnay\", để sót \"hnay\" trong tên việc"
+    "nhom": "công sở"
   },
   {
     "cau": "Kiểm tra email và tin nhắn cty 15p mỗi sáng",
@@ -55,8 +53,7 @@
     "gio": 630,
     "lap": "once",
     "vung": "nam",
-    "nhom": "công sở",
-    "dang_sai": "sai im lặng: không ghép \"rưỡi\" sau \"10g\" (kiểu miền Nam), đọc thành 10:00 (lệch 30 phút) và rơi \"Rưỡi\" vào tên việc"
+    "nhom": "công sở"
   },
   {
     "cau": "hop nhom du an 9h30 45p moi t2 t4 t6",
@@ -90,8 +87,7 @@
     "han_gio": 1020,
     "lap": "once",
     "vung": "trung",
-    "nhom": "công sở",
-    "dang_sai": "sai im lặng: không nhận phương ngữ miền Trung \"ni\" trong \"Chiều ni\", rơi \"Ni\" vào đầu tên việc"
+    "nhom": "công sở"
   },
   {
     "cau": "Cập nhật bảng chấm công tháng 12 trước 15h ngày 31/12",
@@ -119,8 +115,7 @@
     "han_gio": 960,
     "lap": "once",
     "vung": "chung",
-    "nhom": "công sở",
-    "dang_sai": "sai im lặng: chữ không dấu \"moi\" (\"hợp đồng mới\") trước \"t5\" bị hiểu nhầm thành \"mỗi thứ 5\" (lặp hàng tuần), không nhận viết tắt \"dl\" (deadline)"
+    "nhom": "công sở"
   },
   {
     "cau": "Rà soát 3 bản thiết kế giao diện 1h chiều nay",
@@ -130,7 +125,7 @@
     "lap": "once",
     "vung": "chung",
     "nhom": "công sở",
-    "dang_sai": "sai im lặng: \"1h chiều nay\" bị đọc thành giờ hẹn 13:00 (phut=0) thay vì thời lượng 60 phút, không có nút đổi nghĩa alt"
+    "dang_sai": "Vẫn đọc là 13:00 (nghĩa phổ biến hơn của \"1h chiều nay\"), kèm một nút đổi sang làm 1 giờ trong buổi chiều."
   },
   {
     "cau": "Ngày mốt 9g sáng phỏng vấn ứng viên mới 1 tiếng",
@@ -180,7 +175,7 @@
     "lap": "once",
     "vung": "bắc",
     "nhom": "công sở",
-    "dang_sai": "sai im lặng (có alt): \"ngày 29/12\" đứng cạnh \"trước 12h\" bị kéo ngày làm về hôm nay 28/12 thay vì 29/12"
+    "dang_sai": "Hạn đúng 12:00 ngày 29/12. Ngày làm để từ hôm nay vì ngày dính với hạn là hạn, kèm một nút đợi đến ngày mai."
   },
   {
     "cau": "Họp 2h",
@@ -282,8 +277,7 @@
     "han_gio": 960,
     "lap": "once",
     "vung": "trung",
-    "nhom": "sinh viên",
-    "dang_sai": "sai im lặng: không nhận phương ngữ miền Trung \"ni\" trong \"thứ 5 ni\", rơi \"ni\" vào cuối tên việc"
+    "nhom": "sinh viên"
   },
   {
     "cau": "Ngày mơi 8g lên phòng đào tạo xin giấy xác nhận sinh viên",
@@ -330,8 +324,7 @@
     "phut": 90,
     "lap": "once",
     "vung": "trung",
-    "nhom": "sinh viên",
-    "dang_sai": "sai im lặng: không nhận phương ngữ miền Trung \"ni\" trong \"Tối ni\", rơi \"Ni\" vào đầu tên việc"
+    "nhom": "sinh viên"
   },
   {
     "cau": "Sửa lại bài thuyết trình nhóm 3 cho kịp 10h sáng thứ 4",
@@ -340,8 +333,7 @@
     "han_gio": 600,
     "lap": "once",
     "vung": "chung",
-    "nhom": "sinh viên",
-    "dang_sai": "sai im lặng: không nhận cụm chỉ hạn \"cho kịp\", đọc nhầm 10h sáng thứ 4 thành giờ hẹn bắt đầu thay vì hạn chót"
+    "nhom": "sinh viên"
   },
   {
     "cau": "Ôn flashcard cách 3 ngày một lần 20 phút",
@@ -463,8 +455,7 @@
     "phut": 40,
     "lap": "once",
     "vung": "trung",
-    "nhom": "việc nhà và con cái",
-    "dang_sai": "sai im lặng: không nhận phương ngữ miền Trung \"ni\" trong \"Trưa ni\", rơi \"Ni\" vào đầu tên việc"
+    "nhom": "việc nhà và con cái"
   },
   {
     "cau": "Chiều ni 15h30 đưa bé đi chích ngừa ở trạm y tế",
@@ -473,8 +464,7 @@
     "gio": 930,
     "lap": "once",
     "vung": "trung",
-    "nhom": "việc nhà và con cái",
-    "dang_sai": "sai im lặng: không nhận phương ngữ miền Trung \"ni\" trong \"Chiều ni\", rơi \"Ni\" vào đầu tên việc"
+    "nhom": "việc nhà và con cái"
   },
   {
     "cau": "Gọi thợ sửa máy giặt lúc 9h - 10h30 sáng mai",
@@ -695,8 +685,7 @@
     "gio": 870,
     "lap": "once",
     "vung": "trung",
-    "nhom": "buôn bán",
-    "dang_sai": "sai im lặng: không nhận phương ngữ miền Trung \"ni\" trong \"Chiều ni\", rơi \"Ni\" vào đầu tên việc"
+    "nhom": "buôn bán"
   },
   {
     "cau": "dat in 500 hop giay va tem nhan ngay 29/12",
@@ -764,7 +753,7 @@
     "lap": "once",
     "vung": "bắc",
     "nhom": "buôn bán",
-    "dang_sai": "sai im lặng: giữ chữ \", gửi\" sau dấu phẩy vào tên việc (\"Làm bảng giá mới, gửi\") khi tách cụm hạn \"trước 18h thứ 4\""
+    "dang_sai": "Ngày, giờ, hạn đều đúng. Chữ \"gửi\" được giữ trong tên thay vì bỏ lặng lẽ."
   },
   {
     "cau": "Trả lời tin nhắn khách trên fanpage 20p mỗi tối trước 22h",
@@ -867,8 +856,7 @@
     "phut": 45,
     "lap": "once",
     "vung": "trung",
-    "nhom": "sức khỏe",
-    "dang_sai": "sai im lặng: không nhận phương ngữ miền Trung \"ni\" trong \"Chiều ni\", rơi \"Ni\" vào đầu tên việc"
+    "nhom": "sức khỏe"
   },
   {
     "cau": "Đá banh với mấy anh em 18h tới 19h30 mỗi thứ 3 và thứ 6",
@@ -966,8 +954,7 @@
     "phut": 60,
     "lap": "once",
     "vung": "chung",
-    "nhom": "sức khỏe",
-    "dang_sai": "sai có báo (doubt: chủ nhật): ăn nhầm \"3 ngày tới\" trong nội dung việc (\"cho 3 ngày tới\") thành ngày làm 2026-12-31, đẩy ngày thật \"chủ nhật\" sang doubt và rơi vào tên việc"
+    "nhom": "sức khỏe"
   },
   {
     "cau": "Bữa nay uống đủ 2 lít nước",
@@ -1035,8 +1022,7 @@
     "han_gio": 1080,
     "lap": "once",
     "vung": "chung",
-    "nhom": "hẹn hò",
-    "dang_sai": "sai im lặng: ăn mất ngày ngữ cảnh \"31/12\" khỏi tên việc (\"cho buổi hẹn 31/12\" -> \"cho buổi hẹn\") dù đã có hạn thứ 4"
+    "nhom": "hẹn hò"
   },
   {
     "cau": "Tối ni 19h chở bạn gái đi ăn bún bò",
@@ -1045,8 +1031,7 @@
     "gio": 1140,
     "lap": "once",
     "vung": "trung",
-    "nhom": "hẹn hò",
-    "dang_sai": "sai im lặng: không nhận phương ngữ miền Trung \"ni\" trong \"Tối ni\", rơi \"Ni\" vào đầu tên việc"
+    "nhom": "hẹn hò"
   },
   {
     "cau": "Đi ăn trưa với đồng nghiệp cũ 12h - 13h15 ngày mai",
@@ -1075,8 +1060,7 @@
     "phut": 120,
     "lap": "once",
     "vung": "chung",
-    "nhom": "hẹn hò",
-    "dang_sai": "sai im lặng: cụm \"Chiều thứ 6 ngày 1/1\" bị chữ \"ngày\" xen giữa làm sót \"Thứ 6\" rơi vào đầu tên việc"
+    "nhom": "hẹn hò"
   },
   {
     "cau": "Bữa nay 18g30 đi ăn lẩu dê với nhóm bạn đại học",
@@ -1095,8 +1079,7 @@
     "phut": 90,
     "lap": "once",
     "vung": "chung",
-    "nhom": "hẹn hò",
-    "dang_sai": "sai có báo (doubt: thứ 7): ăn \"cuối tuần\" trong tên việc thành ngày trước rồi đẩy \"thứ 7\" phía sau sang doubt và rơi vào tên việc"
+    "nhom": "hẹn hò"
   },
   {
     "cau": "Gọi điện tâm sự với người yêu 30p mỗi tối lúc 22h",
@@ -1132,8 +1115,7 @@
     "gio": 960,
     "lap": "once",
     "vung": "trung",
-    "nhom": "hẹn hò",
-    "dang_sai": "sai im lặng: không nhận phương ngữ miền Trung \"ni\" trong \"thứ 7 ni\", rơi \"Ni\" vào đầu tên việc"
+    "nhom": "hẹn hò"
   },
   {
     "cau": "Đi dự tiệc cưới bạn cấp 3 lúc 11h30 chủ nhật 3/1",

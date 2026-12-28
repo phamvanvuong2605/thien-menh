@@ -12,6 +12,8 @@
 - Tạm dừng và chờ xác nhận được nói rõ, không còn làm mất giờ nghỉ. Kỳ nghỉ trôi theo giờ thật.
 - Báo khi giờ hẹn kết thúc sau hạn. Làm tiếp hoặc bấm Xong ở tab nào cũng được. Cảnh báo khi trình duyệt không giữ được bản dự phòng.
 - Khôi phục không còn làm mất bản dự phòng đọc được. Khi dữ liệu hỏng hoặc biến mất, trò chơi liệt kê các bản còn lại để chọn. Bản hỏng được cất riêng.
+- Hai tiến trình tách từ cùng một nhân vật được giữ riêng, kể cả khi chỉ khác thiết lập. Có bốn chỗ cho bản cũ.
+- Đọc thêm "10g rưỡi", "chiều ni", "hnay", "dl t5", "cho kịp 10h"; ngày nằm trong lời kể ở lại trong tên việc; câu hai nghĩa có nút đổi.
 - Bản lưu có thêm trường tùy chọn `dongNgay`. Mã cũ vẫn đọc được. Danh sách và biểu mẫu đầy đủ vẫn giữ nguyên.
 
 ## 0.4.1 · Lấy kiếm chứng đạo
