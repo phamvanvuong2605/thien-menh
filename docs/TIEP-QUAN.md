@@ -2,7 +2,7 @@
 
 Ghi đè tệp này ở cuối mỗi phiên. Không nối thêm lịch sử. Quyết định và số đo của Dòng ngày: `docs/HOI-THAM-02.md`, `docs/HOI-THAM-02-1.md`, `docs/HOI-THAM-02-2.md`. Vòng mới nhất: `docs/HOI-THAM-02-3.md`.
 
-**Trạng thái (27/12/2026):** `integration/hoi-tham-02` @ `49f1ba3` là bản Vương đang dùng thử bảy ngày, **không đẩy gì lên đó**. `integration/02-3` là bản ứng viên, mọi việc mới gộp vào đây. Main chưa đổi. R22-01 và R22-02 đã sửa, đã tự kiểm, chờ Codex kiểm hẹp phần lưu trữ.
+**Trạng thái (27/12/2026):** `integration/hoi-tham-02` @ `49f1ba3` là bản Vương đang dùng thử bảy ngày, **không đẩy gì lên đó**. `integration/02-3` là bản ứng viên, mọi việc mới gộp vào đây. Main chưa đổi. R22-01, R22-02 và R23-01 đã sửa, đã tự kiểm, chờ Codex kiểm hẹp phần lưu trữ.
 
 **Giao việc:** `docs/giao-viec/README.md`. **Thứ tự làm:** `docs/THU-TU-PHAT-TRIEN.md`.
 
@@ -13,7 +13,7 @@ Ghi đè tệp này ở cuối mỗi phiên. Không nối thêm lịch sử. Quy
 - `game/focus.js`, `ui/cultivation.js`: Bế quan và "Việc còn dang dở" (Codex 01). `focusTake` chuyển đồng hồ giữa các tab.
 - `game/storage.js`: bản dự phòng đầu ngày, `backupTrouble` cho biết khi không giữ được. `restore` là giao dịch có `rollback`, `copies` liệt kê các bản còn đọc được. Cảnh báo vẽ ở `showBackupAlert` trong `ui/app.js`.
 
-**Bất biến:** bản lưu không đọc được không bao giờ thế chỗ bản đọc được, khôi phục hoặc xong hẳn hoặc không đổi gì; không cắt chữ người chơi gõ, vượt giới hạn thì báo và chặn (`inputError`); sửa, dời, xoá, hoàn tác luôn kèm `guard`; hạn và ngày bắt đầu không phụ thuộc thứ tự chữ; chỉ phiên đang chạy mới lấn giờ nghỉ; cuộc hẹn không tự đổi ngày; không giữ được bản dự phòng thì phải nói; lựa chọn của người chơi không bị đổi lặng lẽ; thức khuya không phải lời khuyên; lịch không được lưu; mọi thưởng đi qua `apply()`; không trách, không suy diễn.
+**Bất biến:** một ô dự phòng chỉ được nhường khi nó không có nhân vật hoặc tiến trình của nó còn nguyên ở ô khác (`expendable`), khôi phục hoặc xong hẳn hoặc không đổi gì; không cắt chữ người chơi gõ, vượt giới hạn thì báo và chặn (`inputError`); sửa, dời, xoá, hoàn tác luôn kèm `guard`; hạn và ngày bắt đầu không phụ thuộc thứ tự chữ; chỉ phiên đang chạy mới lấn giờ nghỉ; cuộc hẹn không tự đổi ngày; không giữ được bản dự phòng thì phải nói; lựa chọn của người chơi không bị đổi lặng lẽ; thức khuya không phải lời khuyên; lịch không được lưu; mọi thưởng đi qua `apply()`; không trách, không suy diễn.
 
 **Kiểm tra:** `npm ci`, rồi `npm run verify` khi đang làm và `npm run verify -- --day-du` trước khi giao. Đổi nguồn thì `npm run build` trước. Chi tiết ở `docs/HOI-THAM-02-3.md`.
 **Gói Windows:** `tools/windows/*` cùng `dist/` trong một thư mục, nén lại. Giữ cổng 4427 để dữ liệu dùng thử còn nguyên khi thay bản.

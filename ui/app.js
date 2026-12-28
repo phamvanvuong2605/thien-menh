@@ -26,7 +26,7 @@ import {outfitFits,outfitOf,positionIdentity} from '../game/identity.js';
 import {profileSelection} from './profile.js';
 import {climate} from './world/climate.js';
 import {apply,fresh} from '../game/engine.js';
-import {LEGACY_BACKUP,PRE_COMBAT_BACKUP,PRE_DAO_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PATHS_BACKUP,PRE_PLANS_BACKUP,backupDay,backupTrouble,copies,damaged,decode,describe,dropDamaged,isFull,morning,previous,read,restore,retryBackup,SAVE_KEY,seenBackupTrouble,write} from '../game/storage.js';
+import {LEGACY_BACKUP,PRE_COMBAT_BACKUP,PRE_DAO_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PATHS_BACKUP,PRE_PLANS_BACKUP,backupDay,backupTrouble,copies,damaged,decode,describe,dropCopy,dropDamaged,isFull,morning,previous,read,restore,retryBackup,SAVE_KEY,seenBackupTrouble,untouched,write} from '../game/storage.js';
 import {backupAlert,characterPanel,describeCopy,recovery,esc,renderView,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
 import {PREF_KEY,normalizePrefs,readPrefs} from './preferences.js';
@@ -62,7 +62,7 @@ let state=fresh(), screen='home', failed=false, localDay=today(), toastTimeout, 
 let prefs=readPrefs(localStorage), animationScreen='', lastHour=-1, chestTimer;
 const sound=(gesture=false)=>configureAudio({...prefs,...climate(prefs),muted:state.muted,cultivating:cultivating()},gesture);
 const atomically=fn=>navigator.locks?navigator.locks.request(SAVE_KEY,fn):fn();
-const errorMessage=error=>isFull(error)?'Bộ nhớ trình duyệt đã đầy. Hãy xuất bản sao để giữ tiến trình.':error.message;
+const errorMessage=error=>isFull(error)?'Bộ nhớ trình duyệt đã đầy. Hãy xuất bản sao để giữ tiến trình'+(localCopies().some(c=>c.id!=='memory')?', rồi vào Cài đặt bỏ bớt một bản cũ.':'.'):error.message;
 // Bản chính hỏng giữa chừng mà tab còn giữ trạng thái cuối đọc được thì đó cũng là một bản cứu được.
 function localCopies(){
   let list=[];
@@ -75,9 +75,10 @@ let exported=null;
 function askRestore(raw,from){
   const next=describe(raw);
   if(!next){decode(raw);return;}
+  if(!next.name)throw Error('Tệp này chưa có nhân vật nào nên không có gì để khôi phục. Tiến trình hiện tại chưa thay đổi.');
   const now=!failed&&state.profile?describe(JSON.stringify(state)):null;
   picker.pendingBackup=raw;
-  modal('<h2>Khôi phục tiến trình</h2><p>'+from+': '+describeCopy(next)+'.</p>'+(now?'<p>Bản đang dùng: '+describeCopy(now)+'. Bản này được giữ lại trong Cài đặt.</p>':'')+
+  modal('<h2>Khôi phục tiến trình</h2><p>'+from+': '+describeCopy(next)+'.</p>'+(now?'<p>Bản đang dùng: '+describeCopy(now)+'. '+(untouched(localStorage)?'Bản này vừa được nhập và chưa có thay đổi.':'Bản này được giữ lại trong Cài đặt.')+'</p>':'')+
     '<form data-form="restore"><div class="row-actions"><button class="primary">Xác nhận khôi phục</button><button type="button" data-action="raw" data-needs-export hidden>Tải dữ liệu hiện tại</button><button type="button" data-action="close">Hủy</button></div></form>');
 }
 // Bản dự phòng không giữ được thì báo ở mọi màn và đứng yên tới khi người chơi đã thấy; không chỉ là một dòng thoáng qua.
@@ -1104,6 +1105,12 @@ document.addEventListener('click',async event=>{
       if(!copy)return notify('Bản này không còn trên trình duyệt.');
       return action==='recover'?askRestore(copy.raw,'Bản được chọn'):download(copy.raw,'thien-menh-'+id+'-'+(copy.day??today())+'.json');
     }
+    case 'copy-drop': {
+      const copy=localCopies().find(c=>c.id===id);
+      if(!copy)return notify('Bản này không còn trên trình duyệt.');
+      picker.pendingDrop=copy;
+      return modal('<h2>Bỏ bản cũ</h2><p>'+describeCopy(copy)+'.</p><p>Bản này sẽ bị xóa hẳn khỏi trình duyệt. Nếu còn cần, hãy tải về trước. Tiến trình đang dùng không bị ảnh hưởng.</p><form data-form="copy-drop"><div class="row-actions"><button class="primary">Xóa bản này</button><button type="button" data-action="copy-save" data-id="'+copy.id+'">Tải về</button><button type="button" data-action="close">Hủy</button></div></form>');
+    }
     case 'damaged-save': return download(damaged(localStorage),'thien-menh-ban-hong.json');
     case 'damaged-drop':
       return modal('<h2>Bỏ bản hỏng</h2><p>Bản lưu hỏng sẽ bị xóa hẳn khỏi trình duyệt này. Tiến trình đang dùng không bị ảnh hưởng.</p><form data-form="damaged-drop"><div class="row-actions"><button class="primary">Xóa bản hỏng</button><button type="button" data-action="close">Hủy</button></div></form>');
@@ -1239,12 +1246,18 @@ document.addEventListener('submit',async event=>{
         dialog.close();
         navigate('home');
         sound();
-        notify('Đã khôi phục tiến trình. Bản trước đó còn trong Cài đặt.');
+        notify('Đã khôi phục tiến trình.'+(localCopies().length?' Các bản cũ còn trong Cài đặt.':''));
       } catch (error) {
         dialog.querySelector('[data-error]').textContent=errorMessage(error);
         if(error.needsExport)dialog.querySelector('[data-needs-export]').hidden=false;
       }
       return;
+    }
+    if(type==='copy-drop'){
+      // Tab khác có thể đã thay bản ở ô này: chỉ bỏ đúng bản đã hiện trong hộp thoại.
+      await atomically(()=>{const {id,raw}=picker.pendingDrop;if(localCopies().some(c=>c.id===id&&c.raw===raw))dropCopy(localStorage,id);});
+      dialog.close();
+      return render();
     }
     if(type==='damaged-drop'){dropDamaged(localStorage);dialog.close();return render();}
     const amount=['advance','decrease'].includes(type)?enteredAmount(state.tasks.find(task=>task.id===id)??{},data.amount):undefined;

@@ -43,6 +43,17 @@ const settings=async page=>{
   await page.locator('[data-action=nav][data-target=settings]').first().click();
   await page.waitForSelector('[data-action=export]');
 };
+const create=async page=>{
+  await page.locator('[data-form=create] [name=name]').fill('Mới');
+  await page.locator('[data-form=create] button.primary').click();
+  await page.waitForSelector('#quick-title',{state:'attached'});
+};
+const write=async(page,text)=>{
+  const n=count(await get(page,MAIN));
+  await page.locator('#quick-title').fill(text);
+  await page.locator('#quick-title').press('Enter');
+  await saved(page,n+1);
+};
 const pick=async(page,text)=>{
   await page.setInputFiles('input[type=file]',{name:'ban-sao.json',mimeType:'application/json',buffer:Buffer.from(text)});
 };
@@ -109,13 +120,45 @@ const cases={
     ok('màn bắt đầu chỉ ra bản còn lại',await p.locator('.recovery [data-action=recover]').isVisible());
     ok('màn bắt đầu vừa khung',await fits(p));
     await shot(p,'mat-ban-chinh');
-    await p.locator('[data-form=create] [name=name]').fill('Mới');
-    await p.locator('[data-form=create] button.primary').click();
-    await until(async()=>JSON.parse(await get(p,MAIN))?.profile?.name,v=>v==='Mới');
-    await p.waitForSelector('#quick-title',{state:'attached'});
+    await create(p);
     await settings(p);
     const rows=await older(p);
     ok('tạo nhân vật mới không xóa mất bản cũ',await rows.filter({hasText:'5 việc'}).count()>=1,await rows.allInnerTexts());
+    await p.context().close();
+  },
+  async 'bản chính trống, bản dự phòng còn nhân vật'(){
+    const p=await open({[MAIN]:JSON.stringify(fresh()),[DAY]:'2026-12-26'+mine});
+    ok('màn bắt đầu chỉ ra bản còn lại',await p.locator('.recovery [data-action=recover]').isVisible());
+    await create(p);
+    await write(p,'Việc đầu của nhân vật mới');
+    await settings(p);
+    const rows=await older(p);
+    ok('tạo mới và ghi tiếp vẫn giữ bản 5 việc',await rows.filter({hasText:'5 việc'}).count()===1,await rows.allInnerTexts());
+    await rows.filter({hasText:'5 việc'}).locator('[data-action=recover]').click();
+    await confirm(p);
+    ok('khôi phục được bản 5 việc',await saved(p,5)===5);
+    await p.context().close();
+  },
+  async 'mất bản chính ở bản 02.2, đã tạo nhân vật mới, hôm sau ghi tiếp'(){
+    const p=await open({[MAIN]:profile('Mới',1,'2026-12-27T08:00:00+07:00'),[DAY]:'2026-12-26'+mine});
+    await write(p,'Việc hôm sau');
+    await settings(p);
+    const rows=await older(p),five=rows.filter({hasText:'5 việc'});
+    ok('bản của nhân vật cũ vẫn còn',await five.count()===1,await rows.allInnerTexts());
+    await five.locator('[data-action=copy-drop]').click();
+    await shot(p,'bo-ban-cu');
+    await p.locator('#dialog [data-action=close]').click();
+    ok('hủy thì bản cũ còn nguyên',(await all(p)).includes('Mây việc 5'));
+    await five.locator('[data-action=copy-drop]').click();
+    await p.locator('[data-form=copy-drop] button.primary').click();
+    ok('chỉ người chơi xác nhận mới bỏ được bản cũ',!await until(async()=>(await all(p)).includes('Mây việc 5'),v=>!v)&&count(await get(p,MAIN))===2);
+    await p.context().close();
+  },
+  async 'nhập tệp chưa có nhân vật'(){
+    const p=await open({[MAIN]:mine,[DAY]:'2026-12-26'+other}),before=await all(p);
+    await pick(p,JSON.stringify(fresh()));
+    const said=await until(()=>p.locator('#toast').innerText(),v=>/chưa có nhân vật/.test(v));
+    ok('bị từ chối, nói rõ, không đổi gì',/chưa có nhân vật/.test(said)&&await all(p)===before&&await p.locator('[data-form=restore]').count()===0,said);
     await p.context().close();
   },
   async 'tệp nhập hỏng'(){

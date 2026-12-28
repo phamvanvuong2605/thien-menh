@@ -13,7 +13,24 @@ Tái hiện trên `49f1ba3`, bốn đường mất dữ liệu, không chỉ m�
 | Bản chính biến mất, tạo nhân vật mới | Hôm sau bản dự phòng bị hồ sơ mới thế chỗ | Bản dự phòng được cất trước, màn bắt đầu đưa ra nút khôi phục |
 | Ghi hỏng giữa lúc khôi phục | Bản trước lần nhập đã bị ghi đè dù khôi phục không thành | Hoàn lại mọi ô nhớ như trước |
 
-**Luật chung:** bản không đọc được không bao giờ thế chỗ bản đọc được. Khôi phục là một giao dịch: xong hẳn, hoặc không đổi gì. Hết chỗ thì bỏ "bản cũ hơn" trước. Vẫn hết chỗ thì dừng, mời tải dữ liệu hiện tại ra tệp, và chỉ khi đúng bản ấy đã được tải mới cho đi tiếp.
+## R23-01 · trạng thái trống thế chỗ bản dự phòng, đã sửa
+Phản biện độc lập nêu trên `f9834d0`: bản dự phòng có nhân vật, bản chính là `fresh()` hợp lệ nhưng `profile` là `null`, tạo nhân vật mới thì bản cũ mất. Tái hiện đúng. Nguyên nhân: mã chỉ hỏi "có đọc được không", chưa hỏi "có tiến trình không", và chưa hỏi "tiến trình ấy còn ở đâu nữa không". Cùng gốc ấy còn:
+
+| Đường | `49f1ba3` | `f9834d0` | Có xảy ra qua giao diện không |
+|---|---|---|---|
+| Bản chính trống, tạo nhân vật mới | mất | mất | Có, sau khi nhập một tệp chưa có nhân vật lúc bản chính đã mất hoặc hỏng. Không nút nào khác tạo ra trạng thái trống |
+| Bản chính mất, tạo nhân vật mới ở `49f1ba3`, sau đó ghi tiếp bằng bản mới hơn | mất | mất | Có, chỉ cần tạo nhân vật rồi hôm sau ghi một việc |
+| `retryBackup` khi bản chính trống | mất | mất | Không, nút này chỉ hiện khi có nhân vật. Vẫn chặn |
+| `write` trạng thái trống lên bản đang dùng | mất | mất | Không, `apply` từ chối. Vẫn chặn |
+| Nhập nhiều tệp khi các ô đều giữ nhân vật khác nhau | mất | mất | Có, hiếm. Do phép thử ngẫu nhiên tìm ra |
+
+Một luật duy nhất, hàm `expendable`: một ô chỉ được nhường khi nó không có nhân vật, hoặc khi tiến trình của nó còn nguyên trong một ô khác. "Còn nguyên" nghĩa là bản kia chứa dòng nhật ký cuối của bản này (`follows`), không dựa vào tên nhân vật. Tệp vừa nhập mà chưa dùng tới không tính là chỗ giữ. Mọi lần ghi đè hay nhường chỗ ở bản dự phòng, bản trước và bản cũ hơn đều qua luật này. Không ô nào nhường được thì nhập tệp sẽ dừng và mời tải dữ liệu ra, còn ghi hằng ngày vẫn chạy và báo chưa giữ được bản dự phòng. Người chơi tự bỏ một bản cũ được trong Cài đặt, có hỏi lại. Tệp chưa có nhân vật bị từ chối khi nhập.
+
+Bằng chứng: `tests/phuc-hoi.test.js` 16 ca, trong đó 120 chuỗi ngẫu nhiên gồm mất, hỏng, trống, qua ngày và đầy bộ nhớ (chạy riêng 6.000 chuỗi, không mất bản nào). `tools/review-recovery.mjs` 35/35, ba kịch bản mới đều hỏng trên `f9834d0`.
+Giới hạn: bản chính mất trước khi có bản dự phòng đầu tiên thì không còn gì để cứu.
+
+## Luật và giao diện
+**Luật chung:** bản không đọc được không bao giờ thế chỗ bản đọc được. Khôi phục là một giao dịch: xong hẳn, hoặc không đổi gì. Hết chỗ thì bỏ "bản cũ hơn" trước, nếu luật `expendable` cho phép. Vẫn hết chỗ thì dừng, mời tải dữ liệu hiện tại ra tệp, và chỉ khi đúng bản ấy đã được tải mới cho đi tiếp.
 
 **Người chơi thấy gì:** màn "Cần khôi phục tiến trình" liệt kê các bản còn đọc được với tên, số việc, lần ghi cuối và nút "Khôi phục bản này". Cài đặt có "Quay lại một bản cũ". Hộp xác nhận nói rõ bản sắp nhập và bản đang dùng.
 
@@ -37,6 +54,6 @@ Một lệnh: `npm run verify` (vòng nhanh, chừng một phút), `-- --day-du`
 
 ## Điều kiện thay bản bảy ngày
 1. Vòng đầy đủ đạt ở đây và trên máy của GitHub. **Đã đạt.**
-2. Codex kiểm hẹp: `restore`, `write`, `keepMorning`, `archive`, `rollback` trong `game/storage.js`. Câu hỏi: còn chuỗi thao tác nào làm mất bản đọc được cuối cùng không?
+2. Codex kiểm hẹp: `restore`, `write`, `keepMorning`, `saveMorning`, `expendable`, `follows`, `shelve`, `archiveCurrent`, `put`, `rollback` trong `game/storage.js`. Câu hỏi: còn chuỗi thao tác nào làm mất bản đọc được cuối cùng không?
 3. Đóng gói Windows giữ cổng 4427, mở được dữ liệu đang dùng của bản `49f1ba3`.
 4. Vương đồng ý thay.
