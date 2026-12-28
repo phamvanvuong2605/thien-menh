@@ -147,8 +147,8 @@ export function write(storage,state,{trial=false,from}={}) {
   // Không thao tác nào của trò chơi đưa người đang có nhân vật về trạng thái trống.
   if(!state.profile&&usable(raw))throw Error('Trạng thái chưa có nhân vật không thể thay tiến trình đang dùng. Chưa có gì thay đổi.');
   // Bản giữ trước khi nâng cấp cấu trúc: có chỗ thì giữ, không được giành chỗ của chính lần lưu này.
-  // Lúc khôi phục thì không cần, vì bản đang dùng đã được cất nguyên vẹn.
-  const made=[],upgrade=key=>raw!==null&&!trial&&storage.getItem(key)===null;
+  // Lúc khôi phục chỉ giữ bản cấu trúc 1, vì bản đang dùng đã được cất nguyên vẹn.
+  const made=[],upgrade=key=>raw!==null&&(!trial||key===LEGACY_BACKUP)&&storage.getItem(key)===null;
   const snap=key=>{
     try{storage.setItem(key,raw);made.push(key);}
     catch(error){if(!isFull(error))throw error;}
@@ -211,7 +211,7 @@ export function write(storage,state,{trial=false,from}={}) {
     catch(error){
       if(!isFull(error)||!made.length)throw error;
       for(const key of made)storage.removeItem(key);
-      put(storage,SAVE_KEY,text,raw);
+      put(storage,SAVE_KEY,text,trial?null:raw);
     }
   }catch(error){
     // Bản lưu đang dùng quan trọng hơn bản dự phòng: hết chỗ thì nhường chỗ rồi ghi lại.
@@ -405,7 +405,7 @@ export function restore(storage,raw,{exported=null}={}) {
       else if(keep&&main!==null&&!current)put(storage,DAMAGED,today()+main);
       write(storage,state,{trial:true});
       // Nhãn không đáng để bất cứ bản nào nhường chỗ. Không ghi được thì thôi: không nhãn nghĩa là được bảo vệ.
-      try{if(outside)storage.setItem(IMPORTED,mark(text));else storage.removeItem(IMPORTED);}catch{storage.removeItem(IMPORTED);}
+      try{if(outside)storage.setItem(IMPORTED,mark(text));else if(storage.getItem(IMPORTED)!==null)storage.removeItem(IMPORTED);}catch{storage.removeItem(IMPORTED);}
     }catch(error){
       const whole=rollback(storage,before);
       if(note)memory.set(storage,note);else memory.delete(storage);
