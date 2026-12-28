@@ -57,3 +57,42 @@ Ba câu còn lại (095, 097, 100) hiểu đúng và có nút đổi nghĩa, nh�
 Bộ 1 cho thấy 97/100 ở G-05 phần lớn là khớp với đề đã biết: trên câu lạ, bản sửa đầu không hơn nền. Sau khi sửa theo họ lỗi của bộ 1, bộ 2 mới có tiến bộ thật. Cả hai bộ nay chỉ còn là bài canh hồi quy (`tests/cau-mu.test.js`): lịch đúng 140/140, còn 7 câu thừa chữ trong tên. **Ước lượng trung thực cho câu lạ hiện nay: khoảng 9 trên 10 câu đúng lịch**, và người viết câu là máy, không phải người dùng thật.
 
 **Việc chen ngang:** "họp từ bây giờ tới 16h", "đang họp tới 16h" trước đây thành hạn chót; nay là cuộc họp đang diễn ra.
+
+**Từ G-07 của Gemini:** "báo cáo tài **chính** 2h" từng thành hẹn 09:00 và mất chữ "chính"; "tiến **độ**" mất chữ; "gấp" ở cuối câu không được nhận; "4h trước 21h" từng thành hẹn 16:00. Cả bốn đã sửa, có ca ngược: "mua ghế gấp", "lưu số khẩn cấp" giữ nguyên tên.
+
+## C-03 · Một ngày trọn vẹn
+Bản lưu, thưởng, đồng hồ và bộ xếp lịch không thêm gì mới. Ngày mai và phần đối chiếu đều tính lại lúc xem.
+
+| Lúc | Trước | Nay |
+|---|---|---|
+| Tối, chuẩn bị mai | Ghi xong thì cảnh báo trùng giờ biến mất, việc mai nằm trong ngăn đóng | Ngày mai hiện ngay dưới "Bây giờ": cần bao nhiêu, trống bao nhiêu, trùng hẹn, lỡ hạn. Sửa tại chỗ, chọn việc mở đầu |
+| Sáng | Mời việc đứng đầu danh sách, thường là việc vặt còn sót | Đúng việc đã chọn tối qua, một chạm là chạy |
+| Trống 20 phút, không việc nào vừa | Thẻ không có nút nào | "Bắt đầu một phần …" |
+| Họp chen ngang | "Đang họp gấp tới 12h" thành hạn chót, dài 30 phút | Thành cuộc họp đang diễn ra; một chạm cất phần dở rồi vào họp; họp xong việc dở trở lại đúng số phút còn thiếu |
+| Việc dài hơn 2 giờ | Đồng hồ dừng, không có lối làm tiếp | "Làm tiếp" ghi phần đã làm rồi đo tiếp |
+| 16 giờ việc | Vừa mời làm Báo cáo quý, vừa khuyên dời chính nó | Khuyên dời hai việc xếp cuối |
+| Mọi việc đều có hạn mà thiếu giờ | Chỉ khuyên bỏ giờ nghỉ hoặc thức thêm | Gợi ý bỏ một buổi việc lặp trước |
+| Việc 20 giờ, sáng sớm | "Đã quá 22:00. Khép ngày được rồi" lúc 08:00 | Nói cần 20 giờ, còn 13 giờ, mời làm một phần; có hạn 5/1 thì nói mỗi ngày chừng 2 giờ 15 phút là kịp |
+| Tối, khép ngày | Không có đối chiếu | Xong mấy việc, bao nhiêu phút đã xác nhận, việc nào lệch ước tính, một dòng đúc kết |
+| Mở lại lúc 00:30 | Giục làm việc ngay | Nói về hôm qua, nhìn tới sáng nay |
+
+**Số chạm, cùng một kịch bản, 1280×800**
+
+| Chặng | Nền `0b02dea` | Nay |
+|---|---|---|
+| Tối: sửa va chạm, dời hai việc | 9, phải tự nhớ có va chạm | 9, gồm cả chọn việc mở đầu và ghi đúc kết |
+| Sáng, bắt đầu đúng việc chính | không đo trọn; thẻ mời "Dọn hòm thư" | 1 |
+| Ghi họp gấp, vào họp, xong họp, quay lại | không đo; câu bị hiểu sai | 5 |
+
+**Đối chứng độc lập:** kịch bản sáu tình huống của Gemini, khóa trước khi sửa, chạy nguyên văn trên hai bản. TH-1, 2, 3, 4, 5b đổi theo hướng Gemini nêu, không trường nào xấu đi. TH-6 lúc 22:05 vẫn hỏi cuộc hẹn chưa xác nhận trước, thẻ khép ngày nằm ngay dưới.
+
+**Chưa làm, có lý do**
+- Giờ bắt đầu ngày cố định 08:00 và giới hạn 2 giờ mỗi phiên nằm trong bản lưu hoặc bộ kiểm bản lưu. Phải có quyết định kiến trúc.
+- Phút trôi qua giữa lúc đồng hồ chạm 2 giờ và lúc bấm "Làm tiếp" không được ghi. Tự ghi hộ sẽ thành thời gian không ai xác nhận.
+- Ngưỡng sức làm một ngày (Gemini đề xuất): chưa có dữ liệu của người dùng thật nên chưa đặt con số.
+- Việc nhiều ngày mới có câu nói mỗi ngày cần bao nhiêu, chưa được tự xếp từng phần vào các ngày. Đây là chỗ Motion và Reclaim còn hơn.
+
+**Hai lỗi chỉ thấy khi xem ảnh:** lời khuyên tự mâu thuẫn ở ngày 16 giờ việc, và lời khuyên cất luận văn có hạn vào "Để ngỏ". Mọi bài kiểm lúc ấy đều đạt.
+
+## Bằng chứng nào là của ai
+Mọi con số trên là máy chạy: Node, Chromium trên Linux, đồng hồ giả lập. Chưa có người nào dùng bản này. Chưa kiểm Windows, Firefox, Safari, điện thoại cầm tay.

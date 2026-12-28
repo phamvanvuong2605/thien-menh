@@ -1,5 +1,5 @@
 // Giao diện Dòng ngày: một ô ghi, một việc nên làm bây giờ, và cả ngày tự xếp theo giờ thật.
-import {current,modeOf,recurring,shiftDay,today} from '../game/tasks.js';
+import {current,modeOf,recurring,shiftDay,today,daysBetween} from '../game/tasks.js';
 import {clockLabel,dayName,parseLine,parseLines,spanLabel,writeLine} from '../game/doc-viec.js';
 import {NIGHT,REST,choose,dayEnd,dayReview,estimateOf,itemOf,leftToday,nextDayPlan,nextStep,nightTurn,paceOf,pastDue,planDay,plannedDay,preview,readDrafts,reliefs,shelves,warmUp,shownStart} from '../game/dong-ngay.js';
 import {MAX_GAP_MS,checkedMilliseconds,timerDisplay} from '../game/focus.js';
@@ -89,6 +89,12 @@ const proposal=o=>'data-moves="'+esc(JSON.stringify(o.moves))+'"';
 const finish=(t,label='Xong việc')=>modeOf(t)==='check'?button(icon('check')+' '+label,'dayDone',idAttr(t.id)):
   button('Ghi tiến độ',modeOf(t)==='steps'?'day-steps':'advance',idAttr(t.id));
 const sessionName=(status,running='Đang làm')=>status==='paused'?'Đang tạm dừng':status==='review'||!status?'Chờ xác nhận thời gian':running;
+// Việc dài hơn một ngày mà hạn còn xa: chia đều ra để thấy hôm nay cần chừng nào.
+function daily(t,need,day,d){
+  const days=t.due>day?daysBetween(day,t.due)+1:0,each=Math.ceil(need/days/5)*5;
+  if(days<2)return '';
+  return ' Chia đều tới '+dayName(t.due,d).toLocaleLowerCase('vi')+(each<=480?', mỗi ngày chừng '+spanLabel(each)+' là kịp.':' thì mỗi ngày vẫn cần chừng '+spanLabel(each)+'. Nên lùi hạn hoặc thu nhỏ phần phải làm.');
+}
 export function nowMarkup(s,plan,d=new Date(),short=false){
   const timer=s.timer,next=nextStep(s,plan);
   if(timer?.phase==='rest'){
@@ -139,7 +145,7 @@ export function nowMarkup(s,plan,d=new Date(),short=false){
   if(next.kind==='tight'){
     const move=reliefs(s,plan,d).find(o=>o.type==='move'&&o.moves.every(m=>m.to)),dusk=evening(s,plan),part=plan.room>=15;
     const off=move&&dusk?button(move.moves.length>1?'Dời '+move.moves.length+' việc'+(move.moves.every(m=>m.to===move.moves[0].to)?' sang '+dayName(move.moves[0].to,d).toLocaleLowerCase('vi'):''):'Dời sang '+dayName(move.moves[0].to,d).toLocaleLowerCase('vi'),'day-relief',proposal(move)+' class="primary"'):'';
-    return '<section class="day-now"><span class="eyebrow">'+(dusk?'Còn '+spanLabel(plan.end-plan.now)+' tới giờ khép ngày':next.job.need>=600?'Việc lớn hơn một ngày':'Hôm nay không đủ chỗ cho trọn việc')+'</span><h2>'+esc(t.title)+'</h2><p>'+esc(next.why)+(part?' Làm một phần cũng được, phút đã làm vẫn được giữ.':'')+'</p><div class="row-actions">'+
+    return '<section class="day-now"><span class="eyebrow">'+(dusk?'Còn '+spanLabel(plan.end-plan.now)+' tới giờ khép ngày':next.job.need>=600?'Việc lớn hơn một ngày':'Hôm nay không đủ chỗ cho trọn việc')+'</span><h2>'+esc(t.title)+'</h2><p>'+esc(next.why)+(daily(t,next.job.need,plan.day,d)||(part?' Làm một phần cũng được, phút đã làm vẫn được giữ.':''))+'</p><div class="row-actions">'+
       off+(part?button('Làm một phần','dayStart',idAttr(t.id)+(off?'':' class="primary"')):'')+finish(t)+ahead+'</div></section>';
   }
   if(next.kind==='late'){

@@ -159,5 +159,9 @@ test('Ngày quá tải: không khuyên dời đúng việc đang mời làm, kh�
   const two=book('Viết sách 9 tiếng\nGặp khách 14h 240p\nTập đàn 2 tiếng mỗi ngày',at(8)),p2=planDay(two,at(8));
   assert.equal(p2.out.length,1);
   assert.deepEqual(reliefs(two,p2,at(8)).find(o=>o.type==='move').moves.map(m=>m.id),[who(two,'Viết sách')]);
-  assert.doesNotMatch(dayBook(book('Viết luận văn 20 tiếng trước 5/1',at(8)),at(8)),/vào Để ngỏ|nhiều hơn quỹ giờ/);
+  const essay=book('Viết luận văn 20 tiếng trước 5/1',at(8));
+  assert.doesNotMatch(dayBook(essay,at(8)),/vào Để ngỏ|nhiều hơn quỹ giờ/);
+  assert.match(text(dayBook(essay,at(8))),/mỗi ngày chừng 2 giờ 15 phút là kịp/); // chín ngày, kể cả hôm nay
+  const rush=text(dayBook(book('Viết luận văn 20 tiếng trước ngày mai',at(8)),at(8)));
+  assert.match(rush,/mỗi ngày vẫn cần chừng 10 giờ\. Nên lùi hạn/);assert.doesNotMatch(rush,/là kịp/);
 });
