@@ -210,10 +210,12 @@ const cases={
     ok('hai nhánh có nhật ký giống nhau',JSON.stringify(decode(noon).log)===JSON.stringify(decode(half).log)&&noon!==half);
     const p=await open({[MAIN]:half,[DAY]:'2026-12-26'+noon});
     await write(p,'Việc mới một');
-    await p.locator('.day-end [data-day-rest], [data-day-rest]').first().evaluate(select=>{select.value='690,750';select.dispatchEvent(new Event('change',{bubbles:true}));});
+    await p.locator('.hud-dock [data-target=tasks]').click();
+    await p.locator('.day-book [data-day-rest]').selectOption('690,750');
     await until(async()=>decode(await get(p,MAIN)).dongNgay?.rest?.[0]===690);
     const kept=JSON.parse(await all(p)).map(([,value])=>value);
     ok('nhánh nghỉ 12:00 còn nguyên',kept.some(value=>value.endsWith(noon)));
+    await p.reload();
     await settings(p);
     ok('nhánh ấy có trong danh sách quay lại',await (await older(p)).count()>=2);
     await p.context().close();

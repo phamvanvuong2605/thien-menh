@@ -49,7 +49,7 @@ Giới hạn: bản chính mất trước khi có bản dự phòng đầu tiên
 
 **Giới hạn:** ghi nhận này dựa trên quy ước đọc bản chính, áp thao tác, rồi ghi trong cùng một khóa. Mọi nơi gọi trong giao diện hiện nay đều theo quy ước ấy. Bản đầu ngày trong ngày là ảnh buổi sáng, không phải lịch sử từng thao tác.
 
-**Bằng chứng:** `tests/phuc-hoi.test.js` 19 ca, chuỗi ngẫu nhiên đối chiếu với một phả hệ thật ghi độc lập và có cả `dayRest` (chạy riêng 5.000 chuỗi, không mất bản nào). `tools/review-recovery.mjs` có thêm kịch bản hai nhánh giờ nghỉ.
+**Bằng chứng:** `tests/phuc-hoi.test.js` 19 ca, chuỗi ngẫu nhiên đối chiếu với một phả hệ thật ghi độc lập và có cả `dayRest` (chạy riêng 5.000 chuỗi, không mất bản nào). `tools/review-recovery.mjs` có thêm kịch bản hai nhánh giờ nghỉ, 38/38, và kịch bản ấy hỏng trên `b26aff7`.
 
 ## G-01 · 120 câu độc lập của Gemini, PR 54
 Câu được khóa ở `3166d90` trước khi chạy bộ đọc. Đáp án không đổi chữ nào.
