@@ -63,3 +63,13 @@ export function report(){
     }
   };
 }
+
+// Tua đồng hồ giả từng phút. Chờ lần ghi của phút ấy xong rồi mới tua tiếp: máy bận thì một lần ghi có thể lâu hơn
+// nhịp tua, và trò chơi sẽ tưởng máy đã ngủ quá 75 giây.
+export async function minutes(page,count,rest=5){
+  for(let i=0;i<count;i++){
+    await page.clock.fastForward(60000);
+    await page.evaluate(()=>navigator.locks.request('thien-menh.save',()=>{}));
+    if(rest)await page.waitForTimeout(rest);
+  }
+}

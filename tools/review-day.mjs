@@ -1,6 +1,6 @@
 // Một ngày trọn vẹn bằng nút thật: tối chuẩn bị, sáng bắt đầu, họp chen ngang, tối đối chiếu, mở lại lúc nửa đêm.
 // Chạy: node tools/review-day.mjs [rộng] [cao] [cổng]. ANH=thư-mục để lưu ảnh. In số chạm của từng chặng.
-import {launch,report,site} from './trinh-duyet.mjs';
+import {launch,minutes,report,site} from './trinh-duyet.mjs';
 const [,,w='1280',h='800',port]=process.argv,{ok,end}=report(),{url,close}=await site(port);
 const b=await launch(),ctx=await b.newContext({viewport:{width:+w,height:+h},locale:'vi-VN',timezoneId:'Asia/Ho_Chi_Minh',hasTouch:+w<500,deviceScaleFactor:+(process.env.NET??1)});
 const p=await ctx.newPage(),errs=[];
@@ -8,7 +8,7 @@ p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='erro
 let taps=0;
 const wait=ms=>p.waitForTimeout(ms),book='.day-book ';
 const go=async t=>{await p.clock.setSystemTime(new Date(t+':00+07:00'));for(let i=0;i<2;i++){await p.clock.fastForward(11000);await wait(100);}};
-const run=async n=>{for(let i=0;i<n;i++){await p.clock.fastForward(60000);await wait(5);}};
+const run=n=>minutes(p,n);
 const shot=(n,o)=>process.env.ANH&&p.screenshot({path:process.env.ANH+'/ngay-'+w+'-'+n+'.png',...o});
 const clear=async()=>{for(let i=0;i<4&&await p.locator('#dialog[open]').count();i++){await p.keyboard.press('Escape');await wait(120);}};
 const text=async s=>(await p.locator(s).first().innerText({timeout:3000}).catch(()=>'')).replace(/\s*\n\s*/g,' | ');
@@ -55,16 +55,16 @@ const meet=(await saved()).tasks.at(-1),slot=(await saved()).dongNgay.items[meet
 ok('câu chen ngang thành cuộc họp đang diễn ra',slot.at===500&&meet.minutes===120&&!meet.due,[slot.at,meet.minutes,meet.due]);
 await shot('5-chen-ngang');await tap('.day-now [data-action=dayStart]');
 ok('một chạm cất phần dở rồi vào họp',(await saved()).timer?.linked?.title==='Họp gấp'&&Object.values((await saved()).grants).some(g=>g.type==='focus'&&g.minutes===30));
-for(let i=0;i<120;i++)await p.clock.fastForward(60000);
+await run(120);
 await wait(300);await clear();await tap('.day-now [data-action=dayDone].primary');
 ok('họp xong, việc dở trở lại với số phút còn thiếu',/Viết đề cương/.test(await text('.day-now h2'))&&/Còn chừng 1 giờ 30 phút/.test(await text('.day-now')),await text('.day-now'));
 await tap('.day-now [data-action=dayStart]');
 leg('gián đoạn và quay lại');
-for(let i=0;i<122;i++)await p.clock.fastForward(60000);
+await run(122);
 await wait(300);await clear();
 ok('việc dài hơn hai giờ: đồng hồ dừng, nói rõ và làm tiếp được',/Làm tiếp/.test(await text('.day-now')),await text('.day-now'));await shot('5b-qua-hai-gio');
 await tap('.day-now [data-action=dayStart]');
-for(let i=0;i<5;i++)await p.clock.fastForward(60000);
+await run(5);
 await wait(300);await clear();
 await tap('.day-now [data-action=dayDone].primary');taps=0;
 

@@ -1,7 +1,7 @@
 // Bảy ngày của một người đi làm: mỗi sáng ghi việc, giữa ngày có biến cố, tối khép ngày. Đếm số chạm.
 // Chạy: node tools/review-week.mjs [rộng] [cao] [cổng]. ANH=thư-mục để lưu ảnh. Nhật ký in ra để người đọc đánh giá lời gợi ý;
 // phần máy tự kết luận: đủ bảy ngày, không thiếu nút, không tràn ngang, không lỗi trên trang.
-import {launch,report,site} from './trinh-duyet.mjs';
+import {launch,minutes,report,site} from './trinh-duyet.mjs';
 const [,,w='1366',h='768',port]=process.argv,{ok,end:finish}=report(),{url,close}=await site(port),missing=[];
 {
  const b=await launch();const ctx=await b.newContext({viewport:{width:+w,height:+h},locale:'vi-VN',timezoneId:'Asia/Ho_Chi_Minh',hasTouch:+w<500});
@@ -10,7 +10,7 @@ const [,,w='1366',h='768',port]=process.argv,{ok,end:finish}=report(),{url,close
  const log=async(x='')=>console.log(clock.slice(5),x,'»',flat(await p.locator(BOOK?'.day-book .day-now':'.hud-tracker .day-now').innerText().catch(()=>'(trống)')));
  let BOOK=false;
  const go=async t=>{clock=t;await p.clock.setSystemTime(new Date(t+':00+07:00'));for(let i=0;i<2;i++){await p.clock.fastForward(11000);await p.waitForTimeout(90);}};
- const run=async n=>{for(let i=0;i<n;i++){await p.clock.fastForward(60000);await p.waitForTimeout(6);}};
+ const run=n=>minutes(p,n,6);
  const shot=(n,o)=>process.env.ANH&&p.screenshot({path:process.env.ANH+'/tuan-'+w+'-'+n+'.png',...o});
  const clear=async()=>{for(let i=0;i<4;i++){if(await p.locator('#dialog[open]').count()){await p.keyboard.press('Escape');await p.waitForTimeout(150);}}};
  const add=async t=>{await clear();const f=BOOK?'#day-lines':'#quick-title';await p.fill(f,t);await p.waitForTimeout(80);const n=await p.locator('.day-cost').allInnerTexts();if(n.length)console.log('   báo trước:',n.join(' / '));await p.press(f,'Enter');taps++;await p.waitForTimeout(250);};
