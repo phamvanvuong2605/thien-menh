@@ -52,7 +52,8 @@
     "ten": "Xác nhận lịch thi",
     "han": "2027-01-01",
     "han_gio": 1020,
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Xác nhận lịch thi vì khóa cổng\"); sai ngày hạn (\"\"); sai giờ hạn (null); tự bịa giờ (1020)"
   },
   {
     "id": "G05-006",
@@ -85,7 +86,8 @@
     "ten": "Hoàn tất hồ sơ vay vốn",
     "han": "2026-12-31",
     "han_gio": 900,
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Hoàn tất hồ sơ vay vốn là chốt sổ\")"
   },
   {
     "id": "G05-009",
@@ -162,7 +164,8 @@
     "ten": "đi làm lại căn cước ở phường",
     "ngay": "2027-01-01",
     "gio": 540,
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Hồi đi làm lại căn cước ở phường\")"
   },
   {
     "id": "G05-016",
@@ -228,7 +231,8 @@
     "ten": "Chuẩn bị tài liệu cho hội thảo 10/1",
     "ngay": "2026-12-30",
     "gio": 540,
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Chuẩn bị tài liệu cho hội thảo thứ 4\"); sai ngày (2027-01-10)"
   },
   {
     "id": "G05-022",
@@ -239,7 +243,8 @@
     "ten": "In băng rôn cho lễ khai trương 15/1",
     "ngay": "2026-12-29",
     "gio": 840,
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"In băng rôn cho lễ khai trương mai\"); sai ngày (2027-01-15)"
   },
   {
     "id": "G05-023",
@@ -250,7 +255,8 @@
     "ten": "Soạn danh sách khách mời tiệc tất niên 20/1",
     "ngay": "2026-12-31",
     "gio": 600,
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Soạn danh sách khách mời tiệc tất niên thứ 5\"); sai ngày (2027-01-20)"
   },
   {
     "id": "G05-024",
@@ -261,7 +267,8 @@
     "ten": "Đối chiếu hóa đơn chuyến công tác 22/12",
     "ngay": "2026-12-30",
     "gio": 990,
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Đối chiếu hóa đơn chuyến công tác hôm nay\"); sai ngày (2027-12-22)"
   },
   {
     "id": "G05-025",
@@ -272,7 +279,8 @@
     "ten": "Đặt hoa cho lễ kỷ niệm 8/1",
     "ngay": "2027-01-01",
     "gio": 510,
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Đặt hoa cho lễ kỷ niệm thứ 6\"); sai ngày (2027-01-08)"
   },
   {
     "id": "G05-026",
@@ -284,7 +292,8 @@
     "ngay": "2026-12-30",
     "gio": 1200,
     "phut": 45,
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Viết bài tổng kết sự kiện nay\"); sai ngày (2027-12-25)"
   },
   {
     "id": "G05-027",
@@ -295,7 +304,8 @@
     "ten": "Kiểm tra vé máy bay chuyến 12/1",
     "ngay": "2027-01-02",
     "gio": 540,
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Kiểm tra vé máy bay chuyến ngày 2/1\"); sai ngày (2027-01-12)"
   },
   {
     "id": "G05-028",
@@ -306,7 +316,8 @@
     "ten": "Gửi thư cảm ơn buổi giao lưu 27/12",
     "ngay": "2027-01-01",
     "gio": 630,
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Gửi thư cảm ơn buổi giao lưu mai\"); sai ngày (2027-12-27)"
   },
   {
     "id": "G05-029",
@@ -317,7 +328,8 @@
     "ten": "Thuê âm thanh ánh sáng cho chương trình 18/1",
     "ngay": "2027-01-02",
     "gio": 900,
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Thuê âm thanh ánh sáng cho chương trình thứ 7\"); sai ngày (2027-01-18)"
   },
   {
     "id": "G05-030",
@@ -328,7 +340,8 @@
     "ten": "Duyệt kịch bản buổi ra mắt 9/1",
     "ngay": "2027-01-05",
     "gio": 810,
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Duyệt kịch bản buổi ra mắt thứ 3 tuần sau\"); sai ngày (2027-01-09)"
   },
   {
     "id": "G05-031",
@@ -339,7 +352,8 @@
     "ten": "mua ao moi cho be",
     "ngay": "2026-12-28",
     "gio": 1020,
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Mua ao cho be nay\"); sai ngày (2026-12-29)"
   },
   {
     "id": "G05-032",
@@ -362,7 +376,8 @@
     "ten": "sua mai nha bi dot",
     "ngay": "2027-01-02",
     "gio": 480,
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Sua nha bi dot thu 7\"); sai ngày (2026-12-31)"
   },
   {
     "id": "G05-034",
@@ -406,7 +421,9 @@
     "ten": "goi dien hoi tham ba ngoai",
     "gio": 1170,
     "lap": "weekdays",
-    "thu": [0]
+    "thu": [
+      0
+    ]
   },
   {
     "id": "G05-038",
@@ -457,7 +474,8 @@
     "moc": "2026-12-30T15:30:00",
     "cau": "Cân 8g cà phê rang xay và 12g đường phèn",
     "ten": "Cân 8g cà phê rang xay và 12g đường phèn",
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Cân 8g cà phê rang xay và đường phèn\"); tự bịa giờ (720)"
   },
   {
     "id": "G05-043",
@@ -475,7 +493,8 @@
     "moc": "2026-12-28T07:00:00",
     "cau": "Chuẩn bị 10g men nở và 250ml sữa ấm làm bánh",
     "ten": "Chuẩn bị 10g men nở và 250ml sữa ấm làm bánh",
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Chuẩn bị men nở và 250ml sữa ấm làm bánh\"); tự bịa giờ (600)"
   },
   {
     "id": "G05-045",
@@ -502,7 +521,8 @@
     "moc": "2026-12-28T07:00:00",
     "cau": "Ghé ngân hàng chi nhánh đường 3/2 lấy thẻ",
     "ten": "Ghé ngân hàng chi nhánh đường 3/2 lấy thẻ",
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Ghé ngân hàng chi nhánh đường lấy thẻ\"); tự bịa ngày (2027-02-03)"
   },
   {
     "id": "G05-048",
@@ -511,7 +531,8 @@
     "moc": "2026-12-30T15:30:00",
     "cau": "Gặp thợ điện gần công viên 30/4 nhận hóa đơn",
     "ten": "Gặp thợ điện gần công viên 30/4 nhận hóa đơn",
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Gặp thợ điện gần công viên nhận hóa đơn\"); tự bịa ngày (2027-04-30)"
   },
   {
     "id": "G05-049",
@@ -520,7 +541,8 @@
     "moc": "2026-12-31T23:40:00",
     "cau": "Giao hồ sơ tới tòa nhà T2 khu đô thị mới",
     "ten": "Giao hồ sơ tới tòa nhà T2 khu đô thị mới",
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Giao hồ sơ tới tòa nhà khu đô thị mới\"); tự bịa ngày (2027-01-04)"
   },
   {
     "id": "G05-050",
@@ -529,7 +551,8 @@
     "moc": "2026-12-28T07:00:00",
     "cau": "Lấy hàng mẫu tại cổng T4 sân bay quốc tế",
     "ten": "Lấy hàng mẫu tại cổng T4 sân bay quốc tế",
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Lấy hàng mẫu tại cổng sân bay quốc tế\"); tự bịa ngày (2026-12-30)"
   },
   {
     "id": "G05-051",
@@ -547,7 +570,8 @@
     "moc": "2026-12-31T23:40:00",
     "cau": "Hỏi giá thuê kho ở đường 2/9 gần cầu Rồng",
     "ten": "Hỏi giá thuê kho ở đường 2/9 gần cầu Rồng",
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Hỏi giá thuê kho ở đường gần cầu Rồng\"); tự bịa ngày (2027-09-02)"
   },
   {
     "id": "G05-053",
@@ -610,7 +634,8 @@
     "moc": "2026-12-28T07:00:00",
     "cau": "Tải phụ đề phim Đêm Thứ 6 về máy tính",
     "ten": "Tải phụ đề phim Đêm Thứ 6 về máy tính",
-    "lap": "once"
+    "lap": "once",
+    "dang_sai": "sai tên (\"Tải phụ đề phim về máy tính\"); tự bịa ngày (2027-01-01)"
   },
   {
     "id": "G05-060",
@@ -719,10 +744,28 @@
     "cau": "Tập đàn piano 1h",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Kéo dài 1 tiếng (thời lượng)", "phut": 60, "lap": "once" },
-      { "mo_ta": "Lúc 13:00 hôm nay", "ngay": "2026-12-28", "gio": 780, "lap": "once" },
-      { "mo_ta": "Lúc 01:00 sáng mai", "ngay": "2026-12-29", "gio": 60, "lap": "once" },
-      { "mo_ta": "Lúc 13:00 (không ghi ngày)", "gio": 780, "lap": "once" }
+      {
+        "mo_ta": "Kéo dài 1 tiếng (thời lượng)",
+        "phut": 60,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Lúc 13:00 hôm nay",
+        "ngay": "2026-12-28",
+        "gio": 780,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Lúc 01:00 sáng mai",
+        "ngay": "2026-12-29",
+        "gio": 60,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Lúc 13:00 (không ghi ngày)",
+        "gio": 780,
+        "lap": "once"
+      }
     ]
   },
   {
@@ -733,10 +776,28 @@
     "cau": "Dọn kho phụ kiện 3h",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Kéo dài 3 tiếng (thời lượng)", "phut": 180, "lap": "once" },
-      { "mo_ta": "Lúc 15:00 hôm nay", "ngay": "2026-12-28", "gio": 900, "lap": "once" },
-      { "mo_ta": "Lúc 03:00 sáng mai", "ngay": "2026-12-29", "gio": 180, "lap": "once" },
-      { "mo_ta": "Lúc 15:00 (không ghi ngày)", "gio": 900, "lap": "once" }
+      {
+        "mo_ta": "Kéo dài 3 tiếng (thời lượng)",
+        "phut": 180,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Lúc 15:00 hôm nay",
+        "ngay": "2026-12-28",
+        "gio": 900,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Lúc 03:00 sáng mai",
+        "ngay": "2026-12-29",
+        "gio": 180,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Lúc 15:00 (không ghi ngày)",
+        "gio": 900,
+        "lap": "once"
+      }
     ]
   },
   {
@@ -747,11 +808,34 @@
     "cau": "Ôn thi bằng lái xe 2h",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Kéo dài 2 tiếng (thời lượng)", "phut": 120, "lap": "once" },
-      { "mo_ta": "Lúc 14:00 ngày mai 31/12", "ngay": "2026-12-31", "gio": 840, "lap": "once" },
-      { "mo_ta": "Lúc 02:00 sáng mai 31/12", "ngay": "2026-12-31", "gio": 120, "lap": "once" },
-      { "mo_ta": "Lúc 14:00 hôm nay 30/12", "ngay": "2026-12-30", "gio": 840, "lap": "once" },
-      { "mo_ta": "Lúc 14:00 (không ghi ngày)", "gio": 840, "lap": "once" }
+      {
+        "mo_ta": "Kéo dài 2 tiếng (thời lượng)",
+        "phut": 120,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Lúc 14:00 ngày mai 31/12",
+        "ngay": "2026-12-31",
+        "gio": 840,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Lúc 02:00 sáng mai 31/12",
+        "ngay": "2026-12-31",
+        "gio": 120,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Lúc 14:00 hôm nay 30/12",
+        "ngay": "2026-12-30",
+        "gio": 840,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Lúc 14:00 (không ghi ngày)",
+        "gio": 840,
+        "lap": "once"
+      }
     ]
   },
   {
@@ -762,10 +846,28 @@
     "cau": "Vẽ minh họa bìa truyện 4h",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Kéo dài 4 tiếng (thời lượng)", "phut": 240, "lap": "once" },
-      { "mo_ta": "Lúc 16:00 hôm nay", "ngay": "2026-12-28", "gio": 960, "lap": "once" },
-      { "mo_ta": "Lúc 04:00 sáng mai", "ngay": "2026-12-29", "gio": 240, "lap": "once" },
-      { "mo_ta": "Lúc 16:00 (không ghi ngày)", "gio": 960, "lap": "once" }
+      {
+        "mo_ta": "Kéo dài 4 tiếng (thời lượng)",
+        "phut": 240,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Lúc 16:00 hôm nay",
+        "ngay": "2026-12-28",
+        "gio": 960,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Lúc 04:00 sáng mai",
+        "ngay": "2026-12-29",
+        "gio": 240,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Lúc 16:00 (không ghi ngày)",
+        "gio": 960,
+        "lap": "once"
+      }
     ]
   },
   {
@@ -776,10 +878,28 @@
     "cau": "Ngồi thiền tĩnh tâm 1h",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Kéo dài 1 tiếng (thời lượng)", "phut": 60, "lap": "once" },
-      { "mo_ta": "Lúc 01:00 rạng sáng 1/1", "ngay": "2027-01-01", "gio": 60, "lap": "once" },
-      { "mo_ta": "Lúc 13:00 chiều 1/1", "ngay": "2027-01-01", "gio": 780, "lap": "once" },
-      { "mo_ta": "Lúc 13:00 (không ghi ngày)", "gio": 780, "lap": "once" }
+      {
+        "mo_ta": "Kéo dài 1 tiếng (thời lượng)",
+        "phut": 60,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Lúc 01:00 rạng sáng 1/1",
+        "ngay": "2027-01-01",
+        "gio": 60,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Lúc 13:00 chiều 1/1",
+        "ngay": "2027-01-01",
+        "gio": 780,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Lúc 13:00 (không ghi ngày)",
+        "gio": 780,
+        "lap": "once"
+      }
     ]
   },
   {
@@ -790,9 +910,20 @@
     "cau": "Gặp khách bàn hợp đồng lúc 8h ngày mai",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "08:00 sáng 29/12", "ngay": "2026-12-29", "gio": 480, "lap": "once" },
-      { "mo_ta": "20:00 tối 29/12", "ngay": "2026-12-29", "gio": 1200, "lap": "once" }
-    ]
+      {
+        "mo_ta": "08:00 sáng 29/12",
+        "ngay": "2026-12-29",
+        "gio": 480,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "20:00 tối 29/12",
+        "ngay": "2026-12-29",
+        "gio": 1200,
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "chọn 1 nghĩa hợp lệ nhưng không có alt tới nghĩa còn lại và không báo doubt"
   },
   {
     "id": "G05-077",
@@ -802,9 +933,20 @@
     "cau": "Hẹn anh Minh trao đổi lúc 9h thứ 4",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "09:00 sáng 30/12", "ngay": "2026-12-30", "gio": 540, "lap": "once" },
-      { "mo_ta": "21:00 tối 30/12", "ngay": "2026-12-30", "gio": 1260, "lap": "once" }
-    ]
+      {
+        "mo_ta": "09:00 sáng 30/12",
+        "ngay": "2026-12-30",
+        "gio": 540,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "21:00 tối 30/12",
+        "ngay": "2026-12-30",
+        "gio": 1260,
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "chọn 1 nghĩa hợp lệ nhưng không có alt tới nghĩa còn lại và không báo doubt"
   },
   {
     "id": "G05-078",
@@ -814,9 +956,20 @@
     "cau": "Nhắn tin xác nhận đơn hàng lúc 6h mai",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "06:00 sáng 31/12", "ngay": "2026-12-31", "gio": 360, "lap": "once" },
-      { "mo_ta": "18:00 chiều 31/12", "ngay": "2026-12-31", "gio": 1080, "lap": "once" }
-    ]
+      {
+        "mo_ta": "06:00 sáng 31/12",
+        "ngay": "2026-12-31",
+        "gio": 360,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "18:00 chiều 31/12",
+        "ngay": "2026-12-31",
+        "gio": 1080,
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "chọn 1 nghĩa hợp lệ nhưng không có alt tới nghĩa còn lại và không báo doubt"
   },
   {
     "id": "G05-079",
@@ -826,9 +979,20 @@
     "cau": "Ra sân tập bóng chuyền lúc 7h thứ 6",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "07:00 sáng 1/1", "ngay": "2027-01-01", "gio": 420, "lap": "once" },
-      { "mo_ta": "19:00 tối 1/1", "ngay": "2027-01-01", "gio": 1140, "lap": "once" }
-    ]
+      {
+        "mo_ta": "07:00 sáng 1/1",
+        "ngay": "2027-01-01",
+        "gio": 420,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "19:00 tối 1/1",
+        "ngay": "2027-01-01",
+        "gio": 1140,
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "chọn 1 nghĩa hợp lệ nhưng không có alt tới nghĩa còn lại và không báo doubt"
   },
   {
     "id": "G05-080",
@@ -838,9 +1002,20 @@
     "cau": "Gọi cho chị Lan lúc 10h ngày 2/1",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "10:00 sáng 2/1", "ngay": "2027-01-02", "gio": 600, "lap": "once" },
-      { "mo_ta": "22:00 tối 2/1", "ngay": "2027-01-02", "gio": 1320, "lap": "once" }
-    ]
+      {
+        "mo_ta": "10:00 sáng 2/1",
+        "ngay": "2027-01-02",
+        "gio": 600,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "22:00 tối 2/1",
+        "ngay": "2027-01-02",
+        "gio": 1320,
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "chọn 1 nghĩa hợp lệ nhưng không có alt tới nghĩa còn lại và không báo doubt"
   },
   {
     "id": "G05-081",
@@ -850,8 +1025,16 @@
     "cau": "Nộp hồ sơ bảo hiểm thứ 2",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Hôm nay thứ 2 ngày 28/12", "ngay": "2026-12-28", "lap": "once" },
-      { "mo_ta": "Thứ 2 tuần sau 4/1", "ngay": "2027-01-04", "lap": "once" }
+      {
+        "mo_ta": "Hôm nay thứ 2 ngày 28/12",
+        "ngay": "2026-12-28",
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Thứ 2 tuần sau 4/1",
+        "ngay": "2027-01-04",
+        "lap": "once"
+      }
     ]
   },
   {
@@ -862,8 +1045,16 @@
     "cau": "Kiểm tra máy chủ thứ 4",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Hôm nay thứ 4 ngày 30/12", "ngay": "2026-12-30", "lap": "once" },
-      { "mo_ta": "Thứ 4 tuần sau 6/1", "ngay": "2027-01-06", "lap": "once" }
+      {
+        "mo_ta": "Hôm nay thứ 4 ngày 30/12",
+        "ngay": "2026-12-30",
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Thứ 4 tuần sau 6/1",
+        "ngay": "2027-01-06",
+        "lap": "once"
+      }
     ]
   },
   {
@@ -874,8 +1065,16 @@
     "cau": "Gửi báo cáo tuần thứ 5",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Hôm nay thứ 5 ngày 31/12", "ngay": "2026-12-31", "lap": "once" },
-      { "mo_ta": "Thứ 5 tuần sau 7/1", "ngay": "2027-01-07", "lap": "once" }
+      {
+        "mo_ta": "Hôm nay thứ 5 ngày 31/12",
+        "ngay": "2026-12-31",
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Thứ 5 tuần sau 7/1",
+        "ngay": "2027-01-07",
+        "lap": "once"
+      }
     ]
   },
   {
@@ -886,9 +1085,18 @@
     "cau": "Họp chi nhánh thứ 5 tuần tới",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Thứ 5 tuần sau 7/1", "ngay": "2027-01-07", "lap": "once" },
-      { "mo_ta": "Thứ 5 sắp tới 31/12", "ngay": "2026-12-31", "lap": "once" }
-    ]
+      {
+        "mo_ta": "Thứ 5 tuần sau 7/1",
+        "ngay": "2027-01-07",
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Thứ 5 sắp tới 31/12",
+        "ngay": "2026-12-31",
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "chọn 1 nghĩa hợp lệ nhưng không có alt tới nghĩa còn lại và không báo doubt"
   },
   {
     "id": "G05-085",
@@ -898,9 +1106,18 @@
     "cau": "Đi bảo dưỡng xe máy cuối tuần này",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Thứ 7 ngày 2/1", "ngay": "2027-01-02", "lap": "once" },
-      { "mo_ta": "Chủ nhật ngày 3/1", "ngay": "2027-01-03", "lap": "once" }
-    ]
+      {
+        "mo_ta": "Thứ 7 ngày 2/1",
+        "ngay": "2027-01-02",
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Chủ nhật ngày 3/1",
+        "ngay": "2027-01-03",
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "chọn 1 nghĩa hợp lệ nhưng không có alt tới nghĩa còn lại và không báo doubt"
   },
   {
     "id": "G05-086",
@@ -910,9 +1127,20 @@
     "cau": "Nộp báo cáo thuế 17h thứ 5",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Hạn chót 17:00 ngày 31/12", "han": "2026-12-31", "han_gio": 1020, "lap": "once" },
-      { "mo_ta": "Làm lúc 17:00 ngày 31/12", "ngay": "2026-12-31", "gio": 1020, "lap": "once" }
-    ]
+      {
+        "mo_ta": "Hạn chót 17:00 ngày 31/12",
+        "han": "2026-12-31",
+        "han_gio": 1020,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Làm lúc 17:00 ngày 31/12",
+        "ngay": "2026-12-31",
+        "gio": 1020,
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "chọn 1 nghĩa hợp lệ nhưng không có alt tới nghĩa còn lại và không báo doubt"
   },
   {
     "id": "G05-087",
@@ -922,9 +1150,20 @@
     "cau": "Gửi bản thiết kế cho khách 16h mai",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Hạn chót 16:00 ngày 31/12", "han": "2026-12-31", "han_gio": 960, "lap": "once" },
-      { "mo_ta": "Làm lúc 16:00 ngày 31/12", "ngay": "2026-12-31", "gio": 960, "lap": "once" }
-    ]
+      {
+        "mo_ta": "Hạn chót 16:00 ngày 31/12",
+        "han": "2026-12-31",
+        "han_gio": 960,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Làm lúc 16:00 ngày 31/12",
+        "ngay": "2026-12-31",
+        "gio": 960,
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "chọn 1 nghĩa hợp lệ nhưng không có alt tới nghĩa còn lại và không báo doubt"
   },
   {
     "id": "G05-088",
@@ -934,9 +1173,18 @@
     "cau": "Thanh toán tiền thuê mặt bằng ngày 5/1",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Hạn chót ngày 5/1", "han": "2027-01-05", "lap": "once" },
-      { "mo_ta": "Làm vào ngày 5/1", "ngay": "2027-01-05", "lap": "once" }
-    ]
+      {
+        "mo_ta": "Hạn chót ngày 5/1",
+        "han": "2027-01-05",
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Làm vào ngày 5/1",
+        "ngay": "2027-01-05",
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "chọn 1 nghĩa hợp lệ nhưng không có alt tới nghĩa còn lại và không báo doubt"
   },
   {
     "id": "G05-089",
@@ -946,9 +1194,20 @@
     "cau": "Chuyển khoản tiền cọc 18h hôm nay",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Hạn chót 18:00 ngày 28/12", "han": "2026-12-28", "han_gio": 1080, "lap": "once" },
-      { "mo_ta": "Làm lúc 18:00 ngày 28/12", "ngay": "2026-12-28", "gio": 1080, "lap": "once" }
-    ]
+      {
+        "mo_ta": "Hạn chót 18:00 ngày 28/12",
+        "han": "2026-12-28",
+        "han_gio": 1080,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Làm lúc 18:00 ngày 28/12",
+        "ngay": "2026-12-28",
+        "gio": 1080,
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "chọn 1 nghĩa hợp lệ nhưng không có alt tới nghĩa còn lại và không báo doubt"
   },
   {
     "id": "G05-090",
@@ -958,9 +1217,20 @@
     "cau": "Hoàn thành bài kiểm tra 21h tối thứ 4",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Hạn chót 21:00 ngày 30/12", "han": "2026-12-30", "han_gio": 1260, "lap": "once" },
-      { "mo_ta": "Làm lúc 21:00 ngày 30/12", "ngay": "2026-12-30", "gio": 1260, "lap": "once" }
-    ]
+      {
+        "mo_ta": "Hạn chót 21:00 ngày 30/12",
+        "han": "2026-12-30",
+        "han_gio": 1260,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Làm lúc 21:00 ngày 30/12",
+        "ngay": "2026-12-30",
+        "gio": 1260,
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "chọn 1 nghĩa hợp lệ nhưng không có alt tới nghĩa còn lại và không báo doubt"
   },
   {
     "id": "G05-091",
@@ -970,9 +1240,18 @@
     "cau": "mua do moi ngay",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Mua đồ mỗi ngày (lặp hàng ngày)", "ten": "mua do", "lap": "daily" },
-      { "mo_ta": "Mua đồ mới ngay (việc một lần)", "ten": "mua do moi ngay", "lap": "once" }
-    ]
+      {
+        "mo_ta": "Mua đồ mỗi ngày (lặp hàng ngày)",
+        "ten": "mua do",
+        "lap": "daily"
+      },
+      {
+        "mo_ta": "Mua đồ mới ngay (việc một lần)",
+        "ten": "mua do moi ngay",
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "nghĩa chọn không nằm trong danh sách ({\"title\":\"Mua\",\"day\":\"\",\"at\":null,\"from\":null,\"due\":\"\",\"by\":null,\"minutes\":0,\"period\":\"daily\"})"
   },
   {
     "id": "G05-092",
@@ -982,9 +1261,26 @@
     "cau": "goi dien cho mai luc 8h",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Gọi điện cho Mai lúc 08:00 hôm nay", "ten": "goi dien cho mai", "ngay": "2026-12-28", "gio": 480, "lap": "once" },
-      { "mo_ta": "Gọi điện ngày mai lúc 08:00", "ngay": "2026-12-29", "gio": 480, "lap": "once" },
-      { "mo_ta": "Gọi điện cho Mai lúc 20:00 hôm nay", "ten": "goi dien cho mai", "ngay": "2026-12-28", "gio": 1200, "lap": "once" }
+      {
+        "mo_ta": "Gọi điện cho Mai lúc 08:00 hôm nay",
+        "ten": "goi dien cho mai",
+        "ngay": "2026-12-28",
+        "gio": 480,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Gọi điện ngày mai lúc 08:00",
+        "ngay": "2026-12-29",
+        "gio": 480,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Gọi điện cho Mai lúc 20:00 hôm nay",
+        "ten": "goi dien cho mai",
+        "ngay": "2026-12-28",
+        "gio": 1200,
+        "lap": "once"
+      }
     ]
   },
   {
@@ -995,9 +1291,19 @@
     "cau": "sua lai ban ve thu 3",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Sửa lại bản vẽ vào thứ 3 tới 5/1", "ten": "sua lai ban ve", "ngay": "2027-01-05", "lap": "once" },
-      { "mo_ta": "Sửa lại bản vẽ thứ 3 (số thứ tự, không có ngày)", "ten": "sua lai ban ve thu 3", "lap": "once" }
-    ]
+      {
+        "mo_ta": "Sửa lại bản vẽ vào thứ 3 tới 5/1",
+        "ten": "sua lai ban ve",
+        "ngay": "2027-01-05",
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Sửa lại bản vẽ thứ 3 (số thứ tự, không có ngày)",
+        "ten": "sua lai ban ve thu 3",
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "chọn 1 nghĩa hợp lệ nhưng không có alt tới nghĩa còn lại và không báo doubt"
   },
   {
     "id": "G05-094",
@@ -1007,9 +1313,20 @@
     "cau": "gap sang thu 4",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Gặp Sang vào thứ 4 ngày 30/12", "ten": "gap sang", "ngay": "2026-12-30", "lap": "once" },
-      { "mo_ta": "Gặp vào sáng thứ 4 ngày 30/12", "ten": "gap", "ngay": "2026-12-30", "lap": "once" }
-    ]
+      {
+        "mo_ta": "Gặp Sang vào thứ 4 ngày 30/12",
+        "ten": "gap sang",
+        "ngay": "2026-12-30",
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Gặp vào sáng thứ 4 ngày 30/12",
+        "ten": "gap",
+        "ngay": "2026-12-30",
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "chọn 1 nghĩa hợp lệ nhưng không có alt tới nghĩa còn lại và không báo doubt"
   },
   {
     "id": "G05-095",
@@ -1019,9 +1336,18 @@
     "cau": "kiem tra may moi tuan",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Kiểm tra máy mỗi tuần (lặp hàng tuần)", "ten": "kiem tra may", "lap": "weekly" },
-      { "mo_ta": "Kiểm tra máy mới (cho) Tuấn (việc một lần)", "ten": "kiem tra may moi tuan", "lap": "once" }
-    ]
+      {
+        "mo_ta": "Kiểm tra máy mỗi tuần (lặp hàng tuần)",
+        "ten": "kiem tra may",
+        "lap": "weekly"
+      },
+      {
+        "mo_ta": "Kiểm tra máy mới (cho) Tuấn (việc một lần)",
+        "ten": "kiem tra may moi tuan",
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "nghĩa chọn không nằm trong danh sách ({\"title\":\"Kiem tra may\",\"day\":\"\",\"at\":null,\"from\":null,\"due\":\"\",\"by\":null,\"minutes\":0,\"period\":\"weekdays\"})"
   },
   {
     "id": "G05-096",
@@ -1031,10 +1357,29 @@
     "cau": "Luyện phát âm tiếng Anh từ 5h đến 6h",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "17:00-18:00 chiều hôm nay 28/12", "ngay": "2026-12-28", "gio": 1020, "phut": 60, "lap": "once" },
-      { "mo_ta": "05:00-06:00 sáng mai 29/12", "ngay": "2026-12-29", "gio": 300, "phut": 60, "lap": "once" },
-      { "mo_ta": "05:00-06:00 sáng hôm nay 28/12", "ngay": "2026-12-28", "gio": 300, "phut": 60, "lap": "once" }
-    ]
+      {
+        "mo_ta": "17:00-18:00 chiều hôm nay 28/12",
+        "ngay": "2026-12-28",
+        "gio": 1020,
+        "phut": 60,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "05:00-06:00 sáng mai 29/12",
+        "ngay": "2026-12-29",
+        "gio": 300,
+        "phut": 60,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "05:00-06:00 sáng hôm nay 28/12",
+        "ngay": "2026-12-28",
+        "gio": 300,
+        "phut": 60,
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "chọn 1 nghĩa hợp lệ nhưng không có alt tới nghĩa còn lại và không báo doubt"
   },
   {
     "id": "G05-097",
@@ -1044,10 +1389,26 @@
     "cau": "Uống thuốc sau 2h",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Sau 2 tiếng nữa (17:30 hôm nay 30/12)", "ngay": "2026-12-30", "gio": 1050, "lap": "once" },
-      { "mo_ta": "Sau 14:00 ngày mai 31/12", "ngay": "2026-12-31", "gio": 840, "lap": "once" },
-      { "mo_ta": "Sau 14:00 hôm nay 30/12", "ngay": "2026-12-30", "gio": 840, "lap": "once" }
-    ]
+      {
+        "mo_ta": "Sau 2 tiếng nữa (17:30 hôm nay 30/12)",
+        "ngay": "2026-12-30",
+        "gio": 1050,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Sau 14:00 ngày mai 31/12",
+        "ngay": "2026-12-31",
+        "gio": 840,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Sau 14:00 hôm nay 30/12",
+        "ngay": "2026-12-30",
+        "gio": 840,
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "nghĩa chọn không nằm trong danh sách ({\"title\":\"Uống thuốc\",\"day\":\"2026-12-30\",\"at\":null,\"from\":840,\"due\":\"\",\"by\":null,\"minutes\":0,\"period\":\"once\"})"
   },
   {
     "id": "G05-098",
@@ -1057,9 +1418,20 @@
     "cau": "Tưới vườn rau 6h sáng",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "06:00 sáng mai 29/12 (vì 6h hôm nay đã qua)", "ngay": "2026-12-29", "gio": 360, "lap": "once" },
-      { "mo_ta": "06:00 sáng hôm nay 28/12 (ghi bổ sung)", "ngay": "2026-12-28", "gio": 360, "lap": "once" }
-    ]
+      {
+        "mo_ta": "06:00 sáng mai 29/12 (vì 6h hôm nay đã qua)",
+        "ngay": "2026-12-29",
+        "gio": 360,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "06:00 sáng hôm nay 28/12 (ghi bổ sung)",
+        "ngay": "2026-12-28",
+        "gio": 360,
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "chọn 1 nghĩa hợp lệ nhưng không có alt tới nghĩa còn lại và không báo doubt"
   },
   {
     "id": "G05-099",
@@ -1069,9 +1441,20 @@
     "cau": "Gửi lời chúc lúc 12h",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "00:00 đêm giao thừa 1/1 (20 phút nữa)", "ngay": "2027-01-01", "gio": 0, "lap": "once" },
-      { "mo_ta": "12:00 trưa ngày 1/1", "ngay": "2027-01-01", "gio": 720, "lap": "once" }
-    ]
+      {
+        "mo_ta": "00:00 đêm giao thừa 1/1 (20 phút nữa)",
+        "ngay": "2027-01-01",
+        "gio": 0,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "12:00 trưa ngày 1/1",
+        "ngay": "2027-01-01",
+        "gio": 720,
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "chọn 1 nghĩa hợp lệ nhưng không có alt tới nghĩa còn lại và không báo doubt (alt hiện tại: Đổi thành hôm nay)"
   },
   {
     "id": "G05-100",
@@ -1081,9 +1464,25 @@
     "cau": "Trả lời phản hồi khách sau 3h",
     "hai_nghia": true,
     "nghia_chap_nhan": [
-      { "mo_ta": "Sau 3 tiếng nữa (18:30 hôm nay 30/12)", "ngay": "2026-12-30", "gio": 1110, "lap": "once" },
-      { "mo_ta": "Sau 15:00 ngày mai 31/12", "ngay": "2026-12-31", "gio": 900, "lap": "once" },
-      { "mo_ta": "Sau 15:00 hôm nay 30/12", "ngay": "2026-12-30", "gio": 900, "lap": "once" }
-    ]
+      {
+        "mo_ta": "Sau 3 tiếng nữa (18:30 hôm nay 30/12)",
+        "ngay": "2026-12-30",
+        "gio": 1110,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Sau 15:00 ngày mai 31/12",
+        "ngay": "2026-12-31",
+        "gio": 900,
+        "lap": "once"
+      },
+      {
+        "mo_ta": "Sau 15:00 hôm nay 30/12",
+        "ngay": "2026-12-30",
+        "gio": 900,
+        "lap": "once"
+      }
+    ],
+    "dang_sai": "nghĩa chọn không nằm trong danh sách ({\"title\":\"Trả lời phản hồi khách\",\"day\":\"2026-12-30\",\"at\":null,\"from\":900,\"due\":\"\",\"by\":null,\"minutes\":0,\"period\":\"once\"})"
   }
 ]
