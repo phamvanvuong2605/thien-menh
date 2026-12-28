@@ -295,6 +295,11 @@ export function nextStep(s,plan){
   const job=plan.runningFixed??(running&&plan.jobs.get(running));
   if(job)return {id:running,kind:plan.session.status,why:'',job};
   const first=blocks[0];
+  // Còn giờ mà không việc nào vừa chỗ: việc dài hơn cả ngày, hoặc chỉ còn một quãng ngắn. Khác hẳn với đã hết ngày.
+  if(!first&&!plan.past.length&&plan.end>plan.start&&plan.order.length&&(plan.out.length||plan.impossible.length)){
+    const job=plan.order[0];
+    return {id:job.id,kind:'tight',job,why:'Cần '+spanLabel(job.need)+', trước '+clockLabel(plan.end)+' chỉ còn '+spanLabel(plan.room)+' trống.'};
+  }
   if(!first)return plan.past.length||plan.out.length||plan.impossible.length?
     {id:plan.past[0]?.id??plan.impossible[0]?.id??plan.out[0],kind:plan.past.length?'past':'late',why:''}:null;
   if(first.kind==='fixed'){

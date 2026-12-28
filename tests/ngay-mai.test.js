@@ -123,3 +123,16 @@ test('Việc dài hơn hai giờ: một chạm ghi phần đã làm và đo ti�
   const r=dayReview(s,'2026-12-28');
   assert.deepEqual([r.done,r.minutes,r.compared[0].real],[1,145,145]);
 });
+test('Việc không vừa phần giờ còn lại: nói đúng số giờ, không nói đã hết ngày khi chưa hết',()=>{
+  const big=book('Viết luận văn 20 tiếng',at(8)),morning=dayBook(big,at(8));
+  assert.doesNotMatch(morning,/Đã quá|Khép ngày được rồi/);
+  assert.match(text(morning),/Việc lớn hơn một ngày.*Cần 20 giờ, trước 22:00 chỉ còn 13 giờ trống.*Làm một phần/);
+  // Làm một phần rồi dừng: phần đã làm được trừ.
+  let s=act(big,{type:'dayStart',id:who(big,'Viết'),client:'a'},at(8));
+  for(let i=1;i<=90;i++)s=apply(s,{type:'tick',id:s.timer.id,client:'a'},new Date(at(8).getTime()+i*60000)).state;
+  s=act(s,{type:'dayStop',id:who(s,'Viết'),client:'a'},at(9,30));
+  assert.equal(planDay(s,at(9,30)).order[0].need,20*60-90);
+  const tired=text(dayBook(book('Tập gym 60p\nDọn nhà 1 tiếng',at(20)),at(21,30)));
+  assert.match(tired,/Còn 30 phút tới giờ khép ngày.*Dời 2 việc/);
+  assert.match(text(dayBook(book('Tập gym 60p',at(20)),at(22,5))),/Đã quá 22:00/);
+});

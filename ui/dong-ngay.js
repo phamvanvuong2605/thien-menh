@@ -134,6 +134,12 @@ export function nowMarkup(s,plan,d=new Date(),short=false){
     return '<section class="day-now"><span class="eyebrow">'+(plan.now<NIGHT?'Khuya rồi, việc để sáng':'Đang trống '+spanLabel(until))+'</span><h2>'+esc(t.title)+' <small>lúc '+clockLabel(next.block.start)+'</small></h2>'+(waiting?'<p>Còn '+waiting+' việc từ hôm trước chờ bạn quyết.'+(short?' '+button('Xem','day-open','class="link"'):'')+'</p>':'')+
       (next.block.kind==='flow'||breath?'<div class="row-actions">'+(next.block.kind==='flow'?button('Bắt đầu luôn','dayStart',idAttr(t.id)+' class="primary"'):'')+breath+'</div>':'')+'</section>';
   }
+  if(next.kind==='tight'){
+    const move=reliefs(s,plan,d).find(o=>o.type==='move'&&o.moves.every(m=>m.to)),dusk=evening(s,plan),part=plan.room>=15;
+    const off=move&&dusk?button(move.moves.length>1?'Dời '+move.moves.length+' việc':'Dời sang '+dayName(move.moves[0].to,d).toLocaleLowerCase('vi'),'day-relief',proposal(move)+' class="primary"'):'';
+    return '<section class="day-now"><span class="eyebrow">'+(dusk?'Còn '+spanLabel(plan.end-plan.now)+' tới giờ khép ngày':next.job.need>=600?'Việc lớn hơn một ngày':'Hôm nay không đủ chỗ cho trọn việc')+'</span><h2>'+esc(t.title)+'</h2><p>'+esc(next.why)+(part?' Làm một phần cũng được, phút đã làm vẫn được giữ.':'')+'</p><div class="row-actions">'+
+      off+(part?button('Làm một phần','dayStart',idAttr(t.id)+(off?'':' class="primary"')):'')+finish(t)+ahead+'</div></section>';
+  }
   if(next.kind==='late'){
     const closing=reliefs(s,plan,d).find(o=>o.closing);
     return '<section class="day-now resting"><span class="eyebrow">Đã quá '+clockLabel(plan.end)+'</span><h2>Khép ngày được rồi</h2><p>'+
