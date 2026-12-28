@@ -6,6 +6,8 @@ import {quickTaskData} from './tu-hanh.js';
 import {MAX_GAP_MS,canLinkFocus,checkedMilliseconds} from './focus.js';
 
 export const DAY_END=22*60, NEW_DAY_START=8*60, GUESS=30;
+// Trước bốn giờ sáng vẫn là đêm của ngày hôm trước: không giục làm việc, buổi khép ngày vẫn nói về hôm qua.
+export const NIGHT=4*60;
 export const REST=[720,780];
 const STEP=5, CHUNK=25, SPLIT_FROM=50, LATE_MAX=90, PACE_MIN=4;
 // Làm liền tối đa chừng 90 phút rồi nghỉ 10 phút; việc từ 50 phút trở lên có 10 phút thở trước việc sau.
@@ -230,7 +232,9 @@ function collect(s,d,day){
 }
 export function planDay(s,d=new Date(),day=today(d)){
   const isToday=day===today(d),at=isToday?d:dayDate(day),now=isToday?minuteOf(d):NEW_DAY_START;
-  const end=dayEnd(s,day),start=isToday?up(now):NEW_DAY_START,pace=paceOf(s),nowMs=isToday?d.getTime():0;
+  const end=dayEnd(s,day);
+  let start=isToday?up(now):NEW_DAY_START;
+  const pace=paceOf(s),nowMs=isToday?d.getTime():0;
   const fixed=[],past=[],jobs=[];
   const session=isToday?sessionOf(s,day,nowMs):null,running=session?.id??null,active=session?.status==='running';
   let runningFixed=null;
@@ -261,6 +265,8 @@ export function planDay(s,d=new Date(),day=today(d)){
       limit:overdue?null:due,overdue,
       rank:running!==t.id?rank:active?-1e9:rank||-.5,priority:priorityRank[t.priority]??1});
   });
+  // Mở máy lúc nửa đêm: việc xếp từ sáng, trừ khi đang làm dở hoặc có hạn, có hẹn ngay trong đêm.
+  if(isToday&&now<NIGHT&&end>NEW_DAY_START&&!active&&![...fixed.map(b=>b.start),...jobs.map(j=>j.limit??NEW_DAY_START)].some(m=>m<NEW_DAY_START))start=NEW_DAY_START;
   fixed.sort((a,b)=>a.start-b.start||a.end-b.end);
   fixed.forEach((b,i)=>{if(fixed.some((o,j)=>j!==i&&o.start<b.end&&b.start<o.end))b.clash=true;});
   let rest=restOf(s,day);
@@ -296,7 +302,7 @@ export function nextStep(s,plan){
     return {id:first.id,kind:'wait',block:first,why:'Trống tới '+clockLabel(first.start)+'.'};
   }
   if(plan.resting)return {id:first.id,kind:'rest',block:first,why:'Giờ nghỉ tới '+clockLabel(plan.rest[1])+'.'};
-  if(first.start>start)return {id:first.id,kind:'wait',block:first,why:'Trống tới '+clockLabel(first.start)+'.'};
+  if(first.start>Math.min(start,up(now)))return {id:first.id,kind:'wait',block:first,why:'Trống tới '+clockLabel(first.start)+'.'};
   const row=plan.jobs.get(first.id),t=s.tasks.find(x=>x.id===first.id);
   const upcoming=plan.fixed.find(b=>b.start>=first.end),latest=row.limit===null?null:latestStart(row,plan);
   let why='Đứng đầu trong thứ tự bạn ghi.';
@@ -324,10 +330,10 @@ function put(s,t,to){
   if(t.start&&to&&t.start>to)t.start='';
   items[t.id]={...old,day:to,rank:null};
 }
-function lift(s,t,day){
+function lift(s,t,day,now=day){
   const next={...s,dongNgay:structuredClone(s.dongNgay??fresh())},items=next.dongNgay.items;
   const ranks=Object.values(items).filter(x=>x.rank?.day===day).map(x=>x.rank.n);
-  items[t.id]={...(items[t.id]??blank(t.period==='once'?plannedDay(s,t,day):'')),rank:{day,n:Math.min(0,...ranks)-1}};
+  items[t.id]={...(items[t.id]??blank(t.period==='once'?plannedDay(s,t,now):'')),rank:{day,n:Math.min(0,...ranks)-1}};
   return next;
 }
 // Ngày gần nhất còn đủ chỗ mà không phá hạn và không làm ngày đó quá đầy.
@@ -399,6 +405,38 @@ export function reliefs(s,plan,d=new Date()){
   }
   return options;
 }
+
+// ---- Khép ngày: đối chiếu hôm nay, nhìn trước ngày mai. Chỉ đọc, không lưu thêm gì. ----
+export function nightTurn(d=new Date()){
+  const day=today(d),night=minuteOf(d)<NIGHT;
+  return night?{night,done:shiftDay(day,-1),next:day}:{night,done:day,next:shiftDay(day,1)};
+}
+export function nextDayPlan(s,d=new Date()){
+  const {night,next}=nightTurn(d);
+  if(!night)return planDay(s,d,next);
+  const [y,m,x]=next.split('-').map(Number);
+  return planDay(s,new Date(y,m-1,x,NEW_DAY_START/60),next);
+}
+// Thời gian thật là số phút người chơi đã xác nhận trong phiếu tập trung, không phải số đồng hồ tự đoán.
+export function dayReview(s,day){
+  let done=0,seconds=0;
+  for(const g of Object.values(s.grants)){
+    if(g.type==='task'&&g.day===day)done++;
+    else if(g.type==='focus'&&workDay(g)===day)seconds+=secondsOf(g);
+  }
+  const compared=[];
+  for(const t of s.tasks){
+    if(!t.minutes||modeOf(t)!=='check'||!inDay(t))continue;
+    const grant=s.grants[t.id+(recurring(t)?':'+day:':all')];
+    if(grant?.type!=='task'||grant.day!==day)continue;
+    const real=Math.floor(focusRows(s,t).filter(g=>!recurring(t)||workDay(g)===day).reduce((n,g)=>n+secondsOf(g),0)/60);
+    if(real)compared.push({id:t.id,estimate:t.minutes,real,off:Math.abs(real-t.minutes)>=Math.max(10,t.minutes*.25)});
+  }
+  compared.sort((a,b)=>Math.abs(b.real-b.estimate)-Math.abs(a.real-a.estimate));
+  return {day,done,minutes:Math.floor(seconds/60),compared};
+}
+// Việc một lần chưa tới lượt, không có hạn hôm nay: có thể để sang mai trong một chạm.
+export const leftToday=(s,plan)=>plan.order.filter(j=>j.id!==plan.running&&j.limit===null&&!j.overdue&&s.tasks.find(t=>t.id===j.id).period==='once').map(j=>j.id);
 
 // ---- Các nhóm việc ngoài dòng ngày ----
 export function shelves(s,d=new Date()){
@@ -570,7 +608,14 @@ export function applyDay(original,action,d,id,run){
     }
     case 'dayFirst':
     case 'dayLater':{
-      const t=once(s,action.id),items=book().items;
+      const t=once(s,action.id);
+      // Tối chọn việc mở đầu cho ngày mai: cùng một thứ hạng, chỉ khác ngày.
+      if(action.type==='dayFirst'&&action.day!==undefined&&action.day!==day){
+        if(action.day!==shiftDay(day,1))throw Error('Chỉ chọn được việc mở đầu cho hôm nay hoặc ngày mai.');
+        if(!planDay(s,d,action.day).jobs.has(t.id))throw Error('Việc này không nằm trong ngày mai, hoặc đã có giờ hẹn riêng.');
+        return {state:lift(s,t,action.day,day),message:'Mai bắt đầu bằng '+t.title+'.'};
+      }
+      const items=book().items;
       const ranks=Object.values(items).filter(x=>x.rank?.day===day).map(x=>x.rank.n);
       const old=items[t.id]??blank(t.period==='once'?plannedDay(s,t,day):'');
       if(action.type==='dayFirst')return {state:lift(s,t,day),message:t.title+' được đưa lên đầu.'};
@@ -608,7 +653,9 @@ export function applyDay(original,action,d,id,run){
       let state=s;
       if(state.timer?.phase==='rest')state={...state,timer:null};
       let before=null;
-      if(state.timer?.linked?.id===t.id)throw Error('Việc này đang làm dở.');
+      // Phiên đã tới mốc hai giờ mà việc chưa xong: ghi phần ấy rồi mở phiên mới cho chính nó.
+      const again=state.timer?.linked?.id===t.id;
+      if(again&&state.timer.status!=='review')throw Error('Việc này đang làm dở.');
       if(state.timer){
         // Đổi việc giữa chừng: ghi phần đã làm của việc cũ rồi mới bắt đầu việc mới.
         const old=state.timer.linked;
@@ -622,7 +669,7 @@ export function applyDay(original,action,d,id,run){
       if(plan)state.focusPlan=plan;
       else delete state.focusPlan;
       if(t.period==='once'&&plannedDay(state,t,day)!==day)put(state,state.tasks.find(x=>x.id===t.id),day);
-      return {state,message:before?'Đã cất phần dở. Bắt đầu '+t.title+'.':'Bắt đầu '+t.title+'.',...(before?{tuHanh:before.tuHanh}:{})};
+      return {state,message:again?'Đã ghi phần vừa rồi. Làm tiếp '+t.title+'.':before?'Đã cất phần dở. Bắt đầu '+t.title+'.':'Bắt đầu '+t.title+'.',...(before?{tuHanh:before.tuHanh}:{})};
     }
     case 'dayStop':
     case 'dayDone':{

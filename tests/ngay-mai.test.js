@@ -1,0 +1,125 @@
+// C-03: tối nhìn trước ngày mai và chọn việc mở đầu, sáng làm ngay từ gợi ý, tối đối chiếu với giờ thật.
+// Tám ca đầu lấy từ bản vá trong phiếu C-03, chạy trên cùng bộ xếp lịch.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {apply,fresh} from '../game/engine.js';
+import {decode} from '../game/storage.js';
+import {dayReview,leftToday,nextDayPlan,nextStep,planDay,plannedDay,shelves} from '../game/dong-ngay.js';
+import {dayBook,dayUI,hudDay,tomorrowView} from '../ui/dong-ngay.js';
+
+const at=(h,m=0,day=28)=>new Date(2026,11,day,h,m);
+let serial=0;
+const act=(s,action,d)=>apply(s,action,d,()=>'n'+(++serial)).state;
+const born=()=>act(fresh(),{type:'create',name:'An',avatar:'Thanh Vân'},at(5));
+const book=(text,d)=>act(born(),{type:'dayAdd',text},d);
+const who=(s,title)=>s.tasks.find(t=>t.title.startsWith(title)).id;
+const text=html=>html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+
+const eve=new Date(2026,11,31,20);
+for(const [name,line,pattern] of [
+  ['qua năm','Mai họp 9h-10h',/Ngày mai, 1\/1/],
+  ['trùng lịch','Mai họp 9h-10h\nMai gặp bạn 9h30-11h',/2 việc cần xem lại/],
+  ['giáp giờ thì không báo','Mai họp 9h-10h\nMai gặp bạn 10h-11h',/<b>2<\/b><\/summary>/],
+  ['lấn giờ nghỉ','Mai họp 12h-13h',/lấn giờ nghỉ/],
+  ['khoảng trống','Mai họp 14h-19h',/Khoảng trống dài nhất 08:00 tới 12:00/],
+  ['vượt hạn','Mai nộp bài lúc 15h 30p hạn 14h',/sau hạn 14:00/],
+  ['không kéo việc hôm nay','Hôm nay họp 21h',/Chưa có việc nào/],
+  ['chữ được thoát mã','Mai <img> 9h',/&lt;img&gt;/i]
+])test('Nhìn trước ngày mai: '+name,()=>{
+  const s=book(line,eve),copy=structuredClone(s),view=tomorrowView(s,eve,true);
+  assert.match(view,pattern);assert.ok(dayBook(s,eve).includes(view));
+  assert.deepEqual(s,copy,'chỉ nhìn, không ghi');
+});
+
+test('Tối chọn việc mở đầu, sáng mở ra thấy đúng việc ấy và bắt đầu bằng một chạm',()=>{
+  let s=book('Mai dọn kho 1 tiếng\nMai viết đề cương 2 tiếng\nMai họp 10h 45p',at(21));
+  assert.equal(nextStep(s,planDay(s,at(8,0,29))).id,who(s,'Dọn kho'));
+  s=act(s,{type:'dayFirst',id:who(s,'Viết'),day:'2026-12-29'},at(21,5));
+  assert.match(tomorrowView(s,at(21,5),true),/Mở đầu bằng “Viết đề cương” lúc 08:00/);
+  assert.ok(decode(JSON.stringify(s)),'bản lưu giữ nguyên cấu trúc');
+  const step=nextStep(s,planDay(s,at(8,0,29)));
+  assert.deepEqual([step.id,step.kind,step.why],[who(s,'Viết'),'flow','Bạn chọn làm việc này trước.']);
+  s=act(s,{type:'dayStart',id:step.id,client:'a'},at(8,1,29));
+  assert.equal(s.timer.linked.id,step.id);
+  // Chọn cho ngày mai không xáo trộn hôm nay, và chỉ nhận hôm nay hoặc ngày mai.
+  assert.throws(()=>act(s,{type:'dayFirst',id:who(s,'Dọn'),day:'2027-01-05'},at(21,0,29)),/hôm nay hoặc ngày mai/);
+  assert.throws(()=>act(s,{type:'dayFirst',id:who(s,'Họp'),day:'2026-12-29'},at(21)),/không nằm trong ngày mai/);
+});
+test('Chọn việc lặp lại làm mở đầu ngày mai vẫn giữ lịch lặp và ngày bắt đầu',()=>{
+  let s=book('Đọc sách 30p mỗi ngày\nChạy bộ 30p mỗi ngày từ 29/12\nMai dọn kho',at(20));
+  for(const title of ['Đọc','Chạy']){
+    const before=structuredClone(s.tasks);
+    s=act(s,{type:'dayFirst',id:who(s,title),day:'2026-12-29'},at(20,1));
+    assert.deepEqual(s.tasks,before);
+    assert.equal(nextDayPlan(s,at(20,1)).order[0].id,who(s,title));
+  }
+});
+test('Để phần còn lại sang mai: đúng việc chưa tới lượt, không đụng hạn, hẹn và lịch lặp',()=>{
+  let s=book('Dọn kho\nViết thư\nNộp thuế trước 21h30\nHọp 21h\nĐọc sách mỗi ngày',at(20));
+  const ids=leftToday(s,planDay(s,at(20)));
+  assert.deepEqual(ids.map(id=>s.tasks.find(t=>t.id===id).title),['Dọn kho','Viết thư']);
+  assert.match(dayBook(s,at(20)),/Để 2 việc còn lại sang mai/);
+  s=act(s,{type:'dayMove',moves:ids.map(id=>({id,to:'2026-12-29'}))},at(20));
+  assert.deepEqual(ids.map(id=>plannedDay(s,s.tasks.find(t=>t.id===id),'2026-12-28')),['2026-12-29','2026-12-29']);
+  assert.equal(s.tasks.length,5);
+});
+test('Đối chiếu tối: chỉ dùng số phút đã xác nhận, nói đúng việc lệch nhiều',()=>{
+  let s=book('Soạn hợp đồng 30p\nGọi khách 30p\nMua sữa',at(8));
+  const work=(title,from,minutes)=>{
+    const id=who(s,title);
+    s.grants['focus:'+id]={type:'focus',day:'2026-12-28',seconds:minutes*60,minutes,xp:0,stone:0,spirit:0,task:id};
+    s=act(s,{type:'dayDone',id},from);
+  };
+  work('Soạn',at(10),65);work('Gọi',at(11),32);
+  s=act(s,{type:'dayDone',id:who(s,'Mua')},at(12));
+  const r=dayReview(s,'2026-12-28');
+  assert.deepEqual([r.done,r.minutes,r.compared.map(x=>[x.estimate,x.real,x.off])],[3,97,[[30,65,true],[30,32,false]]]);
+  const html=text(dayBook(s,at(20)));
+  assert.match(html,/Xong 3 việc, 1 giờ 37 phút tập trung bạn đã xác nhận/);
+  assert.match(html,/“Soạn hợp đồng” ước 30 phút, làm thật 1 giờ 5 phút/);
+  assert.doesNotMatch(html,/“Gọi khách” ước/);
+  const grants=JSON.stringify(s.grants);dayBook(s,at(20));tomorrowView(s,at(20));
+  assert.equal(JSON.stringify(s.grants),grants,'xem lại không sinh thưởng');
+});
+test('Qua nửa đêm: không giục làm việc, vẫn nói về hôm qua và nhìn tới sáng nay',()=>{
+  const s=book('Viết đề cương 2 tiếng\nMua sữa',at(0,30,29)),d=at(0,30,29),html=text(dayBook(s,d));
+  assert.match(html,/Khuya rồi, việc để sáng/);assert.match(html,/Sáng nay, 29\/12/);
+  assert.equal(planDay(s,d).blocks[0].start,480);
+  // Có hạn trong đêm hoặc đang làm dở thì vẫn là việc của bây giờ.
+  assert.equal(nextStep(book('Nộp bài trước 2h sáng',d),planDay(book('Nộp bài trước 2h sáng',d),d)).kind,'flow');
+  const going=act(s,{type:'dayStart',id:who(s,'Viết'),client:'a'},d);
+  assert.equal(nextStep(going,planDay(going,d)).kind,'running');
+  assert.equal(planDay(s,at(4,0,29)).start,240);
+});
+test('Buổi sáng không có phần khép ngày; tối có, và dẫn từ trong thôn',()=>{
+  const s=book('Mai họp 9h',at(8));
+  assert.doesNotMatch(dayBook(s,at(8)),/data-day-closing/);
+  assert.match(dayBook(s,at(8)),/day-tomorrow/);
+  let t=book('Mua sữa\nMai họp 9h',at(8));
+  t=act(t,{type:'dayDone',id:who(t,'Mua')},at(17,30));
+  assert.match(hudDay(t,at(17,30)).now,/Chuẩn bị ngày mai/);
+  assert.doesNotMatch(hudDay(t,at(12)).now,/Chuẩn bị ngày mai/);
+});
+test('Đổi giờ nghỉ và giờ khép ngày thì ngày mai xếp lại theo',()=>{
+  let s=book('Mai viết đề cương 5 tiếng',at(20));
+  s=act(s,{type:'dayRest',rest:[690,750]},at(20));s=act(s,{type:'dayClose',end:1080},at(20));
+  const p=nextDayPlan(s,at(20));
+  assert.deepEqual([p.rest,p.end],[[690,750],1080]);
+  assert.ok(p.blocks.every(b=>b.end<=690||b.start>=750));
+  assert.equal(shelves(s,at(20)).ahead.length,1);
+  dayUI.shelves={};
+});
+test('Việc dài hơn hai giờ: một chạm ghi phần đã làm và đo tiếp, không mất phút, không ghi hộ',()=>{
+  let s=book('Viết đề cương 2 tiếng',at(8));
+  const id=who(s,'Viết'),tick=(from,n)=>{for(let i=1;i<=n;i++){const r=apply(s,{type:'tick',id:s.timer.id,client:'a'},new Date(from.getTime()+i*60000));s=r.state;}};
+  s=act(s,{type:'dayStart',id,client:'a'},at(8));
+  assert.throws(()=>act(s,{type:'dayStart',id,client:'a'},at(8,1)),/đang làm dở/);
+  tick(at(8),121);
+  assert.equal(s.timer.status,'review');
+  assert.match(dayBook(s,at(10,1)),/data-action="dayStart"[^>]*>Làm tiếp/);
+  s=act(s,{type:'dayStart',id,client:'a'},at(10,1));
+  tick(at(10,1),25);
+  s=act(s,{type:'dayDone',id,client:'a'},at(10,26));
+  const r=dayReview(s,'2026-12-28');
+  assert.deepEqual([r.done,r.minutes,r.compared[0].real],[1,145,145]);
+});

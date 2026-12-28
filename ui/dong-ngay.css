@@ -124,3 +124,13 @@ form[data-form="day-edit"] textarea{width:100%;margin-top:.35rem;min-height:4.2r
 .copy-list .row-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin:0}
 .copy-list button{margin:0;min-height:44px}
 .recovery+.welcome{margin-top:1rem}
+.day-closing{padding:.75rem 1rem;border:1px solid #4d605982;border-radius:6px;background:#16282a}
+.day-closing h3{margin:0 0 .25rem;font-size:1.05rem;color:#f0d79f}
+.day-closing p{margin:.15rem 0;color:#d5e0d0;font-size:.95rem}
+.day-closing ul{list-style:none;margin:.3rem 0;padding:0;display:grid;gap:.2rem;color:#cfd8cb;font-size:.9rem}
+.day-closing blockquote{margin:.5rem 0;padding-left:.7rem;border-left:2px solid #a68c5c;color:#f0e2bd;white-space:pre-line;overflow-wrap:anywhere}
+.day-closing .row-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 0}
+.day-closing .row-actions button{margin:0;min-height:42px;max-width:100%;overflow-wrap:anywhere}
+.day-tomorrow>p{margin:0 0 .4rem;color:#cfd8cb;font-size:.92rem;line-height:1.5}
+.day-tomorrow em{color:#ffb98c;font-style:normal}
+#day-note{width:100%;margin-top:.35rem}

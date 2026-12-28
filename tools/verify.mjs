@@ -22,6 +22,8 @@ const steps=[
   {id:'khoi',name:'Smoke các màn hình chính',args:['tools/browser-smoke.mjs'],browser:true},
   {id:'tuan',name:'Bảy ngày mô phỏng, máy tính',args:['tools/review-week.mjs','1366','768'],browser:true},
   {id:'tuan-nho',name:'Bảy ngày mô phỏng, điện thoại',args:['tools/review-week.mjs','390','844'],browser:true},
+  {id:'ngay',name:'Một ngày trọn vẹn, máy tính',args:['tools/review-day.mjs','1280','800'],browser:true},
+  {id:'ngay-nho',name:'Một ngày trọn vẹn, điện thoại',args:['tools/review-day.mjs','390','844'],browser:true},
   {id:'tuong-thich',name:'Bản lưu qua lại với các bản đã giao',args:['tools/review-compat.mjs'],history:['8b89d65','9f16040','49f1ba3']},
   suite('gio-utc','Kiểm thử đơn vị, UTC','UTC'),
   suite('gio-my','Kiểm thử đơn vị, New York','America/New_York'),

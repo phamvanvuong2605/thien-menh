@@ -37,8 +37,8 @@ import {chapterReader,congPhapPage,kyNgoReveal,ngamDenClosing,ngamDenPanel,story
 import {lampCount,lampsShown,litOn,slotOf} from '../game/tu-hanh.js';
 import {CHAPTERS} from '../game/tu-hanh.js';
 import {clockLabel} from '../game/doc-viec.js';
-import {checkGuard,daySnapshot,itemOf,planDay,plannedDay,shelves} from '../game/dong-ngay.js';
-import {LONG_RUN,altIndexes,runLength,dayBook,dayProgress,dayUI,draftMarkup,editForm,editPreview,hudDay,runningClock} from './dong-ngay.js';
+import {checkGuard,daySnapshot,itemOf,leftToday,planDay,plannedDay,shelves} from '../game/dong-ngay.js';
+import {LONG_RUN,altIndexes,runLength,dayBook,dayProgress,dayUI,diaryForm,draftMarkup,editForm,editPreview,hudDay,runningClock} from './dong-ngay.js';
 import {inWorldPanel,panelMarkup,placeMarkup} from './world/panels.js';
 
 const main=document.querySelector('#main');
@@ -1019,6 +1019,17 @@ document.addEventListener('click',async event=>{
       const to=button.dataset.to;
       return moveTasks([{id,to:to==='today'?today():to==='tomorrow'?shiftDay(today(),1):to}]);
     }
+    case 'day-tomorrow': {
+      if(dialog.open)dialog.close();
+      journeyTab='today';dayUI.shelves['Ngày mai']=true;
+      await navigate('tasks');
+      const shelf=document.querySelector('.day-tomorrow');
+      shelf?.scrollIntoView({block:'center'});
+      return shelf?.querySelector('summary').focus({preventScroll:true});
+    }
+    case 'day-first-next': return dispatch({type:'dayFirst',id,day:button.dataset.day});
+    case 'day-diary': modal(diaryForm(state));return dialog.querySelector('textarea').focus();
+    case 'day-rest-tomorrow': return moveTasks(leftToday(state,planDay(state)).map(id=>({id,to:shiftDay(today(),1)})));
     case 'day-rest': return dispatch({type:'rest',minutes:5});
     case 'day-held-done':
       for(const t of shelves(state).left.filter(t=>itemOf(state,t.id)?.at!=null&&modeOf(t)==='check'))if(!await dispatch({type:'dayDone',id:t.id}))return;
