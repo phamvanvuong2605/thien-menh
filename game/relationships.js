@@ -1,4 +1,6 @@
 import {encounterResidents,relationshipMoments} from './content.js';
+import {learnedPath} from './cultivation-paths.js';
+import {learnedMethod} from './dao-state.js';
 
 export const returnedHermit=state=>state.chronicle?.events.stream?.node==='helped';
 export function markMeeting(chronicle,id,at,moment){
@@ -67,14 +69,15 @@ export function residentGreeting(state,id){
   const story=state.chronicle?.events;
   const record=state.chronicle?.npcs[id];
   if(id==='forge'){
-    const storyCandidates=[];
+    if(story?.rootblade?.node==='carried'&&story?.ironforge?.node!=='repaired')
+      return 'Khoan đặt kiếm xuống. Cho ta xem ba dấu lửa trên chuôi trước đã.';
+    if(learnedPath(state,'body'))
+      return 'Hồi trẻ ta chỉ lo mài cho sắc lưỡi mà quên cân độ nặng ở chuôi. Giờ nhìn ngươi giữ thế bên đe, ta cũng nhớ lại mấy chuyện cũ trong xưởng.';
+    if(learnedMethod(state,'iron'))
+      return 'Bữa nay ngươi bước vào lò thấy bước chân chắc hơn trước. Than đang đỏ, có món đồ nào mẻ cứ đặt lên đe.';
     if(story?.ironforge?.node==='repaired')
-      storyCandidates.push({at:stampMs(record?.moments['iron-restored'])||eventStamp(story,'ironforge'),priority:40,
-        text:'Lưỡi Thanh Khê đã bén. Đừng siết tay khi thu kiếm. Cứ mang về đây nếu muốn hỏi chuyện người đã dùng nó.'});
-    else if(story?.rootblade?.node==='carried')
-      storyCandidates.push({at:eventStamp(story,'rootblade'),priority:30,
-        text:'Khoan đặt kiếm xuống. Cho ta xem ba dấu lửa trên chuôi trước đã.'});
-    return pickGreeting(storyCandidates);
+      return 'Lưỡi Thanh Khê đã bén. Đừng siết tay khi thu kiếm. Cứ mang về đây nếu muốn hỏi chuyện người đã dùng nó.';
+    return '';
   }
   const lines=Object.hasOwn(encounterResidents,id)&&encounterResidents[id].village;
   if(!lines)return '';
