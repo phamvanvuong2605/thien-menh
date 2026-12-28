@@ -195,3 +195,16 @@ test('Việc chen ngang đang diễn ra: bắt đầu từ bây giờ, mốc sau
   assert.equal(parseLine('Từ giờ bỏ thuốc',at).at,null);
   assert.equal(parseLine('gap khach 20p',at).alt,null);
 });
+test('Chữ "chính" không phải chín giờ, "tiến độ" giữ nguyên chữ, "gấp" ở cuối là gấp',()=>{
+  check([
+    ['Báo cáo tài chính 2h','Báo cáo tài chính',T,{phut:120}],
+    ['Làm thủ tục hành chính','Làm thủ tục hành chính',T],
+    ['Họp chín giờ','Họp',T,{gio:'09:00'}],
+    ['Báo cáo tiến độ 17h','Báo cáo tiến độ',T,{gio:'17:00'}],
+    ['Làm độ 45 phút','Làm',T,{phut:45}]
+  ]);
+  assert.equal(parseLine('Gửi báo giá gấp',now).priority,'Cao');
+  for(const t of ['Gấp quần áo','Mua ghế gấp','Sửa xe đạp gấp','Xếp giấy gấp','Lưu số khẩn cấp']){
+    assert.equal(parseLine(t,now).title,t);assert.equal(parseLine(t,now).priority,'Vừa');
+  }
+});

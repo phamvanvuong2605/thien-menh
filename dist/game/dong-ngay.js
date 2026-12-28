@@ -366,23 +366,27 @@ export function reliefs(s,plan,d=new Date()){
     return t.period==='once'&&j.limit===null&&!j.overdue&&j.rank>=0&&j.id!==plan.running;
   }).reverse().sort((a,b)=>(a.until!==null)-(b.until!==null)||b.priority-a.priority); // việc đã hẹn một buổi thì dời sau cùng
   // Ít việc phải dời nhất trước; trong cùng số việc, dời việc người chơi xếp sau và ít gấp hơn.
-  let chosen=null;
   const test=set=>planDay(withMoves(s,set.map(j=>({id:j.id,to:''}))),d);
-  const single=movable.find(j=>clean(test([j])));
-  if(single)chosen=[single];
-  else{
-    outer:for(let i=0;i<movable.length&&movable.length<=16;i++)for(let k=i+1;k<movable.length;k++)
-      if(clean(test([movable[i],movable[k]]))){chosen=[movable[i],movable[k]];break outer;}
-    if(!chosen){
-      const set=[];
-      let left=troubles;
-      for(const j of movable){
-        const n=size(test([...set,j]));
-        if(n<left){set.push(j);left=n;}
-        if(!left)break;
-      }
-      if(set.length)chosen=set;
+  const pick=pool=>{
+    const single=pool.find(j=>clean(test([j])));
+    if(single)return [single];
+    for(let i=0;i<pool.length&&pool.length<=16;i++)for(let k=i+1;k<pool.length;k++)
+      if(clean(test([pool[i],pool[k]])))return [pool[i],pool[k]];
+    const set=[];
+    let left=troubles;
+    for(const j of pool){
+      const n=size(test([...set,j]));
+      if(n<left){set.push(j);left=n;}
+      if(!left)break;
     }
+    return set.length?set:null;
+  };
+  // Việc đang được mời làm ngay chỉ bị khuyên dời khi dời các việc khác không giải quyết hết.
+  const lead=plan.blocks[0]?.kind==='flow'?plan.blocks[0].id:null,rest=movable.filter(j=>j.id!==lead);
+  let chosen=pick(rest);
+  if(lead&&rest.length<movable.length&&(!chosen||size(test(chosen)))){
+    const all=pick(movable);
+    if(all&&(!chosen||size(test(all))<size(test(chosen))))chosen=all;
   }
   // Hạn lỡ vì một việc được đặt trước hoặc vì giờ nghỉ: nói ra và để người chơi chọn, không tự lấn.
   const better=p=>p.impossible.length<plan.impossible.length&&size(p)<=troubles;
@@ -390,6 +394,13 @@ export function reliefs(s,plan,d=new Date()){
     const t=s.tasks.find(x=>x.id===row.id);
     if(!better(planDay(lift(s,t,plan.day),d)))continue;
     options.push({type:'first',id:row.id});break;
+  }
+  // Mọi việc còn lại đều có hạn mà vẫn thiếu giờ: một buổi lặp lại là thứ bỏ được hôm nay mà không mất gì.
+  if(!chosen)for(const j of [...plan.order].reverse()){
+    const t=s.tasks.find(x=>x.id===j.id);
+    if(!recurring(t)||j.id===plan.running||plan.impossible.some(x=>x.id===j.id))continue;
+    const after=planDay({...s,tasks:s.tasks.map(x=>x===t?{...t,skips:[...(t.skips??[]),plan.day]}:x)},d);
+    if(size(after)<troubles){options.push({type:'skip',id:j.id,left:size(after)});break;}
   }
   if(plan.rest&&plan.impossible.length&&better(planDay({...s,dongNgay:{...(s.dongNgay??fresh()),noRest:plan.day}},d)))options.push({type:'rest'});
   if(chosen){
@@ -439,6 +450,11 @@ export function dayReview(s,day){
   }
   compared.sort((a,b)=>Math.abs(b.real-b.estimate)-Math.abs(a.real-a.estimate));
   return {day,done,minutes:Math.floor(seconds/60),compared};
+}
+// Khoảng trống từ 15 phút mà không việc nào vừa: việc có thể khởi động trước một phần. Buổi hẹn giữ nguyên giờ.
+export function warmUp(s,plan,next){
+  if(next?.kind!=='wait'||next.block.kind!=='fixed'||next.block.start-plan.now<15||plan.now<NIGHT||plan.resting)return null;
+  return plan.order.find(j=>j.need>next.block.start-plan.now&&(j.from===null||j.from<=plan.now))??null;
 }
 // Việc một lần chưa tới lượt, không có hạn hôm nay: có thể để sang mai trong một chạm.
 export const leftToday=(s,plan)=>plan.order.filter(j=>j.id!==plan.running&&j.limit===null&&!j.overdue&&s.tasks.find(t=>t.id===j.id).period==='once').map(j=>j.id);

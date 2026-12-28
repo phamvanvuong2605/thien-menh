@@ -53,24 +53,26 @@ await run(30);await clear();
 await add('#quick-title','Đang họp gấp tới 10h20');
 const meet=(await saved()).tasks.at(-1),slot=(await saved()).dongNgay.items[meet.id];
 ok('câu chen ngang thành cuộc họp đang diễn ra',slot.at===500&&meet.minutes===120&&!meet.due,[slot.at,meet.minutes,meet.due]);
-await tap('.day-now [data-action=focusPause]');await shot('5-chen-ngang');
-await go('2026-12-29T10:21');await reload();
-ok('họp xong, việc dở còn nguyên phút đã làm',/Viết đề cương/.test(await text('.day-now h2'))&&/3[01]:\d\d/.test(await text('.day-clock')),await text('.day-now'));
-await tap('.day-now [data-action=focusResume]');
+await shot('5-chen-ngang');await tap('.day-now [data-action=dayStart]');
+ok('một chạm cất phần dở rồi vào họp',(await saved()).timer?.linked?.title==='Họp gấp'&&Object.values((await saved()).grants).some(g=>g.type==='focus'&&g.minutes===30));
+for(let i=0;i<120;i++)await p.clock.fastForward(60000);
+await wait(300);await clear();await tap('.day-now [data-action=dayDone].primary');
+ok('họp xong, việc dở trở lại với số phút còn thiếu',/Viết đề cương/.test(await text('.day-now h2'))&&/Còn chừng 1 giờ 30 phút/.test(await text('.day-now')),await text('.day-now'));
+await tap('.day-now [data-action=dayStart]');
 leg('gián đoạn và quay lại');
-for(let i=0;i<92;i++)await p.clock.fastForward(60000);
+for(let i=0;i<122;i++)await p.clock.fastForward(60000);
 await wait(300);await clear();
 ok('việc dài hơn hai giờ: đồng hồ dừng, nói rõ và làm tiếp được',/Làm tiếp/.test(await text('.day-now')),await text('.day-now'));await shot('5b-qua-hai-gio');
 await tap('.day-now [data-action=dayStart]');
-for(let i=0;i<25;i++)await p.clock.fastForward(60000);
+for(let i=0;i<5;i++)await p.clock.fastForward(60000);
 await wait(300);await clear();
 await tap('.day-now [data-action=dayDone].primary');taps=0;
 
 // Tối thứ ba: thời gian thật đứng cạnh ước tính.
 await go('2026-12-29T20:20');await reload();await tap('[data-action=day-open]');
 const closing=await text('.day-closing');
-ok('tối đối chiếu ước tính với giờ đã xác nhận',/Xong 1 việc, 2 giờ 2\d phút/.test(closing),closing);
-ok('việc làm quá ước tính trên hai mươi phút nhưng dưới một phần tư thì không bị nêu',!/ước 2 giờ/.test(closing),closing);
+ok('tối đối chiếu ước tính với giờ đã xác nhận',/Xong 2 việc, 4 giờ 3\d phút/.test(closing),closing);
+ok('việc lệch nhiều được nêu bằng số thật',/“Viết đề cương” ước 2 giờ, làm thật 2 giờ 3\d phút/.test(closing)&&!/“Họp gấp” ước/.test(closing),closing);
 await shot('6-toi-doi-chieu',{fullPage:true});leg('tối đối chiếu');
 
 // Nửa đêm: không giục, không mất việc, không đẩy hạn.

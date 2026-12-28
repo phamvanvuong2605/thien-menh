@@ -1,7 +1,7 @@
 // Giao diện Dòng ngày: một ô ghi, một việc nên làm bây giờ, và cả ngày tự xếp theo giờ thật.
 import {current,modeOf,recurring,shiftDay,today} from '../game/tasks.js';
 import {clockLabel,dayName,parseLine,parseLines,spanLabel,writeLine} from '../game/doc-viec.js';
-import {NIGHT,REST,choose,dayEnd,dayReview,estimateOf,itemOf,leftToday,nextDayPlan,nextStep,nightTurn,paceOf,pastDue,planDay,plannedDay,preview,readDrafts,reliefs,shelves,shownStart} from '../game/dong-ngay.js';
+import {NIGHT,REST,choose,dayEnd,dayReview,estimateOf,itemOf,leftToday,nextDayPlan,nextStep,nightTurn,paceOf,pastDue,planDay,plannedDay,preview,readDrafts,reliefs,shelves,warmUp,shownStart} from '../game/dong-ngay.js';
 import {MAX_GAP_MS,checkedMilliseconds,timerDisplay} from '../game/focus.js';
 import {icon} from './art.js';
 import {button,esc} from './markup.js';
@@ -125,18 +125,20 @@ export function nowMarkup(s,plan,d=new Date(),short=false){
       (review&&timer.uncertain>=60000?'<p>Có '+spanLabel(Math.floor(timer.uncertain/60000))+' máy không chắc bạn đang làm. Ghi lại số phút thật rồi tiếp tục.</p>':
       hold+due+(review&&spent?'<p>Đồng hồ dừng ở mốc này để không ghi hộ phần bạn chưa chắc. Còn làm thì bấm Làm tiếp.</p>':'')+'<p class="day-clock"><b data-day-clock>'+runningClock(s)+'</b> <span>'+(review?'đã ghi, chờ bạn xác nhận':est.guess?'':next.job.over?'đã quá ước tính '+spanLabel(est.minutes):'ước '+spanLabel(est.minutes)+(spent?', còn '+spanLabel(next.job.need):''))+'</span></p>'+(runLength(s)>=LONG_RUN?'<p>Bạn đã làm liền '+spanLabel(Math.floor(runLength(s)/60000))+'. Tạm dừng, đứng dậy vài phút rồi tiếp cũng được.</p>':''))+
       '<div class="row-actions">'+(review&&timer.uncertain>=60000?button('Xem lại phiên','nav','data-target="focus" class="primary"'):
-        button(icon('check')+' Xong việc','dayDone',idAttr(t.id)+' class="primary"')+
+        (meet&&!review?button('Cất phần dở, vào hẹn','dayStart',idAttr(meet.id)+' class="primary"'):'')+
+        button(icon('check')+' Xong việc','dayDone',idAttr(t.id)+(meet&&!review?'':' class="primary"'))+
         (review?button('Làm tiếp','dayStart',idAttr(t.id)):button(timer.status==='paused'?plan.resting?'Vẫn làm bây giờ':'Làm tiếp':'Tạm dừng',timer.status==='paused'?'focusResume':'focusPause',idAttr(timer.id)))+
         button('Dừng, để dở','dayStop',idAttr(t.id)))+'</div></section>';
   }
   if(next.kind==='wait'){
-    const until=next.block.start-plan.now;
+    const until=next.block.start-plan.now,warm=warmUp(s,plan,next);
     return '<section class="day-now"><span class="eyebrow">'+(plan.now<NIGHT?'Khuya rồi, việc để sáng':'Đang trống '+spanLabel(until))+'</span><h2>'+esc(t.title)+' <small>lúc '+clockLabel(next.block.start)+'</small></h2>'+(waiting?'<p>Còn '+waiting+' việc từ hôm trước chờ bạn quyết.'+(short?' '+button('Xem','day-open','class="link"'):'')+'</p>':'')+
-      (next.block.kind==='flow'||breath?'<div class="row-actions">'+(next.block.kind==='flow'?button('Bắt đầu luôn','dayStart',idAttr(t.id)+' class="primary"'):'')+breath+'</div>':'')+'</section>';
+      (warm?'<p>Không việc nào vừa trọn khoảng này. Khởi động trước một phần thì lúc quay lại dễ hơn.</p>':'')+
+      (next.block.kind==='flow'||breath||warm?'<div class="row-actions">'+(warm?button('Bắt đầu một phần “'+esc(byId(s,warm.id).title)+'”','dayStart',idAttr(warm.id)+' class="primary"'):'')+(next.block.kind==='flow'?button('Bắt đầu luôn','dayStart',idAttr(t.id)+' class="primary"'):'')+breath+'</div>':'')+'</section>';
   }
   if(next.kind==='tight'){
     const move=reliefs(s,plan,d).find(o=>o.type==='move'&&o.moves.every(m=>m.to)),dusk=evening(s,plan),part=plan.room>=15;
-    const off=move&&dusk?button(move.moves.length>1?'Dời '+move.moves.length+' việc':'Dời sang '+dayName(move.moves[0].to,d).toLocaleLowerCase('vi'),'day-relief',proposal(move)+' class="primary"'):'';
+    const off=move&&dusk?button(move.moves.length>1?'Dời '+move.moves.length+' việc'+(move.moves.every(m=>m.to===move.moves[0].to)?' sang '+dayName(move.moves[0].to,d).toLocaleLowerCase('vi'):''):'Dời sang '+dayName(move.moves[0].to,d).toLocaleLowerCase('vi'),'day-relief',proposal(move)+' class="primary"'):'';
     return '<section class="day-now"><span class="eyebrow">'+(dusk?'Còn '+spanLabel(plan.end-plan.now)+' tới giờ khép ngày':next.job.need>=600?'Việc lớn hơn một ngày':'Hôm nay không đủ chỗ cho trọn việc')+'</span><h2>'+esc(t.title)+'</h2><p>'+esc(next.why)+(part?' Làm một phần cũng được, phút đã làm vẫn được giữ.':'')+'</p><div class="row-actions">'+
       off+(part?button('Làm một phần','dayStart',idAttr(t.id)+(off?'':' class="primary"')):'')+finish(t)+ahead+'</div></section>';
   }
@@ -271,9 +273,12 @@ function reliefMarkup(s,plan,d){
   if(options[0]?.closing)return '<section class="day-relief"><h3>Khép ngày '+clockLabel(plan.end)+'</h3><p>'+(options[0].moves.length>1?'Còn '+options[0].moves.length+' việc':'Còn '+name(options[0].moves[0].id))+' chưa tới lượt. Việc lặp lại sẽ tự trở lại theo lịch.</p><div class="row-actions">'+button('Để sang ngày mai','day-relief',proposal(options[0]))+'</div></section>';
   if(plan.end<=plan.start)return '';
   if(!plan.out.length&&!facts)return '';
+  // Thẻ “Bây giờ” đã nói phần thiếu giờ và đưa lối đi: không thêm một lời khuyên thứ hai.
+  if(!facts&&nextStep(s,plan)?.kind==='tight'&&(evening(s,plan)||!options.some(o=>o.moves?.some(m=>m.to))))return '';
   const out=plan.out.length?'<p>'+plan.out.slice(0,3).map(name).join(', ')+(plan.out.length>3?' và '+(plan.out.length-3)+' việc nữa':'')+' chưa có chỗ trước '+clockLabel(plan.end)+'.</p>':'';
   const row=o=>{
     if(o.type==='first')return '<li>'+button('Làm '+name(o.id)+' trước','dayFirst',idAttr(o.id))+'<span>Kịp hạn, nhưng xếp trước việc bạn đang đặt lên đầu.</span></li>';
+    if(o.type==='skip')return '<li>'+button('Bỏ qua '+name(o.id)+' hôm nay','skip',idAttr(o.id))+'<span>Chỉ hôm nay, lịch lặp vẫn giữ. '+(o.left?'Vẫn còn '+o.left+' việc chưa đủ chỗ.':'Phần còn lại vừa đủ.')+'</span></li>';
     if(o.type==='rest')return '<li>'+button('Làm qua giờ nghỉ','day-no-rest')+'<span>Kịp hạn, riêng hôm nay bỏ quãng nghỉ '+clockLabel(plan.rest[0])+'.</span></li>';
     if(o.type==='late')return '<li>'+button('Khép ngày lúc '+clockLabel(o.end),'dayLate','data-end="'+o.end+'"')+'<span>Thức thêm '+spanLabel(o.extra)+', riêng hôm nay. Mọi việc đủ chỗ.</span></li>';
     const label=o.moves.length>1?'Dời '+o.moves.length+' việc':'Dời '+name(o.moves[0].id);

@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {apply,fresh} from '../game/engine.js';
 import {decode} from '../game/storage.js';
-import {dayReview,leftToday,nextDayPlan,nextStep,planDay,plannedDay,shelves} from '../game/dong-ngay.js';
+import {dayReview,leftToday,nextDayPlan,nextStep,reliefs,planDay,plannedDay,shelves} from '../game/dong-ngay.js';
 import {dayBook,dayUI,hudDay,tomorrowView} from '../ui/dong-ngay.js';
 
 const at=(h,m=0,day=28)=>new Date(2026,11,day,h,m);
@@ -135,4 +135,29 @@ test('Việc không vừa phần giờ còn lại: nói đúng số giờ, khôn
   const tired=text(dayBook(book('Tập gym 60p\nDọn nhà 1 tiếng',at(20)),at(21,30)));
   assert.match(tired,/Còn 30 phút tới giờ khép ngày.*Dời 2 việc/);
   assert.match(text(dayBook(book('Tập gym 60p',at(20)),at(22,5))),/Đã quá 22:00/);
+});
+test('Ca từ G-07: khoảng trống ngắn có lối bắt đầu, họp chen ngang một chạm, quá tải cứng có lối gỡ',()=>{
+  const gap=book('Soạn đề án 90p\nHọp 11h 60p',at(10,40)),plan=planDay(gap,at(10,40));
+  assert.equal(nextStep(gap,plan).kind,'wait');
+  assert.match(text(dayBook(gap,at(10,40))),/Bắt đầu một phần “Soạn đề án”/);
+  assert.doesNotMatch(text(dayBook(gap,at(10,50))),/Bắt đầu một phần/);
+  let s=act(gap,{type:'dayStart',id:who(gap,'Soạn'),client:'a'},at(10,40));
+  for(let i=1;i<=22;i++)s=apply(s,{type:'tick',id:s.timer.id,client:'a'},new Date(at(10,40).getTime()+i*60000)).state;
+  assert.match(text(dayBook(s,at(11,2))),/Cất phần dở, vào hẹn/);
+  s=act(s,{type:'dayStart',id:who(s,'Họp'),client:'a'},at(11,2));
+  assert.equal(s.timer.linked.title,'Họp');
+  assert.equal(planDay(s,at(11,2)).jobs.get(who(s,'Soạn')).need,70);
+  const hard=book('Báo cáo 5 tiếng trước 22h\nHồ sơ 5 tiếng trước 22h\nTập đàn 2 tiếng mỗi ngày',at(9,50));
+  assert.match(text(dayBook(hard,at(9,50))),/Bỏ qua “Tập đàn” hôm nay/);
+});
+test('Ngày quá tải: không khuyên dời đúng việc đang mời làm, không cất việc có hạn vào Để ngỏ',()=>{
+  const s=book('Báo cáo quý 4 tiếng\nSlide 3 tiếng\nHọc tiếng Anh 2 tiếng\nDọn kho 3 tiếng\nTập gym 1 tiếng\nViết blog 3 tiếng',at(8)),plan=planDay(s,at(8));
+  const move=reliefs(s,plan,at(8)).find(o=>o.type==='move');
+  assert.equal(nextStep(s,plan).id,who(s,'Báo cáo'));
+  assert.ok(!move.moves.some(m=>m.id===who(s,'Báo cáo')));assert.equal(move.left,0);
+  // Chỉ dời việc đang mời mới gỡ được thì vẫn phải nói.
+  const two=book('Viết sách 9 tiếng\nGặp khách 14h 240p\nTập đàn 2 tiếng mỗi ngày',at(8)),p2=planDay(two,at(8));
+  assert.equal(p2.out.length,1);
+  assert.deepEqual(reliefs(two,p2,at(8)).find(o=>o.type==='move').moves.map(m=>m.id),[who(two,'Viết sách')]);
+  assert.doesNotMatch(dayBook(book('Viết luận văn 20 tiếng trước 5/1',at(8)),at(8)),/vào Để ngỏ|nhiều hơn quỹ giờ/);
 });

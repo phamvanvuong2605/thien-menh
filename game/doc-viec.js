@@ -20,7 +20,7 @@ export function spanLabel(minutes){
 // ---- Bước 1: các cụm ----
 const END='(?![\\p{L}\\p{N}])',P='(sáng|trưa|chiều|tối|đêm|khuya)';
 const WORDS={'một':1,'hai':2,'ba':3,'bốn':4,'năm':5,'sáu':6,'bảy':7,'tám':8,'chín':9,'mười':10};
-const N='(\\d{1,3}|'+Object.keys(WORDS).join('|')+')',H='(\\d{1,2}|'+Object.keys(WORDS).join('|')+')';
+const N='(\\d{1,3}|'+Object.keys(WORDS).join('|')+')',H='(\\d{1,2}|(?:'+Object.keys(WORDS).join('|')+')(?=\\s))';
 const WEEK={'hai':1,'ba':2,'tư':3,'năm':4,'sáu':5,'bảy':6,'2':1,'3':2,'4':3,'5':4,'6':5,'7':6};
 const WD='(?:thứ\\s*(?:hai|ba|tư|năm|sáu|bảy|[2-7])|t[2-7]|chủ nhật|cn)';
 const TIME_AFTER='(?!\\s*(?:(?:h|g|giờ|p|ph|phút|tiếng|tháng|ngày(?!\\s*(?:mùng\\s*|mồng\\s*)?\\d))(?![\\p{L}])|[:/]|g\\d|rưỡi))';
@@ -28,7 +28,7 @@ const WDS=WD+'(?:\\s*(?:,|và|với|&|\\s|-|–|đến)\\s*(?:'+WD+'|(?:hai|ba|t
 const SUFFIX='(?:\\s+(tuần (?:sau|tới|này|ni)|này|ni|tới))?';
 const NOUN='(?:quyển|cuốn|số|phần|trang|bài|câu|cái|lít|kg|ký|cốc|chén|ổ|quãng|đoạn|chương|sân|điểm)';
 // Từ đi kèm trước một cụm thời gian; chỉ bị bỏ khỏi tên việc khi cụm ngay sau nó được dùng.
-const FILL='(?:vào lúc|vào khoảng|trong vòng|trong khoảng|kéo dài|khoảng|lúc|vào|từ|trong|mất|tầm|chừng|cỡ|độ|suốt|buổi)';
+const FILL='(?:vào lúc|vào khoảng|trong vòng|trong khoảng|kéo dài|khoảng|lúc|vào|từ|trong|mất|tầm|chừng|cỡ|(?<!(?:tiến|mức|trình|tốc|chế|cường|nhiệt)\\s)độ|suốt|buổi)';
 const LEX=[
   // Cụm trông giống thời gian nhưng không phải.
   ['LIT','(?:lần|bài|chương|người|tập|phần|cuốn|quyển|vòng|đợt|bản|câu|ý|điều|mục|đứa|con|hàng|hạng)\\s+thứ\\s+[\\p{L}\\d]+(?!\\s+(?:tuần|này|tới|lúc|trước|sau|\\d))',(m,c)=>/(?:nộp|gửi|trả|chấm)\s+$/iu.test(c.before)?null:{}],
@@ -310,7 +310,7 @@ export function parseLine(source,now=new Date()){
   const out={title:'',day:today(now),at:null,minutes:0,from:null,part:null,due:'',by:null,period:'once',weekdays:[],repeatEvery:1,start:'',
     priority:'Vừa',alt:null,dayGuess:true,doubt:[]};
   if(/(?:^!|!{1,3}$)/u.test(text)){out.priority='Cao';text=text.replace(/^!+\s*|\s*!+$/gu,'');}
-  text=text.replace(/\s*\((?:gấp|quan trọng|khẩn)\)|\s*[,.]\s*(?:gấp|quan trọng|khẩn)$|\s*(?<![\p{L}])ưu tiên cao(?![\p{L}])/giu,()=>{out.priority='Cao';return '';});
+  text=text.replace(/\s*\((?:gấp|quan trọng|khẩn)\)|\s*[,.]\s*(?:gấp|quan trọng|khẩn)$|(?<=[\d\p{L}])(?<!(?:^|\s)(?:ghế|bàn|giường|nệm|đệm|xe|đạp|dao|thang|cửa|quạt|ô|dù|giấy|hình|hạc|chăn|màn|khăn|áo|quần|đồ|nếp|cách|tập|học))\s+gấp$|(?<=[\d\p{L}])(?<!(?:tình trạng|trường hợp|việc|số|phòng))\s+khẩn cấp$|\s*(?<![\p{L}])ưu tiên cao(?![\p{L}])/giu,()=>{out.priority='Cao';return '';});
   // Người gõ không dấu vẫn đọc được; câu có dấu thì đòi đúng dấu để "Mài dao" không thành "mai".
   const plain=!/[^\u0000-\u007f]/.test(text),P0=Number(plain);
   const {c,tokens}=scan(text,now,plain);
