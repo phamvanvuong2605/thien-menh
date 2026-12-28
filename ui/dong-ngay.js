@@ -33,7 +33,7 @@ function whenText(x,d){
   if(x.period==='daily')parts.push('Mỗi ngày');
   else if(x.period==='interval')parts.push('Mỗi '+x.repeatEvery+' ngày');
   else if(x.period==='weekdays')parts.push('Mỗi '+x.weekdays.map(n=>n?'T'+(n+1):'CN').join(', '));
-  else parts.push(dayName(x.day,d));
+  else parts.push(cap(farName(x.day,d)));
   if(x.at===null&&x.part)parts[0]+=', buổi '+x.part;
   if(x.start&&x.period!=='once')parts.push('từ '+farName(x.start,d));
   if(x.at!==null)parts[0]+=' '+clockLabel(x.at);
@@ -42,7 +42,7 @@ function whenText(x,d){
   if(x.due&&x.period!=='once'){
     if(x.by!==null)parts.push('hạn '+clockLabel(x.by)+' mỗi buổi');
     parts.push('đến hết '+farName(x.due,d));
-  }else if(x.due)parts.push('hạn '+(x.by!==null?clockLabel(x.by)+' ':'')+(x.due===today(d)?'hôm nay':dayName(x.due,d).toLocaleLowerCase('vi')));
+  }else if(x.due)parts.push('hạn '+(x.by!==null?clockLabel(x.by)+' ':'')+farName(x.due,d));
   if(!x.due&&x.by!=null)parts.push('hạn '+clockLabel(x.by));
   if(x.priority==='Cao')parts.push('gấp');
   return parts;

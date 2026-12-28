@@ -27,3 +27,22 @@
 - `tools/review-recovery.mjs`: thêm đúng chuỗi của Gemini bằng nút thật trong Chromium, bộ nhớ lấp tới từng ký tự. Nền 42 đạt 1 hỏng, bản sửa 43 đạt.
 
 **Giới hạn:** khóa `nguon` bị sửa tay cho trỏ sai vẫn đánh lừa được trò chơi (ca 7 của Gemini). Khi không có Web Locks, hai tab ghi xen giữa một lần đọc và ghi vẫn là điều trình duyệt quyết định; `from` thu hẹp chứ không đóng hẳn khe ấy. Chưa kiểm Windows, Firefox, Safari. **Chưa có kiểm định độc lập trên bản sửa**: chờ Codex ở #65.
+
+**Lần hỏng đầu của chính bản sửa:** commit `8e6c00e` đạt mọi bài trình duyệt nhưng làm hỏng hai ca cũ trong `engine` và `journey` (xóa nhãn khi không có nhãn, bỏ bản gốc cấu trúc 1 lúc khôi phục), vì trước khi ghi tôi chỉ chạy các bài liên quan. Đã sửa mã ở `13b1c65`, giữ nguyên bài kiểm; vòng đầy đủ trên `13b1c65` đạt 13/13, thêm 32.000 chuỗi và 2.500 vòng với hạt giống khác.
+
+## C-02 · Đọc hiểu lịch
+Đáp án của G-05 giữ nguyên từng chữ, chỉ gỡ dấu `dang_sai` ở câu đã đạt. Điểm dưới đây là **điểm sau sửa trên đề đã biết**, không phải điểm mù.
+
+| Bộ G-05 | Lần chạy mù (Gemini) | Sau sửa |
+|---|---|---|
+| Rõ nghĩa | 25/40 | 40/40 |
+| Dễ nhầm | 22/30 | 30/30 |
+| Hai nghĩa | 9/30 | 27/30 |
+
+Ba câu còn lại (095, 097, 100) hiểu đúng và có nút đổi nghĩa, nhưng khóa ghi khác cách bộ đọc biểu diễn (`weekly`, mốc "sau 2h" nằm ở `gio`). Theo phiếu, đề không sửa, dấu giữ lại kèm lý do.
+
+**Lỗi gây hại đã đóng:** "vì 17h khóa cổng" thành giờ bắt đầu thay vì hạn; ngày vừa qua bị hẹn sang năm sau; ngày trong tên sự kiện cướp ngày của hạn; số nhà và gam thành lịch; "8h sáng" ghi lúc 15:30 nằm lại trong quá khứ. Câu có hai cách hiểu nay luôn có một nút đổi nghĩa. Ngày xa hơn nửa năm hiện cả năm.
+
+**Tìm thêm khi đối chiếu, có từ trước:** mở "Sửa câu ghi" của một việc hôm nay đã qua giờ rồi bấm Lưu thì việc **tự nhảy sang ngày mai**. Trên lưới 324 tổ hợp ngày, giờ, hạn, bản cũ lệch 64, bản mới lệch 0.
+
+**Đối chiếu cũ mới:** 15.995 câu ghép ở ba thời điểm: 294 câu đổi nghĩa, đều thuộc các nhóm trên; mở sửa rồi lưu lại lệch 0 câu.

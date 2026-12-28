@@ -113,3 +113,73 @@ test('Câu có hai nghĩa thì mời đổi, không im lặng chọn thay',()=>{
   // Đã rõ thì không hỏi.
   for(const line of ['Họp 2h chiều nay','Uống thuốc 8h','Ăn sáng 9h30'])assert.equal(parseLine(line,now).alt,null,line);
 });
+
+// ---- G-05: mỗi họ lỗi có câu tương tự và câu dễ nhầm ngược lại. Không câu nào chép từ bộ 100 câu. ----
+test('Hậu quả nói thay chữ hạn: "vì 17h khóa cổng" là hạn, "khóa cổng lúc 22h" là việc',()=>check([
+  ['Nộp bài tập vì 16h thứ 5 khóa hệ thống','Nộp bài tập',T,{han:'12-31 16:00'}],
+  ['Nhờ bác bảo vệ khóa cổng lúc 22h','Nhờ bác bảo vệ khóa cổng',T,{gio:'22:00'}],
+  ['Đóng cửa hàng 21h','Đóng cửa hàng',T,{gio:'21:00'}],
+  ['Mai kiểm tra khóa cổng','Kiểm tra khóa cổng',M]
+]));
+test('Gam và giờ: chỉ là gam khi đứng trước một thứ để cân',()=>check([
+  ['Pha 8g cà phê','Pha 8g cà phê',T],
+  ['Đi 7g chiều','Đi',T,{gio:'19:00'}],
+  ['Họp nhóm 9g','Họp nhóm',T,{gio:'09:00'}]
+]));
+test('Số trong địa chỉ và tên phim ở lại trong tên; ngày thật vẫn được đọc',()=>{
+  check([
+    ['Đạp xe đường 3/2 lúc 6h chiều','Đạp xe đường 3/2',T,{gio:'18:00'}],
+    ['Gặp ở đường 3/2 ngày 3/2','Gặp ở đường 3/2','02-03'],
+    ['Xem phim Thứ Sáu Ngày 13','Xem phim Thứ Sáu Ngày 13',T],
+    ['Xem phim thứ 7','Xem phim','01-02'],
+    ['Gặp Hà cổng T3 lúc 9h','Gặp Hà cổng T3',T,{gio:'09:00'}],
+    ['Gặp Hà T3 lúc 9h','Gặp Hà',M,{gio:'09:00'}]
+  ]);
+  assert.equal(parseLine('Ra cổng t3 họp',now).alt.text,'Đổi thành ngày mai');
+});
+test('Ngày của sự kiện nhường cho ngày của hạn; ngày vừa qua không bị hẹn sang năm',()=>{
+  check([
+    ['Đăng ký hội thảo 10/1 trước ngày 5/1','Đăng ký hội thảo 10/1',T,{han:'01-05'}],
+    ['Hội thảo 10/1 9h','Hội thảo','01-10',{gio:'09:00'}],
+    ['Đối chiếu hóa đơn 22/12','Đối chiếu hóa đơn 22/12',T],
+    ['22/12 đối chiếu hóa đơn','Đối chiếu hóa đơn 22/12',T],
+    ['Đối chiếu hóa đơn 3/1','Đối chiếu hóa đơn','01-03']
+  ]);
+  assert.equal(choose(parseLine('Đối chiếu hóa đơn 22/12',now),true).day,'2027-12-22');
+});
+test('Không dấu: "mai" một mình vẫn là ngày mai, "moi" chỉ là lịch lặp khi đúng chỗ',()=>{
+  check([
+    ['mai di kham','Di kham',M],
+    ['mua sua mai 45p','Mua sua',M,{phut:45}],
+    ['gap chi mai 9h','Gap chi mai',T,{gio:'09:00'}],
+    ['mua do moi ngay mai','Mua do moi',M],
+    ['hoc bai moi tuan sau','Hoc bai moi','01-04'],
+    ['mua dep moi','Mua dep moi',T]
+  ]);
+  // "be mai" là bé Mai hay ngày mai: giữ tên, mời đổi.
+  const child=choose(parseLine('mua sua cho be mai',now),true);
+  assert.deepEqual([child.title,child.day],['Mua sua cho be','2026-12-29']);
+  const daily=parseLine('chay bo moi ngay',now);
+  assert.deepEqual([daily.period,choose(daily,true).period,choose(daily,true).title],['daily','once','Chay bo moi ngay']);
+});
+test('Giờ có buổi đã qua lâu thì sang mai và mời giữ hôm nay; vừa qua thì giữ nguyên',()=>{
+  const at=new Date(2026,11,28,15,30);
+  const late=parseLine('Gọi khách 8h sáng',at);
+  assert.deepEqual([late.day,late.at,choose(late,true).day],['2026-12-29',480,'2026-12-28']);
+  const just=parseLine('Gọi khách 3h chiều',at);
+  assert.deepEqual([just.day,just.at],['2026-12-28',900]);
+  assert.equal(parseLine('Hôm nay gọi khách 8h sáng',at).day,'2026-12-28');
+});
+test('Nộp, gửi, thanh toán có giờ thì mời đổi thành hạn; việc phải có mặt thì không',()=>{
+  const x=choose(parseLine('Đóng tiền điện 9h sáng mai',now),true);
+  assert.deepEqual([x.at,x.by,x.due,x.day],[null,540,'2026-12-29','2026-12-28']);
+  assert.equal(parseLine('Đón con 5h chiều mai',now).alt,null);
+});
+test('Mở sửa rồi lưu lại không dời ngày, kể cả khi giờ hẹn hoặc giờ hạn hôm nay đã qua',()=>{
+  const at=new Date(2026,11,30,15,30),blank=parseLine('Việc',at);
+  for(const hour of [null,540,840,1200])for(const due of ['','2026-12-30','2026-12-31','2027-12-01'])for(const by of [null,480,1020])for(const day of ['2026-12-28','2026-12-30','2026-12-31'])for(const minutes of [0,45]){
+    if(by!==null&&!due||due&&day>due)continue;
+    const item={...blank,title:'Gửi hồ sơ',at:hour,due,by,day,minutes},line=writeLine(item,at),back=parseLine(line,at);
+    for(const k of ['title','day','at','minutes','due','by'])assert.equal(back[k],item[k],line+' → '+k);
+  }
+});
