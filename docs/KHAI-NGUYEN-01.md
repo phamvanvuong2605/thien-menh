@@ -94,5 +94,7 @@ Bản lưu, thưởng, đồng hồ và bộ xếp lịch không thêm gì mới
 
 **Hai lỗi chỉ thấy khi xem ảnh:** lời khuyên tự mâu thuẫn ở ngày 16 giờ việc, và lời khuyên cất luận văn có hạn vào "Để ngỏ". Mọi bài kiểm lúc ấy đều đạt.
 
+**Lần hỏng ở vòng cuối:** `1b152f1` hỏng một ca nhiều tab (26/27). Tôi giấu hộp gỡ quá tải buổi tối vì thẻ phía trên đã có nút dời, nên người chơi không còn thấy tên việc sắp bị dời. Đã trả hộp lại, giữ nguyên bài kiểm.
+
 ## Bằng chứng nào là của ai
 Mọi con số trên là máy chạy: Node, Chromium trên Linux, đồng hồ giả lập. Chưa có người nào dùng bản này. Chưa kiểm Windows, Firefox, Safari, điện thoại cầm tay.

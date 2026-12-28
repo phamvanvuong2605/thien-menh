@@ -279,8 +279,8 @@ function reliefMarkup(s,plan,d){
   if(options[0]?.closing)return '<section class="day-relief"><h3>Khép ngày '+clockLabel(plan.end)+'</h3><p>'+(options[0].moves.length>1?'Còn '+options[0].moves.length+' việc':'Còn '+name(options[0].moves[0].id))+' chưa tới lượt. Việc lặp lại sẽ tự trở lại theo lịch.</p><div class="row-actions">'+button('Để sang ngày mai','day-relief',proposal(options[0]))+'</div></section>';
   if(plan.end<=plan.start)return '';
   if(!plan.out.length&&!facts)return '';
-  // Thẻ “Bây giờ” đã nói phần thiếu giờ và đưa lối đi: không thêm một lời khuyên thứ hai.
-  if(!facts&&nextStep(s,plan)?.kind==='tight'&&(evening(s,plan)||!options.some(o=>o.moves?.some(m=>m.to))))return '';
+  // Việc lớn hơn mọi ngày: thẻ “Bây giờ” đã nói cách làm. Khuyên cất nó vào Để ngỏ là trái ngược.
+  if(!facts&&nextStep(s,plan)?.kind==='tight'&&!options.some(o=>o.moves?.some(m=>m.to)))return '';
   const out=plan.out.length?'<p>'+plan.out.slice(0,3).map(name).join(', ')+(plan.out.length>3?' và '+(plan.out.length-3)+' việc nữa':'')+' chưa có chỗ trước '+clockLabel(plan.end)+'.</p>':'';
   const row=o=>{
     if(o.type==='first')return '<li>'+button('Làm '+name(o.id)+' trước','dayFirst',idAttr(o.id))+'<span>Kịp hạn, nhưng xếp trước việc bạn đang đặt lên đầu.</span></li>';

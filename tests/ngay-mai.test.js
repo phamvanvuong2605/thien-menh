@@ -133,6 +133,7 @@ test('Việc không vừa phần giờ còn lại: nói đúng số giờ, khôn
   s=act(s,{type:'dayStop',id:who(s,'Viết'),client:'a'},at(9,30));
   assert.equal(planDay(s,at(9,30)).order[0].need,20*60-90);
   const tired=text(dayBook(book('Tập gym 60p\nDọn nhà 1 tiếng',at(20)),at(21,30)));
+  assert.match(tired,/“Dọn nhà” sang ngày mai, “Tập gym” sang ngày mai/); // nêu tên việc trước khi dời
   assert.match(tired,/Còn 30 phút tới giờ khép ngày.*Dời 2 việc/);
   assert.match(text(dayBook(book('Tập gym 60p',at(20)),at(22,5))),/Đã quá 22:00/);
 });
