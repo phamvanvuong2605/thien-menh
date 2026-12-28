@@ -1,5 +1,7 @@
 # Thiên Mệnh – Hành Trình Trưởng Thành
 
+[Sổ phát triển](SO_PHAT_TRIEN.md) · [Bộ tư tưởng Lập Đạo](docs/LAP_DAO.md) · [Danh mục nghiên cứu](docs/CONG_TRINH.md)
+
 Life RPG tiếng Việt. Bạn hoàn thành các mục tiêu ngoài đời, nhận linh lực và mở đường qua Hắc Vụ tại Thôn Khởi Nguyên.
 
 ## Mở trò chơi
