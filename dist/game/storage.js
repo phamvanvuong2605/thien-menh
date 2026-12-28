@@ -204,7 +204,7 @@ export function write(storage,state,{trial=false,from}={}) {
   // Đã có thao tác trên bản vừa nhập thì từ đây nó là tiến trình thật. Gỡ nhãn trước khi ghi,
   // để quay về đúng từng chữ cũ cũng không thành tệp thử trở lại.
   if(!trial&&raw!==text&&storage.getItem(IMPORTED)!==null)storage.removeItem(IMPORTED);
-  const trouble=keepMorning(storage,raw);
+  const trouble=keepMorning(storage,raw,trial);
   let given=false;
   try{
     try{put(storage,SAVE_KEY,text,trial?null:raw);}
@@ -232,16 +232,17 @@ export function write(storage,state,{trial=false,from}={}) {
 }
 // Trước lần ghi đầu tiên của mỗi ngày, giữ nguyên bản lưu cuối cùng của hôm trước.
 // Giữ không được thì việc đang ghi vẫn phải ghi được; lý do được trả về để nói cho người chơi, không nuốt đi.
-function keepMorning(storage,raw,day=today()){
+function keepMorning(storage,raw,trial,day=today()){
   // Bản chính mất, hỏng hoặc chưa có nhân vật thì không có gì đáng giữ: bản dự phòng đứng yên.
   if(!usable(raw))return noteOf(storage)?.reason??'';
   if(storage.getItem(DAY_BACKUP)?.startsWith(day))return '';
   // Trong ngày đã một lần không đủ chỗ thì không thử lại ở mỗi lần ghi; "Thử giữ lại" mới thử.
   const known=noteOf(storage)??memory.get(storage);
   if(known?.day===day)return known.reason;
-  return saveMorning(storage,raw,day);
+  return saveMorning(storage,raw,day,trial);
 }
-function saveMorning(storage,raw,day){
+// "replacing": bản chính sắp bị thay bằng một tiến trình khác, nên không được dựa vào nó để bỏ qua một ô chưa trả lại được.
+function saveMorning(storage,raw,day,replacing=false){
   try{
     if(!expendable(storage,DAY_BACKUP,raw)){
       // Bản chính đã nằm ở ô khác thì để yên bản dự phòng của hành trình kia.
@@ -250,7 +251,10 @@ function saveMorning(storage,raw,day){
     }
     put(storage,DAY_BACKUP,day+raw,raw);
     return storage.getItem(DAY_BACKUP)===day+raw?'':'blocked';
-  }catch(error){return isFull(error)?'full':'blocked';}
+  }catch(error){
+    if(replacing&&error.owed)throw error;
+    return isFull(error)?'full':'blocked';
+  }
 }
 function noteOf(storage){
   const [day,reason,seen]=storage.getItem(BACKUP_NOTE)?.split('|')??[];
@@ -294,7 +298,7 @@ export const morning=storage=>storage.getItem(DAY_BACKUP)?.slice(10)??null;
 const readable=raw=>{try{return raw===null?null:decode(raw);}catch{return null;}};
 const usable=raw=>!!readable(raw)?.profile;
 // Dấu vân 53 bit kèm độ dài: đủ để nhận ra đúng một nội dung, không dùng để chống giả mạo.
-function mark(text){
+export function mark(text){
   let a=0xdeadbeef,b=0x41c6ce57;
   for(let i=0;i<text.length;i++){const c=text.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}
   a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);
@@ -335,8 +339,10 @@ function put(storage,key,text,source=null){
     const spare=isFull(error)?SPARES.findLast(k=>k!==key&&storage.getItem(k)!==null&&expendable(storage,k,source,key)):null;
     if(!spare){
       // Nhường rồi vẫn không đủ thì trả lại, không để mất công.
-      for(const [k,v] of given)try{storage.setItem(k,v);}catch{}
-      throw error;
+      // Trả không nổi thì nơi giữ duy nhất còn lại là chỗ đã khiến ô kia được nhường: phải nói cho người gọi biết.
+      let owed=false;
+      for(const [k,v] of given)try{storage.setItem(k,v);}catch{owed=true;}
+      throw owed?Object.assign(Error('Bộ nhớ không nhận lại bản vừa nhường chỗ.',{cause:error}),{name:error.name,code:error.code,owed}):error;
     }
     given.push([spare,storage.getItem(spare)]);
     storage.removeItem(spare);
@@ -373,16 +379,27 @@ function archiveCurrent(storage,main){
 // Mọi khóa mà một lần khôi phục có thể chạm tới, bản chính trước hết.
 const GUARDED=[SAVE_KEY,DAY_BACKUP,...SPARES,BACKUP_NOTE,IMPORTED,DAMAGED,LINEAGE,LEGACY_BACKUP,PRE_GROVE_BACKUP,PRE_PLANS_BACKUP,
   PRE_EXPLORATION_BACKUP,PRE_COMBAT_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_DAO_BACKUP,PRE_PATHS_BACKUP];
-// Ghi đè tại chỗ trước, dọn sau: tắt máy giữa lúc hoàn lại cũng không có bản nào vắng mặt.
-// Trả về đúng khi mọi khóa đã như cũ. Bộ nhớ hỏng hẳn thì dừng và để nguyên các bản thừa, thừa còn hơn thiếu.
+// Những ô giữ một tiến trình. Nội dung của chúng không được vắng mặt ở bất cứ bước nào, kể cả lúc hoàn lại.
+const HOLDERS=[SAVE_KEY,DAY_BACKUP,...SPARES,DAMAGED];
+const body=(key,value)=>value!==null&&(key===DAY_BACKUP||key===DAMAGED)?value.slice(10):value;
+// Hoàn lại từng ô. Trước mỗi lần xóa hay ghi đè đều đọc lại bộ nhớ: ô đang giữ bản duy nhất của một tiến trình cũ thì để yên
+// cho tới khi bản ấy có mặt ở chỗ khác. Bộ nhớ từ chối mãi thì dừng, để nguyên các bản thừa: thừa còn hơn thiếu.
+// Trả về đúng khi mọi khóa đã như cũ.
 function rollback(storage,before){
+  const old=new Set(before.filter(([key,value])=>value!==null&&HOLDERS.includes(key)).map(([key,value])=>body(key,value)));
+  const last=key=>{
+    const now=HOLDERS.includes(key)?body(key,storage.getItem(key)):null;
+    return now!==null&&old.has(now)&&!HOLDERS.some(k=>k!==key&&body(k,storage.getItem(k))===now);
+  };
   const differ=()=>before.filter(([key,value])=>storage.getItem(key)!==value);
-  const back=()=>{for(const [key,value] of differ())if(value!==null)try{storage.setItem(key,value);}catch(error){if(!isFull(error))throw error;}};
-  try{
-    back();
-    for(const [key,value] of differ())if(value===null)storage.removeItem(key);
-    back();
-  }catch{}
+  // Dọn trước để có chỗ ghi trả. Mỗi vòng phải tiến được ít nhất một ô.
+  for(let left=Infinity;differ().length<left;){
+    left=differ().length;
+    for(const clear of [true,false])for(const [key,value] of differ()){
+      if((value===null)!==clear||last(key))continue;
+      try{if(clear)storage.removeItem(key);else storage.setItem(key,value);}catch{}
+    }
+  }
   return !differ().length;
 }
 // Khôi phục là một giao dịch: hoặc xong và mọi bản đọc được vẫn còn, hoặc không có gì thay đổi.
@@ -409,7 +426,7 @@ export function restore(storage,raw,{exported=null}={}) {
     }catch(error){
       const whole=rollback(storage,before);
       if(note)memory.set(storage,note);else memory.delete(storage);
-      if(!whole)throw Object.assign(Error('Trình duyệt ngừng nhận dữ liệu giữa lúc khôi phục và chưa hoàn lại được đầy đủ. Hãy tải dữ liệu hiện tại ra tệp ngay trước khi làm gì khác.'),{needsExport:storage.getItem(SAVE_KEY)!==null,broken:true});
+      if(!whole)throw Object.assign(Error('Trình duyệt ngừng nhận dữ liệu giữa lúc khôi phục và chưa hoàn lại được đầy đủ. Các bản cũ vẫn còn, xem trong Cài đặt. Hãy tải từng bản ra tệp ngay trước khi làm gì khác.'),{needsExport:storage.getItem(SAVE_KEY)!==null,broken:true});
       throw error;
     }
   };

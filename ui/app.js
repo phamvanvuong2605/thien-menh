@@ -36,6 +36,7 @@ import {createVillage,readPosition} from './world/scene.js';
 import {chapterReader,congPhapPage,kyNgoReveal,ngamDenClosing,ngamDenPanel,storyIndex,tangKinhCac} from './tu-hanh.js';
 import {lampCount,lampsShown,litOn,slotOf} from '../game/tu-hanh.js';
 import {CHAPTERS} from '../game/tu-hanh.js';
+import {saveGate} from '../game/khoa-luu.js';
 import {clockLabel} from '../game/doc-viec.js';
 import {checkGuard,daySnapshot,itemOf,leftToday,planDay,plannedDay,shelves} from '../game/dong-ngay.js';
 import {LONG_RUN,altIndexes,runLength,dayBook,dayProgress,dayUI,diaryForm,draftMarkup,editForm,editPreview,hudDay,runningClock} from './dong-ngay.js';
@@ -61,7 +62,7 @@ const groveSession=()=>pathTrial??state.groveBattle;
 let state=fresh(), screen='home', failed=false, localDay=today(), toastTimeout, ticking=false, clockDirty=false;
 let prefs=readPrefs(localStorage), animationScreen='', lastHour=-1, chestTimer;
 const sound=(gesture=false)=>configureAudio({...prefs,...climate(prefs),muted:state.muted,cultivating:cultivating()},gesture);
-const atomically=fn=>navigator.locks?navigator.locks.request(SAVE_KEY,fn):fn();
+const atomically=saveGate({storage:localStorage,locks:()=>navigator.locks,idb:window.indexedDB});
 const errorMessage=error=>isFull(error)?'Bộ nhớ trình duyệt đã đầy. Hãy xuất bản sao để giữ tiến trình'+(localCopies().some(c=>c.id!=='memory')?', rồi vào Cài đặt bỏ bớt một bản cũ.':'.'):error.message;
 // Bản chính hỏng giữa chừng mà tab còn giữ trạng thái cuối đọc được thì đó cũng là một bản cứu được.
 function localCopies(){
@@ -1270,7 +1271,7 @@ document.addEventListener('submit',async event=>{
       dialog.close();
       return render();
     }
-    if(type==='damaged-drop'){dropDamaged(localStorage);dialog.close();return render();}
+    if(type==='damaged-drop'){await atomically(()=>dropDamaged(localStorage));dialog.close();return render();}
     const amount=['advance','decrease'].includes(type)?enteredAmount(state.tasks.find(task=>task.id===id)??{},data.amount):undefined;
     const action=({
       'realm-breakthrough':{type:'realmBreakthrough',insight:data.insight},
@@ -1374,8 +1375,8 @@ window.addEventListener('pagehide',()=>{
     const next=apply(live,{type:'focusPause',id:timer.id,client:focusUI.client},at).state;
     if(next!==live)write(localStorage,next,{from:live});
   };
-  if(navigator.locks)void navigator.locks.request(SAVE_KEY,{ifAvailable:true}, lock=>{if(lock)commit();}).catch(()=>{});
-  else try {commit();} catch {}
+  // Trang đang đóng: kịp thì ghi, không kịp thì phiên thành đoạn chờ xác nhận khi mở lại. Không bao giờ ghi ngoài cửa khóa.
+  void atomically(commit,{ifFree:true}).catch(()=>{});
 });
 window.addEventListener('pageshow',event=>{
   if(event.persisted){dayUI.client=focusUI.client=crypto.randomUUID();sync();void pulse();}
@@ -1395,6 +1396,8 @@ document.addEventListener('visibilitychange',()=>{
 watchMotion(()=>applyGraphics(prefs));
 applyGraphics(prefs);
 sync();
+// Trang vừa mở đọc thẳng từ máy: đây là lúc đối chiếu dấu lần ghi cuối, ví dụ sau một lần mất điện.
+void atomically(()=>{},{settle:true}).catch(()=>{});
 void pulse();
 setInterval(()=>{if(!document.hidden||state.timer)void pulse();},500);
 remind();

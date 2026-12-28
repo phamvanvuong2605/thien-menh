@@ -11,11 +11,14 @@ import {apply,fresh} from '../game/engine.js';
 import {positionIdentity} from '../game/identity.js';
 import {PRE_DAO_BACKUP,SAVE_KEY,read,write} from '../game/storage.js';
 import {places} from '../ui/world/layout.js';
+import {sharedIdb} from '../tools/kho-gia.js';
 
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 let mounts=0;
 const imageStates=new Map();
+// Mỗi hồ sơ có một kho IndexedDB riêng, còn nguyên qua lần tải lại như trình duyệt thật.
+const idbOf=new WeakMap();
 
 function fixture(location,extras={}){
   const values=new Map();
@@ -85,6 +88,7 @@ async function mount(storage){
     add(name,callback,options);
     options?.signal?.addEventListener('abort',()=>remove(name,callback),{once:true});
   };
+  window.indexedDB=idbOf.get(storage)??idbOf.set(storage,sharedIdb()).get(storage);
   const queue=new Map();
   let id=0,time=0;
   Object.assign(globalThis,{

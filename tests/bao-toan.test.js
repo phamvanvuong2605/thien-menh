@@ -34,6 +34,12 @@ function box(seed=[],quota=Infinity){
 }
 const raws=store=>SLOTS.map(k=>{const v=store.data.get(k);return v===undefined?null:k===DAY_BACKUP?v.slice(10):v;}).filter(Boolean);
 const names=store=>raws(store).map(raw=>{try{return JSON.parse(raw).profile?.name;}catch{return null;}}).filter(Boolean);
+// Lỗi khẳng định ném ngay trong thao tác bộ nhớ có thể bị phần hoàn lại nuốt mất, nên ghi sổ rồi chấm ở ngoài.
+const watching=(store,keep,label)=>{
+  const gone=[];
+  store.after=()=>{for(const raw of keep)if(!raws(store).includes(raw))gone.push(label+' · còn '+raws(store).length+' bản, mất '+raw.slice(0,70)+' dài '+raw.length);};
+  return ()=>{store.after();assert.deepEqual([...new Set(gone)].slice(0,3),[]);};
+};
 const same=store=>[...store.data].sort();
 
 test('Codex #57: chọn lại một bản cũ rồi nhập tệp ngay, ở mọi mức dung lượng, bản ấy vẫn còn',()=>{
@@ -133,15 +139,20 @@ test('Tắt máy sau bất kỳ bước ghi nào: không bản nào của ngư�
   const seed=[[SAVE_KEY,J(files.An)],[DAY_BACKUP,PAST+J(files.Bình)],[PREV,J(files.Em)]];
   const keep=['An','Bình','Em'];
   let moments=0,rolled=0;
-  const watch=(store,label)=>{store.after=()=>{moments++;for(const name of keep)assert.ok(names(store).includes(name),label+': mất '+name+' giữa chừng, còn '+names(store));};};
+  const watch=(store,label)=>{
+    const check=watching(store,keep.map(name=>J(files[name])),label),after=store.after;
+    store.after=()=>{moments++;after();};
+    return check;
+  };
   for(const text of [J(files.Dung),J(files.Em),J(files.Bình)])for(let extra=0;extra<J(files.An).length*3;extra+=29){
-    const store=box(seed);store.quota=store.size()+extra;watch(store,'dư '+extra);
-    try{restore(store,text);}catch(error){if(error.code==='ERR_ASSERTION')throw error;rolled++;}
+    const store=box(seed);store.quota=store.size()+extra;const check=watch(store,'dư '+extra);
+    try{restore(store,text);}catch{rolled++;}
+    check();
   }
   // Lỗi ghi khác hết chỗ, rơi vào từng bước một.
   for(let n=0;n<12;n++){
-    const store=box(seed);let i=0;store.fail=()=>i++===n;watch(store,'bước '+n);
-    try{restore(store,J(files.Dung));}catch(error){if(error.code==='ERR_ASSERTION')throw error;rolled++;assert.deepEqual(same(store),[...box(seed).data].sort());}
+    const store=box(seed);let i=0;store.fail=()=>i++===n;const check=watch(store,'bước '+n);
+    try{restore(store,J(files.Dung));check();}catch{check();rolled++;assert.deepEqual(same(store),[...box(seed).data].sort());}
   }
   assert.ok(moments>200&&rolled>10,moments+' '+rolled);
 });
@@ -164,4 +175,58 @@ test('Mở lại sau khôi phục: từng tiến trình đúng danh tính và đ
   const reopened=box([...store.data]);
   assert.deepEqual(read(reopened),mine);
   assert.deepEqual(decode(copies(reopened).find(c=>c.name==='Khác').raw),later);
+});
+
+// K-01 của Codex (issue 65), P0.1: bản cũ lớn hơn bản chính, bộ nhớ vẫn chật hoặc vẫn từ chối trong lúc hoàn lại.
+const wide=name=>born('Cùng tên',...Array.from({length:{A:1,B:10,C:20}[name]},(_,i)=>name+' '+i+' '+name.repeat(30)));
+test('Codex K-01: hoàn lại khi hạn mức còn chật, B lớn hơn A không vắng mặt ở bước nào',()=>{
+  const [A,B,C]=['A','B','C'].map(n=>J(wide(n))),seen={whole:0,broken:0};
+  for(let extra=0;extra<B.length*3;extra+=37)for(const block of [false,true]){
+    const store=box([[SAVE_KEY,A],[PREV,B]]);store.quota=store.size()+extra;
+    // Từ chối ghi trả B vào chỗ cũ, đúng ca của Codex.
+    if(block)store.fail=(k,v)=>k===PREV&&v===B&&store.data.get(PREV)!==B;
+    const check=watching(store,[A,B],'dư '+extra+(block?' chặn':'')),before=same(store);
+    try{restore(store,C);}
+    catch(error){
+      if(error.broken)seen.broken++;else{seen.whole++;assert.deepEqual(same(store),before);}
+    }
+    check();
+  }
+  assert.ok(seen.whole>5&&seen.broken>5,J(seen));
+});
+test('Codex K-01: từ bước n trở đi mọi lần ghi, hoặc mọi lần xóa, đều hỏng; không bản nào mất, không báo sai',()=>{
+  const [A,B,C]=['A','B','C'].map(n=>J(wide(n))),D=J(born('Ngày trước','x','y'));
+  let broken=0;
+  for(const seed of [[[SAVE_KEY,A],[PREV,B]],[[SAVE_KEY,B],[PREV,A]],[[SAVE_KEY,A],[PREV,B],[DAY_BACKUP,PAST+D]],[[SAVE_KEY,'hỏng'],[PREV,B]]])
+    for(const what of ['ghi','xóa','cả hai'])for(const name of ['QuotaExceededError','SecurityError'])for(let n=0;n<14;n++)for(const gap of [0,1,2]){
+      const store=box(seed),{setItem,removeItem}=store,label=[what,name,n,gap].join(' ');let i=0;
+      const trip=kind=>{if((what===kind||what==='cả hai')&&i++>=n&&!(gap&&i%(gap+1)===0))throw Object.assign(Error('hỏng'),{name});};
+      store.setItem=function(k,v){trip('ghi');setItem.call(this,k,v);};
+      store.removeItem=function(k){trip('xóa');removeItem.call(this,k);};
+      const keep=seed.map(([k,v])=>k===DAY_BACKUP?v.slice(10):v).filter(v=>v!=='hỏng'),before=same(store);
+      const check=watching(store,keep,label);
+      try{restore(store,C);}
+      catch(error){
+        if(/Chưa có gì thay đổi/.test(error.message))assert.deepEqual(same(store),before,label);
+        if(error.broken)broken++;
+      }
+      check();
+    }
+  assert.ok(broken>20,broken);
+});
+
+test('Ô nhường chỗ cho bản đầu ngày mà không trả lại được: lần nhập dừng, bản đang dùng còn nguyên',()=>{
+  const A=J(wide('B')),C=J(wide('C'));let hit=0;
+  for(const name of ['QuotaExceededError','SecurityError'])for(let extra=0;extra<A.length*3;extra+=61){
+    const store=box([[SAVE_KEY,A]]);store.quota=store.size()+extra;
+    const {removeItem}=store;let shut=false;
+    // Từ lúc ô "previous" nhường chỗ, hai ô ấy từ chối mọi lần ghi.
+    store.removeItem=function(k){removeItem.call(this,k);if(k===PREV)shut=true;};
+    store.fail=k=>shut&&(k===PREV||k===DAY_BACKUP);
+    if(name==='QuotaExceededError'){const {setItem}=store;store.setItem=function(k,v){try{setItem.call(this,k,v);}catch(e){throw Object.assign(e,{name});}};}
+    const check=watching(store,[A],name+' dư '+extra);
+    try{restore(store,C);}catch{}
+    check();hit+=shut;
+  }
+  assert.ok(hit>5,hit);
 });

@@ -26,9 +26,26 @@
 - `tests/phuc-hoi.test.js`: chạy riêng 5.000 vòng, hai hạt giống.
 - `tools/review-recovery.mjs`: thêm đúng chuỗi của Gemini bằng nút thật trong Chromium, bộ nhớ lấp tới từng ký tự. Nền 42 đạt 1 hỏng, bản sửa 43 đạt.
 
-**Giới hạn:** khóa `nguon` bị sửa tay cho trỏ sai vẫn đánh lừa được trò chơi (ca 7 của Gemini). Khi không có Web Locks, hai tab ghi xen giữa một lần đọc và ghi vẫn là điều trình duyệt quyết định; `from` thu hẹp chứ không đóng hẳn khe ấy. Chưa kiểm Windows, Firefox, Safari. **Chưa có kiểm định độc lập trên bản sửa**: chờ Codex ở #65.
+**Giới hạn:** khóa `nguon` bị sửa tay cho trỏ sai vẫn đánh lừa được trò chơi (ca 7 của Gemini). Chưa kiểm Windows, Firefox, Safari. Codex đã kiểm độc lập và **chặn** `c849a6e`, xem mục K-01.
 
 **Lần hỏng đầu của chính bản sửa:** commit `8e6c00e` đạt mọi bài trình duyệt nhưng làm hỏng hai ca cũ trong `engine` và `journey` (xóa nhãn khi không có nhãn, bỏ bản gốc cấu trúc 1 lúc khôi phục), vì trước khi ghi tôi chỉ chạy các bài liên quan. Đã sửa mã ở `13b1c65`, giữ nguyên bài kiểm; vòng đầy đủ trên `13b1c65` đạt 13/13, thêm 32.000 chuỗi và 2.500 vòng với hạt giống khác.
+
+## K-01 · Codex chặn, sửa vòng hai
+Codex tìm ra hai lỗi P0 trên `c849a6e`. Cả hai dựng lại được, và lần theo chúng thì lộ thêm một lỗi nữa.
+
+| Lỗi | Ai tìm | Gốc | Nay |
+|---|---|---|---|
+| Hoàn lại xóa ô đang giữ bản duy nhất của B | Codex | Dọn ô thừa mà không hỏi nội dung của nó đã có chỗ khác chưa | Trước mỗi lần xóa hay ghi đè đều đọc lại bộ nhớ; bản duy nhất thì ô ấy đứng yên |
+| Hai tab cùng báo đã ghi, mở lại mất một việc | Codex | Khóa nhả ra trước khi `localStorage` kịp sang cửa sổ kia | Mọi lần ghi qua `game/khoa-luu.js` |
+| Ô nhường chỗ cho bản đầu ngày không trả lại được, lần nhập vẫn đi tiếp và ghi đè bản chính | Claude, chạy ngẫu nhiên | Lỗi bị xem như chỉ thiếu bản dự phòng | Lần nhập dừng lại |
+
+**Web Locks không đủ.** Hai tab tăng một con số dưới Web Locks trong Chromium: mất 284/3.000 lượt với bản lưu rỗng, 1.499/3.000 với bản lưu 60 KB. Cửa mới xếp hàng bằng một giao dịch IndexedDB và nhớ dấu 64 lần ghi gần nhất. Cửa sổ nào còn thấy một dấu cũ thì chờ; quá hai giây thì từ chối và nói chưa có gì được ghi. Cùng phép thử, hơn 15.000 lượt, có hay không có Web Locks: mất 0.
+
+Bản lưu vẫn chỉ nằm trong `localStorage`, cấu trúc không đổi. Kho IndexedDB chỉ có dấu vân, mất cũng không sao. Không có cả IndexedDB lẫn Web Locks thì trò chơi từ chối ghi thay vì ghi liều.
+
+**Vì sao bài kiểm cũ không thấy:** ca "tắt máy sau bất kỳ bước ghi nào" ném lỗi khẳng định ngay trong thao tác bộ nhớ, và chính `catch` của phần hoàn lại nuốt mất. Nay ghi sổ rồi chấm ở ngoài. Ba ca mới hỏng trên `c849a6e`, đạt trên bản sửa. Chạy ngẫu nhiên 184.532 lần khôi phục với lỗi ghi và lỗi xóa bất kỳ, sáu ô có tiến trình riêng, không bản nào vắng mặt ở bước nào.
+
+**Còn lại:** có Web Locks mà IndexedDB không mở được thì chỉ chờ 150 ms trước khi đọc, tức là thu hẹp chứ không đóng khe. Một tab chạy bản cũ của trò chơi mở cùng lúc không đi qua cửa này. Chưa kiểm mất điện thật, Windows, Firefox, Safari.
 
 ## C-02 · Đọc hiểu lịch
 Đáp án của G-05 giữ nguyên từng chữ, chỉ gỡ dấu `dang_sai` ở câu đã đạt. Điểm dưới đây là **điểm sau sửa trên đề đã biết**, không phải điểm mù.

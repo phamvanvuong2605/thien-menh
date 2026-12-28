@@ -473,3 +473,4 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Bảo toàn bản lưu khi khôi phục và nhập tệp; đọc đúng lịch trong câu; vòng một ngày từ tối chuẩn bị tới tối đối chiếu. Cấu trúc bản lưu không đổi. Chi tiết và số đo ở [KHAI-NGUYEN-01](docs/KHAI-NGUYEN-01.md), nghiên cứu ở [DOI-CHUNG-SAN-PHAM](docs/DOI-CHUNG-SAN-PHAM.md).
 - **Logic:** toàn bộ `node --test`, ở bốn múi giờ. **DOM:** chuỗi HTML của thẻ ngày trong `tests/ngay-mai.test.js`. **Trình duyệt:** Chromium trên Linux, thêm hai bài `ngay` và `ngay-nho` đi trọn một ngày bằng nút thật ở 1280×800 và 390×844.
 - **Chưa kiểm:** Windows, Firefox, Safari, điện thoại thật, người dùng thật.
+- **K-01, vòng hai:** Codex chặn `c849a6e`. Đã sửa phần hoàn lại và thêm `game/khoa-luu.js` để hai cửa sổ không ghi đè nhau. Chi tiết ở mục K-01 của KHAI-NGUYEN-01.

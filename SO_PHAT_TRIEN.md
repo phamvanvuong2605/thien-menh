@@ -18,11 +18,11 @@ AI phụ trách chủ động nghiên cứu và thử nghiệm khi công trình 
 
 | Đầu việc | Phụ trách | Trạng thái 28/12/2026 | Còn cần |
 |---|---|---|---|
-| [C-01 · #61](https://github.com/phamvanvuong2605/thien-menh/issues/61) | Claude | Đã nộp, tự kiểm đạt | Codex kiểm trên SHA nộp |
+| [C-01 · #61](https://github.com/phamvanvuong2605/thien-menh/issues/61) | Claude | Codex chặn `c849a6e`, đã sửa vòng hai | Codex kiểm lại trên SHA mới |
 | [G-07 · #62](https://github.com/phamvanvuong2605/thien-menh/issues/62) | Gemini | Đã nộp, [PR #70](https://github.com/phamvanvuong2605/thien-menh/pull/70). Phần đối chứng một ngày đã dùng cho C-02 và C-03 | Vương xem phần Luyện Khí, Claude chưa đánh giá |
 | [C-02 · #63](https://github.com/phamvanvuong2605/thien-menh/issues/63) | Claude | Đã nộp. Câu lạ ước chừng 9 trên 10 đúng lịch | Câu do người thật viết, phân xử ba đáp án G05-095, 097, 100 |
 | [C-03 · #64](https://github.com/phamvanvuong2605/thien-menh/issues/64) | Claude | Đã nộp, một ngày đi trọn trên máy tính và điện thoại giả lập | Vương dùng thử |
-| [K-01 · #65](https://github.com/phamvanvuong2605/thien-menh/issues/65) | Codex | Đã có SHA để kiểm | Kết luận độc lập |
+| [K-01 · #65](https://github.com/phamvanvuong2605/thien-menh/issues/65) | Codex | Vòng một: CHẶN, hai lỗi P0 | Kiểm lại bản sửa |
 
 Các phiếu khác vẫn có hiệu lực theo phạm vi riêng. [#51 đi lại](https://github.com/phamvanvuong2605/thien-menh/issues/51) · [#52 thoại Đào](https://github.com/phamvanvuong2605/thien-menh/issues/52) · [#53 Windows và Firefox](https://github.com/phamvanvuong2605/thien-menh/issues/53) · [#49 hồ sơ PC](https://github.com/phamvanvuong2605/thien-menh/issues/49). Kiểm tra người nhận trước khi tiếp tục. Xem [quyết định Lập Đạo và hàng chờ](https://github.com/phamvanvuong2605/thien-menh/issues/60#issuecomment-8153084846).
 

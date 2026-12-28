@@ -102,10 +102,37 @@ const steps=[
  ok('Cài đặt nói rõ trạng thái và thử giữ lại được',seen&&await p.locator('.backup-state').isVisible()&&!await st.isVisible()&&await p.evaluate(()=>localStorage['thien-menh.dau-ngay']?.startsWith('2026-12-28')));})
 ];
 // Mỗi lượt ba kịch bản, đủ nhanh mà không tự tranh máy của nhau.
+// Codex K-01 (issue 65): tab một đứng lại ngay trước lần ghi thật, tab hai gửi việc khác. Cả hai đã báo ghi thì mở lại phải còn cả hai.
+for(const lock of [true,false])steps.push(async(_,opened)=>{
+  const c=await b.newContext({viewport:{width:1366,height:768},locale:'vi-VN'}),name=lock?'có Web Locks':'thiếu Web Locks';opened.push(c);
+  await c.addInitScript(lock=>{
+    if(!lock)Object.defineProperty(Navigator.prototype,'locks',{get:()=>undefined});
+    const set=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(k,v){if(k==='thien-menh.save'&&window.hold){const t=Date.now()+window.hold;window.hold=0;while(Date.now()<t);}return set.call(this,k,v);};
+  },lock);
+  const page=async()=>{const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(U);return p;};
+  const list=p=>p.evaluate(()=>JSON.parse(localStorage['thien-menh.save']).tasks.map(t=>t.title).sort().join());
+  const p=await page();await p.fill('input[name=name]','An');await p.keyboard.press('Enter');await p.waitForSelector('#quick-title');
+  const q=await page();await q.waitForSelector('#quick-title');
+  await p.fill('#quick-title','Ghi chép');await q.fill('#quick-title','Nộp bài');await p.evaluate(()=>{window.hold=700;});
+  const first=p.press('#quick-title','Enter');await new Promise(r=>setTimeout(r,120));await Promise.all([first,q.press('#quick-title','Enter')]);
+  await until(()=>list(q),v=>v.includes('Nộp bài'));await until(()=>list(p),v=>v.includes('Nộp bài'));
+  await p.close();await q.close();const fresh=await page();
+  ok('hai tab cùng thêm việc, '+name+': mở lại còn đủ cả hai',await list(fresh)==='Ghi chép,Nộp bài',await list(fresh));
+  // Ghi dồn dập qua đúng cửa của giao diện, bản lưu cỡ lớn.
+  const other=await page(),hammer=x=>x.evaluate(async()=>{
+    const {saveGate}=await import('/game/khoa-luu.js'),K='thien-menh.save',gate=saveGate({storage:localStorage,locks:navigator.locks,idb:indexedDB});let n=0;
+    for(const end=Date.now()+1500;Date.now()<end;n++)await gate(()=>{const s=JSON.parse(localStorage[K]);s.dem=(s.dem??0)+1;s.dem2='x'.repeat(60000);localStorage[K]=JSON.stringify(s);});
+    return n;
+  });
+  const wrote=(await Promise.all([fresh,other].map(hammer))).reduce((a,x)=>a+x);await fresh.close();await other.close();
+  const last=await page(),kept=await last.evaluate(()=>JSON.parse(localStorage['thien-menh.save']).dem);
+  ok('ghi dồn dập từ hai tab, '+name+': không lượt nào mất',kept===wrote&&wrote>4,kept+'/'+wrote);
+});
 const queue=steps.map((run,i)=>[i+1,run]);
 await Promise.all([1,2,3].map(async()=>{for(let next;next=queue.shift();){
   const opened=[];
-  await next[1](start(opened)).catch(error=>broken('kịch bản '+next[0],error));
+  await next[1](start(opened),opened).catch(error=>broken('kịch bản '+next[0],error));
   await Promise.all(opened.map(c=>c.close()));
 }}));
 await b.close();close();

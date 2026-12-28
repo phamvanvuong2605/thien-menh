@@ -2,7 +2,7 @@
 
 Ghi đè tệp này ở cuối mỗi phiên. Không nối thêm lịch sử. Quyết định và số đo của Dòng ngày: `docs/HOI-THAM-02.md`, `docs/HOI-THAM-02-1.md`, `docs/HOI-THAM-02-2.md`. Vòng mới nhất: `docs/KHAI-NGUYEN-01.md`.
 
-**Trạng thái (28/12/2026):** `integration/hoi-tham-02` @ `49f1ba3` là bản Vương đang dùng thử bảy ngày, **không đẩy gì lên đó**. `integration/02-3` là nền chung. C-01, C-02, C-03 nằm ở nhánh `claude/pensive-brown-4mxjs7`, PR nháp vào `integration/02-3`, đã tự kiểm, **chờ Codex kiểm phần lưu trữ (#65)**. Chưa có kết luận ấy thì không đóng gói thay bản đang dùng. Main chưa đổi. Sổ phát triển: `SO_PHAT_TRIEN.md`.
+**Trạng thái (28/12/2026):** `integration/hoi-tham-02` @ `49f1ba3` là bản Vương đang dùng thử bảy ngày, **không đẩy gì lên đó**. `integration/02-3` là nền chung. C-01, C-02, C-03 nằm ở nhánh `claude/pensive-brown-4mxjs7`, PR nháp vào `integration/02-3`, Codex đã chặn `c849a6e` ở #65, bản sửa vòng hai **chờ Codex kiểm lại**. Chưa có kết luận ấy thì không đóng gói thay bản đang dùng. Main chưa đổi. Sổ phát triển: `SO_PHAT_TRIEN.md`.
 
 **Giao việc:** `docs/giao-viec/README.md`. **Thứ tự làm:** `docs/THU-TU-PHAT-TRIEN.md`.
 
@@ -15,13 +15,13 @@ Ghi đè tệp này ở cuối mỗi phiên. Không nối thêm lịch sử. Quy
 - `tests/cau-gemini.json` là bộ khóa của Gemini: không sửa đáp án, câu đã đọc đúng thì chỉ gỡ `dang_sai`.
 - `game/storage.js`: bản dự phòng đầu ngày, `backupTrouble` cho biết khi không giữ được. `restore` là giao dịch có `rollback`, `copies` liệt kê các bản còn đọc được. Cảnh báo vẽ ở `showBackupAlert` trong `ui/app.js`.
 
-**Bất biến:** `write` luôn nhận `from` là trạng thái đã đọc; nhãn "được phép bỏ" chỉ gắn cho nội dung đến từ ngoài; không khuyên dời việc đang mời làm; việc không tự lăn sang ngày sau; phút chỉ ghi khi có xác nhận; một ô dự phòng chỉ được nhường khi nó không có nhân vật hoặc ô khác giữ bản đã được ghi nhận là đi tiếp từ nó (`expendable`, `holds`; nguồn gốc ghi lúc lưu, không đoán từ nhật ký), khôi phục hoặc xong hẳn hoặc không đổi gì; không cắt chữ người chơi gõ, vượt giới hạn thì báo và chặn (`inputError`); sửa, dời, xoá, hoàn tác luôn kèm `guard`; hạn và ngày bắt đầu không phụ thuộc thứ tự chữ; chỉ phiên đang chạy mới lấn giờ nghỉ; cuộc hẹn không tự đổi ngày; không giữ được bản dự phòng thì phải nói; lựa chọn của người chơi không bị đổi lặng lẽ; thức khuya không phải lời khuyên; lịch không được lưu; mọi thưởng đi qua `apply()`; không trách, không suy diễn.
+**Bất biến:** mọi đọc-sửa-ghi bản lưu đi qua `atomically` (`game/khoa-luu.js`), không gọi `navigator.locks` hay `write` ngoài cửa ấy; không xóa hay ghi đè ô đang giữ bản duy nhất của một tiến trình; `write` luôn nhận `from` là trạng thái đã đọc; nhãn "được phép bỏ" chỉ gắn cho nội dung đến từ ngoài; không khuyên dời việc đang mời làm; việc không tự lăn sang ngày sau; phút chỉ ghi khi có xác nhận; một ô dự phòng chỉ được nhường khi nó không có nhân vật hoặc ô khác giữ bản đã được ghi nhận là đi tiếp từ nó (`expendable`, `holds`; nguồn gốc ghi lúc lưu, không đoán từ nhật ký), khôi phục hoặc xong hẳn hoặc không đổi gì; không cắt chữ người chơi gõ, vượt giới hạn thì báo và chặn (`inputError`); sửa, dời, xoá, hoàn tác luôn kèm `guard`; hạn và ngày bắt đầu không phụ thuộc thứ tự chữ; chỉ phiên đang chạy mới lấn giờ nghỉ; cuộc hẹn không tự đổi ngày; không giữ được bản dự phòng thì phải nói; lựa chọn của người chơi không bị đổi lặng lẽ; thức khuya không phải lời khuyên; lịch không được lưu; mọi thưởng đi qua `apply()`; không trách, không suy diễn.
 
 **Kiểm tra:** `npm ci`, rồi `npm run verify` khi đang làm và `npm run verify -- --day-du` trước khi giao. Đổi nguồn thì `npm run build` trước. Chi tiết ở `docs/HOI-THAM-02-3.md`.
 **Gói Windows:** `tools/windows/*` cùng `dist/` trong một thư mục, nén lại. Giữ cổng 4427 để dữ liệu dùng thử còn nguyên khi thay bản.
 
 **Việc tiếp theo, theo thứ tự**
-1. Codex kiểm #65 trên SHA của PR. Có phát hiện thì sửa ở nhánh này.
+1. Codex kiểm lại #65 trên SHA mới của PR. Có phát hiện thì sửa ở nhánh này.
 2. Vương dùng gói thử riêng (cổng 4428). Câu hoặc gợi ý sai: thêm vào bài thử trước, rồi sửa.
 3. Rải việc nhiều ngày vào các ngày trước hạn. Hiện mới nói mỗi ngày cần bao nhiêu.
 4. Cần quyết định kiến trúc: giờ bắt đầu ngày, phiên dài hơn 2 giờ, lặp hằng tháng, nhắc khi đóng trình duyệt.
