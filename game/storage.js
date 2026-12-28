@@ -21,8 +21,10 @@ const BACKUP_NOTE='thien-menh.du-phong';
 // Mỗi trình duyệt đặt một tên cho lỗi hết chỗ.
 export const isFull=error=>['QuotaExceededError','NS_ERROR_DOM_QUOTA_REACHED'].includes(error?.name)||[22,1014].includes(error?.code);
 const PREVIOUS=SAVE_KEY+'.previous';
-// Hai lần nhập liền nhau không được làm mất trạng thái trước lần đầu.
-const OLDER=PREVIOUS+'.2';
+// Chỗ cho những tiến trình tách riêng. Ô đầu là bản ngay trước lần nhập gần nhất.
+const SPARES=[PREVIOUS,PREVIOUS+'.2',PREVIOUS+'.3',PREVIOUS+'.4'];
+// Phả hệ: {dấu vân của một bản: [dấu vân các bản đang giữ mà nó đi tiếp từ đó]}.
+const LINEAGE=SAVE_KEY+'.nguon';
 // Dấu vân của bản vừa nhập, để biết người chơi đã làm gì trên đó chưa.
 const IMPORTED=SAVE_KEY+'.nhap';
 // Bản lưu không đọc được để riêng một chỗ cho việc cứu thủ công, không bao giờ nằm vào chỗ của bản đọc được.
@@ -215,11 +217,11 @@ export function write(storage,state,{trial=false}={}) {
   const trouble=keepMorning(storage,raw);
   const text=JSON.stringify(state);
   let given=false;
-  try{put(storage,SAVE_KEY,text,trial);}
+  try{put(storage,SAVE_KEY,text,trial?null:raw);}
   catch(error){
     // Bản lưu đang dùng quan trọng hơn bản dự phòng: hết chỗ thì nhường chỗ rồi ghi lại.
     const spare=storage.getItem(DAY_BACKUP);
-    if(!isFull(error)||spare===null||!expendable(storage,DAY_BACKUP,trial?null:text,SAVE_KEY))throw error;
+    if(!isFull(error)||spare===null||!expendable(storage,DAY_BACKUP,trial?null:raw,SAVE_KEY))throw error;
     storage.removeItem(DAY_BACKUP);
     try{storage.setItem(SAVE_KEY,text);}
     catch(second){
@@ -230,6 +232,7 @@ export function write(storage,state,{trial=false}={}) {
     given=true;
   }
   noteBackup(storage,given?'full':trouble);
+  if(!trial)descend(storage,raw,text);
 }
 // Trước lần ghi đầu tiên của mỗi ngày, giữ nguyên bản lưu cuối cùng của hôm trước.
 // Giữ không được thì việc đang ghi vẫn phải ghi được; lý do được trả về để nói cho người chơi, không nuốt đi.
@@ -246,10 +249,10 @@ function saveMorning(storage,raw,day){
   try{
     if(!expendable(storage,DAY_BACKUP,raw)){
       // Bản chính đã nằm ở ô khác thì để yên bản dự phòng của hành trình kia.
-      if([PREVIOUS,OLDER].some(key=>storage.getItem(key)===raw))return '';
+      if(SPARES.some(key=>storage.getItem(key)===raw))return '';
       if(!shelve(storage,morning(storage)))return 'full';
     }
-    put(storage,DAY_BACKUP,day+raw);
+    put(storage,DAY_BACKUP,day+raw,raw);
     return storage.getItem(DAY_BACKUP)===day+raw?'':'blocked';
   }catch(error){return isFull(error)?'full':'blocked';}
 }
@@ -294,71 +297,84 @@ export const morning=storage=>storage.getItem(DAY_BACKUP)?.slice(10)??null;
 // "Đọc được" là đúng cấu trúc; "dùng được" là có nhân vật. Chỉ bản dùng được mới đáng giữ và mới được thế chỗ bản khác.
 const readable=raw=>{try{return raw===null?null:decode(raw);}catch{return null;}};
 const usable=raw=>!!readable(raw)?.profile;
-// Mọi thao tác của người chơi đều ghi một dòng nhật ký, nên bản sau luôn chứa dòng cuối của bản trước.
-function follows(newer,older){
-  if(newer===older)return true;
-  const a=readable(newer),b=readable(older),last=b?.log[0];
-  if(!a?.profile||!last)return false;
-  if(a.log.some(l=>l.at===last.at&&l.message===last.message))return true;
-  // Nhật ký chỉ giữ 300 dòng: bản rất cũ được nhận ra nhờ những việc còn chung.
-  return a.log.length===300&&last.at<a.log.at(-1).at&&b.tasks.some(t=>a.tasks.some(x=>x.id===t.id));
+// Dấu vân 53 bit kèm độ dài: đủ để nhận ra đúng một nội dung, không dùng để chống giả mạo.
+function mark(text){
+  let a=0xdeadbeef,b=0x41c6ce57;
+  for(let i=0;i<text.length;i++){const c=text.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}
+  a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);
+  b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);
+  return text.length.toString(36)+'.'+(4294967296*(2097151&b)+(a>>>0)).toString(36);
 }
 const bare=(storage,key)=>key===DAY_BACKUP?morning(storage):storage.getItem(key);
-// Luật duy nhất cho mọi lần thế chỗ: một ô chỉ được nhường khi nó không có nhân vật, hoặc khi tiến trình của nó còn nguyên trong một ô khác.
+function lineage(storage){
+  try{const tree=JSON.parse(storage.getItem(LINEAGE));return object(tree)?tree:{};}catch{return {};}
+}
+// Nguồn gốc được ghi lúc bản mới thật sự sinh ra từ bản cũ, không đoán từ tên, nhật ký hay nội dung.
+// Mỗi dòng nói về đúng một nội dung nên không bao giờ cũ: ghi hỏng hay bị mã cũ bỏ qua thì chỉ thiếu dòng, và thiếu thì xem là tách riêng.
+function descend(storage,raw,text){
+  if(!usable(raw)||raw===text)return;
+  const tree=lineage(storage),held=[DAY_BACKUP,...SPARES].map(key=>bare(storage,key)).filter(x=>x!==null).map(mark),from=mark(raw),to=mark(text);
+  const next={[to]:[...new Set([from,...(Array.isArray(tree[from])?tree[from]:[])])].filter(m=>held.includes(m))};
+  for(const m of held)if(m!==to&&Array.isArray(tree[m]))next[m]=tree[m].filter(x=>held.includes(x));
+  const line=JSON.stringify(next);
+  try{if(storage.getItem(LINEAGE)!==line)storage.setItem(LINEAGE,line);}catch{}
+}
+// Bản sau còn đủ mọi thứ của bản trước: cùng nội dung, hoặc đã đi tiếp từ chính nó.
+const holds=(tree,newer,older)=>newer===older||Array.isArray(tree[mark(newer)])&&tree[mark(newer)].includes(mark(older));
+// Luật duy nhất cho mọi lần thế chỗ: một ô chỉ được nhường khi nó không có nhân vật, hoặc khi một ô khác giữ bản đi tiếp từ nó.
 // Tệp vừa nhập mà chưa dùng tới không được tính là chỗ giữ, vì nó có thể bị thay ngay ở lần nhập sau.
 function expendable(storage,key,incoming=null,gone=null){
   const raw=bare(storage,key);
   if(!usable(raw))return true;
-  const others=[SAVE_KEY,PREVIOUS,OLDER,DAY_BACKUP].filter(k=>k!==key&&k!==gone&&!(k===SAVE_KEY&&untouched(storage)));
-  return [incoming,...others.map(k=>bare(storage,k))].some(other=>other!==null&&follows(other,raw));
+  const others=[SAVE_KEY,DAY_BACKUP,...SPARES].filter(k=>k!==key&&k!==gone&&!(k===SAVE_KEY&&untouched(storage))).map(k=>bare(storage,k));
+  const tree=lineage(storage);
+  return [incoming,...others].some(other=>other!==null&&holds(tree,other,raw));
 }
-// Hết chỗ thì bản cũ hơn nhường trước, nếu nhường được. Bản duy nhất của một tiến trình chỉ người chơi mới bỏ được.
-function put(storage,key,text,trial=false){
-  try{storage.setItem(key,text);}
+// Hết chỗ thì các ô nhường được sẽ nhường, ô cuối trước. Bản duy nhất của một tiến trình chỉ người chơi mới bỏ được.
+// "source" là bản mà nội dung đang ghi chứa đủ.
+function put(storage,key,text,source=null){
+  const given=[];
+  for(;;)try{return storage.setItem(key,text);}
   catch(error){
-    const raw=trial?null:[DAY_BACKUP,DAMAGED].includes(key)?text.slice(10):text;
-    if(!isFull(error)||key===OLDER||storage.getItem(OLDER)===null||!expendable(storage,OLDER,raw,key))throw error;
-    const older=storage.getItem(OLDER);
-    storage.removeItem(OLDER);
-    try{storage.setItem(key,text);}
-    catch(second){
+    const spare=isFull(error)?SPARES.findLast(k=>k!==key&&storage.getItem(k)!==null&&expendable(storage,k,source,key)):null;
+    if(!spare){
       // Nhường rồi vẫn không đủ thì trả lại, không để mất công.
-      try{storage.setItem(OLDER,older);}catch{}
-      throw second;
+      for(const [k,v] of given)try{storage.setItem(k,v);}catch{}
+      throw error;
     }
+    given.push([spare,storage.getItem(spare)]);
+    storage.removeItem(spare);
   }
 }
-// Cất bản dự phòng của một hành trình khác vào ô nhường được. Không ô nào nhường được thì báo lại để nó đứng yên.
+const roomFor=(storage,except)=>SPARES.find(key=>key!==except&&!usable(storage.getItem(key)))??SPARES.findLast(key=>key!==except&&expendable(storage,key));
+// Cất một tiến trình tách riêng. Không ô nào nhường được thì báo lại để nó đứng yên.
 function shelve(storage,raw){
-  if([PREVIOUS,OLDER].some(key=>follows(storage.getItem(key),raw)))return true;
-  const key=!usable(storage.getItem(PREVIOUS))?PREVIOUS:[OLDER,PREVIOUS].find(key=>expendable(storage,key));
+  const tree=lineage(storage);
+  if(SPARES.some(key=>storage.getItem(key)!==null&&holds(tree,storage.getItem(key),raw)))return true;
+  const key=roomFor(storage);
   if(!key)return false;
-  put(storage,key,raw);
+  put(storage,key,raw,raw);
   return true;
 }
-function fingerprint(text){
-  let n=5381;
-  for(let i=0;i<text.length;i++)n=(n*33^text.charCodeAt(i))>>>0;
-  return text.length+'.'+n;
-}
-export const untouched=storage=>storage.getItem(IMPORTED)!==null&&storage.getItem(IMPORTED)===fingerprint(storage.getItem(SAVE_KEY)??'');
-// Trước khi nhập: bản đang dùng vào PREVIOUS, bản ở đó lùi về OLDER.
+export const untouched=storage=>storage.getItem(IMPORTED)!==null&&storage.getItem(IMPORTED)===mark(storage.getItem(SAVE_KEY)??'');
+// Trước khi nhập: bản đang dùng vào PREVIOUS, bản ở đó dời sang ô còn chỗ.
 function archiveCurrent(storage,main){
   const last=storage.getItem(PREVIOUS);
-  if(main===last)return;
+  if(SPARES.some(key=>storage.getItem(key)===main))return;
+  const room=roomFor(storage,PREVIOUS);
   if(untouched(storage)&&usable(last)){
     // Thử lần lượt nhiều tệp: bản người chơi thật sự dùng đứng yên ở PREVIOUS, tệp chỉ mới nhập thử giữ được thì giữ.
-    if(expendable(storage,OLDER))try{storage.setItem(OLDER,main);}catch(error){if(!isFull(error))throw error;}
+    if(room)try{storage.setItem(room,main);}catch(error){if(!isFull(error))throw error;}
     return;
   }
   const passing=expendable(storage,PREVIOUS);
-  if(usable(last)&&expendable(storage,OLDER)){
-    try{storage.setItem(OLDER,last);}
+  if(usable(last)&&room){
+    try{storage.setItem(room,last);}
     catch(error){if(!isFull(error)||!passing)throw error;}
   }else if(!passing)throw Object.assign(Error('Mọi chỗ giữ bản cũ đều đang có một tiến trình riêng.'),{name:'QuotaExceededError'});
-  put(storage,PREVIOUS,main);
+  put(storage,PREVIOUS,main,main);
 }
-const GUARDED=[DAY_BACKUP,BACKUP_NOTE,PREVIOUS,OLDER,IMPORTED,DAMAGED];
+const GUARDED=[DAY_BACKUP,BACKUP_NOTE,...SPARES,IMPORTED,DAMAGED,LINEAGE];
 function rollback(storage,before,main){
   for(const [key,value] of before)if(storage.getItem(key)!==value)storage.removeItem(key);
   if(storage.getItem(SAVE_KEY)!==main){
@@ -379,7 +395,7 @@ export function restore(storage,raw,{exported=null}={}) {
       if(keep&&current?.profile)archiveCurrent(storage,main);
       else if(keep&&main!==null&&!current)put(storage,DAMAGED,today()+main);
       write(storage,state,{trial:true});
-      try{put(storage,IMPORTED,fingerprint(text));}catch{storage.removeItem(IMPORTED);}
+      try{put(storage,IMPORTED,mark(text));}catch{storage.removeItem(IMPORTED);}
       if(storage.getItem(SAVE_KEY)!==text)throw Error('Trình duyệt không giữ được bản vừa khôi phục. Tiến trình hiện tại chưa thay đổi.');
     }catch(error){
       rollback(storage,before,main);
@@ -398,7 +414,8 @@ export function restore(storage,raw,{exported=null}={}) {
 export const previous=storage=>storage.getItem(PREVIOUS);
 export const damaged=storage=>storage.getItem(DAMAGED)?.slice(10)??null;
 export const dropDamaged=storage=>storage.removeItem(DAMAGED);
-export const dropCopy=(storage,id)=>storage.removeItem({morning:DAY_BACKUP,previous:PREVIOUS,older:OLDER}[id]);
+const slots={morning:DAY_BACKUP,previous:SPARES[0],older:SPARES[1],older2:SPARES[2],older3:SPARES[3]};
+export const dropCopy=(storage,id)=>storage.removeItem(slots[id]);
 export function describe(raw){
   const state=readable(raw);
   return state&&{name:state.profile?.name??'',tasks:state.tasks.length,at:state.log[0]?.at??''};
@@ -406,7 +423,8 @@ export function describe(raw){
 // Mọi bản còn đọc được trên trình duyệt này, mới nhất trước, bỏ bản trùng với bản đang dùng.
 export function copies(storage){
   const seen=new Set([storage.getItem(SAVE_KEY)]);
-  return [['morning',morning(storage)],['previous',previous(storage)],['older',storage.getItem(OLDER)]].flatMap(([id,raw])=>{
+  return Object.entries(slots).flatMap(([id,key])=>{
+    const raw=bare(storage,key);
     if(!usable(raw)||seen.has(raw))return [];
     seen.add(raw);
     return [{id,raw,...(id==='morning'?{day:backupDay(storage)}:{}),...describe(raw)}];

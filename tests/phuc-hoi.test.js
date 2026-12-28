@@ -176,23 +176,30 @@ test('Thử giữ lại, nhập tệp và ghi thẳng đều từ chối trạng
   assert.throws(()=>restore(live,BLANK),/chưa có nhân vật/);
   assert.equal(live.getItem(SAVE_KEY),J(good));
 });
+const SPARE=['','.2','.3','.4'].map(x=>SAVE_KEY+'.previous'+x);
 test('Bản dự phòng thuộc nhân vật khác được cất trước khi bản đang dùng thế chỗ',()=>{
   // Bản 02.2 để lại đúng tình trạng này: bản chính mất, tạo nhân vật mới, hôm sau ghi tiếp.
-  for(const spots of [[],[old],[old,born('q')]]){
+  for(let used=0;used<=SPARE.length;used++){
     const store=box(),mine=born('n1');
     store.setItem(SAVE_KEY,J(mine));store.setItem(DAY_BACKUP,PAST+J(good));
-    spots.forEach((s,i)=>store.setItem(SAVE_KEY+'.previous'+(i?'.2':''),J(s)));
+    SPARE.slice(0,used).forEach((key,i)=>store.setItem(key,J(born('q'+i))));
     write(store,add(mine,'n2'));
-    assert.ok(holds(store,good),spots.length+' ô đã dùng');
+    assert.ok(holds(store,good),used+' ô đã dùng');
     // Hết ô thì bản cũ đứng yên và người chơi được báo là hôm nay chưa giữ được bản dự phòng.
-    assert.equal(morning(store),J(spots.length<2?mine:good));
-    assert.equal(backupTrouble(store)?.reason,spots.length<2?undefined:'full');
+    assert.equal(morning(store),J(used<SPARE.length?mine:good));
+    assert.equal(backupTrouble(store)?.reason,used<SPARE.length?undefined:'full');
   }
-  // Cùng một nhân vật thì thay như thường, không tốn thêm ô nào.
+  // Bản đi tiếp từ chính bản dự phòng thì thay như thường, dùng bao nhiêu ngày cũng không tốn thêm ô nào.
   const store=box();
-  store.setItem(SAVE_KEY,J(good));store.setItem(DAY_BACKUP,PAST+J({...good,tasks:good.tasks.slice(0,2)}));
-  write(store,add(good,'x'));
-  assert.equal(previous(store),null);assert.equal(facts(morning(store)),5);
+  let now=good;
+  write(store,now);
+  for(let day=0;day<30;day++){
+    now=day%2?add(now,'việc ngày '+day):rest(now,700+day);
+    write(store,now);write(store,now=add(now,'thêm '+day));
+    store.setItem(DAY_BACKUP,PAST+morning(store));
+  }
+  assert.deepEqual(copies(store).map(c=>c.id),['morning']);
+  assert.ok(store.getItem(SAVE_KEY+'.nguon').length<200);
 });
 test('Mọi mức dung lượng: bản cũ của hành trình khác không bao giờ biến mất lặng lẽ',()=>{
   const mine=born('n1'),next=add(mine,...Array.from({length:12},(_,i)=>'việc dài thêm '+i)),seen={ok:0,refused:0};
@@ -215,19 +222,53 @@ test('Mọi mức dung lượng: bản cũ của hành trình khác không bao g
   assert.equal(store.getItem(SAVE_KEY),J(more));
 });
 
-test('Chuỗi sự cố và thao tác ngẫu nhiên: không thao tác nào của trò chơi làm mất bản cuối cùng của một nhân vật',()=>{
-  // Ba nhân vật, bốn chỗ giữ. Sự cố bên ngoài làm hỏng bản chính; sau đó chỉ xét điều trò chơi tự làm.
+// Nguồn gốc phiên bản: chỉ bản được ghi tiếp từ chính nó mới thay được nó.
+function rest(s,from,to=from+60){return apply(s,{type:'dayRest',rest:[from,to]},new Date(),id).state;}
+const HELD=[SAVE_KEY,DAY_BACKUP,...SPARE],bare=(store,key)=>{const raw=store.getItem(key);return key===DAY_BACKUP?raw?.slice(10)??null:raw;};
+test('Hai nhánh chỉ khác giờ nghỉ, nhật ký giống hệt nhau, đều được giữ',()=>{
+  const noon=rest(good,720),half=rest(good,750);
+  assert.deepEqual(noon.log,half.log,'đổi giờ nghỉ không ghi nhật ký');
+  // Đặt thẳng vào ô nhớ, không có phả hệ.
+  const store=box();
+  store.setItem(DAY_BACKUP,PAST+J(noon));store.setItem(SAVE_KEY,J(half));
+  write(store,add(half,'x'));
+  assert.ok(holds(store,noon));
+  // Qua đúng thao tác của giao diện: lấy lại bản cũ rồi chỉnh khác đi, sau đó nhập thêm tệp.
+  const real=box();
+  write(real,good);write(real,noon);
+  restore(real,J(good));write(real,half);
+  for(const file of ['f','g','h','i'].map(t=>born(t)))restore(real,J(file));
+  assert.ok(holds(real,noon));assert.ok(holds(real,half));
+});
+test('Hai nhân vật có cùng tên, cùng mốc và cùng câu khởi tạo vẫn là hai tiến trình',()=>{
+  const at=new Date(Date.now()-5e6),twin=t=>apply(apply(fresh(),{type:'create',name:'An',avatar:'Thanh Vân'},at,id).state,{type:'dayAdd',text:t},at,id).state;
+  const a=twin('việc của A'),b=twin('việc của B'),store=box();
+  assert.deepEqual(a.log.at(-1),b.log.at(-1));
+  store.setItem(DAY_BACKUP,PAST+J(a));store.setItem(SAVE_KEY,J(b));
+  write(store,add(b,'x'));
+  assert.ok(holds(store,a));assert.equal(morning(store),J(b));
+});
+test('Phả hệ thiếu, hỏng hoặc bị mã cũ bỏ qua thì xem là tách riêng, không làm hỏng lần ghi',()=>{
+  for(const line of [null,'{hỏng','[]','null','{"x":1}']){
+    const store=box();
+    write(store,old);write(store,add(old,'c'));store.setItem(DAY_BACKUP,PAST+J(old));
+    if(line===null)store.removeItem(SAVE_KEY+'.nguon');else store.setItem(SAVE_KEY+'.nguon',line);
+    const next=add(read(store),'d');write(store,next);
+    assert.equal(store.getItem(SAVE_KEY),J(next));assert.ok(holds(store,old));
+  }
+});
+test('Chuỗi sự cố và thao tác ngẫu nhiên: mọi phiên bản tách riêng còn đó, hoặc một bản đi tiếp từ chính nó còn đó',()=>{
+  // Bài thử tự ghi phả hệ thật của từng nội dung, độc lập với cách trò chơi nhận diện. Sự cố bên ngoài không tính, chỉ xét điều trò chơi tự làm.
   let x=20261228;
   const pick=n=>(x=(x*1103515245+12345)%2147483648,Math.floor(x/65536)%n);
-  const people=['m','n','k'].map(t=>born(t,t+t)),ids=people.map(s=>s.tasks[0].id);
-  const keys=[SAVE_KEY,DAY_BACKUP,SAVE_KEY+'.previous',SAVE_KEY+'.previous.2'];
+  const parent=new Map(),from=(raw,older)=>{for(;raw;raw=parent.get(raw))if(raw===older)return true;return false;};
   // Tệp vừa nhập mà chưa dùng tới thì còn ở ngoài trò chơi, không tính là một chỗ giữ.
-  const alive=store=>ids.filter(tag=>keys.some(k=>{if(k===SAVE_KEY&&untouched(store))return false;const raw=store.getItem(k);return !!describe(k===DAY_BACKUP?raw?.slice(10)??null:raw)&&raw.includes(tag);}));
+  const durable=store=>HELD.filter(k=>describe(bare(store,k))?.name&&!(k===SAVE_KEY&&untouched(store))).map(k=>bare(store,k));
   const seen={ran:0,refused:0};
   for(let round=0;round<120;round++){
-    const store=box(),done=[];
+    const store=box(),done=[],files=[J(born('m')),J(born('n'))];
     for(let step=0;step<25;step++){
-      const main=store.getItem(SAVE_KEY),kind=pick(9),limit=store.quota;
+      const main=store.getItem(SAVE_KEY),kind=pick(11),limit=store.quota;
       store.quota=Infinity;
       if(kind===0)store.removeItem(SAVE_KEY);
       if(kind===1)store.setItem(SAVE_KEY,'{hỏng');
@@ -235,18 +276,23 @@ test('Chuỗi sự cố và thao tác ngẫu nhiên: không thao tác nào của
       if(kind===3&&store.getItem(DAY_BACKUP))store.setItem(DAY_BACKUP,PAST+morning(store));
       store.quota=limit;
       if(kind===4)store.quota=pick(2)?Infinity:size(store)+pick(3000);
-      const before=alive(store),who=people[pick(3)];
       done.push(kind);
       if(kind<5)continue;
+      const before=durable(store),named=describe(main)?.name;
       try{
-        const now=describe(store.getItem(SAVE_KEY))?.name?read(store):null;
-        if(kind===5)restore(store,J(who));
+        if(kind===5)restore(store,files[pick(files.length)]);
         else if(kind===6)retryBackup(store);
-        else if(now)write(store,add(now,'v'+step));
-        else if(main!=='{hỏng')write(store,add(who,'việc mới '+step));
+        else if(kind===7){const c=copies(store);if(c.length)restore(store,c[pick(c.length)].raw);}
+        else if(named){
+          const now=read(store),next=pick(2)?rest(now,600+pick(600)):add(now,'v'+round+' '+step);
+          if(!parent.has(J(next))&&J(next)!==main)parent.set(J(next),main);
+          write(store,next);
+          if(!pick(4))files.push(J(next));
+        }else if(main!=='{hỏng')write(store,born('mới '+round+' '+step));
         seen.ran++;
       }catch(error){seen.refused++;assert.ok(error.name==='QuotaExceededError'||error.needsExport!==undefined,String(error));}
-      for(const tag of before)assert.ok(alive(store).includes(tag),'vòng '+round+' '+done.join(','));
+      const after=durable(store);
+      for(const raw of before)assert.ok(after.some(newer=>from(newer,raw)),'vòng '+round+' '+done.join(','));
     }
   }
   assert.ok(seen.ran>800&&seen.refused>50,J(seen));

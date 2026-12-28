@@ -31,7 +31,7 @@ function backupState(safety){
   if(safety.trouble)return '<div class="backup-state bad"><p><strong>Bản dự phòng đang không được giữ.</strong> '+whyNoBackup(safety.trouble)+' từ ngày '+dayText(safety.trouble.day)+'. '+lastBackup(safety.day)+' Xuất một bản ra tệp, rồi thử giữ lại.</p>'+button('Thử giữ lại','backup-retry')+'</div>';
   return '<p class="backup-state">'+(safety.day?'Bản dự phòng gần nhất: ngày '+dayText(safety.day)+'.':'Chưa có bản dự phòng. Bản đầu tiên được giữ ở lần ghi kế tiếp.')+'</p>';
 }
-const copyNames={memory:'Bản đang mở trong tab này',morning:'Bản dự phòng',previous:'Bản trước khi nhập',older:'Bản cũ hơn'};
+const copyNames={memory:'Bản đang mở trong tab này',morning:'Bản dự phòng',previous:'Bản trước khi nhập',older:'Bản cũ hơn',older2:'Bản cũ hơn',older3:'Bản cũ hơn'};
 const stamp=at=>at?new Date(at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric',year:'numeric'}):'chưa rõ';
 export const describeCopy=c=>(c.name?'“'+esc(c.name)+'” · ':'chưa có nhân vật · ')+c.tasks+' việc · ghi lần cuối '+stamp(c.at);
 export const copyList=(list,drop=false)=>'<ul class="copy-list">'+list.map(c=>'<li><div><strong>'+copyNames[c.id]+(c.day?' ngày '+dayText(c.day):'')+'</strong><small>'+describeCopy(c)+'</small></div><div class="row-actions">'+
