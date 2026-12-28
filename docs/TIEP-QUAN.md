@@ -22,5 +22,5 @@ Ghi đè tệp này ở cuối mỗi phiên. Không nối thêm lịch sử. Quy
 **Việc tiếp theo, theo thứ tự**
 1. Câu Vương thấy bị hiểu sai khi dùng thử: thêm vào bài thử trước, rồi sửa ở nhánh này.
 2. Đủ bốn điều kiện trong `docs/HOI-THAM-02-3.md` thì đóng gói và đề nghị thay bản thử.
-3. Nhận các việc `[Việc G-nn]` trên GitHub theo quy ước giao việc.
+3. Nhận các việc `[Việc G-nn]` theo quy ước giao việc. Đang mở: G-02 tới G-06 (issue 51, 52, 53, 55, 56). Codex kiểm hẹp: issue 57.
 4. Phần còn lại theo `docs/THU-TU-PHAT-TRIEN.md`.

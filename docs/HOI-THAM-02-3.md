@@ -73,6 +73,8 @@ So bộ đọc cũ và mới trên 12.600 câu ghép tự động còn ra một 
 
 **Câu mơ hồ** luôn có một nút đổi nghĩa. Thêm nút cho: giờ vừa qua chưa tới một tiếng, "đầu tuần" gõ vào thứ hai, "1h chiều" không phải cuộc hẹn, "moi t5" không dấu, "cho thứ 7". Đối chứng: `tests/cau-doi-chung.test.js`, câu mới hoàn toàn, có cả câu dễ nhầm ngược.
 
+**Vòng đầy đủ** trên `600efca04b87fa0a54a056e530694b57f4dd1617`, gồm R23-02 và G-01: đạt cả 13 bài ở máy phát triển và ở [máy của GitHub](https://github.com/phamvanvuong2605/thien-menh/actions/runs/52227924362).
+
 ## Luật và giao diện
 **Luật chung:** bản không đọc được không bao giờ thế chỗ bản đọc được. Khôi phục là một giao dịch: xong hẳn, hoặc không đổi gì. Hết chỗ thì bỏ "bản cũ hơn" trước, nếu luật `expendable` cho phép. Vẫn hết chỗ thì dừng, mời tải dữ liệu hiện tại ra tệp, và chỉ khi đúng bản ấy đã được tải mới cho đi tiếp.
 
@@ -98,6 +100,6 @@ Một lệnh: `npm run verify` (vòng nhanh, chừng một phút), `-- --day-du`
 
 ## Điều kiện thay bản bảy ngày
 1. Vòng đầy đủ đạt ở đây và trên máy của GitHub. **Đã đạt.**
-2. Codex kiểm hẹp: `restore`, `write`, `keepMorning`, `saveMorning`, `descend`, `holds`, `expendable`, `shelve`, `archiveCurrent`, `put`, `rollback` trong `game/storage.js`. Câu hỏi: còn chuỗi thao tác nào làm mất bản đọc được cuối cùng không?
+2. Codex kiểm hẹp theo [issue 57](https://github.com/phamvanvuong2605/thien-menh/issues/57): `restore`, `write`, `keepMorning`, `saveMorning`, `descend`, `holds`, `expendable`, `shelve`, `archiveCurrent`, `put`, `rollback` trong `game/storage.js`. Câu hỏi: còn chuỗi thao tác nào làm mất bản đọc được cuối cùng không?
 3. Đóng gói Windows giữ cổng 4427, mở được dữ liệu đang dùng của bản `49f1ba3`.
 4. Vương đồng ý thay.
