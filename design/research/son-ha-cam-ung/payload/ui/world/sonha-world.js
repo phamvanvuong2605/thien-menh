@@ -33,6 +33,34 @@ export function hazardAllows(from,to){
 const mix=(a,b,f)=>a+(b-a)*f;
 const rnd=i=>{const x=Math.sin((i+1)*12.9898+6.357)*43758.5453;return x-Math.floor(x)};
 const rockImage=()=>scenery('rock');
+// Render-time treatment of the existing painted rock (same source silhouette).
+// The dry exposed mineral face is distinguishable from green mossy props; no
+// extra asset, outline, screen-space highlight or new collision footprint.
+const dryRockByPhase=new WeakMap();
+function dryRock(image,light){
+  const source=propImage(image,light);
+  if(dryRockByPhase.has(source))return dryRockByPhase.get(source);
+  const plate=document.createElement('canvas');plate.width=image.naturalWidth;plate.height=image.naturalHeight;
+  const p=plate.getContext('2d'),w=plate.width,h=plate.height,night=light==='night';
+  p.filter=night?'saturate(.32) contrast(1.12) brightness(1.13)':'saturate(.24) contrast(1.13) brightness(1.19)';
+  p.drawImage(source,0,0,w,h);
+  // Large front cleft and two smaller freshly cut faces. Clip only color
+  // treatment to the original facets: the underlying raster brushwork stays.
+  for(const face of [
+    [[.36,.26],[.51,.33],[.43,.54],[.35,.66],[.23,.68],[.29,.51]],
+    [[.55,.37],[.68,.32],[.76,.56],[.65,.69],[.56,.62]],
+    [[.18,.64],[.31,.61],[.37,.76],[.22,.82],[.10,.78]]
+  ]){
+    p.save();p.beginPath();face.forEach(([x,y],i)=>i?p.lineTo(x*w,y*h):p.moveTo(x*w,y*h));p.closePath();p.clip();
+    p.filter=night?'saturate(.18) contrast(1.09) brightness(1.35)':'saturate(.08) contrast(1.10) brightness(1.36)';
+    p.drawImage(source,0,0,w,h);p.restore();
+  }
+  p.filter='none';p.globalCompositeOperation='source-atop';
+  const g=p.createLinearGradient(0,h*.15,w*.9,h*.8);
+  g.addColorStop(0,night?'#ced7d11c':'#f0ddaf24');g.addColorStop(.65,'#d9c6a000');g.addColorStop(1,night?'#29373320':'#56534617');
+  p.fillStyle=g;p.fillRect(0,0,w,h);
+  dryRockByPhase.set(source,plate);return plate;
+}
 export function drawSonhaHazard(ctx,light='day',time=0){
   const h=hazardAt();
   if(!h.trace)return;
@@ -40,7 +68,7 @@ export function drawSonhaHazard(ctx,light='day',time=0){
   ctx.save();ctx.translate(p.x,p.y);
   // Native stone road scar: grey-brown fresh mineral dust, small fissures,
   // scattered planar chips, left after the central pile is moved off the road.
-  const age=h.oldTrace&&!h.newTrace ? .42 : h.cleared ? .62 : 1;
+  const age=h.oldTrace&&!h.newTrace ? .50 : h.cleared ? .74 : 1;
   ctx.globalAlpha*=age;
   pool(ctx,0,0,57,20,night?'#222d2a':'#73654e',h.cleared?.50:.70);
   ctx.lineCap='round';ctx.lineJoin='round';
@@ -66,6 +94,49 @@ export function drawSonhaHazard(ctx,light='day',time=0){
   for(let i=0;i<trail.length;i++){
     const q=project(...trail[i]),fade=Math.max(0,1-Math.abs(i-2)/8);
     pool(ctx,q.x,q.y,16+fade*15,5+fade*5,night?'#727a73':'#c7bca0',(.14+.34*fade)*(h.cleared?.7:1));
+  }
+  // Broad pale mineral deposit at the exposed market-to-square section of
+  // the actual road: discontinuous fan, broken paving and low flat chips.
+  // It is not another barrier; black/pale tones read disturbed earth, not UI.
+  const fans=[
+    {at:[8.48,13.43],w:74,h:25,rot:-.25,n:17},
+    {at:[9.06,13.17],w:91,h:32,rot:-.17,n:19},
+    {at:[9.48,12.99],w:52,h:19,rot:.12,n:13}
+  ];
+  for(let k=0;k<fans.length;k++){
+    const {at,w,h,rot,n}=fans[k],q=project(...at);ctx.save();ctx.translate(q.x,q.y);ctx.rotate(rot);
+    const shape=(rad)=>{
+      ctx.beginPath();
+      for(let i=0;i<n;i++){
+        const a=i/n*Math.PI*2,f=.79+.20*rnd(200+k*31+i),x=Math.cos(a)*w*.5*f*rad,y=Math.sin(a)*h*.5*f*rad;
+        i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+      }
+      ctx.closePath();
+    };
+    pool(ctx,0,0,w*.57,h*.74,night?'#26302f':'#625846',.65);
+    // Jagged pale drift with grain and softly lost edges, not a perfect ellipse.
+    shape(1);ctx.fillStyle=night?'rgba(141,146,127,.55)':'rgba(187,174,139,.75)';ctx.fill();
+    shape(.77);ctx.fillStyle=night?'rgba(162,165,146,.55)':'rgba(224,214,183,.70)';ctx.fill();
+    for(let i=0;i<65;i++){
+      const a=rnd(300+k*320+i*3)*Math.PI*2,rad=Math.sqrt(rnd(301+k*320+i*3));
+      const x=Math.cos(a)*w*.5*.84*rad,y=Math.sin(a)*h*.5*.8*rad;
+      const size=.45+rnd(302+k*320+i*3)*1.6;
+      ctx.fillStyle=night?(i%4?'#b4b9a5':'#777f6f'):(i%4?'#e7dabb':'#8b8268');
+      ctx.globalAlpha=age*(.32+.45*rnd(i+930));ctx.fillRect(x,y,size*1.6,size);
+    }
+    ctx.globalAlpha=age;ctx.restore();
+  }
+  // Flat, shadowed fresh shards at the side of the exposed road. Their small
+  // height / irregular grouping makes them readable as sediment, not a wall.
+  for(const [gx,gy,w,rot] of [[8.30,13.72,14,-.37],[8.58,13.28,11,.1],[8.83,13.40,18,.55],[9.18,12.98,16,-.2],[9.44,13.10,9,.18],[9.60,12.76,8,-.4]]){
+    const q=project(gx,gy);ctx.save();ctx.translate(q.x,q.y);ctx.rotate(rot);
+    shadow(ctx,w*.65,w*.20,.52);
+    ctx.fillStyle=night?'#88988d':'#a8a08a';
+    ctx.beginPath();ctx.moveTo(-w*.5,0);ctx.lineTo(-w*.34,-w*.27);ctx.lineTo(w*.12,-w*.41);ctx.lineTo(w*.52,-w*.03);ctx.lineTo(w*.31,w*.18);ctx.closePath();ctx.fill();
+    ctx.fillStyle=night?'#c2c9b4':'#e7dabb';
+    ctx.beginPath();ctx.moveTo(-w*.34,-w*.27);ctx.lineTo(w*.12,-w*.41);ctx.lineTo(w*.18,-w*.14);ctx.lineTo(-w*.40,-w*.04);ctx.closePath();ctx.fill();
+    ctx.strokeStyle=night?'#505b51':'#86765d';ctx.lineWidth=.7;ctx.stroke();
+    ctx.restore();
   }
   // Broken rifts run from the central spill into the road shoulder; no arbitrary
   // fissure across the village. Highlights are pale freshly-exposed stone faces.
@@ -97,7 +168,7 @@ export function sonhaHazardPaint(ctx,light='day',time=0){
       ctx.save();ctx.globalAlpha*=alpha;
       shadow(ctx,width*.44,width*.13,.6);
       if(ready(image)){
-        ctx.drawImage(propImage(image,light),-width/2,-height-rise,width,height);
+        ctx.drawImage(dryRock(image,light),-width/2,-height-rise,width,height);
       }else{
         ctx.fillStyle=night?'#465555':'#6f7467';
         ctx.beginPath();ctx.moveTo(-width*.39,-rise);ctx.lineTo(-width*.47,-height*.48-rise);ctx.lineTo(-width*.19,-height*.92-rise);ctx.lineTo(width*.25,-height*.67-rise);ctx.lineTo(width*.46,-height*.14-rise);ctx.closePath();ctx.fill();
