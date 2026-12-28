@@ -1,5 +1,7 @@
 # Làm việc với dự án Thiên Mệnh
 
+- Trước khi nhận việc, tra [Sổ phát triển](SO_PHAT_TRIEN.md) và [Lập Đạo](docs/LAP_DAO.md). Đối chiếu phiếu, bình luận mới nhất và SHA nền. Khi bàn giao, ghi bằng chứng trên phiếu và đề xuất cập nhật Sổ nếu trạng thái thay đổi.
+
 - Đọc [PROJECT_RULES.md](PROJECT_RULES.md) và [PROJECT_STATE.md](PROJECT_STATE.md) để nắm quyết định hiện hành. Cập nhật phần liên quan khi thay đổi kiến trúc hoặc tiêu chuẩn nghiệm thu.
 
 - Đọc README.md, GAME_DESIGN.md, BALANCE.md và PROGRESS.md trước khi sửa hệ thống.
