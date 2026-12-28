@@ -432,8 +432,8 @@
     },
     {
       "path": "ui/world/sonha-world.js",
-      "sha256": "121cedf8f05ba834688456893b6aa62683058d22713e85e5bb6bb4df0d08fd57",
-      "size": 9205,
+      "sha256": "ba30bf0a3bf590c2c51ba3ed154eff0b250f5851c8c8bc0a170ec5066749b4a6",
+      "size": 13391,
       "beforeSha256": null,
       "encoding": "utf8",
       "payload": "payload/ui/world/sonha-world.js"
