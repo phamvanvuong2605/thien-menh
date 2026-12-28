@@ -8,6 +8,10 @@
 2. Tìm công trình trong danh mục trước khi mở việc. Đọc phiếu, bình luận mới nhất, PR và SHA thực tế. Trạng thái bên dưới chỉ đúng tại lần đối chiếu. Nếu có mâu thuẫn, dùng Git cho nội dung mã, dùng quyết định của Vương cho nghiệm thu và xác minh lại trước thao tác có rủi ro.
 3. Đọc [tiếp quản](https://github.com/phamvanvuong2605/thien-menh/blob/integration/02-3/docs/TIEP-QUAN.md) và [quy trình nhận việc](https://github.com/phamvanvuong2605/thien-menh/blob/integration/02-3/docs/giao-viec/README.md) tại đúng nền của phiếu. Ghi nhận việc trên phiếu, tránh hai người cùng sửa. Sổ không tự cấp quyền sửa nhánh hay phát hành.
 
+## Những vấn đề còn mở
+
+AI phụ trách chủ động nghiên cứu và thử nghiệm khi công trình liên quan bước vào thực thi. Ví dụ, khi làm Luyện Khí thì kiểm chứng điều kiện đột phá ngoài đời. Khi làm Kiếp Thú thì thử nhịp sinh trưởng và các kịch bản phòng thủ. Ghi vào phiếu căn cứ, phương án đã thử, kết quả, điều còn chưa chắc và đề xuất. Không cần chờ giải đáp toàn bộ câu hỏi mới bắt đầu. Nếu phương án đòi hỏi sửa tư tưởng cốt lõi, trình Vương quyết định và tiếp tục phần độc lập.
+
 ## Công việc hiện hành
 
 **Chưa đủ điều kiện đóng gói ứng viên.** [#56](https://github.com/phamvanvuong2605/thien-menh/issues/56) và [#57](https://github.com/phamvanvuong2605/thien-menh/issues/57) ghi nhận mất tiến trình ở mốc 600efca. [PR #58](https://github.com/phamvanvuong2605/thien-menh/pull/58) là bằng chứng kiểm thử. Cần bản sửa và kết luận kiểm lại trên chính SHA sửa.
