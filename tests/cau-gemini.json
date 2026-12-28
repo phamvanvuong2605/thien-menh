@@ -1,0 +1,1199 @@
+[
+  {
+    "cau": "Họp giao ban đầu tuần 8h30 - 9h15",
+    "ten": "Họp giao ban đầu tuần",
+    "ngay": "2026-12-28",
+    "gio": 510,
+    "phut": 45,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "công sở",
+    "dang_sai": "sai im lặng: \"đầu tuần\" đẩy sang thứ 2 tuần sau (2027-01-04) dù mới 07:00 sáng thứ 2 và cuộc họp 08:30 còn phía trước, đồng thời cắt \"đầu tuần\" khỏi tên"
+  },
+  {
+    "cau": "Nộp báo cáo tổng kết năm trước 17h thứ 4",
+    "ten": "Nộp báo cáo tổng kết năm",
+    "han": "2026-12-30",
+    "han_gio": 1020,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "công sở"
+  },
+  {
+    "cau": "gui mail bao gia cho doi tac trc 11h30 hnay",
+    "ten": "gui mail bao gia cho doi tac",
+    "ngay": "2026-12-28",
+    "han": "2026-12-28",
+    "han_gio": 690,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "công sở",
+    "dang_sai": "sai im lặng: không nhận viết tắt \"hnay\", để sót \"hnay\" trong tên việc"
+  },
+  {
+    "cau": "Kiểm tra email và tin nhắn cty 15p mỗi sáng",
+    "ten": "Kiểm tra email và tin nhắn cty",
+    "phut": 15,
+    "lap": "daily",
+    "vung": "chung",
+    "nhom": "công sở"
+  },
+  {
+    "cau": "Chiều mai 14h tới 15h30 họp chốt kế hoạch quý 1",
+    "ten": "họp chốt kế hoạch quý 1",
+    "ngay": "2026-12-29",
+    "gio": 840,
+    "phut": 90,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "công sở"
+  },
+  {
+    "cau": "Bữa nay 10g rưỡi ngồi với phòng kế toán coi lại hóa đơn",
+    "ten": "ngồi với phòng kế toán coi lại hóa đơn",
+    "ngay": "2026-12-28",
+    "gio": 630,
+    "lap": "once",
+    "vung": "nam",
+    "nhom": "công sở",
+    "dang_sai": "sai im lặng: không ghép \"rưỡi\" sau \"10g\" (kiểu miền Nam), đọc thành 10:00 (lệch 30 phút) và rơi \"Rưỡi\" vào tên việc"
+  },
+  {
+    "cau": "hop nhom du an 9h30 45p moi t2 t4 t6",
+    "ten": "hop nhom du an",
+    "gio": 570,
+    "phut": 45,
+    "lap": "weekdays",
+    "thu": [
+      1,
+      3,
+      5
+    ],
+    "vung": "chung",
+    "nhom": "công sở"
+  },
+  {
+    "cau": "Viết đề xuất tăng ngân sách 1 tiếng rưỡi sáng mai",
+    "ten": "Viết đề xuất tăng ngân sách",
+    "ngay": "2026-12-29",
+    "phut": 90,
+    "lap": "once",
+    "vung": "bắc",
+    "nhom": "công sở"
+  },
+  {
+    "cau": "Chiều ni 16h gửi biên bản cuộc họp cho sếp trước 17h",
+    "ten": "gửi biên bản cuộc họp cho sếp",
+    "ngay": "2026-12-28",
+    "gio": 960,
+    "han": "2026-12-28",
+    "han_gio": 1020,
+    "lap": "once",
+    "vung": "trung",
+    "nhom": "công sở",
+    "dang_sai": "sai im lặng: không nhận phương ngữ miền Trung \"ni\" trong \"Chiều ni\", rơi \"Ni\" vào đầu tên việc"
+  },
+  {
+    "cau": "Cập nhật bảng chấm công tháng 12 trước 15h ngày 31/12",
+    "ten": "Cập nhật bảng chấm công tháng 12",
+    "han": "2026-12-31",
+    "han_gio": 900,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "công sở"
+  },
+  {
+    "cau": "Trực hỗ trợ khách hàng từ 13h30 đến 17h30 thứ 3",
+    "ten": "Trực hỗ trợ khách hàng",
+    "ngay": "2026-12-29",
+    "gio": 810,
+    "phut": 240,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "công sở"
+  },
+  {
+    "cau": "dl hop dong moi t5 16h",
+    "ten": "hop dong moi",
+    "han": "2026-12-31",
+    "han_gio": 960,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "công sở",
+    "dang_sai": "sai im lặng: chữ không dấu \"moi\" (\"hợp đồng mới\") trước \"t5\" bị hiểu nhầm thành \"mỗi thứ 5\" (lặp hàng tuần), không nhận viết tắt \"dl\" (deadline)"
+  },
+  {
+    "cau": "Rà soát 3 bản thiết kế giao diện 1h chiều nay",
+    "ten": "Rà soát 3 bản thiết kế giao diện",
+    "ngay": "2026-12-28",
+    "phut": 60,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "công sở",
+    "dang_sai": "sai im lặng: \"1h chiều nay\" bị đọc thành giờ hẹn 13:00 (phut=0) thay vì thời lượng 60 phút, không có nút đổi nghĩa alt"
+  },
+  {
+    "cau": "Ngày mốt 9g sáng phỏng vấn ứng viên mới 1 tiếng",
+    "ten": "phỏng vấn ứng viên mới",
+    "ngay": "2026-12-30",
+    "gio": 540,
+    "phut": 60,
+    "lap": "once",
+    "vung": "nam",
+    "nhom": "công sở"
+  },
+  {
+    "cau": "Dọn hộp thư và sao lưu dữ liệu mỗi thứ 6 lúc 16h30",
+    "ten": "Dọn hộp thư và sao lưu dữ liệu",
+    "gio": 990,
+    "lap": "weekdays",
+    "thu": [
+      5
+    ],
+    "vung": "chung",
+    "nhom": "công sở"
+  },
+  {
+    "cau": "Thứ 2 tuần sau 10h họp khởi động dự án mới",
+    "ten": "họp khởi động dự án mới",
+    "ngay": "2027-01-04",
+    "gio": 600,
+    "lap": "once",
+    "vung": "bắc",
+    "nhom": "công sở"
+  },
+  {
+    "cau": "khao sat khach hang 2 ngay mot lan 30p",
+    "ten": "khao sat khach hang",
+    "phut": 30,
+    "lap": "interval",
+    "cach": 2,
+    "vung": "chung",
+    "nhom": "công sở"
+  },
+  {
+    "cau": "Gửi lịch trực Tết Dương lịch cho cả phòng ngày 29/12 trước 12h",
+    "ten": "Gửi lịch trực Tết Dương lịch cho cả phòng",
+    "ngay": "2026-12-29",
+    "han": "2026-12-29",
+    "han_gio": 720,
+    "lap": "once",
+    "vung": "bắc",
+    "nhom": "công sở",
+    "dang_sai": "sai im lặng (có alt): \"ngày 29/12\" đứng cạnh \"trước 12h\" bị kéo ngày làm về hôm nay 28/12 thay vì 29/12"
+  },
+  {
+    "cau": "Họp 2h",
+    "ten": "Họp",
+    "vung": "chung",
+    "nhom": "công sở",
+    "mo_ho": true,
+    "nghia_chap_nhan": [
+      "Họp lúc 14:00 hôm nay (giờ chiều)",
+      "Họp kéo dài 2 giờ (thời lượng)",
+      "Họp lúc 02:00"
+    ]
+  },
+  {
+    "cau": "Làm slide báo cáo 3h",
+    "ten": "Làm slide báo cáo",
+    "vung": "chung",
+    "nhom": "công sở",
+    "mo_ho": true,
+    "nghia_chap_nhan": [
+      "Thời lượng 3 giờ (180 phút)",
+      "Bắt đầu lúc 15:00 chiều nay"
+    ]
+  },
+  {
+    "cau": "Nộp bài tập lớn môn cơ sở dữ liệu trước 23h59 ngày 30/12",
+    "ten": "Nộp bài tập lớn môn cơ sở dữ liệu",
+    "han": "2026-12-30",
+    "han_gio": 1439,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "sinh viên"
+  },
+  {
+    "cau": "Học nhóm làm đồ án 14h - 16h30 chiều mai ở thư viện",
+    "ten": "Học nhóm làm đồ án ở thư viện",
+    "ngay": "2026-12-29",
+    "gio": 840,
+    "phut": 150,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "sinh viên"
+  },
+  {
+    "cau": "on 50 tu vung tieng anh 30p moi toi",
+    "ten": "on 50 tu vung tieng anh",
+    "phut": 30,
+    "lap": "daily",
+    "vung": "chung",
+    "nhom": "sinh viên"
+  },
+  {
+    "cau": "lam btvn giai tich 2 trc 21h toi nay",
+    "ten": "lam btvn giai tich 2",
+    "ngay": "2026-12-28",
+    "han": "2026-12-28",
+    "han_gio": 1260,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "sinh viên"
+  },
+  {
+    "cau": "Gặp thầy hướng dẫn duyệt đề cương 9h kém 15 thứ 4",
+    "ten": "Gặp thầy hướng dẫn duyệt đề cương",
+    "ngay": "2026-12-30",
+    "gio": 525,
+    "lap": "once",
+    "vung": "bắc",
+    "nhom": "sinh viên"
+  },
+  {
+    "cau": "Thi kết thúc học phần kinh tế vĩ mô 7h30 - 9h ngày 5/1",
+    "ten": "Thi kết thúc học phần kinh tế vĩ mô",
+    "ngay": "2027-01-05",
+    "gio": 450,
+    "phut": 90,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "sinh viên"
+  },
+  {
+    "cau": "Luyện đề IELTS Listening 45p mỗi T3, T5, CN lúc 20h",
+    "ten": "Luyện đề IELTS Listening",
+    "gio": 1200,
+    "phut": 45,
+    "lap": "weekdays",
+    "thu": [
+      2,
+      4,
+      0
+    ],
+    "vung": "chung",
+    "nhom": "sinh viên"
+  },
+  {
+    "cau": "Đóng học phí học kỳ 2 trước 16h thứ 5 ni",
+    "ten": "Đóng học phí học kỳ 2",
+    "han": "2026-12-31",
+    "han_gio": 960,
+    "lap": "once",
+    "vung": "trung",
+    "nhom": "sinh viên",
+    "dang_sai": "sai im lặng: không nhận phương ngữ miền Trung \"ni\" trong \"thứ 5 ni\", rơi \"ni\" vào cuối tên việc"
+  },
+  {
+    "cau": "Ngày mơi 8g lên phòng đào tạo xin giấy xác nhận sinh viên",
+    "ten": "lên phòng đào tạo xin giấy xác nhận sinh viên",
+    "ngay": "2026-12-29",
+    "gio": 480,
+    "lap": "once",
+    "vung": "nam",
+    "nhom": "sinh viên"
+  },
+  {
+    "cau": "Đọc chương 4 và tóm tắt bài giảng 1 tiếng chiều nay",
+    "ten": "Đọc chương 4 và tóm tắt bài giảng",
+    "ngay": "2026-12-28",
+    "phut": 60,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "sinh viên"
+  },
+  {
+    "cau": "hoc lap trinh web 2 tieng moi ngay tu 1/1 den 15/1",
+    "ten": "hoc lap trinh web",
+    "phut": 120,
+    "lap": "daily",
+    "bat_dau": "2027-01-01",
+    "han": "2027-01-15",
+    "vung": "chung",
+    "nhom": "sinh viên"
+  },
+  {
+    "cau": "Trả 2 cuốn sách mượn ở thư viện trước 17h ngày 31/12",
+    "ten": "Trả 2 cuốn sách mượn ở thư viện",
+    "han": "2026-12-31",
+    "han_gio": 1020,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "sinh viên"
+  },
+  {
+    "cau": "Tối ni 19h30 tới 21h học online lớp tiếng Nhật N4",
+    "ten": "học online lớp tiếng Nhật N4",
+    "ngay": "2026-12-28",
+    "gio": 1170,
+    "phut": 90,
+    "lap": "once",
+    "vung": "trung",
+    "nhom": "sinh viên",
+    "dang_sai": "sai im lặng: không nhận phương ngữ miền Trung \"ni\" trong \"Tối ni\", rơi \"Ni\" vào đầu tên việc"
+  },
+  {
+    "cau": "Sửa lại bài thuyết trình nhóm 3 cho kịp 10h sáng thứ 4",
+    "ten": "Sửa lại bài thuyết trình nhóm 3",
+    "han": "2026-12-30",
+    "han_gio": 600,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "sinh viên",
+    "dang_sai": "sai im lặng: không nhận cụm chỉ hạn \"cho kịp\", đọc nhầm 10h sáng thứ 4 thành giờ hẹn bắt đầu thay vì hạn chót"
+  },
+  {
+    "cau": "Ôn flashcard cách 3 ngày một lần 20 phút",
+    "ten": "Ôn flashcard",
+    "phut": 20,
+    "lap": "interval",
+    "cach": 3,
+    "vung": "chung",
+    "nhom": "sinh viên"
+  },
+  {
+    "cau": "Đăng ký tín chỉ kỳ mới lúc 12h trưa thứ 5",
+    "ten": "Đăng ký tín chỉ kỳ mới",
+    "ngay": "2026-12-31",
+    "gio": 720,
+    "lap": "once",
+    "vung": "bắc",
+    "nhom": "sinh viên"
+  },
+  {
+    "cau": "di thuc tap o xuong 8h-11h30 thu 3 thu 5",
+    "ten": "di thuc tap o xuong",
+    "gio": 480,
+    "phut": 210,
+    "lap": "weekdays",
+    "thu": [
+      2,
+      4
+    ],
+    "vung": "chung",
+    "nhom": "sinh viên"
+  },
+  {
+    "cau": "Bữa nay làm cho xong bài tập số 2 môn xác suất",
+    "ten": "làm cho xong bài tập số 2 môn xác suất",
+    "ngay": "2026-12-28",
+    "lap": "once",
+    "vung": "nam",
+    "nhom": "sinh viên"
+  },
+  {
+    "cau": "Học bài thứ 2",
+    "ten": "Học bài thứ 2",
+    "vung": "chung",
+    "nhom": "sinh viên",
+    "mo_ho": true,
+    "nghia_chap_nhan": [
+      "Học bài số 2 (không có lịch thứ hai)",
+      "Học bài vào Thứ Hai hôm nay (28/12)",
+      "Học bài vào Thứ Hai tuần sau (04/01)"
+    ]
+  },
+  {
+    "cau": "Nộp tiểu luận tuần sau",
+    "ten": "Nộp tiểu luận",
+    "vung": "chung",
+    "nhom": "sinh viên",
+    "mo_ho": true,
+    "nghia_chap_nhan": [
+      "Đầu tuần sau 04/01/2027",
+      "Hạn cuối tuần sau 10/01/2027",
+      "Chưa rõ ngày cụ thể trong tuần sau"
+    ]
+  },
+  {
+    "cau": "Đón con ở trường lúc 16h45 mỗi T2 đến T6",
+    "ten": "Đón con ở trường",
+    "gio": 1005,
+    "lap": "weekdays",
+    "thu": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "vung": "bắc",
+    "nhom": "việc nhà và con cái"
+  },
+  {
+    "cau": "Chiều nay 17h30 rước bé đi học bơi về",
+    "ten": "rước bé đi học bơi về",
+    "ngay": "2026-12-28",
+    "gio": 1050,
+    "lap": "once",
+    "vung": "nam",
+    "nhom": "việc nhà và con cái"
+  },
+  {
+    "cau": "don nha lau san 45p sang thu 7",
+    "ten": "don nha lau san",
+    "ngay": "2027-01-02",
+    "phut": 45,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "việc nhà và con cái"
+  },
+  {
+    "cau": "Đóng tiền điện và tiền nước tháng 12 trước 30/12",
+    "ten": "Đóng tiền điện và tiền nước tháng 12",
+    "han": "2026-12-30",
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "việc nhà và con cái"
+  },
+  {
+    "cau": "Mua 2 hộp sữa tươi 1 lít và 1 vỉ trứng chiều nay",
+    "ten": "Mua 2 hộp sữa tươi 1 lít và 1 vỉ trứng",
+    "ngay": "2026-12-28",
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "việc nhà và con cái"
+  },
+  {
+    "cau": "Trưa ni 11h30 nấu cơm cho cả nhà 40p",
+    "ten": "nấu cơm cho cả nhà",
+    "ngay": "2026-12-28",
+    "gio": 690,
+    "phut": 40,
+    "lap": "once",
+    "vung": "trung",
+    "nhom": "việc nhà và con cái",
+    "dang_sai": "sai im lặng: không nhận phương ngữ miền Trung \"ni\" trong \"Trưa ni\", rơi \"Ni\" vào đầu tên việc"
+  },
+  {
+    "cau": "Chiều ni 15h30 đưa bé đi chích ngừa ở trạm y tế",
+    "ten": "đưa bé đi chích ngừa ở trạm y tế",
+    "ngay": "2026-12-28",
+    "gio": 930,
+    "lap": "once",
+    "vung": "trung",
+    "nhom": "việc nhà và con cái",
+    "dang_sai": "sai im lặng: không nhận phương ngữ miền Trung \"ni\" trong \"Chiều ni\", rơi \"Ni\" vào đầu tên việc"
+  },
+  {
+    "cau": "Gọi thợ sửa máy giặt lúc 9h - 10h30 sáng mai",
+    "ten": "Gọi thợ sửa máy giặt",
+    "ngay": "2026-12-29",
+    "gio": 540,
+    "phut": 90,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "việc nhà và con cái"
+  },
+  {
+    "cau": "Gửi tiền ăn bán trú cho cô giáo trước 8h sáng mai",
+    "ten": "Gửi tiền ăn bán trú cho cô giáo",
+    "han": "2026-12-29",
+    "han_gio": 480,
+    "lap": "once",
+    "vung": "bắc",
+    "nhom": "việc nhà và con cái"
+  },
+  {
+    "cau": "giat do phoi quan ao 30p cach ngay",
+    "ten": "giat do phoi quan ao",
+    "phut": 30,
+    "lap": "interval",
+    "cach": 2,
+    "vung": "nam",
+    "nhom": "việc nhà và con cái"
+  },
+  {
+    "cau": "Kèm con học toán 45 phút mỗi tối từ 19h30",
+    "ten": "Kèm con học toán",
+    "gio": 1170,
+    "phut": 45,
+    "lap": "daily",
+    "vung": "chung",
+    "nhom": "việc nhà và con cái"
+  },
+  {
+    "cau": "Tối thứ 5 lúc 20h gọi video về hỏi thăm ông bà nội",
+    "ten": "gọi video về hỏi thăm ông bà nội",
+    "ngay": "2026-12-31",
+    "gio": 1200,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "việc nhà và con cái"
+  },
+  {
+    "cau": "Sáng mơi 6g30 đi chợ mua đồ nấu canh chua",
+    "ten": "đi chợ mua đồ nấu canh chua",
+    "ngay": "2026-12-29",
+    "gio": 390,
+    "lap": "once",
+    "vung": "nam",
+    "nhom": "việc nhà và con cái"
+  },
+  {
+    "cau": "Tưới cây ngoài ban công mỗi sáng 10p",
+    "ten": "Tưới cây ngoài ban công",
+    "phut": 10,
+    "lap": "daily",
+    "vung": "chung",
+    "nhom": "việc nhà và con cái"
+  },
+  {
+    "cau": "Hop phu huynh lop 3A 8h-10h sang cn 3/1",
+    "ten": "Hop phu huynh lop 3A",
+    "ngay": "2027-01-03",
+    "gio": 480,
+    "phut": 120,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "việc nhà và con cái"
+  },
+  {
+    "cau": "Chiều mốt 17h ghé tiệm lấy đồ giặt ủi",
+    "ten": "ghé tiệm lấy đồ giặt ủi",
+    "ngay": "2026-12-30",
+    "gio": 1020,
+    "lap": "once",
+    "vung": "nam",
+    "nhom": "việc nhà và con cái"
+  },
+  {
+    "cau": "Thay ga giường và dọn tủ quần áo mỗi chủ nhật 1 tiếng",
+    "ten": "Thay ga giường và dọn tủ quần áo",
+    "phut": 60,
+    "lap": "weekdays",
+    "thu": [
+      0
+    ],
+    "vung": "bắc",
+    "nhom": "việc nhà và con cái"
+  },
+  {
+    "cau": "cho meo an va don khay cat 15p moi ngay truoc 21h",
+    "ten": "cho meo an va don khay cat",
+    "phut": 15,
+    "han_gio": 1260,
+    "lap": "daily",
+    "vung": "chung",
+    "nhom": "việc nhà và con cái"
+  },
+  {
+    "cau": "Đi siêu thị cuối tuần",
+    "ten": "Đi siêu thị",
+    "vung": "chung",
+    "nhom": "việc nhà và con cái",
+    "mo_ho": true,
+    "nghia_chap_nhan": [
+      "Thứ Bảy 02/01/2027",
+      "Chủ Nhật 03/01/2027"
+    ]
+  },
+  {
+    "cau": "Trả tiền nhà đầu tháng",
+    "ten": "Trả tiền nhà",
+    "vung": "chung",
+    "nhom": "việc nhà và con cái",
+    "mo_ho": true,
+    "nghia_chap_nhan": [
+      "Một lần ngày 01/01/2027",
+      "Lặp hằng tháng ngày mùng 1",
+      "Hạn đầu tháng 1/2027"
+    ]
+  },
+  {
+    "cau": "Chốt đơn và in vận đơn trước 15h mỗi ngày",
+    "ten": "Chốt đơn và in vận đơn",
+    "han_gio": 900,
+    "lap": "daily",
+    "vung": "chung",
+    "nhom": "buôn bán"
+  },
+  {
+    "cau": "Bữa nay 8g30 ra chành xe lấy 5 thùng hàng từ xưởng",
+    "ten": "ra chành xe lấy 5 thùng hàng từ xưởng",
+    "ngay": "2026-12-28",
+    "gio": 510,
+    "lap": "once",
+    "vung": "nam",
+    "nhom": "buôn bán"
+  },
+  {
+    "cau": "giao 3 don noi thanh 10h-11h30 trua nay",
+    "ten": "giao 3 don noi thanh",
+    "ngay": "2026-12-28",
+    "gio": 600,
+    "phut": 90,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "buôn bán"
+  },
+  {
+    "cau": "Kiểm kê kho cuối năm từ 13h đến 16h30 ngày 31/12",
+    "ten": "Kiểm kê kho cuối năm",
+    "ngay": "2026-12-31",
+    "gio": 780,
+    "phut": 210,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "buôn bán"
+  },
+  {
+    "cau": "ck tien hang dot 2 cho nha cung cap trc 16h mai",
+    "ten": "ck tien hang dot 2 cho nha cung cap",
+    "han": "2026-12-29",
+    "han_gio": 960,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "buôn bán"
+  },
+  {
+    "cau": "Livestream bán hàng 20h - 21h30 mỗi T2, T4, T6",
+    "ten": "Livestream bán hàng",
+    "gio": 1200,
+    "phut": 90,
+    "lap": "weekdays",
+    "thu": [
+      1,
+      3,
+      5
+    ],
+    "vung": "chung",
+    "nhom": "buôn bán"
+  },
+  {
+    "cau": "Bỏ mối bánh mì cho 4 tiệm tạp hóa 5h30 sáng mai",
+    "ten": "Bỏ mối bánh mì cho 4 tiệm tạp hóa",
+    "ngay": "2026-12-29",
+    "gio": 330,
+    "lap": "once",
+    "vung": "nam",
+    "nhom": "buôn bán"
+  },
+  {
+    "cau": "Coi lại sổ thu chi và đối soát tiền COD 30p tối nay",
+    "ten": "Coi lại sổ thu chi và đối soát tiền COD",
+    "ngay": "2026-12-28",
+    "phut": 30,
+    "lap": "once",
+    "vung": "nam",
+    "nhom": "buôn bán"
+  },
+  {
+    "cau": "Chụp ảnh bộ mẫu mới 2 tiếng sáng thứ 4",
+    "ten": "Chụp ảnh bộ mẫu mới",
+    "ngay": "2026-12-30",
+    "phut": 120,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "buôn bán"
+  },
+  {
+    "cau": "Chiều ni 14h30 gặp khách sỉ bàn chiết khấu đơn Tết",
+    "ten": "gặp khách sỉ bàn chiết khấu đơn Tết",
+    "ngay": "2026-12-28",
+    "gio": 870,
+    "lap": "once",
+    "vung": "trung",
+    "nhom": "buôn bán",
+    "dang_sai": "sai im lặng: không nhận phương ngữ miền Trung \"ni\" trong \"Chiều ni\", rơi \"Ni\" vào đầu tên việc"
+  },
+  {
+    "cau": "dat in 500 hop giay va tem nhan ngay 29/12",
+    "ten": "dat in 500 hop giay va tem nhan",
+    "ngay": "2026-12-29",
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "buôn bán"
+  },
+  {
+    "cau": "Gửi ship đơn tỉnh qua bưu cục trước 16h30 hôm nay",
+    "ten": "Gửi ship đơn tỉnh qua bưu cục",
+    "ngay": "2026-12-28",
+    "han": "2026-12-28",
+    "han_gio": 990,
+    "lap": "once",
+    "vung": "bắc",
+    "nhom": "buôn bán"
+  },
+  {
+    "cau": "Tổng kết doanh thu tuần mỗi chủ nhật lúc 21h",
+    "ten": "Tổng kết doanh thu tuần",
+    "gio": 1260,
+    "lap": "weekdays",
+    "thu": [
+      0
+    ],
+    "vung": "chung",
+    "nhom": "buôn bán"
+  },
+  {
+    "cau": "Ngày mốt 10g lên chợ đầu mối nhập trái cây 1 tiếng rưỡi",
+    "ten": "lên chợ đầu mối nhập trái cây",
+    "ngay": "2026-12-30",
+    "gio": 600,
+    "phut": 90,
+    "lap": "once",
+    "vung": "nam",
+    "nhom": "buôn bán"
+  },
+  {
+    "cau": "Đăng bài khuyến mãi đầu năm vào 9h sáng 1/1",
+    "ten": "Đăng bài khuyến mãi đầu năm",
+    "ngay": "2027-01-01",
+    "gio": 540,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "buôn bán"
+  },
+  {
+    "cau": "kiem tra ton kho 3 ngay 1 lan 25p",
+    "ten": "kiem tra ton kho",
+    "phut": 25,
+    "lap": "interval",
+    "cach": 3,
+    "vung": "chung",
+    "nhom": "buôn bán"
+  },
+  {
+    "cau": "Thứ 3 làm bảng giá mới, gửi trước 18h thứ 4",
+    "ten": "làm bảng giá mới",
+    "ngay": "2026-12-29",
+    "han": "2026-12-30",
+    "han_gio": 1080,
+    "lap": "once",
+    "vung": "bắc",
+    "nhom": "buôn bán",
+    "dang_sai": "sai im lặng: giữ chữ \", gửi\" sau dấu phẩy vào tên việc (\"Làm bảng giá mới, gửi\") khi tách cụm hạn \"trước 18h thứ 4\""
+  },
+  {
+    "cau": "Trả lời tin nhắn khách trên fanpage 20p mỗi tối trước 22h",
+    "ten": "Trả lời tin nhắn khách trên fanpage",
+    "phut": 20,
+    "han_gio": 1320,
+    "lap": "daily",
+    "vung": "chung",
+    "nhom": "buôn bán"
+  },
+  {
+    "cau": "Gọi cho khách lúc 8h",
+    "ten": "Gọi cho khách",
+    "vung": "chung",
+    "nhom": "buôn bán",
+    "mo_ho": true,
+    "nghia_chap_nhan": [
+      "08:00 sáng nay (28/12)",
+      "20:00 tối nay (28/12)"
+    ]
+  },
+  {
+    "cau": "Gửi hàng trước trưa",
+    "ten": "Gửi hàng",
+    "vung": "chung",
+    "nhom": "buôn bán",
+    "mo_ho": true,
+    "nghia_chap_nhan": [
+      "Hạn 12:00 hôm nay",
+      "Hạn 11:30 hôm nay",
+      "Làm trong buổi sáng hôm nay"
+    ]
+  },
+  {
+    "cau": "Chạy bộ 5km công viên 6h sáng mai 35p",
+    "ten": "Chạy bộ 5km công viên",
+    "ngay": "2026-12-29",
+    "gio": 360,
+    "phut": 35,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "sức khỏe"
+  },
+  {
+    "cau": "Khám răng định kỳ 14h30 - 15h30 thứ 4",
+    "ten": "Khám răng định kỳ",
+    "ngay": "2026-12-30",
+    "gio": 870,
+    "phut": 60,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "sức khỏe"
+  },
+  {
+    "cau": "di tap gym 1h luc 18h moi t2 t4 t6",
+    "ten": "di tap gym",
+    "gio": 1080,
+    "phut": 60,
+    "lap": "weekdays",
+    "thu": [
+      1,
+      3,
+      5
+    ],
+    "vung": "chung",
+    "nhom": "sức khỏe"
+  },
+  {
+    "cau": "Uống thuốc sau ăn sáng mỗi ngày từ 29/12 đến hết 4/1",
+    "ten": "Uống thuốc sau ăn sáng",
+    "lap": "daily",
+    "bat_dau": "2026-12-29",
+    "han": "2027-01-04",
+    "vung": "chung",
+    "nhom": "sức khỏe"
+  },
+  {
+    "cau": "Xét nghiệm máu tổng quát ở bv 7h30 sáng thứ 3",
+    "ten": "Xét nghiệm máu tổng quát ở bv",
+    "ngay": "2026-12-29",
+    "gio": 450,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "sức khỏe"
+  },
+  {
+    "cau": "Tập yoga giãn cơ 20 phút mỗi tối lúc 21h",
+    "ten": "Tập yoga giãn cơ",
+    "gio": 1260,
+    "phut": 20,
+    "lap": "daily",
+    "vung": "chung",
+    "nhom": "sức khỏe"
+  },
+  {
+    "cau": "Chiều ni 17h30 đi bơi 45p ở hồ bơi quận",
+    "ten": "đi bơi ở hồ bơi quận",
+    "ngay": "2026-12-28",
+    "gio": 1050,
+    "phut": 45,
+    "lap": "once",
+    "vung": "trung",
+    "nhom": "sức khỏe",
+    "dang_sai": "sai im lặng: không nhận phương ngữ miền Trung \"ni\" trong \"Chiều ni\", rơi \"Ni\" vào đầu tên việc"
+  },
+  {
+    "cau": "Đá banh với mấy anh em 18h tới 19h30 mỗi thứ 3 và thứ 6",
+    "ten": "Đá banh với mấy anh em",
+    "gio": 1080,
+    "phut": 90,
+    "lap": "weekdays",
+    "thu": [
+      2,
+      5
+    ],
+    "vung": "nam",
+    "nhom": "sức khỏe"
+  },
+  {
+    "cau": "di bo 30p sau bua toi moi ngay",
+    "ten": "di bo sau bua toi",
+    "phut": 30,
+    "lap": "daily",
+    "vung": "chung",
+    "nhom": "sức khỏe"
+  },
+  {
+    "cau": "Tái khám mắt ngày 6/1 lúc 9h sáng",
+    "ten": "Tái khám mắt",
+    "ngay": "2027-01-06",
+    "gio": 540,
+    "lap": "once",
+    "vung": "bắc",
+    "nhom": "sức khỏe"
+  },
+  {
+    "cau": "Tập cầu lông 17h30 - 19h mỗi thứ 5",
+    "ten": "Tập cầu lông",
+    "gio": 1050,
+    "phut": 90,
+    "lap": "weekdays",
+    "thu": [
+      4
+    ],
+    "vung": "chung",
+    "nhom": "sức khỏe"
+  },
+  {
+    "cau": "Ngủ sớm trước 23h mỗi ngày",
+    "ten": "Ngủ sớm",
+    "han_gio": 1380,
+    "lap": "daily",
+    "vung": "chung",
+    "nhom": "sức khỏe"
+  },
+  {
+    "cau": "Đo huyết áp và ghi sổ 5p mỗi sáng trước 8h",
+    "ten": "Đo huyết áp và ghi sổ",
+    "phut": 5,
+    "han_gio": 480,
+    "lap": "daily",
+    "vung": "bắc",
+    "nhom": "sức khỏe"
+  },
+  {
+    "cau": "Ngày mơi 16g ghé nhà thuốc mua thêm 2 hộp vitamin C",
+    "ten": "ghé nhà thuốc mua thêm 2 hộp vitamin C",
+    "ngay": "2026-12-29",
+    "gio": 960,
+    "lap": "once",
+    "vung": "nam",
+    "nhom": "sức khỏe"
+  },
+  {
+    "cau": "dap xe quanh ho 1 tieng sang cn luc 6h30",
+    "ten": "dap xe quanh ho",
+    "ngay": "2027-01-03",
+    "gio": 390,
+    "phut": 60,
+    "lap": "once",
+    "vung": "bắc",
+    "nhom": "sức khỏe"
+  },
+  {
+    "cau": "Thiền hít thở sâu 15 phút mỗi tuần",
+    "ten": "Thiền hít thở sâu",
+    "phut": 15,
+    "lap": "weekdays",
+    "thu": [
+      1
+    ],
+    "vung": "chung",
+    "nhom": "sức khỏe"
+  },
+  {
+    "cau": "Chuẩn bị đồ ăn healthy cho 3 ngày tới 1 tiếng chiều chủ nhật",
+    "ten": "Chuẩn bị đồ ăn healthy cho 3 ngày tới",
+    "ngay": "2027-01-03",
+    "phut": 60,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "sức khỏe",
+    "dang_sai": "sai có báo (doubt: chủ nhật): ăn nhầm \"3 ngày tới\" trong nội dung việc (\"cho 3 ngày tới\") thành ngày làm 2026-12-31, đẩy ngày thật \"chủ nhật\" sang doubt và rơi vào tên việc"
+  },
+  {
+    "cau": "Bữa nay uống đủ 2 lít nước",
+    "ten": "uống đủ 2 lít nước",
+    "ngay": "2026-12-28",
+    "lap": "once",
+    "vung": "nam",
+    "nhom": "sức khỏe"
+  },
+  {
+    "cau": "Tập thể dục 6h",
+    "ten": "Tập thể dục",
+    "vung": "chung",
+    "nhom": "sức khỏe",
+    "mo_ho": true,
+    "nghia_chap_nhan": [
+      "18:00 chiều nay (vì 06:00 sáng nay đã qua lúc 07:00)",
+      "06:00 sáng mai 29/12"
+    ]
+  },
+  {
+    "cau": "Đọc sách giãn mắt 20p tối",
+    "ten": "Đọc sách giãn mắt",
+    "vung": "chung",
+    "nhom": "sức khỏe",
+    "mo_ho": true,
+    "nghia_chap_nhan": [
+      "Một lần tối nay 28/12",
+      "Lặp hằng ngày mỗi buổi tối"
+    ]
+  },
+  {
+    "cau": "Ăn tối đón giao thừa dương lịch 19h30 - 22h ngày 31/12",
+    "ten": "Ăn tối đón giao thừa dương lịch",
+    "ngay": "2026-12-31",
+    "gio": 1170,
+    "phut": 150,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "hẹn hò"
+  },
+  {
+    "cau": "Tối thứ 7 20h đi coi phim rạp với người yêu 2 tiếng",
+    "ten": "đi coi phim rạp với người yêu",
+    "ngay": "2027-01-02",
+    "gio": 1200,
+    "phut": 120,
+    "lap": "once",
+    "vung": "nam",
+    "nhom": "hẹn hò"
+  },
+  {
+    "cau": "cf sang cn 9h vs ban cu",
+    "ten": "cf vs ban cu",
+    "ngay": "2027-01-03",
+    "gio": 540,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "hẹn hò"
+  },
+  {
+    "cau": "Đặt bàn nhà hàng trước 18h thứ 4 cho buổi hẹn 31/12",
+    "ten": "Đặt bàn nhà hàng cho buổi hẹn 31/12",
+    "han": "2026-12-30",
+    "han_gio": 1080,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "hẹn hò",
+    "dang_sai": "sai im lặng: ăn mất ngày ngữ cảnh \"31/12\" khỏi tên việc (\"cho buổi hẹn 31/12\" -> \"cho buổi hẹn\") dù đã có hạn thứ 4"
+  },
+  {
+    "cau": "Tối ni 19h chở bạn gái đi ăn bún bò",
+    "ten": "chở bạn gái đi ăn bún bò",
+    "ngay": "2026-12-28",
+    "gio": 1140,
+    "lap": "once",
+    "vung": "trung",
+    "nhom": "hẹn hò",
+    "dang_sai": "sai im lặng: không nhận phương ngữ miền Trung \"ni\" trong \"Tối ni\", rơi \"Ni\" vào đầu tên việc"
+  },
+  {
+    "cau": "Đi ăn trưa với đồng nghiệp cũ 12h - 13h15 ngày mai",
+    "ten": "Đi ăn trưa với đồng nghiệp cũ",
+    "ngay": "2026-12-29",
+    "gio": 720,
+    "phut": 75,
+    "lap": "once",
+    "vung": "bắc",
+    "nhom": "hẹn hò"
+  },
+  {
+    "cau": "mua hoa va banh kem sinh nhat trc 17h t5",
+    "ten": "mua hoa va banh kem sinh nhat",
+    "han": "2026-12-31",
+    "han_gio": 1020,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "hẹn hò"
+  },
+  {
+    "cau": "Chiều thứ 6 ngày 1/1 lúc 15h đi dạo phố đi bộ 2 tiếng",
+    "ten": "đi dạo phố đi bộ",
+    "ngay": "2027-01-01",
+    "gio": 900,
+    "phut": 120,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "hẹn hò",
+    "dang_sai": "sai im lặng: cụm \"Chiều thứ 6 ngày 1/1\" bị chữ \"ngày\" xen giữa làm sót \"Thứ 6\" rơi vào đầu tên việc"
+  },
+  {
+    "cau": "Bữa nay 18g30 đi ăn lẩu dê với nhóm bạn đại học",
+    "ten": "đi ăn lẩu dê với nhóm bạn đại học",
+    "ngay": "2026-12-28",
+    "gio": 1110,
+    "lap": "once",
+    "vung": "nam",
+    "nhom": "hẹn hò"
+  },
+  {
+    "cau": "Đi cà phê cuối tuần với bạn thân 9h30 - 11h sáng thứ 7",
+    "ten": "Đi cà phê cuối tuần với bạn thân",
+    "ngay": "2027-01-02",
+    "gio": 570,
+    "phut": 90,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "hẹn hò",
+    "dang_sai": "sai có báo (doubt: thứ 7): ăn \"cuối tuần\" trong tên việc thành ngày trước rồi đẩy \"thứ 7\" phía sau sang doubt và rơi vào tên việc"
+  },
+  {
+    "cau": "Gọi điện tâm sự với người yêu 30p mỗi tối lúc 22h",
+    "ten": "Gọi điện tâm sự với người yêu",
+    "gio": 1320,
+    "phut": 30,
+    "lap": "daily",
+    "vung": "chung",
+    "nhom": "hẹn hò"
+  },
+  {
+    "cau": "dat 2 ve xem ca nhac 20h toi thu 6",
+    "ten": "dat 2 ve xem ca nhac",
+    "ngay": "2027-01-01",
+    "gio": 1200,
+    "lap": "once",
+    "vung": "chung",
+    "nhom": "hẹn hò"
+  },
+  {
+    "cau": "Tối mốt 19h30 đi ăn ốc ở bờ kè",
+    "ten": "đi ăn ốc ở bờ kè",
+    "ngay": "2026-12-30",
+    "gio": 1170,
+    "lap": "once",
+    "vung": "nam",
+    "nhom": "hẹn hò"
+  },
+  {
+    "cau": "Chiều thứ 7 ni 16h ghé quán trà sữa gặp em gái",
+    "ten": "ghé quán trà sữa gặp em gái",
+    "ngay": "2027-01-02",
+    "gio": 960,
+    "lap": "once",
+    "vung": "trung",
+    "nhom": "hẹn hò",
+    "dang_sai": "sai im lặng: không nhận phương ngữ miền Trung \"ni\" trong \"thứ 7 ni\", rơi \"Ni\" vào đầu tên việc"
+  },
+  {
+    "cau": "Đi dự tiệc cưới bạn cấp 3 lúc 11h30 chủ nhật 3/1",
+    "ten": "Đi dự tiệc cưới bạn cấp 3",
+    "ngay": "2027-01-03",
+    "gio": 690,
+    "lap": "once",
+    "vung": "bắc",
+    "nhom": "hẹn hò"
+  },
+  {
+    "cau": "an toi nha bo me nguoi yeu 18h-20h30 t7 2/1",
+    "ten": "an toi nha bo me nguoi yeu",
+    "ngay": "2027-01-02",
+    "gio": 1080,
+    "phut": 150,
+    "lap": "once",
+    "vung": "bắc",
+    "nhom": "hẹn hò"
+  },
+  {
+    "cau": "Hẹn ăn sáng phở bò 7h30 thứ 2 tuần sau",
+    "ten": "Hẹn ăn sáng phở bò",
+    "ngay": "2027-01-04",
+    "gio": 450,
+    "lap": "once",
+    "vung": "bắc",
+    "nhom": "hẹn hò"
+  },
+  {
+    "cau": "Sáng chủ nhật mỗi tuần 8h đi uống cà phê với hội bạn",
+    "ten": "đi uống cà phê với hội bạn",
+    "gio": 480,
+    "lap": "weekdays",
+    "thu": [
+      0
+    ],
+    "vung": "trung",
+    "nhom": "hẹn hò"
+  },
+  {
+    "cau": "Hẹn cà phê 5h",
+    "ten": "Hẹn cà phê",
+    "vung": "chung",
+    "nhom": "hẹn hò",
+    "mo_ho": true,
+    "nghia_chap_nhan": [
+      "17:00 chiều nay (28/12)",
+      "05:00 sáng mai (29/12)"
+    ]
+  },
+  {
+    "cau": "Đi ăn tối thứ 6 tuần sau",
+    "ten": "Đi ăn tối",
+    "vung": "chung",
+    "nhom": "hẹn hò",
+    "mo_ho": true,
+    "nghia_chap_nhan": [
+      "Thứ Sáu 08/01/2027 (tuần kế tiếp)",
+      "Thứ Sáu 01/01/2027 (cách nói quen miệng chỉ thứ 6 sắp tới)"
+    ]
+  }
+]
