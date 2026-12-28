@@ -183,3 +183,15 @@ test('Mở sửa rồi lưu lại không dời ngày, kể cả khi giờ hẹn 
     for(const k of ['title','day','at','minutes','due','by'])assert.equal(back[k],item[k],line+' → '+k);
   }
 });
+test('Việc chen ngang đang diễn ra: bắt đầu từ bây giờ, mốc sau là lúc tan',()=>{
+  const at=new Date(2026,11,28,14,7);
+  for(const line of ['Họp từ bây giờ tới 16h','Đang họp tới 16h','Họp ngay bây giờ tới 4h','hop tu bay gio toi 16h']){
+    const x=parseLine(line,at);
+    assert.deepEqual([x.title.toLocaleLowerCase('vi').slice(-3),x.day,clock(x.at),x.minutes,x.due],[x.title.endsWith('Hop')?'hop':'họp','2026-12-28','14:05',115,''],line);
+  }
+  assert.deepEqual([choose(parseLine('Họp đột xuất 2 tiếng',at),true).at],[845]);
+  // Không phải việc chen ngang.
+  assert.deepEqual([parseLine('Đang viết báo cáo hạn 16h',at).due,parseLine('Đăng bài tới 16h',at).by],['2026-12-28',960]);
+  assert.equal(parseLine('Từ giờ bỏ thuốc',at).at,null);
+  assert.equal(parseLine('gap khach 20p',at).alt,null);
+});
