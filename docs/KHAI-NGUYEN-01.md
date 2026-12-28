@@ -45,6 +45,8 @@ Bản lưu vẫn chỉ nằm trong `localStorage`, cấu trúc không đổi. Kh
 
 **Vì sao bài kiểm cũ không thấy:** ca "tắt máy sau bất kỳ bước ghi nào" ném lỗi khẳng định ngay trong thao tác bộ nhớ, và chính `catch` của phần hoàn lại nuốt mất. Nay ghi sổ rồi chấm ở ngoài. Ba ca mới hỏng trên `c849a6e`, đạt trên bản sửa. Chạy ngẫu nhiên 184.532 lần khôi phục với lỗi ghi và lỗi xóa bất kỳ, sáu ô có tiến trình riêng, không bản nào vắng mặt ở bước nào.
 
+**Lần hỏng khi sửa:** vòng đầu trên `6b8ea8a` làm hai bài bảy ngày treo. Kịch bản tua một phút mỗi 6 ms; một lần ghi qua cửa mới thường mất 1 ms nhưng khi máy bận có lúc lên 75 ms, nên đồng hồ giả tưởng máy đã ngủ. Kịch bản nay chờ lần ghi xong rồi mới tua, tiêu chí chấm giữ nguyên. Ngoài đời ngưỡng ấy là 75 giây.
+
 **Còn lại:** có Web Locks mà IndexedDB không mở được thì chỉ chờ 150 ms trước khi đọc, tức là thu hẹp chứ không đóng khe. Một tab chạy bản cũ của trò chơi mở cùng lúc không đi qua cửa này. Chưa kiểm mất điện thật, Windows, Firefox, Safari.
 
 ## C-02 · Đọc hiểu lịch
