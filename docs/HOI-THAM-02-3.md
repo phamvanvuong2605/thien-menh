@@ -27,6 +27,7 @@ Phản biện độc lập nêu trên `f9834d0`: bản dự phòng có nhân v�
 Một luật duy nhất, hàm `expendable`: một ô chỉ được nhường khi nó không có nhân vật, hoặc khi tiến trình của nó còn nguyên trong một ô khác. "Còn nguyên" nghĩa là bản kia chứa dòng nhật ký cuối của bản này (`follows`), không dựa vào tên nhân vật. Tệp vừa nhập mà chưa dùng tới không tính là chỗ giữ. Mọi lần ghi đè hay nhường chỗ ở bản dự phòng, bản trước và bản cũ hơn đều qua luật này. Không ô nào nhường được thì nhập tệp sẽ dừng và mời tải dữ liệu ra, còn ghi hằng ngày vẫn chạy và báo chưa giữ được bản dự phòng. Người chơi tự bỏ một bản cũ được trong Cài đặt, có hỏi lại. Tệp chưa có nhân vật bị từ chối khi nhập.
 
 Bằng chứng: `tests/phuc-hoi.test.js` 16 ca, trong đó 120 chuỗi ngẫu nhiên gồm mất, hỏng, trống, qua ngày và đầy bộ nhớ (chạy riêng 6.000 chuỗi, không mất bản nào). `tools/review-recovery.mjs` 35/35, ba kịch bản mới đều hỏng trên `f9834d0`.
+Vòng đầy đủ trên `98b8f8f0719a133cadd2294845411c4730773c7f`: đạt cả 13 bài ở máy phát triển và ở [máy của GitHub](https://github.com/phamvanvuong2605/thien-menh/actions/runs/52201618399).
 Giới hạn: bản chính mất trước khi có bản dự phòng đầu tiên thì không còn gì để cứu.
 
 ## Luật và giao diện
