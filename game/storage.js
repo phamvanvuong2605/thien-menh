@@ -131,94 +131,89 @@ export function decode(raw) {
   pinLegacyStage(s);
   return s;
 }
+// Nhớ mỗi trạng thái đã đọc ra từ đúng chuỗi nào, để lần ghi sau biết nó có còn là bản chính hay không.
+const origins=new WeakMap();
 export function read(storage) {
-  const raw=storage.getItem(SAVE_KEY);
-  return raw===null?fresh():decode(raw);
+  const raw=storage.getItem(SAVE_KEY),state=raw===null?fresh():decode(raw);
+  origins.set(state,raw);
+  return state;
 }
-// trial: nội dung vừa nhập từ tệp, chưa dùng tới nên chưa thay được cho bản nào.
-export function write(storage,state,{trial=false}={}) {
+// trial: nội dung vừa nhập, chưa chắc thay được cho bản nào.
+// from: trạng thái do read trả về mà "state" sinh ra từ đó. Bản chính đã khác đi thì từ chối trước khi chạm vào bất cứ gì.
+export function write(storage,state,{trial=false,from}={}) {
   const raw=storage.getItem(SAVE_KEY);
+  if(from!==undefined&&(!origins.has(from)||origins.get(from)!==raw))
+    throw Error('Tiến trình vừa được cập nhật ở một cửa sổ khác. Chưa có gì thay đổi, hãy thử lại.');
   // Không thao tác nào của trò chơi đưa người đang có nhân vật về trạng thái trống.
   if(!state.profile&&usable(raw))throw Error('Trạng thái chưa có nhân vật không thể thay tiến trình đang dùng. Chưa có gì thay đổi.');
-  if(raw!==null && storage.getItem(LEGACY_BACKUP)===null){
+  // Bản giữ trước khi nâng cấp cấu trúc: có chỗ thì giữ, không được giành chỗ của chính lần lưu này.
+  // Lúc khôi phục thì không cần, vì bản đang dùng đã được cất nguyên vẹn.
+  const made=[],upgrade=key=>raw!==null&&!trial&&storage.getItem(key)===null;
+  const snap=key=>{
+    try{storage.setItem(key,raw);made.push(key);}
+    catch(error){if(!isFull(error))throw error;}
+  };
+  if(upgrade(LEGACY_BACKUP)){
     let v;
     try {v=JSON.parse(raw)?.version;} catch {}
     // The upgrade remains in memory until a save succeeds. Keep one legacy snapshot for rollback.
-    if(v===1&&state.version===2){
-      try{storage.setItem(LEGACY_BACKUP,raw);}
-      catch(error){if(!isFull(error))throw error;}
-    }
+    if(v===1&&state.version===2)snap(LEGACY_BACKUP);
   }
-  if(raw!==null&&state.groveBattle&&storage.getItem(PRE_GROVE_BACKUP)===null){
+  if(state.groveBattle&&upgrade(PRE_GROVE_BACKUP)){
     let before;
     try {before=decode(raw);} catch {}
-    if(before?.profile&&!before.groveBattle&&!Object.hasOwn(before.grants,'grove:wolf')&&!Object.hasOwn(before.grants,'grove:wraith')){
-      try{storage.setItem(PRE_GROVE_BACKUP,raw);}
-      catch(error){if(!isFull(error))throw error;}
-    }
+    if(before?.profile&&!before.groveBattle&&!Object.hasOwn(before.grants,'grove:wolf')&&!Object.hasOwn(before.grants,'grove:wraith'))snap(PRE_GROVE_BACKUP);
   }
-  if(raw!==null&&hasPlanning(state)&&storage.getItem(PRE_PLANS_BACKUP)===null){
+  if(hasPlanning(state)&&upgrade(PRE_PLANS_BACKUP)){
     let before;
     try{before=decode(raw);}catch{}
-    if(before?.profile&&!hasPlanning(before)){
-      try{storage.setItem(PRE_PLANS_BACKUP,raw);}
-      catch(error){if(!isFull(error))throw error;}
-    }
+    if(before?.profile&&!hasPlanning(before))snap(PRE_PLANS_BACKUP);
   }
-  if(raw!==null&&state.chronicle&&storage.getItem(PRE_EXPLORATION_BACKUP)===null){
+  if(state.chronicle&&upgrade(PRE_EXPLORATION_BACKUP)){
     let before;
     try{before=decode(raw);}catch{}
-    if(before?.profile&&!before.chronicle){
-      try{storage.setItem(PRE_EXPLORATION_BACKUP,raw);}
-      catch(error){if(!isFull(error))throw error;}
-    }
+    if(before?.profile&&!before.chronicle)snap(PRE_EXPLORATION_BACKUP);
   }
-  if(raw!==null&&state.groveBattle?.expedition&&storage.getItem(PRE_COMBAT_BACKUP)===null){
+  if(state.groveBattle?.expedition&&upgrade(PRE_COMBAT_BACKUP)){
     let before;
     try{before=decode(raw);}catch{}
-    if(before?.profile&&!before.groveBattle?.expedition&&!before.groveProgress){
-      try{storage.setItem(PRE_COMBAT_BACKUP,raw);}
-      catch(error){if(!isFull(error))throw error;}
-    }
+    if(before?.profile&&!before.groveBattle?.expedition&&!before.groveProgress)snap(PRE_COMBAT_BACKUP);
   }
   const newChronicle=Object.keys(state.chronicle?.events??{}).some(id=>encounters[id]?.release==='0.3.7');
-  if(raw!==null&&newChronicle&&storage.getItem(PRE_DESTINY_BACKUP)===null){
+  if(newChronicle&&upgrade(PRE_DESTINY_BACKUP)){
     let before;
     try{before=decode(raw);}catch{}
-    if(before?.profile&&!Object.keys(before.chronicle?.events??{}).some(id=>encounters[id]?.release==='0.3.7')){
-      try{storage.setItem(PRE_DESTINY_BACKUP,raw);}
-      catch(error){if(!isFull(error))throw error;}
-    }
+    if(before?.profile&&!Object.keys(before.chronicle?.events??{}).some(id=>encounters[id]?.release==='0.3.7'))snap(PRE_DESTINY_BACKUP);
   }
-  if(raw!==null&&state.equipmentOrders&&storage.getItem(PRE_EQUIPMENT_BACKUP)===null){
+  if(state.equipmentOrders&&upgrade(PRE_EQUIPMENT_BACKUP)){
     let before;
     try{before=decode(raw);}catch{}
-    if(before?.profile&&!before.equipmentOrders){
-      try{storage.setItem(PRE_EQUIPMENT_BACKUP,raw);}
-      catch(error){if(!isFull(error))throw error;}
-    }
+    if(before?.profile&&!before.equipmentOrders)snap(PRE_EQUIPMENT_BACKUP);
   }
-  if(raw!==null&&(state.dao||state.realm?.stage!==undefined)&&storage.getItem(PRE_DAO_BACKUP)===null){
+  if((state.dao||state.realm?.stage!==undefined)&&upgrade(PRE_DAO_BACKUP)){
     let before;
     try{before=JSON.parse(raw);decode(raw);}catch{before=null;}
-    if(before?.profile&&!before.dao&&before.realm?.stage===undefined){
-      try{storage.setItem(PRE_DAO_BACKUP,raw);}
-      catch(error){if(!isFull(error))throw error;}
-    }
+    if(before?.profile&&!before.dao&&before.realm?.stage===undefined)snap(PRE_DAO_BACKUP);
   }
-  if(raw!==null&&state.paths&&storage.getItem(PRE_PATHS_BACKUP)===null){
+  if(state.paths&&upgrade(PRE_PATHS_BACKUP)){
     let before;
     try{before=decode(raw);}catch{before=null;}
-    if(before?.profile&&!before.paths){
-      try{storage.setItem(PRE_PATHS_BACKUP,raw);}
-      catch(error){if(!isFull(error))throw error;}
-    }
+    if(before?.profile&&!before.paths)snap(PRE_PATHS_BACKUP);
   }
-  const trouble=keepMorning(storage,raw);
   const text=JSON.stringify(state);
+  // Đã có thao tác trên bản vừa nhập thì từ đây nó là tiến trình thật. Gỡ nhãn trước khi ghi,
+  // để quay về đúng từng chữ cũ cũng không thành tệp thử trở lại.
+  if(!trial&&raw!==text&&storage.getItem(IMPORTED)!==null)storage.removeItem(IMPORTED);
+  const trouble=keepMorning(storage,raw);
   let given=false;
-  try{put(storage,SAVE_KEY,text,trial?null:raw);}
-  catch(error){
+  try{
+    try{put(storage,SAVE_KEY,text,trial?null:raw);}
+    catch(error){
+      if(!isFull(error)||!made.length)throw error;
+      for(const key of made)storage.removeItem(key);
+      put(storage,SAVE_KEY,text,raw);
+    }
+  }catch(error){
     // Bản lưu đang dùng quan trọng hơn bản dự phòng: hết chỗ thì nhường chỗ rồi ghi lại.
     const spare=storage.getItem(DAY_BACKUP);
     if(!isFull(error)||spare===null||!expendable(storage,DAY_BACKUP,trial?null:raw,SAVE_KEY))throw error;
@@ -231,6 +226,7 @@ export function write(storage,state,{trial=false}={}) {
     }
     given=true;
   }
+  if(storage.getItem(SAVE_KEY)!==text)throw Error('Trình duyệt không giữ được thay đổi vừa rồi. Hãy tải dữ liệu ra tệp trong Cài đặt rồi thử lại.');
   noteBackup(storage,given?'full':trouble);
   if(!trial)descend(storage,raw,text);
 }
@@ -374,14 +370,20 @@ function archiveCurrent(storage,main){
   }else if(!passing)throw Object.assign(Error('Mọi chỗ giữ bản cũ đều đang có một tiến trình riêng.'),{name:'QuotaExceededError'});
   put(storage,PREVIOUS,main,main);
 }
-const GUARDED=[DAY_BACKUP,BACKUP_NOTE,...SPARES,IMPORTED,DAMAGED,LINEAGE];
-function rollback(storage,before,main){
-  for(const [key,value] of before)if(storage.getItem(key)!==value)storage.removeItem(key);
-  if(storage.getItem(SAVE_KEY)!==main){
-    if(main===null)storage.removeItem(SAVE_KEY);
-    else storage.setItem(SAVE_KEY,main);
-  }
-  for(const [key,value] of before)if(value!==null&&storage.getItem(key)===null)storage.setItem(key,value);
+// Mọi khóa mà một lần khôi phục có thể chạm tới, bản chính trước hết.
+const GUARDED=[SAVE_KEY,DAY_BACKUP,...SPARES,BACKUP_NOTE,IMPORTED,DAMAGED,LINEAGE,LEGACY_BACKUP,PRE_GROVE_BACKUP,PRE_PLANS_BACKUP,
+  PRE_EXPLORATION_BACKUP,PRE_COMBAT_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_DAO_BACKUP,PRE_PATHS_BACKUP];
+// Ghi đè tại chỗ trước, dọn sau: tắt máy giữa lúc hoàn lại cũng không có bản nào vắng mặt.
+// Trả về đúng khi mọi khóa đã như cũ. Bộ nhớ hỏng hẳn thì dừng và để nguyên các bản thừa, thừa còn hơn thiếu.
+function rollback(storage,before){
+  const differ=()=>before.filter(([key,value])=>storage.getItem(key)!==value);
+  const back=()=>{for(const [key,value] of differ())if(value!==null)try{storage.setItem(key,value);}catch(error){if(!isFull(error))throw error;}};
+  try{
+    back();
+    for(const [key,value] of differ())if(value===null)storage.removeItem(key);
+    back();
+  }catch{}
+  return !differ().length;
 }
 // Khôi phục là một giao dịch: hoặc xong và mọi bản đọc được vẫn còn, hoặc không có gì thay đổi.
 // "exported" là đúng chuỗi bản chính mà người chơi đã tải ra tệp; chỉ khi ấy mới được bỏ qua việc cất nó lại.
@@ -389,17 +391,25 @@ export function restore(storage,raw,{exported=null}={}) {
   const state=decode(raw);
   if(!state.profile)throw Error('Tệp này chưa có nhân vật nào nên không có gì để khôi phục. Tiến trình hiện tại chưa thay đổi.');
   const text=JSON.stringify(state),main=storage.getItem(SAVE_KEY),current=readable(main);
+  // Chỉ nội dung thật sự đến từ bên ngoài mới là tệp nhập thử, được phép bỏ khi nhập tệp kế tiếp.
+  // Thứ đang nằm trong trình duyệt này đã được bảo vệ; đưa nó lên bản chính không được làm mất sự bảo vệ ấy.
+  const outside=[SAVE_KEY,DAY_BACKUP,...SPARES].every(key=>{
+    if(key===SAVE_KEY&&untouched(storage))return true;
+    const held=readable(bare(storage,key));
+    return !held||JSON.stringify(held)!==text;
+  });
   const before=GUARDED.map(key=>[key,storage.getItem(key)]),note=memory.get(storage);
   const run=keep=>{
     try{
       if(keep&&current?.profile)archiveCurrent(storage,main);
       else if(keep&&main!==null&&!current)put(storage,DAMAGED,today()+main);
       write(storage,state,{trial:true});
-      try{put(storage,IMPORTED,mark(text));}catch{storage.removeItem(IMPORTED);}
-      if(storage.getItem(SAVE_KEY)!==text)throw Error('Trình duyệt không giữ được bản vừa khôi phục. Tiến trình hiện tại chưa thay đổi.');
+      // Nhãn không đáng để bất cứ bản nào nhường chỗ. Không ghi được thì thôi: không nhãn nghĩa là được bảo vệ.
+      try{if(outside)storage.setItem(IMPORTED,mark(text));else storage.removeItem(IMPORTED);}catch{storage.removeItem(IMPORTED);}
     }catch(error){
-      rollback(storage,before,main);
+      const whole=rollback(storage,before);
       if(note)memory.set(storage,note);else memory.delete(storage);
+      if(!whole)throw Object.assign(Error('Trình duyệt ngừng nhận dữ liệu giữa lúc khôi phục và chưa hoàn lại được đầy đủ. Hãy tải dữ liệu hiện tại ra tệp ngay trước khi làm gì khác.'),{needsExport:storage.getItem(SAVE_KEY)!==null,broken:true});
       throw error;
     }
   };

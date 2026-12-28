@@ -219,9 +219,10 @@ test('G-06 · 2.000 chuỗi ngẫu nhiên có hạt giống với mô hình đ�
 
     let totalOps = 0;
     let totalRefused = 0;
-    const SEEDS = 2000;
+    // Chạy riêng nhiều hơn: G06_SEEDS=20000 G06_FROM=100000 node --test tests/mat-tien-trinh.test.js
+    const SEEDS = Number(process.env.G06_SEEDS) || 2000, FROM = Number(process.env.G06_FROM) || 0;
 
-    for (let seed = 1; seed <= SEEDS; seed++) {
+    for (let seed = FROM + 1; seed <= FROM + SEEDS; seed++) {
       const r = prng(seed * 2654435761 + 17);
       const store = new QuotaBox(Infinity);
       const oracle = new IndependentOracle();
@@ -351,8 +352,7 @@ test('G-06 · mô phỏng bản cũ 49f1ba3 ghi xen kẽ (không đụng nguon/n
   });
 });
 
-test('G-06 · LỖI 1 (đang tái hiện trên 600efca): thien-menh.save.nhap không bị xóa khi ghi khiến mất bản cuối của tiến trình thật', () => {
-  // Khi Claude sửa lỗi này trong game/storage.js, bài này sẽ HỎNG để nhắc đổi khẳng định sang bảo toàn (>= 1 bản An còn lại).
+test('G-06 · LỖI 1 (mất trên 600efca, C-01 đã sửa): quay về đúng từng chữ của bản vừa khôi phục không làm mất bản cuối', () => {
   withFakeClock('2026-12-28T09:00:00+07:00', clock => {
     const store = new QuotaBox(Infinity);
 
@@ -374,7 +374,7 @@ test('G-06 · LỖI 1 (đang tái hiện trên 600efca): thien-menh.save.nhap kh
 
     // 4. Tắt âm thanh trên An (muted: false -> true, ngắn hơn 1 byte):
     //    nguon ghi rawA_tat đi tiếp từ rawA -> previous.2 trở thành expendable;
-    //    nhưng thien-menh.save.nhap KHÔNG bị xóa.
+    //    trên 600efca thien-menh.save.nhap KHÔNG bị xóa.
     write(store, apply(read(store), { type: 'sound' }, clock.now(), nextId).state);
 
     // 5. Bộ nhớ đang sát ngưỡng hiện tại -> bật lại âm thanh (+1 byte, quay về đúng byte rawA):
@@ -385,22 +385,17 @@ test('G-06 · LỖI 1 (đang tái hiện trên 600efca): thien-menh.save.nhap kh
     assert.equal([...usableSlots(store).entries()].filter(([, v]) => v === rawA).length, 1);
 
     // 6. Nhập tệp Chi (nhỏ hơn An, đủ chỗ thay SAVE_KEY nhưng không đủ lưu thêm bản sao An):
-    //    archiveCurrent() tưởng An là tệp mới nhập chưa dùng (untouched), nuốt QuotaExceededError và ghi đè SAVE_KEY!
+    //    trên 600efca archiveCurrent() tưởng An là tệp mới nhập chưa dùng, nuốt QuotaExceededError và ghi đè SAVE_KEY.
     const sC = makeHero(clock, 'Chi', { tasks: 0 });
     store.limit = store.used() + 50;
-    restore(store, JSON.stringify(sC));
+    assert.throws(() => restore(store, JSON.stringify(sC)), { needsExport: true });
 
     const anConLai = [...usableSlots(store).values()].filter(v => JSON.parse(v).profile.name === 'An');
-    assert.equal(
-      anConLai.length,
-      0,
-      'Lỗi 1 đã được sửa trên game/storage.js! Hãy đảo khẳng định này thành anConLai.length >= 1 hoặc restore() ném needsExport.'
-    );
+    assert.ok(anConLai.length >= 1, 'Mất bản cuối của An');
   });
 });
 
-test('G-06 · LỖI 2 (đang tái hiện trên 600efca): rollback() không dọn khóa PRE_*_BACKUP nên vỡ tính giao dịch khi đầy bộ nhớ', () => {
-  // Khi Claude đưa các khóa PRE_*_BACKUP vào GUARDED (hoặc không ghi trước khi đủ chỗ), bài này sẽ HỎNG để nhắc đổi sang khẳng định giao dịch nguyên vẹn.
+test('G-06 · LỖI 2 (vỡ trên 600efca, C-01 đã sửa): khôi phục hỏng vì đầy bộ nhớ thì mọi khóa y như trước', () => {
   withFakeClock('2026-12-28T09:00:00+07:00', clock => {
     const store = new QuotaBox(Infinity);
 
@@ -428,27 +423,21 @@ test('G-06 · LỖI 2 (đang tái hiện trên 600efca): rollback() không dọn
     const baseSnap = new Map(store.map);
     const baseBytes = store.used();
 
-    let violated = null;
-    for (let limit = baseBytes + 200; limit <= baseBytes + rawD.length; limit += 120) {
+    let refused = 0;
+    for (let limit = baseBytes + 200; limit <= baseBytes + rawD.length; limit += 40) {
       const box = new QuotaBox(limit);
       box.map = new Map(baseSnap);
-      let err = null;
-      try { restore(box, rawD); } catch (e) { err = e; }
-      if (!err) continue;
-      if (box.getItem('thien-menh.save.pre-plans') !== null && box.getItem(SPARES[1]) === null) {
-        violated = { limit, message: err.message, needsExport: err.needsExport };
-        break;
+      try { restore(box, rawD); } catch (e) {
+        refused++;
+        assert.equal(e.needsExport, true);
+        assert.deepEqual([...box.map].sort(), [...baseSnap].sort(), 'Mức ' + limit);
       }
     }
-
-    assert.ok(
-      violated,
-      'Lỗi 2 (rò rỉ pre-plans làm rollback() xóa mất previous.2) đã được sửa! Hãy đổi bài này sang khẳng định box.map khớp tuyệt đối baseSnap.'
-    );
+    assert.ok(refused > 10, 'Phải chạm đủ mức bị từ chối: ' + refused);
   });
 });
 
-test('G-06 · LỖI 3 (tầng API game/storage.js khi không có khóa 2 tab): ghi đè bản cũ làm nhiễm bẩn nguon và mất dây chuyền DAY_BACKUP', () => {
+test('G-06 · LỖI 3 (mất trên 600efca, C-01 đã sửa): ghi từ bản đọc đã cũ bị từ chối, không nhiễm bẩn nguon', () => {
   withFakeClock('2026-12-28T09:00:00+07:00', clock => {
     const store = new QuotaBox(Infinity);
     const oracle = new IndependentOracle();
@@ -474,21 +463,21 @@ test('G-06 · LỖI 3 (tầng API game/storage.js khi không có khóa 2 tab): g
     write(store, b2);
     oracle.recordReal(rawB2, rawB1);
 
-    // Tab 2 (không đọc lại, không có Web Locks) ghi A2 từ bản cũ A1 lên SAVE_KEY đang chứa B2:
-    // write() mặc định coi A2 đi tiếp từ B2 nên ghi sai nguon[A2] = [B2, B1]!
+    // Tab 2 (không đọc lại, không có Web Locks) ghi A2 từ bản cũ A1 lên SAVE_KEY đang chứa B2.
+    // Giao diện luôn nêu bản gốc đã đọc (from), nên lần ghi này bị từ chối và không khóa nào đổi.
     const a2 = apply(tab2Stale, { type: 'dayAdd', text: 'An tab 2' }, clock.now(), nextId).state;
-    const rawA2 = JSON.stringify(a2);
-    write(store, a2);
-    oracle.recordReal(rawA2, rawA1);
+    const before = [...store.map];
+    assert.throws(() => write(store, a2, { from: tab2Stale }), /cửa sổ khác/);
+    assert.deepEqual([...store.map], before);
 
-    // Hôm sau, Tab 2 ghi A3 -> keepMorning tin phả hệ sai trong nguon nên xóa luôn DAY_BACKUP (B1)!
+    // Đọc lại rồi ghi thì được, và cả hai tiến trình còn đủ.
     clock.advanceDays(1);
-    const a3 = apply(a2, { type: 'dayAdd', text: 'An ngày 3' }, clock.now(), nextId).state;
-    write(store, a3);
-    oracle.recordReal(JSON.stringify(a3), rawA2);
-
-    const binhConLai = [...usableSlots(store).values()].filter(v => JSON.parse(v).profile.name === 'Binh');
-    assert.equal(binhConLai.length, 0, 'Xác nhận tầng API write() không kiểm tra bản gốc sẽ làm mất dây chuyền Bình.');
+    const live = read(store);
+    const b3 = apply(live, { type: 'dayAdd', text: 'Bình ngày 3' }, clock.now(), nextId).state;
+    write(store, b3, { from: live });
+    oracle.recordReal(JSON.stringify(b3), rawB2);
+    const left = [...usableSlots(store).values()].map(v => JSON.parse(v).profile.name);
+    assert.ok(left.includes('Binh') && left.includes('An'), left.join());
   });
 });
 

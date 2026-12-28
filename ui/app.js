@@ -298,7 +298,7 @@ async function dispatch(action,next,origin,undo) {
       }
       checkGuard(original,action.guard);
       const result=apply(original,{...action,client:focusUI.client},now);
-      if (result.state!==original) write(localStorage,result.state);
+      if (result.state!==original) write(localStorage,result.state,{from:original});
       const task=original.tasks.find(t=>t.id===action.id);
       const important=task&&(task.priority==='Cao'||task.difficulty>=3)&&!current(original,task)&&current(result.state,task);
       return {...result,reward:rewardChanges(original,result.state),evolution:progressionChanges(original,result.state),important};
@@ -408,7 +408,7 @@ function mountGroveView(){
     const saved=read(localStorage);
     if(saved.groveBattle?.id!==id)throw Error('Phiên chiến đấu đã thay đổi. Hãy vào rừng lại từ cổng làng.');
     const result=apply(saved,{...action,id});
-    if(result.state!==saved)write(localStorage,result.state);
+    if(result.state!==saved)write(localStorage,result.state,{from:saved});
     state=result.state;
     return result;
   });
@@ -1335,7 +1335,7 @@ async function pulse() {
       const live=read(localStorage);
       if(!live.profile||live.timer?.id!==timer.id)return live;
       const r=apply(live,{type:'tick',id:timer.id,client:focusUI.client},new Date());
-      if(r.state!==live)write(localStorage,r.state);
+      if(r.state!==live)write(localStorage,r.state,{from:live});
       return r.state;
     });
     const statusChanged=state.timer?.id!==next.timer?.id||state.timer?.status!==next.timer?.status;
@@ -1361,7 +1361,7 @@ window.addEventListener('pagehide',()=>{
     const live=read(localStorage);
     if(live.timer?.id!==timer.id||live.timer.owner!==focusUI.client||!focusRunning(live.timer))return;
     const next=apply(live,{type:'focusPause',id:timer.id,client:focusUI.client},at).state;
-    if(next!==live)write(localStorage,next);
+    if(next!==live)write(localStorage,next,{from:live});
   };
   if(navigator.locks)void navigator.locks.request(SAVE_KEY,{ifAvailable:true}, lock=>{if(lock)commit();}).catch(()=>{});
   else try {commit();} catch {}

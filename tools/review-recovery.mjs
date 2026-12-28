@@ -202,6 +202,49 @@ const cases={
     ok('tải lại vẫn là bản vừa nhập',count(await get(p,MAIN))===2);
     await p.context().close();
   },
+  async 'G-06: quay về bản cũ, đổi một thiết lập qua lại khi bộ nhớ đầy, rồi nhập tệp khác'(){
+    const loud=JSON.stringify(apply(decode(mine),{type:'sound'},new Date('2026-12-26T21:00:00+07:00')).state);
+    ok('bản mẫu đang bật âm thanh',decode(loud).muted===false);
+    const p=await open({[MAIN]:loud});
+    await pick(p,third);
+    await confirm(p);
+    await saved(p,3);
+    await p.waitForSelector('#dialog:not([open])',{state:'attached'});
+    // Sang ngày: bản đầu ngày được thay bằng bản đang dùng.
+    await p.evaluate(key=>localStorage.setItem(key,'2026-12-01'+localStorage.getItem(key).slice(10)),DAY);
+    await write(p,'Việc thật trên bản mới');
+    await settings(p);
+    await (await older(p)).filter({hasText:'Mây'}).locator('[data-action=recover]').click();
+    await confirm(p);
+    await saved(p,5);
+    await p.waitForSelector('#dialog:not([open])',{state:'attached'});
+    await settings(p);
+    const toggle=async muted=>{
+      await p.locator('main [data-action=sound]').first().click();
+      return until(async()=>decode(await get(p,MAIN)).muted===muted);
+    };
+    ok('tắt được âm thanh',await toggle(true));
+    const fill=()=>p.evaluate(()=>{
+      for(const chunk of [262144,8192,512,64,8,1])for(;;){
+        try{localStorage.setItem('thu.dem.'+(window.lap=(window.lap??0)+1),'x'.repeat(chunk));}
+        catch(error){if(error.name!=='QuotaExceededError')throw error;break;}
+      }
+      // Tên khóa cũng tốn chỗ, nên phần lẻ cuối cùng phải nối dài một khóa sẵn có.
+      const last=Object.keys(localStorage).find(key=>key.startsWith('thu.dem.'));
+      for(;;)try{localStorage.setItem(last,localStorage.getItem(last)+'x');}catch{break;}
+    });
+    await fill();
+    ok('bật lại được khi bộ nhớ đầy',await toggle(false));
+    ok('bản chính về đúng từng chữ',await get(p,MAIN)===loud);
+    // Ô vừa nhường để lại chỗ trống: lấp nốt, để không còn chỗ cất thêm một bản.
+    await fill();
+    await pick(p,other);
+    await confirm(p);
+    await until(async()=>count(await get(p,MAIN))===2||await p.locator('[data-needs-export]').isVisible());
+    const held=JSON.parse(await all(p)).filter(([key,value])=>key.startsWith('thien-menh.')&&value.includes('"name":"Mây"')).map(([key])=>key);
+    ok('tiến trình Mây vẫn còn trong trình duyệt',held.length>0,JSON.parse(await all(p)).map(([key,value])=>key+':'+value.length).filter(x=>!x.startsWith('thu')));
+    await p.context().close();
+  },
   async 'hai nhánh chỉ khác giờ nghỉ, nhật ký giống hệt'(){
     // Giờ nghỉ không ghi nhật ký, nên hai bản này có cùng dòng nhật ký cuối.
     const now=new Date('2026-12-26T21:00:00+07:00');
