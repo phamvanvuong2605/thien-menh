@@ -156,3 +156,61 @@ test('nhịp thu kiếm mở Lạc Diệp Trảm ở cấp 1 qua trải nghiệm
   assert.equal(character(learned).level,1);
   assert.deepEqual(decode(JSON.stringify(learned)).martial.learned,['leaf']);
 });
+
+test('lời chào tiếp nối của Thợ rèn Đào theo thứ tự ưu tiên kiếm mẻ chưa sửa > Thể đạo > Thiết Cốt Công > Thanh Khê đã sửa',()=>{
+  const LINE_BROKEN='Khoan đặt kiếm xuống. Cho ta xem ba dấu lửa trên chuôi trước đã.';
+  const LINE_BODY='Hồi trẻ ta chỉ lo mài cho sắc lưỡi mà quên cân độ nặng ở chuôi. Giờ nhìn ngươi giữ thế bên đe, ta cũng nhớ lại mấy chuyện cũ trong xưởng.';
+  const LINE_IRON='Bữa nay ngươi bước vào lò thấy bước chân chắc hơn trước. Than đang đỏ, có món đồ nào mẻ cứ đặt lên đe.';
+  const LINE_REPAIRED='Lưỡi Thanh Khê đã bén. Đừng siết tay khi thu kiếm. Cứ mang về đây nếu muốn hỏi chuyện người đã dùng nó.';
+
+  const clearPatrol=ctx=>{
+    ctx.goal('Khởi đầu',1);
+    ctx.act('equip',{id:'sword'});
+    ctx.act('groveEnter',{});
+    const battle=ctx.get().groveBattle.id;
+    ctx.act('groveDefeat',{id:battle,enemy:'wolf'});
+    ctx.act('groveDefeat',{id:battle,enemy:'wraith'});
+    ctx.act('groveFinish',{id:battle,outcome:'victory',enemies:['wolf','wraith']});
+    ctx.act('groveLeave',{id:battle});
+  };
+
+  // 1. Chưa đạt điều kiện nào (mới tạo và bỏ qua kiếm mẻ): đúng như mã nền ('').
+  const p=session();
+  assert.equal(residentGreeting(p.get(),'forge'),'');
+  p.discover('rootblade');
+  p.choose('rootblade','leave');
+  assert.equal(residentGreeting(p.get(),'forge'),'');
+
+  // 2. Chỉ có kiếm mẻ chưa sửa -> ưu tiên 1.
+  p.choose('rootblade','carry','forest',later);
+  assert.equal(residentGreeting(p.get(),'forge'),LINE_BROKEN);
+
+  // 3. Chỉ có Thanh Khê đã sửa -> ưu tiên 4.
+  p.act('encounterOpen',{id:'ironforge',site:'forge'},later);
+  p.goal('Tích linh thạch',1);
+  p.choose('ironforge','repair','forge',tomorrow);
+  assert.equal(residentGreeting(p.reload(),'forge'),LINE_REPAIRED);
+
+  // 4. Có Thiết Cốt Công (cùng với Thanh Khê đã sửa) -> ưu tiên 3 vượt Thanh Khê đã sửa.
+  clearPatrol(p);
+  p.act('daoLearn',{id:'iron'},tomorrow);
+  assert.equal(residentGreeting(p.reload(),'forge'),LINE_IRON);
+
+  // 5. Có Thể đạo (cùng với Thiết Cốt Công và Thanh Khê đã sửa) -> ưu tiên 2 vượt Thiết Cốt Công và Thanh Khê.
+  p.act('pathLearn',{id:'body',site:'forge'},tomorrow);
+  assert.equal(residentGreeting(p.reload(),'forge'),LINE_BODY);
+
+  // 6. Nhánh không có Thanh Khê: Thiết Cốt Công rồi Thể đạo, sau đó nhặt kiếm mẻ chưa sửa -> mọi điều kiện cùng đúng vẫn ưu tiên kiếm mẻ chưa sửa.
+  const q=session();
+  clearPatrol(q);
+  q.act('meetResident',{id:'forge'});
+  assert.equal(residentGreeting(q.get(),'forge'),'');
+  q.act('daoLearn',{id:'iron'});
+  assert.equal(residentGreeting(q.get(),'forge'),LINE_IRON);
+  q.act('pathLearn',{id:'body',site:'forge'});
+  assert.equal(residentGreeting(q.get(),'forge'),LINE_BODY);
+  q.discover('rootblade');
+  q.choose('rootblade','carry');
+  assert.equal(residentGreeting(q.reload(),'forge'),LINE_BROKEN);
+});
+
