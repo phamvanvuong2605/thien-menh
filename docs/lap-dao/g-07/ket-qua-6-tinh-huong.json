@@ -1,0 +1,1201 @@
+{
+  "baseline_sha": "600efca04b87fa0a54a056e530694b57f4dd1617",
+  "tz": "Asia/Ho_Chi_Minh",
+  "results": {
+    "TH-1": {
+      "name": "Tối chuẩn bị ngày mai",
+      "preview_on_input": {
+        "clash": [
+          "Họp giao ban",
+          "Gọi điện khách hàng"
+        ],
+        "unfit_today": [],
+        "pushed_today": [],
+        "draft_html_has_clash_msg": true
+      },
+      "tomorrow_plan_computed_by_engine": {
+        "day": "2026-12-29",
+        "now": "08:00",
+        "start": "08:00",
+        "end": "22:00",
+        "room_min": 660,
+        "need_min": 570,
+        "free_min": 70,
+        "rest": [
+          "12:00",
+          "13:00"
+        ],
+        "blocks": [
+          {
+            "title": "Nộp báo cáo quý gấp",
+            "kind": "flow",
+            "start": "08:00",
+            "end": "09:00",
+            "work": 60,
+            "part": [
+              1,
+              2
+            ],
+            "clash": false,
+            "late": false,
+            "guess": false
+          },
+          {
+            "title": "Họp giao ban",
+            "kind": "fixed",
+            "start": "09:00",
+            "end": "10:30",
+            "work": 90,
+            "part": null,
+            "clash": true,
+            "late": false,
+            "guess": false
+          },
+          {
+            "title": "Gọi điện khách hàng",
+            "kind": "fixed",
+            "start": "10:00",
+            "end": "11:00",
+            "work": 60,
+            "part": null,
+            "clash": true,
+            "late": false,
+            "guess": false
+          },
+          {
+            "title": "Nộp báo cáo quý gấp",
+            "kind": "flow",
+            "start": "11:00",
+            "end": "12:00",
+            "work": 60,
+            "part": [
+              2,
+              2
+            ],
+            "clash": false,
+            "late": false,
+            "guess": false
+          },
+          {
+            "title": "Thiết kế kiến trúc mới",
+            "kind": "flow",
+            "start": "13:00",
+            "end": "16:10",
+            "work": 180,
+            "part": null,
+            "clash": false,
+            "late": false,
+            "guess": false
+          },
+          {
+            "title": "Tổng hợp số liệu",
+            "kind": "flow",
+            "start": "16:20",
+            "end": "19:30",
+            "work": 180,
+            "part": null,
+            "clash": false,
+            "late": false,
+            "guess": false
+          },
+          {
+            "title": "Dọn hộp thư",
+            "kind": "flow",
+            "start": "19:40",
+            "end": "20:40",
+            "work": 60,
+            "part": null,
+            "clash": false,
+            "late": false,
+            "guess": false
+          }
+        ],
+        "past": [],
+        "out": [],
+        "impossible": [],
+        "gaps": [
+          {
+            "from": "20:50",
+            "to": "22:00",
+            "min": 70
+          }
+        ]
+      },
+      "ui_dayBook_at_21h": {
+        "has_tomorrow_timeline_section": true,
+        "has_ahead_shelf_only": true,
+        "ahead_shelf_default_open": false,
+        "shows_tomorrow_overload_or_clash_in_dayBook": false,
+        "shows_today_past_meeting": [
+          "Họp nhóm thiết kế"
+        ]
+      }
+    },
+    "TH-2": {
+      "name": "Sáng bắt đầu việc chính",
+      "sub_2a_no_urgent_tag": {
+        "left_from_yesterday": [
+          {
+            "title": "Họp khách hàng",
+            "had_fixed_at": true
+          },
+          {
+            "title": "Rà soát hóa đơn",
+            "had_fixed_at": false
+          }
+        ],
+        "initial_nextStep": {
+          "kind": "flow",
+          "title": "Đọc tài liệu chuyên ngành",
+          "why": "Đứng đầu trong thứ tự bạn ghi."
+        },
+        "after_dayFirst_nextStep": {
+          "kind": "flow",
+          "title": "Viết bản đặc tả lõi",
+          "why": "Bạn chọn làm việc này trước."
+        },
+        "timer_started_mode": "continuous",
+        "timer_started_duration_min": 120,
+        "start_message": "Bắt đầu Viết bản đặc tả lõi.",
+        "book_has_left_open": true,
+        "hud_mentions_left": true
+      },
+      "sub_2b_with_urgent_tag": {
+        "initial_nextStep": {
+          "kind": "flow",
+          "title": "Đọc tài liệu chuyên ngành",
+          "why": "Đứng đầu trong thứ tự bạn ghi."
+        }
+      }
+    },
+    "TH-3": {
+      "name": "20 phút trống trước giờ họp",
+      "subcases": {
+        "TH-3a": {
+          "desc": "Có 1 việc 15p nằm cuối danh sách cùng việc dài 90p và họp 11h-12h",
+          "plan": {
+            "day": "2026-12-29",
+            "now": "10:40",
+            "start": "10:40",
+            "end": "22:00",
+            "room_min": 560,
+            "need_min": 105,
+            "free_min": 445,
+            "rest": [
+              "12:00",
+              "13:00"
+            ],
+            "blocks": [
+              {
+                "title": "Xác nhận đơn hàng",
+                "kind": "flow",
+                "start": "10:40",
+                "end": "10:55",
+                "work": 15,
+                "part": null,
+                "clash": false,
+                "late": false,
+                "guess": false
+              },
+              {
+                "title": "Họp khách hàng",
+                "kind": "fixed",
+                "start": "11:00",
+                "end": "12:00",
+                "work": 60,
+                "part": null,
+                "clash": false,
+                "late": false,
+                "guess": false
+              },
+              {
+                "title": "Viết đề xuất dự án gấp",
+                "kind": "flow",
+                "start": "13:00",
+                "end": "14:30",
+                "work": 90,
+                "part": null,
+                "clash": false,
+                "late": false,
+                "guess": false
+              }
+            ],
+            "past": [],
+            "out": [],
+            "impossible": [],
+            "gaps": [
+              {
+                "from": "10:55",
+                "to": "11:00",
+                "min": 5
+              },
+              {
+                "from": "14:40",
+                "to": "22:00",
+                "min": 440
+              }
+            ]
+          },
+          "nextStep": {
+            "kind": "flow",
+            "title": "Xác nhận đơn hàng",
+            "why": "Vừa khoảng trống trước Họp khách hàng lúc 11:00."
+          },
+          "nowHtml_has_start_button": true,
+          "nowHtml_snippet": "Bây giờ Xác nhận đơn hàng 15 phút. Vừa khoảng trống trước Họp khách hàng lúc 11:00. Bắt đầu Xong việc Việc khác trước"
+        },
+        "TH-3b": {
+          "desc": "Không có việc <=20p (1 việc không ghi phút mặc định 30p, 1 việc 90p, họp 11h-12h)",
+          "plan": {
+            "day": "2026-12-29",
+            "now": "10:40",
+            "start": "10:40",
+            "end": "22:00",
+            "room_min": 560,
+            "need_min": 120,
+            "free_min": 430,
+            "rest": [
+              "12:00",
+              "13:00"
+            ],
+            "blocks": [
+              {
+                "title": "Họp khách hàng",
+                "kind": "fixed",
+                "start": "11:00",
+                "end": "12:00",
+                "work": 60,
+                "part": null,
+                "clash": false,
+                "late": false,
+                "guess": false
+              },
+              {
+                "title": "Viết đề xuất dự án gấp",
+                "kind": "flow",
+                "start": "13:00",
+                "end": "14:30",
+                "work": 90,
+                "part": null,
+                "clash": false,
+                "late": false,
+                "guess": false
+              },
+              {
+                "title": "Trả lời email đối tác",
+                "kind": "flow",
+                "start": "14:40",
+                "end": "15:10",
+                "work": 30,
+                "part": null,
+                "clash": false,
+                "late": false,
+                "guess": true
+              }
+            ],
+            "past": [],
+            "out": [],
+            "impossible": [],
+            "gaps": [
+              {
+                "from": "10:40",
+                "to": "11:00",
+                "min": 20
+              },
+              {
+                "from": "15:10",
+                "to": "22:00",
+                "min": 410
+              }
+            ]
+          },
+          "nextStep": {
+            "kind": "wait",
+            "title": "Họp khách hàng",
+            "why": "Trống tới 11:00."
+          },
+          "nowHtml_has_start_button": false,
+          "nowHtml_snippet": "Đang trống 20 phút Họp khách hàng lúc 11:00"
+        }
+      }
+    },
+    "TH-4": {
+      "name": "Họp chen ngang giữa phiên đang làm",
+      "preview_on_interrupt": {
+        "unfit": [],
+        "pushed": [],
+        "clash": [
+          "Họp sự cố khách hàng"
+        ],
+        "draft_cost_text": "Họp sự cố khách hàng Hôm nay 10:00 1 giờ 30 phút “Họp sự cố khách hàng” trùng giờ với một hẹn khác."
+      },
+      "at_0930_after_insert": {
+        "plan": {
+          "day": "2026-12-29",
+          "now": "09:30",
+          "start": "09:30",
+          "end": "22:00",
+          "room_min": 570,
+          "need_min": 180,
+          "free_min": 370,
+          "rest": [
+            "12:00",
+            "13:00"
+          ],
+          "blocks": [
+            {
+              "title": "Hoàn thiện báo cáo tài gấp",
+              "kind": "fixed",
+              "start": "09:00",
+              "end": "11:00",
+              "work": 120,
+              "part": null,
+              "clash": true,
+              "late": false,
+              "guess": false
+            },
+            {
+              "title": "Họp sự cố khách hàng",
+              "kind": "fixed",
+              "start": "10:00",
+              "end": "11:30",
+              "work": 90,
+              "part": null,
+              "clash": true,
+              "late": false,
+              "guess": false
+            },
+            {
+              "title": "Duyệt thiết kế sprint",
+              "kind": "flow",
+              "start": "11:30",
+              "end": "12:00",
+              "work": 30,
+              "part": [
+                1,
+                2
+              ],
+              "clash": false,
+              "late": false,
+              "guess": false
+            },
+            {
+              "title": "Duyệt thiết kế sprint",
+              "kind": "flow",
+              "start": "13:00",
+              "end": "14:00",
+              "work": 60,
+              "part": [
+                2,
+                2
+              ],
+              "clash": false,
+              "late": false,
+              "guess": false
+            },
+            {
+              "title": "Cập nhật tài liệu nội bộ",
+              "kind": "flow",
+              "start": "14:10",
+              "end": "15:40",
+              "work": 90,
+              "part": null,
+              "clash": false,
+              "late": false,
+              "guess": false
+            }
+          ],
+          "past": [],
+          "out": [],
+          "impossible": [],
+          "gaps": [
+            {
+              "from": "15:50",
+              "to": "22:00",
+              "min": 370
+            }
+          ]
+        },
+        "reliefs": []
+      },
+      "at_1005_meeting_started_while_running": {
+        "timer_still_running": false,
+        "nowHtml_mentions_meeting": true,
+        "nowHtml_has_1click_pause_for_meeting": false,
+        "nowHtml_snippet": "Đang làm Hoàn thiện báo cáo tài gấp Đang tới giờ hẹn: Họp sự cố khách hàng, tới 11:30. 1:05:00 ước 2 giờ, còn 55 phút Xong việc Tạm dừng Dừng, để dở",
+        "stop_worked_minutes": 65,
+        "stop_message": "Đã ghi phiên Bế quan · 65 phút · +43 EXP · +12 linh lực."
+      },
+      "at_1135_after_meeting": {
+        "plan": {
+          "day": "2026-12-29",
+          "now": "11:35",
+          "start": "11:35",
+          "end": "22:00",
+          "room_min": 565,
+          "need_min": 180,
+          "free_min": 365,
+          "rest": [
+            "12:00",
+            "13:00"
+          ],
+          "blocks": [
+            {
+              "title": "Duyệt thiết kế sprint",
+              "kind": "flow",
+              "start": "11:35",
+              "end": "12:00",
+              "work": 25,
+              "part": [
+                1,
+                2
+              ],
+              "clash": false,
+              "late": false,
+              "guess": false
+            },
+            {
+              "title": "Duyệt thiết kế sprint",
+              "kind": "flow",
+              "start": "13:00",
+              "end": "14:05",
+              "work": 65,
+              "part": [
+                2,
+                2
+              ],
+              "clash": false,
+              "late": false,
+              "guess": false
+            },
+            {
+              "title": "Cập nhật tài liệu nội bộ",
+              "kind": "flow",
+              "start": "14:15",
+              "end": "15:45",
+              "work": 90,
+              "part": null,
+              "clash": false,
+              "late": false,
+              "guess": false
+            }
+          ],
+          "past": [
+            {
+              "title": "Hoàn thiện báo cáo tài gấp",
+              "start": "09:00",
+              "end": "11:00"
+            },
+            {
+              "title": "Họp sự cố khách hàng",
+              "start": "10:00",
+              "end": "11:30"
+            }
+          ],
+          "out": [],
+          "impossible": [],
+          "gaps": [
+            {
+              "from": "15:55",
+              "to": "22:00",
+              "min": 365
+            }
+          ]
+        },
+        "nextStep": {
+          "kind": "flow",
+          "title": "Duyệt thiết kế sprint",
+          "why": "Cần xong trước 15:00. Muộn nhất 13:30 phải bắt tay vào."
+        },
+        "reliefs": []
+      }
+    },
+    "TH-5": {
+      "name": "16 giờ việc quá tải trong ngày 12,5 giờ trống",
+      "subcases": {
+        "TH-5a": {
+          "desc": "Quá tải hỗn hợp (16h việc: 2h họp + 3h hạn hôm nay + 2h lặp + 9h việc một lần linh hoạt)",
+          "plan_before": {
+            "day": "2026-12-29",
+            "now": "08:30",
+            "start": "08:30",
+            "end": "22:00",
+            "room_min": 630,
+            "need_min": 880,
+            "free_min": 20,
+            "rest": [
+              "12:00",
+              "13:00"
+            ],
+            "blocks": [
+              {
+                "title": "Nộp hồ sơ thầu gấp",
+                "kind": "flow",
+                "start": "08:30",
+                "end": "09:00",
+                "work": 30,
+                "part": [
+                  1,
+                  3
+                ],
+                "clash": false,
+                "late": false,
+                "guess": false
+              },
+              {
+                "title": "Họp chiến lược",
+                "kind": "fixed",
+                "start": "09:00",
+                "end": "11:00",
+                "work": 120,
+                "part": null,
+                "clash": false,
+                "late": false,
+                "guess": false
+              },
+              {
+                "title": "Nộp hồ sơ thầu gấp",
+                "kind": "flow",
+                "start": "11:00",
+                "end": "12:00",
+                "work": 60,
+                "part": [
+                  2,
+                  3
+                ],
+                "clash": false,
+                "late": false,
+                "guess": false
+              },
+              {
+                "title": "Nộp hồ sơ thầu gấp",
+                "kind": "flow",
+                "start": "13:00",
+                "end": "14:30",
+                "work": 90,
+                "part": [
+                  3,
+                  3
+                ],
+                "clash": false,
+                "late": false,
+                "guess": false
+              },
+              {
+                "title": "Luyện tiếng Anh",
+                "kind": "flow",
+                "start": "14:40",
+                "end": "15:40",
+                "work": 60,
+                "part": null,
+                "clash": false,
+                "late": false,
+                "guess": false
+              },
+              {
+                "title": "Tập thể dục",
+                "kind": "flow",
+                "start": "15:50",
+                "end": "16:50",
+                "work": 60,
+                "part": null,
+                "clash": false,
+                "late": false,
+                "guess": false
+              },
+              {
+                "title": "Viết tài liệu kỹ thuật gấp",
+                "kind": "flow",
+                "start": "17:00",
+                "end": "19:10",
+                "work": 120,
+                "part": null,
+                "clash": false,
+                "late": false,
+                "guess": false
+              },
+              {
+                "title": "Rà soát mã nguồn",
+                "kind": "flow",
+                "start": "19:20",
+                "end": "21:30",
+                "work": 120,
+                "part": null,
+                "clash": false,
+                "late": false,
+                "guess": false
+              }
+            ],
+            "past": [],
+            "out": [
+              "Chuẩn bị bài trình bày",
+              "Dọn dữ liệu cũ",
+              "Phản hồi đối tác"
+            ],
+            "impossible": [],
+            "gaps": [
+              {
+                "from": "21:40",
+                "to": "22:00",
+                "min": 20
+              }
+            ]
+          },
+          "relief_options": [
+            {
+              "type": "move",
+              "moves_count": 3,
+              "moves": [
+                {
+                  "title": "Phản hồi đối tác",
+                  "to": "2026-12-30"
+                },
+                {
+                  "title": "Dọn dữ liệu cũ",
+                  "to": "2026-12-30"
+                },
+                {
+                  "title": "Chuẩn bị bài trình bày",
+                  "to": "2026-12-30"
+                }
+              ],
+              "left": 0
+            }
+          ],
+          "after_applying_move_relief": {
+            "message": "Đã dời 3 việc sang ngày mai.",
+            "out": [],
+            "impossible": [],
+            "free_min": 20,
+            "moved_destinations": [
+              {
+                "title": "Phản hồi đối tác",
+                "to": "2026-12-30"
+              },
+              {
+                "title": "Dọn dữ liệu cũ",
+                "to": "2026-12-30"
+              },
+              {
+                "title": "Chuẩn bị bài trình bày",
+                "to": "2026-12-30"
+              }
+            ]
+          },
+          "book_has_late_hidden_in_details": false,
+          "book_has_fallback_text_when_no_relief": false
+        },
+        "TH-5b": {
+          "desc": "Quá tải cứng (16h gồm toàn họp + hạn hôm nay + việc lặp, không có việc một lần không hạn để dời)",
+          "plan_before": {
+            "day": "2026-12-29",
+            "now": "08:30",
+            "start": "08:30",
+            "end": "22:00",
+            "room_min": 480,
+            "need_min": 520,
+            "free_min": 90,
+            "rest": [
+              "12:00",
+              "13:00"
+            ],
+            "blocks": [
+              {
+                "title": "Nộp báo cáo kiểm toán gấp",
+                "kind": "flow",
+                "start": "08:30",
+                "end": "09:00",
+                "work": 30,
+                "part": [
+                  1,
+                  4
+                ],
+                "clash": false,
+                "late": false,
+                "guess": false
+              },
+              {
+                "title": "Họp toàn công ty",
+                "kind": "fixed",
+                "start": "09:00",
+                "end": "11:00",
+                "work": 120,
+                "part": null,
+                "clash": false,
+                "late": false,
+                "guess": false
+              },
+              {
+                "title": "Nộp báo cáo kiểm toán gấp",
+                "kind": "flow",
+                "start": "11:00",
+                "end": "12:00",
+                "work": 60,
+                "part": [
+                  2,
+                  4
+                ],
+                "clash": false,
+                "late": false,
+                "guess": false
+              },
+              {
+                "title": "Nộp báo cáo kiểm toán gấp",
+                "kind": "flow",
+                "start": "13:00",
+                "end": "14:00",
+                "work": 60,
+                "part": [
+                  3,
+                  4
+                ],
+                "clash": false,
+                "late": false,
+                "guess": false
+              },
+              {
+                "title": "Họp đối tác",
+                "kind": "fixed",
+                "start": "14:00",
+                "end": "16:00",
+                "work": 120,
+                "part": null,
+                "clash": false,
+                "late": false,
+                "guess": false
+              },
+              {
+                "title": "Giao bản dựng cho khách gấp",
+                "kind": "fixed",
+                "start": "16:00",
+                "end": "16:30",
+                "work": 30,
+                "part": null,
+                "clash": false,
+                "late": false,
+                "guess": true
+              },
+              {
+                "title": "Nộp báo cáo kiểm toán gấp",
+                "kind": "flow",
+                "start": "16:30",
+                "end": "18:00",
+                "work": 90,
+                "part": [
+                  4,
+                  4
+                ],
+                "clash": false,
+                "late": false,
+                "guess": false
+              },
+              {
+                "title": "Học chuyên sâu",
+                "kind": "flow",
+                "start": "18:10",
+                "end": "20:20",
+                "work": 120,
+                "part": null,
+                "clash": false,
+                "late": false,
+                "guess": false
+              }
+            ],
+            "past": [],
+            "out": [
+              "Viết tổng kết"
+            ],
+            "impossible": [],
+            "gaps": [
+              {
+                "from": "20:30",
+                "to": "22:00",
+                "min": 90
+              }
+            ]
+          },
+          "relief_options": [
+            {
+              "type": "late",
+              "end": "22:30",
+              "extra": 30,
+              "left": 0
+            }
+          ],
+          "after_applying_move_relief": null,
+          "book_has_late_hidden_in_details": true,
+          "book_has_fallback_text_when_no_relief": false
+        }
+      }
+    },
+    "TH-6": {
+      "name": "Tối kết sổ (21:00 trước giờ khép & 22:05 sau giờ khép)",
+      "pace_detected": null,
+      "at_2100_pre_close": {
+        "plan": {
+          "day": "2026-12-29",
+          "now": "21:00",
+          "start": "21:00",
+          "end": "22:00",
+          "room_min": 60,
+          "need_min": 160,
+          "free_min": 10,
+          "rest": null,
+          "blocks": [
+            {
+              "title": "Gửi biên bản họp",
+              "kind": "flow",
+              "start": "21:00",
+              "end": "21:30",
+              "work": 30,
+              "part": null,
+              "clash": false,
+              "late": false,
+              "guess": false
+            },
+            {
+              "title": "Ghi chép bài học",
+              "kind": "flow",
+              "start": "21:30",
+              "end": "21:50",
+              "work": 20,
+              "part": null,
+              "clash": false,
+              "late": false,
+              "guess": false
+            }
+          ],
+          "past": [
+            {
+              "title": "Họp kiểm tiến",
+              "start": "15:00",
+              "end": "16:00"
+            }
+          ],
+          "out": [
+            "Viết đề cương chiến lược",
+            "Dọn thư mục dự án"
+          ],
+          "impossible": [],
+          "gaps": [
+            {
+              "from": "21:50",
+              "to": "22:00",
+              "min": 10
+            }
+          ]
+        },
+        "nextStep": {
+          "kind": "flow",
+          "title": "Gửi biên bản họp",
+          "why": "Cần xong trước 21:30. Muộn nhất 21:00 phải bắt tay vào."
+        },
+        "reliefs": [
+          {
+            "type": "move",
+            "moves": [
+              {
+                "title": "Dọn thư mục dự án",
+                "to": "2026-12-30"
+              },
+              {
+                "title": "Viết đề cương chiến lược",
+                "to": "2026-12-30"
+              }
+            ],
+            "closing": false
+          }
+        ],
+        "has_evening_shutdown_entry": false
+      },
+      "at_2205_post_close": {
+        "plan": {
+          "day": "2026-12-29",
+          "now": "22:05",
+          "start": "22:05",
+          "end": "22:00",
+          "room_min": 0,
+          "need_min": 160,
+          "free_min": 0,
+          "rest": null,
+          "blocks": [],
+          "past": [
+            {
+              "title": "Họp kiểm tiến",
+              "start": "15:00",
+              "end": "16:00"
+            }
+          ],
+          "out": [
+            "Gửi biên bản họp",
+            "Viết đề cương chiến lược",
+            "Dọn thư mục dự án",
+            "Ghi chép bài học"
+          ],
+          "impossible": [],
+          "gaps": []
+        },
+        "nextStep": {
+          "kind": "past",
+          "title": "Họp kiểm tiến",
+          "why": ""
+        },
+        "reliefs": [
+          {
+            "type": "move",
+            "moves": [
+              {
+                "title": "Gửi biên bản họp",
+                "to": "2026-12-30"
+              },
+              {
+                "title": "Viết đề cương chiến lược",
+                "to": "2026-12-30"
+              },
+              {
+                "title": "Dọn thư mục dự án",
+                "to": "2026-12-30"
+              }
+            ],
+            "left": 1,
+            "closing": true
+          }
+        ],
+        "closing_card_text": "Đã qua giờ hẹn Họp kiểm tiến 15:00 tới 16:00. Việc này đã xong chưa? Xong việc Xếp lại hôm nay",
+        "past_unconfirmed_still_separate": [
+          "Họp kiểm tiến"
+        ],
+        "done_count": 3,
+        "shows_planned_vs_actual_review": false
+      }
+    }
+  },
+  "controls_isolated_scheduler": {
+    "TH-2c_with_bang": {
+      "initial_nextStep": {
+        "kind": "flow",
+        "title": "Viết bản đặc tả lõi",
+        "why": "Bạn đánh dấu việc này là gấp."
+      }
+    },
+    "TH-4c_clean_flex_task": {
+      "preview_pushed": [],
+      "preview_unfit": [],
+      "at_0930_impossible": [],
+      "stop_worked_min": 65,
+      "at_1135_plan": {
+        "day": "2026-12-29",
+        "now": "11:35",
+        "start": "11:35",
+        "end": "22:00",
+        "room_min": 565,
+        "need_min": 235,
+        "free_min": 310,
+        "rest": [
+          "12:00",
+          "13:00"
+        ],
+        "blocks": [
+          {
+            "title": "Hoàn thiện báo cáo quý",
+            "kind": "flow",
+            "start": "11:35",
+            "end": "12:00",
+            "work": 25,
+            "part": [
+              1,
+              2
+            ],
+            "clash": false,
+            "late": false,
+            "guess": false
+          },
+          {
+            "title": "Hoàn thiện báo cáo quý",
+            "kind": "flow",
+            "start": "13:00",
+            "end": "13:30",
+            "work": 30,
+            "part": [
+              2,
+              2
+            ],
+            "clash": false,
+            "late": false,
+            "guess": false
+          },
+          {
+            "title": "Duyệt thiết kế sprint",
+            "kind": "flow",
+            "start": "13:30",
+            "end": "15:00",
+            "work": 90,
+            "part": null,
+            "clash": false,
+            "late": false,
+            "guess": false
+          },
+          {
+            "title": "Cập nhật tài liệu nội bộ",
+            "kind": "flow",
+            "start": "15:10",
+            "end": "16:40",
+            "work": 90,
+            "part": null,
+            "clash": false,
+            "late": false,
+            "guess": false
+          }
+        ],
+        "past": [
+          {
+            "title": "Họp sự cố khách hàng",
+            "start": "10:00",
+            "end": "11:30"
+          }
+        ],
+        "out": [],
+        "impossible": [],
+        "gaps": [
+          {
+            "from": "16:50",
+            "to": "22:00",
+            "min": 310
+          }
+        ]
+      },
+      "at_1135_nextStep": {
+        "kind": "flow",
+        "title": "Hoàn thiện báo cáo quý",
+        "why": "Cần xong trước 14:00. Muộn nhất 11:35 phải bắt tay vào."
+      },
+      "at_1135_reliefs": []
+    },
+    "TH-5c_true_16h_rigid_overload": {
+      "plan": {
+        "day": "2026-12-29",
+        "now": "08:30",
+        "start": "08:30",
+        "end": "22:00",
+        "room_min": 510,
+        "need_min": 780,
+        "free_min": 0,
+        "rest": [
+          "12:00",
+          "13:00"
+        ],
+        "blocks": [
+          {
+            "title": "Nộp báo cáo kiểm toán",
+            "kind": "flow",
+            "start": "08:30",
+            "end": "09:00",
+            "work": 30,
+            "part": [
+              1,
+              4
+            ],
+            "clash": false,
+            "late": false,
+            "guess": false
+          },
+          {
+            "title": "Họp toàn công ty",
+            "kind": "fixed",
+            "start": "09:00",
+            "end": "11:00",
+            "work": 120,
+            "part": null,
+            "clash": false,
+            "late": false,
+            "guess": false
+          },
+          {
+            "title": "Nộp báo cáo kiểm toán",
+            "kind": "flow",
+            "start": "11:00",
+            "end": "12:00",
+            "work": 60,
+            "part": [
+              2,
+              4
+            ],
+            "clash": false,
+            "late": false,
+            "guess": false
+          },
+          {
+            "title": "Nộp báo cáo kiểm toán",
+            "kind": "flow",
+            "start": "13:00",
+            "end": "14:00",
+            "work": 60,
+            "part": [
+              3,
+              4
+            ],
+            "clash": false,
+            "late": false,
+            "guess": false
+          },
+          {
+            "title": "Họp đối tác",
+            "kind": "fixed",
+            "start": "14:00",
+            "end": "16:00",
+            "work": 120,
+            "part": null,
+            "clash": false,
+            "late": false,
+            "guess": false
+          },
+          {
+            "title": "Nộp báo cáo kiểm toán",
+            "kind": "flow",
+            "start": "16:00",
+            "end": "17:30",
+            "work": 90,
+            "part": [
+              4,
+              4
+            ],
+            "clash": false,
+            "late": false,
+            "guess": false
+          },
+          {
+            "title": "Giao bản dựng cho khách",
+            "kind": "flow",
+            "start": "17:40",
+            "end": "22:00",
+            "work": 240,
+            "part": null,
+            "clash": false,
+            "late": false,
+            "guess": false
+          }
+        ],
+        "past": [],
+        "out": [
+          "Học chuyên sâu",
+          "Viết tổng kết"
+        ],
+        "impossible": [
+          {
+            "title": "Giao bản dựng cho khách",
+            "need": 240,
+            "have": 210,
+            "limit": "21:00"
+          }
+        ],
+        "gaps": []
+      },
+      "reliefs": [
+        {
+          "type": "rest"
+        }
+      ],
+      "book_has_fallback_no_relief": false
+    }
+  }
+}

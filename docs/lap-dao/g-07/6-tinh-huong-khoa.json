@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "ticket": "#62 [Việc G-07]",
+    "author": "Gemini",
+    "baseline_sha": "600efca04b87fa0a54a056e530694b57f4dd1617",
+    "locked_at": "2026-12-28",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "note": "Bộ 6 tình huống đối chứng khóa trước khi chạy đo trên 600efca với dữ liệu giả hoàn toàn."
+  },
+  "criteria": [
+    "thao_tac: Số bước tương tác tối thiểu để đạt trạng thái an toàn/rõ ràng",
+    "sai_lich: Sai lệch diễn giải hoặc lịch xếp gây hiểu nhầm / lỡ cam kết",
+    "phuc_hoi: Khả năng hoàn tác, đổi ý, bảo toàn việc trọng yếu khi kế hoạch vỡ",
+    "tu_tinh: Những phép tính/nhớ nhầm người chơi vẫn phải tự làm trong đầu"
+  ],
+  "scenarios": [
+    {
+      "id": "TH-1",
+      "name": "Tối chuẩn bị ngày mai",
+      "clock": "2026-12-28T21:00:00+07:00",
+      "existing_today": [
+        "Gửi bản nháp hợp đồng 45p",
+        "Họp nhóm thiết kế 15h-16h"
+      ],
+      "user_inputs": [
+        "Mai họp giao ban 9h-10h30",
+        "Mai nộp báo cáo quý 2h trước 16h gấp",
+        "Mai thiết kế kiến trúc mới 3h",
+        "Mai gọi điện khách hàng 10h-11h",
+        "Mai tổng hợp số liệu 3h",
+        "Mai dọn hộp thư 1h"
+      ],
+      "expected_answer": {
+        "must_detect_tomorrow_clash": true,
+        "must_show_tomorrow_capacity_vs_load": true,
+        "must_show_tomorrow_timeline_without_editing_today": true,
+        "must_warn_if_tomorrow_overloaded_or_deadline_tight": true
+      }
+    },
+    {
+      "id": "TH-2",
+      "name": "Sáng bắt đầu việc chính",
+      "clock": "2026-12-29T08:00:00+07:00",
+      "yesterday_clock": "2026-12-28T10:00:00+07:00",
+      "yesterday_unclosed": [
+        "Hôm nay họp khách hàng 14h-15h",
+        "Hôm nay rà soát hóa đơn 30p"
+      ],
+      "today_tasks": [
+        "Mỗi ngày đọc tài liệu chuyên ngành 30p",
+        "Hôm nay đóng tiền mạng 15p",
+        "Hôm nay viết bản đặc tả lõi 2h"
+      ],
+      "today_keystone_marked_urgent": "Hôm nay viết bản đặc tả lõi 2h gấp",
+      "expected_answer": {
+        "must_separate_yesterday_debris_from_morning_focus": true,
+        "must_surface_keystone_in_now_card_or_1_click_promote": true,
+        "must_not_lose_yesterday_meeting_confirmation": true,
+        "must_support_low_friction_start": true
+      }
+    },
+    {
+      "id": "TH-3",
+      "name": "20 phút trống trước giờ họp",
+      "clock": "2026-12-29T10:40:00+07:00",
+      "subcases": [
+        {
+          "sub_id": "TH-3a",
+          "desc": "Có 1 việc 15p nằm cuối danh sách cùng việc dài 90p và họp 11h-12h",
+          "tasks": [
+            "Hôm nay họp khách hàng 11h-12h",
+            "Hôm nay viết đề xuất dự án 90p gấp",
+            "Hôm nay xác nhận đơn hàng 15p"
+          ],
+          "expected_next_kind": "flow",
+          "expected_chosen_title": "Xác nhận đơn hàng"
+        },
+        {
+          "sub_id": "TH-3b",
+          "desc": "Không có việc <=20p (1 việc không ghi phút mặc định 30p, 1 việc 90p, họp 11h-12h)",
+          "tasks": [
+            "Hôm nay họp khách hàng 11h-12h",
+            "Hôm nay viết đề xuất dự án 90p gấp",
+            "Hôm nay trả lời email đối tác"
+          ],
+          "expected_behavior": "Nhận diện 20p trống, gợi ý khởi động một phần/việc nhỏ hoặc cho phép bấm bắt đầu mà không buộc chờ trắng"
+        }
+      ]
+    },
+    {
+      "id": "TH-4",
+      "name": "Họp chen ngang giữa phiên đang làm",
+      "clock_start": "2026-12-29T09:00:00+07:00",
+      "clock_interrupt": "2026-12-29T09:30:00+07:00",
+      "clock_meeting_start": "2026-12-29T10:05:00+07:00",
+      "clock_meeting_end": "2026-12-29T11:35:00+07:00",
+      "initial_tasks": [
+        "Hôm nay hoàn thiện báo cáo tài chính 2h trước 14h gấp",
+        "Hôm nay duyệt thiết kế sprint 90p trước 15h",
+        "Hôm nay cập nhật tài liệu nội bộ 90p"
+      ],
+      "interrupt_input": "Hôm nay họp sự cố khách hàng 10h-11h30",
+      "expected_answer": {
+        "must_preview_cascading_deadline_or_push_impact": true,
+        "must_protect_running_elapsed_time": true,
+        "must_alert_when_meeting_starts_while_timer_runs": true,
+        "must_recompute_remaining_deadlines_after_meeting": true
+      }
+    },
+    {
+      "id": "TH-5",
+      "name": "16 giờ việc quá tải trong ngày 12,5 giờ trống",
+      "clock": "2026-12-29T08:30:00+07:00",
+      "subcases": [
+        {
+          "sub_id": "TH-5a",
+          "desc": "Quá tải hỗn hợp (16h việc: 2h họp + 3h hạn hôm nay + 2h lặp + 9h việc một lần linh hoạt)",
+          "tasks": [
+            "Hôm nay họp chiến lược 9h-11h",
+            "Hôm nay nộp hồ sơ thầu 3h trước 17h gấp",
+            "Mỗi ngày luyện tiếng Anh 1h",
+            "Mỗi ngày tập thể dục 1h",
+            "Hôm nay viết tài liệu kỹ thuật 2h gấp",
+            "Hôm nay rà soát mã nguồn 2h",
+            "Hôm nay chuẩn bị bài trình bày 2h",
+            "Hôm nay dọn dữ liệu cũ 90p",
+            "Hôm nay phản hồi đối tác 90p"
+          ],
+          "expected_relief": "Đề xuất giảm tải rõ ràng, bảo vệ việc có hạn và ưu tiên cao, không khuyên thức khuya mặc định"
+        },
+        {
+          "sub_id": "TH-5b",
+          "desc": "Quá tải cứng (16h gồm toàn họp + hạn hôm nay + việc lặp, không có việc một lần không hạn để dời)",
+          "tasks": [
+            "Hôm nay họp toàn công ty 9h-11h",
+            "Hôm nay họp đối tác 14h-16h",
+            "Hôm nay nộp báo cáo kiểm toán 4h trước 18h gấp",
+            "Hôm nay giao bản dựng cho khách 4h trước 21h gấp",
+            "Mỗi ngày học chuyên sâu 2h",
+            "Mỗi ngày viết tổng kết 2h"
+          ],
+          "expected_relief": "Nhận diện không thể dời bằng việc linh hoạt, đề xuất cắt phạm vi / bỏ qua 1 buổi lặp / đàm phán lại hạn"
+        }
+      ]
+    },
+    {
+      "id": "TH-6",
+      "name": "Tối kết sổ (21:00 trước giờ khép & 22:05 sau giờ khép)",
+      "clock_pre_close": "2026-12-29T21:00:00+07:00",
+      "clock_post_close": "2026-12-29T22:05:00+07:00",
+      "state_setup": {
+        "completed_tasks": 3,
+        "past_unconfirmed_meeting": "Hôm nay họp kiểm tiến độ 15h-16h",
+        "paused_partial_task": "Hôm nay viết đề cương chiến lược 90p",
+        "unstarted_flex_with_deadline": "Hôm nay gửi biên bản họp 30p trước 21h30",
+        "unstarted_flex_open": "Hôm nay dọn thư mục dự án 45p",
+        "undone_daily_habit": "Mỗi ngày ghi chép bài học 20p"
+      },
+      "expected_answer": {
+        "must_provide_clean_shutdown_before_and_after_day_end": true,
+        "must_reconcile_past_meeting_and_partial_session": true,
+        "must_show_planned_vs_actual_summary": true,
+        "must_bridge_unfinished_items_into_tomorrow_preview": true
+      }
+    }
+  ]
+}

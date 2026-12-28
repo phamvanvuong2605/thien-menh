@@ -1,0 +1,89 @@
+{
+  "baseline_sha": "600efca04b87fa0a54a056e530694b57f4dd1617",
+  "browser_checks": {
+    "TH-1_desktop": {
+      "viewport": "1366x768",
+      "at": "2026-12-28T21:00:00+07:00",
+      "pageErrors": [],
+      "snap": {
+        "overflowX": false,
+        "nowText": "Ghi một việc bạn muốn làm ngoài đời, bằng lời của bạn.",
+        "nowButtons": [],
+        "reliefText": "",
+        "reliefButtons": [],
+        "shelves": [
+          {
+            "name": "Sắp tới",
+            "open": false,
+            "summary": "Sắp tới 6"
+          }
+        ]
+      },
+      "interaction": null
+    },
+    "TH-3b_desktop": {
+      "viewport": "1366x768",
+      "at": "2026-12-29T10:40:00+07:00",
+      "pageErrors": [],
+      "snap": {
+        "overflowX": false,
+        "nowText": "Đang trống 20 phútHọp khách hàng lúc 11:00",
+        "nowButtons": [],
+        "reliefText": "",
+        "reliefButtons": [],
+        "shelves": []
+      },
+      "interaction": null
+    },
+    "TH-5a_mobile": {
+      "viewport": "390x844",
+      "at": "2026-12-29T08:30:00+07:00",
+      "pageErrors": [],
+      "snap": {
+        "overflowX": false,
+        "nowText": "Bây giờNộp hồ sơ thầu3 giờ. Cần xong trước 17:00. Muộn nhất 14:00 phải bắt tay vào.Bắt đầu Xong việcViệc khác trước",
+        "nowButtons": [
+          "Bắt đầu",
+          "Xong việc",
+          "Việc khác trước"
+        ],
+        "reliefText": "Hôm nay nhiều hơn quỹ giờ“Chuẩn bị bài trình bày”, “Dọn dữ liệu cũ”, “Phản hồi đối tác” chưa có chỗ trước 22:00.Dời 3 việc“Phản hồi đối tác” sang ngày mai, “Dọn dữ liệu cũ” sang ngày mai, “Chuẩn bị bài trình bày” sang ngày mai. Phần còn lại vừa đủ.",
+        "reliefButtons": [
+          "Dời 3 việc"
+        ],
+        "shelves": []
+      },
+      "interaction": {
+        "clicked": "Dời 3 việc",
+        "undoText": "Đã dời 3 việc sang ngày mai.Hoàn tác",
+        "reliefCountAfterReload": 0
+      }
+    },
+    "TH-6_post_close_desktop": {
+      "viewport": "1366x768",
+      "at": "2026-12-29T22:05:00+07:00",
+      "pageErrors": [],
+      "snap": {
+        "overflowX": false,
+        "nowText": "Đã qua giờ hẹnHọp kiểm tra15:00 tới 16:00. Việc này đã xong chưa? Xong việcXếp lại hôm nay",
+        "nowButtons": [
+          "Xong việc",
+          "Xếp lại hôm nay"
+        ],
+        "reliefText": "Khép ngày 22:00Còn 2 việc chưa tới lượt. Việc lặp lại sẽ tự trở lại theo lịch.Để sang ngày mai",
+        "reliefButtons": [
+          "Để sang ngày mai"
+        ],
+        "shelves": [
+          {
+            "name": "Đã qua giờ hẹn, chưa ghi kết quả",
+            "open": true,
+            "summary": "Đã qua giờ hẹn, chưa ghi kết quả 1"
+          }
+        ]
+      },
+      "interaction": null
+    }
+  },
+  "errors": []
+}
