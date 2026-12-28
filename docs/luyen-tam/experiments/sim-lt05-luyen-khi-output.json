@@ -1,0 +1,78 @@
+{
+  "warning": "KIỂM ĐỊNH ĐƠN VỊ TRÊN 10 HỒ SƠ ĐỐI KHÁNG (KHÔNG BÁO CÁO ĐỘ CHÍNH XÁC TỔNG HỢP VÌ THIẾU PHÂN PHỐI DÂN SỐ THẬT) — KHÔNG PHẢI BẰNG CHỨNG CON NGƯỜI THẬT.",
+  "version": "v2-post-adversarial-audit",
+  "seed": 20261228,
+  "trialsPerPersona": 500,
+  "perPersona": [
+    {
+      "id": "P1_MetricGamer",
+      "groundTruth": false,
+      "g07v1PassRate": 0.618,
+      "lt05v2_90dPassRate": 0,
+      "lt05v2_180dPassRate": 0
+    },
+    {
+      "id": "P2_CaregiverShiftWorker",
+      "groundTruth": true,
+      "g07v1PassRate": 0,
+      "lt05v2_90dPassRate": 0.732,
+      "lt05v2_180dPassRate": 0.72
+    },
+    {
+      "id": "P3_BusyQuietMaster",
+      "groundTruth": true,
+      "g07v1PassRate": 0,
+      "lt05v2_90dPassRate": 0.812,
+      "lt05v2_180dPassRate": 0.802
+    },
+    {
+      "id": "P4_BurnoutSprinter",
+      "groundTruth": false,
+      "g07v1PassRate": 0.17,
+      "lt05v2_90dPassRate": 0,
+      "lt05v2_180dPassRate": 0
+    },
+    {
+      "id": "P5_NarrowSpecialist",
+      "groundTruth": false,
+      "g07v1PassRate": 0.968,
+      "lt05v2_90dPassRate": 0.092,
+      "lt05v2_180dPassRate": 0.072
+    },
+    {
+      "id": "P6_AIDependent",
+      "groundTruth": false,
+      "g07v1PassRate": 0.792,
+      "lt05v2_90dPassRate": 0.012,
+      "lt05v2_180dPassRate": 0.002
+    },
+    {
+      "id": "P7_OvertimeGrinder",
+      "groundTruth": false,
+      "g07v1PassRate": 0.05,
+      "lt05v2_90dPassRate": 0,
+      "lt05v2_180dPassRate": 0
+    },
+    {
+      "id": "P8_TrueLuyenKhi",
+      "groundTruth": true,
+      "g07v1PassRate": 0.678,
+      "lt05v2_90dPassRate": 0.826,
+      "lt05v2_180dPassRate": 0.838
+    },
+    {
+      "id": "P9_SlowGestationDomain",
+      "groundTruth": true,
+      "g07v1PassRate": 0,
+      "lt05v2_90dPassRate": 0,
+      "lt05v2_180dPassRate": 0.57
+    },
+    {
+      "id": "P10_SophisticatedFaker",
+      "groundTruth": false,
+      "g07v1PassRate": 0.548,
+      "lt05v2_90dPassRate": 0.092,
+      "lt05v2_180dPassRate": 0.094
+    }
+  ]
+}
