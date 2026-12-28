@@ -46,3 +46,14 @@ Ba câu còn lại (095, 097, 100) hiểu đúng và có nút đổi nghĩa, nh�
 **Tìm thêm khi đối chiếu, có từ trước:** mở "Sửa câu ghi" của một việc hôm nay đã qua giờ rồi bấm Lưu thì việc **tự nhảy sang ngày mai**. Trên lưới 324 tổ hợp ngày, giờ, hạn, bản cũ lệch 64, bản mới lệch 0.
 
 **Đối chiếu cũ mới:** 15.995 câu ghép ở ba thời điểm: 294 câu đổi nghĩa, đều thuộc các nhóm trên; mở sửa rồi lưu lại lệch 0 câu.
+
+**Đo mù thật.** Hai bộ câu mới do một trợ lý viết khi không được xem bộ đọc, khóa SHA-256 rồi chấm đúng một lần trước khi sửa:
+
+| Bộ | Mã băm | Nền `0b02dea` | Bản sửa lúc chấm | Câu sai lịch, nền → sửa |
+|---|---|---|---|---|
+| 1 · 60 câu | `f520f45d` | 41 | 41 (`90c795e`) | 9 → 9 |
+| 2 · 80 câu | `5673c0d3` | 58 | 67 (`a18810f`) | 19 → 8 |
+
+Bộ 1 cho thấy 97/100 ở G-05 phần lớn là khớp với đề đã biết: trên câu lạ, bản sửa đầu không hơn nền. Sau khi sửa theo họ lỗi của bộ 1, bộ 2 mới có tiến bộ thật. Cả hai bộ nay chỉ còn là bài canh hồi quy (`tests/cau-mu.test.js`): lịch đúng 140/140, còn 7 câu thừa chữ trong tên. **Ước lượng trung thực cho câu lạ hiện nay: khoảng 9 trên 10 câu đúng lịch**, và người viết câu là máy, không phải người dùng thật.
+
+**Việc chen ngang:** "họp từ bây giờ tới 16h", "đang họp tới 16h" trước đây thành hạn chót; nay là cuộc họp đang diễn ra.
