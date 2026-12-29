@@ -1,0 +1,55 @@
+{
+ "toiUu": 0.6461089667096107,
+ "bang": {
+  "thẳng": {
+   "Chờ người khác": 54.2,
+   "Nhiều ngả": 81.9,
+   "Chưa rõ": 46.4,
+   "Cửa sổ": 55.6,
+   "Thử nhiều lần": 59,
+   "Tất cả": 59.4,
+   "từng bản": "59.7 / 59.2"
+  },
+  "hỏi tự do": {
+   "Chờ người khác": 56.6,
+   "Nhiều ngả": 80.7,
+   "Chưa rõ": 47.5,
+   "Cửa sổ": 60.5,
+   "Thử nhiều lần": 59,
+   "Tất cả": 60.9,
+   "từng bản": "60.8 / 60.9"
+  },
+  "có danh mục": {
+   "Chờ người khác": 56.8,
+   "Nhiều ngả": 84.9,
+   "Chưa rõ": 53.6,
+   "Cửa sổ": 62.2,
+   "Thử nhiều lần": 59.9,
+   "Tất cả": 63.5,
+   "từng bản": "63.2 / 63.8"
+  }
+ },
+ "soSanh": {
+  "hỏi tự do − thẳng": {
+   "tb": 1.43,
+   "tu": -0.54,
+   "den": 3.95,
+   "hon": 6,
+   "thua": 3
+  },
+  "có danh mục − thẳng": {
+   "tb": 4.08,
+   "tu": 1.59,
+   "den": 7.47,
+   "hon": 14,
+   "thua": 0
+  },
+  "có danh mục − hỏi tự do": {
+   "tb": 2.65,
+   "tu": 1.19,
+   "den": 4.36,
+   "hon": 13,
+   "thua": 1
+  }
+ }
+}

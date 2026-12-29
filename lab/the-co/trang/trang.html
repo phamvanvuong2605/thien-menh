@@ -11,7 +11,7 @@ html{scroll-padding-top:16px}
 body{margin:0;color-scheme:light;background:var(--trung);color:var(--den);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.band>*{max-width:1160px;margin-inline:auto}
 .son{background:var(--son);color:var(--trung)}
-h1{font-size:17px;font-weight:600;margin:0}h2{font-size:clamp(30px,5.4vw,50px);line-height:1.08;font-weight:800;margin:18px auto 10px;text-wrap:balance}
+h1{font-size:17px;font-weight:600;margin:0}h2{font-size:clamp(30px,5.4vw,50px);line-height:1.08;font-weight:800;margin:18px 0 10px;text-wrap:balance}
 h3{font-size:21px;line-height:1.25;font-weight:800;margin:0 0 10px}p{margin:0 0 10px;max-width:68ch}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
 :focus-visible{outline:3px solid currentColor;outline-offset:2px}
@@ -30,8 +30,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:
 input[type=range]{width:calc(100% + 26px);margin:0 -13px;height:44px;accent-color:var(--trung);background:none}
 .moc{display:flex;justify-content:space-between;font-size:13px;color:var(--mo)}
 .so{display:flex;flex-wrap:wrap;gap:10px 40px;margin-top:18px;align-items:baseline}.so div{font-size:15px}.so strong{font-size:38px;line-height:1.1;font-weight:800;display:block}
-.cot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 48px}
-ul{margin:0;padding:0;list-style:none}li{padding:10px 0;border-top:1px solid #21080626}li b{display:block;font-weight:600}
+.cot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:36px 48px}
+ul{margin:0;padding:0;list-style:none}li{padding:10px 0;border-top:1px solid #21080626}li b{display:block;font-weight:600}.son li{border-color:#ffffff40}.son .nut{margin-top:14px}
 .hoi{background:var(--sam);color:var(--trung);padding:22px 24px;border-radius:3px;margin-bottom:12px}.hoi p{font-size:19px;font-weight:600;line-height:1.35}
 .tra{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tra button,.nut{border:1.5px solid currentColor;background:none;border-radius:3px;padding:0 16px;font-weight:600}
@@ -52,8 +52,7 @@ fieldset{border:0;border-top:2px solid var(--den);margin:0 0 26px;padding:16px 0
 <main>
 <section class="band son">
   <div class="dau"><h1>Cửa còn mở</h1><div class="mau" id="mau" role="group" aria-label="Tình thế mẫu"></div></div>
-  <h2 id="loi" aria-live="polite">Đang đọc tình thế…</h2>
-  <p class="vi" id="vi"></p>
+  <div><h2 id="loi" aria-live="polite">Đang đọc tình thế…</h2><p class="vi" id="vi"></p></div>
   <div id="hinh"><div id="cua"></div>
     <div class="keo"><label for="keo" id="nhanKeo">Nếu tôi chờ rồi mới bắt đầu</label><div><input type="range" id="keo" min="0" max="12" value="0" step="1"><div class="moc"><span id="m0"></span><span id="m1"></span></div></div></div>
     <div class="so" id="so"></div></div>
@@ -68,7 +67,7 @@ fieldset{border:0;border-top:2px solid var(--den);margin:0 0 26px;padding:16px 0
   <form id="form" onsubmit="return false"></form>
   <p class="nho">Mọi thứ nằm trong trình duyệt này, không gửi đi đâu. <button type="button" class="bo" id="xoa">Xóa hết điều đã kể</button></p>
 </section>
-<section class="band son"><div class="cot" style="gap:20px 48px"><div><h3>Phòng này biết gì, không biết gì</h3></div><div id="gioihan"><!--GIOI-HAN--></div></div></section>
+<section class="band son"><div class="cot"><!--GIOI-HAN--></div></section>
 </main>
 <script id="dongco" type="text/plain">/*DONG-CO*/</script>
 <script>/*TRANG*/</script>

@@ -1,0 +1,56 @@
+[
+ {
+  "ke": "Xin thư giới thiệu và viết bài luận, còn 10 ngày",
+  "khac": "ai phải đợi: thầy trả lời sau 6 ngày, hay bài luận phải gửi người sửa 6 ngày",
+  "nuocA": "thư",
+  "nuocB": "luận",
+  "traiNhau": true,
+  "matNeuNhamA": 20,
+  "matNeuNhamB": 20
+ },
+ {
+  "ke": "Mẹ đau, định đưa đi khám và định dọn phòng cho mẹ, còn 8 ngày",
+  "khac": "phòng khám chỉ nhận đăng ký 2 ngày đầu, hay lúc nào cũng nhận",
+  "nuocA": "đăng ký khám",
+  "nuocB": "đăng ký khám",
+  "traiNhau": false,
+  "matNeuNhamA": 0,
+  "matNeuNhamB": 0
+ },
+ {
+  "ke": "Đất thuê trồng rau và mối mua rau, còn 9 tuần",
+  "khac": "có bán cho ai khác được không: mối mua là điều phải có, hay chỉ là một trong hai ngả",
+  "nuocA": "gặp mối mua",
+  "nuocB": "làm đất",
+  "traiNhau": true,
+  "matNeuNhamA": 11,
+  "matNeuNhamB": 20
+ },
+ {
+  "ke": "Hội trường đã hứa miệng và tờ mời chưa in, còn 6 ngày",
+  "khac": "gọi hỏi hội trường có trả lời được ngay không",
+  "nuocA": "in tờ mời",
+  "nuocB": "in tờ mời",
+  "traiNhau": false,
+  "matNeuNhamA": 0,
+  "matNeuNhamB": 0
+ },
+ {
+  "ke": "Bỏ lỡ một buổi tập đàn, tối nay có thể tập bù hoặc soạn áo diễn, còn 5 ngày",
+  "khac": "buổi duyệt gần nhất là mai hay là ngày cuối",
+  "nuocA": "tập bù",
+  "nuocB": "soạn áo diễn",
+  "traiNhau": true,
+  "matNeuNhamA": 81,
+  "matNeuNhamB": 0
+ },
+ {
+  "ke": "Mời ba người cùng làm, đã nhắn một người, chưa ai trả lời, còn 8 tuần",
+  "khac": "người thứ hai cần mấy tuần để quyết",
+  "nuocA": "mời kỹ thuật",
+  "nuocB": "mời cố vấn",
+  "traiNhau": true,
+  "matNeuNhamA": 10,
+  "matNeuNhamB": 20
+ }
+]

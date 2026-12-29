@@ -12,21 +12,23 @@ const phanViMau = (a, p) => { const b = [...a].sort((x, y) => x - y); return b[M
 export const NGUONG = { dangKe: 0.02, nho: 0.01 };
 const capHet = (tt, d) => Object.fromEntries(tt.viec.map((v) => [v.id, d]));
 
-export function nhin(tt, { K = 12, ngo = 0.3 } = {}) {
+export function nhin(tt, { K = 8, ngo = 0.3 } = {}) {
   const the = cacThe(tt, { K, ngo }).map((x) => x.tt), G = the.map((x) => giai(x));
   const chon = chonChung(G), Vs = the.map((x) => danhGia(x, chon)), Ws = the.map((x) => danhGia(x, khongLam));
   const V = tb(Vs), W = tb(Ws), T = G[0].m.T;
   const ngay = []; let s = G[0].dau();
   for (let k = 0; k < tt.viec.length && !s[0]; k++) { const j = chon(0, s); if (j < 0) break; ngay.push(tt.viec[j].id); s = G[0].khoi(0, s, j)[0][1]; }
+  // Việc bỏ hẳn đi cũng không mất gì đáng kể thì không được đứng làm lời khuyên.
+  const V0 = tb(G.map((g) => g.giaTri)), coIch = ngay.filter((id) => V0 - tb(the.map((x) => giai(x, { capMo: { [id]: T + 1 } }).giaTri)) >= NGUONG.nho);
   // Nếu để trôi tới bước d rồi mới bắt tay, phần còn đổi được là bao nhiêu?
   const troi = Array.from({ length: T + 1 }, (_, d) => (d === 0 ? V : Math.min(V, tb(the.map((x) => giai(x, { capMo: capHet(tt, d) }).giaTri)))));
   for (let d = 1; d <= T; d++) troi[d] = Math.min(troi[d], troi[d - 1]);
-  return { T, V, W, duDia: V - W, khoangV: [phanViMau(Vs, 0.1), phanViMau(Vs, 0.9)], ngay, troi,
+  return { T, V, W, duDia: V - W, khoangV: [phanViMau(Vs, 0.1), phanViMau(Vs, 0.9)], ngay: coIch, troi,
     the: V < 0.05 ? 'khep' : V - W < 0.03 ? 'tuTroi' : 'conDoi', trong: oTrong(tt) };
 }
 
 /** Cửa của từng việc: khởi muộn tới đâu thì bắt đầu mất, tới đâu thì mất quá nửa phần việc ấy mang lại. */
-export function cua(tt, { K = 6, ngo = 0.3 } = {}) {
+export function cua(tt, { K = 8, ngo = 0.3 } = {}) {
   const the = cacThe(tt, { K, ngo }).map((x) => x.tt), V = tb(the.map((x) => giai(x).giaTri)), T = Math.round(tt.T);
   return tt.viec.map((v) => {
     const nho = new Map(), mat = (d) => { if (!nho.has(d)) nho.set(d, V - tb(the.map((x) => giai(x, { capMo: { [v.id]: d } }).giaTri))); return nho.get(d); };
@@ -43,10 +45,11 @@ const giuaP = (x, tu) => (x == null ? tu : x);
 export function dienGiua(tt) {
   return { ...tt, dk: tt.dk.map((d) => ({ ...d, p: giuaP(d.p, 0.3) })), viec: tt.viec.map((v) => { const y = { ...v, tre: v.tre ?? [0, Math.round(tt.T / 6), Math.round(tt.T / 3)], q: giuaP(v.q, 0.75), lan: giuaP(v.lan, 1) }; if (v.khep === null) delete y.khep; return y; }) };
 }
-/** Chỗ im lặng nên hỏi trước (cửa, rồi tới chỗ đợi), điều đã kể mà nếu sai thì đổi nước đi, và chỗ đáng mở lối. */
+/** Chỗ im lặng nên hỏi trước, điều đã kể mà nếu sai thì đổi nước đi, và chỗ đáng mở lối. */
 export function sau(tt, nuocDau) {
   const day = dienGiua(tt), quan = Object.fromEntries(cuaNhanh(day).map((x) => [x.id, x.quan]));
-  const uu = { cua: 0, doi: 1, san: 2, lan: 3, chac: 4 }, nang = (c) => (c.ve === 'san' ? Math.max(0, ...tt.viec.filter((v) => v.dk === c.ma).map((v) => quan[v.id] ?? 0)) : quan[c.ma] ?? 0);
+  // Chỗ đợi và cửa khép hỏi trước: chúng quyết hạn thật. Chỗ đợi đứng đầu vì cả người kể lẫn người nghe đều hay quên nó (G10).
+  const uu = { doi: 0, cua: 1, san: 2, lan: 3, chac: 4 }, nang = (c) => (c.ve === 'san' ? Math.max(0, ...tt.viec.filter((v) => v.dk === c.ma).map((v) => quan[v.id] ?? 0)) : quan[c.ma] ?? 0);
   const hoi = oTrong(tt).map((c) => ({ ...c, nang: nang(c) })).filter((c) => c.nang >= NGUONG.nho).sort((a, b) => uu[a.ve] - uu[b.ve] || b.nang - a.nang);
   const sai = [], j0 = nuocDau ? tt.viec.findIndex((v) => v.id === nuocDau) : -1;
   const thu = (ve, ma, nhan, x) => {

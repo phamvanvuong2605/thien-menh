@@ -86,7 +86,7 @@ function veDau() {
   const thu = [...ds].sort((p, q) => (p.khepMem ?? 99) - (q.khepMem ?? 99));
   $('cua').innerHTML = thu.map((c) => {
     const chet = c.loi === 'daKhep' || (c.khepNua != null && x > c.khepNua), chu = !C ? 'đang tính…' : c.loi === 'daKhep' ? 'đã khép' : c.loi === 'khongDoi' ? 'làm hay không cũng gần như nhau' : '';
-    const phu = c.khepMem == null ? '' : c.khepMem <= 0 ? 'chờ là bắt đầu mất' : `chờ được tới ${quang(c.khepMem) || 'hôm nay'}`;
+    const phu = c.khepMem == null ? '' : c.khepMem <= 0 ? 'chờ là bắt đầu mất' : `chờ được ${quang(c.khepMem)}`;
     const co = c.khepNua != null, B = co ? Math.min(100, ((c.khepNua + 1) / (T + 1)) * 100) : 0, A = co ? Math.max(3, Math.min(100, ((c.khepMem + 0.5) / (c.khepNua + 1)) * 100)) : 0;
     return `<div class="hang ${chet ? 'khep' : ''}"><b>${h(ten(c.id))}<small>${phu}</small></b><div class="ray"><i style="--a:${A}%;--b:${B}%"></i><span style="--d:${(x / (T + 1)) * 100}%"></span><em>${chu}</em></div></div>`;
   }).join('');
@@ -95,15 +95,15 @@ function veDau() {
   const v = a.troi[x];
   $('so').innerHTML = `<div>${x ? 'Khả năng tới nơi khi ấy' : 'Đi khéo từ bây giờ'}<strong>${phan(v)}</strong>${x ? '' : `dao động từ ${phan(a.khoangV[0])} tới ${phan(a.khoangV[1])}`}</div><div>Nếu không làm gì<strong>${phan(a.W)}</strong></div>`;
   $('viec').innerHTML = !C ? '' : thu.map((c) => { const n = a.ngay.includes(c.id);
-    const l = c.loi === 'daKhep' ? 'Không còn kịp. Bỏ được khỏi đầu.' : c.loi === 'khongDoi' ? 'Làm hay không cũng gần như nhau. Chưa cần nghĩ tới.' : n ? 'Lúc này.' : c.khepMem <= 0 ? 'Ngay sau việc đầu tiên. Để lâu là bắt đầu mất.' : `Chưa vội. Để tới ${quang(c.khepMem) || 'hôm nay'} vẫn chưa mất gì đáng kể.`;
+    const l = c.loi === 'daKhep' ? 'Không còn kịp. Bỏ được khỏi đầu.' : c.loi === 'khongDoi' ? 'Làm hay không cũng gần như nhau. Chưa cần nghĩ tới.' : n ? 'Lúc này.' : c.khepMem <= 0 ? 'Ngay sau việc đầu tiên. Để lâu là bắt đầu mất.' : `Chưa vội. Để ${quang(c.khepMem)} nữa vẫn chưa mất gì đáng kể.`;
     return `<li><b>${h(ten(c.id))}</b>${l}</li>`; }).join('');
 }
 function veSau() {
-  const s = KQ.sau, hoi = s.hoi.filter((c) => ['cua', 'doi'].includes(c.ve)).slice(0, 2);
+  const s = KQ.sau, chinh = s.hoi.filter((c) => ['cua', 'doi'].includes(c.ve)), hoi = [...new Set([chinh.find((c) => c.ve === 'doi'), chinh.find((c) => c.ve === 'cua'), ...chinh])].filter(Boolean).slice(0, 2);
   $('im').innerHTML = hoi.length ? hoi.map((c, i) => { const n = h(ha(ten(c.ma)));
     return `<div class="hoi"><p>${c.ve === 'cua' ? `Có lúc nào không còn bắt đầu “${n}” được nữa không?` : `“${n.charAt(0).toUpperCase() + n.slice(1)}” xong rồi còn phải đợi ai không?`}</p><div class="tra"><button type="button" data-tra="${c.ve}" data-ma="${c.ma}" data-gia="khong">Không</button><label for="tl${i}">${c.ve === 'cua' ? 'Có, sau' : 'Có, chừng'}</label><input type="number" id="tl${i}" min="1" max="${S.so}" inputmode="numeric"><span>${S.dv}</span><button type="button" data-tra="${c.ve}" data-ma="${c.ma}" data-tu="tl${i}">Ghi</button></div></div>`; }).join('') + '<p class="nho">Người ta hay kể việc mà quên kể hạn khép và chỗ phải đợi. Chưa biết thì đó là điều nên hỏi trước tiên.</p>'
     : '<p>Hai điều hay bị bỏ quên nhất, cửa khép và chỗ phải đợi, bạn đã kể đủ cho những việc có ảnh hưởng.</p>';
-  const T10 = (x) => `Nếu có, khả năng tới nơi thêm chừng ${Math.max(0.5, Math.round(x * 20) / 2).toString().replace('.', ',')} phần 10.`, da = new Set();
+  const T10 = (x) => (x >= 0.15 ? 'Nếu có thì đổi được nhiều.' : x >= 0.06 ? 'Nếu có thì đổi được vừa phải.' : 'Nếu có thì đổi được chút ít.'), da = new Set();
   $('mo').innerHTML = s.mo.filter((m) => { const k = m.kieu; if (da.has(k) || da.size > 2) return false; da.add(k); return true; }).map((m) => { const n = h(ha(ten(m.viec ?? m.dk)));
     return `<li><b>${{ duPhong: `Còn ai, còn cách nào khác cho “${n}” không?`, doSom: `Có cách nào biết sớm “${n}” đã ổn chưa?`, rutNgan: `Có cách nào để “${n}” đợi ngắn đi một nửa không?`, thuLai: `“${n}” hỏng thì xin làm lại được không?`, noiCua: `Xin nới hạn cho “${n}” được không?`, tangChac: `Điều gì làm “${n}” chắc hơn?` }[m.kieu]}</b>${T10(m.them)}</li>`; }).join('') || '<li>Mở thêm lối lúc này không thêm được bao nhiêu.</li>';
   $('sai').innerHTML = s.sai.slice(0, 3).map((x) => { const n = h(ha(ten(x.ma)));
@@ -143,6 +143,7 @@ $('form').addEventListener('change', (e) => { const t = e.target; if (t.type !==
   const v = d.viec ??= V('', 0, null, null, null, null), n = Math.max(1, Math.round(S.so / 3));
   if (f === 'tt') { d.tt = x; if (x === 'ngo') d.kiem ??= true; } else if (f === 'mot') d.mot = x; else if (f === 'kiem') d.kiem = x; else if (f === 'kh') v.khep = x === 'so' ? n : x; else if (f === 'do') v.doi = x === 'so' ? n : x === null ? null : 0; else if (f === 'ch') v.chac = x; else if (f === 'la') v.lai = x; doi(true); });
 $('form').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'them') { S.dk.push({ ten: '', tt: 'chua', viec: V('', 1, null, null, null, null) }); doi(true); $(`dk${S.dk.length - 1}ten`).focus(); } else if (b.dataset.bo) { S.dk.splice(+b.dataset.bo, 1); if (!S.dk.length) S.dk.push(TRONG().dk[0]); doi(true); } });
+$('chep').addEventListener('click', async () => { const t = [...document.querySelectorAll('#nam li')].map((x, i) => `${i + 1}. ${x.textContent}`).join('\n'); let ok = true; try { await navigator.clipboard.writeText(t); } catch { ok = false; const r = document.createRange(); r.selectNodeContents($('nam')); const g = getSelection(); g.removeAllRanges(); g.addRange(r); } $('chep').textContent = ok ? 'Đã chép' : 'Đã bôi đen, hãy chép bằng tay'; setTimeout(() => { $('chep').textContent = 'Chép năm câu'; }, 2500); });
 $('xoa').addEventListener('click', () => { try { localStorage.removeItem(KHOA); } catch {} rieng = null; S = structuredClone(MAU[0]); chonMau = 0; veMau(); veForm(); doc(); scrollTo(0, 0); });
 const hop = (x) => x?.S && Array.isArray(x.S.dk) && x.S.dk.length > 0 && x.S.dk.length < 6 && x.S.so >= 2 && x.S.dk.every((d) => ['co', 'ngo', 'chua'].includes(d.tt));
 function mo(c) { let x = c; if (!hop(x)) try { x = JSON.parse(localStorage.getItem(KHOA)); } catch {} if (hop(x)) { S = x.S; chonMau = x.chonMau ?? -1; } veMau(); veForm(); doc(); }
