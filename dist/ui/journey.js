@@ -159,7 +159,7 @@ export function tasks(s,tab='today',d=new Date(),planning={}){
     '<nav class="journey-tabs" aria-label="Trang sổ hành trình">'+Object.entries(journeyTabs).map(([id,label])=>
       button(label,'journey-tab','data-id="'+id+'" aria-pressed="'+(active===id)+'"')).join('')+'</nav>'+toolbar+
     '<div class="journey-page">'+(active==='today'?'':guide)+(active==='today'||active==='habits'?restList(s,d):'')+
-    (active==='roleplay'?groveQuestPanel(s):active==='lon'?composer(s,d,true,'Ví dụ: Viết luận văn 60 giờ trong 20 ngày')+bigPage(s,d):active==='today'?composer(s,d,true)+dayBook(s,d)+
+    (active==='roleplay'?groveQuestPanel(s):active==='lon'?composer(s,d,true,'Ví dụ: Viết luận văn 60 giờ trong 20 ngày',true)+bigPage(s,d):active==='today'?composer(s,d,true)+dayBook(s,d)+
       '<details class="day-shelf day-all" data-shelf="all"'+(dayUI.shelves.all?' open':'')+'><summary>Mọi mục tiêu trong lịch hôm nay</summary>'+
       taskList(s,s.tasks.filter(filters.today),d,'Chưa có mục tiêu nào cần ghi hôm nay.',null,d)+'</details>'+guide:active==='done'?historyList(s,d):active==='journal'?journal(s,d):
       taskList(s,s.tasks.filter(filters[active]),active==='week'?weekDate(week,d):d,

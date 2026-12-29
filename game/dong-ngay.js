@@ -244,7 +244,7 @@ export function planDay(s,d=new Date(),day=today(d),big=board(s,d)){
       const share=shares?.get(t.id)??(running===t.id?{need:STEP,share:0,did:big.byId.get(t.id)?.did??0}:null);
       if(!share||start>=end&&running!==t.id)return;
       const by=itemOf(s,t.id)?.by,rank=itemOf(s,t.id)?.rank?.day===day?itemOf(s,t.id).rank.n:0;
-      jobs.push({id:t.id,index,need:share.need,over:false,guess:false,spent:share.did,from:null,until:null,limit:t.due===day&&by!=null&&by>start?by:null,overdue:false,
+      jobs.push({id:t.id,index,need:share.need,over:false,guess:false,spent:share.did,from:null,until:null,limit:t.due===day&&(by??end)>start?by??end:null,overdue:false,
         rank:running!==t.id?rank:active?-1e9:rank||-.5,priority:Math.min(.5,priorityRank[t.priority]??1),big:share});
       return;
     }
@@ -283,14 +283,17 @@ export function planDay(s,d=new Date(),day=today(d),big=board(s,d)){
   if(rest&&job&&rest[0]<=start)rest=start+job.need+STEP<=rest[1]?[start+job.need,rest[1]]:null;
   const walls=rest?[...fixed,{start:rest[0],end:rest[1]}].sort((a,b)=>a.start-b.start||a.end-b.end):fixed;
   jobs.sort((a,b)=>a.rank-b.rank||b.overdue-a.overdue||a.priority-b.priority||a.index-b.index);
+  const trimmed=new Set();
   let result=arrange(jobs,walls,start,Math.max(start,end));
   // Khoảng trống hôm nay không chứa hết phần của việc lớn thì làm phần vừa chỗ, phần dư tự chia lại từ mai.
   for(let guard=0;guard<24;guard++){
     const tight=[...result.out,...result.late].find(j=>j.big&&j.id!==running&&!j.cut);
     if(!tight)break;
+    tight.whole??=tight.need;
     const less=tight.need>CHUNK?Math.max(CHUNK,Math.floor(tight.need*.8/STEP)*STEP):0;
     if(less&&less<tight.need)tight.need=less;
     else{tight.cut=true;if(result.out.includes(tight))jobs.splice(jobs.indexOf(tight),1);}
+    if(tight.limit!==null)trimmed.add(tight);
     result=arrange(jobs,walls,start,Math.max(start,end));
   }
   const blocks=fixed.map(b=>({...b,kind:'fixed'}));
@@ -299,6 +302,8 @@ export function planDay(s,d=new Date(),day=today(d),big=board(s,d)){
   blocks.sort((a,b)=>a.start-b.start||a.end-b.end);
   const impossible=result.late.map(job=>({id:job.id,need:job.need,limit:job.limit,have:
     freeBefore([...blocks.filter(b=>b.id!==job.id),...(rest?[{start:rest[0],end:rest[1]}]:[])].sort((a,b)=>a.start-b.start),Math.max(start,job.from??0),Math.min(end,job.limit))}));
+  // Tới hạn trong chính ngày này thì phần bị cắt không còn ngày mai nào để dồn sang: phải nói ra.
+  for(const j of trimmed)if(!impossible.some(x=>x.id===j.id)&&(result.placed.has(j.id)?j.need:0)<j.whole)impossible.push({id:j.id,need:j.whole,limit:j.limit,have:result.placed.has(j.id)?j.need:0});
   const free=result.gaps.reduce((n,[a,b])=>n+b-a,0);
   return {day,isToday,now,start,end,big,blocks,past,rest,walls,resting:Boolean(isToday&&rest&&rest[0]<=now&&!active&&!fixed.some(b=>b.start<=now&&b.end>now)),jobs:new Map(jobs.map(j=>[j.id,j])),fixed,order:result.order,
     out:result.out.filter(j=>!impossible.some(row=>row.id===j.id)).map(j=>j.id),impossible,free,gaps:result.gaps,runningFixed,...(runningFixed||jobs.some(j=>j.id===running)?{running,session}:{running:null,session:null}),
@@ -580,7 +585,7 @@ export function applyDay(original,action,d,id,run){
         const over=t.due<day||t.due===day&&itemOf(s,t.id)?.by!=null&&itemOf(s,t.id).by<=minuteOf(d);
         if(move.to&&t.due&&move.to>t.due&&!over&&!(t.due===day&&minuteOf(d)>=dayEnd(s,day)))throw Error(t.title+' có hạn sớm hơn ngày này. Sửa hạn trước khi dời.');
         book();
-        noteSlip(s,t,plannedDay(s,t,day),move.to,day,Boolean(move.item));
+        noteSlip(s,t,plannedDay(s,t,day),move.to,day,move.item||move.slips!==undefined?move.slips??null:undefined);
         put(s,t,move.to);
         const item=s.dongNgay.items[t.id];
         if(move.item)s.dongNgay.items[t.id]={...blank(),...move.item,day:move.to};

@@ -299,7 +299,8 @@ export function journeyAction(s,action,d,id){
     case 'copy':{
       const title=task.title.slice(0,90)+' (bản sao)';
       const next=plan(s,{...task,title,start:'',due:'',weekStart:'',goal:''},day);
-      s.tasks.push({...next,id:id(),created:day,progress:0});
+      const x=task.lon; // bản sao của việc lớn vẫn là việc lớn, bắt đầu lại từ đầu
+      s.tasks.push({...next,id:id(),created:day,progress:0,...(x?{lon:{v:1,since:day,total:x.total,first:x.total,...(x.high>x.total?{high:x.high}:{}),...(x.chip?{chip:x.chip}:{}),...(x.weekly?{weekly:x.weekly}:{}),...(x.steps?{steps:x.steps.map(({t,m})=>({t,m}))}:{})}}:{})});
       return 'Đã tạo bản sao với tiến độ mới.';
     }
     case 'pause':{

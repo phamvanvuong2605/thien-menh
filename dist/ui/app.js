@@ -40,7 +40,7 @@ import {clockLabel} from '../game/doc-viec.js';
 import {checkGuard,daySnapshot,itemOf,planDay,plannedDay,shelves} from '../game/dong-ngay.js';
 import {board} from '../game/khai-nguyen.js';
 import {bigForm,bigUI,formOps,shouldAsk} from './khai-nguyen.js';
-import {LONG_RUN,altIndexes,runLength,dayBook,dayProgress,dayUI,draftMarkup,editForm,editPreview,hudDay,runningClock} from './dong-ngay.js';
+import {LONG_RUN,altIndexes,runLength,dayBook,dayProgress,dayUI,draftMarkup,editForm,editPreview,hudDay,runningClock,typed} from './dong-ngay.js';
 import {inWorldPanel,panelMarkup,placeMarkup} from './world/panels.js';
 
 const main=document.querySelector('#main');
@@ -236,7 +236,7 @@ function drawDraft(field){
   if(field.closest('[data-form="day-edit"]'))box.innerHTML=editPreview(field.value);
   else{
     dayUI.text=field.value;
-    try{box.innerHTML=draftMarkup(state,field.value);}catch{box.innerHTML='';}
+    try{box.innerHTML=draftMarkup(state,typed(field));}catch{box.innerHTML='';}
   }
   field.style.height='auto';
   field.style.height=Math.min(field.scrollHeight+2,220)+'px';
@@ -273,7 +273,7 @@ function moveBack(ids){
   const day=today();
   return {type:'dayMove',moves:ids.map(id=>{
     const t=state.tasks.find(row=>row.id===id),item=itemOf(state,id);
-    return {id,to:item?.day??plannedDay(state,t,day),item:item??undefined};
+    return {id,to:item?.day??plannedDay(state,t,day),item:item??undefined,slips:t.slips??null};
   })};
 }
 async function moveTasks(moves,relief=false){
@@ -502,6 +502,13 @@ function ritualFrame(caption,done){
   if(caption==='Linh khí hội tụ')cue('rite-wind');
   if(caption.startsWith('Luyện Khí'))cue('rite');
 }
+// Esc khép bảng thao tác đang mở trước, chưa đóng cả cuốn sổ.
+document.addEventListener('keydown',event=>{
+  const menu=event.key==='Escape'&&[...document.querySelectorAll('.day-more[open]')].at(-1);
+  if(!menu)return;
+  event.preventDefault();event.stopPropagation();
+  menu.open=false;menu.querySelector('summary').focus();
+},true);
 window.addEventListener('keydown',event=>{
   if(realmRitual&&event.key==='Escape'){event.preventDefault();finishRitual();}
 });
@@ -1048,7 +1055,7 @@ document.addEventListener('click',async event=>{
     case 'kn-way': return changeBig(JSON.parse(button.dataset.ops),true);
     case 'kn-ask-no': bigUI.ask='';return worldDialog.open?drawWorldPanel():render();
     case 'kn-form': {
-      modal(bigForm(state,button.dataset.kind,id,button.dataset.day));
+      modal(bigForm(state,button.dataset.kind,id,button.dataset.day,new Date(),button.dataset.to));
       return dialog.querySelector('input:checked,input,textarea,select')?.focus({preventScroll:true});
     }
     case 'kn-outline': {const field=dialog.querySelector('textarea');field.value=button.dataset.text;button.remove();return field.focus();}
@@ -1088,7 +1095,10 @@ document.addEventListener('click',async event=>{
         return navigate('focus');
       }
       const large=action==='dayStop'&&task?.lon,before=large?spentOn(id)-Math.floor((t?.linked?.id===id?t.elapsed:0)/60000):0;
-      if(await dispatch({type:action,id,guard:guardFor(state,[id])},null,origin)&&large)askAfter(id,before);
+      // Xong cả việc lớn là một chạm nặng: luôn mời hoàn tác ngay tại chỗ.
+      const back=action==='dayDone'&&task?.lon?r=>({message:'Đã xong cả việc '+task.title+'.',action:{type:'undo',id}}):undefined;
+      if(back)bigUI.ask='';
+      if(await dispatch({type:action,id,guard:guardFor(state,[id])},null,origin,back)&&large)askAfter(id,before);
       return;
     }
     case 'story': return openStory();
@@ -1251,14 +1261,14 @@ document.addEventListener('submit',async event=>{
     const values=new FormData(form);
     const id=form.dataset.id;
     if(type==='quick'){
-      const text=String(values.get('title')??'').trim(),alts=altIndexes(text),wide=!!form.querySelector('#day-lines');
+      const written=String(values.get('title')??'').trim(),text=typed(form.querySelector('[data-day-line]')).trim(),alts=altIndexes(text),wide=!!form.querySelector('#day-lines');
       if(!text)return;
       dayUI.text='';
       if(await dispatch({type:'dayAdd',text,alts},null,undefined,r=>({message:r.message,action:{type:'dayForget',ids:r.ids,guard:guardFor(r.state,r.ids)}}))){
         dayUI.alts.clear();
         if(wide)(worldDialog.open?worldDialog:main).querySelector('#day-lines')?.focus({preventScroll:true});
         else main.querySelector('#quick-title')?.focus({preventScroll:true});
-      }else dayUI.text=text;
+      }else dayUI.text=written;
       return;
     }
     if(type==='kn'){

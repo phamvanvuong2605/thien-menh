@@ -25,7 +25,7 @@ function chain(jobs,cum,last){
     const prior=rows.get(row.after);
     let k=Math.min(row.limit,last);
     while(k>0&&cum[Math.min(row.limit,last)+1]-cum[k]<row.work)k--;
-    if(prior.limit===null||prior.limit>k){prior.limit=k;visit(prior,depth+1);}
+    if(prior.limit===null||prior.limit>k){prior.limit=k;delete prior.last;visit(prior,depth+1);}
   };
   for(const row of rows.values())visit(row);
   return [...rows.values()];
@@ -35,32 +35,47 @@ const byLimit=(a,b)=>(a.limit??1e9)-(b.limit??1e9)||(a.priority??1)-(b.priority?
 // Làm hết sức theo hạn gần nhất: ngày xong sớm nhất có thể của từng việc.
 export function soonest(cap,jobs){
   const cum=sums(cap),rows=chain(jobs.map((j,index)=>({...j,index})),cum,cap.length-1).sort(byLimit);
-  const left=new Map(rows.map(r=>[r.id,r.work])),finish={};
+  const left=new Map(rows.map(r=>[r.id,r.work])),finish={},short={};
   for(const r of rows)if(r.work<=0)finish[r.id]=0;
   for(let k=0;k<cap.length;k++){
     let room=cap[k];
+    const got=new Map(); // hạn theo giờ: ngày cuối chỉ dùng được phần trước giờ ấy
     for(let again=true;again&&room>EPS;){
       again=false;
       for(const r of rows){
         const rem=left.get(r.id);
         if(rem<=EPS||r.release>k||r.after&&left.get(r.after)>EPS)continue;
-        const use=Math.min(room,rem);
+        const use=Math.min(room,rem,r.last!=null&&r.limit===k?r.last-(got.get(r.id)??0):Infinity);
+        if(use<=EPS)continue;
+        got.set(r.id,(got.get(r.id)??0)+use);
         left.set(r.id,rem-use);room-=use;again=true;
         if(rem-use<=EPS)finish[r.id]=k;
         break;
       }
     }
+    for(const r of rows)if(r.limit===k)short[r.id]=left.get(r.id);
   }
-  return {finish,left,rows};
+  return {finish,left,rows,short};
 }
-// Hạn nào thiếu bao nhiêu phút. Tính theo hạn: cộng mọi việc phải xong tới hạn ấy, trừ sức làm tới hạn ấy.
+// Hạn nào thiếu bao nhiêu phút: tìm quãng mà việc phải nằm trọn bên trong vượt sức làm bên trong nhiều nhất.
+// soft: việc đã quá hạn hoặc chưa rõ còn bao nhiêu. Vẫn chiếm giờ nhưng không tự nó bị gọi là trễ.
 export function shortage(cap,jobs){
-  const {finish,rows}=soonest(cap,jobs),cum=sums(cap),origin=new Map(jobs.map(j=>[j.id,j.limit??null]));
-  const late=rows.filter(r=>origin.get(r.id)!==null&&(finish[r.id]===undefined||finish[r.id]>origin.get(r.id))).map(r=>r.id);
+  const {finish,rows,short}=soonest(cap,jobs),cum=sums(cap),last=cap.length-1,origin=new Map(jobs.map(j=>[j.id,j.limit??null]));
+  const late=rows.filter(r=>!r.soft&&origin.get(r.id)!==null&&(finish[r.id]===undefined||finish[r.id]>origin.get(r.id))).map(r=>r.id);
   let worst=null;
-  if(late.length)for(const limit of new Set([...origin.values()].filter(v=>v!==null))){
-    const need=jobs.reduce((n,j)=>n+(j.limit!==null&&j.limit!==undefined&&j.limit<=limit?j.work:0),0),have=cum[Math.min(limit,cap.length-1)+1];
-    if(need-have>(worst?.missing??EPS))worst={limit,need,have,missing:need-have};
+  if(late.length){
+    for(const from of new Set([0,...rows.map(r=>r.release)]))for(const limit of new Set(rows.filter(r=>r.limit!==null).map(r=>r.limit))){
+      if(limit<from)continue;
+      const inside=rows.filter(r=>r.limit!==null&&r.limit<=limit&&r.release>=from);
+      if(!inside.some(r=>!r.soft))continue;
+      const need=inside.reduce((n,r)=>n+r.work,0),have=cum[Math.min(limit,last)+1]-cum[Math.min(from,last+1)];
+      if(need-have>(worst?.missing??EPS))worst={from,limit,need,have,missing:need-have};
+    }
+    // Thiếu vì phải chờ việc khác hoặc vì giờ hạn trong ngày: nói theo chính việc trễ.
+    if(!worst){
+      const r=rows.find(r=>late.includes(r.id)),limit=origin.get(r.id),missing=Math.min(r.work,short[r.id]??r.work)||r.work;
+      worst={from:Math.min(r.release,limit),limit,need:r.work,have:r.work-missing,missing};
+    }
   }
   return {finish,late,worst};
 }
@@ -88,6 +103,7 @@ function rhythm(cap,rows){
 
 // jobs: {id, work, safe?, limit|null, release?, after?, priority?, idle?, probe?, weekly?}
 //   work   phần còn lại           safe   phần còn lại cộng chỗ chưa chắc
+//   last   số phút dùng được trong chính ngày hạn, khi hạn có giờ     recent  những ngày đã chạm trong tuần qua (1 là hôm qua)
 //   idle   số ngày từ lần chạm gần nhất (null: chưa chạm)    probe  nên chạm sớm để biết việc lớn cỡ nào
 //   weekly số buổi mỗi tuần muốn giữ cho việc không hạn
 export function spread(cap,jobs){
@@ -95,6 +111,7 @@ export function spread(cap,jobs){
   const rows=chain(jobs.map((j,index)=>({...j,index})),cum,last).sort(byLimit);
   const use=rhythm(cap,rows),left=new Map(rows.map(r=>[r.id,r.work])),days=cap.map(()=>({})),finish={};
   const idle=new Map(rows.map(r=>[r.id,r.idle??null]));
+  const hist=new Map(rows.map(r=>[r.id,(r.recent??[]).map(n=>-n)]));
   let carry=null;
   for(let k=0;k<=last;k++){
     if(!rows.some(r=>left.get(r.id)>EPS))break;
@@ -103,7 +120,7 @@ export function spread(cap,jobs){
     const dated=()=>rows.filter(r=>r.limit!==null&&ready(r));
     let spent=0;
     const give=(r,most)=>{
-      let n=Math.min(most,up(left.get(r.id)),full-spent);
+      let n=Math.min(most,up(left.get(r.id)),full-spent,r.last!=null&&r.limit===k?r.last-(day[r.id]??0):Infinity);
       n=Math.floor(n/STEP+EPS)*STEP;
       if(n<=0)return 0;
       day[r.id]=(day[r.id]??0)+n;spent+=n;
@@ -116,7 +133,8 @@ export function spread(cap,jobs){
       let must=0;
       for(const r of rows)if(r.limit!==null&&r.limit>=k){
         const need=rows.reduce((n,x)=>n+(x.limit!==null&&x.limit<=r.limit?left.get(x.id):0),0);
-        must=Math.max(must,need-(cum[Math.min(r.limit,last)+1]-cum[k+1]));
+        const cut=r.last!=null&&r.limit>k&&r.limit<=last?Math.max(0,cap[r.limit]-r.last):0;
+        must=Math.max(must,need-(cum[Math.min(r.limit,last)+1]-cum[k+1]-cut));
       }
       must=Math.min(full,up(must));
       let quota=state.late.length?full:Math.min(full,up(use[k]*full));
@@ -134,10 +152,7 @@ export function spread(cap,jobs){
         if(quota)carry=0;
       }
       // Phần không hoãn được nữa đi trước, đúng thứ tự hạn. Chỉ phần này mới được chen quá số việc mỗi ngày.
-      for(let guard=0;guard<rows.length&&must-spent>EPS;guard++){
-        const r=dated()[0];
-        if(!r||!give(r,must-spent))break;
-      }
+      for(let guard=0;guard<rows.length&&must-spent>EPS;guard++)if(!dated().some(r=>give(r,must-spent)))break;
       // Chạm sớm một buổi vào việc chưa rõ lớn nhỏ: biết sai sớm thì còn kịp đổi.
       const early=line.find((r,i)=>i>0&&r.probe&&idle.get(r.id)===null&&!day[r.id]);
       if(early&&full>=SESSION+SHORT&&full-spent>=SHORT&&count()<MOST){
@@ -153,9 +168,12 @@ export function spread(cap,jobs){
       }
     }
     // Việc không hạn chỉ dùng phần còn trống, mỗi ngày nhiều nhất một buổi.
-    const quiet=rows.filter(r=>r.limit===null&&ready(r)&&!day[r.id]&&(idle.get(r.id)===null||idle.get(r.id)>=Math.max(1,Math.round(7/(r.weekly||3)))))
-      .sort((a,b)=>(b.idle??1e6)-(a.idle??1e6)||byLimit(a,b))[0];
+    // Đủ số buổi trong bảy ngày thì thôi, và giãn các buổi ra khi có thể.
+    const rested=r=>{const h=hist.get(r.id),n=r.weekly||3;return h.filter(x=>x>k-7).length<n&&(!h.length||k-Math.max(...h)>=Math.floor(7/n));};
+    const quiet=rows.filter(r=>r.limit===null&&ready(r)&&!day[r.id]&&rested(r))
+      .sort((a,b)=>(idle.get(b.id)??1e6)-(idle.get(a.id)??1e6)||byLimit(a,b))[0];
     if(quiet&&full-spent>=SHORT&&count()<MOST)give(quiet,SESSION);
+    for(const id of Object.keys(day))hist.get(id).push(k);
     for(const [id,v] of idle)if(v!==null)idle.set(id,v+1);
   }
   return {days,finish,left,use,late:state.late,worst:state.worst,soonest:state.finish};

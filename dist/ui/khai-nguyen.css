@@ -33,6 +33,11 @@
 .kn-card.late .kn-standing,.kn-card.slow .kn-standing,.kn-card.overdue .kn-standing{color:#ffcf9a}
 .kn-today b{color:#ffd98a}
 .kn-card .row-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.55rem 0 0}
+.kn-card .row-actions{position:relative}
+.kn-card .day-more{position:static}
+.kn-card .day-more>div{left:0;right:auto;width:min(100%,25rem);grid-template-columns:repeat(2,minmax(0,1fr))}
+.kn-strip button.done .kn-bar i{opacity:.45}
+.kn-strip button.done em{color:#a9d3a0}
 .kn-card .row-actions>button{margin:0;min-height:42px;padding:.4rem .8rem;font-size:.9rem}
 .kn-parts{margin:.35rem 0;font-size:.92rem}
 .kn-parts summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:#e1c58d}
