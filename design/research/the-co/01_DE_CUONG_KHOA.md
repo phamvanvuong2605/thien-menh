@@ -47,3 +47,9 @@ G7 là phép thử khó nhất và là chỗ các công trình trước đều c
 3. Dữ liệu quan sát không cho phép nói "nhờ hành động ấy mà". Chỉ nói "trong nhóm ấy, nhiều người hơn đã".
 4. Kết quả trái ý được ghi cùng cỡ chữ với kết quả thuận ý.
 5. Tư tưởng cổ dùng để đặt câu hỏi và đặt tên, không dùng làm bằng chứng.
+
+## 5. Sai khác so với đề cương (chỉ thêm, ghi theo thứ tự thời gian)
+
+1. **Loại môn CCC và GGG khỏi G2, G3** (trước khi xem kết quả G2/G3). GGG có trọng số bài bằng 0. CCC không theo luật "dưới 40 điểm quá trình thì trượt" mà 5 môn còn lại theo gần như tuyệt đối, và không có khóa 2013 để dựng.
+2. **G3 bản 1 đã chấm** (dựng 2013, chấm 2014): chênh lệch AUC trong nhóm nguy cơ có trung vị +0,033, vượt 0,02 ở 11/15 mốc, nhưng **−0,072 ở ngày 98**. Bản 1 giữ nguyên trong hồ sơ, tính là *không ổn định*.
+3. **G3 bản 2, khóa trước khi chạy.** Nghi vấn: các cột lịch (ngày tới hạn kế, trọng số kế, số bài còn lại) đóng vai căn cước của khóa. Bản 2 chỉ giữ đại lượng rút ra từ *luật* cho từng người: điểm trung bình cần có ở phần còn lại, phần đã mất, phần đã được. Vì khóa 2014 đã nhìn rồi, bản 2 chấm theo phép chia mới: bỏ hẳn từng môn, dựng trên 4 môn kia, chấm trên môn chưa từng thấy. Ngưỡng giữ nguyên 0,02. Kèm một luật không cần học: *mức vẫn làm được trừ mức cần có*.
