@@ -18,6 +18,7 @@ const steps=[
   {id:'dist',name:'dist khớp nguồn',args:['tools/check-build.js'],quick:true,hint:'Chạy npm run build rồi commit dist cùng nguồn.'},
   {id:'phuc-hoi',name:'Phục hồi dữ liệu trong trình duyệt',args:['tools/review-recovery.mjs'],browser:true,quick:true},
   {id:'nhieu-tab',name:'Nhiều tab, qua ngày, giới hạn nhập',args:['tools/review-tabs.mjs'],browser:true,quick:true},
+  {id:'kho',name:'Kho bản lưu: hủy giao dịch, nhiều cửa sổ, giết trình duyệt',args:['tools/review-kho.mjs'],browser:true,quick:true},
   {id:'mo-lai',name:'Đóng mở trình duyệt giữa phiên',args:['tools/review-restart.mjs'],browser:true},
   {id:'khoi',name:'Smoke các màn hình chính',args:['tools/browser-smoke.mjs'],browser:true},
   {id:'tuan',name:'Bảy ngày mô phỏng, máy tính',args:['tools/review-week.mjs','1366','768'],browser:true},

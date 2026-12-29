@@ -3,7 +3,7 @@
 import {readFile} from 'node:fs/promises';
 import {apply,fresh} from '../game/engine.js';
 import {decode} from '../game/storage.js';
-import {launch,report,site,until} from './trinh-duyet.mjs';
+import {cell,cells,launch,poke,report,site,until} from './trinh-duyet.mjs';
 
 const MAIN='thien-menh.save',DAY='thien-menh.dau-ngay',PREVIOUS=MAIN+'.previous',OLDER=PREVIOUS+'.2',DAMAGED=MAIN+'.hong';
 const {url,close}=await site(process.argv[2]);
@@ -20,25 +20,27 @@ const mine=profile('Mây',5,'2026-12-26T21:00:00+07:00');
 const other=profile('Lá',2,'2026-12-20T08:00:00+07:00');
 const third=profile('Suối',3,'2026-12-21T08:00:00+07:00');
 
-async function open(entries={},size={width:1366,height:768}){
+async function open(entries={},size={width:1366,height:768},room=0){
   const context=await browser.newContext({viewport:size,locale:'vi-VN',timezoneId:'Asia/Ho_Chi_Minh',acceptDownloads:true});
   const page=await context.newPage();
   page.setDefaultTimeout(15000);
   page.on('pageerror',error=>errors.push(error.message));
+  if(room)await quota(page,room);
   await page.goto(url);
   await page.waitForSelector('[data-form=create]');
   await seed(page,entries);
   return page;
 }
 async function seed(page,entries){
-  await page.evaluate(entries=>{for(const [k,v] of Object.entries(entries))localStorage.setItem(k,v);},entries);
+  if(Object.keys(entries).length)await poke(page,entries);
   await page.reload();
   await page.waitForSelector('main > *');
 }
-const get=(page,key)=>page.evaluate(key=>localStorage.getItem(key),key);
+const get=cell;
 const count=raw=>{try{return decode(raw).tasks.length;}catch{return null;}};
 const saved=(page,n)=>until(async()=>count(await get(page,MAIN)),value=>value===n);
-const all=page=>page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
+const all=async page=>JSON.stringify(Object.entries(await cells(page)).sort());
+const quota=async(page,quotaSize)=>(await page.context().newCDPSession(page)).send('Storage.overrideQuotaForOrigin',{origin:new URL(url).origin,quotaSize});
 const settings=async page=>{
   await page.locator('[data-action=nav][data-target=settings]').first().click();
   await page.waitForSelector('[data-action=export]');
@@ -88,7 +90,7 @@ const cases={
     await pick(p,other);
     await confirm(p);
     ok('nhập xong tệp đã chọn',await saved(p,2)===2);
-    const kept=await p.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),[DAY,PREVIOUS,OLDER]);
+    const kept=await Promise.all([DAY,PREVIOUS,OLDER].map(k=>get(p,k)));
     ok('bản 5 việc vẫn còn đọc được',kept.some(raw=>count(raw)===5||count(raw?.slice(10)??null)===5),kept.map(raw=>raw?.slice(0,30)));
     await settings(p);
     const rows=await older(p);
@@ -182,21 +184,10 @@ const cases={
     await p.context().close();
   },
   async 'bộ nhớ trình duyệt đầy thật'(){
-    const p=await open();
-    // Bản đang dùng lớn hơn chỗ trống: không thể vừa cất nó vừa nhập bản mới.
-    const big=JSON.stringify({...JSON.parse(mine)});
-    const pad=await p.evaluate(([key,raw])=>{
-      localStorage.clear();
-      localStorage.setItem(key,raw);
-      let bytes=0;
-      for(const chunk of [262144,8192,512,64])for(;;){
-        try{localStorage.setItem('thu.dem.'+bytes,'x'.repeat(chunk));bytes+=chunk;}
-        catch(error){if(error.name!=='QuotaExceededError')throw error;break;}
-      }
-      return bytes;
-    },[MAIN,big]);
-    await p.reload();
-    await p.waitForSelector('main > *');
+    // Hạn mức do chính Chromium áp. Bản đang dùng lớn hơn chỗ trống: không thể vừa cất nó vừa nhập bản mới.
+    const big=JSON.stringify({...JSON.parse(mine),thu:'x'.repeat(150000)}),pad=270000;
+    const p=await open({[MAIN]:big},undefined,700000);
+    await quota(p,pad);
     const before=await all(p);
     await pick(p,other);
     await confirm(p);
@@ -223,7 +214,7 @@ const cases={
     await saved(p,3);
     await p.waitForSelector('#dialog:not([open])',{state:'attached'});
     // Sang ngày: bản đầu ngày được thay bằng bản đang dùng.
-    await p.evaluate(key=>localStorage.setItem(key,'2026-12-01'+localStorage.getItem(key).slice(10)),DAY);
+    await poke(p,{[DAY]:'2026-12-01'+(await get(p,DAY)).slice(10)});
     await write(p,'Việc thật trên bản mới');
     await settings(p);
     await (await older(p)).filter({hasText:'Mây'}).locator('[data-action=recover]').click();
@@ -236,26 +227,61 @@ const cases={
       return until(async()=>decode(await get(p,MAIN)).muted===muted);
     };
     ok('tắt được âm thanh',await toggle(true));
-    const fill=()=>p.evaluate(()=>{
-      for(const chunk of [262144,8192,512,64,8,1])for(;;){
-        try{localStorage.setItem('thu.dem.'+(window.lap=(window.lap??0)+1),'x'.repeat(chunk));}
-        catch(error){if(error.name!=='QuotaExceededError')throw error;break;}
-      }
-      // Tên khóa cũng tốn chỗ, nên phần lẻ cuối cùng phải nối dài một khóa sẵn có.
-      const last=Object.keys(localStorage).find(key=>key.startsWith('thu.dem.'));
-      for(;;)try{localStorage.setItem(last,localStorage.getItem(last)+'x');}catch{break;}
-    });
-    await fill();
-    ok('bật lại được khi bộ nhớ đầy',await toggle(false));
+    ok('bật lại được',await toggle(false));
     ok('bản chính về đúng từng chữ',await get(p,MAIN)===loud);
-    // Ô vừa nhường để lại chỗ trống: lấp nốt, để không còn chỗ cất thêm một bản.
-    await fill();
+    // Không còn chỗ để cất thêm một bản. Cảnh bật tắt khi đầy sẵn nằm ở tests/kho-luu.test.js, vì Chromium không cho đo từng chữ.
+    await quota(p,1);
     await pick(p,other);
     await confirm(p);
     await until(async()=>count(await get(p,MAIN))===2||await p.locator('[data-needs-export]').isVisible());
     const held=JSON.parse(await all(p)).filter(([key,value])=>key.startsWith('thien-menh.')&&value.includes('"name":"Mây"')).map(([key])=>key);
-    ok('tiến trình Mây vẫn còn trong trình duyệt',held.length>0,JSON.parse(await all(p)).map(([key,value])=>key+':'+value.length).filter(x=>!x.startsWith('thu')));
+    ok('tiến trình Mây vẫn còn trong trình duyệt',held.length>0,JSON.parse(await all(p)).map(([key,value])=>key+':'+value.length));
     await p.context().close();
+  },
+  async 'mở lần đầu trên dữ liệu của bản trò chơi cũ'(){
+    const context=await browser.newContext({viewport:{width:1366,height:768},locale:'vi-VN',timezoneId:'Asia/Ho_Chi_Minh'}),p=await context.newPage();
+    p.on('pageerror',error=>errors.push(error.message));
+    const old={[MAIN]:mine,[DAY]:'2026-12-26'+other,[PREVIOUS]:third,[DAMAGED]:'2026-01-01{cũ hơn'};
+    await context.route('**/gieo.html',r=>r.fulfill({contentType:'text/html',body:'<p>'}));
+    await p.goto(url+'gieo.html');
+    await p.evaluate(old=>{for(const [k,v] of Object.entries(old))localStorage.setItem(k,v);},old);
+    await p.goto(url);await p.waitForSelector('#quick-title',{state:'attached'});
+    ok('mọi ô được chép sang đúng từng chữ',JSON.stringify(Object.entries(await cells(p)).sort())===JSON.stringify(Object.entries(old).sort()));
+    await write(p,'Việc sau khi chuyển');
+    const still=()=>p.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),Object.keys(old));
+    ok('ô cũ không bị sửa',JSON.stringify(await still())===JSON.stringify(Object.values(old)));
+    // Một cửa sổ chạy bản cũ ghi tiếp vào chỗ cũ.
+    const late=JSON.stringify(apply(decode(mine),{type:'dayAdd',text:'Ghi ở bản cũ'},new Date('2026-12-27T08:00:00+07:00')).state);
+    const q=await context.newPage();await q.goto(url+'gieo.html');
+    await q.evaluate(([k,v])=>localStorage.setItem(k,v),[MAIN,late]);
+    const box=p.locator('#backup-alert');
+    await until(()=>box.isVisible());
+    ok('phần ghi ở bản cũ được cất riêng và báo rõ',/bản trò chơi cũ/.test(await box.innerText())&&Object.values(await cells(p)).includes(late)&&count(await get(p,MAIN))===6,await box.innerText());
+    await box.locator('[data-action=vault-seen]').click();
+    ok('đã rõ thì thôi nhắc',!await box.isVisible());
+    await p.reload();await p.waitForSelector('#quick-title',{state:'attached'});
+    ok('tải lại không nhắc và không cất thêm lần nữa',!await box.isVisible()&&count(await get(p,MAIN))===6);
+    await context.close();
+  },
+  async 'không mở được kho: xem, xuất, không ghi, mở lại được'(){
+    for(const [w,h] of [[1366,768],[390,844]]){
+      const p=await open({[MAIN]:mine},{width:w,height:h}),before=await all(p);
+      await p.evaluate(([k,v])=>localStorage.setItem(k,v),[MAIN,mine]);
+      await p.addInitScript(()=>{if(!sessionStorage.mo){const real=IDBFactory.prototype.open;IDBFactory.prototype.open=function(name,...rest){if(rest.length)throw new DOMException('khóa','UnknownError');return real.call(this,name);};}});
+      await p.reload();const box=p.locator('#backup-alert');await until(()=>box.isVisible());
+      ok('nói rõ và vừa màn hình '+w,/chưa mở được kho lưu/.test(await box.innerText())&&await fits(p),await box.innerText());
+      await shot(p,'kho-dong-'+w);
+      const input=p.locator('#quick-title');await input.evaluate(el=>{const d=el.closest('details');if(d)d.open=true;});
+      await input.fill('Việc chưa lưu');await input.press('Enter');
+      await until(()=>p.locator('#toast').innerText(),t=>/Chưa có gì được ghi/.test(t));
+      ok('từ chối ghi, chữ còn trong ô, kho không đổi '+w,await input.inputValue()==='Việc chưa lưu'&&await all(p)===before,await p.locator('#toast').innerText());
+      const [file]=await Promise.all([p.waitForEvent('download'),box.locator('[data-action=export]').click()]);
+      ok('xuất được '+w,count(await readFile(await file.path(),'utf8'))===5);
+      await p.evaluate(()=>{sessionStorage.mo='1';});await box.locator('[data-action=vault-retry]').click();
+      await p.waitForSelector('#quick-title',{state:'attached'});await until(()=>box.isVisible(),v=>!v);
+      ok('thử lại thì dùng tiếp được '+w,!await box.isVisible()&&count(await get(p,MAIN))===5);
+      await p.context().close();
+    }
   },
   async 'hai nhánh chỉ khác giờ nghỉ, nhật ký giống hệt'(){
     // Giờ nghỉ không ghi nhật ký, nên hai bản này có cùng dòng nhật ký cuối.
@@ -280,7 +306,7 @@ const cases={
     const q=await p.context().newPage();
     await q.goto(url);
     await q.waitForSelector('#quick-title',{state:'attached'});
-    await q.evaluate(key=>localStorage.setItem(key,'{hỏng'),MAIN);
+    await poke(q,{[MAIN]:'{hỏng'});
     await p.waitForSelector('.recovery');
     ok('tab đang mở đưa ra bản còn trong tay',/Bản đang mở trong tab này/.test(await p.locator('main').innerText()));
     await p.locator('[data-action=recover][data-id=memory]').click();

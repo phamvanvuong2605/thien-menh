@@ -15,7 +15,7 @@
 | Trang bị | Chín món, năm ô, vũ khí nhanh hoặc nặng, giày, y phục và Tĩnh Vân Ngọc. Lò rèn, sạp và Khu tu luyện nối với vật phẩm thật. |
 | Tu đạo | Phân biệt EXP, tu vi và linh lực. Ba công pháp, ba võ học có độ thuần thục và ba nghi thức Khai Mạch sau Ngộ Linh. Sổ hành trình ghi mốc. |
 | Đường tu | Kiếm, Pháp, Thể có nguồn lĩnh ngộ, một đạo chủ tu, võ học và trang bị tương thích. Vấn Đạo có xem trước và lượt thử cùng chỉ số mượn. Kiếm đạo có thanh riêng, năm võ học, Kiếm Thế và truyền thừa. |
-| Dữ liệu | Bản lưu 0.3.9 đọc trực tiếp, có bản sao trước lần lĩnh ngộ đạo đầu tiên. Bậc Luyện Khí đã hiện trong 0.3.8 được ghi lại trước khi áp dụng cách đột phá mới. Mọi lần ghi đi qua một cửa khóa IndexedDB chỉ chứa dấu vân, để hai cửa sổ không ghi đè nhau. |
+| Dữ liệu | Bản lưu 0.3.9 đọc trực tiếp, có bản sao trước lần lĩnh ngộ đạo đầu tiên. Bậc Luyện Khí đã hiện trong 0.3.8 được ghi lại trước khi áp dụng cách đột phá mới. Từ 29/12/2026 bản lưu chính nằm trong IndexedDB, chỉ ghi qua `game/kho-luu.js`; các ô `localStorage` cũ giữ nguyên để quay lại. |
 
 ## Việc còn theo dõi
 

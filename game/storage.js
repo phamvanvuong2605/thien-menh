@@ -20,6 +20,7 @@ export const DAY_BACKUP='thien-menh.dau-ngay';
 const BACKUP_NOTE='thien-menh.du-phong';
 // Mỗi trình duyệt đặt một tên cho lỗi hết chỗ.
 export const isFull=error=>['QuotaExceededError','NS_ERROR_DOM_QUOTA_REACHED'].includes(error?.name)||[22,1014].includes(error?.code);
+export const isSaveKey=key=>key===SAVE_KEY||key.startsWith(SAVE_KEY+'.')||key===DAY_BACKUP||key===BACKUP_NOTE;
 const PREVIOUS=SAVE_KEY+'.previous';
 // Chỗ cho những tiến trình tách riêng. Ô đầu là bản ngay trước lần nhập gần nhất.
 const SPARES=[PREVIOUS,PREVIOUS+'.2',PREVIOUS+'.3',PREVIOUS+'.4'];
@@ -296,7 +297,7 @@ export function retryBackup(storage){
 export const morning=storage=>storage.getItem(DAY_BACKUP)?.slice(10)??null;
 // "Đọc được" là đúng cấu trúc; "dùng được" là có nhân vật. Chỉ bản dùng được mới đáng giữ và mới được thế chỗ bản khác.
 const readable=raw=>{try{return raw===null?null:decode(raw);}catch{return null;}};
-const usable=raw=>!!readable(raw)?.profile;
+export const usable=raw=>!!readable(raw)?.profile;
 // Dấu vân 53 bit kèm độ dài: đủ để nhận ra đúng một nội dung, không dùng để chống giả mạo.
 export function mark(text){
   let a=0xdeadbeef,b=0x41c6ce57;
@@ -357,6 +358,12 @@ function shelve(storage,raw){
   if(!key)return false;
   put(storage,key,raw,raw);
   return true;
+}
+// Tiến trình do bản trò chơi cũ ghi thêm ở nơi khác: đã có trong bản chính thì thôi, chưa thì cất vào một ô. Không còn ô nào thì trả về sai.
+export function keepAside(storage,raw){
+  const main=storage.getItem(SAVE_KEY);
+  if(!usable(raw)||main!==null&&(main===raw||holds(lineage(storage),main,raw)))return true;
+  return shelve(storage,raw);
 }
 export const untouched=storage=>storage.getItem(IMPORTED)!==null&&storage.getItem(IMPORTED)===mark(storage.getItem(SAVE_KEY)??'');
 // Trước khi nhập: bản đang dùng vào PREVIOUS, bản ở đó dời sang ô còn chỗ.

@@ -129,7 +129,7 @@ test('G-06 lỗi 3: ghi từ một bản gốc đã cũ bị từ chối, không
 
 test('Mọi lần ghi của giao diện đều nêu bản gốc nó đã đọc',async()=>{
   const code=await readFile(new URL('../ui/app.js',import.meta.url),'utf8');
-  const calls=code.match(/(?<![.\w])write\(localStorage[^\n]*/g);
+  const calls=code.match(/(?<![.\w])write\((?!\))[^\n]*/g);
   assert.ok(calls.length>=4);
   for(const call of calls)assert.match(call,/\{from:/,call);
 });

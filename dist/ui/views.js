@@ -26,6 +26,20 @@ const whyNoBackup=trouble=>trouble.reason==='full'?'Bộ nhớ trình duyệt đ
 const lastBackup=day=>day?'Bản gần nhất còn giữ là của ngày '+dayText(day)+'.':'Hiện không còn bản dự phòng nào trên trình duyệt này.';
 export const backupAlert=(trouble,day)=>'<p><strong>Không giữ được bản dự phòng ngày '+dayText(trouble.day)+'.</strong> '+whyNoBackup(trouble)+'. '+lastBackup(day)+
   ' Việc bạn vừa ghi vẫn được lưu. Hãy xuất một bản ra tệp cho chắc.</p><div class="row-actions">'+button('Xuất bản sao','export','class="primary"')+button('Để sau','backup-seen')+'</div>';
+// Chuyện của chính kho lưu. "closed", "full", "old": không dùng được kho, chỉ xem và xuất được. Các loại còn lại chỉ báo một lần.
+const vaultNews={
+  closed:()=>['Trình duyệt chưa mở được kho lưu.','Bạn xem và xuất được tiến trình, nhưng chưa ghi thêm được gì. Hãy đóng bớt cửa sổ Thiên Mệnh rồi thử lại.'],
+  full:()=>['Máy đã hết chỗ nên chưa chuyển được bản lưu sang kho mới.','Tiến trình cũ còn nguyên, xem và xuất được, nhưng chưa ghi thêm được gì. Hãy dọn bớt ổ đĩa rồi thử lại.'],
+  old:since=>['Trình duyệt chưa mở được kho lưu.','Đang hiện bản cũ'+(since?' ngày '+dayText(since):'')+'. Tiến trình mới hơn vẫn nằm trong kho và chưa ghi thêm được gì. Hãy đóng bớt cửa sổ Thiên Mệnh rồi thử lại.'],
+  lost:since=>['Kho lưu của trình duyệt đã bị xóa.','Đang dùng phần còn lại từ lúc chuyển kho'+(since?' ngày '+dayText(since):'')+'. Nếu bạn có tệp xuất mới hơn, hãy nhập tệp ấy.'],
+  aside:()=>['Một cửa sổ chạy bản trò chơi cũ vừa ghi tiến trình riêng.','Phần ấy đã được cất trong Cài đặt. Hãy đóng cửa sổ cũ để không tách thành hai tiến trình.'],
+  crowded:()=>['Một cửa sổ chạy bản trò chơi cũ vừa ghi tiến trình riêng.','Các chỗ cất bản cũ đều đã đầy nên phần ấy chưa được đưa vào đây. Hãy xuất nó ra tệp từ cửa sổ cũ, rồi đóng cửa sổ ấy.']};
+export function vaultAlert(kind,since,playing){
+  if(!kind)return '';
+  const [title,text]=vaultNews[kind](since),shut=['closed','full','old'].includes(kind);
+  return '<p><strong>'+title+'</strong> '+text+'</p><div class="row-actions">'+(shut?button('Thử lại','vault-retry','class="primary"'):kind==='lost'?button('Nhập bản sao từ tệp','import','class="primary"'):'')+
+    (shut&&playing?button('Xuất bản sao','export'):'')+(shut?'':button('Đã rõ','vault-seen'))+'</div>';
+}
 function backupState(safety){
   if(!safety)return '';
   if(safety.trouble)return '<div class="backup-state bad"><p><strong>Bản dự phòng đang không được giữ.</strong> '+whyNoBackup(safety.trouble)+' từ ngày '+dayText(safety.trouble.day)+'. '+lastBackup(safety.day)+' Xuất một bản ra tệp, rồi thử giữ lại.</p>'+button('Thử giữ lại','backup-retry')+'</div>';

@@ -27,7 +27,7 @@ import {profileSelection} from './profile.js';
 import {climate} from './world/climate.js';
 import {apply,fresh} from '../game/engine.js';
 import {LEGACY_BACKUP,PRE_COMBAT_BACKUP,PRE_DAO_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_EXPLORATION_BACKUP,PRE_GROVE_BACKUP,PRE_PATHS_BACKUP,PRE_PLANS_BACKUP,backupDay,backupTrouble,copies,damaged,decode,describe,dropCopy,dropDamaged,isFull,morning,previous,read,restore,retryBackup,SAVE_KEY,seenBackupTrouble,untouched,write} from '../game/storage.js';
-import {backupAlert,characterPanel,describeCopy,recovery,esc,renderView,shell,taskForm,views,welcome} from './views.js';
+import {backupAlert,vaultAlert,characterPanel,describeCopy,recovery,esc,renderView,shell,taskForm,views,welcome} from './views.js';
 import {configureAudio,cue} from './audio.js';
 import {PREF_KEY,normalizePrefs,readPrefs} from './preferences.js';
 import {actionEffects,animateMeters,applyGraphics,chestContent,evolutionNotice,progressionChanges,rewardReceipt,rewardChanges,rewardEffects,setWorldTime,watchMotion} from './effects.js';
@@ -36,7 +36,7 @@ import {createVillage,readPosition} from './world/scene.js';
 import {chapterReader,congPhapPage,kyNgoReveal,ngamDenClosing,ngamDenPanel,storyIndex,tangKinhCac} from './tu-hanh.js';
 import {lampCount,lampsShown,litOn,slotOf} from '../game/tu-hanh.js';
 import {CHAPTERS} from '../game/tu-hanh.js';
-import {saveGate} from '../game/khoa-luu.js';
+import {saveVault} from '../game/kho-luu.js';
 import {clockLabel} from '../game/doc-viec.js';
 import {checkGuard,daySnapshot,itemOf,leftToday,planDay,plannedDay,shelves} from '../game/dong-ngay.js';
 import {LONG_RUN,altIndexes,runLength,dayBook,dayProgress,dayUI,diaryForm,draftMarkup,editForm,editPreview,hudDay,runningClock} from './dong-ngay.js';
@@ -62,12 +62,15 @@ const groveSession=()=>pathTrial??state.groveBattle;
 let state=fresh(), screen='home', failed=false, localDay=today(), toastTimeout, ticking=false, clockDirty=false;
 let prefs=readPrefs(localStorage), animationScreen='', lastHour=-1, chestTimer;
 const sound=(gesture=false)=>configureAudio({...prefs,...climate(prefs),muted:state.muted,cultivating:cultivating()},gesture);
-const atomically=saveGate({storage:localStorage,locks:()=>navigator.locks,idb:window.indexedDB});
+// Bản lưu nằm trong IndexedDB. "kho" đọc được ngay lần ghi gần nhất; mọi thay đổi đi qua kho.write và chỉ xong khi giao dịch khép lại.
+// localStorage chỉ còn giữ thiết lập hiển thị, chỗ đứng của nhân vật và nguyên các ô của bản trò chơi cũ.
+const kho=saveVault({idb:window.indexedDB,source:localStorage,channel:window.BroadcastChannel?new window.BroadcastChannel(SAVE_KEY):null,changed:()=>sync({})});
+await kho.ready();
 const errorMessage=error=>isFull(error)?'Bộ nhớ trình duyệt đã đầy. Hãy xuất bản sao để giữ tiến trình'+(localCopies().some(c=>c.id!=='memory')?', rồi vào Cài đặt bỏ bớt một bản cũ.':'.'):error.message;
 // Bản chính hỏng giữa chừng mà tab còn giữ trạng thái cuối đọc được thì đó cũng là một bản cứu được.
 function localCopies(){
   let list=[];
-  try{list=copies(localStorage);}catch{}
+  try{list=copies(kho);}catch{}
   const open=failed&&state.profile?JSON.stringify(state):null;
   return open?[{id:'memory',raw:open,...describe(open)},...list.filter(c=>c.raw!==open)]:list;
 }
@@ -79,7 +82,7 @@ function askRestore(raw,from){
   if(!next.name)throw Error('Tệp này chưa có nhân vật nào nên không có gì để khôi phục. Tiến trình hiện tại chưa thay đổi.');
   const now=!failed&&state.profile?describe(JSON.stringify(state)):null;
   picker.pendingBackup=raw;
-  modal('<h2>Khôi phục tiến trình</h2><p>'+from+': '+describeCopy(next)+'.</p>'+(now?'<p>Bản đang dùng: '+describeCopy(now)+'. '+(untouched(localStorage)?'Bản này vừa được nhập và chưa có thay đổi.':'Bản này được giữ lại trong Cài đặt.')+'</p>':'')+
+  modal('<h2>Khôi phục tiến trình</h2><p>'+from+': '+describeCopy(next)+'.</p>'+(now?'<p>Bản đang dùng: '+describeCopy(now)+'. '+(untouched(kho)?'Bản này vừa được nhập và chưa có thay đổi.':'Bản này được giữ lại trong Cài đặt.')+'</p>':'')+
     '<form data-form="restore"><div class="row-actions"><button class="primary">Xác nhận khôi phục</button><button type="button" data-action="raw" data-needs-export hidden>Tải dữ liệu hiện tại</button><button type="button" data-action="close">Hủy</button></div></form>');
 }
 // Bản dự phòng không giữ được thì báo ở mọi màn và đứng yên tới khi người chơi đã thấy; không chỉ là một dòng thoáng qua.
@@ -87,11 +90,12 @@ let alertShown='';
 function showBackupAlert(){
   const box=document.querySelector('#backup-alert');
   let trouble=null;
-  try{trouble=state.profile&&!failed?backupTrouble(localStorage):null;}catch{}
-  const text=trouble&&!trouble.seen?backupAlert(trouble,backupDay(localStorage)):'';
+  try{trouble=state.profile&&!failed?backupTrouble(kho):null;}catch{}
+  const text=vaultAlert(kho.trouble||kho.notice,kho.since,!!state.profile)||(trouble&&!trouble.seen?backupAlert(trouble,backupDay(kho)):'');
   if(text===alertShown)return;
   alertShown=text;box.hidden=!text;box.innerHTML=text;
 }
+const markBackupSeen=()=>void kho.write(seenBackupTrouble).then(showBackupAlert,()=>{});
 function notify(message) {
   if (!message) return;
   toast.textContent=message;
@@ -148,9 +152,9 @@ function render() {
     'exploration-backup':PRE_EXPLORATION_BACKUP,'combat-backup':PRE_COMBAT_BACKUP,'destiny-backup':PRE_DESTINY_BACKUP,
     'equipment-backup':PRE_EQUIPMENT_BACKUP,'dao-backup':PRE_DAO_BACKUP,'paths-backup':PRE_PATHS_BACKUP
   };
-  const backups=screen==='settings'?Object.entries(backupKeys).filter(([,key])=>localStorage.getItem(key)!==null).map(([action])=>action):undefined;
+  const backups=screen==='settings'?Object.entries(backupKeys).filter(([,key])=>kho.getItem(key)!==null).map(([action])=>action):undefined;
   main.innerHTML=failed?recovery(localCopies()):state.profile?renderView(screen,state,{prefs,journeyTab,focusUI,planning,bagFilters,pathTrial,backups,
-    safety:screen==='settings'?{day:backupDay(localStorage),trouble:backupTrouble(localStorage),copies:localCopies(),damaged:damaged(localStorage)!==null}:undefined}):welcome(localCopies());
+    safety:screen==='settings'?{day:backupDay(kho),trouble:backupTrouble(kho),copies:localCopies(),damaged:damaged(kho)!==null}:undefined}):welcome(localCopies());
   setWorldTime(new Date(),prefs);
   if(realmRitual&&(view!=='home'||failed||state.realm?.at!==realmRitual.at))realmRitual=null;
   if (view==='home'&&!failed) {
@@ -177,7 +181,7 @@ function render() {
 }
 function sync(event) {
   try {
-    const next=read(localStorage);
+    const next=read(kho);
     if(event&&state.timer?.id===next.timer?.id&&next.timer&&focusRunning(state.timer)&&focusRunning(next.timer)&&
       state.timer.owner===next.timer.owner&&state.timer.duration===next.timer.duration&&next.timer.at!==state.timer.at&&
       JSON.stringify({...state,timer:null})===JSON.stringify({...next,timer:null})){
@@ -289,8 +293,8 @@ function updateClock() {
 }
 async function dispatch(action,next,origin,undo) {
   try {
-    const result=await atomically(()=>{
-      const original=read(localStorage);
+    const result=await kho.write(luu=>{
+      const original=read(luu);
       const now=new Date();
       if(action.thread){
         const row=focusThreads(original,now).find(r=>r.task.id===action.id);
@@ -299,7 +303,7 @@ async function dispatch(action,next,origin,undo) {
       }
       checkGuard(original,action.guard);
       const result=apply(original,{...action,client:focusUI.client},now);
-      if (result.state!==original) write(localStorage,result.state,{from:original});
+      if (result.state!==original) write(luu,result.state,{from:original});
       const task=original.tasks.find(t=>t.id===action.id);
       const important=task&&(task.priority==='Cao'||task.difficulty>=3)&&!current(original,task)&&current(result.state,task);
       return {...result,reward:rewardChanges(original,result.state),evolution:progressionChanges(original,result.state),important};
@@ -405,14 +409,17 @@ function mountGroveView(){
   const setup=groveSetup(state,trial),{practice}=setup;
   const leaveTo=practice?'map':origin?'explore':'home';
   groveId=id;
-  const record=action=>atomically(()=>{
-    const saved=read(localStorage);
+  const record=async action=>{
+    const result=await kho.write(luu=>{
+    const saved=read(luu);
     if(saved.groveBattle?.id!==id)throw Error('Phiên chiến đấu đã thay đổi. Hãy vào rừng lại từ cổng làng.');
     const result=apply(saved,{...action,id});
-    if(result.state!==saved)write(localStorage,result.state,{from:saved});
+    if(result.state!==saved)write(luu,result.state,{from:saved});
+    return result;
+    });
     state=result.state;
     return result;
-  });
+  };
   const persistence=trial?{}:{
     onSpend:async skill=>character((await record({type:'groveSpend',skill})).state).spirit,
     onDefeat:async enemy=>(await record({type:'groveDefeat',enemy})).message,
@@ -895,14 +902,14 @@ document.addEventListener('click',async event=>{
       return;
     }
     case 'destinyUse': return screen!=='grove'&&dispatch({type:action,id});
-    case 'destiny-backup': return download(localStorage.getItem(PRE_DESTINY_BACKUP),'thien-menh-truoc-0.3.7.json');
-    case 'equipment-backup': return download(localStorage.getItem(PRE_EQUIPMENT_BACKUP),'thien-menh-truoc-0.3.8.json');
-    case 'paths-backup': return download(localStorage.getItem(PRE_PATHS_BACKUP),'thien-menh-truoc-0.4.0.json');
-    case 'dao-backup': return download(localStorage.getItem(PRE_DAO_BACKUP),'thien-menh-truoc-0.3.9.json');
-    case 'exploration-backup': return download(localStorage.getItem(PRE_EXPLORATION_BACKUP),'thien-menh-truoc-0.3.4.json');
-    case 'plans-backup': return download(localStorage.getItem(PRE_PLANS_BACKUP),'thien-menh-truoc-0.3.3b.json');
-    case 'grove-backup': return download(localStorage.getItem(PRE_GROVE_BACKUP),'thien-menh-truoc-thanh-truc-lam.json');
-    case 'combat-backup': return download(localStorage.getItem(PRE_COMBAT_BACKUP),'thien-menh-truoc-0.3.6.json');
+    case 'destiny-backup': return download(kho.getItem(PRE_DESTINY_BACKUP),'thien-menh-truoc-0.3.7.json');
+    case 'equipment-backup': return download(kho.getItem(PRE_EQUIPMENT_BACKUP),'thien-menh-truoc-0.3.8.json');
+    case 'paths-backup': return download(kho.getItem(PRE_PATHS_BACKUP),'thien-menh-truoc-0.4.0.json');
+    case 'dao-backup': return download(kho.getItem(PRE_DAO_BACKUP),'thien-menh-truoc-0.3.9.json');
+    case 'exploration-backup': return download(kho.getItem(PRE_EXPLORATION_BACKUP),'thien-menh-truoc-0.3.4.json');
+    case 'plans-backup': return download(kho.getItem(PRE_PLANS_BACKUP),'thien-menh-truoc-0.3.3b.json');
+    case 'grove-backup': return download(kho.getItem(PRE_GROVE_BACKUP),'thien-menh-truoc-thanh-truc-lam.json');
+    case 'combat-backup': return download(kho.getItem(PRE_COMBAT_BACKUP),'thien-menh-truoc-0.3.6.json');
     case 'grove-rest': return ['home','map'].includes(screen)&&dispatch({type:'groveRest'});
     case 'grove-remedy': return screen!=='grove'&&dispatch({type:'groveRemedy'});
     case 'nav': return navigate(target);
@@ -1100,16 +1107,18 @@ document.addEventListener('click',async event=>{
     case 'import': return picker.click();
     case 'export':
       download(JSON.stringify(state,null,2),'thien-menh-'+today()+'.json');
-      seenBackupTrouble(localStorage);showBackupAlert();
+      markBackupSeen();
       return;
-    case 'backup-seen': seenBackupTrouble(localStorage);return showBackupAlert();
+    case 'vault-retry': return location.reload();
+    case 'vault-seen': kho.notice='';return showBackupAlert();
+    case 'backup-seen': return markBackupSeen();
     case 'backup-retry': {
-      const kept=await atomically(()=>retryBackup(localStorage));
+      const kept=await kho.write(retryBackup);
       notify(kept?'Đã giữ một bản dự phòng của lúc này.':'Vẫn chưa đủ chỗ. Hãy xuất bản sao ra tệp.');
       return render();
     }
     case 'raw':
-      exported=localStorage.getItem(SAVE_KEY);
+      exported=kho.getItem(SAVE_KEY);
       return download(exported,'thien-menh-du-lieu.json');
     case 'recover':
     case 'copy-save': {
@@ -1123,12 +1132,12 @@ document.addEventListener('click',async event=>{
       picker.pendingDrop=copy;
       return modal('<h2>Bỏ bản cũ</h2><p>'+describeCopy(copy)+'.</p><p>Bản này sẽ bị xóa hẳn khỏi trình duyệt. Nếu còn cần, hãy tải về trước. Tiến trình đang dùng không bị ảnh hưởng.</p><form data-form="copy-drop"><div class="row-actions"><button class="primary">Xóa bản này</button><button type="button" data-action="copy-save" data-id="'+copy.id+'">Tải về</button><button type="button" data-action="close">Hủy</button></div></form>');
     }
-    case 'damaged-save': return download(damaged(localStorage),'thien-menh-ban-hong.json');
+    case 'damaged-save': return download(damaged(kho),'thien-menh-ban-hong.json');
     case 'damaged-drop':
       return modal('<h2>Bỏ bản hỏng</h2><p>Bản lưu hỏng sẽ bị xóa hẳn khỏi trình duyệt này. Tiến trình đang dùng không bị ảnh hưởng.</p><form data-form="damaged-drop"><div class="row-actions"><button class="primary">Xóa bản hỏng</button><button type="button" data-action="close">Hủy</button></div></form>');
-    case 'legacy-backup': return download(localStorage.getItem(LEGACY_BACKUP),'thien-menh-truoc-0.2.7.json');
-    case 'morning': return morning(localStorage)?download(morning(localStorage),'thien-menh-du-phong-'+backupDay(localStorage)+'.json'):notify('Trình duyệt này chưa có bản dự phòng nào.');
-    case 'previous': return download(previous(localStorage),'thien-menh-truoc-khi-nhap.json');
+    case 'legacy-backup': return download(kho.getItem(LEGACY_BACKUP),'thien-menh-truoc-0.2.7.json');
+    case 'morning': return morning(kho)?download(morning(kho),'thien-menh-du-phong-'+backupDay(kho)+'.json'):notify('Trình duyệt này chưa có bản dự phòng nào.');
+    case 'previous': return download(previous(kho),'thien-menh-truoc-khi-nhap.json');
     case 'hours-toggle': return dispatch({type:'hours-toggle'});
     case 'hours-forget': {
       const count=Object.values(state.grants).filter(g=>g.hour!==undefined).length;
@@ -1251,7 +1260,7 @@ document.addEventListener('submit',async event=>{
     const data=type==='task'?taskFormValues(values,!id):Object.fromEntries(values);
     if (type==='restore') {
       try {
-        state=await atomically(()=>restore(localStorage,picker.pendingBackup,{exported}));
+        state=await kho.write(luu=>restore(luu,picker.pendingBackup,{exported}));
         exported=null;
         picker.pendingBackup=null;
         failed=false;
@@ -1267,11 +1276,11 @@ document.addEventListener('submit',async event=>{
     }
     if(type==='copy-drop'){
       // Tab khác có thể đã thay bản ở ô này: chỉ bỏ đúng bản đã hiện trong hộp thoại.
-      await atomically(()=>{const {id,raw}=picker.pendingDrop;if(localCopies().some(c=>c.id===id&&c.raw===raw))dropCopy(localStorage,id);});
+      await kho.write(luu=>{const {id,raw}=picker.pendingDrop;if(copies(luu).some(c=>c.id===id&&c.raw===raw))dropCopy(luu,id);});
       dialog.close();
       return render();
     }
-    if(type==='damaged-drop'){await atomically(()=>dropDamaged(localStorage));dialog.close();return render();}
+    if(type==='damaged-drop'){await kho.write(dropDamaged);dialog.close();return render();}
     const amount=['advance','decrease'].includes(type)?enteredAmount(state.tasks.find(task=>task.id===id)??{},data.amount):undefined;
     const action=({
       'realm-breakthrough':{type:'realmBreakthrough',insight:data.insight},
@@ -1319,7 +1328,7 @@ window.addEventListener('storage',event=>{
       else el.value=prefs[el.dataset.pref];
     }
   }
-  if (event.key===SAVE_KEY||event.key===null) sync(event);
+  if (event.key===SAVE_KEY||event.key===null) void kho.check().catch(()=>{});
 });
 async function pulse() {
   const now=new Date();
@@ -1343,11 +1352,11 @@ async function pulse() {
   if(!due)return;
   ticking=true;
   try{
-    const next=await atomically(()=>{
-      const live=read(localStorage);
+    const next=await kho.write(luu=>{
+      const live=read(luu);
       if(!live.profile||live.timer?.id!==timer.id)return live;
       const r=apply(live,{type:'tick',id:timer.id,client:focusUI.client},new Date());
-      if(r.state!==live)write(localStorage,r.state,{from:live});
+      if(r.state!==live)write(luu,r.state,{from:live});
       return r.state;
     });
     const statusChanged=state.timer?.id!==next.timer?.id||state.timer?.status!==next.timer?.status;
@@ -1369,17 +1378,17 @@ window.addEventListener('pagehide',()=>{
   // Kỳ nghỉ không cần tab nào giữ: đóng tab đi nghỉ thì giờ nghỉ vẫn trôi.
   if(!focusRunning(timer)||timer.phase==='rest'||timer.owner!==focusUI.client)return;
   const at=new Date();
-  const commit=()=>{
-    const live=read(localStorage);
+  const commit=luu=>{
+    const live=read(luu);
     if(live.timer?.id!==timer.id||live.timer.owner!==focusUI.client||!focusRunning(live.timer))return;
     const next=apply(live,{type:'focusPause',id:timer.id,client:focusUI.client},at).state;
-    if(next!==live)write(localStorage,next,{from:live});
+    if(next!==live)write(luu,next,{from:live});
   };
-  // Trang đang đóng: kịp thì ghi, không kịp thì phiên thành đoạn chờ xác nhận khi mở lại. Không bao giờ ghi ngoài cửa khóa.
-  void atomically(commit,{ifFree:true}).catch(()=>{});
+  // Trang đang đóng: kịp thì ghi, không kịp thì phiên thành đoạn chờ xác nhận khi mở lại.
+  void kho.write(commit).catch(()=>{});
 });
 window.addEventListener('pageshow',event=>{
-  if(event.persisted){dayUI.client=focusUI.client=crypto.randomUUID();sync();void pulse();}
+  if(event.persisted){dayUI.client=focusUI.client=crypto.randomUUID();void kho.refresh().catch(()=>{}).then(pulse);}
 });
 document.addEventListener('visibilitychange',()=>{
   applyGraphics(prefs);
@@ -1390,14 +1399,13 @@ document.addEventListener('visibilitychange',()=>{
     }
   } else {
     if(clockDirty){clockDirty=false;render();}
+    void kho.refresh().catch(()=>{});
     void pulse();
   }
 });
 watchMotion(()=>applyGraphics(prefs));
 applyGraphics(prefs);
 sync();
-// Trang vừa mở đọc thẳng từ máy: đây là lúc đối chiếu dấu lần ghi cuối, ví dụ sau một lần mất điện.
-void atomically(()=>{},{settle:true}).catch(()=>{});
 void pulse();
 setInterval(()=>{if(!document.hidden||state.timer)void pulse();},500);
 remind();

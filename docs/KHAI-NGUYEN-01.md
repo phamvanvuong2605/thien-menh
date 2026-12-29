@@ -49,7 +49,7 @@ Bản lưu vẫn chỉ nằm trong `localStorage`, cấu trúc không đổi. Kh
 
 **CI đỏ trên `5d9064c`:** hai ca hai tab mới hỏng trên máy chậm. Ca thứ nhất đóng tab một khi nó chưa ghi và chưa báo gì; dựng lại được 2/6 lượt với tab chậm 12 lần, còn khi chờ cả hai tab báo "Đã ghi" thì không lượt nào thiếu. Ca thứ hai ghi 4/4, không mất, chỉ thua ngưỡng số lượt. Nay ca một đòi cả hai tab phải báo đã ghi, ca hai ghi đủ 40 lượt cố định. Trên cửa ghi kiểu cũ cả hai ca vẫn hỏng. Thêm 139 tab mở giữa lúc tab khác ghi dồn, 16.549 lượt: mất 0.
 
-**Còn lại:** có Web Locks mà kho nhận việc xong mà không lưu nổi dấu (đĩa đầy), lại thêm cửa sổ kia chưa kịp thấy bản mới, thì cửa sổ kia vẫn có thể ghi đè; suy ra từ mã, chưa dựng lại được. Có Web Locks mà IndexedDB không mở được thì chỉ chờ 150 ms trước khi đọc, tức là thu hẹp chứ không đóng khe. Một tab chạy bản cũ của trò chơi mở cùng lúc không đi qua cửa này. Chưa kiểm mất điện thật, Windows, Firefox, Safari.
+Cách sửa này về sau vẫn bị Codex tìm ra khe hở và đã được thay hẳn, xem mục "Bản lưu chính trong IndexedDB" bên dưới.
 
 ## K-01 · Codex chặn lần hai tại `dce037c`
 Phần hoàn lại đã qua kiểm. Còn hai điểm.
@@ -59,14 +59,32 @@ Phần hoàn lại đã qua kiểm. Còn hai điểm.
 | P0: giao dịch ghi dấu bị hủy sau khi bản lưu đã đổi thì cửa sổ kia vẫn ghi đè được | **Còn.** Chạy lại đoạn của Codex ba lượt: mất A3 ở 2/3 lượt có đệm 60.000 ký tự, không Web Locks |
 | P1: phần hỏng cất ở `.hong` bị phần hỏng mới thế chỗ | Đã sửa: phần cũ đứng yên, phần mới phải tải ra tệp trước. Ca mới hỏng trên `dce037c`, nay đạt; kiểm cả bằng nút thật |
 
-P0 không vá dứt điểm được khi bản lưu nằm ở `localStorage` còn thứ tự ghi nằm ở IndexedDB: hai kho không cùng xong hay cùng hủy. Hướng đúng là một nguồn chính trong IndexedDB, dữ liệu và số phiên bản cùng một giao dịch, chỉ báo "Đã ghi" sau khi giao dịch khép lại. Việc này đổi nơi giữ bản lưu nên **chờ Vương quyết định**.
+P0 không vá dứt điểm được khi bản lưu nằm ở `localStorage` còn thứ tự ghi nằm ở IndexedDB: hai kho không cùng xong hay cùng hủy. Ngày 29/12/2026 Vương quyết định **chuyển bản lưu chính sang IndexedDB**.
 
-Phác thảo để quyết định:
-- Kho mới giữ bản chính, bản đầu ngày, các bản cũ, phần hỏng, số phiên bản và mã thao tác gần nhất để thử lại không cộng đôi.
-- Lần mở đầu chép nguyên các ô `localStorage` sang rồi đọc lại đối chiếu. Các ô cũ giữ nguyên, không ghi tiếp.
-- Hình dạng JSON của bản lưu và tệp xuất không đổi, nên tệp cũ vẫn nhập được và tệp mới vẫn mở được ở bản cũ.
-- Kho không mở được thì chỉ xem và xuất, không tự ghi sang chỗ khác.
-- Cái giá: mở lại bằng bản trò chơi cũ trên cùng địa chỉ sẽ thấy tiến trình lúc chuyển, muốn mang phần mới về phải xuất tệp.
+## K-01 · Bản lưu chính trong IndexedDB
+`game/kho-luu.js` thay `game/khoa-luu.js`. Mỗi thao tác là một giao dịch ghi: đọc số phiên bản, nạp các ô vào bản nháp, chạy đúng luật cũ của `game/storage.js` trên bản nháp, rồi ghi mọi ô đã đổi cùng số phiên bản mới. Bản chính, bản đầu ngày, các bản cũ, phần hỏng và phả hệ đều cùng một giao dịch. Chỉ báo xong khi giao dịch khép lại; bị hủy thì bản nháp bỏ đi.
+
+| Tình huống | Hành xử |
+|---|---|
+| Lần mở đầu | Chép nguyên mọi ô `localStorage` sang, đọc lại đối chiếu trong cùng giao dịch. Ô cũ không bị sửa hay xóa |
+| Bản trò chơi cũ còn mở và ghi tiếp | Kho chưa dùng thì lấy theo. Đã dùng thì cất phần ấy vào một ô bản cũ và báo. Hết ô thì báo, không bỏ rơi im lặng |
+| Không mở được kho | Xem và xuất được, không ghi, không tự chuyển sang nơi ghi thứ hai |
+| Kho bị trình duyệt xóa | Dựng lại từ lúc chuyển và nói rõ, mời nhập tệp mới hơn |
+| Máy hết chỗ | Thử lại trong khuôn chật dần: bản cũ đứng yên, rồi nhường chỗ. Vẫn không đủ thì từ chối, không đổi gì |
+| Giao dịch bị hủy | Báo "Chưa có gì được ghi", chữ còn trong ô, gửi lại vào đúng một lần |
+
+Codex đề nghị thêm mã thao tác duy nhất để thử lại không cộng đôi. Chưa làm: chỉ thử lại sau khi trình duyệt báo hủy, và hủy thì không để lại gì, nên không có gì để cộng đôi.
+
+**Bằng chứng**
+- Node, kho giả: 13 ca trong `tests/kho-luu.test.js`, gồm 45 kiểu hủy với hai cửa sổ. Chạy ngẫu nhiên 8.849 hồ sơ, 2 đến 3 cửa sổ, hủy tới 50% lần ghi và đóng kho giữa chừng: 102.552 việc báo xong, còn đúng 102.552.
+- Chromium thật, `tools/review-kho.mjs`, 17 điểm kiểm: ma trận hủy của Codex với bản lưu nhỏ và 60 KB; 8 tab mở giữa lúc tab khác ghi dồn; hai cửa sổ cùng tạo nhân vật; giết trình duyệt bốn lần giữa lúc ghi, báo xong 214 việc, mở lại còn 214.
+- Nâng cấp thật từ bản `49f1ba3` trên cùng địa chỉ, cửa sổ cũ còn mở, rồi quay về bản cũ.
+
+**Cái giá và giới hạn**
+- Quay về bản trò chơi cũ trên cùng địa chỉ sẽ thấy tiến trình lúc chuyển. Muốn mang phần mới về thì xuất tệp.
+- Đóng tab giữa phiên tập trung thường không kịp ghi "tạm dừng", mở lại sẽ hỏi xác nhận. Hai bản trước cũng vậy khi đo cùng cách.
+- Trình duyệt vẫn có thể tự xóa kho khi máy cạn chỗ, như với `localStorage`. Xuất tệp vẫn là bản sao duy nhất nằm ngoài trình duyệt.
+- Giết tiến trình không phải là mất điện. Chưa kiểm mất điện thật, Windows, Firefox, Safari.
 
 ## C-02 · Đọc hiểu lịch
 Đáp án của G-05 giữ nguyên từng chữ, chỉ gỡ dấu `dang_sai` ở câu đã đạt. Điểm dưới đây là **điểm sau sửa trên đề đã biết**, không phải điểm mù.

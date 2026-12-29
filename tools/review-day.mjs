@@ -1,6 +1,6 @@
 // Một ngày trọn vẹn bằng nút thật: tối chuẩn bị, sáng bắt đầu, họp chen ngang, tối đối chiếu, mở lại lúc nửa đêm.
 // Chạy: node tools/review-day.mjs [rộng] [cao] [cổng]. ANH=thư-mục để lưu ảnh. In số chạm của từng chặng.
-import {launch,minutes,report,site} from './trinh-duyet.mjs';
+import {launch,minutes,report,savedState,site} from './trinh-duyet.mjs';
 const [,,w='1280',h='800',port]=process.argv,{ok,end}=report(),{url,close}=await site(port);
 const b=await launch(),ctx=await b.newContext({viewport:{width:+w,height:+h},locale:'vi-VN',timezoneId:'Asia/Ho_Chi_Minh',hasTouch:+w<500,deviceScaleFactor:+(process.env.NET??1)});
 const p=await ctx.newPage(),errs=[];
@@ -14,7 +14,7 @@ const clear=async()=>{for(let i=0;i<4&&await p.locator('#dialog[open]').count();
 const text=async s=>(await p.locator(s).first().innerText({timeout:3000}).catch(()=>'')).replace(/\s*\n\s*/g,' | ');
 const tap=async(s,keep=false)=>{const l=p.locator(s).first();await l.scrollIntoViewIfNeeded({timeout:4000});await l.click({timeout:4000});taps++;await wait(220);if(!keep)await clear();};
 const add=async(f,t)=>{await p.fill(f,t);taps++;await p.press(f,'Enter');taps++;await wait(260);await clear();};
-const saved=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('thien-menh.save')));
+const saved=()=>savedState(p);
 const leg=(name)=>{console.log('   chặng “'+name+'”: '+taps+' chạm');taps=0;};
 const reload=async()=>{await p.reload();await p.waitForSelector('#quick-title,#day-lines');await wait(300);await clear();};
 const id=async title=>(await saved()).tasks.find(t=>t.title.startsWith(title)).id;

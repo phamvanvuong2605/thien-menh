@@ -475,3 +475,4 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - **Chưa kiểm:** Windows, Firefox, Safari, điện thoại thật, người dùng thật.
 - **K-01, vòng hai:** Codex chặn `c849a6e`. Đã sửa phần hoàn lại và thêm `game/khoa-luu.js` để hai cửa sổ không ghi đè nhau. Chi tiết ở mục K-01 của KHAI-NGUYEN-01.
 - **K-01, Codex chặn lần hai:** phần hỏng đã cất không còn bị thế chỗ. Lỗi ghi đồng thời khi giao dịch bị hủy còn nguyên, chờ quyết định chuyển bản lưu sang IndexedDB.
+- **K-01, bản lưu chính chuyển sang IndexedDB** theo quyết định của Vương ngày 29/12/2026. Dữ liệu và số phiên bản cùng một giao dịch. Cấu trúc JSON và tệp xuất không đổi. Bằng chứng logic, DOM giả và Chromium ghi ở mục K-01 của KHAI-NGUYEN-01.

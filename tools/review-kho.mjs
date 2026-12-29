@@ -1,0 +1,119 @@
+// Kho bản lưu trong Chromium thật: hai cửa sổ cùng ghi, giao dịch bị hủy, trình duyệt bị giết giữa lúc ghi.
+// Chạy: node tools/review-kho.mjs [cổng]. Dữ liệu giả, hồ sơ tạm. Kết quả đọc thẳng từ IndexedDB sau khi đóng hết và mở lại.
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {chromium} from 'playwright-core';
+import {findBrowser,launch,report,savedState,site,until} from './trinh-duyet.mjs';
+
+const {url,close}=await site(process.argv[2]),{ok,broken,end}=report(),errors=[],b=await launch();
+const blank=async context=>{const p=await context.newPage();await p.route('**/trong.html',r=>r.fulfill({contentType:'text/html',body:'<p>'}));await p.goto(url+'trong.html');return p;};
+const watch=p=>{p.on('pageerror',e=>errors.push(e.message));return p;};
+// Một cửa sổ dùng đúng kho và luật của trò chơi. "cancel": các lần put bị hủy ngay sau khi gửi, hoặc 'mọi'.
+const open=(page,{cancel=[],pad=0}={})=>page.evaluate(async({cancel,pad})=>{
+  const [{saveVault},{apply,fresh},{read,write}]=await Promise.all([import('/game/kho-luu.js'),import('/game/engine.js'),import('/game/storage.js')]);
+  const kho=saveVault({idb:indexedDB,source:localStorage});if(!await kho.ready())throw Error('không mở được kho');
+  await kho.write(luu=>{const from=read(luu);if(!from.profile){const s=apply(from,{type:'create',name:'An',avatar:'Thanh Vân'}).state;if(pad)s.dem='x'.repeat(pad);write(luu,s,{from});}});
+  let n=0,cancelled=0;const put=IDBObjectStore.prototype.put;
+  IDBObjectStore.prototype.put=function(...a){const r=put.apply(this,a);n++;if(cancel==='mọi'||cancel.includes(n)){cancelled++;this.transaction.abort();}return r;};
+  window.run=async(prefix,count,retry)=>{
+    const ack=[],no=[];let slow=0;
+    for(let i=0;i<count;i++){
+      const id=prefix+i,t=performance.now();
+      const once=()=>kho.write(luu=>{const from=read(luu),next=apply(from,{type:'dayAdd',text:'Việc '+id},new Date(),()=>id).state;write(luu,next,{from});});
+      try{await once();ack.push(id);}
+      catch(error){if(!/Chưa có gì được ghi/.test(error.message))throw error;if(retry){IDBObjectStore.prototype.put=put;await once();ack.push(id);}else no.push(id);}
+      slow=Math.max(slow,performance.now()-t);
+    }
+    return {ack,no,cancelled,slow:Math.round(slow)};
+  };
+},{cancel,pad});
+const ids=async context=>(await savedState(await blank(context))).tasks.map(t=>t.id).sort();
+
+try{
+  // Ma trận của Codex (issue 65), thêm cả trường hợp thử lại sau khi bị hủy.
+  for(const [name,cancel,retry] of [['không lỗi',[],false],['hủy một lần',[8],false],['hủy một lần rồi thử lại',[8],true],['hủy nhiều lần',[3,4,9,10,17,20],true],['hủy mãi',['mọi'],false]])for(const pad of [0,60000]){
+    const c=await b.newContext(),[x,y]=[await blank(c),await blank(c)];
+    await open(x,{cancel:cancel[0]==='mọi'?'mọi':cancel,pad});await open(y);
+    const r=await Promise.all([x.evaluate(retry=>run('A',12,retry),retry),y.evaluate(()=>run('B',12,false))]);
+    await x.close();await y.close();
+    const kept=await ids(c),ack=r.flatMap(v=>v.ack).sort(),no=r.flatMap(v=>v.no);
+    ok(name+(pad?', bản lưu 60 KB':'')+': việc báo xong còn đúng một lần, việc bị từ chối không để lại gì',
+      JSON.stringify(kept)===JSON.stringify(ack)&&ack.length+no.length===24&&(!cancel.length||r[0].cancelled>0)&&(!retry||!no.length),{báo:ack.length,còn:kept.length,từchối:no.length,hủy:r[0].cancelled,chậm:Math.max(...r.map(v=>v.slow))});
+    await c.close();
+  }
+  // Một tab ghi liên tục trong lúc các tab khác mở ra, ghi ngay rồi đóng.
+  {
+    const c=await b.newContext(),x=await blank(c);await open(x,{pad:20000});
+    const long=x.evaluate(()=>run('A',150,false)),all=[];let tabs=0;
+    for(;tabs<8;tabs++){const y=await blank(c);await open(y);all.push(...(await y.evaluate(t=>run('T'+t+'-',4,false),tabs)).ack);await y.close();}
+    all.push(...(await long).ack);
+    const kept=await ids(c);ok('mở tab mới giữa lúc tab khác ghi dồn: đủ mọi việc',JSON.stringify(kept)===JSON.stringify(all.sort())&&all.length===182,kept.length+'/'+all.length);
+    await c.close();
+  }
+  // Đúng giao diện: hai cửa sổ cùng gửi, cả hai báo đã ghi, mở lại đủ cả hai. Rồi hai cửa sổ cùng tạo nhân vật.
+  {
+    const c=await b.newContext({locale:'vi-VN'}),page=async()=>{const p=watch(await c.newPage());await p.goto(url);return p;};
+    const heard=p=>p.evaluate(()=>{const box=document.querySelector('#toast');window.said=[];new MutationObserver(()=>{if(box.textContent)window.said.push(box.textContent);}).observe(box,{childList:true,characterData:true,subtree:true});});
+    const [p,q]=[await page(),await page()];
+    for(const [x,name] of [[p,'An'],[q,'Bình']])await x.locator('input[name=name]').fill(name);
+    // Cửa sổ chậm chân có thể đã thấy nhân vật của cửa sổ kia và cất biểu mẫu đi.
+    await Promise.all([p,q].map(x=>x.evaluate(()=>document.querySelector('[data-form=create] button.primary')?.click())));
+    await Promise.all([p,q].map(x=>x.waitForSelector('#quick-title')));
+    const names=await Promise.all([p,q].map(x=>x.locator('.hud-profile').innerText())),real=(await savedState(p)).profile.name;
+    ok('hai cửa sổ cùng tạo nhân vật: một người được giữ, cả hai cửa sổ thấy đúng người ấy',names.every(t=>t.includes(real)),{names,real});
+    for(const [x,title] of [[p,'Ghi chép'],[q,'Nộp bài']]){await heard(x);await x.fill('#quick-title',title);}
+    await Promise.all([p,q].map(x=>x.press('#quick-title','Enter')));
+    const says=[];for(const [x,title] of [[p,'Ghi chép'],[q,'Nộp bài']])says.push((await until(()=>x.evaluate(()=>window.said),v=>v.some(t=>t.includes(title)))).join(' / '));
+    const both=await until(()=>Promise.all([p,q].map(x=>x.locator('.hud-tracker').innerText())),v=>v.every(t=>t.includes('Ghi chép')&&t.includes('Nộp bài')));
+    ok('cửa sổ này thấy việc vừa ghi ở cửa sổ kia',both.every(t=>t.includes('Ghi chép')&&t.includes('Nộp bài')));
+    await p.close();await q.close();
+    const titles=(await savedState(await page())).tasks.map(t=>t.title).sort().join();
+    ok('hai cửa sổ cùng thêm việc: cả hai báo đã ghi, mở lại còn đủ',says[0].includes('Đã ghi Ghi chép')&&says[1].includes('Đã ghi Nộp bài')&&titles==='Ghi chép,Nộp bài',titles+' « '+says.join(' » « '));
+    // Giao dịch bị hủy ngay dưới giao diện: báo thật, giữ chữ, bấm lại thì vào đúng một lần.
+    const r=await page();await r.waitForSelector('#quick-title');
+    await r.evaluate(()=>{const put=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(...a){const x=put.apply(this,a);if(window.huy)this.transaction.abort();return x;};window.huy=true;});
+    await r.fill('#quick-title','Gọi mẹ');await r.press('#quick-title','Enter');
+    const said=await until(()=>r.locator('#toast').innerText(),t=>/Chưa có gì được ghi/.test(t));
+    ok('lần ghi bị hủy: nói rõ, chữ còn trong ô, kho không có việc ấy',/Chưa có gì được ghi/.test(said)&&await r.inputValue('#quick-title')==='Gọi mẹ'&&(await savedState(r)).tasks.length===2,said);
+    await r.evaluate(()=>{window.huy=false;});await r.press('#quick-title','Enter');
+    await until(async()=>(await savedState(r)).tasks.length,n=>n===3);
+    ok('gửi lại thì vào đúng một lần',(await savedState(r)).tasks.filter(t=>t.title==='Gọi mẹ').length===1);
+    await c.close();
+  }
+}catch(error){broken('kho',error);}
+await b.close();
+// Giết cả trình duyệt giữa lúc hai cửa sổ đang ghi. Việc nào đã báo xong ra tới bên ngoài thì mở lại phải còn.
+const profile=await mkdtemp(join(tmpdir(),'thien-menh-kho-'));
+let last=null;
+const start=async()=>{
+  const child=last=spawn(findBrowser(),['--headless=new','--no-sandbox','--no-first-run','--disable-gpu','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','pipe']});
+  const gone=once(child,'exit'),endpoint=await new Promise((done,fail)=>{
+    let text='';child.stderr.on('data',d=>{text+=d;const m=text.match(/ws:\/\/\S+/);if(m)done(m[0]);});
+    child.on('exit',()=>fail(Error('trình duyệt không mở được: '+text.slice(-200))));
+  });
+  const browser=await chromium.connectOverCDP(endpoint);
+  return {context:browser.contexts()[0],kill:async()=>{child.kill('SIGKILL');await gone;await browser.close().catch(()=>{});}};
+};
+try{
+  const said=[],lost=new Set();let twice=0,now=[];
+  for(let round=0;round<5;round++){
+    const {context,kill}=await start();
+    if(round){now=await ids(context);for(const id of said)if(!now.includes(id))lost.add(id);twice+=now.length-new Set(now).size;}
+    if(round<4){
+      const pages=[await blank(context),await blank(context)];
+      for(const p of pages){await p.exposeFunction('bao',id=>{said.push(id);});await open(p,{pad:20000});}
+      const runs=pages.map((p,w)=>p.evaluate(async prefix=>{for(let i=0;;i++){const r=await run(prefix+i+'-',1,false);for(const id of r.ack)window.bao(id);}},'R'+round+'W'+w+'-').catch(()=>{}));
+      await new Promise(done=>setTimeout(done,500+round*170));
+      await kill();await Promise.all(runs);
+    }else await kill();
+  }
+  console.log('   báo xong '+said.length+' việc, còn '+now.length);
+  ok('giết trình duyệt bốn lần giữa lúc ghi: không việc nào đã báo xong bị mất hay nhân đôi',said.length>20&&!lost.size&&!twice,{báo:said.length,còn:now.length,mất:[...lost].slice(0,5),lặp:twice});
+}catch(error){broken('giết trình duyệt',error);}
+last?.kill('SIGKILL');
+await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:300}).catch(()=>{});
+close();
+process.exitCode=end(errors);
