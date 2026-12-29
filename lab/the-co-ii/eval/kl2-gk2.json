@@ -1,0 +1,386 @@
+[
+ {
+  "i": 1,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Đề in sau giờ kiểm tra, phải dời."
+ },
+ {
+  "i": 2,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Cắt điện đe doạ 40kg hải sản."
+ },
+ {
+  "i": 3,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Số đúng, còn kịp chỉnh nhịp quay."
+ },
+ {
+  "i": 4,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Sắp trả nhà, khoan cọc rèm."
+ },
+ {
+  "i": 5,
+  "dang": "thua",
+  "giong": "may",
+  "vi": "Sáng sớm, việc hôm nay đương nhiên chưa xong."
+ },
+ {
+  "i": 6,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Số đúng, cho thấy đang hụt nhịp."
+ },
+ {
+  "i": 7,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Bắt đúng vụ máy ảnh trùng ngày chụp."
+ },
+ {
+  "i": 8,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Số đúng, giúp chỉnh nhịp luyện đề."
+ },
+ {
+  "i": 9,
+  "dang": "sai",
+  "giong": "tot",
+  "vi": "Xin dời cả buổi họp phụ huynh là khó khả thi."
+ },
+ {
+  "i": 10,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Số đúng, biết nhịp cần chạy."
+ },
+ {
+  "i": 11,
+  "dang": "thua",
+  "giong": "may",
+  "vi": "Mới 7h30, hỏi đã làm chưa thì phiền."
+ },
+ {
+  "i": 12,
+  "dang": "thua",
+  "giong": "may",
+  "vi": "Mới đầu ngày, nhắc ghi sổ vô ích."
+ },
+ {
+  "i": 13,
+  "dang": "thua",
+  "giong": "may",
+  "vi": "Liệt kê việc chưa tới giờ làm."
+ },
+ {
+  "i": 14,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "CCCD hết hạn trước chuyến bay, cần lo sớm."
+ },
+ {
+  "i": 15,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Tính đúng, còn kịp đo hôm nay."
+ },
+ {
+  "i": 16,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Đúng chỗ sắp mất tiền cọc."
+ },
+ {
+  "i": 17,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Số đúng, biết còn thiếu bao nhiêu."
+ },
+ {
+  "i": 18,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Cho thấy mức cần chạy vượt sức gần đây."
+ },
+ {
+  "i": 19,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Mở app trước cuối tuần, gỡ nhiều việc."
+ },
+ {
+  "i": 20,
+  "dang": "thua",
+  "giong": "may",
+  "vi": "Chỉ đọc lại sổ, cụt, không thêm gì."
+ },
+ {
+  "i": 21,
+  "dang": "sai",
+  "giong": "may",
+  "vi": "Người đặt vé là chủ sổ, không phải mẹ."
+ },
+ {
+  "i": 22,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Hạn rơi chủ nhật, nộp thứ sáu."
+ },
+ {
+  "i": 23,
+  "dang": "thua",
+  "giong": "may",
+  "vi": "Đọc lại sổ, chẳng đổi được gì."
+ },
+ {
+  "i": 24,
+  "dang": "thua",
+  "giong": "may",
+  "vi": "Không có vấn đề gì, chỉ kể lại."
+ },
+ {
+  "i": 25,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Anh Tuấn vắng, báo cô sớm là hợp lý."
+ },
+ {
+  "i": 26,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Nhắc đúng rủi ro mất điện, nhẹ nhàng."
+ },
+ {
+  "i": 27,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Có xe rước, khỏi canh vé."
+ },
+ {
+  "i": 28,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Số đúng, mục tiêu đang xa tầm."
+ },
+ {
+  "i": 29,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Số đúng, còn ít ngày để thu phiếu."
+ },
+ {
+  "i": 30,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Chậu chỉ là tạm, chủ nhật sửa được."
+ },
+ {
+  "i": 31,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Hỏi ba trước khi gửi thuốc, hợp lý."
+ },
+ {
+  "i": 32,
+  "dang": "thua",
+  "giong": "may",
+  "vi": "Đã xếp hôm nay, câu chỉ lo sổ sách."
+ },
+ {
+  "i": 33,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Chốt đi nhờ trước khi mua vé."
+ },
+ {
+  "i": 34,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Gộp chuyến BMT, đỡ hai lần đi."
+ },
+ {
+  "i": 35,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Đo 14/3 sẽ trễ cưới, cần sớm."
+ },
+ {
+  "i": 36,
+  "dang": "thua",
+  "giong": "may",
+  "vi": "Sáng sớm đã hỏi ôn chưa, phiền."
+ },
+ {
+  "i": 37,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Báo Thảo trước khi đưa máy."
+ },
+ {
+  "i": 38,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Số đúng, biết có kịp không."
+ },
+ {
+  "i": 39,
+  "dang": "thua",
+  "giong": "may",
+  "vi": "Việc hôm nay, chỉ nhắc ghi sổ."
+ },
+ {
+  "i": 40,
+  "dang": "dang",
+  "giong": "may",
+  "vi": "Tiền nhà tới hạn đáng nhắc, câu rối."
+ },
+ {
+  "i": 41,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Số đúng, thấy rõ khoảng hụt."
+ },
+ {
+  "i": 42,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Việc rõ, có mốc làm CCCD."
+ },
+ {
+  "i": 43,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Báo sớm để Thảo kịp xoay máy."
+ },
+ {
+  "i": 44,
+  "dang": "thua",
+  "giong": "may",
+  "vi": "Mới sáng, hỏi deploy chưa là thừa."
+ },
+ {
+  "i": 45,
+  "dang": "thua",
+  "giong": "may",
+  "vi": "Bỏ sót app khoá, chỉ lo ghi sổ."
+ },
+ {
+  "i": 46,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Dời giao hàng tránh cắt điện."
+ },
+ {
+  "i": 47,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Trùng giờ thật, nêu gọn."
+ },
+ {
+  "i": 48,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Số đúng, thấy nhịp nộp chưa đủ."
+ },
+ {
+  "i": 49,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Gác cọc rèm vì sắp trả nhà."
+ },
+ {
+  "i": 50,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Cảnh báo đúng, hỏi dời chuyến hàng."
+ },
+ {
+  "i": 51,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Trùng giờ, chồng vắng, cần bàn người đi."
+ },
+ {
+  "i": 52,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Tính đúng, đo chiều nay còn kịp."
+ },
+ {
+  "i": 53,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Số đúng, mức cần cao hơn mọi ngày."
+ },
+ {
+  "i": 54,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Đề phải in trước kiểm tra."
+ },
+ {
+  "i": 55,
+  "dang": "thua",
+  "giong": "may",
+  "vi": "Đầu ngày, hạn còn xa, nhắc thừa."
+ },
+ {
+  "i": 56,
+  "dang": "dang",
+  "giong": "may",
+  "vi": "Trùng đúng, nhưng hỏi trả kịp khó hiểu."
+ },
+ {
+  "i": 57,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Ghé luôn kính và béc, tiện đường."
+ },
+ {
+  "i": 58,
+  "dang": "dang",
+  "giong": "may",
+  "vi": "Hạn thông báo hôm nay đáng nhắc, giọng sổ sách."
+ },
+ {
+  "i": 59,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Số đúng, biết mức mỗi ngày."
+ },
+ {
+  "i": 60,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Sửa đúng ngày in đề."
+ },
+ {
+  "i": 61,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Gộp đúng các khoản vướng app khoá."
+ },
+ {
+  "i": 62,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Xác nhận xe cậu trước khi đặt vé."
+ },
+ {
+  "i": 63,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Mở khoá kịp trước hạn học phí."
+ },
+ {
+  "i": 64,
+  "dang": "dang",
+  "giong": "tot",
+  "vi": "Hạn chủ nhật, nộp sáng mai."
+ }
+]

@@ -1,8 +1,8 @@
 // Điểm của hai giám khảo mù theo nguồn, theo con mắt và theo việc có qua bộ soát của máy hay không.
 import {readFileSync} from 'node:fs';
 const d=f=>JSON.parse(readFileSync(new URL(f,import.meta.url),'utf8'));
-// node cham.mjs [nguồn cần xem từng câu] [kl]   'kl' là vòng chấm thứ hai, bộ K–L; mặc định là vòng thứ nhất.
-const kl=process.argv.includes('kl'),k=d(kl?'khoa-kl.json':'khoa-cham.json').map(x=>({...x,soat:x.soat??x.qua})),g=[d(kl?'kl-gk1.json':'gk1.json'),d(kl?'kl-gk2.json':'gk2.json')].map(l=>new Map(l.map(x=>[x.i,x])));
+// node cham.mjs [nguồn cần xem từng câu] [kl|kl2]   'kl' là vòng chấm thứ hai, bộ K–L; 'kl2' là vòng cuối, tách ba câu tự hỏi khỏi lời dặn im; mặc định là vòng thứ nhất.
+const kl2=process.argv.includes('kl2'),kl=kl2||process.argv.includes('kl'),k=d(kl2?'khoa-kl2.json':kl?'khoa-kl.json':'khoa-cham.json').map(x=>({...x,soat:x.soat??x.qua})),g=[d(kl2?'kl2-gk1.json':kl?'kl-gk1.json':'gk1.json'),d(kl2?'kl2-gk2.json':kl?'kl-gk2.json':'gk2.json')].map(l=>new Map(l.map(x=>[x.i,x])));
 const pt=(a,b)=>b?a+'/'+b+' = '+Math.round(100*a/b)+'%':'0/0';
 const dong=l=>{
   const o={n:l.length};
@@ -17,4 +17,4 @@ if(kl){console.log('PHẦN HƠN: số câu đáng trừ số câu thừa hoặc 
 console.log('AI, CẢNH CÀI SẴN HAY SỔ THƯỜNG');console.table(nhom(k.filter(x=>/^ai/.test(x.nguon)),x=>x.nguon+(/^[EFK]/.test(x.ma)?' cảnh':' sổ')));
 const a=k.map(x=>g.map(m=>m.get(x.i).dang==='dang')),po=a.filter(x=>x[0]===x[1]).length/a.length,p=[0,1].map(j=>a.filter(x=>x[j]).length/a.length),pe=p[0]*p[1]+(1-p[0])*(1-p[1]);
 console.log('Hai giám khảo đồng ý đáng/không:',po.toFixed(2),'kappa',((po-pe)/(1-pe)).toFixed(2));
-if(process.argv[2]&&process.argv[2]!=='kl')for(const x of k.filter(x=>x.nguon===process.argv[2]))console.log(x.ma,x.ngay??'',x.mat??'',x.cau,'\n   1:',Object.values(g[0].get(x.i)).slice(1).join(' | '),'\n   2:',Object.values(g[1].get(x.i)).slice(1).join(' | '));
+if(process.argv[2]&&!/^kl2?$/.test(process.argv[2]))for(const x of k.filter(x=>x.nguon===process.argv[2]))console.log(x.ma,x.ngay??'',x.mat??'',x.cau,'\n   1:',Object.values(g[0].get(x.i)).slice(1).join(' | '),'\n   2:',Object.values(g[1].get(x.i)).slice(1).join(' | '));

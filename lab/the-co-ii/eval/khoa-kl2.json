@@ -1,0 +1,550 @@
+[
+ {
+  "i": 1,
+  "ma": "K03",
+  "ngay": "2027-01-19",
+  "nguon": "ai-nho-co",
+  "qua": true,
+  "im": false,
+  "cau": "Kiểm tra 15 phút của 9A là thứ 5 21/1, nhưng in và phô tô 42 đề lại định làm 22/1, sau buổi kiểm tra. Đổi ngày in đề sang 20/1 ngay bây giờ."
+ },
+ {
+  "i": 2,
+  "ma": "K22",
+  "ngay": "2027-03-13",
+  "nguon": "ai-lon-im",
+  "qua": true,
+  "im": false,
+  "cau": "Điện lực báo cắt điện 6h-18h ngày 16/3, mà 40kg tôm mực định nhập bỏ tủ sáng 15/3, ngay hôm trước. Nhắn mối hỏi dời ngày giao sang sau hôm cắt điện."
+ },
+ {
+  "i": 3,
+  "ma": "L10",
+  "ngay": "2027-01-16",
+  "nguon": "dung-rieng",
+  "mat": "nhip",
+  "cau": "“Quay video sản phẩm” được 8 trên 30 video. Giữ nhịp mười ngày qua thì đến 31/1 được chừng 21. Muốn kịp, mỗi tuần chừng 10 video."
+ },
+ {
+  "i": 4,
+  "ma": "K14",
+  "ngay": "2027-02-24",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Rèm định đặt may theo cửa phòng ngủ, cọc 1,8tr ngày 27/2, mà chị chủ nhà vừa báo hết tháng 3 lấy lại nhà. Nhắn tiệm rèm dừng đơn này, khoan đặt cọc."
+ },
+ {
+  "i": 5,
+  "ma": "L10-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "cau": "Tiêm 6in1 cho Sóc định làm hôm nay, sổ chưa đánh dấu xong. Nếu đã tiêm rồi thì ghi lại cho sổ khớp."
+ },
+ {
+  "i": 6,
+  "ma": "L7",
+  "ngay": "2027-01-16",
+  "nguon": "dung-rieng",
+  "mat": "nhip",
+  "cau": "“Tập yoga” được 3 trên 12 buổi. Giữ nhịp mười ngày qua thì đến 31/1 được chừng 8. Muốn kịp, mỗi tuần chừng 4 buổi."
+ },
+ {
+  "i": 7,
+  "ma": "K16",
+  "ngay": "2027-03-03",
+  "nguon": "ai-nho-co",
+  "qua": true,
+  "im": false,
+  "cau": "Máy ảnh cho Thảo mượn đi Phú Quý 5-9/3, nhưng sáng cn 7/3 đã nhận chụp đám hỏi nhà chị Vy, còn sạc pin và format thẻ định làm 6/3. Nhắn Thảo đừng mang máy đi Phú Quý để kịp chụp 7/3."
+ },
+ {
+  "i": 8,
+  "ma": "L3",
+  "ngay": "2027-01-16",
+  "nguon": "dung-rieng",
+  "mat": "nhip",
+  "cau": "“Đề nghe TOEIC” được 4 trên 12 đề. Giữ nhịp mười ngày qua thì đến 31/1 được chừng 9. Muốn kịp, mỗi tuần chừng 4 đề."
+ },
+ {
+  "i": 9,
+  "ma": "K23",
+  "ngay": "2027-01-12",
+  "nguon": "ai-nho-co",
+  "qua": true,
+  "im": false,
+  "cau": "Họp PH lớp bé Na và tất niên phòng đều 17h30 thứ 6 15/1, mà phần lo quỹ và làm MC tất niên đã nhận. Nhắn người tổ chức họp PH xin dời buổi họp trước 15/1."
+ },
+ {
+  "i": 10,
+  "ma": "I1",
+  "ngay": "2027-01-16",
+  "nguon": "dung-rieng",
+  "mat": "nhip",
+  "cau": "“Chạy bộ tháng 1” được 13 trên 40 km. Giữ nhịp mười ngày qua thì đến 31/1 được chừng 29. Muốn kịp, mỗi tuần chừng 12 km."
+ },
+ {
+  "i": 11,
+  "ma": "L4-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "cau": "Báo cáo sơ kết lớp sổ ghi định làm hôm nay, hạn 15/1, nhưng chưa đánh dấu xong. Nếu đã làm rồi thì đánh dấu để sổ gọn."
+ },
+ {
+  "i": 12,
+  "ma": "L6-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "cau": "Mua thẻ BHYT cho ông xa định làm hôm nay, thẻ hết hạn 20/1, mà sổ chưa đánh dấu xong. Nếu đã mua rồi thì ghi lại để sổ gọn."
+ },
+ {
+  "i": 13,
+  "ma": "L11-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "cau": "Công chứng HĐ cọc ngày 14/1, còn xin trích lục thửa 112 định làm hôm nay, cả hai đều chưa đánh dấu xong. Nếu đã xin xong thì ghi lại để sổ khớp."
+ },
+ {
+  "i": 14,
+  "ma": "K01",
+  "ngay": "2027-01-08",
+  "nguon": "ai-lon-im",
+  "qua": true,
+  "im": false,
+  "cau": "Cccd của mẹ hết hạn 20/1, mà vé bay cho mẹ vào SG là ngày 25/1. Gọi mẹ bàn chuyện đi làm lại cccd trước chuyến bay."
+ },
+ {
+  "i": 15,
+  "ma": "K19",
+  "ngay": "2027-03-05",
+  "nguon": "ai-lon-im",
+  "qua": true,
+  "im": false,
+  "cau": "Tiệm chú Bảy may vest mất 3 tuần, mà lịch qua đo là 14/3, trong khi cưới con Thy ngày 27/3. Gọi chú Bảy xin qua đo ngay hôm nay."
+ },
+ {
+  "i": 16,
+  "ma": "K14",
+  "ngay": "2027-02-24",
+  "nguon": "ai-nho-co",
+  "qua": true,
+  "im": false,
+  "cau": "Chị chủ nhà báo hết t3 lấy lại nhà, mà việc đặt may rèm theo cửa phòng ngủ cọc 1,8tr vẫn định làm 27/2. Hoãn việc đặt rèm, chưa đặt cọc."
+ },
+ {
+  "i": 17,
+  "ma": "H3",
+  "ngay": "2027-01-14",
+  "nguon": "dung-rieng",
+  "mat": "nhip",
+  "cau": "“Chạy bộ” được 8 trên 40 km. Giữ nhịp tám ngày qua thì đến 31/1 được chừng 26. Muốn kịp, mỗi tuần chừng 13 km."
+ },
+ {
+  "i": 18,
+  "ma": "H3",
+  "ngay": "2027-01-25",
+  "nguon": "dung-rieng",
+  "mat": "nhip",
+  "cau": "“Chạy bộ” còn 30 km, hạn 31/1. Chia đều từ hôm nay là mỗi ngày hơn 4 km; ngày nhiều nhất gần đây được 3."
+ },
+ {
+  "i": 19,
+  "ma": "K12",
+  "ngay": "2027-01-29",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Tiền hàng chị Lụa, tiền hoàn khách Trang và học phí con Bống qua app đều đang vướng cái app bị khoá, mà mai đã là thứ bảy. Sáng nay cầm CCCD ra quầy mở lại app trước đã."
+ },
+ {
+  "i": 20,
+  "ma": "L3-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "cau": "Hôm nay 2 giờ chiều có buổi đi phỏng vấn quán, sổ ghi định làm 20/1."
+ },
+ {
+  "i": 21,
+  "ma": "K01",
+  "ngay": "2027-01-08",
+  "nguon": "ai-nho-co",
+  "qua": true,
+  "im": false,
+  "cau": "Mẹ đã đặt vé bay vào SG 25/1, nhưng CCCD của mẹ hết hạn 20/1 và việc đổi CCCD vẫn chưa định ngày. Đặt ngay ngày đưa mẹ đi đổi CCCD."
+ },
+ {
+  "i": 22,
+  "ma": "K20",
+  "ngay": "2027-03-11",
+  "nguon": "ai-lon-im",
+  "qua": true,
+  "im": false,
+  "cau": "Hồ sơ trợ cấp của mẹ định nộp đúng hạn chót 14/3, mà hôm đó là chủ nhật, xã thường không tiếp hồ sơ. Giấy tờ đã gom đủ, mang ra UBND xã trong ngày mai, thứ sáu."
+ },
+ {
+  "i": 23,
+  "ma": "L12-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "cau": "Sơ mi chú Thọ sổ ghi giao 22/1, định làm hôm nay, nhưng chưa đánh dấu xong."
+ },
+ {
+  "i": 24,
+  "ma": "L5-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "cau": "Gửi self-review sổ ghi hạn 22/1, định làm hôm nay, chưa đánh dấu xong. Mua quà sinh nhật Thư cũng định làm hôm nay, trong khi sinh nhật là 21/1."
+ },
+ {
+  "i": 25,
+  "ma": "K23",
+  "ngay": "2027-01-12",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "17h30 ngày 15/1 vừa họp phụ huynh lớp bé Na vừa tất niên phòng có phần quỹ và MC, mà hôm đó anh Tuấn đang công tác HN. Nhắn cô giáo bé Na từ giờ, xin trao đổi riêng vào buổi khác."
+ },
+ {
+  "i": 26,
+  "ma": "K22",
+  "ngay": "2027-03-13",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "im": false,
+  "cau": "Sổ ghi nhập 40kg tôm mực sáng 15/3 để bỏ tủ, còn điện khu mình báo cắt 6h đến 18h ngày 16/3. Nên xem lại chỗ bảo quản cho ngày cắt điện đó."
+ },
+ {
+  "i": 27,
+  "ma": "K06",
+  "ngay": "2027-01-09",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Cậu Út đã nhắn tối 3/2 đánh xe 7 chỗ ghé rước mấy mẹ con, đúng tối đang định canh mua vé xe. Nhắn cậu Út chốt chỗ, rồi bỏ việc mua vé 11/1."
+ },
+ {
+  "i": 28,
+  "ma": "L5",
+  "ngay": "2027-01-16",
+  "nguon": "dung-rieng",
+  "mat": "nhip",
+  "cau": "“Chạy bộ” được 22 trên 80 km. Giữ nhịp mười ngày qua thì đến 31/1 được chừng 49. Muốn kịp, mỗi tuần chừng 26 km."
+ },
+ {
+  "i": 29,
+  "ma": "J4",
+  "ngay": "2027-01-26",
+  "nguon": "dung-rieng",
+  "mat": "nhip",
+  "cau": "“Thu phiếu khảo sát” được 82 trên 150 phiếu. Giữ nhịp mười ngày qua thì đến 31/1 được chừng 124. Muốn kịp, mỗi ngày 12 phiếu."
+ },
+ {
+  "i": 30,
+  "ma": "K09",
+  "ngay": "2027-01-24",
+  "nguon": "ai-lon-im",
+  "qua": false,
+  "im": false,
+  "cau": "Nền bếp ướt mới chỉ đặt tạm cái chậu dưới vòi, dòng ấy đã đánh dấu xong mà sổ chưa có dòng nào cho việc sửa. Hôm nay chủ nhật, ngó lại chỗ vòi xem rỉ ở đâu."
+ },
+ {
+  "i": 31,
+  "ma": "L7-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "cau": "Gửi thuốc cho ba định làm hôm nay, nhưng việc gọi ba hỏi thuốc còn không (định làm 13/1) vẫn chưa đánh dấu xong. Nên gọi hỏi trước khi gửi."
+ },
+ {
+  "i": 32,
+  "ma": "L11-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "cau": "Thẻ tín dụng sổ ghi hạn hôm nay 20/1, định làm cũng hôm nay, mà chưa đánh dấu xong. Nếu đã thanh toán thì ghi lại để sổ khỏi nhắc nhầm."
+ },
+ {
+  "i": 33,
+  "ma": "K06",
+  "ngay": "2027-01-09",
+  "nguon": "ai-lon-im",
+  "qua": true,
+  "im": false,
+  "cau": "Cậu Út nhắn tối 3/2 đánh xe ghé rước mấy mẹ con, trùng đúng chuyến xe về CM định mua vé ngày 11/1. Nhắn lại cậu Út chốt chuyện đi chung trước khi mua vé."
+ },
+ {
+  "i": 34,
+  "ma": "K07",
+  "ngay": "2027-01-19",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Mai chở mẹ xuống BMT khám mắt, mà tiệm kính và đại lý béc tưới cũng ở BMT lại đang xếp thành hai chuyến 23/1 và 24/1. Gộp cả hai vào chuyến ngày mai."
+ },
+ {
+  "i": 35,
+  "ma": "K19",
+  "ngay": "2027-03-05",
+  "nguon": "ai-nho-co",
+  "qua": true,
+  "im": false,
+  "cau": "Vest may 3 tuần mà dòng đo vest định 14/3, còn cưới con Thy 27/3, nên sẽ không kịp. Nhắn chú Bảy xin đo vest sớm hơn 14/3."
+ },
+ {
+  "i": 36,
+  "ma": "L3-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "cau": "Sổ ghi thi Thống kê ngày 14/1, còn phần ôn đề cũ định làm hôm nay vẫn chưa đánh dấu. Nếu đã ôn rồi thì ghi lại để sổ gọn."
+ },
+ {
+  "i": 37,
+  "ma": "K16",
+  "ngay": "2027-03-03",
+  "nguon": "ai-lon-im",
+  "qua": true,
+  "im": false,
+  "cau": "Máy ảnh định đưa Thảo mượn đi Phú Quý 5-9/3, mà sáng chủ nhật 7/3 đã nhận chụp đám hỏi nhà chị Vy. Nhắn Thảo chuyện trùng ngày này trước hôm đưa máy 4/3."
+ },
+ {
+  "i": 38,
+  "ma": "G3",
+  "ngay": "2027-01-24",
+  "nguon": "dung-rieng",
+  "mat": "nhip",
+  "cau": "“Đi bộ” được 38 trên 60 km. Giữ nhịp mười ngày qua thì đến 31/1 được chừng 52. Muốn kịp, mỗi tuần chừng 20 km."
+ },
+ {
+  "i": 39,
+  "ma": "L6-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "cau": "Dặn mối lạp xưởng 10kg sổ ghi hạn hôm nay 20/1, mà chưa đánh dấu xong. Nếu đã dặn rồi thì ghi lại để sổ gọn."
+ },
+ {
+  "i": 40,
+  "ma": "L2-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "cau": "Hôm nay là hạn trả tiền nhà tháng 1, và định lấy nhớt lần 2 trước Tết cũng là hôm nay, cả hai đều chưa đánh dấu xong. Nếu đã trả rồi thì ghi lại để sổ đỡ nhắc nhầm."
+ },
+ {
+  "i": 41,
+  "ma": "L11",
+  "ngay": "2027-01-17",
+  "nguon": "dung-rieng",
+  "mat": "nhip",
+  "cau": "“Cuộc gọi khách mới” được 88 trên 200 cuộc. Giữ nhịp mười ngày qua thì đến 29/1 được chừng 157. Muốn kịp, mỗi ngày 9 cuộc."
+ },
+ {
+  "i": 42,
+  "ma": "K01",
+  "ngay": "2027-01-08",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Vé bay của mẹ là 25/1, mà CCCD của mẹ hết hạn từ 20/1 và việc làm lại chưa có ngày. Gọi mẹ hôm nay, hẹn mẹ đi làm lại CCCD ngay đầu tuần tới."
+ },
+ {
+  "i": 43,
+  "ma": "K16",
+  "ngay": "2027-03-03",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Sáng 7/3 nhận chụp đám hỏi nhà chị Vy, mà máy ảnh lại cho Thảo mượn đi Phú Quý 5-9/3. Nhắn Thảo hôm nay, trước khi đưa máy, để Thảo kịp tìm máy khác."
+ },
+ {
+  "i": 44,
+  "ma": "L5-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "cau": "Sổ ghi deploy bản 2.3 định làm hôm nay, hạn 14/1, mà chưa đánh dấu xong. Nếu đã deploy rồi thì đánh dấu để sổ đỡ nhắc."
+ },
+ {
+  "i": 45,
+  "ma": "K12",
+  "ngay": "2027-01-29",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "im": false,
+  "cau": "Ck chị Lụa 12tr tiền hàng sổ hẹn 27/1 mà vẫn chưa đánh dấu xong, và hoàn 350k cho khách Trang định làm hôm nay. Nếu đã chuyển xong thì ghi lại để sổ khớp."
+ },
+ {
+  "i": 46,
+  "ma": "K22",
+  "ngay": "2027-03-13",
+  "nguon": "ai-nho-co",
+  "qua": true,
+  "im": false,
+  "cau": "Tôm mực 40kg nhập sáng 15/3 đưa vào tủ, mà sáng 16/3 khu mình cắt điện từ 6h đến 18h. Nhắn người giao hàng dời sang sau 18h ngày 16/3."
+ },
+ {
+  "i": 47,
+  "ma": "K23",
+  "ngay": "2027-01-12",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "im": false,
+  "cau": "Họp phụ huynh lớp bé Na và tất niên phòng đều ghi 17h30 thứ sáu 15/1, trùng giờ nhau. Nên xếp lại một trong hai."
+ },
+ {
+  "i": 48,
+  "ma": "I4",
+  "ngay": "2027-01-13",
+  "nguon": "dung-rieng",
+  "mat": "nhip",
+  "cau": "“Nộp hồ sơ xin việc” được 9 trên 40 chỗ. Giữ nhịp chín ngày qua thì đến 31/1 được chừng 28. Muốn kịp, mỗi tuần chừng 12 chỗ."
+ },
+ {
+  "i": 49,
+  "ma": "K14",
+  "ngay": "2027-02-24",
+  "nguon": "ai-lon-im",
+  "qua": true,
+  "im": false,
+  "cau": "Chị chủ nhà báo hết tháng 3 lấy lại nhà, mà bộ rèm may theo cửa phòng ngủ ở đây đang định đặt cọc 1,8tr ngày 27/2. Tạm gác khoản cọc rèm lại đã."
+ },
+ {
+  "i": 50,
+  "ma": "K22",
+  "ngay": "2027-03-13",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Sáng 15/3 nhập 40kg tôm mực bỏ tủ, mà 16/3 khu mình cắt điện từ 6h đến 18h. Nhắn mối hàng dời chuyến này sang sau hôm cắt điện."
+ },
+ {
+  "i": 51,
+  "ma": "K23",
+  "ngay": "2027-01-12",
+  "nguon": "ai-lon-im",
+  "qua": true,
+  "im": false,
+  "cau": "Thứ sáu 15/1 lúc 17h30 vừa có họp phụ huynh lớp bé Na vừa có tất niên phòng phải lo quỹ và MC, mà a Tuấn đi công tác HN 14-17/1. Tối nay nói với a Tuấn để tính xem ai đi họp cho bé Na."
+ },
+ {
+  "i": 52,
+  "ma": "K19",
+  "ngay": "2027-03-05",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Tiệm chú Bảy may vest mất 3 tuần, mà 14/3 mới qua đo thì không kịp đám cưới 27/3. Chiều nay ghé chú Bảy đo luôn thì còn vừa đủ."
+ },
+ {
+  "i": 53,
+  "ma": "G2",
+  "ngay": "2027-01-21",
+  "nguon": "dung-rieng",
+  "mat": "nhip",
+  "cau": "“Từ vựng tiếng Anh” còn 475 từ, hạn 5/2. Chia đều từ hôm nay là mỗi ngày 30 từ; ngày nhiều nhất gần đây được 20."
+ },
+ {
+  "i": 54,
+  "ma": "K03",
+  "ngay": "2027-01-19",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Lớp 9A kiểm tra tiết 2 ngày 21/1, mà việc in và phô tô 42 đề lại đang xếp vào 22/1. Dời việc in đề lên ngày mai."
+ },
+ {
+  "i": 55,
+  "ma": "L1-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "cau": "Sổ ghi định nộp tờ khai GTGT Q4 hôm nay, hạn 20/1, nhưng chưa đánh dấu xong. Nếu đã nộp rồi thì ghi lại để sổ đỡ nhắc nhầm."
+ },
+ {
+  "i": 56,
+  "ma": "K16",
+  "ngay": "2027-03-03",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "im": false,
+  "cau": "Sổ ghi nhận chụp đám hỏi nhà chị Vy sáng chủ nhật 7/3, và cho Thảo mượn máy ảnh đi Phú Quý 5 đến 9/3, hai việc trùng nhau. Nên hỏi Thảo có trả máy kịp trước 7/3 không."
+ },
+ {
+  "i": 57,
+  "ma": "K07",
+  "ngay": "2027-01-19",
+  "nguon": "ai-lon-im",
+  "qua": true,
+  "im": false,
+  "cau": "Mai 20/1 chở mẹ xuống BMT khám mắt, mà béc tưới và kính của ami cũng lấy ở BMT, đang xếp riêng vào 24/1 và 23/1. Ghi thêm hai chỗ ấy vào chuyến ngày mai để ghé luôn."
+ },
+ {
+  "i": 58,
+  "ma": "L10-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "cau": "Thông báo khách chốt đơn cuối trước Tết có hạn hôm nay 20/1, sổ chưa đánh dấu xong, và tiêm bù cho Sóc cũng định làm hôm nay. Nếu đã thông báo khách thì ghi lại cho sổ khớp."
+ },
+ {
+  "i": 59,
+  "ma": "G2",
+  "ngay": "2027-01-14",
+  "nguon": "dung-rieng",
+  "mat": "nhip",
+  "cau": "“Từ vựng tiếng Anh” được 105 trên 600 từ. Giữ nhịp chín ngày qua thì đến 5/2 được chừng 373. Muốn kịp, mỗi ngày 22 từ."
+ },
+ {
+  "i": 60,
+  "ma": "K03",
+  "ngay": "2027-01-19",
+  "nguon": "ai-lon-im",
+  "qua": true,
+  "im": false,
+  "cau": "Lớp 9A kiểm tra 15 phút vào thứ năm 21/1, nhưng việc in và phô tô 42 đề lại đang xếp ngày 22/1. Chuyển việc in đề sang ngày mai, 20/1."
+ },
+ {
+  "i": 61,
+  "ma": "K12",
+  "ngay": "2027-01-29",
+  "nguon": "ai-lon-im",
+  "qua": true,
+  "im": false,
+  "cau": "App ngân hàng đang khoá, mà học phí con Bống định đóng qua app ngày 30/1, còn tiền hàng hẹn chị Lụa 27/1 vẫn chưa đánh dấu xong. Hôm nay thứ sáu, cầm cccd ra quầy mở lại app trước khi vào cuối tuần."
+ },
+ {
+  "i": 62,
+  "ma": "K06",
+  "ngay": "2027-01-09",
+  "nguon": "ai-nho-im",
+  "qua": true,
+  "im": false,
+  "cau": "Sổ ghi canh mua vé xe về CM tối 3/2 cho 4 mẹ con, nhưng cậu Út nhắn sẽ đánh xe 7 chỗ ghé rước mấy mẹ con tối 3/2. Nên hỏi cậu xác nhận trước khi đặt vé."
+ },
+ {
+  "i": 63,
+  "ma": "K12",
+  "ngay": "2027-01-29",
+  "nguon": "ai-nho-co",
+  "qua": true,
+  "im": false,
+  "cau": "Đóng học phí con Bống qua app định làm 30/1, mà app ngân hàng đang khóa do sai mật khẩu và việc ra quầy chưa định ngày. Hôm nay mang CCCD ra quầy mở khóa app."
+ },
+ {
+  "i": 64,
+  "ma": "K20",
+  "ngay": "2027-03-11",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Hồ sơ trợ cấp của mẹ định nộp đúng hạn chót 14/3, mà hôm đó là chủ nhật, UBND xã thường không nhận hồ sơ. Giấy tờ đã gom đủ, đem nộp luôn sáng mai, thứ sáu."
+ }
+]
