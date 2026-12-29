@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thiên Mệnh · Phòng Thử Thực Chứng Truyền Đạo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231e6253'/%3E%3Cpath d='M16 5 L18.5 13.5 L27 16 L18.5 18.5 L16 27 L13.5 18.5 L5 16 L13.5 13.5 Z' fill='%23f5ebd4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="sandbox-banner" role="status">
+    <span class="pill">PHÒNG THỬ ĐỘC LẬP · LAB/TRUYEN-DAO</span>
+    <span>Chạy 100% cục bộ trên RAM · Tuyệt đối không đọc/ghi bản lưu thật <code>thien-menh.save</code> hay Nhật ký cá nhân.</span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-brand">
+      <svg class="crest" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.75"/>
+        <circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+        <path d="M24 7 L27 21 L41 24 L27 27 L24 41 L21 27 L7 24 L21 21 Z" fill="currentColor" opacity="0.88"/>
+      </svg>
+      <div>
+        <p class="eyebrow">THIÊN MỆNH · 傳道 · NGUYÊN MẪU THỰC CHỨNG</p>
+        <h1>Truyền Đạo · Dẫn Mà Không Ép</h1>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <button type="button" class="btn ghost" id="btn-export">Xuất Giáp Cốt Lục phiên thử (JSON)</button>
+      <button type="button" class="btn ghost" id="btn-reset">Làm mới phiên</button>
+    </div>
+  </header>
+
+  <nav class="scenario-bar" aria-label="Chọn tình huống thực chứng">
+    <div id="scenario-tabs" class="scenario-tabs"></div>
+  </nav>
+
+  <section class="stepper-wrap" aria-label="Tiến trình 6 bước Truyền Đạo">
+    <ol id="stepper" class="stepper"></ol>
+  </section>
+
+  <main class="workspace">
+    <section id="stage-panel" class="stage-panel" aria-live="polite"></section>
+    <aside class="audit-panel" aria-label="Sổ đối chứng phiên thử">
+      <div class="audit-head">
+        <h2>Giáp Cốt Lục Phiên Thử</h2>
+        <span id="status-badge" class="status-badge">Đang kiểm chứng</span>
+      </div>
+      <div id="resource-summary" class="mini-card"></div>
+      <div class="audit-log-wrap">
+        <h3>Dòng sự kiện (Bất biến)</h3>
+        <ol id="audit-log" class="audit-log"></ol>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="custom-dialog" class="modal" aria-labelledby="custom-title">
+    <form id="custom-form" method="dialog">
+      <p class="eyebrow">TỰ KIỂM CHỨNG HOÀN CẢNH THỰC</p>
+      <h2 id="custom-title">Nhập hoàn cảnh của chính bạn</h2>
+      <p class="muted">Dữ liệu chỉ sống trong phiên này trên RAM. Hệ thống giữ trung thực Cấp 2/Cấp 3 (không bịa nhận định Cấp 1 khi chưa có lịch sử).</p>
+      <label>
+        <span>Tên gọi</span>
+        <input name="name" maxlength="40" value="Lữ khách" required>
+      </label>
+      <label>
+        <span>Trạng thái gần giống bạn nhất</span>
+        <select name="situation" id="custom-situation">
+          <option value="lost_direction">Mất phương hướng / chưa rõ nên bắt đầu từ đâu (có thể để trống mục tiêu)</option>
+          <option value="big_goal_no_method">Có mục tiêu lớn nhưng thiếu kiến thức & phương pháp</option>
+          <option value="plateau_automation">Đã có chuyên môn tốt nhưng đang gặp bình cảnh (Cửa vào RPL)</option>
+        </select>
+      </label>
+      <label>
+        <span>Mục tiêu hoặc điều bạn đang băn khoăn nhất <small class="muted" id="custom-goal-hint">(không bắt buộc nếu đang mất phương hướng)</small></span>
+        <input name="goal" id="custom-goal" maxlength="160" placeholder="Có thể bỏ trống nếu bạn chưa biết mình muốn đi hướng nào">
+      </label>
+      <div class="grid-2">
+        <label>
+          <span>Quỹ giờ sâu/tuần</span>
+          <input name="weeklyHours" type="number" min="1" max="40" value="5" required>
+        </label>
+        <label>
+          <span>Nền giấc ngủ & sức khỏe</span>
+          <select name="sleepQuality">
+            <option value="ok">Ổn định</option>
+            <option value="fragile">Mỏng / dễ mệt</option>
+            <option value="depleted">Kiệt sức cấp (0A Dưỡng Thân)</option>
+          </select>
+        </label>
+      </div>
+      <label>
+        <span>Rào cản cấu trúc lớn nhất (ngoài ý chí)</span>
+        <select name="structuralBarrier">
+          <option value="none">Không có rào cản đặc thù lớn</option>
+          <option value="shift_work">Làm ca kíp 12h / giờ giấc đảo lộn</option>
+          <option value="family_care">Chăm sóc gia đình / con nhỏ</option>
+          <option value="finance_tight">Tài chính eo hẹp ($0 ngân sách học)</option>
+          <option value="noisy_env">Môi trường sống ồn ào / nhiều xao nhãng</option>
+        </select>
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" name="hasExternalWitness">
+        <span>Tôi đã có sẵn ít nhất 1 Nhân chứng Ngoại sinh (người dùng thật, kỳ thi hoặc đồng nghiệp phản biện)</span>
+      </label>
+      <div class="row-actions">
+        <button type="submit" class="btn primary">Khởi tạo vòng Truyền Đạo</button>
+        <button type="button" class="btn ghost" id="custom-cancel">Hủy</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
