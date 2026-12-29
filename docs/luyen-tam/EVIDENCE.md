@@ -360,3 +360,63 @@ Mỗi kết luận quan trọng dưới đây trình bày đủ **8 trường b�
 8. **Áp dụng vào Thiên Mệnh:** Khẳng định bằng chứng thép chống **"Nhà hát chứng thực / Đánh dấu cho xong"** (*Verification Theater*): mọi khế ước, bảng kiểm hay Gương Soi Danh Dự trong `LT-22` / `LT-23` đều phải siêu gọn, gắn trực tiếp hành vi & đầu ra thực tế, và áp dụng **Cơ chế Giáng tầng Khẩn cấp** (`HO-SO-TIEU-CHUAN-NGHIEM-THU.md` §4) nếu phát hiện tỷ lệ tick cao nhưng tiến bộ thật = 0!
 9. **Điều kiện bác bỏ:** Nếu thử nghiệm Tầng 5 cho thấy cơ chế tối giản hóa thủ tục (Lát cắt 1) vẫn rơi vào tình trạng đánh dấu hình thức mà không cải thiện đầu ra ngoài đời.
 
+---
+
+## Nhóm LT-24, LT-27, LT-28 & LT-29 — Bằng Chứng Bổ Sung Vòng 4 (Chuẩn Hóa 3 Nhãn Đọc Nguồn: `[Đã đọc toàn văn]` · `[Chỉ đọc tóm tắt]` · `[Trích dẫn thứ cấp]`)
+
+### E-29 · Tái lập mù đôi không xác nhận tăng giờ tuyến tính ở đỉnh cao; Tương quan gen–môi trường ($rGE$) & Mô hình đa nhân tố chuyên môn `[Có bằng chứng tương đối vững]`
+1. **Nguồn & URL:** Macnamara, B. N., & Maitra, M. (2019), *Royal Society Open Science*, 6(8):190327 (`https://pmc.ncbi.nlm.nih.gov/articles/PMC6731745/`, PMID `31598236` **`[Đã đọc toàn văn]`**); **Phản chứng trực tiếp:** Ericsson, K. A., & Harwell, K. W. (2019), *Frontiers in Psychology*, 10:2396 (`https://pmc.ncbi.nlm.nih.gov/articles/PMC6824411/` **`[Chỉ đọc tóm tắt]`**); Ullén, F., Hambrick, D. Z., & Mosing, M. A. (2016), *Psychological Bulletin*, 142(4):427–446 (`https://pubmed.ncbi.nlm.nih.gov/26689084/` **`[Chỉ đọc tóm tắt]`**); Simonton, D. K. (2014a), *Intelligence*, 45:66–73 (`https://www.researchgate.net/publication/262569280_Creative_performance_expertise_acquisition_individual_differences_and_developmental_antecedents_An_integrative_research_agenda` **`[Chỉ đọc tóm tắt]`**); Bloom, B. S. (1985), *Developing Talent in Young People* (**`[Trích dẫn thứ cấp]`**).
+2. **Phạm vi:** Tái lập mù đôi có đăng ký trước đối với Ericsson et al. (1993); tranh luận định nghĩa *deliberate practice*; tổng quan mô hình tương tác đa nhân tố & di truyền học hành vi (gồm nghiên cứu song sinh Mosing et al. 2014); tổng quan tiền đề phát triển sáng tạo; phỏng vấn hồi cố tinh hoa không đối chứng (Bloom 1985).
+3. **Đối tượng:** Macnamara & Maitra (2019): $N = 39$ nghệ sĩ violin (`13 best · 13 good · 13 less accomplished`); Bloom (1985): $N = 120$ cá nhân tinh hoa (không có nhóm đối chứng).
+4. **Kết quả thực tế:** Số giờ luyện tập một mình hiện tại theo tuần phân tách mạnh nhóm thấp (`9.58h/tuần`) khỏi nhóm giỏi/xuất sắc (`p < 0.001`), nhưng nhóm xuất sắc nhất luyện **ít giờ/tuần hơn** nhóm giỏi (`22.69h` vs `30.65h/tuần`, `p = 0.024, d = -1.03`), và ước lượng hồi cố cao hơn nhật ký thực 7 ngày (`F(1,35) = 19.62, p < 0.001`). Tổng quan Ullén et al. (2016) chỉ ra năng lực nhận thức nền ($g$), đặc điểm cá nhân và **tương quan gen–môi trường ($rGE$ — chính xu hướng kiên trì luyện tập có tính di truyền ~40–70% trong Mosing 2014)** đều đóng góp vào đỉnh cao.
+5. **Mức ảnh hưởng:** `d = -1.03` (best vs good, Macnamara & Maitra 2019); di truyền xu hướng luyện tập ~40–70% (Mosing 2014 trong Ullén 2016).
+6. **Giới hạn:** Cỡ mẫu Macnamara & Maitra (2019) rất nhỏ ($N=39$, $n=13$/nhóm); Bloom (1985) không có nhóm đối chứng nên mang thiên lệch sống sót nặng (chỉ dùng làm giả thuyết kiến trúc, KHÔNG phải bằng chứng nhân quả!).
+7. **Bằng chứng phản bác:** Ericsson & Harwell (2019) phản biện rằng cần tách *deliberate practice* có thầy thiết kế cá nhân hóa khỏi *practice alone*; đồng thời ở bước thoát sơ cấp–trung bình, luyện tập có chủ đích vẫn là điều kiện cần không thể thiếu.
+8. **Áp dụng vào Thiên Mệnh:** Bác bỏ cực đoan "10.000 giờ là đủ" lẫn "định mệnh bẩm sinh"; tách 10 yếu tố thành 3 tầng kiểm soát trong `LT-24`; không hứa đồng đều hóa tốc độ hay biến mọi người thành *Big-C*.
+9. **Điều kiện bác bỏ:** Nếu thử nghiệm dọc tương lai chứng minh một giao thức luyện tập thuần túy xóa bỏ được vai trò của $g$, $rGE$ và điều kiện nguồn lực ở lĩnh vực mở phức tạp.
+
+### E-30 · Chuyên gia Thích nghi (*Adaptive Expertise*) vs Lối mòn (*Routine*) & Giới hạn Chuyển giao của Luyện tập Chuyên miền `[Có bằng chứng hạn chế → hỗ trợ một phần]`
+1. **Nguồn & URL:** Bereiter, C., & Scardamalia, M. (1993), *Surpassing Ourselves: An Inquiry into the Nature and Implications of Expertise* (**`[Trích dẫn thứ cấp]`**); Hatano, G., & Inagaki, K. (1986), *Two Courses of Expertise* (**`[Trích dẫn thứ cấp]`**); Ericsson, K. A., Chase, W. G., & Faloon, S. (1980), *Science*, 208:1181–1182 (**`[Trích dẫn thứ cấp]`**).
+2. **Phạm vi:** Lý thuyết *Progressive Problem Solving*; phân biệt chuyên gia lối mòn vs thích nghi; ca đơn dọc luyện tập gộp khối trí nhớ số.
+3. **Đối tượng:** Chuyên gia & người học nhiều miền (khung khái niệm); $N = 1$ sinh viên (Ericsson et al. 1980).
+4. **Kết quả thực tế:** Chuyên gia thích nghi tái đầu tư năng lượng nhận thức giải phóng sau khi tự động hóa vào việc định nghĩa lại bài toán ở tầng khó hơn. Ca đơn $N = 1$ nâng trí nhớ số từ 7 lên 79 chữ số sau >230h gộp khối, nhưng **KHÔNG có chuyển giao xa** (trí nhớ chữ cái giữ ~6 ký tự).
+5. **Mức ảnh hưởng:** Ca đơn >11× trong phạm vi mã hóa số hẹp; 0 chuyển giao xa sang chữ cái.
+6. **Giới hạn:** Đo lường tin cậy *Adaptive Expertise* ở miền mở vẫn là thách thức phương pháp; không được dùng Ericsson (1980) để tuyên bố nâng năng lực nhận thức tổng quát.
+7. **Bằng chứng phản bác:** Trong nhiều nghề độ tin cậy cao (y khoa, hàng không, nghệ nhân), độ thuần thục không sai sót ở chuẩn cốt lõi cũng có giá trị ngang hàng với đổi mới quy luật.
+8. **Áp dụng vào Thiên Mệnh:** Thiết kế bước nhảy *Luyện Khí → Trúc Cơ* theo *Progressive Problem Solving* kèm **pha củng cố độ thuần thục**, và xây 2 nhánh Kim Đan bình đẳng (*Sáng tạo Pro-c* HOẶC *Độ tin cậy cực hạn*).
+9. **Điều kiện bác bỏ:** Nếu dữ liệu so sánh cặp cho thấy hai nhánh *Sáng tạo* và *Độ tin cậy cực hạn* không tách biệt được với Trúc Cơ.
+
+### E-31 · Tâm trắc học về Điểm chênh lệch, Đa sóng Tăng trưởng & Đo lường Theo Chuẩn Miền `[Có bằng chứng tương đối vững]`
+1. **Nguồn & URL:** Cronbach, L. J., & Furby, L. (1970), *Psychological Bulletin*, 74(1):68–80 (**`[Chỉ đọc tóm tắt]`**); Rogosa, D., Brandt, D., & Zimowski, M. (1982), *Psychological Bulletin*, 92(3):726–748 (`https://www.semanticscholar.org/paper/A-growth-curve-approach-to-the-measurement-of-Rogosa-Brandt/8212e266d9b0ffab44f1cb93b444cb7545c629c7` **`[Chỉ đọc tóm tắt]`**); Glaser, R. (1963), *American Psychologist*, 18:519–521 (**`[Chỉ đọc tóm tắt]`**).
+2. **Phạm vi:** Lý thuyết tâm trắc về độ tin cậy điểm chênh lệch $T_1 - T_0$, mô hình đường cong tăng trưởng đa sóng, và đánh giá tham chiếu tiêu chí (*criterion-referenced*).
+3. **Đối tượng:** Phương pháp luận đo lường giáo dục và tâm lý học.
+4. **Kết quả thực tế:** Điểm chênh lệch 2 điểm $T_1 - T_0$ dễ chịu sai số đo cộng dồn, hồi quy về trung bình và bất tương đương thang đo (Cronbach & Furby 1970); đo **đa sóng $\ge 3$ mốc** giúp ước lượng quỹ đạo tăng trưởng tin cậy hơn nhiều (Rogosa et al. 1982); kết hợp đánh giá theo chuẩn tiêu chí miền (*criterion-referenced*, Glaser 1963) chặn bẫy chọn mốc nền thấp giả tạo.
+5. **Mức ảnh hưởng:** Nguyên lý nền tảng của tâm trắc học hiện đại.
+6. **Giới hạn:** *Criterion-referenced* giả định đã có bộ tiêu chí miền rõ — người mới ở miền mở chịu *Dunning–Kruger* không tự đặt chuẩn được nếu thiếu Rubric mẫu; tỷ số `T1/T0` chia cho 0 khi `T0 = 0` và vô nghĩa trên thang có trần cứng (100% hoặc 4–5h/ngày).
+7. **Bằng chứng phản bác:** Rogosa et al. (1982) chỉ ra điểm chênh lệch không phải lúc nào cũng vô dụng nếu độ tin cậy thang đo cao và có $\ge 3$ sóng đo.
+8. **Áp dụng vào Thiên Mệnh:** Áp dụng **Thước Đo Kép Đa Sóng (`T0 → T_mid → T1` × Mẫu chuẩn + Rubric T3)** trên Bài Kiểm Neo cố định trong `LT-27`, `SP-01`, `SP-02`, `SP-06`.
+9. **Điều kiện bác bỏ:** Nếu bộ Rubric T3 cho 6 miền không đạt độ nhất quán đủ cao khi kiểm thử độc lập ở Tầng 5a.
+
+### E-32 · Khả biến Có chủ đích của Nhân cách qua Ứng dụng Số & Giới hạn Thiết kế Đối chứng / Người Quan sát `[Có bằng chứng hạn chế → tương đối vững cho ngắn hạn 1–3 tháng; Chưa đủ chứng cứ cho dài hạn nhiều năm]`
+1. **Nguồn & URL:** Stieger, M., Flückiger, C., Rüegger, D., Kowatsch, T., Roberts, B. W., & Allemand, M. (2021), *PNAS*, 118(8):e2017548118 (`https://pmc.ncbi.nlm.nih.gov/articles/PMC7923371/`, PMID `33558417` **`[Đã đọc toàn văn]`**); Roberts, B. W. et al. (2017), *Psychological Bulletin*, 143(2):117–141 (`https://pubmed.ncbi.nlm.nih.gov/28054797/` **`[Chỉ đọc tóm tắt]`**); Bleidorn, W. et al. (2022), *Psychological Bulletin*, 148(7–8) (`https://pubmed.ncbi.nlm.nih.gov/35834197/` **`[Chỉ đọc tóm tắt]`**).
+2. **Phạm vi:** Can thiệp kỹ thuật số 3 tháng (PEACH) có nhóm chờ 1 tháng & đo người quen hậu 3 tháng; phân tích tổng hợp 207 nghiên cứu can thiệp nhân cách (phần lớn lâm sàng); phân tích tổng hợp dọc độ ổn định & thay đổi suốt vòng đời.
+3. **Đối tượng:** Stieger et al. (2021): $N = 1{,}523$ người trưởng thành đồng ý ($n = 875$ người bắt đầu — rơi ~42,5%); Roberts et al. (2017): 207 nghiên cứu phần lớn điều trị lâm sàng (trầm cảm/lo âu/rối loạn nhân cách).
+4. **Kết quả thực tế:** Trong `Stieger 2021`, **so sánh RCT thật sự chỉ ở mốc 1 tháng** (`d = 0.44 / -0.41` vs nhóm chờ `-0.12 / -0.02`, tự báo cáo). Biến thiên nội nhóm **không có đối chứng** tại 3 tháng đạt `d = 0.52 / -0.58`; người thân (**KHÔNG được làm mù**) ghi nhận tăng phẩm chất `d = 0.35` (*Conscientiousness* `d = 0.22`) duy trì sau 3 tháng tắt app (`d = 0.30`), còn giảm *Neuroticism* có độ lớn tương đương (`d = -0.22`, n.s. — **tránh ngụy biện Gelman & Stern 2006** khi so sánh!), *Openness* gần như không đổi. `Roberts 2017` có hiệu ứng lớn ở giảm *Neuroticism* lâm sàng nhưng *Conscientiousness* rất nhỏ (`d ≈ 0.19`). `Bleidorn 2022` cho thấy ổn định thứ hạng rất cao và thay đổi tự nhiên diễn ra chậm qua nhiều thập kỷ.
+5. **Mức ảnh hưởng:** 1m RCT tự báo cáo `d ≈ 0.41–0.44`; observer nội nhóm `d ≈ 0.22–0.35`; Conscientiousness trong `Roberts 2017` `d ≈ 0.19`.
+6. **Giới hạn:** Không có đối chứng ở mốc 3m & 6m trong `Stieger 2021`; người quan sát tự mời và không làm mù; không đo hành vi khách quan ngoài bảng hỏi; không biết độ bền sau 6 tháng–nhiều năm; không ngoại suy mẫu lâm sàng `Roberts 2017` sang người khỏe mạnh.
+7. **Bằng chứng phản bác:** Rơi mẫu trước khởi động ~42,5% (`Stieger 2021`); ổn định thứ hạng cao ở tuổi trưởng thành (`Bleidorn 2022`).
+8. **Áp dụng vào Thiên Mệnh:** Thiết kế theo dõi dọc Tầng 5b trong `LT-29` & `SP-09` với **đề cử người quan sát trước phân nhóm ngẫu nhiên (`T0`), làm mù nhánh, thang hành vi BARS, công suất đủ lớn (`n >= 175–350/nhánh`), và điều kiện bác bỏ logic HOẶC** (ưu tiên năng lực đo được khách quan!).
+9. **Điều kiện bác bỏ:** Xem `LT-29` §5 (năng lực khách quan quay về `T0` tại `T+180` HOẶC người quan sát làm mù không thấy lợi thế HOẶC tác dụng phụ `ISI/OLBI/Passion` tăng `>= +5 điểm phần trăm`).
+
+### E-33 · Sàng lọc Sang chấn Chuẩn hóa `PC-PTSD-5` Bảo vệ An toàn Lâm sàng Khi Vượt Né Tránh `[Có bằng chứng tương đối vững]`
+1. **Nguồn & URL:** Prins, A., Bovin, M. J., Smolenski, D. J., Marx, B. P., Kimerling, R., Jenkins-Guarnieri, M. A., Kaloupek, D. G., Schnurr, P. P., Kaiser, A. P., Leyva, Y. E., & Tiet, Q. Q. (2016), *Journal of General Internal Medicine*, 31(10):1206–1211 (`https://pmc.ncbi.nlm.nih.gov/articles/PMC5023594/` **`[Chỉ đọc tóm tắt]`**).
+2. **Phạm vi:** Phát triển và thẩm định công cụ sàng lọc nhanh 5 câu (*Primary Care PTSD Screen for DSM-5*) trong chăm sóc ban đầu.
+3. **Đối tượng:** Người lớn khám chăm sóc ban đầu (mẫu cựu chiến binh ban đầu, sau được thẩm định mở rộng trên nhiều quần thể).
+4. **Kết quả thực tế:** Thang 5 câu hỏi có/không đạt độ nhạy và độ đặc hiệu chẩn đoán cao để phát hiện sớm nguy cơ PTSD ở ngưỡng cắt chuẩn (thường `>= 3/5`), phù hợp làm chốt an toàn chuyển hướng chuyên gia y tế/tâm lý trước khi thực hiện phơi nhiễm hành vi.
+5. **Mức ảnh hưởng:** Độ chính xác chẩn đoán (AUC) rất cao trong sàng lọc tuyến đầu.
+6. **Giới hạn:** Là công cụ **sàng lọc chuyển hướng**, KHÔNG phải công cụ chẩn đoán lâm sàng thay thế bác sĩ/nhà tâm lý; cần hiệu chuẩn bản dịch tiếng Việt khi đưa vào thực địa.
+7. **Bằng chứng phản bác:** Nếu chỉ ghi câu miễn trừ *"tự loại trừ PTSD"* mà không có bộ câu hỏi chuẩn hóa và ngưỡng dừng cứng, người dùng phổ thông không tự nhận biết được nguy cơ sang chấn.
+8. **Áp dụng vào Thiên Mệnh:** Khóa cứng trong `SP-04` (M9 · Lòng Can đảm) và `LT-28` §3: nếu sàng lọc `PC-PTSD-5 >= 3/5`, khóa giao thức tự phơi nhiễm và bật *Duty of Care* chuyển hướng chuyên gia y tế/tâm lý.
+9. **Điều kiện bác bỏ:** Nếu chuyên gia tâm lý lâm sàng địa phương khuyến nghị thang sàng lọc Việt hóa phù hợp hơn khi triển khai Tầng 4–5a.
+
+

@@ -66,3 +66,22 @@ Tài liệu này liệt kê trung thực những điều **chưa đủ dữ li�
    - (a) Mục tiêu định hướng `×2` hiệu suất nội cá thể trên cùng giờ làm ở Luyện Khí Viên mãn có tái lập được trên người dùng thật không?
    - (b) Chu kỳ cố định thói quen sau một cú vượt ngưỡng lớn (*Thử Thách Nghịch Thiên*) có tạo tái định chuẩn *self-efficacy* bền vững sau 60–90 ngày vượt nhóm mục tiêu tăng dần chuẩn không (`LT-21` §7)?
 
+---
+
+## 6. Cập Nhật Câu Hỏi Mở, Bất Đồng Còn Lại & 5 Quyết Định Bàn Giao Sau Vòng 4 (*Đại Điển Tu Hành Thiên Mệnh*)
+
+1. **Cho Vương (5 quyết định trọng yếu — xem Bản Điều Hành Ngắn tại [`dai-dien-tu-hanh/README.md`](dai-dien-tu-hanh/README.md) §1):**
+   - **(1) Phê duyệt `GĐ 0a` Cực Gọn (3 việc cốt lõi chạm Tầng 4 trong 1–2 tuần, theo [`IMPLEMENTATION-BRIEF-GD0.md`](dai-dien-tu-hanh/IMPLEMENTATION-BRIEF-GD0.md)) + chọn Phương án xử lý `game/realms.js` (`Luyện Khí 145 tu vi` đang sống trên `main`):** Phương án A *(khuyến nghị cho GĐ 0a–0b: giữ nguyên `state.realm` cũ không phá save trong khi chạy lớp Tu Hành Đời Thực song song)* hay Phương án B *(chuyển đổi sớm sang `Luyện Thể`)*?
+   - **(2) Phê duyệt phân lớp UX của Readiness Gates (`SP-07`):** Tách *Sổ Dấu Ấn Đời Thực ("Tự chứng ngoài cõi" — luôn mở 100%)* khỏi *Mạch Dẫn Đạo Thôn Khởi Nguyên (chịu Gate)*.
+   - **(3) Phê duyệt Khung Vòng 4 (`SP-01..03`):** Kim Đan 2 nhánh (*Sáng tạo Pro-c* / *Độ tin cậy cực hạn*) & Nguyên Anh 2 nhánh (*Thể chế–Trường phái* / *Nền tảng Tri thức Độc lập*); Lớp 2 năm trạng thái (thêm `Chưa đối chiếu gần đây` chống Zombie `Sung mãn` + 3 chốt khóa nộp chứng cứ ngoài app, cấm sprint 7 ngày rửa chuỗi Trúc Cơ); *Kỳ Đổi Cốt* = `4–6 tuần` VÀ `>= 12–18 buổi` `[Tham số tạm]`; Thước Đo Kép Đa Sóng; RPL 4 chốt khóa (định vị tạm Ngày 1, đường ẩn danh NDA).
+   - **(4) Phê duyệt Kiến trúc Cốt Đạo khớp mã nguồn (`SP-08`):** Giữ `forge` (Thể Đạo), đường dự phòng Linh Thụ/An cho lỗi `Tạ Vân` missable (3/4 nhánh `stream`), ngoại lệ đọc nguyên văn `echoFor()` trong `TD-INV-01`, và tách khu chiến khí `market`/`forge`/`shrine` về sau.
+   - **(5) Phê duyệt Thang Thực địa (`SP-09`):** Tầng 4 (`5–10` người thật) → Tầng 5a (`$0`, $N=20\text{--}40$, **Multiple-Baseline / Waitlist Feasibility Pilot** `30–60n`) → Tầng 5b (**RCT đủ công suất** `n >= 175–350/nhánh` phân tích cuối, ITT + MNAR, *Blinded Observer*, thang tác dụng phụ chuẩn hóa).
+2. **Hai bất đồng/câu hỏi còn mở cần thực nghiệm phân xử (KHÔNG tự đóng trên giấy):**
+   - **(a) Giọng điệu *Thiên Cơ Trực Ngôn Opt-in* (`TDD-05` PR #77) vs *Văn phong Tĩnh lặng* (`INV-03`):** Chỉ phân xử bằng *Vietnamese Cold-Reader Test* thực tế ở GĐ 3, tuyệt đối tắt 100% ở `0A`/Dưỡng thương.
+   - **(b) Trần giá trị thực của Chế độ A (`$0` ngoại tuyến) cho người tự học đơn độc ngoài ngành IT tại Việt Nam:** Dù đã nâng cấp thành **Thang Phản Hồi 4 Bậc `$0`** (`SP-06` §3), vẫn còn câu hỏi mở sống còn cho Tầng 4/5a: người dùng phổ thông ngoài IT không có mạng lưới chuyên gia có thực sự nhận thấy giá trị vượt trội so với ghi chú thường + AI miễn phí không?
+3. **Điều phối ngắn cho 3 đội kỹ thuật (chờ Vương duyệt — chưa coi là đã nhận việc):**
+   - **Claude:** Chủ sở hữu duy nhất schema `game/storage.js` nối tiếp PR #71; chỉ cần đọc đúng 1 trang [`IMPLEMENTATION-BRIEF-GD0.md`](dai-dien-tu-hanh/IMPLEMENTATION-BRIEF-GD0.md) để làm `GĐ 0a` (đã loại bỏ lỗi ảo `shrine`, sửa `on-co` vs `hoi-dau`, liệt kê đủ 5 chốt chặn `game/tu-hanh.js`).
+   - **Codex:** Giữ `lab/truyen-dao/` (PR #77) làm tham khảo (tránh kiểm trùng 2 codebase); kiểm định Tầng 3 theo đúng nhóm bất biến có mã thật của `GĐ 0a` (`INV-01..08`, `TD-INV-01` có ngoại lệ `echoFor()`, `TD-INV-04`, `TD-INV-06`), chỉ thêm `TD-INV-02/03/05` ở GĐ 1.
+   - **Max & Astra:** Không bị can thiệp layout; tiếp tục giữ độc lập 100% Kiếp Thú (PR #75) và phối hợp nối tầm đứng chân thực ở GĐ 3.
+
+
