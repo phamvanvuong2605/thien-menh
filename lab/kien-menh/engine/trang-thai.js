@@ -17,25 +17,37 @@ export function docDk(s,d){
   const ds=s.chung.filter(c=>c.dk===d.id&&c.muc>0);          // mức 0 là cảm giác: được ghi, không được tính
   const can=ds.filter(c=>c.loai==='hoi'),co=ds.filter(c=>c.loai!=='hoi');
   const canCuoi=can.at(-1);
-  // Cách khác nhau đã làm ĐỦ mà không qua, tính từ lần tốt gần nhất.
-  const totCuoi=co.map(c=>c.huong).lastIndexOf(1);
-  const hong=co.slice(totCuoi+1).filter(c=>c.huong===-1);
-  const cachHong=[...new Set(hong.filter(c=>c.thu&&c.loai!=='do').map(c=>c.cach.toLowerCase()))];
-  const tot=co.filter(c=>c.huong===1);
+  // Một lời "không cần" chưa đủ để bỏ một cột: phải hai lời liền nhau, và thực tại chưa bác lại sau đó.
+  const noKhong=can.slice(can.map(c=>c.huong).lastIndexOf(1)+1).filter(c=>c.huong===-1&&c.muc>=2);
+  const bacLai=noKhong.length>0&&ds.lastIndexOf(noKhong.at(-1))<ds.findLastIndex(c=>c.loai!=='hoi'&&c.huong===-1&&c.muc>=NGUONG);
+  // "Thử cách" thành công nói rằng cách này XÂY ĐƯỢC, chưa nói rằng đã CÓ, trừ khi thực tại đã đáp lại.
+  const laCo=c=>c.huong===1&&(c.loai!=='thu'||c.muc>=NGUONG);
+  // Phán từng CÁCH theo lần thử gần nhất của chính nó. Cách B qua được không minh oan cho cách A;
+  // cách từng qua thử nhỏ mà hỏng khi dồn sức thì cũng là hỏng. Chỉ khi thực tại đáp lại mới xóa hết án cũ.
+  // Đo mốc hay đem ra thực tại mà chưa đạt thì cho biết còn thiếu, không kết tội cách xây nào.
+  const xoa=co.map(c=>c.huong===1&&c.muc>=NGUONG).lastIndexOf(true);
+  const hong=co.slice(xoa+1).filter(c=>c.huong===-1);
+  const cachTt=new Map();
+  for(const c of co.slice(xoa+1))if(['thu','luyen','muon'].includes(c.loai)&&c.cach&&c.huong)cachTt.set(c.cach.toLowerCase(),{h:c.huong,muon:c.loai==='muon'});
+  const cachHong=[...cachTt].filter(([,x])=>x.h===-1).map(([c])=>c);
+  const cachDuoc=[...cachTt].filter(([,x])=>x.h===1).map(([c])=>c).at(-1)??null;
+  // Bỏ một con đường đắt hơn thử thêm một cách: phải đi vòng không được VÀ ba nguyên lý đều hỏng.
+  const muonHong=[...cachTt.values()].some(x=>x.muon&&x.h===-1),tuHong=[...cachTt.values()].filter(x=>!x.muon&&x.h===-1).length;
+  const duoc=co.filter(c=>c.huong===1),tot=co.filter(laCo);
   const caoTot=tot.length?Math.max(...tot.map(c=>c.muc)):0;
   const cuoi=co.at(-1);
   // Bằng chứng ngược chỉ gỡ được bằng chứng thuận khi nó đến sau và không yếu hơn.
-  const nguoc=hong.length?Math.max(...hong.map(c=>c.muc)):0;
+  const nguoc=Math.max(0,...co.slice(co.map(laCo).lastIndexOf(true)+1).filter(c=>c.huong===-1).map(c=>c.muc));
   let tt;
-  if(canCuoi?.huong===-1&&canCuoi.muc>=2)tt='thua';
+  if(noKhong.length>=2&&!bacLai)tt='thua';
   else if(caoTot>=NGUONG&&nguoc<caoTot)tt='vung';
-  else if(cachHong.length>=2)tt='chan';
+  else if(cachHong.length>=2&&!cachDuoc)tt='chan';
   else if(caoTot>=1&&nguoc<caoTot)tt='dau';
-  else if(hong.length||d.tuKhai==='thieu')tt='thieu';
+  else if(hong.length||duoc.length||co.some(c=>c.huong===-1)||d.tuKhai==='thieu')tt='thieu';
   else if(d.tuKhai==='co')tt='dau';
   else tt='mo';
-  const xay=tot.some(c=>c.thu&&c.loai!=='do')?'duoc':cachHong.length>=2?'kho':cachHong.length?'nghi':'chua-biet';
-  return {id:d.id,tt,muc:caoTot,cachHong,xay,canBiet:!!canCuoi&&canCuoi.muc>=2||d.nguon==='nguoi',cuoi,
+  const xay=cachDuoc?'duoc':cachHong.length>=2?'kho':cachHong.length?'nghi':'chua-biet';
+  return {id:d.id,tt,muc:caoTot,cachHong,cachDuoc,muonHong,tuHong,het:muonHong&&tuHong>=3,xay,nghiThua:noKhong.length===1&&!bacLai,canBiet:canCuoi?.huong===1&&canCuoi.muc>=2||bacLai||d.nguon==='nguoi',cuoi,
     gio:s.cong.filter(c=>c.dk===d.id).reduce((n,c)=>n+c.gio,0)};
 }
 
@@ -57,12 +69,11 @@ export function docBan(s){
 // Phép tính thật về giờ: chỉ nói khi có đủ số, luôn là khoảng, luôn ghi nguồn là ước đoán.
 export function tinhGio(s,b,lo){
   if(!lo||!s.chi?.gio)return null;
-  const con=lo.dks.filter(d=>d.gio&&!['vung','thua'].includes(d.tt));
   // Khóa `gio` của docDk là giờ ĐÃ đổ; giờ ước lấy từ s.dk.
   const uoc=lo.dks.map(d=>({d,g:s.dk.get(d.id).gio})).filter(x=>x.g&&!['vung','thua'].includes(x.d.tt));
   if(!uoc.length)return null;
   const a=uoc.reduce((n,x)=>n+Math.max(0,x.g[0]-x.d.gio),0),c=uoc.reduce((n,x)=>n+Math.max(0,x.g[1]-x.d.gio),0);
-  return {gio:[a,c],tuan:[Math.ceil(a/s.chi.gio),Math.ceil(c/s.chi.gio)],thieuSo:lo.dks.length-uoc.length,con:con.length};
+  return {gio:[a,c],tuan:[Math.ceil(a/s.chi.gio),Math.ceil(c/s.chi.gio)],thieuSo:lo.dks.filter(d=>!['vung','thua'].includes(d.tt)).length-uoc.length};
 }
 
 // Tiến hay chỉ bận? Đối chiếu công đã đổ với số điều kiện thật sự đổi trạng thái.

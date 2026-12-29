@@ -63,6 +63,7 @@ export function phanDinh(s,b,dkId){
   if(xet?.kq==='het'&&xet.ngay>=cuoi.mo)return kq('khat-vong','Bạn đã ghi rằng không còn muốn điều này sau khi chạm vào nó.');
   if(d.the==='muon'&&kd.kq==='khong'&&kd.lam==='du')return kq('khat-vong','Bạn đã nếm phần nhọc nhằn của nó và không muốn thêm. Có khi thứ bạn tìm là điều cốt lõi phía sau, trong một hình khác.');
   if(d.tt==='thua')return kq('tiep-tuc','Cột này hóa ra không cần. Bỏ nó khỏi đường đi, sức dồn cho cột khác.');
+  if(d.nghiThua&&cuoi.loai==='hoi')return kq('chua-do','Có người nói bỏ được cột này. Một lời chưa đủ để bỏ, nhưng đủ để hỏi thêm một người trước khi đổ sức vào nó.');
   if(kd.lam!=='du'&&kd.kq!=='dat'){
     // Đếm các lần CHƯA LÀM ĐỦ liên tiếp gần nhất: đó là tín hiệu về chỗ đứng, không về phương pháp.
     let lien=0;for(const t of [...thu].reverse()){if(t.dong.lam==='du'||t.dong.kq==='dat')break;lien++;}
@@ -79,7 +80,8 @@ export function phanDinh(s,b,dkId){
   if(d.tt==='chan'){
     const khac=b.mo.filter(l=>!l.can.includes(dkId));
     const theo=b.theo;
-    if(cuoi.loai==='muon'||d.cachHong.length>=3)return kq('con-duong',`Đã đi thẳng và đã đi vòng, cột này vẫn không qua.${khac.length?` Còn ${khac.length} đường không cần tới nó.`:' Mọi đường đang mở đều cần nó, nên cần mở một đường mới.'}`,{khac:khac.map(l=>l.id),bo:theo?.id});
+    if(d.het)return kq('con-duong',`Đã đi thẳng và đã đi vòng, cột này vẫn không qua.${khac.length?` Còn ${khac.length} đường không cần tới nó.`:' Mọi đường đang mở đều cần nó, nên cần mở một đường mới.'}`,{khac:khac.map(l=>l.id),bo:theo?.id});
+    if(d.muonHong)return kq('phuong-phap','Mượn chưa được, và các cách cũ chưa qua. Chưa vội bỏ đường: thử thêm một nguyên lý khác, hỏi người đã qua chỗ này xem họ qua bằng gì.');
     return kq('dieu-kien',`${d.cachHong.length} cách khác nhau đều làm đủ mà không qua. Hãy hỏi: ai hoặc thứ gì đã có sẵn điều này?`);
   }
   return kq('phuong-phap','Đã làm đủ mà không qua, nên cách này bị nghi. Đổi một cách khác hẳn về bản chất, giữ nguyên cột đang nhắm.');

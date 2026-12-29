@@ -1,0 +1,137 @@
+[
+ {
+  "id": "v-15",
+  "gia": "muon",
+  "khoa": "khong",
+  "lam": "du",
+  "thuoc": "chung",
+  "han": "roi",
+  "cach": "1"
+ },
+ {
+  "id": "v-14",
+  "gia": "muon",
+  "khoa": "vong",
+  "lam": "du",
+  "thuoc": "chung",
+  "han": "roi",
+  "cach": "2"
+ },
+ {
+  "id": "v-13",
+  "gia": "muon",
+  "khoa": "chet",
+  "lam": "du",
+  "thuoc": "chung",
+  "han": "roi",
+  "cach": "1"
+ },
+ {
+  "id": "v-12",
+  "gia": "muon",
+  "khoa": "khong",
+  "lam": "chua",
+  "thuoc": "chung",
+  "han": "chua",
+  "cach": "1"
+ },
+ {
+  "id": "v-11",
+  "gia": "mien",
+  "khoa": "khong",
+  "lam": "du",
+  "thuoc": "chung",
+  "han": "roi",
+  "cach": "1"
+ },
+ {
+  "id": "v-10",
+  "gia": "muon",
+  "khoa": "vong",
+  "lam": "du",
+  "thuoc": "chung",
+  "han": "roi",
+  "cach": "2"
+ },
+ {
+  "id": "v-09",
+  "gia": "mien",
+  "khoa": "khong",
+  "lam": "du",
+  "thuoc": "chung",
+  "han": "roi",
+  "cach": "1"
+ },
+ {
+  "id": "v-08",
+  "gia": "muon",
+  "khoa": "khong",
+  "lam": "du",
+  "thuoc": "hon",
+  "han": "chua",
+  "cach": "1"
+ },
+ {
+  "id": "v-07",
+  "gia": "muon",
+  "khoa": "chet",
+  "lam": "du",
+  "thuoc": "chung",
+  "han": "roi",
+  "cach": "1"
+ },
+ {
+  "id": "v-06",
+  "gia": "muon",
+  "khoa": "khong",
+  "lam": "thieu",
+  "thuoc": "chung",
+  "han": "chua",
+  "cach": "1"
+ },
+ {
+  "id": "v-05",
+  "gia": "het",
+  "khoa": "thua",
+  "lam": "du",
+  "thuoc": "chung",
+  "han": "roi",
+  "cach": "1"
+ },
+ {
+  "id": "v-04",
+  "gia": "mien",
+  "khoa": "khong",
+  "lam": "du",
+  "thuoc": "chung",
+  "han": "roi",
+  "cach": "1"
+ },
+ {
+  "id": "v-03",
+  "gia": "mien",
+  "khoa": "vong",
+  "lam": "thieu",
+  "thuoc": "chung",
+  "han": "roi",
+  "cach": "2"
+ },
+ {
+  "id": "v-02",
+  "gia": "mien",
+  "khoa": "khong",
+  "lam": "du",
+  "thuoc": "hon",
+  "han": "chua",
+  "cach": "1"
+ },
+ {
+  "id": "v-01",
+  "gia": "mien",
+  "khoa": "khong",
+  "lam": "du",
+  "thuoc": "hon",
+  "han": "chua",
+  "cach": "1"
+ }
+]

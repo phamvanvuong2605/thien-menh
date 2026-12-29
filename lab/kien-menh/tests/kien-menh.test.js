@@ -73,6 +73,8 @@ test('leo tầng đúng thứ tự: phương pháp → điều kiện → con đ
   assert.equal(d.dk.get('k-phan-hoi').tt,'chan');assert.equal(phanDinh(s,d,'k-phan-hoi').tang,'dieu-kien');
   assert.equal(ungVien(s,d).find(u=>u.dk==='k-phan-hoi').kieu,'muon');
   b=thu(b,'k-phan-hoi',{kq:'khong',cach:'mượn',kieu:'muon'});[s,d]=xem(b);
+  assert.equal(phanDinh(s,d,'k-phan-hoi').tang,'phuong-phap','không bỏ đường khi mới thử hai nguyên lý');
+  b=thu(b,'k-phan-hoi',{kq:'khong',cach:'nguyên lý thứ ba'});[s,d]=xem(b);
   const p=phanDinh(s,d,'k-phan-hoi');assert.equal(p.tang,'con-duong');assert.ok(p.khac.length>=1);
 });
 test('một lần thành công xóa tội cho các lần hỏng trước nó; hỏng mạnh hơn đến sau thì gỡ sáng',()=>{
@@ -81,14 +83,29 @@ test('một lần thành công xóa tội cho các lần hỏng trước nó; h�
   b=thu(b,'k-loi',{kq:'khong',cach:'c',muc:1});assert.equal(xem(b)[1].dk.get('k-loi').tt,'vung');
   b=thu(b,'k-loi',{kq:'khong',cach:'c',muc:4});assert.notEqual(xem(b)[1].dk.get('k-loi').tt,'vung');
 });
+test('thử cách thành công nghĩa là xây được, chưa phải đã có; đem ra mà trượt không kết tội cách xây',()=>{
+  let b=thu(moi(),'k-loi',{kieu:'do',kq:'khong'});b=thu(b,'k-loi',{kq:'dat',muc:2,cach:'a'});let [s,d]=xem(b);
+  assert.equal(d.dk.get('k-loi').tt,'thieu');assert.equal(ungVien(s,d).find(u=>u.dk==='k-loi').kieu,'luyen');
+  b=thu(thu(moi(),'k-loi',{kieu:'trinh',kq:'khong',muc:3}),'k-loi',{kieu:'trinh',kq:'khong',muc:3,cach:'khác'});
+  assert.equal(xem(b)[1].dk.get('k-loi').cachHong.length,0);
+});
+test('cách qua thử nhỏ mà hỏng khi dồn sức thì thôi được khuyên; hai cách như vậy là chặn',()=>{
+  let b=thu(moi(),'k-loi',{cach:'a'});b=thu(b,'k-loi',{kieu:'luyen',cach:'a',kq:'khong'});let [s,d]=xem(b);
+  assert.equal(ungVien(s,d).find(u=>u.dk==='k-loi').kieu,'thu');
+  b=thu(b,'k-loi',{cach:'b'});assert.equal(ungVien(...xem(b)).find(u=>u.dk==='k-loi').kieu,'luyen');
+  b=thu(b,'k-loi',{kieu:'luyen',cach:'b',kq:'khong'});assert.equal(xem(b)[1].dk.get('k-loi').tt,'chan');
+});
 test('lưng chừng không tính là được cũng không tính là hỏng',()=>{
   let b=moi();b=thu(b,'k-loi',{kq:'lung-chung'});const [s,d]=xem(b);
   assert.equal(phanDinh(s,d,'k-loi').tang,'chua-do');assert.equal(d.dk.get('k-loi').cachHong.length,0);
 });
 test('nếm rồi không muốn thì hỏi lại khát vọng; hỏi đường thấy thừa thì bỏ cột',()=>{
   let b=moi();b=thu(b,'k-muon',{kieu:'cham',kq:'khong'});let [s,d]=xem(b);assert.equal(phanDinh(s,d,'k-muon').tang,'khat-vong');
-  b=thu(moi(),'k-nen-tang',{kieu:'hoi',kq:'khong'});[s,d]=xem(b);assert.equal(d.dk.get('k-nen-tang').tt,'thua');
+  b=thu(moi(),'k-nen-tang',{kieu:'hoi',kq:'khong'});[s,d]=xem(b);assert.notEqual(d.dk.get('k-nen-tang').tt,'thua','một lời chưa đủ');
+  assert.equal(ungVien(s,d).find(u=>u.dk==='k-nen-tang').kieu,'hoi');
+  b=thu(b,'k-nen-tang',{kieu:'hoi',kq:'khong'});[s,d]=xem(b);assert.equal(d.dk.get('k-nen-tang').tt,'thua');
   assert.ok(!ungVien(s,d).some(u=>u.dk==='k-nen-tang'));
+  b=thu(b,'k-nen-tang',{kieu:'trinh',kq:'khong',muc:4});assert.equal(xem(b)[1].dk.get('k-nen-tang').tt,'thieu','thực tại bác lại lời người');
 });
 test('soi: mọi tổ hợp trả lời đều dừng ở một tầng có thật, hỏi không quá sáu câu',()=>{
   const di=(tra,sau)=>{const r=soi(tra);if(r.tang){assert.ok(TANG[r.tang]&&r.vi);return;}assert.ok(sau<6);

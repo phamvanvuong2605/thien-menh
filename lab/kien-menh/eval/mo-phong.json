@@ -1,0 +1,154 @@
+{
+ "bất định": {
+  "Chia nhỏ mục tiêu": {
+   "toiNoi": 71,
+   "gioGiua": 396,
+   "congUong": 280,
+   "tongGio": 403
+  },
+  "Dễ làm trước": {
+   "toiNoi": 71,
+   "gioGiua": 370,
+   "congUong": 291,
+   "tongGio": 427
+  },
+  "Chia nhỏ, kẹt thì mượn": {
+   "toiNoi": 86,
+   "gioGiua": 361,
+   "congUong": 261,
+   "tongGio": 381
+  },
+  "Hỏi một lần rồi xây": {
+   "toiNoi": 71,
+   "gioGiua": 351,
+   "congUong": 229,
+   "tongGio": 378
+  },
+  "Kiến Mệnh, cấm mượn": {
+   "toiNoi": 59,
+   "gioGiua": 243,
+   "congUong": 51,
+   "tongGio": 192
+  },
+  "Kiến Mệnh": {
+   "toiNoi": 82,
+   "gioGiua": 203,
+   "congUong": 48,
+   "tongGio": 190
+  }
+ },
+ "rất bất định": {
+  "Chia nhỏ mục tiêu": {
+   "toiNoi": 64,
+   "gioGiua": 380,
+   "congUong": 341,
+   "tongGio": 420
+  },
+  "Dễ làm trước": {
+   "toiNoi": 64,
+   "gioGiua": 370,
+   "congUong": 341,
+   "tongGio": 426
+  },
+  "Chia nhỏ, kẹt thì mượn": {
+   "toiNoi": 86,
+   "gioGiua": 370,
+   "congUong": 315,
+   "tongGio": 395
+  },
+  "Hỏi một lần rồi xây": {
+   "toiNoi": 64,
+   "gioGiua": 322,
+   "congUong": 278,
+   "tongGio": 390
+  },
+  "Kiến Mệnh, cấm mượn": {
+   "toiNoi": 43,
+   "gioGiua": 203,
+   "congUong": 79,
+   "tongGio": 176
+  },
+  "Kiến Mệnh": {
+   "toiNoi": 74,
+   "gioGiua": 186,
+   "congUong": 75,
+   "tongGio": 176
+  }
+ },
+ "đã biết đường": {
+  "Chia nhỏ mục tiêu": {
+   "toiNoi": 100,
+   "gioGiua": 362,
+   "congUong": 24,
+   "tongGio": 368
+  },
+  "Dễ làm trước": {
+   "toiNoi": 100,
+   "gioGiua": 362,
+   "congUong": 24,
+   "tongGio": 368
+  },
+  "Chia nhỏ, kẹt thì mượn": {
+   "toiNoi": 100,
+   "gioGiua": 362,
+   "congUong": 24,
+   "tongGio": 368
+  },
+  "Hỏi một lần rồi xây": {
+   "toiNoi": 100,
+   "gioGiua": 377,
+   "congUong": 25,
+   "tongGio": 381
+  },
+  "Kiến Mệnh, cấm mượn": {
+   "toiNoi": 98,
+   "gioGiua": 412,
+   "congUong": 10,
+   "tongGio": 405
+  },
+  "Kiến Mệnh": {
+   "toiNoi": 100,
+   "gioGiua": 398,
+   "congUong": 9,
+   "tongGio": 398
+  }
+ },
+ "thử hay sai": {
+  "Chia nhỏ mục tiêu": {
+   "toiNoi": 71,
+   "gioGiua": 396,
+   "congUong": 280,
+   "tongGio": 403
+  },
+  "Dễ làm trước": {
+   "toiNoi": 71,
+   "gioGiua": 370,
+   "congUong": 291,
+   "tongGio": 427
+  },
+  "Chia nhỏ, kẹt thì mượn": {
+   "toiNoi": 86,
+   "gioGiua": 361,
+   "congUong": 261,
+   "tongGio": 381
+  },
+  "Hỏi một lần rồi xây": {
+   "toiNoi": 71,
+   "gioGiua": 337,
+   "congUong": 209,
+   "tongGio": 375
+  },
+  "Kiến Mệnh, cấm mượn": {
+   "toiNoi": 41,
+   "gioGiua": 329,
+   "congUong": 105,
+   "tongGio": 253
+  },
+  "Kiến Mệnh": {
+   "toiNoi": 75,
+   "gioGiua": 251,
+   "congUong": 97,
+   "tongGio": 244
+  }
+ }
+}

@@ -1,8 +1,8 @@
 // Chấm G2. node cham.mjs v1  → so engine và đối chứng với đáp án của tác giả độc lập.
 import fs from 'node:fs';import {soi} from '../../engine/phan-dinh.js';
 const v=process.argv[2]??'v1',u=new URL(v+'/',import.meta.url),doc=f=>JSON.parse(fs.readFileSync(f));
-const bo=process.argv[3]?process.argv[3]+'-':'';
-const da=new Map(doc(new URL(bo+'dap-an.json',import.meta.url)).map(x=>[x.id,x]));
+
+const da=new Map(doc(new URL('dap-an.json',u)).map(x=>[x.id,x]));
 const cot={};
 for(const f of fs.readdirSync(u).filter(f=>/^(engine|ai-dn|ai-ma)/.test(f)).sort()){
   cot[f]=new Map(doc(new URL(f,u)).map(x=>{

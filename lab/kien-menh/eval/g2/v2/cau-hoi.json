@@ -1,0 +1,58 @@
+[
+ {
+  "id": "gia",
+  "hoi": "Khi đã chạm vào thành tựu này, hoặc thấy rõ cái giá của nó, điều gì đúng với bạn?",
+  "chon": {
+   "muon": "Vẫn muốn, kể cả phần nhọc nhằn",
+   "mien": "Vẫn muốn, nhưng đang kiệt sức hoặc vừa vấp đau",
+   "chua": "Chưa chạm đủ gần để biết",
+   "het": "Đã nếm thật rồi, nghỉ ngơi rồi, và không còn muốn",
+   "pham": "Nó đang lấy đi điều tôi từng nói là không đánh đổi"
+  }
+ },
+ {
+  "id": "khoa",
+  "hoi": "Nếu hôm nay mới bắt đầu, biết hết những gì bạn đang biết, bạn có chọn đúng con đường này không?",
+  "chon": {
+   "khong": "Có, vẫn chọn đường này",
+   "vong": "Có, nhưng sẽ không tự gánh phần mình không có mà người khác, nơi khác, thứ khác đã có",
+   "chet": "Không, vì có một cửa đã đóng với tôi mà đường này buộc phải qua",
+   "thua": "Không, vì nó không đưa tới điều tôi thật sự tìm, hoặc tôi đã thấy đường hợp hơn"
+  }
+ },
+ {
+  "id": "lam",
+  "hoi": "Tính riêng công đã bỏ ra, chưa nói kết quả: bạn đã làm đúng và đủ như mình định chưa?",
+  "chon": {
+   "du": "Đủ, đúng cách đã định",
+   "thieu": "Được một phần, hay bị đứt",
+   "chua": "Phần lớn là chưa làm"
+  }
+ },
+ {
+  "id": "thuoc",
+  "hoi": "Lấy dấu hiệu quan trọng nhất ở đúng chỗ đang kẹt, so với lúc bắt đầu cách này thì sao?",
+  "chon": {
+   "hon": "Khá hơn, có số hoặc sự việc để chỉ ra",
+   "chung": "Vẫn vậy, nhích không đáng kể, hoặc kém đi",
+   "khong": "Chưa từng đo, chỉ cảm thấy"
+  }
+ },
+ {
+  "id": "han",
+  "hoi": "Đếm theo số lần làm thật, không theo số tháng: đã đủ để cách này phải cho thấy điều gì chưa?",
+  "chon": {
+   "roi": "Đủ rồi",
+   "chua": "Còn sớm, hoặc biết trước là quãng đầu sẽ tụt"
+  }
+ },
+ {
+  "id": "cach",
+  "hoi": "Ở đúng chỗ kẹt này, đã làm đủ mấy cách khác nhau về nguyên lý?",
+  "ghi": "Đổi thầy, đổi sách, đổi máy mà vẫn một nguyên lý thì tính là một.",
+  "chon": {
+   "1": "Một",
+   "2": "Hai trở lên"
+  }
+ }
+]

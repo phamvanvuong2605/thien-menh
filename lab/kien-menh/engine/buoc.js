@@ -25,14 +25,20 @@ export function ungVien(s,b){
       if(!choMuon&&d.tt!=='dau')them(d,'cham',d.do,'Trước khi dồn nhiều tháng, hãy nếm phần khó chịu nhất của nó. Đây là điều rẻ nhất để biết và đắt nhất nếu biết muộn.','hieu',ty('cham'));
       continue;
     }
+    if(d.nghiThua){
+      them(d,'hoi',`Hỏi thêm một người không quen người trước: có ai tới nơi mà không cần "${d.text}" không?`,'Một lời "không cần" có thể bỏ được cả tháng công, mà cũng có thể sai. Hỏi thêm một người rồi hãy bỏ.','hieu',ty('hoi'));
+      continue;
+    }
     const chuaRoCan=!d.canBiet&&d.nguon==='ai';
     if(d.tt==='mo'){
       if(chuaRoCan)them(d,'hoi',`Hỏi một người đã đi qua và một người đã bỏ dở: "${d.text}" có thật là điều bắt buộc không?`,'Đây mới là lời mách, chưa phải sự thật. Hỏi trước khi đổ sức.','hieu',ty('hoi')+1);
       them(d,'do',d.do||`Tìm cách rẻ nhất để biết mình đang ở đâu với: ${d.text}`,'Chưa biết mình đang có tới đâu. Đo một mốc, rồi mới biết nên xây hay bỏ qua.'+phu,'hieu',ty('do'));
+    }else if(d.tt==='chan'&&d.muonHong){
+      them(d,'thu',`Tìm một nguyên lý chưa thử (đã thử: ${d.cachHong.join('; ')}), chạy ngắn để xây: ${d.text}`,d.het?'Đã đi thẳng và đi vòng mà không qua. Nếu có đường khác thì nên cân nhắc đổi đường trước khi thử tiếp.':'Mượn chưa được, nhưng bỏ cả con đường đắt hơn thử thêm một cách. Hỏi người đã qua chỗ này xem họ qua bằng gì.','hieu',ty('thu')+(d.het?20:0));
     }else if(d.tt==='chan'){
       them(d,'muon',`Tìm một người, một nơi hoặc một thứ đã có sẵn: ${d.text}`,'Nhiều cách làm đủ đều không qua. Thôi húc thẳng.','hieu',ty('muon')-2);
     }else if(d.tt==='thieu'){
-      if(d.xay==='duoc')them(d,'luyen',`Dồn sức một quãng vào: ${d.text}`,'Đây là chỗ đang chặn, và đã có cách xây được nó.'+phu,'xay',ty('luyen'));
+      if(d.xay==='duoc')them(d,'luyen',`Dồn sức một quãng bằng cách "${d.cachDuoc}": ${d.text}`,'Đây là chỗ đang chặn, và đã có cách xây được nó.'+phu,'xay',ty('luyen'));
       else them(d,'thu',d.xay==='nghi'?`Thử một cách khác hẳn cách "${d.cachHong[0]}" để xây: ${d.text}`:`Chọn một cách xây, chạy ngắn, đo trước và sau: ${d.text}`,'Biết là thiếu. Trước khi đổ nhiều công, xem cách nào nhúc nhích được nó.'+phu,'hieu',ty('thu'));
     }else if(d.tt==='dau'){
       them(d,'trinh',s.chi?.phan?`Đem ra trước ${PHAN[s.chi.phan].ten.toLowerCase()}, ở cỡ nhỏ: ${d.text}`:`Đem ra tình huống thật: ${d.text}`,'Mới chỉ có dấu bên trong. Một lần thực tại đáp lại đáng hơn nhiều lần tự thấy ổn.','hieu',ty('trinh'));
