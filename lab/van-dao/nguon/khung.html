@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Văn Đạo</title>
+<meta name="claude:search" content="Tuyển tập truyện tiên hiệp nguyên bản bằng tiếng Việt, đọc ngay trên trang. Có truyện dài về một thị trấn sống dưới nhát kiếm đang rơi, một chuyến đò đêm tương tác, và một quyển kinh có bốn người viết ngoài lề để người đọc viết tiếp. Mở đầu bằng tranh núi đêm với vệt kiếm trắng.">
+<style>/*FONT*/
+:root{color-scheme:light dark;--giay:light-dark(#eef0ec,#121a1b);--muc:light-dark(#1b2322,#e3e8e4);--mo:light-dark(#5a6663,#93a19d);--ke:light-dark(#c9d0ca,#2c3938);--son:light-dark(#b2321f,#f0806a);--cham:light-dark(#1f4f86,#86b4e8);--than:light-dark(#6a6a66,#a9aaa4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--giay);color:var(--muc);font:17px/1.75 "Noto Serif TM","Noto Serif",Georgia,serif;overflow-x:clip}
+main[hidden]{display:none}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--son);outline-offset:3px}
+a{color:inherit}
+.ve{display:inline-block;padding:10px 0;color:var(--mo);text-decoration:none}.ve:hover{color:var(--muc)}
+/* trang đầu */
+#dau .tranh{position:relative;background:#0f1c22;color:#eef3f0}
+#dau .tranh svg{display:block;width:100%;height:clamp(380px,62vh,620px)}
+#dau .ten{position:absolute;left:max(5vw,16px);bottom:clamp(20px,5vh,48px);right:16px;text-shadow:0 1px 12px #0b1519}
+#dau h1{font-size:clamp(36px,7vw,54px);line-height:1.05;margin:0 0 10px;font-weight:600}
+#dau .ten p{margin:0;max-width:34em;color:#d3deda}
+#dau ol{list-style:none;margin:0 auto;padding:clamp(20px,4vw,44px) max(5vw,16px) 64px;max-width:1080px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));column-gap:56px}
+#dau li a{display:block;text-decoration:none;padding:20px 0;border-bottom:1px solid var(--ke)}
+#dau li b{font-size:22px;line-height:1.3;font-weight:600;display:block}
+#dau li span{display:block;margin-top:4px;line-height:1.6}
+#dau li small{display:block;margin-top:6px;font-size:14px;color:var(--mo)}
+#dau li a:hover b{color:var(--son)}
+/* trang đọc */
+.doc{max-width:39em;margin:0 auto;padding:16px max(5vw,16px) 96px}
+.doc h1{font-size:clamp(30px,6vw,42px);line-height:1.12;margin:20px 0 32px;font-weight:600}
+.doc h2{font-size:22px;margin:52px 0 14px;font-weight:600;line-height:1.3}
+.doc p{margin:0 0 1.05em;text-wrap:pretty}
+.doc hr{border:0;height:1px;background:var(--ke);width:72px;margin:36px auto}
+.doc .tho{padding-left:1.6em;font-style:italic}
+.doc.congvan article{background:light-dark(#fbfcf9,#1a2425);padding:22px clamp(16px,4vw,32px) 10px;margin:0 0 18px;border:1px solid var(--ke)}
+.doc.congvan article.tren{border-top:5px solid var(--son)}
+.doc.congvan article.duoi{border-top:5px solid var(--mo)}
+.doc.congvan article>p:first-child{line-height:1.45}
+.tiep{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--ke);padding-top:16px;margin-top:56px}
+/* kinh */
+#tuc-kinh{max-width:1080px;margin:0 auto;padding:16px max(5vw,16px) 80px}
+#tuc-kinh h1{font-size:clamp(32px,6vw,46px);line-height:1.1;margin:12px 0 6px;font-weight:600}
+#tuc-kinh h1 span{font-weight:400;color:var(--mo);margin-left:.3em}
+.muc-luc{display:flex;gap:4px;overflow-x:auto;padding:6px 0 14px}
+.muc-luc button{flex:none;border:0;background:none;padding:6px 12px;color:var(--mo);border-bottom:2px solid transparent}
+.muc-luc button[aria-current=true]{color:var(--muc);border-color:var(--son)}
+.to{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:light-dark(#fafbf8,#192324);border:1px solid var(--ke);min-height:440px}
+.kinh{padding:clamp(24px,5vw,56px) clamp(18px,4vw,44px);border-right:1px solid var(--ke)}
+.kinh h2{font-size:15px;color:var(--mo);font-weight:400;margin:0 0 22px}
+.kinh p{font-size:clamp(20px,2.6vw,25px);line-height:1.65;margin:0 0 .35em}
+.chay{height:74px;margin-top:4px;background:linear-gradient(100deg,transparent 8%,#3a2a1f 30%,#17110d 62%,#070505);clip-path:polygon(0 60%,9% 42%,17% 55%,28% 30%,37% 44%,46% 18%,58% 36%,66% 10%,79% 28%,88% 4%,100% 16%,100% 100%,0 100%)}
+.le{padding:clamp(20px,4vw,40px) clamp(16px,3vw,32px);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.le blockquote{margin:0;line-height:1.6;font-size:16px;white-space:pre-line}
+.le cite{display:block;font-style:normal;font-size:13px;opacity:.75;line-height:1.4}
+.den{color:var(--muc);font-style:italic}.son{color:var(--son);font-size:18px!important}.than{color:var(--than);font-weight:600}.cham{color:var(--cham)}
+.ban{color:var(--muc);border-left:0}
+.nut{border:1px solid var(--mo);background:none;padding:8px 18px;border-radius:2px}.nut:hover{border-color:var(--son);color:var(--son)}
+.phu{border:0;background:none;padding:8px 4px;color:var(--mo);text-decoration:underline;text-underline-offset:4px}
+.le textarea{width:100%;min-height:92px;padding:12px;background:none;border:1px dashed var(--mo);font-size:17px;line-height:1.6;resize:vertical}
+.hang{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.nho{font-size:14px;color:var(--mo);line-height:1.55;margin:0}
+@media(max-width:720px){.to{grid-template-columns:minmax(0,1fr)}.kinh{border-right:0;border-bottom:1px solid var(--ke)}}
+/* đò */
+#do{background:#0c171c;color:#e6ecea;min-height:100%;--ke:#2a3a40;--mo:#9db0b1;--muc:#e6ecea;color-scheme:dark}
+#do .song{position:relative;overflow:hidden;background:#0b161b}
+#do .song svg{display:block;width:100%;height:clamp(230px,40vh,400px)}
+#do .cho{position:absolute;transform:translate(-50%,-50%);border:0;background:none;width:clamp(52px,13vw,104px);height:clamp(64px,13vh,110px);padding:0;font-size:14px;display:flex;align-items:flex-end;justify-content:center}
+#do .cho span{background:#0c171ccc;padding:2px 7px;line-height:1.4;white-space:nowrap}
+#do .cho:disabled{cursor:default}#do .cho:disabled span{visibility:hidden}
+#do .cho[aria-pressed=true] span{visibility:visible;background:#e6ecea;color:#0c171c}
+#do .cho:not(:disabled):hover span{background:#e6ecea;color:#0c171c}
+#do .loi{max-width:40em;margin:0 auto;padding:14px max(5vw,16px) 90px}
+#do h1{font-size:clamp(32px,6vw,46px);margin:8px 0 14px;line-height:1.1;font-weight:600}
+#do h2{font-size:20px;margin:10px 0 14px;font-weight:600}#do h2 small{font-weight:400;color:var(--mo);font-size:15px;margin-left:.6em}
+#do p{margin:0 0 1em}
+#do .vong{color:var(--mo);font-style:italic;font-size:16px}
+#do .chon{display:grid;gap:8px;margin:18px 0}
+#do .chon button{text-align:left;border:1px solid #3b4f55;background:#122127;padding:10px 16px}
+#do .chon button:hover{border-color:#e6ecea}
+#do .set{background:#dfe9f2;opacity:0;position:absolute;inset:0;pointer-events:none}
+#do .set.danh{animation:danh .9s ease-out}
+@keyframes danh{0%{opacity:0}12%{opacity:.55}100%{opacity:0}}
+.suong{animation:troi 60s linear infinite alternate}.suong.b{animation-duration:84s;animation-direction:alternate-reverse}
+.nhip{animation:nhip 5.5s ease-in-out infinite alternate;transform-origin:500px 300px}
+@keyframes troi{from{transform:translateX(-70px)}to{transform:translateX(70px)}}
+@keyframes nhip{from{transform:translateY(-2px) rotate(-.35deg)}to{transform:translateY(3px) rotate(.35deg)}}
+@media(prefers-reduced-motion:reduce){.suong,.nhip,#do .set.danh{animation:none}}
+</style>
+</head>
+<body>
+<main id="dau">
+<div class="tranh">
+<!--TRANH-->
+<div class="ten"><h1>Văn Đạo</h1><p>Truyện và kinh sách của Thiên Mệnh. Mọi tác phẩm ở đây là đề xuất, chưa phải chính sử của thế giới.</p></div>
+</div>
+<ol id="ds"></ol>
+</main>
+<!--TRANG-->
+<main id="tuc-kinh" hidden></main>
+<main id="do" hidden></main>
+<script>/*DULIEU*/</script>
+<script>/*KICHBAN*/</script>
+</body>
+</html>

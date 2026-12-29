@@ -1,0 +1,21 @@
+<svg viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Thung lũng đêm, một vệt kiếm trắng từ trên trời chỉ xuống thị trấn">
+<defs>
+<linearGradient id="tr" x2="0" y2="1"><stop stop-color="#0c181f"/><stop offset=".55" stop-color="#1c3a44"/><stop offset="1" stop-color="#6f8f8c"/></linearGradient>
+<linearGradient id="kq" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#eaf4f2" stop-opacity=".5"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<radialGradient id="am"><stop stop-color="#f2f6ea" stop-opacity=".55"/><stop offset="1" stop-color="#f2f6ea" stop-opacity="0"/></radialGradient>
+<linearGradient id="sm" x2="0" y2="1"><stop stop-color="#a9c0bb" stop-opacity="0"/><stop offset="1" stop-color="#a9c0bb" stop-opacity=".55"/></linearGradient>
+</defs>
+<rect width="1200" height="620" fill="url(#tr)"/>
+<path d="M0 330C90 300 130 236 214 214c40-10 62 30 104 22 60-12 90-86 150-92 52-5 74 74 128 96 66 26 120 8 176-44 40-36 70-70 116-58 60 16 78 98 142 122 56 20 112 6 170 34v326H0z" fill="#355961"/>
+<rect y="260" width="1200" height="160" fill="url(#sm)"/>
+<path d="M812-20L826-20L801 338z" fill="url(#kq)"/>
+<ellipse cx="800" cy="440" rx="330" ry="150" fill="url(#am)"/>
+<path d="M801 338l-3-9 1-6-3-7 5 4 4-6 0 9-1 8z" fill="#0c181f"/>
+<path d="M0 420c80-10 140-64 220-70 70-4 110 46 190 58 90 14 150-10 230 14 60 18 100 40 170 40 90 0 130-44 210-66 60-16 120-4 180 6v218H0z" fill="#1d3a41"/>
+<path d="M560 470h500v60H560z" fill="#1d3a41"/>
+<g fill="#13282e">
+<path d="M588 474l24-15 24 15v16h-48zM640 470l30-19 30 19v22h-60zM706 476l22-14 22 14v16h-44zM756 466l34-22 34 22v28h-68zM830 474l24-15 24 15v18h-48zM884 470l28-18 28 18v22h-56zM946 477l20-13 20 13v15h-40z"/><path d="M786 444v-26l5-9 5 9v26z"/></g>
+<g fill="#ffe6b0"><path d="M607 478h6v7h-6zM662 474h6v8h-6zM676 474h6v8h-6zM726 479h5v6h-5zM778 474h7v9h-7zM795 474h7v9h-7zM851 478h6v7h-6zM905 475h6v8h-6zM918 475h6v8h-6zM964 480h5v6h-5z"/></g>
+<path d="M0 510c120-34 230-18 330 2 120 24 200-8 330-12 150-4 240 34 350 22 80-8 130-20 190-12v110H0z" fill="#0d1d22"/>
+<g fill="#0d1d22"><path d="M150 512c-4-44-2-92 2-128 2 34 6 84 6 126zM126 440c18-14 36-14 52 0-16-26-36-26-52 0zM118 468c24-16 46-16 70 0-22-30-50-30-70 0zM132 414c14-10 28-10 40 0-12-20-28-20-40 0z"/><path d="M206 518c-3-32-2-64 1-90 3 26 5 60 5 90zM188 470c14-10 28-10 40 0-12-20-28-20-40 0z"/></g>
+</svg>
