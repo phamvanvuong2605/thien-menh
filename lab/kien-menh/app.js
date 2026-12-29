@@ -3,7 +3,7 @@ import {trong,ghi,dung,doc,khaiLo,lyDoPhep,themNgay,cachNgay} from './engine/ban
 import {docBan,TT,tinhGio,thuoc} from './engine/trang-thai.js';
 import {phanDinh,soi,SOI,TANG} from './engine/phan-dinh.js';
 import {ungVien,goiDau,conChuaBiet} from './engine/buoc.js';
-import {guiGi,loiMoiKhaiLo,loiMoiDoiCach,thamDinhLo,thamDinhCach} from './engine/cau-ai.js';
+import {guiGi,loiMoiKhaiLo,loiMoiDoiCach,thamDinhLo,thamDinhCach,ghepLo} from './engine/cau-ai.js';
 import {PHAN,PHEP,MUC,THU} from './engine/khung.js';
 import {veDo} from './ve.js';
 import {MAU,dungMau} from './mau.js';
@@ -147,7 +147,7 @@ function hopMoLoi(){
 }
 function nhanLo(raw){
   const s=dung(hien()),n=ngayNay(),r=thamDinhLo(raw,n,ma('a'));
-  const su=r.su.map(e=>e.loai==='them-lo'&&s.dk.has('k-muon')?{...e,can:['k-muon',...e.can]}:e);
+  const su=ghepLo(s,r,n);
   if(!them(...su))return;
   xemLo=su.find(e=>e.loai==='them-lo').id;ve();
   const ds=su.filter(e=>e.loai==='them-lo');
@@ -196,13 +196,14 @@ function hopSo(){
   muc.sort((a,b)=>b.ngay.localeCompare(a.ngay));
   moHop('Sổ',`<p>${h(th.loi)}</p>${muc.length?`<ul class="so">${muc.map(m=>`<li class="${m.l}"><span>${h(m.a)}</span><small class="mo">${ngayViet(m.ngay)}. ${h(m.c)}</small></li>`).join('')}</ul>`:'<p class="mo">Chưa có bước nào được ghi.</p>'}`);
 }
-const hopKhac=()=>moHop('Khác',`<div class="loi-khac" style="border:0;padding:0"><button class="chu gach" data-l="soi">Soi chỗ kẹt</button><button class="chu gach" data-l="sua-chi">Viết lại khát vọng</button><button class="chu gach" data-l="mau">Xem một hành trình mẫu</button>${mau?'':`<button class="chu gach" data-l="xuat">Lưu bản đồ ra tệp</button><button class="chu gach" data-l="nhap">Mở bản đồ từ tệp</button><button class="chu gach loi" data-l="hoi-xoa">Xóa bản đồ và bắt đầu lại</button>`}</div><p class="mo nho">Bản đồ nằm trong trình duyệt này. Không gì được gửi đi trừ khi bạn bấm nhờ AI, và lúc đó bạn thấy trước những gì sẽ gửi.</p>`);
+const hopKhac=()=>moHop('Khác',`<div class="loi-khac" style="border:0;padding:0"><button class="chu gach" data-l="soi">Soi chỗ kẹt</button><button class="chu gach" data-l="sua-chi">Viết lại khát vọng</button><button class="chu gach" data-l="mau">Xem một hành trình mẫu</button>${mau?'':`<button class="chu gach" data-l="xuat">Lưu bản đồ ra tệp</button><button class="chu gach" data-l="chep-ban">Chép bản đồ thành chữ</button><button class="chu gach" data-l="nhap">Mở bản đồ từ tệp</button><button class="chu gach" data-l="dan-ban">Dán bản đồ đã chép</button><button class="chu gach loi" data-l="hoi-xoa">Xóa bản đồ và bắt đầu lại</button>`}</div><p class="mo nho">Bản đồ nằm trong trình duyệt này. Không gì được gửi đi trừ khi bạn bấm nhờ AI, và lúc đó bạn thấy trước những gì sẽ gửi.</p>`);
 const hopSua=()=>{const c=dung(hien()).chi;moHop('Viết lại khát vọng',`<form class="doc" data-f="sua-chi"><p class="mo">Đổi lời không xóa điều đã học. Các ngọn đèn đã sáng vẫn sáng.</p>${[['text','Điều muốn kiến tạo'],['canh','Ngày ấy tới, người ngoài thấy gì?'],['vi','Điều cốt lõi mình thật sự tìm'],['giu','Điều không chịu đánh đổi']].map(([k,t])=>`<label class="o">${t}<input type="text" name="${k}" maxlength="280" value="${h(c[k])}" ${k==='text'?'required':''}></label>`).join('')}<p class="loi" role="alert"></p><div class="hang"><button class="nut chinh">Ghi lại</button></div></form>`);};
 const tai=(ten,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=ten;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3);};
-async function chep(t){try{await navigator.clipboard.writeText(t);bao('Đã chép. Dán vào AI bạn tin dùng, rồi mang câu trả lời về đây.');}catch{const p=document.createElement('pre');p.textContent=t;p.tabIndex=0;$('.trong',hop).append(p);getSelection().selectAllChildren(p);bao('Trình duyệt không cho chép. Lời mời hiện ở cuối, đã được bôi chọn.');}}
+async function chep(t,loi='Đã chép. Dán vào AI bạn tin dùng, rồi mang câu trả lời về đây.'){try{await navigator.clipboard.writeText(t);bao(loi);}catch{const p=document.createElement('pre');p.textContent=t;p.tabIndex=0;$('.trong',hop).append(p);getSelection().selectAllChildren(p);bao('Trình duyệt không cho chép. Nội dung hiện ở cuối, đã được bôi chọn.');}}
 const buocCua=(id,kieu)=>{const s=dung(hien()),b=docBan(s),u=ungVien(s,b).find(x=>x.dk===id),d=b.dk.get(id);return u&&(!kieu||u.kieu===kieu)?{...u,cach:u.kieu==='luyen'?d.cachDuoc:''}:{dk:id,kieu:kieu??'trinh',viec:kieu?'':d.do||d.text,vi:kieu==='muon'?'Ai, nơi nào hoặc thứ gì đã có sẵn điều này?':kieu==='thu'?'Khác về nguyên lý, không chỉ đổi thầy hay đổi sách.':'Đem ra một hoàn cảnh khác.'};};
 
 // ───────── Lệnh
+const moBan=x=>{const b=doc(x);mau=null;nhap.loiDoc=null;luu(b);xemLo=null;dongHop();ve();bao('Đã mở bản đồ.');};
 const L={
   nhay:()=>{$('.buoc').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});$('.buoc .nut').focus({preventScroll:true});},
   dong:dongHop,'ve-dau':()=>{dongHop();ve();scrollTo(0,0);},so:hopSo,khac:hopKhac,'mo-loi':hopMoLoi,'sua-chi':hopSua,
@@ -236,12 +237,15 @@ const L={
   'xem-mau':e=>{const m=MAU.find(x=>x.id===e.dataset.id);mau={m,goc:'2027-01-04',tuan:0};mau.ban=dungMau(m,mau.goc,0);xemLo=null;dongHop();ve();scrollTo(0,0);},
   'thoat-mau':()=>{mau=null;xemLo=null;dongHop();ve();scrollTo(0,0);},
   xuat:()=>tai('kien-menh.json',JSON.stringify(ban)),'xuat-tho':()=>tai('kien-menh-cu.txt',localStorage.getItem(KHOA)??''),
-  nhap:()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{try{const b=doc(await i.files[0].text());mau=null;nhap.loiDoc=null;luu(b);xemLo=null;dongHop();ve();bao('Đã mở bản đồ.');}catch(e){bao(e.message);}};i.click();},
+  'chep-ban':()=>chep(JSON.stringify(ban),'Đã chép bản đồ. Dán vào nơi bạn giữ ghi chú.'),
+  'dan-ban':()=>moHop('Dán bản đồ đã chép',`<form class="doc" data-f="dan-ban"><p class="mo">Bản đồ đang mở sẽ được thay bằng bản này.</p><textarea name="t" rows="4" aria-label="Bản đồ đã chép" required></textarea><p class="loi" role="alert"></p><div class="hang"><button class="nut chinh">Mở bản này</button></div></form>`),
+  nhap:()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{try{moBan(await i.files[0].text());}catch(e){bao(e.message);}};i.click();},
   'hoi-xoa':()=>moHop('Xóa bản đồ này?',`<p>Khát vọng, các bước và mọi điều đã ghi sẽ mất khỏi trình duyệt này. Không lấy lại được trừ khi bạn đã lưu ra tệp.</p><div class="hang"><button class="nut" data-l="xuat">Lưu ra tệp trước</button><button class="nut" data-l="xoa">Xóa hẳn</button></div>`),
   xoa:()=>{ban=trong();try{localStorage.removeItem(KHOA);}catch{}nhap={};soiKq=null;xemLo=null;dongHop();ve();},
   'ghi-cong':()=>moHop('Ghi giờ đã làm',`<form class="doc" data-f="cong"><p class="mo">Giờ không thắp đèn. Ghi để đối chiếu công đã đổ với điều đã thật sự đổi.</p><label class="o">Số giờ<input type="number" name="gio" min="0.5" max="200" step="0.5" required inputmode="decimal"></label><p class="loi" role="alert"></p><div class="hang"><button class="nut chinh">Ghi</button></div></form>`)
 };
 const F={
+  'dan-ban':d=>{try{moBan(d.t);}catch(e){$('.loi',hop).textContent=e.message;}},
   'lap-chi':d=>{const n=hom();if(!d.phan){const p=$('.loi[role=alert]',man);p.textContent='Hãy chọn ai hay điều gì sẽ nói "đã tới". Chọn gần đúng cũng được, sau này sửa.';p.scrollIntoView({block:'center'});return;}
     const cu=nhap.loiDoc?trong():ban;const von=d.von?[{loai:'them-von',ngay:n,id:ma('v'),text:d.von}]:[];
     let m;try{m=ghi(cu,{loai:'lap-chi',ngay:n,...d},...von);const s=dung(m),phep=PHEP_SOI[soiKq]??nhap.phep??null;m=ghi(m,...khaiLo({...s.chi},n,phep),...(soiKq?[{loai:'phan-dinh',ngay:n,tang:soiKq,chon:'soi'}]:[]));}catch(e){$('.loi[role=alert]',man).textContent=e.message;return;}

@@ -43,6 +43,7 @@ function ap(s,e){
     case 'sua-dk':{
       const d=can(s.dk,e.id,'điều kiện');
       if(e.text!==undefined&&chu(e.text))d.text=chu(e.text);
+      if(chu(e.do??''))d.do=chu(e.do);
       if(e.vai)d.vai=e.vai==='mui'?'mui':'nen';
       if(e.tuKhai!==undefined)d.tuKhai=e.tuKhai;
       if(e.nguon==='nguoi')d.nguon='nguoi';

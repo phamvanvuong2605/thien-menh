@@ -18,16 +18,17 @@ export function loiMoiKhaiLo(s){
 ${guiGi(s).map(([k,v])=>`${k}: ${v}`).join('\n')}
 </ho_so>
 
-Hãy làm bốn việc:
+Hãy làm năm việc:
 1. nhanDinh: một hoặc hai câu nói điều gì thật sự quyết định thành tựu này trong đúng lĩnh vực ấy, nhất là điều người ngoài hay hiểu sai.
 2. dieuKien: 6 đến 10 điều kiện riêng của lĩnh vực này, viết dưới dạng điều phải đúng thì mới tới được, không viết thành việc cần làm. Kể cả điều kiện không nằm trong tay họ (người khác, nơi chốn, luật lệ, tiền, sức khỏe).
 3. lo: 3 hoặc 4 con đường khác nhau về lôgic, không phải nhanh/chậm của cùng một đường. Ít nhất một đường mà người ở hoàn cảnh này thường không biết là có. Tôn trọng điều họ không chịu mất. Nếu quỹ giờ khiến một đường không khả thi thì đừng đưa ra.
-4. hoiLai: đúng một câu hỏi, chỉ khi câu trả lời sẽ làm bản đồ khác đi; không thì để "".
+4. chamThu: một buổi nếm thử cụ thể trong tuần này, với đúng hoàn cảnh của họ, chạm vào phần nhọc nhằn thật của việc ấy để biết mình có muốn nó không.
+5. hoiLai: đúng một câu hỏi, chỉ khi câu trả lời sẽ làm bản đồ khác đi; không thì để "".
 
 Gợi ý lôgic có thể dùng, không bắt buộc: ${Object.values(PHEP).map(p=>p.ten.toLowerCase()).join('; ')}.
 
 ${CHUNG}
-{"nhanDinh":"","dieuKien":[{"ma":"a","ten":"dưới 90 ký tự","loai":"${Object.keys(LOAI).filter(x=>x!=='y-muon').join('|')}","vai":"nen nếu đủ là được, mui nếu càng vượt trội càng hơn","vi":"vì sao thiếu nó thì không tới","do":"cách rẻ nhất, làm trong một tuần, để biết đang có tới đâu; nêu con số hoặc dấu hiệu","gio":[ít,nhiều] hoặc null nếu không ước được}],"lo":[{"ten":"dưới 60 ký tự","y":"nhờ đâu mà tới được","can":["a"],"doi":"cái giá phải trả","vo":"thường gãy ở đâu","la":true nếu là đường ít người biết}],"hoiLai":""}`;
+{"nhanDinh":"","dieuKien":[{"ma":"a","ten":"dưới 90 ký tự","loai":"${Object.keys(LOAI).filter(x=>x!=='y-muon').join('|')}","vai":"nen nếu đủ là được, mui nếu càng vượt trội càng hơn","vi":"vì sao thiếu nó thì không tới","do":"cách rẻ nhất, làm trong một tuần, để biết đang có tới đâu; nêu con số hoặc dấu hiệu","gio":[ít,nhiều] hoặc null nếu không ước được}],"lo":[{"ten":"dưới 60 ký tự","y":"nhờ đâu mà tới được","can":["a"],"doi":"cái giá phải trả","vo":"thường gãy ở đâu","la":true nếu là đường ít người biết}],"chamThu":"","hoiLai":""}`;
 }
 export function loiMoiDoiCach(s,d){
   const thu=[...s.thu.values()].filter(t=>t.dk===d.id&&t.dong).map(t=>`- ${t.viec} | làm: ${t.dong.lam} | kết quả: ${t.dong.kq??'chưa'} | ${t.dong.loi}`).join('\n');
@@ -85,7 +86,7 @@ export function thamDinhLo(raw,ngay,tien='a'){
   }
   if(!lo.length)throw Error('Không con đường nào qua được thẩm định. Bản đồ của bạn không thay đổi.');
   const dung=new Set(lo.flatMap(l=>l.can));
-  return {su:[...su.filter(e=>dung.has(e.id)),...lo],bo,nhanDinh:chu(j.nhanDinh,500),hoiLai:chu(j.hoiLai,280)};
+  return {su:[...su.filter(e=>dung.has(e.id)),...lo],bo,nhanDinh:chu(j.nhanDinh,500),chamThu:chu(j.chamThu,280),hoiLai:chu(j.hoiLai,280)};
 }
 export function thamDinhCach(raw){
   const j=tachJson(raw);
@@ -93,4 +94,13 @@ export function thamDinhCach(raw){
     .filter(c=>c.ten&&c.viec&&c.dat&&c.bac);
   if(!r.length)throw Error('Không cách nào kèm đủ dấu hiệu được và chưa được.');
   return r;
+}
+
+// Ghép lời mách vào bản đồ: ý muốn vẫn là điều kiện của mọi đường; các đường chung của khung mà
+// chưa ai đụng tới thì gác lại (không xóa, mở lại được), nhường chỗ cho đường riêng của lĩnh vực.
+export function ghepLo(s,r,ngay){
+  const co=s.dk.has('k-muon')&&!s.dk.get('k-muon').bo,lo=r.su.map(e=>e.loai==='them-lo'&&co?{...e,can:['k-muon',...e.can]}:e);
+  const dung=new Set(s.chung.map(c=>c.dk).concat([...s.thu.values()].map(t=>t.dk)));dung.delete('k-muon');
+  const gac=[...s.lo.values()].filter(l=>!l.gac&&l.nguon==='khung'&&l.id!==s.theo&&!l.can.some(id=>dung.has(id))).map(l=>({loai:'gac-lo',ngay,id:l.id,vi:'Nhường chỗ cho đường riêng của lĩnh vực này'}));
+  return [...lo,...(co&&r.chamThu.length>20?[{loai:'sua-dk',ngay,id:'k-muon',do:r.chamThu}]:[]),...gac];
 }

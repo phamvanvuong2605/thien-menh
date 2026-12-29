@@ -4,7 +4,7 @@ import {trong,ghi,dung,doc,khaiLo,xepPhep,themNgay} from '../engine/ban.js';
 import {docBan,thuoc,tinhGio} from '../engine/trang-thai.js';
 import {phanDinh,soi,SOI,TANG} from '../engine/phan-dinh.js';
 import {ungVien,buocKe,goiDau,conChuaBiet} from '../engine/buoc.js';
-import {thamDinhLo,thamDinhCach,loiMoiKhaiLo,guiGi} from '../engine/cau-ai.js';
+import {thamDinhLo,thamDinhCach,ghepLo,loiMoiKhaiLo,guiGi} from '../engine/cau-ai.js';
 import {thanhViec,choLuyenTam} from '../engine/cau-noi.js';
 import {PHAN,PHEP,THU} from '../engine/khung.js';
 import {taskInput} from '../../../game/tasks.js';
@@ -152,4 +152,9 @@ test('mỗi kiểu bước có gợi ý dấu và lời nhắc điều còn chư
   const {readdir,readFile}=await import('node:fs/promises');const u=new URL('../engine/',import.meta.url);
   for(const f of await readdir(u))assert.ok(!/\b(document|window|fetch|localStorage|diary|Date\.now|Math\.random)\b/.test(await readFile(new URL(f,u),'utf8')),f);
   assert.equal(xepPhep({phan:'tinh-huong',gio:3})[0],'ban-nho');
+});
+test('ghép lời mách: gác đường chung chưa ai đụng, giữ đường đang đi hoặc đã có chứng; câu nếm thử thành riêng',()=>{
+  let b=moi();b=ghi(b,{loai:'chon-lo',ngay:N,id:'l-ban-nho'});b=ghi(b,...ghepLo(dung(b),{...thamDinhLo(JSON.stringify({...AI,chamThu:'Trông lớp giúp chị hàng xóm trọn một buổi chiều'}),N,'z')},N));
+  const [s,d]=xem(b);assert.deepEqual(d.mo.filter(l=>l.nguon==='khung').map(l=>l.id),['l-ban-nho']);
+  assert.match(s.dk.get('k-muon').do,/chị hàng xóm/);assert.ok(d.lo.find(l=>l.nguon==='ai').can.includes('k-muon'));
 });
