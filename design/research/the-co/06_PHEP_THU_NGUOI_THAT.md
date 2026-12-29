@@ -1,6 +1,6 @@
 # Phép thử người thật
 
-**Trạng thái: bản soạn, chưa mời ai.** Đề cương này được coi là khóa từ lúc phát mã đầu tiên. Sau đó chỉ thêm vào mục "Sai khác", không sửa ngưỡng.
+**Trạng thái: chủ dự án đã duyệt bảng ngưỡng ngày 29/12/2026 (giờ UTC), khi chưa mời ai.** Từ đây không sửa ngưỡng. Phần còn lại của đề cương khóa khi phát mã đầu tiên; sau đó chỉ thêm vào mục "Sai khác".
 
 **Một câu.** 32 người, mỗi người kể một chuyện thật sắp ngã ngũ, để biết: có bao nhiêu người thật sự có một điều *chưa nghĩ tới*, đủ để họ làm khác đi?
 
@@ -85,11 +85,10 @@ Mã đếm, tính khoảng tin cậy và đọc phán theo bảng trên. Dưới
 - Người quen của người mời không đại diện cho ai khác.
 - Lời báo "ai cũng có thể bỏ sót" có ở cả hai nhóm, nên tác dụng riêng của nó chưa được đo.
 
-## Cần chủ dự án quyết trước khi mời người đầu tiên
+## Còn cần chủ dự án quyết trước khi mời người đầu tiên
 
 1. Mời ai, và ai là người mời.
 2. Có quà cảm ơn không. Nếu có, tặng như nhau, kể cả người bỏ dở.
-3. Có đồng ý với bảng ngưỡng không. Sau mã đầu tiên thì không sửa được nữa.
 
 ## Sai khác (chỉ thêm)
 
