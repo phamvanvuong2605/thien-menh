@@ -1,0 +1,82 @@
+{
+ "so_luot": 96987,
+ "so_nguoi": 24518,
+ "som_phan_vi": [
+  -6.0,
+  0.0,
+  1.0,
+  2.0,
+  5.0
+ ],
+ "ty_le_nop_ngay_han_hoac_truoc_1_ngay": 0.5460422530854651,
+ "ty_le_tre": 0.16726984028787364,
+ "du_bao": [
+  {
+   "so_lan_truoc": 1,
+   "n": 36359,
+   "tuong_quan": 0.4366731642954417,
+   "he_so_co": 0.4427633286118073,
+   "sai_so_nhip_chung": 2.8587919967065254,
+   "sai_so_nhip_rieng_tho": 3.06846997992244,
+   "sai_so_nhip_rieng_co": 2.672583822571261
+  },
+  {
+   "so_lan_truoc": 2,
+   "n": 25577,
+   "tuong_quan": 0.48805773857771817,
+   "he_so_co": 0.6008119341325048,
+   "sai_so_nhip_chung": 2.9440864187028755,
+   "sai_so_nhip_rieng_tho": 2.9119619189115222,
+   "sai_so_nhip_rieng_co": 2.7275781137659827
+  },
+  {
+   "so_lan_truoc": 3,
+   "n": 15975,
+   "tuong_quan": 0.5061891490691516,
+   "he_so_co": 0.6776159885025103,
+   "sai_so_nhip_chung": 2.7458398539384454,
+   "sai_so_nhip_rieng_tho": 2.7293896713615022,
+   "sai_so_nhip_rieng_co": 2.5711341215883334
+  },
+  {
+   "so_lan_truoc": 4,
+   "n": 8061,
+   "tuong_quan": 0.5126854676357513,
+   "he_so_co": 0.6971715779504258,
+   "sai_so_nhip_chung": 2.5548703619101567,
+   "sai_so_nhip_rieng_tho": 2.6270003721622626,
+   "sai_so_nhip_rieng_co": 2.425148904045529
+  },
+  {
+   "so_lan_truoc": 5,
+   "n": 2282,
+   "tuong_quan": 0.5226226907280483,
+   "he_so_co": 0.7150023956824317,
+   "sai_so_nhip_chung": 2.5179187510185814,
+   "sai_so_nhip_rieng_tho": 2.454250657318142,
+   "sai_so_nhip_rieng_co": 2.2588866638960035
+  }
+ ],
+ "tre_lan_sau_theo_lan_truoc": [
+  {
+   "khoang": "trễ",
+   "n": 10970,
+   "tre": 0.4121239744758432
+  },
+  {
+   "khoang": "đúng ngày hạn hoặc trước 1 ngày",
+   "n": 39068,
+   "tre": 0.1820159721511211
+  },
+  {
+   "khoang": "trước 2–4 ngày",
+   "n": 14479,
+   "tre": 0.08778230540783204
+  },
+  {
+   "khoang": "trước 5 ngày trở lên",
+   "n": 7952,
+   "tre": 0.05897887323943662
+  }
+ ]
+}
