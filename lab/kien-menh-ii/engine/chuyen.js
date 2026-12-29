@@ -28,7 +28,7 @@ export function chuyen(cu){
   // Khuôn chung của bản cũ (nguon khung) chỉ đi theo khi người dùng đã chạm tới; phần còn lại vẫn nằm trong goc.
   const cham=new Set([...s.thu.values(),...s.huy].map(t=>t.dk).concat(s.chung.map(c=>c.dk)));
   // Mang một lối chung sang mà bỏ bớt điều nó cần thì bản đồ sẽ nói "đi được" sai. Nên hoặc mang trọn, hoặc để lại.
-  const giuLo=[...s.lo.values()].filter(l=>l.nguon!=='khung'||l.id===s.theo);
+  const giuLo=[...s.lo.values()].filter(l=>l.nguon!=='khung'||l.id===s.theo||l.can.some(id=>cham.has(id)&&!muon.includes(id)));
   const giuDk=new Set([...s.dk.values()].filter(d=>!muon.includes(d.id)&&(d.nguon!=='khung'||cham.has(d.id)||giuLo.some(l=>l.can.includes(d.id)))).map(d=>d.id));
   for(const d of s.dk.values())if(giuDk.has(d.id)){ghiSau.push({loai:'dieu',ngay:d.ngay,id:d.id,text:d.text,loaiDieu:LOAI[d.loai]??'nang-luc',vi:d.vi,tim:d.tim,co:d.tuKhai==='co'?'co':d.tuKhai==='thieu'?'thieu':null,nguon:d.nguon});
     if(d.bo)ghiSau.push({loai:'dieu-bo',ngay:d.bo.ngay,id:d.id,vi:d.bo.vi});}

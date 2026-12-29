@@ -8,7 +8,7 @@ const thuTu=c=>(c.tt==='theo'?0:c.co&&c.con!==null?1:c.di==='duoc'?2:c.di==='gan
 export function chonHien(b,w){
   const cua=b.cua.filter(c=>!['gac'].includes(c.tt)&&(!b.chi||!c.chi||c.chi===b.chi.id||c.co)&&!c.quaHan).sort((x,y)=>(x.tt==='khep')-(y.tt==='khep')||thuTu(x)-thuTu(y)).slice(0,4);
   const can=new Set(cua.filter(c=>c.tt!=='khep').flatMap(c=>c.thieu.map(d=>d.id)));
-  const thieu=[...b.dieu.values()].filter(d=>can.has(d.id)).sort((x,y)=>y.giu.length-x.giu.length).slice(0,3);
+  const thieu=[...b.dieu.values()].filter(d=>can.has(d.id)).sort((x,y)=>y.giu.length-x.giu.length).slice(0,w>640?3:2);
   return {cua,thieu,nen:b.nen.slice(0,w>640?6:4)};
 }
 const trangCua=c=>c.tt==='qua'?'đã qua':c.tt==='khep'?'đã khép':c.con!==null&&c.con>=0?(c.con===0?'khép hôm nay':`còn ${c.con} ngày`):c.di==='duoc'?'đi được':c.di==='chua-ro'?'chưa rõ cần gì':`còn thiếu ${c.thieu.length} điều`;
