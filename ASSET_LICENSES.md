@@ -120,3 +120,8 @@
 
 - `assets/sword/teal-*.webp` và `assets/grove/teal-flash.webp` do OpenAI Image Generation tạo cho dự án từ hình Thanh Vân đã có. Các atlas được đóng WebP và căn theo chân. [Điều khoản sử dụng ảnh tạo sinh](https://openai.com/policies/terms-of-use/)
 - Biểu tượng Kiếm kích và Kinh Hồng được vẽ cho bộ SVG của dự án. Âm Kinh Hồng được tổng hợp qua Web Audio.
+
+## Lab Thế Cơ
+
+- Dữ liệu nghiên cứu OULAD (Kuzilek, Hlosta, Zdrahal, 2017, *Scientific Data* 4:170171), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), lấy từ [kho của tác giả](https://github.com/jakubkuzilek/oulad). Dữ liệu gốc không nằm trong kho mã, chỉ có số liệu tổng hợp ở `lab/the-co/eval/nguoi-hoc/`.
+- Chữ Be Vietnam Pro tải từ Google Fonts theo SIL Open Font License 1.1, có chữ hệ thống thay thế khi không có mạng.

@@ -38,7 +38,7 @@ ul{margin:0;padding:0;list-style:none}li{padding:10px 0;border-top:1px solid #21
 .tra input,form input:not([type=checkbox]),select{height:44px;border:1.5px solid #21080666;border-radius:3px;background:var(--ngoc);color:var(--den);padding:0 10px;font-size:16px}
 input[type=number]{width:5em}
 .nut.day{background:var(--son);color:var(--trung);border-color:var(--son)}
-fieldset{border:0;border-top:2px solid var(--den);margin:0 0 26px;padding:16px 0 0}legend{float:left;width:100%;padding:0;margin:0 0 6px}legend+*{clear:both}
+details{border-top:2px solid var(--den)}summary{cursor:pointer;padding:13px 0;min-height:48px}summary b{font-weight:600;margin-inline:4px 8px}fieldset{border:0;margin:0 0 22px;padding:0}#them{margin-top:18px}legend{float:left;width:100%;padding:0;margin:0 0 6px}legend+*{clear:both}
 .o{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:6px 0}.o>label:first-child,.o>span:first-child{flex:0 0 15rem;font-weight:600}
 .im{background:#f0d9d0;margin-inline:-12px;padding-inline:12px}
 .ten{flex:1 1 14rem;width:100%}
@@ -55,7 +55,7 @@ fieldset{border:0;border-top:2px solid var(--den);margin:0 0 26px;padding:16px 0
   <div><h2 id="loi" aria-live="polite">Đang đọc tình thế…</h2><p class="vi" id="vi"></p></div>
   <div id="hinh"><div id="cua"></div>
     <div class="keo"><label for="keo" id="nhanKeo">Nếu tôi chờ rồi mới bắt đầu</label><div><input type="range" id="keo" min="0" max="12" value="0" step="1"><div class="moc"><span id="m0"></span><span id="m1"></span></div></div></div>
-    <div class="so" id="so"></div></div>
+    <div class="so" id="kq"></div></div>
 </section>
 <section class="band"><div class="cot">
   <div><h3>Chỗ còn im lặng</h3><div id="im"></div></div>

@@ -440,3 +440,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - **Bằng chứng trình duyệt thật tự động (`node tools/browser-smoke.mjs`)**: Đạt trên `Chrome/158.0.8127.108` chạy từ `dist/` ở `1366×768`, `390×844`, `375×667` và `320×720` (tạo hồ sơ mới từ trắng, Làng, điều khiển bàn phím `W` / `Escape`, Sổ hành trình, Thử Kiếm đạo giải mã nền/quái và hồi chiêu không sửa bản lưu, Khám phá ẩn bãi thử, Lối dạo không cắt hướng dẫn/tiêu đề và 0 cảnh báo lỗi ảnh, Cài đặt không lộ nút backup rỗng, Mobile dock 7 nút `>=44×44px` + biểu mẫu 1 cột ở `390×844` và `320×720`, tải lại bảo toàn dữ liệu, 0 lỗi console/HTTP).
 - **Bằng chứng kiểm thử trực quan trình duyệt thật**: Xác minh trực tiếp bằng ảnh chụp thực tế ở cả `1366×768` và `390×844` (webview `http://127.0.0.1:4173` 50/50 HTTP 200 và bộ 7 ảnh chụp từ `browser-smoke.mjs` trên `Chrome/158.0.8127.108`).
 - **Giới hạn chưa xác minh**: Cảm giác cảm ứng tay, bàn phím ảo (iOS/Android) và FPS/nhiệt độ trên thiết bị di động vật lý chưa được kiểm thử.
+
+# Lab Thế Cơ (nghiên cứu độc lập, không đổi phiên bản game)
+
+- Hồ sơ ở `design/research/the-co/`, mã và phòng thử ở `lab/the-co/`. Không đổi `game/`, `ui/`, bản lưu hay nhật ký.
+- Phạm vi đã kiểm: `npm test` 224 bài đạt và `check:build` đạt trên nhánh này; 8 bài riêng của lab, gồm một mô phỏng viết độc lập để đối chiếu bộ giải; thao tác thật bằng Chromium ở cỡ 1200 và 390 điểm ảnh (kéo thời gian, trả lời tại chỗ, tải lại, kể chuyện mới, ký tự lạ, tình thế đã khép).
+- Chưa kiểm: người thật, Safari, trình đọc màn hình, máy yếu.

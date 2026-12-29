@@ -38,7 +38,7 @@ ul{margin:0;padding:0;list-style:none}li{padding:10px 0;border-top:1px solid #21
 .tra input,form input:not([type=checkbox]),select{height:44px;border:1.5px solid #21080666;border-radius:3px;background:var(--ngoc);color:var(--den);padding:0 10px;font-size:16px}
 input[type=number]{width:5em}
 .nut.day{background:var(--son);color:var(--trung);border-color:var(--son)}
-fieldset{border:0;border-top:2px solid var(--den);margin:0 0 26px;padding:16px 0 0}legend{float:left;width:100%;padding:0;margin:0 0 6px}legend+*{clear:both}
+details{border-top:2px solid var(--den)}summary{cursor:pointer;padding:13px 0;min-height:48px}summary b{font-weight:600;margin-inline:4px 8px}fieldset{border:0;margin:0 0 22px;padding:0}#them{margin-top:18px}legend{float:left;width:100%;padding:0;margin:0 0 6px}legend+*{clear:both}
 .o{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:6px 0}.o>label:first-child,.o>span:first-child{flex:0 0 15rem;font-weight:600}
 .im{background:#f0d9d0;margin-inline:-12px;padding-inline:12px}
 .ten{flex:1 1 14rem;width:100%}
@@ -55,7 +55,7 @@ fieldset{border:0;border-top:2px solid var(--den);margin:0 0 26px;padding:16px 0
   <div><h2 id="loi" aria-live="polite">Đang đọc tình thế…</h2><p class="vi" id="vi"></p></div>
   <div id="hinh"><div id="cua"></div>
     <div class="keo"><label for="keo" id="nhanKeo">Nếu tôi chờ rồi mới bắt đầu</label><div><input type="range" id="keo" min="0" max="12" value="0" step="1"><div class="moc"><span id="m0"></span><span id="m1"></span></div></div></div>
-    <div class="so" id="so"></div></div>
+    <div class="so" id="kq"></div></div>
 </section>
 <section class="band"><div class="cot">
   <div><h3>Chỗ còn im lặng</h3><div id="im"></div></div>
@@ -638,7 +638,7 @@ const V = (ten, tay, doi, khep, chac = 'cao', lai = false) => ({ ten, tay, doi, 
 const MAU = [
   { nhan: 'Mở quán bún', ten: 'Mở quán bún trước rằm', so: 30, dv: 'ngày', dk: [
     { ten: 'Giấy an toàn thực phẩm', tt: 'chua', viec: V('Nộp hồ sơ xin giấy', 1, 15, 'khong') },
-    { ten: 'Mặt bằng', tt: 'ngo', kiem: true, viec: V('Tìm chỗ khác', 5, 4, null, 'vua') },
+    { ten: 'Mặt bằng', tt: 'ngo', kiem: true, viec: V('Tìm chỗ khác', 5, null, null, 'vua') },
     { ten: 'Bếp và bàn ghế', tt: 'chua', viec: V('Lắp bếp, kê bàn ghế', 8, 0, 'khong') },
     { ten: 'Nồi nước dùng ưng ý', tt: 'chua', viec: V('Nấu thử tới khi được', 5, 0, 'khong') }] },
   { nhan: 'Lời xin lỗi', ten: 'Làm hòa trước khi bạn đi xa', so: 10, dv: 'ngày', dk: [
@@ -688,16 +688,17 @@ function chay(tt, cb) {
   } catch { taiCho(); }
 }
 function doc() {
-  const m = sangTinhThe(S); KQ = { k: m.k, T: m.T, tt: m.tt }; $('hinh').classList.add('cho');
+  const m = sangTinhThe(S); KQ = { k: m.k, T: m.T, tt: m.tt }; $('hinh').classList.add('cho'); document.body.dataset.xong = '';
   if (!m.tt.dk.length || (!m.tt.viec.length && m.tt.dk.every((d) => d.p < 0.1))) { veTrong(m.tt.dk.length === 0); return; }
   chay(m.tt, (loai, d) => {
     if (loai === 'loi') { $('loi').textContent = 'Tình thế này nhiều nhánh quá để tính. Bớt một điều kiện rồi thử lại.'; return; }
-    KQ[loai] = d; if (loai === 'nhin') { $('hinh').classList.remove('cho'); $('keo').max = KQ.T; $('keo').value = 0; veDau(); } if (loai === 'cua') veDau(); if (loai === 'sau') veSau();
+    KQ[loai] = d; if (loai === 'nhin') { $('hinh').classList.remove('cho'); $('keo').max = KQ.T; $('keo').value = 0; veDau(); } if (loai === 'cua') veDau(); if (loai === 'sau') { veSau(); document.body.dataset.xong = '1'; }
   });
 }
 function veTrong(co) {
   $('loi').textContent = co ? 'Mọi điều cần có đều đã chắc.' : 'Chưa có việc nào để làm.'; $('vi').textContent = co ? 'Theo điều bạn kể thì không còn gì phải đổi.' : 'Thêm một việc bạn có thể làm cho điều còn thiếu.';
-  for (const i of ['cua', 'so', 'im', 'viec', 'mo', 'sai']) $(i).innerHTML = '';
+  document.body.dataset.xong = '1'; $('hinh').classList.remove('cho');
+  for (const i of ['cua', 'kq', 'im', 'viec', 'mo', 'sai']) $(i).innerHTML = '';
 }
 function lyDo(id) {
   const v = S.dk[+id.slice(1)].viec, c = KQ.cua?.find((x) => x.id === id);
@@ -719,13 +720,13 @@ function veDau() {
   $('cua').innerHTML = thu.map((c) => {
     const chet = c.loi === 'daKhep' || (c.khepNua != null && x > c.khepNua), chu = !C ? 'đang tính…' : c.loi === 'daKhep' ? 'đã khép' : c.loi === 'khongDoi' ? 'làm hay không cũng gần như nhau' : '';
     const phu = c.khepMem == null ? '' : c.khepMem <= 0 ? 'chờ là bắt đầu mất' : `chờ được ${quang(c.khepMem)}`;
-    const co = c.khepNua != null, B = co ? Math.min(100, ((c.khepNua + 1) / (T + 1)) * 100) : 0, A = co ? Math.max(3, Math.min(100, ((c.khepMem + 0.5) / (c.khepNua + 1)) * 100)) : 0;
-    return `<div class="hang ${chet ? 'khep' : ''}"><b>${h(ten(c.id))}<small>${phu}</small></b><div class="ray"><i style="--a:${A}%;--b:${B}%"></i><span style="--d:${(x / (T + 1)) * 100}%"></span><em>${chu}</em></div></div>`;
+    const co = c.khepNua != null, B = co ? Math.min(100, ((c.khepNua + 0.5) / T) * 100) : 0, A = co ? Math.max(3, Math.min(100, ((c.khepMem + 0.5) / (c.khepNua + 0.5)) * 100)) : 0;
+    return `<div class="hang ${chet ? 'khep' : ''}"><b>${h(ten(c.id))}<small>${phu}</small></b><div class="ray"><i style="--a:${A}%;--b:${B}%"></i><span style="--d:${(x / T) * 100}%"></span><em>${chu}</em></div></div>`;
   }).join('');
   $('m0').textContent = 'bắt đầu ngay'; $('m1').textContent = `${S.so} ${S.dv}, ngã ngũ`;
   $('nhanKeo').textContent = x ? `Nếu tôi chờ ${quang(x)} rồi mới bắt đầu` : 'Kéo để thử chờ rồi mới bắt đầu'; $('keo').setAttribute('aria-valuetext', x ? `chờ ${quang(x)}` : 'bắt đầu ngay');
   const v = a.troi[x];
-  $('so').innerHTML = `<div>${x ? 'Khả năng tới nơi khi ấy' : 'Đi khéo từ bây giờ'}<strong>${phan(v)}</strong>${x ? '' : `dao động từ ${phan(a.khoangV[0])} tới ${phan(a.khoangV[1])}`}</div><div>Nếu không làm gì<strong>${phan(a.W)}</strong></div>`;
+  $('kq').innerHTML = `<div>${x ? 'Khả năng tới nơi khi ấy' : 'Đi khéo từ bây giờ'}<strong>${phan(v)}</strong>${x ? '' : `dao động từ ${phan(a.khoangV[0])} tới ${phan(a.khoangV[1])}`}</div><div>Nếu không làm gì<strong>${phan(a.W)}</strong></div>`;
   $('viec').innerHTML = !C ? '' : thu.map((c) => { const n = a.ngay.includes(c.id);
     const l = c.loi === 'daKhep' ? 'Không còn kịp. Bỏ được khỏi đầu.' : c.loi === 'khongDoi' ? 'Làm hay không cũng gần như nhau. Chưa cần nghĩ tới.' : n ? 'Lúc này.' : c.khepMem <= 0 ? 'Ngay sau việc đầu tiên. Để lâu là bắt đầu mất.' : `Chưa vội. Để ${quang(c.khepMem)} nữa vẫn chưa mất gì đáng kể.`;
     return `<li><b>${h(ten(c.id))}</b>${l}</li>`; }).join('');
@@ -743,13 +744,15 @@ function veSau() {
 }
 
 // ---- Biểu mẫu ----
+let moO = new Set([0]);
 const chon = (ten2, gia, ds) => `<span class="chon">${ds.map(([v, n], i) => `<label><input type="radio" name="${ten2}" id="${ten2}-${i}" value="${v}" ${String(gia) === String(v) ? 'checked' : ''}><span>${n}</span></label>`).join('')}</span>`;
 function veForm() {
   const dv = [...new Set([...DV, S.dv])];
   $('form').innerHTML = `<div class="o"><label for="ten">Chuyện gì sắp ngã ngũ?</label><input class="ten" id="ten" data-f="ten" maxlength="80" value="${h(S.ten)}"></div>
   <div class="o" style="margin-bottom:22px"><label for="so">Còn bao lâu nữa?</label><input type="number" id="so" data-f="so" min="2" max="400" value="${S.so}"><select id="dv" data-f="dv" aria-label="Đơn vị thời gian">${dv.map((d) => `<option ${d === S.dv ? 'selected' : ''}>${d}</option>`).join('')}</select></div>` +
   S.dk.map((d, i) => { const v = d.viec, p = `dk${i}`;
-    return `<fieldset><legend><span class="o"><label for="${p}ten">Điều cần có</label><input class="ten" id="${p}ten" data-i="${i}" data-f="ten" maxlength="60" value="${h(d.ten)}"><button type="button" class="bo" data-bo="${i}">Bỏ</button></span></legend>
+    const tom = d.tt === 'co' ? 'đã chắc' : [d.tt === 'ngo' ? 'chưa ai kiểm' : 'chưa có', v?.doi > 0 ? `đợi ${v.doi} ${S.dv}` : v?.doi == null ? 'chưa rõ phải đợi không' : '', typeof v?.khep === 'number' ? `khép sau ${v.khep} ${S.dv}` : v?.khep == null ? 'chưa rõ hạn khép' : ''].filter(Boolean).join(', ');
+    return `<details data-d="${i}" ${moO.has(i) ? 'open' : ''}><summary><b>${h(d.ten || 'Điều chưa đặt tên')}</b> <span class="nho">${tom}</span></summary><fieldset><legend><span class="o"><label for="${p}ten">Điều cần có</label><input class="ten" id="${p}ten" data-i="${i}" data-f="ten" maxlength="60" value="${h(d.ten)}"><button type="button" class="bo" data-bo="${i}">Bỏ</button></span></legend>
     <div class="o"><span>Hiện thế nào?</span>${chon(p + 'tt', d.tt, [['chua', 'Chưa có'], ['ngo', 'Có lẽ ổn, chưa ai kiểm'], ['co', 'Đã chắc']])}</div>
     <div class="o"><span>Có bắt buộc không?</span>${chon(p + 'mot', !!d.mot, [['false', 'Bắt buộc'], ['true', 'Chỉ cần một trong các điều loại này']])}</div>` +
     (d.tt === 'co' ? '' : `${d.tt === 'ngo' ? `<div class="o"><span>Kiểm nhanh được không?</span>${chon(p + 'kiem', !!d.kiem, [['true', 'Được'], ['false', 'Không']])}</div>` : ''}
@@ -758,23 +761,24 @@ function veForm() {
     <div class="im"><div class="o"><span>Sau lúc nào thì không bắt đầu được nữa?</span>${chon(p + 'kh', v?.khep == null ? 'null' : v.khep === 'khong' ? 'khong' : 'so', [['khong', 'Lúc nào cũng được'], ['so', 'Có hạn'], ['null', 'Chưa biết']])}${typeof v?.khep === 'number' ? `<input type="number" id="${p}khs" aria-label="Hạn khép" data-i="${i}" data-v="khep" min="0" max="${S.so}" value="${v.khep}"> ${S.dv} nữa` : ''}</div>
     <div class="o"><span>Xong phần mình rồi, còn phải đợi không?</span>${chon(p + 'do', v?.doi == null ? 'null' : v.doi === 0 ? '0' : 'so', [['0', 'Không'], ['so', 'Phải đợi'], ['null', 'Chưa biết']])}${v?.doi > 0 ? `<input type="number" id="${p}dos" aria-label="Thời gian đợi" data-i="${i}" data-v="doi" min="1" max="400" value="${v.doi}"> ${S.dv}` : ''}</div></div>
     <div class="o"><span>Làm thì được không?</span>${chon(p + 'ch', v?.chac ?? 'null', [['cao', 'Khá chắc'], ['vua', 'Có thể trượt'], ['thap', 'Khó'], ['null', 'Chưa biết']])}</div>
-    <div class="o"><span>Hỏng thì làm lại được không?</span>${chon(p + 'la', v?.lai ?? 'null', [['true', 'Được'], ['false', 'Không'], ['null', 'Chưa biết']])}</div>`) + '</fieldset>'; }).join('') +
+    <div class="o"><span>Hỏng thì làm lại được không?</span>${chon(p + 'la', v?.lai ?? 'null', [['true', 'Được'], ['false', 'Không'], ['null', 'Chưa biết']])}</div>`) + '</fieldset></details>'; }).join('') +
   (S.dk.length < 5 ? '<button type="button" class="nut day" id="them">Thêm một điều cần có</button>' : '<p class="nho">Tối đa năm điều. Nhiều hơn thì thường nên tách thành hai chuyện.</p>');
 }
 let hen = 0; const luu = () => { try { localStorage.setItem(KHOA, JSON.stringify({ S, chonMau })); } catch {} };
 function doi(veLai) { if (chonMau >= 0) { chonMau = -1; delete S.ghi; veMau(); } luu(); if (veLai) { const a = document.activeElement?.id; veForm(); if (a) $(a)?.focus(); } clearTimeout(hen); hen = setTimeout(doc, 350); }
 function veMau() { $('mau').innerHTML = MAU.map((m, i) => `<button type="button" id="mau${i}" data-mau="${i}" aria-pressed="${i === chonMau}">${m.nhan}</button>`).join('') + `<button type="button" id="mau9" data-mau="-1" aria-pressed="${chonMau < 0}">Chuyện của tôi</button>`; }
-$('mau').addEventListener('click', (e) => { const b = e.target.closest('[data-mau]'); if (!b) return; const i = +b.dataset.mau; if (i < 0) { if (chonMau >= 0) { S = rieng ?? TRONG(); } chonMau = -1; } else { if (chonMau < 0) rieng = S; S = structuredClone(MAU[i]); chonMau = i; } luu(); veMau(); veForm(); doc(); if (i < 0) $('ke').scrollIntoView({ block: 'start' }); $('mau' + (i < 0 ? 9 : i)).focus({ preventScroll: true }); });
+$('mau').addEventListener('click', (e) => { const b = e.target.closest('[data-mau]'); if (!b) return; const i = +b.dataset.mau; if (i < 0) { if (chonMau >= 0) { S = rieng ?? TRONG(); } chonMau = -1; } else { if (chonMau < 0) rieng = S; S = structuredClone(MAU[i]); chonMau = i; } moO = new Set([0]); luu(); veMau(); veForm(); doc(); if (i < 0) $('ke').scrollIntoView({ block: 'start' }); $('mau' + (i < 0 ? 9 : i)).focus({ preventScroll: true }); });
 let rieng = null;
 $('keo').addEventListener('input', () => { if (KQ?.nhin) veDau(); });
 $('im').addEventListener('click', (e) => { const b = e.target.closest('[data-tra]'); if (!b) return; const v = S.dk[+b.dataset.ma.slice(1)].viec, x = b.dataset.tu ? Math.round(+$(b.dataset.tu).value) : 0; if (b.dataset.tu && !(x > 0)) { $(b.dataset.tu).focus(); return; }
   if (b.dataset.tra === 'cua') v.khep = b.dataset.gia ? 'khong' : Math.min(x, S.so); else v.doi = b.dataset.gia ? 0 : x; doi(true); $('loi').scrollIntoView({ block: 'center' }); });
+$('form').addEventListener('toggle', (e) => { const i = +e.target.dataset.d; if (e.target.open) moO.add(i); else moO.delete(i); }, true);
 $('form').addEventListener('input', (e) => { const t = e.target, i = t.dataset.i; if (t.type === 'radio') return; let x = t.value; if (t.type === 'number') { x = Math.round(+x); if (t.value === '' || !Number.isFinite(x) || x < +t.min) return; x = Math.min(x, +t.max); }
   if (i == null) S[t.dataset.f] = x; else if (t.dataset.f) S.dk[i].ten = x; else (S.dk[i].viec ??= V('', 0, null, null, null, null))[t.dataset.v] = x; doi(t.id === 'dv'); });
 $('form').addEventListener('change', (e) => { const t = e.target; if (t.type !== 'radio') return; const [, i, f] = t.name.match(/^dk(\d+)(\w+)$/), d = S.dk[i], g = { true: true, false: false, null: null }[t.value], x = g === undefined ? t.value : g;
   const v = d.viec ??= V('', 0, null, null, null, null), n = Math.max(1, Math.round(S.so / 3));
   if (f === 'tt') { d.tt = x; if (x === 'ngo') d.kiem ??= true; } else if (f === 'mot') d.mot = x; else if (f === 'kiem') d.kiem = x; else if (f === 'kh') v.khep = x === 'so' ? n : x; else if (f === 'do') v.doi = x === 'so' ? n : x === null ? null : 0; else if (f === 'ch') v.chac = x; else if (f === 'la') v.lai = x; doi(true); });
-$('form').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'them') { S.dk.push({ ten: '', tt: 'chua', viec: V('', 1, null, null, null, null) }); doi(true); $(`dk${S.dk.length - 1}ten`).focus(); } else if (b.dataset.bo) { S.dk.splice(+b.dataset.bo, 1); if (!S.dk.length) S.dk.push(TRONG().dk[0]); doi(true); } });
+$('form').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'them') { S.dk.push({ ten: '', tt: 'chua', viec: V('', 1, null, null, null, null) }); moO.add(S.dk.length - 1); doi(true); $(`dk${S.dk.length - 1}ten`).focus(); } else if (b.dataset.bo) { S.dk.splice(+b.dataset.bo, 1); moO = new Set([0]); if (!S.dk.length) S.dk.push(TRONG().dk[0]); doi(true); } });
 $('chep').addEventListener('click', async () => { const t = [...document.querySelectorAll('#nam li')].map((x, i) => `${i + 1}. ${x.textContent}`).join('\n'); let ok = true; try { await navigator.clipboard.writeText(t); } catch { ok = false; const r = document.createRange(); r.selectNodeContents($('nam')); const g = getSelection(); g.removeAllRanges(); g.addRange(r); } $('chep').textContent = ok ? 'Đã chép' : 'Đã bôi đen, hãy chép bằng tay'; setTimeout(() => { $('chep').textContent = 'Chép năm câu'; }, 2500); });
 $('xoa').addEventListener('click', () => { try { localStorage.removeItem(KHOA); } catch {} rieng = null; S = structuredClone(MAU[0]); chonMau = 0; veMau(); veForm(); doc(); scrollTo(0, 0); });
 const hop = (x) => x?.S && Array.isArray(x.S.dk) && x.S.dk.length > 0 && x.S.dk.length < 6 && x.S.so >= 2 && x.S.dk.every((d) => ['co', 'ngo', 'chua'].includes(d.tt));
