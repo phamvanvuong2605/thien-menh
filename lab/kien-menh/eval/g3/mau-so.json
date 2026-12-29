@@ -1,0 +1,3 @@
+{"mo_ta":"Mỗi dòng sổ là một bước. Phần 'hen' viết TRƯỚC khi làm, phần 'ghi' viết sau khi làm, bằng điện thoại, trong một hai phút.",
+"hen":{"tuan":"tuần thứ mấy bắt đầu","viec":"việc sẽ làm, 1 câu","cach":"tên gọi ngắn của cách làm","dat":"thấy gì thì tính là được","bac":"thấy gì thì tính là chưa"},
+"ghi":{"tuan":"tuần ghi kết quả","lam":"du | mot-phan | chua","kq":"dat | lung-chung | khong (bỏ trống nếu lam=chua)","muc":"0 cảm thấy | 1 tự xem lại | 2 so với lần trước | 3 người khác hay việc thật đáp lại | 4 lặp lại ở nơi khác","canTro":"chỉ khi chưa làm đủ: khong-co-cho | qua-lon | chua-biet-bat-dau | khong-muon | bien-co","loi":"một câu tùy ý, thường ngắn, có khi bỏ trống"}}

@@ -38,18 +38,18 @@ export function soViet(s){
   for(const t of s.thu.values()){const k=t.dong;
     d.push([t.mo,`${t.mo} hẹn: ${t.viec}${t.cach?` (cách: ${t.cach})`:''}. Được nếu: ${t.dat}. Chưa được nếu: ${t.bac}. Nhằm vào: ${s.dk.get(t.dk)?.text??'?'}\n  ${k?`${k.ngay} ghi: ${LAM[k.lam]}${k.canTro?`, vướng: ${CAN[k.canTro]??k.canTro}`:''}${k.kq&&k.lam!=='chua'?`, kết quả: ${KQ[k.kq]}, dựa vào: ${MUC[k.muc].ten.toLowerCase()}`:''}${k.gio?`, ${k.gio} giờ`:''}${k.loi?`. "${k.loi}"`:''}`:'chưa ghi kết quả'}`]);}
   for(const c of s.cong)d.push([c.ngay,`${c.ngay} ghi ${c.gio} giờ làm${c.loi?`: ${c.loi}`:''}`]);
-  for(const l of s.lo.values())if(l.gac)d.push([l.gac.ngay,`${l.gac.ngay} gác đường "${l.ten}": ${l.gac.vi}`]);
+  for(const l of s.lo.values())if(l.gac&&l.gac.vi!==NHUONG)d.push([l.gac.ngay,`${l.gac.ngay} gác đường "${l.ten}": ${l.gac.vi}`]);
   for(const x of s.dk.values())if(x.bo)d.push([x.bo.ngay,`${x.bo.ngay} bỏ điều kiện "${x.text}": ${x.bo.vi}`]);
   return d.sort((a,b)=>a[0].localeCompare(b[0])).slice(-24).map(x=>'- '+x[1]).join('\n');
 }
 export function loiMoiSo(s,nhan,ngay){
-  const theo=s.theo&&s.lo.get(s.theo);
+  const theo=s.theo&&s.lo.get(s.theo),con=new Set([...s.lo.values()].filter(l=>!l.gac).flatMap(l=>l.can).concat([...s.thu.values()].map(t=>t.dk),s.chung.map(c=>c.dk)));
   return `Bạn là người từng trải trong đúng lĩnh vực này. Người dưới đây đã đi được một quãng và quay lại nói chuyện. Bạn có cuốn sổ họ ghi dọc đường.
 
 <ho_so>
 Hôm nay: ${ngay}
 ${guiGi(s).map(([k,v])=>`${k}: ${v}`).join('\n')}
-${theo?`Đang đi đường: ${theo.ten}. ${theo.y}\n`:''}Các điều kiện trên bản đồ: ${[...s.dk.values()].filter(d=>!d.bo).map(d=>`[${d.id}] ${d.text}`).join('; ')}
+${theo?`Đang đi đường: ${theo.ten}. ${theo.y}\n`:''}Các điều kiện trên bản đồ: ${[...s.dk.values()].filter(d=>!d.bo&&con.has(d.id)).map(d=>`[${d.id}] ${d.text}`).join('; ')}
 Sổ:
 ${soViet(s)||'- chưa có dòng nào'}
 Lời họ vừa nhắn: ${nhan||'(không nhắn gì, chỉ muốn biết nên đi tiếp thế nào)'}
@@ -85,6 +85,8 @@ ${CHUNG}
 }
 
 // Lời nói tự do: giữ các đoạn, bỏ mọi thứ khác.
+// Máy tự dọn chỗ, không phải quyết định của người dùng, nên không vào sổ gửi đi.
+const NHUONG='Nhường chỗ cho đường riêng của lĩnh vực này';
 const doan=(x,n)=>typeof x==='string'?x.split(/\n\s*\n|\n/).map(p=>chu(p,n)).filter(Boolean).slice(0,8):[];
 const chu=(x,n)=>{const t=typeof x==='string'?x.replace(/\s+/g,' ').trim():'';if(t.length<=n)return t;
   // Quá dài thì dừng ở hết câu cuối còn vừa, không bao giờ cắt giữa chừng.
@@ -149,7 +151,7 @@ export function thamDinhCach(raw){
 export function ghepLo(s,r,ngay){
   const mu=idMuon(s),co=!!mu,lo=r.su.map(e=>e.loai==='them-lo'&&co?{...e,can:[mu,...e.can]}:e);
   const dung=new Set(s.chung.map(c=>c.dk).concat([...s.thu.values()].map(t=>t.dk)));dung.delete(mu);
-  const gac=[...s.lo.values()].filter(l=>!l.gac&&l.nguon==='khung'&&l.id!==s.theo&&!l.can.some(id=>dung.has(id))).map(l=>({loai:'gac-lo',ngay,id:l.id,vi:'Nhường chỗ cho đường riêng của lĩnh vực này'}));
+  const gac=[...s.lo.values()].filter(l=>!l.gac&&l.nguon==='khung'&&l.id!==s.theo&&!l.can.some(id=>dung.has(id))).map(l=>({loai:'gac-lo',ngay,id:l.id,vi:NHUONG}));
   return [...lo,...(r.loi.length?[{loai:'loi-ai',ngay,text:r.loi.join('\n')}]:[]),...(r.anToan?[{loai:'an-toan',ngay,text:r.anToan}]:[]),...(r.buocDau?[r.buocDau]:[]),...gac];
 }
 

@@ -218,7 +218,7 @@ const PHEP_SOI={'phuong-phap':['nhap-mon','nguoc-dong','ban-nho','muon-luc'],'di
 function hopSo(){
   const s=dung(hien()),n=ngayNay(),th=thuoc(s,n),muc=[];
   for(const t of s.thu.values())muc.push({ngay:t.dong?.ngay??t.mo,l:t.dong?.kq==='dat'?'tot':t.dong?.kq==='khong'?'xau':'',a:t.viec,c:t.dong?`${{du:'Làm đủ',"mot-phan":'Làm một phần',chua:'Chưa làm'}[t.dong.lam]}${t.dong.kq?`, ${{dat:'được','lung-chung':'lưng chừng',khong:'chưa được'}[t.dong.kq]}`:''}. ${t.dong.loi}`:'Đang mở'});
-  for(const l of s.lo.values())if(l.gac)muc.push({ngay:l.gac.ngay,l:'',a:'Gác đường: '+l.ten,c:l.gac.vi});
+  for(const l of s.lo.values())if(l.gac&&l.gac.vi!=='Nhường chỗ cho đường riêng của lĩnh vực này')muc.push({ngay:l.gac.ngay,l:'',a:'Gác đường: '+l.ten,c:l.gac.vi});
   for(const d of s.dk.values())if(d.bo)muc.push({ngay:d.bo.ngay,l:'',a:'Bỏ một điều kiện: '+d.text,c:d.bo.vi,lai:d.id});
   for(const t of s.huy)muc.push({ngay:t.huy,l:'',a:'Thôi một bước: '+t.viec,c:''});
   for(const q of s.quyet)if(q.vi)muc.push({ngay:q.ngay,l:'',a:'Lời của bạn',c:q.vi});
