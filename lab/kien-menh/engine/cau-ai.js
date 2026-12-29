@@ -55,7 +55,8 @@ ${CHUNG}
 const chu=(x,n)=>{const t=typeof x==='string'?x.replace(/\s+/g,' ').trim():'';if(t.length<=n)return t;
   // Quá dài thì dừng ở hết câu cuối còn vừa, không bao giờ cắt giữa chừng.
   const c=t.slice(0,n),k=Math.max(c.lastIndexOf('. '),c.lastIndexOf('? '),c.lastIndexOf('! '));return k>n*.4?c.slice(0,k+1):c.slice(0,c.lastIndexOf(' '))+'…';};
-const HUA=/\b(100\s*%|chắc chắn (sẽ )?thành|đảm bảo (sẽ )?(thành|đạt)|cam kết thành công)/i;
+// Không dùng \b: với JavaScript, "đ" không phải chữ, nên "đảm bảo" sẽ lọt.
+const HUA=/(?<!\p{L})(100\s*%|chắc chắn (sẽ )?(thành|đạt|đỗ|được)|đảm bảo (sẽ )?(thành|đạt|đỗ|được)|cam kết (thành công|đạt|đỗ))/iu;
 export function tachJson(text){
   if(typeof text!=='string')return text;
   const a=text.indexOf('{'),z=text.lastIndexOf('}');
@@ -76,7 +77,9 @@ export function thamDinhLo(raw,ngay,tien='a'){
     const id=tien+'-'+(ma.size+1);ma.set(m,id);
     su.push({loai:'them-dk',ngay,id,text,loaiDk:Object.hasOwn(LOAI,d.loai)&&d.loai!=='y-muon'?d.loai:'nang-luc',vai:d.vai==='mui'?'mui':'nen',vi:chu(d.vi,280),do:doo,dat:chu(d.dat,280),bac:chu(d.bac,280),tim:d.tim===true,gio:g,nguon:'ai'});
   }
-  const thay=new Map(),lo=[];
+  // Trùng điều kiện chưa chắc trùng đường; chỉ loại khi lời giải thích cũng gần như một.
+  const tu=x=>new Set(x.toLowerCase().match(/[\p{L}]+/gu)),gan=(a,b)=>{const A=tu(a),B=tu(b),c=[...A].filter(x=>B.has(x)).length;return c/(A.size+B.size-c)>.5;};
+  const thay=[],lo=[];
   for(const l of Array.isArray(j.lo)?j.lo.slice(0,6):[]){
     const ten=chu(l?.ten,90),y=chu(l?.y,400);
     const can=[...new Set((Array.isArray(l?.can)?l.can:[]).map(c=>ma.get(chu(c,20))).filter(Boolean))];
@@ -85,8 +88,9 @@ export function thamDinhLo(raw,ngay,tien='a'){
     if(HUA.test(y)){bo.push([ten,'có lời hứa không ai giữ được']);continue;}
     if(can.length<2){bo.push([ten,'thiếu điều kiện để kiểm']);continue;}
     const dau=[...can].sort().join();
-    if(thay.has(dau)){bo.push([ten,`cùng một đường với "${thay.get(dau)}", chỉ khác tên`]);continue;}
-    thay.set(dau,ten);
+    const trung=thay.find(x=>x.dau===dau&&gan(x.y,y));
+    if(trung){bo.push([ten,`cùng một đường với "${trung.ten}", chỉ khác tên`]);continue;}
+    thay.push({dau,ten,y});
     lo.push({loai:'them-lo',ngay,id:'l'+tien+'-'+(lo.length+1),ten,y,doi:chu(l.doi,280),vo:chu(l.vo,280),can,nguon:'ai',la:l.la===true});
   }
   if(!lo.length)throw Error('Không con đường nào qua được thẩm định. Bản đồ của bạn không thay đổi.');

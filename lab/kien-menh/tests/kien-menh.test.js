@@ -127,7 +127,7 @@ test('đổi đường giữ nguyên công đã xây ở cột chung',()=>{
 });
 const AI={nhanDinh:'n',dieuKien:[{ma:'a',ten:'Có người bản ngữ trò chuyện',loai:'con-nguoi',vai:'nen',vi:'v',do:'đếm số buổi trong hai tuần',gio:[20,60]},
   {ma:'b',ten:'Nghe được tốc độ thường',loai:'nang-luc',vai:'mui',vi:'v',do:'nghe một bản tin và ghi lại ý',gio:[100,300]},{ma:'c',ten:'Thiếu cách đo',do:'x'},{ma:'d',ten:'Chắc chắn thành công',do:'đếm số buổi trong hai tuần'}],
-  lo:[{ten:'Một',y:'nhờ a và b',can:['a','b'],doi:'',vo:'',la:true},{ten:'Hai tên một đường',y:'vẫn vậy',can:['b','a']},{ten:'Hứa',y:'đảm bảo đạt',can:['a','b']},{ten:'<img onerror=1>',y:'y',can:['a']}]};
+  lo:[{ten:'Một',y:'nhờ a và b',can:['a','b'],doi:'',vo:'',la:true},{ten:'Hai tên một đường',y:'nhờ b và a',can:['b','a']},{ten:'Hứa',y:'đảm bảo đạt',can:['a','b']},{ten:'<img onerror=1>',y:'y',can:['a']}]};
 test('thẩm định lời AI: loại lời hứa, đường trùng, điều không đo được, và nói rõ vì sao',()=>{
   let b=ghi(trong(),{loai:'lap-chi',ngay:N,text:'x',phan:'tinh-huong',gio:5});
   const r=thamDinhLo('lời dẫn '+JSON.stringify(AI),N);
@@ -184,4 +184,9 @@ test('bỏ một điều kiện đang có bước mở: bước được hủy c
   let b=ghi(moi(),{loai:'mo-thu',ngay:N,id:'q',dk:'k-loi',viec:'x',dat:'a',bac:'b',han:N},{loai:'bo-dk',ngay:N,id:'k-loi'});
   let [s,d]=xem(b);assert.equal(d.dang.length,0);assert.equal(s.huy.length,1);b=ghi(b,{loai:'lai-dk',ngay:N,id:'k-loi'});assert.ok(xem(b)[1].dk.has('k-loi'));
   assert.ok(xepPhep({phan:'cong-dong',gio:8},[{text:'dạy bơi sáu năm'}]).includes('bac-cau'));
+});
+test('hai đường cùng điều kiện: khác lôgic thì giữ cả hai, chỉ đổi tên thì loại một',()=>{
+  const dk=['a','b'].map(m=>({ma:m,ten:'Điều '+m,loai:'nang-luc',do:'đếm số lần làm được trong tuần'})),lo=y=>[{ten:'Một',y:'Chiếu bản thô cho chính người trong bản xem một tối',can:['a','b']},{ten:'Hai',y,can:['a','b']}];
+  assert.equal(thamDinhLo(JSON.stringify({dieuKien:dk,lo:lo('Gửi kho tư liệu vào lưu trữ trước, phim lớn lên từ đó')}),N).bo.length,0);
+  assert.equal(thamDinhLo(JSON.stringify({dieuKien:dk,lo:lo('Chiếu bản thô cho người trong bản xem vào một tối')}),N).bo.length,1);
 });
