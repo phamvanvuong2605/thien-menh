@@ -1,0 +1,31 @@
+{
+  "same_v3": 346,
+  "modified_v3": [
+    "ui/sonha-sound.js",
+    "ui/world/movement.js",
+    "ui/world/scene.js",
+    "ui/world/sonha-clock.js",
+    "ui/world/sonha-world.js"
+  ],
+  "new_v3": [
+    "assets/hao-kiep/guard-poses.webp",
+    "assets/thien-uy/hao-dust.webp",
+    "assets/thien-uy/hao-foam.webp",
+    "hao-compare.html",
+    "ui/world/hao-pressure.js",
+    "ui/world/hao-strong.js",
+    "ui/world/hao-world.js"
+  ],
+  "deleted_v3": [],
+  "base": 351,
+  "candidate": 358,
+  "delta_vs_v11": [
+    "ui/world/hao-strong.js",
+    "ui/world/sonha-clock.js",
+    "ui/world/hao-world.js",
+    "ui/world/scene.js",
+    "assets/thien-uy/hao-dust.webp"
+  ],
+  "zip_entries": 363,
+  "zip_crc": null
+}

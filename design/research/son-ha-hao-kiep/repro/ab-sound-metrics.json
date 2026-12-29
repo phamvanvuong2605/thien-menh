@@ -1,0 +1,142 @@
+{
+  "v3": {
+    "duration_s": 95.94,
+    "clipped_samples": 0,
+    "rms_dbfs": -36.64,
+    "peak_dbfs": -17.92,
+    "below60_fraction": 0.155,
+    "below90_fraction": 0.2099,
+    "180_2500_fraction": 0.5202,
+    "windows": {
+      "ordinary": {
+        "rms_dbfs": -38.09,
+        "peak_dbfs": -24.01,
+        "below60_fraction": 0.1974,
+        "below90_fraction": 0.2342,
+        "180_2500_fraction": 0.4967
+      },
+      "forewarning": {
+        "rms_dbfs": -41.02,
+        "peak_dbfs": -26.83,
+        "below60_fraction": 0.147,
+        "below90_fraction": 0.1957,
+        "180_2500_fraction": 0.5369
+      },
+      "stillness": {
+        "rms_dbfs": -33.46,
+        "peak_dbfs": -21.32,
+        "below60_fraction": 0.0177,
+        "below90_fraction": 0.0776,
+        "180_2500_fraction": 0.6712
+      },
+      "front": {
+        "rms_dbfs": -32.46,
+        "peak_dbfs": -19.15,
+        "below60_fraction": 0.0723,
+        "below90_fraction": 0.1565,
+        "180_2500_fraction": 0.5402
+      },
+      "crest": {
+        "rms_dbfs": -34.69,
+        "peak_dbfs": -17.92,
+        "below60_fraction": 0.2107,
+        "below90_fraction": 0.2731,
+        "180_2500_fraction": 0.4646
+      },
+      "waning": {
+        "rms_dbfs": -38.06,
+        "peak_dbfs": -24.48,
+        "below60_fraction": 0.1982,
+        "below90_fraction": 0.2383,
+        "180_2500_fraction": 0.4917
+      },
+      "return": {
+        "rms_dbfs": -38.17,
+        "peak_dbfs": -24.41,
+        "below60_fraction": 0.1985,
+        "below90_fraction": 0.2411,
+        "180_2500_fraction": 0.4932
+      },
+      "ordinary_late": {
+        "rms_dbfs": -38.29,
+        "peak_dbfs": -25.48,
+        "below60_fraction": 0.1688,
+        "below90_fraction": 0.2096,
+        "180_2500_fraction": 0.511
+      }
+    }
+  },
+  "hao": {
+    "duration_s": 95.64,
+    "clipped_samples": 0,
+    "rms_dbfs": -32.35,
+    "peak_dbfs": -10.16,
+    "below60_fraction": 0.0385,
+    "below90_fraction": 0.0524,
+    "180_2500_fraction": 0.7493,
+    "windows": {
+      "ordinary": {
+        "rms_dbfs": -38.11,
+        "peak_dbfs": -25.07,
+        "below60_fraction": 0.1931,
+        "below90_fraction": 0.2305,
+        "180_2500_fraction": 0.4997
+      },
+      "forewarning": {
+        "rms_dbfs": -42.53,
+        "peak_dbfs": -26.23,
+        "below60_fraction": 0.2044,
+        "below90_fraction": 0.2386,
+        "180_2500_fraction": 0.5194
+      },
+      "stillness": {
+        "rms_dbfs": -61.82,
+        "peak_dbfs": -47.96,
+        "below60_fraction": 0.2599,
+        "below90_fraction": 0.3086,
+        "180_2500_fraction": 0.432
+      },
+      "front": {
+        "rms_dbfs": -32.92,
+        "peak_dbfs": -14.67,
+        "below60_fraction": 0.091,
+        "below90_fraction": 0.1125,
+        "180_2500_fraction": 0.6933
+      },
+      "crest": {
+        "rms_dbfs": -26.86,
+        "peak_dbfs": -12.3,
+        "below60_fraction": 0.0074,
+        "below90_fraction": 0.0167,
+        "180_2500_fraction": 0.7989
+      },
+      "waning": {
+        "rms_dbfs": -31.83,
+        "peak_dbfs": -16.72,
+        "below60_fraction": 0.0198,
+        "below90_fraction": 0.031,
+        "180_2500_fraction": 0.7725
+      },
+      "return": {
+        "rms_dbfs": -38.16,
+        "peak_dbfs": -24.8,
+        "below60_fraction": 0.2027,
+        "below90_fraction": 0.2401,
+        "180_2500_fraction": 0.4915
+      },
+      "ordinary_late": {
+        "rms_dbfs": -38.26,
+        "peak_dbfs": -26.65,
+        "below60_fraction": 0.1715,
+        "below90_fraction": 0.2068,
+        "180_2500_fraction": 0.5183
+      }
+    }
+  },
+  "contrasts_db": {
+    "v3_hush_to_crest": -1.23,
+    "hao_hush_to_crest": 34.96,
+    "v3_ordinary_to_crest": 3.4,
+    "hao_ordinary_to_crest": 11.25
+  }
+}
