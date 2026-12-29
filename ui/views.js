@@ -33,6 +33,7 @@ const vaultNews={
   old:since=>['Trình duyệt chưa mở được kho lưu.','Đang hiện bản cũ'+(since?' ngày '+dayText(since):'')+'. Tiến trình mới hơn vẫn nằm trong kho và chưa ghi thêm được gì. Hãy đóng bớt cửa sổ Thiên Mệnh rồi thử lại.'],
   lost:since=>['Kho lưu của trình duyệt đã bị xóa.','Đang dùng phần còn lại từ lúc chuyển kho'+(since?' ngày '+dayText(since):'')+'. Nếu bạn có tệp xuất mới hơn, hãy nhập tệp ấy.'],
   aside:()=>['Một cửa sổ chạy bản trò chơi cũ vừa ghi tiến trình riêng.','Phần ấy đã được cất trong Cài đặt. Hãy đóng cửa sổ cũ để không tách thành hai tiến trình.'],
+  followed:()=>['Đã lấy tiến trình vừa ghi ở cửa sổ chạy bản trò chơi cũ.','Phần đang có ở đây trước đó được giữ trong Cài đặt. Hãy đóng cửa sổ cũ rồi chơi tiếp ở đây.'],
   crowded:()=>['Một cửa sổ chạy bản trò chơi cũ vừa ghi tiến trình riêng.','Các chỗ cất bản cũ đều đã đầy nên phần ấy chưa được đưa vào đây. Hãy xuất nó ra tệp từ cửa sổ cũ, rồi đóng cửa sổ ấy.']};
 export function vaultAlert(kind,since,playing){
   if(!kind)return '';

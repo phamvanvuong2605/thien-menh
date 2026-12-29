@@ -67,7 +67,8 @@ P0 không vá dứt điểm được khi bản lưu nằm ở `localStorage` cò
 | Tình huống | Hành xử |
 |---|---|
 | Lần mở đầu | Chép nguyên mọi ô `localStorage` sang, đọc lại đối chiếu trong cùng giao dịch. Ô cũ không bị sửa hay xóa |
-| Bản trò chơi cũ còn mở và ghi tiếp | Kho chưa dùng thì lấy theo. Đã dùng thì cất phần ấy vào một ô bản cũ và báo. Hết ô thì báo, không bỏ rơi im lặng |
+| Bản trò chơi cũ còn mở và ghi tiếp | Kho chưa dùng thì lấy theo, và mọi tiến trình chỉ còn trong kho được mang theo vào ô bản cũ. Đã dùng, hoặc không đủ ô để mang theo, thì bản chính trong kho đứng yên, phần mới được cất riêng. Trường hợp nào cũng báo |
+| Cửa sổ khác vừa khôi phục tiến trình khác | Mỗi tiến trình có một mã đời trong kho. Thao tác từ màn hình, chữ gõ dở hay hộp thoại của tiến trình trước bị từ chối trong giao dịch, chữ còn nguyên, gửi lần nữa mới ghi |
 | Không mở được kho | Xem và xuất được, không ghi, không tự chuyển sang nơi ghi thứ hai |
 | Kho bị trình duyệt xóa | Dựng lại từ lúc chuyển và nói rõ, mời nhập tệp mới hơn |
 | Máy hết chỗ | Thử lại trong khuôn chật dần: bản cũ đứng yên, rồi nhường chỗ. Vẫn không đủ thì từ chối, không đổi gì |
@@ -76,10 +77,15 @@ P0 không vá dứt điểm được khi bản lưu nằm ở `localStorage` cò
 Codex đề nghị thêm mã thao tác duy nhất để thử lại không cộng đôi. Chưa làm: chỉ thử lại sau khi trình duyệt báo hủy, và hủy thì không để lại gì, nên không có gì để cộng đôi.
 
 **Bằng chứng**
-- Node, kho giả: 14 ca trong `tests/kho-luu.test.js`, gồm 45 kiểu hủy với hai cửa sổ. Chạy ngẫu nhiên 8.849 hồ sơ, 2 đến 3 cửa sổ, hủy tới 50% lần ghi và đóng kho giữa chừng: 102.552 việc báo xong, còn đúng 102.552.
-- Chromium thật, `tools/review-kho.mjs`, 18 điểm kiểm: ma trận hủy của Codex với bản lưu nhỏ và 60 KB; 8 tab mở giữa lúc tab khác ghi dồn; hai cửa sổ cùng tạo nhân vật; giết trình duyệt bốn lần giữa lúc ghi, báo xong 214 việc, mở lại còn 214.
+- Node, kho giả: 18 ca trong `tests/kho-luu.test.js`, gồm 45 kiểu hủy với hai cửa sổ. Chạy ngẫu nhiên 8.849 hồ sơ, 2 đến 3 cửa sổ, hủy tới 50% lần ghi và đóng kho giữa chừng: 102.552 việc báo xong, còn đúng 102.552.
+- Chromium thật, `tools/review-kho.mjs`, 23 điểm kiểm: ma trận hủy của Codex với bản lưu nhỏ và 60 KB; 8 tab mở giữa lúc tab khác ghi dồn; hai cửa sổ cùng tạo nhân vật; giết trình duyệt bốn lần giữa lúc ghi, báo xong 214 việc, mở lại còn 214.
 - Lúc máy bận, `tools/review-kho.mjs` lộ thêm một lỗi có từ trước: cửa sổ kia vừa ghi thì cửa sổ này vẽ lại, ô đang gõ mất con trỏ và phím Enter rơi ra ngoài. Đã sửa ở `ui/app.js` (`heldField`); phép kiểm mới hỏng trên bản chưa sửa.
 - Nâng cấp thật từ bản `49f1ba3` trên cùng địa chỉ, cửa sổ cũ còn mở, rồi quay về bản cũ.
+
+**Codex vòng 3 (`b4c3ccf`), hai lỗi, đều dựng lại được và đã sửa**
+- Ghi nhầm tiến trình: việc gõ khi màn hình còn hiện An rơi vào Bình vừa được khôi phục ở cửa sổ kia. Sửa bằng mã đời ở trên. Phép kiểm giao diện hỏng trên `b4c3ccf`.
+- Mất bản cuối: bản trò chơi cũ chỉ giữ một bản trước khi nhập, mà kho chưa dùng lại chép đè nguyên theo nó. Nay `carry` trong `game/storage.js` đối chiếu từng ô trước. Đoạn mã của Codex giữ đủ A1, B1, P1, X1.
+- Chạy ngẫu nhiên có trộn khôi phục, bản cũ ghi xen và hủy giao dịch: 8.422 hồ sơ, 86.901 việc báo xong, 0 mất, 0 ghi nhầm tiến trình.
 
 **Cái giá và giới hạn**
 - Quay về bản trò chơi cũ trên cùng địa chỉ sẽ thấy tiến trình lúc chuyển. Muốn mang phần mới về thì xuất tệp.

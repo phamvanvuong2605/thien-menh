@@ -363,7 +363,33 @@ function shelve(storage,raw){
 export function keepAside(storage,raw){
   const main=storage.getItem(SAVE_KEY);
   if(!usable(raw)||main!==null&&(main===raw||holds(lineage(storage),main,raw)))return true;
+  // Đồng hồ ở cửa sổ cũ chạy thêm vài giây không được chiếm thêm một ô.
+  const same=SPARES.find(key=>storage.getItem(key)!==null&&ticked(raw,storage.getItem(key)));
+  if(same){put(storage,same,raw,raw);return true;}
   return shelve(storage,raw);
+}
+// Hai nội dung chỉ khác nhau ở chỗ đồng hồ của cùng một phiên chạy thêm. Không đoán gì ngoài điều ấy.
+function ticked(newer,older){
+  const a=readable(newer),b=readable(older);
+  return !!a?.timer&&!!b?.timer&&a.timer.id===b.timer.id&&a.timer.elapsed>=b.timer.elapsed&&JSON.stringify({...a,timer:null})===JSON.stringify({...b,timer:null});
+}
+// "storage" đang chứa nguyên các ô của bản trò chơi cũ, sắp thay cho "held" là các ô trong kho. Bản trò chơi cũ chỉ giữ một bản trước khi nhập,
+// nên một tiến trình còn trong kho có thể đã mất ở phía nó. Mọi thứ chỉ còn trong kho phải có chỗ; thiếu chỗ thì trả về sai và người gọi không thay gì.
+export function carry(storage,held){
+  storage.removeItem(IMPORTED);
+  let moved=false;
+  for(const [key,value] of held){
+    if([BACKUP_NOTE,IMPORTED,LINEAGE].includes(key))continue;
+    const raw=body(key,value),places=HOLDERS.includes(key)?HOLDERS:GUARDED,state=readable(raw);
+    if(state&&!state.profile||places.some(k=>body(k,storage.getItem(k))===raw))continue;
+    if(key===SAVE_KEY&&ticked(storage.getItem(SAVE_KEY),raw))continue;
+    if(storage.getItem(key)===null)storage.setItem(key,value);
+    else if(state){if(!shelve(storage,raw))return null;}
+    else if(HOLDERS.includes(key)&&damaged(storage)===null)storage.setItem(DAMAGED,today()+raw);
+    else return null;
+    moved=true;
+  }
+  return {moved};
 }
 export const untouched=storage=>storage.getItem(IMPORTED)!==null&&storage.getItem(IMPORTED)===mark(storage.getItem(SAVE_KEY)??'');
 // Trước khi nhập: bản đang dùng vào PREVIOUS, bản ở đó dời sang ô còn chỗ.
@@ -447,6 +473,8 @@ export function restore(storage,raw,{exported=null}={}) {
     if(main===null||exported!==main)throw Object.assign(Error('Trình duyệt không đủ chỗ để giữ lại dữ liệu hiện tại. Chưa có gì thay đổi. Hãy tải dữ liệu hiện tại ra tệp, rồi xác nhận lại.'),{needsExport:main!==null});
     run(false);
   }
+  // Từ đây bản chính là một tiến trình khác: kho cần biết để chặn thao tác còn đang chờ của tiến trình trước.
+  if(main!==text)storage.replaced?.();
   return state;
 }
 export const previous=storage=>storage.getItem(PREVIOUS);

@@ -90,6 +90,48 @@ try{
     ok('gửi lại thì vào đúng một lần',(await savedState(r)).tasks.filter(t=>t.title==='Gọi mẹ').length===1);
     await c.close();
   }
+  // Codex vòng 3: cửa sổ kia khôi phục Bình trong lúc cửa sổ này còn hiện An. Việc gõ cho An không được rơi vào Bình.
+  {
+    const c=await b.newContext({locale:'vi-VN'}),p=watch(await c.newPage());await p.goto(url);
+    await p.fill('input[name=name]','An');await p.keyboard.press('Enter');await p.waitForSelector('#quick-title');
+    const q=await blank(c);await open(q);
+    const swap=(name,hold)=>q.evaluate(async([name,hold])=>{
+      const [{saveVault},{apply,fresh},{restore}]=await Promise.all([import('/game/kho-luu.js'),import('/game/engine.js'),import('/game/storage.js')]);
+      const kho=window.kho2??=saveVault({idb:indexedDB,source:localStorage,channel:new BroadcastChannel('thien-menh.save')});await kho.ready();
+      const next=JSON.stringify(apply(fresh(),{type:'create',name,avatar:'Thanh Vân'}).state);
+      if(hold){
+        // Giữ hàng đợi để lần khôi phục đứng trước, rồi cửa sổ kia mới gửi.
+        const base=await new Promise(done=>{const r=indexedDB.open('thien-menh.kho');r.onsuccess=()=>done(r.result);}),tx=base.transaction(['o','phien'],'readwrite');
+        window.free=false;const spin=()=>{if(!window.free)tx.objectStore('o').get('x').onsuccess=spin;};spin();
+        window.swapped=kho.write(luu=>{restore(luu,next);});
+      }else await kho.write(luu=>{restore(luu,next);});
+    },[name,hold]);
+    const said=()=>p.locator('#toast').innerText(),titles=async()=>(await savedState(p)).tasks.map(t=>t.title).sort().join();
+    await swap('Bình',true);
+    await p.fill('#quick-title','Ghi riêng cho An');
+    const before=await p.locator('.hud-profile').innerText();await p.press('#quick-title','Enter');
+    await q.evaluate(async()=>{window.free=true;await window.swapped;});
+    const why=await until(said,t=>t.includes('vừa đổi sang Bình')||t.includes('Đã ghi'));
+    ok('gửi lúc màn hình còn là An, kho đã sang Bình: không ghi, nói rõ, chữ còn nguyên',before.includes('An')&&/vừa đổi sang Bình.*Chưa có gì được ghi/.test(why)&&await titles()===''&&await p.inputValue('#quick-title')==='Ghi riêng cho An'&&(await p.locator('.hud-profile').innerText()).includes('Bình'),why);
+    await p.press('#quick-title','Enter');await until(titles);
+    ok('xem lại rồi gửi lần nữa thì ghi vào Bình đúng một lần',await titles()==='Ghi riêng cho An'&&await p.inputValue('#quick-title')==='',await titles());
+    // Gõ dở cho Bình, màn hình tự chuyển sang Cúc rồi mới bấm Enter.
+    await p.fill('#quick-title','Gõ dở cho Bình');await swap('Cúc',false);
+    await until(()=>p.locator('.hud-profile').innerText(),t=>t.includes('Cúc'));await p.press('#quick-title','Enter');
+    const held=await until(said,t=>t.includes('vừa đổi sang Cúc'));
+    ok('gõ dở rồi màn hình đổi tiến trình: Enter đầu tiên chỉ hỏi lại',held.includes('vừa đổi sang Cúc')&&await titles()===''&&await p.inputValue('#quick-title')==='Gõ dở cho Bình',held);
+    await p.fill('#quick-title','');
+    // Hộp thoại mở cho Cúc, tiến trình đổi sang Dung phía sau.
+    await p.locator('main [data-action=add]').first().click();await p.fill('#dialog [name=title]','Việc của Cúc');await swap('Dung',false);
+    await until(()=>p.locator('.hud-profile').innerText(),t=>t.includes('Dung'));await p.locator('#dialog button.primary').first().click();
+    const error=await until(()=>p.locator('#dialog [data-error]').innerText().catch(()=>''),t=>t.includes('Dung'));
+    ok('biểu mẫu mở cho tiến trình trước: không ghi, chữ còn trong biểu mẫu',error.includes('vừa đổi sang Dung')&&await titles()===''&&await p.inputValue('#dialog [name=title]')==='Việc của Cúc',error);
+    await p.locator('#dialog [data-action=close]').first().click();
+    // Tiến trình đã hiện đúng thì thao tác mới không bị hỏi thừa.
+    await p.fill('#quick-title','Việc của Dung');await p.press('#quick-title','Enter');await until(titles);
+    ok('gõ mới sau khi đã đổi: ghi ngay, không hỏi thừa',await titles()==='Việc của Dung',await said());
+    await c.close();
+  }
 }catch(error){broken('kho',error);}
 await b.close();
 // Giết cả trình duyệt giữa lúc hai cửa sổ đang ghi. Việc nào đã báo xong ra tới bên ngoài thì mở lại phải còn.

@@ -133,6 +133,55 @@ test('Bản trò chơi cũ ghi tiếp vào localStorage: chưa dùng kho thì l�
   c.source.setItem(SAVE_KEY,old);await c.kho.check();
   assert.equal(c.kho.notice,'crowded');assert.deepEqual([...c.idb.data].sort(),held);assert.equal(c.source.getItem(SAVE_KEY),old);
 });
+// Codex K-01 vòng 3 (issue 65): bản trò chơi cũ chỉ giữ một bản trước khi nhập, nên thứ nó còn giữ không bao trùm thứ kho đang có.
+test('Kho chưa dùng mà lấy theo bản cũ: tiến trình chỉ còn trong kho được mang theo, thiếu chỗ thì kho đứng yên',async()=>{
+  const [A,B,P,X]=['A1','B1','P1','X1'].map(n=>J(born('An',n))),all=idb=>[...idb.data.values()].map(v=>/^\d{4}-/.test(v)?v.slice(10):v);
+  const seed=[[SAVE_KEY,A],[PREV,P],[DAY_BACKUP,today()+X]];
+  const a=await setup(seed),era=a.kho.era;
+  a.source.setItem(PREV,A);a.source.setItem(SAVE_KEY,B);await a.kho.check();
+  assert.equal(main(a.idb),B);for(const raw of [A,B,P,X])assert.ok(all(a.idb).includes(raw));
+  assert.ok(copies(a.kho).some(c=>c.raw===P));assert.equal(a.kho.notice,'followed');assert.notEqual(a.kho.era,era);
+  // Lặp tới khi hết chỗ: từ đó kho không đổi nữa, và chưa từng bỏ một tiến trình nào.
+  const seen=new Set([A,B,P,X]);
+  for(let i=0;i<8;i++){
+    const next=J(born('An','C'+i)),before=[...a.idb.data].sort();a.source.setItem(PREV,a.source.getItem(SAVE_KEY));a.source.setItem(SAVE_KEY,next);
+    await a.kho.check();
+    if(all(a.idb).includes(next))seen.add(next);else{assert.equal(a.kho.notice,'crowded');assert.deepEqual([...a.idb.data].sort(),before);}
+    for(const raw of seen)assert.ok(all(a.idb).includes(raw),'mất ở vòng '+i);
+  }
+  assert.equal(a.kho.notice,'crowded');
+  // Bản cất trước nâng cấp và phần hỏng chỉ còn trong kho cũng được mang theo.
+  const b=await setup([[SAVE_KEY,A],[DAMAGED,'2026-12-01{hỏng'],[SAVE_KEY+'.pre-dao',X]]);
+  b.source.removeItem(DAMAGED);b.source.removeItem(SAVE_KEY+'.pre-dao');b.source.setItem(SAVE_KEY,B);await b.kho.check();
+  assert.equal(b.idb.data.get(DAMAGED),'2026-12-01{hỏng');assert.equal(b.idb.data.get(SAVE_KEY+'.pre-dao'),X);assert.ok(all(b.idb).includes(A));
+});
+test('Đồng hồ ở cửa sổ cũ chạy thêm không ăn hết các ô giữ bản cũ',async()=>{
+  const s=born('An','đọc sách 20p'),run=apply(s,{type:'dayStart',id:s.tasks[0].id,client:'cu'},clock(),id).state;
+  const later=n=>J({...run,timer:{...run.timer,elapsed:run.timer.elapsed+n*1000,at:run.timer.at+n*1000}});
+  for(const used of [false,true]){
+    const {idb,source,kho}=await setup([[SAVE_KEY,later(0)]]);
+    if(used)await kho.write(plan('ghi ở kho'));
+    for(let i=1;i<9;i++){source.setItem(SAVE_KEY,later(i));await kho.check();}
+    assert.equal(copies(kho).filter(c=>c.id!=='morning').length,used?1:0);assert.ok([...idb.data.values()].includes(later(8)));assert.notEqual(kho.notice,'crowded');
+  }
+});
+test('Thao tác của tiến trình trước bị từ chối trong giao dịch khi cửa sổ khác vừa khôi phục tiến trình khác',async()=>{
+  const an=born('An','A1'),binh=J(born('Bình','B1')),{idb,source,kho}=await setup([[SAVE_KEY,J(an)]]),other=saveVault({idb,source});await other.ready();
+  const era=kho.era;assert.ok(era);
+  await kho.write(plan('chơi tiếp'),{era});assert.equal(kho.era,era,'chơi tiếp không đổi mã đời');
+  const first=other.write(luu=>restore(luu,binh)),late=kho.write(plan('riêng cho An'),{era});
+  await first;const before=[...idb.data].sort();
+  await assert.rejects(late,e=>e.moved===true);assert.deepEqual([...idb.data].sort(),before);
+  await kho.refresh();assert.notEqual(kho.era,era);assert.equal(kho.era,other.era);
+  await kho.write(plan('cho Bình'),{era:kho.era});assert.deepEqual(titles(main(idb)),list('B1','cho Bình'));
+});
+test('Máy hết chỗ đúng lúc cất phần của bản cũ: kho vẫn mở và ghi được',async()=>{
+  const {idb,source,kho}=await setup([[SAVE_KEY,J(born('An','một','hai','ba'))]]);await kho.write(plan('ghi ở kho'));
+  const used=[...idb.data].reduce((n,[k,v])=>n+k.length+v.length,0);
+  source.setItem(SAVE_KEY,J(born('Bình',...Array.from({length:15},(_,i)=>'việc '+i))));idb.limit=used+200;
+  const again=saveVault({idb,source});assert.equal(await again.ready(),true);
+  assert.equal(again.notice,'crowded');assert.equal(again.trouble,'');assert.ok(titles(again.getItem(SAVE_KEY)).includes('Ghi ở kho'));
+});
 test('Máy hết chỗ: bản lưu vẫn ghi được, bản đầu ngày nhường và được báo; không đủ nữa thì từ chối sạch',async()=>{
   const start=born('An',...Array.from({length:15},(_,i)=>'việc '+i)),{idb,kho}=await setup([[SAVE_KEY,J(start)]]);
   const size=()=>[...idb.data].reduce((n,[k,v])=>n+k.length+v.length,0);

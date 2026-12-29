@@ -2,7 +2,7 @@
 // Mỗi thao tác chạy trong một giao dịch ghi: nạp các ô vào bản nháp, áp luật của game/storage.js lên bản nháp,
 // rồi ghi mọi ô đã đổi cùng số phiên bản. Giao dịch khép lại mới là xong; bị hủy thì không để lại gì, kể cả trong bộ nhớ.
 // Các ô localStorage của bản trò chơi cũ chỉ được đọc, không bao giờ bị sửa hay xóa ở đây.
-import {SAVE_KEY,isFull,isSaveKey,keepAside,mark,usable} from './storage.js';
+import {SAVE_KEY,carry,isFull,isSaveKey,keepAside,mark,usable} from './storage.js';
 import {today} from './tasks.js';
 const NAME='thien-menh.kho',DATA='o',META='phien',NOTE='thien-menh.du-phong';
 // Mốc nhỏ trong localStorage: đã chuyển sang kho nào, ngày nào. Để nhận ra lúc kho bị trình duyệt xóa mất.
@@ -18,7 +18,8 @@ export function draft(from,tight=0){
   let size=0;
   for(const k of data.keys())size+=cost(k);
   const limit=tight?size:Infinity;
-  return {data,
+  return {data,changedHands:false,
+    replaced(){this.changedHands=true;},
     getItem:k=>data.get(k)??null,
     removeItem(k){size-=cost(k);data.delete(k);},
     setItem(k,v){
@@ -39,6 +40,8 @@ export function saveVault({idb,source,channel=null,waiting=8000,changed=()=>{}})
   // view: các ô ở lần ghi gần nhất mà cửa sổ này biết. Chỉ để đọc và hiển thị; mọi thao tác ghi đều so lại số phiên bản.
   let db=null,joining=null,map=new Map(),meta=null;
   const kho={trouble:'',notice:'',since:'',
+    // Mã đời của tiến trình đang giữ: đổi mỗi khi bản chính bị thay bằng một tiến trình khác, không đổi khi chơi tiếp.
+    get era(){return meta?.era??'';},
     getItem:k=>map.get(k)??null,
     setItem(){throw Error('Bản lưu chỉ được ghi qua kho.');},
     removeItem(){throw Error('Bản lưu chỉ được ghi qua kho.');}};
@@ -95,24 +98,38 @@ export function saveVault({idb,source,channel=null,waiting=8000,changed=()=>{}})
   async function settle(base){
     const old=collect(source),main=old.get(SAVE_KEY)??'',origin=mark(main),flag=source.getItem(MOVED);
     let wrote=false,notice='';
+    const stay=()=>within(base,'readonly',(tx,at,finish,safely)=>load(tx,safely,held=>finish(at?[held,at]:null)));
     const found=await within(base,'readwrite',(tx,at,finish,safely)=>load(tx,safely,held=>{
-      const copy=(before,next)=>{
-        wrote=true;put(tx,before,old,next);
-        load(tx,safely,now=>{if(!same(now,old))throw stop('Kho lưu không giữ đúng dữ liệu vừa chép sang. Dữ liệu cũ còn nguyên.');finish([now,next]);});
+      const copy=(before,next,cells=old)=>{
+        wrote=true;put(tx,before,cells,next);
+        load(tx,safely,now=>{if(!same(now,cells))throw stop('Kho lưu không giữ đúng dữ liệu vừa chép sang. Dữ liệu cũ còn nguyên.');finish([now,next]);});
       };
       if(!at){
         if(flag)notice='lost';
-        return copy(held,{id:crypto.randomUUID(),rev:1,imported:1,origin});
+        return copy(held,{id:crypto.randomUUID(),rev:1,imported:1,origin,era:crypto.randomUUID()});
       }
       if(at.origin===origin||!main)return finish([held,at]);
       const next={...at,rev:at.rev+1,origin};
-      // Chưa ai ghi gì vào kho kể từ lúc chép: cứ lấy bản mới hơn, trừ khi bản ấy hỏng.
-      if(at.rev===at.imported&&(usable(main)||!usable(held.get(SAVE_KEY)??null)))return copy(held,{...next,imported:next.rev});
+      // Chưa ai ghi gì vào kho kể từ lúc chép: lấy theo bản cũ, trừ khi bản ấy hỏng. Tiến trình nào chỉ còn trong kho thì mang theo;
+      // không đủ chỗ mang thì bản chính trong kho đứng yên và xử lý như đã dùng.
+      if(at.rev===at.imported&&(usable(main)||!usable(held.get(SAVE_KEY)??null))){
+        const s=draft(old),kept=carry(s,held);
+        if(kept){
+          if(kept.moved)notice='followed';
+          return copy(held,{...next,imported:next.rev,era:crypto.randomUUID()},s.data);
+        }
+      }
       const s=draft(held);
       if(!keepAside(s,main)){notice='crowded';return finish([held,at]);}
       if(!same(held,s.data))notice='aside';
       wrote=true;put(tx,held,s.data,next);finish([s.data,next]);
-    }));
+    })).catch(async error=>{
+      // Máy hết chỗ đúng lúc cất phần của bản cũ: kho đang có vẫn dùng được, phần kia còn nguyên trong localStorage.
+      const kept=isFull(error)&&await stay();
+      if(!kept)throw error;
+      wrote=false;notice='crowded';
+      return kept;
+    });
     adopt(...found);
     kho.notice=notice;kho.trouble='';kho.since=flag?.split('|')[1]??'';
     if(wrote){
@@ -131,16 +148,17 @@ export function saveVault({idb,source,channel=null,waiting=8000,changed=()=>{}})
     }
   })().finally(()=>{joining=null;});
 
-  const attempt=async(fn,tight)=>{
+  const attempt=async(fn,tight,era)=>{
     let wrote=false;
     const [out,next,at]=await within(db,'readwrite',(tx,now,finish,safely)=>{
       const go=held=>{
         const s=draft(held,tight),out=fn(s);
         if(same(held,s.data))return finish([out,held,now]);
-        const next={...now,rev:now.rev+1};
+        const next={...now,rev:now.rev+1,...(s.changedHands?{era:crypto.randomUUID()}:{})};
         wrote=true;put(tx,held,s.data,next);finish([out,s.data,next]);
       };
       if(!now)throw stop(CLOSED);
+      if(era!==undefined&&(now.era??'')!==era)throw Object.assign(stop('Tiến trình đang dùng vừa được đổi ở một cửa sổ khác. Chưa có gì được ghi.'),{moved:true});
       if(meta&&now.id===meta.id&&now.rev===meta.rev)go(map);else load(tx,safely,safely(go));
     });
     adopt(next,at);
@@ -149,10 +167,11 @@ export function saveVault({idb,source,channel=null,waiting=8000,changed=()=>{}})
   };
   // "fn" nhận bản nháp, phải đồng bộ và không để lại tác dụng nào ngoài bản nháp: hết chỗ thì nó được chạy lại
   // trong khuôn chật dần, để các bản cũ đứng yên rồi nhường chỗ cho bản chính.
-  kho.write=async fn=>{
+  // "era" là mã đời của tiến trình mà người chơi đang nhìn lúc thao tác. Kho đã sang tiến trình khác thì từ chối ngay trong giao dịch.
+  kho.write=async(fn,{era}={})=>{
     for(let tight=0,turn=0;;){
       if(!db){const blind=!meta;await join();if(blind)changed();}
-      try{return await attempt(fn,tight);}
+      try{return await attempt(fn,tight,era);}
       catch(error){
         if(error.closed&&!turn++){db=null;continue;}
         if(!isFull(error)||++tight>2)throw error;

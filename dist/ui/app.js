@@ -95,6 +95,10 @@ function showBackupAlert(){
   if(text===alertShown)return;
   alertShown=text;box.hidden=!text;box.innerHTML=text;
 }
+// Mã đời của tiến trình đang hiện trên màn hình, và của tiến trình mà phần đang gõ dở hay hộp thoại đang mở thuộc về.
+let era=kho.era,heldEra=era;
+const holding=()=>dialog.open||!!dayUI.text;
+const seenEra=()=>holding()?heldEra:era;
 const markBackupSeen=()=>void kho.write(seenBackupTrouble).then(showBackupAlert,()=>{});
 function notify(message) {
   if (!message) return;
@@ -196,6 +200,10 @@ function render() {
 function sync(event) {
   try {
     const next=read(kho);
+    if(era!==kho.era){
+      era=kho.era;dayUI.undo=null;
+      if(!holding())heldEra=era;
+    }
     if(event&&state.timer?.id===next.timer?.id&&next.timer&&focusRunning(state.timer)&&focusRunning(next.timer)&&
       state.timer.owner===next.timer.owner&&state.timer.duration===next.timer.duration&&next.timer.at!==state.timer.at&&
       JSON.stringify({...state,timer:null})===JSON.stringify({...next,timer:null})){
@@ -252,6 +260,7 @@ function drawDraft(field){
   if(!box)return;
   if(field.closest('[data-form="day-edit"]'))box.innerHTML=editPreview(field.value);
   else{
+    if(!dayUI.text&&!dialog.open)heldEra=era;
     dayUI.text=field.value;
     try{box.innerHTML=draftMarkup(state,field.value);}catch{box.innerHTML='';}
   }
@@ -305,7 +314,7 @@ function updateClock() {
   clock.textContent=clockText(state.timer?timerDisplay(state.timer,Date.now()):set*60);
   if(!state.timer)updateFocusPreview(state,set);
 }
-async function dispatch(action,next,origin,undo) {
+async function dispatch(action,next,origin,undo,at=seenEra()) {
   try {
     const result=await kho.write(luu=>{
       const original=read(luu);
@@ -321,7 +330,7 @@ async function dispatch(action,next,origin,undo) {
       const task=original.tasks.find(t=>t.id===action.id);
       const important=task&&(task.priority==='Cao'||task.difficulty>=3)&&!current(original,task)&&current(result.state,task);
       return {...result,reward:rewardChanges(original,result.state),evolution:progressionChanges(original,result.state),important};
-    });
+    },{era:at});
     if(action.type==='meetResident'&&!result.message)return true;
     const beforeMeters=Array.from(document.querySelectorAll('[data-reward="xp"] progress,.hud-profile .hp progress'),bar=>bar.value);
     state=result.state;
@@ -375,6 +384,13 @@ async function dispatch(action,next,origin,undo) {
     }
     return true;
   } catch (error) {
+    if(error.moved){
+      // Cho người chơi thấy tiến trình mới rồi mới nói. Lần gửi kế tiếp là đã xem lại và đồng ý.
+      await kho.refresh().catch(()=>{});
+      if(era!==kho.era)sync({});
+      heldEra=era;
+      error=Error('Tiến trình đang dùng vừa đổi sang '+(state.profile?.name??'một tiến trình khác')+' ở cửa sổ khác. Chưa có gì được ghi. Hãy xem lại, nếu vẫn muốn ghi vào đây thì gửi lần nữa.');
+    }
     notify(errorMessage(error));
     const target=dialog.open?dialog.querySelector('[data-error]'):document.querySelector('[data-focus-error]');
     if(target)target.textContent=errorMessage(error);
@@ -382,6 +398,7 @@ async function dispatch(action,next,origin,undo) {
   }
 }
 function modal(content) {
+  if(!dayUI.text)heldEra=era;
   dialog.classList.remove('reading');
   dialog.innerHTML=content+'<p class="inline-error" data-error role="alert"></p>';
   if (!dialog.open) dialog.showModal();
@@ -424,13 +441,14 @@ function mountGroveView(){
   const leaveTo=practice?'map':origin?'explore':'home';
   groveId=id;
   const record=async action=>{
+    const at=era;
     const result=await kho.write(luu=>{
     const saved=read(luu);
     if(saved.groveBattle?.id!==id)throw Error('Phiên chiến đấu đã thay đổi. Hãy vào rừng lại từ cổng làng.');
     const result=apply(saved,{...action,id});
     if(result.state!==saved)write(luu,result.state,{from:saved});
     return result;
-    });
+    },{era:at});
     state=result.state;
     return result;
   };
@@ -1093,7 +1111,7 @@ document.addEventListener('click',async event=>{
       modal(tangKinhCac(state));dialog.classList.add('reading');
       return dialog.querySelector('#tkc-title')?.focus({preventScroll:true});
     case 'cp-open': return openCongPhap(id);
-    case 'cp-later': {dialog.close();return dispatch({type:'cpSeen',id});}
+    case 'cp-later': {const at=seenEra();dialog.close();return dispatch({type:'cpSeen',id},undefined,undefined,undefined,at);}
     case 'cp-practice':
     case 'cp-unpractice':
       if(await dispatch({type:action==='cp-practice'?'cpPractice':'cpUnpractice',id}))refreshCongPhap(id);
@@ -1102,7 +1120,7 @@ document.addEventListener('click',async event=>{
     case 'cp-journal': dialog.close();journeyTab='journal';return navigate('tasks');
     case 'ngam-den': return startNgamDen();
     case 'ngam-skip': return village?.endTour();
-    case 'ngam-done': {dialog.close();return dispatch({type:'ngamDen',line:''});}
+    case 'ngam-done': {const at=seenEra();dialog.close();return dispatch({type:'ngamDen',line:''},undefined,undefined,undefined,at);}
     case 'reveal':
       modal(chestContent(id,true));
       dialog.querySelector('button').focus({preventScroll:true});
@@ -1245,12 +1263,18 @@ document.addEventListener('submit',async event=>{
     if(type==='quick'){
       const text=String(values.get('title')??'').trim(),alts=altIndexes(text),wide=!!form.querySelector('#day-lines');
       if(!text)return;
+      const at=seenEra();
       dayUI.text='';
-      if(await dispatch({type:'dayAdd',text,alts},null,undefined,r=>({message:r.message,action:{type:'dayForget',ids:r.ids,guard:guardFor(r.state,r.ids)}}))){
+      if(await dispatch({type:'dayAdd',text,alts},null,undefined,r=>({message:r.message,action:{type:'dayForget',ids:r.ids,guard:guardFor(r.state,r.ids)}}),at)){
         dayUI.alts.clear();
         if(wide)(worldDialog.open?worldDialog:main).querySelector('#day-lines')?.focus({preventScroll:true});
         else main.querySelector('#quick-title')?.focus({preventScroll:true});
-      }else dayUI.text=text;
+      }else{
+        // Màn có thể đã vẽ lại theo tiến trình khác trong lúc chờ: trả chữ về đúng ô.
+        dayUI.text=text;
+        const field=(worldDialog.open?worldDialog:main).querySelector(wide?'#day-lines':'#quick-title');
+        if(field&&!field.value){field.value=text;drawDraft(field);}
+      }
       return;
     }
     if(type==='day-edit'){
@@ -1267,8 +1291,10 @@ document.addEventListener('submit',async event=>{
     }
     if(type==='ngam'){
       const line=String(values.get('line')??'').trim();
+      const at=seenEra();
       dialog.close();
-      await dispatch({type:'ngamDen',line});
+      // Chưa ghi được thì mở lại, chữ còn nguyên.
+      if(!await dispatch({type:'ngamDen',line},undefined,undefined,undefined,at)&&!dialog.open&&dialog.contains(form))dialog.showModal();
       return;
     }
     const data=type==='task'?taskFormValues(values,!id):Object.fromEntries(values);
