@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiên Mệnh — Hóa Đạo · Bãi Thử Thực Chứng (3 Lát Cắt & Phép Thử Câm)</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="seal">化道</span>
+      <div>
+        <h1>THIÊN MỆNH — HÓA ĐẠO · Bãi Thử Thực Chứng Cô Lập</h1>
+        <p class="subtitle">Đối chứng 3 nhánh · 100% Cục bộ trên RAM · Không đọc nhật ký · Không sửa bản lưu chính</p>
+      </div>
+    </div>
+    <div class="controls-global">
+      <label class="silence-toggle" title="Tắt toàn bộ lời thoại và mô tả giải thích để kiểm tra cơ chế thuần hành vi">
+        <input type="checkbox" id="silenceModeToggle" />
+        <span class="toggle-text">Phép thử Câm (Tắt 100% lời thoại)</span>
+      </label>
+      <label class="silence-toggle" title="Ẩn nhãn Trước/Sau để người thẩm định tự đoán đâu là bản đã hấp thụ tri thức">
+        <input type="checkbox" id="blindLabelToggle" />
+        <span class="toggle-text">Chế độ Mù A/B (Ẩn nhãn Trước/Sau)</span>
+      </label>
+      <span class="tier-badge">Tầng 2–3 · Minh chứng cơ chế phần mềm (KHÔNG phải bằng chứng hiệu quả người thật)</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="slice-a">Lát cắt A · Người Thầy (Tạ Vân)</button>
+    <button class="tab" data-tab="slice-b">Lát cắt B · Nghệ Nhân (Thợ rèn Đào)</button>
+    <button class="tab" data-tab="slice-c">Lát cắt C · Cộng Đồng (Thôn Khởi Nguyên)</button>
+    <button class="tab" data-tab="kb">Kho Tri Thức (16 KU) & Cổng Kiểm Duyệt</button>
+    <button class="tab" data-tab="summary">Tổng Hợp Phép Thử Câm</button>
+  </nav>
+
+  <main id="appRoot" class="workspace"></main>
+
+  <footer class="footer">
+    <span>Nhánh nghiên cứu <code>research/hoa-dao-01</code> · Bảo lưu nguyên vẹn Luyện Tâm (PR #79) & Truyền Đạo (PR #80) · Cô lập hoàn toàn</span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

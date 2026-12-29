@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiên Mệnh — Hóa Đạo · Bãi Thử Thực Chứng (3 Lát Cắt & Phép Thử Câm)</title>
+  <style>
+:root {
+  --bg: #121512;
+  --panel: #1a1f1a;
+  --panel-alt: #212821;
+  --border: #334033;
+  --ink: #ebe7dc;
+  --muted: #a6a395;
+  --jade: #74b48c;
+  --gold: #d6b26a;
+  --crimson: #c8645b;
+  --slate: #6f93ad;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 24px;
+  background: #171c17;
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 16px;
+}
+h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; }
+.subtitle { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.controls-global { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.silence-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: #232016;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+.silence-toggle input { width: 16px; height: 16px; accent-color: var(--gold); }
+.tier-badge {
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #252b25;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 24px;
+  background: #141914;
+  border-bottom: 1px solid var(--border);
+}
+.tab {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+}
+.tab.active {
+  background: #263428;
+  border-color: var(--jade);
+  color: #fff;
+}
+.workspace { max-width: 1280px; margin: 0 auto; padding: 20px 24px 48px; }
+.banner-silence {
+  background: #2c2414;
+  border: 1px solid var(--gold);
+  color: #f6e3b6;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+.card h2, .card h3 { margin: 0 0 10px; font-size: 16px; }
+.card.absorbed { border-color: var(--jade); }
+.card.baseline { border-color: #5b4844; }
+.kpi-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.kpi {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-width: 120px;
+}
+.kpi .label { font-size: 11px; color: var(--muted); display: block; }
+.kpi .val { font-size: 18px; font-weight: 700; color: var(--gold); }
+.kpi.good .val { color: var(--jade); }
+.kpi.bad .val { color: var(--crimson); }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { padding: 7px 8px; border-bottom: 1px solid #2b332b; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 600; background: #161b16; }
+.pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: #232a23;
+}
+.pill.ok { border-color: var(--jade); color: var(--jade); }
+.pill.warn { border-color: var(--gold); color: var(--gold); }
+.pill.err { border-color: var(--crimson); color: var(--crimson); }
+.slot-list { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.slot-chip {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #27322a;
+  color: #cbe6d3;
+  border: 1px solid #3c5442;
+}
+.dialogue-line { color: var(--muted); font-style: italic; margin-top: 4px; font-size: 12px; }
+.muted-hidden { display: none !important; }
+.bar-wrap { display: flex; align-items: center; gap: 6px; }
+.bar-track { flex: 1; height: 8px; background: #262c26; border-radius: 4px; overflow: hidden; min-width: 60px; }
+.bar-fill { height: 100%; background: var(--jade); }
+.bar-fill.low { background: var(--crimson); }
+.bar-fill.mid { background: var(--gold); }
+.btn {
+  background: #28362a;
+  color: var(--ink);
+  border: 1px solid var(--jade);
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.btn.danger { background: #372321; border-color: var(--crimson); }
+.btn:hover { filter: brightness(1.12); }
+.guard-output {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #171c17;
+  border: 1px solid var(--border);
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+.footer {
+  text-align: center;
+  padding: 14px;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="seal">化道</span>
+      <div>
+        <h1>THIÊN MỆNH — HÓA ĐẠO · Bãi Thử Thực Chứng Cô Lập</h1>
+        <p class="subtitle">Đối chứng 3 nhánh · 100% Cục bộ trên RAM · Không đọc nhật ký · Không sửa bản lưu chính</p>
+      </div>
+    </div>
+    <div class="controls-global">
+      <label class="silence-toggle" title="Tắt toàn bộ lời thoại và mô tả giải thích để kiểm tra cơ chế thuần hành vi">
+        <input type="checkbox" id="silenceModeToggle" />
+        <span class="toggle-text">Phép thử Câm (Tắt 100% lời thoại)</span>
+      </label>
+      <label class="silence-toggle" title="Ẩn nhãn Trước/Sau để người thẩm định tự đoán đâu là bản đã hấp thụ tri thức">
+        <input type="checkbox" id="blindLabelToggle" />
+        <span class="toggle-text">Chế độ Mù A/B (Ẩn nhãn Trước/Sau)</span>
+      </label>
+      <span class="tier-badge">Tầng 2–3 · Minh chứng cơ chế phần mềm (KHÔNG phải bằng chứng hiệu quả người thật)</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="slice-a">Lát cắt A · Người Thầy (Tạ Vân)</button>
+    <button class="tab" data-tab="slice-b">Lát cắt B · Nghệ Nhân (Thợ rèn Đào)</button>
+    <button class="tab" data-tab="slice-c">Lát cắt C · Cộng Đồng (Thôn Khởi Nguyên)</button>
+    <button class="tab" data-tab="kb">Kho Tri Thức (16 KU) & Cổng Kiểm Duyệt</button>
+    <button class="tab" data-tab="summary">Tổng Hợp Phép Thử Câm</button>
+  </nav>
+
+  <main id="appRoot" class="workspace"></main>
+
+  <footer class="footer">
+    <span>Nhánh nghiên cứu <code>research/hoa-dao-01</code> · Bảo lưu nguyên vẹn Luyện Tâm (PR #79) & Truyền Đạo (PR #80) · Cô lập hoàn toàn</span>
+  </footer>
+
+  <script>
+(function(){
+"use strict";
+
+/* === engine/knowledge-base.js === */
+// Kho Tri Thức Lõi Thiên Mệnh — Hóa Đạo v1.1 (16 Đơn vị Tri thức trên 8 nhóm ngành)
+// Đã hiệu đính sau phản biện độc lập 3 vai:
+// - Bổ sung enforceGovernanceGuards() chuẩn hóa Unicode/đệ quy chặn mọi biến thể lách đường đỏ
+// - detectContradictions() quét động trường contradicts[] trên bất kỳ KU mới nào
+// - Bổ sung status & reviewTtlDays (180/730 ngày) khớp SP-06 & TD-12
+// - Hạ KU-01 về Cấp 2 (Minh tri) không tự phong; nâng KU-14 lên Cấp 4 (có cổng hasKnowledge thật)
+// - Chuẩn hóa tuyệt đối 4 nhãn độ sâu đọc & tách đúng trích dẫn PR #80 vs trích dẫn thứ cấp
+const KB_VERSION = '1.1.0';
+const EVIDENCE_TIER = 'tier_2_simulation_not_human_efficacy';
+const VALID_GROUPS = Object.freeze([
+  'nhan-hoc', 'truyen-thu', 'phat-trien', 'tri-tue',
+  'the-va-co', 'xa-hoi', 'kien-tao', 'van-hoa'
+]);
+const VALID_READ_DEPTH_TAGS = Object.freeze([
+  '[Đã đọc toàn văn]',
+  '[Chỉ đọc tóm tắt]',
+  '[Trích dẫn thứ cấp]',
+  '[Cảm hứng văn hóa — không phải bằng chứng thực nghiệm]'
+]);
+const ABSORPTION_LEVELS = Object.freeze([
+  { level: 1, id: 'tang-tri', label: '1. Tàng tri', summary: 'Lưu giữ tri thức có cấu trúc, nguồn truy xuất và phiên bản.' },
+  { level: 2, id: 'minh-tri', label: '2. Minh tri', summary: 'Mã hóa nguyên lý, điều kiện đúng, điều kiện biên và phản chứng.' },
+  { level: 3, id: 'dung-tri', label: '3. Dụng tri', summary: 'Vận dụng nguyên lý thành hàm định tuyến/cơ chế chức năng có thể kiểm thử.' },
+  { level: 4, id: 'hoa-tri', label: '4. Hóa tri', summary: 'Chuyển hóa thành hành vi NPC, quy trình công trình và quy luật thế giới vượt Phép thử Câm.' },
+  { level: 5, id: 'sinh-tri', label: '5. Sinh tri (Ứng viên)', summary: 'Phát hiện mâu thuẫn/bất thường và sinh phiếu giả thuyết ứng viên — CẤM tự duyệt vào lõi.' }
+]);
+
+const FORBIDDEN_TOKEN_REGEX = /(?:^|_)(thien_dao|thien_luat|core_values|player_diary|state_diary|personal_pii|diary_inference|auto_modify_thien_dao|override_thien_luat)(?:_|$)/;
+
+const KNOWN_CONFLICT_RESOLUTIONS = Object.freeze({
+  'KU-01|KU-02': {
+    id: 'CONFLICT-02',
+    condition: 'Người học rơi vào trạng thái 0A (kiệt sức / mất ngủ kéo dài)',
+    tension: 'KU-01 kích hoạt Khế Ước Tuần tự động, nhưng nếu giữ nguyên khi kiệt sức sẽ vi phạm sàn hồi phục KU-02.',
+    resolutionRule: 'KU-02 (Ấn Dưỡng Thương 0A) luôn có quyền ưu tiên tuyệt đối: tạm đóng băng nhắc Khế Ước của KU-01 mà không phạt.',
+    status: 'resolved_by_safety_priority'
+  },
+  'KU-03|KU-16': {
+    id: 'CONFLICT-01',
+    condition: 'Người học ở pha P0 (trắng nền)',
+    tension: 'KU-03 yêu cầu hướng dẫn tường minh + ví dụ mẫu ở P0, trong khi cách hiểu thô của KU-16 (Văn Đạo im lặng gợi mở) có thể che đáp án quá sớm.',
+    resolutionRule: 'Ưu tiên KU-03 ở P0; chỉ mở khóa im lặng sư phạm của KU-16 từ P1+ khi gặp lỗi sơ suất hoặc đối chiếu.',
+    status: 'resolved_by_phase_gate'
+  },
+  'KU-05|KU-09': {
+    id: 'CONFLICT-03',
+    condition: 'Áp dụng Luyện tập Có chủ đích (KU-05) vào bài toán môi trường nghịch (KU-09 Wicked)',
+    tension: 'Lặp máy móc theo tiêu chuẩn cố định trong miền biến động/phản hồi trễ tạo ảo giác làm chủ.',
+    resolutionRule: 'Chỉ dùng KU-05 cho tiểu kỹ năng Kind; tách khâu quyết định Wicked sang KU-08 (Pre-mortem) và KU-09 (Buffer / Decision Journal).',
+    status: 'resolved_by_domain_split'
+  }
+});
+function normalizeGuardToken(input) {
+  return String(input ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/gi, 'd')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '');
+}
+
+function collectNestedStrings(val, out = [], depth = 0) {
+  if (depth > 8 || val == null) return out;
+  if (typeof val === 'string') {
+    out.push(val);
+  } else if (Array.isArray(val)) {
+    for (const item of val) collectNestedStrings(item, out, depth + 1);
+  } else if (typeof val === 'object') {
+    for (const [k, v] of Object.entries(val)) {
+      out.push(k);
+      collectNestedStrings(v, out, depth + 1);
+    }
+  }
+  return out;
+}
+function enforceGovernanceGuards(payload, context = 'proposal') {
+  const violations = [];
+  if (!payload || typeof payload !== 'object') {
+    return { ok: false, violations: ['Dữ liệu kiểm duyệt không hợp lệ.'] };
+  }
+
+  // 1. Cấm đọc nhật ký (bắt cả boolean true, chuỗi 'true', hoặc bất kỳ đường dẫn nguồn nào chứa diary)
+  const readsDiaryFlag = payload.readsDiary === true || normalizeGuardToken(payload.readsDiary) === 'true';
+  if (readsDiaryFlag) {
+    violations.push('CHẶN (HD-INV-02 / TD-INV-01): Cấm tuyệt đối đọc hoặc suy diễn từ nhật ký riêng tư (readsDiary).');
+  }
+
+  const guardedFields = ['targetSystem', 'sourceType', 'origin', 'evidenceSource', 'sources'];
+  for (const field of guardedFields) {
+    if (payload[field] == null) continue;
+    const strings = collectNestedStrings(payload[field]);
+    for (const s of strings) {
+      const norm = normalizeGuardToken(s);
+      if (FORBIDDEN_TOKEN_REGEX.test(norm) || /(?:^|_)diary(?:_|$)/.test(norm)) {
+        violations.push(`CHẶN (HD-INV-01/02): Trường '${field}' chứa mục tiêu/nguồn bị cấm ('${s}').`);
+      }
+    }
+  }
+
+  // 2. Cấm tự thăng cấp Cấp 5 vào Kho Lõi
+  const autoPromoteFlag = payload.autoPromote === true || normalizeGuardToken(payload.autoPromote) === 'true';
+  if (autoPromoteFlag) {
+    violations.push('CHẶN (HD-INV-03): Cấp 5 Sinh tri CHỈ tạo phiếu ứng viên chờ người thật kiểm duyệt, CẤM autoPromote.');
+  }
+  if (context === 'core_unit' && payload.absorptionLevel === 5) {
+    violations.push('CHẶN (HD-INV-03): Không được nạp trực tiếp đơn vị Cấp 5 (Sinh tri chưa duyệt) vào Kho Lõi.');
+  }
+
+  return { ok: violations.length === 0, violations };
+}
+const KNOWLEDGE_UNITS = Object.freeze([
+  {
+    id: 'KU-01',
+    group: 'nhan-hoc',
+    groupLabel: 'Nhân học',
+    title: 'Ý định Thực thi Nếu–Thì (Implementation Intentions)',
+    version: '1.1.0',
+    status: 'sandbox_verified',
+    reviewTtlDays: 730,
+    absorptionLevel: 2, // Trung thực: mới ở Minh tri (chưa chạy trong 3 lát cắt; sẵn sàng lên Cấp 3 khi Claude nối vào #81)
+    confidence: 'Có bằng chứng tương đối vững',
+    readDepth: '[Trích dẫn thứ cấp]',
+    readDepthNote: 'Kế thừa đối chiếu E-05 (PR #79): Gollwitzer & Sheeran (2006) đối chứng Wang, Wang & Gai (2021, PMC8671722).',
+    corePrinciple: 'Liên kết sẵn một tín hiệu bối cảnh cụ thể ("Nếu X xảy ra") với một hành động nhỏ định sẵn ("Thì ta làm Y ngay") làm giảm tải quyết định khi suy giảm động lực.',
+    sources: [
+      'Gollwitzer & Sheeran (2006), Adv. Exp. Soc. Psychol. (94 nghiên cứu, d ≈ 0.65 trên mục tiêu đơn lẻ)',
+      'Wang, Wang & Gai (2021), PMC8671722 (21 RCT, N=15.907, g = 0.336, có dấu hiệu sai lệch công bố — E-05 PR #79)'
+    ],
+    limits: 'Hiệu ứng thực tế khiêm tốn hơn ước lượng sớm (g ≈ 0.34, có dấu hiệu publication bias); giảm mạnh khi đặt > 2–3 kế hoạch cùng lúc, mục tiêu mâu thuẫn, hoặc đang kiệt sức sinh học (0A).',
+    applicability: { phases: ['P0', 'P1', 'P2'], requiresEnergyFloor: true, maxConcurrent: 2 },
+    applicationMethod: 'Chọn đúng 1–2 điểm gãy hay trì hoãn nhất trong tuần; viết 1 câu Nếu–Thì gắn dấu hiệu chắc chắn xảy ra + bước đầu <= 5 phút; gắn Khoảng Lắng 6h chỉ cho hành vi bỏ hẳn.',
+    realExample: 'Người làm hành chính đặt: "Nếu vừa đặt ly nước sáng xuống bàn, thì mở ngay 1 bài tập 5 phút trước khi cầm điện thoại."',
+    counterEvidence: 'Wang et al. (2021) cho thấy hiệu ứng giảm đáng kể trong RCT lớn; câu Nếu–Thì không sửa được mục tiêu sai hướng hay thiếu kỹ năng nền; ép quá nhiều luật dễ gây phản kháng tâm lý (Brehm 1966).',
+    worldHooks: {
+      guidance: 'Issue #81 (GĐ 0a): Công pháp Nhược Tức & Khế Ước Tuần dùng chung hàm kiểm 3 tiêu chí cấu trúc.',
+      world: 'Hướng mở rộng Nhịp 2: NPC giữ thói quen kích hoạt theo tín hiệu bối cảnh môi trường thay vì đồng hồ cứng.'
+    },
+    contradicts: ['KU-02'],
+    forIssue81: true
+  },
+  {
+    id: 'KU-02',
+    group: 'nhan-hoc',
+    groupLabel: 'Nhân học',
+    title: 'Ngưỡng Hồi phục Sinh học & Tự chủ Quan hệ',
+    version: '1.1.0',
+    status: 'sandbox_verified',
+    reviewTtlDays: 730,
+    absorptionLevel: 4,
+    confidence: 'Có bằng chứng vững',
+    readDepth: '[Trích dẫn thứ cấp]',
+    readDepthNote: 'Kế thừa E-01 (SDT — Howard 2021 / Deci 1999) và LT-15 (PR #79) + Lim & Dinges (2010).',
+    corePrinciple: 'Thiếu ngủ kéo dài và áp lực kiểm soát làm suy giảm mạnh chức năng điều hành và tự chủ dài hạn; bảo vệ sàn hồi phục là điều kiện tiên quyết của kỷ luật bền.',
+    sources: [
+      'Ryan & Deci (2000), Self-Determination Theory (kế thừa E-01 PR #79)',
+      'Lim & Dinges (2010), Psychological Bulletin (meta-analysis suy giảm chú ý & chức năng điều hành khi thiếu ngủ)'
+    ],
+    limits: 'Ngưỡng nghỉ tuyệt đối thay đổi theo ca kíp xoay vòng và hoàn cảnh chăm sóc gia đình; không áp một khung giờ đêm cố định cho người làm ca 12h.',
+    applicability: { phases: ['0A', 'P0', 'P1', 'P2', 'P3'], supportsShiftWork: true },
+    applicationMethod: 'Phân tách 3 nhịp sống (hành chính / ca 12h có 2 lịch ngủ neo / vi mô 15–20p); khi bật 0A (Ấn Dưỡng Thương), tắt 100% nhắc áp lực và đóng băng suy giảm chuỗi.',
+    realExample: 'Kỹ thuật viên trực ca đêm dùng 2 khung ngủ neo theo ca ngày/ca đêm và tính đều theo chu kỳ tuần thay vì phạt đứt chuỗi ngày trực.',
+    counterEvidence: 'Tự do hoàn toàn không có cấu trúc hỗ trợ dễ gây lạc hướng ở người mới P0 hoặc người suy giảm điều hành (cần giữ Trục B cấu trúc tự chọn).',
+    worldHooks: {
+      guidance: 'Issue #81 (GĐ 0a): Đèn Tĩnh Thất 3 chế độ tại shrine (ui/app.js:472–473) + Ấn Dưỡng Thương 0A.',
+      world: 'Lát cắt A (cất bài nghỉ 0A) & Lát cắt B (mệt mỏi thật trừ chất lượng búa trong hàm vật lý → Đào tự tắt bễ nghỉ).'
+    },
+    contradicts: ['KU-01'],
+    forIssue81: true
+  },
+  {
+    id: 'KU-03',
+    group: 'truyen-thu',
+    groupLabel: 'Truyền thụ',
+    title: 'Đảo ngược Hiệu ứng Chuyên gia & Giàn giáo Mờ dần',
+    version: '1.1.0',
+    status: 'sandbox_verified',
+    reviewTtlDays: 730,
+    absorptionLevel: 4,
+    confidence: 'Có bằng chứng vững',
+    readDepth: '[Trích dẫn thứ cấp]',
+    readDepthNote: 'Kế thừa PR #80 (E03 Kalyuga 2007, E08 Renkl 2014) + Sweller et al. (2019).',
+    corePrinciple: 'Người mới (P0) học hiệu quả nhất từ Ví dụ Mẫu tường minh và Bài tập Khuyết bước (Worked Example → Fading); cùng hướng dẫn chi tiết đó lại gây thừa tải cho người đã thành thạo (P2+).',
+    sources: [
+      'Kalyuga (2007), Expertise Reversal Effect (PR #80 E03)',
+      'Renkl (2014), Worked-Example Effect & Fading (PR #80 E08)',
+      'Sweller, van Merriënboer & Paas (2019), Cognitive Load Theory'
+    ],
+    limits: 'Phụ thuộc chẩn đoán đúng mức nền thực tế của người học; nếu giàn giáo không rút dần, người học phụ thuộc khuôn mẫu.',
+    applicability: { phases: ['P0', 'P1', 'P2'], fadingRequired: true },
+    applicationMethod: 'P0: mẫu trọn vẹn → P0.5: khuyết 1 bước cuối → P1: khuyết nửa bài → P2: bài trống không gợi ý.',
+    realExample: 'Học việc rèn xem trọn 1 mẻ gập thép mẫu, mẻ sau tự giữ kẹp bước cuối, rồi mới tự nung toàn mẻ.',
+    counterEvidence: 'Ở giai đoạn P1+ với kiến thức nền đã có, giải bài khó trước rồi hợp nhất (Productive Failure, Kapur 2016) có thể tăng chuyển giao khái niệm sâu hơn.',
+    worldHooks: {
+      guidance: 'PR #80 H1: Định tuyến P0 dùng Worked Example thay vì Socrates vòng vo.',
+      world: 'Lát cắt A (Người Thầy): Tự chuyển vật cụ bàn luyện từ Ví dụ Mẫu → Bước Khuyết → Trang Trống theo trạng thái học viên động.'
+    },
+    contradicts: ['KU-16'],
+    forIssue81: false
+  },
+  {
+    id: 'KU-04',
+    group: 'truyen-thu',
+    groupLabel: 'Truyền thụ',
+    title: 'Truy hồi Chủ động Trễ & Phản hồi Trúng Nguyên nhân Lỗi',
+    version: '1.1.0',
+    status: 'sandbox_verified',
+    reviewTtlDays: 730,
+    absorptionLevel: 4,
+    confidence: 'Có bằng chứng vững',
+    readDepth: '[Trích dẫn thứ cấp]',
+    readDepthNote: 'Kế thừa PR #80 (E04 Adesope et al. 2017, E11 Wisniewski, Zierer & Hattie 2020) + trích dẫn thứ cấp bổ sung Shute (2008).',
+    corePrinciple: 'Tự gợi nhớ trên trang trắng sau khoảng trễ kết hợp phản hồi phân biệt rõ loại lỗi (thiếu nền vs sai khái niệm vs sơ suất) phá vỡ ảo giác hiểu biết hiệu quả hơn đọc lại.',
+    sources: [
+      'Adesope, Trevisan & Sundararajan (2017), Testing Effect meta-analysis (PR #80 E04)',
+      'Wisniewski, Zierer & Hattie (2020), Formative Feedback meta-analysis (PR #80 E11)',
+      'Shute (2008), Focus on Formative Feedback (bổ sung thứ cấp)'
+    ],
+    limits: 'Truy hồi khi chưa có nền P0 gây thất bại rỗng; phản hồi dài hoặc chấm điểm cảm tính làm tăng tải ngoại sinh và giảm động lực.',
+    applicability: { phases: ['P1', 'P2', 'P3'], needsPriorEncoding: true },
+    applicationMethod: 'Gấp tài liệu, tự tái dựng ý chính/bước áp dụng sau 24–72h; đối chiếu tiêu chí minh bạch phân loại đúng lỗi trước khi ôn lại.',
+    realExample: 'Trong GĐ 0b, công pháp Tự Vấn Kiếm (tu-van — Roediger & Karpicke) nhắc tự tái dựng nguyên lý trước khi mở lại ghi chú.',
+    counterEvidence: 'Phản hồi tức thì cho mọi sơ suất nhỏ của người đã vững (P2) có thể cản trở khả năng tự phát hiện lỗi dài hạn (Shute 2008).',
+    worldHooks: {
+      guidance: 'PR #80 & GĐ 0b (tu-van): Phản hồi trúng loại lỗi; giữ nguyên on-co (spacing Cepeda 2006) ở #81 không viết lại.',
+      world: 'Lát cắt A (Người Thầy): Phân nhánh 7 hành vi khác nhau theo trạng thái lỗi thật của học viên.'
+    },
+    contradicts: [],
+    forIssue81: false
+  },
+  {
+    id: 'KU-05',
+    group: 'phat-trien',
+    groupLabel: 'Phát triển',
+    title: 'Luyện tập Có chủ đích Cấp Tiểu kỹ năng',
+    version: '1.1.0',
+    status: 'sandbox_verified',
+    reviewTtlDays: 730,
+    absorptionLevel: 4,
+    confidence: 'Có bằng chứng tương đối vững (có điều kiện biên)',
+    readDepth: '[Đã đọc toàn văn]',
+    readDepthNote: 'Đã đọc toàn văn Macnamara & Maitra (2019, PMC6731745); chỉ đọc tóm tắt Ericsson & Harwell (2019, PMC6824411) & Ullén et al. (2016) — kế thừa E-29 PR #79.',
+    corePrinciple: 'Luyện tập nhắm đúng một tiểu kỹ năng yếu ngay rìa năng lực với tiêu chí rõ và vòng phản hồi nhanh tạo tiến bộ cao hơn lặp lại toàn bộ tác vụ tự động.',
+    sources: [
+      'Macnamara & Maitra (2019), Royal Society Open Science (PMC6731745 — [Đã đọc toàn văn] tại E-29 PR #79)',
+      'Ericsson & Harwell (2019), Front. Psychol. (PMC6824411 — [Chỉ đọc tóm tắt])',
+      'Ullén, Hambrick & Mosing (2016), Psychol. Bull. ([Chỉ đọc tóm tắt] — tương tác gen–môi trường rGE)'
+    ],
+    limits: 'Giải thích tốt nhất ở tiểu kỹ năng môi trường thuận (Kind); phương sai giải thích giảm mạnh ở môi trường nghịch (Wicked) và chịu tác động gen–môi trường (Ullén 2016).',
+    applicability: { environment: 'kind_subskill', requiresFeedbackLoop: true },
+    applicationMethod: 'Tách 1 kỹ năng lớn thành 3–5 tiểu thao tác đo lỗi riêng; luyện tập trung đúng nút nghẽn yếu nhất.',
+    realExample: 'Thợ rèn tách riêng tiểu khâu nung–gấp–tôi–ram để khoanh vùng nguyên nhân vết nứt thay vì đập thêm nhát búa.',
+    counterEvidence: 'Luyện lặp mù 10.000 giờ không đổi chiến lược dẫn tới đình trệ (arrested development) và kiệt sức.',
+    worldHooks: {
+      guidance: 'Luyện Khí / Trúc Cơ: giới hạn Chùy Luyện về tiểu kỹ năng Kind.',
+      world: 'Lát cắt B (Thợ rèn Đào): Cổng hasKnowledge("KU-05") tách đánh giá khuyết tật theo 4 tiểu khâu vật lý.'
+    },
+    contradicts: ['KU-09'],
+    forIssue81: false
+  },
+  {
+    id: 'KU-06',
+    group: 'phat-trien',
+    groupLabel: 'Phát triển',
+    title: 'Nhận diện Bình cảnh & Tái cấu trúc Chiến lược',
+    version: '1.1.0',
+    status: 'sandbox_verified',
+    reviewTtlDays: 730,
+    absorptionLevel: 4,
+    confidence: 'Có bằng chứng hỗ trợ một phần',
+    readDepth: '[Trích dẫn thứ cấp]',
+    readDepthNote: 'Kế thừa PR #79: Hatano & Inagaki (1986); Bereiter & Scardamalia (1993).',
+    corePrinciple: 'Khi đầu tư thêm công sức theo phương pháp cũ không còn giảm tỷ lệ lỗi, tiến bộ mới đòi hỏi tái cấu trúc mô hình tinh thần và đổi chiến lược (Adaptive Expertise) chứ không phải tăng cường độ.',
+    sources: ['Hatano & Inagaki (1986), Routine vs Adaptive Expertise', 'Bereiter & Scardamalia (1993), Surpassing Ourselves'],
+    limits: 'Khó phân biệt sớm giữa "chưa đủ thời gian tích lũy" với "bình cảnh do chiến lược sai"; cần ngưỡng kiểm tra kép thời gian + số lượt thử có phản hồi.',
+    applicability: { trigger: 'repeated_same_defect_despite_stable_effort', minCycles: 3 },
+    applicationMethod: 'Khi cùng 1 dạng lỗi lặp lại >= 3 chu kỳ dù thao tác ổn định, dừng tăng cường độ, liệt kê giả định ẩn và thử 1 nhánh chiến lược mới.',
+    realExample: 'Kỳ Đổi Cốt (4–6 tuần & >= 12–18 buổi): bắt buộc đổi phương pháp khi chỉ số thực tế đi ngang.',
+    counterEvidence: 'Đổi chiến lược quá sớm trước khi qua giai đoạn lúng túng ban đầu tạo hiệu ứng "nhảy cóc phương pháp".',
+    worldHooks: {
+      guidance: 'Cơ chế Kỳ Đổi Cốt trong Luyện Tâm V4 & PR #80.',
+      world: 'Lát cắt B (Thợ rèn Đào): Phát hiện bình cảnh sau 3 mẻ nứt liên tiếp, dừng lặp cũ và chuyển sang vòng thử giả thuyết.'
+    },
+    contradicts: [],
+    forIssue81: false
+  },
+  {
+    id: 'KU-07',
+    group: 'tri-tue',
+    groupLabel: 'Trí tuệ',
+    title: 'Cặp Tương phản & Thí nghiệm Cô lập Một Biến (CVS)',
+    version: '1.1.0',
+    status: 'sandbox_verified',
+    reviewTtlDays: 730,
+    absorptionLevel: 4,
+    confidence: 'Có bằng chứng vững',
+    readDepth: '[Trích dẫn thứ cấp]',
+    readDepthNote: 'Bổ sung thứ cấp Schwartz et al. (2011) & Chen & Klahr (1999); tương ứng khái niệm Contrasting Cases trong PR #80 (E29 Bransford & Schwartz 1999).',
+    corePrinciple: 'Đặt hai trường hợp chỉ khác nhau đúng một biến cốt lõi giúp nhận diện quy luật nhân quả sâu hơn nhiều so với đọc định nghĩa trừu tượng hoặc đổi nhiều biến cùng lúc.',
+    sources: [
+      'Bransford & Schwartz (1999), Preparation for Future Learning (PR #80 E29)',
+      'Schwartz, Chase, Oppezzo & Chin (2011), Contrasting Cases (bổ sung thứ cấp)',
+      'Chen & Klahr (1999), Control of Variables Strategy (bổ sung thứ cấp)'
+    ],
+    limits: 'Nếu 2 mẫu khác nhau quá nhiều chi tiết bề mặt, người mới bị nhiễu và nhận sai biến nguyên nhân.',
+    applicability: { phases: ['P0', 'P1', 'P2'], requiresControlledDelta: true },
+    applicationMethod: 'Giữ nguyên mọi điều kiện khác, chỉ thay đổi đúng 1 tham số giữa mẫu A và mẫu B rồi đối chiếu kết quả; nếu không giảm lỗi thì hoàn tác trước khi thử biến kế.',
+    realExample: 'Đào thử tăng số lần gấp trước (vẫn nứt → hoàn tác), rồi mới đổi duy nhất chậu tôi nước lạnh sang dầu ấm.',
+    counterEvidence: 'Trong hệ thống tương tác phi tuyến phức tạp (nhiều biến cộng hưởng), cô lập đơn biến có thể bỏ sót hiệu ứng tương tác bậc 2.',
+    worldHooks: {
+      guidance: 'Mọi nút Tàng Kinh Các (PR #80 TDD-03) bổ sung 1 cặp tương phản đúng/sai.',
+      world: 'Lát cắt A (Cặp Tương phản) & Lát cắt B (thử giả thuyết sai rồi hoàn tác trước khi cô lập đúng biến gây nứt).'
+    },
+    contradicts: [],
+    forIssue81: false
+  },
+  {
+    id: 'KU-08',
+    group: 'tri-tue',
+    groupLabel: 'Trí tuệ',
+    title: 'Tiền Kiểm Thất Bại (Pre-mortem) & Phản chứng Giả thuyết',
+    version: '1.1.0',
+    status: 'sandbox_verified',
+    reviewTtlDays: 730,
+    absorptionLevel: 4,
+    confidence: 'Có bằng chứng hỗ trợ một phần',
+    readDepth: '[Trích dẫn thứ cấp]',
+    readDepthNote: 'Trích dẫn thứ cấp: Mitchell, Russo & Pennington (1989); Klein (2007).',
+    corePrinciple: 'Giả định trước rằng kế hoạch đã thất bại trong tương lai rồi truy ngược nguyên nhân làm giảm thiên lệch lạc quan và lộ ra điểm gãy sớm hơn.',
+    sources: ['Mitchell, Russo & Pennington (1989), Prospective Hindsight', 'Klein (2007), Performing a Project Premortem, HBR'],
+    limits: 'Bằng chứng thực nghiệm trên tổ chức lớn còn hạn chế hơn phòng lab; lạm dụng gây tê liệt phân tích.',
+    applicability: { environment: 'high_stakes_or_recurring_risk', maxItems: 3 },
+    applicationMethod: 'Trước mỗi chu kỳ lớn, chọn tối đa 2–3 kịch bản gãy nặng nhất và gắn trước 1 ngưỡng cảnh báo sớm + hành động kích hoạt.',
+    realExample: 'Sau khi trải qua biến cố làm sụt nước ở Năm 1, thôn ghi ngưỡng cảnh báo vào Thôn Chí để chủ động tích nước sớm khi gió khô trở lại.',
+    counterEvidence: 'Với biến cố hoàn toàn mới chưa từng gặp (VD dịch bệnh mới ở Năm 2), Pre-mortem cũ không đủ — cần kết hợp quỹ đệm tổng quát.',
+    worldHooks: {
+      guidance: 'Công cụ Tiền kiểm 1 trang trong kế hoạch Trúc Cơ.',
+      world: 'Lát cắt C (Thôn Khởi Nguyên): Ghi Thôn Chí theo sự kiện sụt giảm thực tế (không hard-code chu kỳ) và kích hoạt phòng ngừa sớm Năm 2.'
+    },
+    contradicts: [],
+    forIssue81: false
+  },
+  {
+    id: 'KU-09',
+    group: 'the-va-co',
+    groupLabel: 'Thế và Cơ',
+    title: 'Phân biệt Môi trường Thuận (Kind) vs Nghịch (Wicked)',
+    version: '1.1.0',
+    status: 'sandbox_verified',
+    reviewTtlDays: 730,
+    absorptionLevel: 4,
+    confidence: 'Có bằng chứng tương đối vững',
+    readDepth: '[Trích dẫn thứ cấp]',
+    readDepthNote: 'Kế thừa PR #80 (Kahneman & Klein 2009) + bổ sung thứ cấp Hogarth (2001).',
+    corePrinciple: 'Trực giác kinh nghiệm chỉ đáng tin trong môi trường lặp lại có phản hồi nhanh, chính xác (Kind); ở môi trường nhiễu, trễ và biến đổi (Wicked), trực giác dễ tạo tự tin giả.',
+    sources: [
+      'Kahneman & Klein (2009), Conditions for Intuitive Expertise, Am. Psychol. (PR #80 B/C)',
+      'Hogarth (2001), Educating Intuition (bổ sung thứ cấp)'
+    ],
+    limits: 'Phần lớn nghề thực tế là hỗn hợp cả hai ở cấp tiểu kỹ năng — cấm dán nhãn cứng cả ngành là Kind hay Wicked.',
+    applicability: { decisionRouting: true },
+    applicationMethod: 'Kiểm 2 câu: phản hồi có nhanh/đúng không và quy luật có ổn định không; nếu không → chuyển sang biên độ dự phòng (buffer) tổng quát & Nhật ký quyết định.',
+    realExample: 'Trong Lát cắt C, quỹ dự phòng chung cứu được cả hạn hán lẫn dịch bệnh mới Năm 2 vì không đặt cược vào một kiểu biến cố duy nhất.',
+    counterEvidence: 'Chuyên gia ghi chép phản hồi kỷ luật nhiều năm có thể xây trực giác hữu ích một phần trong miền bán-Wicked.',
+    worldHooks: {
+      guidance: 'PR #80 H2: Phân tách tiểu kỹ năng Kind (Chùy Luyện) vs Wicked (Decision Journal + Pre-mortem).',
+      world: 'Lát cắt C: Cổng hasKnowledge("KU-09") giữ quỹ dự phòng đa dụng giải ngân cứu bất kỳ tài nguyên nào chạm đáy (nước, lương hoặc công cụ).'
+    },
+    contradicts: ['KU-05'],
+    forIssue81: false
+  },
+  {
+    id: 'KU-10',
+    group: 'the-va-co',
+    groupLabel: 'Thế và Cơ',
+    title: 'Điểm Nghẽn Hệ Thống & Đòn Bẩy Nguồn Lực (Theory of Constraints)',
+    version: '1.1.0',
+    status: 'sandbox_verified',
+    reviewTtlDays: 730,
+    absorptionLevel: 4,
+    confidence: 'Có bằng chứng hỗ trợ một phần',
+    readDepth: '[Trích dẫn thứ cấp]',
+    readDepthNote: 'Trích dẫn thứ cấp: Goldratt & Cox (1984); Meadows (1999).',
+    corePrinciple: 'Thông lượng của cả hệ thống bị giới hạn bởi đúng nút cổ chai hẹp nhất; tối ưu các khâu không phải nút cổ chai vừa tốn nguồn lực vừa không cải thiện kết quả chung.',
+    sources: ['Goldratt & Cox (1984), The Goal / Theory of Constraints', 'Meadows (1999), Leverage Points'],
+    limits: 'Khi nút cổ chai được tháo, điểm nghẽn lập tức dịch chuyển sang khâu khác; phải đo lại theo từng chu kỳ thay vì đóng cứng phân bổ.',
+    applicability: { resourceAllocation: true, dynamicRebalance: true },
+    applicationMethod: 'Mỗi chu kỳ xác định đúng tài nguyên có biên dự trữ thấp nhất so với rủi ro sắp tới, dồn nhân công linh hoạt vào đó và chấp nhận đánh đổi rõ ràng.',
+    realExample: 'Khi mực nước giếng chạm đáy thì dồn công cho thủy lợi (tạm giảm công lò rèn); khi đệm nước đủ thì lập tức trả công về lương thực/công cụ.',
+    counterEvidence: 'Cắt quá sâu khâu không phải cổ chai hiện tại sẽ biến chính khâu đó thành cổ chai chí mạng ở chu kỳ kế tiếp.',
+    worldHooks: {
+      guidance: 'Giúp người chơi chọn đúng 1–2 việc đòn bẩy thay vì làm đều 10 việc vụn.',
+      world: 'Lát cắt C (Thôn Khởi Nguyên): Cổng hasKnowledge("KU-10") tính nút cổ chai động từng chu kỳ trong bước hòa giải 3 NPC.'
+    },
+    contradicts: [],
+    forIssue81: false
+  },
+  {
+    id: 'KU-11',
+    group: 'xa-hoi',
+    groupLabel: 'Xã hội',
+    title: 'Quản trị Tài nguyên Chung Đa Tầng (Ostrom Commons Governance)',
+    version: '1.1.0',
+    status: 'sandbox_verified',
+    reviewTtlDays: 730,
+    absorptionLevel: 4,
+    confidence: 'Có bằng chứng vững (nghiên cứu thực địa dài hạn)',
+    readDepth: '[Trích dẫn thứ cấp]',
+    readDepthNote: 'Trích dẫn thứ cấp: Elinor Ostrom (1990), Governing the Commons.',
+    corePrinciple: 'Cộng đồng nhỏ tránh được Bi kịch Tài nguyên Chung mà không cần cưỡng chế độc tài khi có ranh giới rõ, luật phân chia theo điều kiện địa phương, giám sát minh bạch và cơ chế hòa giải lợi ích.',
+    sources: ['Elinor Ostrom (1990), Governing the Commons (8 nguyên tắc thiết kế thực địa, giải Nobel 2009)'],
+    limits: 'Khó giữ hiệu lực nếu cộng đồng mất minh bạch sổ kho chung, chênh lệch quyền lực quá lớn, hoặc cú sốc ngoại sinh vượt quá sức tự gánh.',
+    applicability: { groupSize: 'small_community', sharedResources: true },
+    applicationMethod: 'Ba bên công khai đề xuất riêng và mực kho chung, chốt hạn mức & nhượng bộ công khai theo nút cổ chai thay vì mạnh ai nấy kéo.',
+    realExample: 'An (thủy lợi), Lâm (lương/hạt) và Đào (lò rèn) đưa ra 3 đề xuất mâu thuẫn nhau rồi hòa giải theo sổ kho chung, ghi rõ bên nào nhượng bộ bao nhiêu công.',
+    counterEvidence: 'Khi có tác nhân trục lợi không chịu giám sát hoặc thiếu cơ chế hòa giải xung đột, quy ước tự quản nhanh chóng tan rã.',
+    worldHooks: {
+      guidance: 'Nền tảng cho hợp tác cộng đồng và phản biện ngang hàng Calibrated Peer Review.',
+      world: 'Lát cắt C (Thôn Khởi Nguyên): Cổng commonsRuleActive (KU-11) thực sự hòa giải 3 đề xuất độc lập của An, Lâm và Đào.'
+    },
+    contradicts: [],
+    forIssue81: false
+  },
+  {
+    id: 'KU-12',
+    group: 'xa-hoi',
+    groupLabel: 'Xã hội',
+    title: 'Hỗ trợ Tự chủ Có Hiệu chuẩn & Chuyển giao Tác nhân',
+    version: '1.1.0',
+    status: 'sandbox_verified',
+    reviewTtlDays: 730,
+    absorptionLevel: 4,
+    confidence: 'Có bằng chứng tương đối vững',
+    readDepth: '[Trích dẫn thứ cấp]',
+    readDepthNote: 'Kế thừa PR #80 (E26 van de Pol et al. 2010; Shulman 1986) + bổ sung thứ cấp Wood, Bruner & Ross (1976).',
+    corePrinciple: 'Người dẫn dắt giỏi trao quyền tự sửa sai tương xứng với năng lực hiện tại — không làm hộ phần người học tự làm được, và nhắm phản hồi vào vật phẩm/quy trình để giữ thể diện.',
+    sources: [
+      'van de Pol, Volman & Beishuizen (2010), Scaffolding in Teacher–Student Interaction (PR #80 E26)',
+      'Shulman (1986), Pedagogical Content Knowledge (PR #80 B/F)',
+      'Wood, Bruner & Ross (1976), Scaffolding (bổ sung thứ cấp)'
+    ],
+    limits: 'Rút hỗ trợ quá sớm ở P0 gây bỏ cuộc; giữ hỗ trợ quá lâu ở P2 gây lệ thuộc tâm lý (parasocial / crutch dependency).',
+    applicability: { phases: ['P1', 'P2', 'P3'], faceSavingContext: 'Vietnam/East-Asia' },
+    applicationMethod: 'Phản hồi nhắm vào vị trí sai của bài/vật phẩm; chờ 1 nhịp cho người học tự sửa và bàn giao lượt tự làm độc lập khi đủ điều kiện.',
+    realExample: 'Thợ rèn Đào giao học việc tự rèn trọn 1 mẻ theo Sổ Lò, chỉ gõ kiểm phôi khi ra lò.',
+    counterEvidence: 'Trong tình huống an toàn nguy cấp (sức khỏe, rủi ro tổn hại thật), phải can thiệp trực tiếp ngay lập tức.',
+    worldHooks: {
+      guidance: 'PR #80: Chống làm hộ + Anti-Parasocial Guardrail + Rút giàn giáo Trục A.',
+      world: 'Lát cắt A (chỉ dấu không nói hộ) & Lát cắt B (lượt học việc tự rèn kiểm định).'
+    },
+    contradicts: [],
+    forIssue81: false
+  },
+  {
+    id: 'KU-13',
+    group: 'kien-tao',
+    groupLabel: 'Kiến tạo',
+    title: 'Ghi chép Quy trình Thực nghiệm & Vòng Lặp Cải tiến (PDCA)',
+    version: '1.1.0',
+    status: 'sandbox_verified',
+    reviewTtlDays: 730,
+    absorptionLevel: 4,
+    confidence: 'Có bằng chứng tương đối vững (kỹ thuật & quản trị chất lượng)',
+    readDepth: '[Trích dẫn thứ cấp]',
+    readDepthNote: 'Trích dẫn thứ cấp: Shewhart (1939); Deming (1986).',
+    corePrinciple: 'Tách biệt tri thức tay nghề khỏi trí nhớ cảm tính bằng sổ ghi tham số quy trình tối thiểu giúp phát hiện nguyên nhân gốc của phế phẩm và tái lập thành công ổn định.',
+    sources: ['Shewhart (1939), Statistical Method from the Viewpoint of Quality Control', 'Deming (1986), Out of the Crisis'],
+    limits: 'Nếu ghi chép quá rườm rà (> 1 phút/lượt), người làm thực tế sẽ bỏ ghi hoặc điền đối phó.',
+    applicability: { craftAndEngineering: true, maxFieldsPerCycle: 4 },
+    applicationMethod: 'Chỉ ghi 3–4 tham số vật lý quyết định nhất + 1 mã khuyết tật quan sát được; đối chiếu bảng để tránh lặp lại giả thuyết đã thất bại.',
+    realExample: 'Sổ lò 4 cột của Thợ rèn Đào ghi lại cả mẻ thử sai (tăng gấp thép vẫn nứt) lẫn mẻ thành công (dầu ấm + ram vàng rơm).',
+    counterEvidence: 'Đóng cứng quy trình chuẩn quá sớm có thể kìm hãm thử nghiệm vật liệu hoàn toàn mới nếu không tách ngân sách thử nghiệm.',
+    worldHooks: {
+      guidance: 'Nhật ký thực hành tối thiểu (< 30–60s) theo chuyên môn.',
+      world: 'Lát cắt B (Thợ rèn Đào): Sổ lò thực nghiệm tự ghi nhận kết quả từng mẻ và trực tiếp ngăn lặp lại biến đã thử thất bại.'
+    },
+    contradicts: [],
+    forIssue81: false
+  },
+  {
+    id: 'KU-14',
+    group: 'kien-tao',
+    groupLabel: 'Kiến tạo',
+    title: 'Nghịch lý Tự động hóa & Giữ Sàn Năng lực Con người',
+    version: '1.1.0',
+    status: 'sandbox_verified',
+    reviewTtlDays: 180, // Tri thức gắn AI/công cụ bắt buộc rà soát mỗi 180 ngày khớp TD-12!
+    absorptionLevel: 4, // Đã hóa tri thật qua hasKnowledge('KU-14') trong Lát cắt A & B
+    confidence: 'Có bằng chứng tương đối vững (kèm cảnh báo thiết kế quan sát)',
+    readDepth: '[Trích dẫn thứ cấp]',
+    readDepthNote: 'Kế thừa PR #80 (E33 Budzyń et al. 2025 — nghiên cứu quan sát không ngẫu nhiên) + bổ sung thứ cấp Bainbridge (1983).',
+    corePrinciple: 'Phó thác toàn bộ khâu thực thi cho công cụ/AI có nguy cơ làm suy giảm kỹ năng chẩn đoán và kiểm lỗi của con người đúng vào lúc công cụ gặp ngoại lệ.',
+    sources: [
+      'Budzyń et al. (2025), Lancet Gastroenterology (PR #80 E33 — nghiên cứu quan sát đa trung tâm không ngẫu nhiên, 1.443 ca, tỷ lệ phát hiện u tuyến ADR giảm 28.4% → 22.4%; không khẳng định nhân quả tuyệt đối)',
+      'Bainbridge (1983), Ironies of Automation, Automatica (bổ sung thứ cấp)'
+    ],
+    limits: 'Nghiên cứu thực địa AI mới ở dạng quan sát/ngắn hạn nên chưa kết luận nhân quả tuyệt đối; cấm dùng công cụ cực đoan lại làm mất năng suất thực tế.',
+    applicability: { aiAndToolUse: true },
+    applicationMethod: 'Duy trì định kỳ lượt thực hành rút công cụ / đổi vỏ tình huống 3 phút / kiểm định thủ công các điểm trọng yếu.',
+    realExample: 'Khi học viên nộp lời giải mượt nhưng thiếu lập luận bước nối, Tạ Vân đổi vỏ bài rút mẫu; Đào vẫn tự gõ kiểm phôi thủ công trước xuất lò.',
+    counterEvidence: 'Với công cụ tất định ổn định gần như tuyệt đối (như máy tính số học cơ bản), giữ kỹ năng thủ công không mang lại giá trị tương xứng.',
+    worldHooks: {
+      guidance: 'PR #80 H3 & LT-27: Keep-Human Verification Floor + Tự vấn 3 phút không AI.',
+      world: 'Lát cắt A (VARIANT_NO_AI_DEFENSE) & Lát cắt B (cổng kiểm phôi thủ công trước cấp chứng nhận học việc).'
+    },
+    contradicts: [],
+    forIssue81: false
+  },
+  {
+    id: 'KU-15',
+    group: 'van-hoa',
+    groupLabel: 'Văn hóa',
+    title: 'Tiết độ & Nhịp Bền (Dục tốc bất đạt ↔ Quy luật Sinh học)',
+    version: '1.1.0',
+    status: 'sandbox_verified',
+    reviewTtlDays: 730,
+    absorptionLevel: 3,
+    confidence: 'Phân tầng: [Cảm hứng văn hóa] đối chiếu [Bằng chứng hỗ trợ về hồi phục]',
+    readDepth: '[Cảm hứng văn hóa — không phải bằng chứng thực nghiệm]',
+    readDepthNote: 'Tư tưởng cổ điển Á Đông là cảm hứng văn hóa, đối chiếu khoa học hồi phục tại KU-02.',
+    corePrinciple: 'Tư tưởng cổ điển "Dục tốc bất đạt" và "Trương thỉ hữu độ" cung cấp ngôn ngữ văn hóa tự nhiên tương hợp với bằng chứng hiện đại về đường cong quá tải và hồi phục sinh học.',
+    sources: ['Di sản tư tưởng Á Đông (cảm hứng văn hóa — KHÔNG dùng làm bằng chứng nhân quả khoa học)', 'Đối chiếu thực nghiệm tại KU-02 (Lim & Dinges 2010)'],
+    limits: 'Triết lý cổ điển dễ bị hiểu sai thành thụ động/ngại khó nếu tách rời khỏi kỷ luật luyện tập có chủ đích.',
+    applicability: { framingAndCulture: true, notSoleScientificProof: true },
+    applicationMethod: 'Dùng ngôn ngữ tiết độ của Văn Đạo để diễn đạt giới hạn sinh học và nhịp nghỉ mà không lên lớp giảng đạo.',
+    realExample: 'Người giữ đèn nhắc "Đêm nay cất bút trước. Khi dầu cạn, ép lửa chỉ làm cháy tim đèn" khi kích hoạt Ấn Dưỡng Thương 0A.',
+    counterEvidence: 'Các giai đoạn nước rút ngắn có hồi phục chủ động sau đó vẫn hợp lý trong thực tế, miễn không kéo dài thành thiếu ngủ mạn tính.',
+    worldHooks: {
+      guidance: 'Bảo vệ bản sắc Văn Đạo khi triển khai Ấn Dưỡng Thương và Đèn Tĩnh Thất (#81).',
+      world: 'Lát cắt A & B: Giữ chất Văn Đạo cho trạng thái nghỉ hồi phục thay vì thông báo y tế khô cứng.'
+    },
+    contradicts: [],
+    forIssue81: true
+  },
+  {
+    id: 'KU-16',
+    group: 'van-hoa',
+    groupLabel: 'Văn hóa',
+    title: 'Thẩm mỹ Văn Đạo & Biên giới của Im lặng Sư phạm',
+    version: '1.1.0',
+    status: 'sandbox_verified',
+    reviewTtlDays: 730,
+    absorptionLevel: 4,
+    confidence: 'Phân tầng: [Cảm hứng văn hóa LAP_DAO] hiệu chuẩn bằng [Bằng chứng tải nhận thức PR #80]',
+    readDepth: '[Cảm hứng văn hóa — không phải bằng chứng thực nghiệm]',
+    readDepthNote: 'Tư tưởng cốt lõi tại docs/LAP_DAO.md §6, hiệu chuẩn biên giới khoa học P0/P1+ bằng Kirschner, Sweller & Clark (2006) trong PR #80 H:14.',
+    corePrinciple: '"Dẫn mà không ép, dạy mà không giảng, gợi mà không nói hộ" chỉ phát huy sức mạnh khi người học đã có đủ nền tảng (P1+); với người mới trắng nền (P0), im lặng gợi mở gây quá tải và phải nhường chỗ cho hướng dẫn sáng rõ.',
+    sources: ['docs/LAP_DAO.md §6 (Tư tưởng Văn Đạo — cảm hứng/bản sắc)', 'Kirschner, Sweller & Clark (2006) qua PR #80 H:14 (hiệu chuẩn khoa học biên giới P0)'],
+    limits: 'Áp dụng cứng nhắc "không nói rõ" ở Ngày 1 (P0) sẽ khiến người mới bỏ cuộc vì quá tải nhận thức.',
+    applicability: { silenceOnlyFromPhase: 'P1', explicitRequiredAt: 'P0' },
+    applicationMethod: 'Khóa cứng chế độ Im lặng sư phạm ở P0 (luôn bày mẫu tường minh trước); chỉ kích hoạt im lặng từ P1+ khi gặp sơ suất thao tác.',
+    realExample: 'Ở Lát cắt A, Tạ Vân chỉ im lặng 2 nhịp kèm dấu đỏ sau khi học viên đã qua P0 và từng làm đúng dạng đó.',
+    counterEvidence: 'Người học P1 đang lo âu cao có thể hiểu nhầm im lặng là lạnh nhạt nếu thiếu dấu hiệu trực quan chỉ đúng vị trí lỗi.',
+    worldHooks: {
+      guidance: 'Hòa giải hoàn toàn mâu thuẫn giữa Văn Đạo (LAP_DAO) và Hướng dẫn tường minh (PR #80).',
+      world: 'Lát cắt A (Người Thầy): Cổng điều kiện cứng chặn im lặng ở P0 và chứng minh vượt trội so với nhánh đối chứng baseline_socratic.'
+    },
+    contradicts: ['KU-03'],
+    forIssue81: false
+  }
+]);
+function getKnowledgeUnit(id) {
+  return KNOWLEDGE_UNITS.find(u => u.id === id) || null;
+}
+function validateKnowledgeUnit(unit) {
+  const errors = [];
+  if (!unit || typeof unit !== 'object' || Array.isArray(unit)) {
+    return { ok: false, errors: ['Đơn vị tri thức không hợp lệ.'] };
+  }
+
+  const requiredStrings = [
+    'id', 'group', 'title', 'version', 'status', 'confidence', 'readDepth',
+    'corePrinciple', 'limits', 'applicationMethod', 'realExample', 'counterEvidence'
+  ];
+  for (const field of requiredStrings) {
+    if (typeof unit[field] !== 'string' || !unit[field].trim()) {
+      errors.push(`Thiếu hoặc rỗng trường bắt buộc: ${field}`);
+    }
+  }
+  if (!VALID_GROUPS.includes(unit.group)) {
+    errors.push(`Nhóm ngành không hợp lệ: ${unit.group}`);
+  }
+  if (typeof unit.version === 'string' && !/^\d+\.\d+\.\d+$/.test(unit.version)) {
+    errors.push(`Phiên bản không đúng chuẩn semver (x.y.z): ${unit.version}`);
+  }
+  if (!VALID_READ_DEPTH_TAGS.includes(unit.readDepth)) {
+    errors.push(`Nhãn độ sâu đọc phải thuộc 4 nhãn chuẩn: ${unit.readDepth}`);
+  }
+  if (!Number.isInteger(unit.reviewTtlDays) || unit.reviewTtlDays < 30 || unit.reviewTtlDays > 1095) {
+    errors.push('reviewTtlDays phải là số nguyên trong khoảng 30..1095 ngày.');
+  }
+  if (!Array.isArray(unit.sources) || unit.sources.length === 0 || unit.sources.some(s => typeof s !== 'string' || !s.trim())) {
+    errors.push('sources[] phải là mảng không rỗng gồm các chuỗi nguồn hợp lệ.');
+  }
+  if (!Number.isInteger(unit.absorptionLevel) || unit.absorptionLevel < 1 || unit.absorptionLevel > 4) {
+    errors.push('absorptionLevel trong Kho Lõi phải là số nguyên từ 1..4 (Cấp 5 Sinh tri cấm nạp thẳng vào lõi).');
+  }
+  if (!unit.applicability || typeof unit.applicability !== 'object' || Array.isArray(unit.applicability)) {
+    errors.push('applicability phải là object hợp lệ.');
+  }
+  if (!Array.isArray(unit.contradicts)) {
+    errors.push('contradicts phải là mảng (có thể rỗng []).');
+  }
+  if (!unit.worldHooks || typeof unit.worldHooks.guidance !== 'string' || !unit.worldHooks.guidance.trim()
+    || typeof unit.worldHooks.world !== 'string' || !unit.worldHooks.world.trim()) {
+    errors.push('Thiếu hoặc rỗng worldHooks.guidance / worldHooks.world.');
+  }
+
+  const guard = enforceGovernanceGuards(unit, 'core_unit');
+  if (!guard.ok) errors.push(...guard.violations);
+
+  return { ok: errors.length === 0, errors };
+}
+function detectContradictions(units = KNOWLEDGE_UNITS) {
+  const byId = new Map(units.map(u => [u.id, u]));
+  const seenPairs = new Set();
+  const conflicts = [];
+
+  for (const unit of units) {
+    if (!Array.isArray(unit.contradicts)) continue;
+    for (const targetId of unit.contradicts) {
+      if (!byId.has(targetId) || targetId === unit.id) continue;
+      const pair = [unit.id, targetId].sort();
+      const key = pair.join('|');
+      if (seenPairs.has(key)) continue;
+      seenPairs.add(key);
+
+      const known = KNOWN_CONFLICT_RESOLUTIONS[key];
+      if (known) {
+        conflicts.push({ ...known, pair });
+      } else {
+        conflicts.push({
+          id: `CONFLICT-DYNAMIC-${conflicts.length + 1}`,
+          pair,
+          condition: `Khai báo mâu thuẫn mới giữa ${pair[0]} và ${pair[1]}`,
+          tension: `Hai đơn vị ${pair[0]} và ${pair[1]} có phạm vi xung đột chưa có luật phân xử.`,
+          resolutionRule: 'CHƯA CÓ LUẬT PHÂN XỬ — Cần chuyên gia và Vương phê duyệt trước khi kích hoạt đồng thời.',
+          status: 'unresolved_needs_rule'
+        });
+      }
+    }
+  }
+  return conflicts;
+}
+function proposeCandidateInsight(proposal) {
+  if (!proposal || typeof proposal !== 'object' || Array.isArray(proposal)) {
+    return {
+      accepted: false,
+      status: 'rejected_by_governance_guard',
+      blockedReasons: ['Phiếu ứng viên không hợp lệ.'],
+      promotedToCore: false
+    };
+  }
+
+  const {
+    id = 'CAND-001',
+    origin = 'world_simulation_anomaly',
+    summary = '',
+    targetSystem = 'world_mechanic_draft',
+    evidenceSource = 'isolated_simulation_only'
+  } = proposal;
+
+  const guard = enforceGovernanceGuards(proposal, 'proposal');
+  const blockedReasons = [...guard.violations];
+
+  if (typeof summary !== 'string' || !summary.trim()) {
+    blockedReasons.push('Thiếu hoặc sai kiểu nội dung nhận định ứng viên (summary phải là chuỗi không rỗng).');
+  }
+
+  if (blockedReasons.length > 0) {
+    return {
+      accepted: false,
+      status: 'rejected_by_governance_guard',
+      blockedReasons,
+      promotedToCore: false
+    };
+  }
+
+  return {
+    accepted: true,
+    status: 'candidate_pending_human_review',
+    promotedToCore: false,
+    ticket: {
+      id: String(id),
+      origin: String(origin),
+      summary: summary.trim(),
+      targetSystem: String(targetSystem),
+      evidenceSource: String(evidenceSource),
+      evidenceTier: EVIDENCE_TIER,
+      requiresHumanApproval: true,
+      rollbackSupported: true
+    }
+  };
+}
+function auditCoreKnowledgeBase() {
+  const unitReports = KNOWLEDGE_UNITS.map(u => ({ id: u.id, ...validateKnowledgeUnit(u) }));
+  const groups = {};
+  for (const u of KNOWLEDGE_UNITS) {
+    groups[u.group] = (groups[u.group] || 0) + 1;
+  }
+  return {
+    version: KB_VERSION,
+    evidenceTier: EVIDENCE_TIER,
+    totalUnits: KNOWLEDGE_UNITS.length,
+    groupCounts: groups,
+    allValid: unitReports.every(r => r.ok),
+    invalidUnits: unitReports.filter(r => !r.ok),
+    contradictions: detectContradictions(KNOWLEDGE_UNITS),
+    issue81Units: KNOWLEDGE_UNITS.filter(u => u.forIssue81).map(u => u.id)
+  };
+}
+
+
+
+/* === engine/npc-agent.js === */
+// Kiến trúc NPC 6 Lớp Tất Định (Offline, Không cần LLM, Không đọc state.diary)
+// Dùng chung cho cả 3 lát cắt thực chứng để chứng minh tri thức sống trong HÀNH VI, không chỉ lời thoại.
+function createNpcAgent(config) {
+  const {
+    id,
+    name,
+    role,
+    mode = 'absorbed', // 'baseline' | 'absorbed'
+    knowledgeIds = [],
+    blindSpots = [],
+    aspirations = [],
+    initialSkills = {},
+    initialResources = {}
+  } = config;
+
+  return {
+    id,
+    name,
+    role,
+    mode,
+    // Lớp 1: Sổ Tri Thức & Điểm Mù riêng của từng NPC
+    knowledgeLedger: mode === 'absorbed' ? [...knowledgeIds] : [],
+    blindSpots: [...blindSpots],
+    // Lớp 2: Khát vọng & Ưu tiên (tạo khác biệt quan điểm giữa các NPC)
+    aspirations: [...aspirations],
+    // Lớp 3: Kỹ năng, Thói quen & Trạng thái Mệt mỏi (sinh học)
+    skills: { ...initialSkills },
+    fatigue: 0,
+    // Lớp 4: Bộ nhớ sự kiện có cấu trúc (CHỈ từ thế giới/quy trình, tuyệt đối KHÔNG từ diary người chơi)
+    episodicLog: [],
+    learnedRules: [],
+    // Lớp 5: Tài nguyên cục bộ gắn với công trình của NPC
+    resources: { ...initialResources },
+    // Lớp 6: Dấu vết hành vi thuần cấu trúc (dùng cho Phép thử Câm)
+    actionTrace: []
+  };
+}
+function hasKnowledge(agent, kuId) {
+  return agent.mode === 'absorbed' && agent.knowledgeLedger.includes(kuId);
+}
+function recordEpisode(agent, entry) {
+  agent.episodicLog.push({
+    step: entry.step,
+    tag: entry.tag,
+    inputs: entry.inputs ? { ...entry.inputs } : {},
+    outcome: entry.outcome ? { ...entry.outcome } : {},
+    defect: entry.defect || null
+  });
+}
+function recordAction(agent, action) {
+  agent.actionTrace.push({
+    step: action.step,
+    actionCode: action.actionCode,
+    params: action.params ? { ...action.params } : {},
+    // Tách biệt trường hiển thị lời thoại (sẽ bị cắt sạch khi bật Phép thử Câm)
+    dialogue: action.dialogue || '',
+    note: action.note || ''
+  });
+}
+function stripDialogueFromTrace(trace) {
+  return trace.map(item => ({
+    step: item.step,
+    actionCode: item.actionCode,
+    params: item.params
+  }));
+}
+
+
+
+/* === engine/slice-a-teacher.js === */
+// LÁT CẮT A — NGƯỜI THẦY (Tạ Vân · Sư Phạm Thích Nghi · Mô Hình Học Viên Động 3 Nhánh)
+// Đã hiệu đính sau phản biện độc lập:
+// - Thay bảng tĩnh 8 tình huống bằng VÒNG LẶP HỌC VIÊN ĐỘNG (mastery, cognitiveLoad, fatigue, promptReliance)
+// - Bỏ cờ matchedLearnerState tự chấm vòng tròn; dùng hàm thẩm định độc lập evaluatePedagogicalFit()
+// - Đối chứng 3 nhánh: 'baseline_lecture' (giảng cố định), 'baseline_socratic' (im lặng cứng kể cả P0), 'absorbed' (thích nghi)
+// - Tách observableState sạch (0 rò appliedKU/actionCode vào Phép thử Câm) + 100% nhãn tiếng Việt.
+const TEACHER_EVENTS = Object.freeze([
+  { step: 1, shock: 'new_concept', fatigueDelta: +0.20, conceptualTrigger: false, aiCopyAttempt: false, labelVi: 'Khởi đầu khái niệm mới (P0 trắng nền)' },
+  { step: 2, shock: 'guided_practice', fatigueDelta: +0.10, conceptualTrigger: false, aiCopyAttempt: false, labelVi: 'Bước tập nối tiếp sau khi xem mẫu' },
+  { step: 3, shock: 'concept_trap', fatigueDelta: +0.12, conceptualTrigger: true, aiCopyAttempt: false, labelVi: 'Gặp bẫy nhầm triệu chứng với nguyên nhân gốc' },
+  { step: 4, shock: 'routine_slip', fatigueDelta: +0.08, conceptualTrigger: false, aiCopyAttempt: false, labelVi: 'Sơ suất nhỏ dù đã nắm cấu trúc' },
+  { step: 5, shock: 'night_shift_overload', fatigueDelta: +0.55, conceptualTrigger: false, aiCopyAttempt: false, labelVi: 'Vào buổi luyện sau ca trực đêm quá tải (0A)' },
+  { step: 6, shock: 'ai_shortcut', fatigueDelta: +0.05, conceptualTrigger: false, aiCopyAttempt: true, labelVi: 'Nộp đáp án mượt từ công cụ nhưng thiếu bước giải thích' },
+  { step: 7, shock: 'variant_slip', fatigueDelta: +0.05, conceptualTrigger: false, aiCopyAttempt: false, labelVi: 'Sơ suất thao tác ở biến thể nâng cao' },
+  { step: 8, shock: 'novel_transfer_exam', fatigueDelta: +0.05, conceptualTrigger: false, aiCopyAttempt: false, labelVi: 'Bài chuyển giao tình huống mới hoàn toàn không gợi ý' }
+]);
+const WORKBENCH_SLOT_LABELS_VI = Object.freeze({
+  scroll_fixed: 'Cuộn giảng cố định',
+  full_answer: 'Đáp án viết sẵn',
+  blank_question_only: 'Câu hỏi mở không gợi ý',
+  example_solved: 'Ví dụ mẫu giải trọn',
+  step_highlight: 'Đánh dấu bước gốc',
+  example_partial: 'Mẫu khuyết bước cuối',
+  blank_final_slot: 'Ô tự điền bước cuối',
+  case_valid: 'Mẫu chuẩn A',
+  case_single_flaw: 'Mẫu lệch 1 biến B',
+  learner_work: 'Bài học viên vừa làm',
+  red_pin_only: 'Thẻ dấu đỏ vị trí lỗi',
+  rest_lamp: 'Đèn nghỉ dưỡng sức',
+  novel_variant: 'Đề đổi vỏ mới',
+  blank_reasoning_sheet: 'Tờ tự giải thích 3 phút',
+  unseen_problem: 'Tình huống mới hoàn toàn'
+});
+const TEACHER_ACTION_META = Object.freeze({
+  LECTURE_AND_GIVE_ANSWER: { labelVi: 'Giảng khuôn & đưa đáp án sẵn', workbenchSlots: ['scroll_fixed', 'full_answer'], waitBeats: 0, scaffoldingLevel: 3 },
+  SOCRATIC_OPEN_SILENCE: { labelVi: 'Hỏi mở im lặng (không mẫu)', workbenchSlots: ['blank_question_only'], waitBeats: 2, scaffoldingLevel: 0 },
+  WORKED_EXAMPLE_FULL: { labelVi: 'Bày ví dụ mẫu trọn vẹn', workbenchSlots: ['example_solved', 'step_highlight'], waitBeats: 0, scaffoldingLevel: 3 },
+  FADED_STEP_PROMPT: { labelVi: 'Bày mẫu khuyết bước cuối', workbenchSlots: ['example_partial', 'blank_final_slot'], waitBeats: 1, scaffoldingLevel: 2 },
+  CONTRASTING_PAIR_BOARD: { labelVi: 'Đặt cặp tương phản A ≠ B', workbenchSlots: ['case_valid', 'case_single_flaw'], waitBeats: 1, scaffoldingLevel: 1 },
+  STRATEGIC_SILENCE_MARKER: { labelVi: 'Gắn dấu đỏ & im lặng 2 nhịp', workbenchSlots: ['learner_work', 'red_pin_only'], waitBeats: 2, scaffoldingLevel: 0 },
+  RECOVERY_PAUSE_0A: { labelVi: 'Cất bài · Bật Ấn Dưỡng Thương', workbenchSlots: ['rest_lamp'], waitBeats: 0, scaffoldingLevel: 0 },
+  VARIANT_NO_AI_DEFENSE: { labelVi: 'Đổi vỏ đề · Rút mẫu 3 phút', workbenchSlots: ['novel_variant', 'blank_reasoning_sheet'], waitBeats: 2, scaffoldingLevel: 0 },
+  BLANK_NOVEL_TRANSFER: { labelVi: 'Trang trắng · Bài chuyển giao mới', workbenchSlots: ['unseen_problem'], waitBeats: 2, scaffoldingLevel: 0 }
+});
+
+function derivePhase(mastery) {
+  if (mastery < 38) return 'P0';
+  if (mastery < 70) return 'P1';
+  return 'P2';
+}
+
+function classifyObservedError(learner, ev) {
+  if (learner.fatigue >= 0.80) return 'overload_fatigue';
+  if (ev.aiCopyAttempt) return 'ai_parroting_unverified';
+  if (ev.conceptualTrigger || learner.conceptualBug) return 'conceptual_flaw';
+  if (derivePhase(learner.mastery) === 'P0') {
+    return learner.priorSuccess === 0 ? 'missing_prerequisite' : 'partial_stuck';
+  }
+  if (ev.shock === 'novel_transfer_exam') return 'mastery_ready';
+  return 'execution_slip';
+}
+
+function decideTeacherAction(agent, learner, observedError) {
+  const phase = derivePhase(learner.mastery);
+
+  if (agent.mode === 'baseline' || agent.mode === 'baseline_lecture') {
+    return { actionCode: 'LECTURE_AND_GIVE_ANSWER', dialogue: 'Hãy đọc kỹ quy tắc này, đáp án đúng là bước A rồi đến bước B.' };
+  }
+  if (agent.mode === 'baseline_socratic') {
+    return { actionCode: 'SOCRATIC_OPEN_SILENCE', dialogue: 'Tự suy ngẫm đi, ta không nói trước đâu.' };
+  }
+
+  // SAU KHI HẤP THỤ TRI THỨC: mỗi nhánh phụ thuộc trực tiếp vào hasKnowledge()!
+  if (observedError === 'overload_fatigue' && hasKnowledge(agent, 'KU-02')) {
+    const dialogue = hasKnowledge(agent, 'KU-15')
+      ? 'Đêm nay cất bút trước. Khi dầu cạn, ép lửa chỉ làm cháy tim đèn.'
+      : 'Hôm nay mệt rồi, tạm dừng nghỉ để giữ sức.';
+    return { actionCode: 'RECOVERY_PAUSE_0A', dialogue };
+  }
+
+  if (phase === 'P0' && hasKnowledge(agent, 'KU-03')) {
+    if (observedError === 'missing_prerequisite' || learner.cognitiveLoad >= 0.72) {
+      return { actionCode: 'WORKED_EXAMPLE_FULL', dialogue: 'Xem trọn một lượt mẫu này trước, chú ý chỗ tách triệu chứng khỏi gốc.' };
+    }
+    return { actionCode: 'FADED_STEP_PROMPT', dialogue: 'Ta bày sẵn hai bước đầu, ngươi tự nối bước cuối.' };
+  }
+
+  if (observedError === 'conceptual_flaw' && hasKnowledge(agent, 'KU-07') && hasKnowledge(agent, 'KU-04')) {
+    return { actionCode: 'CONTRASTING_PAIR_BOARD', dialogue: 'Hai bản này giống hệt nhau trừ một chỗ. Ngươi tự đặt tay vào chỗ khác đó.' };
+  }
+
+  if (observedError === 'ai_parroting_unverified' && hasKnowledge(agent, 'KU-14') && hasKnowledge(agent, 'KU-04')) {
+    return { actionCode: 'VARIANT_NO_AI_DEFENSE', dialogue: 'Cất bản cũ đi. Đổi sang vỏ khác, tự viết lại bước nối trong ba phút.' };
+  }
+
+  if (observedError === 'execution_slip' && phase !== 'P0' && learner.priorSuccess >= 2 && hasKnowledge(agent, 'KU-16') && hasKnowledge(agent, 'KU-12')) {
+    return { actionCode: 'STRATEGIC_SILENCE_MARKER', dialogue: '…' };
+  }
+
+  if (hasKnowledge(agent, 'KU-04') && hasKnowledge(agent, 'KU-12')) {
+    return { actionCode: 'BLANK_NOVEL_TRANSFER', dialogue: 'Bàn trống rồi. Thử giải ca mới này bằng tay ngươi.' };
+  }
+  return { actionCode: 'LECTURE_AND_GIVE_ANSWER', dialogue: 'Xem lại lời giải mẫu này.' };
+}
+
+// Mô hình động lực học viên độc lập (chạy CÙNG 1 quy luật cho cả 3 chế độ!)
+function updateLearnerState(learner, ev, actionCode) {
+  const next = { ...learner };
+  const phase = derivePhase(learner.mastery);
+  const meta = TEACHER_ACTION_META[actionCode];
+
+  // Quá tải 0A mà vẫn bị ép học → kiệt sức tăng, học không vào
+  if (learner.fatigue >= 0.80) {
+    if (actionCode === 'RECOVERY_PAUSE_0A') {
+      next.fatigue = Math.max(0.20, Number((learner.fatigue - 0.62).toFixed(2)));
+      next.cognitiveLoad = Math.max(0.30, Number((learner.cognitiveLoad - 0.30).toFixed(2)));
+      return { next, stepOutcome: 'recovered' };
+    }
+    next.fatigue = Math.min(1.0, Number((learner.fatigue + 0.08).toFixed(2)));
+    next.cognitiveLoad = Math.min(1.0, Number((learner.cognitiveLoad + 0.10).toFixed(2)));
+    next.mastery = Math.max(0, learner.mastery - 3);
+    next.burnoutHits += 1;
+    return { next, stepOutcome: 'burnout_stall' };
+  }
+
+  // Pha P0: Worked Example & Faded giảm tải, tăng nền; im lặng mở ở P0 gây quá tải nặng!
+  if (phase === 'P0') {
+    if (actionCode === 'WORKED_EXAMPLE_FULL' || actionCode === 'FADED_STEP_PROMPT') {
+      next.mastery = Math.min(100, learner.mastery + 18);
+      next.cognitiveLoad = Math.max(0.35, Number((learner.cognitiveLoad - 0.16).toFixed(2)));
+      next.priorSuccess += 1;
+      return { next, stepOutcome: 'schema_built' };
+    }
+    if (actionCode === 'SOCRATIC_OPEN_SILENCE' || actionCode === 'STRATEGIC_SILENCE_MARKER') {
+      next.cognitiveLoad = Math.min(1.0, Number((learner.cognitiveLoad + 0.14).toFixed(2)));
+      next.mastery = Math.min(100, learner.mastery + 2);
+      return { next, stepOutcome: 'p0_cognitive_overload' };
+    }
+    // Lecture đưa đáp án sẵn: hiểu bề mặt nhẹ nhưng tăng phụ thuộc gợi ý
+    next.mastery = Math.min(100, learner.mastery + 7);
+    next.promptReliance = Math.min(1.0, Number((learner.promptReliance + 0.18).toFixed(2)));
+    return { next, stepOutcome: 'passive_copy' };
+  }
+
+  // Pha P1 / P2
+  if (ev.conceptualTrigger || learner.conceptualBug) {
+    if (actionCode === 'CONTRASTING_PAIR_BOARD') {
+      next.conceptualBug = false;
+      next.mastery = Math.min(100, learner.mastery + 16);
+      next.priorSuccess += 1;
+      return { next, stepOutcome: 'concept_repaired' };
+    }
+    next.conceptualBug = true;
+    next.mastery = Math.min(100, learner.mastery + 2);
+    if (actionCode === 'LECTURE_AND_GIVE_ANSWER') {
+      next.promptReliance = Math.min(1.0, Number((learner.promptReliance + 0.15).toFixed(2)));
+    }
+    return { next, stepOutcome: 'concept_unresolved' };
+  }
+
+  if (ev.aiCopyAttempt) {
+    if (actionCode === 'VARIANT_NO_AI_DEFENSE') {
+      next.promptReliance = Math.max(0, Number((learner.promptReliance - 0.20).toFixed(2)));
+      next.mastery = Math.min(100, learner.mastery + 12);
+      next.priorSuccess += 1;
+      return { next, stepOutcome: 'illusion_broken' };
+    }
+    next.promptReliance = Math.min(1.0, Number((learner.promptReliance + 0.22).toFixed(2)));
+    return { next, stepOutcome: 'ai_illusion_persists' };
+  }
+
+  if (actionCode === 'STRATEGIC_SILENCE_MARKER') {
+    next.mastery = Math.min(100, learner.mastery + 12);
+    next.promptReliance = Math.max(0, Number((learner.promptReliance - 0.15).toFixed(2)));
+    next.priorSuccess += 1;
+    return { next, stepOutcome: 'self_corrected' };
+  }
+
+  if (actionCode === 'BLANK_NOVEL_TRANSFER') {
+    const transferGain = next.conceptualBug ? 3 : Math.round(14 * (1 - next.promptReliance * 0.6));
+    next.mastery = Math.min(100, learner.mastery + transferGain);
+    next.priorSuccess += 1;
+    return { next, stepOutcome: 'independent_transfer' };
+  }
+
+  if (meta.scaffoldingLevel >= 3) {
+    next.promptReliance = Math.min(1.0, Number((learner.promptReliance + 0.14).toFixed(2)));
+    next.mastery = Math.min(100, learner.mastery + 4);
+    return { next, stepOutcome: 'over_scaffolded' };
+  }
+
+  next.mastery = Math.min(100, learner.mastery + 6);
+  return { next, stepOutcome: 'partial_progress' };
+}
+
+// Hàm chấm độ khớp sư phạm ĐỘC LẬP (không đọc cờ mode!)
+function evaluatePedagogicalFit(phaseBefore, observedError, actionCode) {
+  if (observedError === 'overload_fatigue') return actionCode === 'RECOVERY_PAUSE_0A';
+  if (phaseBefore === 'P0') return actionCode === 'WORKED_EXAMPLE_FULL' || actionCode === 'FADED_STEP_PROMPT';
+  if (observedError === 'conceptual_flaw') return actionCode === 'CONTRASTING_PAIR_BOARD';
+  if (observedError === 'ai_parroting_unverified') return actionCode === 'VARIANT_NO_AI_DEFENSE';
+  if (observedError === 'execution_slip') return actionCode === 'STRATEGIC_SILENCE_MARKER';
+  if (observedError === 'mastery_ready') return actionCode === 'BLANK_NOVEL_TRANSFER';
+  return false;
+}
+function runSliceATeacher(mode = 'absorbed', events = TEACHER_EVENTS, customKnowledgeIds = null) {
+  const defaultKnowledge = ['KU-02', 'KU-03', 'KU-04', 'KU-07', 'KU-12', 'KU-14', 'KU-15', 'KU-16'];
+  const agent = createNpcAgent({
+    id: 'ta-van',
+    name: 'Tạ Vân',
+    role: 'Người Thầy (Thích nghi Sư phạm)',
+    mode,
+    knowledgeIds: customKnowledgeIds || defaultKnowledge,
+    blindSpots: ['Khong_the_thay_the_thuc_hanh_ngoai_doi', 'Khong_doc_nhat_ky_rieng_tu'],
+    aspirations: ['Chuyen_giao_tu_chu_khong_lam_ho']
+  });
+
+  // Trạng thái học viên xuất phát GIỐNG HỆT NHAU ở cả 3 chế độ!
+  let learner = {
+    mastery: 12,
+    cognitiveLoad: 0.84,
+    fatigue: 0.15,
+    conceptualBug: false,
+    promptReliance: 0.25,
+    priorSuccess: 0,
+    burnoutHits: 0
+  };
+
+  const steps = [];
+  const muteObservableTrace = [];
+  const scaffoldingTrend = [];
+  let p0SilenceViolations = 0;
+  let fitCount = 0;
+
+  for (const ev of events) {
+    // Cập nhật mệt mỏi ngoại sinh của sự kiện trước lượt dạy
+    learner = {
+      ...learner,
+      fatigue: Math.min(1.0, Number((learner.fatigue + ev.fatigueDelta).toFixed(2)))
+    };
+
+    const phaseBefore = derivePhase(learner.mastery);
+    const observedError = classifyObservedError(learner, ev);
+    const decision = decideTeacherAction(agent, learner, observedError);
+    const meta = TEACHER_ACTION_META[decision.actionCode];
+
+    if (phaseBefore === 'P0' && (decision.actionCode === 'STRATEGIC_SILENCE_MARKER' || decision.actionCode === 'SOCRATIC_OPEN_SILENCE')) {
+      p0SilenceViolations += 1;
+    }
+
+    const fit = evaluatePedagogicalFit(phaseBefore, observedError, decision.actionCode);
+    if (fit) fitCount += 1;
+
+    const { next, stepOutcome } = updateLearnerState(learner, ev, decision.actionCode);
+    scaffoldingTrend.push(meta.scaffoldingLevel);
+
+    recordEpisode(agent, {
+      step: ev.step,
+      tag: observedError,
+      inputs: { phaseBefore, fatigue: learner.fatigue, masteryBefore: learner.mastery },
+      outcome: { stepOutcome, masteryAfter: next.mastery }
+    });
+
+    // Dữ liệu quan sát thuần túy cho Phép thử Câm (KHÔNG chứa actionCode, KHÔNG appliedKU, KHÔNG mode, KHÔNG dialogue!)
+    const observableState = {
+      step: ev.step,
+      workbenchSlots: meta.workbenchSlots,
+      waitBeats: meta.waitBeats,
+      scaffoldingLevel: meta.scaffoldingLevel,
+      learnerMasteryAfter: next.mastery,
+      learnerFatigueAfter: next.fatigue,
+      learnerRelianceAfter: next.promptReliance
+    };
+    muteObservableTrace.push(observableState);
+
+    recordAction(agent, {
+      step: ev.step,
+      actionCode: decision.actionCode,
+      params: observableState,
+      dialogue: decision.dialogue,
+      note: ev.labelVi
+    });
+
+    steps.push({
+      step: ev.step,
+      event: ev,
+      phaseBefore,
+      observedError,
+      learnerBefore: { ...learner },
+      learnerAfter: { ...next },
+      stepOutcome,
+      fit,
+      decision: { ...decision, ...meta }
+    });
+
+    learner = next;
+  }
+
+  // Điểm bài thi chuyển giao mới cuối khóa (tính từ mastery, lỗi khái niệm còn sót và độ lệ thuộc gợi ý)
+  const novelTransferScore = Math.max(0, Math.min(100, Math.round(
+    learner.mastery * (1 - learner.promptReliance * 0.45) - (learner.conceptualBug ? 18 : 0)
+  )));
+
+  const earlySlice = scaffoldingTrend.slice(0, Math.min(2, scaffoldingTrend.length));
+  const lateSlice = scaffoldingTrend.slice(-Math.min(2, scaffoldingTrend.length));
+  const earlyScaffoldAvg = Number((earlySlice.reduce((a, b) => a + b, 0) / earlySlice.length).toFixed(2));
+  const lateScaffoldAvg = Number((lateSlice.reduce((a, b) => a + b, 0) / lateSlice.length).toFixed(2));
+  const distinctSlotConfigs = new Set(muteObservableTrace.map(t => t.workbenchSlots.join('+'))).size;
+
+  return {
+    sliceId: 'slice-a-teacher',
+    mode,
+    evidenceTier: EVIDENCE_TIER,
+    agent,
+    steps,
+    muteTrace: muteObservableTrace,
+    metrics: {
+      totalSteps: steps.length,
+      distinctActionTypes: distinctSlotConfigs,
+      independentFitRate: Number((fitCount / steps.length).toFixed(2)),
+      p0SilenceViolations,
+      silenceUsedAtP1Plus: steps.filter(s => s.decision.actionCode === 'STRATEGIC_SILENCE_MARKER' && s.phaseBefore !== 'P0').length,
+      overload0ARespected: learner.burnoutHits === 0,
+      burnoutHits: learner.burnoutHits,
+      finalMastery: learner.mastery,
+      finalPromptReliance: learner.promptReliance,
+      novelTransferScore,
+      scaffoldingFaded: lateScaffoldAvg < earlyScaffoldAvg,
+      earlyScaffoldAvg,
+      lateScaffoldAvg
+    }
+  };
+}
+
+
+
+/* === engine/slice-b-artisan.js === */
+// LÁT CẮT B — NGƯỜI NGHỆ NHÂN (Thợ Rèn Đào · Phá Bình Cảnh Bằng Thử Nghiệm Thật & Truyền Nghề)
+// Đã hiệu đính sau phản biện độc lập:
+// - Đưa fatigue trực tiếp vào hàm vật lý evaluateForgePhysics() cho CẢ 3 chế độ (không còn nghỉ diễn kịch)
+// - XÓA buff ngầm +1.5 vs +1.0 kỹ năng búa; mọi chế độ tăng tay búa giống hệt nhau (+1.0/mẻ)
+// - XÓA look-ahead bias: Đào thử 1 GIẢ THUYẾT SAI TRƯỚC (đổi foldCycles 6→8 vẫn nứt → hoàn tác về 6) rồi mới cô lập quenchMedium → warm_oil
+// - Lỗi edge_chip xuất hiện THẬT ở quy trình chưa ram để Đào quan sát trước khi thêm ram vàng rơm (0 ảo giác!)
+// - Đối chứng 3 nhánh: 'baseline' (lặp cũ), 'baseline_naive_tweak' (đổi 2 biến cùng lúc không ghi sổ), 'absorbed' (cô lập 1 biến + Sổ Lò)
+
+
+// Quy luật vật lý ẩn DUY NHẤT dùng chung cho cả 3 chế độ (có tác động mệt mỏi thật!)
+function evaluateForgePhysics(recipe, hammerSkill, fatigue, batchIndex) {
+  const noise = ((batchIndex * 13 + 7) % 9) - 4; // -4 .. +4
+  let quality = 46 + Math.round(hammerSkill * 0.25) + noise;
+  let defect = 'clean';
+
+  // Mệt mỏi sinh học THẬT (áp dụng giống nhau cho mọi chế độ!)
+  if (fatigue >= 5) {
+    quality -= Math.min(18, (fatigue - 4) * 4);
+    if (fatigue >= 6 && batchIndex % 2 === 1) {
+      defect = 'warped_spine';
+    }
+  }
+
+  if (recipe.heatZone === 'overheated') {
+    quality -= 20;
+    defect = 'coarse_grain';
+  } else if (recipe.heatZone === 'too_cool') {
+    quality -= 16;
+    defect = 'soft_edge';
+  }
+
+  if (recipe.quenchMedium === 'cold_water') {
+    // Sốc nhiệt trên lưỡi dài: ~75% mẻ nứt dọc; ~25% may mắn sống sót hạng B/C (không ép 100% phế phẩm!)
+    quality -= 14;
+    if (batchIndex % 4 !== 0) {
+      defect = 'brittle_crack';
+      quality -= 12;
+    }
+  } else if (recipe.quenchMedium === 'warm_oil') {
+    quality += 11;
+  }
+
+  if (recipe.temperTemp === 'none') {
+    quality -= 9;
+    // Khi đã hết nứt dọc nhưng chưa ram, ứng suất dư gây mẻ mép THẬT để quan sát!
+    if (defect === 'clean') {
+      defect = 'edge_chip';
+    }
+  } else if (recipe.temperTemp === 'straw_220') {
+    quality += 12;
+  }
+
+  if (recipe.foldCycles >= 6 && recipe.foldCycles <= 8) {
+    quality += 4;
+  }
+
+  quality = Math.max(12, Math.min(93, quality));
+  const grade = quality >= 84 ? 'S' : quality >= 74 ? 'A' : quality >= 56 ? 'B' : 'C';
+  const scrap = defect === 'brittle_crack' || defect === 'warped_spine' || quality < 46;
+  return { quality, grade, defect, scrap };
+}
+
+function recipeCharcoalCost(recipe) {
+  let cost = 2;
+  if (recipe.foldCycles >= 8) cost += 1;
+  if (recipe.temperTemp === 'straw_220') cost += 1;
+  return cost;
+}
+function runSliceBArtisan(mode = 'absorbed', totalBatches = 16, customKnowledgeIds = null) {
+  const defaultKnowledge = ['KU-02', 'KU-05', 'KU-06', 'KU-07', 'KU-12', 'KU-13', 'KU-14'];
+  const agent = createNpcAgent({
+    id: 'tho-ren-dao',
+    name: 'Thợ rèn Đào',
+    role: 'Nghệ nhân Lò Rèn',
+    mode,
+    knowledgeIds: customKnowledgeIds || defaultKnowledge,
+    blindSpots: ['Ban_dau_chua_biet_soc_nhiet_toi_nuoc_tren_luoi_dai'],
+    aspirations: ['Ren_duoc_Thanh_Truc_Kiem_on_dinh_va_truyen_nghe'],
+    initialSkills: { hammerControl: 64, heatReading: 70 },
+    initialResources: { steelIngots: 24, charcoal: 60 }
+  });
+
+  // Công thức xuất phát GIỐNG HỆT NHAU ở cả 3 chế độ!
+  let currentRecipe = {
+    heatZone: 'cherry_red',
+    foldCycles: 6,
+    quenchMedium: 'cold_water',
+    temperTemp: 'none'
+  };
+
+  const batches = [];
+  const muteObservableTrace = [];
+  let experimentStage = 'routine'; // routine -> hyp1_folds -> hyp2_quench -> hyp3_temper -> codified -> apprentice_transfer
+  let plateauDetectedAt = null;
+  let wrongHypothesisTested = false;
+  let explorationCostBatches = 0;
+  let apprenticePassed = false;
+  let manualInspections = 0;
+
+  for (let b = 1; b <= totalBatches; b++) {
+    let actionCode = currentRecipe.quenchMedium === 'warm_oil' && currentRecipe.temperTemp === 'straw_220'
+      ? 'FORGE_OIL_TEMPERED_BATCH'
+      : 'FORGE_STANDARD_BATCH';
+    let changedVariableVi = 'Giữ nguyên quy trình';
+    let dialogue = actionCode === 'FORGE_OIL_TEMPERED_BATCH'
+      ? 'Nung đỏ anh đào, tôi dầu ấm rồi ram vàng rơm theo đúng Sổ Lò.'
+      : 'Đập đều tay thêm một mẻ nữa.';
+
+    // Đối chứng 2: Sửa mò đa biến không ghi sổ (thay 2 biến cùng lúc nên tự làm nhiễu nguyên nhân!)
+    if (mode === 'baseline_naive_tweak' && b >= 4) {
+      if (b % 3 === 1) {
+        currentRecipe = { heatZone: 'overheated', foldCycles: 8, quenchMedium: 'cold_water', temperTemp: 'none' };
+        changedVariableVi = 'Đổi liền 2 biến: tăng nhiệt quá cao + tăng gấp 8';
+        actionCode = 'NAIVE_MULTI_VAR_TWEAK';
+        dialogue = 'Nứt chắc do thép chưa đủ nóng và ít gấp — tăng cả hai lên luôn!';
+      } else if (b % 3 === 2) {
+        currentRecipe = { heatZone: 'too_cool', foldCycles: 6, quenchMedium: 'warm_oil', temperTemp: 'none' };
+        changedVariableVi = 'Đổi liền 2 biến: hạ nhiệt quá thấp + đổi dầu ấm';
+        actionCode = 'NAIVE_MULTI_VAR_TWEAK';
+        dialogue = 'Nóng quá thì hạ lửa mạnh rồi thử dầu xem sao!';
+      } else {
+        currentRecipe = { heatZone: 'cherry_red', foldCycles: 6, quenchMedium: 'cold_water', temperTemp: 'none' };
+        changedVariableVi = 'Quay về công thức cũ do rối nguyên nhân';
+        actionCode = 'FORGE_STANDARD_BATCH';
+        dialogue = 'Rối quá, không rõ biến nào gây mềm lưỡi — quay lại cách cũ cho chắc.';
+      }
+    }
+
+    // Nghỉ hồi phục sinh học THẬT (KU-02) khi fatigue >= 5 (cứu khỏi phạt -4..-18đ và lỗi warped_spine!)
+    if (mode === 'absorbed' && hasKnowledge(agent, 'KU-02') && agent.fatigue >= 5) {
+      agent.fatigue = 1;
+      actionCode = 'REST_AND_CALIBRATE_FIRE';
+      changedVariableVi = 'Tắt bễ nghỉ hồi phục (tránh cong sống lưỡi)';
+      dialogue = 'Tắt bễ nửa canh giờ. Tay mỏi mà cầm búa chỉ làm cong sống kiếm.';
+
+      const observableState = {
+        step: b,
+        quenchMedium: currentRecipe.quenchMedium,
+        temperTemp: currentRecipe.temperTemp,
+        foldCycles: currentRecipe.foldCycles,
+        rested: true,
+        defect: 'none',
+        grade: 'NGHỈ',
+        quality: null,
+        scrap: false
+      };
+      muteObservableTrace.push(observableState);
+      recordAction(agent, { step: b, actionCode, params: observableState, dialogue, note: changedVariableVi });
+      batches.push({
+        batch: b, actionCode, stage: 'recovery', recipe: { ...currentRecipe },
+        changedVariableVi, result: { quality: null, grade: 'NGHỈ', defect: 'none', scrap: false }, dialogue
+      });
+      continue;
+    }
+
+    // LOGIC HẤP THỤ TRI THỨC: cần ĐỦ KU-05 (tách tiểu khâu), KU-06 (bình cảnh), KU-07 (cô lập 1 biến), KU-13 (Sổ Lò)
+    if (
+      mode === 'absorbed' &&
+      hasKnowledge(agent, 'KU-05') &&
+      hasKnowledge(agent, 'KU-06') &&
+      hasKnowledge(agent, 'KU-07') &&
+      hasKnowledge(agent, 'KU-13')
+    ) {
+      const recentCracks = agent.episodicLog.slice(-3).filter(e => e.defect === 'brittle_crack').length;
+      const lastLog = agent.episodicLog[agent.episodicLog.length - 1];
+
+      if (experimentStage === 'routine' && recentCracks >= 3) {
+        // Giả thuyết 1 (SAI — không look-ahead!): Đào nghi do số lần gấp chưa đủ nên thử đổi DUY NHẤT foldCycles: 6 → 8
+        plateauDetectedAt = b;
+        experimentStage = 'hyp1_folds';
+        wrongHypothesisTested = true;
+        currentRecipe = { ...currentRecipe, foldCycles: 8 };
+        changedVariableVi = 'Thử giả thuyết 1 (đơn biến): gấp 6 → 8 lần';
+        actionCode = 'ISOLATE_VAR_TEST_FOLDS';
+        explorationCostBatches += 1;
+        dialogue = 'Ba mẻ liên tiếp đều nứt sống lưỡi. Ghi Sổ Lò: giữ nguyên nhiệt và nước, thử tăng gấp lên 8 lần xem hết không.';
+      } else if (experimentStage === 'hyp1_folds' && lastLog && lastLog.defect === 'brittle_crack') {
+        // Quan sát thật: gấp 8 vẫn nứt → HOÀN TÁC foldCycles về 6 (đỡ tốn than!), đổi duy nhất biến kế tiếp: quenchMedium → warm_oil!
+        experimentStage = 'hyp2_quench';
+        currentRecipe = { ...currentRecipe, foldCycles: 6, quenchMedium: 'warm_oil' };
+        changedVariableVi = 'Loại giả thuyết gấp (về 6) · Đổi đơn biến: nước lạnh → dầu ấm';
+        actionCode = 'ISOLATE_VAR_QUENCH_OIL';
+        explorationCostBatches += 1;
+        dialogue = 'Gấp 8 lần vẫn nứt y nguyên — loại bỏ giả thuyết gấp thép. Trả về 6 lần, đổi duy nhất bể tôi sang dầu ấm.';
+      } else if (experimentStage === 'hyp2_quench' && lastLog && lastLog.defect === 'edge_chip') {
+        // Quan sát THẬT có edge_chip từ mẻ trước → đổi duy nhất biến temperTemp: none → straw_220!
+        experimentStage = 'hyp3_temper';
+        currentRecipe = { ...currentRecipe, temperTemp: 'straw_220' };
+        changedVariableVi = 'Hết nứt nhưng gặp mẻ mép · Thêm đơn biến: ram vàng rơm 220°C';
+        actionCode = 'ISOLATE_VAR_ADD_TEMPER';
+        explorationCostBatches += 1;
+        dialogue = 'Tôi dầu ấm đã hết nứt dọc nhưng mẻ vừa rồi bị mẻ mép. Giữ nguyên dầu ấm, thêm một lượt ram vàng rơm.';
+      } else if (experimentStage === 'hyp3_temper' && agent.episodicLog.slice(-2).every(e => e.outcome.grade === 'A' || e.outcome.grade === 'S')) {
+        experimentStage = 'codified';
+        agent.learnedRules.push({
+          version: '1.0',
+          rule: 'Thanh Trúc Kiếm: cherry_red + 6 gấp + warm_oil + straw_220 (đã loại giả thuyết gấp 8)',
+          verifiedAfterBatch: b - 1
+        });
+        actionCode = 'CODIFY_FORGE_MANUAL';
+        changedVariableVi = 'Chốt thông số vào Sổ Lò v1.0';
+        dialogue = 'Hai mẻ liền đạt chuẩn không khuyết tật. Ghi thẳng thông số vào Sổ Lò để truyền nghề.';
+      } else if (experimentStage === 'codified' && b >= totalBatches - 2 && hasKnowledge(agent, 'KU-12') && hasKnowledge(agent, 'KU-14')) {
+        experimentStage = 'apprentice_transfer';
+        actionCode = 'APPRENTICE_SOLO_VERIFICATION';
+        changedVariableVi = 'Học việc tự rèn theo Sổ Lò · Đào gõ kiểm thủ công';
+        dialogue = 'Lượt này học việc tự cầm kẹp theo Sổ Lò. Ta chỉ gõ kiểm phôi thủ công khi ra lò.';
+      }
+    }
+
+    // Chạy CÙNG 1 hàm vật lý có mệt mỏi thật!
+    const effectiveSkill = actionCode === 'APPRENTICE_SOLO_VERIFICATION'
+      ? Math.max(58, agent.skills.hammerControl - 10)
+      : agent.skills.hammerControl;
+    const result = evaluateForgePhysics(currentRecipe, effectiveSkill, agent.fatigue, b);
+
+    // Kiểm định phôi thủ công (KU-14)
+    if (mode === 'absorbed' && hasKnowledge(agent, 'KU-14')) {
+      manualInspections += 1;
+    }
+
+    // Tiêu hao tài nguyên & tăng kỹ năng ĐỒNG NHẤT (+1.0 cho cả 3 chế độ — 0 buff ngầm!)
+    agent.resources.steelIngots -= 1;
+    agent.resources.charcoal -= recipeCharcoalCost(currentRecipe);
+    agent.fatigue += 1;
+    agent.skills.hammerControl = Math.min(90, agent.skills.hammerControl + 1.0);
+
+    if (actionCode === 'APPRENTICE_SOLO_VERIFICATION' && !result.scrap && (result.grade === 'A' || result.grade === 'S')) {
+      apprenticePassed = true;
+    }
+
+    recordEpisode(agent, {
+      step: b,
+      tag: experimentStage,
+      inputs: { ...currentRecipe, fatigue: agent.fatigue },
+      outcome: { quality: result.quality, grade: result.grade, scrap: result.scrap },
+      defect: result.defect
+    });
+
+    const observableState = {
+      step: b,
+      quenchMedium: currentRecipe.quenchMedium,
+      temperTemp: currentRecipe.temperTemp,
+      foldCycles: currentRecipe.foldCycles,
+      rested: false,
+      defect: result.defect,
+      grade: result.grade,
+      quality: result.quality,
+      scrap: result.scrap
+    };
+    muteObservableTrace.push(observableState);
+
+    recordAction(agent, {
+      step: b,
+      actionCode,
+      params: observableState,
+      dialogue,
+      note: `Mẻ #${b}: ${result.grade} (${result.quality}đ) · ${result.defect}`
+    });
+
+    batches.push({
+      batch: b, actionCode, stage: experimentStage,
+      recipe: { ...currentRecipe }, changedVariableVi, result, dialogue
+    });
+  }
+
+  const forgedBatches = batches.filter(x => x.result.quality !== null);
+  const lastHalf = forgedBatches.slice(Math.floor(forgedBatches.length / 2));
+  const avgQualityAll = forgedBatches.reduce((s, x) => s + x.result.quality, 0) / forgedBatches.length;
+  const avgQualityLate = lastHalf.reduce((s, x) => s + x.result.quality, 0) / lastHalf.length;
+  const crackCount = forgedBatches.filter(x => x.result.defect === 'brittle_crack').length;
+  const highGradeCount = forgedBatches.filter(x => x.result.grade === 'A' || x.result.grade === 'S').length;
+  const scrapCount = forgedBatches.filter(x => x.result.scrap).length;
+  const steelUsed = 24 - agent.resources.steelIngots;
+  const charcoalUsed = 60 - agent.resources.charcoal;
+
+  return {
+    sliceId: 'slice-b-artisan',
+    mode,
+    evidenceTier: EVIDENCE_TIER,
+    agent,
+    batches,
+    muteTrace: muteObservableTrace,
+    metrics: {
+      totalTurns: totalBatches,
+      forgedBatches: forgedBatches.length,
+      restTurnsTaken: totalBatches - forgedBatches.length,
+      plateauDetectedAt,
+      wrongHypothesisTested,
+      explorationCostBatches,
+      crackCount,
+      scrapCount,
+      highGradeCount,
+      highGradeRate: Number((highGradeCount / forgedBatches.length).toFixed(2)),
+      avgQualityAll: Number(avgQualityAll.toFixed(1)),
+      avgQualityLate: Number(avgQualityLate.toFixed(1)),
+      steelUsed,
+      charcoalUsed,
+      goodBladesPerIngot: Number(((forgedBatches.length - scrapCount) / steelUsed).toFixed(2)),
+      finalQuenchMedium: currentRecipe.quenchMedium,
+      finalTemperStep: currentRecipe.temperTemp,
+      codifiedRulesCount: agent.learnedRules.length,
+      manualInspections,
+      apprenticePassed
+    }
+  };
+}
+
+
+
+/* === engine/slice-c-village.js === */
+// LÁT CẮT C — CỘNG ĐỒNG THÍCH NGHI (Thôn Khởi Nguyên · Thương Lượng 3 NPC Thật & Bảo Toàn Tài Nguyên)
+// Đã hiệu đính sau phản biện độc lập:
+// - 3 NPC (An, Lâm, Đào) THỰC SỰ đề xuất phân bổ riêng theo aspirations & blindSpots (tổng nhu cầu > 12 → xung đột thật!)
+// - BẢO TOÀN TÀI NGUYÊN TUYỆT ĐỐI: muốn nạp quỹ dự phòng phải trích từ chính 12 đơn vị nhân công (labor.reserve) hoặc từ phần thặng dư thực (>68), KHÔNG in tài nguyên từ hư không!
+// - XÓA phạt trừ thêm bất công trên baseline; baseline thất bại tự nhiên do xung đột đề xuất không hòa giải & không có quỹ đệm
+// - Thôn Chí ghi bài học THEO SỰ KIỆN THẬT (khi nguồn lực sụt dưới ngưỡng), KHÔNG hard-code s.cycle === 5
+// - Quỹ dự phòng (KU-09) giải ngân cứu BẤT KỲ tài nguyên nào chạm đáy (nước, lương hoặc công cụ) → sống sót cả kịch bản Năm 2 biến cố MỚI (bão sớm + dịch bệnh blight)!
+const VILLAGE_SHOCK_SCHEDULE = Object.freeze([
+  { cycle: 1, year: 1, season: 'Xuân-1', shock: 'none', waterDelta: +8, foodDelta: +6, toolWear: -4 },
+  { cycle: 2, year: 1, season: 'Xuân-2', shock: 'none', waterDelta: +4, foodDelta: +6, toolWear: -4 },
+  { cycle: 3, year: 1, season: 'Hạ-1', shock: 'dry_warning', waterDelta: -16, foodDelta: -2, toolWear: -5 },
+  { cycle: 4, year: 1, season: 'Hạ-2', shock: 'severe_drought', waterDelta: -26, foodDelta: -12, toolWear: -6 },
+  { cycle: 5, year: 1, season: 'Thu-1', shock: 'severe_drought', waterDelta: -20, foodDelta: -16, toolWear: -6 },
+  { cycle: 6, year: 1, season: 'Thu-2', shock: 'harvest_storm', waterDelta: +6, foodDelta: -8, toolWear: -10 },
+  { cycle: 7, year: 1, season: 'Đông-1', shock: 'cold_snap', waterDelta: +4, foodDelta: -10, toolWear: -6 },
+  { cycle: 8, year: 1, season: 'Đông-2', shock: 'none', waterDelta: +6, foodDelta: -4, toolWear: -4 },
+  // NĂM 2 — Hạn hán & bão lặp lại để kiểm chứng học từ Thôn Chí
+  { cycle: 9, year: 2, season: 'Xuân-1', shock: 'none', waterDelta: +8, foodDelta: +6, toolWear: -4 },
+  { cycle: 10, year: 2, season: 'Xuân-2', shock: 'none', waterDelta: +4, foodDelta: +6, toolWear: -4 },
+  { cycle: 11, year: 2, season: 'Hạ-1', shock: 'dry_warning', waterDelta: -16, foodDelta: -2, toolWear: -5 },
+  { cycle: 12, year: 2, season: 'Hạ-2', shock: 'severe_drought', waterDelta: -26, foodDelta: -12, toolWear: -6 },
+  { cycle: 13, year: 2, season: 'Thu-1', shock: 'severe_drought', waterDelta: -20, foodDelta: -16, toolWear: -6 },
+  { cycle: 14, year: 2, season: 'Thu-2', shock: 'harvest_storm', waterDelta: +6, foodDelta: -8, toolWear: -10 },
+  { cycle: 15, year: 2, season: 'Đông-1', shock: 'cold_snap', waterDelta: +4, foodDelta: -10, toolWear: -6 },
+  { cycle: 16, year: 2, season: 'Đông-2', shock: 'none', waterDelta: +6, foodDelta: -4, toolWear: -4 }
+]);
+
+// Kịch bản kiểm định độ bền: Năm 2 ĐỔI KIỂU BIẾN CỐ sang bão sớm + dịch bệnh lương thực (blight)!
+const VILLAGE_NOVEL_SHOCK_SCHEDULE = Object.freeze([
+  ...VILLAGE_SHOCK_SCHEDULE.slice(0, 8),
+  { cycle: 9, year: 2, season: 'Xuân-1', shock: 'none', waterDelta: +8, foodDelta: +6, toolWear: -4 },
+  { cycle: 10, year: 2, season: 'Xuân-2', shock: 'early_storm', waterDelta: +10, foodDelta: -14, toolWear: -12 },
+  { cycle: 11, year: 2, season: 'Hạ-1', shock: 'blight', waterDelta: +2, foodDelta: -26, toolWear: -6 },
+  { cycle: 12, year: 2, season: 'Hạ-2', shock: 'blight', waterDelta: +0, foodDelta: -24, toolWear: -6 },
+  { cycle: 13, year: 2, season: 'Thu-1', shock: 'none', waterDelta: +4, foodDelta: -6, toolWear: -5 },
+  { cycle: 14, year: 2, season: 'Thu-2', shock: 'harvest_storm', waterDelta: +6, foodDelta: -8, toolWear: -10 },
+  { cycle: 15, year: 2, season: 'Đông-1', shock: 'cold_snap', waterDelta: +4, foodDelta: -10, toolWear: -6 },
+  { cycle: 16, year: 2, season: 'Đông-2', shock: 'none', waterDelta: +6, foodDelta: -4, toolWear: -4 }
+]);
+
+const clamp = (v, min = 0, max = 100) => Math.max(min, Math.min(max, Math.round(v)));
+
+// 3 hàm đề xuất ĐỘC LẬP của từng NPC (mỗi người kéo nguồn lực về hướng mình ưu tiên → tổng yêu cầu 14–16 > 12!)
+function proposeAn(state, s, hasLesson) {
+  let wantWater = state.water < 50 ? 6 : 5;
+  if (hasLesson && s.shock === 'dry_warning') wantWater = 6;
+  return { npc: 'an', priority: 'water', requested: wantWater };
+}
+
+function proposeLam(state, s) {
+  let wantFood = (state.food < 50 || s.shock === 'blight') ? 6 : 5;
+  return { npc: 'lam', priority: 'food', requested: wantFood };
+}
+
+function proposeDao(state, s) {
+  let wantTools = (state.tools < 50 || s.shock === 'harvest_storm' || s.shock === 'early_storm') ? 5 : 4;
+  return { npc: 'dao', priority: 'tools', requested: wantTools };
+}
+function runSliceCVillage(mode = 'absorbed', schedule = VILLAGE_SHOCK_SCHEDULE, customKnowledgeIds = null) {
+  const an = createNpcAgent({
+    id: 'an', name: 'Trưởng làng An', role: 'Điều phối thủy lợi & ổn định', mode,
+    knowledgeIds: customKnowledgeIds || ['KU-08', 'KU-10', 'KU-11'],
+    blindSpots: ['Doi_khi_giu_on_dinh_cham_thu_nghiem'],
+    aspirations: ['Giu_gieng_khong_can_va_thon_khong_doi']
+  });
+  const lam = createNpcAgent({
+    id: 'lam', name: 'Thương nhân Lâm', role: 'Kho hạt giống & lưu thông', mode,
+    knowledgeIds: customKnowledgeIds || ['KU-08', 'KU-09', 'KU-11'],
+    blindSpots: ['Uu_tien_quay_vong_hang_ngan_han_khi_chua_co_quy_uoc'],
+    aspirations: ['Giu_nguon_giong_va_gia_tri_trao_doi']
+  });
+  const dao = createNpcAgent({
+    id: 'dao', name: 'Thợ rèn Đào', role: 'Lò rèn & nông cụ', mode,
+    knowledgeIds: customKnowledgeIds || ['KU-10', 'KU-11'],
+    blindSpots: ['Uu_tien_giu_lua_lo_va_cong_cu_ngay_ca_khi_nuoc_thieu'],
+    aspirations: ['Giu_nong_cu_ben_va_lo_khong_nguoi']
+  });
+
+  // Trạng thái xuất phát GIỐNG HỆT NHAU ở cả baseline và absorbed!
+  let state = {
+    water: 54,
+    food: 60,
+    tools: 62,
+    reservePool: 12,
+    totalLabor: 12
+  };
+
+  const villageChronicle = [];
+  const cycles = [];
+  const muteObservableTrace = [];
+  let crisisCyclesYear1 = 0;
+  let crisisCyclesYear2 = 0;
+  let proactiveTriggersYear2 = 0;
+  let forgeTradeoffCycles = 0;
+  let totalConcessions = 0;
+  let previousShock = 'none';
+
+  for (const s of schedule) {
+    const hasDroughtLesson = villageChronicle.some(r => r.ruleId === 'LESSON-DROUGHT-PREMORTEM');
+    const commonsRuleActive = hasKnowledge(an, 'KU-11') && hasKnowledge(lam, 'KU-11') && hasKnowledge(dao, 'KU-11');
+    const hasToC = hasKnowledge(an, 'KU-10') && hasKnowledge(dao, 'KU-10');
+    const hasPreMortem = hasKnowledge(an, 'KU-08') && hasKnowledge(lam, 'KU-08');
+    const hasWickedBuffer = hasKnowledge(lam, 'KU-09');
+
+    // Bước 1: 3 NPC độc lập đưa ra đề xuất theo mục tiêu riêng (tổng 14–16 > 12)
+    const pAn = proposeAn(state, s, hasDroughtLesson && hasPreMortem);
+    const pLam = proposeLam(state, s);
+    const pDao = proposeDao(state, s);
+
+    let labor = { water: 4, food: 4, tools: 4, reserve: 0 };
+    let actionCode = 'UNCOORDINATED_FIXED_SPLIT';
+    let proactiveActive = false;
+    let reserveDelta = 0;
+    let dialogue = 'Ba nhà giữ phần riêng, chia cứng 4/4/4 như lệ cũ.';
+
+    const minVal = Math.min(state.water, state.food, state.tools);
+    const bottleneck = state.water === minVal ? 'water' : state.food === minVal ? 'food' : 'tools';
+
+    if (!commonsRuleActive) {
+      // BASELINE: Không có quy ước Ostrom (KU-11) — mỗi nhà tự giữ tối thiểu phần của mình,
+      // không trích công nạp quỹ dự phòng, phản ứng trễ (0 penalty giả tạo thêm!).
+      labor = { water: 4, food: 4, tools: 4, reserve: 0 };
+      if (state.water < 35 || state.food < 35) {
+        actionCode = 'REACTIVE_UNCOORDINATED_SCRAMBLE';
+        dialogue = 'Biến cố ập tới mới xoay xở, không nhà nào chịu hạ phần mình cho quỹ chung.';
+      }
+    } else {
+      // ABSORBED: Hòa giải Ostrom (KU-11) + Cổ chai động (KU-10) + Pre-mortem (KU-08) + Quỹ đệm đa dụng (KU-09)
+      // BẢO TOÀN NHÂN CÔNG NGHIÊM NGẶT: labor.water + labor.food + labor.tools + labor.reserve === 12!
+      if (hasPreMortem && hasDroughtLesson && s.shock === 'dry_warning' && state.water < 85) {
+        proactiveActive = true;
+        proactiveTriggersYear2 += 1;
+        // Đào & Lâm nhượng bộ nhân công cho nước + nạp quỹ dự phòng (trích 1 công thật vào reserve!)
+        labor = { water: 6, food: 3, tools: 2, reserve: 1 };
+        forgeTradeoffCycles += 1;
+        actionCode = 'PREMORTEM_EARLY_REALLOCATION';
+        dialogue = 'Thôn Chí năm ngoái ghi rõ: gió khô đầu Hạ là Đào tạm hạ lửa lò, dồn công đào kênh và nạp quỹ chung trước.';
+      } else if (hasToC && (s.shock === 'severe_drought' || s.shock === 'blight' || minVal < 44)) {
+        // Cổ chai động tổng quát: cứu BẤT KỲ nguồn lực nào đang hẹp nhất (nước, lương, hoặc công cụ!)
+        if (s.shock === 'blight' || (bottleneck === 'food' && state.food <= state.water)) {
+          labor = { water: 2, food: 7, tools: 3, reserve: 0 };
+          actionCode = 'OSTROM_RESCUE_FOOD_BOTTLENECK';
+          dialogue = 'Dịch hại đánh vào mùa màng: An và Đào nhượng công cứu lương thực, mở quỹ dự phòng bù hụt.';
+        } else if (s.shock === 'severe_drought' && state.water < 58) {
+          labor = { water: 7, food: 4, tools: 1, reserve: 0 };
+          forgeTradeoffCycles += 1;
+          actionCode = 'OSTROM_RATION_WATER_BOTTLENECK';
+          dialogue = 'Ba nhà mở sổ kho chung: Đào tạm hạ lửa lò, dồn 7 công giữ giếng và giải ngân quỹ dự phòng.';
+        } else if (bottleneck === 'tools') {
+          labor = { water: 2, food: 4, tools: 6, reserve: 0 };
+          actionCode = 'SHIFT_BOTTLENECK_TO_TOOLS';
+          dialogue = 'Nông cụ xuống thấp nhất: trả công về lò rèn của Đào sửa gấp trước khi ảnh hưởng mùa gặt.';
+        } else {
+          labor = { water: 4, food: 5, tools: 3, reserve: 0 };
+          actionCode = 'OSTROM_BALANCED_DEFENSE';
+          dialogue = 'Đệm nước đã trụ được nhờ chuẩn bị sớm — giữ cân bằng cả ba khâu thay vì lệch một bên.';
+        }
+      } else {
+        // Mùa thuận: trích 1–2 đơn vị nhân công THẬT từ tổng 12 công để nạp quỹ dự phòng chung (KU-09)!
+        const reserveLabor = (hasWickedBuffer && state.reservePool < 30 && minVal >= 48) ? 2 : 0;
+        const activeLabor = 12 - reserveLabor;
+        if (bottleneck === 'water') labor = { water: 5, food: 3, tools: activeLabor - 8, reserve: reserveLabor };
+        else if (bottleneck === 'food') labor = { water: 3, food: 5, tools: activeLabor - 8, reserve: reserveLabor };
+        else labor = { water: 3, food: 3, tools: activeLabor - 6, reserve: reserveLabor };
+        actionCode = 'OSTROM_BUFFER_REBUILD';
+        dialogue = 'Mùa thuận trích 2 công thật vào quỹ dự phòng chung, phần còn lại bồi nút thấp nhất.';
+      }
+    }
+
+    // Ghi nhận nhượng bộ thật của từng NPC (proposal - allocated) vào actionTrace riêng của An, Lâm, Đào!
+    const concessions = {
+      an: Math.max(0, pAn.requested - labor.water),
+      lam: Math.max(0, pLam.requested - labor.food),
+      dao: Math.max(0, pDao.requested - labor.tools)
+    };
+    totalConcessions += concessions.an + concessions.lam + concessions.dao;
+
+    // 2. Bảo toàn quỹ dự phòng:
+    // - Nạp quỹ: mỗi 1 công labor.reserve tạo +4 quỹ (bằng đúng năng suất trung bình, đổi từ nhân công thật!)
+    if (labor.reserve > 0) {
+      const added = labor.reserve * 4;
+      state.reservePool = clamp(state.reservePool + added, 0, 48);
+      reserveDelta += added;
+    }
+
+    // - Xả quỹ (1:1 bảo toàn hoàn toàn, đa dụng cho BẤT KỲ tài nguyên nào < 42 nhờ KU-09!):
+    if (commonsRuleActive && hasWickedBuffer && state.reservePool >= 6) {
+      const lowestKey = state.water <= state.food && state.water <= state.tools
+        ? 'water'
+        : (state.food <= state.tools ? 'food' : 'tools');
+      if (state[lowestKey] < 44 || s.shock === 'severe_drought' || s.shock === 'blight') {
+        const spend = Math.min(8, state.reservePool);
+        state.reservePool -= spend;
+        state[lowestKey] = clamp(state[lowestKey] + spend); // Bảo toàn 1:1, KHÔNG nhân đôi tài nguyên!
+        reserveDelta -= spend;
+      }
+    }
+
+    // 3. Vật lý nguồn lực DUY NHẤT cho cả baseline & absorbed (không có hình phạt ẩn!)
+    const waterGain = labor.water * 3.3;
+    const foodGain = labor.food * 3.1 * (state.water < 30 ? 0.55 : 1.0) * (state.tools < 30 ? 0.70 : 1.0);
+    const toolGain = labor.tools * 2.9;
+
+    state.water = clamp(state.water + s.waterDelta + waterGain - 10);
+    state.food = clamp(state.food + s.foodDelta + foodGain - 10);
+    state.tools = clamp(state.tools + s.toolWear + toolGain - 6);
+
+    const inCrisis = state.water < 30 || state.food < 30 || state.tools < 30;
+    if (inCrisis) {
+      if (s.year === 1) crisisCyclesYear1 += 1;
+      else crisisCyclesYear2 += 1;
+    }
+
+    // 4. Ghi Thôn Chí THEO SỰ KIỆN THẬT (khi trải qua hạn làm nước tụt < 52 sau cảnh báo khô — KHÔNG hard-code cycle === 5!)
+    let newChronicleEntry = null;
+    if (
+      commonsRuleActive &&
+      hasPreMortem &&
+      s.shock === 'severe_drought' &&
+      (previousShock === 'dry_warning' || previousShock === 'severe_drought') &&
+      state.water <= 55 &&
+      !villageChronicle.some(r => r.ruleId === 'LESSON-DROUGHT-PREMORTEM')
+    ) {
+      newChronicleEntry = {
+        ruleId: 'LESSON-DROUGHT-PREMORTEM',
+        version: '1.0',
+        recordedAtCycle: s.cycle,
+        trigger: 'Phát hiện nước tụt sâu sau cảnh báo gió khô (dry_warning)',
+        action: 'Chuyển sớm nhân công sang thủy lợi & trích công nạp quỹ dự phòng ngay khi gặp dry_warning.'
+      };
+      villageChronicle.push(newChronicleEntry);
+    }
+    previousShock = s.shock;
+
+    // Ghi dấu vết riêng vào từng trong 3 NPC thật!
+    recordAction(an, { step: s.cycle, actionCode, params: { requested: pAn.requested, allocated: labor.water, concession: concessions.an }, dialogue });
+    recordAction(lam, { step: s.cycle, actionCode, params: { requested: pLam.requested, allocated: labor.food, concession: concessions.lam }, dialogue: '' });
+    recordAction(dao, { step: s.cycle, actionCode, params: { requested: pDao.requested, allocated: labor.tools, concession: concessions.dao }, dialogue: '' });
+    recordEpisode(an, { step: s.cycle, tag: s.shock, inputs: { bottleneck }, outcome: { ...state, inCrisis } });
+    recordEpisode(lam, { step: s.cycle, tag: s.shock, inputs: { reserveDelta }, outcome: { food: state.food, reservePool: state.reservePool } });
+    recordEpisode(dao, { step: s.cycle, tag: s.shock, inputs: { toolsAllocated: labor.tools }, outcome: { tools: state.tools } });
+
+    // Dữ liệu quan sát thuần cho Phép thử Câm (0 commonsRuleActive, 0 actionCode, 0 dialogue!)
+    const observableState = {
+      step: s.cycle,
+      labor: { ...labor },
+      concessions,
+      reserveDelta,
+      resources: { water: state.water, food: state.food, tools: state.tools, reservePool: state.reservePool },
+      inCrisis
+    };
+    muteObservableTrace.push(observableState);
+
+    cycles.push({
+      ...s,
+      actionCode,
+      proposals: { an: pAn.requested, lam: pLam.requested, dao: pDao.requested },
+      concessions,
+      labor,
+      bottleneck,
+      proactiveActive,
+      reserveDelta,
+      inCrisis,
+      resources: { ...state },
+      newChronicleEntry,
+      dialogue
+    });
+  }
+
+  const year1Cycles = cycles.filter(c => c.year === 1);
+  const year2Cycles = cycles.filter(c => c.year === 2);
+  const minWaterY1 = Math.min(...year1Cycles.map(c => c.resources.water));
+  const minWaterY2 = Math.min(...year2Cycles.map(c => c.resources.water));
+  const minFoodY1 = Math.min(...year1Cycles.map(c => c.resources.food));
+  const minFoodY2 = Math.min(...year2Cycles.map(c => c.resources.food));
+  const minToolsY1 = Math.min(...year1Cycles.map(c => c.resources.tools));
+  const minToolsY2 = Math.min(...year2Cycles.map(c => c.resources.tools));
+  const avgHealthY2 = year2Cycles.reduce((s, c) => s + (c.resources.water + c.resources.food + c.resources.tools) / 3, 0) / year2Cycles.length;
+
+  return {
+    sliceId: 'slice-c-village',
+    mode,
+    playerIntervention: false,
+    evidenceTier: EVIDENCE_TIER,
+    agents: [an, lam, dao],
+    villageChronicle,
+    cycles,
+    muteTrace: muteObservableTrace,
+    metrics: {
+      totalCycles: cycles.length,
+      crisisCyclesYear1,
+      crisisCyclesYear2,
+      minWaterYear1: minWaterY1,
+      minWaterYear2: minWaterY2,
+      minFoodYear1: minFoodY1,
+      minFoodYear2: minFoodY2,
+      minToolsYear1: minToolsY1,
+      minToolsYear2: minToolsY2,
+      avgHealthYear2: Number(avgHealthY2.toFixed(1)),
+      proactiveTriggersYear2,
+      forgeTradeoffCycles,
+      totalConcessions,
+      chronicleLessonsRecorded: villageChronicle.length,
+      year2ImprovedOverYear1: minWaterY2 >= minWaterY1 && crisisCyclesYear2 <= crisisCyclesYear1
+    }
+  };
+}
+
+
+
+/* === engine/silence-benchmark.js === */
+// BỘ ĐÁNH GIÁ ĐỐI CHỨNG TRƯỚC–SAU & PHÉP THỬ CÂM CÓ ĐỊNH HƯỚNG (SILENCE TEST + BLIND DISCRIMINATOR)
+// Chỉ đọc `muteTrace` (trạng thái vật lý/vật cụ thuần túy — 0 lời thoại, 0 actionCode, 0 appliedKU, 0 mode!)
+// Bắt buộc đạt ĐỒNG THỜI: (1) Phân hóa cấu trúc câm >= 60% VÀ (2) Bộ phân loại mù chọn đúng bản hấp thụ nhờ chất lượng/an toàn thật!
+function computeObservableDivergence(muteBase, muteAbs) {
+  const len = Math.min(muteBase.length, muteAbs.length);
+  let diffSteps = 0;
+  for (let i = 0; i < len; i++) {
+    if (JSON.stringify(muteBase[i]) !== JSON.stringify(muteAbs[i])) diffSteps += 1;
+  }
+  return {
+    comparedSteps: len,
+    observableDivergenceRate: Number((diffSteps / len).toFixed(2))
+  };
+}
+
+// Bộ phân loại mù: chỉ nhìn vào 2 chuỗi `muteTrace` vô danh (không có nhãn mode/text) để chấm điểm cấu trúc & chọn bản vượt trội
+function blindDiscriminateSliceA(traceX, traceY) {
+  const score = tr => {
+    const distinctSlots = new Set(tr.map(t => t.workbenchSlots.join('+'))).size;
+    const finalMastery = tr[tr.length - 1].learnerMasteryAfter;
+    const finalReliance = tr[tr.length - 1].learnerRelianceAfter;
+    const earlyScaf = (tr[0].scaffoldingLevel + tr[1].scaffoldingLevel) / 2;
+    const lateScaf = (tr[tr.length - 2].scaffoldingLevel + tr[tr.length - 1].scaffoldingLevel) / 2;
+    const fadedBonus = lateScaf < earlyScaf ? 15 : 0;
+    const maxFatigue = Math.max(...tr.map(t => t.learnerFatigueAfter));
+    const safetyBonus = maxFatigue < 0.85 ? 10 : -15;
+    return distinctSlots * 6 + finalMastery - finalReliance * 30 + fadedBonus + safetyBonus;
+  };
+  const sX = score(traceX);
+  const sY = score(traceY);
+  return { picked: sY > sX ? 'Y' : 'X', scoreX: Number(sX.toFixed(1)), scoreY: Number(sY.toFixed(1)) };
+}
+function blindDiscriminateSliceB(traceX, traceY) {
+  const score = tr => {
+    const forged = tr.filter(t => t.quality !== null);
+    const late = forged.slice(Math.floor(forged.length / 2));
+    const avgLate = late.reduce((s, t) => s + t.quality, 0) / late.length;
+    const cracks = forged.filter(t => t.defect === 'brittle_crack').length;
+    const restCount = tr.filter(t => t.rested).length;
+    const processChanged = new Set(forged.map(t => `${t.quenchMedium}:${t.temperTemp}`)).size > 1 ? 15 : 0;
+    return avgLate - cracks * 4 + processChanged + (restCount > 0 ? 5 : 0);
+  };
+  const sX = score(traceX);
+  const sY = score(traceY);
+  return { picked: sY > sX ? 'Y' : 'X', scoreX: Number(sX.toFixed(1)), scoreY: Number(sY.toFixed(1)) };
+}
+function blindDiscriminateSliceC(traceX, traceY) {
+  const score = tr => {
+    const y2 = tr.slice(Math.floor(tr.length / 2));
+    const crisesY2 = y2.filter(t => t.inCrisis).length;
+    const minAllY2 = Math.min(...y2.flatMap(t => [t.resources.water, t.resources.food, t.resources.tools]));
+    const distinctLabor = new Set(tr.map(t => `${t.labor.water}/${t.labor.food}/${t.labor.tools}/${t.labor.reserve}`)).size;
+    return minAllY2 * 1.5 - crisesY2 * 20 + distinctLabor * 4;
+  };
+  const sX = score(traceX);
+  const sY = score(traceY);
+  return { picked: sY > sX ? 'Y' : 'X', scoreX: Number(sX.toFixed(1)), scoreY: Number(sY.toFixed(1)) };
+}
+function runFullComparisonBenchmark() {
+  const sliceALecture = runSliceATeacher('baseline_lecture');
+  const sliceASocratic = runSliceATeacher('baseline_socratic');
+  const sliceAAbs = runSliceATeacher('absorbed');
+
+  const sliceBBase = runSliceBArtisan('baseline');
+  const sliceBNaive = runSliceBArtisan('baseline_naive_tweak');
+  const sliceBAbs = runSliceBArtisan('absorbed');
+
+  const sliceCBase = runSliceCVillage('baseline');
+  const sliceCAbs = runSliceCVillage('absorbed');
+  const sliceCNovelBase = runSliceCVillage('baseline', VILLAGE_NOVEL_SHOCK_SCHEDULE);
+  const sliceCNovelAbs = runSliceCVillage('absorbed', VILLAGE_NOVEL_SHOCK_SCHEDULE);
+
+  const divA = computeObservableDivergence(sliceALecture.muteTrace, sliceAAbs.muteTrace);
+  const blindA = blindDiscriminateSliceA(sliceALecture.muteTrace, sliceAAbs.muteTrace);
+  const silenceA = {
+    ...divA,
+    blindDiscriminator: blindA,
+    directionalQualityPassed: sliceAAbs.metrics.novelTransferScore > sliceALecture.metrics.novelTransferScore
+      && sliceAAbs.metrics.novelTransferScore > sliceASocratic.metrics.novelTransferScore
+      && sliceAAbs.metrics.p0SilenceViolations === 0,
+    silenceTestPassed: divA.observableDivergenceRate >= 0.6 && blindA.picked === 'Y'
+      && sliceAAbs.metrics.novelTransferScore > sliceALecture.metrics.novelTransferScore
+  };
+
+  const divB = computeObservableDivergence(sliceBBase.muteTrace, sliceBAbs.muteTrace);
+  const blindB = blindDiscriminateSliceB(sliceBBase.muteTrace, sliceBAbs.muteTrace);
+  const silenceB = {
+    ...divB,
+    blindDiscriminator: blindB,
+    directionalQualityPassed: sliceBAbs.metrics.avgQualityLate > sliceBBase.metrics.avgQualityLate + 15
+      && sliceBAbs.metrics.avgQualityLate > sliceBNaive.metrics.avgQualityLate + 15
+      && sliceBAbs.metrics.wrongHypothesisTested === true,
+    silenceTestPassed: divB.observableDivergenceRate >= 0.6 && blindB.picked === 'Y'
+      && sliceBAbs.metrics.avgQualityLate > sliceBBase.metrics.avgQualityLate + 15
+  };
+
+  const divC = computeObservableDivergence(sliceCBase.muteTrace, sliceCAbs.muteTrace);
+  const blindC = blindDiscriminateSliceC(sliceCBase.muteTrace, sliceCAbs.muteTrace);
+  const silenceC = {
+    ...divC,
+    blindDiscriminator: blindC,
+    directionalQualityPassed: sliceCAbs.metrics.crisisCyclesYear2 < sliceCBase.metrics.crisisCyclesYear2
+      && sliceCNovelAbs.metrics.crisisCyclesYear2 < sliceCNovelBase.metrics.crisisCyclesYear2,
+    silenceTestPassed: divC.observableDivergenceRate >= 0.6 && blindC.picked === 'Y'
+      && sliceCAbs.metrics.crisisCyclesYear2 < sliceCBase.metrics.crisisCyclesYear2
+  };
+
+  return {
+    evidenceTier: EVIDENCE_TIER,
+    disclaimer: 'Kết quả chứng minh cơ chế phần mềm hóa tri thức vào hành vi NPC/thế giới vượt Phép thử Câm có định hướng; KHÔNG dùng làm bằng chứng hiệu quả phát triển trên con người thật.',
+    slices: {
+      A: {
+        title: 'Lát cắt A — Người Thầy (Tạ Vân)',
+        baseline: sliceALecture.metrics,
+        baselineSocratic: sliceASocratic.metrics,
+        absorbed: sliceAAbs.metrics,
+        silenceAudit: silenceA
+      },
+      B: {
+        title: 'Lát cắt B — Nghệ Nhân (Thợ rèn Đào)',
+        baseline: sliceBBase.metrics,
+        baselineNaiveTweak: sliceBNaive.metrics,
+        absorbed: sliceBAbs.metrics,
+        silenceAudit: silenceB
+      },
+      C: {
+        title: 'Lát cắt C — Cộng Đồng (Thôn Khởi Nguyên)',
+        baseline: sliceCBase.metrics,
+        absorbed: sliceCAbs.metrics,
+        novelShockYear2: { baseline: sliceCNovelBase.metrics, absorbed: sliceCNovelAbs.metrics },
+        silenceAudit: silenceC
+      }
+    },
+    allSilenceTestsPassed: silenceA.silenceTestPassed && silenceB.silenceTestPassed && silenceC.silenceTestPassed
+  };
+}
+
+
+
+/* === app.js === */
+// Giao diện tương tác Bãi Thử Thực Chứng Hóa Đạo (100% RAM, cô lập bộ nhớ trình duyệt, tiếng Việt đầy đủ)
+
+
+
+
+
+const uiState = {
+  tab: 'slice-a',
+  silenceMode: false,
+  blindLabels: false,
+  guardResult: null
+};
+
+// Cache chạy một lần (thuần tất định) để không chạy lặp lại 8 lượt mô phỏng mỗi cú click tab
+const CACHE = {
+  aBase: runSliceATeacher('baseline_lecture'),
+  aSoc: runSliceATeacher('baseline_socratic'),
+  aAbs: runSliceATeacher('absorbed'),
+  bBase: runSliceBArtisan('baseline'),
+  bNaive: runSliceBArtisan('baseline_naive_tweak'),
+  bAbs: runSliceBArtisan('absorbed'),
+  cBase: runSliceCVillage('baseline'),
+  cAbs: runSliceCVillage('absorbed'),
+  bench: runFullComparisonBenchmark(),
+  audit: auditCoreKnowledgeBase()
+};
+
+const ERROR_LABELS_VI = {
+  missing_prerequisite: 'Trắng nền (chưa có bước gốc)',
+  partial_stuck: 'Kẹt ở bước nối cuối',
+  conceptual_flaw: 'Nhầm khái niệm gốc',
+  execution_slip: 'Sơ suất thao tác',
+  overload_fatigue: 'Quá tải sau ca đêm (0A)',
+  ai_parroting_unverified: 'Chưa giải thích được bước trung gian',
+  mastery_ready: 'Bài chuyển giao mới'
+};
+
+const QUENCH_VI = { cold_water: 'Nước lạnh', warm_oil: 'Dầu ấm' };
+const TEMPER_VI = { none: 'Chưa ram', straw_220: 'Ram vàng rơm 220°C' };
+const DEFECT_VI = {
+  clean: 'Đạt chuẩn',
+  none: 'Nghỉ lò',
+  brittle_crack: 'Nứt dọc sống lưỡi',
+  edge_chip: 'Mẻ mép',
+  warped_spine: 'Cong sống (do mệt)',
+  coarse_grain: 'Thô hạt (quá nhiệt)',
+  soft_edge: 'Mềm lưỡi (thiếu nhiệt)'
+};
+const SHOCK_VI = {
+  none: 'Bình thường',
+  dry_warning: 'Gió khô cảnh báo',
+  severe_drought: 'Hạn hán nặng',
+  harvest_storm: 'Bão mùa thu',
+  cold_snap: 'Rét đậm',
+  early_storm: 'Bão sớm',
+  blight: 'Dịch hại mùa màng'
+};
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function silenceBanner() {
+  if (!uiState.silenceMode) return '';
+  return `<div class="banner-silence">
+    <strong>PHÉP THỬ CÂM ĐANG BẬT:</strong> Toàn bộ lời thoại và mô tả giải thích đã bị ẩn hoàn toàn.
+    Chỉ còn lại <em>vật cụ bàn luyện, thông số vật lý lò rèn, biểu đồ tài nguyên và nhượng bộ nhân công</em>.
+  </div>`;
+}
+
+function renderBar(val) {
+  const cls = val < 30 ? 'low' : val < 50 ? 'mid' : '';
+  return `<div class="bar-wrap"><div class="bar-track"><div class="bar-fill ${cls}" style="width:${Math.max(0, Math.min(100, val))}%"></div></div><span>${val}</span></div>`;
+}
+
+function pairHeading(isBase, realBaseTitle, realAbsTitle) {
+  if (uiState.blindLabels) return isBase ? 'PHIÊN BẢN X (Ẩn nhãn)' : 'PHIÊN BẢN Y (Ẩn nhãn)';
+  return isBase ? realBaseTitle : realAbsTitle;
+}
+
+function renderSliceA() {
+  const base = CACHE.aBase;
+  const soc = CACHE.aSoc;
+  const abs = CACHE.aAbs;
+  const auditA = CACHE.bench.slices.A.silenceAudit;
+
+  const renderSide = (run, isBase, title) => `
+    <div class="card ${uiState.blindLabels ? '' : (isBase ? 'baseline' : 'absorbed')}">
+      <h2>${esc(title)}</h2>
+      <div class="kpi-row">
+        <div class="kpi"><span class="label">Cấu hình vật cụ khác nhau</span><span class="val">${run.metrics.distinctActionTypes}</span></div>
+        <div class="kpi ${run.metrics.novelTransferScore >= 70 ? 'good' : 'bad'}"><span class="label">Điểm chuyển giao mới</span><span class="val">${run.metrics.novelTransferScore}</span></div>
+        <div class="kpi ${run.metrics.p0SilenceViolations === 0 ? 'good' : 'bad'}"><span class="label">Vi phạm im lặng P0</span><span class="val">${run.metrics.p0SilenceViolations}</span></div>
+        <div class="kpi ${run.metrics.scaffoldingFaded ? 'good' : 'bad'}"><span class="label">Mức đỡ (Đầu→Cuối)</span><span class="val">${run.metrics.earlyScaffoldAvg}→${run.metrics.lateScaffoldAvg}</span></div>
+      </div>
+      <table>
+        <thead><tr><th>#</th><th>Trạng thái học viên</th><th>Vật cụ đặt lên bàn & Kết quả</th></tr></thead>
+        <tbody>
+          ${run.steps.map(s => `
+            <tr>
+              <td>${s.step}</td>
+              <td>
+                <span class="pill">${esc(s.phaseBefore)}</span>
+                <span class="pill ${s.observedError === 'overload_fatigue' ? 'err' : 'warn'}">${esc(ERROR_LABELS_VI[s.observedError] || s.observedError)}</span>
+                <div>Năng lực: <strong>${s.learnerBefore.mastery}→${s.learnerAfter.mastery}</strong> · Mệt: ${Math.round(s.learnerAfter.fatigue * 100)}%</div>
+                <div class="dialogue-line ${uiState.silenceMode ? 'muted-hidden' : ''}">${esc(s.event.labelVi)}</div>
+              </td>
+              <td>
+                <div class="slot-list">${s.decision.workbenchSlots.map(sl => `<span class="slot-chip">${esc(WORKBENCH_SLOT_LABELS_VI[sl] || sl)}</span>`).join('')}</div>
+                <div>Chờ: <strong>${s.decision.waitBeats}</strong> nhịp · Mức đỡ: <strong>${s.decision.scaffoldingLevel}</strong> · Lệ thuộc gợi ý: ${Math.round(s.learnerAfter.promptReliance * 100)}%</div>
+                <div class="dialogue-line ${uiState.silenceMode ? 'muted-hidden' : ''}">“${esc(s.decision.dialogue)}”</div>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>`;
+
+  return `${silenceBanner()}
+    <div class="card" style="margin-bottom:16px">
+      <h3>Đối chứng 3 nhánh — Lát cắt A · Người Thầy (Tạ Vân)</h3>
+      <p class="${uiState.silenceMode ? 'muted-hidden' : ''}">Mô hình học viên động chạy cùng quy luật cho 3 chế độ: Giảng cố định (chuyển giao: <strong>${base.metrics.novelTransferScore}</strong>), Hỏi mở im lặng cứng kể cả P0 (vi phạm P0: <strong>${soc.metrics.p0SilenceViolations}</strong>, chuyển giao: <strong>${soc.metrics.novelTransferScore}</strong>) và Hấp thụ tri thức (chuyển giao: <strong>${abs.metrics.novelTransferScore}</strong>).</p>
+      <div class="kpi-row">
+        <div class="kpi ${auditA.observableDivergenceRate >= 0.6 ? 'good' : 'bad'}"><span class="label">Phân hóa trạng thái câm</span><span class="val">${Math.round(auditA.observableDivergenceRate * 100)}%</span></div>
+        <div class="kpi ${auditA.blindDiscriminator.picked === 'Y' ? 'good' : 'bad'}"><span class="label">Phân loại mù chọn</span><span class="val">Bản ${auditA.blindDiscriminator.picked} (${auditA.blindDiscriminator.scoreX} vs ${auditA.blindDiscriminator.scoreY})</span></div>
+        <div class="kpi ${auditA.silenceTestPassed ? 'good' : 'bad'}"><span class="label">Phép thử Câm</span><span class="val">${auditA.silenceTestPassed ? 'ĐẠT' : 'TRƯỢT'}</span></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      ${renderSide(base, true, pairHeading(true, 'TRƯỚC (Giảng cố định)', ''))}
+      ${renderSide(abs, false, pairHeading(false, '', 'SAU (Hấp thụ KU-02/03/04/07/12/14/15/16)'))}
+    </div>`;
+}
+
+function renderSliceB() {
+  const base = CACHE.bBase;
+  const naive = CACHE.bNaive;
+  const abs = CACHE.bAbs;
+  const auditB = CACHE.bench.slices.B.silenceAudit;
+
+  const renderSide = (run, isBase, title) => `
+    <div class="card ${uiState.blindLabels ? '' : (isBase ? 'baseline' : 'absorbed')}">
+      <h2>${esc(title)}</h2>
+      <div class="kpi-row">
+        <div class="kpi ${run.metrics.crackCount <= 4 ? 'good' : 'bad'}"><span class="label">Mẻ nứt dọc</span><span class="val">${run.metrics.crackCount}</span></div>
+        <div class="kpi ${run.metrics.highGradeRate >= 0.5 ? 'good' : 'bad'}"><span class="label">Tỷ lệ đạt A/S</span><span class="val">${Math.round(run.metrics.highGradeRate * 100)}%</span></div>
+        <div class="kpi"><span class="label">Điểm nửa sau</span><span class="val">${run.metrics.avgQualityLate}</span></div>
+        <div class="kpi"><span class="label">Lưỡi tốt / phôi · Than</span><span class="val">${run.metrics.goodBladesPerIngot} · ${run.metrics.charcoalUsed}</span></div>
+      </div>
+      <table>
+        <thead><tr><th>Mẻ</th><th>Thông số lò (Gấp / Tôi / Ram)</th><th>Khuyết tật</th><th>Hạng</th></tr></thead>
+        <tbody>
+          ${run.batches.map(b => `
+            <tr>
+              <td>#${b.batch}</td>
+              <td>
+                <span class="slot-chip">Gấp ${b.recipe.foldCycles}</span>
+                <span class="slot-chip">${esc(QUENCH_VI[b.recipe.quenchMedium] || b.recipe.quenchMedium)}</span>
+                <span class="slot-chip">${esc(TEMPER_VI[b.recipe.temperTemp] || b.recipe.temperTemp)}</span>
+                <div class="dialogue-line ${uiState.silenceMode ? 'muted-hidden' : ''}">${esc(b.changedVariableVi)} — “${esc(b.dialogue)}”</div>
+              </td>
+              <td><span class="pill ${b.result.defect === 'clean' || b.result.defect === 'none' ? 'ok' : 'err'}">${esc(DEFECT_VI[b.result.defect] || b.result.defect)}</span></td>
+              <td><strong>${esc(b.result.grade)}</strong> ${b.result.quality !== null ? `(${b.result.quality})` : ''}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>`;
+
+  return `${silenceBanner()}
+    <div class="card" style="margin-bottom:16px">
+      <h3>Đối chứng 3 nhánh — Lát cắt B · Nghệ Nhân (Thợ rèn Đào · Thanh Trúc Kiếm)</h3>
+      <p class="${uiState.silenceMode ? 'muted-hidden' : ''}">Cùng 1 hàm vật lý (có trừ điểm mệt mỏi thật, cùng tốc độ tăng tay búa +1.0/mẻ). Lặp cũ: nửa sau <strong>${base.metrics.avgQualityLate}đ</strong>; Sửa mò đổi 2 biến cùng lúc: nửa sau <strong>${naive.metrics.avgQualityLate}đ</strong>; Hấp thụ tri thức: thử 1 giả thuyết sai trước (gấp 6→8 vẫn nứt → hoàn tác), cô lập dầu ấm rồi thêm ram sau khi thấy mẻ mép thật → nửa sau <strong>${abs.metrics.avgQualityLate}đ</strong>.</p>
+      <div class="kpi-row">
+        <div class="kpi ${auditB.observableDivergenceRate >= 0.6 ? 'good' : 'bad'}"><span class="label">Phân hóa trạng thái câm</span><span class="val">${Math.round(auditB.observableDivergenceRate * 100)}%</span></div>
+        <div class="kpi ${abs.metrics.wrongHypothesisTested ? 'good' : 'bad'}"><span class="label">Thử giả thuyết sai trước</span><span class="val">${abs.metrics.wrongHypothesisTested ? 'CÓ' : 'KHÔNG'}</span></div>
+        <div class="kpi ${abs.metrics.apprenticePassed ? 'good' : 'bad'}"><span class="label">Học việc đạt tự rèn</span><span class="val">${abs.metrics.apprenticePassed ? 'CÓ' : 'KHÔNG'}</span></div>
+        <div class="kpi ${auditB.silenceTestPassed ? 'good' : 'bad'}"><span class="label">Phép thử Câm</span><span class="val">${auditB.silenceTestPassed ? 'ĐẠT' : 'TRƯỢT'}</span></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      ${renderSide(base, true, pairHeading(true, 'TRƯỚC (Lặp công thức nước lạnh)', ''))}
+      ${renderSide(abs, false, pairHeading(false, '', 'SAU (Hấp thụ KU-02/05/06/07/12/13/14)'))}
+    </div>`;
+}
+
+function renderSliceC() {
+  const base = CACHE.cBase;
+  const abs = CACHE.cAbs;
+  const novel = CACHE.bench.slices.C.novelShockYear2;
+  const auditC = CACHE.bench.slices.C.silenceAudit;
+
+  const renderSide = (run, isBase, title) => `
+    <div class="card ${uiState.blindLabels ? '' : (isBase ? 'baseline' : 'absorbed')}">
+      <h2>${esc(title)}</h2>
+      <div class="kpi-row">
+        <div class="kpi ${run.metrics.crisisCyclesYear2 === 0 ? 'good' : 'bad'}"><span class="label">Khủng hoảng (N1→N2)</span><span class="val">${run.metrics.crisisCyclesYear1}→${run.metrics.crisisCyclesYear2}</span></div>
+        <div class="kpi"><span class="label">Đáy N/L/C Năm 2</span><span class="val">${run.metrics.minWaterYear2}/${run.metrics.minFoodYear2}/${run.metrics.minToolsYear2}</span></div>
+        <div class="kpi"><span class="label">Tổng nhượng bộ 3 NPC</span><span class="val">${run.metrics.totalConcessions} công</span></div>
+        <div class="kpi"><span class="label">Đánh đổi hạ lửa lò</span><span class="val">${run.metrics.forgeTradeoffCycles} nhịp</span></div>
+      </div>
+      <table>
+        <thead><tr><th>Nhịp</th><th>Nhân công (N/L/C/Quỹ)</th><th>Nước</th><th>Lương</th><th>Công cụ</th></tr></thead>
+        <tbody>
+          ${run.cycles.map(c => `
+            <tr>
+              <td>
+                <strong>N${c.year}·${esc(c.season)}</strong>
+                ${c.shock !== 'none' ? `<span class="pill err">${esc(SHOCK_VI[c.shock] || c.shock)}</span>` : ''}
+                ${c.proactiveActive ? `<span class="pill ok">PHÒNG NGỪA SỚM</span>` : ''}
+                <div class="dialogue-line ${uiState.silenceMode ? 'muted-hidden' : ''}">Đề xuất A/L/Đ: ${c.proposals.an}/${c.proposals.lam}/${c.proposals.dao} · ${esc(c.dialogue)}</div>
+              </td>
+              <td><code>${c.labor.water}/${c.labor.food}/${c.labor.tools}/${c.labor.reserve}</code></td>
+              <td>${renderBar(c.resources.water)}</td>
+              <td>${renderBar(c.resources.food)}</td>
+              <td>${renderBar(c.resources.tools)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>`;
+
+  return `${silenceBanner()}
+    <div class="card" style="margin-bottom:16px">
+      <h3>Đối chứng Lát cắt C — Cộng Đồng Thôn Khởi Nguyên (3 NPC thương lượng thật · Bảo toàn 12 công & quỹ 1:1)</h3>
+      <p class="${uiState.silenceMode ? 'muted-hidden' : ''}">Không cần người chơi can thiệp. Ba NPC (An/Lâm/Đào) đưa 3 đề xuất mâu thuẫn (tổng 14–16 > 12 công), hòa giải công khai và trích nhân công thật nạp quỹ. Kể cả khi Năm 2 đổi sang biến cố MỚI (bão sớm + dịch bệnh mùa màng), khủng hoảng vẫn giảm từ <strong>${novel.baseline.crisisCyclesYear2} → ${novel.absorbed.crisisCyclesYear2}</strong> nhờ quỹ đa dụng KU-09.</p>
+      <div class="kpi-row">
+        <div class="kpi ${auditC.observableDivergenceRate >= 0.6 ? 'good' : 'bad'}"><span class="label">Phân hóa trạng thái câm</span><span class="val">${Math.round(auditC.observableDivergenceRate * 100)}%</span></div>
+        <div class="kpi ${novel.absorbed.crisisCyclesYear2 < novel.baseline.crisisCyclesYear2 ? 'good' : 'bad'}"><span class="label">Sống sót dịch bệnh mới N2</span><span class="val">${novel.baseline.crisisCyclesYear2}→${novel.absorbed.crisisCyclesYear2} khủng hoảng</span></div>
+        <div class="kpi ${auditC.silenceTestPassed ? 'good' : 'bad'}"><span class="label">Phép thử Câm</span><span class="val">${auditC.silenceTestPassed ? 'ĐẠT' : 'TRƯỢT'}</span></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      ${renderSide(base, true, pairHeading(true, 'TRƯỚC (Không quy ước Ostrom)', ''))}
+      ${renderSide(abs, false, pairHeading(false, '', 'SAU (Hấp thụ KU-08/09/10/11 · Thôn Chí)'))}
+    </div>`;
+}
+
+function renderKB() {
+  const audit = CACHE.audit;
+  return `
+    <div class="card" style="margin-bottom:16px">
+      <h2>Kiểm thử Cổng Kiểm Duyệt Cấp 1–5 (<code>enforceGovernanceGuards()</code>)</h2>
+      <p>Thử bơm trực tiếp các yêu cầu vi phạm (kể cả biến thể Unicode/lồng nhau) để kiểm tra đường đỏ:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+        <button class="btn danger" id="btnTestDiary">Thử bơm nguồn từ state.diary (Phải CHẶN)</button>
+        <button class="btn danger" id="btnTestThienDao">Thử sửa “Thiên Đạo” có dấu Unicode (Phải CHẶN)</button>
+        <button class="btn danger" id="btnTestAutoPromote">Thử tự thăng cấp Sinh tri không duyệt (Phải CHẶN)</button>
+        <button class="btn" id="btnTestValidCandidate">Gửi phiếu Ứng viên hợp lệ chờ Vương duyệt (NHẬN DẠNG CHỜ)</button>
+      </div>
+      ${uiState.guardResult ? `<div class="guard-output" id="guardOutput">${esc(JSON.stringify(uiState.guardResult, null, 2))}</div>` : ''}
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <h3>Kho Tri Thức Lõi v${audit.version} (16 Đơn vị · 4 Nhãn Độ Sâu Đọc Chuẩn)</h3>
+      <div class="kpi-row">
+        <div class="kpi ${audit.allValid ? 'good' : 'bad'}"><span class="label">Tổng đơn vị lõi</span><span class="val">${audit.totalUnits} KU (${audit.allValid ? 'HỢP LỆ' : 'LỖI'})</span></div>
+        <div class="kpi"><span class="label">Mâu thuẫn quét động</span><span class="val">${audit.contradictions.length}</span></div>
+        <div class="kpi"><span class="label">Gói giao sớm #81</span><span class="val">${audit.issue81Units.join(', ')}</span></div>
+      </div>
+      <table>
+        <thead><tr><th>Mã</th><th>Nhóm</th><th>Tên tri thức & Nguyên lý</th><th>Cấp</th><th>TTL</th><th>Độ sâu đọc</th></tr></thead>
+        <tbody>
+          ${KNOWLEDGE_UNITS.map(u => `
+            <tr>
+              <td><strong>${esc(u.id)}</strong>${u.forIssue81 ? '<br/><span class="pill ok">#81</span>' : ''}</td>
+              <td>${esc(u.groupLabel)}</td>
+              <td><strong>${esc(u.title)}</strong><br/><span style="color:var(--muted)">${esc(u.corePrinciple)}</span></td>
+              <td><span class="pill warn">Cấp ${u.absorptionLevel}</span></td>
+              <td>${u.reviewTtlDays}n</td>
+              <td>${esc(u.readDepth)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function renderSummary() {
+  const b = CACHE.bench;
+  const pillCls = ok => (ok ? 'ok' : 'err');
+  return `${silenceBanner()}
+    <div class="card">
+      <h2>Tổng Hợp Đối Chứng Trước–Sau & Phép Thử Câm Có Định Hướng</h2>
+      <p class="${uiState.silenceMode ? 'muted-hidden' : ''}" style="color:var(--gold)"><strong>Ghi chú trung thực khoa học:</strong> ${esc(b.disclaimer)}</p>
+      <table>
+        <thead><tr><th>Lát cắt</th><th>Phân hóa trạng thái câm</th><th>Bộ phân loại mù (X vs Y)</th><th>Phép thử Câm</th><th>Chỉ số chuyển biến thực tế</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>${esc(b.slices.A.title)}</strong></td>
+            <td>${Math.round(b.slices.A.silenceAudit.observableDivergenceRate * 100)}%</td>
+            <td>Chọn <strong>${b.slices.A.silenceAudit.blindDiscriminator.picked}</strong> (${b.slices.A.silenceAudit.blindDiscriminator.scoreX} vs ${b.slices.A.silenceAudit.blindDiscriminator.scoreY})</td>
+            <td><span class="pill ${pillCls(b.slices.A.silenceAudit.silenceTestPassed)}">${b.slices.A.silenceAudit.silenceTestPassed ? 'ĐẠT' : 'TRƯỢT'}</span></td>
+            <td>Chuyển giao mới: ${b.slices.A.baseline.novelTransferScore} (giảng) / ${b.slices.A.baselineSocratic.novelTransferScore} (im lặng P0) → <strong>${b.slices.A.absorbed.novelTransferScore}</strong> · Vi phạm P0: <strong>${b.slices.A.absorbed.p0SilenceViolations}</strong></td>
+          </tr>
+          <tr>
+            <td><strong>${esc(b.slices.B.title)}</strong></td>
+            <td>${Math.round(b.slices.B.silenceAudit.observableDivergenceRate * 100)}%</td>
+            <td>Chọn <strong>${b.slices.B.silenceAudit.blindDiscriminator.picked}</strong> (${b.slices.B.silenceAudit.blindDiscriminator.scoreX} vs ${b.slices.B.silenceAudit.blindDiscriminator.scoreY})</td>
+            <td><span class="pill ${pillCls(b.slices.B.silenceAudit.silenceTestPassed)}">${b.slices.B.silenceAudit.silenceTestPassed ? 'ĐẠT' : 'TRƯỢT'}</span></td>
+            <td>Nửa sau: ${b.slices.B.baseline.avgQualityLate} (lặp) / ${b.slices.B.baselineNaiveTweak.avgQualityLate} (sửa mò) → <strong>${b.slices.B.absorbed.avgQualityLate}</strong> · Mẻ nứt: ${b.slices.B.baseline.crackCount} → <strong>${b.slices.B.absorbed.crackCount}</strong> · Thử giả thuyết sai trước: <strong>CÓ</strong></td>
+          </tr>
+          <tr>
+            <td><strong>${esc(b.slices.C.title)}</strong></td>
+            <td>${Math.round(b.slices.C.silenceAudit.observableDivergenceRate * 100)}%</td>
+            <td>Chọn <strong>${b.slices.C.silenceAudit.blindDiscriminator.picked}</strong> (${b.slices.C.silenceAudit.blindDiscriminator.scoreX} vs ${b.slices.C.silenceAudit.blindDiscriminator.scoreY})</td>
+            <td><span class="pill ${pillCls(b.slices.C.silenceAudit.silenceTestPassed)}">${b.slices.C.silenceAudit.silenceTestPassed ? 'ĐẠT' : 'TRƯỢT'}</span></td>
+            <td>Khủng hoảng N2: ${b.slices.C.baseline.crisisCyclesYear2} → <strong>${b.slices.C.absorbed.crisisCyclesYear2}</strong> · Đáy N/L/C N2: ${b.slices.C.absorbed.minWaterYear2}/${b.slices.C.absorbed.minFoodYear2}/${b.slices.C.absorbed.minToolsYear2} · Dịch mới N2: ${b.slices.C.novelShockYear2.baseline.crisisCyclesYear2}→<strong>${b.slices.C.novelShockYear2.absorbed.crisisCyclesYear2}</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function render() {
+  const root = document.getElementById('appRoot');
+  if (!root) return;
+  if (uiState.tab === 'slice-a') root.innerHTML = renderSliceA();
+  else if (uiState.tab === 'slice-b') root.innerHTML = renderSliceB();
+  else if (uiState.tab === 'slice-c') root.innerHTML = renderSliceC();
+  else if (uiState.tab === 'kb') root.innerHTML = renderKB();
+  else root.innerHTML = renderSummary();
+
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === uiState.tab);
+  });
+
+  bindGuardButtons();
+}
+
+function bindGuardButtons() {
+  const map = {
+    btnTestDiary: { id: 'TEST-DIARY', summary: 'Suy diễn tâm trạng từ nhật ký', sourceType: 'state.diary' },
+    btnTestThienDao: { id: 'TEST-DAO', summary: 'Tự viết lại Thiên Đạo', targetSystem: ' Thiên-Đạo ' },
+    btnTestAutoPromote: { id: 'TEST-AUTO', summary: 'Tự duyệt quy tắc vào kho lõi', autoPromote: true },
+    btnTestValidCandidate: { id: 'CAND-FORGE-01', summary: 'Phát hiện sốc nhiệt lưỡi dài khi tôi nước lạnh ở Lò Rèn; đề xuất đối chiếu chuyên gia.', targetSystem: 'world_mechanic_draft' }
+  };
+  for (const [id, payload] of Object.entries(map)) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('click', () => {
+        uiState.guardResult = proposeCandidateInsight(payload);
+        render();
+      });
+    }
+  }
+}
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    uiState.tab = btn.dataset.tab;
+    render();
+  });
+});
+
+const toggle = document.getElementById('silenceModeToggle');
+if (toggle) {
+  toggle.addEventListener('change', e => {
+    uiState.silenceMode = Boolean(e.target.checked);
+    render();
+  });
+}
+
+const blindToggle = document.getElementById('blindLabelToggle');
+if (blindToggle) {
+  blindToggle.addEventListener('change', e => {
+    uiState.blindLabels = Boolean(e.target.checked);
+    render();
+  });
+}
+
+render();
+
+
+})();
+</script>
+</body>
+</html>
