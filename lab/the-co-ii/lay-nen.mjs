@@ -8,9 +8,9 @@ export const SHA='3b68f03',NHANH='claude/pensive-brown-4mxjs7';
 const here=dirname(fileURLToPath(import.meta.url)),out=join(here,'nen');
 const git=(...a)=>execFileSync('git',a,{cwd:here,maxBuffer:1e8});
 export function layNen(){
-  if(existsSync(join(out,'.sha'))&&readFileSync(join(out,'.sha'),'utf8')===SHA)return out;
+  if(['assets/glyphs.svg','game/storage.js'].every(f=>existsSync(join(out,f)))&&existsSync(join(out,'.sha'))&&readFileSync(join(out,'.sha'),'utf8')===SHA)return out;
   try{git('cat-file','-e',SHA+'^{commit}');}catch{git('fetch','-q','origin',NHANH);}
-  const goc=['game/engine.js','ui/dong-ngay.js'],xong=new Set();
+  const goc=['game/engine.js','game/storage.js','ui/dong-ngay.js'],xong=new Set();
   while(goc.length){
     const p=goc.pop();
     if(xong.has(p))continue;
@@ -19,7 +19,7 @@ export function layNen(){
     mkdirSync(dirname(join(out,p)),{recursive:true});writeFileSync(join(out,p),ma);
     if(p.endsWith('.js'))for(const m of ma.toString().matchAll(/(?:from|import)\s*['"](\.[^'"]+)['"]/g))goc.push(join(dirname(p),m[1]));
   }
-  for(const p of ['ui/dong-ngay.css','ui/style.css'])writeFileSync(join(out,p),git('show',SHA+':'+p));
+  for(const p of ['ui/dong-ngay.css','ui/style.css','assets/glyphs.svg']){mkdirSync(dirname(join(out,p)),{recursive:true});writeFileSync(join(out,p),git('show',SHA+':'+p));}
   writeFileSync(join(out,'.sha'),SHA);
   return out;
 }

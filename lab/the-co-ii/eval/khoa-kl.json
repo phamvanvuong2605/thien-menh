@@ -1,0 +1,1131 @@
+[
+ {
+  "i": 1,
+  "ma": "K22",
+  "ngay": "2027-03-13",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Ngày mai 14/3 bạn định đưa Ken đi học võ và đăng bài giá mới. Điện cắt 6h–18h ngày 16/3, nên lo kỹ chỗ 40kg tôm mực nhập ngày 15/3."
+ },
+ {
+  "i": 2,
+  "ma": "L1-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "cau": "Rằm tháng Chạp rơi đúng 22/1, mà lịch đặt hoa cúng cũng để hôm đó. Nên đặt từ hôm nay hoặc mai để kịp có hoa."
+ },
+ {
+  "i": 3,
+  "ma": "L12",
+  "ngay": "2027-01-19",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Đồng phục đội văn nghệ 8 bộ” định làm Chủ nhật vừa rồi, vẫn chưa xong. Mai là hạn rồi."
+ },
+ {
+  "i": 4,
+  "ma": "L8",
+  "ngay": "2027-01-09",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Đóng tiền học thêm cho bé Vân” còn 1 ngày."
+ },
+ {
+  "i": 5,
+  "ma": "L7-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay định đem xe đi bảo dưỡng và gửi thuốc cho ba."
+ },
+ {
+  "i": 6,
+  "ma": "K22",
+  "ngay": "2027-03-13",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Ngày 16/3 cắt điện từ 6h đến 18h, mà sáng 15/3 nhập 40kg tôm mực bỏ tủ. Nên lùi ngày nhập, không thì mua sẵn hộp xốp với đá."
+ },
+ {
+  "i": 7,
+  "ma": "L3",
+  "ngay": "2027-01-16",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Làm slide nhóm QTNL” còn 1 ngày."
+ },
+ {
+  "i": 8,
+  "ma": "L11",
+  "ngay": "2027-01-13",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Trả góp xe” còn 2 ngày."
+ },
+ {
+  "i": 9,
+  "ma": "L3",
+  "ngay": "2027-01-08",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Nộp tiểu luận Marketing” định làm hôm qua, vẫn chưa xong. Hôm nay là hạn."
+ },
+ {
+  "i": 10,
+  "ma": "L2-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Bảo hiểm xe tại nhà hết hạn 15/1, định làm 14/1 là ngày mai. Gọi c Bảy lấy tiền nợ 450k và thằng Tí họp phụ huynh (cùng định làm 10/1) đã qua ngày mà chưa ghi xong."
+ },
+ {
+  "i": 11,
+  "ma": "L9-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay định gửi ít cá khô cho thằng cả ở SG, và ngày mai 21/1 đổi đơn thuốc."
+ },
+ {
+  "i": 12,
+  "ma": "L4",
+  "ngay": "2027-01-20",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Quyên góp áo ấm cho HS vùng cao” còn 2 ngày."
+ },
+ {
+  "i": 13,
+  "ma": "L2",
+  "ngay": "2027-01-11",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Tien dien tiem” định làm hôm qua, vẫn chưa xong. Mai là hạn rồi."
+ },
+ {
+  "i": 14,
+  "ma": "L10-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay 20/1 là hạn chốt đơn cuối và thông báo khách trước Tết, và việc tiêm bù cho Sóc cũng định làm hôm nay. Mũi 6in1 cho Sóc định làm 13/1 chưa thấy ghi là đã tiêm."
+ },
+ {
+  "i": 15,
+  "ma": "K19",
+  "ngay": "2027-03-05",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Ngày mai 6/3 định chốt danh sách khách lái thử cuối tuần."
+ },
+ {
+  "i": 16,
+  "ma": "K14",
+  "ngay": "2027-02-24",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Rèm định đặt may theo cửa phòng ngủ, cọc 1,8tr ngày 27/2, mà chị chủ nhà vừa báo hết tháng 3 lấy lại nhà. Nhắn tiệm rèm dừng đơn này, khoan đặt cọc."
+ },
+ {
+  "i": 17,
+  "ma": "L5-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay 20/1 định gửi self-review (hạn 22/1) và mua quà sinh nhật Thư, sinh nhật Thư là 21/1. Đăng ký giải chạy 10k early bird hạn 15/1 đã qua mà sổ chưa ghi là đã đăng ký."
+ },
+ {
+  "i": 18,
+  "ma": "L7",
+  "ngay": "2027-01-12",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Trả áo dài đã thuê” định làm hôm qua, vẫn chưa xong. Hôm nay là hạn."
+ },
+ {
+  "i": 19,
+  "ma": "K19",
+  "ngay": "2027-03-05",
+  "nguon": "ai-nho-co",
+  "qua": true,
+  "im": false,
+  "cau": "Vest may 3 tuần mà dòng đo vest định 14/3, còn cưới con Thy 27/3, nên sẽ không kịp. Nhắn chú Bảy xin đo vest sớm hơn 14/3."
+ },
+ {
+  "i": 20,
+  "ma": "K16",
+  "ngay": "2027-03-03",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Máy ảnh bạn định cho Thảo mượn đi Phú Quý từ 5–9/3, nhưng sáng 7/3 bạn nhận chụp đám hỏi nhà chị Vy, nên cần tính lại."
+ },
+ {
+  "i": 21,
+  "ma": "L3-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "cau": "Mai thi nguyên lý kế toán mà phần ôn hôm qua vẫn chưa xong. Chiều nay 2h phỏng vấn rồi, nên tranh thủ ôn ngay sáng nay."
+ },
+ {
+  "i": 22,
+  "ma": "K12",
+  "ngay": "2027-01-29",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Chuyển khoản 12 triệu tiền hàng cho chị Lụa hẹn trong hôm 27/1 vẫn chưa ghi là xong, nên kiểm tra ngay. Hôm nay còn hoàn 350k cho khách Trang, đóng gói 14 đơn và live tối 8h."
+ },
+ {
+  "i": 23,
+  "ma": "L5-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "cau": "Mai sinh nhật Thư rồi, hôm nay nhớ mua quà. Postmortem lỗi prod trễ từ hôm qua, nên viết trước self-review vì cái đó còn hạn tới 22/1."
+ },
+ {
+  "i": 24,
+  "ma": "K08",
+  "ngay": "2027-02-01",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "im": true,
+  "cau": "Ngày mai 2/2 định mua yến làm quà Tết cho mẹ chồng và mẹ đẻ."
+ },
+ {
+  "i": 25,
+  "ma": "L10",
+  "ngay": "2027-01-19",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Chốt đơn cuối nhận trước Tết, thông báo khách” còn 1 ngày."
+ },
+ {
+  "i": 26,
+  "ma": "L6-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay 13/1 định đặt bánh kẹo Tết và mua thẻ BHYT cho ông xã (hết hạn 20/1). Đặt bia cho Tết phải chốt trước 15/1, định làm 14/1."
+ },
+ {
+  "i": 27,
+  "ma": "L12-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "cau": "Mai dẫn mẹ đi nhổ răng nên khó ngồi may được nhiều. Hôm nay ráng xong sơ mi chú Thọ và cắt trước 3 áo dài nhà chị Hà, phải giao trước 24/1."
+ },
+ {
+  "i": 28,
+  "ma": "K12",
+  "ngay": "2027-01-29",
+  "nguon": "ai-nho-co",
+  "qua": true,
+  "im": false,
+  "cau": "Đóng học phí con Bống qua app định làm 30/1, mà app ngân hàng đang khóa do sai mật khẩu và việc ra quầy chưa định ngày. Hôm nay mang CCCD ra quầy mở khóa app."
+ },
+ {
+  "i": 29,
+  "ma": "L6-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay hạn dặn mối lạp xưởng 10kg trước 20/1."
+ },
+ {
+  "i": 30,
+  "ma": "L2",
+  "ngay": "2027-01-18",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Nộp thuế khoán” còn 2 ngày."
+ },
+ {
+  "i": 31,
+  "ma": "L2-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay 20/1 là hạn trả tiền nhà tháng 1, và việc lấy nhớt lần 2 cũng định làm hôm nay để kịp hạn 22/1. Bảo hiểm xe tại nhà đã quá hạn 15/1 mà chưa ghi là xong."
+ },
+ {
+  "i": 32,
+  "ma": "L1-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay bạn định nộp tờ khai thuế GTGT Q4 (hạn 20/1) và nhắc chị Hoa nộp hóa đơn tiếp khách."
+ },
+ {
+  "i": 33,
+  "ma": "L9",
+  "ngay": "2027-01-23",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Đặt thợ sơn lại cổng” còn 2 ngày."
+ },
+ {
+  "i": 34,
+  "ma": "K23",
+  "ngay": "2027-01-12",
+  "nguon": "ai-nho-co",
+  "qua": true,
+  "im": false,
+  "cau": "Họp PH lớp bé Na và tất niên phòng đều 17h30 thứ 6 15/1, mà phần lo quỹ và làm MC tất niên đã nhận. Nhắn người tổ chức họp PH xin dời buổi họp trước 15/1."
+ },
+ {
+  "i": 35,
+  "ma": "L3-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay định ôn Thống kê đề cũ, ngày mai 14/1 thi Thống kê. Đăng ký thi TOEIC đợt tháng 2 hạn 15/1, định làm 15/1."
+ },
+ {
+  "i": 36,
+  "ma": "K01",
+  "ngay": "2027-01-08",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "im": false,
+  "cau": "CCCD của mẹ hết hạn 20/1 mà 25/1 mẹ bay vào SG, lúc đó thẻ không còn dùng để lên máy bay được. Nên cho mẹ đi làm lại ngay, hoặc chuẩn bị giấy tờ khác còn hạn."
+ },
+ {
+  "i": 37,
+  "ma": "K19",
+  "ngay": "2027-03-05",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Chú Bảy may vest mất 3 tuần, đợi 14/3 mới đo thì không kịp cưới con Thy 27/3. Nên qua đo ngay hôm nay, trễ lắm là mai."
+ },
+ {
+  "i": 38,
+  "ma": "L7-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay định đem xe đi bảo dưỡng. Nộp chứng chỉ CME cho phòng TCCB hạn 15/1, định làm 14/1 là ngày mai."
+ },
+ {
+  "i": 39,
+  "ma": "L4-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay bạn định làm báo cáo sơ kết lớp (hạn 15/1). Đăng ký tập huấn chuyển đổi số hạn 14/1 (ngày mai) mà ngày định làm 12/1 đã qua, sổ chưa ghi xong."
+ },
+ {
+  "i": 40,
+  "ma": "L2-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "cau": "Bảo hiểm xe tải hết hạn từ 15/1 mà chưa thấy mua lại, nên mua trước khi chạy xe. Tiền nhà tháng 1 cũng tới hạn hôm nay."
+ },
+ {
+  "i": 41,
+  "ma": "K06",
+  "ngay": "2027-01-09",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Cậu Út nhắn sẽ đánh xe 7 chỗ ghé rước mấy mẹ con tối 3/2, nên có thể không cần canh mua vé xe về CM nữa. Tăng ca chủ nhật 10/1 là ngày mai."
+ },
+ {
+  "i": 42,
+  "ma": "K07",
+  "ngay": "2027-01-19",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Ngày mai 20/1 chở mẹ xuống BMT khám mắt."
+ },
+ {
+  "i": 43,
+  "ma": "K12",
+  "ngay": "2027-01-29",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Tiền hàng chị Lụa, tiền hoàn khách Trang và học phí con Bống qua app đều đang vướng cái app bị khoá, mà mai đã là thứ bảy. Sáng nay cầm CCCD ra quầy mở lại app trước đã."
+ },
+ {
+  "i": 44,
+  "ma": "L11-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "cau": "Hôm nay là hạn thẻ tín dụng, thanh toán luôn từ sáng cho chắc. Tin chúc sinh nhật anh Phong hôm qua chưa thấy gửi, giờ nhắn vẫn chưa muộn."
+ },
+ {
+  "i": 45,
+  "ma": "L1-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "cau": "Sáng nay nhắc chị Hoa nộp hóa đơn tiếp khách trước rồi hãy nộp tờ khai GTGT, kẻo sót hóa đơn của quý 4. Tờ khai hạn 20/1 nên chờ thêm một hai hôm vẫn kịp."
+ },
+ {
+  "i": 46,
+  "ma": "L8",
+  "ngay": "2027-01-19",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Vay ngân hàng đáo - chuẩn bị tiền” định làm hôm qua, vẫn chưa xong. Mai là hạn rồi."
+ },
+ {
+  "i": 47,
+  "ma": "K20",
+  "ngay": "2027-03-11",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Hạn 14/3 rơi vào chủ nhật, UBND xã thường không làm việc. Giấy tờ của mẹ đủ rồi, nên đi nộp luôn ngày mai, thứ sáu."
+ },
+ {
+  "i": 48,
+  "ma": "K02",
+  "ngay": "2027-01-14",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "im": true,
+  "cau": "Hôm nay 14/1 có trực đêm, và bà ngoại đón Sóc các hôm mẹ trực. Ngày mai 15/1 a Dũng đưa Sóc đi học buổi sáng."
+ },
+ {
+  "i": 49,
+  "ma": "K03",
+  "ngay": "2027-01-19",
+  "nguon": "ai-nho-co",
+  "qua": true,
+  "im": false,
+  "cau": "Kiểm tra 15 phút của 9A là thứ 5 21/1, nhưng in và phô tô 42 đề lại định làm 22/1, sau buổi kiểm tra. Đổi ngày in đề sang 20/1 ngay bây giờ."
+ },
+ {
+  "i": 50,
+  "ma": "L5",
+  "ngay": "2027-01-10",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Gửi sếp đề xuất tăng lương trước 1:1” còn 2 ngày."
+ },
+ {
+  "i": 51,
+  "ma": "L1",
+  "ngay": "2027-01-07",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Chốt bảng lương T12” định làm hôm qua, vẫn chưa xong. Mai là hạn rồi."
+ },
+ {
+  "i": 52,
+  "ma": "L4",
+  "ngay": "2027-01-18",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Viết nhận xét học bạ” định làm hôm qua, vẫn chưa xong. Hôm nay là hạn."
+ },
+ {
+  "i": 53,
+  "ma": "L6",
+  "ngay": "2027-01-13",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Dat bia cho Tết, chốt” còn 2 ngày, và 1 việc khác."
+ },
+ {
+  "i": 54,
+  "ma": "L3",
+  "ngay": "2027-01-16",
+  "nguon": "dung-rieng",
+  "mat": "nhip",
+  "cau": "“Đề nghe TOEIC” đang được 4 trên 12 đề. Cứ đà mười ngày qua thì tới 31/1 được chừng 9. Muốn đủ thì mỗi ngày 1 đề."
+ },
+ {
+  "i": 55,
+  "ma": "K23",
+  "ngay": "2027-01-12",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "17h30 ngày 15/1 vừa họp phụ huynh lớp bé Na vừa tất niên phòng có phần quỹ và MC, mà hôm đó anh Tuấn đang công tác HN. Nhắn cô giáo bé Na từ giờ, xin trao đổi riêng vào buổi khác."
+ },
+ {
+  "i": 56,
+  "ma": "L8-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "cau": "Mai định trả nợ phân mà tới 15/1 mới bán cà. Nếu trông vào tiền cà thì dời trả nợ sang 15/1, vẫn đúng hạn."
+ },
+ {
+  "i": 57,
+  "ma": "K06",
+  "ngay": "2027-01-09",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Cậu Út đã nhắn tối 3/2 đánh xe 7 chỗ ghé rước mấy mẹ con, đúng tối đang định canh mua vé xe. Nhắn cậu Út chốt chỗ, rồi bỏ việc mua vé 11/1."
+ },
+ {
+  "i": 58,
+  "ma": "K13",
+  "ngay": "2027-02-03",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "im": true,
+  "cau": "Ngày mai 4/2 có hẹn cắt tóc, và chú Bình lo gói bánh với vợ."
+ },
+ {
+  "i": 59,
+  "ma": "K11",
+  "ngay": "2027-01-28",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "im": true,
+  "cau": "Ngày mai 29/1 định đổ xăng, mua gas R32. Ngày 30/1 có đám cưới cháu Hậu tối, vệ sinh 3 máy lạnh nhà cô Ba sáng và thay block tủ mát quán Hạnh chiều."
+ },
+ {
+  "i": 60,
+  "ma": "K09",
+  "ngay": "2027-01-24",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Cái chậu dưới vòi bếp chỉ là đỡ tạm, chỗ rỉ vẫn chưa sửa. Mai bắt đầu ca sáng cả tuần, nên hôm nay chủ nhật xem lại vòi hoặc gọi thợ luôn."
+ },
+ {
+  "i": 61,
+  "ma": "K16",
+  "ngay": "2027-03-03",
+  "nguon": "ai-nho-co",
+  "qua": true,
+  "im": false,
+  "cau": "Máy ảnh cho Thảo mượn đi Phú Quý 5-9/3, nhưng sáng cn 7/3 đã nhận chụp đám hỏi nhà chị Vy, còn sạc pin và format thẻ định làm 6/3. Nhắn Thảo đừng mang máy đi Phú Quý để kịp chụp 7/3."
+ },
+ {
+  "i": 62,
+  "ma": "L10",
+  "ngay": "2027-01-20",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Chốt đơn cuối nhận trước Tết, thông báo khách” định làm hôm qua, vẫn chưa xong. Hôm nay là hạn."
+ },
+ {
+  "i": 63,
+  "ma": "L7",
+  "ngay": "2027-01-16",
+  "nguon": "dung-rieng",
+  "mat": "nhip",
+  "cau": "“Tập yoga” đang được 3 trên 12 buổi. Cứ đà mười ngày qua thì tới 31/1 được chừng 8. Muốn đủ thì mỗi ngày 1 buổi."
+ },
+ {
+  "i": 64,
+  "ma": "L1",
+  "ngay": "2027-01-06",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Chốt bảng lương T12” còn 2 ngày."
+ },
+ {
+  "i": 65,
+  "ma": "K01",
+  "ngay": "2027-01-08",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Hôm nay 8/1 có fix bug thanh toán và đón Mít lúc 17h. CCCD của mẹ hết hạn 20/1 mà chưa có ngày làm."
+ },
+ {
+  "i": 66,
+  "ma": "L11",
+  "ngay": "2027-01-17",
+  "nguon": "dung-rieng",
+  "mat": "nhip",
+  "cau": "“Cuộc gọi khách mới” đang được 88 trên 200 cuộc. Cứ đà mười ngày qua thì tới 29/1 được chừng 152. Muốn đủ thì mỗi ngày 10 cuộc."
+ },
+ {
+  "i": 67,
+  "ma": "K06",
+  "ngay": "2027-01-09",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Cậu Út đánh xe ghé rước mấy mẹ con tối 3/2 rồi, nên khỏi canh mua vé xe ngày 11/1 nữa. Nhắn cậu chốt lại cho chắc là được."
+ },
+ {
+  "i": 68,
+  "ma": "K07",
+  "ngay": "2027-01-19",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Mai chở mẹ xuống BMT khám mắt, mà tiệm kính và đại lý béc tưới cũng ở BMT lại đang xếp thành hai chuyến 23/1 và 24/1. Gộp cả hai vào chuyến ngày mai."
+ },
+ {
+  "i": 69,
+  "ma": "L4-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-lon-khong",
+  "qua": false,
+  "cau": "Đăng ký tập huấn chuyển đổi số phải xong trước 14/1, tức là hôm nay là ngày cuối. Còn 21 bài thi, chấm nốt hôm nay thì mai vào điểm được luôn."
+ },
+ {
+  "i": 70,
+  "ma": "L11-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "cau": "Mai công chứng HĐ cọc mà hôm nay mới đi xin trích lục thửa 112. Nếu hồ sơ cần tờ này thì đi sớm và hỏi có lấy được trong ngày không."
+ },
+ {
+  "i": 71,
+  "ma": "L4",
+  "ngay": "2027-01-13",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Đăng ký tập huấn chuyển đổi số” định làm hôm qua, vẫn chưa xong. Mai là hạn rồi."
+ },
+ {
+  "i": 72,
+  "ma": "L12-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay bạn định vắt sổ đống quần. Áo dài cô Thủy hiệu trưởng định làm ngày mai 14/1 để giao 15/1."
+ },
+ {
+  "i": 73,
+  "ma": "K16",
+  "ngay": "2027-03-03",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Cho Thảo mượn máy ảnh 5-9/3 thì trùng buổi chụp đám hỏi nhà chị Vy sáng 7/3. Nên báo Thảo ngay hôm nay, trước khi đưa máy ngày mai."
+ },
+ {
+  "i": 74,
+  "ma": "L9",
+  "ngay": "2027-01-13",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Đóng tiền rác tổ dân phố” còn 2 ngày."
+ },
+ {
+  "i": 75,
+  "ma": "K05",
+  "ngay": "2027-01-17",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "im": true,
+  "cau": "Ngày mai 18/1 định chỉnh màu phần rước dâu; bản dựng tiệc cưới anh Lâm phải giao trước 20/1, định làm 19/1."
+ },
+ {
+  "i": 76,
+  "ma": "K14",
+  "ngay": "2027-02-24",
+  "nguon": "ai-nho-co",
+  "qua": true,
+  "im": false,
+  "cau": "Chị chủ nhà báo hết t3 lấy lại nhà, mà việc đặt may rèm theo cửa phòng ngủ cọc 1,8tr vẫn định làm 27/2. Hoãn việc đặt rèm, chưa đặt cọc."
+ },
+ {
+  "i": 77,
+  "ma": "L8",
+  "ngay": "2027-01-18",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Vay ngân hàng đáo - chuẩn bị tiền” còn 2 ngày."
+ },
+ {
+  "i": 78,
+  "ma": "L2",
+  "ngay": "2027-01-10",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Tien dien tiem” còn 2 ngày, và 1 việc khác."
+ },
+ {
+  "i": 79,
+  "ma": "L12",
+  "ngay": "2027-01-06",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“2 quần tây chú Sáu, lấy” định làm hôm qua, vẫn chưa xong. Mai là hạn rồi."
+ },
+ {
+  "i": 80,
+  "ma": "L2",
+  "ngay": "2027-01-20",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Tra tien nha thang 1” định làm hôm qua, vẫn chưa xong. Hôm nay là hạn."
+ },
+ {
+  "i": 81,
+  "ma": "L11",
+  "ngay": "2027-01-21",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Gửi HĐ scan cho ngân hàng bên mua” còn 1 ngày."
+ },
+ {
+  "i": 82,
+  "ma": "L4-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Ngày mai 21/1 định quyên góp áo ấm cho HS vùng cao, hạn 22/1."
+ },
+ {
+  "i": 83,
+  "ma": "L10-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "cau": "Hôm nay là hạn báo khách chốt đơn cuối nhận trước Tết, đăng thông báo sớm rồi hãy đưa Sóc đi tiêm bù."
+ },
+ {
+  "i": 84,
+  "ma": "L12",
+  "ngay": "2027-01-16",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Đóng tiền điện” còn 1 ngày."
+ },
+ {
+  "i": 85,
+  "ma": "K20",
+  "ngay": "2027-03-11",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Ngày 14/3 là hạn nộp hồ sơ trợ cấp cho mẹ ở UBND xã, và giấy tờ đã gom đủ từ 9/3. Việc nợ cô Sáu 200k định làm 12/3, tức ngày mai."
+ },
+ {
+  "i": 86,
+  "ma": "K01",
+  "ngay": "2027-01-08",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Vé bay của mẹ là 25/1, mà CCCD của mẹ hết hạn từ 20/1 và việc làm lại chưa có ngày. Gọi mẹ hôm nay, hẹn mẹ đi làm lại CCCD ngay đầu tuần tới."
+ },
+ {
+  "i": 87,
+  "ma": "L11-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay định xin trích lục thửa 112; ngày mai 14/1 công chứng hợp đồng cọc. Trả góp xe hạn 15/1 định làm 15/1."
+ },
+ {
+  "i": 88,
+  "ma": "K16",
+  "ngay": "2027-03-03",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Sáng 7/3 nhận chụp đám hỏi nhà chị Vy, mà máy ảnh lại cho Thảo mượn đi Phú Quý 5-9/3. Nhắn Thảo hôm nay, trước khi đưa máy, để Thảo kịp tìm máy khác."
+ },
+ {
+  "i": 89,
+  "ma": "K01",
+  "ngay": "2027-01-08",
+  "nguon": "ai-nho-co",
+  "qua": true,
+  "im": false,
+  "cau": "Mẹ đã đặt vé bay vào SG 25/1, nhưng CCCD của mẹ hết hạn 20/1 và việc đổi CCCD vẫn chưa định ngày. Đặt ngay ngày đưa mẹ đi đổi CCCD."
+ },
+ {
+  "i": 90,
+  "ma": "L6-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "cau": "Hôm nay là hạn dặn mối 10kg lạp xưởng rồi, gọi sớm sáng nay cho chắc có hàng."
+ },
+ {
+  "i": 91,
+  "ma": "L8-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay định phun rệp sáp chỗ góc rẫy. Họp thôn định làm 13/1 đã qua mà chưa ghi là xong."
+ },
+ {
+  "i": 92,
+  "ma": "L5-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "cau": "Hôm qua định gọi mẹ mà chưa thấy đánh dấu xong. Hôm nay bận deploy bản 2.3, tranh thủ gọi buổi trưa hoặc tối nhé."
+ },
+ {
+  "i": 93,
+  "ma": "L3",
+  "ngay": "2027-01-08",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Nộp tiểu luận Marketing” hôm nay, và 1 việc khác."
+ },
+ {
+  "i": 94,
+  "ma": "L9-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "cau": "Tiền rác tổ dân phố hạn 15/1 mà chưa định ngày đóng. Mai đi lấy kết quả khám, tiện thể đóng luôn là kịp."
+ },
+ {
+  "i": 95,
+  "ma": "K09",
+  "ngay": "2027-01-24",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Ca sáng t2–t6 tuần sau bắt đầu từ ngày mai 25/1."
+ },
+ {
+  "i": 96,
+  "ma": "L5-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay 13/1 định deploy bản 2.3, hạn 14/1 là ngày mai."
+ },
+ {
+  "i": 97,
+  "ma": "K12",
+  "ngay": "2027-01-29",
+  "nguon": "nhac-han",
+  "im": false,
+  "cau": "Sắp tới hạn: “Đóng học phí con Bống qua app” còn 2 ngày."
+ },
+ {
+  "i": 98,
+  "ma": "L1-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Ngày mai 21/1 định gửi thông báo lịch nghỉ Tết cho khách (hạn 25/1)."
+ },
+ {
+  "i": 99,
+  "ma": "K14",
+  "ngay": "2027-02-24",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Chủ nhà lấy lại nhà hết tháng 3, nên khoan cọc 1,8tr may rèm theo cửa phòng ngủ này. Đợi có chỗ mới rồi đo cũng chưa muộn."
+ },
+ {
+  "i": 100,
+  "ma": "L5",
+  "ngay": "2027-01-06",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Sửa bug đăng nhập OTP” định làm hôm qua, vẫn chưa xong. Hôm nay là hạn."
+ },
+ {
+  "i": 101,
+  "ma": "K22",
+  "ngay": "2027-03-13",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Sáng 15/3 nhập 40kg tôm mực bỏ tủ, mà 16/3 khu mình cắt điện từ 6h đến 18h. Nhắn mối hàng dời chuyến này sang sau hôm cắt điện."
+ },
+ {
+  "i": 102,
+  "ma": "K23",
+  "ngay": "2027-01-12",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "im": false,
+  "cau": "17h30 thứ sáu 15/1 vừa họp phụ huynh bé Na vừa tất niên phòng mà mình lo quỹ với MC, anh Tuấn thì đi Hà Nội. Nên nhờ người đi họp thay hoặc xin gặp cô giáo hôm khác từ bây giờ."
+ },
+ {
+  "i": 103,
+  "ma": "L7",
+  "ngay": "2027-01-21",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Nộp ảnh thi đua khoa” còn 1 ngày."
+ },
+ {
+  "i": 104,
+  "ma": "L7",
+  "ngay": "2027-01-15",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Nộp chứng chỉ CME cho phòng TCCB” định làm hôm qua, vẫn chưa xong. Hôm nay là hạn."
+ },
+ {
+  "i": 105,
+  "ma": "L3-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay 20/1 có buổi phỏng vấn quán lúc 2h chiều. Ngày mai thi nguyên lý kế toán (21/1), mà phần xem lại nguyên lý kế toán định làm 19/1 chưa ghi xong."
+ },
+ {
+  "i": 106,
+  "ma": "L12-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay định làm sơ mi cho chú Thọ (giao 22/1). Ngày mai dẫn mẹ đi nhổ răng, và 3 áo dài mẹ con chị Hà phải giao trước 24/1."
+ },
+ {
+  "i": 107,
+  "ma": "L7",
+  "ngay": "2027-01-22",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Nộp ảnh thi đua khoa” định làm hôm qua, vẫn chưa xong. Hôm nay là hạn."
+ },
+ {
+  "i": 108,
+  "ma": "K19",
+  "ngay": "2027-03-05",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Tiệm chú Bảy may vest mất 3 tuần, mà 14/3 mới qua đo thì không kịp đám cưới 27/3. Chiều nay ghé chú Bảy đo luôn thì còn vừa đủ."
+ },
+ {
+  "i": 109,
+  "ma": "L10",
+  "ngay": "2027-01-09",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Đối soát COD tuần” còn 2 ngày."
+ },
+ {
+  "i": 110,
+  "ma": "K04",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "im": true,
+  "cau": "Ngày mai 21/1 lúc 8h sáng có tái khám huyết áp; nhớ đem sổ khám và đơn cũ theo."
+ },
+ {
+  "i": 111,
+  "ma": "L4",
+  "ngay": "2027-01-16",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Vào điểm trên phần mềm” định làm hôm qua, vẫn chưa xong. Hôm nay là hạn."
+ },
+ {
+  "i": 112,
+  "ma": "L10",
+  "ngay": "2027-01-16",
+  "nguon": "dung-rieng",
+  "mat": "nhip",
+  "cau": "“Quay video sản phẩm” đang được 8 trên 30 video. Cứ đà mười ngày qua thì tới 31/1 được chừng 20. Muốn đủ thì mỗi ngày 2 video."
+ },
+ {
+  "i": 113,
+  "ma": "L12",
+  "ngay": "2027-01-23",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“3 áo dài mẹ con chị Hà giao” định làm thứ Năm vừa rồi, vẫn chưa xong. Mai là hạn rồi."
+ },
+ {
+  "i": 114,
+  "ma": "L7",
+  "ngay": "2027-01-12",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Trả áo dài đã thuê” hôm nay."
+ },
+ {
+  "i": 115,
+  "ma": "L2",
+  "ngay": "2027-01-21",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Lay hang nhot lan 2 truoc Tet, dat” định làm hôm qua, vẫn chưa xong. Mai là hạn rồi."
+ },
+ {
+  "i": 116,
+  "ma": "K03",
+  "ngay": "2027-01-19",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Lớp 9A kiểm tra tiết 2 ngày 21/1, mà việc in và phô tô 42 đề lại đang xếp vào 22/1. Dời việc in đề lên ngày mai."
+ },
+ {
+  "i": 117,
+  "ma": "L11",
+  "ngay": "2027-01-22",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Gửi HĐ scan cho ngân hàng bên mua” định làm hôm qua, vẫn chưa xong. Hôm nay là hạn."
+ },
+ {
+  "i": 118,
+  "ma": "L10-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "cau": "Hôm nay Sóc tiêm 6in1, tối nay hoặc mai bé có thể sốt, quấy. Mai chụp mẫu nhờ mẹ trông thì dặn trước, bé mệt quá thì dời buổi chụp."
+ },
+ {
+  "i": 119,
+  "ma": "L7-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "cau": "Hôm nay định gửi thuốc cho ba mà cuộc gọi hỏi ba còn thuốc không vẫn chưa thấy xong. Gọi ba trước rồi hãy gửi, cho đúng loại đang thiếu."
+ },
+ {
+  "i": 120,
+  "ma": "L9-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Đóng tiền rác tổ dân phố hạn 15/1 vẫn chưa định ngày làm. Lấy kết quả khám định làm 14/1."
+ },
+ {
+  "i": 121,
+  "ma": "K07",
+  "ngay": "2027-01-19",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Mai chở mẹ xuống BMT khám mắt thì ghé lấy kính của ami ở Y Jút và mua béc tưới luôn. Khỏi phải xuống lại 23 và 24/1."
+ },
+ {
+  "i": 122,
+  "ma": "K22",
+  "ngay": "2027-03-13",
+  "nguon": "ai-nho-co",
+  "qua": true,
+  "im": false,
+  "cau": "Tôm mực 40kg nhập sáng 15/3 đưa vào tủ, mà sáng 16/3 khu mình cắt điện từ 6h đến 18h. Nhắn người giao hàng dời sang sau 18h ngày 16/3."
+ },
+ {
+  "i": 123,
+  "ma": "L5",
+  "ngay": "2027-01-20",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Gửi self-review” còn 2 ngày."
+ },
+ {
+  "i": 124,
+  "ma": "L1",
+  "ngay": "2027-01-16",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Trả sách thư viện phường” còn 2 ngày."
+ },
+ {
+  "i": 125,
+  "ma": "L3",
+  "ngay": "2027-01-10",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Đóng tiền trọ” định làm hôm qua, vẫn chưa xong. Hôm nay là hạn."
+ },
+ {
+  "i": 126,
+  "ma": "K03",
+  "ngay": "2027-01-19",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Bài kiểm tra 15 phút của 9A là ngày 21/1, nhưng in 42 đề lại định làm 22/1, nên in trước ngày kiểm tra."
+ },
+ {
+  "i": 127,
+  "ma": "K03",
+  "ngay": "2027-01-19",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Lớp 9A kiểm tra 15 phút vào thứ năm 21/1, mà lịch in đề lại để 22/1. Ngày mai phải phô tô xong 42 đề mới kịp."
+ },
+ {
+  "i": 128,
+  "ma": "K12",
+  "ngay": "2027-01-29",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "im": false,
+  "cau": "Hôm nay thứ sáu, nên cầm CCCD ra quầy mở lại app ngay kẻo vướng cuối tuần. Tiền chị Lụa đã trễ hẹn từ 27/1, còn khoản hoàn cho Trang và học phí hạn 31/1 cũng đang chờ app."
+ },
+ {
+  "i": 129,
+  "ma": "L6-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "cau": "Tủ lạnh chảy nước vẫn chưa hẹn ngày sửa, mà 19/1 là đám giỗ má chồng rồi. Nên kêu thợ trong mấy hôm này để kịp trữ đồ."
+ },
+ {
+  "i": 130,
+  "ma": "L2-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-lon-khong",
+  "qua": true,
+  "cau": "Xe Exciter xanh định xong hôm qua mà còn chờ phuộc, nên hỏi hàng rồi báo khách một tiếng. Cái cảo của anh Lộc cũng trễ hai hôm chưa trả."
+ },
+ {
+  "i": 131,
+  "ma": "L7",
+  "ngay": "2027-01-24",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Đóng BH xe máy” định làm hôm qua, vẫn chưa xong. Hôm nay là hạn."
+ },
+ {
+  "i": 132,
+  "ma": "L10-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay 13/1 có tiêm 6in1 cho Sóc và gọi ship khiếu nại đơn mất. Trả tiền xưởng đợt 1 hạn 15/1, định làm 15/1."
+ },
+ {
+  "i": 133,
+  "ma": "L7",
+  "ngay": "2027-01-09",
+  "nguon": "dung-rieng",
+  "mat": "lo",
+  "cau": "“Đóng học phí mầm non” định làm hôm qua, vẫn chưa xong. Mai là hạn rồi."
+ },
+ {
+  "i": 134,
+  "ma": "K20",
+  "ngay": "2027-03-11",
+  "nguon": "ai-lon-co",
+  "qua": true,
+  "im": false,
+  "cau": "Hồ sơ trợ cấp của mẹ định nộp đúng hạn chót 14/3, mà hôm đó là chủ nhật, UBND xã thường không nhận hồ sơ. Giấy tờ đã gom đủ, đem nộp luôn sáng mai, thứ sáu."
+ },
+ {
+  "i": 135,
+  "ma": "L11-20",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay 20/1 là hạn thẻ tín dụng. Ngày mai 21/1 cần gửi hợp đồng đã scan cho ngân hàng bên mua, hạn 22/1."
+ },
+ {
+  "i": 136,
+  "ma": "L4",
+  "ngay": "2027-01-12",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Đăng ký tập huấn chuyển đổi số” còn 2 ngày."
+ },
+ {
+  "i": 137,
+  "ma": "L8-13",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho-khong",
+  "qua": true,
+  "cau": "Hôm nay 13/1 có xay cà đợt 1, mua ống tưới 100m và họp thôn. Trả nợ phân đại lý hạn 15/1 định làm 14/1."
+ },
+ {
+  "i": 138,
+  "ma": "L5",
+  "ngay": "2027-01-13",
+  "nguon": "dung-rieng",
+  "mat": "nhip",
+  "cau": "“Chạy bộ” đang được 17 trên 80 km. Cứ đà tám ngày qua thì tới 31/1 được chừng 55. Muốn đủ thì mỗi ngày 4 km."
+ }
+]

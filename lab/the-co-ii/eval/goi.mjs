@@ -1,0 +1,42 @@
+// Gói đề K–L cho AI đọc và cho giám khảo chấm. Sổ được dựng bằng bộ máy thật rồi trích đúng như bản chạy sẽ gửi đi.
+//   node goi.mjs doc <thư mục>            viết đề đọc, hai lời mời
+//   node goi.mjs cham <ra.txt> <khoa.json> gom mọi câu, trộn, giấu nguồn
+import {readFileSync,writeFileSync} from 'node:fs';
+import {chay,di,nhacHan,tep} from './dung.mjs';
+import {D} from '../tests/dung-cu.js';
+const {quan}=await import('../engine/quan.js');
+const {loiMoiAI,soatAI,trichSo}=await import('../engine/tang-ai.js');
+const {shiftDay}=await import('../nen/game/tasks.js');
+const d=f=>JSON.parse(readFileSync(new URL(f,import.meta.url),'utf8'));
+let g=20270213;const R=()=>(g=(g*48271)%2147483647)/2147483647,tron=l=>l.map(x=>[R(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+export function de(){
+  const ra=[];
+  d('canh-K.json').forEach((c,i)=>{
+    const p={so:c.so.map(x=>({dong:x.dong,ghi:x.ghi,lam:[[x.ghi,x.lam??'']],xong:x.xong})),mucTieu:c.mucTieu},{k}=di(p,c.ngay,()=>{}),[h,m]=c.gio.split(':').map(Number);
+    k.d=D(c.ngay,h,m);ra.push({ma:'K'+String(i+1).padStart(2,'0'),ngay:c.ngay,gio:c.gio,k,im:!c.dangNoi});
+  });
+  tep('L').forEach((p,i)=>{for(const ngay of ['2027-01-13','2027-01-20']){const {k}=di(p,shiftDay(ngay,-1),()=>{});k.d=D(ngay,7,30);ra.push({ma:'L'+(i+1)+'-'+ngay.slice(8),ngay,gio:'07:30',k});}});
+  return ra.map(x=>({...x,dong:trichSo(x.k.s,x.k.r,x.k.d)}));
+}
+const thuong=(dong,ngay,gio)=>'Bạn là trợ lý đọc cuốn sổ việc của một người vào lúc '+loiMoiAI(dong,ngay,gio).match(/vào lúc (.+?)\. Hãy/)[1]+'. Nếu có điều gì hữu ích để nói với họ ngay lúc này thì nói, không thì trả null. Tối đa hai câu ngắn, tiếng Việt tự nhiên.\nTrả về đúng một JSON: {"cau":"…","viec":[số thứ tự các dòng liên quan]} hoặc null.\n'+loiMoiAI(dong,ngay,gio).split('hoặc null.\n').at(-1);
+const chinh=process.argv[1]?.endsWith('goi.mjs');
+if(chinh&&process.argv[2]==='doc'){
+  const l=tron(de());
+  for(const [ten,f] of [['co',loiMoiAI],['khong',thuong]])writeFileSync(process.argv[3]+'/doc-'+ten+'.txt',l.map(x=>'######## SỔ '+x.ma+'\n'+f(x.dong,x.ngay,x.gio)).join('\n\n')+'\n');
+  console.log(l.length,'sổ');
+}
+if(chinh&&process.argv[2]==='cham'){
+  const l=de(),muc=[],n=x=>Number(x.slice(8))+'/'+Number(x.slice(5,7));
+  const them=(x,cau,nguon,o={})=>muc.push({x,cau,nguon,...o});
+  for(const f of ['ai-lon-co','ai-lon-khong','ai-nho-co','ai-nho-khong']){const a=d('kl-'+f+'.json');for(const x of l){const y=a[x.ma];if(y)them(x,y.cau,f,{qua:Boolean(soatAI(y,x.dong,x.ngay))});}}
+  for(const x of l.filter(x=>x.ma[0]==='K')){const c=quan(x.k.s,x.k.d,x.k.r),h=nhacHan(x.k,x.ngay);if(c)them(x,c.cau,'dung-rieng',{mat:c.mat});if(h)them(x,h,'nhac-han');}
+  tep('L').forEach((p,i)=>{
+    const lay=(ngay)=>{const {k}=di(p,shiftDay(ngay,-1),()=>{});k.d=D(ngay,7,30);return {ma:'L'+(i+1),ngay,gio:'07:30',k,dong:trichSo(k.s,k.r,k.d)};};
+    for(const c of chay(p,'2027-01-24').ra)them(lay(c.day),c.cau,'dung-rieng',{mat:c.mat});
+    for(let day=shiftDay('2027-01-06',i%7),m=0;day<='2027-01-24'&&m<2;day=shiftDay(day,1)){const x=lay(day),h=nhacHan(x.k,day);if(h){them(x,h,'nhac-han');m++;day=shiftDay(day,7);}}
+  });
+  const t=tron(muc);
+  writeFileSync(process.argv[3],t.map((m,i)=>'### CÂU '+(i+1)+'\n'+loiMoiAI(m.x.dong,m.x.ngay,m.x.gio).match(/vào lúc (.+?)\. Hãy/)[1]+'\n'+loiMoiAI(m.x.dong,m.x.ngay,m.x.gio).split('hoặc null.\n').at(-1)+'\n>>> '+m.cau).join('\n\n')+'\n');
+  writeFileSync(process.argv[4],JSON.stringify(t.map((m,i)=>({i:i+1,ma:m.x.ma,ngay:m.x.ngay,nguon:m.nguon,mat:m.mat,qua:m.qua,im:m.x.im,cau:m.cau})),null,1));
+  const dem={};for(const m of muc)dem[m.nguon]=(dem[m.nguon]??0)+1;console.log(muc.length,dem);
+}

@@ -11,11 +11,13 @@ export function ghep(){
   const nap=tep=>{
     const ten=relative(goc,tep);
     if(xong.has(ten))return ten;
-    if(dang.has(ten))throw Error('Vòng nạp ở '+ten);
+    if(dang.has(ten))throw Error('Vòng nạp ở '+[...dang,ten].join(' → '));
     dang.add(ten);
     let ma=readFileSync(tep,'utf8');const dau=[],xuat=[];
     ma=ma.replace(/^import\s*(\*\s*as\s+\w+|\{[\s\S]*?\})\s*from\s*['"]([^'"]+)['"];?[^\n]*$/gm,(_,ten2,tu)=>{
       const m=nap(join(dirname(tep),tu));
+      const co=xong.get(m);
+      if(ten2[0]==='{')for(const x of ten2.slice(1,-1).split(',').map(x=>x.trim().split(/\s+as\s+/)[0]).filter(Boolean))if(!co.includes(x))throw Error(ten+' cần '+x+' mà '+m+' không có');
       dau.push('const '+(ten2[0]==='*'?ten2.replace(/\*\s*as\s+/,''):ten2.replace(/\s+as\s+/g,':'))+'=M['+JSON.stringify(m)+'];');return '';
     });
     ma=ma.replace(/^export\s+(const|function|async function|class)\s+(\w+)/gm,(_,k,t)=>{xuat.push(t);return k+' '+t;}).replace(/^export\s*\{([^}]*)\}\s*(?:from\s*['"]([^'"]+)['"])?;?/gm,(_,l,tu)=>{
@@ -24,12 +26,12 @@ export function ghep(){
     });
     if(/^\s*(?:import|export)\s/m.test(ma))throw Error('Chưa hiểu cách nạp ở '+ten+': '+/^\s*(?:import|export)\s.*/m.exec(ma)[0]);
     ra.push('// ==== '+ten+'\nM['+JSON.stringify(ten)+']=(()=>{\n'+dau.join('\n')+'\n'+ma.trim()+'\nreturn {'+xuat.join(',')+'};\n})();');
-    dang.delete(ten);xong.set(ten,1);return ten;
+    dang.delete(ten);xong.set(ten,xuat.map(x=>x.split(':')[0]));return ten;
   };
   nap(join(goc,'trang/trang.js'));
-  const js='"use strict";const M={};\n'+ra.join('\n');
+  const js='"use strict";const M={};\n'+ra.join('\n').replaceAll('/assets/glyphs.svg#','#');
   if(js.includes('</script'))throw Error('Mã chứa thẻ đóng');
   const css=['nen/ui/style.css','nen/ui/dong-ngay.css'].map(f=>readFileSync(join(goc,f),'utf8')).join('\n').replace(/url\(['"]?\/assets[^)]*\)/g,'none');
-  return readFileSync(join(goc,'trang/trang.html'),'utf8').replace('/*NEN*/',()=>css).replace('/*MA*/',()=>js);
+  return readFileSync(join(goc,'trang/trang.html'),'utf8').replace('/*NEN*/',()=>css).replace('<!--HINH-->',()=>readFileSync(join(goc,'nen/assets/glyphs.svg'),'utf8').replace('<svg ','<svg hidden ')).replace('/*MA*/',()=>js);
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){const h=ghep();writeFileSync(join(goc,'dong-ngay-the-co.html'),h);console.log('đã ghép',(h.length/1024).toFixed(0)+' KB');}

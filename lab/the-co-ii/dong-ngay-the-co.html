@@ -268,7 +268,7 @@ form[data-form="day-edit"] textarea{width:100%;margin-top:.35rem;min-height:4.2r
 body{font-size:16px}
 .khung{max-width:760px;margin:auto;padding:0 16px 64px}
 .gio{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
-.gio h1{font-size:1.35rem;margin:0;flex:1 1 200px;color:var(--gold)}
+.gio h1{font-size:1.35rem;margin:0;flex:1 1 110px;color:var(--gold)}
 .gio h1 small{display:block;font:.86rem system-ui,sans-serif;margin-top:2px}
 .gio button{padding:.4rem .8rem}
 .co{margin:10px 0 18px;padding:0 0 0 2px}
@@ -286,9 +286,209 @@ body{font-size:16px}
 .chan{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
 .chan summary{color:var(--muted);min-height:44px;display:flex;align-items:center;cursor:pointer}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.khung .glyph{width:1.15em;height:1.15em;vertical-align:-.2em}
+.day-add{display:flex;gap:8px;flex-wrap:nowrap}.day-add button{flex:none}
+.dich{list-style:none;margin:0;padding:0}.dich li{padding:12px 0;border-top:1px solid var(--line)}
+.dich form{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:8px}
+.dich label{display:grid;gap:4px;font-size:.86rem;color:var(--muted)}
+.dich input{min-height:44px;padding:.4rem .6rem;border:1px solid #6f6447;border-radius:5px;background:#0d1a1b;color:var(--text);width:9.5em}
+.dich .dai{width:15em}
 label.nut{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .9rem;border:1px solid #43584a;border-radius:5px;background:#1b2b24;cursor:pointer}
 label.nut:focus-within{outline:2px solid var(--gold);outline-offset:3px}
-</style></head><body><div class="khung" id="khung"></div>
+</style></head><body><svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="crest" viewBox="0 0 24 24">
+    <path fill="#365b53" stroke="currentColor" stroke-width="1.35" d="m12 1.9 3 3.3 3.7.9.9 3.6 2.5 2.3-2.5 2.4-.9 3.6-3.7.9-3 3.2-3-3.2-3.7-.9-.9-3.6L1.9 12l2.5-2.3.9-3.6 3.7-.9z"/>
+    <path fill="#ead093" d="m12 5.5 2 4.7 3.7 1.8-3.7 1.8-2 4.7-2-4.7L6.3 12l3.7-1.8z"/>
+    <path fill="#294941" d="m12 9.6 1.3 2.4-1.3 2.4-1.3-2.4z"/>
+  </symbol>
+  <symbol id="portrait" viewBox="0 0 24 24">
+    <path fill="#263f3c" stroke="currentColor" stroke-width="1.5" d="m12 2 8.5 4v9.3c0 2.9-4.9 5.3-8.5 6.6-3.6-1.3-8.5-3.7-8.5-6.6V6z"/>
+    <path fill="#e5c994" d="M11 6.1c-.8-2.3 3.2-2.4 2.7 0 1.8.7 2.3 2.5 1.5 4.7-.5 1.4-1.6 2.7-2.9 2.7-1.9 0-3.3-2.3-3.3-4.4 0-1.6.8-2.5 2-3z"/>
+    <path fill="#98c4b1" d="m9.2 13.5 2.9 2.9 2.8-2.9c1.6.5 3 1.7 3.5 3.2a21 21 0 0 1-6.4 3.1 24 24 0 0 1-6.1-3.1c.5-1.5 1.6-2.6 3.3-3.2z"/>
+  </symbol>
+  <symbol id="home" viewBox="0 0 24 24">
+    <path fill="#709e89" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" d="M2 9.6c3.8 1 7.6-2.7 10-6.2 2.4 3.5 6.1 7.2 10 6.2-1.2 2.1-4.8 2.7-10 2.1-5.2.6-8.8 0-10-2.1z"/>
+    <path fill="currentColor" d="M4.4 13.2h15.2l-.9 1.7H18v4.4h1.7l1 1.7H3.3l1-1.7H6v-4.4h-.7zm3.4 1.7v4.4h2.7v-4.4zm5.7 0v4.4h2.7v-4.4z"/>
+    <circle fill="#eed293" cx="12" cy="2.6" r="1.2"/>
+  </symbol>
+  <symbol id="tasks" viewBox="0 0 24 24">
+    <path fill="#314c45" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" d="M6 3.8h12l-.5 11.6h2.6v2.4c0 1.7-.9 2.8-2.6 2.8H5.8c1.4-.8 1.9-1.9 1.9-3.4L8.1 7H4.2V5.5c0-1 .6-1.7 1.8-1.7z"/>
+    <path fill="#f0d199" d="M9.7 8.5h5.7v1.4H9.7zm-.2 3.4h4.3v1.4H9.5z"/>
+    <path fill="none" stroke="#96baa6" stroke-width="1.35" stroke-linecap="round" d="M9.5 17.2H16"/>
+  </symbol>
+  <symbol id="bag" viewBox="0 0 24 24">
+    <path fill="#496b58" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" d="m8 3.2 4 1.5 4-1.5 1.1 1.2-2.8 4.3c3.8 2.2 5.6 5.1 5.6 8.2 0 2.6-2.7 4.2-7.9 4.2s-7.9-1.6-7.9-4.2c0-3.1 1.8-6 5.6-8.2L7 4.4z"/>
+    <path fill="#ead29c" d="m12 11.7 3.5 3.2-3.5 3.3-3.5-3.3z"/>
+    <path fill="#3f6256" d="m12 13.6 1.3 1.3-1.3 1.3-1.3-1.3z"/>
+    <path fill="none" stroke="#e0bf84" stroke-linecap="round" stroke-width="1.4" d="m8.3 8.3 7.5.4 2.2 2.1"/>
+  </symbol>
+  <symbol id="map" viewBox="0 0 24 24">
+    <path fill="#466b60" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" d="m2.5 5 6.3-2.1 6.4 2.1 6.3-2.1V19l-6.3 2.1L8.8 19l-6.3 2.1z"/>
+    <path fill="none" stroke="#a4c5b2" stroke-width="1.1" d="M8.8 3.6v14.8m6.4-12.7v14.7"/>
+    <path fill="none" stroke="#eed094" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m5.3 15.4 4.9-6.8 2.7 4 4.8-4.8"/>
+    <circle fill="#f4dfa8" cx="18.1" cy="7.5" r="1.5"/>
+  </symbol>
+  <symbol id="focus" viewBox="0 0 24 24">
+    <path fill="#84b9a0" d="M12 2.8c-3.5 4.4-4.2 7.3 0 11.4 4.2-4.1 3.5-7 0-11.4z"/>
+    <path fill="#446d5f" stroke="currentColor" stroke-linejoin="round" stroke-width="1.45" d="M2.5 9c4.3.1 7.7 2.2 9.5 7.4 1.8-5.2 5.2-7.3 9.5-7.4-.4 5.3-3.4 9.6-9.5 9.8C5.9 18.6 2.9 14.3 2.5 9z"/>
+    <path fill="none" stroke="#dcbf87" stroke-linecap="round" stroke-width="1.5" d="M7.1 21h9.8"/>
+  </symbol>
+  <symbol id="log" viewBox="0 0 24 24">
+    <path fill="#36594f" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" d="M3.5 5.2h7.6l1.6 1.3 1.6-1.3h4v2l-6.6 8.6-.9 2.8 3.2-1.2 4.3-4.9v7h-4.4l-1.4 1-1.4-1H3.5z"/>
+    <path fill="none" stroke="#a4bdab" stroke-width="1.2" stroke-linecap="round" d="M6.4 9.1h3.2M6.4 12h2"/>
+    <path fill="#eac588" d="m12 16.2 1.1-2.8L20.4 3c1-1.4 2.5-.2 1.7 1l-7.8 10.7z"/>
+  </symbol>
+  <symbol id="settings" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><path d="M3 5.2h18M3 12h18M3 18.8h18"/></g>
+    <g fill="#80a991" stroke="#efd198" stroke-width="1.3">
+      <path d="m7.5 2.7 2.5 2.5-2.5 2.5L5 5.2zM16 9.5l2.5 2.5-2.5 2.5-2.5-2.5zM9 16.3l2.5 2.5L9 21.3l-2.5-2.5z"/>
+    </g>
+  </symbol>
+  <symbol id="pin" viewBox="0 0 24 24">
+    <path fill="#3f685a" stroke="currentColor" stroke-width="1.5" d="m12 2.2 7.4 4.4v6.5L12 21.8l-7.4-8.7V6.6z"/>
+    <path fill="#efd397" d="m12 5.7 4.4 4.5-4.4 5-4.4-5z"/>
+    <circle fill="#36574d" cx="12" cy="10.3" r="1.6"/>
+  </symbol>
+  <symbol id="check" viewBox="0 0 24 24">
+    <path fill="none" stroke="#92bda7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="m17.5 5.7-5.4-3.4-8.2 5.1v8.7l8.2 5.4 8-5.4v-4"/>
+    <path fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" d="m7.9 11.6 3.3 3.5 9-9"/>
+  </symbol>
+  <symbol id="lock" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.7" d="M7.8 10V7a4.2 4.2 0 1 1 8.4 0v3"/>
+    <path fill="#48695e" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M5.1 10h13.8v8l-6.9 3-6.9-3z"/>
+    <path fill="#ebd09a" d="m12 12.3 2 2-1.3 1.4v1.8h-1.4v-1.8L10 14.3z"/>
+  </symbol>
+  <symbol id="sun" viewBox="0 0 24 24">
+    <circle fill="#f0cc86" cx="12" cy="12" r="4.35"/>
+    <path fill="currentColor" d="m12 1 1.3 5.1h-2.6zm0 22-1.3-5.1h2.6zM1 12l5.1-1.3v2.6zm22 0-5.1 1.3v-2.6z"/>
+    <path fill="none" stroke="#a5bfaa" stroke-width="1.45" stroke-linecap="round" d="m4.7 4.7 2.1 2.1m10.4 10.4 2.1 2.1M4.7 19.3l2.1-2.1M17.2 6.8l2.1-2.1"/>
+  </symbol>
+  <symbol id="moon" viewBox="0 0 24 24">
+    <path fill="#a0c5bf" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" d="M14.9 3.1C7 6.6 8.3 16.3 17.3 17.7A8.7 8.7 0 1 1 14.9 3.1z"/>
+    <path fill="#f2d494" d="m18.3 3.6.9 2.7 2.5.9-2.5.9-.9 2.7-.9-2.7-2.5-.9 2.5-.9z"/>
+  </symbol>
+  <symbol id="dawn" viewBox="0 0 24 24">
+    <path fill="#f3ce87" d="M7.3 15.4a4.7 4.7 0 0 1 9.4 0z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" d="M12 2.6v4.9M9.7 5 12 2.6 14.3 5M4.8 8.6l2 1.8m12.4-1.8-2 1.8"/>
+    <path fill="none" stroke="#98bca9" stroke-width="1.7" stroke-linecap="round" d="M2.4 16.2h19.2M5.6 19.8h12.8"/>
+  </symbol>
+  <symbol id="dusk" viewBox="0 0 24 24">
+    <path fill="#e7a86c" d="M6.5 15.4a5.5 5.5 0 0 1 11 0z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" d="M12 2.3v5M9.7 5 12 7.3 14.3 5M4.3 9.7l1.8 1.2m13.6-1.2-1.8 1.2"/>
+    <path fill="none" stroke="#a8b8a2" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="m2.3 17 3.3-.8 3.2.8 3.2-.8 3.2.8 3.2-.8 3.3.8m-15 3h10.2"/>
+  </symbol>
+  <symbol id="clear" viewBox="0 0 24 24">
+    <circle fill="#ebcb85" cx="9.1" cy="8.9" r="3.6"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M9.1 2.1v1.6M2.2 8.9h1.6m.6-4.7 1.2 1.2m8.1-.9-1.2 1.2"/>
+    <path fill="none" stroke="#abd0bc" stroke-width="1.65" stroke-linecap="round" d="M3 15.2h13.4c3.7 0 5.8-4.3 2.5-5.1-1.2-.3-2.3.4-2.5 1.5M7.6 18.8h9.2"/>
+  </symbol>
+  <symbol id="cloudy" viewBox="0 0 24 24">
+    <path fill="#8dabaa" d="M2.1 12.4c-1.6-3.2.7-5.8 3.6-5.5C7.3 2.7 13 3.1 14.7 7c-5.2-.8-7.3 1.8-8.2 4-2.1 0-3.1.5-4.4 1.4z"/>
+    <path fill="#526e69" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" d="M7 18.5c-4.5 0-4.5-6-.2-6.1h1.3c1.4-5.8 9.5-5.7 10.4.2 4.5.2 4.2 5.9.3 5.9z"/>
+  </symbol>
+  <symbol id="drizzle" viewBox="0 0 24 24">
+    <path fill="#537575" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" d="M6.4 14.6c-4.9 0-5-6.1-.3-6.5h1.3c1.3-5.7 9.7-5.6 10.6.1 4.3.2 4.7 6.4.3 6.4z"/>
+    <path fill="none" stroke="#a8d3cd" stroke-linecap="round" stroke-width="1.8" d="m8.8 17.6-1 1.8m6.4-2.3-1.2 2.2m5.1-1.6-.6 1.1"/>
+  </symbol>
+  <symbol id="rain" viewBox="0 0 24 24">
+    <path fill="#4d6669" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" d="M6.1 13c-4.7 0-4.7-6-.1-6.2h1c1.8-5.8 10-5.6 11.1.4 4.7.3 4.2 5.8.3 5.8z"/>
+    <path fill="none" stroke="#a4d2ce" stroke-width="1.8" stroke-linecap="round" d="m7.3 15.6-2.6 4.8m8.4-5.4-3.4 6.1m9.1-5.5-2.7 4.8"/>
+  </symbol>
+  <symbol id="fog" viewBox="0 0 24 24">
+    <path fill="#72948c" d="M3 11.5C1 8.4 3.5 5.7 6.8 6.6c2.6-5.7 9.4-5.1 11.1.4 2.9.2 4 .9 4 3.4-6-1.1-9.8 1.4-13 1.1-2.6-.1-4.4-.3-5.9 0z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" d="M2.5 14.6c4.3-1.6 6.3.9 10-.2 3.7-1.1 5.4-1.3 8.8-.5M5.3 18.3c3.2.2 4.7 1.3 8.3.1 2.2-.7 3.4-.9 5.7-.8"/>
+  </symbol>
+  <symbol id="zoom-in" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"><circle cx="10" cy="10" r="5.6"/><path d="m14.2 14.2 5.4 5.4M7.5 10h5m-2.5-2.5v5"/></g></symbol>
+  <symbol id="zoom-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"><circle cx="10" cy="10" r="5.6"/><path d="m14.2 14.2 5.4 5.4M7.5 10h5"/></g></symbol>
+  <symbol id="camera-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="10" r="2.2"/><path d="M8 16q4-5 8 0"/></g></symbol>
+  <symbol id="scenic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6h17v12h-17zM4 16l5-5 4 4 2-2 5 4"/><circle cx="15.7" cy="9.3" r="1.15"/></g></symbol>
+  <symbol id="slot-weapon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 19 9-9m-6 0 6 6m1-3 5-9-9 5m-6 8-2 2 2 2 2-2"/></g></symbol>
+  <symbol id="slot-armor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-5 2-2 5 4 2v7h12v-7l4-2-2-5-5-2q0 4-3 4T9 4Zm-3 9 4-4m8 4-4-4m-8 6h12"/></g></symbol>
+  <symbol id="slot-boots" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M8 3h9v10l3 2c2 1 2 4-1 5H4c-2 0-2-3 0-4l4-3Zm0 4h9m-9 3h6M4 17h15"/></symbol>
+  <symbol id="dao-guide" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M5 19c1-3 4-2 6-4 3-3-3-5-1-8 1-2 4-1 4 1m-6 13c4 0 9-4 9-8 0-3-2-4-2-6m4 3c2-4 0-7-3-7M3 20l2-1m7 3 2-1"/></symbol>
+  <symbol id="dao-verdant" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M5 21c3-1 6-6 8-11m-1 3C6 15 3 11 3 6c5 0 8 3 9 7Zm2-2c0-6 4-8 7-9 1 5-1 9-7 9Zm-4 8c3-5 6-4 10-4-2 4-5 6-10 4Z"/></symbol>
+  <symbol id="dao-iron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="m12 2 8 4v8c-1 4-5 6-8 8-3-2-7-4-8-8V6Zm0 4 4 2-4 3-3-2-1 4 4 4 4-4m-4-2v6"/></symbol>
+  <symbol id="material-fang" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M7 4c3-3 9-3 11 2 2 7-4 13-11 16 4-7 4-10 1-12-3-2-3-4-1-6Z"/></symbol>
+  <symbol id="material-wood" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="m11 2 7 4 3 8-7 8-9-3-2-7Zm0 0-2 10 5 10m-5-10 9-6m-9 6 12 2"/></symbol>
+  <symbol id="slot-hair" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 19 12-12m-7 9 10-6M16 7l2-4 3 2-2 5m-3-3 3 3M5 16l2 2"/></g></symbol>
+  <symbol id="slot-shoes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h7v8l3 3 3 1v3H4v-4l3-3V4Zm0 4h7m-9 8h12"/></g></symbol>
+  <symbol id="slot-ring" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14.5" r="5.2"/><path d="m8 7 2-3h4l2 3-4 3-4-3Z"/></g></symbol>
+  <symbol id="slot-neck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5q0 10 7 11 7-1 7-11m-7 10 3 3-3 3-3-3 3-3Z"/></g></symbol>
+  <symbol id="slot-charm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3m-5 4 5-4 5 4v6l-5 4-5-4V9Zm5 10v3m-2-10 2-2 2 2-2 3-2-3Z"/></g></symbol>
+  <symbol id="martial-leaf" viewBox="0 0 24 24"><path d="M3 19C7 9 13 5 21 4c0 10-5 15-14 15M4 21l12-12M7 14l1 5m4-9 1 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="martial-strike" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 13 16.5 3.5l4-1-1.1 4L9 16m-5.5-4.5 7 7m-7 3 4-5M12.5 19l6-5M15 21l5-4"/>
+    </g>
+  </symbol>
+  <symbol id="martial-flash" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 18 18.4 4.6l3-1.5-1.2 3.3L6.7 20M3.5 16l4.5 4.5M17 3l.7 2.6L20 7" stroke-width="1.45"/>
+      <path d="M2 9h5m-2.5-2.5v5M14.5 17h6m-3-3v6" stroke-width="1.15"/>
+    </g>
+  </symbol>
+  <symbol id="martial-frost" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2v20M3.4 7l17.2 10M3.4 17 20.6 7M9.5 4.5 12 7l2.5-2.5m-5 15L12 17l2.5 2.5M4 10.5l3.4-1-.9-3.4m11 11.8-.9-3.4 3.4-1M6.5 18 7.4 14.5l-3.4-1m16-3-3.4-1 .9-3.5"/>
+    </g>
+  </symbol>
+  <symbol id="martial-thunder" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 9-13h-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="martial-gale" viewBox="0 0 24 24">
+    <path d="M2 18C7 19 15 14 22 4 20 13 14 19 8 21Z" fill="#649785" stroke="currentColor" stroke-width="1.1"/>
+    <path d="M4 15C9 14 15 10 19 5M7 10l7-4" fill="none" stroke="#bce6cf" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M3 19c6-1 12-5 16-10" fill="none" stroke="#ffe2a4" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="martial-ward" viewBox="0 0 24 24">
+    <path d="m12 2 8 4v6.4c0 4.3-2.6 7.1-8 9.6-5.4-2.5-8-5.3-8-9.6V6Z" fill="#406c61" stroke="currentColor" stroke-width="1.45"/>
+    <path d="M12 6c1 3 2.2 4.5 5 6-2.8 1.5-4 3-5 6-1-3-2.2-4.5-5-6 2.8-1.5 4-3 5-6Z" fill="#b6e2c8" stroke="#e8cf95" stroke-width=".8"/>
+  </symbol>
+  <symbol id="martial-dash" viewBox="0 0 24 24">
+    <path d="m10 4 9 8-9 8 4-8z" fill="#649585" stroke="currentColor" stroke-width="1.35"/>
+    <path d="M2 7h8m-7 5h8m-9 5h8m7-10 5 5-5 5" fill="none" stroke="#b9dcbe" stroke-width="1.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="martial-lock" viewBox="0 0 24 24">
+    <path d="M8 10V7a4 4 0 0 1 8 0v3m3 0v10H5V10Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M12 13v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="path-sword" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 15 17 4l4-1-1 4L9 18m-5-5 7 7m-7 0 3-3M4 10l5-6m5 15 5-4"/>
+      <path d="m11 13 7-7M2 17l1 1m4 3 1 1" opacity=".55"/>
+    </g>
+  </symbol>
+  <symbol id="path-spell" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2 4 6v12l8 4 8-4V6z"/>
+      <path d="m13 5-5 8h4l-1 6 5-8h-4zM3 9h3M3 15h3m12-6h3m-3 6h3"/>
+    </g>
+  </symbol>
+  <symbol id="path-body" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3c3 2 5 3 8 3v7c0 4-4 7-8 9-4-2-8-5-8-9V6c3 0 5-1 8-3Z"/>
+      <path d="m7 11 5 4 5-4m-8-2 3 2 3-2m-3 6v4"/>
+      <path d="M2 8v4m20-4v4" opacity=".55"/>
+    </g>
+  </symbol>
+  <symbol id="book" viewBox="0 0 24 24">
+    <path fill="#2b4740" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" d="M3 5.2c3.2-.9 6.2-.6 9 1.3 2.8-1.9 5.8-2.2 9-1.3v13.6c-3.2-.9-6.2-.6-9 1.3-2.8-1.9-5.8-2.2-9-1.3z"/>
+    <path fill="none" stroke="#ead093" stroke-width="1.2" d="M12 6.6v13.1M5.6 8.6c1.6-.2 3.1 0 4.4.7M5.6 11.4c1.6-.2 3.1 0 4.4.7M14 9.3c1.3-.7 2.8-.9 4.4-.7M14 12.1c1.3-.7 2.8-.9 4.4-.7"/>
+  </symbol>
+  <symbol id="scroll" viewBox="0 0 24 24">
+    <rect x="5" y="3.5" width="14" height="17" rx="1.6" fill="#3a5a4c" stroke="currentColor" stroke-width="1.35"/>
+    <path fill="none" stroke="#ead093" stroke-width="1.2" d="M8.5 7v10M12 7v10M15.5 7v10"/>
+    <rect x="3.5" y="2.2" width="17" height="2.4" rx="1.2" fill="#ead093"/>
+    <rect x="3.5" y="19.4" width="17" height="2.4" rx="1.2" fill="#ead093"/>
+  </symbol>
+  <symbol id="lantern" viewBox="0 0 24 24">
+    <path fill="#4b4840" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" d="M4 8.2c2.6-.4 4.4-1.6 5.3-3.4h5.4c.9 1.8 2.7 3 5.3 3.4z"/>
+    <rect x="7" y="8.2" width="10" height="6.6" fill="#6e6a5e" stroke="currentColor" stroke-width="1.2"/>
+    <rect x="9.6" y="9.8" width="4.8" height="3.6" fill="#ffd27a"/>
+    <path fill="#6e6a5e" stroke="currentColor" stroke-width="1.2" d="M10.4 14.8h3.2v4.6h-3.2zM6.5 19.4h11l.8 1.8H5.7z"/>
+    <circle cx="12" cy="3.4" r="1.3" fill="#ead093"/>
+  </symbol>
+</svg>
+<div class="khung" id="khung"></div>
 <script>
 "use strict";const M={};
 // ==== nen/game/sword-content.js
@@ -5684,6 +5884,624 @@ function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
 }
 return {fresh,apply};
 })();
+// ==== nen/game/focus-save.js
+M["nen/game/focus-save.js"]=(()=>{
+const {safeId,smallText,validDay}=M["nen/game/tasks.js"];
+const {learnedMethod}=M["nen/game/dao-state.js"];
+const object=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
+const int=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
+const timestamp=n=>int(n,1,8640000000000000);
+const mode=value=>['pomodoro','continuous'].includes(value);
+
+function validateFocus(s,check){
+  const t=s.timer,p=s.focusPlan;
+  check(p===undefined||(object(p)&&mode(p.mode)&&int(p.rest,1,30)));
+  if(t===null)return;
+  check(object(t)&&safeId(t.id)&&['focus','rest'].includes(t.phase)&&timestamp(t.end)&&int(t.duration,1,t.phase==='focus'?120:30));
+  check(t.method===undefined||(t.phase==='focus'&&t.status!==undefined&&learnedMethod(s,t.method)));
+  if(t.status===undefined)return; // Timer saved by 0.2.7. It migrates to a review, never to a grant.
+  const limit=(t.phase==='focus'&&t.mode==='continuous'?120:t.duration)*60000;
+  check(mode(t.mode)&&['running','paused','review'].includes(t.status)&&timestamp(t.at)&&int(t.elapsed,0,limit)&&
+    int(t.uncertain,0,limit-t.elapsed)&&
+    (t.status==='running'?safeId(t.owner)&&t.end===t.at+limit-t.elapsed:t.owner==='')&&
+    (t.status==='review'?t.phase==='focus'&&timestamp(t.finished):t.finished===undefined&&t.uncertain===0)&&
+    (t.linked===null||t.phase==='focus'&&object(t.linked)&&safeId(t.linked.id)&&smallText(t.linked.title,100)&&
+      validDay(t.linked.day)&&(t.linked.cycle==='all'||validDay(t.linked.cycle))&&typeof t.linked.minutes==='boolean'));
+}
+function validFocusGrant(g){
+  if(g.taskDay!==undefined&&(!validDay(g.taskDay)||!safeId(g.task)))return false;
+  if(g.seconds===undefined)return g.minutes===undefined||int(g.minutes,1,120);
+  return int(g.seconds,1,7200)&&g.minutes===Math.floor(g.seconds/60)&&
+    int(g.freeMinutes,0,g.minutes)&&g.applied===g.minutes-g.freeMinutes&&int(g.extra,0,g.minutes)&&mode(g.mode)&&
+    int(g.linkedXp,0,750)&&int(g.linkedSpirit,0,135)&&int(g.linkedStone,0,130)&&g.stone===0&&
+    (g.task===undefined?g.applied===0:safeId(g.task)&&smallText(g.taskTitle,100)&&typeof g.timeTask==='boolean');
+}
+return {validateFocus,validFocusGrant};
+})();
+// ==== nen/game/journey-save.js
+M["nen/game/journey-save.js"]=(()=>{
+const {fields}=M["nen/game/content.js"];
+const {validateWork}=M["nen/game/journey-work.js"];
+const {milestoneKey,milestonesOf}=M["nen/game/journey.js"];
+const {canPlanLink,cycle,dayDate,daysBetween,mondayOf,progressOf,recurring,safeId,smallText,taskInput,validDay}=M["nen/game/tasks.js"];
+const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+const integer=(value,min,max)=>Number.isSafeInteger(value)&&value>=min&&value<=max;
+
+function upgradeJourney(s,check){
+  check(Array.isArray(s.tasks)&&record(s.grants));
+  const first=new Map();
+  for(const [id,grant] of Object.entries(s.grants)){
+    const task=id.split(':')[0];
+    if(grant?.type==='task'&&validDay(grant.day)&&(!first.has(task)||first.get(task)>grant.day))first.set(task,grant.day);
+  }
+  const tasks=s.tasks.map(t=>{
+    check(record(t));
+    const next=taskInput({title:t.title,notes:t.notes,field:t.field,period:t.period,priority:t.priority,
+      difficulty:t.difficulty,target:t.target,start:t.start,due:t.due});
+    check(['title','notes','field','period','priority','difficulty','target','start','due'].every(k=>t[k]===next[k]));
+    const completed=t.period==='once'&&s.grants[t.id+':all']?.type==='task';
+    check(!completed||t.progress===0);
+    return {...next,id:t.id,progress:completed?1:t.progress,created:first.get(t.id)??''};
+  });
+  const grants={...s.grants};
+  for(const t of tasks){
+    const id=t.id+':all',grant=grants[id];
+    if(t.period==='long'&&grant?.type==='task'&&grant.previousProgress===undefined)grants[id]={...grant,previousProgress:t.target-1};
+  }
+  return {...s,version:2,tasks,grants,groups:[],rest:[],diary:{}};
+}
+
+function validateJourney(s,check){
+  check(Array.isArray(s.groups)&&s.groups.length<=80&&Array.isArray(s.rest)&&s.rest.length<=366&&record(s.diary));
+  const groupIds=new Set(),groupNames=new Set();
+  for(const g of s.groups){
+    check(record(g)&&safeId(g.id)&&!groupIds.has(g.id)&&smallText(g.name,40)&&g.name.trim()===g.name&&Boolean(g.name)&&
+      !Object.hasOwn(fields,g.name)&&!groupNames.has(g.name.toLocaleLowerCase('vi'))&&Object.values(fields).includes(g.attribute));
+    groupIds.add(g.id);groupNames.add(g.name.toLocaleLowerCase('vi'));
+  }
+  for(const range of s.rest)check(record(range)&&validDay(range.from)&&validDay(range.to)&&daysBetween(range.from,range.to)>=0&&daysBetween(range.from,range.to)<=365);
+  for(const [day,text] of Object.entries(s.diary))check(validDay(day)&&smallText(text,1400));
+  check(Array.isArray(s.tasks)&&new Set(s.tasks.map(t=>t?.id)).size===s.tasks.length);
+  const known=new Map(s.tasks.map(t=>[t?.id,t]));
+  validateWork(s,check,known);
+  for(const t of s.tasks){
+    check(record(t)&&safeId(t.id)&&(t.created===''||validDay(t.created)));
+    const parsed=taskInput(t);
+    check(Object.keys(parsed).every(k=>JSON.stringify(t[k])===JSON.stringify(parsed[k])));
+    check(integer(t.progress,0,t.target)&&(!recurring(t)||t.progress===0));
+    check(!t.group||groupIds.has(t.group));
+    check(!t.goal||canPlanLink(t,known.get(t.goal)));
+    check(t.weekCopy===undefined||record(t.weekCopy)&&t.period==='weekly'&&safeId(t.weekCopy.task)&&
+      validDay(t.weekCopy.week)&&mondayOf(dayDate(t.weekCopy.week))===t.weekCopy.week);
+    check(t.period!=='interval'||Boolean(t.start||t.created));
+    check(t.skips===undefined||(Array.isArray(t.skips)&&t.skips.length<=2000&&t.skips.every(validDay)&&new Set(t.skips).size===t.skips.length));
+    check(t.pauses===undefined||(Array.isArray(t.pauses)&&t.pauses.length<=730&&t.pauses.every((p,i)=>
+      record(p)&&validDay(p.from)&&(i===0||(Boolean(t.pauses[i-1].to)&&p.from>=t.pauses[i-1].to))&&
+      (p.to===''?i===t.pauses.length-1:validDay(p.to)&&p.to>p.from))));
+    const steps=(indices,value)=>Array.isArray(indices)&&indices.every((i,k)=>integer(i,0,t.steps.length-1)&&(k===0||i>indices[k-1]))&&
+      (t.mode==='steps'?indices.length===value:indices.length===0);
+    check(steps(t.checked??[],t.progress));
+    if(t.entries!==undefined){
+      check(recurring(t)&&record(t.entries));
+      for(const [id,e] of Object.entries(t.entries)){
+        check(validDay(id)&&cycle(t,dayDate(id))===id&&record(e)&&integer(e.value,1,t.target)&&steps(e.steps,e.value));
+        check(Boolean(s.grants[t.id+':'+id])===(progressOf(s,t,dayDate(id))===t.target));
+      }
+    }
+    if(!recurring(t)){
+      const progress=progressOf(s,t);
+      check(Boolean(s.grants[t.id+':all'])===(progress===t.target));
+      if(t.period==='long')for(const point of milestonesOf(t))check(Boolean(s.grants[milestoneKey(t,point)])===(progress>=point));
+    }
+  }
+}
+return {upgradeJourney,validateJourney};
+})();
+// ==== nen/game/storage.js
+M["nen/game/storage.js"]=(()=>{
+const {learnedPath,validPaths}=M["nen/game/cultivation-paths.js"];
+const {validChronicle}=M["nen/game/exploration.js"];
+const {foundationOf,pinLegacyStage,validRealm}=M["nen/game/realms.js"];
+const {knowsMartial,validMartial}=M["nen/game/martial.js"];
+const {learnedMethod,validDao}=M["nen/game/dao-state.js"];
+const {validFocusGrant,validateFocus}=M["nen/game/focus-save.js"];
+const {canWear}=M["nen/game/identity.js"];
+const {avatars,encounters,enemies,fields,groveEncounters,groveEnemies,groveHarvest,items}=M["nen/game/content.js"];
+const {groveSupplies}=M["nen/game/grove-ledger.js"];
+const {destinyStock,validDewHaul}=M["nen/game/destiny-stock.js"];
+const {validEquipmentOrders}=M["nen/game/equipment-stock.js"];
+const {fresh}=M["nen/game/engine.js"];
+const {inventory}=M["nen/game/character.js"];
+const {safeId,today,validDay}=M["nen/game/tasks.js"];
+const {upgradeJourney,validateJourney}=M["nen/game/journey-save.js"];
+const {validTuHanh}=M["nen/game/tu-hanh.js"];
+const {validDongNgay}=M["nen/game/dong-ngay.js"];
+const SAVE_KEY='thien-menh.save';
+const DAY_BACKUP='thien-menh.dau-ngay';
+const BACKUP_NOTE='thien-menh.du-phong';
+// Mỗi trình duyệt đặt một tên cho lỗi hết chỗ.
+const isFull=error=>['QuotaExceededError','NS_ERROR_DOM_QUOTA_REACHED'].includes(error?.name)||[22,1014].includes(error?.code);
+const isSaveKey=key=>key===SAVE_KEY||key.startsWith(SAVE_KEY+'.')||key===DAY_BACKUP||key===BACKUP_NOTE;
+const PREVIOUS=SAVE_KEY+'.previous';
+// Chỗ cho những tiến trình tách riêng. Ô đầu là bản ngay trước lần nhập gần nhất.
+const SPARES=[PREVIOUS,PREVIOUS+'.2',PREVIOUS+'.3',PREVIOUS+'.4'];
+// Phả hệ: {dấu vân của một bản: [dấu vân các bản đang giữ mà nó đi tiếp từ đó]}.
+const LINEAGE=SAVE_KEY+'.nguon';
+// Dấu vân của bản vừa nhập, để biết người chơi đã làm gì trên đó chưa.
+const IMPORTED=SAVE_KEY+'.nhap';
+// Bản lưu không đọc được để riêng một chỗ cho việc cứu thủ công, không bao giờ nằm vào chỗ của bản đọc được.
+const DAMAGED=SAVE_KEY+'.hong';
+const LEGACY_BACKUP=SAVE_KEY+'.v1';
+const PRE_GROVE_BACKUP=SAVE_KEY+'.pre-grove';
+const PRE_PLANS_BACKUP=SAVE_KEY+'.pre-plans';
+const PRE_EXPLORATION_BACKUP=SAVE_KEY+'.pre-exploration';
+const PRE_COMBAT_BACKUP=SAVE_KEY+'.pre-combat-integration';
+const PRE_DESTINY_BACKUP=SAVE_KEY+'.pre-destiny';
+const PRE_EQUIPMENT_BACKUP=SAVE_KEY+'.pre-equipment';
+const PRE_DAO_BACKUP=SAVE_KEY+'.pre-dao';
+const PRE_PATHS_BACKUP=SAVE_KEY+'.pre-paths';
+const hasPlanning=state=>state.journeyWork?.length||state.tasks.some(task=>
+  task.flow||task.weekStart||task.displayUnit||task.reason||['open','multi'].includes(task.horizon));
+const object=o=>o!==null && typeof o==='object' && !Array.isArray(o);
+const int=(n,min=0,max=1e9)=>Number.isSafeInteger(n) && n>=min && n<=max;
+const str=(s,max)=>typeof s==='string' && s.length<=max;
+const date=s=>str(s,24) && Number.isFinite(Date.parse(s));
+const id=s=>str(s,80) && /^[A-Za-z0-9_-]+$/.test(s);
+const requireValid=v=>{if(!v) throw Error('Dữ liệu lưu không hợp lệ. Tiến trình hiện tại chưa thay đổi.');};
+const currentVersion=2;
+const migrations={1:state=>upgradeJourney(state,requireValid)};
+function decode(raw) {
+  let s;
+  try { s=JSON.parse(raw); } catch { throw Error('Tệp sao lưu phải là JSON hợp lệ.'); }
+  requireValid(object(s) && int(s.version,1));
+  while (s.version<currentVersion && migrations[s.version]) s=migrations[s.version](s);
+  if (s.version!==currentVersion) throw Error('Phiên bản cấu trúc dữ liệu chưa được hỗ trợ.');
+  requireValid(s.profile===null || (object(s.profile) && str(s.profile.name,24) && s.profile.name.trim() && avatars.includes(s.profile.avatar)));
+  requireValid(object(s.grants) && object(s.equipped) && int(s.spent) && int(s.seconds) && typeof s.muted==='boolean' &&
+    (s.noHours===undefined||typeof s.noHours==='boolean') && validEquipmentOrders(s));
+  if(s.profile){
+    requireValid(s.profile.originAvatar===undefined||avatars.includes(s.profile.originAvatar));
+    requireValid(s.profile.outfit===undefined||canWear(s,s.profile.outfit));
+  }
+  for (const [key,g] of Object.entries(s.grants)) {
+    requireValid(object(g) && ['task','milestone','battle','focus','grove','grove-haul','encounter','destiny-haul'].includes(g.type) &&
+      validDay(g.day) && int(g.xp,0,240) && int(g.stone,0,40) && int(g.spirit,0,g.type==='focus'?16:14));
+    requireValid(g.hour===undefined||(int(g.hour,0,23)&&['task','milestone','focus'].includes(g.type)));
+    requireValid(g.material===undefined||g.type==='grove'||g.type==='grove-haul');
+    requireValid(g.find===undefined||g.type==='encounter'||g.type==='destiny-haul');
+    requireValid(g.method===undefined||g.type==='focus'&&g.seconds!==undefined&&learnedMethod(s,g.method));
+    if(g.type==='destiny-haul')requireValid(validDewHaul(s,key,g));
+    if(g.type==='task'||g.type==='milestone'){
+      const match=/^([A-Za-z0-9_-]+):(all|\d{4}-\d{2}-\d{2})$/.exec(key);
+      const milestone=/^milestone:([A-Za-z0-9_-]+):([1-9][0-9]*)$/.exec(key);
+      requireValid((g.type==='task'?match&&(match[2]==='all'||validDay(match[2])):milestone&&int(g.milestone,1,600000)&&Number(milestone[2])===g.milestone)&&
+        Object.values(fields).includes(g.field)&&typeof g.small==='boolean'&&g.loot===undefined&&
+        (g.attribute===undefined||typeof g.attribute==='boolean')&&
+        (g.title===undefined||str(g.title,100))&&(g.group===undefined||str(g.group,40))&&
+        (g.previousProgress===undefined||int(g.previousProgress,0,599999))&&
+        (g.previousSteps===undefined||(Array.isArray(g.previousSteps)&&g.previousSteps.length<=30&&g.previousSteps.every(i=>int(i,0,29))))&&
+        (g.goal===undefined?g.contribution===undefined:g.type==='task'&&safeId(g.goal)&&int(g.contribution,1,600000)&&
+          !g.xp&&!g.stone&&!g.spirit&&g.attribute===false));
+    }
+    if(g.type==='focus')requireValid(/^focus:[A-Za-z0-9_-]+$/.test(key)&&g.loot===undefined&&validFocusGrant(g));
+    if(g.type==='grove'){
+      const enemy=key.startsWith('grove:')&&Object.hasOwn(groveEnemies,key.slice(6))?groveEnemies[key.slice(6)]:null;
+      requireValid(enemy&&g.spirit===0&&g.loot===enemy.loot&&(g.material===undefined||g.material===groveHarvest[key.slice(6)]));
+    }
+    if(g.type==='grove-haul'){
+      const match=/^grove-haul:(wolf|wraith):(\d{4}-\d{2}-\d{2})$/.exec(key);
+      const first=match&&s.grants['grove:'+match[1]];
+      requireValid(match&&match[2]===g.day&&g.material===groveHarvest[match[1]]&&!g.xp&&!g.stone&&!g.spirit&&
+        g.loot===undefined&&first?.type==='grove'&&!(first.day===g.day&&first.material));
+    }
+    if (g.type==='battle') {
+      const match=/^battle:([0-3])$/.exec(key);
+      requireValid(match && enemies[Number(match[1])].loot===g.loot);
+    }
+  }
+  requireValid(s.martial===undefined||(s.profile&&validMartial(s.martial)));
+  requireValid(s.realm===undefined||(s.profile&&validRealm(s.realm)));
+  validateJourney(s,requireValid);
+  requireValid(validChronicle(s));
+  requireValid(validPaths(s)&&(!s.martial?.sword||learnedPath(s,'sword')));
+  requireValid(validDao(s)&&Object.keys(s.dao?.practice??{}).every(id=>knowsMartial(s,id)||id==='leaf'&&learnedPath(s,'sword')));
+  requireValid(!s.equipmentOrders?.calmJade||s.realm?.id==='qi'&&foundationOf(s).insight);
+  requireValid((s.destinyUses===undefined||s.profile&&int(s.destinyUses))&&
+    Object.values(destinyStock(s).stock).every(count=>count>=0));
+  for (const [slot,item] of Object.entries(s.equipped)) requireValid(inventory(s).includes(item) && items[item].slot===slot);
+  validateFocus(s,requireValid);
+  requireValid(validTuHanh(s)&&(s.tuHanh===undefined||s.profile));
+  requireValid(validDongNgay(s)&&(s.dongNgay===undefined||s.profile));
+  requireValid(s.groveBattle===undefined||(s.profile&&object(s.groveBattle)&&id(s.groveBattle.id)&&(s.groveBattle.kind===undefined||Object.hasOwn(groveEncounters,s.groveBattle.kind))&&
+    (s.groveBattle.origin===undefined||s.groveBattle.origin==='sluice'&&s.groveBattle.kind==='elite'||
+      s.groveBattle.origin==='trail'&&s.groveBattle.expedition===true&&s.groveBattle.kind===undefined)&&
+    (s.groveBattle.practice===undefined||s.groveBattle.practice===true&&
+      (s.groveBattle.kind===undefined||s.groveBattle.kind==='patrol')&&!s.groveBattle.origin)&&
+    (s.groveBattle.practiceRecorded===undefined||s.groveBattle.practice===true&&s.groveBattle.practiceRecorded===true)&&
+    (s.groveBattle.expedition===undefined?s.groveBattle.checkpoint===undefined&&s.groveBattle.outcome===undefined:
+      s.groveBattle.expedition===true&&!s.groveBattle.practice&&int(s.groveBattle.checkpoint)&&
+      (s.groveBattle.outcome===undefined||['defeat','victory'].includes(s.groveBattle.outcome)))));
+  requireValid(s.groveProgress===undefined||(s.profile&&object(s.groveProgress)&&int(s.groveProgress.injury)&&
+    int(s.groveProgress.remedies)&&Object.values(groveSupplies(s).available).every(count=>count>=0)));
+  requireValid(s.battle===null || (object(s.battle) && int(s.battle.i,0,enemies.length-1) &&
+    int(s.battle.hp,1) && int(s.battle.enemyHp,1,enemies[s.battle.i].hp) && int(s.battle.attack,1) &&
+    int(s.battle.defense) && int(s.battle.turn) && str(s.battle.message,300)));
+  requireValid(s.result===null || (object(s.result) && int(s.result.i,0,enemies.length-1) &&
+    typeof s.result.win==='boolean' && str(s.result.message,300)));
+  requireValid(Array.isArray(s.log) && s.log.length<=300 && s.log.every(l=>object(l) && date(l.at) && str(l.message,300)));
+  requireValid(s.profile || (!s.tasks.length && !Object.keys(s.grants).length && !s.spent && !s.seconds && !s.timer && !s.battle && !s.result && !s.log.length && !s.groups.length && !s.rest.length && !Object.keys(s.diary).length));
+  pinLegacyStage(s);
+  return s;
+}
+// Nhớ mỗi trạng thái đã đọc ra từ đúng chuỗi nào, để lần ghi sau biết nó có còn là bản chính hay không.
+const origins=new WeakMap();
+function read(storage) {
+  const raw=storage.getItem(SAVE_KEY),state=raw===null?fresh():decode(raw);
+  origins.set(state,raw);
+  return state;
+}
+// trial: nội dung vừa nhập, chưa chắc thay được cho bản nào.
+// from: trạng thái do read trả về mà "state" sinh ra từ đó. Bản chính đã khác đi thì từ chối trước khi chạm vào bất cứ gì.
+function write(storage,state,{trial=false,from}={}) {
+  const raw=storage.getItem(SAVE_KEY);
+  if(from!==undefined&&(!origins.has(from)||origins.get(from)!==raw))
+    throw Error('Tiến trình vừa được cập nhật ở một cửa sổ khác. Chưa có gì thay đổi, hãy thử lại.');
+  // Không thao tác nào của trò chơi đưa người đang có nhân vật về trạng thái trống.
+  if(!state.profile&&usable(raw))throw Error('Trạng thái chưa có nhân vật không thể thay tiến trình đang dùng. Chưa có gì thay đổi.');
+  // Bản giữ trước khi nâng cấp cấu trúc: có chỗ thì giữ, không được giành chỗ của chính lần lưu này.
+  // Lúc khôi phục chỉ giữ bản cấu trúc 1, vì bản đang dùng đã được cất nguyên vẹn.
+  const made=[],upgrade=key=>raw!==null&&(!trial||key===LEGACY_BACKUP)&&storage.getItem(key)===null;
+  const snap=key=>{
+    try{storage.setItem(key,raw);made.push(key);}
+    catch(error){if(!isFull(error))throw error;}
+  };
+  if(upgrade(LEGACY_BACKUP)){
+    let v;
+    try {v=JSON.parse(raw)?.version;} catch {}
+    // The upgrade remains in memory until a save succeeds. Keep one legacy snapshot for rollback.
+    if(v===1&&state.version===2)snap(LEGACY_BACKUP);
+  }
+  if(state.groveBattle&&upgrade(PRE_GROVE_BACKUP)){
+    let before;
+    try {before=decode(raw);} catch {}
+    if(before?.profile&&!before.groveBattle&&!Object.hasOwn(before.grants,'grove:wolf')&&!Object.hasOwn(before.grants,'grove:wraith'))snap(PRE_GROVE_BACKUP);
+  }
+  if(hasPlanning(state)&&upgrade(PRE_PLANS_BACKUP)){
+    let before;
+    try{before=decode(raw);}catch{}
+    if(before?.profile&&!hasPlanning(before))snap(PRE_PLANS_BACKUP);
+  }
+  if(state.chronicle&&upgrade(PRE_EXPLORATION_BACKUP)){
+    let before;
+    try{before=decode(raw);}catch{}
+    if(before?.profile&&!before.chronicle)snap(PRE_EXPLORATION_BACKUP);
+  }
+  if(state.groveBattle?.expedition&&upgrade(PRE_COMBAT_BACKUP)){
+    let before;
+    try{before=decode(raw);}catch{}
+    if(before?.profile&&!before.groveBattle?.expedition&&!before.groveProgress)snap(PRE_COMBAT_BACKUP);
+  }
+  const newChronicle=Object.keys(state.chronicle?.events??{}).some(id=>encounters[id]?.release==='0.3.7');
+  if(newChronicle&&upgrade(PRE_DESTINY_BACKUP)){
+    let before;
+    try{before=decode(raw);}catch{}
+    if(before?.profile&&!Object.keys(before.chronicle?.events??{}).some(id=>encounters[id]?.release==='0.3.7'))snap(PRE_DESTINY_BACKUP);
+  }
+  if(state.equipmentOrders&&upgrade(PRE_EQUIPMENT_BACKUP)){
+    let before;
+    try{before=decode(raw);}catch{}
+    if(before?.profile&&!before.equipmentOrders)snap(PRE_EQUIPMENT_BACKUP);
+  }
+  if((state.dao||state.realm?.stage!==undefined)&&upgrade(PRE_DAO_BACKUP)){
+    let before;
+    try{before=JSON.parse(raw);decode(raw);}catch{before=null;}
+    if(before?.profile&&!before.dao&&before.realm?.stage===undefined)snap(PRE_DAO_BACKUP);
+  }
+  if(state.paths&&upgrade(PRE_PATHS_BACKUP)){
+    let before;
+    try{before=decode(raw);}catch{before=null;}
+    if(before?.profile&&!before.paths)snap(PRE_PATHS_BACKUP);
+  }
+  const text=JSON.stringify(state);
+  // Đã có thao tác trên bản vừa nhập thì từ đây nó là tiến trình thật. Gỡ nhãn trước khi ghi,
+  // để quay về đúng từng chữ cũ cũng không thành tệp thử trở lại.
+  if(!trial&&raw!==text&&storage.getItem(IMPORTED)!==null)storage.removeItem(IMPORTED);
+  const trouble=keepMorning(storage,raw,trial);
+  let given=false;
+  try{
+    try{put(storage,SAVE_KEY,text,trial?null:raw);}
+    catch(error){
+      if(!isFull(error)||!made.length)throw error;
+      for(const key of made)storage.removeItem(key);
+      put(storage,SAVE_KEY,text,trial?null:raw);
+    }
+  }catch(error){
+    // Bản lưu đang dùng quan trọng hơn bản dự phòng: hết chỗ thì nhường chỗ rồi ghi lại.
+    const spare=storage.getItem(DAY_BACKUP);
+    if(!isFull(error)||spare===null||!expendable(storage,DAY_BACKUP,trial?null:raw,SAVE_KEY))throw error;
+    storage.removeItem(DAY_BACKUP);
+    try{storage.setItem(SAVE_KEY,text);}
+    catch(second){
+      // Nhường chỗ rồi vẫn không đủ: bản lưu cũ còn nguyên, trả bản dự phòng về chỗ cũ.
+      try{storage.setItem(DAY_BACKUP,spare);}catch{}
+      throw second;
+    }
+    given=true;
+  }
+  if(storage.getItem(SAVE_KEY)!==text)throw Error('Trình duyệt không giữ được thay đổi vừa rồi. Hãy tải dữ liệu ra tệp trong Cài đặt rồi thử lại.');
+  noteBackup(storage,given?'full':trouble);
+  if(!trial)descend(storage,raw,text);
+}
+// Trước lần ghi đầu tiên của mỗi ngày, giữ nguyên bản lưu cuối cùng của hôm trước.
+// Giữ không được thì việc đang ghi vẫn phải ghi được; lý do được trả về để nói cho người chơi, không nuốt đi.
+function keepMorning(storage,raw,trial,day=today()){
+  // Bản chính mất, hỏng hoặc chưa có nhân vật thì không có gì đáng giữ: bản dự phòng đứng yên.
+  if(!usable(raw))return noteOf(storage)?.reason??'';
+  if(storage.getItem(DAY_BACKUP)?.startsWith(day))return '';
+  // Trong ngày đã một lần không đủ chỗ thì không thử lại ở mỗi lần ghi; "Thử giữ lại" mới thử.
+  const known=noteOf(storage)??memory.get(storage);
+  if(known?.day===day)return known.reason;
+  return saveMorning(storage,raw,day,trial);
+}
+// "replacing": bản chính sắp bị thay bằng một tiến trình khác, nên không được dựa vào nó để bỏ qua một ô chưa trả lại được.
+function saveMorning(storage,raw,day,replacing=false){
+  try{
+    if(!expendable(storage,DAY_BACKUP,raw)){
+      // Bản chính đã nằm ở ô khác thì để yên bản dự phòng của hành trình kia.
+      if(SPARES.some(key=>storage.getItem(key)===raw))return '';
+      if(!shelve(storage,morning(storage)))return 'full';
+    }
+    put(storage,DAY_BACKUP,day+raw,raw);
+    return storage.getItem(DAY_BACKUP)===day+raw?'':'blocked';
+  }catch(error){
+    if(replacing&&error.owed)throw error;
+    return isFull(error)?'full':'blocked';
+  }
+}
+function noteOf(storage){
+  const [day,reason,seen]=storage.getItem(BACKUP_NOTE)?.split('|')??[];
+  return validDay(day)&&['full','blocked'].includes(reason)?{day,reason,seen:seen==='seen'}:null;
+}
+// Ghi chú nhỏ để tab khác và lần mở sau cùng biết. Không ghi nổi thì tab này vẫn giữ trong bộ nhớ.
+const memory=new WeakMap();
+function noteBackup(storage,reason,seen){
+  const old=backupTrouble(storage),day=today();
+  if(!reason){
+    memory.delete(storage);
+    try{if(storage.getItem(BACKUP_NOTE)!==null)storage.removeItem(BACKUP_NOTE);}catch{}
+    return;
+  }
+  const note={day,reason,seen:seen??(old?.day===day&&old.seen)};
+  memory.set(storage,note);
+  const text=day+'|'+reason+(note.seen?'|seen':'');
+  try{if(storage.getItem(BACKUP_NOTE)!==text)storage.setItem(BACKUP_NOTE,text);}catch{}
+}
+const backupDay=storage=>storage.getItem(DAY_BACKUP)?.slice(0,10)??'';
+// Trục trặc còn hiệu lực: chừng nào chưa giữ lại được một bản mới hơn thì vẫn còn.
+function backupTrouble(storage){
+  const note=noteOf(storage)??memory.get(storage)??null;
+  return note&&backupDay(storage)<note.day?note:null;
+}
+function seenBackupTrouble(storage){
+  const note=backupTrouble(storage);
+  if(note)noteBackup(storage,note.reason,true);
+}
+// Người chơi đã dọn chỗ: giữ một bản của lúc này.
+function retryBackup(storage){
+  const raw=storage.getItem(SAVE_KEY);
+  if(raw===null)return true;
+  if(!usable(raw))return false;
+  const reason=saveMorning(storage,raw,today());
+  noteBackup(storage,reason);
+  return !reason;
+}
+const morning=storage=>storage.getItem(DAY_BACKUP)?.slice(10)??null;
+// "Đọc được" là đúng cấu trúc; "dùng được" là có nhân vật. Chỉ bản dùng được mới đáng giữ và mới được thế chỗ bản khác.
+const readable=raw=>{try{return raw===null?null:decode(raw);}catch{return null;}};
+const usable=raw=>!!readable(raw)?.profile;
+// Dấu vân 53 bit kèm độ dài: đủ để nhận ra đúng một nội dung, không dùng để chống giả mạo.
+function mark(text){
+  let a=0xdeadbeef,b=0x41c6ce57;
+  for(let i=0;i<text.length;i++){const c=text.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}
+  a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);
+  b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);
+  return text.length.toString(36)+'.'+(4294967296*(2097151&b)+(a>>>0)).toString(36);
+}
+const bare=(storage,key)=>key===DAY_BACKUP?morning(storage):storage.getItem(key);
+function lineage(storage){
+  try{const tree=JSON.parse(storage.getItem(LINEAGE));return object(tree)?tree:{};}catch{return {};}
+}
+// Nguồn gốc được ghi lúc bản mới thật sự sinh ra từ bản cũ, không đoán từ tên, nhật ký hay nội dung.
+// Mỗi dòng nói về đúng một nội dung nên không bao giờ cũ: ghi hỏng hay bị mã cũ bỏ qua thì chỉ thiếu dòng, và thiếu thì xem là tách riêng.
+function descend(storage,raw,text){
+  if(!usable(raw)||raw===text)return;
+  const tree=lineage(storage),held=[DAY_BACKUP,...SPARES].map(key=>bare(storage,key)).filter(x=>x!==null).map(mark),from=mark(raw),to=mark(text);
+  const next={[to]:[...new Set([from,...(Array.isArray(tree[from])?tree[from]:[])])].filter(m=>held.includes(m))};
+  for(const m of held)if(m!==to&&Array.isArray(tree[m]))next[m]=tree[m].filter(x=>held.includes(x));
+  const line=JSON.stringify(next);
+  try{if(storage.getItem(LINEAGE)!==line)storage.setItem(LINEAGE,line);}catch{}
+}
+// Bản sau còn đủ mọi thứ của bản trước: cùng nội dung, hoặc đã đi tiếp từ chính nó.
+const holds=(tree,newer,older)=>newer===older||Array.isArray(tree[mark(newer)])&&tree[mark(newer)].includes(mark(older));
+// Luật duy nhất cho mọi lần thế chỗ: một ô chỉ được nhường khi nó không có nhân vật, hoặc khi một ô khác giữ bản đi tiếp từ nó.
+// Tệp vừa nhập mà chưa dùng tới không được tính là chỗ giữ, vì nó có thể bị thay ngay ở lần nhập sau.
+function expendable(storage,key,incoming=null,gone=null){
+  const raw=bare(storage,key);
+  if(!usable(raw))return true;
+  const others=[SAVE_KEY,DAY_BACKUP,...SPARES].filter(k=>k!==key&&k!==gone&&!(k===SAVE_KEY&&untouched(storage))).map(k=>bare(storage,k));
+  const tree=lineage(storage);
+  return [incoming,...others].some(other=>other!==null&&holds(tree,other,raw));
+}
+// Hết chỗ thì các ô nhường được sẽ nhường, ô cuối trước. Bản duy nhất của một tiến trình chỉ người chơi mới bỏ được.
+// "source" là bản mà nội dung đang ghi chứa đủ.
+function put(storage,key,text,source=null){
+  const given=[];
+  for(;;)try{return storage.setItem(key,text);}
+  catch(error){
+    const spare=isFull(error)?SPARES.findLast(k=>k!==key&&storage.getItem(k)!==null&&expendable(storage,k,source,key)):null;
+    if(!spare){
+      // Nhường rồi vẫn không đủ thì trả lại, không để mất công.
+      // Trả không nổi thì nơi giữ duy nhất còn lại là chỗ đã khiến ô kia được nhường: phải nói cho người gọi biết.
+      let owed=false;
+      for(const [k,v] of given)try{storage.setItem(k,v);}catch{owed=true;}
+      throw owed?Object.assign(Error('Bộ nhớ không nhận lại bản vừa nhường chỗ.',{cause:error}),{name:error.name,code:error.code,owed}):error;
+    }
+    given.push([spare,storage.getItem(spare)]);
+    storage.removeItem(spare);
+  }
+}
+const roomFor=(storage,except)=>SPARES.find(key=>key!==except&&!usable(storage.getItem(key)))??SPARES.findLast(key=>key!==except&&expendable(storage,key));
+// Cất một tiến trình tách riêng. Không ô nào nhường được thì báo lại để nó đứng yên.
+function shelve(storage,raw){
+  const tree=lineage(storage);
+  if(SPARES.some(key=>storage.getItem(key)!==null&&holds(tree,storage.getItem(key),raw)))return true;
+  const key=roomFor(storage);
+  if(!key)return false;
+  put(storage,key,raw,raw);
+  return true;
+}
+// Tiến trình do bản trò chơi cũ ghi thêm ở nơi khác: đã có trong bản chính thì thôi, chưa thì cất vào một ô. Không còn ô nào thì trả về sai.
+function keepAside(storage,raw){
+  const main=storage.getItem(SAVE_KEY);
+  if(!usable(raw)||main!==null&&(main===raw||holds(lineage(storage),main,raw)))return true;
+  // Đồng hồ ở cửa sổ cũ chạy thêm vài giây không được chiếm thêm một ô.
+  const same=SPARES.find(key=>storage.getItem(key)!==null&&ticked(raw,storage.getItem(key)));
+  if(same){put(storage,same,raw,raw);return true;}
+  return shelve(storage,raw);
+}
+// Hai nội dung chỉ khác nhau ở chỗ đồng hồ của cùng một phiên chạy thêm. Không đoán gì ngoài điều ấy.
+function ticked(newer,older){
+  const a=readable(newer),b=readable(older);
+  return !!a?.timer&&!!b?.timer&&a.timer.id===b.timer.id&&a.timer.elapsed>=b.timer.elapsed&&JSON.stringify({...a,timer:null})===JSON.stringify({...b,timer:null});
+}
+// "storage" đang chứa nguyên các ô của bản trò chơi cũ, sắp thay cho "held" là các ô trong kho. Bản trò chơi cũ chỉ giữ một bản trước khi nhập,
+// nên một tiến trình còn trong kho có thể đã mất ở phía nó. Mọi thứ chỉ còn trong kho phải có chỗ; thiếu chỗ thì trả về sai và người gọi không thay gì.
+function carry(storage,held){
+  storage.removeItem(IMPORTED);
+  let moved=false;
+  for(const [key,value] of held){
+    if([BACKUP_NOTE,IMPORTED,LINEAGE].includes(key))continue;
+    const raw=body(key,value),places=HOLDERS.includes(key)?HOLDERS:GUARDED,state=readable(raw);
+    if(state&&!state.profile||places.some(k=>body(k,storage.getItem(k))===raw))continue;
+    if(key===SAVE_KEY&&ticked(storage.getItem(SAVE_KEY),raw))continue;
+    if(storage.getItem(key)===null)storage.setItem(key,value);
+    else if(state){if(!shelve(storage,raw))return null;}
+    else if(HOLDERS.includes(key)&&damaged(storage)===null)storage.setItem(DAMAGED,today()+raw);
+    else return null;
+    moved=true;
+  }
+  return {moved};
+}
+// Những tiến trình nằm ở ô phụ: bản trò chơi cũ có thể chỉ đổi ở đây mà bản chính vẫn như trước.
+const sideCopies=storage=>[DAY_BACKUP,...SPARES].map(key=>bare(storage,key)).filter(usable);
+const untouched=storage=>storage.getItem(IMPORTED)!==null&&storage.getItem(IMPORTED)===mark(storage.getItem(SAVE_KEY)??'');
+// Trước khi nhập: bản đang dùng vào PREVIOUS, bản ở đó dời sang ô còn chỗ.
+function archiveCurrent(storage,main){
+  const last=storage.getItem(PREVIOUS);
+  if(SPARES.some(key=>storage.getItem(key)===main))return;
+  const room=roomFor(storage,PREVIOUS);
+  if(untouched(storage)&&usable(last)){
+    // Thử lần lượt nhiều tệp: bản người chơi thật sự dùng đứng yên ở PREVIOUS, tệp chỉ mới nhập thử giữ được thì giữ.
+    if(room)try{storage.setItem(room,main);}catch(error){if(!isFull(error))throw error;}
+    return;
+  }
+  const passing=expendable(storage,PREVIOUS);
+  if(usable(last)&&room){
+    try{storage.setItem(room,last);}
+    catch(error){if(!isFull(error)||!passing)throw error;}
+  }else if(!passing)throw Object.assign(Error('Mọi chỗ giữ bản cũ đều đang có một tiến trình riêng.'),{name:'QuotaExceededError'});
+  put(storage,PREVIOUS,main,main);
+}
+// Mọi khóa mà một lần khôi phục có thể chạm tới, bản chính trước hết.
+const GUARDED=[SAVE_KEY,DAY_BACKUP,...SPARES,BACKUP_NOTE,IMPORTED,DAMAGED,LINEAGE,LEGACY_BACKUP,PRE_GROVE_BACKUP,PRE_PLANS_BACKUP,
+  PRE_EXPLORATION_BACKUP,PRE_COMBAT_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_DAO_BACKUP,PRE_PATHS_BACKUP];
+// Những ô giữ một tiến trình. Nội dung của chúng không được vắng mặt ở bất cứ bước nào, kể cả lúc hoàn lại.
+const HOLDERS=[SAVE_KEY,DAY_BACKUP,...SPARES,DAMAGED];
+const body=(key,value)=>value!==null&&(key===DAY_BACKUP||key===DAMAGED)?value.slice(10):value;
+// Hoàn lại từng ô. Trước mỗi lần xóa hay ghi đè đều đọc lại bộ nhớ: ô đang giữ bản duy nhất của một tiến trình cũ thì để yên
+// cho tới khi bản ấy có mặt ở chỗ khác. Bộ nhớ từ chối mãi thì dừng, để nguyên các bản thừa: thừa còn hơn thiếu.
+// Trả về đúng khi mọi khóa đã như cũ.
+function rollback(storage,before){
+  const old=new Set(before.filter(([key,value])=>value!==null&&HOLDERS.includes(key)).map(([key,value])=>body(key,value)));
+  const last=key=>{
+    const now=HOLDERS.includes(key)?body(key,storage.getItem(key)):null;
+    return now!==null&&old.has(now)&&!HOLDERS.some(k=>k!==key&&body(k,storage.getItem(k))===now);
+  };
+  const differ=()=>before.filter(([key,value])=>storage.getItem(key)!==value);
+  // Dọn trước để có chỗ ghi trả. Mỗi vòng phải tiến được ít nhất một ô.
+  for(let left=Infinity;differ().length<left;){
+    left=differ().length;
+    for(const clear of [true,false])for(const [key,value] of differ()){
+      if((value===null)!==clear||last(key))continue;
+      try{if(clear)storage.removeItem(key);else storage.setItem(key,value);}catch{}
+    }
+  }
+  return !differ().length;
+}
+// Khôi phục là một giao dịch: hoặc xong và mọi bản đọc được vẫn còn, hoặc không có gì thay đổi.
+// "exported" là đúng chuỗi bản chính đã được đọc lại từ tệp của người chơi; chỉ khi ấy mới được bỏ qua việc cất nó lại.
+// Bấm tải không chứng minh là có tệp: trình duyệt có thể chặn, hủy hoặc hết chỗ mà trang không biết.
+function restore(storage,raw,{exported=null}={}) {
+  const state=decode(raw);
+  if(!state.profile)throw Error('Tệp này chưa có nhân vật nào nên không có gì để khôi phục. Tiến trình hiện tại chưa thay đổi.');
+  const text=JSON.stringify(state),main=storage.getItem(SAVE_KEY),current=readable(main);
+  // Chỉ nội dung thật sự đến từ bên ngoài mới là tệp nhập thử, được phép bỏ khi nhập tệp kế tiếp.
+  // Thứ đang nằm trong trình duyệt này đã được bảo vệ; đưa nó lên bản chính không được làm mất sự bảo vệ ấy.
+  const outside=[SAVE_KEY,DAY_BACKUP,...SPARES].every(key=>{
+    if(key===SAVE_KEY&&untouched(storage))return true;
+    const held=readable(bare(storage,key));
+    return !held||JSON.stringify(held)!==text;
+  });
+  const before=GUARDED.map(key=>[key,storage.getItem(key)]),note=memory.get(storage);
+  const run=keep=>{
+    try{
+      if(keep&&current?.profile)archiveCurrent(storage,main);
+      else if(keep&&main!==null&&!current&&damaged(storage)!==main){
+        // Ô này chỉ có một và không ai đoán được phần hỏng nào cứu được: phần cũ đứng yên, phần mới phải ra tệp trước.
+        if(damaged(storage)===null)put(storage,DAMAGED,today()+main);
+        else if(exported!==main)throw Object.assign(Error('Trình duyệt đang giữ một phần dữ liệu hỏng từ trước. Chưa có gì thay đổi. Hãy tải dữ liệu hiện tại ra tệp, rồi chọn lại tệp ấy để đối chiếu.'),{needsExport:true});
+      }
+      write(storage,state,{trial:true});
+      // Nhãn không đáng để bất cứ bản nào nhường chỗ. Không ghi được thì thôi: không nhãn nghĩa là được bảo vệ.
+      try{if(outside)storage.setItem(IMPORTED,mark(text));else if(storage.getItem(IMPORTED)!==null)storage.removeItem(IMPORTED);}catch{storage.removeItem(IMPORTED);}
+    }catch(error){
+      const whole=rollback(storage,before);
+      if(note)memory.set(storage,note);else memory.delete(storage);
+      if(!whole)throw Object.assign(Error('Trình duyệt ngừng nhận dữ liệu giữa lúc khôi phục và chưa hoàn lại được đầy đủ. Các bản cũ vẫn còn, xem trong Cài đặt. Hãy tải từng bản ra tệp ngay trước khi làm gì khác.'),{needsExport:storage.getItem(SAVE_KEY)!==null,broken:true});
+      throw error;
+    }
+  };
+  try{run(true);}
+  catch(error){
+    if(!isFull(error))throw error;
+    if(main===null||exported!==main)throw Object.assign(Error('Trình duyệt không đủ chỗ để giữ lại dữ liệu hiện tại. Chưa có gì thay đổi. Hãy tải dữ liệu hiện tại ra tệp, rồi chọn lại tệp ấy để đối chiếu.'),{needsExport:main!==null});
+    run(false);
+  }
+  // Từ đây bản chính là một tiến trình khác: kho cần biết để chặn thao tác còn đang chờ của tiến trình trước.
+  if(main!==text)storage.replaced?.();
+  return state;
+}
+const previous=storage=>storage.getItem(PREVIOUS);
+const damaged=storage=>storage.getItem(DAMAGED)?.slice(10)??null;
+const dropDamaged=storage=>storage.removeItem(DAMAGED);
+const slots={morning:DAY_BACKUP,previous:SPARES[0],older:SPARES[1],older2:SPARES[2],older3:SPARES[3]};
+const dropCopy=(storage,id)=>storage.removeItem(slots[id]);
+function describe(raw){
+  const state=readable(raw);
+  return state&&{name:state.profile?.name??'',tasks:state.tasks.length,at:state.log[0]?.at??''};
+}
+// Mọi bản còn đọc được trên trình duyệt này, mới nhất trước, bỏ bản trùng với bản đang dùng.
+function copies(storage){
+  const seen=new Set([storage.getItem(SAVE_KEY)]);
+  return Object.entries(slots).flatMap(([id,key])=>{
+    const raw=bare(storage,key);
+    if(!usable(raw)||seen.has(raw))return [];
+    seen.add(raw);
+    return [{id,raw,...(id==='morning'?{day:backupDay(storage)}:{}),...describe(raw)}];
+  }).sort((a,b)=>a.at<b.at?1:a.at>b.at?-1:0);
+}
+return {SAVE_KEY,DAY_BACKUP,isFull,isSaveKey,DAMAGED,LEGACY_BACKUP,PRE_GROVE_BACKUP,PRE_PLANS_BACKUP,PRE_EXPLORATION_BACKUP,PRE_COMBAT_BACKUP,PRE_DESTINY_BACKUP,PRE_EQUIPMENT_BACKUP,PRE_DAO_BACKUP,PRE_PATHS_BACKUP,decode,read,write,backupDay,backupTrouble,seenBackupTrouble,retryBackup,morning,usable,mark,keepAside,carry,sideCopies,untouched,restore,previous,damaged,dropDamaged,dropCopy,describe,copies};
+})();
 // ==== nen/ui/world/climate.js
 M["nen/ui/world/climate.js"]=(()=>{
 
@@ -5715,7 +6533,7 @@ return {phases,skies,localPhase,climate};
 M["nen/ui/art.js"]=(()=>{
 const {phases,localPhase}=M["nen/ui/world/climate.js"];
 const {appearance,outfitFits}=M["nen/game/identity.js"];
-const icon = name => '<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/glyphs.svg#'+name+'"></use></svg>';
+const icon = name => '<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#'+name+'"></use></svg>';
 const art = (name, css, dimensions = '') =>
   '<img class="'+css+'" src="/assets/art/'+name+'.webp" alt="" '+dimensions+' decoding="async">';
 function heroSrc(avatar,pose='idle',outfit='traveler'){
@@ -6132,120 +6950,6 @@ function keeperBrief(s,d=new Date()){
 }
 return {dayUI,LONG_RUN,runLength,runningClock,altIndexes,draftMarkup,composer,undoMarkup,nowMarkup,evening,diaryForm,tomorrowView,dayProgress,hudDay,dayBook,editForm,editPreview,keeperBrief};
 })();
-// ==== engine/doc-dong.js
-M["engine/doc-dong.js"]=(()=>{
-
-// Đọc một dòng người chơi tự gõ thành những điều đếm được: khoảng thời gian họ tự ghi, lời hẹn của người khác,
-// ngày đóng cửa, ai có mặt. Không đoán điều gì họ không viết.
-const L='\\p{L}\\p{M}\\d',re=s=>new RegExp('(?<!['+L+'])(?:'+s+')(?!['+L+'])','iu');
-const XUNG='cô|thầy|anh|chị|bác|chú|em|dì|ông|bà|cậu|mợ|thím|dượng|cụ|sếp|bs|bác sĩ';
-const VAI='sếp|giám đốc|kế toán|gvhd|giáo viên chủ nhiệm|cô chủ nhiệm|thầy chủ nhiệm|chủ nhà|môi giới|nhà cung cấp|nhà xe|đại lý|vựa|xưởng in|tiệm in|phòng đào tạo|bệnh viện|ngân hàng|trưởng phòng|trưởng nhóm|ban giám hiệu';
-const TEN=new RegExp('(?<!['+L+'])('+XUNG+') (\\p{Lu}[\\p{L}\\p{M}]*)(?!['+L+'])','u'),VAI_RE=re('('+VAI+')');
-function docNguoi(dong){
-  const m=TEN.exec(dong)??TEN.exec(dong[0]?.toLocaleLowerCase('vi')+dong.slice(1));
-  if(m)return {goi:m[1].toLocaleLowerCase('vi')+' '+m[2],khoa:m[2].toLocaleLowerCase('vi'),xung:m[1].toLocaleLowerCase('vi')};
-  const v=VAI_RE.exec(dong);
-  return v?{goi:v[0].toLocaleLowerCase('vi'),khoa:v[0].toLocaleLowerCase('vi'),xung:null}:null;
-}
-const NGHIA={'bs':'bác sĩ'};
-const cungNguoi=(a,b)=>Boolean(a&&b&&a.khoa===b.khoa&&(!a.xung||!b.xung||(NGHIA[a.xung]??a.xung)===(NGHIA[b.xung]??b.xung)));
-
-const CHU_SO={một:1,hai:2,ba:3,bốn:4,năm:5,sáu:6,bảy:7,tám:8,chín:9,mười:10},SO='(\\d{1,3}|'+Object.keys(CHU_SO).join('|')+')(?:\\s?(?:-|–|đến|tới)\\s?(\\d{1,3}))?';
-// "in mất 10 ngày", "chờ 5 ngày làm việc", "cách ly 10 ngày", "hẹn 1 tuần". Lấy đầu trên của khoảng.
-const KHOANG=new RegExp('(?<!['+L+'])(mất|chờ|đợi|hẹn|cần|cách ly|phải|khoảng|chừng|sau|trong|trong vòng|xử lý|ship|giao|in|may|đóng|làm|báo trước|đặt trước|ngâm|ủ|phơi)(?: (?:hết|khoảng|chừng|tầm|độ|thêm|trước|trong|hàng))* '+SO+' (ngày làm việc|ngày lv|ngày|hôm|bữa|tuần|tháng)(?!['+L+'])','iu');
-function docKhoang(dong){
-  const m=KHOANG.exec(dong);
-  if(!m)return null;
-  const n=Number(m[3])||Number(m[2])||CHU_SO[m[2].toLocaleLowerCase('vi')],dv=m[4].toLocaleLowerCase('vi');
-  if(!n||n>120)return null;
-  const lamViec=/làm việc|lv/.test(dv),ngay=dv==='tuần'?n*7:dv==='tháng'?n*30:n;
-  return {n,dv:lamViec?'ngày làm việc':dv,ngay,lamViec,dong:m[1].toLocaleLowerCase('vi')};
-}
-const pad=n=>String(n).padStart(2,'0');
-// Mọi ngày viết dạng 24/1 trong dòng, đổi ra năm gần ngày ghi nhất về phía sau.
-function docNgay(dong,ghi){
-  return [...dong.matchAll(/(?<![\d/])(\d{1,2})[/-](\d{1,2})(?:[/-](\d{4}))?(?![\d/])/g)].flatMap(m=>{
-    const d=+m[1],t=+m[2];
-    if(d<1||d>31||t<1||t>12)return [];
-    let y=m[3]?+m[3]:+ghi.slice(0,4),x=y+'-'+pad(t)+'-'+pad(d);
-    if(!m[3]&&Date.parse(ghi)-Date.parse(x)>60*864e5)x=(y+1)+'-'+pad(t)+'-'+pad(d);
-    return Number.isNaN(Date.parse(x))||new Date(x+'T00:00Z').getUTCDate()!==d?[]:[{day:x,tu:m.index}];
-  });
-}
-// Sau ngày này thì cửa đóng: tiệm ngưng nhận, anh giữ giá tới, xưởng nghỉ từ.
-const CUA=re('ngưng nhận|ngừng nhận|hết nhận|nghỉ (?:tết|lễ|bán|làm|từ)|đóng (?:cửa|sổ|đơn|cổng)|giữ (?:giá|chỗ|hàng|cho)|hết (?:hạn|khuyến mãi|giảm giá|sale|bảo hành|hiệu lực)|khóa sổ|khoá sổ|chốt sổ|chót|cuối cùng');
-const HEN=re('hẹn|hứa|bảo|nói|kêu|báo lại|trả lời|dặn');
-const CHO_AI=/^(?:chờ|đợi) /iu;
-const NHO=re('^(?:xin|nhờ|hỏi|đặt|thuê|mượn|gọi (?:thợ|xe|bên|nhà)|nhắn|gửi|gởi|nộp|trình|order|book|đăng ký|liên hệ|hẹn)');
-const CA_NGAY=re('nguyên ngày|cả ngày|trọn ngày'),TOI_CUOI=re('tới cuối|đến cuối|tới khuya|đến khuya|cả buổi');
-const BO=re('hủy|huỷ|hoãn|dời|không còn|ko còn|thôi không'),CHUAN_BI=re('^(?:nhớ )?(?:xin|mua|đặt|chuẩn bị|in|photo|lấy|làm|gửi|hỏi|soạn|thuê|nhờ|mượn|ủi|đóng|gói|sửa|ôn|tập)');
-
-// Chữ mang nghĩa: bỏ chữ nối, số, và chữ ai cũng dùng. Hai dòng nối nhau khi cùng một cặp chữ hiếm hoặc cùng tên riêng.
-const BO_CHU=new Set('và với cho của để ở tại từ tới đến trong ngoài trên dưới lên xuống ra vào qua về đi lại rồi chưa đã đang sẽ thì là mà có không ko k nhớ phải xong nốt thêm nữa cái con chiếc mấy những các này kia đó giờ ngày hôm tuần tháng sáng trưa chiều tối đêm mai nay mốt trước sau hạn lúc khi hẹn cô thầy anh chị bác chú em dì ông bà cậu mợ mình họ nó tụi bên nhà chỗ phòng một hai ba bốn năm sáu bảy tám chín mười tiếng phút người ta bị được cả hết còn mới luôn cũng nếu vì do như lần đợt phần bộ cuốn tờ bài'.split(' '));
-const CHUNG_CAP=new Set(['báo cáo','công ty','cuộc họp','khách hàng','tài liệu','giấy tờ','công việc','gia đình','đi chợ','đi làm','đi học','nấu cơm','sinh nhật','cà phê','hợp đồng','đơn hàng','tiền điện','tiền nước','quần áo']);
-const chuCua=s=>s.toLocaleLowerCase('vi').split(new RegExp('[^'+L+']+','u')).filter(Boolean);
-function docChu(dong){
-  const cap=new Set(),tu=new Set(),ten=new Set();
-  for(const doan of dong.replace(/\d+[/:h]\d*/g,' , ').split(/[^\p{L}\p{M}\d\s]+/u)){
-    const c=chuCua(doan);
-    c.forEach((x,i)=>{
-      if(!/\p{L}/u.test(x)||BO_CHU.has(x)||x.length<2)return;
-      tu.add(x);
-      const y=c[i+1];
-      if(y&&/\p{L}/u.test(y)&&!BO_CHU.has(y)&&!CHUNG_CAP.has(x+' '+y))cap.add(x+' '+y);
-    });
-    for(const m of doan.matchAll(/(?<=\S\s+)\p{Lu}[\p{L}\p{M}]+(?:\s+\p{Lu}[\p{L}\p{M}]+)+/gu))ten.add(m[0].toLocaleLowerCase('vi'));
-  }
-  return {cap,tu,ten};
-}
-const giao=(a,b)=>[...a].filter(x=>b.has(x));
-const noiNhau=(a,b)=>{const t=giao(a.ten,b.ten);if(t.length)return t[0];const c=giao(a.cap,b.cap);if(c.length)return c[0];return cungNguoi(a.nguoi,b.nguoi)?a.nguoi.goi:null;};
-const dem=(a,b)=>{let n=0;for(const x of a)if(b.has(x))n++;return n;};
-function giongViec(a,b){
-  const g=dem(a.tu,b.tu);
-  return g>=2&&g/Math.min(a.tu.size,b.tu.size)>=.6&&(!a.so||!b.so||a.so===b.so);
-}
-function docDong(dong,ghi){
-  const x=dong.normalize('NFC').trim(),ngay=docNgay(x,ghi),cua=CUA.exec(x),hen=HEN.exec(x),khoang=docKhoang(x);
-  // Lời hẹn chỉ tính khi có mốc đi liền phía sau: "họ hẹn trước 20/1", "cô hẹn góp ý trong 1 tuần".
-  const sauHen=hen?ngay.find(n=>n.tu>hen.index):null;
-  return {dong:x,ghi,nguoi:docNguoi(x),khoang,ngay:ngay.map(n=>n.day),
-    dongCua:cua?ngay.find(n=>n.tu>cua.index)?.day??null:null,
-    hen:sauHen?.day??(CHO_AI.test(x)&&ngay.length?ngay.at(-1).day:null),henSau:hen&&khoang&&!sauHen?khoang:null,
-    cho:CHO_AI.test(x),nho:NHO.test(x)||CHO_AI.test(x),chuanBi:CHUAN_BI.test(x),caNgay:CA_NGAY.test(x),toiCuoi:TOI_CUOI.test(x),bo:BO.test(x),so:(x.match(/(?<![\d/])\d+(?![\d/hpk])/g)??[]).join(' '),...docChu(x)};
-}
-return {docNguoi,cungNguoi,docKhoang,docNgay,docChu,noiNhau,giongViec,docDong};
-})();
-// ==== engine/can-nguoi.js
-M["engine/can-nguoi.js"]=(()=>{
-const {docNguoi}=M["engine/doc-dong.js"];
-// Việc này có một phần nằm ở tay người khác không? Đọc từ động từ đầu dòng. Chỉ nhận những mẫu chắc; không chắc thì coi như không.
-// Trên 240 tên việc do người khác viết, khi bộ mẫu này nói "có" thì 86% đúng, và nó bỏ sót hơn nửa. Vì vậy vắng câu nói không có nghĩa là việc ấy không phải chờ ai.
-
-const L='\\p{L}\\p{M}',re=s=>new RegExp('(?<!['+L+'])(?:'+s+')(?!['+L+'])','iu');
-const TRU=re('xin lỗi|hỏi thăm|đặt (?:báo thức|mục tiêu|câu hỏi)|gửi xe|gửi tiết kiệm|gửi (?:lời )?chúc|chờ con|đợi con|chờ mưa|đợi (?:hết )?mưa');
-const TU_LAM=re('^(?:nhớ )?(?:thanh toán|hoàn tất|coi|soát|rà soát|kiểm tra|quyết toán|kiểm kê|bán|ship|giao|ký|kí|duyệt|sửa|cập nhật|làm (?:báo giá|bảng|slide|báo cáo|bài)|đọc|học|ôn|xem|nghe|soạn|viết|tập|chạy|nấu|dọn|rửa|giặt|lau|tưới|trả lời|luyện|tìm hiểu|chuẩn bị|in|mua|trả|đóng|chuyển|tính|lên kế hoạch|sắp|xếp|phơi|cắt|quét|ghi|chụp|đón|chở)');
-const GIAY='hộ chiếu|visa|cccd|cmnd|căn cước|sổ đỏ|sổ hồng|bằng lái|gplx|giấy phép|khai sinh|lý lịch tư pháp|bhyt|thẻ bảo hiểm|tạm trú|vay vốn';
-const MAU=[
-  ['giay',re('(?:làm|xin|gia hạn|cấp|đổi|nộp|hỏi)(?: lại| đổi| hồ sơ| thủ tục| giấy)* (?:'+GIAY+')')],
-  ['duyet',re('xin (?:chữ ký|chữ kí|dấu|xác nhận|ý kiến|góp ý|duyệt|phép|nghỉ|thư|giấy|nhận xét)|(?:gửi|gởi|nộp|trình) (?:bản )?(?:nháp|thảo|đề cương|dự thảo|hợp đồng|báo giá|đề xuất)')],
-  ['tho',re('(?:gọi|kêu|thuê|đặt|hẹn|nhờ|tìm|alo) (?:thợ|bên|đội|dịch vụ|xe tải)|đặt (?:lại )?lịch|bảo hành|khiếu nại')],
-  ['hang',re('đặt (?:hàng|in|may|làm|bánh|hoa|cỗ|thiệp|áo|quà|giò|vật tư)|order|(?:đem|mang|đưa|gửi)(?: [^ ]+){0,5}? đi (?:sửa|giặt|may|mài|in|bảo dưỡng)')],
-  ['vien',re('(?:đi )?khám|xét nghiệm')],
-  ['nhan',re('nhờ|hỏi|đòi (?:tiền|nợ)|mượn|liên hệ|nhắn|rủ')]
-];
-function canNguoi(dong){
-  const x=dong.normalize('NFC').trim();
-  if(TRU.test(x)||TU_LAM.test(x))return null;
-  const m=MAU.find(([,r])=>r.test(x));
-  return m?{kieu:m[0],ai:docNguoi(x)?.goi??null}:null;
-}
-const CHO_GI={giay:'còn phải chờ nơi ấy giải quyết',duyet:'còn phải chờ {ai} xem',tho:'còn phải chờ lịch của người ta',hang:'còn phải chờ người ta làm',vien:'còn phải chờ có lịch',nhan:'còn phải chờ {ai} trả lời'};
-const choGi=c=>CHO_GI[c.kieu].replace('{ai}',c.ai??'người khác');
-// Nhắn được từ nhà lúc tối, hay phải đợi sáng mai.
-const nhanDuoc=(c,dong)=>['duyet','nhan','hang','tho'].includes(c.kieu)&&!/^(?:đem|mang|đưa|đi|lên|ra|ghé|qua) /iu.test(dong);
-return {canNguoi,choGi,nhanDuoc};
-})();
 // ==== engine/loi-noi.js
 M["engine/loi-noi.js"]=(()=>{
 const {daysBetween,dayDate,shiftDay,today}=M["nen/game/tasks.js"];
@@ -6277,323 +6981,92 @@ return {so,Hoa,ngayGoi,gio,donVi,ten,goi};
 })();
 // ==== engine/quan.js
 M["engine/quan.js"]=(()=>{
-const {current,daysBetween,modeOf,pausedAt,progressOf,recurring,shiftDay,dayDate,today}=M["nen/game/tasks.js"];
-const {itemOf,leftToday,planDay,plannedDay}=M["nen/game/dong-ngay.js"];
-const {cungNguoi,docDong,giongViec,noiNhau}=M["engine/doc-dong.js"];
-const {canNguoi,choGi,nhanDuoc}=M["engine/can-nguoi.js"];
-const {Hoa,donVi,gio,goi,ngayGoi,so,ten}=M["engine/loi-noi.js"];
-// Quan Thế, Nhận Cơ. Hàm thuần: vào là bản lưu, sổ riêng và giờ hiện tại; ra là một câu hoặc không gì cả.
-// Một luật: chỉ nối những điều người chơi đã tự viết. Không đoán người khác mất bao lâu, không hỏi, không chấm người.
+const {current,daysBetween,modeOf,pausedAt,progressOf,recurring,shiftDay,today}=M["nen/game/tasks.js"];
+const {itemOf,plannedDay}=M["nen/game/dong-ngay.js"];
+const {Hoa,donVi,ngayGoi,so,ten}=M["engine/loi-noi.js"];
+// Phần đứng một mình của Quan Thế và Nhận Cơ. Hàm thuần: vào là bản lưu, sổ riêng và giờ hiện tại; ra là một câu hoặc không gì cả.
+// Chỉ hai con mắt, vì chỉ hai điều máy biết chắc mà không cần hiểu nghĩa câu chữ. Mười luật khác đã bị bỏ, xem ban-3/README.md.
 
 
 
 
+const TUAN=3;
+const dm=x=>Number(x.slice(8))+'/'+Number(x.slice(5,7));
 
-
-// Câu đáp lại một nút người chơi vừa bấm không tính là tự lên tiếng.
-const TU_NOI=m=>!['buong','chay','thieu'].includes(m);
-const NGUONG={tuan:3,sucNgay:600,vietCach:10};
-const ngayThang=x=>Number(x.slice(8))+'/'+Number(x.slice(5,7));
-// Cộng một khoảng người chơi tự ghi. "Ngày làm việc" thì bỏ thứ Bảy, Chủ nhật.
-function cong(day,k){
-  if(!k.lamViec)return shiftDay(day,k.ngay);
-  let x=day,n=k.ngay;
-  while(n>0){x=shiftDay(x,1);const t=dayDate(x).getDay();if(t&&t<6)n--;}
-  return x;
+// Lỡ: hạn là hôm nay hoặc mai, mà ngày người chơi tự định làm đã trôi qua. Hạn thôi thì chưa đủ để nói: người đã xếp ngày rồi thì biết rồi.
+function lo(s,d,r,ngay){
+  const l=s.tasks.filter(t=>{
+    if(t.period!=='once'||!t.due||t.due<ngay||daysBetween(ngay,t.due)>1||t.created===ngay||current(s,t,d)||pausedAt(t,ngay)||itemOf(s,t.id)?.at!=null||s.timer?.linked?.id===t.id)return false;
+    const lam=plannedDay(s,t,ngay);return lam&&lam<ngay;
+  }).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0);
+  return l.map(t=>{
+    const lam=plannedDay(s,t,ngay),qua=daysBetween(lam,ngay),khi=qua===1?'hôm qua':qua<7?ngayGoi(shiftDay(lam,7),d).replace(' tuần sau','')+' vừa rồi':dm(lam);
+    return {mat:'lo',id:t.id,khoa:'lo:'+t.id+':'+t.due,gia:t.due===ngay?2:1.5,
+      cau:ten(t.title)+' định làm '+khi+', vẫn chưa xong. '+(t.due===ngay?'Hôm nay là hạn.':'Mai là hạn rồi.'),
+      nut:[{nhan:'Làm hôm nay',lenh:{type:'dayMove',moves:[{id:t.id,to:ngay}]}}]};
+  });
 }
-const doDai=k=>so(k.n)+' '+k.dv;
-
-function thay(s,d,r,doc=docDong){
-  const ngay=today(d),viec=[],xong=[];
-  for(const t of s.tasks){
-    if(t.period!=='once')continue;
-    const tin=doc(r.dong[t.id]??t.title,t.created||ngay);
-    if(current(s,t,d)){const g=r.gui[t.id];xong.push({t,id:t.id,tin,ngay:g?.day??null,ve:Boolean(g?.ve)});continue;}
-    if(pausedAt(t,ngay))continue;
-    const it=itemOf(s,t.id),lam=plannedDay(s,t,ngay),han=t.due||s.tasks.find(x=>x.id===t.goal)?.due||'';
-    viec.push({t,id:t.id,tin,han,lam,ghi:t.created||ngay,gio:it?.at??null,buoi:it?.part??null,phut:t.minutes||0,
-      // Ngày cố định: có giờ hẹn, hoặc ngày nằm ngay trong dòng mà không phải hạn.
-      dinh:lam&&(it?.at!=null||tin.ngay.includes(lam)&&!t.due)?lam:''});
-  }
-  return {s,d,r,ngay,viec,xong,goi:x=>ngayGoi(x,d)};
-}
-const keo=(id,to)=>({type:'dayMove',moves:[{id,to}]});
-
-// 1. Khoảng: người chơi tự ghi việc này mất bao lâu, và tự ghi mốc nó phải xong. Hai điều ấy chưa gặp nhau.
-function khoang(q){
-  const ra=[];
-  for(const v of q.viec){
-    const k=v.tin.khoang;
-    if(!k||v.tin.henSau&&!v.tin.nho||v.dinh&&v.dinh===v.lam&&v.gio!==null)continue;
-    // Mốc phải xong: hạn của chính nó, hoặc ngày của dòng khác cùng nói tới một thứ. Cửa đóng là mốc bắt đầu, xét ở mắt sau.
-    const moc=[];
-    if(v.han&&v.han!==v.tin.dongCua)moc.push({day:v.han});
-    for(const w of q.viec){
-      if(w===v)continue;
-      const chung=noiNhau(v.tin,w.tin),day=w.han||w.tin.dongCua||w.dinh;
-      if(chung&&day&&day>q.ngay&&day>=v.ghi)moc.push({day,w});
-    }
-    if(!moc.length)continue;
-    const m=moc.sort((a,b)=>a.day<b.day?-1:1)[0],lam=v.lam&&v.lam>q.ngay?v.lam:'',het=cong(lam||q.ngay,k),nay=cong(q.ngay,k);
-    let tre=q.ngay;while(cong(shiftDay(tre,1),k)<=m.day)tre=shiftDay(tre,1);
-    const conRong=daysBetween(q.ngay,tre);
-    if(het<=m.day&&(lam||conRong>3))continue;
-    const mocNoi=m.w?goi(m.w.tin.dong)+' là '+q.goi(m.day):'phải xong trước '+q.goi(m.day);
-    const dau=goi(v.tin.dong)+': '+k.dong+' '+doDai(k)+(m.w?'. '+mocNoi:', '+mocNoi)+'. ';
-    if(nay>m.day)ra.push({mat:'khoang',id:v.id,ids:[v.id,m.w?.id],khoa:'khoang:'+v.id+':qua',gia:.85,
-      cau:dau+'Bắt đầu ngay hôm nay cũng tới '+q.goi(nay)+' mới đủ.',nut:[{nhan:'Sửa việc này',sua:v.id}]});
-    else ra.push({mat:'khoang',id:v.id,ids:[v.id,m.w?.id],khoa:'khoang:'+v.id+':'+tre,gia:conRong<=1?1:.9,
-      cau:dau+(lam?Hoa(q.goi(lam))+' mới bắt đầu thì tới '+q.goi(het)+' mới xong. ':'')+(conRong?'Muộn nhất là bắt đầu '+q.goi(tre)+'.':'Hôm nay là ngày cuối còn vừa.'),
-      nut:[{nhan:'Đưa lên hôm nay',lenh:keo(v.id,q.ngay)}]});
-  }
-  return ra;
-}
-// 2. Cửa: có nơi sắp thôi nhận, sắp hết giữ chỗ, mà việc vẫn để ngỏ hoặc xếp sau ngày ấy.
-function cua(q){
-  const ra=[];
-  for(const v of q.viec)if(v.tin.dongCua&&v.tin.dongCua>=q.ngay&&daysBetween(q.ngay,v.tin.dongCua)<=7){
-    const day=v.tin.dongCua,con=daysBetween(q.ngay,day),ban=q.viec.filter(w=>w!==v&&noiNhau(v.tin,w.tin)&&(!w.lam||w.lam>day)&&!w.dinh);
-    const ngo=!v.lam||v.lam>day;
-    if(!ngo&&!ban.length||ngo&&!ban.length&&con>3)continue;
-    const w=ban[0];
-    ra.push({mat:'cua',id:(w??v).id,ids:[v.id,w?.id],khoa:'cua:'+v.id,gia:.85,
-      cau:goi(v.tin.dong)+': '+(con?'tới '+q.goi(day)+' là hết, còn '+so(con)+' ngày. ':'hôm nay là ngày cuối. ')+(w?goi(w.tin.dong)+(w.lam?' đang xếp '+q.goi(w.lam)+'.':' vẫn chưa có ngày.'):'Việc này vẫn chưa có ngày.'),
-      nut:[{nhan:con?'Xếp vào ngày mai':'Làm hôm nay',lenh:keo((w??v).id,con?shiftDay(q.ngay,1):q.ngay)}]});
-  }
-  return ra;
-}
-// 3. Sau: việc chuẩn bị đang nằm sau đúng điều nó chuẩn bị cho.
-function sau(q){
-  const ra=[];
-  for(const v of q.viec){
-    if(!v.tin.chuanBi||!v.lam||v.dinh||v.gio!==null)continue;
-    for(const w of q.viec){
-      if(w===v||!w.dinh||w.dinh<=q.ngay||w.dinh>=v.lam||w.tin.chuanBi&&w.gio===null)continue;
-      const chung=noiNhau(v.tin,w.tin);
-      if(!chung)continue;
-      ra.push({mat:'sau',id:v.id,ids:[v.id,w.id],khoa:'sau:'+v.id+':'+w.id,gia:.95,
-        cau:goi(v.tin.dong)+' đang xếp '+q.goi(v.lam)+', mà '+goi(w.tin.dong)+' đã là '+q.goi(w.dinh)+'.',
-        nut:[{nhan:'Đưa lên '+(daysBetween(q.ngay,w.dinh)>1?'ngày mai':'hôm nay'),lenh:keo(v.id,daysBetween(q.ngay,w.dinh)>1?shiftDay(q.ngay,1):q.ngay)}]});
-    }
-  }
-  return ra;
-}
-// 4. Bỏ: một dòng đã xong nói rằng chuyện ấy hủy hay dời rồi, các dòng ăn theo vẫn còn nằm đó.
-function bo(q){
-  const ra=[];
-  for(const x of q.xong){
-    if(!x.tin.bo||x.ngay&&daysBetween(x.ngay,q.ngay)>14)continue;
-    const cu=x.tin.ngay[0],moi=x.tin.ngay[1];
-    const theo=q.viec.filter(v=>v.ghi<=(x.ngay??q.ngay)&&(noiNhau(x.tin,v.tin)||cu&&moi&&v.tin.ngay.includes(cu)&&[...x.tin.tu].some(c=>v.tin.tu.has(c)))&&!(moi&&v.tin.ngay.includes(moi)));
-    if(!theo.length)continue;
-    ra.push({mat:'bo',id:theo[0].id,ids:[x.id,...theo.map(v=>v.id)],khoa:'bo:'+x.id,gia:.95,
-      cau:'Sổ đã ghi '+ten(x.tin.dong)+'. '+theo.slice(0,2).map(v=>goi(v.tin.dong)).join(' và ')+(theo.length>2?' cùng '+so(theo.length-2)+' việc nữa':'')+' vẫn còn nằm đó.',
-      nut:[{nhan:'Xem lại',sua:theo[0].id}]});
-  }
-  return ra;
-}
-// 5. Hẹn: người ta hẹn ngày trả lời, ngày ấy qua rồi mà sổ chưa có gì.
-function hen(q){
-  const ra=[],noi=(v,day,gui)=>{
-    const qua=daysBetween(day,q.ngay);
-    if(qua<1||qua>45)return;
-    // Có dòng ghi sau ngày ấy cùng nói tới thì coi như đã có chuyển động.
-    if([...q.viec,...q.xong].some(w=>w.id!==v.id&&(w.ghi??w.t.created)>day&&noiNhau(v.tin,w.tin)))return;
-    const ai=v.tin.nguoi?.goi;
-    ra.push({mat:'hen',id:v.id,ids:[v.id],khoa:'hen:'+v.id,gia:.8,
-      cau:goi(v.tin.dong)+(gui?' đi từ '+ngayThang(gui)+'. ':'. ')+'Ngày hẹn là '+ngayThang(day)+', tới nay đã qua '+so(qua)+' ngày mà sổ chưa có gì.',
-      nut:[{nhan:'Hỏi lại hôm nay',ghi:'Hỏi lại '+(ai?ai+' ':'')+'về “'+v.t.title.slice(0,50)+'”'},{nhan:'Đã có rồi',cham:{loai:'ve',id:v.id,ai:v.tin.nguoi?.khoa}}]});
-  };
-  for(const v of q.viec)if(v.tin.hen&&v.tin.cho)noi(v,v.tin.hen);
-  for(const x of q.xong)if(x.ngay&&!x.ve&&x.tin.nho&&x.tin.henSau)noi(x,cong(x.ngay,x.tin.henSau),x.ngay);
-  return ra;
-}
-// 6. Viết lại: cùng một việc đã được ghi nhiều lần mà chưa lần nào làm.
-function vietLai(q){
-  const ra=[],dung=new Set();
-  for(const v of [...q.viec].sort((a,b)=>a.ghi<b.ghi?-1:1)){
-    if(dung.has(v.id))continue;
-    const nhom=[v,...q.viec.filter(w=>w!==v&&!dung.has(w.id)&&w.ghi>=v.ghi&&!w.dinh&&giongViec(v.tin,w.tin))],moi=nhom.at(-1);
-    if(nhom.length<2||new Set(nhom.map(x=>x.ghi)).size<2||daysBetween(v.ghi,moi.ghi)<NGUONG.vietCach&&nhom.length<3||nhom.some(x=>x.dinh))continue;
-    if(nhom.some(x=>x.lam&&x.lam>=q.ngay))continue; // đã chọn được ngày rồi
-    nhom.forEach(x=>dung.add(x.id));
-    ra.push({mat:'vietlai',id:moi.id,ids:nhom.map(x=>x.id),khoa:'vietlai:'+v.id,gia:.8,
-      cau:goi(v.tin.dong)+' ghi lần đầu '+ngayThang(v.ghi)+', tới nay là '+so(nhom.length)+' lần. Lần này chọn cho nó một ngày nhé?',nut:[{nhan:'Chọn ngày',sua:moi.id}]});
-  }
-  return ra;
-}
-// 7. Gặp: đã hẹn gặp một người, và có việc khác cần chính người ấy.
-function gap(q,chi){
-  const ra=[],HEN_GAP=/^(?:đi )?(?:gặp|họp|hẹn|ăn|cà phê|cafe|cf|uống|học|dự|đón|thăm|ghé|qua)(?=\s)/iu;
-  for(const h of q.viec){
-    const n=h.lam?daysBetween(q.ngay,h.lam):-1;
-    if(!h.tin.nguoi||n<0||n>(chi?14:2)||!(h.dinh&&(h.gio!==null||h.buoi)&&!h.tin.nho||HEN_GAP.test(h.t.title)&&h.dinh))continue;
-    for(const v of q.viec){
-      if(v===h||v.dinh||!v.tin.nho||v.tin.cho||!cungNguoi(h.tin.nguoi,v.tin.nguoi)||v.lam&&v.lam<=h.lam||v.han&&v.han<h.lam)continue;
-      ra.push({mat:'gap',id:v.id,ids:[v.id,h.id],khoa:'gap:'+v.id+':'+h.id,gia:.6,
-        cau:Hoa(q.goi(h.lam))+' bạn gặp '+h.tin.nguoi.goi+'. '+goi(v.tin.dong)+(v.lam?' đang xếp sau buổi ấy.':' vẫn chưa có ngày.'),nut:[{nhan:'Để chung ngày ấy',lenh:keo(v.id,h.lam)}]});
-    }
-  }
-  return ra;
-}
-// 9. Đè: một việc người chơi ghi là cả ngày hay tới cuối buổi, và một hẹn khác rơi vào trong đó. Trùng giờ thường thì Dòng ngày đã báo.
-const BUOI={sáng:[360,690],trưa:[690,810],chiều:[810,1080],tối:[1080,1380],đêm:[1200,1439]};
-function de(q){
-  const ra=[];
-  for(const a of q.viec)for(const b of q.viec){
-    if(a===b||!a.dinh||a.dinh!==b.dinh||a.dinh<q.ngay||daysBetween(q.ngay,a.dinh)>14||b.gio===null&&!BUOI[b.buoi])continue;
-    const x=a.tin.caNgay?[a.gio??480,1200]:a.tin.toiCuoi&&a.gio!==null?[a.gio,1439]:a.gio!==null&&a.phut>=240&&b.gio===null?[a.gio,a.gio+a.phut]:null;
-    if(!x)continue;
-    const y=b.gio!==null?[b.gio,b.gio+1]:BUOI[b.buoi];
-    if(b.gio!==null?y[0]<x[0]||y[0]>=x[1]:x[0]>y[0]||x[1]<y[1])continue;
-    ra.push({mat:'de',id:b.id,ids:[a.id,b.id],khoa:'de:'+[a.id,b.id].sort().join(':'),gia:.95,
-      cau:Hoa(q.goi(a.dinh))+' có '+goi(a.tin.dong)+', cùng lúc với '+goi(b.tin.dong)+'.',nut:[{nhan:'Xem ngày ấy',xem:a.dinh}]});
-  }
-  return ra;
-}
-// 10. Dồn: thời lượng người chơi tự ghi cho một ngày cộng lại vượt mười giờ, mà trước đó còn ngày trống.
-function don(q){
-  const mem=x=>x.phut&&x.gio===null&&x.lam&&!x.dinh;
-  const tai=day=>q.viec.filter(v=>(v.lam===day)&&v.phut),tong=l=>l.reduce((n,v)=>n+v.phut,0);
-  const nho=new Map(),rong=day=>{if(!nho.has(day))nho.set(day,tinh(day));return nho.get(day);};
-  const tinh=day=>{const p=planDay(q.s,q.d,day),lap=p.order.filter(j=>recurring(q.s.tasks.find(t=>t.id===j.id))).reduce((n,j)=>n+j.need,0);return Math.min(NGUONG.sucNgay,p.room)-lap-tong(tai(day).filter(v=>v.gio===null));};
-  for(let i=1;i<=7;i++){
-    const day=shiftDay(q.ngay,i),l=tai(day),can=tong(l);
-    if(l.length<2||can<=NGUONG.sucNgay)continue;
-    for(const v of l.filter(mem).sort((a,b)=>b.phut-a.phut))for(let j=0;j<i;j++){
-      const to=shiftDay(q.ngay,j);
-      if(rong(to)<v.phut||can-v.phut>NGUONG.sucNgay&&l.length>2&&can-v.phut>=can*.8)continue;
-      return [{mat:'don',id:v.id,ids:l.map(x=>x.id),khoa:'don:'+day,gia:.85,
-        cau:Hoa(q.goi(day))+' đang có '+so(l.length)+' việc, cộng lại '+gio(can)+'. '+Hoa(q.goi(to))+' còn chỗ cho '+goi(v.tin.dong)+'.',nut:[{nhan:'Dời lên '+q.goi(to),lenh:keo(v.id,to)}]}];
-    }
-  }
-  return [];
-}
-// 11. Nhịp: mục tiêu có số, có hạn gần. So phần còn lại với buổi nhiều nhất người chơi từng ghi, không so với kỳ vọng nào.
-function nhipCua(s,t,d){
+// Đà: mục tiêu có số, có hạn. Lấy đúng những buổi đã ghi, xem cứ thế này thì tới hạn được bao nhiêu.
+function daCua(s,t,d){
   const ngay=today(d),theo={};
   for(const w of s.journeyWork??[]){
-    if(w.retracted||w.day>ngay||daysBetween(w.day,ngay)>28)continue;
+    if(w.retracted||w.day>ngay||daysBetween(w.day,ngay)>27)continue;
     const n=w.task===t.id?w.remaining:w.links.filter(l=>l.task===t.id).reduce((n,l)=>n+Math.floor(l.amount*w.remaining/w.amount),0);
     if(n)theo[w.day]=(theo[w.day]??0)+n;
   }
-  const x=Object.values(theo);
-  return x.length>=3?{buoi:x.length,nhat:Math.max(...x),tb:x.reduce((a,b)=>a+b,0)/x.length,dai:Math.max(7,daysBetween(Object.keys(theo).sort()[0],ngay)+1)}:null;
+  const ds=Object.keys(theo).sort();
+  if(ds.length<3)return null;
+  // Hôm nay chưa ghi gì thì chưa tính là một ngày trống: sáng sớm không thể đã trễ.
+  const moc=theo[ngay]?ngay:shiftDay(ngay,-1),dai=daysBetween(ds[0],moc)+1,cua=Math.min(dai,10);
+  // Mười ngày gần đây nói đúng hơn cả quãng dài khi đà đang đổi.
+  return {nhat:Math.max(...ds.map(x=>theo[x])),dai,cua,moiNgay:ds.filter(x=>daysBetween(x,moc)<cua).reduce((n,x)=>n+theo[x],0)/cua};
 }
-function nhip(q){
+function nhip(s,d,r,ngay){
   const ra=[];
-  for(const t of q.s.tasks){
-    if(!t.due||recurring(t)||!['count','minutes','percent'].includes(modeOf(t))||pausedAt(t,q.ngay)||current(q.s,t,q.d))continue;
-    const con=daysBetween(q.ngay,t.due),thieu=t.target-progressOf(q.s,t,q.d),n=con>=2&&con<=30&&thieu>0?nhipCua(q.s,t,q.d):null;
-    if(!n)continue;
-    const dv=modeOf(t)==='minutes'?'phút':modeOf(t)==='percent'?'%':t.unit||'phần',moi=Math.ceil(thieu/con),tb=n.buoi/n.dai*n.tb;
-    if(moi>n.nhat)ra.push({mat:'nhip',id:t.id,ids:[t.id],khoa:'nhip:'+t.id+':2',gia:.85,cau:ten(t.title)+' còn '+donVi(thieu,dv)+' trong '+so(con)+' ngày, tức mỗi ngày '+donVi(moi,dv)+'. Buổi nhiều nhất gần đây là '+donVi(n.nhat,dv)+'.',nut:[{nhan:'Sửa đích hoặc hạn',sua:t.id}]});
-    else if(n.dai>=10&&thieu>tb*con*1.6)ra.push({mat:'nhip',id:t.id,ids:[t.id],khoa:'nhip:'+t.id+':1',gia:.65,cau:ten(t.title)+' còn '+donVi(thieu,dv)+' trong '+so(con)+' ngày. '+Hoa(so(n.dai))+' ngày qua bạn ghi '+so(n.buoi)+' buổi, mỗi buổi chừng '+donVi(Math.round(n.tb),dv)+'. Phần còn lại cần '+so(Math.ceil(thieu/n.tb))+' buổi như thế.',nut:[{nhan:'Sửa đích hoặc hạn',sua:t.id}]});
+  for(const t of s.tasks){
+    if(!t.due||recurring(t)||!['count','minutes','percent'].includes(modeOf(t))||pausedAt(t,ngay)||current(s,t,d))continue;
+    const con=daysBetween(ngay,t.due),da=progressOf(s,t,d),thieu=t.target-da,n=con>=2&&con<=30&&thieu>0?daCua(s,t,d):null;
+    if(!n||r.noi.some(x=>x.khoa==='nhip:'+t.id+':2'||x.khoa==='nhip:'+t.id+':1'&&daysBetween(x.day,ngay)<7))continue;
+    const dv=modeOf(t)==='minutes'?'phút':modeOf(t)==='percent'?'%':t.unit||'phần',moi=Math.ceil(thieu/con),nut=[{nhan:'Đổi hạn',sua:t.id}];
+    if(moi>n.nhat)ra.push({mat:'nhip',id:t.id,khoa:'nhip:'+t.id+':2',gia:1,nut,
+      cau:ten(t.title)+' còn '+donVi(thieu,dv)+' trong '+so(con)+' ngày, tức mỗi ngày '+donVi(moi,dv)+'. Buổi nhiều nhất gần đây là '+donVi(n.nhat,dv)+'.'});
+    else if(n.dai>=7&&thieu>n.moiNgay*con*1.6)ra.push({mat:'nhip',id:t.id,khoa:'nhip:'+t.id+':1',gia:.8,nut,
+      cau:ten(t.title)+' đang được '+da+' trên '+donVi(t.target,dv)+'. '+(n.moiNgay?'Cứ đà '+so(n.cua)+' ngày qua thì tới '+dm(t.due)+' được chừng '+Math.round(da+n.moiNgay*con)+'.':Hoa(so(n.cua))+' ngày qua chưa ghi thêm.')+' Muốn đủ thì mỗi ngày '+donVi(moi,dv)+'.'});
   }
   return ra;
 }
-// 12. Sát: phải xin hay nhờ một người có tên, mà ngày định làm chỉ cách hạn nhiều nhất một ngày.
-function sat(q){
-  const ra=[];
-  for(const v of q.viec){
-    if(!v.tin.nho||v.tin.cho||!v.tin.nguoi||!v.han||!v.lam||v.gio!==null||v.lam<=q.ngay)continue;
-    const nay=daysBetween(q.ngay,v.han),con=daysBetween(v.lam,v.han);
-    if(con>1||nay<4||nay>30)continue;
-    const lan=q.r.lan.filter(l=>l.khoa===v.tin.nguoi.khoa).at(-1),ai=v.tin.nguoi.goi;
-    ra.push({mat:'sat',id:v.id,ids:[v.id],khoa:'sat:'+v.id,gia:lan&&lan.ngay>con?.9:.7,
-      cau:goi(v.tin.dong)+' đang xếp '+q.goi(v.lam)+', '+(con?'sát trước hạn một ngày':'đúng ngày hạn')+'. '+(lan?'Lần trước '+ai+' mất '+so(lan.ngay)+' ngày.':'Làm hôm nay thì '+ai+' có '+so(nay)+' ngày.'),nut:[{nhan:'Đưa lên hôm nay',lenh:keo(v.id,q.ngay)}]});
-  }
-  return ra;
-}
-
-const MAT={khoang,cua,sau,bo,hen,vietLai,gap,de,don,nhip,sat};
+const MAT={lo,nhip};
 // Con mắt nào bị gạt ba lần liền thì im ba mươi ngày.
 function biGat(r,mat,ngay){
   const x=r.noi.filter(x=>x.mat===mat&&x.ket).slice(-3);
   return x.length===3&&x.every(y=>y.ket==='thoi')&&daysBetween(x[2].day,ngay)<30;
 }
-const tatCa=(q,chi,tat)=>Object.entries(MAT).filter(([k])=>!tat.includes(k)).flatMap(([,f])=>f(q,chi));
-// luc: 'nhin' mở sổ ra xem; 'ghi' vừa ghi xong những dòng `ids`. `doc` là bộ đọc dòng, tầng AI thay được.
-function quan(s,d,r,{luc='nhin',ids=null,doc=docDong,tat=[]}={}){
-  const q=thay(s,d,r,doc),ngay=q.ngay,ghi=luc==='ghi';
-  if(!ghi&&(r.noi.some(x=>x.day===ngay&&TU_NOI(x.mat))||r.noi.filter(x=>TU_NOI(x.mat)&&daysBetween(x.day,ngay)<7).length>=NGUONG.tuan))return null;
-  return tatCa(q,ghi,tat).filter(c=>(!ghi||c.ids.some(i=>ids.includes(i)))&&!r.noi.some(x=>x.khoa===c.khoa)&&!biGat(r,c.mat,ngay)).sort((a,b)=>b.gia-a.gia||(a.khoa<b.khoa?-1:1))[0]??null;
-}
-// Lúc buông: trong những việc sắp để sang mai, để việc nào thì mai không còn vừa. Không có thì nói là không có.
-function buong(s,d,r,plan=planDay(s,d),{doc=docDong}={}){
-  const ids=leftToday(s,plan);
-  if(!ids.length)return null;
-  const q=thay(s,d,r,doc),mai=shiftDay(q.ngay,1);
-  for(const v of q.viec){
-    if(!ids.includes(v.id))continue;
-    const k=v.tin.khoang,w=q.viec.find(w=>w!==v&&(w.dinh===mai)&&v.tin.chuanBi&&noiNhau(v.tin,w.tin));
-    const han=v.han&&v.han!==v.tin.dongCua?v.han:'',nay=han?daysBetween(q.ngay,han):0;
-    const cau=v.tin.dongCua===q.ngay?'hôm nay là ngày cuối.':
-      k&&han&&cong(q.ngay,k)<=han&&cong(mai,k)>han?'mai mới bắt đầu thì '+doDai(k)+' là qua '+q.goi(han)+'.':
-      w?goi(w.tin.dong)+' là ngày mai.':
-      v.tin.nho&&!v.tin.cho&&v.tin.nguoi&&nay>=1&&nay<=4?'tối nay thì '+v.tin.nguoi.goi+' có '+so(nay)+' ngày, mai thì '+(nay>1?'còn '+so(nay-1):'đã là ngày hạn')+'.':null;
-    if(cau)return {mat:'buong',id:v.id,ids,tru:v.id,khoa:'buong:'+v.id+':'+q.ngay,cau:ids.length>1?'Để mai được, trừ '+goi(v.tin.dong)+': '+cau:goi(v.tin.dong)+': '+cau};
-  }
-  // Không việc nào lỡ vì một đêm. Nhưng nếu có việc còn một phần nằm ở tay người khác thì một câu nhắn tối nay đã làm nó chạy. Mỗi việc chỉ nói một lần.
-  const cho=q.viec.filter(v=>ids.includes(v.id)&&v.gio===null&&!r.noi.some(x=>x.khoa==='chay:'+v.id)).map(v=>({v,c:canNguoi(v.tin.dong)})).filter(x=>x.c)
-    .sort((a,b)=>(r.doi[b.v.id]?.n??0)-(r.doi[a.v.id]?.n??0)||(a.v.ghi<b.v.ghi?-1:1))[0];
-  if(cho){
-    const toi=nhanDuoc(cho.c,cho.v.tin.dong)&&d.getHours()<21;
-    return {mat:'chay',id:cho.v.id,ids,tru:null,khoa:'chay:'+cho.v.id,
-      cau:(ids.length>1?'Để mai được cả. Riêng ':'')+goi(cho.v.tin.dong)+' '+choGi(cho.c)+(toi?', nhắn một câu tối nay là việc ấy đã bắt đầu chạy.':', mai nên là việc đầu tiên.')};
-  }
-  return ids.length<2?null:{mat:'yen',ids,tru:null,cau:'Để mai được cả. Theo những gì sổ đang ghi thì chưa việc nào vì thế mà lỡ.'};
-}
-// Lúc dời: lần thứ ba thì thôi nhắc, mở hai lối khác. Hệ thống không biết việc ấy thiếu gì, nên chỉ chừa chỗ để người chơi ghi ra.
-function vuaDoi(s,r,ids,d){
+// Mỗi ngày nhiều nhất một câu, bảy ngày nhiều nhất ba câu, kể cả câu của AI.
+const conLuot=(r,ngay)=>!r.noi.some(x=>x.day===ngay)&&r.noi.filter(x=>daysBetween(x.day,ngay)<7).length<TUAN;
+const duocNoi=(r,c,ngay)=>Boolean(c)&&conLuot(r,ngay)&&!r.noi.some(x=>x.khoa===c.khoa)&&!biGat(r,c.mat,ngay);
+function quan(s,d,r){
   const ngay=today(d);
-  if(r.noi.some(x=>x.mat==='thieu'&&daysBetween(x.day,ngay)<7))return null;
-  const t=s.tasks.find(t=>ids.includes(t.id)&&r.doi[t.id]?.n>=3&&!r.noi.some(x=>x.khoa==='thieu:'+t.id));
-  if(!t)return null;
-  const g=goi(r.dong[t.id]??t.title);
-  return {mat:'thieu',id:t.id,khoa:'thieu:'+t.id,cau:g+' đã dời ba lần. Nếu nó đang vướng một thứ nhỏ, ghi riêng thứ ấy ra thì dễ bắt đầu hơn. Bỏ hẳn cũng được.',
-    nut:[{nhan:'Ghi thứ đang vướng',ghi:''},{nhan:'Bỏ việc này',lenh:{type:'delete',id:t.id}}]};
+  return conLuot(r,ngay)?Object.values(MAT).flatMap(f=>f(s,d,r,ngay)).filter(c=>duocNoi(r,c,ngay)).sort((a,b)=>b.gia-a.gia||(a.khoa<b.khoa?-1:1))[0]??null:null;
 }
-return {NGUONG,cong,thay,nhipCua,MAT,quan,buong,vuaDoi};
+return {TUAN,daCua,MAT,biGat,conLuot,duocNoi,quan};
 })();
 // ==== engine/so-rieng.js
 M["engine/so-rieng.js"]=(()=>{
 
 // Sổ riêng của phần Thế Cơ. Không nằm trong bản lưu trò chơi: xóa nó đi thì game vẫn nguyên.
-// Giữ dòng gốc người chơi gõ (bộ đọc của game cắt bớt chữ), và những câu đã nói để không nói lại.
+// Giữ dòng gốc người chơi gõ (bộ đọc của game cắt bớt chữ), những câu đã nói, và lần cuối nhờ AI đọc.
 const NGAY=/^\d{4}-\d{2}-\d{2}$/;
-const moSo=()=>({v:2,noi:[],dong:{},gui:{},lan:[],doi:{}});
+const moSo=()=>({v:3,noi:[],dong:{},hoi:null});
 const o=x=>x!==null&&typeof x==='object'&&!Array.isArray(x),n=x=>typeof x==='string'&&NGAY.test(x);
-const hopLe=r=>o(r)&&r.v===2&&Array.isArray(r.noi)&&r.noi.every(x=>o(x)&&n(x.day)&&typeof x.khoa==='string'&&typeof x.mat==='string')&&
-  o(r.dong)&&Object.values(r.dong).every(x=>typeof x==='string')&&o(r.gui)&&Object.values(r.gui).every(x=>o(x)&&n(x.day)&&n(x.ghi)&&typeof x.dong==='string')&&
-  o(r.doi)&&Object.values(r.doi).every(x=>o(x)&&Number.isInteger(x.n)&&n(x.day))&&Array.isArray(r.lan)&&r.lan.every(x=>o(x)&&typeof x.khoa==='string'&&Number.isFinite(x.ngay));
+const hopLe=r=>o(r)&&r.v===3&&Array.isArray(r.noi)&&r.noi.every(x=>o(x)&&n(x.day)&&typeof x.khoa==='string'&&typeof x.mat==='string')&&
+  o(r.dong)&&Object.values(r.dong).every(x=>typeof x==='string')&&(r.hoi===null||o(r.hoi)&&n(r.hoi.day)&&typeof r.hoi.dau==='string');
 const docSo=raw=>{try{const r=typeof raw==='string'?JSON.parse(raw):raw;return hopLe(r)?structuredClone(r):moSo();}catch{return moSo();}};
 const cach=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 // So hai trạng thái quanh một thao tác. `go`: các dòng vừa gõ, khớp theo thứ tự với việc vừa thêm.
-function theoDoi(r0,truoc,sau,ngay,go=[],ngayLam=()=>''){
+function theoDoi(r0,truoc,sau,go=[]){
   const r=structuredClone(r0),cu=new Set(truoc.tasks.map(t=>t.id)),them=sau.tasks.filter(t=>!cu.has(t.id)),con=new Set(sau.tasks.map(t=>t.id));
   if(go.length===them.length)them.forEach((t,i)=>{r.dong[t.id]=go[i].slice(0,300);});
-  for(const t of sau.tasks){
-    const k=t.id+':all';
-    if(sau.grants[k]&&!truoc.grants[k]&&t.period==='once')r.gui[t.id]={day:ngay,ghi:t.created||ngay,dong:r.dong[t.id]??t.title};
-    if(!sau.grants[k]&&truoc.grants[k])delete r.gui[t.id];
-  }
-  // Một lần dời: tới ngày định làm rồi mà để sang sau. Nhiều lần chạm trong một ngày vẫn là một. Bản lưu không giữ điều này nên phải so hai trạng thái.
-  for(const t of sau.tasks){
-    const c=truoc.tasks.find(x=>x.id===t.id);
-    if(!c||t.period!=='once'||t.created===ngay)continue;
-    const a=ngayLam(truoc,c,ngay),b=ngayLam(sau,t,ngay);
-    if(a&&a<=ngay&&(b===''||b>ngay)&&r.doi[t.id]?.day!==ngay)r.doi[t.id]={n:(r.doi[t.id]?.n??0)+1,day:ngay};
-  }
-  for(const id of Object.keys(r.doi))if(!con.has(id)||sau.grants[id+':all'])delete r.doi[id];
   for(const id of Object.keys(r.dong))if(!con.has(id))delete r.dong[id];
-  for(const [id,x] of Object.entries(r.gui))if(!con.has(id)||cach(x.day,ngay)>90)delete r.gui[id];
-  return r;
-}
-function cham(r0,viec,ngay){
-  const r=structuredClone(r0);
-  if(viec.loai==='ve'){const g=r.gui[viec.id];if(g){if(viec.ai)r.lan=[...r.lan,{khoa:viec.ai,ngay:Math.max(1,cach(g.day,ngay))}].slice(-100);g.ve=true;}}
-  if(viec.loai==='ket'){const x=r.noi.findLast(x=>x.khoa===viec.khoa);if(x)x.ket=viec.la;}
   return r;
 }
 function ghiNoi(r0,c,ngay){
@@ -6601,66 +7074,97 @@ function ghiNoi(r0,c,ngay){
   if(!r.noi.some(x=>x.khoa===c.khoa))r.noi=[...r.noi.filter(x=>cach(x.day,ngay)<120),{day:ngay,khoa:c.khoa,mat:c.mat}];
   return r;
 }
-return {moSo,hopLe,docSo,theoDoi,cham,ghiNoi};
+// Người chơi bấm một nút của câu: 'lam' là dùng tới, 'thoi' là gạt đi.
+function ghiKet(r0,khoa,la){
+  const r=structuredClone(r0),x=r.noi.findLast(x=>x.khoa===khoa);
+  if(x)x.ket=la;
+  return r;
+}
+return {moSo,hopLe,docSo,theoDoi,ghiNoi,ghiKet};
 })();
 // ==== engine/tang-ai.js
 M["engine/tang-ai.js"]=(()=>{
+const {current,daysBetween,modeOf,progressOf,recurring,shiftDay,today}=M["nen/game/tasks.js"];
+const {plannedDay}=M["nen/game/dong-ngay.js"];
+// Tầng tăng cường: AI đọc cả cuốn sổ và nói, máy soát lại trước khi câu ấy tới người chơi.
+// Tệp này không gọi mạng. Nơi gọi đưa `loiMoiAI` cho mô hình nào cũng được rồi trả lời đáp vào `soatAI`. Vắng AI thì quan.js vẫn chạy.
 
-// Tầng ba, tùy chọn: AI đọc cả cuốn sổ và nói; máy soát lại trước khi câu ấy tới người chơi.
-// Phần này không tự gọi mạng. Nơi gọi đưa `loiMoiAI` cho mô hình nào cũng được rồi trả lời đáp vào `soatAI`.
-// Vắng AI thì hai lúc buông và dời, cùng các con mắt trong quan.js, vẫn chạy đủ.
+
 const n=x=>Number(x.slice(8))+'/'+Number(x.slice(5,7)),THU=['chủ nhật','thứ hai','thứ ba','thứ tư','thứ năm','thứ sáu','thứ bảy'];
 const thuCua=day=>new Date(day+'T12:00Z').getUTCDay();
-// dong: [{dong,ghi,lam,xong,mo}]
-const loiMoiAI=(dong,ngay,gio)=>`Bạn đọc cuốn sổ việc của một người vào lúc ${gio} ${THU[thuCua(ngay)]} ${n(ngay)}. Nếu ngay lúc này có một điều thật sự đáng nói mà họ có thể chưa thấy, thường là hai dòng họ tự viết đang vướng nhau, hãy nói. Không có thì trả null. Đa số lần đáp án đúng là null. Việc chỉ sắp tới hạn thì đã có chỗ khác nhắc, đừng nói.
-Cách nói: tối đa hai câu ngắn, tiếng Việt đời thường, điềm tĩnh. Câu đầu nêu điều sổ đang ghi, câu sau chỉ một việc nhỏ làm được ngay. Không khuyên chung chung, không khen, không giục, không đoán bệnh hay tâm trạng, không dùng con số nào ngoài sổ.
+// Phần sổ được đưa ra ngoài: dòng việc, ngày, tiến độ mục tiêu. Không nhật ký, không ghi chú, không tên người chơi.
+function trichSo(s,r,d){
+  const ngay=today(d),xong=t=>s.grants[t.id+':all'];
+  return s.tasks.flatMap(t=>{
+    const dong=(r.dong[t.id]??t.title).replace(/\s+/g,' ').slice(0,200);
+    if(t.period==='once'){const x=xong(t);return x&&daysBetween(x.day??ngay,ngay)>14?[]:[{id:t.id,dong,ghi:t.created||'',lam:x?'':plannedDay(s,t,ngay),han:t.due||'',xong:x?x.day??ngay:'',mo:!x}];}
+    if(recurring(t)||modeOf(t)==='steps'||current(s,t,d))return [];
+    const ghi=(s.journeyWork??[]).filter(w=>w.task===t.id&&!w.retracted&&daysBetween(w.day,ngay)<=21).map(w=>n(w.day)+': '+w.remaining).join(', ');
+    return [{id:t.id,dong:dong+', đã được '+progressOf(s,t,d)+' trên '+t.target+' '+(t.unit||'')+(ghi?' ('+ghi+')':''),ghi:t.created||'',lam:'',han:t.due||'',xong:'',mo:true}];
+  });
+}
+// dong: [{dong,ghi,lam,han,xong,mo}]
+const loiMoiAI=(dong,ngay,gio)=>`Bạn đọc cuốn sổ việc của một người vào lúc ${gio} ${THU[thuCua(ngay)]} ${n(ngay)}. Hãy lặng lẽ xét theo thứ tự:
+1. Cứ để y như sổ đang ghi thì vài ngày tới chuyện gì hỏng, hụt hay uổng công? Tìm chỗ hai dòng chưa gặp nhau: hai việc không thể cùng lúc, việc chuẩn bị nằm sau điều nó chuẩn bị cho, thời gian chờ dài hơn thời gian còn lại, một dòng đã làm dòng khác thành thừa, cùng một chuyện ghi đi ghi lại mà ngày càng nặng.
+2. Có một khoảng nào sắp khép lại, để qua thì sửa khó hơn hẳn hoặc không sửa được nữa không?
+3. Việc nhỏ nhất làm được ngay bây giờ mà đổi được điều đó là gì? Có khi là nhắn một câu, có khi là bỏ bớt một việc.
+Chỉ nói khi cả ba câu đều có đáp án chắc, dựa vào chính những dòng trong sổ, và người ấy có thể chưa thấy. Thiếu một câu thì trả null. Phần lớn cuốn sổ đáng nhận null. Đừng nhắc việc chỉ vì sắp tới hạn, đừng nhắc lại điều họ đã xếp ổn, đừng đoán điều sổ không ghi.
+Cách nói: tối đa hai câu ngắn, tiếng Việt đời thường, điềm tĩnh. Câu đầu nối những điều sổ đang ghi, câu sau chỉ đúng một việc nhỏ ấy. Không khuyên chung chung, không khen, không giục, không đoán bệnh hay tâm trạng, không gọi họ là anh, chị hay em, không dùng con số nào ngoài sổ.
 Trả về đúng một JSON: {"cau":"…","viec":[số thứ tự các dòng liên quan]} hoặc null.
-`+dong.map((x,i)=>i+'. '+x.dong+' [ghi '+(x.ghi?n(x.ghi):'?')+(x.xong?'; đã xong '+n(x.xong):x.lam?'; định làm '+n(x.lam):'; để ngỏ')+']').join('\n');
+`+dong.map((x,i)=>i+'. '+x.dong+' [ghi '+(x.ghi?n(x.ghi):'?')+(x.xong?'; đã xong '+n(x.xong):(x.lam?'; định làm '+n(x.lam):'; chưa định ngày')+(x.han?'; hạn '+n(x.han):''))+']').join('\n');
 const CAM=/chắc chắn sẽ|bạn luôn|lười|trì hoãn|chuyên gia|nghiên cứu|\d+ ?%/iu;
+// Máy không hiểu câu ấy đúng hay sai về nghĩa. Nó chỉ bắt được những lỗi kiểm được: ngày, thứ, con số, dòng không có thật, lời cấm.
 function soatAI(dap,dong,ngay){
   let x;
   try{x=typeof dap==='string'?JSON.parse(/\{[\s\S]*\}/.exec(dap)?.[0]??'null'):dap;}catch{return null;}
   if(!x||typeof x.cau!=='string'||!Array.isArray(x.viec)||!x.viec.length||x.viec.some(i=>!Number.isInteger(i)||!dong[i])||!x.viec.some(i=>dong[i].mo))return null;
   const cau=x.cau.trim();
   if(cau.length<15||cau.length>260||CAM.test(cau)||/[<>{}]/.test(cau))return null;
-  // Mọi ngày d/m phải có trong sổ hoặc là hôm nay, mai; thứ đi kèm phải khớp lịch.
-  const nam=ngay.slice(0,4),bien=(a,b)=>nam+'-'+String(b).padStart(2,'0')+'-'+String(a).padStart(2,'0'),mai=new Date(Date.parse(ngay)+864e5).toISOString().slice(0,10);
-  const so=dong.map(d=>[d.dong,d.lam&&n(d.lam),d.ghi&&n(d.ghi),d.xong&&n(d.xong)].join(' ')).join(' ')+' '+n(ngay)+' '+n(mai),coNgay=new Set([...so.matchAll(/(\d{1,2})\/(\d{1,2})/g)].map(m=>+m[1]+'/'+ +m[2]));
+  // Năm của d/m là năm khiến ngày ấy gần hôm nay nhất, để sổ cuối tháng Chạp không đọc nhầm tháng Giêng.
+  const bien=(a,b)=>['-1','0','1'].map(k=>String(+ngay.slice(0,4)+ +k)+'-'+String(b).padStart(2,'0')+'-'+String(a).padStart(2,'0')).sort((p,q)=>Math.abs(Date.parse(p)-Date.parse(ngay))-Math.abs(Date.parse(q)-Date.parse(ngay)))[0];
+  const so=dong.map(d=>[d.dong,d.lam&&n(d.lam),d.han&&n(d.han),d.ghi&&n(d.ghi),d.xong&&n(d.xong)].join(' ')).join(' ')+' '+n(ngay)+' '+n(shiftDay(ngay,1)),moc=[...so.matchAll(/(?<!\d)(\d{1,2})\/(\d{1,2})(?!\d)/g)].map(m=>bien(+m[1],+m[2])).filter(x=>Date.parse(x)).sort();
+  // Ngày trong câu phải nằm trong khoảng cuốn sổ nói tới; đi kèm thứ thì thứ phải khớp lịch. Ngày không có sẵn trong sổ thì bắt buộc kèm thứ.
   for(const m of cau.matchAll(/(?:(chủ nhật|thứ (?:hai|ba|tư|năm|sáu|bảy))[^\d.]{0,12})?(?<!\d)(\d{1,2})\/(\d{1,2})(?!\d)/giu)){
-    if(!coNgay.has(+m[2]+'/'+ +m[3]))return null;
-    if(m[1]&&THU[thuCua(bien(+m[2],+m[3]))]!==m[1].toLocaleLowerCase('vi'))return null;
+    const day=bien(+m[2],+m[3]);
+    if(!Date.parse(day)||day<moc[0]||day>moc.at(-1)||!m[1]&&!moc.includes(day)||m[1]&&THU[thuCua(day)]!==m[1].toLocaleLowerCase('vi'))return null;
   }
-  // Con số trần: phải có trong sổ, hoặc là số ngày giữa hai mốc trong sổ, hoặc tổng số giờ các dòng được chỉ.
-  const coSo=new Set((so.match(/\d+/g)??[]).map(Number)),moc=[...coNgay].map(s=>{const [a,b]=s.split('/');return Date.parse(bien(a,b));});
-  for(const a of moc)for(const b of moc)coSo.add(Math.abs(Math.round((a-b)/864e5)));
+  // Con số trần: có trong sổ, là số ngày giữa hai mốc trong sổ, hoặc là tổng số giờ của các dòng được chỉ. "Mùng" là ngày âm, máy không soát được nên bỏ qua.
+  const coSo=new Set((so.match(/\d+/g)??[]).map(Number));
+  for(const a of moc)for(const b of moc)coSo.add(Math.abs(Math.round((Date.parse(a)-Date.parse(b))/864e5)));
   coSo.add(x.viec.reduce((t,i)=>t+Number(/(\d+) ?(?:tiếng|giờ)/i.exec(dong[i].dong)?.[1]??0),0));
-  for(const m of cau.replace(/\d{1,2}\/\d{1,2}/g,' ').matchAll(/\d+/g))if(!coSo.has(+m[0]))return null;
-  return {mat:'ai',cau,viec:x.viec,khoa:'ai:'+x.viec.slice().sort((a,b)=>a-b).map(i=>dong[i].id??i).join('-')};
+  for(const m of cau.replace(/\d{1,2}\/\d{1,2}|(?:mùng|mồng) \d+/giu,' ').matchAll(/\d+/g))if(!coSo.has(+m[0]))return null;
+  return {mat:'ai',cau,viec:x.viec,ids:x.viec.map(i=>dong[i].id).filter(Boolean),khoa:'ai:'+x.viec.slice().sort((a,b)=>a-b).map(i=>dong[i].id??i).join('-')};
 }
-return {loiMoiAI,soatAI};
+// Dấu của cuốn sổ. Mỗi ngày nhiều nhất một lần nhờ đọc, và chỉ khi sổ đã khác lần trước. Đây là phần giữ chi phí thấp.
+const dauSo=dong=>{let h=5381;for(const c of JSON.stringify(dong.map(x=>[x.dong,x.lam,x.xong])))h=(h*33^c.codePointAt(0))>>>0;return h.toString(36);};
+const nenHoi=(r,dong,ngay)=>dong.filter(x=>x.mo).length>=3&&(!r.hoi||r.hoi.day!==ngay&&r.hoi.dau!==dauSo(dong));
+const daHoi=(r,dong,ngay)=>({...structuredClone(r),hoi:{day:ngay,dau:dauSo(dong)}});
+return {trichSo,loiMoiAI,soatAI,dauSo,nenHoi,daHoi};
 })();
 // ==== trang/so-mau.js
 M["trang/so-mau.js"]=(()=>{
 
-// Hai cuốn sổ mẫu do người viết đề độc lập soạn, chép nguyên văn từ eval/. [dòng, ngày ghi, [[ngày quyết, ngày định làm]], ngày xong]
+// Sổ mẫu do người viết đề độc lập soạn, chép từ eval/ bằng mau.mjs. [dòng, ngày ghi, [[ngày quyết, ngày định làm]], ngày xong]
 const MAU=[
-  {"ten":"Chị kế toán, hai con nhỏ, tối thứ Tư","toi":"2027-01-06","gio":"20:30","so":[["Nộp tiền học thêm cho Bống","2027-01-04",[["2027-01-04","2027-01-04"]],"2027-01-04"],["Đối chiếu công nợ tháng 12 với kho, trước thứ 6","2027-01-04",[["2027-01-04","2027-01-06"]],null],["Mua sữa, giấy ăn, nước rửa bát","2027-01-04",[["2027-01-04","2027-01-04"]],"2027-01-04"],["Gọi thợ xem cái máy giặt kêu to","2027-01-04",[["2027-01-04","2027-01-05"],["2027-01-05","2027-01-09"]],null],["Tập yoga ở nhà 20p T3 T5 T7","2027-01-04",[["2027-01-04","2027-01-05"]],null],["Mai 8h30 họp giao ban","2027-01-04",[["2027-01-04","2027-01-05"]],"2027-01-05"],["Ký sổ liên lạc cho Tít","2027-01-05",[["2027-01-05","2027-01-05"]],"2027-01-05"],["Xuất hoá đơn cho bên Hoàng Phát","2027-01-05",[["2027-01-05","2027-01-05"]],null],["Tìm lại phiếu bảo hành nồi chiên","2027-01-05",[["2027-01-05",null]],null],["Đặt lịch khám răng cho Tít","2027-01-06",[],null],["Chuyển tiền điện nước","2027-01-06",[],null]],"mucTieu":[]},
-  {"ten":"Ông chủ xưởng mộc, bốn thợ, tối thứ Tư","toi":"2027-01-06","gio":"20:30","so":[["Gọi bên gỗ sồi đặt 2 khối","2027-01-04",[["2027-01-04","2027-01-04"]],"2027-01-04"],["Giao bộ tủ bếp nhà cô Lan thứ 6","2027-01-04",[["2027-01-04","2027-01-08"]],null],["Trả lương đợt cuối tháng 12 cho thợ","2027-01-04",[["2027-01-04","2027-01-05"]],"2027-01-05"],["Lên bản vẽ giường cho anh Phúc","2027-01-05",[["2027-01-05","2027-01-06"]],null],["Thay lưỡi cưa bàn","2027-01-05",[["2027-01-05","2027-01-05"]],"2027-01-05"],["7h chở gỗ về","2027-01-06",[],null],["Đòi nợ anh Tâm 15tr","2027-01-06",[],null]],"mucTieu":[]},
-  {"ten":"Bạn sinh viên sắp lên tàu về quê","toi":"2027-02-01","gio":"12:15","so":[["tàu về Đông Hà 19h30 ngày 2/2","2027-01-05",[["2027-01-05","2027-02-02"]],null],["Trả 3 cuốn sách thư viện ở Tràng Thi, hạn 5/2, trễ là khoá thẻ","2027-01-15",[["2027-01-15","2027-02-04"]],null],["mua mứt gừng, ô mai cho mạ","2027-01-28",[["2027-01-28","2027-01-31"]],"2027-01-31"],["gửi chìa khoá phòng cho bác chủ","2027-01-30",[["2027-01-30","2027-02-02"]],null],["Bàn giao bản thảo cho chị Vy","2027-01-27",[["2027-01-27","2027-02-01"]],null],["tàu ra lại HN 11/2","2027-01-05",[["2027-01-05","2027-02-11"]],null],["tưới sen đá","2027-02-01",[["2027-02-01","2027-02-01"]],"2027-02-01"]],"mucTieu":[]}
+  {"ten":"Cô giáo đang chấm bài thi, sáng Chủ nhật","toi":"2027-01-10","gio":"07:30","so":[["Soạn bài tuần 19","2027-01-04",[["2027-01-04","2027-01-04"]],"2027-01-04"],["Vào điểm miệng 7A3","2027-01-04",[["2027-01-04","2027-01-04"],["2027-01-04","2027-01-06"]],"2027-01-06"],["Họp tổ 15h30 chiều mai","2027-01-04",[["2027-01-04","2027-01-05"]],"2027-01-05"],["Mua sữa cho Bin","2027-01-04",[["2027-01-04","2027-01-04"]],"2027-01-04"],["Trả bài kiểm tra 15 phút 8A1","2027-01-05",[["2027-01-05","2027-01-07"]],"2027-01-07"],["Gọi phụ huynh em Khang","2027-01-05",[["2027-01-05","2027-01-05"],["2027-01-06","2027-01-06"]],"2027-01-06"],["Đóng học phí tiếng Anh cho Bin trước 10/1","2027-01-05",[["2027-01-05","2027-01-08"]],"2027-01-09"],["in phiếu bài tập 8A2 45 bản","2027-01-06",[["2027-01-06","2027-01-06"]],"2027-01-06"],["Chấm bài thi học kì 1, 168 bài hạn 15/1","2027-01-06",[["2027-01-06","2027-01-06"]],null],["Đi chợ","2027-01-07",[["2027-01-07","2027-01-07"]],"2027-01-07"],["Dự giờ cô Hiền tiết 3 T6","2027-01-07",[["2027-01-07","2027-01-08"]],"2027-01-08"],["Nhận xét học bạ 7A3 3 tiếng hạn 20/1","2027-01-08",[["2027-01-08","2027-01-12"]],null],["Đưa Bin đi tiêm 8h","2027-01-08",[["2027-01-08","2027-01-09"]],"2027-01-09"],["Giặt rèm cửa","2027-01-09",[["2027-01-09","2027-01-10"]],null]],"mucTieu":[["Chấm bài thi học kì 1","bài",168,"2027-01-15",[["2027-01-06",18],["2027-01-07",22],["2027-01-08",15]]]]},
+  {"ten":"Chị kế toán có hai con nhỏ, sáng thứ Ba","toi":"2027-01-19","gio":"07:30","so":[["Nộp tiền học thêm cho Bống","2027-01-04",[["2027-01-04","2027-01-04"]],"2027-01-04"],["Đối chiếu công nợ tháng 12 với kho, trước thứ 6","2027-01-04",[["2027-01-04","2027-01-06"],["2027-01-06","2027-01-07"]],"2027-01-07"],["Mua sữa, giấy ăn, nước rửa bát","2027-01-04",[["2027-01-04","2027-01-04"]],"2027-01-04"],["Gọi thợ xem cái máy giặt kêu to","2027-01-04",[["2027-01-04","2027-01-05"],["2027-01-05","2027-01-09"],["2027-01-09",null]],"2027-01-16"],["Tập yoga ở nhà 20p T3 T5 T7","2027-01-04",[["2027-01-04","2027-01-05"]],null],["Mai 8h30 họp giao ban","2027-01-04",[["2027-01-04","2027-01-05"]],"2027-01-05"],["Ký sổ liên lạc cho Tít","2027-01-05",[["2027-01-05","2027-01-05"]],"2027-01-05"],["Xuất hoá đơn cho bên Hoàng Phát","2027-01-05",[["2027-01-05","2027-01-05"]],"2027-01-06"],["Tìm lại phiếu bảo hành nồi chiên","2027-01-05",[["2027-01-05",null]],null],["Đặt lịch khám răng cho Tít","2027-01-06",[["2027-01-06","2027-01-06"],["2027-01-06","2027-01-08"]],"2027-01-08"],["Chuyển tiền điện nước","2027-01-06",[["2027-01-06","2027-01-06"]],"2027-01-06"],["Rã đông cá tối nấu canh chua","2027-01-07",[["2027-01-07","2027-01-07"]],"2027-01-07"],["Hỏi chị Hạnh mẫu báo cáo mới","2027-01-07",[["2027-01-07","2027-01-07"]],"2027-01-07"],["Tờ khai thuế GTGT tháng 12 hạn 20/1","2027-01-07",[["2027-01-07","2027-01-14"],["2027-01-14","2027-01-18"]],null],["Giặt chăn mùa đông","2027-01-08",[["2027-01-08","2027-01-09"],["2027-01-09","2027-01-10"]],"2027-01-10"],["CN sang bà ngoại ăn trưa","2027-01-08",[["2027-01-08","2027-01-10"]],"2027-01-10"],["T7 9h đưa Tít đi khám răng","2027-01-08",[["2027-01-08","2027-01-09"]],"2027-01-09"],["Mua quà sinh nhật bạn của Bống, tầm 150k","2027-01-09",[["2027-01-09","2027-01-09"]],"2027-01-09"],["Dọn tủ quần áo, lọc đồ cho đi","2027-01-10",[["2027-01-10","2027-01-10"],["2027-01-10","2027-01-17"],["2027-01-17","2027-01-24"]],null],["Cắt móng tay cho 2 đứa","2027-01-10",[["2027-01-10","2027-01-10"]],"2027-01-10"],["Chốt bảng lương gửi sếp duyệt","2027-01-11",[["2027-01-11","2027-01-12"]],"2027-01-12"],["Mua mực in","2027-01-11",[["2027-01-11","2027-01-11"]],"2027-01-13"],["Mang ô trả cô Liên","2027-01-11",[["2027-01-11","2027-01-12"]],"2027-01-12"],["Hỏi giá vé về quê nội 27 Tết","2027-01-11",[["2027-01-11","2027-01-11"],["2027-01-11","2027-01-13"]],"2027-01-13"],["Đóng tiền quỹ lớp 200k","2027-01-12",[["2027-01-12","2027-01-12"]],"2027-01-12"],["In ảnh thẻ cho Bống, cô cần trước thứ 6","2027-01-12",[["2027-01-12","2027-01-13"],["2027-01-13","2027-01-14"]],"2027-01-14"],["Gội đầu cắt tóc","2027-01-13",[["2027-01-13","2027-01-16"],["2027-01-16",null]],null],["Đi chợ: thịt vai, cà chua, hành, trứng","2027-01-14",[["2027-01-14","2027-01-14"]],"2027-01-14"],["Nhắn chị Thu trả tiền ship chung","2027-01-14",[["2027-01-14","2027-01-14"]],"2027-01-15"],["Thứ 7 thợ máy giặt tới 10h","2027-01-15",[["2027-01-15","2027-01-16"]],"2027-01-16"],["Đặt giò với cô Tâm","2027-01-16",[["2027-01-16",null]],null],["Lau quạt cất đi","2027-01-17",[["2027-01-17","2027-01-17"]],"2027-01-17"],["Kèm Tít ôn toán 45p","2027-01-17",[["2027-01-17","2027-01-17"]],"2027-01-17"],["In chứng từ lưu quý 4","2027-01-18",[["2027-01-18","2027-01-18"],["2027-01-18","2027-01-21"]],null],["18h30 họp phụ huynh lớp Tít","2027-01-18",[["2027-01-18","2027-01-21"]],null]],"mucTieu":[]},
+  {"ten":"Ông chủ xưởng mộc, sáng thứ Hai","toi":"2027-01-11","gio":"07:30","so":[["Gọi bên gỗ sồi đặt 2 khối","2027-01-04",[["2027-01-04","2027-01-04"]],"2027-01-04"],["Giao bộ tủ bếp nhà cô Lan thứ 6","2027-01-04",[["2027-01-04","2027-01-08"],["2027-01-06","2027-01-09"]],"2027-01-09"],["Trả lương đợt cuối tháng 12 cho thợ","2027-01-04",[["2027-01-04","2027-01-05"]],"2027-01-05"],["Lên bản vẽ giường cho anh Phúc","2027-01-05",[["2027-01-05","2027-01-06"],["2027-01-06","2027-01-07"],["2027-01-07","2027-01-09"],["2027-01-09","2027-01-11"]],null],["Thay lưỡi cưa bàn","2027-01-05",[["2027-01-05","2027-01-05"]],"2027-01-05"],["7h chở gỗ về","2027-01-06",[["2027-01-06","2027-01-07"]],"2027-01-07"],["Đòi nợ anh Tâm 15tr","2027-01-06",[["2027-01-06","2027-01-06"],["2027-01-08","2027-01-15"]],null],["Đi đo nhà chị Vy Q9, T7 10h","2027-01-07",[["2027-01-07","2027-01-09"]],"2027-01-09"],["Mua keo sữa với giấy nhám","2027-01-08",[["2027-01-08","2027-01-09"]],null],["Xem lại camera xưởng bị mờ","2027-01-07",[["2027-01-07",null]],null]],"mucTieu":[]},
+  {"ten":"Bạn sinh viên sắp lên tàu về quê, trưa thứ Hai","toi":"2027-02-01","gio":"12:15","so":[["tàu về Đông Hà 19h30 ngày 2/2","2027-01-05",[["2027-01-05","2027-02-02"]],null],["Trả 3 cuốn sách thư viện ở Tràng Thi, hạn 5/2, trễ là khoá thẻ","2027-01-15",[["2027-01-15","2027-02-04"]],null],["mua mứt gừng, ô mai cho mạ","2027-01-28",[["2027-01-28","2027-01-31"]],"2027-01-31"],["gửi chìa khoá phòng cho bác chủ","2027-01-30",[["2027-01-30","2027-02-02"]],null],["Bàn giao bản thảo cho chị Vy","2027-01-27",[["2027-01-27","2027-02-01"]],null],["tàu ra lại HN 11/2","2027-01-05",[["2027-01-05","2027-02-11"]],null],["tưới sen đá","2027-02-01",[["2027-02-01","2027-02-01"]],"2027-02-01"]],"mucTieu":[]}
 ];
 return {MAU};
 })();
 // ==== trang/trang.js
 M["trang/trang.js"]=(()=>{
-const {apply,fresh,validSave}=M["nen/game/engine.js"];
-const {current,shiftDay,today}=M["nen/game/tasks.js"];
-const {parseLines,dayName}=M["nen/game/doc-viec.js"];
-const {itemOf,leftToday,planDay,plannedDay,readDrafts}=M["nen/game/dong-ngay.js"];
+const {apply,fresh}=M["nen/game/engine.js"];
+const {decode}=M["nen/game/storage.js"];
+const {current,progressOf,shiftDay,today}=M["nen/game/tasks.js"];
+const {parseLines}=M["nen/game/doc-viec.js"];
+const {itemOf,leftToday,planDay,plannedDay}=M["nen/game/dong-ngay.js"];
 const {altIndexes,composer,dayBook,dayUI,draftMarkup}=M["nen/ui/dong-ngay.js"];
 const {esc}=M["nen/ui/markup.js"];
-const {buong,quan,vuaDoi}=M["engine/quan.js"];
-const {cham,docSo,ghiNoi,moSo,theoDoi}=M["engine/so-rieng.js"];
-const {loiMoiAI,soatAI}=M["engine/tang-ai.js"];
+const {duocNoi,quan}=M["engine/quan.js"];
+const {docSo,ghiKet,ghiNoi,moSo,theoDoi}=M["engine/so-rieng.js"];
+const {daHoi,loiMoiAI,nenHoi,soatAI,trichSo}=M["engine/tang-ai.js"];
 const {MAU}=M["trang/so-mau.js"];
 // Trang chạy thử. Mọi thao tác đi qua đúng bộ máy của game; phần Thế Cơ chỉ đọc kết quả rồi chen một câu vào chỗ sẵn có.
 
@@ -6674,20 +7178,21 @@ const {MAU}=M["trang/so-mau.js"];
 
 
 
+
 const KHOA='the-co-ii-thu',$=document.getElementById('khung');
-let s=null,r=moSo(),d=new Date(),noi=null,cho='nhin',loi='',ai=null,dangHoi=false;
+let s=null,r=moSo(),d=new Date(),noi=null,loi='',tin='',ai=null,dangHoi=false,tuDoc=false;
 let so=0;const id=()=>'t'+Date.now().toString(36)+(++so);
 const ngay=()=>today(d),gioTu=(day,gio)=>{const [y,m,n]=day.split('-').map(Number),[h,p]=gio.split(':').map(Number);return new Date(y,m-1,n,h,p);};
-const luu=()=>{try{localStorage.setItem(KHOA,JSON.stringify({s,r,d:d.getTime()}));}catch{/* chạy tiếp trong bộ nhớ */}};
+const luu=()=>{try{localStorage.setItem(KHOA,JSON.stringify({s,r,d:d.getTime(),tuDoc}));}catch{/* chạy tiếp trong bộ nhớ */}};
 
 function lam(a,go=[]){
   const truoc=s,x=apply(s,a,d,id);
-  s=x.state;r=theoDoi(r,truoc,s,ngay(),go,plannedDay);
+  s=x.state;r=theoDoi(r,truoc,s,go);
   return x;
 }
 // Nói ra câu nào thì ghi vào sổ riêng ngay lúc hiện.
-const hien=(c,o)=>{noi=c;cho=o;if(c?.khoa)r=ghiNoi(r,c,ngay());};
-const nhin=()=>hien(quan(s,d,r),'nhin');
+const hien=c=>{noi=c;if(c)r=ghiNoi(r,c,ngay());};
+const nhin=()=>hien(quan(s,d,r));
 
 function dungMau(m){
   s=apply(fresh(),{type:'create',name:'Thử',avatar:'Thanh Vân'},gioTu(m.so.map(x=>x[1]).sort()[0],'07:00'),id).state;r=moSo();noi=null;
@@ -6698,54 +7203,57 @@ function dungMau(m){
   for(const [day,loai,i,x] of viec){
     d=gioTu(day,'12:00');
     try{
-      if(loai===-1){const g=m.mucTieu[i];lam({type:'add',data:{title:g[0],field:'Kỷ luật',period:'long',priority:'Vừa',difficulty:1,mode:'count',target:g[2],unit:g[1],minutes:0,notes:'',description:'',start:'',due:g[3]??'',horizon:'custom'}});mid[i]=s.tasks.at(-1).id;}
+      if(loai===-1){const g=m.mucTieu[i];lam({type:'add',data:dichMoi({title:g[0],target:g[2],unit:g[1],due:g[3]})});mid[i]=s.tasks.at(-1).id;}
       if(loai===0){const n=s.tasks.length;lam({type:'dayAdd',text:m.so[i][0]},[m.so[i][0]]);vid[i]=s.tasks.slice(n).map(t=>t.id);}
       if(loai===1)for(const v of vid[i]??[])if(s.tasks.find(t=>t.id===v)?.period==='once')lam({type:'dayMove',moves:[{id:v,to:x}]});
       if(loai===2)lam({type:'complete',id:mid[i],amount:x});
       if(loai===3)for(const v of vid[i]??[])lam({type:'complete',id:v,amount:1});
     }catch{/* một dòng lỗi thì bỏ dòng ấy */}
   }
-  d=gioTu(m.toi,m.gio);if(d.getHours()<19)nhin();
+  d=gioTu(m.toi,m.gio);nhin();
 }
 
 const nutCo=(b,i)=>'<button type="button" data-co="'+i+'">'+esc(b.nhan)+'</button>';
 const khungCo=c=>c?'<div class="co" role="status"><p>'+esc(c.cau)+'</p><div class="row-actions">'+(c.nut??[]).map(nutCo).join('')+'<button type="button" class="thoi" data-co="thoi">Thôi</button></div></div>':'';
+// Mục tiêu có số: trong trò chơi nằm ở trang khác, bản thử kèm một ngăn nhỏ để ghi buổi và sửa đích.
+let mucMo=false;
+const so2=(ten,nhan,gia,kieu,them='')=>'<label>'+nhan+'<input name="'+ten+'" type="'+kieu+'" value="'+esc(gia)+'" '+them+'></label>';
+function nganDich(){
+  const l=s.tasks.filter(t=>t.period==='long'&&t.target>1);
+  return '<details class="day-shelf" data-muc'+(mucMo?' open':'')+'><summary>Mục tiêu dài <b>'+l.length+'</b></summary><ul class="dich">'+l.map(t=>'<li><strong>'+esc(t.title)+'</strong> <small>'+progressOf(s,t,d)+' trên '+t.target+' '+esc(t.unit??'')+'</small>'+
+    '<form data-buoi="'+esc(t.id)+'">'+so2('n','Vừa làm thêm','','number','min="1" step="1" required')+'<button>Ghi buổi này</button></form>'+
+    '<form data-dich="'+esc(t.id)+'">'+so2('due','Hạn',t.due??'','date')+'<button>Đổi hạn</button></form></li>').join('')+
+    '<li><form data-them>'+so2('title','Mục tiêu mới','','text','class="dai" required maxlength="100" placeholder="Đọc xong cuốn sách"')+so2('target','Bao nhiêu','','number','min="2" step="1" required')+so2('unit','Đơn vị','','text','required maxlength="20" placeholder="trang"')+so2('due','Hạn','','date','required')+'<button>Thêm</button></form></li></ul></details>';
+}
+const dichMoi=o=>({title:o.title,field:'Kỷ luật',period:'long',priority:'Vừa',difficulty:1,mode:'count',target:Number(o.target),unit:o.unit,minutes:0,notes:'',description:'',start:'',due:o.due??'',horizon:'custom'});
 function ve(){
   if(!s){
     $.innerHTML='<div class="dau"><h1>Dòng ngày biết lúc</h1><p>Cuốn sổ việc của Thiên Mệnh, chạy bằng bộ máy thật của trò chơi. Bạn chỉ ghi việc như thường. Phần lớn thời gian sổ im. Đôi khi nó nói một câu.</p><div class="chon">'+
       MAU.map((m,i)=>'<button type="button" data-trang="mau" data-i="'+i+'">'+esc(m.ten)+'</button>').join('')+'<button type="button" class="primary" data-trang="trong">Bắt đầu bằng sổ trống của bạn</button></div>'+
       '<label class="nut">Mở bản sao bản lưu<input class="sr-only" type="file" accept=".json,application/json" data-nap></label>'+(loi?'<p class="loi" role="alert">'+esc(loi)+'</p>':'')+
-      '<p><small>Ba cuốn sổ đầu là sổ mẫu. Mọi thứ nằm trong trình duyệt này, tách khỏi bản lưu trò chơi.</small></p></div>';
+      '<p><small>Bốn cuốn sổ đầu là sổ mẫu. Mọi thứ nằm trong trình duyệt này, tách khỏi bản lưu trò chơi.</small></p></div>';
     return;
   }
-  const plan=planDay(s,d),x=buong(s,d,r,plan),gio=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  const gio=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
   $.innerHTML='<div class="gio"><h1>Dòng ngày<small>'+esc(['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)+', '+gio)+'</small></h1>'+
     (d.getHours()<20?'<button type="button" data-trang="toi">Tới tối</button>':'')+'<button type="button" data-trang="mai">Sang sáng mai</button></div>'+
-    composer(s,d,true)+(cho==='ghi'?khungCo(noi):'')+(loi?'<p class="loi" role="alert">'+esc(loi)+'</p>':'')+(cho==='doi'?khungCo(noi):'')+dayBook(s,d)+
-    '<details class="chan"><summary>Về bản chạy thử</summary><p>Hai nút ở góc trên đẩy đồng hồ của bản thử. Đồng hồ tập trung bị tắt ở đây.</p><div class="row-actions">'+(ai?'<button type="button" data-trang="ai"'+(dangHoi?' disabled':'')+'>'+(dangHoi?'Đang đọc…':'Nhờ Claude đọc cả sổ một lần')+'</button>':'')+
-    '<button type="button" data-trang="lai">Chọn sổ khác</button></div>'+(ai?'<p><small>Nút này gửi các dòng trong sổ tới Claude bằng tài khoản của bạn. Không bấm thì không gửi gì.</small></p>':'')+'</details>';
+    composer(s,d,true)+(loi?'<p class="loi" role="alert">'+esc(loi)+'</p>':'')+dayBook(s,d)+nganDich()+
+    '<details class="chan"'+(tin||dangHoi?' open':'')+'><summary>Về bản chạy thử</summary><p>Hai nút ở góc trên đẩy đồng hồ của bản thử. Đồng hồ tập trung bị tắt ở đây.</p>'+(tin?'<p role="status">'+esc(tin)+'</p>':'')+
+    '<div class="row-actions">'+(ai?'<button type="button" data-trang="ai"'+(dangHoi?' disabled':'')+'>'+(dangHoi?'Đang đọc…':tuDoc?'Đọc lại ngay':'Nhờ Claude đọc sổ')+'</button>'+(tuDoc?'<button type="button" data-trang="thoiai">Thôi nhờ</button>':''):'')+
+    '<button type="button" data-trang="lai">Chọn sổ khác</button></div>'+(ai?'<p><small>Nút này gửi các dòng việc, ngày và tiến độ tới Claude bằng tài khoản của bạn. Sau lần đầu, mỗi sáng sổ có đổi thì đọc lại một lần. Không bấm thì không gửi gì.</small></p>':'')+'</details>';
   // Đồng hồ tập trung cần giờ thật nên bản thử bỏ các nút ấy.
   for(const b of $.querySelectorAll('[data-action]'))if(['dayStart','dayStop','focusPause','focusResume','focusEnd','day-rest','edit','day-diary','day-tomorrow','day-open','day-steps','advance','nav'].includes(b.dataset.action))b.remove();
-  if(cho==='nhin'&&noi)$.querySelector('.day-now')?.insertAdjacentHTML('afterend',khungCo(noi));
-  // Lúc buông: câu đứng ngay cạnh nút để việc sang mai, trước khi bấm.
-  const nut=$.querySelector('[data-action="day-rest-tomorrow"]');
-  if(nut&&x){
-    if(x.tru&&x.ids.length>1){nut.textContent='Để '+(x.ids.length-1)+' việc còn lại, giữ việc này';nut.dataset.tru=x.tru;}
-    nut.closest('.row-actions').insertAdjacentHTML('beforebegin','<div class="co"><p>'+esc(x.cau)+'</p></div>');
-    if(x.mat==='chay')nut.dataset.chay=x.khoa;
-  }
-  if(!$.querySelector('.day-now + .day-closing')&&!nut)for(const c of $.querySelectorAll('.day-closing .row-actions:empty'))c.remove();
+  // Câu nói đứng ngay dưới việc “Bây giờ”, chỗ mắt đang nhìn. Không có câu thì trang y hệt Dòng ngày.
+  if(noi)$.querySelector('.day-now')?.insertAdjacentHTML('afterend',khungCo(noi));
+  for(const c of $.querySelectorAll('.row-actions:empty'))c.remove();
   luu();
 }
-function doi(moves){
-  lam({type:'dayMove',moves});
-  hien(vuaDoi(s,r,moves.map(m=>m.id),d),'doi');
-}
+const doi=moves=>lam({type:'dayMove',moves});
 const thu=f=>{loi='';try{f();}catch(e){loi=e.message;}ve();};
 const HANH={
   'day-move':b=>doi([{id:b.dataset.id,to:b.dataset.to==='today'?ngay():b.dataset.to==='tomorrow'?shiftDay(ngay(),1):b.dataset.to}]),
-  'day-rest-tomorrow':b=>{if(b.dataset.chay)r=ghiNoi(r,{khoa:b.dataset.chay,mat:'chay'},ngay());const ids=leftToday(s,planDay(s,d)).filter(i=>i!==b.dataset.tru);if(ids.length)doi(ids.map(i=>({id:i,to:shiftDay(ngay(),1)})));},
-  'day-relief':b=>{lam({type:'dayMove',moves:JSON.parse(b.dataset.moves)});hien(null,'nhin');},
+  'day-rest-tomorrow':()=>doi(leftToday(s,planDay(s,d)).map(i=>({id:i,to:shiftDay(ngay(),1)}))),
+  'day-relief':b=>doi(JSON.parse(b.dataset.moves)),
   'day-move-all':b=>doi(s.tasks.filter(t=>t.period==='once'&&!current(s,t,d)&&itemOf(s,t.id)?.at==null&&plannedDay(s,t,ngay())&&plannedDay(s,t,ngay())<ngay()).map(t=>({id:t.id,to:b.dataset.to===''?'':ngay()}))),
   'day-first-next':b=>lam({type:'dayFirst',id:b.dataset.id,day:b.dataset.day}),
   'day-no-rest':()=>lam({type:'dayRest',today:false}),dayLate:b=>lam({type:'dayLate',end:Number(b.dataset.end)}),dayPace:b=>lam({type:'dayPace',on:b.dataset.on==='1'}),
@@ -6755,34 +7263,41 @@ const HANH={
 };
 function chamCo(k){
   const c=noi,b=c?.nut?.[k];
-  if(c?.khoa)r=cham(r,{loai:'ket',khoa:c.khoa,la:k==='thoi'?'thoi':'lam'},ngay());
+  if(c)r=ghiKet(r,c.khoa,k==='thoi'?'thoi':'lam');
   noi=null;
-  if(!b)return;
-  if(b.lenh)lam(b.lenh);
-  if(b.cham)r=cham(r,b.cham,ngay());
-  if(b.ghi!==undefined||b.sua){dayUI.text=b.ghi??'';if(b.sua){const t=s.tasks.find(t=>t.id===b.sua);if(t?.period==='once')HANH['day-edit']({dataset:{id:t.id}});}setTimeout(()=>$.querySelector('[data-day-line]')?.focus());}
+  if(b?.lenh)lam(b.lenh);
+  if(b?.sua){mucMo=true;setTimeout(()=>{const f=[...$.querySelectorAll('[data-dich]')].find(f=>f.dataset.dich===b.sua);f?.scrollIntoView({block:'center'});f?.elements.due.focus({preventScroll:true});});}
 }
-async function nhoAI(){
-  const viec=s.tasks.filter(t=>t.period==='once').map(t=>{const k=r.gui[t.id];return {id:t.id,dong:r.dong[t.id]??t.title,ghi:t.created,lam:plannedDay(s,t,ngay()),xong:current(s,t,d)?k?.day??ngay():'',mo:!current(s,t,d)};}).filter(x=>x.mo||x.xong>=shiftDay(ngay(),-14));
-  dangHoi=true;loi='';ve();
+async function nhoAI(tuBam){
+  const l=trichSo(s,r,d),n=ngay();
+  if(!ai||!tuBam&&!nenHoi(r,l,n))return;
+  dangHoi=tuBam;tin='';ve();
   try{
-    const dap=await ai(loiMoiAI(viec,ngay(),String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')),{cache:false}),c=soatAI(dap.text,viec,ngay());
-    if(c)hien(c,'nhin');else loi='Claude đọc xong và không thấy điều gì đáng cắt ngang.';
-  }catch{loi='Lần này chưa đọc được. Sổ vẫn dùng bình thường.';}
+    const dap=await ai(loiMoiAI(l,n,String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')),{cache:false}),c=soatAI(dap.text,l,n);
+    tuDoc=true;
+    if(n===ngay()&&s){
+      r=daHoi(r,l,n);
+      // Người chơi tự bấm thì trả lời ngay; tự đọc buổi sáng thì chịu luật mỗi ngày một câu.
+      if(c&&(tuBam||duocNoi(r,c,n)))hien({...c,nut:[{nhan:'Được'}]});
+      else if(tuBam)tin='Đã đọc cả sổ. Không có gì đáng cắt ngang.';
+    }
+  }catch{if(tuBam)tin='Lần này chưa đọc được. Sổ vẫn dùng như thường.';}
   dangHoi=false;ve();
 }
 $.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.co!==undefined)return thu(()=>chamCo(b.dataset.co));
   const t=b.dataset.trang;
-  if(t==='ai')return void nhoAI();
+  if(t==='ai')return void nhoAI(true);
   if(t)return thu(()=>{
+    tin='';
+    if(t==='thoiai')tuDoc=false;
     if(t==='mau')dungMau(MAU[Number(b.dataset.i)]);
     if(t==='trong'){d=new Date();s=apply(fresh(),{type:'create',name:'Thử',avatar:'Thanh Vân'},d,id).state;r=moSo();noi=null;}
-    if(t==='toi'){d=gioTu(ngay(),'20:30');hien(null,'nhin');}
-    if(t==='mai'){d=gioTu(shiftDay(ngay(),1),'07:30');dayUI.undo=null;nhin();}
+    if(t==='toi'){d=gioTu(ngay(),'20:30');nhin();}
+    if(t==='mai'){d=gioTu(shiftDay(ngay(),1),'07:30');dayUI.undo=null;nhin();if(tuDoc&&!noi)setTimeout(()=>nhoAI(false));}
     if(t==='lai'){s=null;noi=null;dayUI.text='';try{localStorage.removeItem(KHOA);}catch{}}
-    scrollTo(0,0);
+    if(t!=='thoiai')scrollTo(0,0);
   });
   const a=b.dataset.action;
   if(a)thu(()=>{
@@ -6791,13 +7306,17 @@ $.addEventListener('click',e=>{
   });
 });
 $.addEventListener('submit',e=>{
-  e.preventDefault();const o=$.querySelector('[data-day-line]'),text=o.value.trim();if(!text)return;
+  e.preventDefault();
+  const f=e.target,x=Object.fromEntries(new FormData(f));
+  if(f.dataset.buoi!==undefined){mucMo=true;return thu(()=>lam({type:'complete',id:f.dataset.buoi,amount:Number(x.n)}));}
+  if(f.dataset.them!==undefined){mucMo=true;return thu(()=>lam({type:'add',data:dichMoi(x)}));}
+  if(f.dataset.dich!==undefined){mucMo=true;return thu(()=>{const t=s.tasks.find(t=>t.id===f.dataset.dich);lam({type:'edit',id:t.id,data:{...t,due:x.due}});});}
+  const o=$.querySelector('[data-day-line]'),text=o.value.trim();if(!text)return;
   dayUI.text=text;
   thu(()=>{
-    const dong=parseLines(text,d).map(x=>x.source),n=new Set(s.tasks.map(t=>t.id));
+    const dong=parseLines(text,d).map(x=>x.source);
     lam({type:'dayAdd',text,alts:altIndexes(text,d)},dong);
     dayUI.text='';dayUI.alts.clear();
-    hien(quan(s,d,r,{luc:'ghi',ids:s.tasks.filter(t=>!n.has(t.id)).map(t=>t.id)}),'ghi');
   });
 });
 $.addEventListener('input',e=>{if(e.target.matches('[data-day-line]')){dayUI.text=e.target.value;const p=$.querySelector('[data-day-preview]');try{p.innerHTML=draftMarkup(s,dayUI.text,d);}catch{p.innerHTML='';}}});
@@ -6805,9 +7324,9 @@ $.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing
 $.addEventListener('change',e=>{
   if(e.target.matches('[data-day-end]'))thu(()=>lam({type:'dayClose',end:Number(e.target.value)}));
   if(e.target.matches('[data-day-rest]'))thu(()=>lam({type:'dayRest',rest:e.target.value?e.target.value.split(',').map(Number):false}));
-  if(e.target.matches('[data-nap]'))e.target.files[0]?.text().then(t=>{loi='';try{const x=JSON.parse(t),b=x.state??x;if(!validSave(b))throw 0;s=structuredClone(b);r=moSo();d=new Date();nhin();}catch{loi='Tệp này không phải bản lưu hợp lệ của Thiên Mệnh.';}ve();});
+  if(e.target.matches('[data-nap]'))e.target.files[0]?.text().then(t=>{loi='';try{s=decode(t);r=moSo();d=new Date();nhin();tin='Bản sao này không giữ nguyên câu bạn đã gõ, chỉ giữ tên việc. Từ giờ sổ mới giữ.';}catch{loi='Tệp này không phải bản lưu hợp lệ của Thiên Mệnh.';}ve();});
 });
-try{const x=JSON.parse(localStorage.getItem(KHOA));if(x&&validSave(x.s)){s=x.s;r=docSo(x.r);d=new Date(x.d);}}catch{/* mở mới */}
+try{const x=JSON.parse(localStorage.getItem(KHOA));if(x?.s){s=decode(JSON.stringify(x.s));r=docSo(x.r);d=new Date(x.d);tuDoc=x.tuDoc===true;}}catch{/* mở mới */}
 ve();
 // Tầng ba chỉ hiện khi nơi chạy có sẵn Claude. Không có thì mọi thứ khác vẫn đủ.
 self.claude?.use?.('sample').then(f=>{if(f){ai=f;ve();}}).catch(()=>{});

@@ -41,7 +41,7 @@ function nhip(s,d,r,ngay){
     if(!t.due||recurring(t)||!['count','minutes','percent'].includes(modeOf(t))||pausedAt(t,ngay)||current(s,t,d))continue;
     const con=daysBetween(ngay,t.due),da=progressOf(s,t,d),thieu=t.target-da,n=con>=2&&con<=30&&thieu>0?daCua(s,t,d):null;
     if(!n||r.noi.some(x=>x.khoa==='nhip:'+t.id+':2'||x.khoa==='nhip:'+t.id+':1'&&daysBetween(x.day,ngay)<7))continue;
-    const dv=modeOf(t)==='minutes'?'phút':modeOf(t)==='percent'?'%':t.unit||'phần',moi=Math.ceil(thieu/con),nut=[{nhan:'Sửa đích hoặc hạn',sua:t.id}];
+    const dv=modeOf(t)==='minutes'?'phút':modeOf(t)==='percent'?'%':t.unit||'phần',moi=Math.ceil(thieu/con),nut=[{nhan:'Đổi hạn',sua:t.id}];
     if(moi>n.nhat)ra.push({mat:'nhip',id:t.id,khoa:'nhip:'+t.id+':2',gia:1,nut,
       cau:ten(t.title)+' còn '+donVi(thieu,dv)+' trong '+so(con)+' ngày, tức mỗi ngày '+donVi(moi,dv)+'. Buổi nhiều nhất gần đây là '+donVi(n.nhat,dv)+'.'});
     else if(n.dai>=7&&thieu>n.moiNgay*con*1.6)ra.push({mat:'nhip',id:t.id,khoa:'nhip:'+t.id+':1',gia:.8,nut,
