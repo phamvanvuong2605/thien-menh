@@ -147,3 +147,49 @@ Hai bộ đề, đáp án do phép tính quyết. Không cho AI chạy mã, vì 
 | **A2** | Ở B2, AI lớn đúng dưới 75% (nói "không việc nào" cho mọi đề thì được 50%) |
 
 Nếu AI lớn đạt trên các mức ấy, bộ máy nội tại chỉ còn lý do tự chủ và chi phí, không còn lý do chất lượng.
+
+## Kết quả lượt ba
+
+Chạy trên 135 thế giới (5 mầm trời × 27 bộ luật), mầm 20000 trở đi, chưa dùng lúc dựng. "Nỗi lo" là tổng điều ba người đang lo, thấp là hơn.
+
+| Cách sống | Năm đầu | Năm hai |
+|---|---:|---:|
+| Theo thói quen đã dò kỹ | 94,9 | 120,7 |
+| Nhìn trước, hiểu **đúng** luật | 74,8 | 80,8 |
+| Nhìn trước, hiểu **sai** luật | 143,3 | 164,1 |
+| Hiểu sai, vừa sống vừa sửa | 104,9 | 114,0 |
+| Chưa biết gì, vừa sống vừa học | 86,8 | 96,1 |
+
+| Mã | Phán quyết | Số đo |
+|---|---|---|
+| **W1** | **Đứng**, sát mép | Nỗi lo hai năm giảm 28%; hiệu số −30,0, khoảng tin [−59,5; −3,0]. Khoảng tin rộng, chỉ vừa tránh số 0 |
+| **W2** | **Đứng** | Hiểu sai tệ hơn thói quen +48,4 [31,0; 66,8] năm đầu, +43,3 [22,8; 62,6] năm hai |
+| **W3** | **Đứng** | Năm hai lấy lại 60% khoảng cách. Nhưng sau hai năm chỉ 66% điều họ tin là đúng |
+| **W4** | **Đứng** | 135 năm, mỗi năm bốn lần giúp: 34 năm có bước ngoặt chắc, 36 năm chỉ suýt soát, 9 năm phải gộp nhiều việc mới đổi, 56 năm không đổi. Chọn "tuần xáo trộn nhất" trúng 32%, "việc cuối" 12%, đoán bừa 29% |
+| **W5** | **Đứng** | 53 điều ước. 22 điều một tay với tới; trong 31 điều còn lại, 13 điều (42%) nhờ dọn trước mà được. Dò hàng trăm cặp thì có cặp trúng nhờ may, nên kiểm thêm bằng 12 lần xê dịch trời: còn 8 trên 39 (21%) |
+| **W6** | **Đứng** | 12,5 ms một năm. Tìm bước ngoặt trong bốn việc: 316 ms. Riêng Thôn Chí đầy đủ (xét thêm trời và việc của ba người thôn) mất tới 3,5 giây, nên phải chạy ở luồng riêng |
+
+Phép kiểm độ chắc của W5 thêm vào **sau** khi thấy con số đầu; ghi cả hai. Hàm tìm bước ngoặt cũng được sửa sau lượt đo (bỏ qua những lần xê dịch mà chính trời đã làm kết cục đổi); chạy lại W4 và soạn lại đề B2 thì mọi con số và đáp án giữ nguyên.
+
+## Kết quả lượt bốn
+
+| Bộ | AI lớn | AI nhỏ |
+|---|---:|---:|
+| B1, một chạm (24 đề) | **24/24** | 8/24 (không giải, để trống hết) |
+| B2, năm **có** bước ngoặt (12) | 1/12 đúng hết, 2/12 trúng một phần | 0/12 |
+| B2, năm **không** (12) | 12/12 | 12/12 |
+
+- **A1 bị bác bỏ.** Tôi đoán AI lớn sẽ kém ở hệ nhỏ rời rạc. Nó đúng cả 24 đề. Với loại bài này, máy tự tính chỉ còn hơn ở chỗ không cần mạng, không tốn tiền và luôn chắc.
+- **A2 đứng**: 13/24 (54%), gần bằng mức 50% của người lúc nào cũng nói "không việc nào". Nó nhận xét đúng rằng đề không ghi cách ba người chọn việc, nên không thể biết họ sẽ bù ra sao. Đó vừa là chỗ khó thật, vừa là chỗ đề bất lợi cho AI. Điều A2 chứng minh là: **đọc sổ thôi thì không đủ, phải có chính thế giới để chạy lại**. Nó không chứng minh AI kém suy luận nhân quả. Nếu AI được chạy thế giới, nó sẽ ra cùng đáp án.
+
+## Lượt năm: kiểm mù trên thế giới người khác viết
+
+Mọi thế giới ở lượt ba do chính tôi viết, nên tôi nhờ một phiên AI khác viết năm thế giới khác hẳn (dịch bệnh, chợ muối, kế vị, đài nguyên hỗn loạn, thủ thành) với 40 đề thuộc tám loại, đáp án suy từ thiết kế. Phiên ấy chỉ được cho biết giao diện và định nghĩa, không được đọc lõi `the.js`, và được dặn tìm cách làm nó sai.
+
+Kết quả: **40/40**, chọn "việc cuối" đúng 1/40. Không đổi dòng nào trong lõi.
+
+Phải đọc con số này cho đúng. Người viết đề dùng cùng định nghĩa "bỏ riêng việc ấy đi", nên 40/40 cho thấy lõi **đúng và dùng được ở thế giới lạ**. Nó không cho thấy định nghĩa ấy trùng với cách con người hiểu chữ "nhờ". Chính người viết đề chỉ ra 11 đề mà định nghĩa trả lời khác trực giác:
+
+- **Dự phòng:** hai việc cùng đủ, bỏ một thì còn việc kia, nên cả hai bị coi là không quan trọng.
+- **Chen ngang:** việc tới trước mới thật sự gây ra, nhưng vì đã có việc dự bị nên cũng bị coi là không quan trọng.
+

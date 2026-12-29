@@ -58,12 +58,12 @@ export function hocMotTuan(tin, truoc, t, viec, r, sau, { nhieu = 1.5, mam = 1, 
   return { tin: moi, doi };
 }
 
-/** Chạy một quãng. cach: 'quen' | 'nhin'. them: việc của lữ khách [{tuan, viec}]. cam: việc của người thôn bị bỏ đi [{tuan, ai}]. yen: trận trời bị bỏ đi [tuan]. */
+/** Chạy một quãng. cach: 'quen' | 'nhin'. them: việc của lữ khách [{tuan, viec}]. cam: việc của người thôn bị bỏ đi [{tuan, ai, theoLe}]; theoLe thì làm theo lệ thường thay vì nghỉ. yen: trận trời bị bỏ đi [tuan]. */
 export function chayNam({ s, mam, L = LUAT_GOC, cach = 'nhin', tin = null, hoc = false, them = [], cam = [], yen = [], rung = 0, tuan = NAM, tu = 0, ep = null }) {
-  let x = { ...s }; const nk = []; const T = tin ? structuredClone(tin) : Object.fromEntries(AI.map((a) => [a, tinVao(L, 0.99)])), doiY = [];
+  let x = { ...s }; const nk = [], boDi = (t, a) => cam.find((c) => c.tuan === t && c.ai === a); const T = tin ? structuredClone(tin) : Object.fromEntries(AI.map((a) => [a, tinVao(L, 0.99)])), doiY = [];
   for (let t = tu; t < tu + tuan; t++) {
     let r = troi(mam, t, rung); if (yen.includes(t)) r = { mua: { Xuân: 12, Hạ: 14, Thu: 10, Đông: 5 }[mua(t)], loai: 'thường' };
-    const lam = AI.map((a) => (cam.some((c) => c.tuan === t && c.ai === a) ? 'nghi' : ep ? ep[t - tu][a] : cach === 'quen' ? NGUOI[a].quen(x, t) : nhinTruoc(a, x, t, luatCua(T[a]), { mam })));
+    const lam = AI.map((a) => (boDi(t, a) ? (boDi(t, a).theoLe ? NGUOI[a].quen(x, t) : 'nghi') : ep ? ep[t - tu][a] : cach === 'quen' ? NGUOI[a].quen(x, t) : nhinTruoc(a, x, t, luatCua(T[a]), { mam })));
     const ban = them.filter((v) => v.tuan === t).map((v) => v.viec), dau = [], het = [...lam, ...ban], sau = buoc(x, t, het, r, L, dau);
     if (hoc) AI.forEach((a, i) => { const k = hocMotTuan(T[a], x, t, het, r, sau, { mam, ma: i * 977 }); T[a] = k.tin; for (const d of k.doi) doiY.push({ ai: a, ...d }); });
     nk.push({ t, r, lam: Object.fromEntries(AI.map((a, i) => [a, lam[i]])), ban, dau, truoc: x, sau }); x = sau;

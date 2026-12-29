@@ -10,24 +10,22 @@ export const khacMat = (a, b) => Object.keys(a).filter((k) => a[k] !== b[k]);
 
 /** Bước ngoặt đã qua: bỏ từng việc đi thì năm ấy có khác không?
  * vung: rung nhẹ mầm trời bấy nhiêu lần, xem việc ấy có còn là cớ không. Cớ chỉ đúng nhờ một sợi tóc thì không kể là cớ. */
-export function buocNgoat(tg, viec, mam, { vung = 12, nguong = 0.6 } = {}) {
-  const that = tg.xep(tg.chay(viec, mam).cuoi), ra = [];
-  viec.forEach((v, i) => {
-    const bo = tg.xep(tg.chay(viec.filter((_, j) => j !== i), mam).cuoi), mat = khacMat(that, bo);
-    if (!mat.length) return;
-    const chac = {};
-    for (const m of mat) {
-      let co = 0, dem = 0;
-      for (let k = 1; k <= vung; k++) {
-        const a = tg.xep(tg.chay(viec, mam, k).cuoi);
-        if (a[m] !== that[m]) continue;                       // trời đổi làm chính kết cục đổi: không xét được
-        dem++; co += tg.xep(tg.chay(viec.filter((_, j) => j !== i), mam, k).cuoi)[m] !== a[m];
-      }
-      chac[m] = dem >= vung / 3 ? co / dem : 0;
+export function buocNgoat(tg, viec, mam, { vung = 12, nguong = 0.6, xet = viec.map((_, i) => i) } = {}) {
+  const that = tg.xep(tg.chay(viec, mam).cuoi), ra = [], nen = [];
+  const nenRung = (k) => (nen[k] ??= tg.xep(tg.chay(viec, mam, k).cuoi));
+  for (const i of xet) {
+    const con = viec.filter((_, j) => j !== i), bo = tg.xep(tg.chay(con, mam).cuoi), mat = khacMat(that, bo);
+    if (!mat.length) continue;
+    const co = {}, dem = {};
+    for (let k = 1; k <= vung; k++) {
+      const a = nenRung(k), xem = mat.filter((m) => a[m] === that[m]);   // trời đổi làm chính kết cục đổi: không xét được
+      if (!xem.length) continue;
+      const c = tg.xep(tg.chay(con, mam, k).cuoi);
+      for (const m of xem) { dem[m] = (dem[m] || 0) + 1; co[m] = (co[m] || 0) + (c[m] !== a[m]); }
     }
-    const giu = mat.filter((m) => chac[m] >= nguong);
-    ra.push({ i, viec: v, mat, giu, chac, neuKhong: bo });
-  });
+    const chac = Object.fromEntries(mat.map((m) => [m, dem[m] >= vung / 3 ? co[m] / dem[m] : 0])), giu = mat.filter((m) => chac[m] >= nguong);
+    ra.push({ i, viec: viec[i], mat, giu, chac, neuKhong: bo });
+  }
   return { that, co: ra.filter((x) => x.giu.length), mongManh: ra.filter((x) => !x.giu.length) };
 }
 
@@ -41,16 +39,16 @@ export function cungNhau(tg, viec, mam) {
   return ra;
 }
 
-/** Nhìn tới: nếu chen thêm một việc thì kết cục nào còn tới được, và cửa ấy mở tới lúc nào.
- * mams: nhiều mầm trời, vì chuyện chưa tới thì chưa ai biết trời. Giá trị trả về là phần trời mà việc ấy làm đổi được. */
-export function cuaCon(tg, daCo, ungVien, mams) {
-  const nen = mams.map((m) => tg.xep(tg.chay(daCo, m).cuoi)), ra = [];
-  for (const v of ungVien) {
-    const doi = {};
-    mams.forEach((m, k) => { const x = tg.xep(tg.chay([...daCo, v], m).cuoi); for (const a of khacMat(nen[k], x)) { const t = a + ':' + nen[k][a] + '>' + x[a]; doi[t] = (doi[t] || 0) + 1 / mams.length; } });
-    ra.push({ viec: v, doi });
+/** Đỡ cho nhau: hai việc mà bỏ riêng việc nào cũng không sao, bỏ cả đôi thì khác. Bỏ từng việc một sẽ coi cả hai là vô can, và đó là nhầm.
+ * xet: những việc đã biết là một mình không đổi được gì. */
+export function doNhau(tg, viec, mam, { vung = 12, nguong = 0.6, xet = viec.map((_, i) => i) } = {}) {
+  const chay = (ds, k) => tg.xep(tg.chay(ds, mam, k).cuoi), nen = Array.from({ length: vung }, (_, k) => chay(viec, k)), ra = [];
+  for (const i of xet) for (const j of xet) if (i < j) {
+    const bo = viec.filter((_, q) => q !== i && q !== j), kia = chay(bo, 0), mat = khacMat(nen[0], kia); if (!mat.length) continue;
+    let co = 0; for (let k = 0; k < vung; k++) co += khacMat(nen[k], k ? chay(bo, k) : kia).some((m) => mat.includes(m));
+    if (co / vung >= nguong) ra.push({ i, j, mat, neuKhong: kia, chac: co / vung });
   }
-  return { nen, ra };
+  return ra;
 }
 
 /** Kiến Cơ: việc nào tự nó không đổi gì, nhưng nhờ nó mà việc sau mới đổi được điều trước đó không việc nào đổi nổi. */

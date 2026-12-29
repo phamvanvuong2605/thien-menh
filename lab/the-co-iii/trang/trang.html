@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Một năm ở Tây Lĩnh</title>
+<meta name="claude:search" content="Thung lũng nhỏ tự vận động theo luật của nó; cuối năm Thôn Chí kể lại đúng chỗ năm ấy rẽ hướng, tìm bằng cách rẽ nhánh thế giới.">
+<style>
+:root{--giay:#f4efe2;--muc:#2b2a26;--nhat:#6b665a;--ke:#d6cdb8;--son:#a5382c;--nen:#fbf8ef}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--giay:#1d1e1c;--muc:#e9e3d3;--nhat:#a59f8f;--ke:#3d3d37;--son:#de7a66;--nen:#262723}}
+:root[data-theme=dark]{--giay:#1d1e1c;--muc:#e9e3d3;--nhat:#a59f8f;--ke:#3d3d37;--son:#de7a66;--nen:#262723}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--giay);color:var(--muc);font:17px/1.65 "Noto Serif","Source Serif 4",Georgia,serif}
+main{max-width:960px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:1.45rem;font-weight:600;margin:0 0 2px}.dau{color:var(--nhat);margin:0 0 14px;max-width:62ch}
+canvas{display:block;width:100%;height:auto;border-radius:6px;background:#e8e4d6}
+.dong{display:flex;gap:2px;margin:10px 0 6px;height:12px;align-items:flex-end}.dong i{flex:1;height:5px;background:var(--ke);border-radius:2px}.dong i.qua{background:var(--nhat)}.dong i.mua{height:12px}.dong i.ban{background:var(--son);height:12px}
+.lic{display:flex;justify-content:space-between;gap:12px;color:var(--nhat);font-size:.93rem;min-height:1.6em;flex-wrap:wrap}.su{min-height:1.7em;margin:4px 0 12px}
+button{font:inherit;color:var(--muc);background:var(--nen);border:1px solid var(--ke);border-radius:6px;padding:9px 16px;min-height:44px;cursor:pointer}button.chinh{border-color:var(--son);color:var(--son)}button:disabled{opacity:.45;cursor:default}button:focus-visible{outline:2px solid var(--son);outline-offset:2px}
+.nut{display:flex;gap:10px;flex-wrap:wrap}.tay{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:12px}.tay button{text-align:left}
+.chi{margin-top:26px;border-top:1px solid var(--ke);padding-top:18px;max-width:66ch}.chi h2,.kia h2{font-size:1.15rem;font-weight:600;margin:0 0 8px}.chi p{margin:0 0 .85em}
+.kia{margin-top:22px}.hai{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hai p{margin:6px 0 0;color:var(--nhat);font-size:.95rem}
+@media(max-width:640px){.hai{grid-template-columns:1fr}body{font-size:16px}}
+</style></head><body><main>
+<h1>Một năm ở Tây Lĩnh</h1>
+<p class="dau">Thung lũng tự sống theo luật của nó. An, Lâm và Đào mỗi người hiểu nó một cách. Bạn ghé qua, có ba lần giúp một tay.</p>
+<canvas id="canh" width="1920" height="840" role="img" aria-label="Thung lũng Tây Lĩnh"></canvas>
+<div class="dong" id="dong" aria-hidden="true"></div>
+<div class="lic"><span id="luc"></span><span id="nguoi"></span></div>
+<p class="su" id="su" aria-live="polite"></p>
+<div class="nut" id="nut"><button id="chay" class="chinh">Bắt đầu</button><button id="giup" disabled>Giúp một tay (còn 3)</button><button id="nhanh" aria-pressed="false">Đi nhanh</button></div>
+<div class="tay" id="tay" hidden></div>
+<section class="chi" id="chi" hidden aria-live="polite"><h2 id="tenChi">Thôn Chí</h2><div id="loi"></div><div class="nut"><button id="xemKia" hidden>Xem nhánh kia</button><button id="sau" class="chinh">Sang năm sau</button><button id="moi">Thung lũng khác</button></div></section>
+<section class="kia" id="kia" hidden><h2 id="tenKia"></h2><div class="hai"><div><canvas id="a" width="960" height="420" role="img" aria-label="Năm ấy như đã xảy ra"></canvas><p id="pa"></p></div><div><canvas id="b" width="960" height="420" role="img" aria-label="Nhánh kia"></canvas><p id="pb"></p></div></div></section>
+</main><script>/*MA*/</script></body></html>
