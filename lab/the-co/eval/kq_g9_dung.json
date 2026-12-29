@@ -1,0 +1,116 @@
+{
+ "n": 120,
+ "bang": {
+  "tối ưu": {
+   "Chờ người khác": 55.6,
+   "Nhiều ngả": 88.1,
+   "Chưa rõ": 58.7,
+   "Cửa sổ": 52.9,
+   "Thử nhiều lần": 55.5,
+   "Tất cả": 62.2
+  },
+  "không hỏi": {
+   "Chờ người khác": 55.2,
+   "Nhiều ngả": 86.3,
+   "Chưa rõ": 54.3,
+   "Cửa sổ": 41,
+   "Thử nhiều lần": 52.7,
+   "Tất cả": 57.9
+  },
+  "hỏi hết": {
+   "Chờ người khác": 54.7,
+   "Nhiều ngả": 87.6,
+   "Chưa rõ": 58.6,
+   "Cửa sổ": 52.9,
+   "Thử nhiều lần": 55.2,
+   "Tất cả": 61.8
+  },
+  "hỏi bừa": {
+   "Chờ người khác": 55.4,
+   "Nhiều ngả": 86.7,
+   "Chưa rõ": 54.9,
+   "Cửa sổ": 45.9,
+   "Thử nhiều lần": 53.2,
+   "Tất cả": 59.2
+  },
+  "hỏi chỗ đợi trước": {
+   "Chờ người khác": 54.6,
+   "Nhiều ngả": 87.2,
+   "Chưa rõ": 56.8,
+   "Cửa sổ": 39.4,
+   "Thử nhiều lần": 53.9,
+   "Tất cả": 58.4
+  },
+  "hỏi cửa trước": {
+   "Chờ người khác": 55.2,
+   "Nhiều ngả": 86.8,
+   "Chưa rõ": 56.4,
+   "Cửa sổ": 52.1,
+   "Thử nhiều lần": 53.6,
+   "Tất cả": 60.8
+  },
+  "hỏi đã ổn sẵn chưa trước": {
+   "Chờ người khác": 54.8,
+   "Nhiều ngả": 86.6,
+   "Chưa rõ": 56.4,
+   "Cửa sổ": 38.8,
+   "Thử nhiều lần": 53.5,
+   "Tất cả": 58
+  },
+  "hỏi có chắc không trước": {
+   "Chờ người khác": 54.8,
+   "Nhiều ngả": 86.7,
+   "Chưa rõ": 56.2,
+   "Cửa sổ": 38.4,
+   "Thử nhiều lần": 52.6,
+   "Tất cả": 57.8
+  },
+  "động cơ chọn câu": {
+   "Chờ người khác": 55,
+   "Nhiều ngả": 87.4,
+   "Chưa rõ": 57.8,
+   "Cửa sổ": 43.9,
+   "Thử nhiều lần": 54.3,
+   "Tất cả": 59.7
+  }
+ },
+ "hieu": {
+  "không hỏi": [
+   1.8,
+   0.8,
+   2.8
+  ],
+  "hỏi bừa": [
+   0.5,
+   -1.2,
+   2.1
+  ],
+  "hỏi chỗ đợi trước": [
+   1.3,
+   -0.4,
+   3
+  ],
+  "hỏi cửa trước": [
+   -1.1,
+   -2.8,
+   0.5
+  ],
+  "hỏi đã ổn sẵn chưa trước": [
+   1.7,
+   -0.4,
+   3.7
+  ],
+  "hỏi có chắc không trước": [
+   1.9,
+   0.3,
+   3.6
+  ]
+ },
+ "ve": {
+  "doi": 114,
+  "cua": 72,
+  "san": 16,
+  "chac": 20,
+  "lan": 18
+ }
+}

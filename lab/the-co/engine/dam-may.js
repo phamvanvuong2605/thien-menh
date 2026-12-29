@@ -32,7 +32,7 @@ export function damMay(tt, { K = 12, ngo = 0.3, hatGiong = 1 } = {}) {
     }) }));
 }
 
-/** Giá trị trung bình của từng lựa chọn tại một trạng thái, qua cả đám mây. Phần tử 0 là "chờ". */
+/** Giá trị trung bình của từng lựa chọn tại một trạng thái, qua cả đám mây. Phần tử 0 là "chờ". `phieu` là phần cách hiểu mà lựa chọn ấy không thua quá 1 điểm. */
 export function lapHoiDong(may) {
   const G = may.map((x) => giai(x));
   const kep = (g, s) => { const x = s.slice(); g.m.viec.forEach((_, j) => { const k = g.oV + 2 * j + 1; x[k] = Math.min(x[k], g.m.nguy[j].length); }); return x; };
@@ -41,7 +41,8 @@ export function lapHoiDong(may) {
     for (const g of G) {
       const s = kep(g, s0); const q = [g.gon(t, s) >= 0 ? g.V(t, s) : cho1(g, t, s)]; let b = 0;
       for (let j = 0; j < n; j++) { q.push(!s[0] && g.gon(t, s) < 0 && g.coTheKhoi(t, s, j) ? g.Qkhoi(t, s, j) : null); }
-      q.forEach((v, i) => { if (v != null && v > q[b] + 1e-9) b = i; tong[i] += v ?? q[0]; }); phieu[b]++;
+      q.forEach((v, i) => { if (v != null && v > q[b] + 1e-9) b = i; tong[i] += v ?? q[0]; });
+      q.forEach((v, i) => { if (v != null && v > q[b] - 0.01) phieu[i]++; }); // không thua đáng kể
     }
     return { tb: tong.map((x) => x / G.length), phieu: phieu.map((x) => x / G.length) };
   }
