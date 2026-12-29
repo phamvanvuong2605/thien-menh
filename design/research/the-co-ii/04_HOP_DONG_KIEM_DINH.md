@@ -84,3 +84,9 @@ Luận đề sai nếu các ngưỡng dưới đây trượt.
 - Theo M3, lời mời mặc định nay là lời mời thường; ba câu tự hỏi chỉ dành cho mô hình nhỏ.
 - *Đà* đứng đúng ngưỡng cắt 60% với năm câu. Hai câu sai đều do làm tròn "mỗi ngày 1" khi chỉ cần hai ngày một. Đã sửa và có kiểm thử riêng. Giữ, nhưng bằng chứng còn mỏng.
 - Năm câu bị chê giọng: ba câu tên việc bị cụt đuôi, hai câu làm tròn. Đã sửa bốn; câu thứ năm ("Vay ngân hàng đáo") do bộ đọc của Dòng ngày cắt chữ "đáo hạn". **Sửa sau khi chấm nên không tính lại điểm.**
+
+**S5 · Tách "ba câu tự hỏi" khỏi "lời dặn im" (khóa trước khi chạy, 29/12/2026).** Người phản biện chỉ ra: lời mời Thế Cơ vừa đưa ba câu tự hỏi, vừa dặn "phần lớn cuốn sổ đáng nhận null, đừng nhắc việc chỉ vì sắp tới hạn". S4 không nói được phần nào có tác dụng. Chạy thêm lời mời thứ ba: giữ nguyên lời dặn im và cách nói, **bỏ ba câu tự hỏi** (`goi.mjs`, nhánh `im`), trên đúng 48 sổ K–L, với cả AI nhỏ lẫn AI lớn.
+
+- Ba câu tự hỏi được ghi công ở một mô hình chỉ khi *số câu đáng trừ số câu thừa hoặc sai* của bản có Thế Cơ cao hơn bản chỉ dặn im, theo cả hai giám khảo.
+- Không cao hơn: kết luận là "lời dặn im đủ giải thích", và bỏ ba câu tự hỏi khỏi lời mời.
+- Chấm cùng lượt: các câu *Đà* đã sửa phép đếm ngày (S6), để điểm của *Đà* không dựa vào câu cũ.

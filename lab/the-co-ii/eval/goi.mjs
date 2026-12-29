@@ -19,10 +19,12 @@ export function de(){
   return ra.map(x=>({...x,dong:trichSo(x.k.s,x.k.r,x.k.d)}));
 }
 const co=(...x)=>loiMoiAI(...x,{nho:true}),luc=x=>loiMoiAI(x.dong,x.ngay,x.gio).match(/vào lúc (.+?)\. Nếu/)[1],so=x=>loiMoiAI(x.dong,x.ngay,x.gio).split('hoặc null.\n').at(-1);
+// Lời mời thứ ba, để tách hai thứ: giữ lời dặn im và cách nói, bỏ ba câu tự hỏi (hợp đồng, S5).
+const im=(...x)=>co(...x).replace(/ Hãy lặng lẽ xét theo thứ tự:\n1\.[^\n]*\n2\.[^\n]*\n3\.[^\n]*\nChỉ nói khi cả ba câu đều có đáp án chắc, dựa/,' Nếu có điều gì đáng nói với họ ngay lúc này thì nói, không thì trả null.\nChỉ nói khi chắc, dựa').replace(' Thiếu một câu thì trả null.','').replace('một việc nhỏ ấy','một việc nhỏ');
 const chinh=process.argv[1]?.endsWith('goi.mjs');
 if(chinh&&process.argv[2]==='doc'){
   const l=tron(de());
-  for(const [ten,f] of [['co',co],['khong',loiMoiAI]])writeFileSync(process.argv[3]+'/doc-'+ten+'.txt',l.map(x=>'######## SỔ '+x.ma+'\n'+f(x.dong,x.ngay,x.gio)).join('\n\n')+'\n');
+  for(const [ten,f] of [['co',co],['khong',loiMoiAI],['im',im]])writeFileSync(process.argv[3]+'/doc-'+ten+'.txt',l.map(x=>'######## SỔ '+x.ma+'\n'+f(x.dong,x.ngay,x.gio)).join('\n\n')+'\n');
   console.log(l.length,'sổ');
 }
 if(chinh&&process.argv[2]==='cham'){
