@@ -37,6 +37,13 @@
 
 ---
 
+## 1C. Bản đồ Đợt 3 — Nhân Tài Thành Tựu (`docs/truyen-dao/dot-3/` — Nhánh `research/truyen-dao-03`)
+
+- **Bản chắt lọc & chỉ mục đầy đủ Đợt 3:** [`dot-3/README.md`](dot-3/README.md)
+- **Phạm vi:** Tạm lùi khỏi xây dựng công cụ/nguyên mẫu để nghiên cứu khoa học 6 vòng về truyền thụ (`A`), hình thành năng lực (`B`), chuyển giao thực tiễn kỷ nguyên AI (`C`), dẫn đạo dài hạn 1–10+ năm (`D`), đối chứng liên ngành 6 bối cảnh × 6 phương pháp & 8 phép thử bác bỏ (`01`), đại bảng phương pháp (`E`), đại bảng hình thành năng lực (`F`), nghị định thư kiểm chứng 5 khung thời gian (`G`), liên kết Thiên Mệnh & quyết toán `TDD-01..TDD-18` (`H`), và sổ chứng cứ 10 trường `E01–E34` (`I`).
+
+---
+
 ## 2. Bản đồ kế thừa từ các công trình Thiên Mệnh liên quan
 
 ```mermaid

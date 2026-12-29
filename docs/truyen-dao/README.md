@@ -2,7 +2,8 @@
 
 > **Đại công trình nghiên cứu & thực chứng độc lập về nền tảng tri thức, phương pháp truyền thụ, nguồn lực, môi trường và năng lực dẫn đạo con người của Thiên Mệnh.**
 > - **Đợt 1 (Checkpoint bảo lưu):** Nhánh `research/truyen-dao-01` @ `71c22d0` (Draft PR #77) — nền kiến trúc `TD-01..TD-10` (+ `TD-11`) và nguyên mẫu 3 tình huống v1.
-> - **Đợt 2 (Hiện hành · Thực Tri, Thực Hành & Năng Lực Dẫn Đạo):** Nhánh `research/truyen-dao-02` (tách kế thừa từ `71c22d0`, bảo toàn nguyên vẹn 100% `main` @ `8b89d65`, `game/`, `ui/`, `dist/` và toàn bộ nhánh của các Agent khác).
+> - **Đợt 2 (Checkpoint bảo lưu · Thực Tri, Thực Hành & Năng Lực Dẫn Đạo):** Nhánh `research/truyen-dao-02` @ `c8c8279` (Draft PR #78) — bảo toàn nguyên vẹn 100% `main` @ `8b89d65`, `game/`, `ui/`, `dist/` và toàn bộ nhánh của các Agent khác.
+> - **Đợt 3 (Hiện hành · Nhân Tài Thành Tựu — Nghiên cứu khoa học về sự hình thành và phát triển năng lực con người):** Nhánh `research/truyen-dao-03` — lưu trọn bộ 13 hồ sơ khoa học độc lập (`00`, `01`, `A–I`, `NHAT-KY-NGHIEN-CUU.md`, `README.md`) tại [`docs/truyen-dao/dot-3/README.md`](dot-3/README.md) (Tầng 1, không thay đổi mã sản phẩm hay nguyên mẫu Đợt 2).
 
 ---
 
