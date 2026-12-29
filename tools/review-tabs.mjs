@@ -24,9 +24,12 @@ const start=opened=>async iso=>{const c=await b.newContext({viewport:{width:1366
 const tab=async(c,iso)=>{const p=await c.newPage();await p.addInitScript(()=>{
   // window.deaf: tab này không nhận được tin của tab khác.
   const Real=window.BroadcastChannel;new Real('thien-menh.save').onmessage=e=>{if(String(e.data).startsWith('tin '))window.heard=+e.data.slice(4);};
-  window.BroadcastChannel=class extends Real{set onmessage(fn){super.onmessage=e=>{if(!window.deaf)fn(e);};}};});p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date(iso)});await p.goto(U);return p;};
+  window.BroadcastChannel=class extends Real{set onmessage(fn){super.onmessage=e=>{if(!window.deaf)fn(e);};}};});await p.addInitScript(()=>{window.said=[];document.addEventListener('DOMContentLoaded',()=>{const box=document.querySelector('#toast');new MutationObserver(()=>{if(box.textContent)window.said.push(box.textContent);}).observe(box,{childList:true,characterData:true,subtree:true});});});
+  p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date(iso)});await p.goto(U);return p;};
 const add=async(p,t)=>{await p.fill('#quick-title',t);await settle(p);await p.press('#quick-title','Enter');await settle(p);};
-const toast=p=>p.locator('#toast').innerText();
+// Lời báo tự tắt sau 4,4 giây thật. Máy chậm thì đọc sau là trống, nên ghi lại từng lời ngay lúc hiện ra, tính từ lần quên gần nhất.
+const toast=p=>p.evaluate(()=>window.said.join(' / '));
+const forget=p=>p.evaluate(()=>{window.said=[];});
 const T='2026-12-28T09:00:00+07:00';
 // Tính trong trang để dùng đúng đồng hồ và múi giờ của trang.
 const other=async(p,a)=>poke(p,{'thien-menh.save':await p.evaluate(async([s,a])=>{const {apply}=await import('/game/engine.js');return JSON.stringify(apply(s,typeof a==='string'?JSON.parse(a.replace('$0',s.tasks[0].id)):a).state);},[await S(p),a])});
@@ -39,7 +42,7 @@ const steps=[
 (async boot=>{const [c,p]=await boot(T);await add(p,'Đọc sách 20p');const q=await tab(c,T);await q.waitForSelector('#quick-title');
  await p.click('[data-action=day-open]');await settle(p);
  await other(q,'{"type":"dayEdit","id":"$0","text":"Đã sửa ở tab hai 35p"}');await settle(p);
- await p.locator('[data-action=day-undo]').first().click();await settle(p);
+ await forget(p);await p.locator('[data-action=day-undo]').first().click();await settle(p);
  ok('hoàn tác không xoá sửa đổi của tab khác',(await S(p)).tasks[0]?.title==='Đã sửa ở tab hai'&&/thay đổi/.test(await toast(p)),await toast(p));
  // biểu mẫu câu ghi mở sẵn, tab kia sửa
  await p.locator('.day-more summary').first().click();await p.locator('.day-more[open] [data-action=day-edit]').click();await p.fill('dialog textarea[name=text]','Bản cũ đè lên');
