@@ -68,7 +68,7 @@ Bà ấy đi được độ một tháng thì có một cô bé đến, chừng 
 
 Bát nào ba năm bát ấy. Tôi nhẩm cả hôm ăn thử, có bận bà ấy ăn hai bát, rồi cái hôm tôi giận tôi bắt ăn ba bát liền, bát mặn bát nhạt bát đường.
 
-Chú ạ, tôi già đầu mà đêm ấy tôi ngồi trong bếp tôi tự vả vào mặt tôi.
+Chú ạ, tôi già đầu mà đêm ấy tôi ngồi trong bếp tới sáng, quên cả nhóm lửa. Sáng ra khách đến, tôi bảo hôm nay nghỉ.
 
 Rồi tôi lại tức. Sao không nói? Có cái mồm chỉ để khen thôi à? Mà bà ấy được cái gì, ăn thì không biết ngon, xong lại ốm ba năm. Tôi nghĩ mãi. Tôi nghĩ mấy tháng, cháy mất mấy nồi. Tôi cũng chẳng nghĩ ra được đâu. Vợ chồng ấy mà, chú lấy vợ chưa? Chưa à. Thế thì thôi.
 

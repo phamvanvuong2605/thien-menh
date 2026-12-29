@@ -226,7 +226,7 @@ Trong mười chín đường kiếm trên người ông không có đường n�
 
 Không ai chạm vào ông cả.
 
-Quách Dữ đứng dưới ao, hé miệng ra mà không nói được gì. Rồi ông bật cười. Ông cười đến sặc nước, vừa ho vừa cười, đấm xuống mặt ao cho nước bắn tung, cười to tới nỗi hàng xóm chạy sang, tưởng nhà bà Lụa có đám. Có người nói mặt ông lúc ấy ướt cả, nhưng ông ở dưới ao thì mặt dĩ nhiên phải ướt.
+Quách Dữ đứng dưới ao, hé miệng ra mà không nói được gì. Rồi ông bật cười. Ông cười đến sặc nước, vừa ho vừa cười, đấm xuống mặt ao cho nước bắn tung, cười to tới nỗi hàng xóm chạy sang, tưởng nhà bà Lụa có đám.
 
 “Lên đi!” Miên gắt. “Nước lạnh đấy!”
 
@@ -234,7 +234,7 @@ Quách Dữ đứng dưới ao, hé miệng ra mà không nói được gì. R�
 
 ---
 
-Ông bị cảm. Một người tu tới bậc da thịt tự lành thì không cảm được, ai cũng biết vậy; bà Lụa bảo muốn cảm phải cố, và bà nhìn ông theo cách khiến ông phải quay mặt vào vách. Ông sốt sáu hôm. Sang ngày thứ bảy thì khỏi, dậy ăn ba bát cháo, trông có vẻ hơi tiếc.
+Ông bị cảm. Một người tu tới bậc da thịt tự lành thì không cảm được, ai cũng biết vậy; bà Lụa bảo muốn cảm phải cố, và bà nhìn ông theo cách khiến ông phải kéo chăn lên tận mắt. Ông sốt sáu hôm. Sang ngày thứ bảy thì khỏi, dậy ăn ba bát cháo, trông có vẻ hơi tiếc.
 
 Việc đầu tiên là ông đi báo cho giang hồ rằng thiên hạ đệ nhất kiếm hiện ở xóm Lạch, là một cô gái họ Hứa, ai muốn thách đấu thì xin tới sau vụ bán vịt vì trước đó cô ấy bận. Còn ông đứng thứ hai. Ông nhấn vào chữ hai. Có người ngỏ ý chia buồn, ông mời người ấy uống rượu.
 

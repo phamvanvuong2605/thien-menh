@@ -97,7 +97,7 @@ export const TIET=Object.freeze([
     ['son','câu thứ ba là ta viết thêm vào đấy. thấy thiếu'],
     ['than','Khiêng thằng Dần ra. Bốn người khiêng. Nó bảo đọc tiếp đi.'],
     ['cham','Bản in lưu hành khắp thiên hạ bây giờ là chép lại từ chính cuốn này, có đủ ba câu.'],
-    ['cham','Ta đã giảng câu thứ ba suốt mười năm. Người ta gọi đấy là chỗ sâu nhất của Tức Kinh. Ta có viết ba quyển sách về nó.'],
+    ['cham','Hồi ta trở lại quán, người ta đang đọc bản ba câu ấy. Ta khóc, tưởng câu thất lạc đã tìm được về. Ta giảng nó mười năm. Người ta gọi đấy là chỗ sâu nhất của Tức Kinh. Ta có viết ba quyển sách về nó.'],
     ['cham','Ba quyển.'],
     ['cham','Hôm nay ta đem ba quyển ấy ra đọc lại từ đầu, tìm xem sai ở đâu. Không sai chỗ nào.']
   ]},

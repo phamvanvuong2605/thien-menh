@@ -1,7 +1,8 @@
 // Độ 渡 — chuyến đò đêm. Nội dung tĩnh, độc lập DOM.
 // Bốn chặng đầu: năm chỗ trên đò có chuyện cùng lúc, bạn chỉ ở được một chỗ.
 // them: một cử chỉ nhỏ, không tốn thời gian, có thể bỏ qua.
-// biet: điều bạn đã thấy hoặc nghe ở đó. Đò không ghi gì ngoài những điều ấy.
+// vong: tiếng từ các chỗ khác vọng tới, để người chơi biết tên và biết mình đang bỏ lỡ.
+// biet: điều bạn đã thấy hoặc nghe. Nó mở ra điều bạn CÓ THỂ nói về sau; nói hay không là việc của bạn.
 
 export const CHO=Object.freeze({
   mui:{ten:'Mũi đò'},khoang:{ten:'Trong khoang'},bep:{ten:'Chỗ bếp'},lai:{ten:'Đuôi lái'},noc:{ten:'Trên mui'}
@@ -36,14 +37,17 @@ export const CHANG=Object.freeze([
     '“Ngồi xích vào,” bà bảo bạn. “Chỗ ấy hay ướt đít.”',
     'Bên mạn sau có buộc một cái thúng chai, thứ thuyền tròn đan bằng nan quét dầu rái. Bà bảo đấy là để khi nào đò chìm thì bà với thằng Rạm có cái mà về.',
     '“Thế còn khách?”',
-    '“Khách trả tiền rồi,” bà Khứu nói.']},
+    '“Thúng ngồi được ba người,” bà Khứu nói. “Khách thì khách trả tiền rồi.”'],biet:'thung'},
   noc:{chu:[
-    'Lên mui phải trèo một cái thang ba bậc. Trên ấy đã có người, một cô gái chừng hai mươi, tay chân đầy sẹo bỏng nhỏ. Cô đang cố kéo một cái bị gai lên theo mà kéo không nổi.'],
+    'Lên mui phải trèo một cái thang ba bậc. Trên ấy đã có người, một cô gái chừng hai mươi, tay chân đầy sẹo bỏng nhỏ. Cô đang lôi lên theo một cái bị gai, lôi từng nấc, nặng tới mức thang kêu răng rắc.'],
    them:{nhan:'Đỡ cái bị hộ cô',chu:[
     'Nặng khủng khiếp. Vật ở bên trong tròn, lạnh, và khi va vào thành mui thì phát ra một tiếng *cộc*, cụt lủn.',
     '“Cảm ơn,” cô nói. “Nó là cái chuông.”',
     'Rồi như thấy cần phải nói cho hết: “Nó bị câm.”'],biet:'chuong'}}
-}},
+},vong:[
+  ['khoang','Trong khoang có đôi vợ chồng trẻ, chồng là Đậu, vợ là Mơ, tranh nhau chỗ ngồi cạnh con lợn.'],
+  ['bep','Phía bếp, bà hàng trầu mà người ta gọi là bà Tám đang kêu đắt.'],
+  ['noc','Trên mui có vật gì nặng kêu một tiếng *cộc*.']]},
 {ten:'Khuất bờ',gio:'Canh hai',canh:{
   mui:{chu:[
     'Người áo xanh tên Lý Trường Phong. Anh ta mời bạn ngồi, phủi hộ chỗ ngồi, hỏi bạn có người nhà trên đò không. Bạn đáp không. Anh ta có vẻ nhẹ người.',
@@ -80,19 +84,22 @@ export const CHANG=Object.freeze([
     '“Đồng tốt, khuôn tốt, nước đồng rót đúng lúc,” Nhẫn nói. “Tôi làm không sai bước nào. Thầy tôi gõ thử, nghe xong rồi bảo: thôi để kê chân giường.”',
     '“Cô mang nó đi đâu?”',
     '“Ra giữa sông.”'],biet:'chuong'}
-}},
+},vong:[
+  ['mui','Ngoài mũi, người áo xanh tên Phong đang nói cho ai nghe rằng đêm nay anh ta độ kiếp.'],
+  ['bep','Bà Tám ôm má, chửi thằng Rạm, cháu bà lái.'],
+  ['khoang','Ông đồ Khải trong khoang đọc to một câu, có hai chữ *mười trượng*.']]},
 {ten:'Sương xuống',gio:'Canh ba',canh:{
   mui:{chu:[
     'Lý Trường Phong thay áo. Anh ta có mang theo một cái áo trắng, gấp trong lụa, ba mươi năm nay năm nào cũng đem ra phơi. Trên đò không có chỗ kín nên bạn phải căng hộ anh ta cái chăn.',
-    '“Thầy tôi hồi ấy mặc áo thường mà độ kiếp,” anh ta nói từ sau tấm chăn. “Cháy hết. Thành tiên rồi mà trần như nhộng, mấy sư thúc phải quay đi. Tôi rút kinh nghiệm.”',
+    '“Thầy tôi hồi ấy mặc áo thường mà độ kiếp,” anh ta nói từ sau tấm chăn. “Cháy hết. Thành tiên rồi mà trần như nhộng, mấy sư thúc phải nhìn đi chỗ khác. Tôi rút kinh nghiệm.”',
     'Anh ta bước ra. Phải nói là đẹp. Sương trắng, áo trắng, nước đen.',
     '“Sáu mươi năm,” anh ta nói, giọng khác hẳn. “Tôi không ăn cơm sáu mươi năm rồi. Mẹ tôi mất tôi đang bế quan. Tôi học thuộc ba trăm bảy mươi cách thở. Bạn có hiểu không, *đêm nay tôi biết mình không nhầm*.”'],biet:'phong'},
   khoang:{chu:[
     'Con lợn không chịu nằm yên. Nó húc đầu vào nan rọ, lúc nào cũng húc về một phía, phía bếp.',
     'Thầy Khải đọc sách cho hai vợ chồng nghe, giọng thì thầm vì trong lòng sợ.',
-    '“Người sắp độ kiếp có bốn dấu. Một, quanh mình đồ sắt tự kêu. Hai, vật khô héo ở trong tay thì tươi lại. Ba, muông thú muốn đến gần. Bốn, già thì *mọc răng*.”',
-    '“Anh ngoài kia răng đủ cả mà,” Mơ nói.',
-    '“Thì sách viết cho đủ,” thầy Khải nói.',
+    '“Người sắp độ kiếp có bốn dấu. Một, quanh mình đồ sắt tự kêu. Hai, vật khô héo ở trong tay thì tươi lại. Ba, muông thú muốn đến gần. Bốn, *trong lòng đã biết trước*.”',
+    '“Anh áo xanh ngoài kia biết trước đấy ạ,” Mơ nói. “Anh ấy bảo với cả đò rồi.”',
+    '“Còn ba dấu kia thì sao?” Đậu hỏi. Thầy Khải lật tới lật lui, không thấy sách dặn là phải đủ cả bốn.',
     'Con lợn lại húc.'],biet:'sach'},
   bep:{chu:[
     'Bình vôi của bà Tám sôi. Vôi đã tôi từ năm ngoái, nguội ngắt, giờ sôi lục bục như nồi cháo.',
@@ -104,13 +111,16 @@ export const CHANG=Object.freeze([
     'Sương dày tới mức bà Khứu lái bằng tai.',
     '“Tôi bảo này,” bà nói sau một lúc lâu. “Hai lần trước ấy, tôi rút ra được có một điều. Sét của trời không đánh nhầm người đâu. Trên đò có bốn chục khách, nó chọn đúng một. Có điều nó chọn ai thì không ai đoán được. Lần đầu là một ông sư. Lần sau là một thằng ăn cắp trâu.”',
     '“Thằng ăn cắp trâu có qua được không ạ?”',
-    '“Nó thì qua. Ông sư thì không.” Bà nghe ngóng tiếng nước. “Tôi nghĩ mãi đấy. Tôi có nghĩ ra cái gì đâu.”'],biet:'lai'},
+    '“Nó thì qua. Ông sư thì không. Ông sư ngồi thẳng, mím môi, không kêu một tiếng, đẹp như tượng. Thằng trâu thì nó gào, nó chửi, chửi từ ông trời trở xuống, chửi không kịp thở vào.” Bà nghe ngóng tiếng nước. “Tôi nghĩ mãi đấy. Tôi có nghĩ ra cái gì đâu.”'],biet:'lai'},
   noc:{chu:[
     'Trên mui sương chỉ tới ngang lưng. Bạn và Nhẫn ngồi trong sương mà đầu ở ngoài, thấy sao.',
     'Có một chỗ không có sao. Nó tròn, ở ngay trên đầu, và nó đi theo đò.',
     '“Chỗ kia đang nhìn cái gì ấy nhỉ,” Nhẫn nói.',
     'Bạn ngắm thử, thẳng từ cái lỗ đen ấy xuống. Không phải mũi đò. Nó ở quãng giữa đò, hơi lui về phía sau, chỗ có ánh lửa bếp hắt lên sương.'],biet:'lo'}
-}},
+},vong:[
+  ['khoang','Ông đồ trong khoang đang đọc sách, giọng thì thào: “… *đồ sắt tự kêu* …”'],
+  ['noc','Cô Nhẫn trên mui hỏi vọng xuống, có ai thấy trời bị thủng một lỗ không.'],
+  ['lai','Đằng lái, bà Khứu kể chuyện một ông sư. Bà kể nhỏ quá, sương nuốt mất đoạn sau.']]},
 {ten:'Im gió',gio:'Nửa đêm',canh:{
   mui:{chu:[
     'Lý Trường Phong đang tập lời cuối.',
@@ -139,34 +149,39 @@ export const CHANG=Object.freeze([
     'Nhẫn đã lôi quả chuông ra khỏi bị, đặt lên mép mui. Bên dưới là nước đen.',
     '“Đây chắc là giữa sông rồi,” cô nói.',
     'Cô không đẩy. Cô ngồi đấy, một tay đặt trên lưng chuông như người ta đặt tay lên lưng con trâu trước khi dắt ra chợ.',
-    'Rồi quả chuông tự rung. Không thành tiếng, chỉ rung, từ dưới lòng bàn tay cô chạy lên tận vai. Cô rụt tay lại, nhìn bạn. Toàn bộ đinh sắt trên mui đò đang kêu ri ri như dế.'],biet:'dinh'}
-}}
+    'Rồi quả chuông tự rung. Không thành tiếng, chỉ rung, từ dưới lòng bàn tay cô chạy lên tận vai. Cô rụt tay lại, nhìn bạn. Toàn bộ đinh sắt trên mui đò đang kêu ri ri như dế. Kêu to nhất là đinh ở phía trên bếp.'],biet:'dinh'}
+},vong:[
+  ['khoang','Trong khoang người ta bàn chuyện cái thúng, thấy có người ngoài thì thôi.'],
+  ['bep','“Mày nói láo tao à?” Tiếng bà Tám ở bếp. Rồi im.'],
+  ['mui','Ngoài mũi có người đang ngâm thơ, ngâm đi ngâm lại đúng một câu.']]}
 ]);
 
-// Chặng năm: ai cũng dồn vào khoang. Người chơi có thể nói ra điều mình thấy, hoặc không.
+// Từ đây ai cũng dồn vào khoang. can: phải đã biết điều ấy thì mới có câu ấy để nói.
 export const VO_LE={
   ten:'Tia thứ nhất',gio:'Quá nửa đêm',
   mo:[
     'Có tiếng *tách*, nhỏ như người ta bẻ que diêm.',
-    'Mọi người đổ cả vào khoang. Lý Trường Phong đứng giữa, áo trắng sáng lên, mặt anh ta cũng sáng. Anh ta chắp tay chào khắp lượt.',
+    'Mọi người đổ cả vào khoang: hai vợ chồng Đậu Mơ với con lợn, ông đồ Khải, cô Nhẫn thợ đúc chuông, thằng Rạm, bà Tám hàng trầu ôm cái thúng. Lý Trường Phong đứng giữa, áo trắng sáng lên, mặt anh ta cũng sáng. Anh ta chắp tay chào khắp lượt.',
     '“Các vị đừng sợ. Đây mới là tia dò đường. Nó chạm vào ai thì chính là người ấy. Phiền các vị lui ra xa tôi một chút.”',
     'Mọi người lui ra. Anh ta nhắm mắt, ngửa mặt lên.',
-    'Tia sét chỉ to bằng sợi chỉ, màu tím nhạt. Nó chui qua mui đò, đi vòng qua anh ta một cách rất lễ phép, và đậu xuống con dao bổ cau của bà Tám.'],
+    'Tia sét chỉ to bằng sợi chỉ, màu tím nhạt. Nó chui qua mui đò, đi vòng qua anh ta một cách rất lễ phép, và đậu xuống con dao bổ cau trong tay bà Tám.'],
   noi:[
-    {can:['rang','sach'],nhan:'“Bà ấy mọc răng.”',chu:[
-      'Bạn nói. Thầy Khải quay ngoắt sang bà Tám. “Bà há miệng ra!”',
-      '“Việc gì tôi phải há?”',
-      '“*Bốn, già thì mọc răng*,” thầy Khải lắp bắp. Quyển sách rơi khỏi tay thầy.']},
-    {can:['la'],nhan:'“Lá trầu trong tay bà ấy tươi lại.”',chu:[
-      'Bạn nói. Mọi người nhìn xuống cái thúng. Trầu trong thúng xanh um, có mấy lá đã bò tua ra ngoài miệng thúng, bám lên cột đò.',
+    {id:'rang',can:['rang'],nhan:'“Bà ấy đang mọc răng.”',chu:[
+      'Thầy Khải quay ngoắt sang bà Tám. “Bà há miệng ra!”',
+      '“Việc gì tôi phải há?” bà nói, nhưng lúc nói thì ai cũng trông thấy.',
+      '“Sách không có điều ấy,” thầy Khải lắp bắp, lật như người tìm chỗ thủng.']},
+    {id:'la',can:['la'],nhan:'“Lá trầu trong tay bà ấy tươi lại.”',chu:[
+      'Mọi người nhìn xuống cái thúng. Trầu trong thúng xanh um, có mấy lá đã bò tua ra ngoài miệng thúng, bám lên cột đò.',
       '“Thảo nào tối nay đắt hàng,” thằng Rạm nói.']},
-    {can:['lo'],nhan:'“Cái lỗ trên trời ở ngay trên bếp.”',chu:[
-      'Bạn nói. Nhẫn gật đầu. Không ai bảo ai, mọi người cùng nhìn lên, rồi nhìn thẳng xuống, và ở cuối đường nhìn ấy là bà Tám đang thổi con dao cho nguội.']},
-    {can:['lai'],nhan:'“Bà lái bảo sét không đánh nhầm người.”',chu:[
-      'Bạn nói. “Ừ,” bà Khứu nói vọng vào từ đuôi lái. “Không nhầm đâu. Tôi cũng tiếc.”']},
-    {can:[],nhan:'Không nói gì',chu:[
-      'Không ai nói gì. Tiếng con dao bổ cau vẫn còn kêu ong ong.']}
+    {id:'lo',can:['lo'],nhan:'“Cái lỗ trên trời ở ngay trên bếp.”',chu:[
+      'Nhẫn gật đầu. Không ai bảo ai, mọi người cùng nhìn lên, rồi nhìn thẳng xuống, và ở cuối đường nhìn ấy là bà Tám đang thổi con dao cho nguội.']},
+    {id:'ca',can:['ca'],nhan:'“Cá bám theo đò từ canh hai. Chúng nó bu ngay dưới bếp.”',chu:[
+      '“Tôi cũng thấy,” bà Khứu nói vọng vào. “Tôi tưởng chúng nó thích mùi vôi.”']},
+    {id:'dinh',can:['dinh'],nhan:'“Đinh trên mui kêu to nhất là ở chỗ bà ấy ngồi.”',chu:[
+      'Im để nghe thử thì đúng thế. Bà Tám đi một bước, tiếng ri ri đi theo một bước.']},
+    {id:'im',can:[],nhan:'Không nói gì',chu:['Tiếng con dao bổ cau vẫn còn kêu ong ong.']}
   ],
+  thoi:'Không nói thêm',
   sau:[
     'Lý Trường Phong mở mắt.',
     'Anh ta nhìn con dao. Anh ta nhìn bà già. Bạn chưa bao giờ thấy một khuôn mặt đang như thế mà lại thành ra như thế.',
@@ -177,77 +192,187 @@ export const VO_LE={
     '“Bà ấy cân điêu!” Lý Trường Phong quay sang mọi người, giọng vỡ ra. “*Bà ấy cân điêu!*”',
     'Không ai cãi.',
     '“Tôi có đặt đâu!” bà Tám cũng gắt lên, vì bắt đầu sợ. “Ai đặt thì người ấy nhận. Tôi chỉ sang sông đòi nợ.”',
-    'Trên mui đò có tiếng gì rất nặng trở mình.',
-    'Lúc ấy Mơ nói tới cái thúng. Chị nói mà không dám nhìn bà. Không ai phản đối, và cũng không ai đứng dậy đi lấy thúng.',
-    'Bà Tám nhìn khắp lượt, từng người một. Bà nhìn cái bụng Mơ lâu hơn cả, vì ngồi chợ bốn mươi hai năm thì ba tháng bà cũng trông ra.',
-    '“Được rồi,” bà nói. “Tôi xuống. Nhưng trả lại tôi ba đồng tiền đò.”']
+    'Anh ta ngồi bệt xuống mũi đò, không nói nữa. Trên mui có tiếng gì rất nặng trở mình.']
 };
 
+export const BAN={
+  mo:['Mơ nói tới cái thúng buộc ở đuôi lái. Thả bà ra xa, dây dài mười một trượng, sét đánh ở ngoài ấy thì đò không việc gì. Chị nói mà không dám nhìn bà. Không ai phản đối, và cũng không ai đứng dậy.'],
+  cho:{
+    lay:{nhan:'Đứng dậy đi lấy thúng',chu:[
+      'Ai cũng thấy là bạn đứng dậy. Bạn nghe được tiếng họ thở ra.',
+      '“Ừ,” bà Tám nói với bạn. “Phải có người đi lấy chứ.” Bà không có ý trách, và như thế thì khó nghe hơn.',
+      'Bà nhìn cái bụng Mơ, vì ngồi chợ bốn mươi hai năm thì ba tháng bà cũng trông ra.',
+      '“Tôi xuống. Nhưng trả lại tôi ba đồng tiền đò.”']},
+    ngoi:{nhan:'Ngồi yên',chu:[
+      'Bà Tám nhìn khắp lượt, từng người một, cả bạn. Mỗi người nhìn đi một chỗ. Bà nhìn cái bụng Mơ lâu hơn cả, vì ngồi chợ bốn mươi hai năm thì ba tháng bà cũng trông ra.',
+      '“Được rồi,” bà nói. “Tôi xuống. Nhưng trả lại tôi ba đồng tiền đò.”',
+      'Bà tự đi lấy thúng.']},
+    dao:{can:['thung'],nhan:'“Thúng ngồi được ba người. Cho vợ chồng Mơ với thằng Rạm xuống, bà ấy ở lại đây.”',chu:[
+      'Im một lúc, cho tới khi mọi người hiểu xong.',
+      '“Thế còn chúng ta?” thầy Khải hỏi.',
+      '“Thế còn cái đò của tôi?” bà Khứu hỏi.',
+      'Hai câu ấy không ai trả lời. Đậu đã bế thốc vợ lên. Thằng Rạm không chịu xuống, bà Khứu cầm cổ áo nó nhấc qua mạn, y như nhấc con mèo.',
+      'Bà Tám nhìn bạn. “Mày có họ hàng gì với tao không?” bà hỏi. “Hay là mày muốn vay tiền?”']}
+  }
+};
+
+// Dây thả dần. Đây là câu nói cuối cùng còn tới được tai bà.
+export const CAU={
+  mo:['Dây thả dần. Thúng ra được năm trượng, còn nghe được tiếng người. Bà Tám ngồi thẳng lưng, hai tay ôm bình vôi, môi mím chặt.'],
+  cho:{
+    phong:{can:['phong'],nhan:'Quay sang Lý Trường Phong: “Anh biết cách thở. Bà ấy không biết.”',chu:[
+      'Anh ta không ngẩng lên. “Ba trăm bảy mươi cách,” anh ta nói. “Tôi học ba trăm bảy mươi cách.”',
+      'Rồi anh ta nhìn ra chỗ cái thúng. “Trời ơi,” anh ta nói. “Bà ấy đang *nín*.”']},
+    chui:{can:['lai'],nhan:'Gọi với ra: “Bà Tám ơi! Cứ chửi đi! Đừng nín!”',chu:[
+      '“Tao chửi ai?” tiếng bà vọng lại.',
+      '“Chửi trời ấy!”',
+      'Bà nghĩ. Từ ngoài ấy không thấy mặt, nhưng cái dáng thì thấy là đang nghĩ. “Thế có mất tiền không?”']},
+    im:{nhan:'Không nghĩ ra câu nào',chu:['Thúng ra sáu trượng, bảy trượng. Rồi có gọi cũng không nghe thấy nữa.']}
+  }
+};
+
+// Ba tiếng sét. Tiếng thứ hai và thứ ba có bản khác nhau tùy bà có được dặn hay không.
 export const NOI_DUNG_SET=Object.freeze({
   hoi:'Dây thúng dài mười một trượng. Bạn ở đâu?',
+  ten:['Tiếng thứ nhất','Tiếng thứ hai','Tiếng thứ ba'],
   cho:{
     thung:{nhan:'Xuống thúng với bà',chu:[
-      ['Tiếng thứ nhất','Thúng xoay tròn. Bà Tám ngồi thu lu, ôm cái bình vôi. “Mày xuống đây làm gì? Tao không có tiền thuê mày đâu.” Bạn chưa kịp đáp thì trời mở ra. Thứ ánh sáng ấy không giống sáng, nó giống như mọi thứ khác bị tắt đi. Nó đi qua đỉnh đầu bà, và bà *nấc* một cái. Tóc bà dựng đứng. “Tiên sư nó,” bà nói.'],
-      ['Tiếng thứ hai','Từ mũi đò có người gào: “Đừng nín! Bà *thở ra*! Thở ra!” “Thở ra thì lấy đâu mà thở vào!” bà gào lại. “Kệ nó! Nó tự vào!” Bà thở ra. Sét xuống. Bạn đang nắm tay bà nên bạn biết: có một thứ rất lớn đi vào cánh tay bà, tìm chỗ để phá, chạy quanh một vòng, và không thấy có cửa nào đóng cả. Nó ra ở gan bàn chân. Nước dưới thúng sôi lên một vòng tròn.'],
-      ['Tiếng thứ ba','Trước tiếng thứ ba có một lúc rất im. Bà Tám nhìn sang bờ bên kia, đen kịt. “Mười hai quan,” bà nói. “Mà nó là em tao, mày ạ. Ba mươi năm không gặp. Tao cứ bảo là tại tiền đò.” Bà siết tay bạn, tay bà xương xẩu, dính vôi. Rồi trời đánh xuống hết những gì còn lại.']]},
+      'Bạn nhảy theo lúc dây chưa căng. Thúng xoay tròn. Bà Tám ngồi thu lu, ôm cái bình vôi. “Mày xuống đây làm gì? Tao không có tiền thuê mày đâu.” Bạn chưa kịp đáp thì trời mở ra. Thứ ánh sáng ấy không giống sáng, nó giống như mọi thứ khác bị tắt đi. Nó đi qua đỉnh đầu bà, và bà *nấc* một cái. Tóc bà dựng đứng. “Tiên sư nó,” bà nói.',
+      {phong:'Từ mũi đò có người gào: “Đừng nín! Bà *thở ra*! Thở ra!” “Thở ra thì lấy đâu mà thở vào!” bà gào lại. “Kệ nó! Nó tự vào!” Bà thở ra. Sét xuống. Bạn đang nắm tay bà nên bạn biết: có một thứ rất lớn đi vào cánh tay bà, tìm chỗ để phá, chạy quanh một vòng, và không thấy có cửa nào đóng cả. Nó ra ở gan bàn chân. Nước dưới thúng sôi lên một vòng tròn.',
+       chui:'Bà đứng hẳn dậy, chống nạnh, giữa một cái thúng đang quay. Bà chửi. Bạn chưa từng nghe ai chửi như thế. Bà chửi có vần, có lớp, từ giá củi lên tới thuế chợ, từ thuế chợ lên tới Ngọc Hoàng, và không có chỗ nào ngắt cho bà lấy hơi. Sét xuống giữa câu. Bạn đang nắm tay bà nên bạn biết: có một thứ rất lớn đi vào cánh tay bà, tìm chỗ để phá, mà cửa nào cũng đang mở toang vì bận chửi. Nó ra ở gan bàn chân. “Tao nói chưa xong!” bà quát theo.',
+       chet:'Bà mím môi. Mặt bà tím lại, gân cổ nổi lên. Bạn thấy bà đang cố làm một việc gì ở trong người, cố lắm, như người ngồi đè lên nắp hòm. Bạn không biết đấy là đúng hay sai. Bạn bảo: “Bà ơi, bà có sao không?” Bà lắc đầu, không dám mở miệng. Sét xuống. Bạn nắm tay bà nên bạn biết: có một thứ rất lớn đi vào cánh tay bà, và ở trong ấy cửa nào cũng đóng chặt.'},
+      {song:'Trước tiếng thứ ba có một lúc rất im. Bà Tám nhìn sang bờ bên kia, đen kịt. “Mười hai quan,” bà nói. “Mà nó là em tao, mày ạ. Ba mươi năm không gặp. Tao cứ bảo là tại tiền đò.” Bà siết tay bạn, tay bà xương xẩu, dính vôi. Rồi trời đánh xuống hết những gì còn lại.',
+       chet:'Trước tiếng thứ ba có một lúc rất im. Bà mở miệng ra, vì không nín được nữa. “Mười hai quan,” bà nói, hụt hơi. “Ở cuối ngõ. Mày bảo với nó là…” Tay bà xương xẩu, dính vôi, đang nắm tay bạn. Trời không đợi. Lúc bạn nhìn thấy được trở lại thì tay bạn vẫn nắm như thế, trên không.'}]},
     day:{nhan:'Giữ đầu dây ở mạn đò',chu:[
-      ['Tiếng thứ nhất','Bạn, Đậu với thằng Rạm nắm dây. Thúng trôi ra, nhỏ đi, chỉ còn đốm lửa của mồi rơm bà cầm. Tiếng sét thứ nhất làm sợi dây căng bật lên như dây đàn, ba người ngã chồng lên nhau. Không ai buông. Đậu nằm dưới cùng, nói qua kẽ răng: “Tôi sắp có con đấy. Tôi vừa mới biết đấy.”'],
-      ['Tiếng thứ hai','Dây nóng lên. Bạn ngửi thấy mùi gai cháy và một lúc sau mới hiểu là mùi tay mình. Mơ chạy ra. Chị múc nước sông dội lên dây, lên tay các người, dội hết gàu này tới gàu khác, vừa dội vừa khóc: “Cháu xin lỗi bà. Cháu xin lỗi bà.” Ngoài kia trong ánh chớp bạn thấy cái thúng, và một bà già đang cãi nhau với trời.'],
-      ['Tiếng thứ ba','Tới tiếng thứ ba thì thầy Khải cũng có mặt trong hàng, không biết từ lúc nào, kính văng đâu mất. Bà Khứu bỏ lái, tới nắm cuối dây, chân đạp vào cột. Sét xuống. Sợi dây sáng rực suốt mười một trượng, từ đầu này tới đầu kia, và trong một nháy mắt tất cả những người đang cầm nó đều nhìn thấy cùng một thứ. Về sau hỏi nhau là thấy gì thì ai cũng bảo: một cái bến, lúc sáng sớm, chưa mở hàng.']]},
+      'Bạn, Đậu với thằng Rạm nắm dây. Thúng trôi ra, nhỏ đi, chỉ còn đốm lửa của mồi rơm bà cầm. Tiếng sét thứ nhất làm sợi dây căng bật lên như dây đàn, ba người ngã chồng lên nhau. Không ai buông. Đậu nằm dưới cùng, nói qua kẽ răng: “Tôi sắp có con đấy. Tôi vừa mới biết đấy.”',
+      {phong:'Dây nóng lên. Bạn ngửi thấy mùi gai cháy và một lúc sau mới hiểu là mùi tay mình. Mơ chạy ra, múc nước sông dội lên dây, lên tay các người, hết gàu này tới gàu khác. Ở mũi đò, Lý Trường Phong đang gào như người dạy chèo thuyền: “Thở ra! Thở ra!” Trong ánh chớp bạn thấy cái thúng, và một bà già đang cãi lại anh ta.',
+       chui:'Dây nóng lên. Bạn ngửi thấy mùi gai cháy và một lúc sau mới hiểu là mùi tay mình. Mơ chạy ra, múc nước sông dội lên dây, lên tay các người, hết gàu này tới gàu khác. Qua sợi dây bạn nghe được cả tiếng bà, rung rung, chửi không nghỉ. Sét xuống. Im. Rồi sợi dây lại rung lên, đúng chỗ bỏ dở.',
+       chet:'Dây nóng lên. Bạn ngửi thấy mùi gai cháy và một lúc sau mới hiểu là mùi tay mình. Mơ chạy ra, múc nước sông dội lên dây, lên tay các người, hết gàu này tới gàu khác. Trong ánh chớp bạn thấy cái thúng và một bà già ngồi rất thẳng, đẹp như tượng. Đằng lái, bà Khứu kêu lên một tiếng gì đó. Dây căng ra, nặng thêm, nặng như có người ở đầu kia đang bám lấy.'},
+      {song:'Tới tiếng thứ ba thì thầy Khải cũng có mặt trong hàng, không biết từ lúc nào, kính văng đâu mất. Bà Khứu bỏ lái, tới nắm cuối dây, chân đạp vào cột. Sét xuống. Sợi dây sáng rực suốt mười một trượng, từ đầu này tới đầu kia. Về sau mọi người đều nhận là lúc ấy có nghe thấy bà Tám nói sát bên tai mình. Bà bảo: “Giữ cho chắc, tao trả công.” Bà chưa trả ai.',
+       chet:'Tới tiếng thứ ba thì thầy Khải cũng có mặt trong hàng, không biết từ lúc nào, kính văng đâu mất. Bà Khứu bỏ lái, tới nắm cuối dây, chân đạp vào cột. Sét xuống. Sợi dây sáng rực suốt mười một trượng. Rồi nó nhẹ bỗng. Cả năm người ngã ngửa ra sau, vì đang kéo mạnh quá.'}]},
     phong:{nhan:'Đứng cạnh Lý Trường Phong',chu:[
-      ['Tiếng thứ nhất','Anh ta ngồi bệt ở mũi, hai tay buông trên cái áo trắng. Sét xuống. Anh ta không ngẩng đầu. “Sai rồi,” anh ta lẩm bẩm. “Bà ấy nín thở. Nín thở là chết.” Im một lúc. “Kệ bà ấy.” Lại im. “*Trời ơi, bà ấy đang nín thở!*” Rồi anh ta đứng bật dậy, và bắt đầu gào.'],
-      ['Tiếng thứ hai','“Thở ra! Thả vai xuống! Đừng ôm cái bình ấy! *Bà bỏ cái bình xuống!*” Bà Tám gào lại điều gì đấy về giá cái bình. Sét xuống. “Lưng! Thẳng lưng!” Anh ta giậm chân, bứt tóc, mặt giàn giụa. “Sai bét! Ba trăm bảy mươi cách, có cách nào như thế đâu!” Rồi giọng anh ta tắt ngang, vì ở ngoài kia cái dáng nhỏ xíu ấy vẫn ngồi, và tia sét đi qua bà như nước đi qua rổ. “… Sao lại được?” Lý Trường Phong nói.'],
-      ['Tiếng thứ ba','Anh ta không gào nữa. Anh ta cởi áo trắng ra, bạn không hiểu để làm gì, rồi bạn thấy anh ta buộc nó lên đầu kiếm, giơ cao, vẫy. Như người ta đứng trên bờ vẫy cho đò biết lối về. “Bà nhìn đây này!” anh ta gọi. “Bà đừng nhìn lên trời! Nhìn vào đây! *Còn một tiếng nữa thôi!*”']]},
+      'Anh ta ngồi bệt ở mũi, hai tay buông trên cái áo trắng. Sét xuống. Anh ta không ngẩng đầu. “Sai rồi,” anh ta lẩm bẩm. “Bà ấy nín thở. Nín thở là chết.” Im một lúc. “Kệ bà ấy.” Bạn nhìn anh ta. Bạn không nói gì, chỉ nhìn. “*Trời ơi, thì nín thở là chết!*” anh ta kêu lên với bạn, như thể bạn vừa cãi. Rồi anh ta đứng bật dậy, và bắt đầu gào.',
+      '“Thở ra! Thả vai xuống! Đừng ôm cái bình ấy! *Bà bỏ cái bình xuống!*” Bà Tám gào lại điều gì đấy về giá cái bình. Sét xuống. “Lưng! Thẳng lưng!” Anh ta giậm chân, bứt tóc, mặt giàn giụa. “Sai bét! Ba trăm bảy mươi cách, có cách nào như thế đâu!” Rồi giọng anh ta tắt ngang, vì ở ngoài kia cái dáng nhỏ xíu ấy vẫn ngồi, và tia sét đi qua bà như nước đi qua rổ. “… Sao lại được?” Lý Trường Phong nói.',
+      'Anh ta không gào nữa. Anh ta cởi áo trắng ra, bạn không hiểu để làm gì, rồi bạn thấy anh ta buộc nó lên đầu kiếm, giơ cao, vẫy. Như người ta đứng trên bờ vẫy cho đò biết lối về. “Bà nhìn đây này!” anh ta gọi. “Bà đừng nhìn lên trời! Nhìn vào đây! *Còn một tiếng nữa thôi!*”']},
     noc:{nhan:'Trèo lên mui với Nhẫn',chu:[
-      ['Tiếng thứ nhất','Từ trên mui nhìn rõ hơn cả. Đốm lửa nhỏ giữa mặt sông đen, và ở trên, cái lỗ không có sao từ từ mở. Khi sét xuống, cả quãng sông hiện ra trắng toát tới tận hai bờ, thấy cả một con cò đang ngủ một chân. Rồi tối. Rồi quả chuông, đặt giữa bạn và Nhẫn, thở ra một hơi rất nhỏ.'],
-      ['Tiếng thứ hai','Nhẫn ôm lấy quả chuông. Lần này nó rung mạnh tới nỗi răng cô đập vào nhau. “Nó muốn kêu,” cô nói. “Nó muốn kêu mà nó không biết làm thế nào.” Sét xuống. Ở mạn đò dưới kia người ta hét, dội nước, ngã. Có người đứng ở mũi gào vào mặt trời như người dạy chèo thuyền.'],
-      ['Tiếng thứ ba','Trước tiếng thứ ba, Nhẫn làm một việc. Cô nhấc bổng quả chuông mà lúc chập tối hai người mới khiêng nổi, giơ nó lên khỏi đầu. Sét không đánh vào nó. Sét đánh xuống cái thúng, đúng một người, không nhầm. Nhưng tiếng sấm thì chui vào lòng chuông. Và quả chuông câm kêu.']]}
-  }
+      'Từ trên mui nhìn rõ hơn cả. Nhẫn ngồi ôm quả chuông câm cô đúc, thứ hai người khiêng mới nổi. Đốm lửa nhỏ giữa mặt sông đen, và ở trên, cái lỗ không có sao từ từ mở. Khi sét xuống, cả quãng sông hiện ra trắng toát tới tận hai bờ, thấy cả một con cò đang ngủ một chân. Rồi tối. Rồi quả chuông thở ra một hơi rất nhỏ.',
+      {phong:'Lần này chuông rung mạnh tới nỗi răng cô đập vào nhau. “Nó muốn kêu,” cô nói. “Nó muốn kêu mà nó không biết làm thế nào.” Sét xuống. Ở mạn đò dưới kia người ta hét, dội nước, ngã. Có người đứng ở mũi gào ra ngoài sông: “Thở ra! Thở ra!” Nhẫn cúi xuống nhìn quả chuông, và cô cũng thở ra.',
+       chui:'Lần này chuông rung mạnh tới nỗi răng cô đập vào nhau. “Nó muốn kêu,” cô nói. “Nó muốn kêu mà nó không biết làm thế nào.” Sét xuống. Ở ngoài kia bà Tám chửi, tiếng chửi chạy trên mặt nước, đập vào bờ, dội lại, thành hai bà Tám chửi nhau. Lòng chuông ong ong theo từng câu. Nhẫn ghé tai vào, mặt đỏ lên.',
+       chet:'Lần này chuông rung mạnh tới nỗi răng cô đập vào nhau. “Nó muốn kêu,” cô nói. “Nó muốn kêu mà nó không biết làm thế nào.” Sét xuống. Từ trên cao trông rõ lắm: bà già ngồi trong thúng, lưng thẳng, không động đậy, không một tiếng. Nhẫn đưa tay lên cổ mình, như người bị nghẹn.'},
+      {song:'Trước tiếng thứ ba, Nhẫn làm một việc. Cô nhấc bổng quả chuông lên khỏi đầu, một mình. Sét không đánh vào nó. Sét đánh xuống cái thúng, đúng một người, không nhầm. Nhưng tiếng sấm thì chui vào lòng chuông. Và quả chuông câm kêu.',
+       chet:'Trước tiếng thứ ba, Nhẫn làm một việc. Cô nhấc bổng quả chuông lên khỏi đầu, một mình, giơ ra phía bà, như để che. Sét không đánh vào nó. Sét đánh xuống cái thúng, đúng một người, không nhầm. Mặt sông tối lại, tối hơn trước. Nhẫn còn giơ quả chuông như thế rất lâu. Nó không kêu.'}]}
+  },
+  // Bà ở lại đò. Không ai chọn chỗ được nữa, vì chỗ nào cũng là chỗ ấy.
+  dao:[
+    'Bà Tám ngồi ở bếp. Lý Trường Phong từ mũi đò đi lại, ngồi xuống trước mặt bà, đầu gối chạm đầu gối. “Bà nhìn tôi,” anh ta nói. “Tôi làm thế nào bà làm thế.” “Cậu bảo tôi cân điêu.” “Bà có cân điêu. *Thở ra.*” Sét xuống. Nó đi theo cột buồm, và cả cánh buồm cháy bùng lên như tờ giấy. Bà Khứu ngửa cổ nhìn. “Một,” bà đếm. Bà đếm tiền buồm.',
+    'Tiếng này đi qua tất cả mọi người. Bạn thấy nó vào ở kẽ răng, ra ở mười đầu ngón chân, và trong nháy mắt ấy bạn nhớ ra tên con chó hồi bé nhà mình nuôi. Cái tẩu không có thuốc của bà Khứu bốc khói. Thầy Khải đứng trên hòm sách, tóc dựng, đọc to một bài thi hỏng năm nào. Áo trắng của Lý Trường Phong cháy sạch, anh ta không để ý, vẫn đang gật đầu với bà già trước mặt: “Đúng rồi. Đúng rồi. Bà làm lại xem.” Dưới chân có tiếng ván nứt.',
+    '“Tôi thở ra hết rồi đấy!” bà Tám kêu. “Rồi sao nữa?” Lý Trường Phong mở miệng, và bạn thấy là anh ta không biết. Ba mươi năm đứng trước cửa, anh ta chưa bao giờ học tới chỗ này. “Rồi thôi!” anh ta nói bừa. Trời đánh xuống. Con đò mở ra như cái hoa chuối, từng tấm một, rất chậm, và nước sông đi vào từ mọi phía, đen, lạnh, đầy sao.']
 });
 
-export const SAU_SET=[
-  'Trời sáng dần từ phía bờ bên kia.',
-  'Họ kéo thúng về. Trong thúng, bà Tám đang ngủ, ngáy, miệng há. Bà có đủ ba mươi hai cái răng. Tóc bà đen lại đúng một lọn, ở bên trái. Người bà ở cách đáy thúng chừng hai đốt ngón tay.',
-  'Bà Khứu đếm người, đếm thúng, rồi nhìn lên cái lỗ cháy tròn to bằng cái nong trên cánh buồm.',
-  '“Rẻ hơn lần trước,” bà nói.'
-];
+export const SAU={
+  song:[
+    'Trời sáng dần từ phía bờ bên kia.',
+    'Họ kéo thúng về. Trong thúng, bà Tám đang ngủ, ngáy, miệng há. Bà có đủ ba mươi hai cái răng. Tóc bà đen lại đúng một lọn, ở bên trái. Người bà ở cách đáy thúng chừng hai đốt ngón tay.',
+    'Bà Khứu đếm người, đếm thúng, rồi nhìn lên chỗ cháy to bằng cái nong trên cánh buồm.',
+    '“Lần trước mất cả cái đò,” bà nói, có vẻ hài lòng.'],
+  chet:[
+    'Trời sáng dần từ phía bờ bên kia.',
+    'Họ kéo thúng về. Trong thúng không có ai. Chỉ có trầu, bò kín vành, xanh tới mức phải vạch ra mới thấy đáy. Ở đáy có cái bình vôi, và ba đồng tiền đò.',
+    'Bà Khứu cầm ba đồng lên, lau, không biết bỏ vào đâu.',
+    '“Bà ấy nín,” bà nói. “Ông sư hồi trước cũng nín.”'],
+  dao:[
+    'Trời sáng dần từ phía bờ bên kia.',
+    'Quanh cái thúng, nước tới cổ, là bấy nhiêu người bám vào vành. Trong thúng có Mơ, Đậu với thằng Rạm, ba người khô ráo duy nhất, đang khóc cả ba. Con lợn bơi phía trước, kéo dây.',
+    'Bà Tám không bám vào đâu cả. Bà ngồi trên mặt nước như ngồi trên chiếu, một tay giữ cổ áo thầy Khải cho khỏi chìm, và chưa để ý là mình đang ngồi trên cái gì.',
+    'Bà Khứu đếm người. Bà đếm hai lượt. “Đủ,” bà nói. Rồi bà nhìn mấy tấm ván đang trôi, và không đếm nữa.']
+};
 
-export const BEN={hoi:'Đò cập bến Thượng. Bạn xuống cùng ai?',cho:{
-  tam:{nhan:'Bà Tám',chu:[
-    'Bà Tám đi trên bùn mà dép không dính bùn. Bà chưa để ý. Bà đang bực vì ngủ quên, sợ thằng Rạm bán mất mớ cau.',
-    'Lý Trường Phong bảo với bà rằng bây giờ bà có thể bay lên trời. “Bay thì bay lúc nào chẳng được,” bà nói. “Nhà nó ở cuối ngõ này.”',
+// Lời bạn đã nói, hoặc đã không nói, trở lại một lần.
+export const NHAC={
+  rang:{song:'“Mày bảo tao mọc răng,” bà Tám nói với bạn lúc tỉnh dậy, lấy lưỡi rà một vòng. “Mọc thật.”',chet:'Thằng Rạm nhìn bạn. “Anh trông thấy cái răng từ nửa đêm mà,” nó nói.'},
+  la:{song:'Bà Tám tỉnh dậy, thấy trầu mọc kín cột đò, hỏi ngay xem ai đã hái mất lá nào chưa.',chet:'Mỗi lá trầu ấy bạn đều nhìn qua, không biết là để tìm cái gì.'},
+  lo:{song:'Nhẫn vỗ vai bạn, chỉ lên trời. Chỗ cái lỗ đêm qua có một ngôi sao, mới, hơi vàng, chưa quen đứng.',chet:'Nhẫn nhìn lên chỗ cái lỗ đêm qua. Sao đã về đủ, không thừa không thiếu cái nào.'},
+  ca:{song:'Cá vẫn theo thúng về tới tận bến. Bà Tám tỉnh dậy, trông thấy, hỏi sao không ai chịu bắt lấy mấy con.',chet:'Cá đã đi hết. Mặt sông quanh thúng không có một gợn.'},
+  dinh:{song:'Cả mui đò phải đóng đinh lại, cái nào cũng lỏng ra một nửa, và đều ngả về phía bếp.',chet:'Đinh trên mui không kêu nữa. Đến lúc ấy bạn mới nhận ra là mình đã nghe quen tai.'},
+  im:{song:'“Anh có biết trước không?” thằng Rạm hỏi bạn. “Tối qua em cứ thấy anh nhìn bà ấy.”',chet:'“Anh có biết trước không?” thằng Rạm hỏi bạn. “Tối qua em cứ thấy anh nhìn bà ấy.” Nó đợi một lúc rồi đi tát nước.'}
+};
+
+const tam=['Lý Trường Phong bảo với bà rằng bây giờ bà có thể bay lên trời. “Bay thì bay lúc nào chẳng được,” bà nói. Bà sang đây đòi em gái mười hai quan tiền, vay từ năm Dần. “Nhà nó ở cuối ngõ này.”',
     'Ngõ sâu, hai bên rào dâm bụt. Trước cái nhà cuối cùng có một bà già khác đang quét sân, giống bà như đúc, trừ cái lọn tóc.',
     'Hai bà nhìn nhau. Bà kia buông chổi.',
-    '“Mười hai quan,” bà Tám nói. Rồi bà ngồi xuống bậc cửa, và vì bà không quen nên phải ngồi hai lần mới chạm được xuống bậc.']},
-  phong:{nhan:'Lý Trường Phong',chu:[
-    'Anh ta gấp cái áo trắng. Nó sém mất một ống tay. Anh ta gấp rất cẩn thận, rồi không biết cất vào đâu.',
-    '“Tôi gào có đúng không?” anh ta hỏi bạn. “Lúc tôi bảo bà ấy thả vai. Bà ấy có thả không?”',
-    'Trên bến có hàng bánh cuốn vừa mở. Khói bay ngang mặt anh ta. Anh ta đứng lại. Bạn thấy yết hầu anh ta chạy lên chạy xuống.',
+    '“Mười hai quan,” bà Tám nói. Rồi bà ngồi xuống bậc cửa, và vì bà không quen nên phải ngồi hai lần mới chạm được xuống bậc.'];
+const banh=['Trên bến có hàng bánh cuốn vừa mở. Khói bay ngang mặt anh ta. Anh ta đứng lại. Bạn thấy yết hầu anh ta chạy lên chạy xuống.',
     '“Sáu mươi năm rồi tôi không ăn,” anh ta nói. “Ăn vào thì phải gột lại từ đầu.”',
-    'Anh ta ngồi xuống ghế, gọi hai đĩa. Đĩa thứ hai anh ta đẩy sang cho bạn. Ăn được nửa chừng, anh ta bật cười thành tiếng, một mình, mồm đầy bánh: “*Tôi có đặt đâu!*” Rồi anh ta lại ăn. Bạn không rõ là anh ta sắp vui hay sắp khóc, và có vẻ anh ta cũng đang chờ xem.']},
-  nhan:{nhan:'Nhẫn và quả chuông',chu:[
-    'Nhẫn bảo bạn gõ đi, cô không dám.',
-    'Bạn gõ. Quả chuông kêu. Tiếng nó rè, chói, có đuôi gắt lên, y như có người đang mắng ai cân thiếu.',
-    'Trên bến, ba người đang gánh hàng giật mình đứng nghiêm lại.',
-    '“Nghe kinh quá,” Nhẫn nói, mặt đỏ bừng. Cô gõ thêm cái nữa. Rồi cái nữa. “Trời ơi, nghe kinh quá!”',
-    'Cô không vứt nó xuống sông. Cô vác nó lên vai, một mình, đi thẳng về phía làng Trà, vừa đi vừa gõ, để cho thầy cô nghe thấy từ xa.']},
-  khai:{nhan:'Thầy Khải',chu:[
-    'Thầy Khải ngồi trên hòm sách, tay quấn giẻ, mò tìm quyển sách đêm qua. Tìm được rồi, thầy lật tới chỗ *Người sắp độ kiếp có bốn dấu*.',
-    'Trước đoạn ấy có một chương dài, bốn mươi trang, luận về tư cách của người xứng đáng độ kiếp. Thầy đọc lại chương ấy, vừa đọc vừa cắn môi. Đọc xong thầy nhìn ra bến, chỗ hai bà già đang to tiếng về tiền lãi.',
-    '“Về lý,” thầy nói, rồi không nói tiếp.',
-    'Thầy mượn bạn con dao, rọc bốn mươi trang ấy ra. Giấy tốt, thầy không nỡ vứt. Thầy chia cho hàng bánh cuốn gói bánh.']},
-  lon:{nhan:'Vợ chồng Đậu Mơ và con lợn',chu:[
-    'Lúc tiếng sét thứ hai, con lợn đã húc vỡ rọ, nhảy xuống sông, bơi ra chỗ cái thúng. Không ai để ý. Bây giờ nó ngồi trên bến. Nó ngồi thẳng, hai chân trước chụm lại, và nhìn từng người đi qua bằng con mắt rất hiểu chuyện.',
-    '“Bán được không?” Mơ hỏi nhỏ.',
+    'Anh ta ngồi xuống ghế, gọi hai đĩa. Đĩa thứ hai anh ta đẩy sang cho bạn. Ăn được nửa chừng, anh ta bật cười thành tiếng, một mình, mồm đầy bánh: “*Tôi có đặt đâu!*” Rồi anh ta lại ăn.'];
+const lon=['“Bán được không?” Mơ hỏi nhỏ.',
     '“Bán thế nào được,” Đậu nói. “Em nhìn mắt nó kìa.”',
     '“Thế nuôi?”',
     '“Nuôi thì phải mời nó ngồi mâm trên.”',
-    'Hai sào ruộng đứng dậy, phủi mông, đi trước dẫn đường. Họ đi theo. Đậu một tay xách cái rọ vỡ, tay kia đỡ lưng vợ, dù mới có ba tháng, chưa cần đỡ.']},
-  khuu:{nhan:'Ở lại với bà lái',chu:[
-    'Khách xuống hết. Bà Khứu ngồi khâu buồm. Bạn cầm hộ bà đầu chỉ.',
-    '“Đấy,” bà nói. “Ông sư, thằng ăn cắp trâu, bà bán trầu. Mày có thấy ba người ấy giống nhau chỗ nào không?”',
-    'Bạn nghĩ, rồi lắc đầu.',
-    '“Tao cũng không.” Bà cắn đứt sợi chỉ. “Tối nay lại có chuyến. Muốn thì ở lại, tao không lấy tiền. Nhưng tát nước.”']}
+    'Con lợn giống, mua bằng tiền bán hai sào ruộng, đứng dậy, đi trước dẫn đường. Họ đi theo. Đậu đỡ lưng vợ, dù mới có ba tháng, chưa cần đỡ.'];
+
+export const BEN={hoi:'Tới bến Thượng. Bạn đi cùng ai?',cho:{
+  tam:{nhan:'Bà Tám',nhanChet:'Đem ba đồng tới cuối ngõ',
+    song:['Bà Tám đi trên bùn mà dép không dính bùn. Bà chưa để ý. Bà đang bực vì ngủ quên, sợ thằng Rạm bán mất mớ cau.',...tam],
+    dao:['Bà Tám đi trên bùn mà dép không dính bùn. Bà chưa để ý. Bà đang tính xem mớ cau chìm mất là bao nhiêu tiền.',...tam],
+    chet:['Bà Khứu đưa ba đồng cho bạn. Bà bảo bà Tám có người em gái ở cuối ngõ, vay tiền từ năm Dần, bà sang là để đòi nợ.',
+      'Ngõ sâu, hai bên rào dâm bụt. Trước cái nhà cuối cùng có một bà già đang quét sân. Bạn đứng lại, vì trông giống quá.',
+      'Bạn nói. Bạn không nhớ là mình đã nói thế nào. Bà già nghe hết, đi vào nhà, một lúc sau trở ra, hai tay bưng một cái hũ. Trong hũ là mười hai quan tiền, xâu sẵn, dây xâu đã mục.',
+      '“Có cả lãi đấy,” bà nói. “Tôi để đây từ năm Mão. Tôi cứ đợi bà ấy sang đòi.”']},
+  phong:{nhan:'Lý Trường Phong',
+    song:['Anh ta gấp cái áo trắng. Nó sém mất một ống tay. Anh ta gấp rất cẩn thận, rồi không biết cất vào đâu.',...banh],
+    dao:['Anh ta quấn cái bao tải của nhà hàng nào cho mượn. Thanh kiếm thì chìm rồi. Có bà đi chợ sớm trông thấy, dúi cho anh ta một đồng.',...banh],
+    chet:['Lý Trường Phong ngồi ở mũi đò, không chịu lên bờ. Anh ta gấp cái áo trắng, mở ra, gấp lại.',
+      '“Bà ấy nín thở,” anh ta nói. “Tôi trông thấy. Tôi ngồi chỗ này, tôi trông thấy.”',
+      'Bạn không đáp.',
+      '“Tôi học ba trăm bảy mươi cách thở,” anh ta nói. “Tôi nghĩ, sao không ai hỏi mình một câu. Tôi đang giận mà.” Rồi anh ta quay sang bạn, mặt như đứa trẻ bị lạc. “Thế sao bạn không hỏi?”']},
+  nhan:{nhan:'Nhẫn và quả chuông',
+    song:['Quả chuông Nhẫn đúc bảy năm mới được một quả, đúc xong thì câm, thầy cô bảo chỉ đáng để kê chân giường. Cô bảo bạn gõ đi, cô không dám.',
+      'Bạn gõ. Quả chuông kêu. Tiếng nó rè, chói, có đuôi gắt lên, y như có người đang mắng ai cân thiếu.',
+      'Trên bến, ba người đang gánh hàng giật mình đứng nghiêm lại.',
+      '“Nghe kinh quá,” Nhẫn nói, mặt đỏ bừng. Cô gõ thêm cái nữa. Rồi cái nữa. “Trời ơi, nghe kinh quá!”',
+      'Cô vác nó lên vai, một mình, đi thẳng về phía làng Trà, vừa đi vừa gõ, để cho thầy cô nghe thấy từ xa.'],
+    dao:['Quả chuông Nhẫn đúc bảy năm mới được một quả, đúc xong thì câm. Cô mang nó ra sông là để vứt đi. Bây giờ nó ở dưới đáy sông.',
+      '“Đúng như tôi định,” cô nói. Cô ngồi ở mép nước, vắt tóc.',
+      'Từ ngoài xa, dưới sâu, có tiếng gì vọng lên. Rè, chói, có đuôi gắt, như có người ở dưới ấy đang mắng dòng nước.',
+      'Nhẫn đứng dậy. Cô nghe thêm một lần nữa cho chắc. Rồi cô tháo giày, buộc tóc lên, hỏi quanh xem ai có dây dài cho mượn.'],
+    chet:['Quả chuông Nhẫn đúc bảy năm mới được một quả, đúc xong thì câm. Cô đặt nó xuống bến, lấy khớp ngón tay gõ. *Cộc.*',
+      '“Đêm qua nó muốn kêu thật,” cô nói. “Tôi ôm nó nên tôi biết.”',
+      'Bạn hỏi bây giờ cô có vứt nó xuống sông không.',
+      '“Không,” Nhẫn nói. “Tôi phá ra đúc lại. Lần này tôi không làm đúng từng bước nữa.” Cô gõ thêm một cái, nghiêng đầu nghe, như người ta hỏi lại lần chót. *Cộc.*']},
+  khai:{nhan:'Thầy Khải',
+    song:['Thầy Khải ngồi trên hòm sách, tay quấn giẻ, mò tìm quyển sách đêm qua thầy đọc. Tìm được rồi, thầy lật tới chỗ *Người sắp độ kiếp có bốn dấu*.',
+      'Trước đoạn ấy có một chương dài, bốn mươi trang, luận về tư cách của người xứng đáng độ kiếp. Thầy đọc lại chương ấy, vừa đọc vừa cắn môi. Đọc xong thầy nhìn ra phía cuối ngõ, chỗ hai bà già đang to tiếng về tiền lãi.',
+      '“Về lý,” thầy nói, rồi không nói tiếp.',
+      'Thầy mượn bạn con dao, rọc bốn mươi trang ấy ra. Giấy tốt, thầy không nỡ vứt. Thầy chia cho hàng bánh cuốn gói bánh.'],
+    dao:['Hòm sách của thầy Khải chìm rồi. Mười một khoa thi ở trong ấy.',
+      'Thầy ngồi trên bến, tay không, hai đầu gối ướt sũng, trông như người vừa bị cất mất cái lưng. Lâu lâu thầy lại thò tay sang bên cạnh, chỗ mọi khi để hòm.',
+      '“Đêm qua sét đánh, tôi có đọc một bài,” thầy bảo bạn. “Bài thi hỏng năm Sửu. Anh có nghe không? Anh thấy thế nào?”',
+      'Bạn nói thật là lúc ấy bạn đang bận.',
+      '“Thế để tôi đọc lại,” thầy Khải nói, và thầy đọc, không cần sách. Bài ấy hay. Có một câu ở gần cuối hay lắm.'],
+    chet:['Thầy Khải ngồi trên hòm sách, mài mực. Tay thầy quấn giẻ nên mài rất chậm.',
+      'Thầy mở quyển sách đêm qua, tới chỗ *Người sắp độ kiếp có bốn dấu*. Thầy gạch dấu thứ tư đi. Bên lề, thầy viết thêm: *Người ấy có khi không biết gì cả. Phải bảo cho người ấy: đừng nín.*',
+      'Viết xong thầy ngồi nhìn, nhìn tới khi mực khô.',
+      '“Quyển này in từ thời nào tới giờ,” thầy nói. “Chắc cũng phải có người biết rồi chứ. Sao không ai viết vào?”']},
+  lon:{nhan:'Vợ chồng Đậu Mơ và con lợn',
+    song:['Lúc tiếng sét thứ hai, con lợn đã húc vỡ rọ, nhảy xuống sông, bơi ra chỗ cái thúng. Không ai để ý. Bây giờ nó ngồi trên bến. Nó ngồi thẳng, hai chân trước chụm lại, và nhìn từng người đi qua bằng con mắt rất hiểu chuyện.',...lon],
+    dao:['Con lợn kéo thúng từ giữa sông vào, giờ ngồi trên bến. Nó ngồi thẳng, hai chân trước chụm lại, và nhìn từng người đi qua bằng con mắt rất hiểu chuyện.',...lon],
+    chet:['Con lợn ngồi trên bến, quay mặt ra sông. Đậu kéo thừng, nó không đi. Đậu đẩy đằng sau, nó cũng không đi.',
+      '“Lúc ấy cả đò ai cũng nghĩ thế cả,” Đậu nói với vợ, không quay lại. “Có phải mình em đâu.”',
+      '“Nhưng em nói,” Mơ bảo.',
+      'Chị ngồi xuống cạnh con lợn, một tay chống ra sau, một tay để trên bụng. Trong vạt áo chị có mấy lá trầu, chị vơ ở thúng lúc nào không biết, giờ lấy ra xem, rồi lại cất vào. Bạn đi một quãng xa ngoái lại, vẫn thấy ba cái lưng ở đấy.']},
+  khuu:{nhan:'Ở lại với bà lái',
+    song:['Khách xuống hết. Bà Khứu ngồi khâu buồm. Bạn cầm hộ bà đầu chỉ.',
+      '“Bốn chục năm tao chở ba người bị trời đánh,” bà nói. “Một ông sư, một thằng ăn cắp trâu, giờ tới bà bán trầu. Mày có thấy ba người ấy giống nhau chỗ nào không?”',
+      'Bạn nghĩ, rồi lắc đầu.',
+      '“Tao cũng không.” Bà cắn đứt sợi chỉ. “Tối nay lại có chuyến. Muốn thì ở lại, tao không lấy tiền. Nhưng tát nước.”'],
+    dao:['Bà Khứu ngồi trên cái thúng úp, nhìn ra sông. Con đò của bà đang trôi về phía biển, mỗi tấm đi một đường.',
+      '“Đò ấy bố tao đóng,” bà nói. “Mày có biết đóng đò không?”',
+      'Bạn bảo không.',
+      '“Thế thì mày học.” Bà rút tẩu ra, dốc nước. “Tiền gỗ thì tao vay bà Tám. Bà ấy đồng ý rồi. Có lấy lãi.”'],
+    chet:['Khách xuống hết. Bà Khứu ngồi khâu buồm. Bạn cầm hộ bà đầu chỉ. Bà khâu một lúc thì tay dừng lại.',
+      '“Ông sư nín, ông sư chết,” bà nói. “Thằng ăn cắp trâu nó chửi, nó qua. Tao trông thấy cả hai lần. Tao mà nghĩ ra sớm thì tao đã gọi với một câu.”',
+      '“Bà có kể là bà nghĩ mãi…”',
+      '“Tao nghĩ,” bà Khứu nói. “Nghĩ hai chục năm nay. Đến lúc cần thì tao mải giữ lái.” Bà cắn đứt sợi chỉ. “Tối nay lại có chuyến.”']}
 }};
 
-export const HET='Tối mai đò lại chạy.';
+export const HET={song:'Tối mai đò lại chạy.',chet:'Tối mai đò lại chạy.',dao:'Ra Giêng thì bến Ngang có đò mới.'};

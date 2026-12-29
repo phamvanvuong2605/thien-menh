@@ -1,4 +1,3 @@
-{
 const $=(s,g=document)=>g.querySelector(s), $$=(s,g=document)=>[...g.querySelectorAll(s)];
 const an=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const net=s=>an(s).replace(/\*([^*]+)\*/g,'<em>$1</em>');
@@ -56,15 +55,21 @@ const D=VD.do, VT={mui:[25,53],noc:[42,40],khoang:[43,58],bep:[62,56],lai:[77,50
 let s;
 const KD='van-dao:do';
 const phien={doc(){try{return JSON.parse(sessionStorage.getItem(KD))}catch{return null}},ghi(){try{sessionStorage.setItem(KD,JSON.stringify(s))}catch{}}};
-const moi=()=>({b:'mo',i:0,cho:null,biet:[],them:false,noi:null,set:null,n:0,ben:null});
-s=phien.doc()||moi();
-$('#do').innerHTML=`<div class="song">${VD.tranhDo}<div class="set"></div>${Object.keys(VT).map(k=>`<button class="cho" data-cho="${k}" style="left:${VT[k][0]}%;top:${VT[k][1]}%"><span>${D.CHO[k].ten}</span></button>`).join('')}</div><div class="loi"></div>`;
+// b: cảnh đang ở; noi: điều đã nói; ban: chuyện cái thúng; tho: bà có được dặn không; kq: chuyến đò ra sao
+const moi=()=>({v:2,b:'mo',i:0,cho:null,biet:[],them:false,noi:[],vua:null,ban:null,cau:null,tho:null,set:null,n:0,ben:null});
+const cu=phien.doc(); s=cu&&cu.v===2?cu:moi();
+const kq=()=>s.ban==='dao'?'dao':s.tho?'song':'chet';
+$('#do').innerHTML=`<div class="song"><div class="san">${VD.tranhDo}${Object.keys(VT).map(k=>`<button class="cho" data-cho="${k}" style="left:${VT[k][0]}%;top:${VT[k][1]}%"><span>${D.CHO[k].ten}</span></button>`).join('')}</div><div class="set"></div></div><div class="loi"></div>`;
 function canhVat(){
   const g=(id,a,v)=>$('#do #'+id).setAttribute(a,v), i=s.b==='chang'?s.i:s.b==='mo'?0:4, sang=s.b==='sau'||s.b==='ben'||s.b==='het';
   g('sg','opacity',sang?.35:[.12,.3,.95,.55,.45][i]); g('lo','opacity',!sang&&i>=2?1:0);
   g('d1','stop-color',sang?'#6f8f98':'#0a141a'); g('d2','stop-color',sang?'#e3c3a6':['#23424a','#1d3a42','#2c474d','#1a3138','#1f3340'][i]);
   g('sao','opacity',sang?0:1); g('day','opacity',s.b==='set'?1:0); g('chay','opacity',sang?1:0);
-  g('thung','transform',s.b==='set'?'translate(130 34)':'');
+  g('thung','transform',s.b==='set'&&s.ban!=='dao'?'translate(100 34)':'');
+  const xa=s.b==='set'&&s.ban!=='dao'; g('n-thung','display',xa?'inline':'none'); g('n-tam','display',xa||(sang&&kq()==='chet')?'none':'inline');
+  g('tia','display',xa?'inline':'none'); g('tia2','display',s.b==='set'&&!xa?'inline':'none');
+  const chim=sang&&kq()==='dao'; g('do-noi','display',chim?'none':'inline'); g('do-chim','display',chim?'inline':'none'); g('bong','display',chim?'none':'inline');
+  if(s.b==='set'&&s.ban==='dao')g('day','opacity',0);
 }
 function veDo(cuon){
   canhVat();
@@ -81,11 +86,24 @@ function veDo(cuon){
     else{const c=ch.canh[s.cho];h+=doan(c.chu)+(c.them?s.them?doan(c.them.chu):ds([['them',c.them.nhan]]):'')+
       (ch.vong?`<p class="vong">${net(ch.vong.filter(v=>v[0]!==s.cho).slice(0,2).map(v=>v[1]).join(' '))}</p>`:'')+nut('tiep',s.i<3?'Đò đi tiếp':'Có tiếng động')}
   }
-  if(s.b==='vole'){const V=D.VO_LE,co=V.noi.map((n,i)=>[n,i]).filter(([n])=>n.can.every(c=>s.biet.includes(c)));
-    h=`<h2>${V.ten}<small>${V.gio}</small></h2>${doan(V.mo)}`+(s.noi===null?ds(co.map(([n,i])=>['noi:'+i,n.nhan])):doan(V.noi[s.noi].chu)+doan(V.sau)+nut('thung','Dây được thả ra'))}
-  if(s.b==='set'){const S=D.NOI_DUNG_SET;h=s.set?`<h2>${S.cho[s.set].chu[s.n][0]}</h2>${doan([].concat(S.cho[s.set].chu[s.n][1]))}${nut('set',s.n<2?'…':'Rồi im')}`:`<p>${an(S.hoi)}</p>${ds(Object.entries(S.cho).map(([k,v])=>['set:'+k,v.nhan]))}`}
-  if(s.b==='sau')h=doan(D.SAU_SET)+`<p>${an(D.BEN.hoi)}</p>`+ds(Object.entries(D.BEN.cho).map(([k,v])=>['ben:'+k,v.nhan]));
-  if(s.b==='het')h=`<h2>${net(D.BEN.cho[s.ben].nhan)}</h2>${doan(D.BEN.cho[s.ben].chu)}<p class="vong">${an(D.HET)}</p><div class="hang">${nut('lai','Lên chuyến tối mai')}${ve}</div>`;
+  const duoc=o=>!o.can||o.can.every(c=>s.biet.includes(c));
+  if(s.b==='vole'){const V=D.VO_LE,het=s.noi.includes('im')||s.noi.length>1,
+      con=V.noi.filter(n=>duoc(n)&&!s.noi.includes(n.id)&&!(n.id==='im'&&s.noi.length));
+    const xong=het||(s.noi.length&&!con.length);
+    h=(s.noi.length?'':`<h2>${V.ten}<small>${V.gio}</small></h2>${doan(V.mo)}`)+(s.vua?doan(V.noi.find(n=>n.id===s.vua).chu):'')
+      +(xong?doan(V.sau)+nut('ban','Mơ có điều muốn nói'):ds([...con.map(n=>['noi:'+n.id,n.nhan]),...(s.noi.length?[['noi:im',V.thoi]]:[])]))}
+  if(s.b==='ban'){const B=D.BAN;h=s.ban?doan(B.cho[s.ban].chu)+(s.ban==='dao'?nut('set','Trời mở ra'):nut('cau','Thả dây'))
+      :doan(B.mo)+ds(Object.entries(B.cho).filter(([,v])=>duoc(v)).map(([k,v])=>['ban:'+k,v.nhan]))}
+  if(s.b==='cau'){const C=D.CAU;h=s.cau?doan(C.cho[s.cau].chu)+`<p>${an(D.NOI_DUNG_SET.hoi)}</p>`+ds(Object.entries(D.NOI_DUNG_SET.cho).map(([k,v])=>['set:'+k,v.nhan]))
+      :doan(C.mo)+ds(Object.entries(C.cho).filter(([,v])=>duoc(v)).map(([k,v])=>['cau:'+k,v.nhan]))}
+  if(s.b==='set'){const S=D.NOI_DUNG_SET;let c=s.ban==='dao'?S.dao[s.n]:S.cho[s.set].chu[s.n];
+    if(typeof c!=='string')c=s.n===2?c[kq()]:c[s.tho||'chet'];
+    h=`<h2>${S.ten[s.n]}</h2>${doan([c])}${nut('set',s.n<2?'…':'Rồi im')}`}
+  if(s.b==='sau'){const k=kq(),x=k!=='dao'&&s.noi[0]&&D.NHAC[s.noi[0]][k];
+    const thay=s.biet.some(c=>['rang','la','lo','ca','dinh'].includes(c));
+    h=doan(D.SAU[k])+(x&&(s.noi[0]!=='im'||thay)?doan([x]):'')+`<p>${an(D.BEN.hoi)}</p>`
+      +ds(Object.entries(D.BEN.cho).map(([m,v])=>['ben:'+m,k==='chet'&&v.nhanChet||v.nhan]))}
+  if(s.b==='het'){const k=kq(),v=D.BEN.cho[s.ben];h=`<h2>${net(k==='chet'&&v.nhanChet||v.nhan)}</h2>${doan(v[k])}<p class="vong">${an(D.HET[k])}</p><div class="hang">${nut('lai','Đi lại chuyến ấy')}${ve}</div>`}
   L.innerHTML=h; phien.ghi();
   if(cuon){L.tabIndex=-1;L.focus({preventScroll:true});$('#do').scrollIntoView()}
 }
@@ -93,12 +111,13 @@ const set=()=>{const f=$('#do .set');f.classList.remove('danh');void f.offsetWid
 function lam(v){
   const [a,b]=v.split(':'); let cuon=true;
   if(a==='len')s.b='chang';
-  if(a==='cho'){s.cho=b;s.them=false;s.biet.push(...[].concat(D.CHANG[s.i].canh[b].biet||[]))}
+  if(a==='cho'){s.cho=b;s.them=false;const k=D.CHANG[s.i].canh[b].biet;if(k)s.biet.push(k)}
   if(a==='them'){s.them=true;const c=D.CHANG[s.i].canh[s.cho].them;if(c.biet)s.biet.push(c.biet);cuon=false}
   if(a==='tiep'){s.cho=null;if(s.i<3)s.i++;else s.b='vole'}
-  if(a==='noi'){s.noi=+b;cuon=false}
-  if(a==='thung')s.b='set';
-  if(a==='set'){if(b){s.set=b;s.n=0;set()}else if(s.n<2){s.n++;set()}else s.b='sau'}
+  if(a==='noi'){s.vua=b==='im'&&s.noi.length?null:b;s.noi.push(b)}
+  if(a==='ban'){if(b)s.ban=b;else s.b='ban'}
+  if(a==='cau'){if(b){s.cau=b;s.tho=b==='im'?null:b}else s.b='cau'}
+  if(a==='set'){if(b||s.b!=='set'){s.set=b||null;s.b='set';s.n=0;if(b==='phong')s.tho=s.tho||'phong';set()}else if(s.n<2){s.n++;set()}else s.b='sau'}
   if(a==='ben'){s.ben=b;s.b='het'}
   if(a==='lai')s=moi();
   veDo(cuon);
@@ -114,4 +133,3 @@ function mo(){
   scrollTo(0,0);
 }
 addEventListener('hashchange',mo); mo();
-}

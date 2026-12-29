@@ -167,7 +167,7 @@ Năm Kỷ Tỵ, tháng Tư
 
 Kính trình quý Ty,
 
-Nó có con gái đầu lòng. Trên nhà định đặt tên là Hoa. Tôi đã bảo mộng cho ông nội nó đặt một cái tên nào khó viết vào.
+Nó hai mươi sáu, có con gái đầu lòng. Trên nhà định đặt tên là Hoa. Tôi đã bảo mộng cho ông nội nó đặt một cái tên nào khó viết vào.
 
 *Lý Văn Sửu*
 
@@ -228,9 +228,7 @@ Bản Ty có xem lại tờ thứ bảy. Tờ ấy do chính tay bản thư lạ
 
 Từ nay các trích sổ gửi xuống Gò Vôi sẽ được gửi sớm trước hạn ba tháng, để quý Thổ Địa có thời gian *kiểm tra những chỗ dễ nhầm*.
 
-Để tiện cho quý Thổ Địa, xin kê ra đây một số chữ mà theo kinh nghiệm của bản thư lại thì hay lẫn với nhau: 己 với 已. 日 với 曰. 人 với 入.
-
-Lại có hai chữ này: 末 là *hết*, 未 là *chưa*. Chúng chỉ khác nhau ở chỗ nét ngang nào kéo dài hơn. Viết vội thì không ai phân biệt được. Dạo này bản thư lại viết rất vội.
+Ví dụ có hai chữ này: 末 là *hết*, 未 là *chưa*. Chúng chỉ khác nhau ở chỗ nét ngang nào kéo dài hơn. Viết vội thì không ai phân biệt được. Dạo này bản thư lại viết rất vội.
 
 *Mạnh Bất Dung*
 
@@ -243,7 +241,7 @@ Kính trình quý Ty,
 
 Tôi đã đọc công văn hôm hăm ba, đọc nhiều lần.
 
-Đại với cái Nhài mới sinh thằng cu. Tôi đã nhìn thấy nó ở gần. Nó giống bố, nhất là về mặt đái.
+Đại năm nay ba mươi hai. Hai vợ chồng nó mới sinh thằng cu. Nhà ấy bây giờ đóng cửa cả ngày, không cho ai vào nhìn đứa bé, cũng không ra miếu khấn. Tôi không trách.
 
 Kèm theo đây là chín điểm chưa rõ trong trích sổ quý này.
 
@@ -276,7 +274,7 @@ Miếu một gian, dột góc đông. Bát hương sứt. Dưới bệ có con c
 
 Nhà bà Hến: thằng con út hay nói dối là đi học, nó ra bãi sông, không sao, chỗ ấy cạn.
 Nhà ông Khoan: vợ chồng cãi nhau đừng lo. Hôm nào không cãi thì sang xem.
-Nhà bà Tẹo: bà mất rồi. Chín mươi mốt. Chết già. Bà ấy chết già!
+Nhà bà Tẹo: bà mất rồi. Chín mươi mốt. Chết già.
 Cây gạo đầu xóm có ma, ma hiền.
 Con đường ra chợ, chỗ khúc ngoặt, trẻ con hay ngã. Tôi vẫn để sẵn ở đấy một đống rơm.
 
