@@ -1,8 +1,8 @@
-# Cộng điểm G3: python3 cong.py <thư mục có gk*/cham.json> <khoa.json>
+# Cộng điểm G3: python3 cong.py <thư mục vòng>
 import json,sys,os,collections as C
-D,K=sys.argv[1],json.load(open(sys.argv[2]));best=C.Counter();worst=C.Counter();d=C.defaultdict(lambda:C.defaultdict(list));cap=C.Counter();n=0
+D=sys.argv[1];K=json.load(open(D+'/khoa.json'));best=C.Counter();worst=C.Counter();d=C.defaultdict(lambda:C.defaultdict(list));cap=C.Counter();n=0
 for g in K:
-    f=f'{D}/gk{g}/cham.json'
+    f=next((x for x in(f'{D}/cham-gk{g}.json',f'{D}/gk{g}/cham.json') if os.path.exists(x)),'')
     if not os.path.exists(f):continue
     for r in json.load(open(f)):
         k=K[g][r['id']];n+=1;hang=lambda c:0 if c==r['tot_nhat'] else 2 if c==r['te_nhat'] else 1

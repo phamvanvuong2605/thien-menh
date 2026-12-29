@@ -49,3 +49,10 @@ Mọi ngày dưới đây là 29/12/2026, theo thứ tự xảy ra. Bảng cổn
 - **G3 vòng 3.** Đề mới, giám khảo mới, vẫn ba nhánh. Ngưỡng gốc giữ nguyên (được chọn ≥ 60%). Ghi thêm một mức thấp hơn, *không thua kém*: đặt cạnh riêng trò chuyện thường, Kiến Mệnh được xếp trên ít nhất một nửa số lượt. Đạt mức thấp hơn không được gọi là đạt G3.
 - **G7, lần quay lại (cổng mới).** Tám người quay lại sau 6 đến 12 tuần, nhắn một câu ngắn và thiên lệch. Nhánh A: trò chuyện thường, còn nguyên lời đầu và câu trả lời đầu, được phép hỏi lại. Nhánh B: AI nhận cùng câu nhắn kèm cuốn sổ Kiến Mệnh. Giám khảo mù thấy đủ sự thật. Đạt khi nhánh B được chọn ≥ 60% lượt **và** nhận đúng điều cần đổi ≥ 80% lượt. Sổ do một tác nhân đóng vai người dùng ghi, chỉ gồm những gì biểu mẫu cho ghi.
 - Sau vòng này không chấm thêm vòng nào trong phiên. Kết quả ra sao ghi vậy.
+
+### Sau vòng 3
+
+9. **G3 vòng 3: TRƯỢT.** 2/24 được chọn; đặt cạnh trò chuyện thường thắng 3/24, nên cũng không đạt mức "không thua kém". Không chấm thêm vòng nào, đúng như đã khóa.
+10. **G7: ĐẠT.** 24/24 được chọn, 24/24 nhận đúng điều cần đổi.
+11. **Hai phép thử nhằm phá G7**, nghĩ ra sau khi biết kết quả: sổ lười, và cùng lời dặn với sổ trống. Mỗi phép hai giám khảo. Không phép nào đổi kết luận.
+12. **Sửa sau khi chấm, chưa được chấm lại:** lời gợi ở ô hoàn cảnh, giờ bấm chọn gần đúng, dặn AI không đoán tuổi, câu gợi trong phiếu ghi kết quả, bỏ nút hỏi AI trùng chức năng.

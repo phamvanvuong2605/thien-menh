@@ -440,3 +440,11 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - **Bằng chứng trình duyệt thật tự động (`node tools/browser-smoke.mjs`)**: Đạt trên `Chrome/158.0.8127.108` chạy từ `dist/` ở `1366×768`, `390×844`, `375×667` và `320×720` (tạo hồ sơ mới từ trắng, Làng, điều khiển bàn phím `W` / `Escape`, Sổ hành trình, Thử Kiếm đạo giải mã nền/quái và hồi chiêu không sửa bản lưu, Khám phá ẩn bãi thử, Lối dạo không cắt hướng dẫn/tiêu đề và 0 cảnh báo lỗi ảnh, Cài đặt không lộ nút backup rỗng, Mobile dock 7 nút `>=44×44px` + biểu mẫu 1 cột ở `390×844` và `320×720`, tải lại bảo toàn dữ liệu, 0 lỗi console/HTTP).
 - **Bằng chứng kiểm thử trực quan trình duyệt thật**: Xác minh trực tiếp bằng ảnh chụp thực tế ở cả `1366×768` và `390×844` (webview `http://127.0.0.1:4173` 50/50 HTTP 200 và bộ 7 ảnh chụp từ `browser-smoke.mjs` trên `Chrome/158.0.8127.108`).
 - **Giới hạn chưa xác minh**: Cảm giác cảm ứng tay, bàn phím ảo (iOS/Android) và FPS/nhiệt độ trên thiết bị di động vật lý chưa được kiểm thử.
+
+# Phòng thử Kiến Mệnh · Con đường tới thành tựu dài hạn
+
+- Công trình độc lập ở `lab/kien-menh/` và `docs/kien-menh/`. Không sửa `game/`, `ui/`, bản lưu v2 hay bản dựng. Dữ liệu dùng khóa riêng `kien-menh.lab.v1`. Không thêm tài sản mới, chỉ dùng lại Noto Serif đã có trong ASSET_LICENSES.md.
+- **Logic:** 33 kiểm thử riêng đạt, gồm 400 chuỗi sự kiện ngẫu nhiên và sáu hành trình. Bộ kiểm thử toàn kho và `npm run check:build` đạt.
+- **Trình duyệt thật (Chromium, AI giả lập):** 13 ca đạt ở 320, 390 và 1280 px, có bàn phím và tải lại.
+- **Đối chứng mù với AI trò chuyện, người dùng và giám khảo đều là mô hình AI:** lần gặp đầu trượt cả ba vòng (0/24, 0/24, 2/24). Lần quay lại, AI có kèm cuốn sổ được chọn 24/24. Chi tiết và chỗ thua ở [hồ sơ 04](docs/kien-menh/04-KIEM-DINH-VA-BANG-CHUNG.md).
+- **Chưa xác minh:** người thật, điện thoại thật, và lời gọi Claude thật bên trong trang trên claude.ai. [Điều kiện trước khi nối vào trò chơi](docs/kien-menh/05-GIOI-HAN-VA-TIEP-TUC.md).

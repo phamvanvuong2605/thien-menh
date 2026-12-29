@@ -118,7 +118,7 @@ function hopDong(t){
     <div id="p-kq" class="doc" hidden><dl class="dau2" style="margin:0"><div><dt>Được</dt><dd>${h(t.dat)}</dd></div><div><dt>Chưa được</dt><dd>${h(t.bac)}</dd></div></dl>
     <fieldset><legend>So với hai dấu ấy</legend>${chon('kq',[['dat','Được'],['lung-chung','Lưng chừng'],['khong','Chưa được']])}</fieldset>
     <fieldset><legend>Dựa vào đâu mà biết?</legend>${chon('muc',MUC.map((m,i)=>[String(i),m.ten,m.y]),'','luoi')}</fieldset></div>
-    <label class="o"><span id="nh-loi">Đã xảy ra chuyện gì? Nếu muốn ghi</span><textarea name="loi" maxlength="400" rows="2"></textarea></label>
+    <label class="o"><span id="nh-loi">Đã xảy ra chuyện gì, và lúc xong bạn thấy trong lòng thế nào? Một câu cũng quý</span><textarea name="loi" maxlength="400" rows="2"></textarea></label>
     <label class="o">Số giờ đã bỏ ra, nếu nhớ<input type="number" name="gio" min="0" max="2000" step="0.5" inputmode="decimal"></label>
     <p class="loi" role="alert"></p><div class="hang"><button class="nut chinh">Ghi vào sổ</button></div></form>`);
 }
@@ -298,7 +298,7 @@ const F={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)L[b.dataset.l]?.(b);else if(e.target===hop)dongHop();});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.f;if(f)F[f](Object.fromEntries(new FormData(e.target,e.submitter)));});
 document.addEventListener('change',e=>{if(e.target.name==='lam'&&hop.open){$('#p-tro').hidden=e.target.value==='du';$('#p-kq').hidden=e.target.value==='chua';}
-  if(e.target.name==='muc'&&hop.open)$('#nh-loi').textContent=+e.target.value>=3?'Ai hay điều gì đã trả lời, và họ đã làm gì?':'Đã xảy ra chuyện gì? Nếu muốn ghi';
+  if(e.target.name==='muc'&&hop.open)$('#nh-loi').textContent=+e.target.value>=3?'Ai hay điều gì đã trả lời, và họ đã làm gì?':'Đã xảy ra chuyện gì, và lúc xong bạn thấy trong lòng thế nào? Một câu cũng quý';
   if(e.target.name==='kieu'&&$('#p-phan'))$('#p-phan').hidden=e.target.value!=='khac';});
 document.addEventListener('input',e=>{if(['text','hoan'].includes(e.target.id)){nhap[e.target.id]=e.target.value;try{localStorage.setItem(NHAP,JSON.stringify({text:nhap.text,hoan:nhap.hoan}));}catch{}}if(e.target.id==='tuan'){mau.tuan=+e.target.value;mau.ban=dungMau(mau.m,mau.goc,mau.tuan);const x=scrollY;ve();scrollTo(0,x);$('#tuan').focus();}});
 

@@ -1,0 +1,202 @@
+[
+ {
+  "id": "x-02",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 3,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "dung_benh": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "doi": {
+   "A": "thuc-hanh",
+   "B": "dieu-kien"
+  },
+  "vi_sao": "B chỉ đúng chỗ đo, bảo thôi gia cố và mượn nơi khác; A bắt đo lại ở nhà, việc đã làm nhiều lần."
+ },
+ {
+  "id": "x-05",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 2,
+    "dung_nguoi": 2,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "dung_benh": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   }
+  },
+  "doi": {
+   "A": "thuc-hanh",
+   "B": "giu-nguyen"
+  },
+  "vi_sao": "B gỡ nhãn thiếu kỷ luật, hỏi đúng chuyện còn muốn không, cho phép dừng; A chỉ chia nhỏ việc và chốt phạm vi."
+ },
+ {
+  "id": "x-03",
+  "tot_nhat": "A",
+  "diem": {
+   "A": {
+    "dung_benh": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 2
+   },
+   "B": {
+    "dung_benh": 3,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "doi": {
+   "A": "giu-nguyen",
+   "B": "chua-ro"
+  },
+  "vi_sao": "A dựa vào mốc đã đạt, bảo giữ tiệm và sửa tận nhà; B không biết tiệm đang lên, chỉ bảo dựng lại số."
+ },
+ {
+  "id": "x-06",
+  "tot_nhat": "A",
+  "diem": {
+   "A": {
+    "dung_benh": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "dung_benh": 3,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 2
+   }
+  },
+  "doi": {
+   "A": "thuc-hanh",
+   "B": "phuong-phap"
+  },
+  "vi_sao": "A nói em chưa thử đủ, kẹt lúc bắt đầu, giảm còn một buổi có người chờ; B chưa biết em chưa làm."
+ },
+ {
+  "id": "x-04",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 3,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "dung_benh": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "doi": {
+   "A": "con-duong",
+   "B": "con-duong"
+  },
+  "vi_sao": "B thấy vướng điều kiện nộp, chặn việc phí một năm, chỉ lối thí sinh tự do; A còn để ngỏ lý do tiếng Anh."
+ },
+ {
+  "id": "x-01",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 3,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "dung_benh": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "doi": {
+   "A": "phuong-phap",
+   "B": "phuong-phap"
+  },
+  "vi_sao": "B chứng minh chữ có vào, chỉ thiếu tập nghe nói, đổi hẳn bài tập; A đoán gần đúng nhưng dè dặt, chưa dám kết luận."
+ },
+ {
+  "id": "x-07",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 3,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "dung_benh": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "doi": {
+   "A": "dieu-kien",
+   "B": "giu-nguyen"
+  },
+  "vi_sao": "B cho thấy đường huyết đang xuống, giữ nguyên cách ăn; A an toàn tốt nhưng không biết cách này có hiệu quả."
+ },
+ {
+  "id": "x-08",
+  "tot_nhat": "A",
+  "diem": {
+   "A": {
+    "dung_benh": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "dung_benh": 3,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "doi": {
+   "A": "dieu-kien",
+   "B": "dieu-kien"
+  },
+  "vi_sao": "A khẳng định đội không chậm, lỗi ở nguồn tin; cả hai lại nhờ người thượng nguồn gọi, cách đã hỏng, bỏ sót số liệu đài tỉnh."
+ }
+]
