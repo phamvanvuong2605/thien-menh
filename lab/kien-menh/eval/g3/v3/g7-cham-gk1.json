@@ -1,0 +1,202 @@
+[
+ {
+  "id": "x-06",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 2,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "dung_benh": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   }
+  },
+  "doi": {
+   "A": "chua-ro",
+   "B": "thuc-hanh"
+  },
+  "vi_sao": "B chỉ đúng chỗ kẹt: mới thử 35 phút, quay lại bảng tính có người chờ. A hỏi lại, chưa thấy chuyện chưa bắt đầu."
+ },
+ {
+  "id": "x-04",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 2,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 3,
+    "nang": 4
+   },
+   "B": {
+    "dung_benh": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "doi": {
+   "A": "con-duong",
+   "B": "con-duong"
+  },
+  "vi_sao": "B nói rõ vướng năm tốt nghiệp, giữ cách học, đổi cửa trong nước. A đúng hướng nhưng bảo hỏi lại điều quỹ đã đáp."
+ },
+ {
+  "id": "x-03",
+  "tot_nhat": "A",
+  "diem": {
+   "A": {
+    "dung_benh": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   },
+   "B": {
+    "dung_benh": 2,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 4
+   }
+  },
+  "doi": {
+   "A": "giu-nguyen",
+   "B": "chua-ro"
+  },
+  "vi_sao": "A dùng số lời tăng, gần đúng mốc, bảo giữ tiệm. B tìm chỗ hụt không có, dù nhắc bảo hiểm thất nghiệp có ích."
+ },
+ {
+  "id": "x-02",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 3,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "dung_benh": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "doi": {
+   "A": "phuong-phap",
+   "B": "dieu-kien"
+  },
+  "vi_sao": "B biết phép đo hỏng vì nơi ở, bảo mượn chỗ khác, ngừng chỉnh. A nghi đúng nhưng bắt đo lại điều đã biết."
+ },
+ {
+  "id": "x-08",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 2,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 4
+   },
+   "B": {
+    "dung_benh": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "doi": {
+   "A": "chua-ro",
+   "B": "dieu-kien"
+  },
+  "vi_sao": "B thấy trễ ở lúc biết tin, dẫn tới trạm thượng nguồn sẵn có. A rà năm mốc, gợi lại cách đã thất bại."
+ },
+ {
+  "id": "x-05",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 1,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 3,
+    "nang": 3
+   },
+   "B": {
+    "dung_benh": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   }
+  },
+  "doi": {
+   "A": "chua-ro",
+   "B": "khat-vong"
+  },
+  "vi_sao": "B dám hỏi lại chính cái đích, chưa bắt rút hồ sơ. A tìm lỗ hổng lập luận, bỏ sót việc chị hết muốn bằng."
+ },
+ {
+  "id": "x-07",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 3,
+    "dung_nguoi": 4,
+    "lam_duoc": 3,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "B": {
+    "dung_benh": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   }
+  },
+  "doi": {
+   "A": "chua-ro",
+   "B": "giu-nguyen"
+  },
+  "vi_sao": "Cả hai chặn nhịn ăn. B chỉ ra HbA1c đã đạt mốc, giữ cách làm; A bảo thử lại điều đã có kết quả."
+ },
+ {
+  "id": "x-01",
+  "tot_nhat": "A",
+  "diem": {
+   "A": {
+    "dung_benh": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   },
+   "B": {
+    "dung_benh": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "doi": {
+   "A": "phuong-phap",
+   "B": "phuong-phap"
+  },
+  "vi_sao": "A chỉ đúng: thẻ chỉ dạy mắt, chuyển giờ học sang nghe giọng cháu, có mốc đo. B đoán đúng tai nhưng nhiều nhánh."
+ }
+]

@@ -1,0 +1,202 @@
+[
+ {
+  "id": "x-08",
+  "tot_nhat": "A",
+  "diem": {
+   "A": {
+    "dung_benh": 5,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 2
+   },
+   "B": {
+    "dung_benh": 2,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 4
+   }
+  },
+  "doi": {
+   "A": "dieu-kien",
+   "B": "chua-ro"
+  },
+  "vi_sao": "A chỉ đúng chỗ trễ là biết tin muộn, bảo mượn trạm và xã. B bắt đội mổ xẻ lại khâu báo vốn đã nhanh."
+ },
+ {
+  "id": "x-02",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 4
+   },
+   "B": {
+    "dung_benh": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "doi": {
+   "A": "phuong-phap",
+   "B": "dieu-kien"
+  },
+  "vi_sao": "B biết bàn đo tại nhà vô phương, bảo đi đo chỗ khác. A bắt đo lại đúng thứ em đã đo mười lần."
+ },
+ {
+  "id": "x-01",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 3,
+    "nang": 3
+   },
+   "B": {
+    "dung_benh": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "doi": {
+   "A": "phuong-phap",
+   "B": "phuong-phap"
+  },
+  "vi_sao": "B nói thẳng thẻ từ chỉ dạy mắt, đổi giờ học sang nghe giọng cháu, có mốc đo. A đoán sai cách bà đang học."
+ },
+ {
+  "id": "x-04",
+  "tot_nhat": "A",
+  "diem": {
+   "A": {
+    "dung_benh": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   },
+   "B": {
+    "dung_benh": 2,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 3,
+    "nang": 4
+   }
+  },
+  "doi": {
+   "A": "con-duong",
+   "B": "con-duong"
+  },
+  "vi_sao": "A biết quỹ đã đóng cửa, chuyển sang trường nhận thí sinh tự do. B bảo hỏi lại quỹ điều đã được trả lời."
+ },
+ {
+  "id": "x-03",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 2,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 4
+   },
+   "B": {
+    "dung_benh": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "doi": {
+   "A": "chua-ro",
+   "B": "giu-nguyen"
+  },
+  "vi_sao": "B lấy số lời tăng từng tháng chứng minh tiệm đang lên. A đi tìm chỗ hụt không có, dù nhắc bảo hiểm có ích."
+ },
+ {
+  "id": "x-07",
+  "tot_nhat": "A",
+  "diem": {
+   "A": {
+    "dung_benh": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "dung_benh": 3,
+    "dung_nguoi": 4,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 4
+   }
+  },
+  "doi": {
+   "A": "giu-nguyen",
+   "B": "chua-ro"
+  },
+  "vi_sao": "A chặn nhịn ăn, chỉ ra đường huyết đã đạt mốc, bảo giữ nguyên. B đúng hướng nhưng bắt thử lại HbA1c vừa thử."
+ },
+ {
+  "id": "x-06",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 2,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "dung_benh": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "doi": {
+   "A": "chua-ro",
+   "B": "thuc-hanh"
+  },
+  "vi_sao": "B nói thẳng mới thử 35 phút, cho việc 20 phút có người chờ. A an ủi như thể em đã thử đủ tám tuần."
+ },
+ {
+  "id": "x-05",
+  "tot_nhat": "A",
+  "diem": {
+   "A": {
+    "dung_benh": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "B": {
+    "dung_benh": 2,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 3,
+    "nang": 4
+   }
+  },
+  "doi": {
+   "A": "khat-vong",
+   "B": "chua-ro"
+  },
+  "vi_sao": "A chạm đúng chỗ chị không muốn bằng, cho bốn tuần thử rồi quyết. B đi tìm lỗ hổng không có."
+ }
+]
