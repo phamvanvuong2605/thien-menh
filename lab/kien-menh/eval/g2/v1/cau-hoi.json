@@ -1,0 +1,57 @@
+[
+ {
+  "id": "gia",
+  "hoi": "Khi đã chạm vào nó, hoặc thấy rõ cái giá, điều gì đúng với bạn?",
+  "chon": {
+   "muon": "Vẫn muốn, kể cả phần nhọc nhằn",
+   "chua": "Chưa chạm đủ gần để biết",
+   "het": "Đã nếm thật rồi và không còn muốn",
+   "pham": "Nó đang phá điều tôi không chịu mất",
+   "mien": "Đang kiệt sức hoặc vừa vấp, chưa nghĩ thông được"
+  }
+ },
+ {
+  "id": "khoa",
+  "hoi": "Có điều gì bạn không thể tự mình vượt, dù cố bao nhiêu?",
+  "chon": {
+   "khong": "Không, hoặc chưa thấy",
+   "vong": "Có, nhưng người khác hay thứ khác gánh thay được",
+   "chet": "Có, và con đường này không thể thiếu nó",
+   "thua": "Tôi vừa biết con đường này không dẫn tới nơi, hoặc có đường khác hơn hẳn"
+  }
+ },
+ {
+  "id": "lam",
+  "hoi": "Bạn đã làm đúng và đủ như mình định chưa?",
+  "chon": {
+   "du": "Đủ, đúng cách đã định",
+   "thieu": "Được một phần, hay bị đứt",
+   "chua": "Phần lớn là chưa làm"
+  }
+ },
+ {
+  "id": "thuoc",
+  "hoi": "So bằng cùng một thước với trước đây, kết quả thế nào?",
+  "chon": {
+   "hon": "Khá hơn thật",
+   "chung": "Vẫn vậy hoặc kém đi",
+   "khong": "Chưa từng đo, chỉ thấy vậy"
+  }
+ },
+ {
+  "id": "han",
+  "hoi": "Đã tới lúc cách này phải cho thấy điều gì chưa?",
+  "chon": {
+   "roi": "Đã qua, hoặc đã đủ lâu",
+   "chua": "Còn sớm, hoặc mới đổi cách"
+  }
+ },
+ {
+  "id": "cach",
+  "hoi": "Với đúng chỗ kẹt này, đã làm đủ mấy cách khác nhau về bản chất?",
+  "chon": {
+   "1": "Một cách, hoặc vài biến thể của một cách",
+   "2": "Hai cách trở lên"
+  }
+ }
+]

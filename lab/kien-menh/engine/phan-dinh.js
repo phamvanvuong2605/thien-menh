@@ -15,18 +15,19 @@ export const TANG={
 // Sáu câu, hỏi theo thứ tự, dừng ngay khi đủ. Dùng được cả khi chưa có bản đồ nào,
 // ví dụ người đã nỗ lực nhiều năm rồi mới tới.
 export const SOI=[
-  {id:'gia',hoi:'Khi đã chạm vào nó, hoặc thấy rõ cái giá, điều gì đúng với bạn?',
-    chon:[['muon','Vẫn muốn, kể cả phần nhọc nhằn'],['chua','Chưa chạm đủ gần để biết'],['het','Đã nếm thật rồi và không còn muốn'],['pham','Nó đang phá điều tôi không chịu mất'],['mien','Đang kiệt sức hoặc vừa vấp, chưa nghĩ thông được']]},
-  {id:'khoa',hoi:'Có điều gì bạn không thể tự mình vượt, dù cố bao nhiêu?',
-    chon:[['khong','Không, hoặc chưa thấy'],['vong','Có, nhưng người khác hay thứ khác gánh thay được'],['chet','Có, và con đường này không thể thiếu nó'],['thua','Tôi vừa biết con đường này không dẫn tới nơi, hoặc có đường khác hơn hẳn']]},
-  {id:'lam',hoi:'Bạn đã làm đúng và đủ như mình định chưa?',
+  {id:'gia',hoi:'Khi đã chạm vào thành tựu này, hoặc thấy rõ cái giá của nó, điều gì đúng với bạn?',
+    chon:[['muon','Vẫn muốn, kể cả phần nhọc nhằn'],['mien','Vẫn muốn, nhưng đang kiệt sức hoặc vừa vấp đau'],['chua','Chưa chạm đủ gần để biết'],['het','Đã nếm thật rồi, nghỉ ngơi rồi, và không còn muốn'],['pham','Nó đang lấy đi điều tôi từng nói là không đánh đổi']]},
+  // Hỏi "nếu hôm nay mới bắt đầu" để công đã đổ không lên tiếng thay.
+  {id:'khoa',hoi:'Nếu hôm nay mới bắt đầu, biết hết những gì bạn đang biết, bạn có chọn đúng con đường này không?',
+    chon:[['khong','Có, vẫn chọn đường này'],['vong','Có, nhưng sẽ không tự gánh phần mình không có mà người khác, nơi khác, thứ khác đã có'],['chet','Không, vì có một cửa đã đóng với tôi mà đường này buộc phải qua'],['thua','Không, vì nó không đưa tới điều tôi thật sự tìm, hoặc tôi đã thấy đường hợp hơn']]},
+  {id:'lam',hoi:'Tính riêng công đã bỏ ra, chưa nói kết quả: bạn đã làm đúng và đủ như mình định chưa?',
     chon:[['du','Đủ, đúng cách đã định'],['thieu','Được một phần, hay bị đứt'],['chua','Phần lớn là chưa làm']]},
-  {id:'thuoc',hoi:'So bằng cùng một thước với trước đây, kết quả thế nào?',
-    chon:[['hon','Khá hơn thật'],['chung','Vẫn vậy hoặc kém đi'],['khong','Chưa từng đo, chỉ thấy vậy']]},
-  {id:'han',hoi:'Đã tới lúc cách này phải cho thấy điều gì chưa?',
-    chon:[['roi','Đã qua, hoặc đã đủ lâu'],['chua','Còn sớm, hoặc mới đổi cách']]},
-  {id:'cach',hoi:'Với đúng chỗ kẹt này, đã làm đủ mấy cách khác nhau về bản chất?',
-    chon:[['1','Một cách, hoặc vài biến thể của một cách'],['2','Hai cách trở lên']]}
+  {id:'thuoc',hoi:'Lấy dấu hiệu quan trọng nhất ở đúng chỗ đang kẹt, so với lúc bắt đầu cách này thì sao?',
+    chon:[['hon','Khá hơn, có số hoặc sự việc để chỉ ra'],['chung','Vẫn vậy, nhích không đáng kể, hoặc kém đi'],['khong','Chưa từng đo, chỉ cảm thấy']]},
+  {id:'han',hoi:'Đếm theo số lần làm thật, không theo số tháng: đã đủ để cách này phải cho thấy điều gì chưa?',
+    chon:[['roi','Đủ rồi'],['chua','Còn sớm, hoặc biết trước là quãng đầu sẽ tụt']]},
+  {id:'cach',hoi:'Ở đúng chỗ kẹt này, đã làm đủ mấy cách khác nhau về nguyên lý?',ghi:'Đổi thầy, đổi sách, đổi máy mà vẫn một nguyên lý thì tính là một.',
+    chon:[['1','Một'],['2','Hai trở lên']]}
 ];
 
 // Trả {tang,vi,lam} hoặc {hoi:id} khi còn thiếu dữ kiện. tra: {gia,khoa,lam,thuoc,han,cach}

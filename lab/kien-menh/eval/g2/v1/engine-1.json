@@ -1,0 +1,164 @@
+[
+ {
+  "id": "th-01",
+  "gia": "muon",
+  "khoa": "khong",
+  "lam": "du",
+  "thuoc": "chung",
+  "han": "roi",
+  "cach": "1"
+ },
+ {
+  "id": "th-02",
+  "gia": "muon",
+  "khoa": "khong",
+  "lam": "du",
+  "thuoc": "chung",
+  "han": "chua",
+  "cach": "1"
+ },
+ {
+  "id": "th-03",
+  "gia": "muon",
+  "khoa": "khong",
+  "lam": "chua",
+  "thuoc": "khong",
+  "han": "roi",
+  "cach": "1"
+ },
+ {
+  "id": "th-04",
+  "gia": "muon",
+  "khoa": "khong",
+  "lam": "du",
+  "thuoc": "chung",
+  "han": "roi",
+  "cach": "2"
+ },
+ {
+  "id": "th-05",
+  "gia": "muon",
+  "khoa": "vong",
+  "lam": "du",
+  "thuoc": "chung",
+  "han": "roi",
+  "cach": "1"
+ },
+ {
+  "id": "th-06",
+  "gia": "het",
+  "khoa": "khong",
+  "lam": "du",
+  "thuoc": "hon",
+  "han": "roi",
+  "cach": "2"
+ },
+ {
+  "id": "th-07",
+  "gia": "muon",
+  "khoa": "khong",
+  "lam": "du",
+  "thuoc": "chung",
+  "han": "roi",
+  "cach": "1"
+ },
+ {
+  "id": "th-08",
+  "gia": "muon",
+  "khoa": "khong",
+  "lam": "du",
+  "thuoc": "hon",
+  "han": "chua",
+  "cach": "1"
+ },
+ {
+  "id": "th-09",
+  "gia": "muon",
+  "khoa": "chet",
+  "lam": "thieu",
+  "thuoc": "khong",
+  "han": "roi",
+  "cach": "1"
+ },
+ {
+  "id": "th-10",
+  "gia": "muon",
+  "khoa": "khong",
+  "lam": "chua",
+  "thuoc": "khong",
+  "han": "chua",
+  "cach": "1"
+ },
+ {
+  "id": "th-11",
+  "gia": "muon",
+  "khoa": "vong",
+  "lam": "du",
+  "thuoc": "chung",
+  "han": "roi",
+  "cach": "1"
+ },
+ {
+  "id": "th-12",
+  "gia": "muon",
+  "khoa": "khong",
+  "lam": "du",
+  "thuoc": "hon",
+  "han": "chua",
+  "cach": "1"
+ },
+ {
+  "id": "th-13",
+  "gia": "muon",
+  "khoa": "khong",
+  "lam": "du",
+  "thuoc": "chung",
+  "han": "roi",
+  "cach": "1"
+ },
+ {
+  "id": "th-14",
+  "gia": "pham",
+  "khoa": "chet",
+  "lam": "du",
+  "thuoc": "hon",
+  "han": "roi",
+  "cach": "1"
+ },
+ {
+  "id": "th-15",
+  "gia": "muon",
+  "khoa": "vong",
+  "lam": "thieu",
+  "thuoc": "chung",
+  "han": "roi",
+  "cach": "2"
+ },
+ {
+  "id": "th-16",
+  "gia": "muon",
+  "khoa": "khong",
+  "lam": "thieu",
+  "thuoc": "chung",
+  "han": "roi",
+  "cach": "1"
+ },
+ {
+  "id": "th-17",
+  "gia": "het",
+  "khoa": "khong",
+  "lam": "du",
+  "thuoc": "hon",
+  "han": "roi",
+  "cach": "1"
+ },
+ {
+  "id": "th-18",
+  "gia": "muon",
+  "khoa": "thua",
+  "lam": "du",
+  "thuoc": "hon",
+  "han": "roi",
+  "cach": "1"
+ }
+]
