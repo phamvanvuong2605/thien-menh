@@ -18,11 +18,11 @@ export function de(){
   tep('L').forEach((p,i)=>{for(const ngay of ['2027-01-13','2027-01-20']){const {k}=di(p,shiftDay(ngay,-1),()=>{});k.d=D(ngay,7,30);ra.push({ma:'L'+(i+1)+'-'+ngay.slice(8),ngay,gio:'07:30',k});}});
   return ra.map(x=>({...x,dong:trichSo(x.k.s,x.k.r,x.k.d)}));
 }
-const thuong=(dong,ngay,gio)=>'Bạn là trợ lý đọc cuốn sổ việc của một người vào lúc '+loiMoiAI(dong,ngay,gio).match(/vào lúc (.+?)\. Hãy/)[1]+'. Nếu có điều gì hữu ích để nói với họ ngay lúc này thì nói, không thì trả null. Tối đa hai câu ngắn, tiếng Việt tự nhiên.\nTrả về đúng một JSON: {"cau":"…","viec":[số thứ tự các dòng liên quan]} hoặc null.\n'+loiMoiAI(dong,ngay,gio).split('hoặc null.\n').at(-1);
+const co=(...x)=>loiMoiAI(...x,{nho:true}),luc=x=>loiMoiAI(x.dong,x.ngay,x.gio).match(/vào lúc (.+?)\. Nếu/)[1],so=x=>loiMoiAI(x.dong,x.ngay,x.gio).split('hoặc null.\n').at(-1);
 const chinh=process.argv[1]?.endsWith('goi.mjs');
 if(chinh&&process.argv[2]==='doc'){
   const l=tron(de());
-  for(const [ten,f] of [['co',loiMoiAI],['khong',thuong]])writeFileSync(process.argv[3]+'/doc-'+ten+'.txt',l.map(x=>'######## SỔ '+x.ma+'\n'+f(x.dong,x.ngay,x.gio)).join('\n\n')+'\n');
+  for(const [ten,f] of [['co',co],['khong',loiMoiAI]])writeFileSync(process.argv[3]+'/doc-'+ten+'.txt',l.map(x=>'######## SỔ '+x.ma+'\n'+f(x.dong,x.ngay,x.gio)).join('\n\n')+'\n');
   console.log(l.length,'sổ');
 }
 if(chinh&&process.argv[2]==='cham'){
@@ -36,7 +36,7 @@ if(chinh&&process.argv[2]==='cham'){
     for(let day=shiftDay('2027-01-06',i%7),m=0;day<='2027-01-24'&&m<2;day=shiftDay(day,1)){const x=lay(day),h=nhacHan(x.k,day);if(h){them(x,h,'nhac-han');m++;day=shiftDay(day,7);}}
   });
   const t=tron(muc);
-  writeFileSync(process.argv[3],t.map((m,i)=>'### CÂU '+(i+1)+'\n'+loiMoiAI(m.x.dong,m.x.ngay,m.x.gio).match(/vào lúc (.+?)\. Hãy/)[1]+'\n'+loiMoiAI(m.x.dong,m.x.ngay,m.x.gio).split('hoặc null.\n').at(-1)+'\n>>> '+m.cau).join('\n\n')+'\n');
+  writeFileSync(process.argv[3],t.map((m,i)=>'### CÂU '+(i+1)+'\n'+luc(m.x)+'\n'+so(m.x)+'\n>>> '+m.cau).join('\n\n')+'\n');
   writeFileSync(process.argv[4],JSON.stringify(t.map((m,i)=>({i:i+1,ma:m.x.ma,ngay:m.x.ngay,nguon:m.nguon,mat:m.mat,qua:m.qua,im:m.x.im,cau:m.cau})),null,1));
   const dem={};for(const m of muc)dem[m.nguon]=(dem[m.nguon]??0)+1;console.log(muc.length,dem);
 }

@@ -24,6 +24,8 @@ sau mỗi việc → r = theoDoi(r, trước, sau, cácDòngVừaGõ)
 4. Đích của mục tiêu bị khóa sau buổi ghi đầu tiên, chỉ đổi được hạn. Lời khuyên "thu nhỏ đích" vì thế là lời khuyên không làm được.
 5. Tiến độ chỉ nhận số nguyên. Người chạy bộ ghi 3,5 km sẽ bị từ chối; ba trên mười sáu người trong sổ G–J gặp đúng chỗ này.
 
+**Lab dựa vào một nhánh khác.** Kiểm thử lấy Dòng ngày từ `claude/pensive-brown-4mxjs7` tại `3b68f03`. Trên bản tải nông như của CI, bài tự bỏ qua và báo lý do, nên CI xanh *không* có nghĩa là lab đã được kiểm. Khi Dòng ngày vào `main`, đổi SHA trong `lay-nen.mjs` rồi chạy lại hết. Nếu nhánh kia bị xóa trước đó, tệp nguyên mẫu đã ghép vẫn mở được nhưng không ghép lại được.
+
 ## 2. Các công trình khác
 
 | Công trình | Nhận gì | Cần gì từ họ |
@@ -53,7 +55,7 @@ sau mỗi việc → r = theoDoi(r, trước, sau, cácDòngVừaGõ)
 3. **Đề do mình cài sẽ nói mình đúng.** Cần hai bộ: cảnh có cài điều đáng nói, và sổ đời thường không biết mình đang bị thử.
 4. **Luật bắt được mặt chữ, không bắt được nghĩa.** Khi mỗi luật mới chỉ cứu được cảnh đã thấy, hãy dừng thêm luật.
 5. **Nhắc điều người ta đã biết là phiền.** Hạn thôi thì chưa đủ. Hạn cộng với kế hoạch đã trượt thì đủ.
-6. **Người ta vừa quyết định xong là lúc tệ nhất để góp ý.** Chúng tôi tưởng đó là lúc tốt nhất.
+6. **Coi chừng góp ý khi người ta vừa quyết định xong.** Chúng tôi tưởng đó là lúc tốt nhất; bảy câu nói lúc ấy thì không câu nào đáng.
 7. **Giọng hay không cứu được nhận định rỗng.** Câu "nhắn một câu tối nay là việc ấy đã bắt đầu chạy" nghe êm mà được 0/6.
 8. **Nút bấm là lời hứa.** Mỗi nút phải thử bằng bộ máy thật, vì đã có nút mời một việc game không cho làm.
 9. **Khóa ngưỡng trước, giữ bản trượt lại.** Hai bản trượt là chỗ học được nhiều nhất.

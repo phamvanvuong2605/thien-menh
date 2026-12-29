@@ -71,3 +71,16 @@ Luận đề sai nếu các ngưỡng dưới đây trượt.
 | M2 | AI có Thế Cơ, sau bộ soát: ≥ 70% câu đáng nói; lỡ lời ≤ 15% cảnh nên im; trúng ≥ 60% cảnh nên nói |
 | M3 | Cách nhìn Thế Cơ có ích thật: số câu đáng trừ số câu thừa hoặc sai cao hơn cùng mô hình với lời mời thường. Không cao hơn thì ghi là không có ích, dùng lời mời thường |
 | M4 | Giọng: ≤ 2/12 câu bị cả hai giám khảo coi là máy móc, rỗng hoặc lên lớp, tính riêng phần đứng một mình và phần AI |
+
+**S4 · Bản 4 trên bộ mù K–L (29/12/2026).** Khóa ở `22180a0`; sau đó, trước khi mở đề, chỉ đổi nhãn một nút. Người viết đề là mô hình khác với AI lớn được thử. 138 câu, hai giám khảo mù, đồng ý nhau 96%, kappa 0,92.
+
+| Mã | Kết quả | |
+|---|---|---|
+| M1 | Phần đứng một mình 24/26 câu đáng nói theo cả hai giám khảo (92%); nhắc hạn 4/23 (17%). *Lỡ* 21/21, *Đà* 3/5 | **Đạt** |
+| M2 | AI có Thế Cơ: 11/11 (lớn) và 8/8 (nhỏ) câu đáng nói; lỡ lời 0/12; trúng 11/12 và 8/12 | **Đạt** |
+| M3 | AI lớn: phần hơn 11 so với 30 và 24 của lời mời thường. **Trượt.** AI nhỏ: 8 so với −20 và −16. **Đạt** | **Trượt ở mô hình mạnh** |
+| M4 | Phần đứng một mình: 5/26 câu bị cả hai chê giọng (19%, ngưỡng 17%). **Trượt sát.** AI: 0/11, 1/8, và 0/30 với lời mời thường. Đạt | **Nửa đạt** |
+
+- Theo M3, lời mời mặc định nay là lời mời thường; ba câu tự hỏi chỉ dành cho mô hình nhỏ.
+- *Đà* đứng đúng ngưỡng cắt 60% với năm câu. Hai câu sai đều do làm tròn "mỗi ngày 1" khi chỉ cần hai ngày một. Đã sửa và có kiểm thử riêng. Giữ, nhưng bằng chứng còn mỏng.
+- Năm câu bị chê giọng: ba câu tên việc bị cụt đuôi, hai câu làm tròn. Đã sửa bốn; câu thứ năm ("Vay ngân hàng đáo") do bộ đọc của Dòng ngày cắt chữ "đáo hạn". **Sửa sau khi chấm nên không tính lại điểm.**

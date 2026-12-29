@@ -28,8 +28,8 @@ Tạo Cơ theo nghĩa sâu, tức làm mình có nhiều lối đi hơn, không 
 |---|---|---|---|
 | A | Luật đoán từ tên việc, hỏi một câu (bản 1) | Trúng khoảng 1/5 | Bỏ |
 | B | Mười hai luật nối những điều đã ghi (bản 2, 3) | 4/14 câu đáng nói; 3/15 cảnh nên nói | Bỏ, giữ một con mắt |
-| C | Hai con mắt số học (bản 4) | [Xem kết quả](05_KET_QUA.md) | Tầng 1 |
-| D | AI đọc cả sổ, máy soát | [Xem kết quả](05_KET_QUA.md) | Tầng 3 |
+| C | Hai con mắt số học (bản 4) | 24/26 câu đáng nói; không nối được dòng nào bằng nghĩa | Tầng 1 |
+| D | AI đọc cả sổ, máy soát | Mô hình mạnh: 27–30/30 câu đáng nói, trúng 11/12 cảnh. Mô hình nhỏ cần ba câu tự hỏi mới dùng được | Tầng 3 |
 
 Bài học của A và B: mỗi luật mới cứu được vài cảnh trong bộ học rồi hỏng ở bộ mới, vì kiểu nối giữa hai dòng đời thường là vô hạn. Thêm luật là con đường không có đích.
 
@@ -50,7 +50,7 @@ Hẹp có chủ đích: đà lấy từ chính các buổi của họ; loại c�
 
 1. **Khi nào nhờ:** mỗi ngày nhiều nhất một lần, chỉ khi sổ đã khác lần trước và có từ ba việc mở.
 2. **Gửi gì:** dòng việc, ngày, tiến độ mục tiêu. Không nhật ký, ghi chú, tên người chơi, tiến trình tu hành. Người chơi phải tự bật, và thấy rõ thứ gì rời máy.
-3. **Lời mời:** ba câu tự hỏi ở bảng trên, mặc định là im.
+3. **Lời mời:** có hai. Mô hình mạnh nhận lời mời ngắn, để tự nhiên. Mô hình nhỏ nhận thêm ba câu tự hỏi ở bảng trên và mặc định im. Chọn như vậy vì [đo thấy](05_KET_QUA.md) khung chặt cứu mô hình nhỏ mà bó mô hình mạnh. Đổi mô hình thì đo lại rồi mới chọn.
 4. **Máy soát:** ngày phải nằm trong khoảng cuốn sổ nói tới và đúng thứ; con số phải có trong sổ hoặc suy ra được; dòng được chỉ phải có thật và còn mở; không lời phán xét. Máy **không** soát được câu ấy có đúng nghĩa hay không.
 5. **Trần lượt nói** chung với Tầng 1.
 

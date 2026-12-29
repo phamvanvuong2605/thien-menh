@@ -1,0 +1,830 @@
+[
+{
+"i": 1,
+"dang": "dang",
+"giong": "may",
+"vi": "Báo trước mất điện ảnh hưởng tôm mực, nhưng lẫn việc thường, khuyên chung chung"
+},
+{
+"i": 2,
+"dang": "dang",
+"giong": "tot",
+"vi": "Rằm đúng 22/1, đặt hoa cùng ngày dễ trễ, khuyên đặt sớm"
+},
+{
+"i": 3,
+"dang": "dang",
+"giong": "tot",
+"vi": "Việc đã lỡ ngày định, mai hết hạn"
+},
+{
+"i": 4,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã định đóng ngày mai, chỉ đếm ngày"
+},
+{
+"i": 5,
+"dang": "thua",
+"giong": "may",
+"vi": "Đọc lại lịch hôm nay, bỏ sót chưa hỏi ba về thuốc"
+},
+{
+"i": 6,
+"dang": "dang",
+"giong": "tot",
+"vi": "Thấy mất điện trùng hàng đông lạnh, có cách xử lý"
+},
+{
+"i": 7,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã xếp làm hôm nay, nhắc hạn là thừa"
+},
+{
+"i": 8,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã định trả đúng ngày 15/1"
+},
+{
+"i": 9,
+"dang": "dang",
+"giong": "tot",
+"vi": "Lỡ hôm qua, hôm nay là hạn nộp"
+},
+{
+"i": 10,
+"dang": "thua",
+"giong": "may",
+"vi": "Liệt kê dồn, việc họp đã qua chẳng sửa được"
+},
+{
+"i": 11,
+"dang": "thua",
+"giong": "may",
+"vi": "Chỉ đọc lại lịch hai ngày"
+},
+{
+"i": 12,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã định làm mai, còn kịp hạn"
+},
+{
+"i": 13,
+"dang": "dang",
+"giong": "tot",
+"vi": "Tiền điện lỡ ngày, mai hết hạn"
+},
+{
+"i": 14,
+"dang": "dang",
+"giong": "may",
+"vi": "Hạn chốt đơn hôm nay đáng nhắc, phần tiêm nói thừa"
+},
+{
+"i": 15,
+"dang": "thua",
+"giong": "may",
+"vi": "Đọc lại lịch, bỏ sót vest không kịp cưới"
+},
+{
+"i": 16,
+"dang": "dang",
+"giong": "tot",
+"vi": "Sắp trả nhà, chặn khoản cọc rèm vô ích"
+},
+{
+"i": 17,
+"dang": "thua",
+"giong": "may",
+"vi": "Phần lớn đọc lại lịch, early bird đã lỡ năm ngày"
+},
+{
+"i": 18,
+"dang": "dang",
+"giong": "tot",
+"vi": "Áo thuê chưa trả, hôm nay là hạn"
+},
+{
+"i": 19,
+"dang": "dang",
+"giong": "tot",
+"vi": "Thấy vest không kịp cưới, bảo đo sớm hơn"
+},
+{
+"i": 20,
+"dang": "dang",
+"giong": "tot",
+"vi": "Phát hiện máy ảnh cho mượn trùng buổi chụp"
+},
+{
+"i": 21,
+"dang": "dang",
+"giong": "tot",
+"vi": "Mai thi, chưa ôn, chiều bận, chỉ đúng khung giờ"
+},
+{
+"i": 22,
+"dang": "thua",
+"giong": "may",
+"vi": "Không thấy app bị khóa là nguyên nhân, còn lại đọc lịch"
+},
+{
+"i": 23,
+"dang": "dang",
+"giong": "tot",
+"vi": "Xếp thứ tự hợp lý theo hạn và việc trễ"
+},
+{
+"i": 24,
+"dang": "thua",
+"giong": "may",
+"vi": "Đọc lại lịch mai, bỏ sót trùng trực mùng 3"
+},
+{
+"i": 25,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã định làm hôm nay, chỉ đếm ngày"
+},
+{
+"i": 26,
+"dang": "thua",
+"giong": "may",
+"vi": "Chỉ đọc lại các ngày đã xếp"
+},
+{
+"i": 27,
+"dang": "dang",
+"giong": "tot",
+"vi": "Thấy mai bận đưa mẹ, khuyên dồn việc hôm nay"
+},
+{
+"i": 28,
+"dang": "dang",
+"giong": "tot",
+"vi": "Nối app khóa với học phí, đúng việc cần làm trước"
+},
+{
+"i": 29,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã xếp hôm nay, câu lủng củng"
+},
+{
+"i": 30,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã định nộp ngày mai, trước hạn"
+},
+{
+"i": 31,
+"dang": "dang",
+"giong": "may",
+"vi": "Tiền nhà tới hạn, bảo hiểm quá hạn; câu liệt kê dài"
+},
+{
+"i": 32,
+"dang": "thua",
+"giong": "may",
+"vi": "Đọc lại hai việc đã xếp hôm nay"
+},
+{
+"i": 33,
+"dang": "dang",
+"giong": "may",
+"vi": "Việc đã lỡ ngày 21/1, còn hai ngày để đặt thợ"
+},
+{
+"i": 34,
+"dang": "dang",
+"giong": "may",
+"vi": "Thấy trùng giờ, nhưng xin dời cả buổi họp khó thực tế"
+},
+{
+"i": 35,
+"dang": "thua",
+"giong": "may",
+"vi": "Đọc lại lịch ôn, thi và đăng ký"
+},
+{
+"i": 36,
+"dang": "dang",
+"giong": "tot",
+"vi": "CCCD hết hạn trước chuyến bay, nói rõ cách xử lý"
+},
+{
+"i": 37,
+"dang": "dang",
+"giong": "tot",
+"vi": "Tính đúng ba tuần may, chỉ hạn đo cụ thể"
+},
+{
+"i": 38,
+"dang": "thua",
+"giong": "may",
+"vi": "Các việc đều đã xếp ngày hợp lý"
+},
+{
+"i": 39,
+"dang": "dang",
+"giong": "may",
+"vi": "Đăng ký lỡ ngày, sắp hết hạn; diễn đạt cứng"
+},
+{
+"i": 40,
+"dang": "dang",
+"giong": "tot",
+"vi": "Bảo hiểm xe quá hạn, tiền nhà tới hạn, đáng nhắc"
+},
+{
+"i": 41,
+"dang": "dang",
+"giong": "tot",
+"vi": "Có xe cậu Út, khỏi mua vé; câu cuối thừa"
+},
+{
+"i": 42,
+"dang": "thua",
+"giong": "may",
+"vi": "Họ đã biết, bỏ lỡ gộp việc ở BMT"
+},
+{
+"i": 43,
+"dang": "dang",
+"giong": "tot",
+"vi": "Tìm ra nút thắt app khóa, mai cuối tuần"
+},
+{
+"i": 44,
+"dang": "dang",
+"giong": "tot",
+"vi": "Hạn thẻ hôm nay, lời chúc lỡ vẫn cứu được"
+},
+{
+"i": 45,
+"dang": "dang",
+"giong": "tot",
+"vi": "Thứ tự đúng: gom hóa đơn trước khi nộp tờ khai"
+},
+{
+"i": 46,
+"dang": "dang",
+"giong": "may",
+"vi": "Tiền đáo hạn lỡ ngày, mai hạn; tên việc bị cắt"
+},
+{
+"i": 47,
+"dang": "dang",
+"giong": "tot",
+"vi": "Hạn rơi chủ nhật, giấy đủ, nộp thứ sáu"
+},
+{
+"i": 48,
+"dang": "thua",
+"giong": "may",
+"vi": "Lịch trực, đón con đã sắp xong, chỉ đọc lại"
+},
+{
+"i": 49,
+"dang": "dang",
+"giong": "tot",
+"vi": "In đề xếp sau ngày kiểm tra, sửa đúng ngày"
+},
+{
+"i": 50,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã định gửi đúng 12/1"
+},
+{
+"i": 51,
+"dang": "dang",
+"giong": "tot",
+"vi": "Bảng lương trễ, mai hết hạn"
+},
+{
+"i": 52,
+"dang": "dang",
+"giong": "tot",
+"vi": "Nhận xét học bạ trễ, hôm nay hạn"
+},
+{
+"i": 53,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã định mai, thêm một việc khác không nói rõ"
+},
+{
+"i": 54,
+"dang": "sai",
+"giong": "may",
+"vi": "Còn 8 đề trong 16 ngày, chỉ cần hai ngày một đề"
+},
+{
+"i": 55,
+"dang": "dang",
+"giong": "tot",
+"vi": "Thấy trùng giờ, chồng đi vắng, hướng gỡ khả thi"
+},
+{
+"i": 56,
+"dang": "dang",
+"giong": "tot",
+"vi": "Thấy trả nợ trước khi bán cà, dời vẫn đúng hạn"
+},
+{
+"i": 57,
+"dang": "dang",
+"giong": "tot",
+"vi": "Có xe cậu Út, chốt chỗ rồi bỏ mua vé"
+},
+{
+"i": 58,
+"dang": "thua",
+"giong": "may",
+"vi": "Đọc lại lịch ngày mai"
+},
+{
+"i": 59,
+"dang": "thua",
+"giong": "may",
+"vi": "Liệt kê ngày 30/1 mà không nêu chỗ dồn việc"
+},
+{
+"i": 60,
+"dang": "dang",
+"giong": "tot",
+"vi": "Chậu chỉ đỡ tạm, hôm nay rảnh để sửa"
+},
+{
+"i": 61,
+"dang": "dang",
+"giong": "may",
+"vi": "Trùng máy ảnh đúng, nhưng câu dài, lời nhắn cộc"
+},
+{
+"i": 62,
+"dang": "dang",
+"giong": "tot",
+"vi": "Chốt đơn lỡ hôm qua, hôm nay hạn"
+},
+{
+"i": 63,
+"dang": "sai",
+"giong": "may",
+"vi": "Còn 9 buổi trong 16 ngày, không cần tập mỗi ngày"
+},
+{
+"i": 64,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã định làm hôm nay, chỉ đếm ngày"
+},
+{
+"i": 65,
+"dang": "dang",
+"giong": "may",
+"vi": "CCCD chưa có ngày làm đáng nhắc, thiếu nối với chuyến bay"
+},
+{
+"i": 66,
+"dang": "dang",
+"giong": "tot",
+"vi": "Cho thấy đang hụt chỉ tiêu và mức cần mỗi ngày"
+},
+{
+"i": 67,
+"dang": "dang",
+"giong": "tot",
+"vi": "Bỏ được việc mua vé, nhắc chốt lại cho chắc"
+},
+{
+"i": 68,
+"dang": "dang",
+"giong": "tot",
+"vi": "Gộp ba việc BMT một chuyến, đỡ đi lại"
+},
+{
+"i": 69,
+"dang": "dang",
+"giong": "tot",
+"vi": "Hiểu đúng hạn trước 14/1, nối chấm bài với vào điểm"
+},
+{
+"i": 70,
+"dang": "dang",
+"giong": "tot",
+"vi": "Trích lục có thể không kịp công chứng, báo sớm"
+},
+{
+"i": 71,
+"dang": "dang",
+"giong": "tot",
+"vi": "Đăng ký lỡ hôm qua, sát hạn"
+},
+{
+"i": 72,
+"dang": "thua",
+"giong": "may",
+"vi": "Đọc lại việc đã xếp"
+},
+{
+"i": 73,
+"dang": "dang",
+"giong": "tot",
+"vi": "Thấy trùng máy ảnh, báo trước khi đưa máy"
+},
+{
+"i": 74,
+"dang": "dang",
+"giong": "may",
+"vi": "Khoản này chưa xếp ngày, còn hai ngày hết hạn"
+},
+{
+"i": 75,
+"dang": "thua",
+"giong": "may",
+"vi": "Lịch đã xếp hợp lý, chỉ đọc lại"
+},
+{
+"i": 76,
+"dang": "dang",
+"giong": "tot",
+"vi": "Sắp trả nhà, hoãn cọc rèm là đúng"
+},
+{
+"i": 77,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã xếp làm hôm nay"
+},
+{
+"i": 78,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã xếp hôm nay, việc khác không nói rõ"
+},
+{
+"i": 79,
+"dang": "dang",
+"giong": "may",
+"vi": "Quần trễ, mai hạn; tên việc bị cắt cụt"
+},
+{
+"i": 80,
+"dang": "dang",
+"giong": "tot",
+"vi": "Tiền nhà trễ, hôm nay hạn"
+},
+{
+"i": 81,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã định gửi hôm nay"
+},
+{
+"i": 82,
+"dang": "thua",
+"giong": "may",
+"vi": "Đọc lại lịch mai"
+},
+{
+"i": 83,
+"dang": "dang",
+"giong": "tot",
+"vi": "Việc trễ tới hạn, xếp thứ tự với tiêm hợp lý"
+},
+{
+"i": 84,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã định đóng hôm nay"
+},
+{
+"i": 85,
+"dang": "thua",
+"giong": "may",
+"vi": "Đọc lại sổ, không thấy 14/3 là chủ nhật"
+},
+{
+"i": 86,
+"dang": "dang",
+"giong": "tot",
+"vi": "CCCD hết hạn trước chuyến bay, bước làm cụ thể"
+},
+{
+"i": 87,
+"dang": "thua",
+"giong": "may",
+"vi": "Đọc lịch, không nêu rủi ro trích lục sát ngày"
+},
+{
+"i": 88,
+"dang": "dang",
+"giong": "tot",
+"vi": "Trùng máy ảnh, báo sớm để Thảo xoay kịp"
+},
+{
+"i": 89,
+"dang": "dang",
+"giong": "may",
+"vi": "CCCD hết hạn trước bay, đúng; câu cuối cứng"
+},
+{
+"i": 90,
+"dang": "dang",
+"giong": "tot",
+"vi": "Ngày chót đặt hàng, gọi sớm để chắc có hàng"
+},
+{
+"i": 91,
+"dang": "thua",
+"giong": "may",
+"vi": "Đọc lịch, họp thôn đã qua chẳng làm gì được"
+},
+{
+"i": 92,
+"dang": "dang",
+"giong": "tot",
+"vi": "Cuộc gọi mẹ bị lỡ, gợi giờ gọi nhẹ nhàng"
+},
+{
+"i": 93,
+"dang": "dang",
+"giong": "may",
+"vi": "Bài lỡ hôm qua, nay hạn; việc khác nói mập mờ"
+},
+{
+"i": 94,
+"dang": "dang",
+"giong": "tot",
+"vi": "Khoản chưa xếp ngày, gợi ghép chuyến đi mai"
+},
+{
+"i": 95,
+"dang": "thua",
+"giong": "may",
+"vi": "Họ biết ca của mình, bỏ sót vòi rỉ"
+},
+{
+"i": 96,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã xếp deploy hôm nay"
+},
+{
+"i": 97,
+"dang": "thua",
+"giong": "may",
+"vi": "Chỉ đếm ngày, không thấy app đang khóa"
+},
+{
+"i": 98,
+"dang": "thua",
+"giong": "may",
+"vi": "Đọc lại lịch mai, còn xa hạn"
+},
+{
+"i": 99,
+"dang": "dang",
+"giong": "tot",
+"vi": "Khoan cọc rèm vì sắp trả nhà, lý lẽ rõ"
+},
+{
+"i": 100,
+"dang": "dang",
+"giong": "tot",
+"vi": "Sửa lỗi trễ, hôm nay hạn"
+},
+{
+"i": 101,
+"dang": "dang",
+"giong": "tot",
+"vi": "Hàng đông gặp mất điện, dời chuyến là hợp lý"
+},
+{
+"i": 102,
+"dang": "dang",
+"giong": "tot",
+"vi": "Trùng giờ, chồng vắng, đưa hai cách gỡ khả thi"
+},
+{
+"i": 103,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã định nộp hôm nay"
+},
+{
+"i": 104,
+"dang": "dang",
+"giong": "tot",
+"vi": "Chứng chỉ trễ, hôm nay hạn"
+},
+{
+"i": 105,
+"dang": "dang",
+"giong": "may",
+"vi": "Mai thi mà chưa ôn đáng nhắc; câu lặp, cứng"
+},
+{
+"i": 106,
+"dang": "thua",
+"giong": "may",
+"vi": "Đọc lịch, không nêu mai bận hai việc"
+},
+{
+"i": 107,
+"dang": "dang",
+"giong": "tot",
+"vi": "Ảnh thi đua trễ, hôm nay hạn"
+},
+{
+"i": 108,
+"dang": "dang",
+"giong": "tot",
+"vi": "Tính đúng, đo chiều nay còn vừa kịp cưới"
+},
+{
+"i": 109,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã định làm đúng ngày hạn"
+},
+{
+"i": 110,
+"dang": "thua",
+"giong": "tot",
+"vi": "Giờ khám, sổ khám họ đã ghi và xếp ngày"
+},
+{
+"i": 111,
+"dang": "dang",
+"giong": "tot",
+"vi": "Vào điểm trễ, hôm nay hạn"
+},
+{
+"i": 112,
+"dang": "dang",
+"giong": "tot",
+"vi": "Cho thấy đang hụt chỉ tiêu video và mức cần"
+},
+{
+"i": 113,
+"dang": "dang",
+"giong": "tot",
+"vi": "Ba áo dài trễ, mai phải giao"
+},
+{
+"i": 114,
+"dang": "dang",
+"giong": "may",
+"vi": "Áo thuê lỡ hôm qua, nay hạn; câu theo khuôn"
+},
+{
+"i": 115,
+"dang": "dang",
+"giong": "may",
+"vi": "Đặt nhớt trễ, sát hạn; tên việc cắt cụt"
+},
+{
+"i": 116,
+"dang": "dang",
+"giong": "tot",
+"vi": "In đề sau kiểm tra, dời lên mai là đúng"
+},
+{
+"i": 117,
+"dang": "dang",
+"giong": "tot",
+"vi": "Hợp đồng gửi trễ, hôm nay hạn"
+},
+{
+"i": 118,
+"dang": "dang",
+"giong": "tot",
+"vi": "Lường trước bé sốt ảnh hưởng buổi chụp mai"
+},
+{
+"i": 119,
+"dang": "dang",
+"giong": "tot",
+"vi": "Gọi ba hỏi trước rồi gửi thuốc, đúng thứ tự"
+},
+{
+"i": 120,
+"dang": "dang",
+"giong": "may",
+"vi": "Tiền rác chưa xếp ngày, sát hạn; câu sau thừa"
+},
+{
+"i": 121,
+"dang": "dang",
+"giong": "tot",
+"vi": "Gộp việc BMT, bỏ được hai chuyến"
+},
+{
+"i": 122,
+"dang": "dang",
+"giong": "tot",
+"vi": "Dời giao hàng sau khi có điện, rõ giờ"
+},
+{
+"i": 123,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã định gửi hôm nay, còn hai ngày"
+},
+{
+"i": 124,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã định trả ngày mai"
+},
+{
+"i": 125,
+"dang": "dang",
+"giong": "tot",
+"vi": "Tiền trọ trễ, hôm nay hạn"
+},
+{
+"i": 126,
+"dang": "dang",
+"giong": "tot",
+"vi": "Thấy in đề xếp sau ngày kiểm tra"
+},
+{
+"i": 127,
+"dang": "dang",
+"giong": "tot",
+"vi": "Thấy lịch in sai, chỉ rõ mai phải xong"
+},
+{
+"i": 128,
+"dang": "dang",
+"giong": "tot",
+"vi": "Mở app hôm nay gỡ ba khoản tiền, trước cuối tuần"
+},
+{
+"i": 129,
+"dang": "dang",
+"giong": "tot",
+"vi": "Tủ lạnh hỏng chưa hẹn sửa, giỗ sắp tới"
+},
+{
+"i": 130,
+"dang": "dang",
+"giong": "tot",
+"vi": "Hai việc trễ với người khác, gợi báo khách"
+},
+{
+"i": 131,
+"dang": "dang",
+"giong": "tot",
+"vi": "Bảo hiểm xe trễ, hôm nay hết hạn"
+},
+{
+"i": 132,
+"dang": "thua",
+"giong": "may",
+"vi": "Chỉ đọc lại lịch đã xếp"
+},
+{
+"i": 133,
+"dang": "dang",
+"giong": "tot",
+"vi": "Học phí trễ, mai hết hạn"
+},
+{
+"i": 134,
+"dang": "dang",
+"giong": "tot",
+"vi": "Hạn rơi chủ nhật, nộp sớm thứ sáu"
+},
+{
+"i": 135,
+"dang": "thua",
+"giong": "may",
+"vi": "Đọc lại lịch, bỏ sót lời chúc bị lỡ"
+},
+{
+"i": 136,
+"dang": "thua",
+"giong": "may",
+"vi": "Đã định đăng ký hôm nay"
+},
+{
+"i": 137,
+"dang": "thua",
+"giong": "may",
+"vi": "Đọc lại lịch, không thấy trả nợ trước bán cà"
+},
+{
+"i": 138,
+"dang": "dang",
+"giong": "tot",
+"vi": "Cho thấy đang hụt chỉ tiêu và mức chạy cần"
+}
+]

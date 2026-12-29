@@ -2,7 +2,7 @@
 // Chỉ hai con mắt, vì chỉ hai điều máy biết chắc mà không cần hiểu nghĩa câu chữ. Mười luật khác đã bị bỏ, xem ban-3/README.md.
 import {current,daysBetween,modeOf,pausedAt,progressOf,recurring,shiftDay,today} from '../nen/game/tasks.js';
 import {itemOf,plannedDay} from '../nen/game/dong-ngay.js';
-import {Hoa,donVi,ngayGoi,so,ten} from './loi-noi.js';
+import {Hoa,donVi,goi,ngayGoi,so,ten} from './loi-noi.js';
 
 export const TUAN=3;
 const dm=x=>Number(x.slice(8))+'/'+Number(x.slice(5,7));
@@ -16,7 +16,7 @@ function lo(s,d,r,ngay){
   return l.map(t=>{
     const lam=plannedDay(s,t,ngay),qua=daysBetween(lam,ngay),khi=qua===1?'hôm qua':qua<7?ngayGoi(shiftDay(lam,7),d).replace(' tuần sau','')+' vừa rồi':dm(lam);
     return {mat:'lo',id:t.id,khoa:'lo:'+t.id+':'+t.due,gia:t.due===ngay?2:1.5,
-      cau:ten(t.title)+' định làm '+khi+', vẫn chưa xong. '+(t.due===ngay?'Hôm nay là hạn.':'Mai là hạn rồi.'),
+      cau:goi(t.title)+' định làm '+khi+', vẫn chưa xong. '+(t.due===ngay?'Hôm nay là hạn.':'Mai là hạn rồi.'),
       nut:[{nhan:'Làm hôm nay',lenh:{type:'dayMove',moves:[{id:t.id,to:ngay}]}}]};
   });
 }
@@ -35,17 +35,20 @@ export function daCua(s,t,d){
   // Mười ngày gần đây nói đúng hơn cả quãng dài khi đà đang đổi.
   return {nhat:Math.max(...ds.map(x=>theo[x])),dai,cua,moiNgay:ds.filter(x=>daysBetween(x,moc)<cua).reduce((n,x)=>n+theo[x],0)/cua};
 }
+// Nói đúng độ lớn: tám đề trong mười sáu ngày không phải là "mỗi ngày một đề".
+const moiNgay=(x,dv)=>x>=5||Number.isInteger(x)?donVi(Math.ceil(x),dv):(x%1>.5?'gần '+donVi(Math.ceil(x),dv):x<1?'chưa tới '+donVi(1,dv):'hơn '+donVi(Math.floor(x),dv));
+const canMoi=(x,con,dv)=>con>=7&&x<5?'mỗi tuần chừng '+donVi(Math.ceil(x*7),dv):'mỗi ngày '+moiNgay(x,dv);
 function nhip(s,d,r,ngay){
   const ra=[];
   for(const t of s.tasks){
     if(!t.due||recurring(t)||!['count','minutes','percent'].includes(modeOf(t))||pausedAt(t,ngay)||current(s,t,d))continue;
     const con=daysBetween(ngay,t.due),da=progressOf(s,t,d),thieu=t.target-da,n=con>=2&&con<=30&&thieu>0?daCua(s,t,d):null;
     if(!n||r.noi.some(x=>x.khoa==='nhip:'+t.id+':2'||x.khoa==='nhip:'+t.id+':1'&&daysBetween(x.day,ngay)<7))continue;
-    const dv=modeOf(t)==='minutes'?'phút':modeOf(t)==='percent'?'%':t.unit||'phần',moi=Math.ceil(thieu/con),nut=[{nhan:'Đổi hạn',sua:t.id}];
+    const dv=modeOf(t)==='minutes'?'phút':modeOf(t)==='percent'?'%':t.unit||'phần',moi=thieu/con,nut=[{nhan:'Đổi hạn',sua:t.id}];
     if(moi>n.nhat)ra.push({mat:'nhip',id:t.id,khoa:'nhip:'+t.id+':2',gia:1,nut,
-      cau:ten(t.title)+' còn '+donVi(thieu,dv)+' trong '+so(con)+' ngày, tức mỗi ngày '+donVi(moi,dv)+'. Buổi nhiều nhất gần đây là '+donVi(n.nhat,dv)+'.'});
+      cau:ten(t.title)+' còn '+donVi(thieu,dv)+' trong '+so(con)+' ngày, tức mỗi ngày '+moiNgay(moi,dv)+'. Buổi nhiều nhất gần đây là '+donVi(n.nhat,dv)+'.'});
     else if(n.dai>=7&&thieu>n.moiNgay*con*1.6)ra.push({mat:'nhip',id:t.id,khoa:'nhip:'+t.id+':1',gia:.8,nut,
-      cau:ten(t.title)+' đang được '+da+' trên '+donVi(t.target,dv)+'. '+(n.moiNgay?'Cứ đà '+so(n.cua)+' ngày qua thì tới '+dm(t.due)+' được chừng '+Math.round(da+n.moiNgay*con)+'.':Hoa(so(n.cua))+' ngày qua chưa ghi thêm.')+' Muốn đủ thì mỗi ngày '+donVi(moi,dv)+'.'});
+      cau:ten(t.title)+' đang được '+da+' trên '+donVi(t.target,dv)+'. '+(n.moiNgay?'Cứ đà '+so(n.cua)+' ngày qua thì tới '+dm(t.due)+' được chừng '+Math.round(da+n.moiNgay*con)+'.':Hoa(so(n.cua))+' ngày qua chưa ghi thêm.')+' Muốn đủ thì '+canMoi(moi,con,dv)+'.'});
   }
   return ra;
 }

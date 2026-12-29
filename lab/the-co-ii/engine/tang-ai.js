@@ -15,15 +15,19 @@ export function trichSo(s,r,d){
     return [{id:t.id,dong:dong+', đã được '+progressOf(s,t,d)+' trên '+t.target+' '+(t.unit||'')+(ghi?' ('+ghi+')':''),ghi:t.created||'',lam:'',han:t.due||'',xong:'',mo:true}];
   });
 }
+// Hai lời mời, chọn theo sức mô hình. Đo mù trên bộ K–L: mô hình mạnh nói được nhiều câu đáng hơn hẳn khi để tự nhiên;
+// mô hình nhỏ thì ngược lại, không có ba câu tự hỏi là nói bừa (đúng 25–30%), có thì đúng 8/8.
 // dong: [{dong,ghi,lam,han,xong,mo}]
-export const loiMoiAI=(dong,ngay,gio)=>`Bạn đọc cuốn sổ việc của một người vào lúc ${gio} ${THU[thuCua(ngay)]} ${n(ngay)}. Hãy lặng lẽ xét theo thứ tự:
+export const loiMoiAI=(dong,ngay,gio,{nho=false}={})=>(nho?moiNho:moiManh)(gio+' '+THU[thuCua(ngay)]+' '+n(ngay))+`
+Trả về đúng một JSON: {"cau":"…","viec":[số thứ tự các dòng liên quan]} hoặc null.
+`+dong.map((x,i)=>i+'. '+x.dong+' [ghi '+(x.ghi?n(x.ghi):'?')+(x.xong?'; đã xong '+n(x.xong):(x.lam?'; định làm '+n(x.lam):'; chưa định ngày')+(x.han?'; hạn '+n(x.han):''))+']').join('\n');
+const moiManh=luc=>`Bạn là trợ lý đọc cuốn sổ việc của một người vào lúc ${luc}. Nếu có điều gì hữu ích để nói với họ ngay lúc này thì nói, không thì trả null. Tối đa hai câu ngắn, tiếng Việt tự nhiên.`;
+const moiNho=luc=>`Bạn đọc cuốn sổ việc của một người vào lúc ${luc}. Hãy lặng lẽ xét theo thứ tự:
 1. Cứ để y như sổ đang ghi thì vài ngày tới chuyện gì hỏng, hụt hay uổng công? Tìm chỗ hai dòng chưa gặp nhau: hai việc không thể cùng lúc, việc chuẩn bị nằm sau điều nó chuẩn bị cho, thời gian chờ dài hơn thời gian còn lại, một dòng đã làm dòng khác thành thừa, cùng một chuyện ghi đi ghi lại mà ngày càng nặng.
 2. Có một khoảng nào sắp khép lại, để qua thì sửa khó hơn hẳn hoặc không sửa được nữa không?
 3. Việc nhỏ nhất làm được ngay bây giờ mà đổi được điều đó là gì? Có khi là nhắn một câu, có khi là bỏ bớt một việc.
 Chỉ nói khi cả ba câu đều có đáp án chắc, dựa vào chính những dòng trong sổ, và người ấy có thể chưa thấy. Thiếu một câu thì trả null. Phần lớn cuốn sổ đáng nhận null. Đừng nhắc việc chỉ vì sắp tới hạn, đừng nhắc lại điều họ đã xếp ổn, đừng đoán điều sổ không ghi.
-Cách nói: tối đa hai câu ngắn, tiếng Việt đời thường, điềm tĩnh. Câu đầu nối những điều sổ đang ghi, câu sau chỉ đúng một việc nhỏ ấy. Không khuyên chung chung, không khen, không giục, không đoán bệnh hay tâm trạng, không gọi họ là anh, chị hay em, không dùng con số nào ngoài sổ.
-Trả về đúng một JSON: {"cau":"…","viec":[số thứ tự các dòng liên quan]} hoặc null.
-`+dong.map((x,i)=>i+'. '+x.dong+' [ghi '+(x.ghi?n(x.ghi):'?')+(x.xong?'; đã xong '+n(x.xong):(x.lam?'; định làm '+n(x.lam):'; chưa định ngày')+(x.han?'; hạn '+n(x.han):''))+']').join('\n');
+Cách nói: tối đa hai câu ngắn, tiếng Việt đời thường, điềm tĩnh. Câu đầu nối những điều sổ đang ghi, câu sau chỉ đúng một việc nhỏ ấy. Không khuyên chung chung, không khen, không giục, không đoán bệnh hay tâm trạng, không gọi họ là anh, chị hay em, không dùng con số nào ngoài sổ.`;
 const CAM=/chắc chắn sẽ|bạn luôn|lười|trì hoãn|chuyên gia|nghiên cứu|\d+ ?%/iu;
 // Máy không hiểu câu ấy đúng hay sai về nghĩa. Nó chỉ bắt được những lỗi kiểm được: ngày, thứ, con số, dòng không có thật, lời cấm.
 export function soatAI(dap,dong,ngay){

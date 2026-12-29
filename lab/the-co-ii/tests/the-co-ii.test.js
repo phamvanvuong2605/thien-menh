@@ -29,7 +29,12 @@ test('Đà: phần còn lại vượt cả buổi nhiều nhất từng ghi',()=
 });
 test('Đà: cứ thế này thì tới hạn được bao nhiêu, tính theo mười ngày gần đây',()=>{
   const k=muc(100,'2027-01-31',['04',5],['06',5],['08',5],['10',5],['12',5]);k.d=D('2027-01-14');
-  assert.equal(noi(k).cau,'“Chấm bài” đang được 25 trên 100 bài. Cứ đà mười ngày qua thì tới 31/1 được chừng 68. Muốn đủ thì mỗi ngày 5 bài.');
+  assert.equal(noi(k).cau,'“Chấm bài” đang được 25 trên 100 bài. Cứ đà mười ngày qua thì tới 31/1 được chừng 68. Muốn đủ thì mỗi tuần chừng 31 bài.');
+});
+test('Đà: không làm tròn thành việc nặng hơn thật',()=>{
+  // Lỗi thật do hai giám khảo mù bắt được: tám đề trong mười sáu ngày từng bị nói là "mỗi ngày 1 đề".
+  const k=muc(12,'2027-01-31',['04',2],['06',1],['09',1]);k.d=D('2027-01-16');assert.match(noi(k).cau,/mỗi tuần chừng 4 bài/);
+  const h=muc(9,'2027-01-15',['04',1],['06',1],['08',1]);h.d=D('2027-01-11');assert.match(noi(h).cau,/còn 6 bài trong bốn ngày, tức mỗi ngày hơn 1 bài/);
 });
 test('Đà: im khi đủ đà, khi mới vài ngày, và khi mới ghi dưới ba buổi',()=>{
   const im=(k,day)=>{k.d=D(day);assert.equal(noi(k),null);};

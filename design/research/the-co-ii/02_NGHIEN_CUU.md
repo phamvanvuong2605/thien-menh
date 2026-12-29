@@ -32,10 +32,10 @@ Vì vậy cái nhỏ không nằm ở sự vật. Nó nằm ở **chỗ hai đi�
 | Luật nối được hai dòng | Claude, bản 2 và 3 | **Bỏ** | 3/15 cảnh nên nói; 4/14 câu đáng nói |
 | Lúc buông buổi tối và lần dời thứ ba là lúc nên lên tiếng | Claude, bản 3 | **Bỏ** | 0/7 câu đáng nói. Người ta vừa quyết định xong, chen vào là thừa |
 | Nhắc hạn là tối thiểu hữu ích | Lẽ thường | **Sai trên bộ này** | 0 đến 1 trên 18 câu đáng nói. Người đã xếp ngày thì đã biết |
-| Sát hạn *và* đã lỡ ngày tự định thì đáng nói | Rút từ câu AI nói | Xem [kết quả](05_KET_QUA.md) | |
-| Nói kết cục nếu cứ đà này thì đáng nói | Bản 3, 4 | Xem [kết quả](05_KET_QUA.md) | |
-| AI đọc cả sổ thì nối được | Đối chứng | Xem [kết quả](05_KET_QUA.md) | |
-| Cách nhìn Thế Cơ làm AI đọc tốt hơn | Vòng II | Xem [kết quả](05_KET_QUA.md) | |
+| Sát hạn *và* đã lỡ ngày tự định thì đáng nói | Rút từ câu AI nói | 21/21 theo cả hai giám khảo AI. [Số liệu](05_KET_QUA.md) | **Ủng hộ**, chưa thử trên người |
+| Nói kết cục nếu cứ đà này thì đáng nói | Bản 3, 4 | Bản 3: 3–4/4. Bản 4: 3/5. [Số liệu](05_KET_QUA.md) | **Ủng hộ yếu**, ít câu |
+| AI đọc cả sổ thì nối được | Đối chứng | AI lớn trúng 11/12 cảnh, lỡ lời 0/12. [Số liệu](05_KET_QUA.md) | **Ủng hộ với mô hình mạnh** |
+| Cách nhìn Thế Cơ làm AI đọc tốt hơn | Vòng II | AI nhỏ: đáng nói từ 25–30% lên 8/8. AI lớn: phần hơn từ 24–30 xuống 11. [Số liệu](05_KET_QUA.md) | **Bác bỏ với mô hình mạnh, ủng hộ với mô hình nhỏ** |
 | Một câu đúng lúc làm người thật sống tốt hơn | Cả công trình | **Chưa biết** | Chưa thử trên người. Nhắc nhở nói chung ngoài đời có tác dụng nhỏ, có thể gần bằng 0 |
 
 ## Điều không được tuyên bố
