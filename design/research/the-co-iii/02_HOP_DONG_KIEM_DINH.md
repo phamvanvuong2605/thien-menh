@@ -39,3 +39,49 @@ Con số so với ngưỡng là **trung vị theo họ mô hình** (các bản g
 **Phép kiểm độ bền.** Chạy lại với cách cập nhật khác (từng yếu tố lần lượt theo một thứ tự ngẫu nhiên cố định, thay vì cùng lúc). Giả thuyết nào đổi phán quyết giữa hai cách thì ghi là *không vững*.
 
 **Nếu Đ4 và Đ5 cùng trượt**, Kiến Cơ chỉ còn là một lời khuyên hay, và vòng này không dựng gì trên nó.
+
+---
+
+## Kết quả lượt một
+
+Chạy 29/12/2026, hạt 7. Thực ra có **74** mô hình, gộp thành 52 họ. Cột hai là phép kiểm độ bền. Số đầy đủ: `lab/the-co-iii/do-luong/ket-qua.json`.
+
+| Mã | Cùng lúc | Lần lượt | Phán quyết |
+|---|---|---|---|
+| Đ1 đòn bẩy trong mọi chạm | 0% (trung bình 2%) | 0,7% (trung bình 2,1%) | **Đứng.** Hơn nửa số họ gần như không có đòn bẩy nào |
+| Đ2 bấm lúc nào cũng được | 5% | 18% | **Đứng** |
+| Đ3 nối nhiều nhất so với tốt nhất | 41% | 17% | **Đứng**, nhưng vẫn hơn chọn bừa (13% và 9%) |
+| Đ4 tới được nhờ dọn đường | 35% | 25% | **Đứng.** Song 83–94% trong đó làm hai chạm *cùng lúc* cũng được: phần lớn là chuyện "cần hai điều kiện", ít khi là chuyện thứ tự |
+| Đ5 dọn đường khi chưa biết đích, luật sai 10% | +0,0 điểm | +0,0 điểm | **Trượt.** Luật *đúng* thì +7,4 và +2,3. Dọn bừa: +0,0 |
+| Đ6 bấm ngay thì trượt | 27% | 29% | **Đứng** |
+| N1 quan sát suông | 70% | 45% | **Không vững** |
+| N2 chen thử, hơn bao nhiêu | +11 | +6 | **Trượt** ngưỡng 15 |
+| K1 cách đoán đơn giản tốt nhất | 94% | 99% | **Bác bỏ.** So hai nhánh chỉ ba nhịp là đủ biết việc nào đã đổi kết cục. Đoán "việc cuối cùng" thì chỉ trúng 23–26%, bằng đoán bừa |
+
+**Đọc ra điều gì.** Đ4 đứng mà Đ5 trượt: có những khả năng chỉ hiện ra khi đã dọn đường, nhưng muốn dọn đúng khi chưa biết đích thì phải *hiểu luật*. Hiểu sai một phần mười là lợi ích mất gần hết. Vậy nút thắt của Kiến Cơ không phải là siêng chuẩn bị, mà là hiểu đúng.
+
+---
+
+## Lượt hai, khóa trước khi chạy
+
+Câu hỏi: hiểu sai thì mất bao nhiêu năng lực, và lấy lại bằng cách nào? Đây là phép thử cho "tri thức chuyển thành năng lực": không chấm điều đã học, chấm việc *làm được* nhờ điều đã học.
+
+**Việc phải làm:** mỗi nhịp nhìn trạng thái thật; được chạm **một lần duy nhất**; phải đưa hệ tới một kết cục cho trước. Người chọn chỉ có bộ luật của mình. Chỉ tính những cặp mà thật sự có đòn bẩy. Đối chứng: chạm bừa.
+
+**Học lại**, bốn trăm nhịp quan sát, biết ai dính với ai nhưng hiểu sai *dính ra sao*:
+- *Nhìn*: để hệ tự chạy, 8 lần xuất phát, mỗi lần 50 nhịp.
+- *Thử*: như trên, mỗi nhịp chạm bừa một yếu tố.
+- *Thử có chọn*: mỗi nhịp chạm vào chỗ làm lộ ra nhiều điều chưa từng thấy nhất.
+
+Con số là **trung bình theo họ**, vì trung vị của nhiều đại lượng ở lượt một bằng không.
+
+| Mã | Đứng nếu |
+|---|---|
+| **T1** | Luật sai 10% làm mất ít nhất nửa phần hơn so với chạm bừa |
+| **T2** | *Thử* lấy lại ít nhất nửa phần đã mất |
+| **T3** | *Thử* hơn *Nhìn* ít nhất 10 điểm |
+| **T4** | *Thử có chọn* hơn *Thử* ít nhất 5 điểm |
+| **T5** | Học bằng *Thử có chọn* xong, dọn đường khi chưa biết đích lấy lại ít nhất nửa phần lợi của luật đúng |
+| **T6** | Đ1, Đ2, Đ3, Đ4, Đ6 giữ nguyên phán quyết trên những mô hình chưa dùng (kho PyBoolNet, bỏ mọi mô hình trùng với bộ đầu) |
+
+Ngoài ra dò liều: luật sai 1%, 3%, 10%, 30%. Phần này chỉ để mô tả, không có ngưỡng.
