@@ -38,6 +38,8 @@ import {lampCount,lampsShown,litOn,slotOf} from '../game/tu-hanh.js';
 import {CHAPTERS} from '../game/tu-hanh.js';
 import {clockLabel} from '../game/doc-viec.js';
 import {checkGuard,daySnapshot,itemOf,planDay,plannedDay,shelves} from '../game/dong-ngay.js';
+import {board} from '../game/khai-nguyen.js';
+import {bigForm,bigUI,formOps,shouldAsk} from './khai-nguyen.js';
 import {LONG_RUN,altIndexes,runLength,dayBook,dayProgress,dayUI,draftMarkup,editForm,editPreview,hudDay,runningClock} from './dong-ngay.js';
 import {inWorldPanel,panelMarkup,placeMarkup} from './world/panels.js';
 
@@ -278,6 +280,24 @@ async function moveTasks(moves,relief=false){
   const ids=moves.map(m=>m.id),back=moveBack(ids);
   return dispatch({type:'dayMove',moves,relief,guard:guardFor(state,ids)},null,undefined,r=>({message:r.message,action:{...back,guard:guardFor(r.state,ids)}}));
 }
+async function startTask(id,origin){
+  if(dialog.open)dialog.close();
+  if(!await takeClock())return navigate('focus');
+  if(state.timer?.linked&&sleptThrough(state.timer)){
+    if(state.timer.status!=='review')await dispatch({type:'focusEnd',id:state.timer.id});
+    return navigate('focus');
+  }
+  return dispatch({type:'dayStart',id},null,origin);
+}
+// Việc lớn: mọi thay đổi đi qua một cửa, ghi xong là mời hoàn tác, và nói hệ quả bằng một câu.
+async function changeBig(ops,way=false){
+  return dispatch({type:'knDo',ops:[].concat(ops),...(way?{way:true}:{})},null,undefined,r=>r.message?{message:r.message,action:{type:'knUndo',back:r.back,expect:r.expect}}:null);
+}
+const spentOn=id=>board(state,new Date())?.byId.get(id)?.spent??0;
+function askAfter(id,before){
+  bigUI.ask=shouldAsk(board(state,new Date()),id,before)?id:'';
+  if(bigUI.ask)render();
+}
 function updateClock() {
   for(const el of document.querySelectorAll('[data-day-clock]'))if(state.timer)el.textContent=runningClock(state);
   const clock=document.querySelector('#clock');
@@ -310,7 +330,7 @@ async function dispatch(action,next,origin,undo) {
     else if(['dayDone','dayStop'].includes(action.type))dayUI.breath=result.worked>=25;
     if(['focusPause','focusResume'].includes(action.type))dayUI.since=state.timer?.elapsed??0;
     else if(!state.timer||action.type==='dayStart'||action.type==='focusStart')dayUI.since=0;
-    if(undo||/^day|^(complete|edit|delete|undo|skip|add)$/.test(action.type)){const back=undo?.(result);dayUI.undo=back?{...back,at:Date.now()}:null;}
+    if(undo||/^day|^kn|^(complete|edit|delete|undo|skip|add)$/.test(action.type)){const back=undo?.(result);dayUI.undo=back?{...back,at:Date.now()}:null;}
     const breakthrough=['realmBreakthrough','realmAdvance'].includes(action.type)&&!!result.message;
     if(breakthrough){
       if(dialog.open)dialog.close();
@@ -1019,6 +1039,29 @@ document.addEventListener('click',async event=>{
       const to=button.dataset.to;
       return moveTasks([{id,to:to==='today'?today():to==='tomorrow'?shiftDay(today(),1):to}]);
     }
+    case 'kn-open':
+      if(dialog.open)dialog.close();
+      journeyTab='lon';
+      if(worldDialog.open||screen==='tasks')return switchJourney('lon');
+      return navigate('tasks');
+    case 'kn-do': if(button.dataset.done)bigUI.ask='';return changeBig(JSON.parse(button.dataset.ops));
+    case 'kn-way': return changeBig(JSON.parse(button.dataset.ops),true);
+    case 'kn-ask-no': bigUI.ask='';return worldDialog.open?drawWorldPanel():render();
+    case 'kn-form': {
+      modal(bigForm(state,button.dataset.kind,id,button.dataset.day));
+      return dialog.querySelector('input:checked,input,textarea,select')?.focus({preventScroll:true});
+    }
+    case 'kn-outline': {const field=dialog.querySelector('textarea');field.value=button.dataset.text;button.remove();return field.focus();}
+    case 'kn-eg': {const field=(worldDialog.open?worldDialog:main).querySelector('[data-day-line]');field.value=button.dataset.text;drawDraft(field);return field.focus();}
+    case 'kn-did': {
+      const row=board(state,new Date())?.byId.get(id),m=row?Math.max(5,Math.round((row.share-row.did)/5)*5):0;
+      if(!row)return;
+      if(state.timer?.linked?.id===id)return document.querySelector('[data-action="dayStop"][data-id="'+CSS.escape(id)+'"]')?.click();
+      if(await changeBig({op:'log',id,m}))askAfter(id,row.spent);
+      return;
+    }
+    case 'kn-later': return await changeBig({op:'calm',id,reset:true})&&moveTasks([{id,to:''}]);
+    case 'kn-try': return await changeBig({op:'calm',id})&&startTask(id,origin);
     case 'day-rest': return dispatch({type:'rest',minutes:5});
     case 'day-held-done':
       for(const t of shelves(state).left.filter(t=>itemOf(state,t.id)?.at!=null&&modeOf(t)==='check'))if(!await dispatch({type:'dayDone',id:t.id}))return;
@@ -1034,14 +1077,7 @@ document.addEventListener('click',async event=>{
     case 'day-steps':
       if(worldDialog.open||screen==='tasks'){dayUI.shelves.all=true;return switchJourney('today');}
       return navigate('tasks');
-    case 'dayStart':
-      if(dialog.open)dialog.close();
-      if(!await takeClock())return navigate('focus');
-      if(state.timer?.linked&&sleptThrough(state.timer)){
-        if(state.timer.status!=='review')await dispatch({type:'focusEnd',id:state.timer.id});
-        return navigate('focus');
-      }
-      return dispatch({type:action,id},null,origin);
+    case 'dayStart': return startTask(id,origin);
     case 'dayStop':
     case 'dayDone': {
       // Phiên có khoảng máy ngủ thì để người chơi tự xác nhận số phút trước.
@@ -1051,7 +1087,9 @@ document.addEventListener('click',async event=>{
         if(t.status!=='review')await dispatch({type:'focusEnd',id:t.id});
         return navigate('focus');
       }
-      return dispatch({type:action,id,guard:guardFor(state,[id])},null,origin);
+      const large=action==='dayStop'&&task?.lon,before=large?spentOn(id)-Math.floor((t?.linked?.id===id?t.elapsed:0)/60000):0;
+      if(await dispatch({type:action,id,guard:guardFor(state,[id])},null,origin)&&large)askAfter(id,before);
+      return;
     }
     case 'story': return openStory();
     case 'story-index': modal(storyIndex(state));dialog.classList.add('reading');return dialog.querySelector('#story-title')?.focus({preventScroll:true});
@@ -1160,6 +1198,10 @@ document.addEventListener('change',event=>{
     sound(true);
   }
   if(event.target.hasAttribute('data-day-rest')){void dispatch({type:'dayRest',rest:event.target.value?event.target.value.split(',').map(Number):false});return;}
+  if(event.target.hasAttribute('data-kn-step')){void changeBig({op:'step',id:event.target.dataset.id,i:Number(event.target.dataset.knStep)});return;}
+  if(event.target.hasAttribute('data-kn-quota')){const v=new FormData(event.target.form);void changeBig({op:'quota',quota:['weekday','weekend'].map(k=>v.get(k)===''?null:Number(v.get(k)))}).then(ok=>{if(!ok)render();});return;}
+  // Chọn cỡ có sẵn thì bỏ số gõ tay, và ngược lại: luôn chỉ có một câu trả lời.
+  if(event.target.type==='radio'&&event.target.closest('[data-form="kn"]')){const typed=event.target.form.elements.hours;if(typed)typed.value='';}
   if(event.target.hasAttribute('data-day-end')){void dispatch({type:'dayClose',end:Number(event.target.value)});return;}
   if(event.target.name==='task'&&event.target.closest('[data-form="focus"]'))updateClock();
   if(event.target.hasAttribute('data-journey-filter')){
@@ -1180,6 +1222,7 @@ function updatePresets(input){
 document.addEventListener('input',event=>{
   if(event.target.id==='focus-minutes'){updateClock();updatePresets(event.target);}
   if(event.target.matches('[data-day-line]'))drawDraft(event.target);
+  if(event.target.name==='hours')for(const x of event.target.form.querySelectorAll('input[type=radio]'))x.checked=false;
 });
 // Enter ghi ngay, Shift+Enter xuống dòng. Bộ gõ đang ghép chữ thì Enter thuộc về bộ gõ.
 document.addEventListener('keydown',event=>{
@@ -1216,6 +1259,19 @@ document.addEventListener('submit',async event=>{
         if(wide)(worldDialog.open?worldDialog:main).querySelector('#day-lines')?.focus({preventScroll:true});
         else main.querySelector('#quick-title')?.focus({preventScroll:true});
       }else dayUI.text=text;
+      return;
+    }
+    if(type==='kn'){
+      const kind=form.dataset.kind;
+      let ops;
+      try{ops=formOps(kind,id,values,form.dataset.day);}
+      catch(error){dialog.querySelector('[data-error]').textContent=errorMessage(error);return;}
+      if(kind==='left')bigUI.ask='';
+      const before=id?spentOn(id):0;
+      if(!await changeBig(ops))return;
+      dialog.close();
+      if(kind==='log')askAfter(id,before);
+      if(kind==='first')await startTask(id);
       return;
     }
     if(type==='day-edit'){

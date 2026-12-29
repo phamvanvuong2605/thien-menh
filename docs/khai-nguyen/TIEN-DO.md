@@ -5,8 +5,8 @@ Nhánh `claude/exciting-dirac-3lv8gl`, nền `0b02dea` (`integration/02-3`). Kh�
 | Giai đoạn | Nội dung | Trạng thái |
 |---|---|---|
 | 1 | Lõi: rải nhiều ngày, đọc câu, mô hình, lối gỡ, hoàn tác, bài kiểm | Xong |
-| 2 | Giao diện trong sổ và Dòng ngày | Đang làm |
-| 3 | Mô phỏng đối chứng, kịch bản trình duyệt | Chưa |
+| 2 | Giao diện trong sổ và Dòng ngày, kịch bản trình duyệt | Xong |
+| 3 | Mô phỏng đối chứng | Đang làm |
 | 4 | Phản biện, thử gộp với PR #71, hồ sơ, hướng dẫn | Chưa |
 
 ## Quyết định đã chốt

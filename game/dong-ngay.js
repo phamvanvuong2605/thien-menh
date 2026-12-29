@@ -300,7 +300,7 @@ export function planDay(s,d=new Date(),day=today(d),big=board(s,d)){
   const impossible=result.late.map(job=>({id:job.id,need:job.need,limit:job.limit,have:
     freeBefore([...blocks.filter(b=>b.id!==job.id),...(rest?[{start:rest[0],end:rest[1]}]:[])].sort((a,b)=>a.start-b.start),Math.max(start,job.from??0),Math.min(end,job.limit))}));
   const free=result.gaps.reduce((n,[a,b])=>n+b-a,0);
-  return {day,isToday,now,start,end,blocks,past,rest,walls,resting:Boolean(isToday&&rest&&rest[0]<=now&&!active&&!fixed.some(b=>b.start<=now&&b.end>now)),jobs:new Map(jobs.map(j=>[j.id,j])),fixed,order:result.order,
+  return {day,isToday,now,start,end,big,blocks,past,rest,walls,resting:Boolean(isToday&&rest&&rest[0]<=now&&!active&&!fixed.some(b=>b.start<=now&&b.end>now)),jobs:new Map(jobs.map(j=>[j.id,j])),fixed,order:result.order,
     out:result.out.filter(j=>!impossible.some(row=>row.id===j.id)).map(j=>j.id),impossible,free,gaps:result.gaps,runningFixed,...(runningFixed||jobs.some(j=>j.id===running)?{running,session}:{running:null,session:null}),
     need:jobs.reduce((n,j)=>n+spanOf(j.need,true),0),room:freeBefore(walls,start,Math.max(start,end)),pace};
 }

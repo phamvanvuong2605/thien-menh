@@ -12,13 +12,16 @@ import {collect,dayEnd,estimateOf,freeBefore,itemOf,minuteOf,plannedDay,restOf,s
 export const QUOTA=240, QUOTAS=[60,90,120,180,240,300,360,480];
 const NEAR=35, FAR=760, UNSURE=.25, CHIP=.4, PACE_DAYS=14, PACE_MIN=5;
 export const SIZES=[[300,'Vài buổi'],[1200,'Chừng một tuần'],[3600,'Chừng một tháng']];
-const up=n=>Math.ceil(n/5)*5;
+const STEP=5, up=n=>Math.ceil(n/STEP)*STEP;
 const median=list=>{const a=[...list].sort((x,y)=>x-y),m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2;};
 export const isBig=t=>Boolean(t?.lon);
 export const bigTasks=s=>s.tasks.filter(isBig);
 const openBig=s=>s.tasks.filter(t=>t.lon&&!s.grants[t.id+':all']);
 const weekend=day=>[0,6].includes(dayDate(day).getDay());
-export const quotaOf=(s,day)=>s.khaiNguyen?.quota?.[weekend(day)?1:0]??QUOTA;
+// Người chơi chưa chọn mức thì trả về null: sổ tự lấy nửa phần giờ trống của ngày, nhiều nhất bốn giờ.
+// Lấy hết giờ trống là cách chắc chắn nhất để vỡ kế hoạch: người đi làm cả ngày không còn bốn giờ sung sức buổi tối.
+export const quotaOf=(s,day)=>s.khaiNguyen?.quota?.[weekend(day)?1:0]??null;
+const autoQuota=free=>Math.min(QUOTA,Math.floor(free/2/STEP)*STEP);
 export const held=(t,day)=>Boolean(t.lon?.hold&&(!t.lon.hold.to||t.lon.hold.to>day))||pausedAt(t,day);
 
 // ---- Đã làm bao nhiêu ----
@@ -35,8 +38,8 @@ export function workDays(s,nowMs=0){
 const total=(row,upTo='9999',from='')=>Object.entries(row??{}).reduce((n,[day,m])=>n+(day<=upTo&&day>=from?m:0),0);
 
 // ---- Mỗi ngày dành được bao nhiêu ----
-function freeOf(s,d,day,now){
-  const isToday=day===now,start=isToday?up(minuteOf(d)):NEW_DAY_START,end=dayEnd(s,day),at=isToday?d:dayDate(day);
+function freeOf(s,d,day,now,whole=false){
+  const isToday=day===now&&!whole,start=isToday?up(minuteOf(d)):NEW_DAY_START,end=dayEnd(s,day),at=isToday?d:dayDate(day);
   if(end<=start)return 0;
   const walls=[],rest=restOf(s,day);
   let flow=0;
@@ -59,7 +62,7 @@ export function capsOf(s,d,count,workedToday=0){
     days.push(day);
     // Quá năm tuần thì lịch chưa ghi hết: lấy theo cùng thứ của tuần trước đó.
     free.push(k<NEAR?freeOf(s,d,day,now):free[k-7]);
-    const own=s.khaiNguyen?.off?.[day],most=own??quotaOf(s,day);
+    const most=s.khaiNguyen?.off?.[day]??quotaOf(s,day)??autoQuota(k?free[k]:freeOf(s,d,day,now,true));
     caps.push(isRest(s,day)?0:Math.floor(Math.min(most,free[k]+(k?0:workedToday))/5)*5);
   }
   return {days,caps,free};
@@ -73,7 +76,7 @@ export function paceOfBig(s,d,work=workDays(s)){
     const day=shiftDay(now,-k);
     if(day<since)break;
     const did=[...work.values()].reduce((m,row)=>m+(row[day]??0),0);
-    if(!did&&(isRest(s,day)||s.khaiNguyen?.off?.[day]===0||!quotaOf(s,day)))continue;
+    if(!did&&(isRest(s,day)||s.khaiNguyen?.off?.[day]===0||quotaOf(s,day)===0))continue;
     n++;sum+=did;
   }
   return n>=PACE_MIN?{rate:Math.round(sum/n),days:n,sum:Math.round(sum)}:null;
@@ -204,7 +207,7 @@ export function ways(s,b,d=new Date()){
   const rest=soft.filter(j=>fits(jobs.filter(x=>x.id!==j.id))).sort((a,c)=>c.priority-a.priority||a.work-c.work)[0];
   if(rest&&jobs.length>1)list.push({kind:'hold',ops:[{op:'hold',id:rest.id,to:''}],title:'Gác '+name(rest.id)+' lại',note:'Không xóa, không mất phần đã làm. Các việc còn lại kịp hạn.'});
   if(hard)for(let extra=30;extra<=120;extra+=30){
-    const quota=[0,1].map(i=>{const q=s.khaiNguyen?.quota?.[i]??QUOTA;return q?Math.min(480,q+extra):0;});
+    const quota=[0,1].map(i=>{const q=s.khaiNguyen?.quota?.[i]??Math.max(0,...b.caps.slice(0,14).filter((_,k)=>weekend(b.days[k])===Boolean(i)));return q?Math.min(480,q+extra):0;});
     const {caps:more}=capsOf({...s,khaiNguyen:{...s.khaiNguyen,v:1,quota}},d,b.caps.length,b.rows.reduce((n,r)=>n+r.did,0));
     if(shortage(more,jobs).late.length)continue;
     list.push({kind:'more',ops:[{op:'quota',quota}],title:'Mỗi ngày thêm '+spanLabel(extra),note:'Tới '+spanLabel(Math.max(...quota))+' mỗi ngày cho việc lớn, kéo dài tới hạn. Nặng hơn, nên cân nhắc sau cùng.'});
@@ -231,7 +234,7 @@ export function stuckOf(s,b,d=new Date()){
       if(!row?.share||row.did||held(t,now))continue;
       const from=[t.lon.since,row.job.idle===null?'':shiftDay(now,-row.job.idle),t.lon.woke??''].sort().at(-1);
       let n=0;
-      for(let day=shiftDay(from,1);day<now;day=shiftDay(day,1))if(!isRest(s,day)&&s.khaiNguyen?.off?.[day]!==0&&quotaOf(s,day))n++;
+      for(let day=shiftDay(from,1);day<now;day=shiftDay(day,1))if(!isRest(s,day)&&s.khaiNguyen?.off?.[day]!==0&&quotaOf(s,day)!==0)n++;
       if(n>=3)return {id:t.id,big:true,days:n};
     }else if(t.slips?.n>=3&&!pausedAt(t,now)&&(!plannedDay(s,t,now)||plannedDay(s,t,now)<=shiftDay(now,1)))return {id:t.id,big:false,days:t.slips.n};
   }
@@ -347,21 +350,20 @@ function perform(s,o,d){
     }
     case 'calm':{const t=row(s,o.id);t.quiet=shiftDay(now,3);if(o.reset)delete t.slips;return '';}
     case 'quota':{
-      if(!Array.isArray(o.quota)||o.quota.length!==2||!o.quota.every(q=>Number.isInteger(q)&&q>=0&&q<=720)||!(o.quota[0]+o.quota[1]))throw Error('Chọn số giờ dành cho việc lớn, ít nhất một ngày trong tuần.');
-      book(s).quota=[...o.quota];
-      return 'Việc lớn dùng nhiều nhất '+spanLabel(o.quota[0])+' ngày thường, '+spanLabel(o.quota[1])+' cuối tuần.';
+      if(!Array.isArray(o.quota)||o.quota.length!==2||!o.quota.every(q=>q===null||Number.isInteger(q)&&q>=0&&q<=720)||o.quota.every(q=>q===0))throw Error('Chọn số giờ dành cho việc lớn, ít nhất một ngày trong tuần.');
+      if(o.quota.every(q=>q===null))delete book(s).quota;else book(s).quota=[...o.quota];
+      const say=q=>q===null?'nửa phần giờ trống':q?'nhiều nhất '+spanLabel(q):'không giờ nào';
+      return 'Việc lớn dùng '+say(o.quota[0])+' ngày thường, '+say(o.quota[1])+' cuối tuần.';
     }
     case 'off':{
-      if(!validDay(o.day)||o.day<now||daysBetween(now,o.day)>FAR)throw Error('Chọn hôm nay hoặc một ngày sắp tới.');
+      const to=o.to??o.day;
+      if(!validDay(o.day)||!validDay(to)||o.day<now||to<o.day||daysBetween(o.day,to)>60||daysBetween(now,to)>FAR)throw Error('Chọn hôm nay hoặc một ngày sắp tới.');
+      if(o.m!==null&&(!Number.isInteger(o.m)||o.m<0||o.m>720))throw Error('Số giờ của một ngày từ 0 tới 12.');
       const off={...book(s).off};
       for(const day of Object.keys(off))if(day<shiftDay(now,-60))delete off[day];
-      if(o.m===null)delete off[o.day];
-      else{
-        if(!Number.isInteger(o.m)||o.m<0||o.m>720)throw Error('Số giờ của một ngày từ 0 tới 12.');
-        off[o.day]=o.m;
-      }
+      for(let day=o.day;day<=to;day=shiftDay(day,1))if(o.m===null)delete off[day];else off[day]=o.m;
       if(Object.keys(off).length)s.khaiNguyen.off=off;else delete s.khaiNguyen.off;
-      const when=dayName(o.day,d);
+      const when=dayName(o.day,d)+(to>o.day?' tới '+dayName(to,d).toLocaleLowerCase('vi'):'');
       return o.m===null?when+' trở lại như thường.':o.m?when+' chỉ dành '+spanLabel(o.m)+' cho việc lớn.':when+' không làm việc lớn.';
     }
   }
@@ -414,7 +416,7 @@ export function applyBig(original,action,d){
 export function validKhaiNguyen(s){
   const obj=o=>o!==null&&typeof o==='object'&&!Array.isArray(o),int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b,flag=v=>v===undefined||v===true;
   const k=s.khaiNguyen;
-  if(k!==undefined&&!(obj(k)&&k.v===1&&(k.quota===undefined||Array.isArray(k.quota)&&k.quota.length===2&&k.quota.every(q=>int(q,0,720)))&&
+  if(k!==undefined&&!(obj(k)&&k.v===1&&(k.quota===undefined||Array.isArray(k.quota)&&k.quota.length===2&&k.quota.every(q=>q===null||int(q,0,720)))&&
     (k.off===undefined||obj(k.off)&&Object.entries(k.off).length<=1000&&Object.entries(k.off).every(([day,m])=>validDay(day)&&int(m,0,720)))))return false;
   return s.tasks.every(t=>{
     if(t.slips!==undefined&&!(obj(t.slips)&&int(t.slips.n,1,999)&&validDay(t.slips.last))||t.quiet!==undefined&&!validDay(t.quiet))return false;

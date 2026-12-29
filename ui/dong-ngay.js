@@ -1,10 +1,13 @@
 // Giao diện Dòng ngày: một ô ghi, một việc nên làm bây giờ, và cả ngày tự xếp theo giờ thật.
 import {current,modeOf,recurring,shiftDay,today} from '../game/tasks.js';
-import {clockLabel,dayName,parseLine,parseLines,spanLabel,writeLine} from '../game/doc-viec.js';
+import {clockLabel,dayName,spanLabel,writeLine} from '../game/doc-viec.js';
+import {parseLine,parseLines} from '../game/doc-viec-lon.js';
+import {board,isBig} from '../game/khai-nguyen.js';
 import {REST,choose,dayEnd,estimateOf,itemOf,nextStep,paceOf,pastDue,planDay,plannedDay,preview,readDrafts,reliefs,shelves,shownStart} from '../game/dong-ngay.js';
 import {MAX_GAP_MS,checkedMilliseconds,timerDisplay} from '../game/focus.js';
 import {icon} from './art.js';
 import {button,esc} from './markup.js';
+import {askMarkup,bigBrief,doing,shareLine,shortDay,stuckMarkup} from './khai-nguyen.js';
 
 // Phần đang gõ và lời hoàn tác chỉ sống trong phiên mở trang, không vào bản lưu.
 // breath: vừa làm xong một quãng dài, mời nghỉ. since: số mili giây đã đo lúc nghỉ gần nhất.
@@ -30,6 +33,14 @@ const lateText=(late,d)=>(late.starts?'bắt đầu sau hạn '+clockOn(late.lim
 const cap=text=>text[0].toLocaleUpperCase('vi')+text.slice(1);
 function whenText(x,d){
   const parts=[];
+  if(x.big){
+    parts.push('Việc lớn',x.big.total?(x.big.sessions?x.big.sessions+' buổi, ':'')+'chừng '+spanLabel(x.big.total):'chưa rõ bao nhiêu giờ');
+    if(x.due)parts.push('hạn '+(x.by!==null?clockLabel(x.by)+' ':'')+farName(x.due,d));
+    if(x.start)parts.push('từ '+farName(x.start,d));
+    if(x.big.after)parts.push('sau khi xong '+x.big.after);
+    if(x.priority==='Cao')parts.push('gấp');
+    return parts;
+  }
   if(x.period==='daily')parts.push('Mỗi ngày');
   else if(x.period==='interval')parts.push('Mỗi '+x.repeatEvery+' ngày');
   else if(x.period==='weekdays')parts.push('Mỗi '+x.weekdays.map(n=>n?'T'+(n+1):'CN').join(', '));
@@ -63,16 +74,27 @@ export function draftMarkup(s,text,d=new Date()){
   if(invalid.length)return '<ul role="alert">'+invalid.map(x=>lineMarkup(x,x.source,d)).join('')+'</ul>';
   const drafts=readDrafts(text,d,altIndexes(text,d)),result=preview(s,drafts,d),notes=[];
   const name=id=>'“'+esc(byId(result.state,id).title)+'”';
+  if(drafts.some(x=>x.big)){
+    // Nói ngay cái giá: hôm nay bao nhiêu, bao giờ xong, có làm việc khác trễ hạn không.
+    const b=result.plan.big,was=new Set(board(s,d)?.plan.late??[]);
+    for(const id of result.ids.filter(id=>isBig(byId(result.state,id))).slice(0,3)){
+      const r=b.byId.get(id);
+      notes.push(r.state==='late'?name(id)+' không kịp hạn: sớm nhất '+(r.earliest?shortDay(r.earliest,b.now):'cũng quá xa')+'. Ghi rồi sổ sẽ đưa ra các lối gỡ.':
+        name(id)+(r.share?' cần '+spanLabel(r.share)+' hôm nay':' chưa cần làm hôm nay')+(r.total&&r.finish&&r.job.limit!==null?', dự kiến xong '+shortDay(r.finish,b.now):'')+'.');
+    }
+    const broke=b.plan.late.filter(id=>!was.has(id)&&!result.ids.includes(id));
+    if(broke.length)notes.push('Nhận thêm thì '+broke.slice(0,2).map(name).join(', ')+' không còn kịp hạn.');
+  }
   if(result.clash.length)notes.push(name(result.clash[0])+' trùng giờ với một hẹn khác.');
   if(result.unfit.length)notes.push(name(result.unfit[0])+(result.unfit.length>1?' và '+(result.unfit.length-1)+' việc nữa':'')+' chưa có chỗ trước '+clockLabel(result.plan.end)+'.');
   if(result.pushed.length)notes.push('Nhận thêm thì '+result.pushed.slice(0,2).map(name).join(', ')+(result.pushed.length>2?' và '+(result.pushed.length-2)+' việc nữa':'')+' không còn chỗ trong hôm nay.');
   return '<ul>'+drafts.map((x,i)=>lineMarkup(x,lines[i].source,d)).join('')+'</ul>'+notes.map(n=>'<p class="day-cost">'+n+'</p>').join('');
 }
-export function composer(s,d=new Date(),wide=false){
+export function composer(s,d=new Date(),wide=false,hint='Mỗi dòng một việc. Ví dụ: Nộp báo cáo trước 17h'){
   const id=wide?'day-lines':'quick-title';
   return '<form class="quick-add day-add" data-form="quick" autocomplete="off"><label class="sr-only" for="'+id+'">Ghi việc ngoài đời, mỗi dòng một việc</label>'+
     '<textarea id="'+id+'" data-day-line name="title" rows="1" required enterkeyhint="done" aria-describedby="'+id+'-preview" placeholder="'+
-    (wide?'Mỗi dòng một việc. Ví dụ: Nộp báo cáo trước 17h':'Hôm nay làm gì?')+'">'+esc(dayUI.text)+'</textarea>'+
+    (wide?hint:'Hôm nay làm gì?')+'">'+esc(dayUI.text)+'</textarea>'+
     '<button class="primary" aria-label="Ghi việc">Ghi</button></form><div class="day-preview" id="'+id+'-preview" data-day-preview aria-live="polite">'+draftMarkup(s,dayUI.text,d)+'</div>';
 }
 // Hoàn tác chỉ mời trong ít phút: bấm nhầm một nút cũ hai hôm sau là mất việc thật.
@@ -86,7 +108,8 @@ export function undoMarkup(){
 const proposal=o=>'data-moves="'+esc(JSON.stringify(o.moves))+'"';
 
 // ---- Bây giờ ----
-const finish=(t,label='Xong việc')=>modeOf(t)==='check'?button(icon('check')+' '+label,'dayDone',idAttr(t.id)):
+// Với việc lớn, nút trong ngày chỉ khép phần hôm nay. Xong cả việc là một nút riêng ở trang Việc lớn.
+const finish=(t,label='Xong việc')=>isBig(t)?button(icon('check')+' Đã làm phần này','kn-did',idAttr(t.id)):modeOf(t)==='check'?button(icon('check')+' '+label,'dayDone',idAttr(t.id)):
   button('Ghi tiến độ',modeOf(t)==='steps'?'day-steps':'advance',idAttr(t.id));
 const sessionName=(status,running='Đang làm')=>status==='paused'?'Đang tạm dừng':status==='review'||!status?'Chờ xác nhận thời gian':running;
 export function nowMarkup(s,plan,d=new Date(),short=false){
@@ -99,14 +122,14 @@ export function nowMarkup(s,plan,d=new Date(),short=false){
   if(timer?.phase==='focus'&&timer.status==='running'&&dayUI.client&&timer.owner!==dayUI.client){
     const alive=d.getTime()-timer.at<=MAX_GAP_MS;
     return '<section class="day-now"><span class="eyebrow">Phiên mở ở tab khác</span><h2>'+esc(timer.linked?.title??'Bế quan')+'</h2><p>'+(alive?'Đồng hồ vẫn đang chạy ở đó. Bạn có thể làm tiếp ngay tại đây, không mất phút nào.':'Tab ấy đã im một lúc. Hãy xem lại thời gian đã lưu.')+'</p><div class="row-actions">'+
-      (alive?button('Làm tiếp ở tab này','focusTake',idAttr(timer.id)+' class="primary"')+(plan.running?button(icon('check')+' Xong việc','dayDone',idAttr(plan.running)):''):button('Xem lại phiên','nav','data-target="focus" class="primary"'))+'</div></section>';
+      (alive?button('Làm tiếp ở tab này','focusTake',idAttr(timer.id)+' class="primary"')+(plan.running?isBig(byId(s,plan.running))?button(icon('check')+' Xong phần này','dayStop',idAttr(plan.running)):button(icon('check')+' Xong việc','dayDone',idAttr(plan.running)):''):button('Xem lại phiên','nav','data-target="focus" class="primary"'))+'</div></section>';
   }
   if(timer?.phase==='focus'&&!plan.running){
     return '<section class="day-now"><span class="eyebrow">'+sessionName(timer.status,'Đang bế quan')+'</span><h2>'+esc(timer.linked?.title??'Phiên tự do')+'</h2><div class="row-actions">'+button('Mở phiên','nav','data-target="focus" class="primary"')+'</div></section>';
   }
   if(!next){
     const {done,left}=shelves(s,d);
-    const line=done.length?'Việc hôm nay đã xong. Phần còn lại của ngày là của bạn.':left.length?'Còn việc từ hôm trước chờ bạn quyết.':'Ghi một việc bạn muốn làm ngoài đời, bằng lời của bạn.';
+    const line=plan.big?'Phần việc của hôm nay đã đủ. Phần còn lại của ngày là của bạn.':done.length?'Việc hôm nay đã xong. Phần còn lại của ngày là của bạn.':left.length?'Còn việc từ hôm trước chờ bạn quyết.':'Ghi một việc bạn muốn làm ngoài đời, bằng lời của bạn.';
     return '<section class="day-now quiet-day"><p>'+line+'</p>'+(dayUI.breath&&!timer?'<div class="row-actions">'+button('Nghỉ 5 phút','day-rest')+'</div>':'')+'</section>';
   }
   const t=byId(s,next.id),breath=dayUI.breath&&!timer?button('Nghỉ 5 phút','day-rest'):'',waiting=shelves(s,d).left.length;
@@ -115,18 +138,18 @@ export function nowMarkup(s,plan,d=new Date(),short=false){
       (next.block.kind==='flow'?button('Vẫn làm bây giờ','dayStart',idAttr(t.id)):'')+'</div></section>';
   }
   if(plan.session){
-    const spent=next.job.spent,est=estimateOf(s,t,d,plan.pace),review=next.kind==='review';
+    const spent=next.job.spent,est=isBig(t)?{minutes:plan.big?.byId.get(t.id)?.share||next.job.need,guess:!plan.big?.byId.get(t.id)?.share}:estimateOf(s,t,d,plan.pace),review=next.kind==='review';
     // Tạm dừng giữa giờ nghỉ là đang nghỉ thật: nói ra giờ nghỉ, việc dở đứng chờ chứ không giục.
     const hold=plan.resting?'<p class="day-hold">Đang trong giờ nghỉ, tới '+clockLabel(plan.rest[1])+'. Việc dở vẫn ở đây.</p>':'';
     const meet=plan.fixed.find(b=>b.id!==next.id&&b.start<=plan.now&&b.end>plan.now);
     const due=meet?'<p class="day-hold">Đang tới giờ hẹn: '+esc(byId(s,meet.id).title)+', tới '+clockLabel(meet.end)+'.</p>':'';
     return '<section class="day-now '+(next.kind==='running'?'running':'held'+(plan.resting?' resting':''))+'"><span class="eyebrow">'+sessionName(next.kind)+'</span><h2>'+esc(t.title)+'</h2>'+
       (review&&timer.uncertain>=60000?'<p>Có '+spanLabel(Math.floor(timer.uncertain/60000))+' máy không chắc bạn đang làm. Ghi lại số phút thật rồi tiếp tục.</p>':
-      hold+due+'<p class="day-clock"><b data-day-clock>'+runningClock(s)+'</b> <span>'+(review?'đã ghi, chờ bạn xác nhận':est.guess?'':next.job.over?'đã quá ước tính '+spanLabel(est.minutes):'ước '+spanLabel(est.minutes)+(spent?', còn '+spanLabel(next.job.need):''))+'</span></p>'+(runLength(s)>=LONG_RUN?'<p>Bạn đã làm liền '+spanLabel(Math.floor(runLength(s)/60000))+'. Tạm dừng, đứng dậy vài phút rồi tiếp cũng được.</p>':''))+
+      hold+due+'<p class="day-clock"><b data-day-clock>'+runningClock(s)+'</b> <span>'+(review?'đã ghi, chờ bạn xác nhận':est.guess?'':isBig(t)?'phần hôm nay '+spanLabel(est.minutes)+(spent>=est.minutes?', đã đủ':', còn '+spanLabel(next.job.need)):next.job.over?'đã quá ước tính '+spanLabel(est.minutes):'ước '+spanLabel(est.minutes)+(spent?', còn '+spanLabel(next.job.need):''))+'</span></p>'+(runLength(s)>=LONG_RUN?'<p>Bạn đã làm liền '+spanLabel(Math.floor(runLength(s)/60000))+'. Tạm dừng, đứng dậy vài phút rồi tiếp cũng được.</p>':''))+
       '<div class="row-actions">'+(review&&timer.uncertain>=60000?button('Xem lại phiên','nav','data-target="focus" class="primary"'):
-        button(icon('check')+' Xong việc','dayDone',idAttr(t.id)+' class="primary"')+
+        button(icon('check')+(isBig(t)?' Xong phần này':' Xong việc'),isBig(t)?'dayStop':'dayDone',idAttr(t.id)+' class="primary"')+
         (review?'':button(timer.status==='paused'?plan.resting?'Vẫn làm bây giờ':'Làm tiếp':'Tạm dừng',timer.status==='paused'?'focusResume':'focusPause',idAttr(timer.id)))+
-        button('Dừng, để dở','dayStop',idAttr(t.id)))+'</div></section>';
+        (isBig(t)?'':button('Dừng, để dở','dayStop',idAttr(t.id))))+'</div></section>';
   }
   if(next.kind==='wait'){
     const until=next.block.start-plan.now;
@@ -143,7 +166,7 @@ export function nowMarkup(s,plan,d=new Date(),short=false){
   const why=next.kind==='past'?clockLabel(plan.past[0].start)+' tới '+clockLabel(plan.past[0].end)+'. Việc này đã xong chưa?':
     next.why;
   const est=estimateOf(s,t,d,plan.pace);
-  return '<section class="day-now"><span class="eyebrow">'+heads[next.kind]+'</span><h2>'+esc(t.title)+'</h2><p>'+(next.kind==='flow'?'<b>'+(next.job.spent?'Còn chừng '+spanLabel(next.job.need):about(est)[0].toLocaleUpperCase('vi')+about(est).slice(1))+'.</b> ':'')+esc(why)+'</p>'+
+  return '<section class="day-now"><span class="eyebrow">'+heads[next.kind]+'</span><h2>'+esc(t.title)+'</h2><p>'+(next.job?.big?shareLine(s,plan,next.job)+(why?' '+esc(why):''):(next.kind==='flow'?'<b>'+(next.job.spent?'Còn chừng '+spanLabel(next.job.need):about(est)[0].toLocaleUpperCase('vi')+about(est).slice(1))+'.</b> ':'')+esc(why))+'</p>'+
     '<div class="row-actions">'+(next.kind==='past'?finish(t)+(t.period==='once'?button('Xếp lại hôm nay','day-move',idAttr(t.id)+' data-to="today"'):button('Bỏ buổi này','skip',idAttr(t.id))):
       button(next.job?.spent?'Làm tiếp':'Bắt đầu','dayStart',idAttr(t.id)+' class="primary"')+finish(t)+breath+
       (next.kind==='flow'&&plan.order.length>1&&!short?button('Việc khác trước','dayLater',idAttr(t.id)):''))+'</div></section>';
@@ -167,9 +190,9 @@ export function hudDay(s,d=new Date()){
   // Việc đang hiện ở phần Bây giờ không lặp lại trong danh sách, trừ khi nó là việc duy nhất.
   const rest=rows.length>1&&next?rows.filter(r=>r.id!==next.id):rows;
   const list=rest.slice(0,5).map(row=>{
-    const t=byId(s,row.id),quick=modeOf(t)==='check';
-    return '<li><button type="button" class="hud-quest-button" data-action="'+(quick?'dayDone':'nav')+'" '+(quick?idAttr(t.id):'data-target="tasks"')+
-      ' aria-label="'+(quick?'Hoàn thành: ':'Ghi tiến độ: ')+esc(t.title)+', '+row.time+'"><span class="hud-check" aria-hidden="true"></span><time>'+row.time+'</time><span>'+esc(t.title)+(row.note?' <em>'+row.note+'</em>':'')+'</span></button></li>';
+    const t=byId(s,row.id),quick=modeOf(t)==='check',large=isBig(t);
+    return '<li><button type="button" class="hud-quest-button" data-action="'+(large?'kn-did':quick?'dayDone':'nav')+'" '+(quick?idAttr(t.id):'data-target="tasks"')+
+      ' aria-label="'+(large?'Đã làm phần hôm nay của ':quick?'Hoàn thành: ':'Ghi tiến độ: ')+esc(t.title)+', '+row.time+'"><span class="hud-check" aria-hidden="true"></span><time>'+row.time+'</time><span>'+esc(t.title)+(row.note?' <em>'+row.note+'</em>':'')+'</span></button></li>';
   }).join('');
   const finished=done.slice(-2).map(t=>'<li class="hud-quest-done"><span role="img" aria-label="Đã hoàn thành">'+icon('check')+'</span><span>'+esc(t.title)+'</span></li>').join('');
   const extra=[rest.length>5?'còn '+(rest.length-5)+' việc nữa':'',plan.fixed.some(b=>b.late)?'có giờ hẹn vượt hạn':'',plan.end<=plan.start?'đã tới giờ khép ngày':plan.out.length+plan.impossible.length?'ngày đang quá đầy':'',left.length?left.length+' việc từ hôm trước':''].filter(Boolean);
@@ -179,6 +202,9 @@ export function hudDay(s,d=new Date()){
 
 // ---- Trong sổ ----
 function menuMarkup(s,t,plan,d,{first=false}={}){
+  if(isBig(t))return '<details class="day-more"><summary aria-label="Thao tác với '+esc(t.title)+'">Thao tác</summary><div>'+
+    (plan.running&&plan.running!==t.id?button('Chuyển sang việc này','dayStart',idAttr(t.id)):'')+(first?'':button('Làm việc này trước','dayFirst',idAttr(t.id)))+button('Để xuống sau','dayLater',idAttr(t.id))+
+    doing('Hôm nay không làm',{op:'skip',id:t.id})+button('Mở Việc lớn','kn-open')+'</div></details>';
   const day=today(d),id=idAttr(t.id),one=t.period==='once',due=one&&t.due===day&&!plan.jobs.get(t.id)?.overdue&&plan.end>plan.start,flex=plan.jobs.has(t.id);
   return '<details class="day-more"><summary aria-label="Thao tác với '+esc(t.title)+'">Thao tác</summary><div>'+
     (flex&&plan.running&&plan.running!==t.id?button('Chuyển sang việc này','dayStart',id):'')+(flex&&!first?button('Làm việc này trước','dayFirst',id):'')+
@@ -188,6 +214,10 @@ function menuMarkup(s,t,plan,d,{first=false}={}){
     button('Sửa câu ghi','day-edit',id)+button('Mở đầy đủ','edit',id)+button('Xóa','delete',id+' class="quiet"')+'</div></details>';
 }
 function meta(s,t,plan,d,block){
+  if(isBig(t)){
+    const r=plan.big.byId.get(t.id),job=plan.jobs.get(t.id);
+    return ['phần hôm nay '+spanLabel(r.share||job.need),r.did?'đã làm '+spanLabel(r.did):'',block?.part?'đoạn '+block.part[0]+'/'+block.part[1]+', '+spanLabel(block.work):'',r.left?'cả việc còn '+spanLabel(r.left):'',t.due?(t.due<today(d)?'quá hạn ':'hạn ')+shortDay(t.due,today(d)):''].filter(Boolean).join(' · ');
+  }
   const day=today(d),est=estimateOf(s,t,d,plan.pace),job=plan.jobs.get(t.id),item=itemOf(s,t.id),bits=[];
   if(block?.part)bits.push('phần '+block.part[0]+'/'+block.part[1]+', '+spanLabel(block.work));
   else bits.push(about(est));
@@ -208,7 +238,7 @@ function meta(s,t,plan,d,block){
 }
 function row(s,t,plan,d,{time='',end='',block=null,kind='',extra='',first=false,check=true}={}){
   return '<li class="day-row '+kind+'"><div class="day-time">'+(time?'<b>'+time+'</b>'+(end?'<small>'+end+'</small>':''):'')+'</div>'+
-    (check&&modeOf(t)==='check'?button('<span class="hud-check" aria-hidden="true"></span>','dayDone',idAttr(t.id)+' class="day-check" aria-label="Hoàn thành: '+esc(t.title)+'"'):'<span class="day-dot"></span>')+
+    (check&&modeOf(t)==='check'?button('<span class="hud-check" aria-hidden="true"></span>',isBig(t)?'kn-did':'dayDone',idAttr(t.id)+' class="day-check" aria-label="'+(isBig(t)?'Đã làm phần hôm nay của ':'Hoàn thành: ')+esc(t.title)+'"'):'<span class="day-dot"></span>')+
     '<div class="day-what"><strong>'+esc(t.title)+'</strong><small>'+meta(s,t,plan,d,block)+'</small>'+extra+'</div>'+menuMarkup(s,t,plan,d,{first})+'</li>';
 }
 function reliefMarkup(s,plan,d){
@@ -279,7 +309,7 @@ export function dayBook(s,d=new Date()){
     (s.dongNgay?.noRest===day?'<small>Hôm nay không giữ</small>':'');
   const settings=restPick+'<label class="day-end">Khép ngày lúc <select data-day-end>'+ends.map(m=>'<option value="'+m+'"'+(m===base?' selected':'')+'>'+clockLabel(m)+'</option>').join('')+'</select></label>'+
     (dayEnd(s,day)!==base?'<small>Riêng hôm nay '+clockLabel(dayEnd(s,day))+'</small>':'');
-  return '<div class="day-book" data-day-book>'+undoMarkup()+nowMarkup(s,plan,d)+
+  return '<div class="day-book" data-day-book>'+undoMarkup()+nowMarkup(s,plan,d)+askMarkup(s,plan.big)+bigBrief(s,plan.big,d)+(plan.session?'':stuckMarkup(s,plan.big,d))+
     (warning.length?shelf('Ngày làm sau hạn',warning,{open:true}):'')+
     (left.length?'<section class="day-left">'+shelf('Còn từ hôm trước',left,{open:true,head:loose.length>1||g.left.filter(held).length>1?'<div class="row-actions">'+(loose.length>1?button('Đưa '+loose.length+' việc vào hôm nay','day-move-all','data-to="today"')+button('Để ngỏ tất cả','day-move-all','data-to=""'):'')+(g.left.filter(held).length>1?button('Các buổi hẹn đều đã xong','day-held-done',''):'')+'</div>':''})+'</section>':'')+
     (lateMeets?'<section class="day-relief" data-late-meets><h3>Giờ hẹn vượt quá hạn</h3>'+lateMeets+'</section>':'')+reliefMarkup(s,plan,d)+

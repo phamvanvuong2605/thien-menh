@@ -15,6 +15,7 @@ import {safeId,today,validDay} from './tasks.js';
 import {upgradeJourney,validateJourney} from './journey-save.js';
 import {validTuHanh} from './tu-hanh.js';
 import {validDongNgay} from './dong-ngay.js';
+import {validKhaiNguyen} from './khai-nguyen.js';
 export const SAVE_KEY='thien-menh.save';
 export const DAY_BACKUP='thien-menh.dau-ngay';
 const BACKUP_NOTE='thien-menh.du-phong';
@@ -110,6 +111,7 @@ export function decode(raw) {
   validateFocus(s,requireValid);
   requireValid(validTuHanh(s)&&(s.tuHanh===undefined||s.profile));
   requireValid(validDongNgay(s)&&(s.dongNgay===undefined||s.profile));
+  requireValid(validKhaiNguyen(s)&&(s.khaiNguyen===undefined||s.profile));
   requireValid(s.groveBattle===undefined||(s.profile&&object(s.groveBattle)&&id(s.groveBattle.id)&&(s.groveBattle.kind===undefined||Object.hasOwn(groveEncounters,s.groveBattle.kind))&&
     (s.groveBattle.origin===undefined||s.groveBattle.origin==='sluice'&&s.groveBattle.kind==='elite'||
       s.groveBattle.origin==='trail'&&s.groveBattle.expedition===true&&s.groveBattle.kind===undefined)&&

@@ -91,15 +91,15 @@ form[data-form="day-edit"] textarea{width:100%;margin-top:.35rem;min-height:4.2r
   .hud-tracker .day-now p{margin-bottom:.35rem}
 }
 .day-add textarea{field-sizing:content}
-.journey-book[data-journey-tab="today"]{overflow:visible}
-[data-journey-tab="today"] .journey-header{align-items:center;padding-block:.7rem .8rem;border-radius:8px 8px 0 0}
-[data-journey-tab="today"] .journey-header h1{font-size:1.45rem;margin:.05rem 0}
-[data-journey-tab="today"] .journey-header p{margin:0}
-[data-journey-tab="today"] .journey-header-actions button{min-height:40px;padding:.35rem .75rem;font-size:.86rem}
+.journey-book:is([data-journey-tab="today"],[data-journey-tab="lon"]){overflow:visible}
+:is([data-journey-tab="today"],[data-journey-tab="lon"]) .journey-header{align-items:center;padding-block:.7rem .8rem;border-radius:8px 8px 0 0}
+:is([data-journey-tab="today"],[data-journey-tab="lon"]) .journey-header h1{font-size:1.45rem;margin:.05rem 0}
+:is([data-journey-tab="today"],[data-journey-tab="lon"]) .journey-header p{margin:0}
+:is([data-journey-tab="today"],[data-journey-tab="lon"]) .journey-header-actions button{min-height:40px;padding:.35rem .75rem;font-size:.86rem}
 @media(max-width:760px){
   .village-hud .hud-tracker{width:auto;max-height:min(42dvh,340px)}
   .at-village #toast:not(:empty){top:13rem;bottom:auto}
-  [data-journey-tab="today"] .journey-header-actions button{padding:.3rem .55rem;font-size:.8rem}
+  :is([data-journey-tab="today"],[data-journey-tab="lon"]) .journey-header-actions button{padding:.3rem .55rem;font-size:.8rem}
 }
 .day-doubt{flex-basis:100%;color:#ffcf9a;font-style:normal;font-size:.82rem}
 .day-now.resting,.day-book .day-now.resting{border-color:#6f9d8a8c}
@@ -107,8 +107,8 @@ form[data-form="day-edit"] textarea{width:100%;margin-top:.35rem;min-height:4.2r
 .day-relief details{margin-top:.5rem;font-size:.9rem;color:#cfd8cb}
 .day-relief summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 @media(max-width:560px){
-  [data-journey-tab="today"] .journey-header>div>.eyebrow,[data-journey-tab="today"] .journey-header-actions [data-action="new-group"]{display:none}
-  [data-journey-tab="today"] .journey-header-actions{flex-wrap:nowrap}
+  :is([data-journey-tab="today"],[data-journey-tab="lon"]) .journey-header>div>.eyebrow,:is([data-journey-tab="today"],[data-journey-tab="lon"]) .journey-header-actions [data-action="new-group"]{display:none}
+  :is([data-journey-tab="today"],[data-journey-tab="lon"]) .journey-header-actions{flex-wrap:nowrap}
 }
 .backup-alert:not([hidden]){position:fixed;z-index:6;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));translate:-50% 0;width:min(40rem,calc(100% - 1.5rem));padding:.8rem 1rem;border:1px solid #d99a5b;border-radius:8px;background:#3b2718f5;color:#f7e6c8;box-shadow:0 10px 34px #000b;font-size:.93rem;line-height:1.45}
 .backup-alert p{margin:0 0 .55rem}

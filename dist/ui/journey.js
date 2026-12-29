@@ -8,10 +8,11 @@ import {outfitOf} from '../game/identity.js';
 import {bar,button,esc} from './markup.js';
 import {displayNumber,formatDate,isPlan,planHint,units,weekContains,weekDate,weekLabel} from './journey-plans.js';
 import {composer,dayBook,dayUI} from './dong-ngay.js';
+import {bigPage} from './khai-nguyen.js';
 import {groveQuestPanel} from './grove/progression.js';
 
 const number=new Intl.NumberFormat('vi-VN');
-export const journeyTabs={today:'Hôm nay',habits:'Thói quen',week:'Nhiệm vụ tuần',goals:'Dài hạn',done:'Đã hoàn thành',journal:'Nhật ký hành trình',roleplay:'Nhập vai'};
+export const journeyTabs={today:'Hôm nay',lon:'Việc lớn',habits:'Thói quen',week:'Nhiệm vụ tuần',goals:'Dài hạn',done:'Đã hoàn thành',journal:'Nhật ký hành trình',roleplay:'Nhập vai'};
 
 function titleOfGroup(state,task){
   return state.groups.find(group=>group.id===task.group)?.name??task.field;
@@ -141,24 +142,24 @@ export function tasks(s,tab='today',d=new Date(),planning={}){
     Object.entries({all:'Tất cả',...horizons}).map(([key,label])=>'<option value="'+key+'" '+(filter===key?'selected':'')+'>'+label+'</option>').join('')+
     '</select></label></div>':'';
   const filters={
-    today:t=>{const grant=current(s,t,d);return grant?grant.day===today(d):(countsToday(t)&&(t.period==='once'||available(t,d,s)))||Boolean(t.due&&t.due<=today(d));},
+    today:t=>{if(t.lon)return false;const grant=current(s,t,d);return grant?grant.day===today(d):(countsToday(t)&&(t.period==='once'||available(t,d,s)))||Boolean(t.due&&t.due<=today(d));},
     habits:t=>['daily','weekdays','monthly','interval'].includes(t.period),
     week:t=>weekContains(t,week),
     goals:t=>t.period==='long'&&(filter==='all'||t.horizon===filter)
   };
   const day=today(d);
   const doneToday=Object.values(s.grants).filter(g=>g.type==='task'&&g.day===day).length;
-  const motto=active==='roleplay'?'Tiến độ trong thế giới Thiên Mệnh.':
+  const motto=active==='roleplay'?'Tiến độ trong thế giới Thiên Mệnh.':active==='lon'?'Việc kéo dài nhiều ngày, mỗi ngày một phần.':
     isRest(s,day)?'Hôm nay có lịch nghỉ. Thành quả đã ghi vẫn được giữ.':doneToday+' mục tiêu đã hoàn thành hôm nay';
   const guide=active==='today'&&!s.grants['battle:0']&&inventory(s).includes('sword')&&!s.equipped.weapon?
     '<p class="journey-guide">Mộc Kiếm đã vào túi. '+button('Mở túi đồ','nav','data-target="bag"')+'</p>':'';
   return '<section class="journey-book" data-journey-tab="'+active+'"><header class="journey-header"><div>'+
     '<span class="eyebrow">'+formatDate(day)+'</span><h1>Sổ hành trình</h1><p>'+motto+'</p></div><div class="journey-header-actions">'+
-    (active==='roleplay'?'':button(add,'add',active==='today'?'':'class="primary"')+button('Lịch nghỉ','plan-rest')+button('Thêm nhóm','new-group'))+'</div></header>'+
+    (active==='roleplay'||active==='lon'?'':button(add,'add',active==='today'?'':'class="primary"')+button('Lịch nghỉ','plan-rest')+button('Thêm nhóm','new-group'))+'</div></header>'+
     '<nav class="journey-tabs" aria-label="Trang sổ hành trình">'+Object.entries(journeyTabs).map(([id,label])=>
       button(label,'journey-tab','data-id="'+id+'" aria-pressed="'+(active===id)+'"')).join('')+'</nav>'+toolbar+
     '<div class="journey-page">'+(active==='today'?'':guide)+(active==='today'||active==='habits'?restList(s,d):'')+
-    (active==='roleplay'?groveQuestPanel(s):active==='today'?composer(s,d,true)+dayBook(s,d)+
+    (active==='roleplay'?groveQuestPanel(s):active==='lon'?composer(s,d,true,'Ví dụ: Viết luận văn 60 giờ trong 20 ngày')+bigPage(s,d):active==='today'?composer(s,d,true)+dayBook(s,d)+
       '<details class="day-shelf day-all" data-shelf="all"'+(dayUI.shelves.all?' open':'')+'><summary>Mọi mục tiêu trong lịch hôm nay</summary>'+
       taskList(s,s.tasks.filter(filters.today),d,'Chưa có mục tiêu nào cần ghi hôm nay.',null,d)+'</details>'+guide:active==='done'?historyList(s,d):active==='journal'?journal(s,d):
       taskList(s,s.tasks.filter(filters[active]),active==='week'?weekDate(week,d):d,

@@ -234,7 +234,7 @@ export function focusThreads(s,d=new Date()){
   const rows=[];
   for(const task of s.tasks){
     const effort=totals.get(task.id);
-    if(!effort||!canLinkFocus(s,task,d))continue;
+    if(!effort||task.lon||!canLinkFocus(s,task,d))continue; // việc lớn không khép sau một phiên
     const mode=modeOf(task);
     const remaining=mode==='minutes'?task.target-progressOf(s,task,d):null;
     rows.push({...effort,task,day,mode,remaining,minutes:suggestedFocus(s,task,d,effort.seconds)});
