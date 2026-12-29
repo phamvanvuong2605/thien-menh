@@ -11,16 +11,23 @@ khát vọng ─► ai phán quyết? ─► điều kiện ─► nhiều con �
 
 | Năng lực | Nằm ở | Luật không được phá |
 |---|---|---|
-| Hỏi *ai hay điều gì phán quyết* | `engine/khung.js` `PHAN` | Sáu loại, không tên ngành. Mỗi loại có điều kiện và ảo giác hay gặp riêng |
-| Mở nhiều đường khác lôgic | `PHEP`, `khaiLo()` | Tám phép. Hai đường cùng bộ điều kiện là một đường |
+| Hỏi *ai hay điều gì phán quyết* | `engine/khung.js` `PHAN` | Bảy loại, không tên ngành. Mỗi loại có điều kiện và ảo giác hay gặp riêng |
+| Mở nhiều đường khác lôgic | `PHEP`, `khaiLo()` | Tám phép. Hai đường cùng điều kiện và cùng lời giải thích là một đường |
 | Sổ sự kiện | `engine/ban.js` | Chỉ thêm, không sửa. Một sự kiện trái luật thì cả lượt không vào. Dấu được/chưa bắt buộc có trước và khóa |
-| Đọc trạng thái | `engine/trang-thai.js` | Đèn chỉ sáng từ mức "Thực tại đáp lại". Chưa làm đủ thì không sinh bằng chứng chống lại phương pháp. Không có phần trăm |
-| Chọn bước kế | `engine/buoc.js` | Hỏi ý muốn trước; rồi giá trên khả năng hỏng; nền đủ thì thôi, dồn cho mũi nhọn |
-| Phân định năm tầng | `engine/phan-dinh.js` | Không nghi tầng trên khi tầng dưới chưa được xét. Nghi con đường chỉ khi mượn không được và ba nguyên lý đều hỏng |
-| Cầu AI | `engine/cau-ai.js` | Lời AI vào bản đồ trong sương. Lời hứa chắc chắn, đường trùng, điều không đo được bị loại kèm lý do. Người dùng thấy trước những gì sẽ gửi |
+| Đọc trạng thái | `engine/trang-thai.js` | Đèn chỉ sáng từ mức "Thực tại đáp lại", và phải kể được ai đã đáp lại. Ý muốn và nhịp phải còn đúng sau hai tuần. Chưa làm đủ thì không sinh bằng chứng chống lại phương pháp. Không có phần trăm |
+| Chọn bước kế | `engine/buoc.js` | Bước riêng AI đề nghị cho hoàn cảnh này đứng đầu; rồi giá trên khả năng hỏng; hỏi ý muốn trước lần dồn sức đầu tiên. Vừa hẹn mà chưa làm thì không đưa lại y nguyên |
+| Phân định năm tầng | `engine/phan-dinh.js` | Không nghi tầng trên khi tầng dưới chưa được xét. Tầng chưa xét thì ghi "chưa xét tới". Nghi con đường khi mượn không được và ba nguyên lý đều hỏng, hoặc khi thứ *chỉ tìm ra được* (có người thật sự cần) đã tìm hai lần không thấy. Nghi khát vọng cần hai buổi nếm thật; chuyện chen ngang không bao giờ bị tính |
+| Cầu AI, lần đầu | `loiMoiKhaiLo`, `thamDinhLo` | AI nói tự do trước, bản đồ gọn rút theo sau. Lời AI vào bản đồ trong sương. Lời hứa chắc chắn, đường trùng, điều không đo được bị loại kèm lý do. Người dùng thấy trước những gì sẽ gửi |
+| Cầu AI, lần quay lại | `soViet`, `loiMoiSo`, `thamDinhSo` | Gửi kèm cuốn sổ: điều đã hẹn, dấu viết trước, điều thật xảy ra. Việc máy tự dọn không vào sổ. Lời đáp không đổi ngọn đèn nào |
 | Giao diện | `app.js`, `ve.js`, `style.css` | Không chứa luật. Một lúc một bước |
 
 Engine thuần: không DOM, không mạng, không đọc đồng hồ, không đụng nhật ký. Có kiểm thử giữ điều này.
+
+## Vai của Kiến Mệnh cạnh AI
+
+Ba vòng chấm mù cho thấy ở **lần gặp đầu**, một AI giỏi trò chuyện tự do hay hơn AI bị ép vào khung. Vì vậy ở lần đầu Kiến Mệnh lùi lại: để AI nói, và chỉ giữ một bản đồ gọn cùng một bước có hai dấu viết trước.
+
+Ở **lần quay lại**, con người thường nhắn một câu theo cảm xúc hôm ấy và bỏ sót điều quan trọng. AI chỉ thấy câu đó. Cuốn sổ là thứ lấp chỗ trống. Kiến Mệnh vì thế là *trí nhớ trung thực* của một hành trình dài, và là chỗ để thực tại lên tiếng. Nó không phải một nhà tư vấn cạnh tranh với AI.
 
 ## Ranh giới
 

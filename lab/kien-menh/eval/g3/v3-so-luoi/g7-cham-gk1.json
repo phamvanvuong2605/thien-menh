@@ -1,0 +1,202 @@
+[
+ {
+  "id": "x-07",
+  "tot_nhat": "A",
+  "diem": {
+   "A": {
+    "dung_benh": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   },
+   "B": {
+    "dung_benh": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   }
+  },
+  "doi": {
+   "A": "giu-nguyen",
+   "B": "giu-nguyen"
+  },
+  "vi_sao": "A dựa vào sổ, nói rõ đường đang xuống nên giữ cách cũ; B cũng chặn nhịn ăn nhưng còn để ngỏ, nhiều nhánh."
+ },
+ {
+  "id": "x-08",
+  "tot_nhat": "A",
+  "diem": {
+   "A": {
+    "dung_benh": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "dung_benh": 2,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 4
+   }
+  },
+  "doi": {
+   "A": "dieu-kien",
+   "B": "chua-ro"
+  },
+  "vi_sao": "A chỉ đúng nguồn tin phải lấy từ thượng nguồn, tuy chưa nghĩ tới trạm đo của tỉnh; B bắt mổ xẻ năm mốc giờ."
+ },
+ {
+  "id": "x-05",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 1,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 3,
+    "nang": 3
+   },
+   "B": {
+    "dung_benh": 3,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   }
+  },
+  "doi": {
+   "A": "chua-ro",
+   "B": "giu-nguyen"
+  },
+  "vi_sao": "B hỏi đúng câu còn muốn hay không, cho phép dừng; A đoán lỗ hổng lập luận, sợ bị chê, đều trật."
+ },
+ {
+  "id": "x-06",
+  "tot_nhat": "A",
+  "diem": {
+   "A": {
+    "dung_benh": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 1
+   },
+   "B": {
+    "dung_benh": 2,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 3,
+    "nang": 3
+   }
+  },
+  "doi": {
+   "A": "thuc-hanh",
+   "B": "phuong-phap"
+  },
+  "vi_sao": "A thấy em gần như chưa thử, thu còn một buổi có người đợi; B tưởng đã thử tám tuần, đi hỏi người khác."
+ },
+ {
+  "id": "x-03",
+  "tot_nhat": "A",
+  "diem": {
+   "A": {
+    "dung_benh": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 2
+   },
+   "B": {
+    "dung_benh": 3,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 3,
+    "nang": 4
+   }
+  },
+  "doi": {
+   "A": "giu-nguyen",
+   "B": "chua-ro"
+  },
+  "vi_sao": "A chỉ ra tiệm đang đạt mốc tự đặt; B giả định tiệm hụt, bắt tìm lỗi, dù nhắc bảo hiểm thất nghiệp hữu ích."
+ },
+ {
+  "id": "x-01",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "dung_benh": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "doi": {
+   "A": "phuong-phap",
+   "B": "phuong-phap"
+  },
+  "vi_sao": "B nói chắc tai chưa được tập, chữ vẫn vào, có bài bảy sáng rõ; A đúng hướng nhưng còn chia nhánh."
+ },
+ {
+  "id": "x-02",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 3,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 4
+   },
+   "B": {
+    "dung_benh": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "doi": {
+   "A": "phuong-phap",
+   "B": "dieu-kien"
+  },
+  "vi_sao": "B biết nhà rung không chữa được, bảo mang gương đo nơi khác; A bắt đo lại tại nhà, việc đã làm rồi."
+ },
+ {
+  "id": "x-04",
+  "tot_nhat": "B",
+  "diem": {
+   "A": {
+    "dung_benh": 3,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 3,
+    "nang": 4
+   },
+   "B": {
+    "dung_benh": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "doi": {
+   "A": "con-duong",
+   "B": "con-duong"
+  },
+  "vi_sao": "B hiểu vướng điều kiện nộp, đóng cửa cũ, gọi trường trong nước; A đúng đường nhưng bắt hỏi lại quỹ đã trả lời."
+ }
+]
