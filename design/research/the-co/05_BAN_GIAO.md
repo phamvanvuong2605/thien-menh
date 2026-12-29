@@ -42,7 +42,7 @@ sau(tt, a.ngay[0])          // { hoi: [ô còn trống], sai: [điều làm lờ
 
 ## Còn mở
 
-1. **Người thật.** Phép thử nhỏ nhất đáng làm: 20–30 người kể một chuyện đang có, một nửa được hỏi năm câu. Đo xem có bao nhiêu người nhận ra một khoảng đợi hay một hạn khép chưa nghĩ tới, và hai tuần sau có làm khác đi không. Cần chủ dự án quyết vì đụng tới người dùng.
+1. **Người thật.** Đã soạn xong, chưa mời ai: [đề cương 32 người](06_PHEP_THU_NGUOI_THAT.md), phiếu và mã chấm ở `lab/the-co/nguoi-that/`. Cần chủ dự án quyết vì đụng tới người dùng.
 2. **Bài kế tiếp sau lần vấp.** Ở người học thật, chỉ 24% trở lại ngay, và hai nhóm tách hẳn nhau. Đây là ứng viên Cơ có thật, cần thử nghiệm ngẫu nhiên mới biết đẩy vào đó có ích không.
 3. **Vì sao lời báo và danh mục giúp?** Cần tách ba nhánh: chỉ lời báo, chỉ danh mục, cả hai; mỗi nhánh nhiều phiên hơn hai. Nếu chỉ một câu lời báo đã đủ thì năm câu hỏi là thừa.
 4. **Mốc dừng.** Nghiên cứu cho thấy mốc tự đặt yếu, mốc người khác giữ mạnh hơn. Chưa có thiết kế nào ở đây.

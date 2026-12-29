@@ -6,7 +6,8 @@ Xưởng nghiên cứu độc lập. Không dính tới `game/`, `ui/`, bản l�
 - `trang/`: mã nguồn của phòng. `node lab/the-co/trang/dung.mjs` ghép lại thành tệp trên.
 - `engine/`: hàm thuần, không DOM. `giai.js` giải tình thế; `hoi.js` xử lý lời kể còn thiếu; `doc.js` đọc thành lời khuyên; `kien-co.js` tìm chỗ đáng mở lối; `doi-chung.js` là các lối nghĩ thường dùng để so.
 - `eval/`: các phép thử và kết quả `kq_*.json`. `g7/` là phép thử mù với trợ lý (vong1, vong2, vong3), gồm đề, câu trả lời nguyên văn và sự thật.
-- `tests/`: chạy bằng `node --test lab/the-co/tests/*.test.js` (khoảng một phút). `node lab/the-co/tests/trang.cjs [thư mục ảnh]` thao tác thật trên phòng bằng Chromium.
+- `nguoi-that/`: phiếu cho phép thử người thật (`mot-chuyen-sap-nga-ngu.html`, ghép bằng `dung.mjs`) và mã chấm `cham.mjs`. Đề cương: `06_PHEP_THU_NGUOI_THAT.md`.
+- `tests/`: chạy bằng `node --test lab/the-co/tests/*.test.js` (khoảng một phút). `node lab/the-co/tests/trang.cjs [thư mục ảnh]` thao tác thật trên phòng bằng Chromium; `phieu.cjs` đi hết phiếu ở cả hai nhóm.
 
 ## Chạy lại
 

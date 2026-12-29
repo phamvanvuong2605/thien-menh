@@ -8,7 +8,7 @@
 
 **Thứ không nên xây.** Một bộ máy tính nước đi. Khi chuyện đã kể đủ, trợ lý thường đã đạt trung bình 99% mức tối ưu (thấp nhất là loại *Chưa rõ*, khoảng 97%).
 
-Đọc tiếp: [phép thử và ca thất bại](04_PHUONG_PHAP_VA_PHEP_THU.md) · [dữ liệu người thật](02_KET_QUA_NGUOI_THAT.md) · [khảo nguồn](03_KHAO_NGUON.md) · [bàn giao](05_BAN_GIAO.md) · phòng trải nghiệm `lab/the-co/cua-con-mo.html`
+Đọc tiếp: [phép thử và ca thất bại](04_PHUONG_PHAP_VA_PHEP_THU.md) · [dữ liệu người thật](02_KET_QUA_NGUOI_THAT.md) · [khảo nguồn](03_KHAO_NGUON.md) · [bàn giao](05_BAN_GIAO.md) · [phép thử người thật, chưa chạy](06_PHEP_THU_NGUOI_THAT.md) · phòng trải nghiệm `lab/the-co/cua-con-mo.html`
 
 ## Trả lời các câu hỏi trọng yếu
 
