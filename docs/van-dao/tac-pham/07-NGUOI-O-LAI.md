@@ -6,7 +6,7 @@ Mọi thứ đã xếp đặt xong. Cái hang sau núi đã quét, cửa đá đ
 
 Đêm ấy vợ ông ngủ. Ông đứng ở nhà ngang, bàn tay trái đặt lên thớt, con dao kề vào đốt ngón út. Ông nhớ rất rõ đêm ấy. Ngoài sân có trăng. Cái người rơm dựa vào vách, cúi mặt xuống như người ngủ gật. Ông nghĩ tới ba mươi năm. Lúc ông ra, Uyển sẽ sáu mươi hai tuổi. Ông nghĩ: mình làm cái gì thế này?
 
-Ông bỏ dao xuống. Ông đem người rơm ra sân đốt. Rồi ông vào nhà, ngồi ở mép giường cho tới sáng, tới khi vợ ông mở mắt.
+Ông bỏ dao xuống. Sau đó ông nhớ có lửa cháy ngoài sân, và người rơm không còn dựa ở vách nữa. Rồi ông vào nhà, ngồi ở mép giường cho tới sáng, tới khi vợ ông mở mắt.
 
 “Tôi không đi nữa,” ông nói.
 
@@ -16,7 +16,7 @@ Cửa đá sau núi, để khỏi có lúc đổi ý, ông đã tự tay đẩy 
 
 ---
 
-Người trong phái tiếc. Đoàn Khắc là người có tài nhất trong ba đời, thiếu một bước nữa là kết anh. Các trưởng lão thở dài sau lưng ông mất một năm, sang năm thứ hai thì thôi, vì phái Thạch Khê chưa bao giờ được cai quản tốt như thế. Ông nhớ tên từng đứa quét sân. Ông xử việc không thiên vị. Có hai lần phái Hắc Thủy kéo sang, ông ra đứng ở cổng, nói chuyện, họ về.
+Người trong phái tiếc. Đoàn Khắc là người có tài nhất trong ba đời, thiếu một bước nữa là kết anh. Các trưởng lão thở dài sau lưng ông mất một năm, sang năm thứ hai thì thôi, vì phái Thạch Khê chưa bao giờ yên ấm như thế. Ông nhớ tên từng đứa quét sân. Ông xử việc không thiên vị. Có hai lần phái Hắc Thủy kéo sang, ông ra đứng ở cổng, nói chuyện, họ về.
 
 Chỉ có công lực của ông là đứng yên. Ngày nào ông cũng ngồi tập đủ bốn canh giờ, và cuối ngày vẫn ở đúng chỗ của đêm hôm ấy, không hơn không kém một tí nào. Lúc đầu ông sốt ruột. Về sau ông hiểu là con người ta không ai được cả hai.
 
@@ -46,13 +46,13 @@ Người ấy ngẩng lên. Ba mươi sáu tuổi. Trên người như có một
 
 Đoàn Khắc nhìn xuống bàn tay trái của mình, đủ cả năm ngón.
 
-Có những điều người ta mất ba mươi năm không nghĩ tới, mà khi nghĩ tới thì chỉ mất một nhịp thở. Ông nhớ lửa cháy ngoài sân. Ông cố nhớ xem lúc đốt người rơm, mặt mình có thấy nóng không. Ông không nhớ được.
+Ông nhớ lửa cháy ngoài sân. Ông cố nhớ xem lúc đốt người rơm, mặt mình có thấy nóng không. Ông không nhớ được.
 
 “Ngươi già đi,” người kia nói, có vẻ ngạc nhiên. “Trong sách không nói là có già. Chắc là do ở gần bà ấy.”
 
 “Ông vào từ đêm ấy,” Đoàn Khắc nói.
 
-“Từ đêm ấy. Ta đặt dao xuống được một lúc, rồi ta lại cầm lên.” Người kia đứng dậy, dậm dậm cho chân vừa giày. Ông ta nói năng nhã nhặn, giọng của một người vừa được việc lớn và không giận ai cả. “Thảo nào. Ngươi giữ lấy cái lúc đặt dao xuống. Hay thật. Ngươi vẫn tưởng ngươi là ta à?”
+“Từ đêm ấy. Ta đặt dao xuống được một lúc, rồi ta lại cầm lên.” Người kia đứng dậy, dậm dậm cho chân vừa giày. Ông ta nói năng nhã nhặn, giọng người vừa xong việc lớn, chẳng giận ai. “Thảo nào. Ngươi giữ lấy cái lúc đặt dao xuống. Hay thật. Ngươi vẫn tưởng ngươi là ta à?”
 
 Đoàn Khắc không trả lời.
 
@@ -62,9 +62,9 @@ Có những điều người ta mất ba mươi năm không nghĩ tới, mà khi
 
 Người kia dừng tay.
 
-“Hai mươi bảy tuổi,” Đoàn Khắc nói. “Tên là Nhiên. Tháng sau nó lấy chồng.”
+“Hai mươi bảy tuổi,” Đoàn Khắc nói. “Tên là Nhiên. Nó sắp lấy chồng.”
 
-“Ta có một đứa con gái,” người kia nhắc lại, chầm chậm. Mặt ông ta sáng lên, sáng thật lòng, và cái sáng ấy làm Đoàn Khắc thấy lạnh hơn mọi điều đã nghe từ nãy. “Thế thì hay quá. Ngươi đừng sợ. Không ai mất gì đâu. Lúc ta gọi ngươi về, mọi việc ngươi nhớ thì ta cũng nhớ. Từng ngày một. Ta sẽ nhớ hôm nó ra đời, nhớ nó tập đi. Bà ấy vẫn có chồng. Con bé vẫn có cha, mà lại là một người cha đã kết anh, che chở được cho nó ba trăm năm. Phái vẫn có trưởng môn. Ngươi nghĩ xem có ai thiệt không?”
+“Ta có một đứa con gái,” người kia nhắc lại, chầm chậm. Mặt ông ta sáng lên, mừng thật. Đoàn Khắc thấy lạnh. “Thế thì hay quá. Ngươi đừng sợ. Không ai mất gì đâu. Lúc ta gọi ngươi về, mọi việc ngươi nhớ thì ta cũng nhớ. Từng ngày một. Ta sẽ nhớ hôm nó ra đời, nhớ nó tập đi. Bà ấy vẫn có chồng. Con bé vẫn có cha, mà lại là một người cha đã kết anh, che chở được cho nó ba trăm năm. Phái vẫn có trưởng môn. Ngươi nghĩ xem có ai thiệt không?”
 
 “Còn tôi?”
 
@@ -74,19 +74,19 @@ Người kia dừng tay.
 
 Người kia nhìn ông, lần này nhìn kỹ hơn. Rồi ông ta cười, có phần thích thú, như một người nghe chính mình nói được một câu sắc.
 
-Đoàn Khắc rút kiếm. Ông biết là vô ích, nhưng ông là trưởng môn phái Thạch Khê đã ba mươi năm. Đường kiếm ấy là đường kiếm hay nhất đời ông. Người kia giơ hai ngón tay ra kẹp lấy, xem lưỡi, bảo thanh này nên mài lại rồi, và trả cho ông.
+Đoàn Khắc rút kiếm. Ông biết là vô ích, nhưng ông là trưởng môn phái Thạch Khê đã ba mươi năm. Người kia giơ hai ngón tay ra kẹp lấy, xem lưỡi, bảo thanh này nên mài lại rồi, và trả cho ông.
 
 “Ta chỉ cần nói một tiếng là xong,” ông ta nói. “Đứng ở đây nói cũng được, ngươi chạy tới chân trời cũng thế. Nhưng ta không phải kẻ ác. Ngươi muốn gì thì nói.”
 
 “Cho tôi tối nay.”
 
-Người kia nghĩ một lúc, và gật đầu.
+Người kia gật đầu.
 
 “Đến canh ba,” ông ta nói.
 
 ---
 
-Ông định là buổi tối ấy sẽ đẹp.
+Ông muốn tối ấy cho ra một buổi tối.
 
 Ông về sớm, bảo dọn cơm ở hiên. Ông nhìn con gái đi từ dưới dốc lên, dáng đi nhẹ, gió to thì phải vịn. Ông có bao nhiêu điều muốn nói với nó. Nhưng Nhiên đang cáu. Nó cáu từ hôm qua, vì ông đã viết thư bảo nhà trai lùi đám cưới sang mùa khô, viết mà không hỏi nó. Ông đã định xin lỗi về việc ấy từ sáng.
 
@@ -112,17 +112,17 @@ Còn lại hai người. Trăng lên. Ông không biết phải bắt đầu nh�
 
 “Từ cái cọng rơm.” Bà mở khăn ra gấp lại từ đầu. “Tôi nhổ một cái, nó dài thế này này. Tôi thấy ông rùng mình.”
 
-“Sao bà không nói?”
+“Ngần ấy năm,” ông nói.
 
-“Nói để làm gì? Để ông biết à? Năm đầu tôi có thấy khang khác. Ông ấy nằm với tôi thì hay nghĩ sang chuyện khác. Ông thì không. Chân ông ấy lạnh, mùa hè cũng lạnh. Tôi tưởng ông bỏ được cái việc tu kia nên người nó ấm ra.” Bà bật cười, rồi thôi ngay. “Rồi tôi nhổ được cọng rơm. Tôi nằm tôi nghĩ. Đêm ấy tôi nằm nghe chồng tôi đi. Thế là chồng tôi đi thật. Và ông ở lại. Có thế thôi.”
+“Chứ nói để làm gì? Để ông biết à? Năm đầu tôi có thấy khang khác. Ông ấy nằm với tôi thì hay nghĩ sang chuyện khác. Ông thì không. Chân ông ấy lạnh, mùa hè cũng lạnh. Tôi tưởng ông bỏ được cái việc tu kia nên người nó ấm ra.” Bà bật cười, rồi thôi ngay. “Rồi tôi nhổ được cọng rơm. Tôi nằm tôi nghĩ. Đêm ấy tôi nằm nghe chồng tôi đi. Thế là chồng tôi đi thật. Và ông ở lại. Có thế thôi.”
 
 “Ông ấy bảo sẽ nhớ hết,” Đoàn Khắc nói. “Từng ngày một. Ông ấy bảo không ai thiệt cả.”
 
-Uyển đứng lên, vào bếp, cầm con dao chặt xương đi ra. Ông phải giữ lấy bà. Bà khỏe, bà giằng, bà cắn vào tay ông, hai người vật nhau ở hiên không một tiếng nói, vì sợ con nghe thấy. Rồi con dao rơi xuống. Ông ôm chặt bà, và ngửi thấy mùi khói bếp trên tóc bà, và lần đầu tiên trong đời ông không sợ mùi ấy.
+Uyển đứng lên, vào bếp, cầm con dao chặt xương đi ra. Ông phải giữ lấy bà. Bà khỏe, bà giằng, bà cắn vào tay ông, hai người vật nhau ở hiên không một tiếng nói, vì sợ con nghe thấy. Rồi con dao rơi xuống. Ông ôm chặt bà, và ngửi thấy mùi khói bếp trên tóc bà.
 
 “Có lúc nào bà mong ông ấy về không?” ông hỏi.
 
-“Năm đầu,” bà nói. “Năm đầu thì có.”
+“Có,” bà nói. “Cái năm nhổ được cọng rơm thì có.”
 
 Họ vào trong. Họ đã là vợ chồng ba mươi năm và không ai trong hai người còn trẻ. Bà cởi áo cho ông, lần tay khắp người ông, chỗ nào có rơm thò ra bà ấn vào, chỗ nào sờn bà xoa cho mượt, mồm lẩm bẩm mắng, bảo đã dặn là đừng có đi mưa. Ông thì nhìn bà. Ông tính xem còn bao lâu, rồi thôi không tính.
 
@@ -132,19 +132,19 @@ Có tiếng mõ canh ba ở phía cổng.
 
 Người kia đợi ở sân, đứng quay lưng lại, vì lịch sự.
 
-Đoàn Khắc bước ra, áo mặc chỉnh tề. Ông đã nghĩ sẵn một câu, câu ấy hay, có thể khiến người kia nghe rồi phải suy nghĩ. Ông mở miệng.
+Đoàn Khắc bước ra, áo mặc chỉnh tề. Ông đã nghĩ sẵn một câu, câu ấy hay, người kia nghe xong hẳn phải nghĩ lại. Ông mở miệng.
 
 Người kia nói một tiếng.
 
-Áo rơi xuống trước. Rồi tới rơm, rơm đã cũ, đen, nát vụn ở những chỗ khớp, có mùi nhà kho. Ở giữa đống rơm có một mẩu xương nhỏ. Người kia cúi xuống nhặt mẩu xương, thổi bụi, nắm trong tay.
+Áo rơi xuống trước. Rồi tới rơm, rơm đã cũ, đen, nát vụn ở những chỗ khớp, có mùi nhà kho. Ở giữa đống rơm có một mẩu xương nhỏ. Người kia cúi xuống nhặt mẩu xương, thổi bụi, nắm trong tay trái. Lúc mở tay ra, ngón út đã đủ đốt.
 
-Ông ta đứng như thế một lúc. Ba mươi năm đi vào ông ta. Đứa bé nhẹ hều nằm trên hai bàn tay, cái đấm vào vai, mùi mưa, bọn Hắc Thủy ở cổng, bài quyền nhập môn sáng nay, tiếng dậm chân sau cánh cửa. Ông ta loạng choạng, phải vịn vào cây cột. Nước mắt chảy ra. Ông ta nghĩ: thật là đẹp. Ông ta nghĩ mình đã đúng, mình đã được cả hai.
+Ông ta đứng như thế một lúc. Ba mươi năm đi vào ông ta. Đứa bé nhẹ hều nằm trên hai bàn tay, cái đấm vào vai, mùi mưa, bọn Hắc Thủy ở cổng, bài quyền nhập môn sáng nay, tiếng dậm chân sau cánh cửa. Ông ta loạng choạng, phải vịn vào cây cột. Nước mắt chảy ra. Ông ta nghĩ: thật là đẹp.
 
 Rồi ông ta nhớ tới buổi tối hôm nay. *Từ cái cọng rơm.* Ông ta nhớ cả con dao. Ông ta nhớ câu trả lời của bà, rõ như bà đang nói vào tai.
 
 Ông ta quét dọn chỗ rơm cho sạch, đổ vào bếp. Xong, ông ta vào nhà.
 
-Uyển nằm quay lưng ra ngoài. Ông ta cởi áo, nằm xuống chỗ còn ấm. Ông ta biết phải nằm như thế nào, tay phải đặt ở đâu. Ông ta biết hết.
+Uyển nằm quay lưng ra ngoài. Ông ta cởi áo, nằm xuống chỗ còn ấm. Ông ta biết phải nằm như thế nào, tay phải đặt ở đâu.
 
 “Bà ngủ chưa?” ông ta hỏi, đúng giọng ấy.
 
@@ -156,8 +156,10 @@ Trong bếp, lửa bén vào rơm, bùng lên một cái, sáng cả vách.
 
 Đám cưới cô Nhiên tổ chức vào tháng Bảy. Trưởng môn đã xin lỗi con gái ngay sáng hôm sau, nói phải trái rất có tình, hai cha con làm lành. Hôm đưa dâu trời mưa to. Cha cô không che ô, đứng giữa mưa ở đầu dốc mà vẫy cho tới khi kiệu khuất. Khách khứa ai cũng cảm động.
 
-Cô dâu ngồi trong kiệu, vén rèm ngoái lại nhìn. Cô vui. Cô cứ thấy có cái gì đấy lạ lạ, nghĩ mãi suốt dọc đường mà không ra.
+Cô dâu ngồi trong kiệu, vén rèm ngoái lại nhìn. Cô vui. Cha trẻ lại, chuyện ấy cả phái đã mừng mấy hôm nay rồi. Nhưng cô cứ thấy còn cái gì khác nữa, nghĩ mãi suốt dọc đường mà không ra.
 
 *Thạch Khê phái chí*, quyển chín, chép:
 
-*Trưởng môn đời thứ chín Đoàn Khắc, ba mươi sáu tuổi bỏ việc bế quan để coi sóc môn phái, nuôi dạy con cái. Năm sáu mươi sáu tuổi chỉ một đêm mà kết anh, dung mạo trẻ lại như xưa. Người đời cho là trời thưởng. Giữ phái thêm một trăm bảy mươi năm, Hắc Thủy phải xưng thần. Vợ là Trần thị, mất cùng năm kết anh. Trong phái từ khi lập ra tới nay, vừa trọn đường tu, vừa trọn tình nhà, chỉ có một người ấy. Đệ tử đời sau lấy đó làm gương.*
+*Trưởng môn đời thứ chín Đoàn Khắc, ba mươi sáu tuổi bỏ việc bế quan để coi sóc môn phái, nuôi dạy con cái. Năm sáu mươi sáu tuổi chỉ một đêm mà kết anh, dung mạo trẻ lại như xưa. Người đời cho là trời thưởng. Giữ phái thêm một trăm bảy mươi năm, Hắc Thủy phải xưng thần. Người đời sau khen là vừa trọn đường tu, vừa trọn tình nhà.*
+
+*Vợ là Trần thị, mất cùng năm kết anh.*

@@ -97,13 +97,14 @@ function veDo(cuon){
   if(s.b==='cau'){const C=D.CAU;h=s.cau?doan(C.cho[s.cau].chu)+`<p>${an(D.NOI_DUNG_SET.hoi)}</p>`+ds(Object.entries(D.NOI_DUNG_SET.cho).map(([k,v])=>['set:'+k,v.nhan]))
       :doan(C.mo)+ds(Object.entries(C.cho).filter(([,v])=>duoc(v)).map(([k,v])=>['cau:'+k,v.nhan]))}
   if(s.b==='set'){const S=D.NOI_DUNG_SET;let c=s.ban==='dao'?S.dao[s.n]:S.cho[s.set].chu[s.n];
-    if(typeof c!=='string')c=s.n===2?c[kq()]:c[s.tho||'chet'];
-    h=`<h2>${S.ten[s.n]}</h2>${doan([c])}${nut('set',s.n<2?'…':'Rồi im')}`}
+    if(typeof c!=='string')c=s.n===2?c[kq()]:c[s.set==='phong'&&s.cau==='im'?'chet':s.tho||'chet'];
+    const mach=s.set==='thung'&&!s.n&&!s.tho&&s.biet.includes('lai');
+    h=`<h2>${S.ten[s.n]}</h2>${doan([c])}${mach?ds([['mach','“Đừng nín, bà! Thằng ăn cắp trâu hồi trước nó chửi nên nó sống đấy!”'],['set','Bám chặt lấy vành thúng']]):nut('set',s.n<2?'…':'Rồi im')}`}
   if(s.b==='sau'){const k=kq(),x=k!=='dao'&&s.noi[0]&&D.NHAC[s.noi[0]][k];
     const thay=s.biet.some(c=>['rang','la','lo','ca','dinh'].includes(c));
-    h=doan(D.SAU[k])+(x&&(s.noi[0]!=='im'||thay)?doan([x]):'')+`<p>${an(D.BEN.hoi)}</p>`
+    h=doan(k==='chet'&&s.set==='thung'?D.SAU.chetThung:D.SAU[k])+(x&&(s.noi[0]!=='im'||thay)?doan([x]):'')+(D.NHAC_BAN[s.ban]?doan([D.NHAC_BAN[s.ban][k]]):'')+`<p>${an(D.BEN.hoi)}</p>`
       +ds(Object.entries(D.BEN.cho).map(([m,v])=>['ben:'+m,k==='chet'&&v.nhanChet||v.nhan]))}
-  if(s.b==='het'){const k=kq(),v=D.BEN.cho[s.ben];h=`<h2>${net(k==='chet'&&v.nhanChet||v.nhan)}</h2>${doan(v[k])}<p class="vong">${an(D.HET[k])}</p><div class="hang">${nut('lai','Đi lại chuyến ấy')}${ve}</div>`}
+  if(s.b==='het'){const k=kq(),v=D.BEN.cho[s.ben];h=`<h2>${net(k==='chet'&&v.nhanChet||v.nhan)}</h2>${doan(k==='chet'&&v.chetBiet&&s.biet.includes('phong')?v.chetBiet:v[k])}<p class="vong">${an(D.HET[k])}</p><div class="hang">${nut('lai','Đi lại chuyến ấy')}${ve}</div>`}
   L.innerHTML=h; phien.ghi();
   if(cuon){L.tabIndex=-1;L.focus({preventScroll:true});$('#do').scrollIntoView()}
 }
@@ -116,8 +117,9 @@ function lam(v){
   if(a==='tiep'){s.cho=null;if(s.i<3)s.i++;else s.b='vole'}
   if(a==='noi'){s.vua=b==='im'&&s.noi.length?null:b;s.noi.push(b)}
   if(a==='ban'){if(b)s.ban=b;else s.b='ban'}
-  if(a==='cau'){if(b){s.cau=b;s.tho=b==='im'?null:b}else s.b='cau'}
+  if(a==='cau'){if(b){s.cau=b;s.tho=b==='im'?null:b==='phong'?'phong':'chui'}else s.b='cau'}
   if(a==='set'){if(b||s.b!=='set'){s.set=b||null;s.b='set';s.n=0;if(b==='phong')s.tho=s.tho||'phong';set()}else if(s.n<2){s.n++;set()}else s.b='sau'}
+  if(a==='mach'){s.tho='chui';s.n=1;set()}
   if(a==='ben'){s.ben=b;s.b='het'}
   if(a==='lai')s=moi();
   veDo(cuon);

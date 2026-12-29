@@ -87,9 +87,9 @@ Hội đồng trấn họp kín. Trấn trưởng Trịnh Bách Vạn là ngư�
 
 “Vâng.”
 
-Các vị hội viên nhìn nhau. Không ai trong số họ ngu. Có người còn cầm bút tính lại, tính đúng, ra đúng rằm tháng Tám, rồi đặt bút xuống và bảo rằng về mặt con số thì như thế, nhưng thực tế thì không thể như thế được.
+Các vị hội viên nhìn nhau. Chẳng ai ngu cả. Có người còn cầm bút tính lại, tính đúng, ra đúng rằm tháng Tám, rồi đặt bút xuống và bảo rằng về mặt con số thì như thế, nhưng thực tế thì không thể như thế được.
 
-Họ bàn tới khuya. Một ông bảo hãy đợi thêm một tháng cho chắc. Một ông hỏi báo tin này ra thì giá nhà thế nào. Ông thứ ba, vốn nghề luật, nêu ý kiến là trượng thì mỗi nơi đo một khác, nếu trấn quy định lại một trượng dài gấp đôi thì tốc độ lập tức giảm một nửa. Ý kiến này được ghi vào biên bản.
+Họ bàn tới khuya. Một ông bảo hãy đợi thêm một tháng cho chắc. Một ông hỏi báo tin này ra thì giá nhà thế nào. Ông thứ ba, vốn nghề luật, nêu ý kiến là trượng thì mỗi nơi đo một khác, nếu trấn quy định lại một trượng dài gấp đôi thì kiếm lập tức chậm đi một nửa. Ý kiến này được ghi vào biên bản.
 
 “Cô Chước,” sau cùng ông Trịnh nói, không gay gắt. “Cứ cho là cô đúng. Thế thì phải làm gì? Dời ba vạn người đi đâu? Mà dời rồi, nó cứ treo ở đấy thêm ba nghìn năm nữa thì sao? Cô tìm cho tôi một việc *làm được*, tôi sẽ làm.”
 
@@ -107,13 +107,13 @@ Mười tờ, canh năm nào cũng chấm vào cùng một chỗ ở ngõ Hàng 
 
 Gió không đi lấy nước. Gió không nghỉ trưa dưới gốc hòe.
 
-Cô lấy ra tờ của năm ngoái, tờ của hai mươi năm trước, tờ của hai trăm năm trước. Ngõ Hàng Than thành ngõ khác, giếng thành giếng khác. Nhưng bao giờ cũng có một chỗ của canh năm, một chỗ lấy nước, một con đường đi rồi về. Tay cô run lên làm mấy tờ giấy kêu sột soạt. Hai trăm bảy mươi năm nay, Sở Đo Kiếm vẫn chép lại rất chính xác một ngày của một người, ngày nào cũng chép, rồi ghi ở ngoài bìa là *Sai số*.
+Cô lấy ra tờ của năm ngoái, tờ của hai mươi năm trước, tờ của hai trăm năm trước. Ngõ Hàng Than thành ngõ khác, giếng thành giếng khác. Nhưng bao giờ cũng có một chỗ của canh năm, một chỗ lấy nước, một con đường đi rồi về. Tay cô run lên làm mấy tờ giấy kêu sột soạt. Hai trăm bảy mươi năm, ngày nào cũng chép. Ngoài bìa ghi là *Sai số*.
 
 ## 4
 
 Người ta thường nói tìm người như mò kim đáy bể. Chước chỉ việc nhìn giờ. Cuối giờ Thìn, cô đứng ở chỗ tờ giấy bảo cô đứng, giữa hàng cá với hàng nồi đất, và có một ông già cầm chổi đi tới, bảo cô nhấc chân lên.
 
-Cô biết ông này. Cả trấn đều biết, theo cái cách người ta biết cái cột ở đầu ngõ. Ông Lỗ quét chợ, chừng bảy mươi, lưng còng, ít nói, bán gì hỏng thì ông xin. Mới hôm mồng mười vừa rồi cô còn gặp ông ở quảng trường.
+Cô biết ông này. Cả trấn đều biết, theo cái cách người ta biết cái cột ở đầu ngõ. Ông Lỗ quét chợ, chừng bảy mươi, lưng còng, ít nói, bán gì hỏng thì ông xin. Bác Tất kể hồi bác còn để chỏm, ông đã già như thế rồi. Mới hôm mồng mười vừa rồi cô còn gặp ông ở quảng trường.
 
 Hôm ấy Bảy Hề ngã thang gãy chân, trấn phải tìm người thay vai Người Bị Chém. Có năm người tới thử. Ông Lỗ là người thứ tư. Ông dựng chổi vào cột, bước ra giữa sân, đứng nhìn lên trời.
 
@@ -123,7 +123,7 @@ Hôm ấy Bảy Hề ngã thang gãy chân, trấn phải tìm người thay vai
 
 Ông Lỗ nhìn Bảy Hề run, chăm chú, rồi thử làm theo, nhưng chỉ được cái vai.
 
-Ban tuyển chọn chụm đầu một lát. “Cảm ơn cụ,” ông trưởng ban nói. “Nhưng không giống. Người sắp bị chém ai lại đứng như chờ đò thế.”
+Mấy ông chấm vai chụm đầu một lát. “Cảm ơn cụ,” ông ngồi giữa nói. “Nhưng không giống. Người sắp bị chém ai lại đứng như chờ đò thế.”
 
 Bây giờ Chước nhìn ông quét gom vảy cá thành đống. Cô ngẩng lên. Trên trời, mũi kiếm chỉ thẳng xuống chợ. Cô cất tiếng, và giọng cô nghe lạ hẳn:
 
@@ -153,7 +153,7 @@ Chước đợi.
 
 “Vậy ông sợ không kịp…”
 
-“Cô đừng tìm hộ tôi.” Ông nói câu ấy không gắt, có vẻ đã nói nhiều lần, có lẽ nói với chính mình. “Sách ở kinh thành về sau cũng tìm hộ rồi. Sách viết rằng nếu cổng mở thêm thì mất ải, mất ải thì mất ba châu. Viết hay lắm. Để tôi kể cho cô nghe nó thế nào.”
+“Cô đừng tìm hộ tôi.” Ông nói câu ấy không gắt, có vẻ đã nói nhiều lần. “Sách ở kinh thành về sau cũng tìm hộ rồi. Sách viết rằng nếu cổng mở thêm thì mất ải, mất ải thì mất ba châu. Viết hay lắm. Để tôi kể cho cô nghe nó thế nào.”
 
 ## 6
 
@@ -185,7 +185,7 @@ Quýnh thả dây thừng xuống mặt thành phía đông. Kéo được bảy
 
 Quýnh không cắt. Tề Vọng tự cắt lấy.
 
-Tới giữa giờ Hợi thì tiếng mưa trên rừng dừng lại. Đấy là chỗ ông không kể cho ai bao giờ. Yêu triều dừng ở ngoài ba dặm, nằm xuống nghỉ. Chúng nghỉ hơn nửa canh giờ. Đứng trên mặt thành trông rõ, một dải đen nằm im trên đồi. Ông có hơn nửa canh giờ ấy. Quýnh quỳ xuống ôm chân ông. Lính ở hai cái trục nhìn lên. Chỉ cần ông gật đầu.
+Tới giữa giờ Hợi thì tiếng mưa trên rừng dừng lại. Đấy là chỗ ông không kể cho ai bao giờ. Yêu triều dừng ở ngoài ba dặm, nằm xuống nghỉ. Chúng nghỉ hơn nửa canh giờ. Đứng trên mặt thành trông thấy mắt chúng, một dải đốm xanh nằm im trên đồi. Ông có hơn nửa canh giờ ấy. Quýnh quỳ xuống ôm chân ông. Lính ở hai cái trục nhìn lên. Chỉ cần ông gật đầu.
 
 Cổ ông không gật được.
 
@@ -203,7 +203,7 @@ Nàng nhún chân, bay lên lấy đà. Bay cao quá, ông phải ngửa cổ. �
 
 ## 7
 
-Ông chạy hai mươi năm. Tới đâu nhát kiếm theo tới đấy. Ông vào thành phố, trên thành phố có một vệt trắng, dân bỏ chạy, giẫm lên nhau chết mất mười một người. Bốn nghìn một trăm mười hai, với mười một. Từ đấy ông tránh chỗ có người. Ông đi tới tận sa mạc Hạn Hải, là nơi không có gì.
+Ông chạy hai mươi năm. Tới đâu nhát kiếm theo tới đấy. Ông vào thành, trên thành có một vệt trắng, dân bỏ chạy, giẫm lên nhau chết mất chín người. Bốn nghìn một trăm linh năm, với chín. Từ đấy ông tránh chỗ có người. Ông đi tới tận sa mạc Hạn Hải, là nơi không có gì.
 
 Ở Hạn Hải ban đêm sáng như ban ngày. Kiếm quang rọi xuống, cát trắng xóa tới tận chân trời, cồn nào cũng có một cái bóng sắc như dao cắt. Không có ai xem. Không có cây nào để nấp. Chỉ có ông, với nàng ở trên kia. Ông nằm ngửa ra cát. Ông gào lên bảo nàng nhanh lên. Rồi khản tiếng, ông nói thường. Ông nói với nàng mấy năm liền, về đủ mọi chuyện, về cái vết xé ở sườn, về ông đồ to giọng. Ông xin lỗi, xin đủ các kiểu. Cái tiếng ngân ấy cứ đi xuống, không thay đổi.
 
@@ -211,15 +211,19 @@ Nàng nhún chân, bay lên lấy đà. Bay cao quá, ông phải ngửa cổ. �
 
 Chước quên cả thở.
 
-“Lên gần tới nơi thì thấy người chậm lại, gió đặc lại. Tôi thấy mặt nàng. Bằng từ đây ra ngõ thôi.” Ông nhìn ra ngõ. “Rồi tôi quay xuống.”
+“Lên gần tới nơi thì gió đặc lại. Tôi thấy mặt nàng. Bằng từ đây ra ngõ thôi.” Ông nhìn ra ngõ. “Rồi tôi quay xuống. Tôi ở trên ấy chắc được vài hơi thở. Xuống tới nơi thì dưới chân tôi có hai cái chợ với một nhà hát.”
+
+Chước không hiểu.
+
+“Ba mươi năm,” ông nói. “Ở gần nàng thì một hơi thở là chừng ấy. Đoàn buôn thấy sa mạc có ánh sáng, tìm đến, rồi người ta dựng quán cho đoàn buôn. Chỗ tôi nằm nói chuyện với nàng, họ đang bán dưa.”
 
 Ngoài ngõ có người rao than.
 
 “Thế nên cô đừng nói với tôi là tôi đứng đây chờ,” ông nói. “Lúc nào tôi cũng lên được. Lúc nào tôi cũng chưa lên.”
 
-Dăm năm sau có đoàn buôn thấy sa mạc có ánh sáng, tìm đến. Rồi có người dựng quán cho đoàn buôn. Lúc ông bỏ đi, chỗ ấy đã có hai cái chợ. Ông tới đâu, người ta kéo tới đấy để xem ông chết. Mà họ có biết là ông đâu. Họ thấy đẹp.
+Ông tới đâu, người ta kéo tới đấy để xem ông chết. Mà họ có biết là ông đâu. Họ thấy đẹp.
 
-Cuối cùng ông quay về đây. Thung lũng này nổi tiếng có ma, bốn nghìn người chết không ai chôn. Ông chôn họ, mất mười một năm. Ông nghĩ sẽ không ai dám đến ở cạnh một chỗ như thế. Rồi có người mở một cái quán, cho khách ngồi nghe ma. Ông đốt quán. Họ xây lại hai tầng. Có một thời ông đứng giữa chợ mà nói thật: ta là người bị chém đây, đi hết đi. Hóa ra lúc ấy trong trấn đã có ba người khác cũng nhận như vậy để ngồi cho khách vẽ hình lấy tiền, và họ mắng ông là phá giá.
+Cuối cùng ông quay về đây. Thung lũng này nổi tiếng có ma, bốn nghìn người chết không ai chôn. Ông chôn họ, mất tám năm. Hồi ấy cạnh vòm cổng có một người đàn bà bán nước, ngồi suốt ngày, chẳng thấy bán được cho ai. Ông tưởng là người dở. Ông nghĩ sẽ không ai dám đến ở cạnh một chỗ như thế. Rồi có người mở một cái quán, cho khách ngồi nghe ma. Ông đốt quán. Họ xây lại hai tầng. Có một thời ông đứng giữa chợ mà nói thật: ta là người bị chém đây, đi hết đi. Hóa ra lúc ấy trong trấn đã có ba người khác cũng nhận như vậy để ngồi cho khách vẽ hình lấy tiền, và họ mắng ông là phá giá.
 
 “Sao ông không đi tiếp?” Chước hỏi. “Ra biển chẳng hạn?”
 
@@ -239,7 +243,7 @@ Chước ngồi lặng, và lần đầu tiên từ khi còn nằm nôi, cô ngh
 
 ## 8
 
-Lần này hội đồng không thể nói là không tin, vì có cái để xem. Người ta dẫn ông Lỗ ra sân Sở Đo Kiếm, bảo đi từ góc này sang góc kia, bốn vị hội viên thay nhau ghé mắt vào ống ngắm. Kiếm đi theo ông như con chó.
+Lần này hội đồng không thể nói là không tin, vì có cái để xem. Người ta dẫn ông Lỗ ra sân Sở Đo Kiếm, bảo đi từ góc này sang góc kia, bốn vị hội viên thay nhau ghé mắt vào ống ngắm. Ông bước đâu, kiếm nghiêng đấy.
 
 Trấn trưởng Trịnh xem xong, ngồi im hồi lâu. Rồi ông ra lệnh đóng cổng trấn, canh giữ ông Lỗ, tuyệt đối không cho ra ngoài. Vì nếu ông ta đi, kiếm cũng đi. Ba vạn người trong một đêm sẽ mất trời nắng ấm, mất khách, mất tất cả.
 
@@ -277,17 +281,17 @@ Bà đẩy cái bát vào gần thêm.
 
 Vệ Tang Du không biết gì về những chuyện ấy cả. Nàng đang chém.
 
-Nàng đã ba ngày không ngủ, tay nàng dính vào chuôi kiếm vì máu khô, và trong một cái chớp mắt, khi lên tới chỗ cao nhất rồi lật người lao xuống, nàng biết đây là nhát kiếm hay nhất đời mình. Cả đời nàng tập là để có nó. Vai mở, hông xoay, không một chỗ nào trên người nàng còn giữ lại cái gì, trời đất nghiêng theo mũi kiếm như nước nghiêng trong chậu. Nàng thấy sướng. Ngay lúc ấy, với chừng ấy người nằm ở dưới kia, nàng thấy sướng, và nàng căm hắn thêm vì điều đó.
+Nàng đã ba ngày không ngủ, tay nàng dính vào chuôi kiếm vì máu khô, và trong một cái chớp mắt, khi lên tới chỗ cao nhất rồi lật người lao xuống, nàng biết đây là nhát kiếm hay nhất đời mình. Cả đời nàng tập là để có nó. Vai mở, hông xoay, khắp người không còn chỗ nào giữ sức, trời đất nghiêng theo mũi kiếm. Nàng thấy sướng. Ngay lúc ấy, với chừng ấy người nằm ở dưới kia, nàng thấy sướng, và nàng căm hắn thêm vì điều đó.
 
 Nàng gọi tên hắn.
 
-Hắn chạy. Nàng chưa từng thấy ai chạy nhanh như thế. Hắn chớp một cái đã ở bên kia núi, chớp cái nữa đã ở trong một thành phố, thành phố ấy tan ra như tổ kiến bị giội nước. Hắn vào một vùng trắng toát, chạy quanh trong đó, rồi lại quay về. Mũi kiếm bám theo, khẽ thôi, nàng chỉ cần nghĩ. Mắt nàng hoa lên. Sáng với tối nhập nhoạng, rồi nhòa vào nhau thành một màu xám. Cái thung lũng ở dưới cứ xanh lên rồi vàng đi, phập phồng như ngực một con vật đang ngủ. Có cái gì mọc trên đó. Nhìn như nấm. Như mốc. Chúng lan ra hai bên bờ suối, tắt đi một mảng, lại lan ra, có những đốm sáng li ti nhấp nháy. Nàng không có thì giờ nghĩ xem đấy là gì. Mệt quá nên trông gà hóa cuốc. Nàng chỉ nhìn hắn.
+Hắn chạy. Nàng chưa từng thấy ai chạy nhanh như thế. Hắn chớp một cái đã ở bên kia núi, chớp cái nữa đã ở trong một tòa thành, người trong thành túa ra khắp ngả. Hắn vào một vùng trắng toát, chạy quanh trong đó, rồi lại quay về. Mũi kiếm bám theo, khẽ thôi, nàng chỉ cần nghĩ. Mắt nàng hoa lên. Sáng với tối nhập nhoạng, rồi nhòa vào nhau thành một màu xám. Cái thung lũng ở dưới cứ xanh lên rồi vàng đi, phập phồng. Có cái gì mọc trên đó. Nhìn như nấm. Như mốc. Chúng lan ra hai bên bờ suối, tắt đi một mảng, lại lan ra, có những đốm sáng li ti nhấp nháy. Nàng không có thì giờ nghĩ xem đấy là gì. Mệt quá nên trông gà hóa cuốc. Nàng chỉ nhìn hắn.
 
 Hắn không chạy nữa. Hắn rung rung ở một chỗ, đi quanh đi quẩn như con ruồi trong bát úp.
 
 *Đứng lại rồi*, nàng nghĩ.
 
-Vai nàng đã mở hết. Nửa đường đầu của một nhát chém bao giờ cũng chỉ là lấy đà. Bây giờ nàng mới bắt đầu chém.
+Vai nàng đã mở hết. Khúc đầu của một nhát chém bao giờ cũng chỉ là lấy đà. Bây giờ nàng mới bắt đầu chém.
 
 ## 10
 
@@ -299,11 +303,11 @@ Từ mồng mười, những con số của Chước cũng không theo kịp n�
 
 Ông ra cổng bắc lúc xế chiều. Ông định đi một mình. Ông đi chừng nửa dặm thì ngoái lại và thấy cả trấn đi theo.
 
-Họ đi theo thật. Có tới hai vạn người. Họ mang đèn lồng, chiếu, ngô nướng, có người cõng con trên vai, đứa bé đáng lẽ phải ở trên một trong bốn trăm cỗ xe. Tề Vọng đứng giữa đường khoát tay, kêu lên rằng quay về đi, nguy hiểm lắm, và đám đông reo ầm lên vì được ông nói với.
+Họ đi theo thật. Có tới hai vạn người. Họ mang đèn lồng, chiếu, ngô nướng, có người cõng trên vai đứa con đáng lẽ đã phải lên xe qua đèo. Tề Vọng đứng giữa đường khoát tay, kêu lên rằng quay về đi, nguy hiểm lắm, và đám đông reo ầm lên vì được ông bắt chuyện.
 
 Ông cúi đầu đi tiếp. Trên trời, nhát kiếm đi theo ông, sáng tới mức hai vạn người đều có bóng.
 
-Chước chạy trước. Cô với ông Tất cùng mười hai lại viên của Sở kéo theo mấy xe vôi bột, rắc một đường trắng quanh ải cũ, bán kính một dặm. Đấy là con số cô tính được. Cô không chắc. Ông Tất đứng trên đường vôi, dang hai tay, sáu mươi tám tuổi, quát vào mặt đám đông bằng một giọng cô chưa từng nghe thấy: *“Sở Đo Kiếm! Ai bước qua vạch này tôi đánh gãy chân!”* Và người ta dừng lại. Từ khi lập ra tới giờ, Sở Đo Kiếm chưa ra lệnh cho ai bao giờ.
+Chước chạy trước. Cô với ông Tất cùng mười hai lại viên của Sở kéo theo mấy xe vôi bột, rắc một đường trắng quanh ải cũ, cách vòm cổng một dặm. Đấy là con số cô tính được. Cô không chắc. Ông Tất đứng trên đường vôi, dang hai tay, sáu mươi tám tuổi, quát vào mặt đám đông bằng một giọng cô chưa từng nghe thấy: *“Sở Đo Kiếm! Ai bước qua vạch này tôi đánh gãy chân!”* Và người ta dừng lại. Từ khi lập ra tới giờ, Sở Đo Kiếm chưa ra lệnh cho ai bao giờ.
 
 Bên trong vạch vôi chỉ còn một người không chịu ra. Bà Mân kê cái ghế ở đúng chỗ mọi ngày, cạnh vòm cổng, hai tay đặt trên đầu gối. Hai người lính tới khiêng, bà bảo cứ khiêng, tí nữa bà lại vào. Cuối cùng họ để bà ngồi.
 
@@ -317,9 +321,17 @@ Chước thì đứng sát ngay phía trong vạch. Cô không được phép, n
 
 Ông gật đầu. Ông đi qua vòm cổng, ra phía ngoài, đứng ở đấy, quay mặt vào trong. Cổng bây giờ không có cánh. Từ chỗ ông nhìn qua vòm thì thấy đèn lồng, một biển đèn lồng, thấy những đứa trẻ ngồi trên vai bố. Trên đầu ông tiếng ngân đã thành tiếng người.
 
-Kiếm xuống tới đâu, cỏ rạp tới đấy. Vạch vôi tung lên như sương. Chước thấy các tảng đá của bức tường cũ bắt đầu nảy, và cô hiểu là mình đã tính sai, một dặm không đủ, có lẽ năm dặm cũng chưa đủ. Cô quay lại gào lên bảo mọi người lùi. Không ai nghe được gì nữa.
+Kiếm xuống tới đâu, cỏ rạp tới đấy. Vạch vôi tung lên như sương. Các tảng đá của bức tường cũ bắt đầu nảy, và Chước hiểu là mình đã tính sai.
 
-Tề Vọng cũng thấy. Ông nhìn những tảng đá, nhìn biển đèn. Rồi ông nói gì đó, và vì cô đứng gần nhất nên chỉ mình cô nghe được. Ông nói, gần như ngượng:
+“Không đủ,” cô nói. Răng cô đập vào nhau. “Ông ơi, một dặm không đủ. Phải năm dặm. Phải qua bên kia đèo.”
+
+“Chạy qua đèo thì mất bao lâu?”
+
+Cô nhìn đám đông. Hai vạn người, người già, chiếu, trẻ con. “Một canh giờ ạ.”
+
+“Một canh giờ,” ông nhắc lại.
+
+Ông nhìn những tảng đá, nhìn biển đèn. Rồi ông nói gì đó, và vì cô đứng gần nhất nên chỉ mình cô nghe được. Ông nói, gần như ngượng:
 
 “Vẫn sợ. Lạ thật.”
 
@@ -327,47 +339,63 @@ Tề Vọng cũng thấy. Ông nhìn những tảng đá, nhìn biển đèn. R�
 
 ## 11
 
-Người trong trấn về sau tả chuyện này mỗi người một khác. Có người nhớ là ông hóa thành luồng sáng, có người nhớ là ông trẻ lại. Chước chỉ thấy một ông già quét chợ, áo vá ở khuỷu, đã ba trăm năm không bay nên lúc đầu hơi loạng choạng, cứ thế lên cao, nhỏ dần, đi thẳng vào chỗ sáng nhất. Hai tay ông dang ra như người đi trên cầu khỉ. Với cô, từ lúc chân ông rời mặt đất tới lúc xong, chưa đếm tới ba.
+Chước chỉ thấy một ông già quét chợ, áo vá ở khuỷu, đã ba trăm năm không bay nên lúc đầu hơi loạng choạng, cứ thế lên cao, nhỏ dần, đi thẳng vào chỗ sáng nhất. Hai tay ông dang ra như người đi trên cầu khỉ. Càng lên ông càng chậm. Lên tới sát mũi kiếm thì ông đứng lại.
 
-Với ông thì lâu hơn.
+Kiếm cũng đứng lại.
 
-Lên được nửa đường, tiếng ồn tắt. Gió đặc lại, ông nhớ cái đặc ấy. Ông ngoái xuống. Hai vạn ngọn đèn đứng im, lửa không động. Một hạt ngô ai vừa làm rơi treo lơ lửng trên đầu một đứa bé. Cô Chước há miệng, chưa ra tiếng. Người ông lúc này cũng chậm như nàng, và lần đầu tiên sau ba trăm bốn mươi năm, giữa hai người, thời gian là như nhau.
+Cỏ thôi rạp. Đá thôi nảy. Trên trời có hai cái chấm, sát nhau, không nhúc nhích, sáng tới mức đếm được từng cọng rơm trên mặt đất. Tiếng ngân dừng ở một giọng. Hai vạn người ngửa cổ, há miệng, chờ. Có tiếng ai bóc ngô.
 
-Nàng đang xuống.
+“*Còn đứng đấy à!*” Ông Tất gào lên. “*Chạy đi! Trời ơi, chạy đi!*”
 
-Ông không ngờ là nàng trẻ thế. Hồi ở Hạn Hải ông chỉ dám nhìn một cái rồi quay đi. Bây giờ ông nhìn. Trên má nàng có vệt nước mắt, bị gió kéo ngược ra tới mang tai, còn chưa khô. Tay áo rách. Miệng nàng mở, và cái chữ ấy, cái chữ mà ông đã nghe mỗi đêm, tới gần thì hóa ra chỉ là tiếng của một cô gái đang rất mệt.
+Lúc ấy họ mới chạy. Thoạt đầu thì xô nhau. Có người ngã. Trấn trưởng Trịnh leo lên một cái xe rau, bảo thắp hết đèn lên, bảo đi bên phải, đi bên phải thôi, chừa chỗ cho người cõng trẻ con, và lạ thay họ nghe ông. Họ đi thành hàng, qua đồng, qua trấn, lên dốc. Chước đứng ở vòm cổng đếm tới hoa mắt. Đằng sau cô bà Mân vẫn ngồi trên ghế.
 
-Nàng không nhìn ông. Nàng nhìn qua vai ông, xuống dưới, tìm. Mắt nàng lướt trên mặt ông, thấy một ông già nào đấy ở đâu ra, vướng, rồi đi qua. Lông mày nàng nhíu lại. Hai môi nàng bắt đầu đổi hình để kêu lên. Có lẽ là *tránh ra*.
+Hai cái chấm vẫn ở trên ấy. Trăng rằm đã đi được một quãng dài.
 
-Không còn kịp nữa, ông thấy trong mắt nàng là nàng cũng biết là không kịp.
+---
 
-Tề Vọng thôi không dang tay cho vững. Ông đưa cả hai tay ra trước, khum lại, như người ta đỡ một đứa bé từ trên thành thả xuống. Ông không phải cao thủ. Ông không biết cách nào để chặn một nhát kiếm như thế. Ông chỉ đứng vào chỗ của nó. Mũi kiếm chạm vào lòng bàn tay ông, lạnh, rồi nóng, rồi mọi thứ trong nhát kiếm ấy ào sang: ba ngày đường, cái nón kẹt ở khe cổng, nhịp đập của bốn nghìn bàn tay, nhịp ấy ông thuộc, ông đã nghe nó mỗi ngày. Nó đi vào ông không ngừng. Nó tìm đúng một người, từ đầu tới giờ chỉ tìm một người, và nó đã tìm thấy. Phía sau lưng ông không còn thứ gì để nó phải đi tới nữa.
+Với ông thì có hai hơi thở.
 
-Họ cùng rơi xuống, mặt đối mặt, một ông già và một cô gái, hai tay ông giữ lấy lưỡi kiếm, qua hết quãng trời ấy, và trời đất giãn ra dần, lửa đèn bắt đầu động đậy, hạt ngô rơi nốt.
+Gió đặc lại, ông nhớ cái đặc ấy. Ông ngoái xuống. Biển đèn dưới kia rung lên, kéo ra thành một sợi, và sợi ấy chảy. Nó chảy ngược về phía trấn, luồn qua phố, bò lên dốc, sáng, mảnh, không đứt. Bãi cỏ trước cổng tối dần đi. Ông thấy họ đi được.
 
-Rồi trên trời vang nốt chữ thứ hai.
+Hơi thở thứ hai, ông quay lại nhìn nàng.
+
+Ông không ngờ là nàng trẻ thế. Hồi ở Hạn Hải ông chỉ dám nhìn một cái rồi quay đi. Trên má nàng có vệt nước mắt, bị gió kéo ngược ra tới mang tai, còn chưa khô. Tay áo rách. Miệng nàng mở, và cái chữ ấy, cái chữ mà ông đã nghe mỗi đêm, tới gần thì hóa ra chỉ là tiếng của một cô gái đang rất mệt.
+
+Mắt nàng tìm qua vai ông, xuống dưới. Nàng thấy một ông già nào đấy ở đâu ra, vướng. Lông mày nàng nhíu lại. Hai môi nàng bắt đầu đổi hình để kêu lên. Có lẽ là *tránh ra*.
+
+Không kịp nữa, và ông thấy nàng cũng biết là không kịp.
+
+Tề Vọng thôi không dang tay cho vững. Ông đưa cả hai tay ra trước, khum lại, như người ta đỡ một đứa bé từ trên thành thả xuống. Ông không phải cao thủ. Ông không biết cách nào để chặn một nhát kiếm như thế. Ông chỉ đứng vào chỗ của nó. Mũi kiếm chạm vào lòng bàn tay ông, lạnh, rồi nóng, rồi mọi thứ trong nhát kiếm ấy ào sang: ba ngày đường, cái nón kẹt ở khe cổng, nhịp đập của bốn nghìn bàn tay, nhịp ấy ông thuộc. Nó đi vào ông không ngừng. Nó tìm đúng một người, và nó đã tìm thấy.
+
+---
+
+Người cuối cùng qua đèo là ông Tất, đi giật lùi, tay vẫn dang ra. Ông kể rằng đúng lúc ấy ở gác chuông điểm giờ Tý.
+
+Và trên trời vang nốt chữ thứ hai.
 
 *“… Vọng!”*
+
+Hai cái chấm rơi xuống cùng một lúc.
 
 ## 12
 
 Tối. Rồi im.
 
-Im tới mức hai vạn người cùng đưa tay lên tai. Tiếng ngân đã tắt. Từ khi có trấn Hạ Kiếm, chưa ai ở đây từng nghe thấy sự im lặng; trẻ con khóc ré lên, còn người lớn thì hoảng hốt nghe thấy nhau thở.
+Im tới mức Chước đưa tay lên tai. Tiếng ngân đã tắt. Từ khi có trấn Hạ Kiếm, chưa ai ở đây biết im là thế nào. Cô nghe thấy mình thở. Cô nghe thấy tận bên kia đèo, rất xa, trẻ con khóc ré lên.
 
 Trên bãi cỏ ngoài vòm cổng, một người con gái đứng chống kiếm. Tóc nàng từ từ rơi xuống vai. Một chiếc giày tuột gót. Nàng thở dốc, và máu trên tay áo nàng còn ướt.
 
-Mặt đất chỉ có một vệt chém, dài đúng hai bước chân, nông như người ta kéo gót guốc. Ông già nằm ở cuối vệt chém ấy.
+Mặt đất chỉ có một vệt chém, dài đúng hai bước chân, nông. Ông già nằm ở cuối vệt chém ấy.
 
 Vệ Tang Du bước tới, lật ông lại bằng mũi giày.
 
-Nàng nhìn. Tóc trắng. Lưng còng. Áo vá. Nàng nhìn lâu lắm, và trên mặt nàng cơn giận chưa kịp nguội, mới có nửa hơi thở thôi mà, cứ từ từ không còn biết bám vào đâu.
+Tóc trắng. Lưng còng. Áo vá. Cơn giận trên mặt nàng chưa kịp nguội, mới có nửa hơi thở thôi mà, đã không biết trút vào đâu.
 
 “Không phải hắn,” nàng nói.
 
-Nàng ngẩng lên, thấy đèn. Nàng thấy hai vạn người, chiếu, ngô, thấy một cái trấn nơi vừa nãy là đồng cỏ. Gần nàng nhất là một cô gái mặc áo có phù hiệu gì đó, mặt trắng bệch, tóc dính đầy vôi.
+Nàng ngẩng lên. Trên cỏ ngổn ngang chiếu, giày, lõi ngô, đèn lồng cháy dở. Xa hơn là một cái trấn, nơi vừa nãy là đồng không. Trước mặt nàng là một cô gái mặc áo có phù hiệu gì đó, mặt trắng bệch, tóc dính đầy vôi.
 
-“Ta chém nhầm người rồi,” Vệ Tang Du nói với cô, giọng khản đặc. “Ông ấy ở đâu bay ra. Ta không dừng được. Hắn trẻ hơn. Hắn vừa mới đứng trên kia.” Nàng chỉ lên mặt thành. Ở đó không có mặt thành.
+“Ta chém nhầm người rồi,” Vệ Tang Du nói với cô, giọng khản đặc. “Ông ấy ở đâu bay ra. Ta không dừng được. Hắn trẻ hơn. Ta vừa trông thấy hắn ở trên kia.” Nàng chỉ lên mặt thành. Ở đó không có mặt thành.
 
 Chước há miệng. Cô biết tên ông, biết tuổi, biết ông ăn trưa ở đâu mỗi ngày suốt hai trăm bảy mươi năm. Cô không nói được.
 
@@ -397,7 +425,7 @@ Hai người đứng nhìn nhau.
 
 “Vâng. Cụ cháu còn bé, cụ chỉ nhớ câu đừng đi đâu.” Giọng bà vẫn khô như mọi ngày. “Đời thứ tư có bà không chịu ngồi, cả họ từ mặt. Đời thứ bảy có một cô treo cổ ở cái vòm này, mới mười chín. Cháu thì chẳng ai lấy. Ai người ta về ở cái chỗ có ma. Cháu thưa để cô biết thế thôi, chứ cháu ngồi quen rồi.”
 
-Vệ Tang Du khuỵu xuống cỏ. Thanh kiếm đổ bên cạnh, và không ai dám nhặt.
+Vệ Tang Du khuỵu xuống cỏ. Thanh kiếm đổ bên cạnh.
 
 Bà Mân đợi một lát. Rồi bà hỏi, hơi ngập ngừng, như hỏi một việc không biết có được phép không:
 
@@ -405,7 +433,7 @@ Bà Mân đợi một lát. Rồi bà hỏi, hơi ngập ngừng, như hỏi m�
 
 ## 13
 
-Phần lớn khách kêu là không đáng tiền. Nhanh quá, họ bảo. Chờ ngần ấy lâu mà nháy mắt một cái là xong.
+Phần lớn khách kêu là không đáng tiền. Họ bảo phải chạy bở hơi tai, tới lúc ngoái lại thì đã xong.
 
 Sáng hôm sau Vệ Tang Du đi vào trấn, một mình. Dân trấn Hạ Kiếm đứng chật hai bên đường, không ai biết nên quỳ hay nên reo. Nàng đi qua phố bánh, thấy bánh in hình mình. Nàng thấy cao dán, thấy rượu, thấy một dãy mặt nạ giấy bồi có khuôn mặt mình đang cười. Nàng cầm một cái lên xem mặt trong, rồi đặt xuống đúng chỗ. Nàng vào miếu, đứng trước pho tượng.
 
@@ -421,7 +449,7 @@ Trấn trưởng Trịnh quỳ xuống. Ông nói rằng ba trăm năm nay ba v�
 
 Nàng rút kiếm, chém pho tượng từ vai xuống, chém luôn cả cái miếu. Người ta bảo nhát ấy đẹp lắm. Lần này thì ai cũng xem kịp.
 
-Rồi nàng hỏi họ nằm ở đâu, bốn nghìn người ấy. Người ta nhìn nhau. Lục tìm mãi, một ông già coi ngựa mới nhớ ra rằng bãi đỗ xe của khách ở phía ngoài ải cũ, hễ mưa to thì hay lún, lún thành từng chỗ dài dài bằng nhau. Không có bia. Người chôn họ không biết tên ai cả.
+Rồi nàng hỏi họ nằm ở đâu, bốn nghìn người ấy. Người ta nhìn nhau. Lục tìm mãi, một ông già coi ngựa mới nhớ ra rằng bãi để xe ngựa của khách ở phía ngoài ải cũ, hễ mưa to thì hay lún, lún thành từng chỗ dài dài bằng nhau. Không có bia. Người chôn họ không biết tên ai cả.
 
 Vệ Tang Du ngồi ở bãi ấy ba ngày. Nàng đã đi cùng với họ ba ngày đường, với nàng thì mới hôm kia. Nàng nhớ được sáu mươi ba tên. Ông Cả Thụ làng Vòng, vợ chồng nhà Khoán, cái Tẹo hay khóc, ông đồ Bật to giọng. Chước ngồi cạnh chép. Hết sáu mươi ba thì nàng cứ ngồi, môi mấp máy, tay bấu vào cỏ.
 
@@ -433,15 +461,13 @@ Người ấy hỏi vậy là cô vẫn không tha cho ông ta.
 
 “Ngươi đi mà hỏi họ,” nàng nói.
 
-Sang tháng Mười, trong thung lũng có sương giá, lần đầu tiên. Rau chết. Người đi mất một nửa. Người ở lại không ngủ được vì im quá; ông Thiều cùng cánh thợ sáo phải chia phiên, đêm đêm ra gác chuông thổi một giọng trầm cho cả trấn dễ ngủ. Ông Trịnh Bách Vạn trồng thử khoai. Bảy Hề khỏi chân, dựng một vở mới, trong đó ông đóng vai ông Lỗ, đứng yên suốt một màn, hai tay buông xuôi. Xem rất buồn ngủ. Riêng Bảy Hề bảo đó là vai khó nhất đời ông.
+Sang tháng Mười, trong thung lũng có sương giá, lần đầu tiên. Rau chết. Người đi mất một nửa. Người ở lại không ngủ được vì im quá; ông Thiều cùng cánh thợ sáo phải chia phiên, đêm đêm ra gác chuông thổi một giọng trầm cho cả trấn dễ ngủ.
 
 Bà Mân bán cái ghế, đi ra biển. Bà nói cả họ nhà bà chưa ai được đi đâu.
 
 Còn Vệ Tang Du ở lại tháp của Sở Đo Kiếm, vì cả trấn chỉ nơi ấy không có hình nàng. Nàng ít nói. Có hôm Chước đánh bạo hỏi điều cả Sở vẫn cãi nhau: vì sao ba trăm bốn mươi năm đều đặn như thế mà năm ngoái kiếm bỗng nhanh lên.
 
-“Nửa đường đầu là lấy đà,” nàng nói. “Ai cầm kiếm chả biết.”
-
-Chước nghĩ tới bao nhiêu đời kiếm khách đã trả tiền thuê mái nhà ngồi ngửa cổ ngộ đạo.
+“Khúc đầu là lấy đà,” nàng nói. “Ai cầm kiếm chả biết.”
 
 Có hôm thì nàng hỏi:
 
@@ -451,20 +477,20 @@ Có hôm thì nàng hỏi:
 
 “Sợ ta?”
 
-“Không ạ. Lúc đóng cổng ấy ạ. Cả hôm rằm nữa.”
+“Lúc đóng cổng ấy ạ. Cả hôm rằm nữa.”
 
 “Ta biết,” Vệ Tang Du nói. “Ta trông thấy mặt hắn trên thành.”
 
 Một hôm khác nàng hỏi cái kho kia chứa gì. Thế là Chước dẫn nàng vào kho, chỉ cho nàng cách đọc: đây là canh năm, đây là giờ Thìn, soi chồng lên nhau như thế này.
 
-Nàng đọc hết mùa đông. Mười vạn tờ. Nàng đọc như lúc nàng chém, nghĩa là không dừng. Người nàng tìm giết ở trong đó, đi lấy nước, đi về, tránh mưa, dọn từ ngõ này sang ngõ khác. Có năm hắn đi rất chậm suốt ba tháng, chắc là đau chân. Có một quãng chừng hai mươi năm ngày nào hắn cũng vòng qua một cái ngõ cụt, đứng ở đấy một lát rồi mới về, sau đó không vòng nữa. Chước chịu, không giải thích được. Trong ngõ ấy ngày xưa có gì, sổ không ghi.
+Nàng đọc hết mùa đông. Mười vạn tờ. Nàng đọc không dừng. Người nàng tìm giết ở trong đó, đi lấy nước, đi về, tránh mưa, dọn từ ngõ này sang ngõ khác. Có năm hắn đi rất chậm suốt ba tháng, chắc là đau chân. Có một quãng chừng hai mươi năm ngày nào hắn cũng vòng qua một cái ngõ cụt, đứng ở đấy một lát rồi mới về, sau đó không vòng nữa. Chước chịu, không giải thích được. Trong ngõ ấy ngày xưa có gì, sổ không ghi.
 
 Gần Tết thì Vệ Tang Du mang lên tháp hơn hai trăm tờ nàng đã rút riêng ra. Nàng xếp chồng chúng lại, giơ lên trước đèn.
 
-Những tờ ấy, mỗi năm một tờ, đều là một ngày cuối thu. Rằm mồng một thì mũi kiếm vẫn ra tới vòm cổng cũ, nhưng chỉ dừng ở phía trong, chỗ hàng bánh đúc. Riêng ngày này nó đi qua vòm, dừng lại ở bên ngoài. Từ đầu giờ Hợi tới đầu giờ Tý. Mỗi năm đúng một canh giờ, rồi đi về. Các chấm mực chồng lên nhau khít tới nỗi trông như một dấu chấm duy nhất, rất đen.
+Những tờ ấy, mỗi năm một tờ, đều là một ngày cuối thu. Rằm mồng một thì mũi kiếm vẫn ra tới vòm cổng cũ, nhưng chỉ dừng ở phía trong, chỗ hàng bánh đúc. Riêng ngày này nó đi qua vòm, dừng lại ở bên ngoài. Chấm giờ Hợi ở đấy. Chấm giờ Tý vẫn ở đấy. Rồi mới đi về. Các chấm mực chồng lên nhau khít tới nỗi trông như một dấu chấm duy nhất, rất đen.
 
 “Hắn đứng đấy làm gì?” Vệ Tang Du hỏi.
 
 Chước nhìn dấu chấm.
 
-“Cháu không biết,” cô nói. “Máy chỉ đo được chỗ đứng thôi ạ.”
+“Cháu không biết,” cô nói. “Thước chỉ đo được chỗ đứng thôi ạ.”

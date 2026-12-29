@@ -52,7 +52,7 @@ Ngày đầu, phía đông tối lại, người ta lùa trâu về, thắp đè
 
 Dân Khe Lĩnh chín mươi năm lo việc ấy. Họ đắp đàn, dệt lụa, dạy trẻ con hát. Kỳ trước rồng qua, năm sau được mùa, nên họ biết là nó vừa ý. Kỳ trước nữa rồng qua thì có dịch, nên họ biết là trong làng có người ăn ở không ra gì, và đã tìm ra người ấy, một bà góa.
 
-Có anh Quản Đạt, cháu bốn đời của bà góa, muốn nó nhìn xuống một lần. Chỉ một lần. Anh nhịn vợ, nhịn rượu, hai mươi năm chất củi trên đỉnh Cột Cờ, chất cao bằng ba cái đình. Ngày thứ hai, khi bụng rồng ở ngay trên đầu, anh châm lửa. Lửa cao tới mức dưới đồng bằng cũng trông thấy. Lửa bén sang rừng thông, bén sang hai quả núi bên cạnh. Quản Đạt đứng giữa, tóc cháy, giơ hai tay, gọi nó bằng đủ các thứ tên.
+Có anh Quản Đạt, cháu bảy đời của bà góa, muốn nó nhìn xuống một lần. Chỉ một lần. Anh nhịn vợ, nhịn rượu, hai mươi năm chất củi trên đỉnh Cột Cờ, chất cao bằng ba cái đình. Ngày thứ hai, khi bụng rồng ở ngay trên đầu, anh châm lửa. Lửa cao tới mức dưới đồng bằng cũng trông thấy. Lửa bén sang rừng thông, bén sang hai quả núi bên cạnh. Quản Đạt đứng giữa, tóc cháy, giơ hai tay, gọi nó bằng đủ các thứ tên.
 
 Đuôi rồng qua hết vào sáng ngày thứ tư. Trời quang, nắng lên. Rừng cháy thêm sáu hôm nữa.
 
@@ -66,7 +66,7 @@ Tính xong, chàng kéo cô vào.
 
 Chàng bỏ sách. Ban ngày chàng ngủ, thức dậy thì ngồi nhìn cái cửa. Tới đêm thứ mười, tóc mai chàng bạc. Đêm thứ hai mươi, chàng ho. Người bạn học đến chơi, tưởng gặp thầy của Từ Dụ. Đêm thứ ba mươi, tay chàng run không cởi nổi dải áo, cô phải cởi lấy, và chàng cười, giục cô nhanh lên.
 
-Đêm thứ ba mươi chín, cô không đến.
+Đêm thứ bốn mươi, cô không đến.
 
 Từ Dụ chống gậy đi tìm. Đi bốn mươi dặm, tuyết ngang gối, tìm ra cái hang ở sau mả nhà họ Lục. Chàng nằm phục xuống trước cửa hang, đập tay vào đá.
 

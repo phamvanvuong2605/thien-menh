@@ -14,10 +14,10 @@ const do_=async()=>{const p=await trang({viewport:{width:900,height:800}});await
   const dat=j=>{Object.keys(s).forEach(k=>delete s[k]);Object.assign(s,JSON.parse(j));veDo(false)};
   const q=[(veDo(false),lay())];
   // gộp trạng thái tương đương: chỉ giữ những điều còn ảnh hưởng tới phần sau
-  const THAY=['rang','la','lo','ca','dinh'],SAU=['thung','phong','lai'];
+  const THAY=['rang','la','lo','ca','dinh'],SAU=['thung','phong','lai','dau'];
   const khoa=j=>{const o=JSON.parse(j),c=new Set(o.biet),som=['mo','chang','vole'].includes(o.b);
-   const biet=[...(som?THAY:[]),...SAU].filter(x=>c.has(x));if(['set','sau','het'].includes(o.b))biet.length=0;
-   return JSON.stringify([o.b,som&&o.i,o.b==='chang'&&[o.cho,o.them],biet,THAY.some(x=>c.has(x)),o.b==='vole'?[o.noi,o.vua]:o.noi[0],o.ban,o.cau,o.tho,o.b==='set'&&[o.set,o.n],o.ben])};
+   const biet=[...(som?THAY:[]),...SAU].filter(x=>c.has(x));
+   return JSON.stringify([o.b,som&&o.i,o.b==='chang'&&[o.cho,o.them],biet,THAY.some(x=>c.has(x)),o.b==='vole'?[o.noi,o.vua]:o.noi[0],o.ban,o.cau,o.tho,o.set==='thung'||o.b==='set'?o.set:0,o.n,o.ben])};
   while(q.length){const j=q.pop(),k=khoa(j);if(thay.has(k))continue;thay.set(k,1);dat(j);canh++;
    const t=L().textContent;if(/undefined|\[object|null/.test(t))xau.push(j.slice(0,160)+' :: '+t.slice(0,80));
    const n=nut();if(!n.length)xau.push('cụt: '+j);

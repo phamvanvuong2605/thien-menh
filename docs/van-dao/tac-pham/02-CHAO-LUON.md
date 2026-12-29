@@ -52,7 +52,7 @@ Tôi đứng chết trân ra đấy.
 
 Chú ạ, tôi cả đời có mỗi nồi cháo. Tôi không biết chữ, không có linh căn linh kiếc gì. Trên đời này có mỗi một người tôi nấu cho mà để ý xem người ta ăn thế nào. Thế mà bà ấy không biết mặn. Tôi thử ngay. Bát sau tôi không cho muối: ngon. Bát sau nữa tôi bỏ quách nắm đường vào: ngon, vẫn ngon như thế!
 
-Tôi đập cái muôi xuống. Tôi hỏi từ bao giờ. Bà ấy ngồi im một lúc rồi mới khai. Tu đến cái bậc gì đấy thì người ta mất cái lưỡi. Không phải mất hẳn, nói thì vẫn nói, chỉ không còn biết vị gì. Nó đi từ trước cái lần về thứ nhất kia. Tức là mười bốn năm trời bà ấy khen láo tôi!
+Tôi đập cái muôi xuống. Tôi hỏi từ bao giờ. Bà ấy ngồi im một lúc rồi mới khai. Tu đến cái bậc gì đấy thì người ta mất cái lưỡi. Không phải mất hẳn, nói thì vẫn nói, chỉ không còn biết vị gì. Nó đi từ trước cái lần về thứ nhất kia. Tức là mười sáu năm trời bà ấy khen láo tôi!
 
 Tôi giận thật chứ. Tôi bảo bà coi tôi là cái gì, coi tôi là trẻ con à? Bà ấy cũng cãi. Bà ấy bảo thế ông muốn tôi nói thế nào, đi mấy nghìn dặm về nói với ông là tôi ăn cháo của ông như nhai giẻ à? Tôi bảo phải, cứ nói thế! Bà ấy đứng phắt dậy, chú ạ, cái chum nước sau hè nứt đôi, chó cả làng không con nào dám sủa. Tôi bảo bà nứt chum của tôi thì bà đi mà mua chum khác.
 
@@ -84,9 +84,9 @@ Thế thì phải nấu lại thôi, chứ biết làm sao.
 
 Ý tôi là nấu cái thứ khác. Tôi nghĩ thế này: đồ phàm vào người bà ấy thì hỏng, thế đồ không phàm thì sao? Trên đấy các ông ấy cũng uống thuốc luyện đan đấy thôi, thuốc thì cũng nấu trong nồi chứ nấu ở đâu. Nấu thì tôi biết nấu.
 
-Tôi đi hỏi. Ai đi qua mà giày sạch là tôi hỏi. Các ông ấy tưởng tôi dở người, nhưng ăn cháo của tôi rồi thì cũng nói cho một hai câu. Người bảo phải có cỏ này, người bảo lửa phải thế kia. Cỏ thì ngoài bãi có, chẳng ai hái, tôi đem về cho lươn ăn. Lươn chết sạch. Tôi đổi cỏ, lươn không chết nữa mà nó cắn nhau, có con nó phát sáng, ban đêm mà nhìn xuống chum thì hãi lắm. Có mẻ tôi nếm một thìa, ba hôm không ngủ được, bửa hết củi của cả xóm. Có mẻ con mèo liếm vào, nay nó vẫn ở trên cây gạo kia kìa, mười một năm rồi, không già đi mà cũng nhất định không xuống.
+Tôi đi hỏi. Ai đi qua mà giày sạch là tôi hỏi. Các ông ấy tưởng tôi dở người, nhưng ăn cháo của tôi rồi thì cũng nói cho một hai câu. Người bảo phải có cỏ này, người bảo lửa phải thế kia. Cỏ thì ngoài bãi có, chẳng ai hái, tôi đem về cho lươn ăn. Lươn chết sạch. Tôi đổi cỏ, lươn không chết nữa mà nó cắn nhau, có con nó phát sáng, ban đêm mà nhìn xuống chum thì hãi lắm. Có mẻ tôi nếm một thìa, ba hôm không ngủ được, bửa hết củi của cả xóm. Có mẻ con mèo liếm vào, nay nó vẫn ở trên cây gạo kia kìa, mười năm rồi, không già đi mà cũng nhất định không xuống.
 
-Bao lâu à? Hăm mốt năm. Thì ban ngày tôi vẫn phải bán hàng chứ. Mấy bận bà ấy về giữa chừng, tôi không cho ăn, tôi bảo chưa được. Bà ấy ngồi xem tôi nấu. Bà ấy hỏi bao giờ thì được. Tôi bảo bà sống lâu thế, bà vội cái gì.
+Bao lâu à? Mười ba năm. Thì ban ngày tôi vẫn phải bán hàng chứ. Mấy bận bà ấy về giữa chừng, tôi không cho ăn, tôi bảo chưa được. Bà ấy ngồi xem tôi nấu. Bà ấy hỏi bao giờ thì được. Tôi bảo bà sống lâu thế, bà vội cái gì.
 
 Con bé Tịnh thỉnh thoảng nó xuống, tôi đưa cho cái lọ, nó mang về cho các ông trên ấy thử. Nó bảo các ông ấy bắc cái cân gì đấy lên mà cân, cứ nhìn nhau. Có ông đòi mua công thức. Tôi bảo có công thức gì đâu, nhìn nồi cháo mà nấu, nó sủi thế nào thì mình bớt lửa. Mà nó vẫn hỏng, chú ạ. Đến mẻ gần đây tôi vẫn chưa ưng. Lành thì lành rồi, ăn vào không hại ai, nhưng nó kém thơm. Mất cái mùi hành. Bát chú đang ăn đấy, chú thấy có kém thơm không?
 

@@ -38,7 +38,7 @@ Nó chỉ. Con vịt cổ khoang đang rỉa cánh dưới gốc sung, béo, th�
 
 Trong mười chín trận ấy, chưa một lần Hứa Hòa bảo với ai rằng ông ta nuôi vịt.
 
-Người đời chỉ biết cứ hai ba năm một bận lại có một người đàn ông mặc áo vải đi bộ tới chỗ hẹn, đánh thắng Quách Dữ, rồi đi bộ về. Không môn phái, không đệ tử. Có người xin bái sư, ông ta nói dạo này đang bận. Có người hỏi xin kiếm phổ, ông ta bảo viết ra thì mất công lắm. Tệ nhất là ông ta không chịu tu. Kiếm đến mức ấy mà thân vẫn là thân phàm, tóc bạc đúng tuổi, trái gió trở trời là đau lưng.
+Người đời chỉ biết cứ một hai năm một bận lại có một người đàn ông mặc áo vải đi bộ tới chỗ hẹn, đánh thắng Quách Dữ, rồi đi bộ về. Không môn phái, không đệ tử. Có người xin bái sư, ông ta nói dạo này đang bận. Có người hỏi xin kiếm phổ, ông ta bảo viết ra thì mất công lắm. Tệ nhất là ông ta không chịu tu. Kiếm đến mức ấy mà thân vẫn là thân phàm, tóc bạc đúng tuổi, trái gió trở trời là đau lưng.
 
 Chuyện đó làm Quách Dữ khổ sở. Bản thân ông đã tu tới bậc da thịt tự lành, sống trăm rưởi tuổi không phải chuyện khó. Ông tính rồi: nếu Hứa Hòa cũng tu, hai người còn đánh được với nhau khoảng năm chục trận. Cho nên từ trận thứ sáu, lần nào thua xong ông cũng dúi cho đối thủ một bình đan. Đan Trúc Cơ thượng phẩm, ba năm mới được một lò, cả môn phái ông nhìn mà xót.
 
@@ -132,7 +132,7 @@ Rồi nó nói thêm, để an ủi:
 
 Quách Dữ mặc áo vào, đi ra gò đất cạnh ruộng khoai, và ở ngoài đó tới tối.
 
-Ba mươi mốt năm ông nghiền ngẫm lưỡi kiếm của Hứa Hòa. Ông có thể vẽ lại từng đường, gọi tên từng kình lực. Chưa bao giờ ông nhìn xuống chân ông ta. Và đấy còn chưa phải là chỗ đau nhất. Trong bóng tối, bên nấm đất, ông chậm chạp tính lại cả món nợ: đan của ông làm vịt nhanh lên; vịt nhanh lên thì Hứa Hòa phải nghĩ ra cách đi mới; mỗi lần có cách đi mới thì ông thua; mỗi lần thua, ông lại biếu thêm một bình đan.
+Ba mươi mốt năm ông nghiền ngẫm lưỡi kiếm của Hứa Hòa. Ông có thể vẽ lại từng đường, gọi tên từng kình lực. Chưa bao giờ ông nhìn xuống chân ông ta. Trong bóng tối, bên nấm đất, ông chậm chạp tính lại cả món nợ: đan của ông làm vịt nhanh lên; vịt nhanh lên thì Hứa Hòa phải nghĩ ra cách đi mới; mỗi lần có cách đi mới thì ông thua; mỗi lần thua, ông lại biếu thêm một bình đan.
 
 Hôm sau bà Lụa ra gò cắt cỏ, thấy mặt cỏ bên mộ bị đấm lõm một chỗ to bằng cái nong.
 
@@ -218,7 +218,7 @@ Rồi nó bước sang trái một bước.
 
 Chỉ một bước, đầu sào còn chưa nhấc lên. Nhưng toàn thân Quách Dữ, cái thân đã qua một trăm năm mươi chín trận, bỗng thấy đứng ở chỗ mình đang đứng là không ổn. Ông lui nửa bước lấy thế. Nó đã đi vòng sang phải, trông lơ đãng, như tìm cái gì đánh rơi. Ông xoay người, đâm. Mũi kiếm tới đúng chỗ đáng lẽ phải có nó. Đầu sào chìa ra, không nhằm vào ông, chỉ chìa ra ở một chỗ rất khó chịu, và ông thấy mình rẽ. Vừa rẽ xong ông biết là mình đã rẽ. Ông quát lên một tiếng, dồn bảy phần công lực định phá ra, và nó lùi, nó để cho ông qua, nó còn đứng nép vào như người ta nhường lối, và lối ấy hóa ra là lối nó muốn.
 
-Trong mười chín đường kiếm trên người ông không có đường nào như thế. Hứa Hòa cũng chưa từng đi như thế. Hứa Hòa lùa vịt có hai mươi năm rồi cảm lạnh; con bé này bắt đầu từ khi còn chưa biết nói.
+Trong mười tám đường kiếm trên người ông không có đường nào như thế. Hứa Hòa cũng chưa từng đi như thế. Hứa Hòa lùa vịt có hai mươi năm rồi cảm lạnh; con bé này bắt đầu từ khi còn chưa biết nói.
 
 Ông đánh hay hơn bất cứ lúc nào trong đời. Về sau ông vẫn quả quyết như vậy, và bà Lụa, người duy nhất đứng xem, cũng nhận là trông ghê lắm. Ông đánh chừng nửa tuần hương. Rồi ông nghe tiếng nước, thấy lạnh, và nhìn xuống.
 
@@ -244,7 +244,7 @@ Chỉ có một điều ông chưa vừa lòng. Trước hôm về núi, ông đ
 
 “Vết gì ạ?”
 
-“Mười chín trận trước có đủ cả. Trận này ngã xuống ao, nói ra ai tin? Mày phải cho ta một vết.”
+“Mấy trận trước còn có cái mà xem. Trận này ngã xuống ao, nói ra ai tin? Mày phải cho ta một vết.”
 
 “Cháu không chém ông đâu. Ông vớ vẩn vừa thôi.”
 

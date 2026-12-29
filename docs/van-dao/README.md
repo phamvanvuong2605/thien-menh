@@ -29,7 +29,7 @@ Nếu chỉ có hai mươi phút: đọc *Bay*, rồi đi *Độ* một chuyến
 
 ```
 node lab/van-dao/xay.mjs          dựng lại index.html từ nguồn
-node lab/van-dao/kiem-tra.cjs     kiểm tra bằng Chromium, chừng 4 giây
+node lab/van-dao/kiem-tra.cjs     kiểm tra bằng Chromium, chừng 15 giây
 ```
 
 - Không đọc, không ghi bản lưu của game. *Tức Kinh* dùng một khóa `localStorage` riêng (`van-dao:tuc-kinh:le`), chỉ chứa lời người đọc tự viết. *Độ* dùng `sessionStorage`, đóng thẻ là hết.

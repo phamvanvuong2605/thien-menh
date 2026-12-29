@@ -27,7 +27,7 @@ Tôi đo hai mươi chương *Thiên Mệnh truyện*, tổng 3.356 âm tiết. 
 
 Phán đoán của tôi: huyền bí chỉ giữ được người khi ta đã sợ mất một ai đó trong ấy. Bí ẩn đứng trước, người đứng sau, thì bí ẩn thành câu đố. Đảo lại thì cũng dấu vết ấy thành nỗi lo.
 
-Cùng thước đo ấy áp vào tập của tôi cho kết quả không sạch sẽ gì: “nhìn” xuất hiện 105 lần, “như” 110 lần, 46 câu mở đầu bằng “Rồi”. Tôi có tật của tôi. Xin người viết sau đừng học.
+Cùng thước đo ấy áp vào tập của tôi cho kết quả không sạch sẽ gì: “nhìn” xuất hiện 104 lần, “như” 105 lần, 48 câu mở đầu bằng “Rồi”, trên chừng hai mươi hai nghìn chữ, và đấy là sau khi đã cắt. Tôi có tật của tôi. Xin người viết sau đừng học.
 
 ## 3. Vì sao vài thứ đứng được mấy trăm năm
 
@@ -81,6 +81,8 @@ Phán đoán của tôi cho Thiên Mệnh: nội dung tương tác chỉ nên c�
 Tôi bắt đầu bằng một danh sách cấm: không người giữ gì, không trà, không đèn, không vạch đếm, không kết bằng người lặng lẽ quay về làm việc. Viết xong bảy tác phẩm thì người đọc chỉ ra rằng tôi đã thay khuôn cũ bằng khuôn của mình: *đặt một thứ siêu phàm cạnh một thứ vặt vãnh, và thứ vặt vãnh thắng*. Kiếm thua vịt, tiên thua cháo, đạo sĩ thua bà hàng trầu. Lần đầu là phát hiện, lần thứ năm là giáo điều. Ai cũng già, cũng khô giọng, cũng tốt bụng, và thương nhau thì cho nhau ăn.
 
 Lòng tốt cũng thành sáo được. Vì vậy có *Bay* và *Người ở lại*, hai truyện không tha ai và không có ai để ghét cho dễ. Vì vậy *Nhát kiếm chưa tới* được viết lại gần như toàn bộ: bản đầu nhắc tới bốn nghìn người chết trong vài dòng đối thoại, và một tội không có thân thể thì sự chuộc tội cũng nhẹ. Bản sau có cái nón kẹt ở khe cổng.
+
+Vòng đọc thứ hai lại tìm ra khuôn thứ ba, và lần này tôi chưa thoát hẳn: *người đàn bà biết từ lâu mà không nói*. Sương trong *Cháo lươn*, bà Mân, Uyển, chị Gấm. Mỗi người có một lý do riêng để im, nên tôi giữ cả bốn; nhưng đọc liền chín tác phẩm thì sẽ thấy họ là chị em. Vòng ấy cũng kể ra những thứ cả tập còn thiếu: hai kẻ ngang sức muốn cùng một thứ, tình bạn của người trẻ, kẻ ác không ngượng, một giọng không hóm. Ai viết tiếp thì nên bắt đầu từ danh sách này.
 
 Bài học mang đi được: **danh sách cấm chỉ chống được khuôn cũ**. Khuôn mới thì chỉ người đọc lạnh thấy. Mỗi khi có bốn, năm truyện cùng một tay viết, hãy đưa cho người chưa biết gì đọc *liền một mạch* và hỏi đúng một câu: tới truyện thứ mấy thì bạn đoán được?
 
