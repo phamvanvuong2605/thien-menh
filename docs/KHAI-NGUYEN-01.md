@@ -77,15 +77,15 @@ P0 không vá dứt điểm được khi bản lưu nằm ở `localStorage` cò
 Codex đề nghị thêm mã thao tác duy nhất để thử lại không cộng đôi. Chưa làm: chỉ thử lại sau khi trình duyệt báo hủy, và hủy thì không để lại gì, nên không có gì để cộng đôi.
 
 **Bằng chứng**
-- Node, kho giả: 18 ca trong `tests/kho-luu.test.js`, gồm 45 kiểu hủy với hai cửa sổ. Chạy ngẫu nhiên 8.849 hồ sơ, 2 đến 3 cửa sổ, hủy tới 50% lần ghi và đóng kho giữa chừng: 102.552 việc báo xong, còn đúng 102.552.
-- Chromium thật, `tools/review-kho.mjs`, 23 điểm kiểm: ma trận hủy của Codex với bản lưu nhỏ và 60 KB; 8 tab mở giữa lúc tab khác ghi dồn; hai cửa sổ cùng tạo nhân vật; giết trình duyệt bốn lần giữa lúc ghi, báo xong 214 việc, mở lại còn 214.
+- Node, kho giả: 19 ca trong `tests/kho-luu.test.js`, gồm 45 kiểu hủy với hai cửa sổ. Chạy ngẫu nhiên 8.849 hồ sơ, 2 đến 3 cửa sổ, hủy tới 50% lần ghi và đóng kho giữa chừng: 102.552 việc báo xong, còn đúng 102.552.
+- Chromium thật, `tools/review-kho.mjs`, 24 điểm kiểm: ma trận hủy của Codex với bản lưu nhỏ và 60 KB; 8 tab mở giữa lúc tab khác ghi dồn; hai cửa sổ cùng tạo nhân vật; giết trình duyệt bốn lần giữa lúc ghi, báo xong 214 việc, mở lại còn 214.
 - Lúc máy bận, `tools/review-kho.mjs` lộ thêm một lỗi có từ trước: cửa sổ kia vừa ghi thì cửa sổ này vẽ lại, ô đang gõ mất con trỏ và phím Enter rơi ra ngoài. Đã sửa ở `ui/app.js` (`heldField`); phép kiểm mới hỏng trên bản chưa sửa.
 - Nâng cấp thật từ bản `49f1ba3` trên cùng địa chỉ, cửa sổ cũ còn mở, rồi quay về bản cũ.
 
 **Codex vòng 3 (`b4c3ccf`), hai lỗi, đều dựng lại được và đã sửa**
 - Ghi nhầm tiến trình: việc gõ khi màn hình còn hiện An rơi vào Bình vừa được khôi phục ở cửa sổ kia. Sửa bằng mã đời ở trên. Phép kiểm giao diện hỏng trên `b4c3ccf`.
-- Mất bản cuối: bản trò chơi cũ chỉ giữ một bản trước khi nhập, mà kho chưa dùng lại chép đè nguyên theo nó. Nay `carry` trong `game/storage.js` đối chiếu từng ô trước. Đoạn mã của Codex giữ đủ A1, B1, P1, X1.
-- Chạy ngẫu nhiên có trộn khôi phục, bản cũ ghi xen và hủy giao dịch: 8.422 hồ sơ, 86.901 việc báo xong, 0 mất, 0 ghi nhầm tiến trình.
+- Mất bản cuối: bản trò chơi cũ chỉ giữ một bản trước khi nhập, mà kho chưa dùng lại chép đè nguyên theo nó. Nay `carry` trong `game/storage.js` đối chiếu từng ô trước. Đoạn mã của Codex giữ đủ A1, B1, P1, X1. Bản cũ chỉ đổi ở ô phụ cũng được nhận ra.
+- Chạy ngẫu nhiên có trộn khôi phục, bản cũ ghi xen và hủy giao dịch: 3.739 hồ sơ, 38.147 việc báo xong, 0 mất, 0 ghi nhầm tiến trình.
 
 **Cái giá và giới hạn**
 - Quay về bản trò chơi cũ trên cùng địa chỉ sẽ thấy tiến trình lúc chuyển. Muốn mang phần mới về thì xuất tệp.

@@ -99,6 +99,11 @@ function showBackupAlert(){
 let era=kho.era,heldEra=era;
 const holding=()=>dialog.open||!!dayUI.text;
 const seenEra=()=>holding()?heldEra:era;
+function followEra(){
+  if(era===kho.era)return;
+  era=kho.era;dayUI.undo=null;
+  if(!holding())heldEra=era;
+}
 const markBackupSeen=()=>void kho.write(seenBackupTrouble).then(showBackupAlert,()=>{});
 function notify(message) {
   if (!message) return;
@@ -200,10 +205,7 @@ function render() {
 function sync(event) {
   try {
     const next=read(kho);
-    if(era!==kho.era){
-      era=kho.era;dayUI.undo=null;
-      if(!holding())heldEra=era;
-    }
+    followEra();
     if(event&&state.timer?.id===next.timer?.id&&next.timer&&focusRunning(state.timer)&&focusRunning(next.timer)&&
       state.timer.owner===next.timer.owner&&state.timer.duration===next.timer.duration&&next.timer.at!==state.timer.at&&
       JSON.stringify({...state,timer:null})===JSON.stringify({...next,timer:null})){
@@ -1301,6 +1303,8 @@ document.addEventListener('submit',async event=>{
     if (type==='restore') {
       try {
         state=await kho.write(luu=>restore(luu,picker.pendingBackup,{exported}));
+        // Chính người chơi vừa đổi tiến trình ở cửa sổ này: không có gì để hỏi lại, trừ chữ còn gõ dở cho tiến trình trước.
+        followEra();
         exported=null;
         picker.pendingBackup=null;
         failed=false;

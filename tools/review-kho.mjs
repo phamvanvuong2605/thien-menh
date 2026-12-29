@@ -130,6 +130,12 @@ try{
     // Tiến trình đã hiện đúng thì thao tác mới không bị hỏi thừa.
     await p.fill('#quick-title','Việc của Dung');await p.press('#quick-title','Enter');await until(titles);
     ok('gõ mới sau khi đã đổi: ghi ngay, không hỏi thừa',await titles()==='Việc của Dung',await said());
+    // Khôi phục ngay ở cửa sổ này thì thao tác kế tiếp cũng không bị hỏi thừa.
+    const mine=JSON.stringify(await savedState(p));await swap('Em',false);await until(()=>p.locator('.hud-profile').innerText(),t=>t.includes('Em'));
+    await p.setInputFiles('input[type=file]',{name:'dung.json',mimeType:'application/json',buffer:Buffer.from(mine)});await p.locator('[data-form=restore] button.primary').click();
+    await until(()=>p.locator('.hud-profile').innerText(),t=>t.includes('Dung'));await p.waitForSelector('#dialog:not([open])',{state:'attached'});
+    await p.fill('#quick-title','Sau khi khôi phục');await p.press('#quick-title','Enter');await until(titles,t=>t.includes('Sau khi'));
+    ok('khôi phục ở chính cửa sổ này: thao tác kế tiếp ghi ngay',await titles()==='Sau khi khôi phục,Việc của Dung',await said());
     await c.close();
   }
 }catch(error){broken('kho',error);}

@@ -391,6 +391,8 @@ export function carry(storage,held){
   }
   return {moved};
 }
+// Những tiến trình nằm ở ô phụ: bản trò chơi cũ có thể chỉ đổi ở đây mà bản chính vẫn như trước.
+export const sideCopies=storage=>[DAY_BACKUP,...SPARES].map(key=>bare(storage,key)).filter(usable);
 export const untouched=storage=>storage.getItem(IMPORTED)!==null&&storage.getItem(IMPORTED)===mark(storage.getItem(SAVE_KEY)??'');
 // Trước khi nhập: bản đang dùng vào PREVIOUS, bản ở đó dời sang ô còn chỗ.
 function archiveCurrent(storage,main){

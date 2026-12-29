@@ -155,6 +155,18 @@ test('Kho chưa dùng mà lấy theo bản cũ: tiến trình chỉ còn trong k
   b.source.removeItem(DAMAGED);b.source.removeItem(SAVE_KEY+'.pre-dao');b.source.setItem(SAVE_KEY,B);await b.kho.check();
   assert.equal(b.idb.data.get(DAMAGED),'2026-12-01{hỏng');assert.equal(b.idb.data.get(SAVE_KEY+'.pre-dao'),X);assert.ok(all(b.idb).includes(A));
 });
+test('Bản cũ chỉ đổi ở ô phụ: phần mới ở đó cũng vào kho, dù kho đã dùng hay chưa',async()=>{
+  const [A,P,L]=['A1','P1','L9'].map(n=>J(born('An',n)));
+  for(const used of [false,true]){
+    const {idb,source,kho}=await setup([[SAVE_KEY,A],[PREV,P]]),era=kho.era;
+    if(used)await kho.write(plan('ghi ở kho'));
+    const now=main(idb);
+    source.setItem(PREV,L);await kho.check();
+    assert.equal(main(idb),now);assert.equal(kho.era,era);
+    for(const raw of [P,L])assert.ok(copies(kho).some(c=>c.raw===raw));
+    const rows=[...idb.data].sort();await kho.check();assert.deepEqual([...idb.data].sort(),rows);assert.equal(kho.notice,'');
+  }
+});
 test('Đồng hồ ở cửa sổ cũ chạy thêm không ăn hết các ô giữ bản cũ',async()=>{
   const s=born('An','đọc sách 20p'),run=apply(s,{type:'dayStart',id:s.tasks[0].id,client:'cu'},clock(),id).state;
   const later=n=>J({...run,timer:{...run.timer,elapsed:run.timer.elapsed+n*1000,at:run.timer.at+n*1000}});

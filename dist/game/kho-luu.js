@@ -2,7 +2,7 @@
 // Mỗi thao tác chạy trong một giao dịch ghi: nạp các ô vào bản nháp, áp luật của game/storage.js lên bản nháp,
 // rồi ghi mọi ô đã đổi cùng số phiên bản. Giao dịch khép lại mới là xong; bị hủy thì không để lại gì, kể cả trong bộ nhớ.
 // Các ô localStorage của bản trò chơi cũ chỉ được đọc, không bao giờ bị sửa hay xóa ở đây.
-import {SAVE_KEY,carry,isFull,isSaveKey,keepAside,mark,usable} from './storage.js';
+import {SAVE_KEY,carry,isFull,isSaveKey,keepAside,mark,sideCopies,usable} from './storage.js';
 import {today} from './tasks.js';
 const NAME='thien-menh.kho',DATA='o',META='phien',NOTE='thien-menh.du-phong';
 // Mốc nhỏ trong localStorage: đã chuyển sang kho nào, ngày nào. Để nhận ra lúc kho bị trình duyệt xóa mất.
@@ -96,7 +96,7 @@ export function saveVault({idb,source,channel=null,waiting=8000,changed=()=>{}})
   // Lần đầu: chép nguyên mọi ô cũ sang rồi đọc lại đối chiếu, tất cả trong một giao dịch.
   // Những lần sau: bản trò chơi cũ mở cùng địa chỉ có thể vừa ghi tiếp vào localStorage; phần ấy không được bỏ rơi.
   async function settle(base){
-    const old=collect(source),main=old.get(SAVE_KEY)??'',origin=mark(main),flag=source.getItem(MOVED);
+    const old=collect(source),main=old.get(SAVE_KEY)??'',origin=mark(main),beside=sideCopies(draft(old)),sides=mark(beside.join('\n')),flag=source.getItem(MOVED);
     let wrote=false,notice='';
     const stay=()=>within(base,'readonly',(tx,at,finish,safely)=>load(tx,safely,held=>finish(at?[held,at]:null)));
     const found=await within(base,'readwrite',(tx,at,finish,safely)=>load(tx,safely,held=>{
@@ -106,22 +106,27 @@ export function saveVault({idb,source,channel=null,waiting=8000,changed=()=>{}})
       };
       if(!at){
         if(flag)notice='lost';
-        return copy(held,{id:crypto.randomUUID(),rev:1,imported:1,origin,era:crypto.randomUUID()});
+        return copy(held,{id:crypto.randomUUID(),rev:1,imported:1,origin,sides,era:crypto.randomUUID()});
       }
-      if(at.origin===origin||!main)return finish([held,at]);
-      const next={...at,rev:at.rev+1,origin};
+      const other=at.origin!==origin,turned=at.sides!==undefined&&at.sides!==sides;
+      if(!main||!other&&!turned)return finish([held,at]);
+      const next={...at,rev:at.rev+1,origin,sides};
       // Chưa ai ghi gì vào kho kể từ lúc chép: lấy theo bản cũ, trừ khi bản ấy hỏng. Tiến trình nào chỉ còn trong kho thì mang theo;
       // không đủ chỗ mang thì bản chính trong kho đứng yên và xử lý như đã dùng.
       if(at.rev===at.imported&&(usable(main)||!usable(held.get(SAVE_KEY)??null))){
         const s=draft(old),kept=carry(s,held);
         if(kept){
           if(kept.moved)notice='followed';
-          return copy(held,{...next,imported:next.rev,era:crypto.randomUUID()},s.data);
+          return copy(held,{...next,imported:next.rev,era:other?crypto.randomUUID():at.era},s.data);
         }
       }
       const s=draft(held);
-      if(!keepAside(s,main)){notice='crowded';return finish([held,at]);}
-      if(!same(held,s.data))notice='aside';
+      if(other&&!keepAside(s,main)){notice='crowded';return finish([held,at]);}
+      // Ô phụ nào không còn chỗ thì để nguyên mốc cũ, lần sau thử lại.
+      const known=[held.get(SAVE_KEY),...sideCopies(s)];
+      if(turned&&!beside.every(raw=>known.includes(raw)||keepAside(s,raw))){notice='crowded';next.sides=at.sides;}
+      if(!same(held,s.data))notice||='aside';
+      else if(!other&&next.sides===at.sides)return finish([held,at]);
       wrote=true;put(tx,held,s.data,next);finish([s.data,next]);
     })).catch(async error=>{
       // Máy hết chỗ đúng lúc cất phần của bản cũ: kho đang có vẫn dùng được, phần kia còn nguyên trong localStorage.
