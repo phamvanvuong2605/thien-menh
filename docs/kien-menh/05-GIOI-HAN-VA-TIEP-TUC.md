@@ -11,6 +11,7 @@
 
 - **Lần gặp đầu không hơn trò chuyện thường.** Cổng G3 trượt cả ba vòng. Đừng quảng bá Kiến Mệnh như một nhà tư vấn giỏi hơn AI.
 - **Không có AI thì bản đồ chung chung.** Bảy loại phán quyết và tám lối nghĩ cho ra điều kiện dạng khung. Dùng được để bắt đầu, không thay được hiểu biết về nghề.
+- **Sổ thiếu dòng có thể dẫn tới lời khuyên nguy hiểm.** Ca đội báo lũ: sổ đủ thì AI chỉ sang trạm thủy văn và bộ đàm. Sổ lười mất dòng "mất sóng", AI khuyên nhờ hai nhà thượng nguồn gọi điện, đúng cách vừa hỏng trong trận lũ trước. Cả bốn lượt giám khảo ở hai phép thử bền đều nêu chỗ này. Với việc dính tới tính mạng, sức khỏe hay tiền lớn, Kiến Mệnh không được là nguồn quyết định duy nhất. Hiện chỉ có lời dặn an toàn do AI viết, chưa có luật máy nào chặn.
 - **Mức chứng do người dùng tự bấm.** Mức "Thực tại đáp lại" đòi kể một câu, nhưng không ai kiểm câu ấy.
 - **Hai cách khác tên có thể vẫn là một cách.** Ứng dụng nhắc bấm lại tên cũ, không tự phát hiện được.
 - **Kiến Mệnh dừng sớm hơn.** Trong mô phỏng, tỉ lệ tới nơi thấp hơn 3 tới 10 điểm so với người cứ gắng và biết mượn. Đổi lại, công đổ nhầm ít hơn nhiều. Đó là một lựa chọn giá trị, cần chủ dự án biết.
@@ -24,6 +25,7 @@
   - Tuần 6 còn ít nhất 4 dòng sổ thật ở quá nửa số người. **Không đạt thì dừng**, vì phần còn lại đứng trên cuốn sổ.
   - Người chấm không biết nhóm nào, đọc quyết định ở tuần 6 cùng sự thật người đó kể. Nhóm có sổ phải nhận đúng điều cần đổi nhiều hơn.
   - Hỏi thẳng: "Có lần nào nó khiến bạn đổi quyết định không? Kể lại."
+- **Không tuyển** người mà bước đi có thể gây hại tính mạng hoặc sức khỏe, cho tới khi có cách xử lý sổ thiếu.
 - **Dừng hẳn nếu:** quá nửa số người thấy ghi sổ là việc nợ; hoặc có người bỏ một khát vọng chỉ vì câu phân định của máy.
 
 ## Trước khi nối vào trò chơi

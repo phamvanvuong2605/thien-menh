@@ -48,6 +48,8 @@ Kết quả đẹp tới mức phải nghi, nên có hai phép thử nhằm phá
 1. **Người ghi sổ lười.** Máy cắt mọi lời ghi và bỏ nửa số dòng. Vẫn được chọn 16/16, nhận đúng 14/16 (trò chuyện thường 5/16). Ca hụt duy nhất là chị nghiên cứu sinh: mất lời ghi thì mất dấu "không còn muốn". Vì vậy phiếu ghi nay hỏi cả "lúc xong bạn thấy trong lòng thế nào".
 2. **Cùng lời dặn, sổ trống.** Có thể bản có sổ thắng nhờ lời dặn "tự quyết cho rõ" chứ không nhờ sổ. Đưa đúng lời dặn ấy với cuốn sổ trống: nhận đúng 6/16, và đặt cạnh sổ lười thì không được chọn lượt nào (0/16). Vậy phần hơn đến từ cuốn sổ.
 
+Cả hai phép đều lộ một rủi ro: sổ thiếu dòng khiến AI đề nghị lại cách báo lũ đã từng hỏng. Xem [hồ sơ 05](05-GIOI-HAN-VA-TIEP-TUC.md).
+
 **Đọc cho đúng:** đây không phải AI thông minh hơn. Khi người ta kể đủ sự thật, AI thường cũng đúng (G2 vòng 2: được hỏi trước sáu câu thì 15/15; trả lời ngay thì 4/15). Kiến Mệnh có giá trị vì *người ta thường không kể đủ*, còn sổ thì nhớ. Cuốn sổ trong phép thử do một tác nhân biết hết sự thật ghi, nên đẹp hơn sổ của người thật.
 
 ## G4: mô phỏng, kèm chỗ thua
