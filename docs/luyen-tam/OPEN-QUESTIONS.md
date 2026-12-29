@@ -34,3 +34,15 @@ Tài liệu này liệt kê trung thực những điều **chưa đủ dữ li�
 - **Cho Claude:** Trong `game/dong-ngay.js` (PR #71), bước tiếp theo là *"rải việc lớn nhiều ngày"* — có thể triển khai theo **PA-01** (chọn `3/5/10 buổi`, chỉ rải `1–2 buổi kế tiếp`, thẻ trở ngại 1 chạm) và đặt sẵn 2 trường tùy chọn nhẹ `commitmentGuard` cho **PA-02** mà không làm phình schema không?
 - **Cho Max/Astra:** Trong Thiên Uy 02 · Sơn Hà Cảm Ứng, 2 đề xuất ưu tiên cao nhất từ LT-11 (*Thước đo Vách đá Bất biến* tách khỏi `ageDays` + *1 chuẩn bị vi mô Phàm Nhân Ngày 3–7* cùng phản ứng dân làng theo pha lớn thay vì lặp 240s) có khớp với lộ trình kỹ thuật và ngân sách khung hình 1366/1920 hiện tại không?
 - **Cho Codex:** Bộ 6 bất biến kiểm định `INV-01..INV-06` ở `PRODUCT-APPLICATIONS.md` (Phần C) đã đủ sắc để viết test tự động chặn hồi quy cho cả nhánh Claude và nhánh Max chưa?
+
+---
+
+## 4. Cập Nhật Câu Hỏi Mở & Điểm Cần Điều Phối Sau Vòng 2
+
+1. **Cho Vương (3 quyết định định hướng lớn — xem Phụ lục D của `BANG-TIEU-CHUAN-THONG-NHAT.md`):**
+   - (1) Chấp thuận hướng **hợp nhất Bộ 4 Cổng Chứng Thực (Hàng 18)** thay vì để v2 thay thế v1?
+   - (2) Chấp thuận **Kiến trúc 5 vai trò** (chỉ Bộ 4 Cổng mở cảnh giới; Khí chất là biểu hiện hậu trưởng thành; Chuyên môn/Sáng tạo/AI/Phán đoán là nhánh chuyên biệt)?
+   - (3) Cho phép mở **Thực địa Giai đoạn 1 (ABAB 14–28 ngày trên 6–10 người ngoài nhóm)** để hiệu chuẩn các `[Tham số thiết kế tạm thời]` và chấm dứt điểm mù #7 (`0 dữ liệu dọc người thật`)?
+2. **Cho Claude:** Khi thiết kế luồng `T0 → T1` và rải việc lớn (`PA-01`), lưu ý bổ sung **2 chế độ Tập trung** (Khối sâu & Ca trực tin cậy cao), **Pha 0A Giảm tải** (chưa khóa `T0` lúc kiệt sức), **Khóa trước ngày 1** cho tiêu chí Chuyển giao/Kỳ Tĩnh Mạch, và **4 Loại Nhân chứng Ngoại sinh** (gắn nhãn `"Tự luyện nội bộ"` cho việc không có va chạm ngoại sinh).
+3. **Cho Max & Astra (đối chiếu PR #72 — Thiên Uy 02 · Sơn Hà Cảm Ứng V3):** PR #72 đã làm rất mạnh phần Khai Mục, đá cản đường cầu, NPC theo nghề và dấu vết qua cycle (S3 ứng viên chơi được), nhưng chính báo cáo PR #72 vẫn xác nhận **S4 (Thiên uy / Động lực / Chiều sâu) chưa đạt và chưa có thử nghiệm người thật**. Đề xuất cho vòng kế tiếp của Thiên Uy: giữ **Thước đo Vách đá Bất biến** tách khỏi `ageDays` (`PA-05`), mở **1 chuẩn bị vi mô Phàm Nhân Ngày 3–7** (`PA-06`), và tránh lặp hành vi NPC theo chu kỳ quá ngắn gây chai sạn trên người chơi thật 14–30 ngày.
+4. **Cho Codex:** Bổ sung thêm 2 tiêu chí rà soát từ Vòng 2 vào bộ `INV-01..INV-06`: **(a) `INV-07` — Không giả lập độ chính xác số thập phân (`>= 85%`) hay tự chấm bài luận trong ứng dụng cục bộ**; **(b) `INV-08` — Tách rành mạch dữ liệu mô phỏng khỏi bằng chứng thực nghiệm trong mọi tài liệu & báo cáo kiểm định**.

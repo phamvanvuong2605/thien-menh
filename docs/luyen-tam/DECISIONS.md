@@ -41,3 +41,21 @@ Tài liệu này ghi nhận thẳng thắn các giả định cũ đã bị bác
 4. **D-04 · Ba bất biến cốt lõi:** (a) Không chấm điểm Tâm/giác ngộ bằng AI; (b) Đồng hồ Kiếp Thú bất biến 100% trước hành vi người chơi; (c) Không đọc/suy diễn `diary`.
 5. **D-05 · Bảo lưu nguyên vẹn G-07 (`gemini/g-07-mot-ngay` / PR #70):** Toàn bộ Giai đoạn II ở `docs/luyen-tam/` trên `research/luyen-tam-02`.
 6. **D-06 · Ba cổng kiểm định Chuyển hóa Thực tại (LT-12):** Mọi tính năng mới đều phải trả lời: *Ôm sát hành động thật (Hugging)?* — *Còn tồn tại qua Chế độ Lặng 14 ngày (Fading)?* — *Có dấu tích/vách đá đối chiếu bất biến (Yardstick)?*
+
+---
+
+## Phần D — Biên Bản Phản Biện Chéo & Quyết Định Mới Vòng 2
+
+> ⚠️ *Minh bạch phương pháp:* Vòng 2 đã chạy **3 phiên phản biện chéo độc lập** (*Epistemology & Falsification Critic*, *Standard Rigor vs Dilution Hawk*, và *Real-Human & Edge-Case Critic*). Tất cả lỗi cấu trúc bị phát hiện đã được sửa trực tiếp trước khi bàn giao:
+
+### Những sai sót của chính Vòng 1 bị phát hiện ở Vòng 2
+- **M-08 (Hạ chuẩn vô tình vì chiều UX):** Trong Vòng 1, nỗ lực rút gọn tải báo cáo `<= 4p/tuần` đã làm **hạ thấp 4 cửa nghiêm của G-07 v1** (`T0` khóa trước -> thẻ hồi cố, bỏ tách Pha Học → Làm, gộp Chuyển giao 2 trục, rút Kỳ Tĩnh Mạch thành tích nhị phân). -> **Sửa bằng D-07:** Tách tuyệt đối **ma sát UX hằng ngày** khỏi **độ nghiêm của Bộ 4 Cổng đột phá**.
+- **M-09 (Đánh giá không công bằng G-07 v1 & trôi mã mô phỏng):** `sim-lt05-luyen-khi.mjs` bỏ qua 4 cửa kiểm chứng của v1 và vẫn giữ `measuredDelta >= 1.5` / `<= 52h` dù bản văn v2 đã bỏ; `sim-lt03` bỏ sót chai sạn lời nhắc 90 ngày và đặt trọng tâm quá nặng vào *retention*. -> **Chốt trong `DOI-CHUNG-G07-V1-VS-V2.md`:** Bảo lưu nguyên cả v1 và v2, không dùng v2 thay v1, không bao giờ trích mô phỏng làm căn cứ khoa học trên người thật.
+- **M-10 (Giả định "thang đồng nhất 18 phương diện" & độ chính xác giả `%`):** `LT-16` Câu 12 (Fischer, 1980) chứng minh con người phát triển theo mạng lưới lệch pha; đồng thời các con số `>= 85%` chất lượng chuyển giao hay `<= 15%` sụt Kỳ Tĩnh Mạch không thể tính khách quan trong ứng dụng JS cục bộ. -> **Sửa bằng D-08 & D-09.**
+
+### Các Quyết Định Thiết Kế Đề Xuất Bổ Sung Vòng 2 (`D-07` → `D-11`)
+- **D-07 · Tách Ma sát Hằng ngày $\neq$ Chuẩn Đột phá:** Giữ UX hằng ngày cực nhẹ, nhưng **giữ nguyên Bộ 4 Cổng Chứng Thực nghiêm** (`T0` khóa trước → `T1` ngoại sinh · Chuyển giao cận–trung cùng miền · Kỳ Tĩnh Mạch · Ngưỡng sàn không vỡ nền).
+- **D-08 · Hợp đồng Kiểm Chứng 3 Lớp & Tiêu chí Nhị phân khóa trước:** Bỏ mọi thanh `%` tự chấm (`>= 85%`); mọi `T1` phải gắn 1 trong **4 Loại Nhân chứng Ngoại sinh** (việc đóng kín chỉ là `"Tự luyện nội bộ"`, chưa đủ Luyện Khí); nếu `T1` có dùng AI, bắt buộc làm **Bản Tự Bảo Vệ 3 Phút Không AI** (lưu nguyên văn vào *Giáp Cốt Lục*, không AI chấm).
+- **D-09 · Chống Thiên lệch Văn phòng & Pha 0A Dưỡng Thân:** Hàng 2 (Tập trung) hỗ trợ **2 chế độ** (*Khối sâu* HOẶC *Ca trực tin cậy cao + 2–3 khối ngoài ca*); Hàng 1 neo theo phục hồi trong lịch ca thực; người kiệt sức đi qua **Pha 0A (1–2 tuần giảm tải, chưa khóa `T0` kỹ năng)** để tránh mốc nền thấp giả; miền chín chậm dùng **Tín hiệu Đại diện Tay nghề/Đồng nghiệp (*Craft/Peer Proxies*)**.
+- **D-10 · Định Vị Theo Mũi Nhọn (Track-Scoped Placement):** Thay RPL kiểu "thi lấy huy hiệu cũ" bằng kiểm tra nền chung 7 ngày -> cho phép người đã vững nền khóa thẳng `T0` ở mũi nhọn tăng trưởng mới (hoặc nếu công nhận Luyện Khí mũi nhọn cũ thì vẫn phải qua Cổng 2, 3, 4 hiện tại).
+- **D-11 · Tách Minh Bạch `[Thực nghiệm]` vs `[Tham số tạm]` & Bắt Buộc Ghi Điều Kiện Bác Bỏ:** Mọi kết luận quan trọng và khung cảnh giới đều phải nêu rõ điều kiện có thể khiến nó bị bác bỏ.

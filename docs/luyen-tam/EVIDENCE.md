@@ -189,3 +189,102 @@ Mỗi kết luận quan trọng dưới đây trình bày đủ **8 trường b�
 6. **Giới hạn:** Hiệu ứng Proteus dài hạn ngoài VR/game vẫn là `[Giả thuyết cần thử nghiệm]`.
 7. **Bằng chứng phản bác:** Clark et al. (2016) cho thấy trò chơi thiết kế tốt nhiều phiên ($g = 0.44$) vượt xa một phiên ($g = 0.08$) — chứng tỏ chiều sâu và nhịp dài hạn có thể vượt qua giới hạn gamification nông.
 8. **Áp dụng vào Thiên Mệnh:** Mọi tiến bộ phải **Ôm sát (Hugging)** hành động thật + **Bắc cầu (Bridging)** sang tình huống mới + qua **Chế độ Lặng 14 ngày** (rút giàn giáo) trước Luyện Khí.
+
+---
+
+# PHẦN BỔ SUNG VÒNG 2 — CHỨNG CỨ GỐC CHO LT-04, LT-06, LT-07, LT-09, LT-14, LT-15, LT-16
+
+*(Mỗi cụm chứng cứ Vòng 2 bổ sung tường minh trường **9. Điều kiện có thể khiến kết luận bị bác bỏ** theo yêu cầu Mục 5 — Vòng 2.)*
+
+---
+
+## Nhóm LT-04 — Nghịch Thiên Chi Mệnh (Mục tiêu vượt ngưỡng & Ranh giới hại)
+
+### E-17 · Mục tiêu cụ thể khó nâng hiệu suất nhưng gây tác dụng phụ nghiêm trọng khi thiếu nền / thiếu pha Học `[Có bằng chứng tương đối vững]`
+1. **Nguồn & URL:** Locke, E. A., & Latham, G. P. (2002), *American Psychologist*, 57(9):705–717 (`https://www.wku.edu/cebs/doctorate/documents/readings/locke_latham_2002_building_useful_theory.pdf`); Ordóñez, L. D. et al. (2009), *Academy of Management Perspectives* (`https://www.hbs.edu/ris/Publication%20Files/09-083.pdf`); Seijts, G. H., & Latham, G. P. (2005), *Academy of Management Executive*, 19(1) (`https://journals.aom.org/doi/10.5465/ame.2005.15841964`); Sitkin, S. B. et al. (2011), *Academy of Management Review*.
+2. **Phạm vi:** 35 năm nghiên cứu thực nghiệm & thực địa về đặt mục tiêu + tổng hợp phản biện tác dụng phụ mục tiêu quá tầm.
+3. **Đối tượng:** Hàng trăm nghiên cứu phòng lab và doanh nghiệp, $N > 40{,}000$.
+4. **Kết quả thực tế:** Mục tiêu cụ thể & khó vượt trội "cố hết sức" ($d \approx 0.42\text{–}0.80$). Nhưng trên nhiệm vụ phức tạp mới, *Performance Goal* quá sớm làm kết quả kém hơn *Learning Goal*; và khi thiếu năng lực nền/dư địa (*slack*), *Stretch Goals* dẫn đến tầm nhìn đường hầm, làm ẩu, gian lận và bỏ cuộc.
+5. **Mức ảnh hưởng:** $d \approx 0.42\text{–}0.80$ (Locke & Latham); tác dụng phụ có hệ thống khi thiếu điều kiện biên (Ordóñez et al., 2009).
+6. **Giới hạn:** Phần lớn mẫu là nhiệm vụ tổ chức/kinh doanh phương Tây có thưởng–phạt ngoại sinh.
+7. **Bằng chứng phản bác:** Locke & Latham (2009) phản biện rằng *Goals Gone Wild* chủ yếu xảy ra khi quản trị lạm dụng sai cách chứ không phủ nhận bản thân lý thuyết mục tiêu — hai phía gặp nhau ở điểm **bắt buộc có điều kiện biên và Pha Học trước**.
+8. **Áp dụng vào Thiên Mệnh:** Chỉ mở Nghịch Thiên sau nền Luyện Thể (hoặc bắt buộc đi qua Pha Học `Learning Goal` trước Pha Thực chiến), kèm stop-rule chẩn đoán chiến lược sau 2 mốc trượt.
+9. **Điều kiện bác bỏ trong Thiên Mệnh:** Nếu thử nghiệm thực địa cho thấy nhóm tách Pha Học → Pha Thực chiến không vượt nhóm đặt thẳng mục tiêu thành tích về tỷ lệ hoàn thành sản phẩm thật & giảm gian lận.
+
+### E-18 · Quy tắc 85% trong học tối ưu: Rất chặt trong toán học phân loại nhị phân, KHÔNG phải hằng số cứng cho dự án đời thực `[Có bằng chứng hạn chế khi mở rộng sang đời thực]`
+1. **Nguồn & URL:** Wilson, R. C., Shenhav, A., Straccia, M., & Cohen, J. D. (2019), *Nature Communications*, 10(1):4646 (`https://pubmed.ncbi.nlm.nih.gov/31690723/`).
+2. **Phạm vi:** Chứng minh giải tích và mô phỏng mạng nơ-ron/học tăng cường trên bài toán phân loại nhị phân.
+3. **Đối tượng:** Thuật toán học máy & mô hình sinh học học phân loại (không phải nghiên cứu dọc người lớn làm dự án mở).
+4. **Kết quả thực tế:** Tốc độ học đạt đỉnh ở tỷ lệ lỗi ~15.87% (~85% chính xác).
+5. **Mức ảnh hưởng:** Kết quả giải tích chính xác trong lớp mô hình được giả định.
+6. **Giới hạn:** Chỉ áp dụng trực tiếp cho bài toán nhị phân đúng/sai tức thì; không suy thẳng thành tỷ lệ thành công 85% cho mục tiêu sáng tạo/kinh doanh.
+7. **Bằng chứng phản bác:** Trong *Productive Failure* (Sinha & Kapur, 2021), tỷ lệ thất bại ban đầu cao hơn nhiều ở pha tạo lời giải lại mang lại hiểu sâu hơn miễn có pha hợp nhất ngay sau đó.
+8. **Áp dụng vào Thiên Mệnh:** Chỉ dùng như trực giác định tính giữ độ khó ở vùng lỗi có thông tin sửa được; không biến "85%" thành luật cứng.
+9. **Điều kiện bác bỏ:** Nếu thử nghiệm trên kỹ năng mở chứng minh vùng sai cao hơn (30–50% trong pha thử sai nhanh) vẫn tối ưu hơn miễn chi phí sai thấp.
+
+---
+
+## Nhóm LT-06 & LT-09 — Trí tuệ, Ngộ tính & Thế và Cơ
+
+### E-19 · Luyện truy hồi & Phân tán vượt trội đọc lại/tô sáng; Tư duy phản biện rèn được khi gắn bài toán thật `[Có bằng chứng tương đối vững]`
+1. **Nguồn & URL:** Dunlosky, J. et al. (2013), *PSPI*, 14(1):4–58 (`https://pubmed.ncbi.nlm.nih.gov/26173288/`); Abrami, P. C. et al. (2015), *Review of Educational Research*, 85(2):275–314 (`https://eric.ed.gov/?id=EJ1061695`); Gignac, G. E., & Zajenkowski, M. (2020), *Intelligence*, 80:101449 (`https://gwern.net/doc/iq/2020-gignac.pdf`).
+2. **Phạm vi:** Tổng quan hệ thống 10 kỹ thuật học; phân tích tổng hợp 341 kích thước ảnh hưởng về dạy tư duy phản biện; tái kiểm định thống kê hiệu ứng Dunning-Kruger.
+3. **Đối tượng:** Học sinh, sinh viên và người trưởng thành qua hàng trăm thực nghiệm.
+4. **Kết quả thực tế:** Truy hồi (*practice testing*) & phân tán (*distributed practice*) đạt hiệu lực cao nhất; đọc lại & tô sáng hiệu lực thấp nhưng tạo ảo giác hiểu. Dạy tư duy phản biện hiệu quả rõ ($g \approx 0.30$), mạnh nhất khi kết hợp *đối thoại + bài toán chân thực + mentoring*. Hiệu ứng Dunning-Kruger phần lớn bị phóng đại bởi tạo tác thống kê (hồi quy về trung bình).
+5. **Mức ảnh hưởng:** Abrami et al.: $g \approx 0.30$; Dunlosky: hiệu lực lớn và bền vững qua thời gian dài.
+6. **Giới hạn:** Phần lớn thí nghiệm học thuật ngắn–trung hạn; chuyển giao tư duy phản biện sang quyết định cá nhân nhiều cảm xúc còn chịu nhiễu mạnh.
+7. **Bằng chứng phản bác:** Với kiến thức hoàn toàn mới chưa có nền, cần *worked examples* trước khi luyện truy hồi/khám phá (Kirschner et al., 2006).
+8. **Áp dụng vào Thiên Mệnh:** Mọi mảnh tri thức Cốt Kinh `< 90 từ` đi kèm câu hỏi tự truy hồi & 1 phép thử ngay trên bài toán thật; bỏ nhãn miệt thị "Dunning-Kruger".
+9. **Điều kiện bác bỏ:** Nếu người dùng hoàn thành thẻ Cốt Kinh có câu hỏi truy hồi nhưng không cải thiện chất lượng tạo tác `T1` hơn nhóm không dùng.
+
+### E-20 · Trực giác đúng đòi hỏi môi trường có quy luật + phản hồi nhanh; Superforecasting rèn được `[Có bằng chứng tương đối vững]`
+1. **Nguồn & URL:** Kahneman, D., & Klein, G. (2009), *American Psychologist*, 64(6):515–526 (`https://pubmed.ncbi.nlm.nih.gov/19739881/`); Mellers, B. et al. (2015), *Perspectives on Psychological Science*, 10(3):267–281 (`https://pubmed.ncbi.nlm.nih.gov/25987508/`).
+2. **Phạm vi:** Tổng hợp đối kháng 2 trường phái trực giác (HB vs NDM) + dữ liệu giải đấu dự báo 4 năm Good Judgment Project.
+3. **Đối tượng:** Chuyên gia thực địa đa ngành + hàng nghìn người dự báo trong giải đấu IARPA.
+4. **Kết quả thực tế:** Cảm giác chắc chắn chủ quan **không** chứng minh trực giác đúng; trực giác chỉ tin cậy khi môi trường có quy luật ổn định và phản hồi nhanh. Superforecasters duy trì độ chính xác vượt trội 2 năm liên tiếp nhờ tư duy mở, dùng tỷ lệ nền (*base rate*), cập nhật xác suất liên tục và nhóm phản biện.
+5. **Mức ảnh hưởng:** Giảm sai số Brier rõ rệt và bền vững qua 2 mùa giải liên tiếp so với nhóm kiểm soát và chuyên gia tình báo.
+6. **Giới hạn:** Bài toán dự báo có mốc chốt Đúng/Sai rõ; nhiều quyết định đời sống thiếu kịch bản đối chứng (*counterfactual*).
+7. **Bằng chứng phản bác:** Khi môi trường có tính quy luật thấp (*low-validity* / thiên nga đen), mô hình hiệu chuẩn tốt nhất vẫn không thể dự đoán chính xác sự kiện đột biến — cần chiến lược giới hạn thiệt hại thay vì dự báo.
+8. **Áp dụng vào Thiên Mệnh:** Tách *Thành–Chuẩn–Dụng*; chỉ gọi là *Thế và Cơ* khi có tỷ lệ nền + mốc dừng lỗ (*Last Responsible Moment*); không để hệ thống tự suy diễn nhân quả.
+9. **Điều kiện bác bỏ:** Nếu nhật ký hiệu chuẩn dự đoán làm tăng gánh nặng nhận thức mà không giảm sai số ước lượng hoặc không cải thiện quyết định thực sau 10+ lần đối chiếu.
+
+---
+
+## Nhóm LT-07, LT-14 & LT-15 — Giới hạn Sinh học, Nghịch cảnh, Phục hồi & Bản lĩnh
+
+### E-21 · Đáp ứng rèn luyện có dị biệt cá thể rất lớn; Giới hạn sức bền chịu chi phối bởi nỗ lực cảm nhận; Thiếu ngủ đánh sập chú ý `[Có bằng chứng tương đối vững]`
+1. **Nguồn & URL:** Bouchard, C. et al. (1999), *J Appl Physiol*, 87(3):1003–1008 (`https://pubmed.ncbi.nlm.nih.gov/10484570/`); Hambrick, D. Z. et al. (2018), *Annals of the NYAS* (`https://pubmed.ncbi.nlm.nih.gov/29446457/`); Marcora, S. M. (2008), *Eur J Appl Physiol*, 104(5):929–931 (`https://pubmed.ncbi.nlm.nih.gov/18618133/`); Lim, J., & Dinges, D. F. (2010), *Psychological Bulletin*, 136(3):375–389 (`https://pubmed.ncbi.nlm.nih.gov/20438143/`).
+2. **Phạm vi:** Nghiên cứu gia đình HERITAGE 20 tuần; mô hình đa nhân tố chuyên môn; mô hình tâm-sinh lý sức bền; phân tích tổng hợp thiếu ngủ ngắn hạn.
+3. **Đối tượng:** HERITAGE: $N = 481$ người lớn ít vận động (98 gia đình); Lim & Dinges: 70 bài, 147 bài kiểm nhận thức.
+4. **Kết quả thực tế:** Cùng giáo án 20 tuần, mức tăng $\dot{V}\text{O}_{2\max}$ dao động từ ~0 đến >1.000 mL/min (di truyền ~47%). Thiếu ngủ <48h làm suy giảm cực mạnh chú ý bền bỉ ($g = -0.776$, 95% CI $[-0.96, -0.60]$). Con người thường dừng sớm ở ngưỡng *nỗ lực cảm nhận* trước khi cạn kiệt cơ bắp thực sự.
+5. **Mức ảnh hưởng:** $g = -0.776$ (thiếu ngủ lên chú ý); di truyền độ đáp ứng ~47% (HERITAGE).
+6. **Giới hạn:** HERITAGE đo trên mẫu da trắng Bắc Mỹ tập đạp xe chuẩn hóa; Lim & Dinges đo thiếu ngủ toàn phần <48h (khác thiếu ngủ mạn tính nhẹ 5–6h/đêm).
+7. **Bằng chứng phản bác:** Luyện tập đúng cách vẫn nâng đáng kể năng lực ở đại đa số cá nhân (trung bình +400 mL/min ở HERITAGE); không được dùng dị biệt di truyền làm cái cớ cho định mệnh luận.
+8. **Áp dụng vào Thiên Mệnh:** Bỏ đồng hồ tốc độ cố định cho mọi người; cấm tuyệt đối lấy thiếu ngủ làm phương pháp rèn; khai phá mạnh Tầng 1 (giới hạn tự nhận thức) & Tầng 2 (phương pháp/đòn bẩy).
+9. **Điều kiện bác bỏ:** Với từng người chơi cụ thể, giả định "họ mới chỉ chạm giới hạn tự nhận thức" sẽ bị bác bỏ khi họ đã tối ưu phương pháp + ngủ đủ + phản hồi tốt mà hiệu suất vẫn đi ngang kéo dài.
+
+### E-22 · Nghịch cảnh theo đường cong Chữ U; "Trưởng thành sau sang chấn" tự khai KHÔNG phản ánh trưởng thành thật `[Có bằng chứng tương đối vững]`
+1. **Nguồn & URL:** Seery, M. D., Holman, E. A., & Silver, R. C. (2010), *JPSP*, 99(6):1025–1041 (`https://pubmed.ncbi.nlm.nih.gov/20939649/`); Frazier, P. et al. (2009), *Psychological Science*, 20(7):912–919 (`https://pubmed.ncbi.nlm.nih.gov/19515115/`); Bonanno, G. A. (2004), *American Psychologist*, 59(1):20–28 (`https://pubmed.ncbi.nlm.nih.gov/14736317/`); Bakker, A. B., & Demerouti, E. (2017), *JOHP*, 22(3):273–285 (`https://pubmed.ncbi.nlm.nih.gov/27732008/`); Craske, M. G. et al. (2014), *Behaviour Research and Therapy*, 58:10–23 (`https://pubmed.ncbi.nlm.nih.gov/24864005/`).
+2. **Phạm vi:** Nghiên cứu dọc quốc gia về nghịch cảnh tích lũy; nghiên cứu dọc đo trước–sau sang chấn; tổng quan 15 năm mô hình JD-R; khung học tập ức chế cho phơi nhiễm vượt né tránh.
+3. **Đối tượng:** Seery et al.: $N = 2{,}398$; Frazier et al.: $n = 122$ có sự kiện sang chấn giữa T1–T2; JD-R: hàng trăm nghiên cứu lao động.
+4. **Kết quả thực tế:** Nghịch cảnh mức **vừa phải** dự báo sức bền tâm lý tốt hơn cả nhóm 0 nghịch cảnh lẫn nhóm nghịch cảnh cao. Điểm PTGI tự khai **không tương quan với tiến bộ đo được từ T1→T2**, thậm chí gắn với **tăng đau khổ**. Thử thách chỉ tạo động lực & phát triển khi đi kèm **nguồn lực hỗ trợ và phục hồi tương xứng** (JD-R). Vượt né tránh hiệu quả nhất nhờ **vi phạm kỳ vọng sợ hãi (*Expectancy Violation*)** qua hành động thật.
+5. **Mức ảnh hưởng:** Quan hệ bậc hai chữ U có ý nghĩa thống kê ổn định qua nhiều chỉ số sức khỏe tâm lý (Seery 2010); mô hình JD-R tái lập rộng khắp toàn cầu.
+6. **Giới hạn:** Nghiên cứu nghịch cảnh là quan sát dọc (không thí nghiệm ngẫu nhiên); khung Craske xuất phát từ tâm lý học lâm sàng cần giới hạn phạm vi ở né tránh hành vi đời thường.
+7. **Bằng chứng phản bác:** Một bộ phận nhỏ người vượt biến cố nặng thực sự thay đổi ưu tiên sống tích cực — nhưng **không bao giờ đủ cơ sở để cố tình tạo sang chấn hay ca ngợi khổ đau không có hỗ trợ**.
+8. **Áp dụng vào Thiên Mệnh:** Giữ khó khăn tôi luyện đúng chỗ (thử thách có phương pháp + phục hồi + bước qua việc né), loại bỏ khó khăn vô ích/tổn hại; tách rạch ròi lý do khó chịu trước khi sửa chuẩn.
+9. **Điều kiện bác bỏ:** Nếu thử nghiệm thực địa cho thấy giữ thử thách có nguồn lực vẫn gây suy kiệt tăng lên tương đương thử thách thiếu nguồn lực.
+
+---
+
+## Nhóm LT-16 — Nền tảng Cảnh giới, Năng lực Công cụ & Mạng lưới Kỹ năng
+
+### E-23 · Phát triển người lớn là "Mạng lưới lệch pha" (không phải thang đồng nhất); Học theo năng lực vượt cố định thời gian; Tự động hóa sinh chủ quan & mất kỹ năng `[Có bằng chứng tương đối vững]`
+1. **Nguồn & URL:** Fischer, K. W. (1980), *Psychological Review*, 87(6):477–531 (`https://www.researchgate.net/profile/Thomas-Bidell-2/publication/229800773_Dynamic_Development_of_Action_and_Thought/links/5f9b08cd92851c14bcf2c831/Dynamic-Development-of-Action-and-Thought.pdf`); Kulik, C.-L. C., Kulik, J. A., & Bangert-Drowns, R. L. (1990), *Review of Educational Research*, 60(2):265–299 (`https://www.uky.edu/~gmswan3/575/kulik_kulik_Bangert-Drowns_1990.pdf`); Parasuraman, R., & Manzey, D. H. (2010), *Human Factors*, 52(3):381–410 (`https://pubmed.ncbi.nlm.nih.gov/21077562/`); Risko, E. F., & Gilbert, S. J. (2016), *TiCS*, 20(9):676–688 (`https://pubmed.ncbi.nlm.nih.gov/27542527/`); Scott, G., Leritz, L. E., & Mumford, M. D. (2004), *Creativity Research Journal*, 16(4):361–388 (`http://www.psychologie.uni-mannheim.de/cip/tut/seminare_wittmann/meta_fribourg/sources/Scott_etal_2004_Effectiveness_of_creativity_training.pdf`).
+2. **Phạm vi:** Lý thuyết phát triển nhận thức kỹ năng động; phân tích tổng hợp 108 chương trình Mastery Learning; tổng quan thiên lệch tự động hóa & giảm tải nhận thức; phân tích tổng hợp 70 nghiên cứu huấn luyện sáng tạo.
+3. **Đối tượng:** Học viên, chuyên gia vận hành hệ thống tự động (hàng không/y tế/quân sự), người trưởng thành đa lĩnh vực.
+4. **Kết quả thực tế:** Kỹ năng phát triển lệch pha theo từng nhánh và dao động theo bối cảnh (*optimal vs functional level*); chương trình theo chuẩn năng lực (*Mastery Learning*) đạt hiệu ứng **$d \approx 0.52$** vượt học cố định thời gian; *automation bias* và *complacency* xảy ra ở **cả người mới lẫn chuyên gia** và không tự biến mất chỉ nhờ lời dặn; huấn luyện quy trình nhận thức sáng tạo có hiệu ứng mạnh ($d \approx 0.68$).
+5. **Mức ảnh hưởng:** Mastery Learning $d \approx 0.52$; Creativity training $d \approx 0.68$; *automation bias* tái lập ổn định qua cả cá nhân lẫn nhóm.
+6. **Giới hạn:** Hiệu ứng *Mastery Learning* nhỏ hơn khi đo bằng bài thi chuẩn hóa độc lập so với bài thi tự soạn bởi chương trình (tranh luận Slavin vs Kulik — lý do Thiên Mệnh bắt buộc **kiểm chứng ngoại biên**!).
+7. **Bằng chứng phản bác:** Nếu loại bỏ hoàn toàn cửa sổ độ bền theo thời gian, học viên dễ "học tủ qua cửa rồi quên sạch" -> cần kết hợp *competency-based* + *durability/fading window*.
+8. **Áp dụng vào Thiên Mệnh:** Bỏ mô hình "thang đồng nhất ép cả 18 phương diện"; dùng kiến trúc **Lõi – Sàn – Nhánh – Biểu hiện** + **Cổng Định Vị RPL** + **Phép thử Tách Phụ thuộc Công cụ/AI**.
+9. **Điều kiện bác bỏ:** Nếu thử nghiệm thực địa cho thấy người chơi vượt qua Bộ Tứ Bất Biến Luyện Khí vẫn không duy trì được năng lực sau 60 ngày rời ứng dụng.
