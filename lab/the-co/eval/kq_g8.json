@@ -1,0 +1,79 @@
+{
+ "Chờ người khác": {
+  "xep": 1.75,
+  "mo": 11.01,
+  "dpNhat": 9.79,
+  "dpYeu": 9.7,
+  "dpBua": 5.41,
+  "bua": 3.58,
+  "kieu": {
+   "thuLai": 19,
+   "duPhong": 10,
+   "rutNgan": 1
+  }
+ },
+ "Nhiều ngả": {
+  "xep": 0.67,
+  "mo": 5.18,
+  "dpNhat": 4.52,
+  "dpYeu": 3.44,
+  "dpBua": 2.95,
+  "bua": 1.91,
+  "kieu": {
+   "thuLai": 15,
+   "duPhong": 13,
+   "tangChac": 2
+  }
+ },
+ "Chưa rõ": {
+  "xep": 9.67,
+  "mo": 8.31,
+  "dpNhat": 7.23,
+  "dpYeu": 6.99,
+  "dpBua": 3.89,
+  "bua": 2.83,
+  "kieu": {
+   "thuLai": 14,
+   "duPhong": 14,
+   "rutNgan": 1,
+   "tangChac": 1
+  }
+ },
+ "Cửa sổ": {
+  "xep": 4.65,
+  "mo": 11.47,
+  "dpNhat": 9.99,
+  "dpYeu": 7.8,
+  "dpBua": 5.4,
+  "bua": 2.51,
+  "kieu": {
+   "duPhong": 16,
+   "thuLai": 6,
+   "tangChac": 2,
+   "noiCua": 6
+  }
+ },
+ "Thử nhiều lần": {
+  "xep": 1.15,
+  "mo": 12.56,
+  "dpNhat": 9.14,
+  "dpYeu": 8.87,
+  "dpBua": 5.13,
+  "bua": 4.51,
+  "kieu": {
+   "tangChac": 29,
+   "duPhong": 1
+  }
+ },
+ "Rộng rãi": {
+  "xep": 0,
+  "mo": 1.17,
+  "dpNhat": 0.85,
+  "dpYeu": 0.85,
+  "dpBua": 0.43,
+  "bua": 0.4,
+  "kieu": {
+   "tangChac": 30
+  }
+ }
+}
