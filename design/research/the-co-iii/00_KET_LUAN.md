@@ -2,41 +2,49 @@
 
 ## Một đoạn
 
-Vòng này tìm xem Thiên Mệnh có thể tự có năng lực thấy thế và cơ, thay vì đi hỏi hay nhắc người chơi. Câu trả lời là có, ở nơi Thiên Mệnh hiểu luật: **thế giới của chính nó**. Một thế giới tự rẽ nhánh được thì biết chắc việc nhỏ nào đã đổi cả một năm, và nói được điều đó mà không cần AI. Ở đời người chơi, Thiên Mệnh không biết luật và cũng không rẽ nhánh được, nên ở đó nó phải dè dặt. Hai kết luận này cùng đến từ một phép đo: **hiểu sai luật mà vẫn tính toán thì tệ hơn là không tính.**
+Thiên Mệnh có thể tự có năng lực về thế và cơ, không cần AI, ở nơi nó hiểu trọn luật: **thế giới của chính nó**. Vòng này dựng một khúc suối nhỏ, nơi người chơi làm ra một điều trước đó không việc riêng lẻ nào làm được. Thế giới tự kiểm lại rồi mới kể việc nào đã làm nên điều ấy. Phép đo ở đó cho một kết quả đáng nhớ: **người để ngỏ nhiều lời giải và chịu sửa kiến cơ giỏi hơn hẳn người theo điều mình tin nhất**. Với đời người chơi, Thiên Mệnh không biết luật, nên năng lực này không mang sang được.
 
 ## Bây giờ làm được điều gì mà trước đây chưa làm được
 
-Trong nguyên mẫu *Một năm ở Tây Lĩnh*, thung lũng tự sống theo luật của nó. An, Lâm, Đào mỗi người hiểu thung lũng một cách, nhìn trước theo điều mình tin, và đổi ý khi thấy mình sai. Bạn ghé qua, giúp ba lần. Cuối năm, Thôn Chí kể lại:
+Mở `lab/the-co-iii/khuc-suoi-hac-bo.html`. Ngày trước khúc suối này là đầm, mùa Đông hạc về. Giờ nước chảy tuột qua. Ba người trong thôn có ba lẽ khác nhau, và mỗi năm bạn chỉ kịp giúp bốn buổi. Cuối năm, Thôn Chí kể lại. Đây là năm đầu ở một thung lũng (`?mam=3`, nghe lời Lâm, Lâm, Đào rồi Lâm):
 
-> Cuối Xuân, bạn trồng thêm trúc lên bờ. Tuần ấy trong thung lặng, trông chẳng có gì đáng nhớ. Nếu bạn không làm: tới cuối năm, trúc trên bờ còn thưa.
+> Mùa Đông này hạc về đậu ở khúc quanh. Lần đầu kể từ ngày bạn ghé thung.
+>
+> Giữa Xuân, bạn cắm rào tre quanh bờ. Lúc ấy chẳng có gì đổi khác; phải mười bốn tuần sau nước mới đọng. Giữa Hạ, bạn đắp bờ. Đầu Đông, bạn đốt lửa canh đêm bên đầm. Thiếu cái rào hay buổi đắp bờ thì khúc quanh đến giờ vẫn trống. Thiếu đống lửa canh thì có đầm mà không có hạc.
 
-> Năm nay không việc nào của bạn làm đổi hướng cả thung. Thung vốn đã đi về phía này.
+Bốn điều mới:
 
-Không câu nào được viết sẵn cho năm ấy. Mỗi câu đều đã được thử bằng cách cho thế giới chạy lại mà thiếu đúng việc đó. Người chơi mở được nhánh kia ra xem. Chúng tôi chưa thấy tiền lệ nào kể bước ngoặt đã kiểm chứng kiểu này cho người chơi, dù việc tìm kiếm chưa loại trừ hết được trò chơi thương mại.
+1. **Kiến Cơ chơi được.** Buổi cắm rào mùa Xuân không đổi gì trước mắt, nhưng thiếu nó thì mùa Đông không có gì để mong.
+2. **Kể công đúng việc.** Mỗi câu "thiếu việc này thì…" đều do thế giới chạy lại mà bỏ đúng việc ấy. Người chơi bấm được để nhìn nhánh kia.
+3. **Thất bại cũng dạy.** Bờ trôi lúc hươu không xuống được thì lỗi không phải tại hươu. Thôn Chí nói ra điều loại trừ được, không phán người chơi đúng hay sai.
+4. **Nhân vật biết đổi ý.** An, Lâm, Đào nhờ việc theo điều mình tin. Sự việc cãi lại thì họ nghĩ khác, và lần sau nhờ việc khác.
 
 ## Phát hiện
 
-1. **Hiểu đúng luật quan trọng hơn chuẩn bị chăm hay tính toán giỏi.** Trên 74 mô hình sinh học người khác đã công bố, biết đúng 99% luật thì đưa hệ tới đích khoảng 80% số lần. Sai 10% còn khoảng 15%. Sai 30% còn 0,5%, thua cả chạm bừa (7%). Trong thung lũng cũng vậy: người hiểu sai mà nhìn trước khổ hơn người cứ theo thói quen.
-2. **Điểm đòn bẩy có thật nhưng hiếm.** Hơn nửa số họ mô hình gần như không có. Vì vậy một hệ thống lúc nào cũng tìm ra "điểm then chốt" là hệ thống đang bịa.
-3. **Chọn đúng lúc là chuyện thật.** Trong những kết cục mà một lần chạm tới được, 27 tới 29% bấm ngay thì trượt, đợi thì được.
-4. **Kiến Cơ có thật, nhưng thường mộc mạc hơn ta tưởng.** Khi không một việc nào đủ, dọn đường trước mở được 25 tới 35% số kết cục ấy; trong thung lũng là 21% sau khi loại phần nhờ may. Nhưng phần lớn chỉ là "cần đủ hai điều", làm cùng lúc cũng được. Điều kỳ diệu của việc đi trước một bước là phần nhỏ.
-5. **Kể theo điều gây chú ý thì kể nhầm.** Chọn tuần xáo trộn nhất làm bước ngoặt đúng 32%, gần bằng đoán bừa (29%). Chọn việc cuối cùng đúng 12%.
-6. **"Bỏ nó đi thì sao" chưa phải là toàn bộ nhân quả.** Hai việc đỡ cho nhau thì phép này coi cả hai là vô can. Thử bỏ thêm theo cặp thì chữa được 10 trong 11 đề mắc lỗi ấy.
+1. **Để ngỏ nhiều lời giải là gốc của Kiến Cơ, trong phép đo này.** Sau ba năm, người để ngỏ đưa được hạc về ở 95% số thung lũng. Người theo điều mình tin nhất, dù chịu sửa, được 49%; cho người ấy làm bừa mỗi khi bí thì được 75%. Người tin sai mà không sửa: 0%, hoặc 24% nếu làm bừa khi bí. Giúp bừa: 51%.
+2. **Hiểu sai làm người ta tưởng không có gì để làm.** Trên các mô hình sinh học do người khác công bố, người hiểu sai 30% số luật bỏ cuộc ở 96–99% trường hợp vốn có lối. Cơ hội vẫn ở đó, họ không thấy.
+3. **Không phải thế giới nào cũng có Kiến Cơ.** Nơi mọi thứ cộng dồn trơn tru thì hai việc chỉ bằng tổng hai việc. Cần có cửa chỉ mở khi đủ điều kiện, và điều kiện cần thời gian mới thành. Đây là điều công trình dựng thế giới dùng được ngay.
+4. **Chỗ đòn bẩy có thật nhưng hiếm.** Hơn nửa số họ mô hình gần như không có. Hệ thống nào lúc nào cũng tìm ra "điểm then chốt" thì đang bịa.
+5. **Có lúc phải đợi.** Trong những nơi một lần chạm là đủ, 27–29% chạm ngay thì trượt, đợi mới được.
+6. **"Bỏ nó đi thì sao" chưa trả lời hết chuyện nhân quả.** Hai việc đỡ cho nhau thì phép ấy coi cả hai là vô can. Phải thử bỏ theo cặp.
 
-## Điều không đứng vững
+## Điều đã rút hoặc trượt
 
-- Tôi đoán AI lớn sẽ kém khi tìm "một chạm" trong hệ nhỏ. **Sai:** nó đúng 24/24. Ở loại bài ấy, bộ máy nội tại chỉ còn lợi thế không cần mạng và không tốn tiền.
-- Tôi đoán người hiểu hơi sai luật thì dọn đường vẫn có lợi. **Sai:** lợi ích biến mất ngay khi luật sai 10%.
-- Tôi đoán phải nhìn rất xa mới biết hai nhánh có khác nhau. **Sai:** ba nhịp đã biết tới 94–99%.
-- Vài ngưỡng đứng ở bộ mô hình đầu rồi không giữ được ở bộ sau. Tất cả ghi ở hợp đồng kiểm định.
+- **Rút:** "hiểu sai mà tính toán thì tệ hơn chạm bừa". Câu này từng là kết luận chính ở bản nháp. Nó sai vì cách chấm lệch; phiên phản biện tìm ra và tôi đã kiểm lại.
+- **Rút:** "21% điều ước trong thung lũng nhờ dọn trước mà được". Đòi kết cục khác rõ thì còn 0 trên 53.
+- **Không vững:** người nhìn trước đúng luật hơn người theo thói quen. Dò thói quen kỹ hơn thì khoảng cách không còn chắc.
+- **Sai:** tôi đoán AI lớn sẽ kém trong bài tìm "một chạm". Nó đúng 24/24. Ở bài ấy, bộ máy nội tại chỉ hơn ở chỗ không cần mạng, không tốn tiền.
+- **Bỏ:** nguyên mẫu đầu, *Một năm ở Tây Lĩnh*. Nó kể lại chuyện đã qua chứ chưa cho ai kiến cơ, và có lúc lời kể trái với hình.
+
+Danh sách đủ ở [02](02_HOP_DONG_KIEM_DINH.md) và [05](05_PHAN_BIEN.md).
 
 ## Chưa biết
 
-**Chưa người thật nào dùng thử.** Bằng chứng ở đây là về tính đúng của năng lực, chưa phải về cảm giác của người chơi. Trong khoảng ba phần tư số năm giả lập có ba lần giúp chọn ngẫu nhiên, Thôn Chí nói người chơi không làm đổi được năm ấy. Như thế là trung thực, nhưng chưa biết người ta thấy nhẹ lòng hay nản.
+**Chưa người thật nào chơi thử.** Phép đo cho thấy năng lực đúng trong thế giới ấy. Nó chưa cho thấy người chơi thấy hay, thấy nhớ, hay học được điều gì. Phát hiện số 1 cũng có một điều kiện lớn: lời giải thật chắc chắn nằm trong những lời giải đã biết. Đời không cho trước danh sách ấy.
 
 ## Xin chủ dự án xem
 
-Mở `lab/the-co-iii/mot-nam-o-tay-linh.html`, đi hết một năm (khoảng nửa phút nếu bấm *Đi nhanh*), rồi bấm *Xem nhánh kia*. Câu hỏi đáng cân nhắc là: **thế giới Thiên Mệnh có nên biết nói thật rằng việc của bạn đã đổi điều gì, kể cả khi câu trả lời là "chưa đổi gì" không?** Nếu có, phần chuyển giao cho công trình dựng thế giới nằm ở tệp 04.
+Chơi hai năm ở một thung lũng, chừng một phút, rồi bấm *Thiếu…* dưới hình. Câu cần chủ dự án quyết: **có muốn thế giới Thiên Mệnh có những nơi như khúc suối này không**, nơi điều mới chỉ tới khi người chơi dọn đường từ trước, và thế giới kể thật việc nào đã làm nên nó? Nếu có, phần giao cho công trình dựng thế giới nằm ở [04](04_CHUYEN_GIAO.md).
 
 ## Đọc tiếp
 

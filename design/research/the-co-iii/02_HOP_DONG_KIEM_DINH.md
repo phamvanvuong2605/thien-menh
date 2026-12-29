@@ -213,3 +213,52 @@ Ngưỡng đặt **sau khi** xem 63 thung lũng dựng (mầm 1–63), **trướ
 
 Cùng lượt, đo lại W4 và W5 với điều kiện chặt hơn: khác hạng **và** lệch ít nhất 10 điểm trên 100. Đây là sửa cách đo vì phản biện, không khóa ngưỡng mới; ngưỡng cũ của W4, W5 giữ nguyên để xem chúng còn đứng không.
 
+
+## Kết quả lượt sáu
+
+189 thung lũng, mầm 60000–60188. Con số là tỉ lệ thung có hạc về vào mùa Đông của năm ấy. Mọi cách đều bắt đầu bằng cùng một điều tin nghiêng về lời giải sai, trừ hai dòng "đúng luật".
+
+| Cách giúp | Năm 1 | Năm 2 | Năm 3 | Số lần ra tay trong 12 |
+|---|---:|---:|---:|---:|
+| Để yên | 0% | 0% | 0% | 0 |
+| Giúp bừa | 9% | 39% | 51% | 11,1 |
+| Đúng luật, chỉ thấy trước mắt | 7% | 10% | 12% | 0,6 |
+| Nhìn xa, sai luật, không sửa | 0% | 0% | 0% | 6,6 |
+| Nhìn xa, theo điều mình tin nhất, chịu sửa | 0% | 9% | 49% | 6,4 |
+| **Nhìn xa, để ngỏ mọi lời giải, chịu sửa** | 10% | 48% | **95%** | 6,7 |
+| Nhìn xa, đúng luật | 90% | 100% | 100% | 4,3 |
+
+Khoảng tin 95% của từng mảnh 63 thung rộng khoảng ±12 điểm; bản đủ in ra khi chạy `eval/do-kien-co.mjs`.
+
+| Mã | Phán quyết |
+|---|---|
+| C1 | **Đứng.** 90% so với 7%. Phần lớn do thiết kế |
+| C2 | **Đứng.** Chỉ 2 trong 176 lần một việc riêng lẻ là đủ. Phần lớn do thiết kế |
+| C3 | **Đứng.** 0% so với 51% |
+| C4 | **Đứng.** 95% so với 49% |
+| C5 | **Đứng.** 95% so với 51% |
+
+**Thử lại cho công bằng, thêm sau khi có kết quả.** Người tính toán có lúc không thấy gì đáng làm nên đứng yên, còn người giúp bừa thì lần nào cũng ra tay. Vì vậy cho người tính toán làm bừa mỗi khi bí. Hết năm ba, người tin sai không sửa đạt 24%, vẫn kém giúp bừa 27 điểm. Người theo điều tin nhất đạt 75%, vẫn kém người để ngỏ 20 điểm. Hai kết luận C3 và C4 còn đứng, nhưng khoảng cách nhỏ hơn bảng trên.
+
+**Giới hạn của C4.** Người để ngỏ biết trước chín cặp lời giải, và lời giải thật chắc chắn nằm trong đó. Dấu hiệu cũng không bao giờ nói dối. Ngoài đời không ai được cho sẵn danh sách ấy.
+
+**W4 và W5 với điều kiện chặt** (khác hạng và lệch ít nhất 10 trên 100):
+
+- W4: trong 135 năm chỉ còn 5 năm có một việc làm nên bước ngoặt. Quá ít để so các cách đoán, nên W4 theo cách đo này **không kết luận được**.
+- W5: **0 trên 53** điều ước cần tới dọn đường. Theo cách đo này W5 **trượt**. "21% điều ước nhờ dọn trước mà được" ở lượt ba là do lệch sát vạch.
+
+Vậy thung lũng ban đầu gần như không có Kiến Cơ. Khúc quanh có, vì nó có cửa.
+
+## Điều phải sửa ở các lượt trước
+
+Hai phiên phản biện độc lập đã đọc mã và chạy lại. Phần trên giữ nguyên làm dấu vết; phần này thay cho những câu bị bác.
+
+1. **Rút câu "hiểu sai 30% mà vẫn tính thì tệ hơn chạm bừa" (lượt hai).** Người tính toán không ra tay thì bị tính là trượt, còn người chạm bừa lần nào cũng được chạm. Khi cho người bí được chạm bừa, sai 30% đạt 5,9–8,5%, ngang với chạm bừa (5,6–7,5%); sai 10% đạt 14–16%, hơn chạm bừa. Lý do thật nằm ở chỗ khác: **người hiểu sai 30% thấy "không có gì để làm" trong 96–99% trường hợp**, sai 10% thì 77–82%. T1 vẫn đứng.
+2. **W1 không vững.** Thói quen mới được dò trên một trong 27 bộ luật. Ở đúng bộ ấy thói quen thắng xa (nỗi lo 11,1 so với 31,3). Dò lại trên cả 27 bộ thì nhìn trước còn hơn khoảng 22%, khoảng tin [−44,2; −1,0]. Dò riêng từng bộ thì khoảng tin chạm số 0: [−42; +2,6].
+3. **W2 chỉ đúng khi sai cả ba điều cùng lúc với lòng tin 90%.** Sai một điều thì không thấy khổ hơn thói quen: −5,1 [−28; +17] năm đầu, −18 [−53; +11] năm hai.
+4. **Khoảng tin bị thiếu.** W4: 11/34, tức 32% [19; 49]. W5 đã kiểm: 8/39, tức 21% [11; 36].
+5. **"Ba nhịp là đủ biết" (K1)** là 94–99% ở bộ đầu, nhưng trên mô hình mới chỉ còn 87% và 90%.
+6. **Lượt hai không dùng đủ 82 mô hình.** Chỉ 35 tới 39 họ có dữ liệu cho bài "một chạm".
+7. **Kho mã không chứng minh được mã đo đã khóa trước.** Kết quả lượt một vào kho chưa đầy ba phút sau commit khóa, và mã đo vào kho cùng lúc với kết quả. Lượt sáu thì ngưỡng và mã đo vào kho trước, nhưng tôi đã xem 63 thung lũng dựng.
+
+Mã của phiên phản biện nằm ở `lab/the-co-iii/eval/phan-bien/`, giữ để đối chiếu. Đường dẫn trong đó trỏ về máy lúc chạy.

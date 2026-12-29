@@ -24,7 +24,7 @@ Vòng II cho thấy luật viết tay không nối nổi hai dòng ghi trong Dò
 | Dữ liệu | Vài dòng chữ mỗi ngày | Đủ mọi trạng thái, mọi lúc |
 | Cách biểu diễn | Chữ tự do, phải hiểu nghĩa | Số và luật có tên |
 | Phương pháp suy luận | Luật nối dòng: trượt. AI: được | Rẽ nhánh rồi so: được, đúng |
-| Tính toán | Không phải chỗ nghẽn | 0,3 giây cho bốn việc, chạy trong trình duyệt |
+| Tính toán | Không phải chỗ nghẽn | Ở khúc suối, chạy lại nhiều năm gần như tức thì trong trình duyệt |
 | Thiếu thông tin ngoài | **Giới hạn thật.** Không ghi thì không máy nào biết | Không có |
 
 ## 3. Năm phương diện, sau khi hiệu chỉnh
@@ -37,24 +37,25 @@ Vòng II cho thấy luật viết tay không nối nổi hai dòng ghi trong Dò
 
 **Chuyển Thế: việc nào thật sự làm nên khác biệt.** Việc ồn ào và việc cuối cùng thường không phải. Phải bỏ việc ấy đi rồi chạy lại, và phải thử cả cặp vì hai việc có thể đỡ cho nhau.
 
-**Kiến Cơ: làm cho một ngả chưa có trở thành có.** Đo được: một việc tự nó không đổi gì, nhưng có nó thì việc sau mới tới được nơi trước đó không việc nào tới nổi. Ba điều vòng này học được:
+**Kiến Cơ: làm cho một ngả chưa có trở thành có.** Đo được: một việc tự nó không đổi gì, nhưng có nó thì việc sau mới tới được nơi trước đó không việc nào tới nổi. Bốn điều vòng này học được:
 
-- Phần lớn Kiến Cơ là gom đủ điều kiện, không phải mưu cao.
-- Dọn bừa không mở được gì. Kiến Cơ sống nhờ hiểu đúng.
-- Vì vậy việc kiến cơ gốc, có trước mọi việc khác, là **sửa điều mình tin cho gần với thật**. Trong phép đo, người bắt đầu bằng hiểu sai mà chịu sửa thì sau một năm đã lấy lại 60% phần thua thiệt.
+- **Phải có cửa.** Thế giới mà mọi thứ cộng dồn trơn tru thì không có Kiến Cơ. Cửa là chỗ chỉ mở khi đủ điều kiện.
+- **Phải có thời gian.** Trúc trồng bảy tuần mới bén rễ. Đợi tới lúc cần mới trồng thì đã muộn. Vì vậy người chỉ thấy trước mắt, dù hiểu đúng luật, cũng chỉ thành 12% sau ba năm.
+- **Phần lớn là gom đủ điều kiện**, không phải mưu cao. Trong các mô hình sinh học, 83–94% trường hợp làm hai việc cùng lúc cũng được.
+- **Để ngỏ nhiều lời giải thì đi xa hơn tin chắc một lời giải.** Người để ngỏ chọn những việc vẫn có ích dù lời giải nào đúng, và mỗi lần hỏng lại biết thêm một điều.
 
-Điểm cuối chạm tới tinh thần tu hành của Thiên Mệnh. Tu không chỉ để mạnh hơn, mà để thấy đúng hơn; và thấy đúng là thứ mở đường cho mọi sức mạnh khác. Đây là cách đọc của chúng tôi, không phải điều phép đo chứng minh, và chỉ chủ dự án có quyền nhận nó vào tư tưởng của Thiên Mệnh.
+Những điều trên **không** có nghĩa là tu tâm thì mạnh lên trong trò chơi. GAME_VISION mục 4 đã định rằng sự tự hiểu nằm ngoài cơ chế và không tạo sức mạnh. Ở khúc suối, thứ thay đổi là đầm nước và lời của người thôn; trò chơi không chấm người chơi hiểu tới đâu.
 
 ## 4. Bản đồ năng lực
 
 | Năng lực | Mức sẵn sàng | Căn cứ |
 |---|---|---|
-| Kể bước ngoặt thật của một quãng | Nguyên mẫu chạy | 40/40 đề mù trên thế giới lạ |
-| Nói thật "không có bước ngoặt", "chỉ suýt soát" | Nguyên mẫu chạy | như trên |
-| Nhận ra hai việc đỡ cho nhau | Nguyên mẫu chạy, thăm dò | 10/10 đề loại ấy, 0/30 báo nhầm |
-| Nhân vật nhìn trước theo điều mình tin | Nguyên mẫu chạy | Hiểu đúng: bớt 28% nỗi lo so với thói quen |
-| Nhân vật đổi ý khi thấy mình sai | Nguyên mẫu chạy | Lấy lại 60%; chỉ 66% điều tin là đúng sau hai năm |
-| Tìm việc dọn đường | Đo được, chưa đưa cho người chơi | 21% điều ước ngoài tầm |
+| Người chơi tự kiến cơ qua nhiều mùa | Nguyên mẫu chơi được | 189 thung lũng mô phỏng; chưa có người thật |
+| Kể việc nào thật sự làm nên khác biệt | Nguyên mẫu chạy | 40/40 đề mù trên thế giới lạ; từng câu kiểm lại trên 960 năm |
+| Loại trừ lời giải từ một lần hỏng hay một lần thành | Nguyên mẫu chạy | Như trên; không lần nào loại nhầm lời giải thật |
+| Nhận ra hai việc đỡ cho nhau | Nguyên mẫu chạy, thăm dò | 10/10 đề loại ấy, 0/30 báo nhầm; bốn việc cùng đỡ thì chưa thấy |
+| Nhân vật nhờ việc theo điều mình tin, và đổi ý | Nguyên mẫu chạy | Đổi luật thật mà chưa có dấu hiệu thì lời họ không đổi |
+| Tính đường dọn trước khi còn ngờ nhiều lời giải | Đo được, chưa đưa cho người chơi | 95% sau ba năm |
 | Thế lực nhìn trước nhau và phản đòn | Chưa thử | Chi phí tăng nhanh theo số bên |
 | Thấy cơ trong đời người chơi | Không khuyến nghị nếu chỉ có luật | Thiếu luật, thiếu dữ liệu |
 
@@ -67,7 +68,8 @@ Cách làm rút ra từ vòng này, dùng lại được cho công trình khác:
 3. **Khóa ngưỡng trước khi đo**, trên thứ mình không tự viết ra.
 4. **Nhờ người khác viết đề** mà không cho xem lõi.
 5. **Đối chứng với cách ngây thơ nhất.** Nếu "việc ồn nhất" cũng đúng thì năng lực là thừa.
-6. **Để lời nói sinh ra từ phép thử.** Mỗi câu của Thôn Chí mang theo chỉ số những việc đã thử bỏ, và bài kiểm chạy lại từng câu.
+6. **Để lời nói sinh ra từ phép thử.** Khuôn câu do người viết, nhưng câu nào được nói là do phép thử quyết. Bài kiểm chạy lại từng câu bằng đường khác.
+7. **Hỏi xem người chấm có công bằng không.** Kết luận sai lớn nhất của vòng này đến từ cách chấm: người không ra tay bị tính là trượt.
 
 Điều kiện để một thế giới dùng được lõi này chỉ có ba: cùng đầu vào thì cùng kết quả; may rủi rút theo *lúc nào, việc gì* chứ không theo thứ tự gọi; kết cục gọi được bằng vài hạng. Thiếu điều thứ hai, bỏ một việc nhỏ sẽ làm đổi cả thời tiết về sau và mọi lời kể thành vô nghĩa.
 
@@ -75,7 +77,7 @@ Cách làm rút ra từ vòng này, dùng lại được cho công trình khác:
 
 | Mức | Gồm |
 |---|---|
-| **Tự vận hành, không mạng, không AI** | Kể bước ngoặt; nhân vật nhìn trước, tin và sửa điều mình tin; nói "không có cơ" |
+| **Tự vận hành, không mạng, không AI** | Kể việc nào làm nên khác biệt; loại trừ lời giải; tính đường dọn trước khi còn ngờ; nhân vật nhờ việc theo điều mình tin và đổi ý |
 | **Mô hình nhỏ có thể giúp** | Đặt lời kể đa dạng hơn từ những sự kiện *đã kiểm*. Mô hình nhỏ thử ở vòng này không giải nổi đề nào, nên không giao cho nó phần phán đoán |
 | **AI mạnh làm được** | Tìm chỗ chạm trong hệ nhỏ có luật rõ (24/24); nối hai dòng ghi trong sổ (vòng II). Chưa được duyệt đưa vào Thiên Cơ |
 | **AI mạnh cũng không đủ** | Tìm bước ngoặt chỉ từ sổ ghi (13/24, đoán bừa được 12). Cần chính thế giới để chạy lại |
@@ -85,8 +87,8 @@ Cách làm rút ra từ vòng này, dùng lại được cho công trình khác:
 
 | Cách | Quyết định | Vì sao |
 |---|---|---|
-| Rẽ nhánh trên chính thế giới | **Chọn** | Đúng tuyệt đối trong thế giới ấy, ít mã nhất |
-| Vài giả thuyết có trọng số cho mỗi điều nhân vật tin | **Chọn** | Đủ để tin, nghi, đổi ý. Giải thích được bằng một câu |
+| Rẽ nhánh trên chính thế giới | **Chọn** | Biết chắc trong thế giới ấy, ít mã nhất |
+| Vài giả thuyết có trọng số cho mỗi điều nhân vật tin | **Chọn** | Đủ để tin, ngờ, để ngỏ và đổi ý. Giải thích được bằng một câu |
 | Sơ đồ quan hệ | Bỏ | Tài liệu và phép đo đều cho thấy nhìn sơ đồ không đủ để biết đòn bẩy |
 | Mạng nhân quả học từ dữ liệu | Bỏ | Thế giới đã biết luật thì không cần; đời người thì dữ liệu quá mỏng |
 | Học máy, mô hình ngôn ngữ nhỏ cho phán đoán | Bỏ ở vòng này | Không có bài nào mà cách đơn giản chưa làm được |

@@ -454,3 +454,11 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Logic: 16 bài của lab, gồm 2.000 trạng thái ngẫu nhiên trên bộ máy thật. Trình duyệt: Chromium 390 điểm ảnh đi hết sổ mẫu, sổ trống, sửa câu ghi, tải lại, nạp tệp lưu đúng và hỏng, AI giả lập, không gọi mạng. `npm test` 247 bài và `check:build` đạt.
 - Ba phiên phản biện độc lập. Mười lỗi kỹ thuật tái hiện được đã sửa; những số liệu phải rút lại ghi ở `04_HOP_DONG_KIEM_DINH.md`, mục S6.
 - Chưa kiểm: người thật, Safari, trình đọc màn hình, tấn công AI bằng chữ trong dòng việc với mô hình thật. Trên bản tải nông như của CI, bài của lab này tự bỏ qua và báo lý do.
+
+# Lab Thế Cơ III (nghiên cứu độc lập, không đổi phiên bản game)
+
+- Kết luận ở `design/research/the-co-iii/00_KET_LUAN.md`, nguyên mẫu ở `lab/the-co-iii/khuc-suoi-hac-bo.html`. Không đổi `game/`, `ui/`, bản lưu, nhật ký.
+- Logic: 12 bài của lab. Mỗi câu Thôn Chí nói được thử lại trên 960 năm bằng cách gọi thẳng khúc suối, không qua lõi so nhánh; 40 đề trên năm thế giới do phiên AI khác viết. `npm test` 259 bài và `check:build` đạt.
+- Trình duyệt: Chromium ở khổ 1100 và 390 điểm ảnh, chơi hai năm liền, chọn bằng bàn phím, mở nhánh kia, đối chiếu lời trên trang với engine, không lỗi, không gọi mạng.
+- Phép đo: 74 rồi 82 mô hình sinh học đã công bố, 135 thế giới thung lũng, 189 thung lũng khúc suối. Những kết luận phải rút sau phản biện ghi ở cuối `02_HOP_DONG_KIEM_DINH.md` và ở `05_PHAN_BIEN.md`.
+- Chưa kiểm: người thật, Safari, trình đọc màn hình, máy yếu.
