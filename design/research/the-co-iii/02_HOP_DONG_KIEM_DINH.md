@@ -116,3 +116,34 @@ Hạt 11, 82 mô hình (74 cũ, 8 mới). Hai mô hình trong mười mô hình 
 **Điều đáng nhớ nhất của cả vòng:** người hiểu sai ba phần mười mà vẫn tính toán thì *kém hơn chạm bừa*. Họ không thiếu công suy nghĩ. Suy nghĩ của họ đưa họ tránh đúng chỗ cần chạm, hoặc bảo họ rằng không có gì để làm.
 
 **Giới hạn.** Người học ở đây đã biết ai dính với ai, chỉ hiểu sai dính ra sao; hệ không có nhiễu. Đời thật không cho cả hai điều ấy.
+
+---
+
+## Lượt ba, khóa trước khi chạy: thung lũng Tây Lĩnh
+
+Một thế giới nhỏ do chúng tôi dựng (`lab/the-co-iii/engine/`), theo truyện nền sẵn có. Ở đây **chúng tôi vừa viết luật vừa đo**, nên có ba hàng rào: sự thật do rẽ nhánh mà biết, không do ai chấm; luật thật đổi qua đủ 27 bộ, người trong thung không được báo bộ nào; đối thủ "thói quen" được dò ngưỡng 2.500 lượt trước khi đem so. Mầm trời 1–200 dùng để dựng, mầm từ 20.000 trở lên để chấm.
+
+*Nỗi lo* là điều ba người trong thôn sợ: đói, máng hỏng, trúc trơ, mất giống linh thảo. Càng thấp càng tốt.
+
+| Mã | Giả thuyết | Đứng nếu |
+|---|---|---|
+| **W1** | Người biết rẽ nhánh trong đầu, hiểu đúng luật, hơn người theo thói quen | Nỗi lo hai năm giảm ít nhất 20%, khoảng tin 95% không chạm 0 |
+| **W2** | Hiểu sai mà vẫn tính toán thì tệ hơn thói quen | Nỗi lo cao hơn thói quen, khoảng tin không chạm 0 |
+| **W3** | Vừa sống vừa sửa điều mình tin thì gỡ lại được | Năm thứ hai, lấy lại ít nhất nửa khoảng cách giữa *sai* và *đúng* |
+| **W4** | Kể "việc đáng chú ý nhất" theo sổ thì thường kể nhầm | Trong những năm có bước ngoặt thật, chọn việc nằm ở tuần xáo trộn nhất trúng không quá 50% |
+| **W5** | Kiến Cơ có thật trong thung lũng này | Trong những điều ước không một tay nào giúp nổi, ít nhất 10% đạt được nhờ dọn trước rồi mới giúp |
+| **W6** | Chạy được trên máy thường, không mạng, không AI | Một năm có đủ ba người nhìn trước: dưới 50 ms. Tìm bước ngoặt của một năm: dưới 500 ms (trên máy này) |
+
+## Lượt bốn, khóa trước khi chạy: so với AI thông thường
+
+Hai bộ đề, đáp án do phép tính quyết. Không cho AI chạy mã, vì câu hỏi là *nó có tự nghĩ ra được không*. Mỗi bộ 24 đề, một mô hình lớn và một mô hình nhỏ, mỗi mô hình một phiên.
+
+- **Bộ B1, "một chạm".** Lấy từ các mô hình đã công bố có từ 7 tới 12 yếu tố, đổi tên yếu tố. Đề ghi đủ mọi luật và trạng thái đầu. Hỏi: chạm vào đâu, lúc nào, để tới kết cục cho trước; hoặc không có chỗ nào. Tám đề chạm ngay được, tám đề phải đợi, tám đề không có.
+- **Bộ B2, "bước ngoặt".** Sổ từng tuần của một năm ở thung lũng, kèm luật bằng lời. Hỏi: trong bốn việc lữ khách giúp, bỏ việc nào thì kết cục đã khác? Mười hai năm có, mười hai năm không.
+
+| Mã | Đứng nếu |
+|---|---|
+| **A1** | Ở B1, AI lớn đúng dưới 80%. Bộ máy tính ra đúng 100% theo định nghĩa, nên câu hỏi thật là AI kém bao nhiêu |
+| **A2** | Ở B2, AI lớn đúng dưới 75% (nói "không việc nào" cho mọi đề thì được 50%) |
+
+Nếu AI lớn đạt trên các mức ấy, bộ máy nội tại chỉ còn lý do tự chủ và chi phí, không còn lý do chất lượng.
