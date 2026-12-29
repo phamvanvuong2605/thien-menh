@@ -85,3 +85,34 @@ Con số là **trung bình theo họ**, vì trung vị của nhiều đại lư�
 | **T6** | Đ1, Đ2, Đ3, Đ4, Đ6 giữ nguyên phán quyết trên những mô hình chưa dùng (kho PyBoolNet, bỏ mọi mô hình trùng với bộ đầu) |
 
 Ngoài ra dò liều: luật sai 1%, 3%, 10%, 30%. Phần này chỉ để mô tả, không có ngưỡng.
+
+## Kết quả lượt hai
+
+Hạt 11, 82 mô hình (74 cũ, 8 mới). Hai mô hình trong mười mô hình định thêm bị loại trước khi chạy vì trùng nội dung với bộ đầu.
+
+**Đưa hệ tới đích bằng một chạm, theo mức hiểu sai luật** (tỉ lệ thành, hai cách cập nhật):
+
+| Người chọn | Thành |
+|---|---|
+| Hiểu đúng | 100% (theo định nghĩa của bài) |
+| Sai 1% | 81% · 79% |
+| Sai 3% | 47% · 52% |
+| Sai 10% | 16% · 13% |
+| Chạm bừa | 7% · 7% |
+| **Sai 30%** | **0,5% · 0,6%** |
+| Sai 10%, rồi *nhìn* 400 nhịp | 78% · 79% |
+| Sai 10%, rồi *thử* 400 nhịp | 87% · 92% |
+| Sai 10%, rồi *thử có chọn* | 93% · 87% |
+
+| Mã | Phán quyết |
+|---|---|
+| T1 | **Đứng.** Mất hơn chín phần mười phần hơn |
+| T2 | **Đứng.** Lấy lại 85% và 91% |
+| T3 | **Không vững.** Hơn 9,3 và 13,4 điểm, ngưỡng là 10. *Nhìn* tốt hơn chúng tôi tưởng |
+| T4 | **Không vững.** +5,9 và −5,9. Ở cách cập nhật lần lượt, phép đoán "chỗ nào lạ" của chúng tôi tính theo trạng thái cũ nên lệch; dù sao cũng chưa đạt |
+| T5 | **Đứng.** Lấy lại 88% và 71% phần lợi của dọn đường |
+| T6 | Đ1, Đ2, Đ4, Đ6 **giữ nguyên**. Đ3 **không vững**: 51% và 23% |
+
+**Điều đáng nhớ nhất của cả vòng:** người hiểu sai ba phần mười mà vẫn tính toán thì *kém hơn chạm bừa*. Họ không thiếu công suy nghĩ. Suy nghĩ của họ đưa họ tránh đúng chỗ cần chạm, hoặc bảo họ rằng không có gì để làm.
+
+**Giới hạn.** Người học ở đây đã biết ai dính với ai, chỉ hiểu sai dính ra sao; hệ không có nhiễu. Đời thật không cho cả hai điều ấy.

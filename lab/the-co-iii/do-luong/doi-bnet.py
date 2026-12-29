@@ -1,6 +1,7 @@
 """Đổi các mô hình .bnet của PyBoolNet chưa có trong Cell Collective sang dạng .cnet. python3 -I doi-bnet.py <kho pyboolnet/repository> <thư mục ra>"""
 import re,sys,os,itertools
-MOI=['calzone_cellfate','krumsiek_myeloid','remy_tumorigenesis','selvaggio_emt','jaoude_thdiff','xiao_wnt5a','tournier_apoptosis','irons_yeast','arellano_rootstem','davidich_yeast']
+# Bỏ calzone_cellfate và irons_yeast: trùng "Death Receptor Signaling" và "Budding Yeast Cell Cycle 2009".
+MOI=['krumsiek_myeloid','remy_tumorigenesis','selvaggio_emt','jaoude_thdiff','xiao_wnt5a','tournier_apoptosis','arellano_rootstem','davidich_yeast']
 K,R=sys.argv[1:3];os.makedirs(R,exist_ok=True)
 def doc(t):
     q=re.findall(r'[A-Za-z_][\w\.]*|[01]|[()!&|]',t);i=0
