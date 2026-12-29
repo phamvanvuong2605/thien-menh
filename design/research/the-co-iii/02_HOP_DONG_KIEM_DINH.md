@@ -194,3 +194,22 @@ Phải đọc con số này cho đúng. Người viết đề dùng cùng địn
 - **Chen ngang:** việc tới trước mới thật sự gây ra, nhưng vì đã có việc dự bị nên cũng bị coi là không quan trọng.
 
 **Thăm dò, không khóa ngưỡng trước:** thêm phép bỏ theo cặp (`doNhau`). Nó thấy cặp đỡ nhau ở 10/10 đề dự phòng và chen ngang, không báo nhầm ở 30 đề còn lại. Đề 18 có bốn thứ cùng đỡ một kết cục nên bỏ hai vẫn chưa thấy. Con số này đẹp một phần vì tôi đã đọc nhận xét của người viết đề trước khi viết hàm.
+
+## Lượt sáu, khóa trước khi chạy: Kiến Cơ có chơi được không
+
+Phiên phản biện trải nghiệm chỉ ra hai lỗi chặn. (1) Nhiều "bước ngoặt" ở lượt ba chỉ là lệch một hai điểm qua vạch xếp hạng. (2) Nguyên mẫu kể lại chuyện đã qua, chưa cho ai *kiến cơ*. Dò lại thung lũng thì thấy lý do sâu hơn: mọi thứ ở đó tăng giảm trơn tru, hai việc gần như chỉ bằng tổng hai việc. **Một thế giới trơn tru không có chỗ cho Kiến Cơ.** Phải có những cửa chỉ mở khi đủ điều kiện, và điều kiện cần thời gian để thành.
+
+Nên dựng thêm đúng một chỗ như thế: khúc quanh. Ngày trước có đầm, mùa Đông hạc về. Có ba lời giải vì sao nước không đọng, ba lời giải vì sao hạc không ghé, và thế giới chỉ theo một cặp trong chín. Mỗi năm có bốn lần giúp. Bảy cách giúp cùng chơi trên 189 thung lũng mới, mầm 60000 trở đi, ba năm.
+
+Ngưỡng đặt **sau khi** xem 63 thung lũng dựng (mầm 1–63), **trước khi** chạy mầm 60000. Chỗ này do tôi thiết kế để cần Kiến Cơ, nên C1 và C2 chỉ kiểm rằng thiết kế làm đúng ý. C3 tới C5 mới là câu hỏi thật.
+
+| Mã | Giả thuyết | Đứng nếu |
+|---|---|---|
+| **C1** | Nhìn xa mới tới được, nhìn gần thì không | Đúng luật, nhìn xa: hạc về ngay năm đầu ít nhất 70%. Đúng luật, chỉ thấy trước mắt: không quá 30% |
+| **C2** | Không một việc riêng lẻ nào đủ | Trong những năm đầu có đầm, một việc đứng riêng cũng đủ không quá 10% |
+| **C3** | Tin chắc điều sai mà không sửa thì thua cả giúp bừa | Hết năm ba, kém giúp bừa ít nhất 20 điểm |
+| **C4** | Để ngỏ mọi lời giải hơn là theo điều mình tin nhất, dù cả hai đều chịu sửa | Hết năm ba, hơn ít nhất 20 điểm |
+| **C5** | Vừa nhìn xa vừa học thì hơn giúp bừa | Hết năm ba, hơn ít nhất 15 điểm |
+
+Cùng lượt, đo lại W4 và W5 với điều kiện chặt hơn: khác hạng **và** lệch ít nhất 10 điểm trên 100. Đây là sửa cách đo vì phản biện, không khóa ngưỡng mới; ngưỡng cũ của W4, W5 giữ nguyên để xem chúng còn đứng không.
+

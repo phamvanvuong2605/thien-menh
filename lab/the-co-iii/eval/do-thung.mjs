@@ -1,8 +1,8 @@
-// Phép đo W (hợp đồng, lượt ba). node do-thung.mjs <mầm đầu> <số mầm>
+// Phép đo W (hợp đồng, lượt ba). node do-thung.mjs <mầm đầu> <số mầm> [lệch tối thiểu, mặc định 0]
 import { dauNam, CAU_HOI, xep, VIEC, so, troi, NAM, mua } from '../engine/tay-linh.js';
 import { chayNam, AI, NGUOI, tinVao, deu, luatCua } from '../engine/nguoi.js';
 import { buocNgoat, cungNhau, donDuong, khacMat } from '../engine/the.js';
-const [m0, n] = process.argv.slice(2).map(Number), G = Object.fromEntries(Object.entries(CAU_HOI).map(([k, c]) => [k, Object.keys(c.giai)]));
+const [m0, n, lech = 0] = process.argv.slice(2).map(Number), MAT = { luong: 'luong', mang: 'mang', thao: 'thao', rung: 'truc' }, khacLech = (a, b) => khacMat(xep(a), xep(b)).filter((k) => Math.abs(a[MAT[k]] - b[MAT[k]]) >= lech), G = Object.fromEntries(Object.entries(CAU_HOI).map(([k, c]) => [k, Object.keys(c.giai)]));
 const LUAT = []; for (const lo of G.lo) for (const soi of G.soi) for (const thao of G.thao) LUAT.push({ lo, soi, thao });
 const gia = (nk) => AI.reduce((g, a) => g + NGUOI[a].lo(nk.at(-1).sau) + nk.reduce((x, z) => x + NGUOI[a].lo(z.sau), 0) / nk.length, 0);
 const tb = (x) => x.reduce((a, b) => a + b, 0) / x.length;
@@ -35,8 +35,8 @@ for (let q = 0; q < n * 27; q++) {
   const mam = m0 + 5000 + q, L = LUAT[q % 27], s = dauNam(mam), viec = [];
   for (let k = 0; viec.length < 4 && k < 40; k++) { const t = Math.floor(so(mam, k, 81) * 34), v = TAY[Math.floor(so(mam, k, 82) * TAY.length)]; if (viec.some((x) => x.tuan === t)) continue; if (VIEC[v].duoc && !VIEC[v].duoc({ thao: 50, hat: 9, truc: 50, cui: 20 }, t)) continue; viec.push({ tuan: t, viec: v }); }
   viec.sort((a, b) => a.tuan - b.tuan);
-  const tin = cung(tinVao(L)), tg = { chay: (them, m, rung = 0) => chayNam({ s, mam: m, L, tin, them, rung }), xep }, t0 = performance.now(), b = buocNgoat(tg, viec, mam); tBN += performance.now() - t0; nam++;
-  const khong = xep(tg.chay([], mam).cuoi), khac = khacMat(khong, b.that).length > 0;
+  const tin = cung(tinVao(L)), tg = { chay: (them, m, rung = 0) => chayNam({ s, mam: m, L, tin, them, rung }), xep, khac: khacLech }, t0 = performance.now(), b = buocNgoat(tg, viec, mam); tBN += performance.now() - t0; nam++;
+  const khac = khacLech(tg.chay([], mam).cuoi, tg.chay(viec, mam).cuoi).length > 0;
   if (b.co.length) { coNgoat++; soCo += b.co.length; const { nk } = tg.chay(viec, mam); const lon = viec.map((v) => { const z = nk[v.tuan]; return Object.keys(z.sau).reduce((a, k) => a + Math.abs(z.sau[k] - z.truoc[k]), 0); }); on += b.co.some((x) => x.i === lon.indexOf(Math.max(...lon))); cuoi += b.co.some((x) => x.i === 3); bua += b.co.length / 4; }
   else if (b.mongManh.length) mong++;
   else if (khac) { khongMot++; cungHai += cungNhau(tg, viec, mam).length > 0; }
