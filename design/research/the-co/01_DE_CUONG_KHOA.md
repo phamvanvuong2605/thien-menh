@@ -1,0 +1,49 @@
+# Thế và Cơ · Đề cương khóa trước khi xem dữ liệu
+
+**Khóa ngày 29/12/2026.** Nền `main` = `8b89d65`. Nhánh `claude/amazing-brown-glst8v`.
+Tệp này ghi **trước** khi tải dữ liệu và trước khi viết động cơ. Sau mốc khóa chỉ được thêm mục "Sai khác so với đề cương" ở cuối, không sửa ngưỡng.
+
+## 1. Chẩn đoán các nguyên mẫu trước
+
+| Công trình | Tìm Cơ ở đâu | Vì sao chưa đủ |
+| --- | --- | --- |
+| Chiêm Cốt (MD3) | Khoảnh khắc người chơi tự chọn, gắn "khi… ta…" | Luận đề tốt, nhưng hệ thống không biết Cơ nằm ở đâu. Nó chỉ cho chỗ để ghi |
+| NC2 Tinh Bàn | Quy luật trong dấu vết quá khứ | Phản chiếu, không chạm quyết định |
+| Quan Mệnh, Ngã Rẽ | Con người, suy từ dấu vết | Dấu vết không đủ nghĩa, đã bị chặn đúng |
+| TN1, TN2, Điểm Xoay, Giữ ngả | Lịch của một ngày | Tính đúng nhưng nhỏ. "Hạn" là thứ duy nhất đóng lại được |
+
+**Điểm chung:** tất cả đọc *dấu vết của người* hoặc *lịch của việc*. Không công trình nào mô tả *tình thế*: kết quả cần những điều kiện nào, điều kiện nào phải khởi trước bao lâu, điều gì chưa biết và khi nào sẽ biết, cánh cửa nào sắp khép.
+
+**Luận đề mới:** Cơ không nằm trong chuỗi dữ liệu. Cơ nằm trong cấu trúc của tình thế.
+
+## 2. Định nghĩa thao tác
+
+Gọi `V(t)` là khả năng đạt điều mong muốn nếu từ lúc `t` hành động tốt nhất có thể, `W(t)` là khả năng ấy nếu cứ như hiện nay.
+
+- **Thế** = `W(t)` cùng những gì đã được định đoạt: nơi sự việc sẽ tới nếu không ai đổi gì.
+- **Dư địa** = `V(t) − W(t)`: phần tương lai còn đổi được.
+- **Giá của chờ** của một việc `a` = `V(t)` trừ giá trị tốt nhất nếu `a` chưa được làm trong bước này.
+- **Cơ** = cặp (việc, khoảng thời gian) có giá của chờ lớn so với công bỏ ra.
+- **Cửa khép** của `a` = thời điểm cuối mà khởi `a` vẫn còn làm tăng khả năng.
+
+## 3. Giả thuyết và ngưỡng bác bỏ
+
+| Mã | Giả thuyết | Bác bỏ khi |
+| --- | --- | --- |
+| **G1** Vô hình trong dấu vết | Hai tình thế có dấu vết giống hệt nhau vẫn có thể đòi hai hành động trái nhau. Phương pháp chỉ đọc dấu vết không thể hơn chọn ngẫu nhiên trên các cặp ấy | Không dựng được cặp như vậy từ những tình thế đời thường |
+| **G2** Thấy muộn, với ngắn | Trong quá trình thật, khả năng đoán đúng tăng theo thời gian còn dư địa giảm. Khi đoán đã chắc thì phần lớn dư địa đã mất | Trên dữ liệu người học thật, độ phân biệt (AUC) đạt ≥ 90% mức cuối khi còn ≥ 80% dư địa |
+| **G3** Cấu trúc thêm hiểu biết | Thêm thông tin cấu trúc (phần còn quyết định được) giúp nhận ra ai trong nhóm nguy cơ còn xoay chuyển được, ngoài những gì dấu vết đã nói | Trên các khóa để riêng, AUC trong nhóm nguy cơ tăng < 0,02 |
+| **G4** Dáng đường không báo bước ngoặt | Dấu hiệu "sắp chuyển" từ dáng dữ liệu (phương sai, tự tương quan) không dùng được ở cỡ dữ liệu một đời người | Với ≤ 60 điểm đo, nhận đúng ≥ 70% ở mức báo nhầm 10% |
+| **G5** Lợi ích của tính theo cấu trúc | Trong nhiều loại tình thế, chọn theo Thế Cơ hơn các lối nghĩ thường dùng, kể cả khi thông tin nhập vào sai | Khi ước lượng lệch cỡ 30%, thu hẹp < 25% khoảng cách giữa lối thường dùng tốt nhất và tối ưu |
+| **G6** Cơ hiếm | Phần lớn thời điểm không phải Cơ. Hệ thống trung thực phải thường nói "chưa cần" hoặc "không còn đổi được" | Hơn một nửa thời điểm có giá của chờ đáng kể |
+| **G7** Hơn trợ lý thường | Cùng một lời kể, quy trình Thế Cơ dẫn tới quyết định tốt hơn một trợ lý AI thông thường | Khoảng tin cậy 95% của chênh lệch chứa 0 |
+
+G7 là phép thử khó nhất và là chỗ các công trình trước đều chưa qua. Nếu trượt, sẽ ghi là trượt.
+
+## 4. Quy tắc trung thực
+
+1. Tách dữ liệu dựng và dữ liệu chấm. Dữ liệu chấm chỉ mở một lần cho mỗi bản của phương pháp.
+2. Mô phỏng chỉ chứng minh lập luận nhất quán, không chứng minh ích lợi trên người thật.
+3. Dữ liệu quan sát không cho phép nói "nhờ hành động ấy mà". Chỉ nói "trong nhóm ấy, nhiều người hơn đã".
+4. Kết quả trái ý được ghi cùng cỡ chữ với kết quả thuận ý.
+5. Tư tưởng cổ dùng để đặt câu hỏi và đặt tên, không dùng làm bằng chứng.
