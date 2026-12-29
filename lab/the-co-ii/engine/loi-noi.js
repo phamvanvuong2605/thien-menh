@@ -17,3 +17,8 @@ export function gio(phut){
 }
 export const donVi=(n,dv)=>dv==='%'?n+'%':n+' '+dv;
 export const ten=t=>'“'+(t.length>54?t.slice(0,53).trimEnd()+'…':t)+'”';
+// Gọi một việc bằng vế đầu của chính dòng người chơi gõ, đủ để họ nhận ra.
+export function goi(dong){
+  const x=dong.trim(),m=/^(.+?)(?:[,;(]| - | — |\. )/u.exec(x+', '),dau=m[1].trim();
+  return ten(Hoa(dau.split(/\s+/).length>=3||dau.length===x.length?dau:x));
+}

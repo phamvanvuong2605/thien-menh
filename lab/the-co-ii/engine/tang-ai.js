@@ -1,19 +1,16 @@
-// Tầng ba, tùy chọn. AI chỉ làm một việc: đọc những dòng mà bộ đọc trong máy không hiểu (không dấu, nói lóng, ngành lạ).
-// Nó không tính ngày, không viết câu, không quyết có nói hay không. Vắng nó thì mọi thứ vẫn chạy.
-import {CHO,docLoi} from './doc-loi.js';
-export const loiMoiAI=ten=>'Với mỗi việc dưới đây, cho biết kết quả có phải đợi một người hay nơi khác trả lời, duyệt, giao hay làm phần của họ không.\n'+
-  'Trả về đúng một mảng JSON, mỗi phần tử {"i":số thứ tự,"doi":"chac|ngo|khong","kieu":"'+Object.keys(CHO).join('|')+'"|null,"ai":"người ấy, giữ nguyên cách gọi"|null}. Không chắc thì ghi "ngo". Không thêm lời nào.\n'+
-  ten.map((t,i)=>i+'. '+JSON.stringify(t)).join('\n');
-export function nhanAI(ten,dap){
-  const bang=new Map();
+// Tầng ba, tùy chọn. AI chỉ đọc hộ những dòng mà bộ đọc trong máy không hiểu (không dấu, nói lóng) và chỉ ra
+// dòng nào phục vụ dòng nào. Nó không tính ngày, không viết câu, không quyết có nói hay không. Vắng nó mọi thứ vẫn chạy.
+import {docDong} from './doc-dong.js';
+export const loiMoiAI=dong=>'Dưới đây là các dòng trong một cuốn sổ việc. Hãy chỉ ra những cặp dòng thuộc cùng một chuyện, nghĩa là dòng này phải xong thì dòng kia mới làm được hoặc mới có nghĩa.\n'+
+  'Trả về đúng một mảng JSON các cặp [i,j]: dòng i phục vụ dòng j. Không chắc thì bỏ. Không có thì trả []. Không thêm lời nào.\n'+dong.map((t,i)=>i+'. '+JSON.stringify(t)).join('\n');
+// Mỗi cặp hợp lệ được gắn một nhãn chung; `noiNhau` sẽ thấy chúng như cùng một tên riêng. Con số vẫn do người chơi ghi.
+export function nhanAI(dong,dap){
+  const nhan=new Map();
   try{
-    const m=/\[[\s\S]*\]/.exec(String(dap));
-    for(const x of JSON.parse(m[0])){
-      if(!Number.isInteger(x?.i)||x.i<0||x.i>=ten.length||!['chac','ngo','khong'].includes(x.doi))continue;
-      const nha=docLoi(ten[x.i]),kieu=Object.hasOwn(CHO,x.kieu)?x.kieu:nha.kieu??'duyet';
-      const goi=typeof x.ai==='string'&&x.ai.trim()&&x.ai.length<=30&&!/[<>{}]/.test(x.ai)?x.ai.trim():null;
-      bang.set(ten[x.i],{...nha,doi:x.doi,kieu:x.doi==='khong'?null:kieu,ai:nha.ai??(goi?{goi,khoa:goi.toLocaleLowerCase('vi'),ten:goi.split(' ').at(-1).toLocaleLowerCase('vi'),xung:null}:null)});
+    for(const c of JSON.parse(/\[[\s\S]*\]/.exec(String(dap))[0]).slice(0,40)){
+      if(!Array.isArray(c)||c.length!==2||!c.every(i=>Number.isInteger(i)&&i>=0&&i<dong.length)||c[0]===c[1])continue;
+      for(const i of c)nhan.set(dong[i],[...(nhan.get(dong[i])??[]),'#'+c.join('-')]);
     }
   }catch{/* đáp sai khuôn: dùng bộ đọc trong máy */}
-  return title=>bang.get(title)??docLoi(title);
+  return (x,ghi)=>{const t=docDong(x,ghi);for(const n of nhan.get(x)??[])t.ten.add(n);return t;};
 }

@@ -1,0 +1,302 @@
+[
+ {
+  "dong": "Lấy 2 bao đường ở chành xe",
+  "doiNguoi": "co",
+  "ai": "chành xe"
+ },
+ {
+  "dong": "rửa xe trước khi giao ca",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Bà Năm trả tiền thiếu 340k",
+  "doiNguoi": "co",
+  "ai": "bà Năm"
+ },
+ {
+  "dong": "Mai 5h đi chợ đầu mối lấy rau",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "chờ thợ hàn làm xong cái khung bạt",
+  "doiNguoi": "co",
+  "ai": "thợ hàn"
+ },
+ {
+  "dong": "Gọi đại lý báo giá phân NPK",
+  "doiNguoi": "co",
+  "ai": "đại lý phân"
+ },
+ {
+  "dong": "ghi sổ nợ tháng 12",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Đăng kiểm xe tải hạn 18/1",
+  "doiNguoi": "co",
+  "ai": "trạm đăng kiểm"
+ },
+ {
+  "dong": "thay nhớt",
+  "doiNguoi": "tuy",
+  "ai": null
+ },
+ {
+  "dong": "Cắt tóc",
+  "doiNguoi": "tuy",
+  "ai": null
+ },
+ {
+  "dong": "nạp bình ga quán",
+  "doiNguoi": "co",
+  "ai": "tiệm ga"
+ },
+ {
+  "dong": "Xịt thuốc rầy ruộng dưới 2 tiếng",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Chốt số mâm cỗ với chị Thảo",
+  "doiNguoi": "co",
+  "ai": "chị Thảo"
+ },
+ {
+  "dong": "May lại cái bạt rách",
+  "doiNguoi": "tuy",
+  "ai": null
+ },
+ {
+  "dong": "tưới sầu riêng T3 T6",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "xin giấy phép bán vỉa hè dịp Tết",
+  "doiNguoi": "co",
+  "ai": "UBND phường"
+ },
+ {
+  "dong": "Nhắn zalo cho khách nhắc lấy đồ",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Khách lấy tủ bếp, đợi nó chuyển cọc",
+  "doiNguoi": "co",
+  "ai": "khách đặt tủ"
+ },
+ {
+  "dong": "mài đục, lau máy bào 45p",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Đóng tiền điện trước 10/1",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "ra ngân hàng làm lại thẻ",
+  "doiNguoi": "co",
+  "ai": "ngân hàng"
+ },
+ {
+  "dong": "Kiểm hàng tồn trong kho",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "o Liên gửi mắm ruốc vô chưa",
+  "doiNguoi": "co",
+  "ai": "o Liên"
+ },
+ {
+  "dong": "hỏi mạ coi cúng tất niên bữa mô",
+  "doiNguoi": "co",
+  "ai": "mạ"
+ },
+ {
+  "dong": "Soạn đồ đi giao sớm mai",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Tỉa lá mai 3 chậu hạn 20/1",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "kêu thợ điện coi cái tủ mát",
+  "doiNguoi": "co",
+  "ai": "thợ điện"
+ },
+ {
+  "dong": "Viết bảng giá mới treo trước quán",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "In 500 cái tem hũ dưa món",
+  "doiNguoi": "co",
+  "ai": "tiệm in"
+ },
+ {
+  "dong": "Trả két bia không cho đại lý",
+  "doiNguoi": "tuy",
+  "ai": null
+ },
+ {
+  "dong": "Ba giờ chiều đón con",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Gửi hình mẫu cổng sắt cho anh Tư duyệt",
+  "doiNguoi": "co",
+  "ai": "anh Tư"
+ },
+ {
+  "dong": "Đo cửa nhà chú Lộc",
+  "doiNguoi": "co",
+  "ai": "chú Lộc"
+ },
+ {
+  "dong": "tính lại giá tô bún, thịt lên quá",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Lãnh tiền hụi",
+  "doiNguoi": "co",
+  "ai": "chủ hụi"
+ },
+ {
+  "dong": "Đóng hụi ngày 15",
+  "doiNguoi": "tuy",
+  "ai": null
+ },
+ {
+  "dong": "thu hoạch ớt đợt 2 4 tiếng",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Thương lái tới cân lúa T5",
+  "doiNguoi": "co",
+  "ai": "thương lái"
+ },
+ {
+  "dong": "phơi lại mớ cau khô",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Đổi bằng lái B2 sắp hết hạn",
+  "doiNguoi": "co",
+  "ai": "Sở GTVT"
+ },
+ {
+  "dong": "đi đám cưới con Út nhà dì Hai",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Đặt vé xe cho tụi thợ về quê ăn Tết",
+  "doiNguoi": "co",
+  "ai": "nhà xe"
+ },
+ {
+  "dong": "vá lưới",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Xin mẫu vải bên chợ Cồn",
+  "doiNguoi": "tuy",
+  "ai": null
+ },
+ {
+  "dong": "Nộp thuế khoán quý 4",
+  "doiNguoi": "tuy",
+  "ai": null
+ },
+ {
+  "dong": "Lên đời phần mềm tính tiền, chờ thằng Khoa rảnh qua cài",
+  "doiNguoi": "co",
+  "ai": "Khoa"
+ },
+ {
+  "dong": "dọn cái gác xép",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Hỏi giá thùng xốp",
+  "doiNguoi": "tuy",
+  "ai": null
+ },
+ {
+  "dong": "Chuyển 2tr cho mẹ",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Coi lại camera bữa mất nón",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Sơn lại bảng hiệu",
+  "doiNguoi": "tuy",
+  "ai": null
+ },
+ {
+  "dong": "bơm nước vô ao tối nay",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Tiêm phòng cho bầy heo, hẹn thú y",
+  "doiNguoi": "co",
+  "ai": "thú y"
+ },
+ {
+  "dong": "Lắp kính xong mới sơn được, hối bên kính",
+  "doiNguoi": "co",
+  "ai": "bên kính"
+ },
+ {
+  "dong": "Học 20 câu tiếng Trung để nói với khách",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Gói 30 đòn bánh tét thử",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Trả lời đánh giá trên app đồ ăn",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Bảo hiểm trả tiền sửa đầu xe chưa",
+  "doiNguoi": "co",
+  "ai": "công ty bảo hiểm"
+ },
+ {
+  "dong": "Cân lại cái cân điện tử",
+  "doiNguoi": "tuy",
+  "ai": null
+ },
+ {
+  "dong": "Ngủ bù",
+  "doiNguoi": "khong",
+  "ai": null
+ }
+]

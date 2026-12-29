@@ -33,4 +33,13 @@ Luận đề sai nếu các ngưỡng dưới đây trượt.
 
 ## Sai khác
 
-*(chưa có)*
+**S1 · Bản 1 trượt (29/12/2026).** Động cơ khóa ở `73c3120`, sau đó mới mở bộ đề A–D (mã băm trong `lab/the-co-ii/eval/de-mu.sha256`).
+- K1: khi nói *chắc* thì đúng 44/51 (86%, đạt), nhưng chỉ bắt được 44/93 (47%, **trượt** ngưỡng 60%).
+- Cảnh: lên tiếng ở 4/28 cảnh nên im (14%, đạt sát ngưỡng). Trong 32 cảnh nên nói, chỉ khoảng 5 câu trúng ý.
+- Con mắt *Đợi*, đoán người khác mất bao lâu từ tên việc, trúng khoảng 1 trên 5 câu. **Bỏ theo luật cắt.**
+- Bộ đề cho thấy lý do: 30/32 điều đáng nói chỉ vào từ hai dòng trở lên. Người viết đề gần như không đoán, họ nối những gì người ta đã tự ghi.
+
+**S2 · Bản 2 là động cơ khác, không phải bản 1 chỉnh ngưỡng.** Không đoán thời gian, không hỏi. Bộ A–D trở thành bộ học nên mọi điểm số trên đó **không được tính**. Bản 2 khóa bằng một commit, rồi mới giao người khác viết bộ mù E–H. Các ngưỡng K2–K7 giữ nguyên.
+- K1 không còn áp dụng cho bản 2 vì nó không phân loại "đợi người". Kết quả K1 vẫn là *trượt*.
+- K4 vẫn chạy, kể cả khi thiết kế mới có thể không đạt.
+- Thêm phép đo mới: sổ thường ngày do người viết không biết mục đích, chạy từng ngày, để đo số lần lên tiếng ngoài đời hơn là trong đề.

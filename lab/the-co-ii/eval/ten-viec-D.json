@@ -1,0 +1,302 @@
+[
+ {
+  "dong": "Chờ chị Vy duyệt phác thảo bìa",
+  "doiNguoi": "co",
+  "ai": "chị Vy"
+ },
+ {
+  "dong": "vẽ nốt 2 khung cuối trang 14",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Xin thầy Hậu thư giới thiệu trc 15/1",
+  "doiNguoi": "co",
+  "ai": "thầy Hậu"
+ },
+ {
+  "dong": "dịch công chứng bằng ĐH + bảng điểm",
+  "doiNguoi": "co",
+  "ai": "phòng công chứng"
+ },
+ {
+  "dong": "Scan hộ chiếu",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "nhắn anh Khoa đòi nốt 50% cọc",
+  "doiNguoi": "co",
+  "ai": "anh Khoa"
+ },
+ {
+  "dong": "Viết lại đoạn mở đầu chương 2 45p",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "gửi bản thảo cho cô Nhung đọc",
+  "doiNguoi": "tuy",
+  "ai": "cô Nhung"
+ },
+ {
+  "dong": "Nộp hồ sơ visa ở VFS 8h30 T3",
+  "doiNguoi": "tuy",
+  "ai": "trung tâm VFS"
+ },
+ {
+  "dong": "học 30 từ IELTS mỗi ngày",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Backup ổ cứng ảnh cưới nhà Trâm",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Xưởng gốm nung mẻ ly, hẹn lấy T7",
+  "doiNguoi": "co",
+  "ai": "xưởng gốm"
+ },
+ {
+  "dong": "Mua đất sét 10kg",
+  "doiNguoi": "tuy",
+  "ai": null
+ },
+ {
+  "dong": "đặt đất sét ship về, gọi bà Sáu",
+  "doiNguoi": "co",
+  "ai": "bà Sáu"
+ },
+ {
+  "dong": "Chạy lại hồi quy bảng 4",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "xin số liệu khảo sát bên phòng ĐT",
+  "doiNguoi": "co",
+  "ai": "phòng đào tạo"
+ },
+ {
+  "dong": "pitch deck v3, sửa slide thị trường",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Demo cho quỹ 14h T5",
+  "doiNguoi": "co",
+  "ai": "quỹ đầu tư"
+ },
+ {
+  "dong": "gọi ngân hàng hỏi sao kê 6 tháng",
+  "doiNguoi": "co",
+  "ai": "ngân hàng"
+ },
+ {
+  "dong": "Tự in sao kê trên app",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "đóng tiền phòng",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "hỏi chủ nhà vụ trả cọc trước khi bay",
+  "doiNguoi": "co",
+  "ai": "chủ nhà"
+ },
+ {
+  "dong": "Khám sức khỏe du học ở BV quốc tế",
+  "doiNguoi": "tuy",
+  "ai": "bệnh viện"
+ },
+ {
+  "dong": "tiêm MMR mũi 2",
+  "doiNguoi": "tuy",
+  "ai": "phòng tiêm"
+ },
+ {
+  "dong": "Đổi 2000 AUD",
+  "doiNguoi": "tuy",
+  "ai": "tiệm vàng"
+ },
+ {
+  "dong": "dọn gác xép, cho bớt đồ",
+  "doiNguoi": "tuy",
+  "ai": null
+ },
+ {
+  "dong": "up 3 reel lên page",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "trả lời cmt khách",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Chờ file logo vector từ bên khách",
+  "doiNguoi": "co",
+  "ai": "khách hàng"
+ },
+ {
+  "dong": "Xuất file in CMYK",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "đem tranh đi đóng khung",
+  "doiNguoi": "co",
+  "ai": "tiệm khung"
+ },
+ {
+  "dong": "tự căng toan 3 tấm",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Hỏi nhà văn hóa quận còn lịch triển lãm tháng 3 ko",
+  "doiNguoi": "co",
+  "ai": "nhà văn hóa quận"
+ },
+ {
+  "dong": "Soạn mô tả tác phẩm 200 chữ x6",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "họp cofounder chốt giá gói",
+  "doiNguoi": "co",
+  "ai": "cofounder"
+ },
+ {
+  "dong": "code xong màn đăng nhập",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Review PR của Tín",
+  "doiNguoi": "tuy",
+  "ai": "Tín"
+ },
+ {
+  "dong": "đợi Tín fix bug thanh toán",
+  "doiNguoi": "co",
+  "ai": "Tín"
+ },
+ {
+  "dong": "nộp tờ khai thuế TNCN quý 4",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "kế toán gửi lại báo cáo quý",
+  "doiNguoi": "co",
+  "ai": "kế toán"
+ },
+ {
+  "dong": "Đăng ký tên miền",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "xin giấy phép kinh doanh hộ cá thể ở phường",
+  "doiNguoi": "co",
+  "ai": "UBND phường"
+ },
+ {
+  "dong": "Đọc 3 paper về transfer learning",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "Gửi abstract hội thảo trc 24h 20/1",
+  "doiNguoi": "tuy",
+  "ai": null
+ },
+ {
+  "dong": "thầy phản hồi chương 3 chưa??",
+  "doiNguoi": "co",
+  "ai": "thầy hướng dẫn"
+ },
+ {
+  "dong": "in luận văn 4 cuốn bìa cứng",
+  "doiNguoi": "co",
+  "ai": "tiệm photo"
+ },
+ {
+  "dong": "tập thuyết trình bảo vệ 1 tiếng",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "rủ Lan nghe thử bài thuyết trình",
+  "doiNguoi": "co",
+  "ai": "Lan"
+ },
+ {
+  "dong": "thu âm demo bài mới",
+  "doiNguoi": "tuy",
+  "ai": null
+ },
+ {
+  "dong": "Gửi beat cho ca sĩ thu vocal",
+  "doiNguoi": "co",
+  "ai": "ca sĩ"
+ },
+ {
+  "dong": "tập đàn T2 T4 T6",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "ck tiền studio",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "mua vali 28in",
+  "doiNguoi": "tuy",
+  "ai": null
+ },
+ {
+  "dong": "Nhờ mẹ làm lại giấy khai sinh ở quê",
+  "doiNguoi": "co",
+  "ai": "mẹ"
+ },
+ {
+  "dong": "apply học bổng — điền form online",
+  "doiNguoi": "tuy",
+  "ai": null
+ },
+ {
+  "dong": "check mail trường xem có CoE chưa",
+  "doiNguoi": "co",
+  "ai": "trường"
+ },
+ {
+  "dong": "gia hạn thẻ thư viện",
+  "doiNguoi": "tuy",
+  "ai": "thư viện"
+ },
+ {
+  "dong": "Tưới cây, cho mèo ăn",
+  "doiNguoi": "khong",
+  "ai": null
+ },
+ {
+  "dong": "ship 5 đơn tranh in cho khách",
+  "doiNguoi": "tuy",
+  "ai": "bưu cục"
+ },
+ {
+  "dong": "viết hóa đơn tháng 1 gửi agency",
+  "doiNguoi": "khong",
+  "ai": null
+ }
+]

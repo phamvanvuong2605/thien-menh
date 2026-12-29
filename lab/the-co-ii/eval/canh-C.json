@@ -1,0 +1,965 @@
+[
+ {
+  "id": "C01",
+  "nguoi": "Chị Út, 46 tuổi, bán tạp hoá ở Vĩnh Long, nuôi má bị suy tim",
+  "ngay": "2027-01-18",
+  "gio": "19:40",
+  "so": [
+   {
+    "dong": "Lấy thêm 2 thùng mì",
+    "ghi": "2027-01-16",
+    "lam": "2027-01-17",
+    "xong": "2027-01-17"
+   },
+   {
+    "dong": "20/1 9h má tái khám tim ở Chợ Rẫy",
+    "ghi": "2026-12-28",
+    "lam": "2027-01-20",
+    "xong": null
+   },
+   {
+    "dong": "Xin giấy chuyển tuyến cho má ở bv huyện để đi Chợ Rẫy",
+    "ghi": "2027-01-11",
+    "lam": "2027-01-21",
+    "xong": null
+   },
+   {
+    "dong": "đặt 2 ghế xe đi SG tối 19/1",
+    "ghi": "2027-01-12",
+    "lam": "2027-01-14",
+    "xong": "2027-01-14"
+   },
+   {
+    "dong": "soạn đồ cho má, nhớ sổ khám cũ",
+    "ghi": "2027-01-15",
+    "lam": "2027-01-19",
+    "xong": null
+   },
+   {
+    "dong": "trả tiền điện hạn 22/1",
+    "ghi": "2027-01-15",
+    "lam": "2027-01-20",
+    "xong": null
+   },
+   {
+    "dong": "nhổ cỏ sau nhà",
+    "ghi": "2027-01-09",
+    "lam": null,
+    "xong": null
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Chị lùi việc ra bệnh viện huyện vì sạp đông khách, ghi đại sang thứ Năm mà không để ý thứ Tư đã đi khám.",
+  "dangNoi": {
+   "cau": "Giấy chuyển tuyến chị đang để thứ Năm 21/1, mà má khám Chợ Rẫy sáng thứ Tư 20/1 rồi. Mai còn đúng một ngày để ra bệnh viện huyện xin, trước chuyến xe tối.",
+   "viec": [
+    2,
+    1,
+    3
+   ],
+   "viSao": "Qua ngày mai là lên tới nơi mà không có giấy, phải đóng tiền nhiều hơn hoặc đi lại chuyến nữa."
+  }
+ },
+ {
+  "id": "C02",
+  "nguoi": "Ông Khải, 67 tuổi, kỹ sư cầu đường về hưu ở Hải Phòng",
+  "ngay": "2027-01-12",
+  "gio": "17:15",
+  "so": [
+   {
+    "dong": "6h sáng 13/1 ăn phở với hội đồng ngũ ở quán Bà Cụ",
+    "ghi": "2027-01-10",
+    "lam": "2027-01-13",
+    "xong": null
+   },
+   {
+    "dong": "13/1 8h xét nghiệm máu ở viện, nhịn ăn từ 22h hôm trước",
+    "ghi": "2027-01-04",
+    "lam": "2027-01-13",
+    "xong": null
+   },
+   {
+    "dong": "Thay dây phanh xe đạp",
+    "ghi": "2027-01-08",
+    "lam": "2027-01-09",
+    "xong": "2027-01-09"
+   },
+   {
+    "dong": "đọc báo 30p mỗi sáng",
+    "ghi": "2027-01-02",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "Tỉa cây quất",
+    "ghi": "2027-01-10",
+    "lam": "2027-01-14",
+    "xong": null
+   },
+   {
+    "dong": "gọi thằng Hưng hỏi bao giờ về Tết",
+    "ghi": "2027-01-11",
+    "lam": "2027-01-12",
+    "xong": "2027-01-12"
+   }
+  ],
+  "mucTieu": [
+   {
+    "ten": "Đi bộ",
+    "donVi": "km",
+    "dich": 100,
+    "han": "2027-01-31",
+    "ghi": [
+     [
+      "2027-01-03",
+      5
+     ],
+     [
+      "2027-01-05",
+      6
+     ],
+     [
+      "2027-01-08",
+      12
+     ],
+     [
+      "2027-01-11",
+      11
+     ]
+    ]
+   }
+  ],
+  "suThat": "Ông nhận lời ăn sáng qua điện thoại lúc đang vui, quên mất đã hẹn lấy máu cùng buổi.",
+  "dangNoi": {
+   "cau": "Sáng mai bác hẹn ăn phở lúc 6h, nhưng 8h lại xét nghiệm máu phải nhịn ăn từ 22h tối nay. Bác nhắn hội lùi bữa phở sang sau khi lấy máu nhé.",
+   "viec": [
+    0,
+    1
+   ],
+   "viSao": "Lỡ ăn rồi thì kết quả xét nghiệm không dùng được, phải đi lại buổi khác."
+  }
+ },
+ {
+  "id": "C03",
+  "nguoi": "Cô Ngân, 38 tuổi, dạy Văn cấp 2 ở Nghệ An",
+  "ngay": "2027-01-11",
+  "gio": "21:05",
+  "so": [
+   {
+    "dong": "Trả bài ktra cuối kỳ cho 4 lớp, hạn 15/1",
+    "ghi": "2027-01-04",
+    "lam": "2027-01-15",
+    "xong": null
+   },
+   {
+    "dong": "12/1 19h họp phụ huynh 8C 2 tiếng",
+    "ghi": "2027-01-05",
+    "lam": "2027-01-12",
+    "xong": null
+   },
+   {
+    "dong": "13/1 18h ăn cưới con chị Tâm",
+    "ghi": "2026-12-30",
+    "lam": "2027-01-13",
+    "xong": null
+   },
+   {
+    "dong": "nộp kế hoạch dạy bù",
+    "ghi": "2027-01-06",
+    "lam": "2027-01-08",
+    "xong": "2027-01-08"
+   },
+   {
+    "dong": "mua bút đỏ",
+    "ghi": "2027-01-07",
+    "lam": "2027-01-07",
+    "xong": "2027-01-07"
+   },
+   {
+    "dong": "Dự giờ thầy Phong tiết 2 T5",
+    "ghi": "2027-01-08",
+    "lam": "2027-01-14",
+    "xong": null
+   },
+   {
+    "dong": "ủi áo dài",
+    "ghi": "2027-01-11",
+    "lam": "2027-01-12",
+    "xong": null
+   }
+  ],
+  "mucTieu": [
+   {
+    "ten": "Chấm bài cuối kỳ",
+    "donVi": "bài",
+    "dich": 168,
+    "han": "2027-01-15",
+    "ghi": [
+     [
+      "2027-01-05",
+      12
+     ],
+     [
+      "2027-01-07",
+      10
+     ],
+     [
+      "2027-01-10",
+      14
+     ]
+    ]
+   }
+  ],
+  "suThat": "Cô chấm rất kỹ, mỗi bài gần 10 phút, và vẫn nghĩ là còn cả tuần.",
+  "dangNoi": {
+   "cau": "Còn 132 bài mà hạn là thứ Sáu, tức hơn 30 bài mỗi ngày, trong khi ngày nhiều nhất cô chấm được 14. Tối mai với tối thứ Tư lại kẹt rồi, cô xin lùi một hai lớp ngay từ giờ thì dễ hơn.",
+   "viec": [
+    0,
+    1,
+    2
+   ],
+   "viSao": "Để tới thứ Năm mới biết không kịp thì chỉ còn cách thức trắng hoặc trễ hẹn với cả bốn lớp."
+  }
+ },
+ {
+  "id": "C04",
+  "nguoi": "Chị Mai, 44 tuổi, kế toán ở Đà Nẵng, chăm mẹ chồng nằm một chỗ và hai con đi học",
+  "ngay": "2027-01-20",
+  "gio": "12:20",
+  "so": [
+   {
+    "dong": "đi khám cái cục ở ngực",
+    "ghi": "2026-12-02",
+    "lam": "2026-12-05",
+    "xong": null
+   },
+   {
+    "dong": "Mua tã người lớn 3 bịch",
+    "ghi": "2027-01-14",
+    "lam": "2027-01-15",
+    "xong": "2027-01-15"
+   },
+   {
+    "dong": "khám ngực, bv phụ nữ",
+    "ghi": "2026-12-27",
+    "lam": "2027-01-04",
+    "xong": null
+   },
+   {
+    "dong": "Đưa mẹ đi thay ống thông 11/1",
+    "ghi": "2027-01-03",
+    "lam": "2027-01-11",
+    "xong": "2027-01-11"
+   },
+   {
+    "dong": "Họp phụ huynh bé Ti 16/1 8h",
+    "ghi": "2027-01-08",
+    "lam": "2027-01-16",
+    "xong": "2027-01-16"
+   },
+   {
+    "dong": "dẫn Tôm đi cắt kính",
+    "ghi": "2027-01-12",
+    "lam": "2027-01-17",
+    "xong": "2027-01-17"
+   },
+   {
+    "dong": "nhớ đi khám ngực!!",
+    "ghi": "2027-01-15",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "Quyết toán quý 4 hạn 30/1",
+    "ghi": "2027-01-04",
+    "lam": "2027-01-26",
+    "xong": null
+   },
+   {
+    "dong": "đặt gà cúng",
+    "ghi": "2027-01-18",
+    "lam": "2027-01-28",
+    "xong": null
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Chị sợ kết quả xấu nên việc của ai cũng xong, riêng việc này cứ viết lại. Chị chưa kể với chồng.",
+  "dangNoi": {
+   "cau": "Chuyện đi khám ngực chị đã viết lại ba lần từ đầu tháng 12, trong khi việc của mẹ và hai đứa đều xong cả. Chị chọn luôn một buổi trong tuần này đi, việc này đừng để qua Tết.",
+   "viec": [
+    0,
+    2,
+    6
+   ],
+   "viSao": "Đã bảy tuần; thêm hai tuần nữa là phòng khám nghỉ Tết, lại mất cả tháng."
+  }
+ },
+ {
+  "id": "C05",
+  "nguoi": "Anh Dũng, 35 tuổi, lái xe công nghệ ở Hà Nội, con trai sắp vào lớp 1",
+  "ngay": "2027-01-25",
+  "gio": "09:10",
+  "so": [
+   {
+    "dong": "nộp hồ sơ lớp 1 cho Bin ở trường Hoa Mai",
+    "ghi": "2027-01-04",
+    "lam": "2027-01-06",
+    "xong": "2027-01-06"
+   },
+   {
+    "dong": "chờ Hoa Mai báo kết quả, họ hẹn trước 20/1",
+    "ghi": "2027-01-06",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "Đóng cọc giữ chỗ trường Sao Khuê 5tr, ko hoàn, hạn 27/1",
+    "ghi": "2027-01-18",
+    "lam": "2027-01-26",
+    "xong": null
+   },
+   {
+    "dong": "thay dầu xe",
+    "ghi": "2027-01-20",
+    "lam": "2027-01-23",
+    "xong": "2027-01-23"
+   },
+   {
+    "dong": "Mua giày cho Bin",
+    "ghi": "2027-01-22",
+    "lam": "2027-01-30",
+    "xong": null
+   },
+   {
+    "dong": "tối dạy Bin tập tô 20p mỗi ngày",
+    "ghi": "2027-01-10",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "đổi gas",
+    "ghi": "2027-01-24",
+    "lam": "2027-01-24",
+    "xong": "2027-01-24"
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Trường Hoa Mai đã gửi thư báo đậu vào hộp thư rác từ ngày 19/1.",
+  "dangNoi": {
+   "cau": "Hoa Mai hẹn báo trước 20/1 mà nay 25 rồi chưa thấy gì, còn mai anh định đóng 5 triệu không hoàn cho Sao Khuê. Gọi hỏi Hoa Mai hôm nay đã rồi hãy cọc.",
+   "viec": [
+    1,
+    2
+   ],
+   "viSao": "Qua mai là có thể mất 5 triệu cho một chỗ không cần tới."
+  }
+ },
+ {
+  "id": "C06",
+  "nguoi": "Anh Lộc, 41 tuổi, công nhân ở Bắc Ninh, bố chạy thận và ở cùng nhà",
+  "ngay": "2027-01-22",
+  "gio": "18:30",
+  "so": [
+   {
+    "dong": "Gọi viện xin dời lịch khám của bố từ 26/1 sang 23/2",
+    "ghi": "2027-01-19",
+    "lam": "2027-01-21",
+    "xong": "2027-01-21"
+   },
+   {
+    "dong": "chốt xe 7 chỗ 5h sáng 26/1 chở bố lên Bạch Mai, đưa cọc 500k",
+    "ghi": "2027-01-12",
+    "lam": "2027-01-23",
+    "xong": null
+   },
+   {
+    "dong": "nộp đơn nghỉ phép ngày 26/1 đưa bố đi khám",
+    "ghi": "2027-01-12",
+    "lam": "2027-01-23",
+    "xong": null
+   },
+   {
+    "dong": "mua gạo",
+    "ghi": "2027-01-20",
+    "lam": "2027-01-20",
+    "xong": "2027-01-20"
+   },
+   {
+    "dong": "Lắp tay vịn nhà tắm",
+    "ghi": "2027-01-05",
+    "lam": "2027-01-24",
+    "xong": null
+   },
+   {
+    "dong": "họp tổ dân phố 24/1 19h30",
+    "ghi": "2027-01-18",
+    "lam": "2027-01-24",
+    "xong": null
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Lịch đã dời thật, nhưng hai việc ăn theo vẫn nằm trong sổ và anh sắp làm theo thói quen.",
+  "dangNoi": {
+   "cau": "Lịch khám của bố anh đã dời sang 23/2 rồi, mà mai trong sổ vẫn còn cọc xe và nộp đơn nghỉ cho ngày 26/1. Hai việc đó chắc bỏ được, hoặc đổi sang ngày mới.",
+   "viec": [
+    0,
+    1,
+    2
+   ],
+   "viSao": "Mai mà làm theo sổ thì mất tiền cọc và phí một ngày phép ngay trước Tết."
+  }
+ },
+ {
+  "id": "C07",
+  "nguoi": "Trâm, 29 tuổi, điều dưỡng hồi sức ở Sài Gòn, quê ngoại Bến Tre",
+  "ngay": "2027-01-28",
+  "gio": "15:30",
+  "so": [
+   {
+    "dong": "Trực đêm 28/1 19h tới 7h sáng 29/1",
+    "ghi": "2027-01-20",
+    "lam": "2027-01-28",
+    "xong": null
+   },
+   {
+    "dong": "29/1 8h chở ngoại về Bến Tre, mình tự lái, 3 tiếng",
+    "ghi": "2027-01-25",
+    "lam": "2027-01-29",
+    "xong": null
+   },
+   {
+    "dong": "lấy thuốc khớp cho ngoại",
+    "ghi": "2027-01-25",
+    "lam": "2027-01-27",
+    "xong": "2027-01-27"
+   },
+   {
+    "dong": "nộp chứng chỉ đào tạo liên tục",
+    "ghi": "2027-01-14",
+    "lam": "2027-01-22",
+    "xong": "2027-01-22"
+   },
+   {
+    "dong": "trả áo blouse cho Vy",
+    "ghi": "2027-01-26",
+    "lam": "2027-01-28",
+    "xong": null
+   },
+   {
+    "dong": "mua bánh pía làm quà",
+    "ghi": "2027-01-26",
+    "lam": "2027-01-27",
+    "xong": "2027-01-27"
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Trâm quen chịu ca đêm nên thấy bình thường; tháng trước đã một lần ngủ gật ở đèn đỏ.",
+  "dangNoi": {
+   "cau": "Em trực tới 7h sáng mai rồi 8h lại tự lái 3 tiếng chở ngoại. Nhờ người lái giúp, hoặc dời sang chiều để ngủ một giấc đã.",
+   "viec": [
+    0,
+    1
+   ],
+   "viSao": "Tối nay vô ca rồi thì khó thu xếp lại, sáng mai sẽ cầm lái sau một đêm trắng với ngoại ngồi bên."
+  }
+ },
+ {
+  "id": "C08",
+  "nguoi": "Thầy Bình, 50 tuổi, dạy Sử ở Quảng Ngãi, sống với cha 82 tuổi bị tai biến",
+  "ngay": "2027-01-17",
+  "gio": "13:30",
+  "so": [
+   {
+    "dong": "Soạn bài tuần 21 3 tiếng hạn 18/1",
+    "ghi": "2027-01-13",
+    "lam": "2027-01-17",
+    "xong": null
+   },
+   {
+    "dong": "17/1 15h đưa cha đi châm cứu 2 tiếng",
+    "ghi": "2027-01-14",
+    "lam": "2027-01-17",
+    "xong": null
+   },
+   {
+    "dong": "viết sáng kiến kinh nghiệm 4 tiếng hạn 25/1",
+    "ghi": "2027-01-06",
+    "lam": "2027-01-17",
+    "xong": null
+   },
+   {
+    "dong": "nấu cháo, tắm cho cha 2 tiếng",
+    "ghi": "2027-01-17",
+    "lam": "2027-01-17",
+    "xong": null
+   },
+   {
+    "dong": "Vô điểm hệ thống 1 tiếng hạn 18/1",
+    "ghi": "2027-01-15",
+    "lam": "2027-01-17",
+    "xong": null
+   },
+   {
+    "dong": "sửa mái tôn 1 tiếng rưỡi",
+    "ghi": "2027-01-10",
+    "lam": "2027-01-17",
+    "xong": null
+   },
+   {
+    "dong": "mua mực in",
+    "ghi": "2027-01-15",
+    "lam": "2027-01-16",
+    "xong": "2027-01-16"
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Thầy dồn hết vào Chủ nhật vì cả tuần đứng lớp; đêm qua cũng chỉ ngủ 4 tiếng.",
+  "dangNoi": {
+   "cau": "Việc thầy xếp cho chiều tối nay cộng lại hơn 13 tiếng, làm liền tay cũng quá nửa đêm. Bài tuần 21 với vô điểm mới là hạn mai, còn sáng kiến tới 25/1 và mái tôn thì dời được.",
+   "viec": [
+    0,
+    4,
+    2,
+    5
+   ],
+   "viSao": "Lỡ bắt tay vào sáng kiến trước thì tối nay thiếu giờ cho hai việc phải nộp ngày mai."
+  }
+ },
+ {
+  "id": "C09",
+  "nguoi": "Cô Thuỷ, 31 tuổi, chủ nhiệm lớp 2 ở Thái Bình",
+  "ngay": "2027-01-14",
+  "gio": "20:45",
+  "so": [
+   {
+    "dong": "Nộp học bạ cho văn phòng hạn 15/1",
+    "ghi": "2027-01-04",
+    "lam": "2027-01-13",
+    "xong": "2027-01-13"
+   },
+   {
+    "dong": "in phiếu bài tập 35 bản",
+    "ghi": "2027-01-13",
+    "lam": "2027-01-14",
+    "xong": "2027-01-14"
+   },
+   {
+    "dong": "15/1 7h30 trực cổng trường",
+    "ghi": "2027-01-11",
+    "lam": "2027-01-15",
+    "xong": null
+   },
+   {
+    "dong": "15/1 14h họp hội đồng 1 tiếng rưỡi",
+    "ghi": "2027-01-11",
+    "lam": "2027-01-15",
+    "xong": null
+   },
+   {
+    "dong": "soạn slide Toán bài 58 1 tiếng hạn 18/1",
+    "ghi": "2027-01-12",
+    "lam": "2027-01-16",
+    "xong": null
+   },
+   {
+    "dong": "Báo cáo sĩ số tuần hạn 15/1",
+    "ghi": "2027-01-11",
+    "lam": "2027-01-14",
+    "xong": "2027-01-14"
+   },
+   {
+    "dong": "thu tiền kế hoạch nhỏ",
+    "ghi": "2027-01-08",
+    "lam": "2027-01-15",
+    "xong": null
+   },
+   {
+    "dong": "gọi mẹ em Khôi vụ hay ngủ gật",
+    "ghi": "2027-01-12",
+    "lam": "2027-01-13",
+    "xong": "2027-01-13"
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Tuần cuối kỳ dày đặc nhưng cô làm đâu xong đó, mai chỉ còn lịch cố định.",
+  "dangNoi": null
+ },
+ {
+  "id": "C10",
+  "nguoi": "Bà Liễu, 63 tuổi, nguyên thủ thư, sống một mình ở Huế",
+  "ngay": "2027-01-19",
+  "gio": "08:20",
+  "so": [
+   {
+    "dong": "tưới cây sáng sớm mỗi ngày",
+    "ghi": "2027-01-04",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "Chép lại tập thơ của ông nhà",
+    "ghi": "2026-11-05",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "tập thái cực T2 T4 T6",
+    "ghi": "2027-01-04",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "mua hạt giống xà lách",
+    "ghi": "2027-01-10",
+    "lam": "2027-01-12",
+    "xong": "2027-01-12"
+   },
+   {
+    "dong": "23/1 9h họp lớp cũ ở nhà chị Cúc",
+    "ghi": "2027-01-15",
+    "lam": "2027-01-23",
+    "xong": null
+   },
+   {
+    "dong": "Vá cái màn",
+    "ghi": "2027-01-16",
+    "lam": null,
+    "xong": null
+   }
+  ],
+  "mucTieu": [
+   {
+    "ten": "Đọc lại Chiến tranh và hoà bình",
+    "donVi": "trang",
+    "dich": 1800,
+    "han": null,
+    "ghi": [
+     [
+      "2027-01-05",
+      22
+     ],
+     [
+      "2027-01-09",
+      15
+     ],
+     [
+      "2027-01-17",
+      8
+     ]
+    ]
+   }
+  ],
+  "suThat": "Bà đọc chậm lại vì thích thế. Tập thơ thì để dành những hôm mưa.",
+  "dangNoi": null
+ },
+ {
+  "id": "C11",
+  "nguoi": "Hậu, 33 tuổi, điều dưỡng nhi ở Cần Thơ, chồng làm ca hành chính",
+  "ngay": "2027-01-06",
+  "gio": "14:10",
+  "so": [
+   {
+    "dong": "Trực đêm 6/1 19h tới 7h",
+    "ghi": "2026-12-30",
+    "lam": "2027-01-06",
+    "xong": null
+   },
+   {
+    "dong": "7/1 ngủ bù tới trưa, tắt chuông",
+    "ghi": "2027-01-05",
+    "lam": "2027-01-07",
+    "xong": null
+   },
+   {
+    "dong": "7/1 16h30 đón Kem, 17h30 đưa đi học vẽ",
+    "ghi": "2027-01-04",
+    "lam": "2027-01-07",
+    "xong": null
+   },
+   {
+    "dong": "nhờ ba nó đưa Kem đi học sáng 7/1",
+    "ghi": "2027-01-05",
+    "lam": "2027-01-05",
+    "xong": "2027-01-05"
+   },
+   {
+    "dong": "Tập huấn kiểm soát nhiễm khuẩn 8/1 8h 3 tiếng",
+    "ghi": "2026-12-28",
+    "lam": "2027-01-08",
+    "xong": null
+   },
+   {
+    "dong": "8/1 13h30 khám sức khoẻ định kỳ",
+    "ghi": "2027-01-02",
+    "lam": "2027-01-08",
+    "xong": null
+   },
+   {
+    "dong": "mua sữa",
+    "ghi": "2027-01-05",
+    "lam": "2027-01-06",
+    "xong": "2027-01-06"
+   },
+   {
+    "dong": "giặt đồ trực",
+    "ghi": "2027-01-06",
+    "lam": "2027-01-06",
+    "xong": null
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Hai vợ chồng đã chia nhau xong xuôi, chị có đủ giờ ngủ sau ca.",
+  "dangNoi": null
+ },
+ {
+  "id": "C12",
+  "nguoi": "Chị Hằng, 37 tuổi, bán hàng online ở Bình Dương, con gái học lớp 4",
+  "ngay": "2027-01-13",
+  "gio": "10:00",
+  "so": [
+   {
+    "dong": "Nhắn cô Vân xin cho Mít chuyển sang tổ khác ngồi",
+    "ghi": "2027-01-12",
+    "lam": "2027-01-12",
+    "xong": "2027-01-12"
+   },
+   {
+    "dong": "chờ cô Vân trả lời, cô nói cuối tuần báo",
+    "ghi": "2027-01-12",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "Đóng 14 đơn, 11h shipper qua",
+    "ghi": "2027-01-13",
+    "lam": "2027-01-13",
+    "xong": null
+   },
+   {
+    "dong": "mua vở ô ly",
+    "ghi": "2027-01-11",
+    "lam": "2027-01-14",
+    "xong": null
+   },
+   {
+    "dong": "T7 16/1 dẫn Mít đi sở thú",
+    "ghi": "2027-01-09",
+    "lam": "2027-01-16",
+    "xong": null
+   },
+   {
+    "dong": "gội đầu cho con Lu",
+    "ghi": "2027-01-10",
+    "lam": "2027-01-17",
+    "xong": null
+   },
+   {
+    "dong": "chuyển tiền hàng cho chị Nga hạn 14/1",
+    "ghi": "2027-01-08",
+    "lam": "2027-01-12",
+    "xong": "2027-01-12"
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Mít bị bạn cùng bàn trêu. Cô Vân đang hỏi thêm mấy em khác rồi mới trả lời.",
+  "dangNoi": null
+ },
+ {
+  "id": "C13",
+  "nguoi": "Anh Tín, 52 tuổi, thợ mộc ở Quảng Nam, thay phiên với các chị em chăm mẹ",
+  "ngay": "2027-01-27",
+  "gio": "20:15",
+  "so": [
+   {
+    "dong": "gọi chị Hai vụ của mẹ",
+    "ghi": "2027-01-23",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "giao tủ cho nhà ông Bảy",
+    "ghi": "2027-01-18",
+    "lam": "2027-01-26",
+    "xong": "2027-01-26"
+   },
+   {
+    "dong": "hỏi lại chỗ kia",
+    "ghi": "2027-01-20",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "Mua keo sữa",
+    "ghi": "2027-01-25",
+    "lam": "2027-01-28",
+    "xong": null
+   },
+   {
+    "dong": "tới phiên mình trông mẹ từ 1/2",
+    "ghi": "2027-01-10",
+    "lam": "2027-02-01",
+    "xong": null
+   },
+   {
+    "dong": "đánh bóng bộ ghế 5 tiếng",
+    "ghi": "2027-01-24",
+    "lam": "2027-01-29",
+    "xong": null
+   },
+   {
+    "dong": "thuốc mẹ chị Hai mua rồi",
+    "ghi": "2027-01-26",
+    "lam": "2027-01-26",
+    "xong": "2027-01-26"
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Anh em đang bàn có nên đưa mẹ vào viện dưỡng lão, chưa ai dám nói thẳng.",
+  "dangNoi": null
+ },
+ {
+  "id": "C14",
+  "nguoi": "Chị Phượng, 40 tuổi, làm ở bưu điện Nam Định, hai con nhỏ",
+  "ngay": "2027-01-31",
+  "gio": "16:00",
+  "so": [
+   {
+    "dong": "Dọn tủ quần áo cũ đem cho",
+    "ghi": "2026-12-15",
+    "lam": "2026-12-20",
+    "xong": null
+   },
+   {
+    "dong": "Gói bánh chưng với bà nội 3/2, cả buổi",
+    "ghi": "2027-01-20",
+    "lam": "2027-02-03",
+    "xong": null
+   },
+   {
+    "dong": "mua lá dong 40 lá, hạt tiêu",
+    "ghi": "2027-01-26",
+    "lam": "2027-01-31",
+    "xong": "2027-01-31"
+   },
+   {
+    "dong": "đặt 5 cân thịt chỗ cô Tẹo lấy sáng 3/2",
+    "ghi": "2027-01-27",
+    "lam": "2027-01-29",
+    "xong": "2027-01-29"
+   },
+   {
+    "dong": "lì xì đổi tiền mới",
+    "ghi": "2027-01-20",
+    "lam": "2027-01-28",
+    "xong": "2027-01-28"
+   },
+   {
+    "dong": "Vé tàu về ngoại mùng 3",
+    "ghi": "2027-01-02",
+    "lam": "2027-01-04",
+    "xong": "2027-01-04"
+   },
+   {
+    "dong": "cắt tóc cho hai đứa",
+    "ghi": "2027-01-28",
+    "lam": "2027-02-02",
+    "xong": null
+   },
+   {
+    "dong": "lau cửa kính",
+    "ghi": "2027-01-25",
+    "lam": "2027-02-04",
+    "xong": null
+   },
+   {
+    "dong": "rửa lọ hoa",
+    "ghi": "2027-01-30",
+    "lam": "2027-02-04",
+    "xong": null
+   }
+  ],
+  "mucTieu": [
+   {
+    "ten": "Để dành tiền Tết",
+    "donVi": "triệu",
+    "dich": 15,
+    "han": "2027-02-02",
+    "ghi": [
+     [
+      "2027-01-05",
+      5
+     ],
+     [
+      "2027-01-15",
+      4
+     ],
+     [
+      "2027-01-29",
+      5
+     ]
+    ]
+   }
+  ],
+  "suThat": "Tết đã gần như xong; tủ quần áo cũ thì năm nào cũng để ra Giêng. Lương về ngày 1/2.",
+  "dangNoi": null
+ },
+ {
+  "id": "C15",
+  "nguoi": "Ông bà Sơn, ngoài 60, về hưu ở Đồng Nai, trông cháu cho con gái đi làm",
+  "ngay": "2027-02-10",
+  "gio": "07:50",
+  "so": [
+   {
+    "dong": "10/2 10h bà đi đo mắt",
+    "ghi": "2027-01-28",
+    "lam": "2027-02-10",
+    "xong": null
+   },
+   {
+    "dong": "10/2 10h30 đón cu Bi ở lớp vẽ, ông đón",
+    "ghi": "2027-02-08",
+    "lam": "2027-02-10",
+    "xong": null
+   },
+   {
+    "dong": "trả nợ ông Tư 2 triệu",
+    "ghi": "2027-02-01",
+    "lam": "2027-02-04",
+    "xong": "2027-02-04"
+   },
+   {
+    "dong": "hoá vàng mùng 4",
+    "ghi": "2027-02-04",
+    "lam": "2027-02-09",
+    "xong": "2027-02-09"
+   },
+   {
+    "dong": "sửa quạt trần, đợi thợ mùng 8 mới mở hàng",
+    "ghi": "2027-02-05",
+    "lam": "2027-02-13",
+    "xong": null
+   },
+   {
+    "dong": "nấu chè đậu cho Bi",
+    "ghi": "2027-02-09",
+    "lam": "2027-02-11",
+    "xong": null
+   },
+   {
+    "dong": "Dạy Bi đánh vần 15p mỗi ngày",
+    "ghi": "2027-01-04",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "14/2 mẹ Bi nghỉ, ông bà đi chùa 7h",
+    "ghi": "2027-02-07",
+    "lam": "2027-02-14",
+    "xong": null
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Hai ông bà dùng chung một cuốn sổ, việc trùng giờ là đã chia nhau.",
+  "dangNoi": null
+ }
+]

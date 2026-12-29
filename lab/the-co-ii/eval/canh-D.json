@@ -1,0 +1,862 @@
+[
+ {
+  "id": "D01",
+  "nguoi": "Ngân, 26 tuổi, ở Huế, đang nộp hồ sơ thạc sĩ ở Hà Lan",
+  "ngay": "2027-01-11",
+  "gio": "21:10",
+  "so": [
+   {
+    "dong": "Nộp hồ sơ Wageningen hạn 20/1",
+    "ghi": "2027-01-03",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "Sửa SOP lần 3 2 tiếng",
+    "ghi": "2027-01-08",
+    "lam": "2027-01-12",
+    "xong": null
+   },
+   {
+    "dong": "Xin thư giới thiệu cô Hạnh + thầy Phúc",
+    "ghi": "2026-12-29",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "Dịch bảng điểm",
+    "ghi": "2026-12-29",
+    "lam": "2027-01-05",
+    "xong": "2027-01-06"
+   },
+   {
+    "dong": "chạy bộ 3km",
+    "ghi": "2027-01-11",
+    "lam": "2027-01-11",
+    "xong": "2027-01-11"
+   },
+   {
+    "dong": "Trả sách thư viện trc 15/1",
+    "ghi": "2027-01-05",
+    "lam": "2027-01-14",
+    "xong": null
+   },
+   {
+    "dong": "gọi về cho ba",
+    "ghi": "2027-01-10",
+    "lam": "2027-01-11",
+    "xong": "2027-01-11"
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Ngân ngại làm phiền thầy cô nên cứ để đó, chưa nhắn ai.",
+  "dangNoi": {
+   "cau": "Còn 9 ngày tới hạn mà dòng xin thư cô Hạnh, thầy Phúc ghi từ 29/12 vẫn chưa làm. Thư cần người khác viết, nên nhắn ngay tối nay hoặc sáng mai.",
+   "viec": [
+    2,
+    0
+   ],
+   "viSao": "Thầy cô không kịp viết thì hồ sơ thiếu thư, trễ hạn 20/1."
+  }
+ },
+ {
+  "id": "D02",
+  "nguoi": "Quân, họa sĩ minh họa tự do ở Sài Gòn",
+  "ngay": "2027-01-13",
+  "gio": "09:05",
+  "so": [
+   {
+    "dong": "Vẽ bìa cho chị Vy hạn 18/1, 5 tiếng",
+    "ghi": "2027-01-06",
+    "lam": "2027-01-14",
+    "xong": null
+   },
+   {
+    "dong": "Gửi phác thảo tranh tường quán cà phê",
+    "ghi": "2027-01-11",
+    "lam": "2027-01-12",
+    "xong": "2027-01-12"
+   },
+   {
+    "dong": "chờ quán duyệt phác thảo",
+    "ghi": "2027-01-12",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "mua màu acrylic",
+    "ghi": "2027-01-10",
+    "lam": "2027-01-16",
+    "xong": null
+   },
+   {
+    "dong": "ck tiền net",
+    "ghi": "2027-01-13",
+    "lam": "2027-01-13",
+    "xong": null
+   },
+   {
+    "dong": "đăng tranh lên IG",
+    "ghi": "2027-01-12",
+    "lam": null,
+    "xong": null
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Chủ quán đang đi du lịch, cuối tuần mới xem. Quân đã chừa thứ Năm cho cái bìa.",
+  "dangNoi": null
+ },
+ {
+  "id": "D03",
+  "nguoi": "Thảo, nghiên cứu sinh năm cuối ngành kinh tế ở Hà Nội",
+  "ngay": "2027-01-18",
+  "gio": "08:30",
+  "so": [
+   {
+    "dong": "Nộp bản thảo chương 4 cho thầy hạn 31/1",
+    "ghi": "2027-01-04",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "Viết chương 4 2 tiếng mỗi ngày",
+    "ghi": "2027-01-04",
+    "lam": "2027-01-18",
+    "xong": null
+   },
+   {
+    "dong": "chạy lại mô hình bảng 4.2",
+    "ghi": "2027-01-15",
+    "lam": "2027-01-19",
+    "xong": null
+   },
+   {
+    "dong": "Đón con 16h30",
+    "ghi": "2027-01-18",
+    "lam": "2027-01-18",
+    "xong": null
+   },
+   {
+    "dong": "Coi thi giúp bộ môn T5 7h",
+    "ghi": "2027-01-14",
+    "lam": "2027-01-21",
+    "xong": null
+   },
+   {
+    "dong": "đóng bảo hiểm y tế",
+    "ghi": "2027-01-12",
+    "lam": "2027-01-17",
+    "xong": "2027-01-17"
+   }
+  ],
+  "mucTieu": [
+   {
+    "ten": "Chương 4",
+    "donVi": "trang",
+    "dich": 40,
+    "han": "2027-01-31",
+    "ghi": [
+     [
+      "2027-01-04",
+      2
+     ],
+     [
+      "2027-01-06",
+      1
+     ],
+     [
+      "2027-01-08",
+      2
+     ],
+     [
+      "2027-01-12",
+      1
+     ],
+     [
+      "2027-01-15",
+      2
+     ]
+    ]
+   }
+  ],
+  "suThat": "Thảo bị kẹt ở mô hình nên viết rất chậm, cứ nghĩ cuối tháng dồn là xong.",
+  "dangNoi": {
+   "cau": "Chương 4 mới được 8/40 trang sau hai tuần, còn 13 ngày thì phải gần 2,5 trang mỗi ngày, gấp bốn nhịp vừa rồi. Tính lại kế hoạch hoặc báo thầy sớm đi.",
+   "viec": [
+    0,
+    1
+   ],
+   "viSao": "Để tới sát 31/1 thì không còn đường xin lùi hạn hay thu hẹp chương."
+  }
+ },
+ {
+  "id": "D04",
+  "nguoi": "Bảo, đồng sáng lập một app đặt lịch cắt tóc ở Đà Nẵng",
+  "ngay": "2027-01-19",
+  "gio": "22:40",
+  "so": [
+   {
+    "dong": "T5 14h demo cho quỹ, online",
+    "ghi": "2027-01-12",
+    "lam": "2027-01-21",
+    "xong": null
+   },
+   {
+    "dong": "21/1 14h15 phỏng vấn ứng viên dev ở quán",
+    "ghi": "2027-01-19",
+    "lam": "2027-01-21",
+    "xong": null
+   },
+   {
+    "dong": "sửa slide số 7",
+    "ghi": "2027-01-18",
+    "lam": "2027-01-20",
+    "xong": null
+   },
+   {
+    "dong": "chờ Tín fix lỗi thanh toán",
+    "ghi": "2027-01-17",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "mua cáp HDMI",
+    "ghi": "2027-01-19",
+    "lam": "2027-01-20",
+    "xong": null
+   },
+   {
+    "dong": "gửi lương part-time",
+    "ghi": "2027-01-15",
+    "lam": "2027-01-19",
+    "xong": "2027-01-19"
+   },
+   {
+    "dong": "đá banh T7 17h",
+    "ghi": "2027-01-11",
+    "lam": "2027-01-23",
+    "xong": null
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Bảo ghi lịch phỏng vấn lúc đang vội, quên mất thứ Năm là 21/1.",
+  "dangNoi": {
+   "cau": "Thứ Năm 21/1 đang có demo cho quỹ lúc 14h và phỏng vấn lúc 14h15, hai việc đè nhau. Dời phỏng vấn ngay khi còn kịp báo ứng viên.",
+   "viec": [
+    0,
+    1
+   ],
+   "viSao": "Sát giờ mới phát hiện thì mất mặt với ứng viên hoặc trễ demo."
+  }
+ },
+ {
+  "id": "D05",
+  "nguoi": "Hòa, làm gốm thủ công ở Bình Dương, bán đơn Tết",
+  "ngay": "2027-01-20",
+  "gio": "07:15",
+  "so": [
+   {
+    "dong": "Nung mẻ bát đợt 3",
+    "ghi": "2027-01-15",
+    "lam": "2027-01-20",
+    "xong": null
+   },
+   {
+    "dong": "Gói 40 đơn quà Tết, gửi trước 27/1",
+    "ghi": "2027-01-10",
+    "lam": "2027-01-25",
+    "xong": null
+   },
+   {
+    "dong": "gọi nhà xe chốt ngày nhận hàng cuối",
+    "ghi": "2027-01-19",
+    "lam": "2027-01-20",
+    "xong": null
+   },
+   {
+    "dong": "đặt thùng carton với xốp",
+    "ghi": "2027-01-12",
+    "lam": "2027-01-13",
+    "xong": "2027-01-13"
+   },
+   {
+    "dong": "trả lời inbox",
+    "ghi": "2027-01-20",
+    "lam": "2027-01-20",
+    "xong": null
+   },
+   {
+    "dong": "Mua mai về chưng",
+    "ghi": "2027-01-18",
+    "lam": "2027-01-31",
+    "xong": null
+   }
+  ],
+  "mucTieu": [
+   {
+    "ten": "Đơn Tết đã gói",
+    "donVi": "đơn",
+    "dich": 40,
+    "han": "2027-01-27",
+    "ghi": [
+     [
+      "2027-01-16",
+      8
+     ],
+     [
+      "2027-01-18",
+      10
+     ],
+     [
+      "2027-01-19",
+      6
+     ]
+    ]
+   }
+  ],
+  "suThat": "Hòa đã nhắm trước lịch nhà xe, đơn đang chạy đúng tiến độ.",
+  "dangNoi": null
+ },
+ {
+  "id": "D06",
+  "nguoi": "Vy, nhà thiết kế tự do, đang chuẩn bị lịch và phong bao Tết cho khách",
+  "ngay": "2027-01-25",
+  "gio": "10:00",
+  "so": [
+   {
+    "dong": "Chốt file lịch với anh Lâm",
+    "ghi": "2027-01-18",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "Gửi xưởng in lịch 200 cuốn, in mất 7 ngày",
+    "ghi": "2027-01-18",
+    "lam": "2027-02-01",
+    "xong": null
+   },
+   {
+    "dong": "xưởng in nghỉ Tết từ 2/2",
+    "ghi": "2027-01-22",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "thiết kế bao lì xì",
+    "ghi": "2027-01-19",
+    "lam": "2027-01-22",
+    "xong": "2027-01-23"
+   },
+   {
+    "dong": "đi cắt tóc",
+    "ghi": "2027-01-24",
+    "lam": "2027-01-30",
+    "xong": null
+   },
+   {
+    "dong": "cho mèo tiêm phòng",
+    "ghi": "2027-01-20",
+    "lam": "2027-01-28",
+    "xong": null
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Vy định đợi anh Lâm ưng hẳn rồi mới gửi in, chưa đếm ngược ngày.",
+  "dangNoi": {
+   "cau": "Xưởng nghỉ từ 2/2 mà in mất 7 ngày, gửi ngày 1/2 là không kịp. Phải chốt với anh Lâm và gửi in trong hôm nay hoặc mai.",
+   "viec": [
+    1,
+    2,
+    0
+   ],
+   "viSao": "Lịch không ra trước Tết thì coi như bỏ."
+  }
+ },
+ {
+  "id": "D07",
+  "nguoi": "Đức, sắp đi Nhật làm kỹ sư cầu nối, đang ở Hải Phòng",
+  "ngay": "2027-01-06",
+  "gio": "19:45",
+  "so": [
+   {
+    "dong": "Học kanji 20 chữ mỗi ngày",
+    "ghi": "2027-01-04",
+    "lam": "2027-01-07",
+    "xong": null
+   },
+   {
+    "dong": "Khám sức khỏe 8h T7",
+    "ghi": "2027-01-05",
+    "lam": "2027-01-09",
+    "xong": null
+   },
+   {
+    "dong": "nhịn ăn sáng hôm khám",
+    "ghi": "2027-01-05",
+    "lam": "2027-01-09",
+    "xong": null
+   },
+   {
+    "dong": "bàn giao việc công ty cũ hạn 29/1",
+    "ghi": "2027-01-04",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "bán xe máy",
+    "ghi": "2027-01-04",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "chờ công ty Nhật gửi giấy COE",
+    "ghi": "2027-01-04",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "đưa mẹ đi chợ",
+    "ghi": "2027-01-06",
+    "lam": "2027-01-06",
+    "xong": "2027-01-06"
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Chưa tới ngày nộp visa, COE bên Nhật còn đang xử lý như bình thường.",
+  "dangNoi": null
+ },
+ {
+  "id": "D08",
+  "nguoi": "Mỹ Anh, nhiếp ảnh gia tự do ở Cần Thơ",
+  "ngay": "2027-02-01",
+  "gio": "20:30",
+  "so": [
+   {
+    "dong": "Giao ảnh cưới anh Tài",
+    "ghi": "2027-01-10",
+    "lam": "2027-01-18",
+    "xong": "2027-01-19"
+   },
+   {
+    "dong": "Giao album kỷ yếu lớp 12",
+    "ghi": "2027-01-12",
+    "lam": "2027-01-22",
+    "xong": "2027-01-23"
+   },
+   {
+    "dong": "Chụp sản phẩm cho tiệm bánh",
+    "ghi": "2027-01-18",
+    "lam": "2027-01-26",
+    "xong": "2027-01-26"
+   },
+   {
+    "dong": "mua sắm Tết",
+    "ghi": "2027-01-30",
+    "lam": "2027-02-03",
+    "xong": null
+   },
+   {
+    "dong": "lau lens",
+    "ghi": "2027-01-31",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "thu nợ sau khi giao: Tài 6tr, lớp 12 4tr, tiệm bánh 3tr",
+    "ghi": "2027-01-27",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "dọn nhà",
+    "ghi": "2027-02-01",
+    "lam": "2027-02-04",
+    "xong": null
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Cả ba khách chưa trả, Mỹ Anh ngại đòi.",
+  "dangNoi": {
+   "cau": "Ba khoản 13 triệu từ ảnh đã giao vẫn chưa thu, mà còn vài ngày là Tết. Nhắn khách tối nay hoặc mai.",
+   "viec": [
+    5
+   ],
+   "viSao": "Qua Tết khách dễ quên và tiền bị treo cả tháng."
+  }
+ },
+ {
+  "id": "D09",
+  "nguoi": "Khải, nhạc sĩ làm nhạc quảng cáo, làm việc ở nhà",
+  "ngay": "2027-01-14",
+  "gio": "09:00",
+  "so": [
+   {
+    "dong": "Phối 2 bài jingle 8 tiếng hạn 15/1",
+    "ghi": "2027-01-11",
+    "lam": "2027-01-14",
+    "xong": null
+   },
+   {
+    "dong": "Thu vocal với Na 3 tiếng hôm nay",
+    "ghi": "2027-01-12",
+    "lam": "2027-01-14",
+    "xong": null
+   },
+   {
+    "dong": "Mix demo gửi hãng sữa 4 tiếng hạn 15/1",
+    "ghi": "2027-01-13",
+    "lam": "2027-01-14",
+    "xong": null
+   },
+   {
+    "dong": "Dạy đàn 17h-19h",
+    "ghi": "2027-01-07",
+    "lam": "2027-01-14",
+    "xong": null
+   },
+   {
+    "dong": "15/1 đám cưới em họ cả ngày",
+    "ghi": "2027-01-02",
+    "lam": "2027-01-15",
+    "xong": null
+   },
+   {
+    "dong": "thay dây đàn",
+    "ghi": "2027-01-09",
+    "lam": null,
+    "xong": null
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Khải nhận thêm việc vì tưởng thứ Sáu còn làm được, quên đám cưới chiếm cả ngày.",
+  "dangNoi": {
+   "cau": "Mai đi đám cưới cả ngày, nên hôm nay phải gánh khoảng 15 tiếng làm cộng 2 tiếng dạy. Không đủ giờ: xin lùi một bài hoặc dời buổi thu ngay sáng nay.",
+   "viec": [
+    0,
+    2,
+    1,
+    4
+   ],
+   "viSao": "Tối nay mới vỡ ra thì không còn ai để báo, trễ cả hai hạn."
+  }
+ },
+ {
+  "id": "D10",
+  "nguoi": "Linh, chủ tiệm nail nhỏ kiêm vẽ tranh bán online",
+  "ngay": "2027-02-08",
+  "gio": "15:00",
+  "so": [
+   {
+    "dong": "mùng 3 Tết qua nội",
+    "ghi": "2027-02-01",
+    "lam": "2027-02-08",
+    "xong": "2027-02-08"
+   },
+   {
+    "dong": "vẽ tranh đặt của chị Hương hạn 25/2",
+    "ghi": "2027-01-20",
+    "lam": "2027-02-12",
+    "xong": null
+   },
+   {
+    "dong": "mở tiệm lại 12/2",
+    "ghi": "2027-02-01",
+    "lam": "2027-02-12",
+    "xong": null
+   },
+   {
+    "dong": "nhập sơn gel",
+    "ghi": "2027-02-01",
+    "lam": "2027-02-11",
+    "xong": null
+   },
+   {
+    "dong": "tưới lan",
+    "ghi": "2027-02-06",
+    "lam": "2027-02-08",
+    "xong": null
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Đang nghỉ Tết, mọi thứ đã sắp xong.",
+  "dangNoi": null
+ },
+ {
+  "id": "D11",
+  "nguoi": "Phong, chuẩn bị đi Úc học nghề bếp, ở Nha Trang",
+  "ngay": "2027-01-12",
+  "gio": "11:20",
+  "so": [
+   {
+    "dong": "Nộp visa online trước 25/1",
+    "ghi": "2027-01-05",
+    "lam": "2027-01-23",
+    "xong": null
+   },
+   {
+    "dong": "Làm lại hộ chiếu (hết hạn tháng 2), chờ 8 ngày làm việc",
+    "ghi": "2027-01-05",
+    "lam": "2027-01-22",
+    "xong": null
+   },
+   {
+    "dong": "chụp ảnh thẻ",
+    "ghi": "2027-01-05",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "Phụ bếp ca tối T2-T6",
+    "ghi": "2027-01-04",
+    "lam": "2027-01-12",
+    "xong": null
+   },
+   {
+    "dong": "gom sao kê của ba",
+    "ghi": "2027-01-08",
+    "lam": "2027-01-15",
+    "xong": null
+   },
+   {
+    "dong": "đi bơi",
+    "ghi": "2027-01-11",
+    "lam": "2027-01-13",
+    "xong": null
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Phong tưởng làm hộ chiếu và nộp visa là hai việc rời nhau.",
+  "dangNoi": {
+   "cau": "Visa cần hộ chiếu mới, mà bạn định 22/1 mới đi làm, chờ 8 ngày làm việc thì quá hạn 25/1. Đi làm hộ chiếu ngay tuần này.",
+   "viec": [
+    1,
+    0,
+    2
+   ],
+   "viSao": "Mỗi ngày lùi là visa trễ thêm, lỡ kỳ nhập học."
+  }
+ },
+ {
+  "id": "D12",
+  "nguoi": "Tâm, founder tiệm xà phòng thiên nhiên, làm một mình",
+  "ngay": "2027-01-27",
+  "gio": "08:00",
+  "so": [
+   {
+    "dong": "Đóng 30 đơn hạn hôm nay 17h",
+    "ghi": "2027-01-25",
+    "lam": "2027-01-27",
+    "xong": null
+   },
+   {
+    "dong": "Shipper tới lấy 16h",
+    "ghi": "2027-01-26",
+    "lam": "2027-01-27",
+    "xong": null
+   },
+   {
+    "dong": "in tem",
+    "ghi": "2027-01-25",
+    "lam": "2027-01-26",
+    "xong": "2027-01-26"
+   },
+   {
+    "dong": "nhờ em Út qua phụ sáng nay",
+    "ghi": "2027-01-26",
+    "lam": "2027-01-27",
+    "xong": null
+   },
+   {
+    "dong": "nấu mẻ xà phòng mới",
+    "ghi": "2027-01-24",
+    "lam": "2027-01-29",
+    "xong": null
+   },
+   {
+    "dong": "kê khai thuế quý hạn 30/1",
+    "ghi": "2027-01-10",
+    "lam": "2027-01-28",
+    "xong": null
+   },
+   {
+    "dong": "order trà sữa",
+    "ghi": "2027-01-27",
+    "lam": "2027-01-27",
+    "xong": null
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Ngày bận nhưng Tâm đã tính đủ, có người phụ.",
+  "dangNoi": null
+ },
+ {
+  "id": "D13",
+  "nguoi": "Hưng, giảng viên trẻ đang làm tiến sĩ từ xa",
+  "ngay": "2027-01-22",
+  "gio": "23:15",
+  "so": [
+   {
+    "dong": "Gửi bản sửa bài báo cho tạp chí hạn 5/3",
+    "ghi": "2027-01-15",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "đọc lại nhận xét phản biện 2",
+    "ghi": "2027-01-18",
+    "lam": "2027-01-24",
+    "xong": null
+   },
+   {
+    "dong": "Chấm 60 bài cuối kỳ hạn 29/1",
+    "ghi": "2027-01-18",
+    "lam": "2027-01-23",
+    "xong": null
+   },
+   {
+    "dong": "chờ đồng tác giả gửi phần số liệu",
+    "ghi": "2027-01-18",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "họp nhóm lab T2 20h",
+    "ghi": "2027-01-11",
+    "lam": "2027-01-25",
+    "xong": null
+   },
+   {
+    "dong": "thay nhớt xe",
+    "ghi": "2027-01-20",
+    "lam": null,
+    "xong": null
+   }
+  ],
+  "mucTieu": [
+   {
+    "ten": "Bài chấm",
+    "donVi": "bài",
+    "dich": 60,
+    "han": "2027-01-29",
+    "ghi": [
+     [
+      "2027-01-20",
+      10
+     ],
+     [
+      "2027-01-21",
+      12
+     ],
+     [
+      "2027-01-22",
+      11
+     ]
+    ]
+   }
+  ],
+  "suThat": "Đồng tác giả đã hẹn miệng tuần sau gửi; chấm bài đang dư sức.",
+  "dangNoi": null
+ },
+ {
+  "id": "D14",
+  "nguoi": "Nhi, sinh viên mỹ thuật vừa tốt nghiệp, làm freelance",
+  "ngay": "2027-01-05",
+  "gio": "14:00",
+  "so": [
+   {
+    "dong": "Gửi portfolio cho studio",
+    "ghi": "2027-01-04",
+    "lam": "2027-01-05",
+    "xong": null
+   },
+   {
+    "dong": "vẽ 3 mẫu sticker",
+    "ghi": "2027-01-04",
+    "lam": "2027-01-08",
+    "xong": null
+   },
+   {
+    "dong": "hỏi anh Sơn vụ việc đó",
+    "ghi": "2027-01-05",
+    "lam": null,
+    "xong": null
+   },
+   {
+    "dong": "học Blender 1 tiếng mỗi ngày",
+    "ghi": "2027-01-04",
+    "lam": "2027-01-05",
+    "xong": null
+   },
+   {
+    "dong": "mua giấy canson",
+    "ghi": "2027-01-03",
+    "lam": null,
+    "xong": null
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Sổ mới dùng hai ngày, chưa rõ hạn hay bối cảnh gì.",
+  "dangNoi": null
+ },
+ {
+  "id": "D15",
+  "nguoi": "Toàn, khởi nghiệp nông sản sấy, chuẩn bị đi hội chợ ở Thái Lan",
+  "ngay": "2027-01-18",
+  "gio": "16:30",
+  "so": [
+   {
+    "dong": "Bay Bangkok 22/1 6h sáng",
+    "ghi": "2027-01-05",
+    "lam": "2027-01-22",
+    "xong": null
+   },
+   {
+    "dong": "xin nhà cung cấp giấy kiểm nghiệm cho hàng mẫu",
+    "ghi": "2027-01-07",
+    "lam": "2027-01-12",
+    "xong": null
+   },
+   {
+    "dong": "in brochure tiếng Anh",
+    "ghi": "2027-01-10",
+    "lam": "2027-01-19",
+    "xong": null
+   },
+   {
+    "dong": "đổi baht",
+    "ghi": "2027-01-12",
+    "lam": "2027-01-20",
+    "xong": null
+   },
+   {
+    "dong": "đóng thùng hàng mẫu",
+    "ghi": "2027-01-15",
+    "lam": "2027-01-21",
+    "xong": null
+   },
+   {
+    "dong": "trả lời mail khách Hàn",
+    "ghi": "2027-01-17",
+    "lam": "2027-01-18",
+    "xong": "2027-01-18"
+   },
+   {
+    "dong": "đón bé ở trường",
+    "ghi": "2027-01-18",
+    "lam": "2027-01-18",
+    "xong": null
+   }
+  ],
+  "mucTieu": [],
+  "suThat": "Toàn đã gọi một lần, bên cung cấp hứa rồi im, Toàn quên mất.",
+  "dangNoi": {
+   "cau": "Giấy kiểm nghiệm định xin từ 12/1 vẫn chưa xong, còn hơn ba ngày là bay. Gọi nhà cung cấp ngay trước khi họ nghỉ chiều nay.",
+   "viec": [
+    1,
+    0,
+    4
+   ],
+   "viSao": "Không có giấy thì hàng mẫu có thể không mang đi được, mất công cả chuyến."
+  }
+ }
+]
