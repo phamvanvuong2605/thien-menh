@@ -63,8 +63,14 @@ test('đã khép thì nói đã khép, tự trôi thì nói tự trôi', () => {
 test('hai tình thế cùng dấu vết, khác cấu trúc thì nước đi trái nhau (G1)', () => {
   // Cùng một nhật ký: hai việc còn dở, ba ngày qua chưa đụng tới việc nào. Chỉ khác chỗ nào phải đợi.
   const lam = (ta, tb) => ({ T: 8, dk: [{ id: 'a', p: 0 }, { id: 'b', p: 0 }], viec: [{ id: 'va', dk: 'a', cong: 2, tre: ta, q: 0.95 }, { id: 'vb', dk: 'b', cong: 2, tre: tb, q: 0.95 }], nga: [['a', 'b']] });
-  const x = docTinhThe(lam([0, 0, 0], [3, 4, 5]), { sau: false }), y = docTinhThe(lam([3, 4, 5], [0, 0, 0]), { sau: false });
+  const x = docTinhThe(lam([0, 0, 0], [3, 4, 5])), y = docTinhThe(lam([3, 4, 5], [0, 0, 0]));
   assert.equal(x.ngay[0], 'vb'); assert.equal(y.ngay[0], 'va');
+});
+test('lời kể thiếu: biết là thiếu, hỏi cửa trước chỗ đợi, và vẫn đi được', () => {
+  const tt = { T: 12, dk: [{ id: 'a', p: null }, { id: 'b', p: 0 }], viec: [{ id: 'va', dk: 'a', cong: 1, tre: null, q: 0.8, lan: null, khep: null }, { id: 'vb', dk: 'b', cong: 2, tre: [0, 0, 0], q: null, lan: 1 }], nga: [['a', 'b']] };
+  const r = docTinhThe(tt); assert.deepEqual(r.hoi.map((x) => x.ve), ['cua', 'doi', 'san', 'lan', 'chac']);
+  assert.ok(r.V > r.W && r.ngay.length > 0);
+  for (let d = 1; d <= r.T; d++) assert.ok(r.troi[d] <= r.troi[d - 1] + 1e-12);
 });
 test('đọc tình thế là hàm thuần và ổn định', () => {
   const tt = sinh('Chưa rõ', 5), goc = JSON.stringify(tt), a = docTinhThe(tt), b = docTinhThe(tt);

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Cửa còn mở</title>
+<meta name="claude:search" content="Phòng đọc tình thế bằng tiếng Việt. Người dùng kể một việc sắp ngã ngũ, những điều cần có, chỗ phải đợi và lúc cửa khép; trang vẽ từng cửa trên thanh thời gian kéo được, chỉ việc nên khởi trước, việc chưa vội và câu nên hỏi thêm. Nền đỏ son và trắng vỏ trứng. Công cụ ra quyết định, thời cơ, thời điểm.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+:root{--son:#a81e14;--sam:#4a0c08;--den:#210806;--trung:#f8f3e9;--ngoc:#fff;--mo:#e9c9bd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;color-scheme:light;background:var(--trung);color:var(--den);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.band>*{max-width:1160px;margin-inline:auto}
+.son{background:var(--son);color:var(--trung)}
+h1{font-size:17px;font-weight:600;margin:0}h2{font-size:clamp(30px,5.4vw,50px);line-height:1.08;font-weight:800;margin:18px auto 10px;text-wrap:balance}
+h3{font-size:21px;line-height:1.25;font-weight:800;margin:0 0 10px}p{margin:0 0 10px;max-width:68ch}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.dau{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.mau{display:flex;flex-wrap:wrap;gap:6px}.mau button{background:none;border:0;border-bottom:2px solid transparent;padding:0 8px;color:var(--trung)}.mau button[aria-pressed=true]{border-color:currentColor;font-weight:600}
+.vi{font-size:18px;max-width:62ch}
+#hinh{margin-top:26px;position:relative}
+.hang{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:4px 18px;align-items:center;padding:7px 0}
+.hang b{font-weight:600;line-height:1.3}.hang small{display:block;font-size:13px;color:var(--mo);font-weight:400}
+.ray{height:44px;background:var(--sam);position:relative;overflow:hidden;border-radius:2px}
+.ray i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--trung) var(--a),color-mix(in srgb,var(--trung) 25%,var(--sam)) 100%);width:var(--b)}
+.ray span{position:absolute;inset:0 auto 0 0;background:var(--den);opacity:.62;width:var(--d);transition:width .12s}
+.ray em{position:absolute;right:10px;top:0;line-height:44px;font-style:normal;font-size:14px;color:var(--mo)}
+.hang.khep b{opacity:.6;text-decoration:line-through}
+.keo{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:4px 18px;align-items:center;margin-top:10px}
+input[type=range]{width:calc(100% + 26px);margin:0 -13px;height:44px;accent-color:var(--trung);background:none}
+.moc{display:flex;justify-content:space-between;font-size:13px;color:var(--mo)}
+.so{display:flex;flex-wrap:wrap;gap:10px 40px;margin-top:18px;align-items:baseline}.so div{font-size:15px}.so strong{font-size:38px;line-height:1.1;font-weight:800;display:block}
+.cot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 48px}
+ul{margin:0;padding:0;list-style:none}li{padding:10px 0;border-top:1px solid #21080626}li b{display:block;font-weight:600}
+.hoi{background:var(--sam);color:var(--trung);padding:22px 24px;border-radius:3px;margin-bottom:12px}.hoi p{font-size:19px;font-weight:600;line-height:1.35}
+.tra{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tra button,.nut{border:1.5px solid currentColor;background:none;border-radius:3px;padding:0 16px;font-weight:600}
+.tra input,form input:not([type=checkbox]),select{height:44px;border:1.5px solid #21080666;border-radius:3px;background:var(--ngoc);color:var(--den);padding:0 10px;font-size:16px}
+input[type=number]{width:5em}
+.nut.day{background:var(--son);color:var(--trung);border-color:var(--son)}
+fieldset{border:0;border-top:2px solid var(--den);margin:0 0 26px;padding:16px 0 0}legend{float:left;width:100%;padding:0;margin:0 0 6px}legend+*{clear:both}
+.o{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:6px 0}.o>label:first-child,.o>span:first-child{flex:0 0 15rem;font-weight:600}
+.im{background:#f0d9d0;margin-inline:-12px;padding-inline:12px}
+.ten{flex:1 1 14rem;width:100%}
+.chon{display:inline-flex;flex-wrap:wrap;gap:6px}.chon label{cursor:pointer}.chon input{position:absolute;opacity:0}.chon span{display:block;border:1.5px solid #21080666;border-radius:3px;padding:9px 12px;line-height:1.3}
+.chon input:checked+span{background:var(--den);color:var(--trung);border-color:var(--den)}.chon input:focus-visible+span{outline:3px solid var(--son);outline-offset:2px}
+.nho{font-size:14px;color:#5b3a34}.bo{border:0;background:none;text-decoration:underline;padding:0 6px;font-size:14px}
+.cho{opacity:.45}
+@media(max-width:640px){.hang,.keo{grid-template-columns:minmax(0,1fr)}.o>label:first-child,.o>span:first-child{flex-basis:100%}.so strong{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main>
+<section class="band son">
+  <div class="dau"><h1>Cửa còn mở</h1><div class="mau" id="mau" role="group" aria-label="Tình thế mẫu"></div></div>
+  <h2 id="loi" aria-live="polite">Đang đọc tình thế…</h2>
+  <p class="vi" id="vi"></p>
+  <div id="hinh"><div id="cua"></div>
+    <div class="keo"><label for="keo" id="nhanKeo">Nếu tôi chờ rồi mới bắt đầu</label><div><input type="range" id="keo" min="0" max="12" value="0" step="1"><div class="moc"><span id="m0"></span><span id="m1"></span></div></div></div>
+    <div class="so" id="so"></div></div>
+</section>
+<section class="band"><div class="cot">
+  <div><h3>Chỗ còn im lặng</h3><div id="im"></div></div>
+  <div><h3>Lúc nào làm gì</h3><ul id="viec"></ul></div>
+  <div><h3>Lối chưa có trong danh sách</h3><ul id="mo"></ul></div>
+  <div><h3>Điều khiến lời này sai</h3><ul id="sai"></ul></div>
+</div></section>
+<section class="band" id="ke" style="background:#fff"><div><h3 style="font-size:28px">Kể tình thế của bạn</h3><p>Chỉ cần gần đúng. Điều gì chưa biết thì cứ để “chưa biết”.</p></div>
+  <form id="form" onsubmit="return false"></form>
+  <p class="nho">Mọi thứ nằm trong trình duyệt này, không gửi đi đâu. <button type="button" class="bo" id="xoa">Xóa hết điều đã kể</button></p>
+</section>
+<section class="band son"><div class="cot" style="gap:20px 48px"><div><h3>Phòng này biết gì, không biết gì</h3></div><div id="gioihan"><!--GIOI-HAN--></div></div></section>
+</main>
+<script id="dongco" type="text/plain">/*DONG-CO*/</script>
+<script>/*TRANG*/</script>
+</body></html>

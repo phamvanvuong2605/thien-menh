@@ -1,19 +1,12 @@
 // Chấm G7 trên sự thật.   node cham.mjs <that.json> <tên=tệp.json> ...
 // Kế hoạch: { "A1": [ {viec, tu, khi}, ... ] }  ·  Cấu trúc (nhánh động cơ): tệp có tên bắt đầu bằng "cautruc"
 import { readFileSync, writeFileSync } from 'node:fs';
-import { giai, danhGia, khongLam, taoMoHinh } from '../../engine/giai.js';
+import { giai, danhGia, khongLam } from '../../engine/giai.js';
 import { theoLoi } from '../../engine/doi-chung.js';
 import { chonDungVung } from '../../engine/dam-may.js';
+import { theoKeHoach } from './ke-hoach.mjs';
 import { hat } from '../sinh.js';
 const doc = (f) => { const s = readFileSync(f, 'utf8'); return JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)); };
-export function theoKeHoach(tt, kh) {
-  const h = taoMoHinh(tt), iv = Object.fromEntries(h.m.viec.map((v, j) => [v.id, j])), id = Object.fromEntries(h.m.dk.map((d, i) => [d.id, i]));
-  const hongV = (s, j) => { const v = h.m.viec[j], k = h.oV + 2 * j; return s[k] < v.lan && !s[k + 1] && s[1 + v.dk] !== 2; };
-  const duoc = (khi, s) => { if (!khi || khi === 'luon') return true; const [a, b] = khi.split(':');
-    if (a === 'biet_hong') return s[1 + id[b]] === 1; if (a === 'chua_co') return s[1 + id[b]] !== 2; if (a === 'da_co') return s[1 + id[b]] === 2;
-    if (a === 'that_bai') return hongV(s, iv[b]); throw new Error('khi lạ: ' + khi); };
-  return (t, s) => { for (const x of kh) { const j = iv[x.viec]; if (j == null) throw new Error('việc lạ ' + x.viec); if (t >= (x.tu ?? 0) && h.coTheKhoi(t, s, j) && duoc(x.khi, s)) return j; } return -1; };
-}
 const [ft, ...nh] = process.argv.slice(2).filter((x) => !x.startsWith('--')); const THAT = doc(ft), ra = {};
 for (const ma in THAT) { const tt = THAT[ma].tt; ra[ma] = { loai: THAT[ma].loai, khongLam: danhGia(tt, khongLam), toiUu: giai(tt).giaTri, itDu: danhGia(tt, theoLoi('Ít thời gian dư nhất trước', tt)) }; }
 for (const x of nh) { const [ten, f] = x.split('='), d = doc(f);

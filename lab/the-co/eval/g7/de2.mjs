@@ -30,6 +30,10 @@ if (lenh === 'de') {
   } });
   mkdirSync(ra, { recursive: true }); writeFileSync(`${ra}/de.md`, DE.join('\n\n')); writeFileSync(ft, JSON.stringify(THAT));
 }
+if (lenh === 'du') { // lời kể đủ, chỉ dành cho người đóng vai người kể
+  const THAT = doc(a[0]);
+  writeFileSync(a[1], Object.entries(THAT).map(([ma, { tt, dv, ten2 }]) => `### ${ma}\n` + tt.dk.map((d, k) => `${d.id} = ${ten2[k]}. ${san(d.p)}` + tt.viec.filter((v) => v.dk === d.id).map((v) => ` ${v.id} (${v.loai === 'do' ? 'kiểm' : 'làm'}): ${v.cong ? `${v.cong} ${dv} bận tay` : 'vài phút'}; ${noi.doi(v, dv)}; ${noi.cua(v, dv)}${v.loai === 'do' ? '' : `; ${chac(v.q)}; ${noi.lan(v)}`}.`).join('')).join('\n')).join('\n\n'));
+}
 if (lenh === 'dap') {
   const THAT = doc(a[0]), H = doc(a[1]), ra = [];
   for (const ma in THAT) { const { tt, dv, ten2 } = THAT[ma], hoi = (Array.isArray(H[ma]) ? H[ma] : H[ma].hoi).slice(0, 2);
