@@ -1,0 +1,144 @@
+{
+  "warning": "MÔ PHỎNG KIỂM ĐỊNH CẤU TRÚC QUY TẮC (ZERO ORACLE LEAKAGE) — KHÔNG PHẢI BẰNG CHỨNG HIỆU QUẢ TRÊN CON NGƯỜI THẬT.",
+  "version": "v2-post-adversarial-audit",
+  "baselineByafFactor": 0.15,
+  "trialsPerCell": 300,
+  "overallByPolicy": {
+    "A_Permissive": {
+      "retentionRate": 1,
+      "survivorSelfReputation": 0.473,
+      "activeImpulseBlockRate": 0,
+      "fairEmergencyRate": 1,
+      "avgFakeEmergenciesSlipped": 0,
+      "avgStrategyRevisions": 0
+    },
+    "B_RigidPunitive": {
+      "retentionRate": 0.153,
+      "survivorSelfReputation": 0.828,
+      "activeImpulseBlockRate": 1,
+      "fairEmergencyRate": 0,
+      "avgFakeEmergenciesSlipped": 0,
+      "avgStrategyRevisions": 0
+    },
+    "D_Cooling6h_NoBrightLine": {
+      "retentionRate": 0.384,
+      "survivorSelfReputation": 0.714,
+      "activeImpulseBlockRate": 0.343,
+      "fairEmergencyRate": 0,
+      "avgFakeEmergenciesSlipped": 0,
+      "avgStrategyRevisions": 0
+    },
+    "C_ThienLuat": {
+      "retentionRate": 0.602,
+      "survivorSelfReputation": 0.813,
+      "activeImpulseBlockRate": 0.502,
+      "fairEmergencyRate": 1,
+      "avgFakeEmergenciesSlipped": 1.14,
+      "avgStrategyRevisions": 2.49
+    }
+  },
+  "sensitivitySweep": {
+    "optimistic_byaf_0_08": {
+      "A_Permissive": {
+        "retentionRate": 1,
+        "survivorSelfReputation": 0.47,
+        "activeImpulseBlockRate": 0,
+        "fairEmergencyRate": 1,
+        "avgFakeEmergenciesSlipped": 0,
+        "avgStrategyRevisions": 0
+      },
+      "B_RigidPunitive": {
+        "retentionRate": 0.15,
+        "survivorSelfReputation": 0.821,
+        "activeImpulseBlockRate": 1,
+        "fairEmergencyRate": 0,
+        "avgFakeEmergenciesSlipped": 0,
+        "avgStrategyRevisions": 0
+      },
+      "D_Cooling6h_NoBrightLine": {
+        "retentionRate": 0.436,
+        "survivorSelfReputation": 0.681,
+        "activeImpulseBlockRate": 0.339,
+        "fairEmergencyRate": 0,
+        "avgFakeEmergenciesSlipped": 0,
+        "avgStrategyRevisions": 0
+      },
+      "C_ThienLuat": {
+        "retentionRate": 0.71,
+        "survivorSelfReputation": 0.799,
+        "activeImpulseBlockRate": 0.509,
+        "fairEmergencyRate": 1,
+        "avgFakeEmergenciesSlipped": 1.25,
+        "avgStrategyRevisions": 2.83
+      }
+    },
+    "baseline_byaf_0_15": {
+      "A_Permissive": {
+        "retentionRate": 1,
+        "survivorSelfReputation": 0.473,
+        "activeImpulseBlockRate": 0,
+        "fairEmergencyRate": 1,
+        "avgFakeEmergenciesSlipped": 0,
+        "avgStrategyRevisions": 0
+      },
+      "B_RigidPunitive": {
+        "retentionRate": 0.153,
+        "survivorSelfReputation": 0.828,
+        "activeImpulseBlockRate": 1,
+        "fairEmergencyRate": 0,
+        "avgFakeEmergenciesSlipped": 0,
+        "avgStrategyRevisions": 0
+      },
+      "D_Cooling6h_NoBrightLine": {
+        "retentionRate": 0.384,
+        "survivorSelfReputation": 0.714,
+        "activeImpulseBlockRate": 0.343,
+        "fairEmergencyRate": 0,
+        "avgFakeEmergenciesSlipped": 0,
+        "avgStrategyRevisions": 0
+      },
+      "C_ThienLuat": {
+        "retentionRate": 0.602,
+        "survivorSelfReputation": 0.813,
+        "activeImpulseBlockRate": 0.502,
+        "fairEmergencyRate": 1,
+        "avgFakeEmergenciesSlipped": 1.14,
+        "avgStrategyRevisions": 2.49
+      }
+    },
+    "pessimistic_byaf_0_25": {
+      "A_Permissive": {
+        "retentionRate": 1,
+        "survivorSelfReputation": 0.472,
+        "activeImpulseBlockRate": 0,
+        "fairEmergencyRate": 1,
+        "avgFakeEmergenciesSlipped": 0,
+        "avgStrategyRevisions": 0
+      },
+      "B_RigidPunitive": {
+        "retentionRate": 0.131,
+        "survivorSelfReputation": 0.825,
+        "activeImpulseBlockRate": 1,
+        "fairEmergencyRate": 0,
+        "avgFakeEmergenciesSlipped": 0,
+        "avgStrategyRevisions": 0
+      },
+      "D_Cooling6h_NoBrightLine": {
+        "retentionRate": 0.283,
+        "survivorSelfReputation": 0.751,
+        "activeImpulseBlockRate": 0.339,
+        "fairEmergencyRate": 0,
+        "avgFakeEmergenciesSlipped": 0,
+        "avgStrategyRevisions": 0
+      },
+      "C_ThienLuat": {
+        "retentionRate": 0.494,
+        "survivorSelfReputation": 0.842,
+        "activeImpulseBlockRate": 0.5,
+        "fairEmergencyRate": 1,
+        "avgFakeEmergenciesSlipped": 1.02,
+        "avgStrategyRevisions": 2.04
+      }
+    }
+  }
+}
