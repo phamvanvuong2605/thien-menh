@@ -8,7 +8,7 @@ Mã Tam học phép tàng hình ba mươi năm thì thành. Phép này có một
 
 Y đem khoe vợ. Vợ nhìn, bảo có thấy gì đâu. Y bảo tại bà nhìn. Vợ quay đi, rồi quay lại, bảo vẫn có thấy gì đâu.
 
-Về sau y ăn trộm kho thóc của huyện, vào ra như chỗ không người, vì đúng là không có người. Quan bắt được nhờ y đi khoe. Giam một đêm, sáng ra phòng giam trống không. Quan hiểu, cho hai lính thay phiên nhau ngồi nhìn y, ngày cũng như đêm, không được chớp mắt cùng một lúc.
+Về sau y ăn trộm kho thóc của huyện, bị bắt vì đi khoe. Giam một đêm, sáng ra phòng giam trống không. Quan hiểu, cho hai lính thay phiên nhau ngồi nhìn y, ngày cũng như đêm, không được chớp mắt cùng một lúc.
 
 Cứ thế mười chín năm. Lính thứ nhất cưới vợ, Mã Tam bày cho cách ăn nói. Lính thứ hai mẹ ốm, y ngồi khóc cùng. Tới kỳ ân xá, người ta mở cửa cho y về. Y đứng ngoài đường một lúc. Người đi chợ qua lại, không ai để mắt tới.
 
@@ -40,61 +40,41 @@ Huyện Vĩnh Ninh có quan huyện họ Hồ, tại chức chín năm, kiện c
 
 Con cáo bị trói giữa sân. Hỏi vì sao làm yêu mà lại đi làm quan. Cáo thưa: “Tôi đọc sách thấy dạy như thế. Tôi tưởng ai cũng làm thế.”
 
-Triều đình bổ quan mới, lần này kiểm tra cẩn thận, đúng là người.
+Triều đình bổ quan mới, lần này có xét lý lịch ba đời.
 
 Được hai năm, dân Vĩnh Ninh góp tiền lập một cái miếu nhỏ bên bìa rừng, thờ cáo. Từ đấy hễ sắp đến kỳ bổ quan, đêm đến người ta lại dắt nhau ra bìa rừng, để sẵn ở đó một bộ mũ áo với mấy quyển sách.
 
-## Khấn nhầm
+## Rồng đi qua
 
-Làng Đồi Cháy hạn ba năm. Dân làng lập đàn cầu mưa, nhưng thầy cúng tuổi cao, đọc nhầm một câu trong bài khấn, thành ra lời khấn không tới Long Vương mà tới một vị thần nhỏ coi việc cửa ngõ.
+Chín mươi năm một lần, rồng bay qua vùng Khe Lĩnh. Bay hết ba ngày.
 
-Vị thần ấy từ khi có trời đất chưa được ai khấn bao giờ. Ông cảm động lắm. Ông không có mưa. Ông có cửa, vì vậy ông mở cửa.
+Ngày đầu, phía đông tối lại, người ta lùa trâu về, thắp đèn. Ngồi trong nhà nghe vảy cọ vào nhau ở trên cao, như có người kéo xích thuyền qua suốt cả bầu trời. Mưa rơi, mưa mặn. Tới trưa ngày thứ hai, nếu gan mà ngẩng lên thì thấy bụng nó, trắng, có những vết sẹo dài bằng con sông.
 
-Đúng nửa đêm, mọi cánh cửa trong làng đều bật mở. Cửa nhà, cửa chuồng, cửa tủ, nắp hòm, nắp chum. Đóng lại thì lại mở. Suốt ba ngày như thế. Trâu ông Cả sang ăn rơm nhà ông Hai. Lý trưởng có hai cái kho mà xưa nay vẫn bảo chỉ có một. Dưới gầm giường nhà bà phó có ông thợ cày. Trong hòm khóa của cụ Tú, người cả đời chê thơ thiên hạ, có bốn trăm bài thơ, dở.
+Dân Khe Lĩnh chín mươi năm lo việc ấy. Họ đắp đàn, dệt lụa, dạy trẻ con hát. Kỳ trước rồng qua, năm sau được mùa, nên họ biết là nó vừa ý. Kỳ trước nữa rồng qua thì có dịch, nên họ biết là trong làng có người ăn ở không ra gì, và đã tìm ra người ấy, một bà góa.
 
-Sang ngày thứ tư thì cửa đóng lại được. Trời vẫn không mưa. Nhưng trong kho thứ hai của lý trưởng có thóc đủ ăn tới mùa sau, và đã trót để cả làng nhìn thấy.
+Có anh Quản Đạt, cháu bốn đời của bà góa, muốn nó nhìn xuống một lần. Chỉ một lần. Anh nhịn vợ, nhịn rượu, hai mươi năm chất củi trên đỉnh Cột Cờ, chất cao bằng ba cái đình. Ngày thứ hai, khi bụng rồng ở ngay trên đầu, anh châm lửa. Lửa cao tới mức dưới đồng bằng cũng trông thấy. Lửa bén sang rừng thông, bén sang hai quả núi bên cạnh. Quản Đạt đứng giữa, tóc cháy, giơ hai tay, gọi nó bằng đủ các thứ tên.
 
-Dân làng tạ thần một con gà. Thần coi việc cửa ngõ nhận con gà, để nguyên không ăn, đem khoe khắp nơi.
+Đuôi rồng qua hết vào sáng ngày thứ tư. Trời quang, nắng lên. Rừng cháy thêm sáu hôm nữa.
 
-## Đôi giày đặt trước
+## Bốn mươi đêm
 
-Có đạo sĩ đi ngang phố Dép, vào hàng cụ tổ họ Vưu đặt một đôi giày cỏ, trả tiền trước, dặn: “Tôi vào hang sau núi ngủ một lát, xong thì mang lên cho tôi.”
+Nho sinh Từ Dụ, hai mươi sáu tuổi, trọ học ở chùa hoang, có cô gái đêm đêm tới gõ cửa. Tới đêm thứ ba thì cô nói thật mình là hồ ly, và nói luôn: “Mỗi đêm thiếp ở lại, chàng mất một năm. Chàng tự tính lấy.”
 
-Giày xong, cụ Vưu mang lên thì đạo sĩ đang ngủ. Hôm sau lên cũng thấy ngủ. Cụ già yếu, dặn lại con. Con dặn lại cháu. Giày cỏ để lâu thì mục, cứ ba năm nhà họ Vưu lại phải bện một đôi mới theo đúng số đo cũ. Qua ba triều vua. Có lần phố cháy, người ta bỏ cả bàn thờ, chỉ kịp vác theo người già và đôi giày.
+Từ Dụ có xem tướng tay, biết mình thọ sáu mươi sáu. Chàng tính. Bốn mươi đêm.
 
-Tới đời thứ sáu thì đạo sĩ tỉnh. Hôm ấy tới phiên thằng Vưu Tí, mười bốn tuổi, mang giày lên. Nó thấy một ông ngồi vươn vai ở cửa hang, sợ quá, chìa giày ra.
+Tính xong, chàng kéo cô vào.
 
-Đạo sĩ xỏ chân vào, nhăn mặt.
+Chàng bỏ sách. Ban ngày chàng ngủ, thức dậy thì ngồi nhìn cái cửa. Tới đêm thứ mười, tóc mai chàng bạc. Đêm thứ hai mươi, chàng ho. Người bạn học đến chơi, tưởng gặp thầy của Từ Dụ. Đêm thứ ba mươi, tay chàng run không cởi nổi dải áo, cô phải cởi lấy, và chàng cười, giục cô nhanh lên.
 
-“Chật,” ông nói.
+Đêm thứ ba mươi chín, cô không đến.
 
-Vưu Tí về kể lại. Cả họ Vưu, bốn mươi hai người, ngồi im phăng phắc quanh bàn thờ. Rồi ông trưởng họ đứng dậy đi tìm cỏ bện, vừa đi vừa quát: “Ngủ hai trăm năm thì chân nó phải to ra chứ! Sao không đứa nào nghĩ đến?”
+Từ Dụ chống gậy đi tìm. Đi bốn mươi dặm, tuyết ngang gối, tìm ra cái hang ở sau mả nhà họ Lục. Chàng nằm phục xuống trước cửa hang, đập tay vào đá.
 
-## Con đường ngắn
+“Còn một đêm của ta,” chàng nói. “Nàng định nuốt của ta à?”
 
-Từ xóm Ải sang chợ Mới có con đường tắt rất lạ. Đi thì chừng nửa buổi là tới. Về thì cũng con đường ấy mà phải đi ba ngày.
+Trong hang có tiếng khóc, bảo chàng về đi, sao lại có hạng người như chàng.
 
-Có anh thợ tiện tên Lương tính rằng: vậy nếu đi giật lùi từ chợ về, tức là *đi* chứ không phải là *về*, ắt sẽ nhanh. Anh đi giật lùi. Quả nhiên nhanh thật, nhanh đến nỗi tới nhà thì trời còn sáng, mà lại sáng hôm trước.
-
-Qua cửa sổ, anh thấy mình đang buộc gánh để đi chợ.
-
-Hai Lương cãi nhau to. Lương ở nhà bảo Lương đi chợ là đồ ma. Lương đi chợ bảo Lương ở nhà rằng nồi cá kho là để phần tôi về ăn. Vợ anh nghe ồn chạy ra, nhìn người này rồi nhìn người kia, và vì đã lấy chồng tám năm, chị không ngạc nhiên lâu. Chị bảo:
-
-“Một ông đi chợ, một ông bổ cho tôi đống củi.”
-
-Lúc ấy không ông nào nhận mình là ông ở nhà.
-
-## Lấy núi
-
-Dân bản Khoang mỗi đời phải gả một cô gái cho núi Phja Dạ. Cô nào cũng khóc. Người ta mặc áo cưới cho cô, dắt lên tới lưng chừng thì bỏ đấy chạy về, sáng hôm sau cô lại tự lần xuống, vì có thấy ai ra đón đâu.
-
-Đến lượt cô Sính. Cô không khóc. Cô ngồi chờ tới khuya rồi nói to: “Có lấy hay không thì nói một tiếng. Lạnh.”
-
-Núi lặng thinh. Một lúc sau có hòn đá lăn xuống dừng cạnh chân cô, tròn, còn ấm, chắc nằm dưới sâu mới lên.
-
-Cô Sính ở lại. Người dưới bản thỉnh thoảng thấy khói. Có hôm nghe tiếng cô mắng, và cả một sườn núi sạt xuống, có vẻ ngượng. Người ta bảo núi ấy vốn nhút nhát. Bao nhiêu đời có cô dâu tới mà nó cứ nín thở cho tới khi họ về.
-
-Bà cụ Sính sống rất thọ. Bây giờ lên tới đèo mà nhìn, sẽ thấy quanh chân Phja Dạ có bảy quả đồi con mà bản đồ đời trước không vẽ. Quả út có hai cái lúm.
+Chàng đập tới gần sáng. Rồi cửa mở.
 
 ## Kẻ trộm tên
 
@@ -110,17 +90,31 @@ Tên trộm òa lên khóc, bảo đúng rồi, đúng là nó, tôi nhớ ra r�
 
 Viên thư lại xếp sổ có thấy tên Hoàng Văn Bống trong sổ hộ. Một đứa bé, chết đuối, năm tuổi, cha mẹ cũng không còn ai. Ông định chạy theo gọi y lại. Mà muốn gọi thì phải gọi bằng tên ấy.
 
-## Áo lông vũ
+## Chia nhà
 
-Tiều phu thấy tiên nữ tắm suối, liền giấu áo lông vũ của nàng, theo đúng như trong chuyện cổ.
+Hai anh em họ Đỗ chia gia tài. Cái gì cũng chia đôi cho đúng. Ruộng chia bờ, giếng chia nửa miệng, cái sập gụ thì xẻ dọc, mỗi người khiêng về một nửa dựng vào vách. Bát lẻ một cái thì đập đi. Bà mẹ mỗi nhà nuôi một tháng, tháng thiếu tháng đủ có sổ.
 
-Tiên nữ thấy mất áo thì không kêu khóc. Nàng nhìn quanh, thấy trên bờ có cái quần của tiều phu, chàng cởi ra để lội qua suối cho khỏi ướt. Nàng lấy cái quần, ngồi lên.
+Bốn mươi chín ngày sau khi mất, ông bố hiện về. Ông về thật, có điều nửa trên ngồi ở nhà anh, than; nửa dưới ở nhà em, đi đi lại lại.
 
-Hai bên nói chuyện qua một bụi cây. Tiều phu bảo có áo mới về trời được. Tiên nữ bảo có quần mới về làng được. Tiều phu bảo tôi chờ được. Tiên nữ bảo ta sống ba vạn năm. Trời xẩm tối, muỗi ra. Tiều phu mặc áo lông vũ vào che cho đỡ muỗi thì thấy chân mình rời khỏi mặt đất, sợ quá, ôm lấy cành cây mà kêu.
+Hai nhà mời thầy cúng. Thầy bảo dễ thôi, ghép hai nửa cái sập lại, bày chung một mâm, thì cụ liền lại mà đi. Người anh bảo sập nhà tôi đánh bóng lại rồi. Người em bảo ghép ở nhà ai?
 
-Tiên nữ trèo lên gỡ chàng xuống. Hai bên trả đồ cho nhau, ai nấy mặc vào, có hơi ngượng.
+Được ba năm thì quen cả. Nhà anh có việc còn đem ra hỏi, vì cụ khôn hơn hồi sống. Nhà em thì đỡ phải nuôi chó.
 
-Đây là lần duy nhất trong loại chuyện này mà không có đám cưới nào, nên cũng không ai phải khổ. Nghe nói thỉnh thoảng họ vẫn gặp nhau ở suối ấy. Chàng mang ngô nướng.
+Bà mẹ mất vào ngày ba mươi tháng Chạp, là tháng thiếu, không có ngày ba mươi. Bà nằm ngoài ngõ tới mồng một.
+
+## Nước
+
+Chị Thơm, vợ anh lái gỗ, đêm hè hay ra sông tắm. Tắm lâu. Lúc về tóc ướt, môi tím, da lạnh, và anh sờ vào thì chị giật mình như người đang ngủ bị đánh thức.
+
+Anh lái gỗ rình. Trăng sáng. Anh thấy chị nằm ngửa trên mặt nước, không bơi mà không chìm. Không có ai cả. Chỉ có nước ở quanh chị thì dâng lên, chậm, rồi hạ xuống, và chị thì gọi một cái tên anh chưa nghe bao giờ.
+
+Anh không nói gì. Anh có gỗ, có người làm, trong một tháng anh đắp ngang sông một cái đập, cho nước đi lối khác. Lòng sông trước nhà cạn trơ, cá chết trắng. Chị Thơm ra đứng ở bờ, đứng từ sáng tới chiều, rồi về thổi cơm.
+
+Đêm ấy anh ngủ ngon. Gần sáng, anh thấy lạnh ở chân.
+
+Nước vào bằng lối cửa chính. Nó không tràn, nó đi, bề rộng vừa bằng một người, qua ngưỡng cửa, qua gian giữa, trèo lên giường, và nằm xuống ở khoảng giữa hai vợ chồng.
+
+Anh lái gỗ không dám cựa. Trong tối, anh nghe thấy vợ mình thở dài một cái, nhẹ cả người, và quay mặt sang phía bên kia.
 
 ## Con muỗi Thanh Khâu
 
@@ -128,9 +122,21 @@ Tiên nữ trèo lên gỡ chàng xuống. Hai bên trả đồ cho nhau, ai n�
 
 Con muỗi thì còn. Tới nay chừng chín trăm tuổi.
 
-Người trong thung lũng đều biết nó. Nó bay chậm, tiếng kêu trầm. Nó đã đốt hai vị hoàng đế và một vị thánh. Có mấy đạo sĩ tính ra rằng máu trong bụng nó giờ quý hơn mọi thứ đan, bèn rủ nhau tới bắt, căng lưới bảy ngày đêm. Con muỗi đậu trên vành nón của người trưởng nhóm suốt bảy ngày ấy.
+Người trong thung lũng đều biết nó. Nó bay chậm, tiếng kêu trầm. Nó đã đốt hai vị hoàng đế và một vị thánh. Người muốn bắt nó để lấy máu làm thuốc thì đời nào cũng có, và người nào cũng bị nó đốt.
 
 Trẻ con trong thung lũng tới năm lên sáu được đưa ra bờ suối, vén tay áo, ngồi chờ. Nó đốt một cái, ngứa ba hôm. Người ta bảo thế là được, từ nay cháu có họ với tất cả mọi người.
+
+## Con đường ngắn
+
+Từ xóm Ải sang chợ Mới có con đường tắt rất lạ. Đi thì chừng nửa buổi là tới. Về thì cũng con đường ấy mà phải đi ba ngày.
+
+Có anh thợ tiện tên Lương tính rằng: vậy nếu đi giật lùi từ chợ về, tức là *đi* chứ không phải là *về*, ắt sẽ nhanh. Anh đi giật lùi. Quả nhiên nhanh thật, nhanh đến nỗi tới nhà thì trời còn sáng, mà lại là sáng hôm trước.
+
+Qua khe cửa sổ, anh thấy mình đang buộc gánh để đi chợ. Vợ anh ngồi cạnh, vá áo cho người ấy, cắn chỉ, nói câu gì không nghe rõ. Cả hai cùng cười.
+
+Lương đứng nhìn một lúc. Rồi anh cầm cái búa ở đầu hồi, ra ngồi đợi ở chỗ khuất sau khúc quanh.
+
+Anh ở với vợ thêm ba mươi năm, có ba con, là người chồng tốt. Anh không đi chợ Mới lần nào nữa. Chỉ có điều anh không chịu ngồi quay lưng ra cửa sổ, và đêm nằm nghe thấy bước chân ngoài ngõ, dù chỉ là người đi tuần, anh vẫn lắng xem bước ấy đi tới, hay đi giật lùi.
 
 ## Thành tiên
 
