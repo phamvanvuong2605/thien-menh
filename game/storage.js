@@ -419,7 +419,11 @@ export function restore(storage,raw,{exported=null}={}) {
   const run=keep=>{
     try{
       if(keep&&current?.profile)archiveCurrent(storage,main);
-      else if(keep&&main!==null&&!current)put(storage,DAMAGED,today()+main);
+      else if(keep&&main!==null&&!current&&damaged(storage)!==main){
+        // Ô này chỉ có một và không ai đoán được phần hỏng nào cứu được: phần cũ đứng yên, phần mới phải ra tệp trước.
+        if(damaged(storage)===null)put(storage,DAMAGED,today()+main);
+        else if(exported!==main)throw Object.assign(Error('Trình duyệt đang giữ một phần dữ liệu hỏng từ trước. Chưa có gì thay đổi. Hãy tải dữ liệu hiện tại ra tệp, rồi xác nhận lại.'),{needsExport:true});
+      }
       write(storage,state,{trial:true});
       // Nhãn không đáng để bất cứ bản nào nhường chỗ. Không ghi được thì thôi: không nhãn nghĩa là được bảo vệ.
       try{if(outside)storage.setItem(IMPORTED,mark(text));else if(storage.getItem(IMPORTED)!==null)storage.removeItem(IMPORTED);}catch{storage.removeItem(IMPORTED);}

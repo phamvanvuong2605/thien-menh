@@ -161,6 +161,18 @@ const cases={
     ok('bị từ chối, nói rõ, không đổi gì',/chưa có nhân vật/.test(said)&&await all(p)===before&&await p.locator('[data-form=restore]').count()===0,said);
     await p.context().close();
   },
+  async 'bản chính hỏng lần hai khi phần hỏng cũ vẫn còn cất'(){
+    const p=await open({[MAIN]:'{mới hỏng',[DAMAGED]:'2026-01-01{cũ hơn'}),before=await all(p);
+    await pick(p,other);
+    await p.locator('[data-form=restore] button.primary').click();
+    const raw=p.locator('#dialog [data-action=raw]');await raw.waitFor();
+    ok('chưa tải ra tệp thì không ô nhớ nào thay đổi',await all(p)===before);
+    const [file]=await Promise.all([p.waitForEvent('download'),raw.click()]);
+    ok('tải được phần vừa hỏng',await readFile(await file.path(),'utf8')==='{mới hỏng');
+    await p.locator('[data-form=restore] button.primary').click();
+    ok('tải rồi thì khôi phục được, phần hỏng cũ còn nguyên',await saved(p,2)===2&&await get(p,DAMAGED)==='2026-01-01{cũ hơn');
+    await p.context().close();
+  },
   async 'tệp nhập hỏng'(){
     const p=await open({[MAIN]:mine,[DAY]:'2026-12-26'+other});
     const before=await all(p);

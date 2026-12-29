@@ -474,3 +474,4 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - **Logic:** toàn bộ `node --test`, ở bốn múi giờ. **DOM:** chuỗi HTML của thẻ ngày trong `tests/ngay-mai.test.js`. **Trình duyệt:** Chromium trên Linux, thêm hai bài `ngay` và `ngay-nho` đi trọn một ngày bằng nút thật ở 1280×800 và 390×844.
 - **Chưa kiểm:** Windows, Firefox, Safari, điện thoại thật, người dùng thật.
 - **K-01, vòng hai:** Codex chặn `c849a6e`. Đã sửa phần hoàn lại và thêm `game/khoa-luu.js` để hai cửa sổ không ghi đè nhau. Chi tiết ở mục K-01 của KHAI-NGUYEN-01.
+- **K-01, Codex chặn lần hai:** phần hỏng đã cất không còn bị thế chỗ. Lỗi ghi đồng thời khi giao dịch bị hủy còn nguyên, chờ quyết định chuyển bản lưu sang IndexedDB.

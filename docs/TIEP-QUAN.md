@@ -2,7 +2,7 @@
 
 Ghi đè tệp này ở cuối mỗi phiên. Không nối thêm lịch sử. Quyết định và số đo của Dòng ngày: `docs/HOI-THAM-02.md`, `docs/HOI-THAM-02-1.md`, `docs/HOI-THAM-02-2.md`. Vòng mới nhất: `docs/KHAI-NGUYEN-01.md`.
 
-**Trạng thái (28/12/2026):** `integration/hoi-tham-02` @ `49f1ba3` là bản Vương đang dùng thử bảy ngày, **không đẩy gì lên đó**. `integration/02-3` là nền chung. C-01, C-02, C-03 nằm ở nhánh `claude/pensive-brown-4mxjs7`, PR nháp vào `integration/02-3`, Codex đã chặn `c849a6e` ở #65, bản sửa vòng hai **chờ Codex kiểm lại**. Chưa có kết luận ấy thì không đóng gói thay bản đang dùng. Main chưa đổi. Sổ phát triển: `SO_PHAT_TRIEN.md`.
+**Trạng thái (28/12/2026):** `integration/hoi-tham-02` @ `49f1ba3` là bản Vương đang dùng thử bảy ngày, **không đẩy gì lên đó**. `integration/02-3` là nền chung. C-01, C-02, C-03 nằm ở nhánh `claude/pensive-brown-4mxjs7`, PR nháp vào `integration/02-3`, Codex chặn lần hai tại `dce037c`; lỗi P0 còn lại **chờ quyết định nơi giữ bản lưu**. Chưa có kết luận ấy thì không đóng gói thay bản đang dùng. Main chưa đổi. Sổ phát triển: `SO_PHAT_TRIEN.md`.
 
 **Giao việc:** `docs/giao-viec/README.md`. **Thứ tự làm:** `docs/THU-TU-PHAT-TRIEN.md`.
 
@@ -21,8 +21,8 @@ Ghi đè tệp này ở cuối mỗi phiên. Không nối thêm lịch sử. Quy
 **Gói Windows:** `tools/windows/*` cùng `dist/` trong một thư mục, nén lại. Giữ cổng 4427 để dữ liệu dùng thử còn nguyên khi thay bản.
 
 **Việc tiếp theo, theo thứ tự**
-1. Codex kiểm lại #65 trên SHA mới của PR. Có phát hiện thì sửa ở nhánh này.
+1. Vương quyết định nơi giữ bản lưu, sau đó sửa và Codex kiểm lại #65. Có phát hiện thì sửa ở nhánh này.
 2. Vương dùng gói thử riêng (cổng 4428). Câu hoặc gợi ý sai: thêm vào bài thử trước, rồi sửa.
 3. Rải việc nhiều ngày vào các ngày trước hạn. Hiện mới nói mỗi ngày cần bao nhiêu.
-4. Cần quyết định kiến trúc: giờ bắt đầu ngày, phiên dài hơn 2 giờ, lặp hằng tháng, nhắc khi đóng trình duyệt.
+4. Cần quyết định kiến trúc: **chuyển bản lưu chính sang IndexedDB (đang chặn C-01, xem K-01 trong KHAI-NGUYEN-01)**, giờ bắt đầu ngày, phiên dài hơn 2 giờ, lặp hằng tháng, nhắc khi đóng trình duyệt.
 5. Nhận PR 67 (thoại Đào) và PR 68 (đi lại thôn). Phần Luyện Khí của PR 70 chờ Vương.

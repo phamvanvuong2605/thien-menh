@@ -41,7 +41,7 @@ Codex tìm ra hai lỗi P0 trên `c849a6e`. Cả hai dựng lại được, và 
 
 **Web Locks không đủ.** Hai tab tăng một con số dưới Web Locks trong Chromium: mất 284/3.000 lượt với bản lưu rỗng, 1.499/3.000 với bản lưu 60 KB. Cửa mới xếp hàng bằng một giao dịch IndexedDB và nhớ dấu 64 lần ghi gần nhất. Cửa sổ nào còn thấy một dấu cũ thì chờ; quá hai giây thì từ chối và nói chưa có gì được ghi. Cùng phép thử, hơn 15.000 lượt, có hay không có Web Locks: mất 0.
 
-Bản lưu vẫn chỉ nằm trong `localStorage`, cấu trúc không đổi. Kho IndexedDB chỉ có dấu vân, mất cũng không sao. Không có cả IndexedDB lẫn Web Locks thì trò chơi từ chối ghi thay vì ghi liều.
+Bản lưu vẫn chỉ nằm trong `localStorage`, cấu trúc không đổi. Kho IndexedDB chỉ có dấu vân. Không có cả IndexedDB lẫn Web Locks thì trò chơi từ chối ghi thay vì ghi liều.
 
 **Vì sao bài kiểm cũ không thấy:** ca "tắt máy sau bất kỳ bước ghi nào" ném lỗi khẳng định ngay trong thao tác bộ nhớ, và chính `catch` của phần hoàn lại nuốt mất. Nay ghi sổ rồi chấm ở ngoài. Ba ca mới hỏng trên `c849a6e`, đạt trên bản sửa. Chạy ngẫu nhiên 184.532 lần khôi phục với lỗi ghi và lỗi xóa bất kỳ, sáu ô có tiến trình riêng, không bản nào vắng mặt ở bước nào.
 
@@ -50,6 +50,23 @@ Bản lưu vẫn chỉ nằm trong `localStorage`, cấu trúc không đổi. Kh
 **CI đỏ trên `5d9064c`:** hai ca hai tab mới hỏng trên máy chậm. Ca thứ nhất đóng tab một khi nó chưa ghi và chưa báo gì; dựng lại được 2/6 lượt với tab chậm 12 lần, còn khi chờ cả hai tab báo "Đã ghi" thì không lượt nào thiếu. Ca thứ hai ghi 4/4, không mất, chỉ thua ngưỡng số lượt. Nay ca một đòi cả hai tab phải báo đã ghi, ca hai ghi đủ 40 lượt cố định. Trên cửa ghi kiểu cũ cả hai ca vẫn hỏng. Thêm 139 tab mở giữa lúc tab khác ghi dồn, 16.549 lượt: mất 0.
 
 **Còn lại:** có Web Locks mà kho nhận việc xong mà không lưu nổi dấu (đĩa đầy), lại thêm cửa sổ kia chưa kịp thấy bản mới, thì cửa sổ kia vẫn có thể ghi đè; suy ra từ mã, chưa dựng lại được. Có Web Locks mà IndexedDB không mở được thì chỉ chờ 150 ms trước khi đọc, tức là thu hẹp chứ không đóng khe. Một tab chạy bản cũ của trò chơi mở cùng lúc không đi qua cửa này. Chưa kiểm mất điện thật, Windows, Firefox, Safari.
+
+## K-01 · Codex chặn lần hai tại `dce037c`
+Phần hoàn lại đã qua kiểm. Còn hai điểm.
+
+| Lỗi | Trạng thái |
+|---|---|
+| P0: giao dịch ghi dấu bị hủy sau khi bản lưu đã đổi thì cửa sổ kia vẫn ghi đè được | **Còn.** Chạy lại đoạn của Codex ba lượt: mất A3 ở 2/3 lượt có đệm 60.000 ký tự, không Web Locks |
+| P1: phần hỏng cất ở `.hong` bị phần hỏng mới thế chỗ | Đã sửa: phần cũ đứng yên, phần mới phải tải ra tệp trước. Ca mới hỏng trên `dce037c`, nay đạt; kiểm cả bằng nút thật |
+
+P0 không vá dứt điểm được khi bản lưu nằm ở `localStorage` còn thứ tự ghi nằm ở IndexedDB: hai kho không cùng xong hay cùng hủy. Hướng đúng là một nguồn chính trong IndexedDB, dữ liệu và số phiên bản cùng một giao dịch, chỉ báo "Đã ghi" sau khi giao dịch khép lại. Việc này đổi nơi giữ bản lưu nên **chờ Vương quyết định**.
+
+Phác thảo để quyết định:
+- Kho mới giữ bản chính, bản đầu ngày, các bản cũ, phần hỏng, số phiên bản và mã thao tác gần nhất để thử lại không cộng đôi.
+- Lần mở đầu chép nguyên các ô `localStorage` sang rồi đọc lại đối chiếu. Các ô cũ giữ nguyên, không ghi tiếp.
+- Hình dạng JSON của bản lưu và tệp xuất không đổi, nên tệp cũ vẫn nhập được và tệp mới vẫn mở được ở bản cũ.
+- Kho không mở được thì chỉ xem và xuất, không tự ghi sang chỗ khác.
+- Cái giá: mở lại bằng bản trò chơi cũ trên cùng địa chỉ sẽ thấy tiến trình lúc chuyển, muốn mang phần mới về phải xuất tệp.
 
 ## C-02 · Đọc hiểu lịch
 Đáp án của G-05 giữ nguyên từng chữ, chỉ gỡ dấu `dang_sai` ở câu đã đạt. Điểm dưới đây là **điểm sau sửa trên đề đã biết**, không phải điểm mù.

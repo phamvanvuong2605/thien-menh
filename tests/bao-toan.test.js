@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {apply,fresh} from '../game/engine.js';
-import {DAY_BACKUP,SAVE_KEY,copies,decode,read,restore,write} from '../game/storage.js';
+import {DAMAGED,DAY_BACKUP,SAVE_KEY,copies,decode,read,restore,write} from '../game/storage.js';
 
 const J=JSON.stringify,PAST='2025-01-01',PREV=SAVE_KEY+'.previous';
 const SLOTS=[SAVE_KEY,DAY_BACKUP,PREV,PREV+'.2',PREV+'.3',PREV+'.4'];
@@ -229,4 +229,18 @@ test('Ô nhường chỗ cho bản đầu ngày mà không trả lại được:
     check();hit+=shut;
   }
   assert.ok(hit>5,hit);
+});
+
+test('Codex K-01 vòng 2: phần hỏng cất từ trước không bị phần hỏng mới thế chỗ',()=>{
+  const old='2026-01-01{cũ hơn',now='{mới hỏng',C=J(wide('C'));
+  const store=box([[SAVE_KEY,now],[DAMAGED,old]]),before=same(store);
+  assert.throws(()=>restore(store,C),e=>e.needsExport===true&&/phần dữ liệu hỏng từ trước/.test(e.message));
+  assert.deepEqual(same(store),before);
+  // Tải tệp khác với bản đang hỏng thì chưa tính.
+  assert.throws(()=>restore(store,C,{exported:'{khác'}));assert.deepEqual(same(store),before);
+  restore(store,C,{exported:now});
+  assert.equal(store.getItem(SAVE_KEY),C);assert.equal(store.getItem(DAMAGED),old);
+  // Đúng phần hỏng ấy đã được cất rồi thì không cần hỏi lại.
+  const again=box([[SAVE_KEY,now],[DAMAGED,'2026-01-01'+now]]);
+  restore(again,C);assert.equal(again.getItem(DAMAGED),'2026-01-01'+now);
 });
