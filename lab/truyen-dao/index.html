@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thiên Mệnh · Truyền Đạo Đợt 2 — Nguyên Mẫu Thực Tri &amp; Thực Hành</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101417'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23d8a657' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2363c59e'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <p class="eyebrow">THIÊN MỆNH · TRUYỀN ĐẠO · ĐỢT 2 (CÔ LẬP · KHÔNG GHI BẢN LƯU CHÍNH)</p>
+        <h1>Thực Tri, Thực Hành &amp; Năng Lực Dẫn Đạo</h1>
+        <p class="subtitle">
+          18 nút Tàng Kinh Các v1 · 3 con đường chuyên môn $0/Zero-AI · 5 công cụ truyền thụ tương tác · Máy trạng thái 6 bước sửa gốc TD-R02-01..03.
+        </p>
+      </div>
+      <div class="topbar-badges">
+        <span class="badge badge-warn">Tầng 2 cô lập · Chưa nghiệm thu</span>
+        <span class="badge badge-ok">100% RAM · Không đụng thien-menh.save</span>
+      </div>
+    </div>
+
+    <nav class="main-tabs" aria-label="Bốn không gian thực nghiệm Truyền Đạo">
+      <button type="button" class="tab-btn active" data-tab="journey">1. Khởi hành 5 phút &amp; Vòng 6 bước</button>
+      <button type="button" class="tab-btn" data-tab="kb">2. Tàng Kinh Các v1 (18 nút)</button>
+      <button type="button" class="tab-btn" data-tab="tracks">3. Ba Con Đường Chuyên Môn</button>
+      <button type="button" class="tab-btn" data-tab="tools">4. Năm Công Cụ Truyền Thụ</button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <!-- TAB 1: KHỞI HÀNH 5 PHÚT & VÒNG 6 BƯỚC -->
+    <section id="tab-journey" class="tab-panel active">
+      <div class="transparency-strip" aria-label="Minh bạch năng lực nguyên mẫu">
+        <strong>Minh bạch năng lực:</strong>
+        <span class="pill pill-real">Chạy thật tất định</span> Kiểm lược đồ 18 nút, khóa tuần tự, đồng bộ 0A, bất biến T0, kiểm cấu trúc con trỏ &amp; bộ định tuyến từ khóa.
+        <span class="pill pill-curated">Biên soạn sẵn</span> 18 nút tri thức, 3 con đường, 3 nhân vật mẫu &amp; lời Danh sư.
+        <span class="pill pill-sim">Mô phỏng</span> Các nút chọn phản hồi mẫu Bước 4 — <em>không thay thế thẩm định chuyên môn hay người thật ngoài đời</em>.
+      </div>
+
+      <!-- Bộ định tuyến ngoài kịch bản & 4 cửa vào ngày đầu -->
+      <section class="day1-grid">
+        <div class="card">
+          <div class="card-head-row">
+            <h2>Bốn Cửa Vào Ngày Đầu (Chọn theo hoàn cảnh thật · &lt;= 5 phút)</h2>
+            <button type="button" class="btn-ghost" id="btn-open-custom">Mở biểu mẫu tự nhập chi tiết</button>
+          </div>
+          <div id="day1-doors" class="doors-grid"></div>
+
+          <div class="preset-bar">
+            <span class="preset-label">Hoặc thử nhanh 3 hồ sơ tiêu chuẩn:</span>
+            <div id="scenario-switcher" class="scenario-row"></div>
+          </div>
+        </div>
+
+        <div class="card router-card">
+          <h2>Thử Một Vấn Đề Tự Nhập Ngoài Kịch Bản (TD-14 · Minh Bạch Giới Hạn)</h2>
+          <p class="muted small">
+            Gõ bất kỳ vấn đề thật nào của bạn (kể cả lĩnh vực không có trong kho như gốm sứ, y tế, pháp lý...) để kiểm chứng bộ máy hiểu tới đâu và khi nào chủ động thừa nhận chưa biết.
+          </p>
+          <textarea id="router-input" rows="3" placeholder="VD: Tôi học tiếng Anh 5 năm vẫn sợ nói, hoặc: Tôi muốn pha men gốm không bị rạn, hoặc: Tôi đang làm dự án web nhưng cứ phụ thuộc AI..."></textarea>
+          <div class="router-actions">
+            <button type="button" class="btn-primary" id="btn-run-router">Phân tích minh bạch (Tất định cục bộ)</button>
+            <button type="button" class="btn-ghost" id="btn-router-sample-out">Thử ca ngoài kho (men gốm)</button>
+            <button type="button" class="btn-ghost" id="btn-router-sample-safe">Thử ca ngoài thẩm quyền (y tế)</button>
+          </div>
+          <div id="router-result"></div>
+        </div>
+      </section>
+
+      <!-- Vòng 6 bước đầy đủ + Sidebar Nguồn lực & Lịch sử Hợp đồng -->
+      <div class="layout">
+        <aside class="sidebar">
+          <section class="card" id="profile-summary"></section>
+
+          <section class="card">
+            <h2>Kiểm Toán Nguồn Lực 4 Câu (TD-07)</h2>
+            <p class="muted small">Đổi bất kỳ thông số nào để kiểm tra đồng bộ toàn diện 0A (TD-R02-02). Đây là tín hiệu tự khai chỉnh tải việc, không phải chẩn đoán y khoa.</p>
+            <div class="form-grid">
+              <label>
+                <span>Quỹ giờ tỉnh táo / tuần: <strong id="hours-val">5</strong> giờ</span>
+                <input type="range" id="res-hours" min="1" max="20" step="1" value="5" />
+              </label>
+              <label>
+                <span>Trạng thái nghỉ ngơi tự khai</span>
+                <select id="res-sleep">
+                  <option value="ok">Ổn định</option>
+                  <option value="fragile">Mỏng / dễ mệt</option>
+                  <option value="depleted">Tự khai cạn sức / thiếu ngủ nhiều đêm (bật 0A)</option>
+                </select>
+              </label>
+              <label>
+                <span>Ràng buộc cấu trúc chính</span>
+                <select id="res-barrier">
+                  <option value="none">Không có cản trở lớn</option>
+                  <option value="shift_work">Làm ca kíp biến động</option>
+                  <option value="family_care">Chăm sóc gia đình</option>
+                  <option value="finance_tight">Biên tài chính hẹp (ưu tiên $0)</option>
+                  <option value="noisy_env">Môi trường nhiều nhiễu</option>
+                </select>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="res-witness" />
+                <span>Đã có Nhân chứng Ngoại sinh (người dùng / đồng nghiệp / kỳ thi)</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="opt-direct-voice" />
+                <span>Bật Opt-in <strong>Thiên Cơ Trực Ngôn</strong> (tự khóa khi 0A)</span>
+              </label>
+            </div>
+            <div id="feasibility-box" class="feasibility-box"></div>
+          </section>
+
+          <section class="card">
+            <h2>Lịch Sử Hợp Đồng T0 Bất Biến (TD-R02-03)</h2>
+            <div id="contract-history-box" class="small"></div>
+          </section>
+
+          <section class="card">
+            <h2>Nhật Ký Kiểm Toán Phiên (RAM)</h2>
+            <ol id="audit-log" class="audit-log"></ol>
+          </section>
+        </aside>
+
+        <section class="workspace">
+          <nav id="stepper" class="stepper" aria-label="6 bước Truyền Đạo"></nav>
+          <div id="stage-content" class="card stage-card"></div>
+          <div class="stage-nav">
+            <button type="button" id="btn-prev" class="btn-ghost">← Bước trước</button>
+            <span id="stage-status" class="muted small"></span>
+            <button type="button" id="btn-next" class="btn-primary">Bước tiếp →</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB 2: TÀNG KINH CÁC V1 (18 NÚT THỰC DÙNG) -->
+    <section id="tab-kb" class="tab-panel">
+      <div class="card">
+        <div class="card-head-row">
+          <div>
+            <h2>Tàng Kinh Các Phiên Bản 1 · 18 Nút Tri Thức Thực Dùng (TD-12)</h2>
+            <p class="muted small">Mọi nút đều có đủ 6 chiều kiểm định (<code>TD-INV-05</code>): Cổ thư · Kim thư + nguồn + phạm vi + phản chứng · Cách luyện 3 mức · Bài thử đầu ra &amp; Chuyển giao · Chuỗi tiên quyết DAG.</p>
+          </div>
+          <span class="badge badge-ok" id="kb-count-badge">18 / 18 nút hợp lệ</span>
+        </div>
+        <div class="kb-filters">
+          <input type="search" id="kb-search" placeholder="Tìm theo vấn đề, tên nút, tác giả (VD: giấc ngủ, trì hoãn, AI, Ericsson, nút cổ chai)..." />
+          <select id="kb-domain-filter">
+            <option value="">Tất cả lĩnh vực (K01–K06, K08–K10)</option>
+          </select>
+          <select id="kb-dim-filter">
+            <option value="0">Tất cả 18 phương diện Luyện Tâm</option>
+          </select>
+          <label class="checkbox-row inline-check">
+            <input type="checkbox" id="kb-0a-only" />
+            <span>Chỉ nút an toàn 0A</span>
+          </label>
+        </div>
+      </div>
+      <div class="kb-layout">
+        <div id="kb-list" class="kb-list"></div>
+        <div id="kb-detail" class="card kb-detail"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BA CON ĐƯỜNG CHUYÊN MÔN (TD-13) -->
+    <section id="tab-tracks" class="tab-panel">
+      <div class="card">
+        <h2>Ba Con Đường Chuyên Môn Thực Sự Khác Biệt (TD-13)</h2>
+        <p class="muted small">Không đưa mọi khát vọng về cùng một lời khuyên "chia nhỏ mục tiêu". Mỗi con đường có bản đồ năng lực riêng, tài liệu mở $0, phương án không cần AI trả phí và ranh giới chuyên gia rõ ràng.</p>
+        <div id="track-selector" class="scenario-row"></div>
+      </div>
+      <div id="track-detail" class="track-detail"></div>
+    </section>
+
+    <!-- TAB 4: NĂM CÔNG CỤ TRUYỀN THỤ TƯƠNG TÁC (TD-14) -->
+    <section id="tab-tools" class="tab-panel">
+      <div class="card">
+        <h2>Năm Công Cụ Truyền Thụ Tương Tác Thật (TD-14)</h2>
+        <p class="muted small">Nhập thẳng vấn đề hoặc bài học thật của bạn hôm nay. Bộ máy chạy thẩm định cấu trúc tất định cục bộ (không giả vờ AI chấm chuyên môn) và cho phép gắn thẳng kết quả vào cam kết Bước 3.</p>
+        <div id="tool-selector" class="scenario-row"></div>
+      </div>
+      <div class="tools-layout">
+        <div id="tool-form-box" class="card"></div>
+        <div id="tool-output-box" class="card"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal tự nhập hoàn cảnh chi tiết -->
+  <dialog id="custom-dialog" class="dialog">
+    <form method="dialog" id="custom-form" class="dialog-card">
+      <h2>Tự Nhập Hoàn Cảnh Thực Tế Của Bạn</h2>
+      <p class="muted small">Thiên Cơ chỉ tạo Giả thuyết Cấp 2 tạm thời (không bao giờ tự bịa Dữ kiện Cấp 1) và không lưu bất kỳ dữ liệu nào ra ổ đĩa.</p>
+      <div class="form-grid">
+        <label>
+          <span>Tên xưng hô</span>
+          <input type="text" id="cus-name" value="Vương" required />
+        </label>
+        <label>
+          <span>Cửa vào phù hợp nhất lúc này</span>
+          <select id="cus-situation">
+            <option value="know_task">Cửa 1 · Đã biết rõ việc cần làm hôm nay</option>
+            <option value="lost_direction">Cửa 2 · Chưa rõ phương hướng / đang mông lung</option>
+            <option value="big_goal_no_method" selected>Cửa 3 · Có khát vọng lớn nhưng thiếu nền &amp; phương pháp</option>
+            <option value="plateau_automation">Cửa 4 · Đã có chuyên môn cao nhưng gặp bình cảnh</option>
+          </select>
+        </label>
+        <label>
+          <span>Gắn con đường chuyên môn (tùy chọn)</span>
+          <select id="cus-track">
+            <option value="">Tự do (không gắn 3 con đường mẫu)</option>
+            <option value="english-practical">Con đường 1 · Học Ngoại ngữ thực dụng (Tiếng Anh)</option>
+            <option value="software-product">Con đường 2 · Lập trình &amp; Xây dựng Sản phẩm số</option>
+            <option value="business-operations">Con đường 3 · Quản trị, Kinh doanh &amp; Dòng tiền</option>
+          </select>
+        </label>
+        <label>
+          <span>Mục tiêu / việc bạn quan tâm <em id="cus-goal-hint" class="muted">(có thể bỏ trống ở Cửa 2)</em></span>
+          <input type="text" id="cus-goal" placeholder="VD: Giao tiếp tiếng Anh trong họp công việc / Xây công cụ web quản lý đơn hàng" />
+        </label>
+        <label>
+          <span>Quỹ giờ tỉnh táo / tuần</span>
+          <input type="number" id="cus-hours" min="1" max="30" value="6" />
+        </label>
+        <label>
+          <span>Trạng thái nghỉ ngơi tự khai</span>
+          <select id="cus-sleep">
+            <option value="ok">Ổn định</option>
+            <option value="fragile">Mỏng / dễ mệt</option>
+            <option value="depleted">Cạn sức / thiếu ngủ nhiều đêm (kích hoạt 0A)</option>
+          </select>
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="cus-cancel" class="btn-ghost">Đóng</button>
+        <button type="submit" class="btn-primary">Khởi tạo phiên thử nghiệm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
