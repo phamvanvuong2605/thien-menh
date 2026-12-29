@@ -13,6 +13,7 @@ import {isJourneyAction,journeyAction} from './journey.js';
 import {today} from './tasks.js';
 import {encounter,turn} from './combat.js';
 import {applyDay,dayActions,keepWithinDue,prune} from './dong-ngay.js';
+import {applyBig,bigActions} from './khai-nguyen.js';
 import {afterAction,applyTuHanh,isTuHanhAction} from './tu-hanh.js';
 
 export const fresh = () => ({version:2,profile:null,tasks:[],grants:{},groups:[],rest:[],diary:{},spent:0,equipped:{},battle:null,result:null,
@@ -28,7 +29,13 @@ export function apply(original,action,d=new Date(),id=()=>crypto.randomUUID()) {
   let message='';
   if (!s.profile && type!=='create') throw Error('Hãy tạo nhân vật trước.');
   if(dayActions.has(type))return applyDay(s,action,d,id,(state,next,nextId=id)=>apply(state,next,d,nextId));
+  if(bigActions.has(type)){
+    const result=applyBig(s,action,d);
+    if(result.message)journal(result.state,d,result.message);
+    return result;
+  }
   if(isJourneyAction(type)){
+    if(type==='edit'&&s.tasks.some(t=>t.id===action.id&&t.lon)&&(action.data?.period!=='once'||(action.data.mode??'check')!=='check'))throw Error('Việc lớn giữ kiểu một lần. Muốn đổi, hãy đưa nó về việc thường trước.');
     message=journeyAction(s,action,d,id);
     if(type==='delete')prune(s);
     if(type==='edit')keepWithinDue(s,action.id);
