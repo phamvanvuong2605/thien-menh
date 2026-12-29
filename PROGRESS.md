@@ -447,3 +447,10 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 - Phạm vi đã kiểm: `npm test` 231 bài đạt (gồm 15 bài của lab) và `check:build` đạt trên nhánh này; bài của lab gồm một mô phỏng viết độc lập để đối chiếu bộ giải; thao tác thật bằng Chromium ở cỡ 1200 và 390 điểm ảnh (kéo thời gian, trả lời tại chỗ, tải lại, kể chuyện mới, ký tự lạ, tình thế đã khép, việc chưa gấp). Một phiên phản biện độc lập đã soát số liệu, lời và mã; điều bị rút ghi ở `04_PHUONG_PHAP_VA_PHEP_THU.md`.
 - Phép thử người thật đã soạn, chưa mời ai: 4 bài kiểm mã chấm, và Chromium đi hết phiếu ở cả hai nhóm, đối chiếu dòng gửi đi không chứa lời kể.
 - Chưa kiểm: người thật, Safari, trình đọc màn hình, máy yếu.
+
+# Lab Thế Cơ II (nghiên cứu độc lập, không đổi phiên bản game)
+
+- Kết luận ở `design/research/the-co-ii/00_KET_LUAN.md`, nguyên mẫu ở `lab/the-co-ii/dong-ngay-the-co.html`. Không đổi `game/`, `ui/`, bản lưu, nhật ký. Chỉ đọc Dòng ngày từ `claude/pensive-brown-4mxjs7` tại `3b68f03`.
+- Logic: 16 bài của lab, gồm 2.000 trạng thái ngẫu nhiên trên bộ máy thật. Trình duyệt: Chromium 390 điểm ảnh đi hết sổ mẫu, sổ trống, sửa câu ghi, tải lại, nạp tệp lưu đúng và hỏng, AI giả lập, không gọi mạng. `npm test` 247 bài và `check:build` đạt.
+- Ba phiên phản biện độc lập. Mười lỗi kỹ thuật tái hiện được đã sửa; những số liệu phải rút lại ghi ở `04_HOP_DONG_KIEM_DINH.md`, mục S6.
+- Chưa kiểm: người thật, Safari, trình đọc màn hình, tấn công AI bằng chữ trong dòng việc với mô hình thật. Trên bản tải nông như của CI, bài của lab này tự bỏ qua và báo lý do.

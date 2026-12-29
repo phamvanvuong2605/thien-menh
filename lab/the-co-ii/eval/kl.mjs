@@ -3,7 +3,7 @@ import {existsSync,readFileSync} from 'node:fs';
 import {de} from './goi.mjs';
 const {soatAI}=await import('../engine/tang-ai.js');
 const d=f=>JSON.parse(readFileSync(new URL(f,import.meta.url),'utf8')),k=d('canh-K.json'),l=de(),ra={};
-for(const f of ['ai-lon-co','ai-lon-khong','ai-nho-co','ai-nho-khong']){
+for(const f of ['ai-lon-co','ai-lon-khong','ai-lon-im','ai-nho-co','ai-nho-khong','ai-nho-im']){
   const u=new URL('kl-'+f+'.json',import.meta.url);if(!existsSync(u))continue;const a=d(u);
   const o={trúng:0,'nói chệch':0,'im khi nên nói':0,'lỡ lời':0,'im đúng':0,'nói trên sổ L':0,'soát bỏ':0};
   for(const x of l){

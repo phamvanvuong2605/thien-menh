@@ -8,11 +8,11 @@
 
 Điểm ấy là nơi **ba điều gặp nhau**: có một thứ sắp không quay lại được; việc cần làm lúc này còn nhỏ; và người trong cuộc chưa thấy hai điều trên dính với nhau. Thiếu điều thứ nhất thì chờ thêm không mất gì. Thiếu điều thứ hai thì đó là việc lớn, không phải Cơ. Thiếu điều thứ ba thì nói ra chỉ là nhắc lại.
 
-Vì vậy cái nhỏ không nằm ở sự vật. Nó nằm ở **chỗ hai điều người ta đã biết mà chưa đặt cạnh nhau**: sách hạn 5/2, và tối mai lên tàu. Trong 32 cảnh đáng nói do người khác viết, 30 cảnh có hình dạng này. *(chứng cứ trên đề do AI viết, chưa phải trên người)*
+Vì vậy cái nhỏ không nằm ở sự vật. Nó nằm ở **chỗ hai điều người ta đã biết mà chưa đặt cạnh nhau**: sách hạn 5/2, và tối mai lên tàu. Trong 32 cảnh đáng nói do một AI khác viết, 30 cảnh có hình dạng này. *(cách đếm là của chúng tôi, trên đề do AI viết, chưa phải trên người)*
 
 ## Năm nhóm câu hỏi
 
-**Quan Thế.** Thế của một chuyện đời thường là kết cục nếu cứ y như kế hoạch đang giữ. Lực giữ nó thường không phải thói quen sâu xa mà là quán tính của cuốn sổ: việc xếp rồi thì không ai xét lại. Hai trạng thái giống hệt có thể có hai xu thế khác nhau: "được 41 trên 150 phiếu" chỉ có nghĩa khi biết còn mấy ngày và mười ngày qua được bao nhiêu. Lịch sử có ích khi cùng loại việc lặp lại và đo bằng cùng đơn vị (mục tiêu có số). Lịch sử gây sai khi dùng để đoán việc làm một lần: một lần quan sát dùng thô còn tệ hơn trung bình chung *(OULAD, 24.518 người thật)*.
+**Quan Thế.** Thế của một chuyện đời thường là kết cục nếu cứ y như kế hoạch đang giữ. Lực giữ nó thường không phải thói quen sâu xa mà là quán tính của cuốn sổ: việc xếp rồi thì không ai xét lại. Hai trạng thái giống hệt có thể có hai xu thế khác nhau: "được 41 trên 150 phiếu" chỉ có nghĩa khi biết còn mấy ngày và mười ngày qua được bao nhiêu. Lịch sử có ích khi cùng loại việc lặp lại và đo bằng cùng đơn vị (mục tiêu có số). Lịch sử gây sai khi dùng để đoán việc làm một lần: một lần quan sát dùng thô còn tệ hơn trung bình chung *(OULAD, dữ liệu người thật)*.
 
 **Nhận Cơ.** Hạn chót là khi một cửa khép. Cấp bách là cảm giác gần cửa. Cơ hội thường là cửa mở lâu. Bước ngoặt chỉ gọi được tên sau khi đã qua. Cơ là lúc việc nhỏ còn đổi được kết cục mà sắp thôi đổi được. Cơ không gắn hạn có thật: người cần gặp đang ở gần, nỗi đau đang nặng dần, một việc vừa thành thừa. Nhưng muốn thấy chúng phải hiểu nghĩa câu chữ. Đó là lý do ba bản luật liền của chúng tôi trượt, và AI thì thấy.
 
@@ -20,7 +20,7 @@ Vì vậy cái nhỏ không nằm ở sự vật. Nó nằm ở **chỗ hai đi�
 
 **Tạo Cơ.** Có bằng chứng nhân quả rằng người ta tạo thêm được cơ hội: huấn luyện chủ động ở Togo tăng lợi nhuận 30% sau hai năm; họp nhóm đều đặn ở Trung Quốc tăng doanh thu 8,1%. Nhưng đó là những chương trình kéo dài nhiều tháng, có nơi hiệu ứng mất sau một năm. Không có bằng chứng rằng một lời gợi ý nhỏ tạo ra vận may. Phần một cuốn sổ làm được khiêm tốn hơn: chỉ ra việc nhỏ gỡ được việc khác. Phần còn lại thuộc rèn luyện dài hạn, tức Kiến Mệnh và Luyện Tâm.
 
-**Thuận Thế.** Chờ có giá trị khi việc khó đảo ngược và tương lai còn mờ *(toán)*. Từ bên ngoài không phân biệt được chờ có chủ đích với trì hoãn, nên máy không được gọi tên nó. Im lặng của máy cũng **không** có nghĩa là mọi thứ ổn, và máy không được nói thế.
+**Thuận Thế.** Chờ có giá trị khi việc khó đảo ngược và tương lai còn mờ *(toán)*. Từ bên ngoài không phân biệt được chờ có chủ đích với trì hoãn, nên máy không được gọi tên nó. Im lặng của máy cũng **không** có nghĩa là mọi thứ ổn, và máy không được nói thế. Cũng đừng gọi sự im lặng của máy là Thuận Thế: 乘勢 là *cưỡi* thế, một hành động có chủ đích của người chơi. Máy im chỉ là máy im.
 
 ## Bản đồ giả thuyết
 
@@ -28,14 +28,14 @@ Vì vậy cái nhỏ không nằm ở sự vật. Nó nằm ở **chỗ hai đi�
 |---|---|---|---|
 | Hỏi vài câu trúng thì Cơ hiện ra | Vòng I | **Bỏ** | Người sáng lập dùng thử; ba công trình khác cũng vấp biểu mẫu |
 | Đoán được việc nào phải đợi người khác từ tên việc | Claude, bản 1 | **Bỏ** | Bắt được 47%, câu nói trúng khoảng 1/5 |
-| Người chơi đã ghi sẵn khoảng chờ, ngày hẹn, chỗ sắp đóng | Claude, bản 2 | **Bỏ** | 0/306 dòng sổ đời thường có ghi. Đề cài tình huống thì có, đời thường thì không |
+| Người chơi đã ghi sẵn khoảng chờ, ngày hẹn, chỗ sắp đóng | Claude, bản 2 | **Bỏ** | Trong 963 dòng sổ đời thường, không dòng nào ghi phải chờ người khác bao lâu; chừng bốn dòng nhắc tới một chỗ sắp đóng ("kẻo xưởng nghỉ"). Đề cài tình huống thì đầy |
 | Luật nối được hai dòng | Claude, bản 2 và 3 | **Bỏ** | 3/15 cảnh nên nói; 4/14 câu đáng nói |
-| Lúc buông buổi tối và lần dời thứ ba là lúc nên lên tiếng | Claude, bản 3 | **Bỏ** | 0/7 câu đáng nói. Người ta vừa quyết định xong, chen vào là thừa |
+| Lúc vừa xếp lại ngày là lúc nên lên tiếng | Claude, bản 3 | **Chưa biết, đã gỡ** | 0/7 câu đáng nói, nhưng lời cũng dở, nên không tách được lỗi của lúc hay của câu |
 | Nhắc hạn là tối thiểu hữu ích | Lẽ thường | **Sai trên bộ này** | 0 đến 1 trên 18 câu đáng nói. Người đã xếp ngày thì đã biết |
-| Sát hạn *và* đã lỡ ngày tự định thì đáng nói | Rút từ câu AI nói | 21/21 theo cả hai giám khảo AI. [Số liệu](05_KET_QUA.md) | **Ủng hộ**, chưa thử trên người |
-| Nói kết cục nếu cứ đà này thì đáng nói | Bản 3, 4 | Bản 3: 3–4/4. Bản 4: 3/5. [Số liệu](05_KET_QUA.md) | **Ủng hộ yếu**, ít câu |
-| AI đọc cả sổ thì nối được | Đối chứng | AI lớn trúng 11/12 cảnh, lỡ lời 0/12. [Số liệu](05_KET_QUA.md) | **Ủng hộ với mô hình mạnh** |
-| Cách nhìn Thế Cơ làm AI đọc tốt hơn | Vòng II | AI nhỏ: đáng nói từ 25–30% lên 8/8. AI lớn: phần hơn từ 24–30 xuống 11. [Số liệu](05_KET_QUA.md) | **Bác bỏ với mô hình mạnh, ủng hộ với mô hình nhỏ** |
+| Sát hạn *và* đã trôi khỏi ngày xếp thì đáng nói | Rút từ câu AI nói | **Đúng điều cần thấy, sai cách nói** | Hai giám khảo AI đồng ý 21/21. Nhưng Dòng ngày đã bày việc ấy, chỉ thiếu cái hạn. Nay là ba chữ trên hàng, không phải một câu |
+| Nói kết cục nếu cứ đà này thì đáng nói | Bản 3 tới 5 | **Ủng hộ yếu** | 8/13 và 13/13. Có ích khi còn trong tầm; đã ngoài tầm thì con số chỉ làm nản |
+| AI đọc cả sổ thì nối được | Đối chứng | **Ủng hộ với mô hình mạnh** | Trúng 11/12 cảnh nên nói, lỡ lời 0/12 cảnh nên im |
+| Ba câu tự hỏi của Thế Cơ làm AI đọc tốt hơn | Vòng II | **Đúng với mô hình nhỏ, không với mô hình mạnh** | Đã tách khỏi lời dặn im. Nhỏ: 6–7/8 câu đáng, so với 5–7/20 khi chỉ dặn im. Mạnh: 11/11 và 12/12, như nhau |
 | Một câu đúng lúc làm người thật sống tốt hơn | Cả công trình | **Chưa biết** | Chưa thử trên người. Nhắc nhở nói chung ngoài đời có tác dụng nhỏ, có thể gần bằng 0 |
 
 ## Điều không được tuyên bố

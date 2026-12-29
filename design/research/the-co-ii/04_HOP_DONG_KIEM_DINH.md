@@ -90,3 +90,25 @@ Luận đề sai nếu các ngưỡng dưới đây trượt.
 - Ba câu tự hỏi được ghi công ở một mô hình chỉ khi *số câu đáng trừ số câu thừa hoặc sai* của bản có Thế Cơ cao hơn bản chỉ dặn im, theo cả hai giám khảo.
 - Không cao hơn: kết luận là "lời dặn im đủ giải thích", và bỏ ba câu tự hỏi khỏi lời mời.
 - Chấm cùng lượt: các câu *Đà* đã sửa phép đếm ngày (S6), để điểm của *Đà* không dựa vào câu cũ.
+
+**Kết quả S5 (hai giám khảo mới, 64 câu, đồng ý 88%).**
+
+| | Câu | Đáng, giám khảo 1 / 2 | Đáng trừ không đáng |
+|---|---|---|---|
+| AI nhỏ, ba câu tự hỏi | 8 | 7 / 6 | **+6 / +4** |
+| AI nhỏ, chỉ dặn im | 20 | 5 / 7 | −10 / −6 |
+| AI lớn, ba câu tự hỏi | 11 | 11 / 11 | +11 / +11 |
+| AI lớn, chỉ dặn im | 12 | 12 / 12 | +12 / +12 |
+
+Ba câu tự hỏi **được ghi công ở mô hình nhỏ, không được ghi công ở mô hình lớn**. Mô hình lớn dùng lời mời thường, không ba câu, không dặn im. Ở vòng này một câu của AI nhỏ có Thế Cơ bị cả hai coi là sai, trong khi S4 cho 8/8: chấm lại thì điểm có xê dịch.
+
+**S6 · Bản 5 và những điều phải rút lại sau phản biện độc lập (29/12/2026).**
+
+1. **Phép đếm của Đà sai một ngày ở bản 3 và 4.** Sáng sớm chưa ghi gì, máy bỏ quên hôm nay. Câu "còn 113 bài trong năm ngày, tức mỗi ngày 23" thật ra là sáu ngày, mỗi ngày 19, và người ấy đang đủ sức. Hai giám khảo đã cho câu ấy là *đáng nói*. Vậy giám khảo AI không bắt được lỗi số học, và điểm Đà ở S3, S4 không còn giá trị.
+2. **Chấm lại Đà đã sửa:** 8/13 và 13/13. Năm câu bị chê đều vì đã ngoài tầm hoặc sai lúc. Bản 5 bỏ các câu ngoài tầm; mười câu còn lại được 8/10 và 10/10, nhưng đây là **chọn sau khi biết điểm**, không phải kết quả mù.
+3. **Lỡ (21/21) là đồng ý với một quy tắc, không phải 21 bằng chứng.** Quy tắc rút từ câu AI rồi AI chấm. Trong bộ sổ L, 20/21 việc ấy đằng nào cũng xong kịp. Và Dòng ngày vốn đã bày chúng, chỉ thiếu cái hạn. Đối chứng ấy đáng lẽ phải có từ đầu.
+4. **Luận đề gốc của hợp đồng này đã sai** theo đúng điều khoản của nó: K1, K4 trượt. Thứ còn lại là giả thuyết hẹp hơn, nêu ở `00_KET_LUAN.md`.
+5. **M4 nới hơn K7.** K7 đếm câu bị chê; M4 đòi cả hai giám khảo cùng chê. Đổi trước khi mở K–L nhưng sau khi bản 3 trượt. Tính theo từng giám khảo, phần tự đứng bị chê giọng 5 và 6 trên 26, AI nhỏ có Thế Cơ 3 và 1 trên 8: phần tự đứng trượt theo cả hai người, AI nhỏ trượt theo một người.
+6. **E–F không mù với bản 3**, vì đã nằm sẵn trong commit khóa bản ấy. Dòng "K3 đạt" trên E–F không được tính.
+7. **S2 hứa chạy tiếp K4 rồi bản 4 không chạy.** Lý do nêu trong báo cáo có trước hay sau thì cũng là một lời hứa không giữ.
+8. **Mô hình đã dùng:** đề K–L do một AI cỡ vừa viết; "AI lớn" và giám khảo thứ nhất là cùng một mô hình với người dựng hệ này; giám khảo thứ hai là mô hình cỡ vừa. Tất cả cùng một nhà cung cấp.

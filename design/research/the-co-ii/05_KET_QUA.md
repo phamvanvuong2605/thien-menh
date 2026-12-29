@@ -1,56 +1,62 @@
 # Kết quả đối chứng và bốn cửa
 
-**Đọc trước.** Sổ, đề và lời chấm đều do mô hình AI làm. Kết quả này nói *điều gì đáng đem thử với người*, không nói nó giúp được ai. Chi tiết từng lần trượt nằm ở mục *Sai khác* của [hợp đồng kiểm định](04_HOP_DONG_KIEM_DINH.md).
+**Đọc trước.** Sổ, đề và lời chấm đều do AI làm, cùng một họ mô hình. Kết quả này nói *điều gì đáng đem thử với người*, không nói nó giúp được ai. Từng lần trượt và từng điều phải rút lại nằm ở cuối [hợp đồng kiểm định](04_HOP_DONG_KIEM_DINH.md).
 
-## Bốn bản, ba lần trượt
+## Năm bản
 
-| Bản | Ý | Câu đáng nói | Số phận |
+| Bản | Ý | Kết quả | Số phận |
 |---|---|---|---|
-| 1 | Đoán việc nào phải đợi người khác, hỏi một câu | khoảng 1/5 | Bỏ |
-| 2–3 | Nối những điều người chơi đã ghi bằng luật; đáp lời lúc buông, lúc dời | 4/14 (29%) | Bỏ, giữ một con mắt |
-| **4** | Chỉ nói điều chắc chắn bằng số học; phần cần hiểu nghĩa giao AI | **24/26 (92%)** | Giữ |
+| 1 | Đoán việc nào phải đợi người khác, hỏi một câu | Trúng khoảng 1/5 | Bỏ |
+| 2, 3 | Nối những điều đã ghi bằng luật; đáp lời lúc xếp lại ngày | 4/14 câu đáng nói | Bỏ |
+| 4 | Chỉ nói điều tính được bằng số | 24/26 câu "đáng nói", nhưng **điểm ấy không đứng vững** | Sửa |
+| **5** | Hạn nằm ngay trên hàng việc sót; *Đà* chỉ nói khi còn trong tầm | Xem dưới | Nguyên mẫu hiện nay |
 
-## Đối chứng trên bộ mù cuối
+Điểm của bản 4 đổ vì ba lẽ, đều do người phản biện độc lập tìm ra. *Đà* đếm thiếu một ngày, mà hai giám khảo AI không hay. Câu *Lỡ* nhắc việc Dòng ngày vốn đã bày. Và quy tắc *Lỡ* rút từ câu AI rồi lại do AI chấm.
 
-24 cảnh (12 có điều đáng nói, 12 cảnh nên im) và 24 lần mở sổ đời thường của 12 người, cộng ba tuần chạy từng ngày. 138 câu trộn kín nguồn, hai giám khảo.
+## AI đọc cả cuốn sổ
 
-| Ai nói | Số câu | Đáng nói, theo giám khảo 1 / 2 | Lỡ lời ở cảnh nên im | Trúng cảnh nên nói |
-|---|---|---|---|---|
-| **Phần tự đứng, bản 4** | 26 | 92% / 92% | 0/12 | 0/12 |
-| Nhắc hạn | 23 | 17% / 17% | | |
-| AI lớn, lời mời thường | 30 | 100% / 90% | 0/12 | 11/12 |
-| AI lớn, có Thế Cơ | 11 | 100% / 100% | 0/12 | 11/12 |
-| AI nhỏ, lời mời thường | 40 | 25% / 30% | 6/12 | 6/12 |
-| AI nhỏ, có Thế Cơ | 8 | 100% / 100% | 0/12 | 8/12 |
-| Không gợi ý | 0 | | 0/12 | 0/12 |
+48 lần mở sổ: 12 cảnh có điều đáng nói, 12 cảnh nên im, 24 lần mở sổ đời thường.
 
-### Điều học được
+| Ai nói | Lời mời | Trúng cảnh nên nói | Lỡ lời ở cảnh nên im | Câu nói trên sổ đời thường | Câu đáng nói, giám khảo 1 / 2 |
+|---|---|---|---|---|---|
+| **AI lớn** | **Thường** | 11/12 | 0/12 | 18 | **30 / 27** trên 30 |
+| AI lớn | Chỉ dặn im | 11/12 | 0/12 | 0 | 12 / 12 trên 12 |
+| AI lớn | Ba câu tự hỏi | 11/12 | 0/12 | 0 | 11 / 11 trên 11 |
+| AI nhỏ | Thường | 6/12 | 6/12 | 24 | 10 / 12 trên 40 |
+| AI nhỏ | Chỉ dặn im | 5/12 | 0/12 | 15 | 5 / 7 trên 20 |
+| **AI nhỏ** | **Ba câu tự hỏi** | 8/12 | 0/12 | 0 | **8 / 8**, chấm lại **7 / 6**, trên 8 |
+| Nhắc hạn | | | | | 4 / 4 trên 23 |
 
-1. **Không có AI, Thiên Mệnh vẫn nói được câu có ích, nhưng chỉ một loại.** Phần tự đứng không nói được câu nào ở 12 cảnh cần nối hai dòng. Nó giỏi đúng chỗ khác: bắt việc sát hạn đã trượt khỏi kế hoạch của chính người ấy. Khoảng 0,7 câu mỗi tuần, so với 3 ngày mỗi tuần mà nhắc hạn thường sẽ lên tiếng.
-2. **Cách nhìn Thế Cơ là cái nạng, không phải đôi cánh.** Nó biến mô hình nhỏ từ nói bừa thành nói đúng. Đưa cho mô hình mạnh thì nó làm mô hình ấy im ở cả 24 lần mở sổ đời thường, trong khi để tự nhiên có 15 tới 18 câu đáng nghe. Đây là điều ngược với mong đợi của chúng tôi, và quan trọng: **khung càng chặt, năng lực càng mạnh càng bị bó.**
-3. **Khác biệt giữa nhắc hạn và câu đáng nói chỉ là một điều kiện.** Cùng một hạn chót: nói cho người đã xếp ngày thì phiền, nói cho người đã lỡ ngày mình tự định thì đáng. Đó là hình nhỏ nhất của "Thế gặp Cơ" mà máy tự thấy được.
-4. **Lúc người ta vừa xếp lại ngày là lúc tệ để góp lời:** 0/7 câu đáng nói (bản 3; ít câu, mà lời cũng yếu, nên chỉ là dấu hiệu). Chúng tôi từng tin ngược lại.
+*Trúng* đối chiếu với đáp án của người viết đề, cho từng cảnh. "Nói chệch" không tính là trúng.
 
-### Chỗ yếu của chính phép đo
+**Ba câu tự hỏi là:** cứ để thế này thì hỏng gì? khoảng nào sắp khép? việc nhỏ nhất đổi được là gì?
 
-- Người viết, người đọc, người chấm cùng một họ mô hình. Họ dễ khen giọng của nhau.
-- Cảnh K được cài sẵn điều đáng nói. Ngoài đời điều ấy hiếm hơn nhiều.
-- AI đọc 48 sổ trong một lượt, và một AI đã nhận ra khoảng nửa số cảnh có điều đáng nói. Điểm im lặng vì thế có thể đẹp hơn thật.
-- Giám khảo chấm từng câu, không chịu cảm giác bị nói ba câu một tuần.
-- *Đà* chỉ có năm câu, đúng ba. Bằng chứng mỏng.
-- Bộ soát của máy bỏ 1/89 câu ở vòng cuối, mà câu ấy là câu hay. Nó là dây an toàn, chưa chứng minh được là làm tốt lên.
+1. **Với mô hình mạnh, Thế Cơ không thêm gì.** Đọc cả sổ với lời mời thường là đủ, và tốt hơn: dặn im làm nó bỏ lỡ 18 lần mở sổ đời thường mà 15 tới 18 câu ở đó đáng nghe.
+2. **Với mô hình nhỏ, ba câu ấy có công thật.** Đã tách khỏi lời dặn im. Đây là thứ duy nhất mang tên Thế Cơ qua được phép thử tách bạch. Nó đáng giá cho sự tự chủ: mô hình nhỏ rẻ hơn, và là loại có ngày chạy được ngay trên máy người chơi.
+3. **AI nhỏ vẫn có lúc khuyên dở.** Một câu bảo xin dời cả buổi họp phụ huynh.
 
-## Mô phỏng và người thật
+## Phần tự đứng, không AI
 
-- **Mô phỏng (bản 3):** ở tỉ lệ ghi chú giống đời thật, số việc hỏng gần như không giảm (0 tới 4%). Trượt ngưỡng 25%. Bản 4 không chạy lại mô phỏng này, vì mô phỏng sẽ chỉ trả lại giả định của người viết: rằng nghe câu ấy xong thì người ta làm.
-- **Người thật (OULAD, 24.518 người):** 55% nộp bài đúng ngày hạn hoặc trước một ngày, 17% trễ. Sát hạn là chuyện thường, nên sát hạn *một mình* không phải tín hiệu.
+- **Hạn trên hàng việc sót.** Không cần chấm: đó là một dữ kiện đang thiếu trên màn hình Dòng ngày. Chưa biết thêm nó có làm ai kịp hơn không.
+- **Đà.** 13 câu trên 28 người giả lập, chấm lại sau khi sửa phép đếm: 8 và 13 câu đáng nói. Năm câu bị chê đều vì đã ngoài tầm hoặc nói sai lúc. Bỏ loại ngoài tầm, còn 10 câu, được 8 và 10; con số này chọn sau khi biết điểm nên chỉ để tham khảo.
+- **Rất ít lời:** chừng một câu mỗi chín tuần-người ở bộ sổ này, vì phần lớn người không có mục tiêu có số đang hụt.
+- **Không nối được dòng nào bằng nghĩa.** Ở 12 cảnh cần nối, phần tự đứng im cả 12.
+
+## Trên người thật
+
+- OULAD, 24.518 lượt học: 55% bài nộp đúng ngày hạn hoặc trước một ngày, 17% trễ. Sát hạn là chuyện thường, nên sát hạn *một mình* không phải tín hiệu.
 - Đã muốn dùng một bộ dữ liệu công việc thật (SiP) nhưng không được cấp quyền truy cập, nên không dùng.
+- **Chưa có người thật nào dùng nguyên mẫu này**, ngoài việc người sáng lập đã thử phiếu của vòng trước.
+
+## Mô phỏng
+
+Bản 3, với tỉ lệ ghi chú giống đời thật: số việc hỏng gần như không giảm (0 tới 4%, ngưỡng là 25%). Trượt. Bản 4 và 5 không chạy lại phép này, dù hợp đồng từng hứa. Mô phỏng ấy giả định nghe xong thì người ta làm, nên có chạy cũng không trả lời được câu cần biết.
 
 ## Bốn cửa
 
 | Cửa | Phán | Căn cứ |
 |---|---|---|
-| **Khoa học** | **Qua một nửa** | Khái niệm rõ, giả thuyết sai đã bỏ, điều không được tuyên bố đã ghi. Chưa có bằng chứng trên người |
-| **Kỹ thuật** | *(cập nhật sau phản biện)* | |
-| **Trải nghiệm** | *(cập nhật sau phản biện)* | |
-| **Bản sắc** | *(cập nhật sau phản biện)* | |
+| **Khoa học** | **Chưa qua** | Luận đề gốc bị bác. Còn một giả thuyết hẹp hơn, chưa thử trên người. Khái niệm đã gọt lại: việc sót sát hạn không còn được gọi là Cơ |
+| **Kỹ thuật** | **Qua, trong phạm vi nguyên mẫu** | Chạy trên bộ máy Dòng ngày thật; 16 bài kiểm riêng, gồm 2.000 trạng thái ngẫu nhiên; đi thử bằng Chromium cỡ điện thoại. Mười lỗi người phản biện tái hiện được đều đã sửa. Chưa thử Safari, trình đọc màn hình, và chưa thử tấn công AI bằng chữ trong dòng việc với mô hình thật |
+| **Trải nghiệm** | **Chưa biết** | Không màn hình mới, không câu hỏi, không ô nhập mới. Người phản biện AI nói sẽ giữ bật *nếu* sửa ba lỗi đầu; đã sửa. Cần người thật |
+| **Bản sắc** | **Chờ chủ dự án duyệt** | Lời gọn, dựa vào số, không giục. Phần tự đứng gần với một người thư ký kỹ tính hơn là một tiếng nói tu tiên. Tôi giữ như vậy, vì thêm màu cổ vào một phép chia sẽ là lấy lời đẹp che một nhận định nhỏ |

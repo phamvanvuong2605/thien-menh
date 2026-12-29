@@ -42,10 +42,10 @@ Nhật ký cá nhân có trong bản lưu nhưng **không được đọc**.
 
 ## Một mốc trên người thật
 
-OULAD, 96.987 lượt nộp bài của 24.518 người (`lab/the-co-ii/eval/oulad_nhip_rieng.py`):
+OULAD, 96.987 lượt nộp bài, 24.518 lượt học (một người học hai môn tính là hai lượt) (`lab/the-co-ii/eval/oulad_nhip_rieng.py`):
 
 - 55% nộp đúng ngày hạn hoặc trước một ngày. 17% nộp trễ. Vậy "để sát hạn" là mặc định hợp lý khi không biết gì hơn.
 - Nhịp riêng có thật: lần trước và lần này tương quan 0,44. Người vừa trễ thì lần sau trễ 41%; người nộp trước 5 ngày thì 6%.
-- **Nhưng nhịp riêng giúp ít.** Một lần quan sát dùng thô còn *tệ hơn* nhịp chung. Co về nhịp chung thì sai số giảm chừng 6 tới 10%. Trọng số vừa phải là n/(n+1,4).
+- **Nhưng nhịp riêng giúp ít.** Một lần quan sát dùng thô còn *tệ hơn* nhịp chung. Co về nhịp chung thì sai số giảm chừng 5 tới 10%. Trọng số vừa phải là n/(n+1,4).
 
 Tầng "học riêng từng người" vì vậy chỉ là gia vị. Không được bán nó như phép màu.
