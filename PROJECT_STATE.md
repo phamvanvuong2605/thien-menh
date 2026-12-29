@@ -10,6 +10,7 @@
 | --- | --- |
 | Nhân sinh | Mục tiêu ngày, tuần, dài hạn, mục tiêu liên kết, Bế quan và nhật ký. Tập trung ghi công pháp đã chọn khi khởi động. |
 | Dòng ngày | Đọc câu tiếng Việt thành việc có giờ và hạn, tự xếp ngày theo giờ hiện tại, bắt đầu và xong một chạm. Giữ lựa chọn của người chơi và giờ nghỉ. Chỉ lưu điều người chơi nói. |
+| Việc lớn (Khai Nguyên, nhánh riêng, chưa gộp) | Chia việc nhiều ngày thành phần mỗi ngày, tính lại từ điều người chơi đã nói, đưa lối gỡ khi không kịp hạn. Không tự đổi hạn hay khối lượng. Hồ sơ ở `docs/khai-nguyen/` |
 | Thế giới | Thôn Khởi Nguyên và Thanh Trúc Lâm. Kỳ ngộ, lựa chọn, nhân duyên và manh mối dùng chung Thiên Địa Ký. |
 | Chiến đấu | Tuần rừng, Tinh Anh, Vương, trận theo lượt và luyện tập. Trận chính và Thử đạo cùng chờ giải mã cảnh và sprite trước khi nhận điều khiển. Bãi thử và Thử đạo dùng bộ nhớ riêng. |
 | Trang bị | Chín món, năm ô, vũ khí nhanh hoặc nặng, giày, y phục và Tĩnh Vân Ngọc. Lò rèn, sạp và Khu tu luyện nối với vật phẩm thật. |

@@ -1,5 +1,5 @@
 // Giao diện Dòng ngày: một ô ghi, một việc nên làm bây giờ, và cả ngày tự xếp theo giờ thật.
-import {current,modeOf,recurring,shiftDay,today} from '../game/tasks.js';
+import {current,modeOf,recurring,shiftDay,today,daysBetween} from '../game/tasks.js';
 import {clockLabel,dayName,spanLabel,writeLine} from '../game/doc-viec.js';
 import {asBig,awayUntil,parseLine,parseLines} from '../game/doc-viec-lon.js';
 import {board,isBig} from '../game/khai-nguyen.js';

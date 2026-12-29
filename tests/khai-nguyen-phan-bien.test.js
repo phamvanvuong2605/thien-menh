@@ -58,7 +58,7 @@ test('Phần việc tới hạn hôm nay bị việc khác lấn chỗ thì hi�
   assert.ok(need>=240||plan.impossible.some(x=>x.id===who(s,'Soạn đề').id)||plan.out.length,JSON.stringify([need,plan.out,plan.impossible]));
 });
 test('Khoảng cách, mốc giờ và nhịp lặp không bị đọc thành khối lượng',()=>{
-  for(const text of ['Trả hàng trong 48 giờ','Uống thuốc cách 8 giờ trong 5 ngày','Uống thuốc 8 giờ một lần trong 5 ngày','Gia hạn visa trong 30 ngày, nộp trước 20 giờ','Thiền 1 giờ trong 10 ngày'])
+  for(const text of ['Trả hàng trong 48 giờ','Uống thuốc cách 8 giờ trong 5 ngày','Uống thuốc 8 giờ một lần trong 5 ngày','Gia hạn visa trong 30 ngày, nộp trước 20 giờ','Thiền 1 giờ trong 10 ngày','Mai viết đề cương 5 tiếng'])
     assert.equal(read(text).big,undefined,text);
   const x=read('Nộp hồ sơ trong 72 giờ');
   assert.deepEqual([x.title,x.due,x.by],['Nộp hồ sơ','2026-12-31',480]);
@@ -137,6 +137,12 @@ test('Ghi ở trang Việc lớn, câu không dấu và lời báo vắng đều
   assert.equal(asBig('Viết tiểu thuyết\nTập gym mỗi ngày\nHọp 9h mai',at(D0)),'Dự án: Viết tiểu thuyết\nTập gym mỗi ngày\nHọp 9h mai');
   assert.deepEqual([read('Viet luan van 60 gio trong 20 ngay').big.total,read('Viet luan van 60 gio trong 20 ngay').due],[3600,'2027-01-17']);
   assert.deepEqual(['Ốm 4 ngày','Nghỉ trưa','Bệnh án nộp trong 3 ngày','Đi công tác tới thứ 6'].map(t=>awayUntil(t,at(D0))),['2026-12-31','','','2027-01-01']);
+});
+test('Xem trước khi đã có việc lớn khác: nói ngay việc nào bị đẩy muộn hay vỡ hạn',()=>{
+  const s=write('Viết luận văn 60 giờ trong 30 ngày\nLàm web 40 giờ hạn 25/1');
+  assert.match(draftMarkup(s,asBig('Viết tiểu thuyết',at(D0)),at(D0)),/chưa rõ bao nhiêu giờ/);
+  assert.match(draftMarkup(s,'Ôn thi 30 giờ hạn 10/1',at(D0)),/Nhận thêm thì/);
+  assert.match(draftMarkup(s,'Ốm 4 ngày',at(D0)),/Báo vắng tới/);
 });
 test('Ngẫu nhiên: trang luôn mở được, và lối gỡ nào hiện ra cũng làm mọi hạn kịp thật',()=>{
   let x=7,offered=0,seen=0;const rnd=n=>(x=x*1103515245+12345&0x7fffffff)%n;

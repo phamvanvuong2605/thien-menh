@@ -467,3 +467,9 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 ## Hội Thẩm 02.3
 
 - Sửa R22-01 và R22-02 của Codex, gom công cụ kiểm vào `npm run verify`, lập quy ước giao việc. Bằng chứng và giới hạn ở [HOI-THAM-02-3](docs/HOI-THAM-02-3.md).
+
+# Khai Nguyên · nhánh claude/exciting-dirac-3lv8gl (29/12/2026)
+
+- Thêm `game/rai-viec.js`, `game/doc-viec-lon.js`, `game/khai-nguyen.js`, `ui/khai-nguyen.js`. Việc lớn là mục tiêu một lần có thêm phần `lon`; lịch không lưu, phần tự ghi không sinh thưởng.
+- Bằng chứng logic: bài đơn vị và ngẫu nhiên. Trình duyệt: Chromium ở 1280×800 và 390×844. Đối chứng: mô phỏng 600 người giả. Số đo, cả chỗ thua, ở [KIEM-DINH](docs/khai-nguyen/KIEM-DINH.md).
+- Chưa kiểm: người thật, điện thoại thật, Safari, Firefox, Windows. Cách gộp với PR 71 ở [BAN-GIAO](docs/khai-nguyen/BAN-GIAO.md).

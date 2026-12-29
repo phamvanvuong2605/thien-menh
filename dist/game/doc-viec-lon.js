@@ -82,6 +82,8 @@ export function readBig(line,now=new Date(),sure=false){
   const total=Math.round((low+high)/2/5)*5;
   // Hạn ngay hôm nay, hoặc chừng một ngày công mà không nói hạn: Dòng ngày xếp được, không cần rải.
   if(!mark&&(due?due<=today(now):total<=600&&!span))return null;
+  // "Mai viết đề cương 5 tiếng" là việc của ngày mai, không phải hạn của một việc nhiều ngày.
+  if(!mark&&!sure&&due===said&&!base.due&&total<=600&&daysBetween(today(now),due)<=2)return null;
   const out={...base,title,day:'',at:null,by,from:null,minutes:0,due,start,dayGuess:false,
     big:{total,...(high>low?{high:Math.round(high)}:{}),...(count?{sessions:num(count[2])}:{}),...(after?{after:tidy(after)}:{})}};
   delete out.part;delete out.alt;

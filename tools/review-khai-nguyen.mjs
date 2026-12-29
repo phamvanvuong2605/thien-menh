@@ -1,6 +1,7 @@
 // Việc lớn, đi trọn đường của người chơi trên trình duyệt thật: ghi một câu, làm một phần, bận đột xuất, không kịp hạn, hoàn tác, tải lại.
 // Chạy: node tools/review-khai-nguyen.mjs [rộng] [cao] [cổng]. ANH=thư-mục để lưu ảnh.
-import {launch,report,site,until} from './trinh-duyet.mjs';
+import * as tools from './trinh-duyet.mjs';
+const {launch,report,site,until}=tools;
 const [,,w='1280',h='800',port]=process.argv,{ok,broken,end}=report(),{url,close}=await site(port),errs=[];
 const b=await launch();
 try{
@@ -9,7 +10,8 @@ try{
   p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text());});
   const text=s=>p.locator(s).first().innerText({timeout:800}).catch(()=>''),sees=(s,re)=>until(()=>text(s),t=>re.test(t),5000).then(t=>re.test(t??'')||t);
   const good=(name,x)=>ok(name,x===true,x),count=s=>p.locator(s).count();
-  const save=()=>p.evaluate(()=>{for(const k of Object.keys(localStorage)){try{const s=JSON.parse(localStorage[k]);const x=s?.tasks?s:s?.state;if(x?.tasks)return x;}catch{}}return null;});
+  // Bản lưu nằm ở localStorage; khi gộp PR #71 thì nằm trong IndexedDB và đã có sẵn hàm đọc.
+  const save=()=>tools.savedState?tools.savedState(p):p.evaluate(()=>{for(const k of Object.keys(localStorage)){try{const s=JSON.parse(localStorage[k]);const x=s?.tasks?s:s?.state;if(x?.tasks)return x;}catch{}}return null;});
   const clear=async()=>{for(let i=0;i<4&&await count('#dialog[open]');i++){await p.keyboard.press('Escape');await p.waitForTimeout(80);}};
   const tab=async id=>{await clear();if(!await count('.journey-book'))await p.locator('[data-action=day-open]').first().click();await p.locator('[data-action=journey-tab][data-id='+id+']').click();await p.waitForTimeout(80);};
   const add=async t=>{await clear();const f=await count('#day-lines')?'#day-lines':'#quick-title';await p.fill(f,t);await p.press(f,'Enter');await until(()=>p.inputValue(f),v=>v==='');await p.waitForTimeout(120);await clear();};
