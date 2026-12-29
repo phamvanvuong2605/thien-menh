@@ -4,7 +4,7 @@ import {mkdtemp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {chromium} from 'playwright-core';
-import {findBrowser,report,site,until} from './trinh-duyet.mjs';
+import {findBrowser,report,savedState,site,until} from './trinh-duyet.mjs';
 
 const {url,close}=await site(process.argv[2]),{ok,broken,end}=report(),errors=[];
 const profile=await mkdtemp(join(tmpdir(),'thien-menh-mo-lai-'));
@@ -18,7 +18,7 @@ const tab=async context=>{
   await page.goto(url,{waitUntil:'domcontentloaded'});
   return page;
 };
-const state=page=>page.evaluate(()=>JSON.parse(localStorage['thien-menh.save']));
+const state=savedState;
 const act=(page,name)=>page.locator('[data-action="'+name+'"]').first().evaluate(el=>el.click());
 const status=(page,want)=>until(async()=>(await state(page)).timer?.status,v=>v===want);
 const book=async page=>{

@@ -259,13 +259,13 @@ test('Phả hệ thiếu, hỏng hoặc bị mã cũ bỏ qua thì xem là tách
 });
 test('Chuỗi sự cố và thao tác ngẫu nhiên: mọi phiên bản tách riêng còn đó, hoặc một bản đi tiếp từ chính nó còn đó',()=>{
   // Bài thử tự ghi phả hệ thật của từng nội dung, độc lập với cách trò chơi nhận diện. Sự cố bên ngoài không tính, chỉ xét điều trò chơi tự làm.
-  let x=20261228;
+  let x=Number(process.env.PH_SEED)||20261228;
   const pick=n=>(x=(x*1103515245+12345)%2147483648,Math.floor(x/65536)%n);
   const parent=new Map(),from=(raw,older)=>{for(;raw;raw=parent.get(raw))if(raw===older)return true;return false;};
   // Tệp vừa nhập mà chưa dùng tới thì còn ở ngoài trò chơi, không tính là một chỗ giữ.
   const durable=store=>HELD.filter(k=>describe(bare(store,k))?.name&&!(k===SAVE_KEY&&untouched(store))).map(k=>bare(store,k));
   const seen={ran:0,refused:0};
-  for(let round=0;round<120;round++){
+  for(let round=0;round<(Number(process.env.PH_ROUNDS)||120);round++){
     const store=box(),done=[],files=[J(born('m')),J(born('n'))];
     for(let step=0;step<25;step++){
       const main=store.getItem(SAVE_KEY),kind=pick(11),limit=store.quota;
@@ -286,7 +286,7 @@ test('Chuỗi sự cố và thao tác ngẫu nhiên: mọi phiên bản tách ri
         else if(named){
           const now=read(store),next=pick(2)?rest(now,600+pick(600)):add(now,'v'+round+' '+step);
           if(!parent.has(J(next))&&J(next)!==main)parent.set(J(next),main);
-          write(store,next);
+          write(store,next,{from:now});
           if(!pick(4))files.push(J(next));
         }else if(main!=='{hỏng')write(store,born('mới '+round+' '+step));
         seen.ran++;

@@ -63,3 +63,43 @@ export function report(){
     }
   };
 }
+
+// Đọc và ghi thẳng vào kho IndexedDB, không đi qua mã của trò chơi. Chạy trong trang nên không dùng gì bên ngoài hàm.
+// entries: ô nào null thì xóa. Có ghi thì tăng số phiên bản và báo các cửa sổ khác, y như một cửa sổ thứ hai.
+export const inPage=async({mode='readonly',entries={}}={})=>{
+  const base=await new Promise((done,fail)=>{
+    const ask=indexedDB.open('thien-menh.kho');
+    ask.onupgradeneeded=()=>ask.transaction.abort();
+    ask.onsuccess=()=>done(ask.result);ask.onerror=()=>ask.error?.name==='AbortError'?done(null):fail(ask.error);
+  });
+  if(!base)return {cells:{},meta:null};
+  try{
+    return await new Promise((done,fail)=>{
+      const tx=base.transaction(['o','phien'],mode),box=tx.objectStore('o'),log=tx.objectStore('phien'),out={cells:{},meta:null},changes=Object.entries(entries);
+      tx.oncomplete=()=>{if(changes.length){const c=new BroadcastChannel('thien-menh.save');c.postMessage(0);c.close();}done(out);};
+      tx.onabort=()=>fail(tx.error??Error('hủy'));
+      log.get('nay').onsuccess=e=>{
+        out.meta=e.target.result??null;
+        for(const [k,v] of changes)v===null?box.delete(k):box.put(v,k);
+        if(changes.length)log.put({...out.meta,rev:out.meta.rev+1},'nay');
+        box.openCursor().onsuccess=e=>{const c=e.target.result;if(c){out.cells[c.key]=c.value;c.continue();}};
+      };
+    });
+  }finally{base.close();}
+};
+export const cells=async page=>(await page.evaluate(inPage)).cells;
+export const cell=async(page,key)=>(await cells(page))[key]??null;
+export const savedState=async page=>JSON.parse(await cell(page,'thien-menh.save'));
+export const poke=(page,entries)=>page.evaluate(inPage,{mode:'readwrite',entries});
+// Xếp hàng sau mọi giao dịch ghi đang chờ của mọi cửa sổ cùng hồ sơ.
+export const vaultIdle=page=>page.evaluate(inPage,{mode:'readwrite'});
+
+// Tua đồng hồ giả từng phút. Chờ lần ghi của phút ấy xong rồi mới tua tiếp: máy bận thì một lần ghi có thể lâu hơn
+// nhịp tua, và trò chơi sẽ tưởng máy đã ngủ quá 75 giây.
+export async function minutes(page,count,rest=5){
+  for(let i=0;i<count;i++){
+    await page.clock.fastForward(60000);
+    await vaultIdle(page);
+    if(rest)await page.waitForTimeout(rest);
+  }
+}

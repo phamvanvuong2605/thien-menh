@@ -11,6 +11,7 @@ import {apply,fresh} from '../game/engine.js';
 import {positionIdentity} from '../game/identity.js';
 import {PRE_DAO_BACKUP,SAVE_KEY,read,write} from '../game/storage.js';
 import {places} from '../ui/world/layout.js';
+import {sharedIdb,wholeBox} from '../tools/kho-gia.js';
 
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
@@ -18,8 +19,8 @@ let mounts=0;
 const imageStates=new Map();
 
 function fixture(location,extras={}){
-  const values=new Map();
-  const storage={getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value)};
+  // Mỗi hồ sơ có localStorage và kho IndexedDB riêng, còn nguyên qua lần tải lại như trình duyệt thật.
+  const storage=wholeBox(sharedIdb());
   let state=apply(fresh(),{type:'create',name:'Lữ khách thử',avatar:'Thanh Vân'}).state;
   state=apply(state,{type:'add',data:{title:'Đọc 10 trang sách',field:'Học tập',period:'daily',priority:'Vừa',difficulty:1}}).state;
   state={...state,...extras};
@@ -85,10 +86,13 @@ async function mount(storage){
     add(name,callback,options);
     options?.signal?.addEventListener('abort',()=>remove(name,callback),{once:true});
   };
+  window.indexedDB=storage.idb;
+  // Kênh báo tin của Node nối mọi hồ sơ trong tệp này với nhau, trình duyệt thì không. Tin giữa các cửa sổ đi qua ui.sync().
+  window.BroadcastChannel=undefined;
   const queue=new Map();
   let id=0,time=0;
   Object.assign(globalThis,{
-    document,window,localStorage:storage,FormData:FormValues,CSS:{escape:String},devicePixelRatio:1,
+    document,window,localStorage:storage.local,FormData:FormValues,CSS:{escape:String},devicePixelRatio:1,
     requestAnimationFrame:fn=>{queue.set(++id,fn);return id;},cancelAnimationFrame:id=>queue.delete(id),
     ResizeObserver:class {observe(){} disconnect(){}},
     Image:class {
@@ -216,6 +220,7 @@ test('đóng rồi mở lại ngay không làm mất sổ khi đồng bộ dữ 
   ui.click('[data-world-interact]');
   await settle();
   ui.sync();
+  await settle();
   expectJourney(ui);
 });
 
@@ -490,32 +495,27 @@ test('bản đồ giấu bia, dấu chân xuất hiện trên lối dạo và nh
   assert.ok(read(saved.storage).chronicle.places.stele);
 });
 
-test('hai tab dùng khóa lưu, lựa chọn cũ không nhận thêm linh lực',async t=>{
+test('hai tab dùng khóa lưu, lựa chọn cũ không nhận thêm linh lực',async()=>{
   const saved=fixture(places.find(place=>place.id==='gate'),{seconds:900});
   const ui=await mount(saved.storage);
   ui.tick(4);ui.key('e');ui.click('[data-target="explore"]');ui.tick(3);
   approachSpot(ui,'herbs');
   await settle();
   assert.match(ui.dialog.textContent,/Linh thảo trong sương/);
-  const transactions=[];
-  Object.defineProperty(navigator,'locks',{configurable:true,value:{
-    request(key,commit){
-      assert.equal(key,SAVE_KEY);
-      return new Promise(resolve=>transactions.push(()=>resolve(commit())));
-    }
-  }});
-  t.after(()=>delete navigator.locks);
+  // Cửa sổ kia đang giữ lượt ghi: giao dịch của cửa sổ này phải xếp hàng.
+  let release;const {idb}=saved.storage;
+  idb.gate=new Promise(resolve=>{release=resolve;});
   ui.click('#dialog [data-move="harvest"]');
   ui.click('#dialog [data-move="harvest"]');
   ui.click('#dialog [data-move="protect"]');
-  assert.equal(transactions.length,1);
+  assert.equal(idb.waiting,1);
   const prior=read(saved.storage);
   const otherTab=apply(prior,{type:'encounterChoose',id:'herbs',node:'dew',choice:'harvest',site:'forest'}).state;
   write(saved.storage,otherTab);
+  idb.gate=null;release();
   ui.sync();
-  assert.match(ui.dialog.textContent,/Một nhánh cho 3 linh lực/);
-  transactions.shift()();
   await settle();
+  assert.match(ui.dialog.textContent,/Một nhánh cho 3 linh lực/);
   assert.equal(ui.dialog.querySelector('[data-move="harvest"]'),null);
   assert.deepEqual(read(saved.storage),otherTab);
   assert.equal(otherTab.grants['encounter:herbs'].spirit,3);

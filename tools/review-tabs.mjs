@@ -1,31 +1,38 @@
 // Kiểm nhiều tab, qua ngày, giới hạn nhập và khôi phục trong Chromium thật. Chỉ dùng hồ sơ tạm và dữ liệu giả.
 // Chạy: node tools/review-tabs.mjs [cổng]. ANH=thư-mục để lưu ảnh.
-import {launch,report,site,until} from './trinh-duyet.mjs';
+import {cell,cells,launch,poke,report,savedState,site,until,vaultIdle} from './trinh-duyet.mjs';
 const {url:U,close}=await site(process.argv[2]),b=await launch(),errs=[],{ok,broken,end}=report();
-// Không chờ theo giây. Mỗi lần chờ: xếp hàng sau thao tác đang giữ khóa của bản lưu, rồi đưa một tin qua localStorage
+// Không chờ theo giây. Mỗi lần chờ: xếp hàng sau giao dịch ghi đang giữ kho, rồi đưa một tin qua đúng kênh báo của kho
 // và đợi mọi tab cùng hồ sơ nhận được. Khi tin tới nơi thì mọi thay đổi gửi trước nó cũng đã tới.
 let ping=0;
-const idle=page=>page.evaluate(async()=>{
-  const tick=()=>new Promise(done=>{const {port1,port2}=new MessageChannel();port1.onmessage=done;port2.postMessage(0);});
-  await tick();await navigator.locks.request('thien-menh.save',()=>{});await tick();await tick();
-});
+const idle=async page=>{
+  const tick=()=>page.evaluate(()=>new Promise(done=>{const {port1,port2}=new MessageChannel();port1.onmessage=done;port2.postMessage(0);}));
+  await tick();await vaultIdle(page);await tick();await vaultIdle(page);await tick();
+};
 const settle=async page=>{
   const pages=page.context().pages().filter(x=>x.url().startsWith(U));
   await Promise.all(pages.map(idle));
   for(const from of pages){
     const n=String(++ping);
-    await from.evaluate(n=>localStorage.setItem('kiem.tin',n),n);
+    await from.evaluate(n=>{const c=new BroadcastChannel('thien-menh.save');c.postMessage('tin '+n);c.close();},n);
     await Promise.all(pages.filter(x=>x!==from).map(x=>until(()=>x.evaluate(()=>window.heard),v=>v>=+n)));
   }
   await Promise.all(pages.map(idle));
 };
-const S=p=>p.evaluate(()=>JSON.parse(localStorage['thien-menh.save']));
+const S=savedState;
 const start=opened=>async iso=>{const c=await b.newContext({viewport:{width:1366,height:768},locale:'vi-VN',timezoneId:'Asia/Ho_Chi_Minh'});opened.push(c);const p=await tab(c,iso);await p.fill('input[name=name]','An');await p.keyboard.press('Enter');await p.waitForSelector('#quick-title');return [c,p];};
-const tab=async(c,iso)=>{const p=await c.newPage();await p.addInitScript(()=>window.addEventListener('storage',e=>{if(e.key==='kiem.tin')window.heard=+e.newValue;if(window.deaf)e.stopImmediatePropagation();},true));p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date(iso)});await p.goto(U);return p;};
+const tab=async(c,iso)=>{const p=await c.newPage();await p.addInitScript(()=>{
+  // window.deaf: tab này không nhận được tin của tab khác.
+  const Real=window.BroadcastChannel;new Real('thien-menh.save').onmessage=e=>{if(String(e.data).startsWith('tin '))window.heard=+e.data.slice(4);};
+  window.BroadcastChannel=class extends Real{set onmessage(fn){super.onmessage=e=>{if(!window.deaf)fn(e);};}};});await p.addInitScript(()=>{window.said=[];document.addEventListener('DOMContentLoaded',()=>{const box=document.querySelector('#toast');new MutationObserver(()=>{if(box.textContent)window.said.push(box.textContent);}).observe(box,{childList:true,characterData:true,subtree:true});});});
+  p.on('pageerror',e=>errs.push(e.message));await p.clock.install({time:new Date(iso)});await p.goto(U);return p;};
 const add=async(p,t)=>{await p.fill('#quick-title',t);await settle(p);await p.press('#quick-title','Enter');await settle(p);};
-const toast=p=>p.locator('#toast').innerText();
+// Lời báo tự tắt sau 4,4 giây thật. Máy chậm thì đọc sau là trống, nên ghi lại từng lời ngay lúc hiện ra, tính từ lần quên gần nhất.
+const toast=p=>p.evaluate(()=>window.said.join(' / '));
+const forget=p=>p.evaluate(()=>{window.said=[];});
 const T='2026-12-28T09:00:00+07:00';
-const other=(p,a)=>p.evaluate(async a=>{const {apply}=await import('/game/engine.js');const {read,write}=await import('/game/storage.js');const s=read(localStorage);const act=typeof a==='string'?JSON.parse(a.replace('$0',s.tasks[0].id)):a;write(localStorage,apply(s,act).state);},a);
+// Tính trong trang để dùng đúng đồng hồ và múi giờ của trang.
+const other=async(p,a)=>poke(p,{'thien-menh.save':await p.evaluate(async([s,a])=>{const {apply}=await import('/game/engine.js');return JSON.stringify(apply(s,typeof a==='string'?JSON.parse(a.replace('$0',s.tasks[0].id)):a).state);},[await S(p),a])});
 const steps=[
 (async boot=>{const [c,p]=await boot(T);const lines=Array.from({length:21},(_,i)=>'Việc số '+(i+1)).join('\n');
  await p.fill('#quick-title',lines);await settle(p);const pv=await p.locator('[data-day-preview]').innerText();await p.press('#quick-title','Enter');await settle(p);
@@ -35,7 +42,7 @@ const steps=[
 (async boot=>{const [c,p]=await boot(T);await add(p,'Đọc sách 20p');const q=await tab(c,T);await q.waitForSelector('#quick-title');
  await p.click('[data-action=day-open]');await settle(p);
  await other(q,'{"type":"dayEdit","id":"$0","text":"Đã sửa ở tab hai 35p"}');await settle(p);
- await p.locator('[data-action=day-undo]').first().click();await settle(p);
+ await forget(p);await p.locator('[data-action=day-undo]').first().click();await settle(p);
  ok('hoàn tác không xoá sửa đổi của tab khác',(await S(p)).tasks[0]?.title==='Đã sửa ở tab hai'&&/thay đổi/.test(await toast(p)),await toast(p));
  // biểu mẫu câu ghi mở sẵn, tab kia sửa
  await p.locator('.day-more summary').first().click();await p.locator('.day-more[open] [data-action=day-edit]').click();await p.fill('dialog textarea[name=text]','Bản cũ đè lên');
@@ -62,9 +69,9 @@ const steps=[
  const q=await tab(c,'2026-12-28T09:01:42+07:00');await q.waitForSelector('#quick-title');const n=(await q.locator('.hud-tracker .day-now').innerText()).replace(/\n+/g,' | ');ok('tab không giữ phiên dẫn sang xem lại',/tab khác/.test(n),n);
  ok('phiên của tab đầu vẫn chạy',(await S(p)).timer.status==='running');}),
 (async boot=>{const [c,p]=await boot(T);await add(p,'Việc ngày một');await p.clock.setSystemTime(new Date('2026-12-29T08:00:00+07:00'));await p.clock.fastForward(1000);await add(p,'Việc ngày hai');
- const [m,cur]=await p.evaluate(()=>[localStorage['thien-menh.dau-ngay'],localStorage['thien-menh.save']]);const back=JSON.parse(m.slice(10));ok('bản đầu ngày là trạng thái cuối hôm trước',m.startsWith('2026-12-29')&&back.tasks.length===1);
+ const [m,cur]=[await cell(p,'thien-menh.dau-ngay'),await cell(p,'thien-menh.save')];const back=JSON.parse(m.slice(10));ok('bản đầu ngày là trạng thái cuối hôm trước',m.startsWith('2026-12-29')&&back.tasks.length===1);
  await p.setInputFiles('input[type=file]',{name:'bk.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(back))});await settle(p);await p.locator('[data-form=restore] button.primary').click();await settle(p);
- ok('khôi phục từ bản đầu ngày',(await S(p)).tasks.length===1);ok('bản trước lần nhập còn giữ',await p.evaluate(()=>Object.keys(localStorage).some(k=>k!=='thien-menh.save'&&k!=='thien-menh.dau-ngay'&&localStorage[k].includes('Việc ngày hai'))));}),
+ ok('khôi phục từ bản đầu ngày',(await S(p)).tasks.length===1);ok('bản trước lần nhập còn giữ',Object.entries(await cells(p)).some(([k,v])=>k!=='thien-menh.save'&&k!=='thien-menh.dau-ngay'&&v.includes('Việc ngày hai')));}),
 // Mở tab hai kéo đồng hồ chung của trình duyệt giả lùi lại (Playwright đặt giờ theo cả ngữ cảnh): giống máy chỉnh lùi giờ. Rồi nhận đồng hồ, tab cũ không ghi đè.
 (async boot=>{const [c,p]=await boot(T);await add(p,'Viết 60p');await p.click('.hud-tracker [data-action=dayStart]');await settle(p);
  let end;const born=(await S(p)).timer,from=born.at-born.elapsed,back=await p.evaluate(()=>Date.now())-Date.parse('2026-12-28T08:59:40+07:00');const q=await tab(c,'2026-12-28T08:59:40+07:00');await q.waitForSelector('#quick-title');
@@ -90,7 +97,7 @@ const steps=[
 (async boot=>{const [c,p]=await boot(T);await p.fill('#quick-title','Họp dự án 15h-17h30 trước 17h');await settle(p);const pv=await p.locator('[data-day-preview]').innerText();await p.press('#quick-title','Enter');await settle(p);await p.click('[data-action=day-open]');await settle(p);
  ok('hẹn kết thúc sau hạn báo lúc gõ và trong Dòng ngày',/sau hạn 17:00 là 30 phút/.test(pv)&&await p.locator('[data-late-meets]').isVisible(),pv);}),
 // Không giữ được bản dự phòng.
-(async boot=>{const [c,p]=await boot(T);await c.addInitScript(()=>{const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='thien-menh.dau-ngay'&&!window.name.includes('rộng'))throw new DOMException('đầy','QuotaExceededError');return set.call(this,k,v);};});
+(async boot=>{const [c,p]=await boot(T);await c.addInitScript(()=>{const put=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(v,k){if(k==='thien-menh.dau-ngay'&&!window.name.includes('rộng'))throw new DOMException('đầy','QuotaExceededError');return put.call(this,v,k);};});
  await p.reload();await p.waitForSelector('#quick-title');await add(p,'Mua sữa');const box=p.locator('#backup-alert');
  ok('không giữ được bản dự phòng: việc vẫn ghi, cảnh báo hiện',(await S(p)).tasks.length===1&&await box.isVisible()&&/Bộ nhớ trình duyệt đã đầy/.test(await box.innerText()));
  await p.clock.fastForward(20000);await p.reload();await p.waitForSelector('#quick-title');ok('cảnh báo còn đó sau khi tải lại',await box.isVisible());
@@ -99,13 +106,13 @@ const steps=[
  const [file]=await Promise.all([p.waitForEvent('download'),box.locator('[data-action=export]').click()]);await settle(p);ok('xuất bản sao ngay từ cảnh báo',/^thien-menh-2026-12-28/.test(file.suggestedFilename())&&!await box.isVisible());
  await p.setViewportSize({width:1366,height:768});await p.locator('[data-action=nav][data-target=settings]').first().click();await settle(p);const st=p.locator('.backup-state.bad');const seen=await st.isVisible();if(process.env.ANH)await p.screenshot({path:process.env.ANH+'/cai-dat.png'});
  await p.evaluate(()=>{window.name='rộng';});await st.locator('[data-action=backup-retry]').click();await settle(p);
- ok('Cài đặt nói rõ trạng thái và thử giữ lại được',seen&&await p.locator('.backup-state').isVisible()&&!await st.isVisible()&&await p.evaluate(()=>localStorage['thien-menh.dau-ngay']?.startsWith('2026-12-28')));})
+ ok('Cài đặt nói rõ trạng thái và thử giữ lại được',seen&&await p.locator('.backup-state').isVisible()&&!await st.isVisible()&&(await cell(p,'thien-menh.dau-ngay'))?.startsWith('2026-12-28'));})
 ];
 // Mỗi lượt ba kịch bản, đủ nhanh mà không tự tranh máy của nhau.
 const queue=steps.map((run,i)=>[i+1,run]);
 await Promise.all([1,2,3].map(async()=>{for(let next;next=queue.shift();){
   const opened=[];
-  await next[1](start(opened)).catch(error=>broken('kịch bản '+next[0],error));
+  await next[1](start(opened),opened).catch(error=>broken('kịch bản '+next[0],error));
   await Promise.all(opened.map(c=>c.close()));
 }}));
 await b.close();close();

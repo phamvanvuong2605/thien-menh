@@ -7,7 +7,7 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {SAVE_KEY} from '../game/storage.js';
 import {serve} from './serve.js';
-import {findBrowser} from './trinh-duyet.mjs';
+import {findBrowser,inPage} from './trinh-duyet.mjs';
 
 function killProcess(proc){
   if(!proc)return;
@@ -86,6 +86,8 @@ class CDP{
     await this.send('Input.dispatchKeyEvent',{type:'keyUp',...base});
   }
   async eval(expression){
+    // KHO: mọi ô của kho bản lưu, đọc thẳng từ IndexedDB ngay trước khi biểu thức chạy.
+    if(expression.includes('KHO['))expression=`(async()=>{const KHO=(await (${inPage})()).cells;return (${expression});})()`;
     const {result,exceptionDetails}=await this.send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});
     if(exceptionDetails)throw new Error(exceptionDetails.exception?.description||exceptionDetails.text||'Lỗi JS trên trang');
     return result.value;
@@ -203,7 +205,7 @@ try{
     overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
     overflowY: document.documentElement.scrollHeight > window.innerHeight + 2,
     artAlertHidden: document.querySelector('[data-world-art-alert]')?.hidden === true,
-    saveName: JSON.parse(localStorage.getItem('${SAVE_KEY}')).profile.name
+    saveName: JSON.parse((KHO['${SAVE_KEY}']??null)).profile.name
   })`);
   assert.equal(villageDesktop.saveName,'Lữ khách kiểm thử');
   assert.equal(villageDesktop.overflowX,false,'Làng 1366x768 bị tràn ngang');
@@ -232,12 +234,12 @@ try{
   await cdp.eval(`document.querySelector('#village-panel [data-action="close-world"]').click()`);
   await cdp.waitFor(`!document.querySelector('#village-panel')?.open`);
   await cdp.waitFor(`Boolean(document.querySelector('#dialog[open] #chapter-title'))`);
-  await cdp.waitFor(`(JSON.parse(localStorage.getItem('${SAVE_KEY}')||'{}').tuHanh?.story?.read?.length||0) >= 1`);
+  await cdp.waitFor(`(JSON.parse((KHO['${SAVE_KEY}']??null)||'{}').tuHanh?.story?.read?.length||0) >= 1`);
   await cdp.eval(`document.querySelector('#dialog [data-action="close"]').click()`);
   await cdp.waitFor(`!document.querySelector('#dialog')?.open`);
 
   trace('kiểm tra Thử Kiếm đạo (giải mã nền/quái và hồi chiêu không đổi bản lưu)');
-  const savedBeforeTrial=await cdp.eval(`localStorage.getItem('${SAVE_KEY}')`);
+  const savedBeforeTrial=await cdp.eval(`(KHO['${SAVE_KEY}']??null)`);
   await cdp.eval(`document.querySelector('.hud-dock [data-action="character"]').click()`);
   await cdp.waitFor(`Boolean(document.querySelector('[data-action="profile-tab"][data-id="paths"]'))`);
   await cdp.eval(`document.querySelector('[data-action="profile-tab"][data-id="paths"]').click()`);
@@ -251,7 +253,7 @@ try{
   await cdp.waitFor(`Boolean(document.querySelector('#village-panel[open]'))`);
   await cdp.eval(`document.querySelector('#village-panel [data-action="close-world"]').click()`);
   await cdp.waitFor(`!document.querySelector('#village-panel')?.open`);
-  assert.equal(await cdp.eval(`localStorage.getItem('${SAVE_KEY}')`),savedBeforeTrial,'Thử Kiếm đạo không được sửa bản lưu thật');
+  assert.equal(await cdp.eval(`(KHO['${SAVE_KEY}']??null)`),savedBeforeTrial,'Thử Kiếm đạo không được sửa bản lưu thật');
 
   trace('kiểm tra Khám phá (đã ẩn combat-sandbox) và Dạo Thanh Trúc Lâm 1366x768');
   await cdp.eval(`document.querySelector('.hud-dock [data-target="map"]').click()`);
@@ -370,8 +372,8 @@ try{
   await cdp.reloadAndWait();
   await cdp.waitFor(`Boolean(document.querySelector('.hud-profile'))`);
   const afterReload=await cdp.eval(`({
-    name: JSON.parse(localStorage.getItem('${SAVE_KEY}')).profile.name,
-    raw: localStorage.getItem('${SAVE_KEY}')
+    name: JSON.parse((KHO['${SAVE_KEY}']??null)).profile.name,
+    raw: (KHO['${SAVE_KEY}']??null)
   })`);
   assert.equal(afterReload.name,'Lữ khách kiểm thử');
   assert.equal(afterReload.raw,savedBeforeTrial);
@@ -423,10 +425,10 @@ try{
       await m1.eval(`document.querySelector('.hud-quest-button').click()`);
       await new Promise(r=>setTimeout(r,2800));
       await m1.waitFor(`Boolean(document.querySelector('#dialog[open] .story-page #chapter-title'))`,6000);
-      await m1.waitFor(`(JSON.parse(localStorage.getItem('${SAVE_KEY}')||'{}').tuHanh?.story?.read?.length||0) >= 1`,5000);
+      await m1.waitFor(`(JSON.parse((KHO['${SAVE_KEY}']??null)||'{}').tuHanh?.story?.read?.length||0) >= 1`,5000);
 
       const opened=await m1.eval(`(() => {
-        const raw = localStorage.getItem('${SAVE_KEY}');
+        const raw = (KHO['${SAVE_KEY}']??null);
         const save = JSON.parse(raw);
         return {
           title: document.querySelector('#dialog[open] #chapter-title')?.textContent?.trim() || '',
@@ -448,7 +450,7 @@ try{
       const reloaded=await m1.eval(`(() => {
         const btn = document.querySelector('[data-action="story"]');
         const rect = btn?.getBoundingClientRect();
-        const raw = localStorage.getItem('${SAVE_KEY}');
+        const raw = (KHO['${SAVE_KEY}']??null);
         const save = JSON.parse(raw);
         return {
           raw,
@@ -516,13 +518,13 @@ try{
       await m15.pressKey('Enter','Enter',13);
       await m15.waitFor(`document.querySelector('.hud-quest-button')?.textContent?.includes('Đọc 15 trang sách')`);
       await m15.eval(`document.querySelector('.hud-quest-button').click()`);
-      await m15.waitFor(`Object.values(JSON.parse(localStorage.getItem('${SAVE_KEY}')||'{}').grants||{}).some(g => g.type === 'task')`);
+      await m15.waitFor(`Object.values(JSON.parse((KHO['${SAVE_KEY}']??null)||'{}').grants||{}).some(g => g.type === 'task')`);
       await m15.waitFor(`Boolean(document.querySelector('#dialog[open] #chapter-title'))`,6000);
       await m15.eval(`document.querySelector('#dialog [data-action="close"]').click()`);
       await m15.waitFor(`!document.querySelector('#dialog')?.open`);
 
       const recorded=await m15.eval(`(() => {
-        const save = JSON.parse(localStorage.getItem('${SAVE_KEY}'));
+        const save = JSON.parse((KHO['${SAVE_KEY}']??null));
         const tasks = Object.values(save.grants).filter(g => g.type === 'task');
         const totalXp = Object.values(save.grants).reduce((sum, g) => sum + (g.xp || 0), 0);
         return {hour: tasks[0]?.hour, totalXp};
@@ -552,7 +554,7 @@ try{
       await m15.waitFor(`document.querySelector('main section.panel.block')?.textContent?.includes('Đã ghi 0 lần.')`);
 
       const afterForget=await m15.eval(`(() => {
-        const save = JSON.parse(localStorage.getItem('${SAVE_KEY}'));
+        const save = JSON.parse((KHO['${SAVE_KEY}']??null));
         const card = document.querySelector('main section.panel.block');
         return {
           hasForget: Boolean(card?.querySelector('[data-action="hours-forget"]')),

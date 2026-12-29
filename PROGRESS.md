@@ -467,3 +467,12 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 ## Hội Thẩm 02.3
 
 - Sửa R22-01 và R22-02 của Codex, gom công cụ kiểm vào `npm run verify`, lập quy ước giao việc. Bằng chứng và giới hạn ở [HOI-THAM-02-3](docs/HOI-THAM-02-3.md).
+
+# Khai Nguyên 01 · C-01, C-02, C-03 (28/12/2026)
+
+- Bảo toàn bản lưu khi khôi phục và nhập tệp; đọc đúng lịch trong câu; vòng một ngày từ tối chuẩn bị tới tối đối chiếu. Cấu trúc bản lưu không đổi. Chi tiết và số đo ở [KHAI-NGUYEN-01](docs/KHAI-NGUYEN-01.md), nghiên cứu ở [DOI-CHUNG-SAN-PHAM](docs/DOI-CHUNG-SAN-PHAM.md).
+- **Logic:** toàn bộ `node --test`, ở bốn múi giờ. **DOM:** chuỗi HTML của thẻ ngày trong `tests/ngay-mai.test.js`. **Trình duyệt:** Chromium trên Linux, thêm hai bài `ngay` và `ngay-nho` đi trọn một ngày bằng nút thật ở 1280×800 và 390×844.
+- **Chưa kiểm:** Windows, Firefox, Safari, điện thoại thật, người dùng thật.
+- **K-01, vòng hai:** Codex chặn `c849a6e`. Đã sửa phần hoàn lại và thêm `game/khoa-luu.js` để hai cửa sổ không ghi đè nhau. Chi tiết ở mục K-01 của KHAI-NGUYEN-01.
+- **K-01, Codex chặn lần hai:** phần hỏng đã cất không còn bị thế chỗ. Lỗi ghi đồng thời khi giao dịch bị hủy còn nguyên, chờ quyết định chuyển bản lưu sang IndexedDB.
+- **K-01, bản lưu chính chuyển sang IndexedDB** theo quyết định của Vương ngày 29/12/2026. Dữ liệu và số phiên bản cùng một giao dịch. Cấu trúc JSON và tệp xuất không đổi. Bằng chứng logic, DOM giả và Chromium ghi ở mục K-01 của KHAI-NGUYEN-01.
