@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {createSonHaClock,sonhaAt} from '../PLAY/dist/ui/world/sonha-clock.js';
+globalThis.location={search:'?hao=demo&hao-profile=so&hao-start=bridge'};
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+const a=createSonHaClock();
+assert.equal(a(false).t,0);await delay(80);assert.equal(a(false).t,0);
+const start=a(true);assert(start.t>=0&&start.t<.03);await delay(70);const post=a(false);assert(post.t>.05);
+const b=createSonHaClock();const remount=b(false);assert(remount.t>=post.t);
+location.search='?hao-test=40&hao-profile=cao';const fixed=createSonHaClock();assert.equal(fixed(false).t,40);
+location.search='?hao-profile=so';const natural=createSonHaClock();const n=natural(false);assert(!n.demo&&!n.test&&Math.abs(sonhaAt().t-n.t)<.1);
+console.log(JSON.stringify({result:'PASS',preReady:0,start:start.t,after:post.t,remount:remount.t,fixed:fixed(false).t,natural:{t:n.t,cycle:n.cycle}},null,2));
