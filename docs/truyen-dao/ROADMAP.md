@@ -30,9 +30,12 @@
 
 ---
 
-## 3. Lát cắt hành động ngay trong 30 ngày tới (Phá tắc Tầng 1)
+## 3. Lát cắt hành động ngay sau Đợt 2 (Chuyển sang Bản Ứng Viên Tích Hợp — Không tự merge)
 
-Để tránh kịch bản thất bại số 1 (*"Bẫy nghiên cứu vô tận"*, `TD-10`), đề xuất 3 việc cụ thể làm ngay khi Vương duyệt:
-1. **Chốt hợp nhất `Khai Nguyên 01` (PR #71) + `Nhân Tâm` (*Khởi thế 2p*, *Hồi đầu*)** để có một bản nền đời thực sạch lỗi.
-2. **Dựng Lát cắt 1 hợp nhất `Luyện Tâm + Truyền Đạo`:** Cửa nhận diện `0A/0B/RPL` + *Khế Ước Tuần* + *Đèn Tĩnh Thất 3 nhịp sống* + *Tàng Kinh Các* truy xuất đúng bệnh (gỡ khóa ngẫu nhiên 25%, nâng cấp 3 công cụ *Tự Vấn / Ôn Cố / Phép thử 7 ngày*).
-3. **Đưa vào thử nghiệm Tầng 4 trên 10 người thật (gồm ít nhất 3 người mất phương hướng, 3 người bận/ca kíp, 2 người chuyên môn cao)** trong 14 ngày để thu dữ liệu thật đầu tiên trước khi thiết kế tiếp.
+Sau khi Đợt 2 đã hoàn thiện trong nguyên mẫu cô lập **18 nút Tàng Kinh Các v1 (đủ 6 chiều)**, **3 con đường chuyên môn \$0/Zero-AI**, **5 công cụ tương tác**, **4 Cửa Ngày Đầu** và sửa triệt để **3 lỗi gốc `TD-R02-01..03`**:
+
+1. **Bước 1 (Vương trải nghiệm trực tiếp):** Mở [`lab/truyen-dao/truyen-dao-standalone.html`](../../lab/truyen-dao/truyen-dao-standalone.html) trên Windows để chấm trực quan chất Văn Đạo, độ sắc của 5 công cụ, tính thực dụng của 3 con đường và độ tự nhiên trong 5 phút đầu.
+2. **Bước 2 (Codex kiểm định độc lập lên Tầng 3):** Rà soát mã & bất biến `TD-INV-01..06`, hồi quy `TD-R02-01..03` và các ca biên (`C1–C4`, `M1–M2`) trước khi nâng tầng.
+3. **Bước 3 (Claude điều phối Bản Ứng Viên Hợp Nhất):** Gom `Khai Nguyên 01` (PR #71) + `Nhân Tâm` + `Thiên Cơ` + `Luyện Tâm Lát cắt 1` + `Truyền Đạo Lát cắt 1` (4 Cửa Ngày Đầu, 0A đồng bộ, 18 nút Tàng Kinh Các v1 gỡ random, 5 công cụ gắn vào 5 điểm chạm NPC của Max) thành 1 bản ứng viên duy nhất trình Codex kiểm định rồi mới mở thử nghiệm tự nguyện Tầng 4 trên 10 người thật.
+4. **Bước 4 (Đợt 3 nghiên cứu song song nếu cần):** Mở rộng Tàng Kinh Các Lát cắt v1.1 (`18 → 30 nút` `[Tham số thiết kế]`, bổ sung sâu Sáng tạo `K11`, Triết học `K07`, Xác suất `K06`) và thiết kế cầu nối thẩm định ngoại sinh thực tế (`OQ-11`).
+

@@ -56,3 +56,19 @@
 | **4. Chiêm nghiệm** | **Mạnh** — giữ trọn *Ngắm đèn*, *Hồi Âm*, *Thính Vũ Đình* không phần thưởng, cộng thêm *Cốt Kinh mặt Nghiệm* giúp người chơi tự hiểu vì sao cách làm của mình chạy hay gãy. |
 | **La bàn: Hữu ích ngoài đời** | **Tăng đột biến so với `main`** — nhưng chỉ được xác nhận khi vượt bài test đối chứng 4 nhánh ở `TD-09`. |
 | **Cảnh báo La bàn: Thú vị** | **Cần đặc biệt canh chừng!** Nguy cơ lớn nhất là biến game thành bài tập nặng nề (*TD-10 Nguy cơ #6*). Phải kiểm thử trực tiếp cảm giác chơi ở Tầng 4 (bảo đảm Văn Đạo ngắn gọn, không giảng đạo, tiết lộ lũy tiến). |
+
+---
+
+## 3. Phân Loại Đề Xuất Tích Hợp Sau Đợt 2 (Chỉ Dẫn Cho Bản Ứng Viên Do Claude Điều Phối & Codex Kiểm Định)
+
+> **Nguyên tắc:** Không tự công nhận đạt hiệu quả phát triển con người khi mới đạt kiểm thử kỹ thuật Tầng 2. Chỉ những chức năng đã kiểm định sạch bất biến dữ liệu mới được đưa vào danh sách đề xuất cho **Bản Ứng Viên Tầng 3–4**.
+
+| Hạng mục từ Đợt 2 | Đủ điều kiện đề xuất vào Bản Ứng Viên? | Phụ thuộc dữ liệu & Kiến trúc | Tiêu chuẩn nghiệm thu bắt buộc trước khi lên `main` |
+| :--- | :--- | :--- | :--- |
+| **1. Cửa 4 lối Ngày Đầu (`TD-15`) + Kiểm toán nguồn lực 4 câu & Đồng bộ `0A` (`TDD-17`)** | **Đủ điều kiện đề xuất (Lát cắt 1)** | Nối sau `Khai Nguyên 01` (PR #71) + `Luyện Tâm Lát cắt 1` (*Ấn Dưỡng Thương*); lưu cờ tự khai vào hồ sơ cục bộ (KHÔNG đọc `diary`, KHÔNG chẩn đoán y khoa). | Codex duyệt `TD-INV-01/04/06` & hồi quy `TD-R02-02` (Tầng 3); 10 người thật vượt 5 phút đầu không nghẽn & không rò áp lực khi `0A` (Tầng 4). |
+| **2. Tàng Kinh Các v1 (18 nút lõi chuẩn 6 chiều, gỡ khóa random `25%/50%`) (`TD-12`)** | **Đủ điều kiện đề xuất (Lát cắt 1)** | Chuyển dần `game/cong-phap-content.js` sang Schema v2; mở rộng tương thích ngược `validTuHanh()` trong `game/tu-hanh.js`. | Codex kiểm định `TD-INV-05` + kiểm tương thích bản lưu cũ `0.3.8–0.4.1`; người thật đánh giá đọc hiểu & làm được trong `<15 phút`. |
+| **3. Năm Công cụ Truyền thụ Tương tác (`Tự Vấn`, `Giảng Đạo`, `Chùy Luyện`, `Phân Tích Lỗi`, `Phản Biện Giả Định`) (`TD-14`)** | **Đủ điều kiện đề xuất (Lát cắt 1–2)** | Gắn vào đúng 5 điểm chạm NPC hiện có (`hall`, `forge`, `market`, `hermit`, `shrine` — giữ nguyên tọa độ `ui/world/layout.js` của Max); lưu tùy chọn vào bản lưu cục bộ. | Không cản việc chính (có nút bỏ qua 1 chạm); luôn ghi rõ giới hạn bộ máy tất định; thử nghiệm Tầng 4 xác nhận không biến game thành LMS. |
+| **4. Ba Con Đường Chuyên Môn \$0 / Zero-AI (`TD-13`)** | **Đủ điều kiện đề xuất (Lát cắt 2)** | Dữ liệu tĩnh thuần túy (0 API, 0 bản quyền vi phạm); mở từ Tàng Kinh Các khi người dùng chọn Cửa 3 hoặc tìm lộ trình ngành. | Kiểm link nguồn mở sống 100%; thử thực tế với tối thiểu 2 người thật trên mỗi con đường (gồm người không dùng AI trả phí). |
+| **5. Hợp đồng `T0` bất biến có phiên bản + Tách 4 trạng thái thẩm định (`TDD-15`, `TDD-16`)** | **Đủ điều kiện vào tầng kỹ thuật Luyện Khí (chưa mở rộng chuẩn ngay)** | Cần `IndexedDB` bền vững của `Khai Nguyên 01` + *Giáp Cốt Lục* đa phiên để giữ `contractHistory[]` và `preservedAchievements[]`. | Codex kiểm định đầy đủ hồi quy `TD-R02-01..03` + kiểm đa tab/tải lại; chỉ mở cổng Luyện Khí chính thức khi đạt *System Readiness Gate* (`TD-17`). |
+| **6. Bộ định tuyến ngoài kịch bản + AI suy luận động / Chế độ B & Tầng Trúc Cơ+** | **CHƯA đủ điều kiện đưa vào sản phẩm chính** | Bộ định tuyến từ khóa cục bộ hữu ích để khoanh vùng & thừa nhận chưa biết, nhưng **không thay thế suy luận ngữ nghĩa thật**; Trúc Cơ cần lưu trữ đa năm & bằng chứng Tầng 5a của Luyện Khí. | Giữ ở nhánh nghiên cứu/nguyên mẫu cho tới khi hoàn thành Lát cắt 1–2 và chốt mô hình hạ tầng/chuyên gia. |
+

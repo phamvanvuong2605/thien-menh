@@ -39,3 +39,41 @@ Phiên phản biện độc lập 4 vai trò (*Epistemology & Evidence Auditor* 
 | **C6 & M3 · Công suất thống kê RCT & Cổng Luyện Khí** | RCT 4 nhánh $N \ge 120$ ($n=30/\text{nhánh}$) thiếu công suất (<15% cho $d=0.25$) và bất khả thi ở ngân sách `$0`; 3 ngưỡng nút khác nhau giữa `TD-09` và `ROADMAP.md`. | Tách `TD-09` thành **Tầng 5a** (`$0`, $N=20\text{--}40$, 4 Loại Nhân chứng) và **Tầng 5b** (RCT 4 nhánh đúng công suất $n \ge 64/\text{nhánh}$ cho $d \ge 0.50$, $n \ge 252$ cho $d \ge 0.25$); thống nhất 1 ngưỡng **30–40 nút lõi** cho pilot Luyện Khí. |
 | **C7 & M4–M5, M10 · UX thực tế `lab/truyen-dao/`** | Ô `goal` bắt buộc ở người mất phương hướng; ngộp thuật ngữ; `custom-self` RPL bị đẩy bài vỡ lòng; `window.prompt()`; dán ở Bước 6 làm mất dữ liệu ô nhân chứng; thiếu *Duty of Care* ở 0A. | Bỏ `required` cho `lost_direction`; gom *Kim thư/Nguồn* vào `<details>`; tách 3 nhánh riêng cho `createCustomScenario`; thay `window.prompt()` bằng form inline; giữ trọn dữ liệu & focus khi chặn `paste`; bổ sung *Duty of Care* + ô ghi chú Bước 4 + khóa spam nút Bước 1. |
 | **C8 & M6–M9, Minor 1–5 · Đồng bộ nội bộ** | Cấp 1 ở `an-ev-1` mới 7 ngày (trái quy tắc `>=14` ngày); mâu thuẫn mô tả lưu trữ `EXPERIMENTS.md`; lẫn tọa độ `prop`/`place`; đếm sai số cuộn random trong `game/tu-hanh.js`; thiếu giới hạn ngoài ngành IT cho Chế độ B; bỏ hình ảnh *"dựng máng"* (`HS-057`). | Bổ sung `spanDays >= 14` vào `validateStatement()` & `an-ev-1`; đồng bộ mô tả 100% RAM, tọa độ `ui/world/layout.js`, số liệu 4 cuộn 25% + 3 cuộn 50% của `tu-hanh.js`, giới hạn BYOK/Local LLM ngoài IT, và đổi hình ảnh *"dựng máng"* ở `knowledge-graph.js`. |
+
+---
+
+## 3. Tiếp nhận Định hướng Vương sau Đợt 1 (PR #77) & 4 Quyết định Kỹ thuật Đợt 2 (`TDD-15..TDD-18`)
+
+- **5 định hướng đã được Vương đồng ý tiếp tục nghiên cứu/phát triển (chưa quyết định nghiệm thu hay merge `main`):**
+  1. Tiếp tục nghiên cứu *Gương Phản Chiếu* & *Thiên Cơ Trực Ngôn* trên cơ sở đồng thuận — giọng dịu hay nghiêm đều phải trung thực, có chính kiến, cấm bóp méo nhận định để chiều lòng người chơi, tuyệt đối không đọc `diary`.
+  2. Đồng ý nguyên tắc *Cổng Năng Lực Hệ Thống* ràng buộc trách nhiệm tuyên bố dẫn dắt của Thiên Mệnh; **không chặn** người đã có năng lực thật/học nguồn ngoài được công nhận theo chuẩn chứng thực; không hạ chuẩn `Luyện Tâm` và không dừng nghiên cứu cảnh giới cao.
+  3. Đồng ý hướng *Tàng Kinh Các 4 lớp* (lõi ngoại tuyến độc lập + AI mở rộng), bắt buộc tính chi phí toàn vòng đời (không đánh đồng API `\$0` với tổng chi phí `\$0`, không mặc định BYOK/Local LLM phục vụ mọi người).
+  4. Chuẩn bị bản ứng viên hợp nhất (*Khai Nguyên + Thiên Cơ + Nhân Tâm + Luyện Tâm + Truyền Đạo*) do **Claude** điều phối, chỉ trình sau khi **Codex** kiểm định bất biến kỹ thuật, quyền dữ liệu và lỗi trọng yếu.
+  5. Hoàn thiện nguyên mẫu tiện mở trực tiếp trên Windows để Vương trải nghiệm; mọi thử nghiệm người thật phải tự nguyện và tôn trọng tuyệt đối phạm vi dữ liệu đồng ý.
+
+| Mã | Quyết định kỹ thuật mới của Đợt 2 | Nguyên nhân gốc / Căn cứ | Trạng thái |
+| :-: | :--- | :--- | :--- |
+| **TDD-15** | **Tách cứng 4 trạng thái sau thực hành (`OUTCOME_STATES`) & Cấm tự cấp `verified_real_world` trong 1 phiên:** `flow_completed_simulation` · `self_reported_outcome` · `evidence_pending_review` · `verified_real_world` (chỉ đạt qua `applyExternalAudit` khi đủ cửa sổ thời gian hợp đồng + thẩm định độc lập). | Sửa gốc lỗi tái hiện độc lập `TD-R02-01` (ChatGPT). | Đã cài & kiểm định ở Tầng 2 cô lập |
+| **TDD-16** | **Hợp đồng `T0` bất biến có phiên bản (`contractHistory[]` + `parentContractId`):** Mọi thay đổi cam kết đều tạo phiên bản mới với `t0LockedAt` mới, bảo toàn bản gốc và hủy hiệu lực kết luận/phản hồi cũ không còn tương ứng. | Sửa gốc lỗi tái hiện độc lập `TD-R02-03` (ChatGPT). | Đã cài & kiểm định ở Tầng 2 cô lập |
+| **TDD-17** | **Đồng bộ toàn diện `0A Dưỡng Thân` trên toàn bộ Bước 1–6 (`RECOVERY_0A_BUNDLE`) + Khung phi chẩn đoán y khoa:** Tự động tạm hoãn hợp đồng đột phá, reset cờ AI bắt buộc, bảo lưu thành tựu hợp lệ đã đạt trong `preservedAchievements[]`, và luôn ghi rõ `0A` chỉ là tín hiệu tự khai hạ tải. | Sửa gốc lỗi tái hiện độc lập `TD-R02-02` (ChatGPT) & `C1–C4`. | Đã cài & kiểm định ở Tầng 2 cô lập |
+| **TDD-18** | **Phiếu Thẩm Định Hợp Tác AI 3 mục & Minh bạch 4 lớp năng lực bộ máy:** Không kỳ thị dùng AI hợp lệ (tập trung kiểm năng lực tự quyết, bắt lỗi AI và chuyển giao ràng buộc); bộ định tuyến ngoài kịch bản luôn in rõ phần chạy thật tất định vs biên soạn sẵn vs thừa nhận chưa biết/từ chối ngoài thẩm quyền. | Chỉ đạo Đợt 2 Mục II & `TD-14`. | Đã cài & kiểm định ở Tầng 2 cô lập |
+
+---
+
+## 4. Nhật ký Phản biện Chéo Độc lập Đợt 2 (4 Góc Nhìn — Ngày 29/12/2026)
+
+Hội đồng phản biện độc lập 4 vai trò (*Red-Team Logic & Bảo mật* · *Kiểm toán Tri thức & Khoa học* · *Chuẩn Cảnh giới & Luyện Tâm* · *Người dùng khó tính & UX Windows*) kiểm toán toàn bộ nhánh `research/truyen-dao-02`, phát hiện **4 lỗi Critical, 5 vấn đề Major và 4 điểm Minor** — toàn bộ **13/13 mục đã được hiệu đính trọn vẹn** và khóa hồi quy:
+
+| Mã | Phát hiện cốt lõi | Hành động hiệu đính đã hoàn tất & kiểm chứng |
+| :-: | :--- | :--- |
+| **C1** | `app.js:687,701` kiểm tra `v.isRecovery0A` (luôn `undefined` vì `v` có `isRecoveryOnly`), khiến Bước 6 ở chế độ 0A vẫn rò dropdown Commit/GitHub. | Đổi sang `ctx.isRecovery0A \|\| v.isRecoveryOnly`; đóng gói lại bản standalone; xác nhận trực tiếp trên trình duyệt Bước 6 chỉ còn `"Bản ghi phục hồi 0A"`. |
+| **C2** | Cờ `aiDefenseMandatory` / `aiUsed` rò từ nhánh `ai_illusion` sang `0A Dưỡng Thân` và sang hợp đồng mới `v2`. | Reset sạch `aiDefenseMandatory`, `aiUsed`, `aiAudit`, `witness*` khi tạo hợp đồng mới và ở cả 2 nhánh chuyển vào/ra `0A`; thêm chốt `contract.isRecovery0A` trong `completeVerification` + test hồi quy. |
+| **C3** | Đổi phản hồi Bước 4 không cập nhật `activeContract.outcomeStatus`; chọn `burnout` ở Bước 4 trên hợp đồng đã `verified_real_world` quên đẩy vào `preservedAchievements`. | Đồng bộ `activeContract.outcomeStatus` về `in_progress`; chặn sửa ngược phản hồi trên hợp đồng đã chứng thực ngoài đời (trừ chuyển `0A` có bảo lưu đầy đủ vào `preservedAchievements`) + test hồi quy. |
+| **C4** | Bước 1 vẫn hiện giả thuyết tăng tốc phi-0A khi chuyển sang 0A giữa phiên. | Bổ sung `RECOVERY_0A_BUNDLE.statements` vào `getEffectiveContext()` và hiển thị đồng bộ Bước 1 khi `energy0A = true` (đã kiểm trình duyệt + test hồi quy). |
+| **M1** | `validateWitnessPointer` chấp nhận URL hỏng (`https://....com`, `http://a.aa`) và chuỗi lặp từ (`"test test test test test"`). | Chuyển sang phân tích `new URL()` kiểm tra từng nhãn hostname hợp lệ + bắt buộc `uniquePub.size >= 4` lọc từ rác + test hồi quy. |
+| **M2** | Ví dụ mẫu của Cửa 2 (`lost_direction`) tự bị chấm `relevant: false` khi người dùng có điền sơ bộ ô `goal`. | Luôn gộp `SCENARIOS[0].relevanceKeywords` vào nhánh `lost_direction` + test hồi quy. |
+| **M3** | 3 đứt gãy UX: nút gắn từ Tab 4 bị `session.practiceNote` che; `<8` ký tự ở router vẫn hiện nút đưa vào vòng 6 bước; mẫu prompt ngoài kho thiếu nút Copy 1 chạm. | Thêm `pendingCommitDraft`, ẩn nút/mục rỗng ở `needs_more_context`, mở sẵn `<details open>` ở ca ngoài kho v1 và thêm nút `"Sao chép mẫu câu hỏi"`. |
+| **M4** | `build-standalone.mjs` dùng `.replace(pattern, string)` dễ vỡ nếu mã có `$&`/`$$`. | Đổi sang hàm callback `() => ...` an toàn 100%. |
+| **M5** | `TD-17` gộp kiểm thử `.bat` Windows; `mo-tren-windows.bat` thiếu mở URL & kiểm Node ở nhánh fallback; `TD-12` ghi quá độ phủ Sáng tạo & bộ lọc ghi `K01–K10` dù bỏ qua `K07`. | Tách trung thực phạm vi kiểm thử Chromium Linux vs chưa chạy `.bat` trên Windows thật; hoàn thiện `.bat`; chỉnh câu chữ `TD-12` và nhãn `(K01–K06, K08–K10)`. |
+| **Minor 1–4 + Mobile** | 3 chỗ backtick thô; lộ enum tiếng Anh (`superseded`, `realWorldVerified`); thiếu bài `Ericsson (2008)` trong `sources`, gộp số liệu `Macnamara (2014)`, gán mốc 2p cho Fogg, thiếu ghi chú mixed replications của Ward, lệch ngưỡng Paul Nation; header sticky trên mobile `390×844` quá cao. | Gỡ sạch backtick thô; Việt hóa nhãn giao diện; bổ sung `Ericsson (2008)`, tách Macnamara (`~4%` giáo dục / `<1%` nghề mở), tinh chỉnh Fogg/Ward/Nation; Cửa 1 vào thẳng Bước 3; hiện tên 18 phương diện Luyện Tâm; cuộn mượt tới stepper; tắt `position: sticky` ở mobile `<=960px` (đã xác nhận lượt 2 trình duyệt). |
+

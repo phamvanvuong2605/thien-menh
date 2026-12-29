@@ -41,4 +41,16 @@
 7. **OQ-07 — Hiệu quả thực của cặp NPC đối lập (*Đào ↔ Lâm*, *Tạ Vân ↔ An*):** Người chơi thực sự thấy sáng ra và tự cân nhắc tốt hơn, hay thấy rối vì hai nhân vật nói ngược nhau?
 8. **OQ-08 — Mốc thời gian hợp lý của khung `TD-08` (3/7/14/30/90 ngày):** Bao nhiêu ngày là đủ để hình thành *Tri Nhân Đồ Cấp 1* đáng tin trên người Việt đi làm thực tế?
 9. **OQ-09 — Giá trị gia tăng thực so với AI phổ thông (`TD-09` Nhánh 3 vs Nhánh 2):** Sau 90 ngày + 30 ngày tắt app, mức chênh lệch thực tế về `M1/M2/M3` giữa Thiên Mệnh Truyền Đạo và ChatGPT/Gemini phổ thông là bao nhiêu?
-10. **OQ-10 — Hợp nhất nhánh ưu tiên:** Vương chọn mốc hợp nhất nào để phá tắc Tầng 1 giữa `Khai Nguyên 01` (PR #71), `Nhân Tâm`, `Luyện Tâm Lát cắt 1` (PR #76) và `Truyền Đạo Lát cắt 1`?
+10. **OQ-10 — Lịch trình bản ứng viên hợp nhất (đã có định hướng từ Vương):** Vương đã đồng ý chuẩn bị bản ứng viên tích hợp *Khai Nguyên + Thiên Cơ + Nhân Tâm + Luyện Tâm + Truyền Đạo* theo điều phối của **Claude** và kiểm định độc lập của **Codex**. Cần chốt phạm vi chính xác của Lát cắt 1 (4 Cửa Ngày Đầu + 18 nút v1 hay 12 nút lõi + 5 công cụ) để Claude và Codex triển khai sạch gọn.
+
+---
+
+## 4. Câu hỏi Mở Mới Phát Sinh Từ Đợt 2 (`OQ-11..OQ-13`)
+
+11. **OQ-11 — Cơ chế vận hành cầu nối thẩm định ngoại sinh thực tế (`evidence_pending_review → verified_real_world`):**
+    - *Vấn đề:* Trong nguyên mẫu ngoại tuyến Đợt 2, `applyExternalAudit()` mới chỉ chứng minh ranh giới kiến trúc ở tầng logic. Khi đưa lên sản phẩm thật cho người dùng cá nhân không có đội ngũ chấm bài, làm thế nào vận hành bước thẩm định độc lập một cách trung thực (VD: tự gắn biên bản phản hồi có chữ ký/ảnh/URL commit thật vào *Giáp Cốt Lục* theo *Gương Soi Danh Dự*, hay kết nối vòng bạn đồng môn ngang hàng)?
+12. **OQ-12 — Quy mô biên soạn Tàng Kinh Các Lát cắt v1.1 (`18 → 30 nút`) & phân công rà soát nguồn:**
+    - *Vấn đề:* 18 nút Đợt 2 đã chạm 9/10 năng lực cốt lõi, nhưng vẫn còn thiếu chiều sâu cho **Sáng tạo gốc (`K11`)**, **Triết học thực hành (`K07`)** và **Xác suất / Tỷ lệ nền (`K06`)**. Cần chốt thứ tự 12 nút tiếp theo và người chịu trách nhiệm kiểm chứng nguồn định kỳ (`180 ngày` cho nút AI, `730 ngày` cho nút nền).
+13. **OQ-13 — Kiểm thử trực tiếp `.bat` & cảm nhận Văn Đạo trên máy Windows thật của Vương:**
+    - *Vấn đề:* Bản 1 tệp `truyen-dao-standalone.html` đã được kiểm thử trên Chromium (môi trường Linux) với 0 lỗi console, nhưng `mo-tren-windows.bat` và trải nghiệm thực tế trên Edge/Chrome Windows chưa được chạy trực tiếp trong môi trường hộp cát Linux này. Cần Vương trải nghiệm trực tiếp để đánh giá chất Văn Đạo, độ tự nhiên và độ hữu ích thực tế trong 5 phút đầu.
+

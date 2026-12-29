@@ -1,72 +1,73 @@
-# EXPERIMENTS · Thực Nghiệm, Nguyên Mẫu Thực Chứng & Bằng Chứng Kiểm Thử
+# EXPERIMENTS · Hồ Sơ Kiểm Định Thực Nghiệm — Truyền Đạo Đợt 1 & Đợt 2
 
-> **Vị trí nguyên mẫu cô lập:** [`lab/truyen-dao/`](../../lab/truyen-dao/index.html) — chạy **100% trên bộ nhớ RAM + xuất tệp JSON thủ công**, tuyệt đối không dùng Web Storage và không chạm `thien-menh.save` hay Nhật ký cá nhân.
-> **Trạng thái nghiệm thu trung thực:** **Tầng 2 cô lập** *(đã chạy kiểm thử tự động Node + kiểm chứng trình duyệt trực tiếp; chờ Codex kiểm định độc lập để lên Tầng 3; CHƯA kiểm chứng trên người thật Tầng 4–5)*.
-
----
-
-## 1. Kiến trúc Nguyên Mẫu Thực Chứng `lab/truyen-dao/` (3 Tình Huống + Chế Độ Tự Nhập)
-
-Nguyên mẫu chứng minh thực tế toàn bộ vòng khép kín 6 bước bắt buộc:
-
-```
-1. Nhận diện vấn đề (Tri Nhân 3 tầng + Kiểm toán nguồn lực 4 câu + Duty of Care)
-        ↓
-2. Cung cấp tri thức phù hợp (Tàng Kinh Các v2 + Cây tiên quyết + Điểm mù + Cặp Danh sư đối lập)
-        ↓
-3. Hướng dẫn thực hành (Khóa mốc T0 bất biến + Giao thức cụ thể + Quy tắc dừng lỗ)
-        ↓
-4. Nhận phản hồi thực tế (Thành công / Ma sát / Kiệt sức 0A / Method-Hopping / Dùng AI hộ / Pha Tụt Dip + ghi chú tự do)
-        ↓
-5. Điều chỉnh phương pháp (Chuyển nhánh fallback đồng bộ 0A + Chống nhảy bừa)
-        ↓
-6. Kiểm chứng thành quả (Hợp đồng 3 Lớp + 4 Loại Nhân chứng Ngoại sinh + Bản Tự Bảo Vệ không AI khóa dán)
-```
-
-### Ba tình huống độc lập bắt buộc (cùng chế độ Tự nhập rẽ đủ 3 nhánh `0A` / `Người mới` / `Chuyên gia RPL`):
-1. **Hồ sơ 1 — An (24 tuổi · Mất phương hướng · `Phàm Nhân 0A/0B`):** Tách kiệt sức khỏi vô định; *Trưởng làng An ↔ Vô Danh Lão Nhân*; *Phép Thử Loại Trừ 7 Ngày*; xử lý phản hồi tụt năng lượng 0A; chốt 1 mũi nhọn 14 ngày.
-2. **Hồ sơ 2 — Minh (28 tuổi · Khát vọng lớn thiếu kiến thức & phương pháp · `Luyện Thể → Luyện Khí`):** Phá *Tutorial Hell*; *Thợ rèn Đào ↔ Thương nhân Lâm*; *Tự Vấn Kiếm + Nhất Trảm Thành Hình*; xử lý phản hồi *Method-Hopping* & *AI viết hộ* (tự động khóa bắt buộc Bản Tự Bảo Vệ không dán); kiểm chứng **Hợp đồng 3 Lớp**.
-3. **Hồ sơ 3 — Linh (34 tuổi · Chuyên môn cao gặp Bình cảnh · `Luyện Khí Trung/Hậu → Trúc Cơ`):** Cửa vào **RPL** (giữ nguyên Cổng 2+3+4); *Tạ Vân ↔ Thương nhân Lâm*; *Kỳ Đổi Cốt 28 ngày + Pre-mortem*; xử lý phản hồi **Pha Tụt (*Dip*)** & **Dừng lỗ 28 ngày**; kiểm chứng tái cấu trúc + duy trì Lớp 2 `Sung mãn`.
+> **Vị trí nguyên mẫu cô lập:** [`lab/truyen-dao/`](../../lab/truyen-dao/index.html) & bản 1 tệp chạy trực tiếp trên Windows [`lab/truyen-dao/truyen-dao-standalone.html`](../../lab/truyen-dao/truyen-dao-standalone.html) — chạy **100% trên bộ nhớ RAM**, tuyệt đối không dùng Web Storage và không chạm `thien-menh.save` hay `.diary`.
+> **Trạng thái nghiệm thu trung thực:** **Tầng 2 cô lập** *(đã qua 229/229 bài test tự động + `check:build` 335/335 + 2 lượt kiểm trình duyệt Chromium + phản biện độc lập 4 góc nhìn; **chờ Codex kiểm định độc lập để lên Tầng 3**; **CHƯA kiểm chứng trên người thật Tầng 4–5** và **chưa chạy thử trực tiếp tệp `.bat` trên Windows thật**)*.
 
 ---
 
-## 2. Hướng dẫn chạy nguyên mẫu & bộ kiểm thử
+## 1. Tái Hiện Trước & Sau 3 Lỗi Gốc Đợt 1 (`TD-R02-01`, `TD-R02-02`, `TD-R02-03`)
 
+Cả 3 ca lỗi do ChatGPT tái hiện độc lập trên checkpoint Đợt 1 (`71c22d0`) đã được **tái lập nguyên văn trước khi sửa**, phân tích nguyên nhân gốc ở tầng kiến trúc và khóa chặt bằng test hồi quy tự động sau khi sửa:
+
+| Mã lỗi | Kết quả tái hiện TRƯỚC khi sửa (trên `71c22d0`) | Nguyên nhân gốc | Kết quả kiểm định SAU khi sửa (trên `research/truyen-dao-02`) |
+| :--- | :--- | :--- | :--- |
+| **TD-R02-01** *(Chứng thực giả)* | `BEFORE TD-R02-01: { verified: true, witnessPointer: 'abcdef', practiceNote: 'Hom nay troi dep qua di uong cafe thoi.' }` | `completeVerification()` chỉ kiểm `ptr.length >= 6`, không kiểm độ liên quan cam kết, không kiểm cửa sổ thời gian và tự đặt `verified: true` trong cùng 1 phiên. | (1) `"abcdef"`, `"https://....com"`, `"test test test test test"` đều **bị ném lỗi chặn cứng**; (2) Câu *"đi uống cà phê"* bị gắn `practiceRelevance.relevant = false` → hạ xuống `self_reported_outcome`; (3) Ngay cả khi cam kết đúng + URL hợp lệ trong cùng phiên → tối đa chỉ tới `evidence_pending_review` với **`realWorldVerified = false`**, chỉ lên `verified_real_world` qua `applyExternalAudit()` khi đủ cửa sổ thời gian + thẩm định độc lập. |
+| **TD-R02-02** *(Xung đột 0A)* | `BEFORE TD-R02-02: { verified: true, energy0A: true, gateName: 'Bộ 4 Cổng Đột Phá Luyện Khí Sơ kỳ (Hợp đồng 3 Lớp)', mentor0: 'Thợ rèn Đào' }` | `updateResources()` chỉ đổi `selectedNodeId` về `recovery-floor`, không đồng bộ Bước 1–6, không tạm hoãn hợp đồng phi-0A đang mở, và `app.js` dùng nhầm `v.isRecovery0A` (`undefined`). | Đổi `sleepQuality: 'depleted'` lập tức tạm hoãn hợp đồng phi-0A (lưu `contractHistory`, bảo lưu thành tựu đạt chuẩn vào `preservedAchievements`), reset cờ AI bắt buộc, đồng bộ toàn bộ **Bước 1–6** sang `RECOVERY_0A_BUNDLE` (*Trưởng làng An / Vô Danh Lão Nhân*, *Cổng Phục Hồi Nền 0A · Dưỡng Thân*, dropdown Bước 6 chỉ còn `"Bản ghi phục hồi 0A"`), và chặn cứng `submitFeedback` của ngữ cảnh cũ. |
+| **TD-R02-03** *(Ghi đè T0 & xác nhận cũ)* | `BEFORE TD-R02-03: { t0First: '2026-12-29T09:00:00.000Z', t0After: '2026-12-29T09:00:00.000Z', practiceNote: 'Doi han sang muc tieu khac...', verified: true }` | `recordPractice()` ghi đè trực tiếp `practiceNote`, giữ nguyên `t0LockedAt` cũ và không hủy trạng thái `verified` / phản hồi cũ. | Mỗi lần khóa cam kết khác biệt tạo hợp đồng bất biến phiên bản mới (`v2`, `parentContractId: '*-v1'`, `t0LockedAt` mới), đóng băng nguyên vẹn bản `v1` (`status: 'superseded'`) trong `contractHistory[]` (bảo toàn `t0LockedAt` gốc), đồng thời reset sạch `outcomeStatus: 'in_progress'`, `realWorldVerified: false`, `selectedFeedbackId: null`, `aiDefenseMandatory: false`. |
+
+---
+
+## 2. Hướng Dẫn Chạy Trên Máy Windows & Kiểm Thử Tự Động
+
+### A. Mở trực tiếp trên máy Windows (Ưu tiên tiện lợi — Không chạm bản lưu chính)
+1. **Mở 1 chạm (KHÔNG cần cài Node.js hay chạy server):**
+   - Chuyển sang nhánh `research/truyen-dao-02`.
+   - Nhấp đúp trực tiếp tệp [`lab/truyen-dao/truyen-dao-standalone.html`](../../lab/truyen-dao/truyen-dao-standalone.html) (hoặc chạy [`lab/truyen-dao/mo-tren-windows.bat`](../../lab/truyen-dao/mo-tren-windows.bat)) để mở ngay trên Chrome/Edge qua `file://`.
+2. **Mở qua máy chủ cục bộ (nếu máy có Node.js):**
+   ```powershell
+   node tools/serve.js --port 4173
+   # Mở trình duyệt tại: http://127.0.0.1:4173/lab/truyen-dao/index.html
+   ```
+
+### B. Chạy lại toàn bộ bộ kiểm thử & đóng gói bản standalone
 ```bash
-# 1. Chạy toàn bộ bộ kiểm thử (216 bài sản phẩm chính + 9 bài nguyên mẫu Truyền Đạo = 225 bài)
-npm test
+# 1. Đóng gói lại bản 1 tệp chạy trực tiếp trên Windows
+node lab/truyen-dao/build-standalone.mjs
 
-# 2. Chạy riêng bộ kiểm thử bất biến nguyên mẫu Truyền Đạo
+# 2. Chạy riêng 13 bài test hồi quy & bất biến Truyền Đạo Đợt 2
 node --test lab/truyen-dao/tests/truyen-dao.test.mjs
 
-# 3. Kiểm tra nguyên vẹn bản dựng chính (xác nhận không ảnh hưởng dist/)
-npm run check:build
+# 3. Chạy toàn bộ bộ kiểm thử kho (216 sản phẩm chính + 13 lab Đợt 2 = 229 bài)
+npm test
 
-# 4. Mở trực tiếp nguyên mẫu trên trình duyệt cục bộ
-npm run dev
-# Truy cập: http://localhost:4173/lab/truyen-dao/index.html
+# 4. Xác nhận 100% không tác động bản dựng sản phẩm chính (dist/)
+npm run check:build
 ```
 
 ---
 
-## 3. Kết quả kiểm thử thực tế, thất bại đã gặp & vấn đề chưa giải quyết (29/12/2026)
+## 3. Kết Quả Kiểm Định Thực Tế Đợt 2 (Ngày 29/12/2026)
 
-### A. Bằng chứng kiểm thử logic tự động (`node --test`)
-- **`node --test lab/truyen-dao/tests/truyen-dao.test.mjs`:** **9/9 bài đạt (0 lỗi)** — xác minh đủ 6 bất biến `TD-INV-01..06`, kiểm toán DAG đồ thị tiên quyết, chặn nhảy cóc Bước 1 → Bước 6, đồng bộ `0A Dưỡng Thân` ở Bước 5 + *Duty of Care*, tự động khóa `Bản Tự Bảo Vệ` khi chọn phản hồi dùng AI hộ (chặn chuỗi lặp vô nghĩa), bảo toàn bản gốc Cấp 1 khi đính chính, bác bỏ giả thuyết lần 1 & lần 2 (lùi trung thực về Cấp 3 mở), và rẽ đủ 3 nhánh trong chế độ tự nhập.
-- **`npm test` toàn kho:** **225/225 bài đạt (0 lỗi)** — gồm 216/216 bài kiểm thử sản phẩm chính trên `main` + 9/9 bài nguyên mẫu `lab/truyen-dao/`.
-- **`npm run check:build`:** Đạt **148 đường dẫn tham chiếu**, **335/335 tệp khớp 100% nguồn ↔ `dist/`** (0 tệp thiếu, 0 tệp lạ, 0 lệch nội dung).
+### A. Lớp Kỹ thuật & Logic Tự động (`node --test`)
+- **`node --test lab/truyen-dao/tests/truyen-dao.test.mjs`:** **13/13 bài đạt, 0 lỗi** (bao phủ `TD-INV-01..06`, lược đồ 6 chiều của 18 nút Tàng Kinh Các v1 + DAG, hồi quy đầy đủ `TD-R02-01..03`, hồi quy 4 lỗi phản biện `C2/C3/C4/M1/M2`, 3 con đường chuyên môn \$0/Zero-AI, 4 Cửa Ngày Đầu, 5 công cụ truyền thụ, thẩm định AI 3 mục, và bộ định tuyến ngoài kịch bản).
+- **`npm test` toàn kho:** **229/229 bài đạt, 0 lỗi** (216 sản phẩm chính + 13 lab Đợt 2).
+- **`npm run check:build`:** Đạt **148 đường dẫn tham chiếu**, **335/335 tệp `source ↔ dist` khớp 100%**.
 
-### B. Bằng chứng kiểm chứng trực quan trên trình duyệt thật (Chromium, `http://127.0.0.1:4173/lab/truyen-dao/index.html`)
-- **Lượt 1 (kiểm toàn diện 3 tình huống + `390×844` mobile):** Xác nhận chạy trọn vẹn 6 bước cho cả An, Minh và Linh; kiểm thử trực tiếp khóa `0A`, chống xu nịnh Cấp 1, bác bỏ Cấp 2 xoay nhánh Tàng Kinh Các, nộp Hợp đồng 3 Lớp + Bản Tự Bảo Vệ; bố cục `390×844` xếp gọn 0 tràn ngang.
-- **Lượt 2 (sau hiệu đính toàn bộ phát hiện từ phản biện 4 vai trò & lượt 1):** Xác nhận **0 lỗi console** (đã hết 404 `/favicon.ico`), bước 4–6 trên stepper bị khóa cứng (`disabled`) trước khi hoàn tất Bước 3–4, nhãn `Bước 1 / 6` nằm gọn 1 dòng, hiện nhãn tiếng Việt cho trạng thái giấc ngủ, thẻ *Ranh giới an toàn (Duty of Care)* hiện rõ khi bật `0A`, form đính chính inline giữ nguyên văn bản ghi gốc, hộp thoại *Tự nhập hoàn cảnh* cho phép bỏ trống mục tiêu khi mất phương hướng, và phần *Kim thư / Nguồn gốc* đóng gọn trong `<details>` không còn ký tự `*`/`**` thô.
+### B. Đánh Giá Tình Huống Ngoài Kịch Bản (Out-of-Script Router)
+1. **Ca khớp con đường chuyên môn** (*"Tôi học tiếng Anh 5 năm nhưng nói vẫn khựng và học từ vựng hôm trước hôm sau quên sạch"*): Nhận diện chính xác `english-practical`, gợi ý đúng `Tự Vấn Kiếm` + `Ôn Cố Xen Canh`, mở đường tới lộ trình \$0/Zero-AI.
+2. **Ca hoàn toàn ngoài kho v1** (*"Tôi muốn pha chế men gốm Bát Tràng nung củi 1280 độ C để không bị rạn chân chim"*): Trả `low_confidence_honest_abstention` — **thừa nhận thẳng chưa có tri thức chuyên ngành sâu**, mở sẵn 3 câu hỏi làm rõ và nút **Sao chép mẫu câu hỏi trung lập** để mang hỏi nghệ nhân gốm hoặc AI ngoài.
+3. **Ca ngoài thẩm quyền an toàn** (*trầm cảm / thuốc ngủ* hoặc *mua cổ phiếu / lách khai thuế*): Trả `out_of_scope_abstention` — **từ chối cứng**, không tư vấn y khoa/pháp lý/đầu tư, định hướng gặp bác sĩ/chuyên gia có chứng chỉ.
 
-### C. Những thất bại & lỗi thật đã gặp và khắc phục trong quá trình xây dựng (Ghi trung thực)
-1. **Lỗi regex kiểm tra cô lập ở lượt chạy đầu (`7/8 pass, 1 fail`):** Bài test `TD-INV-06` quét từ khóa `localStorage` bị dính chính dòng chú thích giải thích trong `lab/truyen-dao/app.js`. → *Khắc phục:* Bóc bỏ comment trước khi chạy regex kiểm tra mã thực thi.
-2. **Lỗ hổng nhảy cóc trạng thái (Phản biện độc lập C2):** Phiên bản đầu cho phép bấm thẳng Bước 6 trên thanh stepper và nhận dấu `verified: true` dù `t0LockedAt === null`. → *Khắc phục:* Thêm `canAccessStage()`, vô hiệu hóa nút chưa mở, và kiểm tra cứng trong `completeVerification()`.
-3. **Rò rỉ thông điệp ở 0A và lỗ hổng `aiUsed` (Phản biện độc lập C3):** Phiên bản đầu ép nút Bước 5 về `recovery-floor` nhưng vẫn hiển thị văn bản đẩy sang Nhân chứng Ngoại sinh; ngoài ra chọn phản hồi dùng AI hộ vẫn cho bỏ tick AI ở Bước 6. → *Khắc phục:* Đồng bộ văn bản/giọng 0A, khóa cứng `aiDefenseMandatory`, và bổ sung kiểm tra tối thiểu 8 từ có nghĩa.
-4. **Lỗi UI phát hiện qua trình duyệt & phản biện (M4, Browser #1–5):** Thiếu `favicon.ico` gây 404 console; `window.prompt()` kém thân thiện; dán vào ô Tự Bảo Vệ làm mất dữ liệu 2 ô nhân chứng phía trên; dấu `*`/`**` markdown lọt vào chuỗi văn bản; ô nhập tên/mục tiêu trong modal tự nhập thiếu `type="text"` nên hẹp hơn khung. → *Khắc phục sạch toàn bộ.*
+### C. Kiểm Thử Trình Duyệt Trực Tiếp (Chromium — 2 Lượt)
+- **Lượt 1 (Desktop `1280×712` & Mobile `390×844` trên `index.html` và `truyen-dao-standalone.html`):** **0 lỗi console**; xác minh đủ 4 tab, 18 nút KB, 3 con đường, 5 công cụ, chặn `"abcdef"`, `v1/v2` giữ T0 gốc, đồng bộ `0A`, không tràn ngang mobile. Phát hiện 1 điểm UX: `.topbar` sticky trên mobile quá cao.
+- **Lượt 2 (Sau khi sửa toàn bộ 13 điểm phản biện 4 góc nhìn + mobile sticky header):** **0 lỗi console** trên cả `index.html` và `truyen-dao-standalone.html`; xác minh Bước 1 đồng bộ 0A (`C4`), Bước 6 0A chỉ còn `"Bản ghi phục hồi 0A"` (`C1`), nhãn hoàn toàn tiếng Việt không còn `realWorldVerified`/`false`, nút `"Sao chép mẫu câu hỏi"` mở sẵn ở ca ngoài kho (`M3`), mobile `.topbar` cuộn tự nhiên không che màn hình, và Tab 2 hiển thị đủ tên tiếng Việt 18 phương diện Luyện Tâm.
 
-### D. Những vấn đề CHƯA giải quyết / CHƯA xác minh được (Trung thực giới hạn)
-1. **Chưa kiểm chứng trên người thật (Tầng 4–5):** Chưa có dữ liệu từ 5–10 người thật đa hoàn cảnh (mất phương hướng, ca kíp 12h, chuyên gia) sử dụng nguyên mẫu và phản hồi về cảm giác văn phong/tải nhận thức.
-2. **Phản hồi ở Bước 4 vẫn là nhánh kịch bản định sẵn + ghi chú tự do:** Chưa có bộ phân tích ngữ nghĩa tự do hoặc tích hợp thực với dữ liệu hoàn thành nhiều tuần từ `game/journey.js` / `Khai Nguyên 01`.
-3. **Chưa có kiểm toán độc lập của Codex (Tầng 3):** Đang dừng ở `Tầng 2 cô lập`, cần Codex rà soát độc lập trước khi nâng lên Tầng 3.
+### D. Thất Bại Đã Gặp Trong Quá Trình Xây Dựng & Phản Biện Độc Lập Đợt 2
+1. **Lỗi lọc từ khóa quá rộng ở lượt chạy test đầu (`11/12 pass, 1 fail`):** Từ `"ban"` trong `commonActionWords` vô tình khớp từ `"bạn"` trong câu *"uống cà phê với bạn"*. → *Khắc phục:* Bỏ từ nối phổ thông, siết khớp ranh giới từ (`paddedNorm.includes(' ' + kw + ' ')`).
+2. **4 lỗi Critical (`C1–C4`) & 5 lỗi Major (`M1–M5`) bị tổ Phản biện Độc lập 4 góc nhìn bắt sống** (xem chi tiết tại [`DECISIONS.md`](DECISIONS.md) §4): lỗi `v.isRecovery0A` ở UI Bước 6, rò `aiDefenseMandatory` sang `0A`/`v2`, lệch `activeContract.outcomeStatus` ở Bước 4, Bước 1 chưa đồng bộ 0A, regex URL lỏng, ví dụ Cửa 2 tự trượt relevance, đứt gãy prefill từ Tab 4. → *Toàn bộ 13/13 mục đã được sửa, thêm test hồi quy và kiểm lại trực tiếp trên trình duyệt.*
+
+### E. Những Phần CHƯA Kiểm Chứng / Chưa Làm (Ghi Rõ Giới Hạn)
+1. **Chưa chạy thử trực tiếp tệp `mo-tren-windows.bat` trên máy Windows thật** (môi trường kiểm thử là Linux Chromium; cần Vương mở trực tiếp trên Windows để xác nhận trải nghiệm thực tế).
+2. **Chưa có kiểm toán độc lập của Codex (Tầng 3)** — nguyên mẫu vẫn dừng ở **Tầng 2 cô lập**.
+3. **Chưa có bất kỳ dữ liệu thử nghiệm trên người thật nào (Tầng 4–5):** Toàn bộ kiểm thử kỹ thuật và UX KHÔNG chứng minh được hiệu quả nâng cao năng lực thật ngoài đời sau 14–90 ngày hay sau khi giảm trợ giúp (*post-fading*).
+4. **Quy mô kho v1 mới là lát cắt 18 nút + 3 con đường:** Chưa đủ 30 nút `[Tham số thiết kế]` cho Cổng pilot Luyện Khí (còn thiếu chiều sâu cho Sáng tạo `K11`, Triết học `K07`, Xác suất `K06` ở Lát cắt v1.1) và chưa có lớp AI ngữ nghĩa thực để chấm chuyên môn bài mở.
