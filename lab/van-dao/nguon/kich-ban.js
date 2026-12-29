@@ -66,7 +66,7 @@ function canhVat(){
   g('d1','stop-color',sang?'#6f8f98':'#0a141a'); g('d2','stop-color',sang?'#e3c3a6':['#23424a','#1d3a42','#2c474d','#1a3138','#1f3340'][i]);
   g('sao','opacity',sang?0:1); g('day','opacity',s.b==='set'?1:0); g('chay','opacity',sang?1:0);
   g('thung','transform',s.b==='set'&&s.ban!=='dao'?'translate(100 34)':'');
-  const xa=s.b==='set'&&s.ban!=='dao'; g('n-thung','display',xa?'inline':'none'); g('n-tam','display',xa||(sang&&kq()==='chet')?'none':'inline');
+  const xa=s.b==='set'&&s.ban!=='dao'; $('#do .san').classList.toggle('xa',xa); g('n-thung','display',xa?'inline':'none'); g('n-tam','display',xa||(sang&&kq()==='chet')?'none':'inline');
   g('tia','display',xa?'inline':'none'); g('tia2','display',s.b==='set'&&!xa?'inline':'none');
   const chim=sang&&kq()==='dao'; g('do-noi','display',chim?'none':'inline'); g('do-chim','display',chim?'inline':'none'); g('bong','display',chim?'none':'inline');
   if(s.b==='set'&&s.ban==='dao')g('day','opacity',0);
