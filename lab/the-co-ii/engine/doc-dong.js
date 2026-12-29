@@ -63,12 +63,11 @@ export function docChu(dong){
 }
 const giao=(a,b)=>[...a].filter(x=>b.has(x));
 export const noiNhau=(a,b)=>{const t=giao(a.ten,b.ten);if(t.length)return t[0];const c=giao(a.cap,b.cap);if(c.length)return c[0];return cungNguoi(a.nguoi,b.nguoi)?a.nguoi.goi:null;};
+const dem=(a,b)=>{let n=0;for(const x of a)if(b.has(x))n++;return n;};
 export function giongViec(a,b){
-  const so=x=>(x.dong.match(/(?<![\d/])\d+(?![\d/hpk])/g)??[]).join(' ');
-  const g=giao(a.tu,b.tu).length,nho=Math.min(a.tu.size,b.tu.size);
-  return g>=2&&g/nho>=.6&&(!so(a)||!so(b)||so(a)===so(b));
+  const g=dem(a.tu,b.tu);
+  return g>=2&&g/Math.min(a.tu.size,b.tu.size)>=.6&&(!a.so||!b.so||a.so===b.so);
 }
-const DO=/^(?:sáng|trưa|chiều|tối|đêm)$/;
 export function docDong(dong,ghi){
   const x=dong.normalize('NFC').trim(),ngay=docNgay(x,ghi),cua=CUA.exec(x),hen=HEN.exec(x),khoang=docKhoang(x);
   // Lời hẹn chỉ tính khi có mốc đi liền phía sau: "họ hẹn trước 20/1", "cô hẹn góp ý trong 1 tuần".
@@ -76,6 +75,5 @@ export function docDong(dong,ghi){
   return {dong:x,ghi,nguoi:docNguoi(x),khoang,ngay:ngay.map(n=>n.day),
     dongCua:cua?ngay.find(n=>n.tu>cua.index)?.day??null:null,
     hen:sauHen?.day??(CHO_AI.test(x)&&ngay.length?ngay.at(-1).day:null),henSau:hen&&khoang&&!sauHen?khoang:null,
-    cho:CHO_AI.test(x),nho:NHO.test(x)||CHO_AI.test(x),chuanBi:CHUAN_BI.test(x),caNgay:CA_NGAY.test(x),toiCuoi:TOI_CUOI.test(x),bo:BO.test(x),...docChu(x)};
+    cho:CHO_AI.test(x),nho:NHO.test(x)||CHO_AI.test(x),chuanBi:CHUAN_BI.test(x),caNgay:CA_NGAY.test(x),toiCuoi:TOI_CUOI.test(x),bo:BO.test(x),so:(x.match(/(?<![\d/])\d+(?![\d/hpk])/g)??[]).join(' '),...docChu(x)};
 }
-export {DO};

@@ -182,7 +182,8 @@ function de(q){
 function don(q){
   const mem=x=>x.phut&&x.gio===null&&x.lam&&!x.dinh;
   const tai=day=>q.viec.filter(v=>(v.lam===day)&&v.phut),tong=l=>l.reduce((n,v)=>n+v.phut,0);
-  const rong=day=>{const p=planDay(q.s,q.d,day),lap=p.order.filter(j=>recurring(q.s.tasks.find(t=>t.id===j.id))).reduce((n,j)=>n+j.need,0);return Math.min(NGUONG.sucNgay,p.room)-lap-tong(tai(day).filter(v=>v.gio===null));};
+  const nho=new Map(),rong=day=>{if(!nho.has(day))nho.set(day,tinh(day));return nho.get(day);};
+  const tinh=day=>{const p=planDay(q.s,q.d,day),lap=p.order.filter(j=>recurring(q.s.tasks.find(t=>t.id===j.id))).reduce((n,j)=>n+j.need,0);return Math.min(NGUONG.sucNgay,p.room)-lap-tong(tai(day).filter(v=>v.gio===null));};
   for(let i=1;i<=7;i++){
     const day=shiftDay(q.ngay,i),l=tai(day),can=tong(l);
     if(l.length<2||can<=NGUONG.sucNgay)continue;
