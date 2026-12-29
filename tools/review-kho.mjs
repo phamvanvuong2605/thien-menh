@@ -130,6 +130,15 @@ try{
     // Tiến trình đã hiện đúng thì thao tác mới không bị hỏi thừa.
     await p.fill('#quick-title','Việc của Dung');await p.press('#quick-title','Enter');await until(titles);
     ok('gõ mới sau khi đã đổi: ghi ngay, không hỏi thừa',await titles()==='Việc của Dung',await said());
+    // Hộp khôi phục đang nêu Dung thì cửa sổ kia đổi sang Gia: lời xác nhận cũ không còn giá trị.
+    const file=JSON.stringify(await savedState(p));
+    await p.setInputFiles('input[type=file]',{name:'tep.json',mimeType:'application/json',buffer:Buffer.from(file)});await p.waitForSelector('[data-form=restore]');
+    const first=await p.locator('#dialog').innerText();await swap('Gia',false);await until(()=>p.locator('.hud-profile').innerText(),t=>t.includes('Gia'));
+    await p.locator('[data-form=restore] button.primary').click();
+    const again=await until(()=>p.locator('#dialog').innerText(),t=>/Bản đang dùng: “Gia”/.test(t));
+    ok('hộp khôi phục đã cũ: không thay gì, hỏi lại với đúng tiến trình',/Bản đang dùng: “Dung”/.test(first)&&/Bản đang dùng: “Gia”/.test(again)&&/Chưa có gì được khôi phục/.test(again)&&(await savedState(p)).profile.name==='Gia',again);
+    await p.locator('[data-form=restore] button.primary').click();await until(async()=>(await savedState(p)).profile.name,n=>n==='Dung');
+    ok('xác nhận lại thì khôi phục được',(await savedState(p)).profile.name==='Dung');await p.waitForSelector('#dialog:not([open])',{state:'attached'});
     // Khôi phục ngay ở cửa sổ này thì thao tác kế tiếp cũng không bị hỏi thừa.
     const mine=JSON.stringify(await savedState(p));await swap('Em',false);await until(()=>p.locator('.hud-profile').innerText(),t=>t.includes('Em'));
     await p.setInputFiles('input[type=file]',{name:'dung.json',mimeType:'application/json',buffer:Buffer.from(mine)});await p.locator('[data-form=restore] button.primary').click();

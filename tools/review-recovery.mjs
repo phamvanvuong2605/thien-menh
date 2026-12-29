@@ -223,6 +223,26 @@ const cases={
     ok('tải lại vẫn là bản vừa nhập',count(await get(p,MAIN))===2);
     await p.context().close();
   },
+  async 'tệp xuất lớn hơn 5 MB nhập lại được'(){
+    const big=JSON.stringify({...JSON.parse(mine),thu:'x'.repeat(5400000)}),p=await open({[MAIN]:big});
+    await settings(p);
+    const [file]=await Promise.all([p.waitForEvent('download'),p.locator('main [data-action=export]').first().click()]),raw=await readFile(await file.path(),'utf8');
+    const q=await open();await q.fill('input[name=name]','Trống');await q.keyboard.press('Enter');await q.waitForSelector('#quick-title');
+    await pick(q,raw);await confirm(q);
+    ok('nhập lại đủ tiến trình từ tệp '+(raw.length/1048576).toFixed(1)+' MB',await saved(q,count(mine))===count(mine));
+    await p.context().close();await q.context().close();
+  },
+  async 'bỏ phần hỏng: chỉ bỏ đúng phần đã hỏi'(){
+    const p=await open({[MAIN]:mine,[DAMAGED]:'2026-01-01{cũ'});
+    await settings(p);await p.locator('[data-action=damaged-drop]').first().click();
+    await poke(p,{[DAMAGED]:'2026-01-02{mới hơn'});await until(()=>p.locator('[data-form=damaged-drop]').isVisible());
+    await p.locator('[data-form=damaged-drop] button.primary').click();
+    await until(()=>p.locator('#toast').innerText(),t=>/vừa đổi/.test(t));
+    ok('phần hỏng đã đổi thì không bị bỏ nhầm',await get(p,DAMAGED)==='2026-01-02{mới hơn');
+    await p.locator('[data-action=damaged-drop]').first().click();await p.locator('[data-form=damaged-drop] button.primary').click();
+    ok('hỏi lại thì bỏ được',await until(async()=>await get(p,DAMAGED)===null));
+    await p.context().close();
+  },
   async 'Codex vòng 4: mọi ô đã đầy, trình duyệt chặn tải tệp'(){
     const make=(name,n)=>JSON.stringify(apply(apply(fresh(),{type:'create',name,avatar:'Thanh Vân'},new Date('2026-12-26T09:00:00+07:00')).state,{type:'dayAdd',text:'Việc riêng '+n},new Date('2026-12-26T09:0'+n+':00+07:00')).state);
     const last=make('Cuối',5),full={[MAIN]:last,[DAY]:new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'})+make('Đầu ngày',6)};['','.2','.3','.4'].forEach((n,i)=>{full['thien-menh.save.previous'+n]=make('Bản '+i,i+1);});

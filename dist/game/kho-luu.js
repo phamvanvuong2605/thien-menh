@@ -172,7 +172,7 @@ export function saveVault({idb,source,channel=null,waiting=8000,changed=()=>{}})
         wrote=true;put(tx,held,s.data,next);finish([out,s.data,next]);
       };
       if(!now)throw stop(CLOSED);
-      if(era!==undefined&&(now.era??'')!==era)throw Object.assign(stop('Tiến trình đang dùng vừa được đổi ở một cửa sổ khác. Chưa có gì được ghi.'),{moved:true});
+      if(era!==undefined&&(now.era??'')!==era)throw Object.assign(stop('Tiến trình đang dùng vừa đổi. Chưa có gì được ghi.'),{moved:true});
       if(meta&&now.id===meta.id&&now.rev===meta.rev)go(map);else load(tx,safely,safely(go));
     });
     adopt(next,at);

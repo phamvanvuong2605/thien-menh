@@ -76,15 +76,18 @@ function localCopies(){
 }
 // Chuỗi bản chính đã được tải ra tệp trong lần mở này.
 let exported=null;
-function askRestore(raw,from){
+function askRestore(raw,from,note=''){
   const next=describe(raw);
   if(!next){decode(raw);return;}
   if(!next.name)throw Error('Tệp này chưa có nhân vật nào nên không có gì để khôi phục. Tiến trình hiện tại chưa thay đổi.');
   const now=!failed&&state.profile?describe(JSON.stringify(state)):null;
   picker.pendingBackup=raw;
+  // Lời xác nhận chỉ có giá trị với đúng tiến trình nêu trong hộp này.
+  picker.pendingFrom=from;picker.pendingEra=era;
   exported=null;
   modal('<h2>Khôi phục tiến trình</h2><p>'+from+': '+describeCopy(next)+'.</p>'+(now?'<p>Bản đang dùng: '+describeCopy(now)+'. <span data-kept>'+(untouched(kho)?'Bản này vừa được nhập và chưa có thay đổi.':'Bản này được giữ lại trong Cài đặt.')+'</span></p>':'')+
     '<form data-form="restore"><div class="row-actions"><button class="primary">Xác nhận khôi phục</button><button type="button" data-action="raw" data-needs-export hidden>Tải dữ liệu hiện tại</button><button type="button" data-action="raw-check" data-needs-export hidden>Chọn lại tệp vừa tải</button><button type="button" data-action="close">Hủy</button></div></form>');
+  if(note)dialog.querySelector('[data-error]').textContent=note;
 }
 // Bản dự phòng không giữ được thì báo ở mọi màn và đứng yên tới khi người chơi đã thấy; không chỉ là một dòng thoáng qua.
 let alertShown='';
@@ -317,6 +320,10 @@ function updateClock() {
   clock.textContent=clockText(state.timer?timerDisplay(state.timer,Date.now()):set*60);
   if(!state.timer)updateFocusPreview(state,set);
 }
+async function catchUp(){
+  await kho.refresh().catch(()=>{});
+  if(era!==kho.era)sync({});
+}
 async function dispatch(action,next,origin,undo,at=seenEra()) {
   try {
     const result=await kho.write(luu=>{
@@ -389,10 +396,9 @@ async function dispatch(action,next,origin,undo,at=seenEra()) {
   } catch (error) {
     if(error.moved){
       // Cho người chơi thấy tiến trình mới rồi mới nói. Lần gửi kế tiếp là đã xem lại và đồng ý.
-      await kho.refresh().catch(()=>{});
-      if(era!==kho.era)sync({});
+      await catchUp();
       heldEra=era;
-      error=Error('Tiến trình đang dùng vừa đổi sang '+(state.profile?.name??'một tiến trình khác')+' ở cửa sổ khác. Chưa có gì được ghi. Hãy xem lại, nếu vẫn muốn ghi vào đây thì gửi lần nữa.');
+      error=Error('Tiến trình đang dùng vừa đổi sang '+(state.profile?.name??'một tiến trình khác')+'. Chưa có gì được ghi. Hãy xem lại, nếu vẫn muốn ghi vào đây thì gửi lần nữa.');
     }
     notify(errorMessage(error));
     const target=dialog.open?dialog.querySelector('[data-error]'):document.querySelector('[data-focus-error]');
@@ -1187,6 +1193,7 @@ document.addEventListener('click',async event=>{
     }
     case 'damaged-save': return download(damaged(kho),'thien-menh-ban-hong.json');
     case 'damaged-drop':
+      picker.pendingDamaged=damaged(kho);
       return modal('<h2>Bỏ bản hỏng</h2><p>Bản lưu hỏng sẽ bị xóa hẳn khỏi trình duyệt này. Tiến trình đang dùng không bị ảnh hưởng.</p><form data-form="damaged-drop"><div class="row-actions"><button class="primary">Xóa bản hỏng</button><button type="button" data-action="close">Hủy</button></div></form>');
     case 'legacy-backup': return download(kho.getItem(LEGACY_BACKUP),'thien-menh-truoc-0.2.7.json');
     case 'morning': return morning(kho)?download(morning(kho),'thien-menh-du-phong-'+backupDay(kho)+'.json'):notify('Trình duyệt này chưa có bản dự phòng nào.');
@@ -1321,7 +1328,7 @@ document.addEventListener('submit',async event=>{
     const data=type==='task'?taskFormValues(values,!id):Object.fromEntries(values);
     if (type==='restore') {
       try {
-        state=await kho.write(luu=>restore(luu,picker.pendingBackup,{exported}));
+        state=await kho.write(luu=>restore(luu,picker.pendingBackup,{exported}),{era:picker.pendingEra});
         // Chính người chơi vừa đổi tiến trình ở cửa sổ này: không có gì để hỏi lại, trừ chữ còn gõ dở cho tiến trình trước.
         followEra();
         // Bản trước đó không còn chỗ trong trình duyệt thì phải nói đúng là nó chỉ còn trong tệp.
@@ -1334,6 +1341,10 @@ document.addEventListener('submit',async event=>{
         sound();
         notify('Đã khôi phục tiến trình.'+(gone?' Bản trước đó chỉ còn trong tệp bạn vừa đối chiếu, hãy giữ tệp ấy.':localCopies().length?' Các bản cũ còn trong Cài đặt.':''));
       } catch (error) {
+        if(error.moved){
+          await catchUp();
+          return askRestore(picker.pendingBackup,picker.pendingFrom,'Tiến trình đang dùng vừa đổi. Chưa có gì được khôi phục. Hãy xem lại thông tin ở trên rồi xác nhận.');
+        }
         dialog.querySelector('[data-error]').textContent=errorMessage(error);
         const kept=error.needsExport&&dialog.querySelector('[data-kept]');
         if(kept)kept.textContent='Trình duyệt không còn chỗ giữ bản này. Nếu khôi phục, nó chỉ còn trong tệp bạn tải ra.';
@@ -1347,7 +1358,13 @@ document.addEventListener('submit',async event=>{
       dialog.close();
       return render();
     }
-    if(type==='damaged-drop'){await kho.write(dropDamaged);dialog.close();return render();}
+    if(type==='damaged-drop'){
+      // Cửa sổ khác có thể đã thay phần hỏng: chỉ bỏ đúng phần đã hiện lúc hỏi.
+      const same=await kho.write(luu=>{const same=damaged(luu)===picker.pendingDamaged;if(same)dropDamaged(luu);return same;});
+      dialog.close();
+      if(!same)notify('Phần dữ liệu hỏng vừa đổi nên chưa bỏ gì. Hãy xem lại trong Cài đặt.');
+      return render();
+    }
     const amount=['advance','decrease'].includes(type)?enteredAmount(state.tasks.find(task=>task.id===id)??{},data.amount):undefined;
     const action=({
       'realm-breakthrough':{type:'realmBreakthrough',insight:data.insight},
@@ -1379,7 +1396,8 @@ picker.addEventListener('change',async()=>{
   const file=picker.files[0];
   picker.value='';
   if (!file) return;
-  if (file.size>5*1024*1024) return notify('Tệp sao lưu tối đa 5 MB.');
+  // Phải rộng hơn mọi tệp trò chơi có thể xuất ra: đã xuất được thì phải nhập lại được. Chỉ chặn tệp chọn nhầm quá lớn.
+  if (file.size>200*1024*1024) return notify('Tệp này lớn hơn 200 MB nên không phải bản sao của Thiên Mệnh.');
   try {
     askRestore(await file.text(),'Tệp “'+esc(file.name)+'”');
   } catch (error) { notify(errorMessage(error)); }

@@ -78,7 +78,7 @@ Codex đề nghị thêm mã thao tác duy nhất để thử lại không cộn
 
 **Bằng chứng**
 - Node, kho giả: 20 ca trong `tests/kho-luu.test.js`, gồm 45 kiểu hủy với hai cửa sổ. Chạy ngẫu nhiên 8.849 hồ sơ, 2 đến 3 cửa sổ, hủy tới 50% lần ghi và đóng kho giữa chừng: 102.552 việc báo xong, còn đúng 102.552.
-- Chromium thật, `tools/review-kho.mjs`, 24 điểm kiểm: ma trận hủy của Codex với bản lưu nhỏ và 60 KB; 8 tab mở giữa lúc tab khác ghi dồn; hai cửa sổ cùng tạo nhân vật; giết trình duyệt bốn lần giữa lúc ghi, báo xong 214 việc, mở lại còn 214.
+- Chromium thật, `tools/review-kho.mjs`, 26 điểm kiểm: ma trận hủy của Codex với bản lưu nhỏ và 60 KB; 8 tab mở giữa lúc tab khác ghi dồn; hai cửa sổ cùng tạo nhân vật; giết trình duyệt bốn lần giữa lúc ghi, báo xong 214 việc, mở lại còn 214.
 - Lúc máy bận, `tools/review-kho.mjs` lộ thêm một lỗi có từ trước: cửa sổ kia vừa ghi thì cửa sổ này vẽ lại, ô đang gõ mất con trỏ và phím Enter rơi ra ngoài. Đã sửa ở `ui/app.js` (`heldField`); phép kiểm mới hỏng trên bản chưa sửa.
 - Nâng cấp thật từ bản `49f1ba3` trên cùng địa chỉ, cửa sổ cũ còn mở, rồi quay về bản cũ.
 
@@ -90,6 +90,7 @@ Codex đề nghị thêm mã thao tác duy nhất để thử lại không cộn
 **Codex vòng 4 (`fff8dc6`)**
 - Mất bản cuối nếu tải tệp hỏng: khi mọi ô đã đầy, trò chơi coi "đã bấm tải" là "đã có tệp". Nay phải chọn lại đúng tệp vừa tải; trò chơi đọc tệp và so đủ từng chữ, rồi so lại lần nữa trong giao dịch. Ca trình duyệt chặn tải đã vào `tools/review-recovery.mjs`.
 - Hai bản cùng dùng IndexedDB nhưng khác luật ghi: kho nay mang số giao thức 2. Trình duyệt đóng kho ở cửa sổ chạy giao thức cũ và không cho mở lại. Đã thử với đúng gói `b4c3ccf`: cửa sổ cũ bị từ chối ghi, chữ còn nguyên.
+- Tệp xuất lớn hơn 5 MB nay nhập lại được. Lời xác nhận khôi phục và bỏ phần hỏng chỉ có giá trị với đúng nội dung đã hiện lúc hỏi.
 
 **Cái giá và giới hạn**
 - Khi mọi ô đã đầy, bản bị thay chỉ còn trong tệp người chơi vừa đối chiếu. Trò chơi nói rõ điều đó.
