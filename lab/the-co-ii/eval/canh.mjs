@@ -2,7 +2,8 @@
 import {readFileSync} from 'node:fs';
 import {D,moSach} from '../tests/dung-cu.js';
 const {quan,buong}=await import('../engine/quan.js');
-const {daysBetween}=await import('../nen/game/tasks.js');
+const {planDay}=await import('../nen/game/dong-ngay.js');
+const {daysBetween,shiftDay}=await import('../nen/game/tasks.js');
 export const docCanh=bo=>[...bo].flatMap(b=>JSON.parse(readFileSync(new URL('canh-'+b+'.json',import.meta.url))).map((c,i)=>({...c,ma:b+String(i+1).padStart(2,'0')})));
 export function dungSo(c){
   const viec=[],loi=[],k=moSach(D(c.ngay));
@@ -40,4 +41,10 @@ export function nhacHan(k,ngay){
   if(!l.length)return null;
   const n=daysBetween(ngay,l[0].due);
   return 'Sắp tới hạn: “'+l[0].title+'” '+(n?'còn '+n+' ngày':'hôm nay')+(l.length>1?', và '+(l.length-1)+' việc khác':'')+'.';
+}
+// Điều Dòng ngày vốn đã tự báo: hai hẹn trùng giờ trong mười bốn ngày tới. Không tính công của phần Thế Cơ.
+export function nenBao(k,ngay){
+  const ra=[];
+  for(let i=0;i<=14;i++){const day=shiftDay(ngay,i);for(const b of planDay(k.s,k.d,day).fixed)if(b.clash&&!ra.some(x=>x.id===b.id))ra.push({day,id:b.id,ten:k.s.tasks.find(t=>t.id===b.id)?.title});}
+  return ra;
 }

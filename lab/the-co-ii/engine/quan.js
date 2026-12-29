@@ -3,8 +3,11 @@
 import {current,daysBetween,modeOf,pausedAt,progressOf,recurring,shiftDay,dayDate,today} from '../nen/game/tasks.js';
 import {itemOf,leftToday,planDay,plannedDay} from '../nen/game/dong-ngay.js';
 import {cungNguoi,docDong,giongViec,noiNhau} from './doc-dong.js';
+import {canNguoi,choGi,nhanDuoc} from './can-nguoi.js';
 import {Hoa,donVi,gio,goi,ngayGoi,so,ten} from './loi-noi.js';
 
+// Câu đáp lại một nút người chơi vừa bấm không tính là tự lên tiếng.
+const TU_NOI=m=>!['buong','chay','thieu'].includes(m);
 export const NGUONG={tuan:3,sucNgay:600,vietCach:10};
 const ngayThang=x=>Number(x.slice(8))+'/'+Number(x.slice(5,7));
 // Cộng một khoảng người chơi tự ghi. "Ngày làm việc" thì bỏ thứ Bảy, Chủ nhật.
@@ -128,7 +131,7 @@ function vietLai(q){
     if(dung.has(v.id))continue;
     const nhom=[v,...q.viec.filter(w=>w!==v&&!dung.has(w.id)&&w.ghi>=v.ghi&&!w.dinh&&giongViec(v.tin,w.tin))],moi=nhom.at(-1);
     if(nhom.length<2||new Set(nhom.map(x=>x.ghi)).size<2||daysBetween(v.ghi,moi.ghi)<NGUONG.vietCach&&nhom.length<3||nhom.some(x=>x.dinh))continue;
-    if(nhom.some(x=>x.lam&&x.lam>q.ngay))continue; // đã chọn được ngày rồi
+    if(nhom.some(x=>x.lam&&x.lam>=q.ngay))continue; // đã chọn được ngày rồi
     nhom.forEach(x=>dung.add(x.id));
     ra.push({mat:'vietlai',id:moi.id,ids:nhom.map(x=>x.id),khoa:'vietlai:'+v.id,gia:.8,
       cau:goi(v.tin.dong)+' ghi lần đầu '+ngayThang(v.ghi)+', tới nay là '+so(nhom.length)+' lần. Lần này chọn cho nó một ngày nhé?',nut:[{nhan:'Chọn ngày',sua:moi.id}]});
@@ -146,20 +149,6 @@ function gap(q,chi){
       ra.push({mat:'gap',id:v.id,ids:[v.id,h.id],khoa:'gap:'+v.id+':'+h.id,gia:.6,
         cau:Hoa(q.goi(h.lam))+' bạn gặp '+h.tin.nguoi.goi+'. '+goi(v.tin.dong)+(v.lam?' đang xếp sau buổi ấy.':' vẫn chưa có ngày.'),nut:[{nhan:'Để chung ngày ấy',lenh:keo(v.id,h.lam)}]});
     }
-  }
-  return ra;
-}
-// 8. Chìm: một việc phải nhờ người khác, để ngỏ đã lâu, trong khi một mốc khác trong sổ cũng nhắc tới nó sắp tới.
-//    Không nối được với mốc nào thì im: để ngỏ là quyền của người chơi.
-function chim(q){
-  const ra=[];
-  for(const v of q.viec){
-    if(!v.tin.nho||v.tin.cho||v.dinh||v.han||v.lam&&v.lam>=q.ngay)continue;
-    const w=q.viec.find(w=>w!==v&&noiNhau(v.tin,w.tin)&&(w.han||w.lam||w.dinh)>q.ngay&&daysBetween(q.ngay,w.han||w.lam||w.dinh)<=10),cu=daysBetween(v.lam||v.ghi,q.ngay);
-    if(!w||cu<4)continue;
-    const day=w.han||w.lam;
-    ra.push({mat:'chim',id:v.id,ids:[v.id,w.id],khoa:'chim:'+v.id,gia:.75,
-      cau:goi(v.tin.dong)+(v.lam?' định làm từ '+ngayThang(v.lam):' ghi từ '+ngayThang(v.ghi)+', chưa có ngày')+'. '+goi(w.tin.dong)+' là '+q.goi(day)+'.',nut:[{nhan:'Làm hôm nay',lenh:keo(v.id,q.ngay)}]});
   }
   return ra;
 }
@@ -215,7 +204,7 @@ function nhip(q){
     if(!n)continue;
     const dv=modeOf(t)==='minutes'?'phút':modeOf(t)==='percent'?'%':t.unit||'phần',moi=Math.ceil(thieu/con),tb=n.buoi/n.dai*n.tb;
     if(moi>n.nhat)ra.push({mat:'nhip',id:t.id,ids:[t.id],khoa:'nhip:'+t.id+':2',gia:.85,cau:ten(t.title)+' còn '+donVi(thieu,dv)+' trong '+so(con)+' ngày, tức mỗi ngày '+donVi(moi,dv)+'. Buổi nhiều nhất gần đây là '+donVi(n.nhat,dv)+'.',nut:[{nhan:'Sửa đích hoặc hạn',sua:t.id}]});
-    else if(thieu>tb*con*1.6)ra.push({mat:'nhip',id:t.id,ids:[t.id],khoa:'nhip:'+t.id+':1',gia:.65,cau:ten(t.title)+' còn '+donVi(thieu,dv)+' trong '+so(con)+' ngày. '+Hoa(so(n.dai))+' ngày qua bạn ghi '+so(n.buoi)+' buổi, mỗi buổi chừng '+donVi(Math.round(n.tb),dv)+'. Phần còn lại cần '+so(Math.ceil(thieu/n.tb))+' buổi như thế.',nut:[{nhan:'Sửa đích hoặc hạn',sua:t.id}]});
+    else if(n.dai>=10&&thieu>tb*con*1.6)ra.push({mat:'nhip',id:t.id,ids:[t.id],khoa:'nhip:'+t.id+':1',gia:.65,cau:ten(t.title)+' còn '+donVi(thieu,dv)+' trong '+so(con)+' ngày. '+Hoa(so(n.dai))+' ngày qua bạn ghi '+so(n.buoi)+' buổi, mỗi buổi chừng '+donVi(Math.round(n.tb),dv)+'. Phần còn lại cần '+so(Math.ceil(thieu/n.tb))+' buổi như thế.',nut:[{nhan:'Sửa đích hoặc hạn',sua:t.id}]});
   }
   return ra;
 }
@@ -233,7 +222,7 @@ function sat(q){
   return ra;
 }
 
-export const MAT={khoang,cua,sau,bo,hen,vietLai,gap,chim,de,don,nhip,sat};
+export const MAT={khoang,cua,sau,bo,hen,vietLai,gap,de,don,nhip,sat};
 // Con mắt nào bị gạt ba lần liền thì im ba mươi ngày.
 function biGat(r,mat,ngay){
   const x=r.noi.filter(x=>x.mat===mat&&x.ket).slice(-3);
@@ -243,7 +232,7 @@ const tatCa=(q,chi,tat)=>Object.entries(MAT).filter(([k])=>!tat.includes(k)).fla
 // luc: 'nhin' mở sổ ra xem; 'ghi' vừa ghi xong những dòng `ids`. `doc` là bộ đọc dòng, tầng AI thay được.
 export function quan(s,d,r,{luc='nhin',ids=null,doc=docDong,tat=[]}={}){
   const q=thay(s,d,r,doc),ngay=q.ngay,ghi=luc==='ghi';
-  if(!ghi&&(r.noi.some(x=>x.day===ngay)||r.noi.filter(x=>daysBetween(x.day,ngay)<7).length>=NGUONG.tuan))return null;
+  if(!ghi&&(r.noi.some(x=>x.day===ngay&&TU_NOI(x.mat))||r.noi.filter(x=>TU_NOI(x.mat)&&daysBetween(x.day,ngay)<7).length>=NGUONG.tuan))return null;
   return tatCa(q,ghi,tat).filter(c=>(!ghi||c.ids.some(i=>ids.includes(i)))&&!r.noi.some(x=>x.khoa===c.khoa)&&!biGat(r,c.mat,ngay)).sort((a,b)=>b.gia-a.gia||(a.khoa<b.khoa?-1:1))[0]??null;
 }
 // Lúc buông: trong những việc sắp để sang mai, để việc nào thì mai không còn vừa. Không có thì nói là không có.
@@ -261,5 +250,23 @@ export function buong(s,d,r,plan=planDay(s,d),{doc=docDong}={}){
       v.tin.nho&&!v.tin.cho&&v.tin.nguoi&&nay>=1&&nay<=4?'tối nay thì '+v.tin.nguoi.goi+' có '+so(nay)+' ngày, mai thì '+(nay>1?'còn '+so(nay-1):'đã là ngày hạn')+'.':null;
     if(cau)return {mat:'buong',id:v.id,ids,tru:v.id,khoa:'buong:'+v.id+':'+q.ngay,cau:ids.length>1?'Để mai được, trừ '+goi(v.tin.dong)+': '+cau:goi(v.tin.dong)+': '+cau};
   }
+  // Không việc nào lỡ vì một đêm. Nhưng nếu có việc còn một phần nằm ở tay người khác thì một câu nhắn tối nay đã làm nó chạy. Mỗi việc chỉ nói một lần.
+  const cho=q.viec.filter(v=>ids.includes(v.id)&&v.gio===null&&!r.noi.some(x=>x.khoa==='chay:'+v.id)).map(v=>({v,c:canNguoi(v.tin.dong)})).filter(x=>x.c)
+    .sort((a,b)=>(r.doi[b.v.id]?.n??0)-(r.doi[a.v.id]?.n??0)||(a.v.ghi<b.v.ghi?-1:1))[0];
+  if(cho){
+    const toi=nhanDuoc(cho.c,cho.v.tin.dong)&&d.getHours()<21;
+    return {mat:'chay',id:cho.v.id,ids,tru:null,khoa:'chay:'+cho.v.id,
+      cau:(ids.length>1?'Để mai được cả. Riêng ':'')+goi(cho.v.tin.dong)+' '+choGi(cho.c)+(toi?', nhắn một câu tối nay là việc ấy đã bắt đầu chạy.':', mai nên là việc đầu tiên.')};
+  }
   return ids.length<2?null:{mat:'yen',ids,tru:null,cau:'Để mai được cả. Theo những gì sổ đang ghi thì chưa việc nào vì thế mà lỡ.'};
+}
+// Lúc dời: lần thứ ba thì thôi nhắc, mở hai lối khác. Hệ thống không biết việc ấy thiếu gì, nên chỉ chừa chỗ để người chơi ghi ra.
+export function vuaDoi(s,r,ids,d){
+  const ngay=today(d);
+  if(r.noi.some(x=>x.mat==='thieu'&&daysBetween(x.day,ngay)<7))return null;
+  const t=s.tasks.find(t=>ids.includes(t.id)&&r.doi[t.id]?.n>=3&&!r.noi.some(x=>x.khoa==='thieu:'+t.id));
+  if(!t)return null;
+  const g=goi(r.dong[t.id]??t.title);
+  return {mat:'thieu',id:t.id,khoa:'thieu:'+t.id,cau:g+' đã dời ba lần. Nếu nó đang vướng một thứ nhỏ, ghi riêng thứ ấy ra thì dễ bắt đầu hơn. Bỏ hẳn cũng được.',
+    nut:[{nhan:'Ghi thứ đang vướng',ghi:''},{nhan:'Bỏ việc này',lenh:{type:'delete',id:t.id}}]};
 }

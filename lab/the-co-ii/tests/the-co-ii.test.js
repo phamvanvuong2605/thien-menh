@@ -5,10 +5,11 @@ import {layNen} from '../lay-nen.mjs';
 // Nền nằm ở nhánh khác. Bản tải thiếu lịch sử git thì bỏ qua có báo, không làm đỏ cả bộ kiểm thử của game.
 try{layNen();}catch(e){console.log('# bỏ qua Thế Cơ II: không lấy được nền Dòng ngày ('+e.message.split('\n')[0]+')');process.exit(0);}
 const {D,moSach}=await import('./dung-cu.js');
-const {quan,buong,cong}=await import('../engine/quan.js');
+const {quan,buong,cong,vuaDoi}=await import('../engine/quan.js');
+const {canNguoi}=await import('../engine/can-nguoi.js');
 const {cungNguoi,docDong,docKhoang,docNguoi,giongViec,noiNhau}=await import('../engine/doc-dong.js');
 const {cham,docSo,ghiNoi,hopLe,moSo}=await import('../engine/so-rieng.js');
-const {nhanAI}=await import('../engine/tang-ai.js');
+const {soatAI,loiMoiAI}=await import('../engine/tang-ai.js');
 // Mở sổ, ghi [dòng, ngày định làm] từng ngày, rồi hỏi.
 const so=(luc,...ngay)=>{const k=moSach(D(ngay[0][0]));for(const [day,...l] of ngay){k.d=D(day);for(const [dong,lam] of l){const [i]=k.ghi(dong);if(lam!==undefined&&lam!==day)k.doi(i,lam);}}k.d=D(...[].concat(luc));return k;};
 const noi=k=>quan(k.s,k.d,k.r);
@@ -61,6 +62,31 @@ test('Buông: gọi đúng việc không để được, còn lại nói là đ�
   assert.match(buong(...(k=>[k.s,k.d,k.r])(so(t,['2027-01-04',['Xin chữ ký cô Mai hạn 7/1'],['Rửa xe'],['Giặt rèm']]))).cau,/^Để mai được, trừ “Xin chữ ký cô Mai hạn 7\/1”: tối nay thì cô Mai có ba ngày, mai thì còn hai\.$/);
   assert.equal(buong(...(k=>[k.s,k.d,k.r])(so(t,['2027-01-04',['Rửa xe'],['Giặt rèm']]))).mat,'yen');
 });
+test('Buông: việc còn một phần ở tay người khác thì nói một lần, không bịa số',()=>{
+  const k=so(['2027-01-05',20],['2027-01-04',['Gọi thợ xem bồn cầu','2027-01-05'],['Rửa xe','2027-01-05']]),b=buong(k.s,k.d,k.r);
+  assert.equal(b.cau,'Để mai được cả. Riêng “Gọi thợ xem bồn cầu” còn phải chờ lịch của người ta, nhắn một câu tối nay là việc ấy đã bắt đầu chạy.');
+  assert.equal(buong(k.s,k.d,ghiNoi(k.r,b,'2027-01-05')).mat,'yen');
+  assert.match(buong(k.s,D('2027-01-05',22),k.r).cau,/mai nên là việc đầu tiên/);
+  for(const x of ['Gọi thợ sửa máy lạnh','Xin chữ ký cô Mai','Đi khám răng'])assert.ok(canNguoi(x),x);
+  for(const x of ['Đọc sách','Gọi cho mẹ','Soạn mail xin nghỉ','Xin lỗi chị Lan','Hỏi thăm bà'])assert.equal(canNguoi(x),null,x);
+});
+test('Dời lần thứ ba: chừa chỗ ghi thứ đang vướng, chỉ một lần, đếm theo ngày',()=>{
+  const k=so('2027-01-04',['2027-01-04',['Sửa cái ghế gãy chân']]),i=k.s.tasks[0].id;
+  k.doi(i,'2027-01-05');assert.deepEqual(k.r.doi,{},'đổi ý ngay trong ngày ghi thì chưa phải dời');
+  for(const [d,to] of [[5,7],[7,9]]){k.d=D('2027-01-0'+d);k.doi(i,'2027-01-0'+to);assert.equal(vuaDoi(k.s,k.r,[i],k.d),null);}
+  k.d=D('2027-01-09');k.doi(i,'');k.doi(i,'2027-01-09');k.doi(i,'2027-01-12');assert.equal(k.r.doi[i].n,3);
+  const c=vuaDoi(k.s,k.r,[i],k.d);assert.match(c.cau,/^“Sửa cái ghế gãy chân” đã dời ba lần\./);
+  assert.equal(vuaDoi(k.s,ghiNoi(k.r,c,'2027-01-09'),[i],D('2027-01-20')),null);
+});
+test('AI nói, máy soát: ngày sai thứ, số không có trong sổ, dòng không có thật thì bỏ',()=>{
+  const dong=[{dong:'Trả sách thư viện hạn 5/2',lam:'2027-02-04',mo:true},{dong:'tàu về Đông Hà 19h30 ngày 2/2',lam:'2027-02-02',mo:true}],n='2027-02-01';
+  const s=(cau,viec=[0,1])=>soatAI(JSON.stringify({cau,viec}),dong,n);
+  assert.ok(s('Tàu chạy 19h30 thứ Ba 2/2, mà sách hạn 5/2 lại định trả thứ Năm. Trả trước giờ tàu thì khỏi trễ.'));
+  assert.equal(s('Tàu chạy thứ Tư 2/2, trả sách trước nhé.'),null,'2/2 là thứ Ba');
+  assert.equal(s('Trễ hạn sẽ bị phạt 50 nghìn, trả sớm đi.'),null,'50 không có trong sổ');
+  assert.equal(s('Trả sách trước giờ tàu.',[0,7]),null);assert.equal(s('x'.repeat(400)),null);assert.equal(soatAI('null',dong,n),null);assert.equal(soatAI('hỏng',dong,n),null);
+  assert.match(loiMoiAI(dong,n,'08:00'),/Trả sách/);
+});
 test('Tự chế: mỗi ngày một câu, mỗi tuần ba câu, bị gạt ba lần thì im, không nói lại',()=>{
   const k=so('2027-01-05',['2027-01-04',['Xin chữ ký cô Mai hạn 15/1','2027-01-14']]),c=noi(k);
   const n=(l,ket)=>l.reduce((r,[day,khoa])=>cham(ghiNoi(r,{khoa,mat:'sat'},day),{loai:'ket',khoa,la:ket},day),k.r);
@@ -88,14 +114,8 @@ test('Bản lưu không có sổ riêng, không có Dòng ngày vẫn chạy',()
   const s=structuredClone(k.s);delete s.dongNgay;assert.doesNotThrow(()=>{quan(s,k.d,moSo());buong(s,k.d,moSo());});
   for(const x of ['','{','{"v":1}',null,'{"v":2,"noi":[{"day":"hôm qua"}]}'])assert.ok(hopLe(docSo(x)));
 });
-test('Tầng AI chỉ thêm mối nối; đáp hỏng thì như không có',()=>{
-  const a='Làm lại hộ chiếu, chờ 8 ngày',b='Nộp visa trước 25/1',k=so('2027-01-12',['2027-01-05',[a,'2027-01-22'],[b,'2027-01-23']]);
-  assert.equal(noi(k),null);
-  assert.equal(quan(k.s,k.d,k.r,{doc:nhanAI([a,b],'[[0,1]]')}).mat,'khoang');
-  for(const x of ['','hỏng','[[0,9]]','[[0,0]]','{"a":1}'])assert.equal(quan(k.s,k.d,k.r,{doc:nhanAI([a,b],x)}),null);
-});
 test('2.000 trạng thái ngẫu nhiên: không vỡ, câu nào cũng nói về việc có thật',()=>{
-  const dong=['Xin chữ ký cô Mai','Nhờ anh Tuấn sửa xe, chờ 5 ngày','Gửi bản nháp cho thầy Hùng, thầy hẹn 1 tuần','Làm hộ chiếu mất 8 ngày làm việc','Đọc sách 30p mỗi ngày','Họp nhóm 9h','Làm slide 7 tiếng','Tiệm in nghỉ Tết từ 20/1','In thiệp ở tiệm in mất 4 ngày','Mua sữa','T5 14h gặp cô Mai','Viết báo cáo 5 tiếng','chờ Hoa Mai báo, hẹn 8/1','Hủy tiệc chị Quyên 12/1','Đặt tôm tiệc chị Quyên','Tập gym T2 T4 T6','12/1 đi Huế nguyên ngày','12/1 8h họp'];
+  const dong=['Xin chữ ký cô Mai','Nhờ anh Tuấn sửa xe, chờ 5 ngày','Gửi bản nháp cho thầy Hùng, thầy hẹn 1 tuần','Làm hộ chiếu mất 8 ngày làm việc','Đọc sách 30p mỗi ngày','Họp nhóm 9h','Làm slide 7 tiếng','Tiệm in nghỉ Tết từ 20/1','In thiệp ở tiệm in mất 4 ngày','Mua sữa','T5 14h gặp cô Mai','Viết báo cáo 5 tiếng','chờ Hoa Mai báo, hẹn 8/1','Hủy tiệc chị Quyên 12/1','Đặt tôm tiệc chị Quyên','Tập gym T2 T4 T6','12/1 đi Huế nguyên ngày','12/1 8h họp','Gửi mẫu tem cho tiệm in','Nhờ cô Mai đọc giúp bản thảo hạn 22/1','Xin chữ ký thầy Hùng','T6 15h gặp thầy Hùng','Dựng phim 6 tiếng hạn 12/1'];
   let g=7;const R=n=>(g=(g*48271)%2147483647)%n;let dem=0;const thay=new Set();
   for(let v=0;v<100;v++){
     const k=moSach(D('2027-01-04',6+R(17))),ids=[];
