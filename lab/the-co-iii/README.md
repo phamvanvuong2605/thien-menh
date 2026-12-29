@@ -4,7 +4,7 @@ Một khúc suối cạn để tập kiến cơ, và một thế giới tự ch�
 
 - `khuc-suoi-hac-bo.html`: nguyên mẫu. Mở thẳng bằng trình duyệt, không cần mạng. Thêm `?mam=10` để vào một thung lũng định trước.
 - `engine/the.js`: lõi so hai nhánh, không biết gì về thung lũng. `tay-linh.js`, `nguoi.js`: thung lũng và ba người thôn.
-- `engine/khuc-quanh.js`: khúc suối, luật và lời giải. `kien-co.js`: tính việc nên dọn trước. `loi-nguoi.js`: lời nhờ. `chi.js`: Thôn Chí. `thung.js`: ghép tất cả thành một thung lũng sống nhiều năm.
+- `engine/khuc-quanh.js`: khúc suối, luật và lời giải. `kien-co.js`: tính việc nên dọn trước. `loi-nguoi.js`: lời ba người thôn. `chi.js`: Thôn Chí. `thung.js`: ghép tất cả thành một thung lũng sống nhiều năm.
 - `trang/`: mã trang. `dung.mjs` ghép, `kiem.mjs` đi thử bằng Chromium.
 - `tests/`: bài kiểm. Mỗi câu Thôn Chí nói được thử lại bằng cách gọi thẳng thế giới.
 - `do-luong/`: phép đo trên 74 mô hình đã công bố (dữ liệu tải riêng bằng `lay-du-lieu.sh`, không nằm trong kho).

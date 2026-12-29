@@ -50,11 +50,11 @@ Những điều trên **không** có nghĩa là tu tâm thì mạnh lên trong t
 
 | Năng lực | Mức sẵn sàng | Căn cứ |
 |---|---|---|
-| Người chơi tự kiến cơ qua nhiều mùa | Nguyên mẫu chơi được | 189 thung lũng mô phỏng; chưa có người thật |
-| Kể việc nào thật sự làm nên khác biệt | Nguyên mẫu chạy | 40/40 đề mù trên thế giới lạ; từng câu kiểm lại trên 960 năm |
+| Người chơi tự kiến cơ qua nhiều mùa, kể cả điều không ai trong thôn nghĩ tới | Nguyên mẫu chơi được | 189 và 200 thung lũng mô phỏng; chưa có người thật |
+| Kể việc nào thật sự làm nên khác biệt | Nguyên mẫu chạy | 40/40 đề mù trên thế giới lạ; từng câu kiểm lại trên 1.200 năm, năm lối chơi |
 | Loại trừ lời giải từ một lần hỏng hay một lần thành | Nguyên mẫu chạy | Như trên; không lần nào loại nhầm lời giải thật |
 | Nhận ra hai việc đỡ cho nhau | Nguyên mẫu chạy, thăm dò | 10/10 đề loại ấy, 0/30 báo nhầm; bốn việc cùng đỡ thì chưa thấy |
-| Nhân vật nhờ việc theo điều mình tin, và đổi ý | Nguyên mẫu chạy | Đổi luật thật mà chưa có dấu hiệu thì lời họ không đổi |
+| Nhân vật nói theo điều mình tin, và đổi ý | Nguyên mẫu chạy | Đổi luật thật mà chưa có dấu hiệu thì lời họ không đổi |
 | Tính đường dọn trước khi còn ngờ nhiều lời giải | Đo được, chưa đưa cho người chơi | 95% sau ba năm |
 | Thế lực nhìn trước nhau và phản đòn | Chưa thử | Chi phí tăng nhanh theo số bên |
 | Thấy cơ trong đời người chơi | Không khuyến nghị nếu chỉ có luật | Thiếu luật, thiếu dữ liệu |
@@ -77,7 +77,7 @@ Cách làm rút ra từ vòng này, dùng lại được cho công trình khác:
 
 | Mức | Gồm |
 |---|---|
-| **Tự vận hành, không mạng, không AI** | Kể việc nào làm nên khác biệt; loại trừ lời giải; tính đường dọn trước khi còn ngờ; nhân vật nhờ việc theo điều mình tin và đổi ý |
+| **Tự vận hành, không mạng, không AI** | Kể việc nào làm nên khác biệt; loại trừ lời giải; tính đường dọn trước khi còn ngờ; nhân vật nói theo điều mình tin và đổi ý |
 | **Mô hình nhỏ có thể giúp** | Đặt lời kể đa dạng hơn từ những sự kiện *đã kiểm*. Mô hình nhỏ thử ở vòng này không giải nổi đề nào, nên không giao cho nó phần phán đoán |
 | **AI mạnh làm được** | Tìm chỗ chạm trong hệ nhỏ có luật rõ (24/24); nối hai dòng ghi trong sổ (vòng II). Chưa được duyệt đưa vào Thiên Cơ |
 | **AI mạnh cũng không đủ** | Tìm bước ngoặt chỉ từ sổ ghi (13/24, đoán bừa được 12). Cần chính thế giới để chạy lại |

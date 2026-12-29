@@ -262,3 +262,29 @@ Hai phiên phản biện độc lập đã đọc mã và chạy lại. Phần t
 7. **Kho mã không chứng minh được mã đo đã khóa trước.** Kết quả lượt một vào kho chưa đầy ba phút sau commit khóa, và mã đo vào kho cùng lúc với kết quả. Lượt sáu thì ngưỡng và mã đo vào kho trước, nhưng tôi đã xem 63 thung lũng dựng.
 
 Mã của phiên phản biện nằm ở `lab/the-co-iii/eval/phan-bien/`, giữ để đối chiếu. Đường dẫn trong đó trỏ về máy lúc chạy.
+
+## Đo thêm trên khúc suối của người chơi (không khóa ngưỡng)
+
+Phiên phản biện thứ ba chỉ ra rằng thung lũng tự lo sẵn vài điều kiện mà hình không vẽ, nên lời kể trái với hình. Bản cho người chơi vì vậy chỉ tính điều kiện do người chơi làm ra, và thêm chuyện hạc làm tổ. Luật đã đổi thì phải đo lại, trên cùng 189 thung lũng: `eval/do-kien-co.mjs 60000 63 choi`.
+
+| Cách giúp | Hạc về, năm 3 |
+|---|---:|
+| Giúp bừa | 49% |
+| Đúng luật, chỉ thấy trước mắt | 0% |
+| Sai luật, không sửa (bí thì làm bừa) | 0% (18%) |
+| Theo điều mình tin nhất, chịu sửa (bí thì làm bừa) | 53% (71%) |
+| **Để ngỏ mọi lời giải, chịu sửa** | **95%** |
+| Đúng luật, nhìn xa | 100% |
+
+Thứ tự giữ nguyên, C3 và C4 vẫn đứng.
+
+**Chuyện hạc làm tổ**, trên 200 thung lũng mới (mầm 70000–70199), sau sáu năm:
+
+| Lối chơi | Hạc từng về | Làm tổ |
+|---|---:|---:|
+| Loại dần, dọn trước, để ý đôi hạc nấn ná | 100% | 100% |
+| Bấm bừa mọi lần ghé | 86% | 63% |
+| Bấm bừa một nửa số lần | 36% | 13% |
+| Chỉ đắp bờ | 0% | 0% |
+
+Lối "loại dần" do tôi viết và biết cần để ý điều gì. Bảng này cho thấy chuyện ấy **làm được bằng cách nghĩ**, không cho thấy người thật sẽ nghĩ ra.

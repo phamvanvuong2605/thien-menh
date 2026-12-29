@@ -14,15 +14,17 @@ khac(cuoiA, cuoiB)        // tùy chọn → những mặt khác nhau *rõ*, đ�
 
 **Điều kiện.** Cùng đầu vào thì cùng kết quả. May rủi rút theo *mầm, thời điểm, loại việc* (xem hàm `so` trong `tay-linh.js`), không rút tuần tự từ một dòng số chung. `rung` là số thứ tự của một phiên bản mà hoàn cảnh xê dịch chút ít.
 
-**Muốn có Kiến Cơ thì dựng ba thứ.** Xem `khuc-quanh.js`, chừng 60 dòng.
+**Muốn có Kiến Cơ thì dựng bốn thứ.** Xem `khuc-quanh.js`, chừng 65 dòng.
 1. *Một cái cửa*: điều đáng mong chỉ tới khi đủ điều kiện, không cộng dồn dần.
 2. *Điều kiện cần thời gian*: tới lúc cần mới làm thì đã muộn.
 3. *Vài lời giải đều hợp lý, chỉ một cái đúng, và mỗi thung lũng mỗi khác*: để không ai thuộc lòng được cách làm, và lần hỏng nào cũng cho biết thêm.
+4. *Một ngả không ai trong thế giới nhắc tới*, chỉ có dấu hiệu cho người để ý. Nhân vật tính hộ người chơi thì người chơi chỉ còn việc chọn tin ai.
 
-**Ba nguyên tắc khi kể.**
+**Bốn nguyên tắc khi kể.**
 1. Đừng để nhân vật biết luật thật. Cho họ điều mình tin và quyền đổi ý.
 2. Khi kể việc của người chơi đã đổi thế giới, hãy chạy lại mà thiếu việc ấy. Chưa kiểm thì chỉ kể việc, đừng kể công.
-3. Chỉ kể khi khác nhau rõ. Lệch một hai điểm qua vạch mà gọi là bước ngoặt thì người chơi mở nhánh kia ra sẽ thấy y hệt.
+3. Điều kiện nào thế giới tính tới thì hình phải cho thấy, và hết tác dụng thì phải báo.
+4. Chỉ kể khi khác nhau rõ. Lệch một hai điểm qua vạch mà gọi là bước ngoặt thì người chơi mở nhánh kia ra sẽ thấy y hệt.
 
 **Chi phí.** Khúc suối không tác động ngược lên thung lũng nên chạy lại rất rẻ. Với một thế giới dính nhau chặt như thung lũng ban đầu, tìm bước ngoặt trong bốn việc mất 0,3 giây, xét rộng hơn thì tới vài giây.
 
