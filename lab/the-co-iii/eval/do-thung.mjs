@@ -25,6 +25,8 @@ LUAT.forEach((L, i) => {
 });
 console.log('NỖI LO TRUNG BÌNH (thấp là hơn), năm đầu rồi năm hai'); for (const k in C) console.log(k.padEnd(8), khoang(C[k]), '|', khoang(C2[k]));
 console.log('sai hơn quen (dương là tệ hơn)', khoang(C.sai.map((x, i) => x - C.quen[i])), '|', khoang(C2.sai.map((x, i) => x - C2.quen[i])));
+const G2 = (k) => C[k].map((x, i) => (x + C2[k][i]) / 2);
+console.log('hai năm, đúng trừ quen', khoang(G2('dung').map((x, i) => x - G2('quen')[i])), 'tỉ lệ', (tb(G2('dung')) / tb(G2('quen'))).toFixed(2), '| năm hai, phần gỡ lại', ((tb(C2.sai) - tb(C2.hoc_sai)) / (tb(C2.sai) - tb(C2.dung))).toFixed(2));
 console.log('tin đúng sau hai năm', tb(dungTin).toFixed(2), 'ms mỗi năm', (ms / dem).toFixed(1));
 // W4: bốn lần lữ khách giúp một tay, việc nào là bước ngoặt
 const TAY = ['va_mang', 'trong_truc', 'giu_nuoc', 'canh_lang', 'gieo_hat', 'giu_hat', 'xua_huou', 'don_cui'];
