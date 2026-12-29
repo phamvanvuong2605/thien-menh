@@ -10,7 +10,7 @@ import {SESSION,shortage,soonest,spread} from './rai-viec.js';
 import {collect,dayEnd,estimateOf,freeBefore,itemOf,minuteOf,plannedDay,restOf,spentMinutes,NEW_DAY_START} from './dong-ngay.js';
 
 export const QUOTA=240, QUOTAS=[60,90,120,180,240,300,360,480];
-const NEAR=35, FAR=760, UNSURE=.25, CHIP=.4, PACE_DAYS=14, PACE_MIN=5;
+const NEAR=35, FAR=760, UNSURE=.25, MARGIN=.5, CHIP=.4, PACE_DAYS=14, PACE_MIN=5;
 export const SIZES=[[300,'Vài buổi'],[1200,'Chừng một tuần'],[3600,'Chừng một tháng']];
 const STEP=5, up=n=>Math.ceil(n/STEP)*STEP;
 const median=list=>{const a=[...list].sort((x,y)=>x-y),m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2;};
@@ -69,7 +69,8 @@ export function capsOf(s,d,count,workedToday=0){
 }
 // Nhịp thật: trung bình mỗi ngày trong tối đa hai tuần gần nhất, tính cả ngày không làm, bỏ ngày đã báo bận.
 export function paceOfBig(s,d,work=workDays(s)){
-  const now=today(d),since=bigTasks(s).map(t=>t.lon.since).sort()[0];
+  // Chỉ đếm từ việc có hạn mới nhất: nhịp của những ngày ít việc không nói gì về lúc nhiều việc.
+  const now=today(d),since=openBig(s).filter(t=>t.due&&!held(t,now)).map(t=>t.lon.since).sort().at(-1);
   if(!since)return null;
   let n=0,sum=0;
   for(let k=1;k<=PACE_DAYS;k++){
@@ -98,9 +99,11 @@ function jobOf(s,t,now,row,lean){
   if(x.first&&x.total>x.first*1.2)doubt=Math.max(doubt,.35);
   const limit=!t.due||!known||overdue?null:Math.max(0,daysBetween(now,t.due)-(by!==null&&by<=720?1:0));
   const release=Math.max(0,t.start>now?daysBetween(now,t.start):0,x.hold?.to?daysBetween(now,x.hold.to):0,x.skip===now?1:0);
+  // Nhịp cộng thêm một nửa khối lượng: vừa cho việc nặng hơn dự tính, vừa cho những ngày mất trắng. Mức một nửa chọn từ
+  // tools/khai-nguyen-mo-phong.mjs: ít hơn thì trễ nhiều hẳn, nhiều hơn thì gần như chỉ làm ngày nặng thêm.
   // Phần dự phòng tính trên cả việc chứ không trên phần còn lại: nếu co theo phần còn lại thì làm đúng kế hoạch
   // mà ngày dự kiến xong vẫn trượt dần tới sát hạn. wary: phần còn lại nếu ước thiếu, dùng để nói "sát".
-  return {id:t.id,work,safe:up(work+doubt*(over?work:Math.max(work,x.total))),wary:up(work*(1+doubt)),limit,release:limit===null?release:Math.min(release,limit),after:x.after||null,
+  return {id:t.id,work,safe:up(work+Math.max(MARGIN,doubt)*(over?work:Math.max(work,x.total))),wary:up(work*(1+doubt)),limit,release:limit===null?release:Math.min(release,limit),after:x.after||null,
     priority:{Cao:0,Vừa:1,Thấp:2}[t.priority]??1,idle:touched?daysBetween(touched,now):null,probe:!touched,
     weekly:known?x.weekly??3:t.due?6:4,firm:Boolean(x.firm),known,over,overdue,did,before};
 }
@@ -120,7 +123,11 @@ export function board(s,d=new Date()){
   const work=workDays(s,d.getTime()),lean=leanOf(s,work),live=tasks.filter(t=>!(held(t,now)&&!t.lon.hold?.to));
   const jobs=live.map(t=>jobOf(s,t,now,work.get(t.id),lean)),didToday=[...work.values()].reduce((n,row)=>n+(row[now]??0),0);
   const near=capsOf(s,d,NEAR,didToday),count=spanFor(jobs,near.caps),{days,caps,free}=count>NEAR?capsOf(s,d,count,didToday):near;
-  for(const j of jobs)if(j.overdue)j.limit=catchUp(j,caps);
+  for(const j of jobs){
+    if(j.overdue)j.limit=catchUp(j,caps);
+    // Hết số giờ ước mà chưa xong: mỗi ngày một buổi cho tới khi người chơi nói còn bao nhiêu, không rải mỏng tới hạn.
+    else if(j.over&&j.limit!==null)j.limit=Math.min(j.limit,Math.max(0,caps.findIndex(c=>c>=SESSION)));
+  }
   const plan=spread(caps,jobs),careful=shortage(caps,jobs.map(j=>({...j,work:j.wary}))),pace=paceOfBig(s,d,work);
   const slow=pace?caps.map(c=>Math.min(c,pace.rate)):null,real=slow?shortage(slow,jobs):null;
   const byJob=new Map(jobs.map(j=>[j.id,j])),dayAt=k=>k===undefined?null:days[k];
