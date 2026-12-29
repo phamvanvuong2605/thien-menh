@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Khúc suối hạc bỏ</title>
-<meta name="claude:search" content="Một khúc suối cạn ở Tây Lĩnh, ba người ba lẽ. Bạn giúp vài buổi mỗi năm, và Thôn Chí kể lại đúng những việc đã làm nên khác biệt.">
+<meta name="claude:search" content="Một khúc suối cạn ở Tây Lĩnh, ba người ba lẽ. Mỗi năm bạn ghé bốn lần, tự chọn việc để làm. Cuối năm, Thôn Chí kể lại đúng những việc đã làm nên khác biệt.">
 <style>
 :root{--giay:#f4efe2;--muc:#2b2a26;--nhat:#69645a;--ke:#d6cdb8;--son:#a5382c;--nen:#fbf8ef}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--giay:#1d1e1c;--muc:#e9e3d3;--nhat:#a9a393;--ke:#3f3f39;--son:#e08a76;--nen:#272824}}
@@ -14,15 +14,17 @@ canvas{display:block;width:100%;height:auto;border-radius:6px;background:#e8e4d6
 .luc{color:var(--nhat);font-size:.92rem;margin:10px 0 0}.su{min-height:3.3em;margin:2px 0 8px;max-width:62ch}
 button{font:inherit;color:var(--muc);background:var(--nen);border:1px solid var(--ke);border-radius:6px;padding:9px 15px;min-height:44px;cursor:pointer;text-align:left}
 button.chinh,button[aria-pressed=true]{border-color:var(--son);color:var(--son)}button:focus-visible{outline:2px solid var(--son);outline-offset:2px}
-.nut{display:flex;gap:8px;flex-wrap:wrap}.nho{display:grid;gap:8px;max-width:62ch}.nho b{color:var(--son);font-weight:600;margin-right:.35em}.nho p{margin:0;color:var(--nhat);font-size:.95rem}
+.nut{display:flex;gap:8px;flex-wrap:wrap}.nho{display:grid;gap:8px;max-width:62ch}.nho p{margin:0}.nho b{color:var(--son);font-weight:600;margin-right:.35em}
+.viec{display:grid;gap:8px;margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.viec small{display:block;color:var(--nhat);font-size:.85rem;line-height:1.4}
+#su:focus,#luc:focus{outline:none}
 .chi{max-width:62ch}.chi p{margin:0 0 .7em}.nhanh{margin:10px 0 2px}.nhanh button{padding:6px 12px;font-size:.93rem}
 @media(max-width:520px){body{font-size:17px}}
 </style></head><body><main>
 <h1>Khúc suối hạc bỏ</h1>
 <canvas id="canh" width="1920" height="960" role="img" aria-label="Khúc quanh của con suối ở Tây Lĩnh"></canvas>
 <div class="nut nhanh" id="nhanh" hidden role="group" aria-label="Xem nhánh khác"></div>
-<p class="luc" id="luc"></p>
-<p class="su" id="su" aria-live="polite"></p>
+<p class="luc" id="luc" tabindex="-1"></p>
+<p class="su" id="su" tabindex="-1" aria-live="polite"></p>
 <div class="nho" id="nho" hidden></div>
 <section class="chi" id="chi" hidden aria-live="polite"></section>
 <div class="nut" id="nut"></div>

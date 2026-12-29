@@ -1,39 +1,56 @@
 // Đi thật nhiều năm rồi bắt bẻ từng câu Thôn Chí nói, bằng cách gọi thẳng khúc quanh chứ không qua lõi Thế Cơ.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { NAM, so } from '../engine/tay-linh.js';
-import { chayQuanh, NGO, xepQuanh } from '../engine/khuc-quanh.js';
-import { THIEU, VAT, LUC_AY, VANG, TAI } from '../engine/chi.js';
-import { thungMoi, coNho, lamDuoc, motTuan, keNam } from '../engine/thung.js';
+import { NAM, so } from '../engine/tay-linh.js'; import { NGUOI, AI } from '../engine/nguoi.js'; import { tinNhat } from '../engine/the.js';
+import { chayQuanh, NGO, CHOI, xepQuanh } from '../engine/khuc-quanh.js';
+import { THIEU, VAT, LUC_AY, VANG, TAI, chuSo, conDung } from '../engine/chi.js';
+import { thungMoi, ghe, motTuan, keNam } from '../engine/thung.js';
 
-/** Người chơi giả: phần lớn nghe theo một người, đôi khi làm theo ý mình, đôi khi bỏ qua. */
-export function di(mam, nam, moiNam) {
-  const w = thungMoi(mam);
-  for (let t = 0; t < nam * NAM; t++) {
-    const l = coNho(w); let v = null; if (l) { const x = so(mam, t, 61), c = l.filter((y) => y.viec), d = lamDuoc(w); v = x < 0.6 && c.length ? c[Math.floor(so(mam, t, 62) * c.length)].viec : x < 0.85 ? d[Math.floor(so(mam, t, 63) * d.length)] : null; }
-    if (motTuan(w, v).hetNam) moiNam(w, keNam(w));
-  }
+const V = { re: 'trong_truc', gio: 'trong_truc', rut: 'lap_ranh', giam: 'cam_rao', soi: 'dot_lua', doi: 'rai_thoc' };
+/** Các lối chơi: nghĩ (loại dần, dọn trước), bừa, và ba lối kỳ quặc mà phiên phản biện dùng để bắt lỗi. */
+export const LOI = {
+  nghi: ({ w, g, dau }) => {
+    const c = (x) => g.viec.includes(x), k = conDung(dau), q = w.q, W = w.t % NAM, nan = dau.findLast((d) => d.ten === 'nan');
+    if (!q.dam) return k.dam.some((x) => (x === 're' ? q.truc > 7 : x === 'rut' ? q.khep > 9 : q.rao > 9)) && c('dap_bo') ? 'dap_bo' : k.dam.map((x) => V[x]).find(c) || null;
+    if (W === 28) return k.hac.map((x) => V[x]).find(c) || null; if (c('trong_truc') && (k.hac.includes('gio') || w.daHac)) return 'trong_truc'; return W === 21 && nan && !nan.yen && c('cam_rao') ? 'cam_rao' : null;
+  },
+  bua: ({ w, g }) => g.viec[Math.floor(so(w.mam, w.t, 63) * g.viec.length)],
+  chiDap: ({ g }) => (g.viec.includes('dap_bo') ? 'dap_bo' : null),
+  trucRoiDap: ({ g }) => ['trong_truc', 'dap_bo'].find((v) => g.viec.includes(v)) || null,
+  thua: ({ w, g }) => (so(w.mam, w.t, 64) < 0.5 ? g.viec[Math.floor(so(w.mam, w.t, 65) * g.viec.length)] : null),
+};
+export function di(mam, nam, moiNam, loi = LOI.bua) {
+  const w = thungMoi(mam), dau = [];
+  for (let t = 0; t < nam * NAM; t++) { const g = ghe(w), x = motTuan(w, g ? loi({ w, g, dau }) : null); dau.push(...x.dau.map((d) => ({ ...d, t }))); if (x.hetNam) moiNam(w, keNam(w), dau); }
   return w;
 }
-export const kiemChi = (phan, moi = 60, nam = 4) => test(`mọi câu Thôn Chí nói đều đúng với nhánh kia (phần ${phan + 1}, ${moi * nam} năm)`, () => {
+export const kiemChi = (phan, moi = 12, nam = 5) => test(`mọi câu Thôn Chí nói đều đúng với nhánh kia (phần ${phan + 1}, ${moi * nam * 5} năm)`, () => {
   const dem = {};
-  for (let mam = 1 + phan * moi; mam <= (phan + 1) * moi; mam++) di(mam, nam, (w, { bac, cau, nhanh }) => {
-    const toi = (ds) => xepQuanh(chayQuanh(w.nen, ds, w.L, { mam }).cuoi).quanh, bo = (i) => toi(w.viec.filter((_, k) => !i.includes(k))), cho = `mầm ${mam} năm ${w.t / NAM}: `;
+  for (const l in LOI) for (let mam = phan * moi; mam < (phan + 1) * moi; mam++) di(mam, nam, (w, { bac, cau, nhanh }, het) => {
+    const chay = (ds) => chayQuanh(w.nen, ds, w.L, { mam, q: CHOI }), toi = (ds) => xepQuanh(chay(ds).cuoi).quanh, bo = (i) => toi(w.viec.filter((_, k) => !i.includes(k))), y = w.t / NAM - 1, cho = `${l} mầm ${mam} năm ${y + 1}: `, nay = het.filter((d) => d.t >= y * NAM), truoc = conDung(het.filter((d) => d.t < y * NAM)), sau = conDung(het);
     assert.equal(toi(w.viec), bac); assert.equal(xepQuanh(w.q).quanh, bac, 'đi từng tuần và chạy lại phải ra một chuyện');
-    const het = chayQuanh(w.nen, w.viec, w.L, { mam }).nk.flatMap((z) => z.dau.map((d) => ({ t: z.t, ...d })));
     for (const c of cau) {
-      dem[c.loai] = (dem[c.loai] || 0) + 1; assert.ok(!/undefined|NaN|null/.test(c.loi), cho + c.loi);
-      if (['kienCo', 'motTay', 'conDay'].includes(c.loai)) for (const i of c.i) assert.notEqual(bo([i]), bac, cho + c.loi);
-      // Từng vế "Thiếu X hay Y thì Z": bỏ đúng việc ấy phải ra đúng Z
-      if (c.loai === 'kienCo') for (const [, ds, z] of c.loi.matchAll(/Thiếu (.+?) thì (.+?)\./g)) { const b = Object.keys(THIEU).find((k) => THIEU[k] === z); assert.ok(b, z); for (const vat of ds.split(/, | hay /)) assert.ok(c.i.some((i) => VAT[w.viec[i].viec] === vat && bo([i]) === b), `${cho}${vat} | ${c.loi}`); }
-      const tuan = c.loi.match(/phải (.+?) tuần sau nước mới đọng/); if (tuan) { const d = het.find((x) => x.ten === 'dam').t - w.viec[c.i[0]].tuan; assert.ok(d >= 4); assert.equal(toi([w.viec[c.i[0]]]), 'trống', cho + c.loi); }
-      if (c.loai === 'doNhau') { for (const i of c.i) assert.equal(bo([i]), bac, cho + c.loi); assert.notEqual(bo(c.i), bac, cho + c.loi); }
-      // Loại dần: lẽ thật không bao giờ được bị loại, và mọi điều kiện nêu ra phải đúng lúc ấy
-      if (c.loai === 'loaiDan') { for (const h of ['dam', 'hac']) assert.ok(!c.loi.includes(`không phải ${TAI[w.L[h]]}`), cho + c.loi); const m = c.loi.match(/chỉ còn một lẽ đứng được: (.+?)\./); if (m) assert.ok([NGO.dam.giai[w.L.dam], NGO.hac.giai[w.L.hac]].includes(m[1]), cho + c.loi);
-        const nay = het.filter((d) => d.t >= w.t - NAM); for (const g of Object.keys(TAI)) { if (c.loi.includes(` lúc `) && c.loi.split('.')[0].includes(LUC_AY[g])) assert.ok(nay.some((d) => (d.ten === 'vo' || d.ten === 'luon') && d.co[g]), cho + c.loi); if (c.loi.includes(' dù ') && c.loi.split('.')[0].includes(VANG[g])) assert.ok(nay.some((d) => (d.ten === 'dam' || d.ten === 'hac') && !d.co[g]), cho + c.loi); } }
-      if (/Lần đầu/.test(c.loi)) assert.equal(het.filter((d) => d.ten === 'hac').length, 1);
-      if (/trôi mất/.test(c.loi)) assert.ok(het.some((d) => d.ten === 'vo' && d.t >= w.t - NAM));
+      const loi = cho + c.loi; dem[c.loai] = (dem[c.loai] || 0) + 1; assert.ok(c.loi.trim().length > 10 && !/undefined|NaN|null|\.\.| {2}/.test(c.loi), loi);
+      for (const i of c.i) assert.notEqual(bo([i]), bac, loi);
+      for (const [, ds, z] of c.loi.matchAll(/Thiếu (.+?) thì (.+?)\./g)) { const b = Object.keys(THIEU).find((k) => THIEU[k] === z); assert.ok(b, loi); for (const vat of ds.split(/, | hay /)) assert.ok(c.i.some((i) => vat.startsWith(VAT[w.viec[i].viec]) && bo([i]) === b), `${loi} | ${vat}`); }
+      // "Lúc ấy chẳng có gì đổi khác; phải … sau": một mình thì vô ích, và đúng tuần ấy hai nhánh mới rẽ
+      const m = c.loi.match(/chẳng có gì đổi khác; phải (.+?) sau (.+?)\./); if (m) {
+        const i = c.i[0], a = chay(w.viec).nk, b = chay(w.viec.filter((_, k) => k !== i)).nk, r = a.findIndex((z, k) => ['dam', 'hac', 'to'].some((x) => z.q[x] !== b[k].q[x])), n = a[r].t - w.viec[i].tuan;
+        assert.equal(toi(w.viec.slice(0, i + 1)), toi(w.viec.slice(0, i)), loi); assert.equal(m[1], n < NAM ? `${chuSo(n)} tuần` : `hơn ${chuSo(Math.floor(n / NAM))} năm`, loi); assert.ok(a[r].dau.some((d) => m[2].includes({ dam: 'nước', hac: 'hạc mới đậu', to: 'làm tổ' }[d.ten])), loi);
+      }
+      if (c.loai === 'conDay') { const [i] = c.i; assert.equal(w.viec[i].viec === 'cam_rao' ? w.q.rao : w.q.khep, 0, loi); assert.equal(bo([i]), 'trống', loi); }
+      // Loại dần: lẽ thật không bao giờ bị loại; mọi điều nêu ra phải đúng ở một dấu hiệu trong năm; không kết luận nào thiếu lý do
+      if (c.loai === 'loaiDan') {
+        for (const g of [w.L.dam, w.L.hac]) assert.ok(!c.loi.includes(`không phải ${TAI[g]}`), loi); assert.ok(/ (lúc|dù) .+\. Vậy không phải/.test(c.loi), loi);
+        for (const v of c.loi.matchAll(/(Bờ trôi|Nước đọng|Hạc bỏ đi|Hạc đậu lại) (?:lúc|dù) (.+?)\. Vậy/g)) { const t = { 'Bờ trôi': 'vo', 'Nước đọng': 'dam', 'Hạc bỏ đi': 'luon', 'Hạc đậu lại': 'hac' }[v[1]], thanh = t === 'dam' || t === 'hac', B = thanh ? VANG : LUC_AY; assert.ok(nay.some((d) => d.ten === t && Object.keys(B).filter((g) => v[2].includes(B[g])).every((g) => d.co[g] !== thanh)), loi); }
+        const m2 = c.loi.match(/chỉ còn một lẽ đứng được: (.+?)\./); if (m2) assert.ok([TAI[w.L.dam], TAI[w.L.hac]].includes(m2[1]), loi);
+      }
+      if (c.loai === 'chuaRo') { const d = nay.filter((x) => x.ten === (c.loi.startsWith('Lúc bờ') ? 'vo' : 'luon')).at(-1); for (const g of Object.keys(VANG)) if (c.loi.includes(VANG[g])) assert.equal(d.co[g], false, loi); }
+      if (/Lần đầu/.test(c.loi)) assert.equal(het.filter((d) => d.ten === 'hac').length, 1); if (/trôi mất/.test(c.loi)) assert.ok(nay.some((d) => d.ten === 'vo'));
     }
-    for (const n of nhanh) assert.notEqual(bo(n.bo), bac, cho + n.nhan);
-  });
-  assert.ok(dem.kienCo > 0 && dem.loaiDan > 0, JSON.stringify(dem));
+    // Không bỏ sót bài học nào, không sót ai đổi ý
+    for (const h of ['dam', 'hac']) if (truoc[h].length !== sau[h].length) assert.ok(cau.some((c) => c.loai === 'loaiDan' && truoc[h].filter((g) => !sau[h].includes(g)).every((g) => c.loi.includes(`không phải ${TAI[g]}`))), cho + h);
+    for (const a of AI) for (const h of ['dam', 'hac']) { const s = tinNhat(w.tin[a][h]); if (s !== tinNhat(w.tinDauNam[a][h])) assert.ok(cau.some((c) => c.loai === 'doiY' && c.loi.includes(NGUOI[a].ten) && c.loi.includes(TAI[s])), cho + a); assert.ok(sau[h].includes(s), 'không ai tin lẽ đã bị loại'); }
+    assert.equal(new Set(nhanh.map((n) => n.nhan)).size, nhanh.length, cho + nhanh.map((n) => n.nhan)); for (const n of nhanh) assert.notEqual(bo(n.bo), bac, cho + n.nhan);
+  }, LOI[l]);
+  assert.ok(dem.kienCo > 0 && dem.loaiDan > 0 && dem.chuaRo > 0, JSON.stringify(dem));
 });

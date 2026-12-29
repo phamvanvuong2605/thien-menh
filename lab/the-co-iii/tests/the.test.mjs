@@ -2,14 +2,22 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { buocNgoat, doNhau, donDuong, canLai, tinNhat } from '../engine/the.js';
 import { AI } from '../engine/nguoi.js';
-import { thungMoi, coNho, motTuan, keNam } from '../engine/thung.js';
-import { di } from './kiem-chi.mjs';
+import { readFileSync } from 'node:fs';
+import { chayQuanh, CHOI } from '../engine/khuc-quanh.js';
+import { thungMoi, ghe, motTuan, keNam } from '../engine/thung.js';
+import { di, LOI } from './kiem-chi.mjs';
 
 test('cùng mầm, cùng lựa chọn thì cùng một chuyện; kể lại không đụng tới chuyện đã xảy ra', () => {
   const a = di(3, 3, () => {}), b = di(3, 3, (w) => { const cu = structuredClone(w); keNam(w); assert.deepEqual(w, cu); }); assert.deepEqual(a, b);
 });
-test('nhân vật chỉ nghĩ bằng điều mình tin: đổi lẽ thật mà chưa có dấu hiệu gì thì lời nhờ không đổi', () => {
-  for (let m = 1; m < 30; m++) { const a = thungMoi(m), b = thungMoi(m); b.L = { dam: 'rut', hac: 'doi' }; while (a.t < 4) { motTuan(a); motTuan(b); } assert.deepEqual(coNho(a), coNho(b)); }
+test('nhân vật chỉ nói bằng điều mình tin: đổi lẽ thật mà chưa có dấu hiệu gì thì lời không đổi', () => {
+  for (let m = 1; m < 30; m++) { const a = thungMoi(m), b = thungMoi(m); b.L = { dam: 'rut', hac: 'doi' }; while (a.t < 4) { motTuan(a); motTuan(b); } assert.deepEqual(ghe(a), ghe(b)); }
+});
+test('hạc làm tổ: thiếu trúc hay thiếu rào đều không có, và không ai trong thôn nhắc tới', () => {
+  let co = 0; for (let m = 1; m <= 40; m++) { const w = di(m, 6, () => {}, LOI.nghi); if (!w.q.to) continue; co++; const dau = chayQuanh(w.nen, w.viec, w.L, { mam: m, q: CHOI }).nk, t = dau.find((z) => z.dau.some((d) => d.ten === 'to')).t;
+    for (const v of ['trong_truc', 'cam_rao']) { const k = chayQuanh(w.nen.filter((z) => z.t <= t), w.viec.filter((x) => x.viec !== v || (v === 'cam_rao' && x.tuan < t - 36)), w.L, { mam: m, q: CHOI }).cuoi; assert.equal(k.to, 0, `mầm ${m} ${v}`); } }
+  assert.ok(co >= 36, String(co));
+  assert.ok(!/tổ|ở lại quanh năm/.test(readFileSync(new URL('../engine/loi-nguoi.js', import.meta.url), 'utf8').match(/const YEN = .*/)[0]));
 });
 test('ba người mở đầu bằng ba lẽ khác nhau ở cả hai câu hỏi', () => {
   for (let m = 1; m < 200; m++) for (const h of ['dam', 'hac']) assert.equal(new Set(AI.map((a) => tinNhat(thungMoi(m).tin[a][h]))).size, 3);
