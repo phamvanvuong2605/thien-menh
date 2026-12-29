@@ -288,3 +288,75 @@ Mỗi kết luận quan trọng dưới đây trình bày đủ **8 trường b�
 7. **Bằng chứng phản bác:** Nếu loại bỏ hoàn toàn cửa sổ độ bền theo thời gian, học viên dễ "học tủ qua cửa rồi quên sạch" -> cần kết hợp *competency-based* + *durability/fading window*.
 8. **Áp dụng vào Thiên Mệnh:** Bỏ mô hình "thang đồng nhất ép cả 18 phương diện"; dùng kiến trúc **Lõi – Sàn – Nhánh – Biểu hiện** + **Cổng Định Vị RPL** + **Phép thử Tách Phụ thuộc Công cụ/AI**.
 9. **Điều kiện bác bỏ:** Nếu thử nghiệm thực địa cho thấy người chơi vượt qua Bộ Tứ Bất Biến Luyện Khí vẫn không duy trì được năng lực sau 60 ngày rời ứng dụng.
+
+---
+
+## Nhóm LT-17, LT-18, LT-19 — Cấu trúc Độ Phức Tạp, Phân Phối Hiệu Suất & Phản Biện Hệ Số (`×2`, `×10`, `×50`)
+
+### E-24 · Phân phối đầu ra đuôi Pareto vs Chuẩn hóa theo năm; Ngụy biện "10× cố định" và Phân tán liên cá thể theo độ phức tạp `[Có bằng chứng tương đối vững]`
+1. **Nguồn & URL:** O'Boyle, E., & Aguinis, H. (2012), *Personnel Psychology*, 65(1):79–119 (`https://www.hermanaguinis.com/pdf/PPsych2012.pdf`); **Phản chứng:** Beck, J. W., Beatty, A. S., & Sackett, P. R. (2014), *Personnel Psychology*, 67(3):531–566 (`https://gwern.net/doc/economics/2013-beck.pdf`); Hunter, J. E., Schmidt, F. L., & Judiesch, M. K. (1990), *Journal of Applied Psychology*, 75(1):28–42; Nichols, W. (2019), *IEEE Software*, 36(5):71–75 (*"The End to the Myth of Individual Programmer Productivity"*); Jaques, E. (1986), *JABS*, 22(4):361–383.
+2. **Phạm vi:** Phân tích 198 mẫu phân phối đầu ra (O'Boyle 2012); tái kiểm định đặc trưng đo lường phân phối hiệu suất (Beck 2014); tổng hợp $SD_p$ theo độ phức tạp công việc (Hunter 1990); phân tích biến thiên nội cá thể lập trình PSP (Nichols 2019); lý thuyết chân trời tự chủ (Jaques 1986).
+3. **Đối tượng:** O'Boyle (2012): $N = 633{,}263$ thuộc 4 ngành (nhà nghiên cứu, nghệ sĩ giải trí, chính trị gia, VĐV — **không gồm phần mềm/kinh doanh**); Nichols (2019): học viên khóa PSP trên bài lập trình đóng.
+4. **Kết quả thực tế:** O'Boyle (2012) tìm thấy phân phối Luật Lũy Thừa (*Power-Law*) ở đầu ra tích lũy ngành không trần; Beck et al. (2014) chứng minh đuôi cực nặng chủ yếu do cộng dồn sự nghiệp cắt cụt ở 0, trong khi hiệu suất chuẩn hóa theo năm trong công việc có trần gần phân phối chuẩn hơn. Hunter et al. (1990) đo độ lệch chuẩn sản lượng **liên cá thể ($SD_p$)** tăng theo độ phức tạp (~19% / ~32% / ~48%+). Nichols (2019) chỉ ra ~50% phương sai nằm trong **chính cùng 1 lập trình viên** giữa các bài tập đóng. Jaques (1986) phân tầng chân trời giải quyết vấn đề: I (1 ngày–3 tháng), II (3 tháng–1 năm), III (1–2 năm), IV (2–5 năm), V (5–10 năm).
+5. **Mức ảnh hưởng:** $SD_p \approx 19\%\text{–}48\%+$ (liên cá thể); ~50% phương sai nội cá thể ở PSP.
+6. **Giới hạn:** Không được mắc **ngụy biện ergodic** (dùng phân tán liên cá thể $SD_p$ của Hunter 1990 để bảo chứng mức tăng nội cá thể `×2` trong 3–12 tháng); Nichols (2019) chỉ đo bài lập trình đóng ngắn; Jaques (1986) là khung lý thuyết tổ chức cần hiệu chuẩn thêm.
+7. **Bằng chứng phản bác:** Beck et al. (2014) làm dịu mạnh tuyên bố Pareto cực đoan của O'Boyle (2012); Joo, Aguinis & Bradley (2017) cho thấy hình thái "winner-takes-all" cực đoan chỉ chiếm ~2% công việc.
+8. **Áp dụng vào Thiên Mệnh:** Bác bỏ `×10/×50` ở tầng giờ làm & tốc độ sinh học cá nhân; chỉ giữ `×2` làm kỳ vọng định hướng cần kiểm định dọc; giới hạn `×10` cho đòn bẩy hệ thống ở ngành không trần vật lý; cấm lấy `×50+` làm tiêu chuẩn ép buộc hay lời hứa cá nhân.
+9. **Điều kiện bác bỏ:** Nếu thử nghiệm dọc trên người thật của Thiên Mệnh chứng minh nhóm Luyện Khí Viên mãn tăng hiệu suất nội cá thể <20% trên cùng giờ làm so với `T0`.
+
+---
+
+## Nhóm LT-20 — So Sánh Phương Pháp Tu Luyện Cạnh Tranh
+
+### E-25 · Truy hồi chủ động vượt sơ đồ tư duy; Thiền không vượt vận động/trị liệu chủ động; HIIT vs Bền vừa nâng $\dot{V}\text{O}_{2\max}$ `[Có bằng chứng tương đối vững]`
+1. **Nguồn & URL:** Karpicke, J. D., & Blunt, J. R. (2011), *Science*, 331(6018):772–775 (`https://pubmed.ncbi.nlm.nih.gov/21252317/`); Cepeda, N. J. et al. (2006), *Psychological Bulletin*, 132(3):354–380 (`https://pubmed.ncbi.nlm.nih.gov/16719566/`); Goyal, M. et al. (2014), *JAMA Internal Medicine*, 174(3):357–368 (`https://pubmed.ncbi.nlm.nih.gov/24395196/`); Milanović, Z., Sporiš, G., & Weston, M. (2015), *Sports Medicine*, 45(10):1469–1481 (`https://pubmed.ncbi.nlm.nih.gov/26243014/`).
+2. **Phạm vi:** Thực nghiệm so sánh truy hồi vs lập sơ đồ khái niệm; phân tích tổng hợp ôn tập phân tán (254 nghiên cứu); tổng quan hệ thống 47 RCT có nhóm đối chứng chủ động về thiền chánh niệm; phân tích tổng hợp 28 thử nghiệm có đối chứng so sánh HIIT vs chạy bền.
+3. **Đối tượng:** Goyal (2014): $N = 3{,}515$ bệnh nhân/người lớn; Milanović (2015): $N = 723$ người trưởng thành khỏe mạnh; Karpicke & Blunt (2011): sinh viên đại học.
+4. **Kết quả thực tế:** Truy hồi chủ động vượt lập sơ đồ tư duy kể cả trên bài thi suy luận và chính bài vẽ sơ đồ khái niệm (Karpicke & Blunt 2011). Ôn giãn cách cải thiện mạnh lưu giữ dài hạn (Cepeda 2006). Thiền chánh niệm có hiệu ứng nhỏ–vừa lên lo âu (`0.22–0.38`), trầm cảm (`0.23–0.30`), đau (`0.33`), **bằng chứng thấp/chưa đủ cho chú ý & giấc ngủ**, và **KHÔNG vượt trội** trị liệu hành vi hay tập thể dục chủ động (Goyal 2014). Cả tập bền (`+4.9 mL/kg/min`) và HIIT (`+5.5 mL/kg/min`, cao hơn `+1.2`) đều tăng mạnh $\dot{V}\text{O}_{2\max}$ (Milanović 2015).
+5. **Mức ảnh hưởng:** Thiền $ES = 0.22\text{–}0.38$; $\dot{V}\text{O}_{2\max}$ $+4.9\text{ đến }+5.5$ mL/kg/min.
+6. **Giới hạn:** Milanović (2015) khảo sát người trẻ/trung niên khỏe mạnh (cần điều chỉnh cho bệnh mạn tính/khuyết tật); Karpicke & Blunt đo tri thức khoa học văn bản ngắn.
+7. **Bằng chứng phản bác:** Với người mới hoàn toàn thiếu kiến thức nền, *Worked Examples* hiệu quả hơn tự mò mẫm (Kirschner et al. 2006); HIIT tăng nguy cơ chấn thương/bỏ tập nếu thiếu nền thể lực cơ bản.
+8. **Áp dụng vào Thiên Mệnh:** Đặt Truy hồi + Phân tán làm trục Tàng Kinh Các; đặt Bền vừa + Ngủ làm nền Luyện Thể trước HIIT; hạ thiền tĩnh tọa xuống vai trò công cụ bổ trợ (không thần thánh hóa để thay thế tái đánh giá nhận thức hay vận động).
+9. **Điều kiện bác bỏ:** Nếu thử nghiệm trên người dùng Thiên Mệnh cho thấy đọc Thẻ Cốt Kinh có truy hồi không cải thiện khả năng áp dụng thực tế sau 14–30 ngày so với đọc thụ động.
+
+---
+
+## Nhóm LT-18 & LT-21 — Bình Cảnh, Suy Giảm Kỹ Năng, Permastore, Điều Chỉnh Mục Tiêu & Đột Biến Nhận Thức
+
+### E-26 · Tự động hóa chặn phát triển (*Arrested Development*) & Hiện tượng Bình cảnh–Hụt nhịp–Nhảy (*Plateau–Dip–Leap*) `[Có bằng chứng tương đối vững (Arrested Development); Có bằng chứng hạn chế → tương đối vững (Dip–Leap)]`
+1. **Nguồn & URL:** Ericsson, K. A. (2008), *Academic Emergency Medicine*, 15(11):988–994 (`https://pubmed.ncbi.nlm.nih.gov/18778378/`); Gray, W. D., & Lindstedt, J. K. (2017), *Cognitive Science*, 41(7):1838–1870 (*"Plateaus, Dips, and Leaps"*); **Phản chứng ví dụ dân gian:** Feit, A. M., Weir, D., & Oulasvirta, A. (2016), *CHI 2016* (chứng minh người không gõ 10 ngón vẫn đạt >60–70 WPM).
+2. **Phạm vi:** Tổng quan phát triển chuyên môn y khoa & đa ngành; phân tích vi mô đường cong cá nhân trong trò chơi kỹ năng phức tạp (*Tetris*).
+3. **Đối tượng:** Bác sĩ/chuyên gia nhiều năm kinh nghiệm (Ericsson 2008); người chơi *Tetris* có theo dõi từng ván (Gray & Lindstedt 2017).
+4. **Kết quả thực tế:** Sau khi kỹ năng đạt mức tự động hóa "đủ dùng", thêm nhiều năm kinh nghiệm không giúp tăng trình độ (thậm chí có thể giảm nhẹ nếu thiếu phản hồi). Khi bỏ phương pháp trần thấp để chuyển sang phương pháp mới, hiệu suất **có thể** tụt tạm thời (*Dip*) trước khi bật lên (*Leap*).
+5. **Mức ảnh hưởng:** Tái lập rộng ở *Arrested Development*; *Plateau–Dip–Leap* minh họa rõ ở cấp cá nhân nhưng không đồng nhất trên mọi kỹ năng.
+6. **Giới hạn:** Nghiên cứu gốc Gray & Lindstedt (2017) tập trung trên *Tetris* (miền đóng); nhiều cải tiến phương pháp ngoài đời thực giúp tăng hiệu suất ngay mà **không cần qua pha *Dip***.
+7. **Bằng chứng phản bác:** Nếu gán nhãn mọi lần tụt hiệu suất là *Dip* mà không có ngưỡng dừng lỗ cứng, người học sẽ cố chấp theo đuổi chiến lược sai.
+8. **Áp dụng vào Thiên Mệnh:** Chặn lỗi lặp an toàn ở Luyện Khí Trung → Hậu kỳ; hỗ trợ nhận diện *Kỳ Đổi Cốt* kèm **ngày dừng lỗ cứng (`6–8 tuần` `[Tham số tạm]`)** và **không bắt buộc phải có *Dip*** mới được lên Hậu kỳ.
+9. **Điều kiện bác bỏ:** Nếu nhóm được giới thiệu khái niệm *Dip* có tỷ lệ cố chấp phương pháp sai cao hơn nhóm đối chứng trong thử nghiệm Tầng 5.
+
+### E-27 · Suy giảm kỹ năng thủ tục nhanh (nửa đời 6,5–13 tháng), Detraining thể chất (<4 tuần) vs Permastore dài hạn & Giới hạn *Quantum Change* `[Có bằng chứng tương đối vững (Decay/Detraining/Permastore); Có bằng chứng hạn chế (Quantum Change)]`
+1. **Nguồn & URL:** Tatel, C. E., & Ackerman, P. L. (2025), *Psychological Bulletin*, 151(6):696–736 (`https://pubmed.ncbi.nlm.nih.gov/40455501/`); Arthur, W. et al. (1998), *Human Performance*, 11(1):57–101 (`https://gwern.net/doc/psychology/spaced-repetition/1998-arthur.pdf`); Mujika, I., & Padilla, S. (2000a, 2000b), *Sports Medicine*, 30(2):79–87 (`https://pubmed.ncbi.nlm.nih.gov/10966148/`) & 30(3):145–154 (`https://pubmed.ncbi.nlm.nih.gov/10999420/`); Bahrick, H. P. (1984), *JEP: General*, 113(1):1–29 (`https://pubmed.ncbi.nlm.nih.gov/6242406/`); Wrosch, C. et al. (2003), *PSPB*, 29(12):1494–1508 (`https://pubmed.ncbi.nlm.nih.gov/15018681/`); Miller, W. R., & C'de Baca, J. (2001), *Quantum Change* (Guilford Press); **Phản chứng rơi mẫu:** C'de Baca, J., & Wilbourne, P. (2004), *Journal of Clinical Psychology*, 60(5):531–541.
+2. **Phạm vi:** Phân tích tổng hợp lớn nhất về suy giảm kỹ năng (Tatel & Ackerman 2025: 1.344 ES từ 457 báo cáo); tổng quan 2 phần về mất thích nghi sinh lý (Mujika & Padilla 2000); nghiên cứu cắt ngang 50 năm lưu giữ ngôn ngữ (Bahrick 1984); 3 nghiên cứu tương quan cắt ngang điều chỉnh mục tiêu (Wrosch 2003); phỏng vấn hồi cố 10 năm về biến đổi đột ngột (Miller & C'de Baca 2001; C'de Baca & Wilbourne 2004).
+3. **Đối tượng:** Tatel & Ackerman (2025): chủ yếu mẫu huấn luyện ngắn hạn không thực hành sau học; Bahrick (1984): $N = 733$ (cắt ngang 0–50 năm); Wrosch (2003): $N = 280$ (tự báo cáo cắt ngang); C'de Baca & Wilbourne (2004): chỉ phỏng vấn lại được **30/55 người (~45% rơi mẫu)**.
+4. **Kết quả thực tế:** Kỹ năng thủ tục ngắn hạn suy giảm phi tuyến giảm tốc trung bình `0.08 SD/tháng` (độ chính xác, nửa đời ~6,5 tháng) và `0.06 SD/tháng` (tốc độ/hỗn hợp, nửa đời ~11–13 tháng). Thể chất VĐV ($\dot{V}\text{O}_{2\max}$) tụt ~4–14% sau <4 tuần nghỉ; giảm khối lượng nhưng giữ cường độ chỉ bảo tồn trong ngắn hạn (~vài đến 15 tuần). Tri thức khai báo học rất sâu qua nhiều khóa đạt sàn *permastore* 25–50 năm, nhưng học nông 1 khóa gần như quên sạch. Buông mục tiêu bất khả thi kèm tái gắn kết tương quan thuận với sức khỏe tâm lý chủ quan (Wrosch 2003). *Quantum Change* là biến cố tự phát không thể lập trình hóa và chịu thiên lệch hồi cố + rơi mẫu 45%.
+5. **Mức ảnh hưởng:** Decay `0.06–0.08 SD/tháng`; $\dot{V}\text{O}_{2\max}$ `-4% đến -14%` (<4 tuần ở VĐV).
+6. **Giới hạn:** Không áp mốc 6,5 tháng máy móc cho chuyên môn nhiều năm; Bahrick là nghiên cứu cắt ngang trí nhớ ngôn ngữ (không tạo *permastore* trong 30–90 ngày); Wrosch không chứng minh nhân quả thành công nghề nghiệp; không đánh tráo *Quantum Change* tự phát với *Mastery Experience* có chủ đích của Bandura.
+7. **Bằng chứng phản bác:** Lỗi thời kỹ năng công nghệ (*skill obsolescence*) có thể xóa giá trị thực dụng dù cá nhân còn nhớ kiến thức cũ.
+8. **Áp dụng vào Thiên Mệnh:** Thiết kế **Kiến trúc 2 Lớp với đồng hồ đa tốc độ** (thể chất 2–4 tuần, thực thi 4–8 tuần, chuyên môn 3–6 tháng, Trúc Cơ theo quý), tách **miễn trừ đạo đức** khỏi **Cầu nối Hồi phục sinh lý**, và tách **Mạch lắng do gián đoạn** khỏi **Mạch đứt do né tránh kéo dài** (`LT-21` §6).
+9. **Điều kiện bác bỏ:** Nếu thử nghiệm dài hạn Tầng 5 cho thấy người dùng không phân biệt được 4 trạng thái Lớp 2 hoặc lạm dụng đại trà *Dưỡng thương* để giữ danh hiệu rỗng.
+
+---
+
+## Nhóm LT-22 & LT-23 — Thực Địa Quản Trị, Bảng Kiểm An Toàn & Bài Học Chống Hình Thức Hóa
+
+### E-28 · Thực hành quản trị cơ bản nâng năng suất có điều kiện; Bảng kiểm hình thức rơi hiệu quả về 0 ở quy mô lớn `[Có bằng chứng tương đối vững]`
+1. **Nguồn & URL:** Bloom, N., Eifert, B., Mahajan, A., McKenzie, D., & Roberts, J. (2013), *Quarterly Journal of Economics*, 128(1):1–51 (`https://www.nber.org/papers/w16658`); McKenzie, D., & Woodruff, C. (2017), *Management Science*, 63(9):2967–2981; McKenzie, D. (2021), *World Bank Research Observer* (tổng quan đào tạo hộ siêu nhỏ); Haynes, A. B. et al. (2009), *NEJM*, 360:491–499; **Phản chứng cột mốc:** Urbach, D. R. et al. (2014), *New England Journal of Medicine*, 370(11):1029–1038 (`https://pmc.ncbi.nlm.nih.gov/articles/PMC4001639/`).
+2. **Phạm vi:** RCT tư vấn quản trị nhà máy dệt Ấn Độ; khảo sát doanh nghiệp siêu nhỏ đa quốc gia; nghiên cứu trước–sau bảng kiểm phẫu thuật WHO và kiểm định toàn tỉnh Ontario sau khi triển khai bắt buộc đại trà.
+3. **Đối tượng:** Bloom (2013): **17 doanh nghiệp / 28 nhà máy lớn (~270 công nhân/nhà máy)** được tư vấn viên Accenture kèm 5 tháng (~$250k/nhà máy); Urbach (2014): **>215.000 ca phẫu thuật** tại 101 bệnh viện ở Ontario, Canada.
+4. **Kết quả thực tế:** Cải thiện quy trình quản trị cơ bản tăng năng suất trung bình ~11% ở Bloom (2013), nhưng đào tạo đại trà cho hộ siêu nhỏ chỉ có tác động khiêm tốn nếu thiếu quy tắc cực tối giản (McKenzie 2021). Đặc biệt, dù Haynes (2009) ghi nhận giảm mạnh tử vong/biến chứng trong điều kiện triển khai sâu có đối chiếu, **Urbach et al. (2014) chứng minh khi triển khai bắt buộc đại trà mang tính hình thức (tỷ lệ tick 92–98%), hiệu quả giảm tử vong/biến chứng rơi về KHÔNG có ý nghĩa thống kê!**
+5. **Mức ảnh hưởng:** +11% năng suất (nhà máy có tư vấn sâu); ~0% giảm tử vong khi tick bảng kiểm hình thức (Urbach 2014).
+6. **Giới hạn:** Tuyệt đối không ngoại suy kết quả tư vấn $250k trên nhà máy 270 người sang lời hứa cho hộ kinh doanh 4 người tự học qua app web.
+7. **Bằng chứng phản bác:** Bảng kiểm vẫn có giá trị rõ rệt khi gắn thay đổi giao tiếp thực chất trong nhóm (không phải đánh dấu giấy tờ cho xong).
+8. **Áp dụng vào Thiên Mệnh:** Khẳng định bằng chứng thép chống **"Nhà hát chứng thực / Đánh dấu cho xong"** (*Verification Theater*): mọi khế ước, bảng kiểm hay Gương Soi Danh Dự trong `LT-22` / `LT-23` đều phải siêu gọn, gắn trực tiếp hành vi & đầu ra thực tế, và áp dụng **Cơ chế Giáng tầng Khẩn cấp** (`HO-SO-TIEU-CHUAN-NGHIEM-THU.md` §4) nếu phát hiện tỷ lệ tick cao nhưng tiến bộ thật = 0!
+9. **Điều kiện bác bỏ:** Nếu thử nghiệm Tầng 5 cho thấy cơ chế tối giản hóa thủ tục (Lát cắt 1) vẫn rơi vào tình trạng đánh dấu hình thức mà không cải thiện đầu ra ngoài đời.
+

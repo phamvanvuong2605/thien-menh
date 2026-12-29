@@ -46,3 +46,23 @@ Tài liệu này liệt kê trung thực những điều **chưa đủ dữ li�
 2. **Cho Claude:** Khi thiết kế luồng `T0 → T1` và rải việc lớn (`PA-01`), lưu ý bổ sung **2 chế độ Tập trung** (Khối sâu & Ca trực tin cậy cao), **Pha 0A Giảm tải** (chưa khóa `T0` lúc kiệt sức), **Khóa trước ngày 1** cho tiêu chí Chuyển giao/Kỳ Tĩnh Mạch, và **4 Loại Nhân chứng Ngoại sinh** (gắn nhãn `"Tự luyện nội bộ"` cho việc không có va chạm ngoại sinh).
 3. **Cho Max & Astra (đối chiếu PR #72 — Thiên Uy 02 · Sơn Hà Cảm Ứng V3):** PR #72 đã làm rất mạnh phần Khai Mục, đá cản đường cầu, NPC theo nghề và dấu vết qua cycle (S3 ứng viên chơi được), nhưng chính báo cáo PR #72 vẫn xác nhận **S4 (Thiên uy / Động lực / Chiều sâu) chưa đạt và chưa có thử nghiệm người thật**. Đề xuất cho vòng kế tiếp của Thiên Uy: giữ **Thước đo Vách đá Bất biến** tách khỏi `ageDays` (`PA-05`), mở **1 chuẩn bị vi mô Phàm Nhân Ngày 3–7** (`PA-06`), và tránh lặp hành vi NPC theo chu kỳ quá ngắn gây chai sạn trên người chơi thật 14–30 ngày.
 4. **Cho Codex:** Bổ sung thêm 2 tiêu chí rà soát từ Vòng 2 vào bộ `INV-01..INV-06`: **(a) `INV-07` — Không giả lập độ chính xác số thập phân (`>= 85%`) hay tự chấm bài luận trong ứng dụng cục bộ**; **(b) `INV-08` — Tách rành mạch dữ liệu mô phỏng khỏi bằng chứng thực nghiệm trong mọi tài liệu & báo cáo kiểm định**.
+
+---
+
+## 5. Cập Nhật Câu Hỏi Mở & Quyết Định Bàn Giao Sau Vòng 3
+
+1. **Cho Vương (4 quyết định trọng yếu để mở khóa bước chuyển từ Tầng 1 sang Tầng 2–4):**
+   - **(1) Phê duyệt Lát cắt 1 (`LT-23` Đề xuất 1 + 2):** Cho phép Claude triển khai nguyên mẫu gọn đầu tiên (*Khế Ước Tuần + Khoảng Lắng `6h/qua đêm` + Ấn Dưỡng Thương* tại `hall`/`board` và *Đèn Tĩnh Thất 3 chế độ nhịp sống* tại `shrine` mở từ ngày 1) để sớm đưa ra thử Tầng 4 trên 5–10 người thật, phá vỡ điểm tắc 9/9 hạng mục đang dừng ở Tầng 1?
+   - **(2) Chốt cấu trúc cảnh giới & tiểu cảnh giới (`D-12`, `DAI-BANG-CANH-GIOI.md`):** Chấp thuận không chia 4 kỳ cứng cho *Phàm Nhân* (2 trạng thái), *Luyện Thể* (3 pha), và *Kim Đan+* (đóng băng ở tầm nhìn dài hạn ngoài phạm vi app); chỉ dùng 4 kỳ phi tuyến cho *Luyện Khí* & *Trúc Cơ*?
+   - **(3) Chốt phạm vi chứng thực cục bộ vs cộng đồng (`D-16`):** Chấp thuận định vị ứng dụng web tĩnh hiện tại là **Gương Soi Danh Dự (*Honest Self-Audit Mirror*)** thay vì xây backend chống gian lận ngay bây giờ — hay Vương muốn mở nhánh hạ tầng máy chủ/đồng đẳng (*Peer Witness*) về sau?
+   - **(4) Chốt Kiến trúc 2 lớp bảo vệ giá trị Trúc Cơ (`D-14`, `LT-21` §6):** Đồng ý hiển thị ưu tiên Lớp 2 (*Khí Mạch Hiện Hành* 4 trạng thái đa đồng hồ) cạnh Lớp 1 (*Giáp Cốt Lục* lịch sử) và cấm dùng sprint 7 ngày để rửa chuỗi né tránh?
+2. **Cho Claude (nối tiếp PR #71 · Khai Nguyên 01):**
+   - Xem `LT-23` §1–§2: mọi tọa độ đã được hiệu đính khớp trực tiếp `ui/world/layout.js`, giữ nguyên `forge` là **Thể Đạo · Thiết Cốt Công** (`panels.js:37`), giữ nguyên kỳ ngộ cứu **Tạ Vân (`hermit`)** từ Thanh Trúc Lâm, và giữ nguyên giọng văn tu tiên (giấu sạch thuật ngữ tâm lý học). Lát cắt 1 là phạm vi triển khai sạch, ít rủi ro phá test nhất.
+3. **Cho Max & Astra (đối chiếu PR #75 · Thiên Uy 03 · Sơn Hà Hạo Kiếp V2):**
+   - PR #75 đã đi rất đúng hướng với cơ chế *sơ cảnh bị ghìm dưới crest / cao cảnh tiến tới bờ Tây* và *cường giả trụ kiếm tạo vùng nương thực* (S3 ứng viên, S4 vẫn chờ kiểm chứng người thật). `LT-23` Đề xuất 5 đề xuất nối trực tiếp tiến bộ thật ngoài đời (`Luyện Thể → Luyện Khí → Trúc Cơ`) vào tầm đứng chân trước Kiếp Thú mà **giữ 100% tính độc lập của Kiếp Thú**.
+4. **Cho Codex (kiểm định Tầng 3 theo `HO-SO-TIEU-CHUAN-NGHIEM-THU.md`):**
+   - Bổ sung tiêu chuẩn kiểm định thực tế cho thuần client-side (`lastSeenTimestamp` forward guard thay vì đòi chống chỉnh đồng hồ HĐH bất khả thi trên offline `localStorage`), kiểm thử 3 chế độ nhịp sống (Hành chính / Ca đêm 12h / Khối vi mô), và đảm bảo không tự nâng tầng trạng thái khi chưa có bằng chứng ITT ở Tầng 5.
+5. **Câu hỏi khoa học dài hạn bỏ ngỏ cho thử nghiệm Tầng 5:**
+   - (a) Mục tiêu định hướng `×2` hiệu suất nội cá thể trên cùng giờ làm ở Luyện Khí Viên mãn có tái lập được trên người dùng thật không?
+   - (b) Chu kỳ cố định thói quen sau một cú vượt ngưỡng lớn (*Thử Thách Nghịch Thiên*) có tạo tái định chuẩn *self-efficacy* bền vững sau 60–90 ngày vượt nhóm mục tiêu tăng dần chuẩn không (`LT-21` §7)?
+

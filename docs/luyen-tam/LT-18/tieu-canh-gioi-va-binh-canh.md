@@ -1,0 +1,50 @@
+# LT-18 — TIỂU CẢNH GIỚI (SƠ KỲ · TRUNG KỲ · HẬU KỲ · VIÊN MÃN) VÀ HIỆN TƯỢNG BÌNH CẢNH
+**Thuộc công trình:** Thiên Mệnh — Luyện Tâm · 煉心 (Giai đoạn II · Vòng 3 — Đã hiệu đính sau phản biện chéo 4 góc nhìn)
+**Trọng tâm:** Xác định bản chất phi tuyến của các tiểu cảnh giới; **phản biện thẳng thắn những cảnh giới KHÔNG phù hợp với khung 4 giai đoạn** (kể cả cảnh giới nền lẫn các cảnh giới cao chưa đủ cơ sở khoa học!); phân tích sâu hiện tượng **Bình cảnh (*Plateau & Dip*)** theo khoa học học tập kỹ năng.
+
+---
+
+## 1. Phản Biện Định Hướng 2.2: Có Phải Cảnh Giới Nào Cũng Nên Chia 4 Tiểu Cảnh Giới?
+
+**Câu trả lời khoa học thẳng thắn: KHÔNG.** Ép cứng mọi đại cảnh giới thành đúng 4 nấc `Sơ · Trung · Hậu · Viên mãn` là **khiên cưỡng ở cả hai đầu phổ**:
+
+| Đại cảnh giới | Có phù hợp chia 4 tiểu cảnh giới không? | Đề xuất cấu trúc khoa học hơn | Lý do thực chứng & Phản biện trung thực |
+|---|---|---|---|
+| **Phàm Nhân** | **KHÔNG PHÙ HỢP** | **Chỉ 2 trạng thái (không chia 4 kỳ):** *(0A) Dưỡng Thân / Giảm tải* (nếu đang kiệt sức) → *(0B) Minh Hiện Trạng* (nhìn thẳng thực tế & chọn hướng rèn; chưa khóa `T0` vĩnh viễn khi nền còn rối). | Phàm Nhân là **trạng thái xuất phát trước khi vào con đường rèn luyện**, không phải một bậc tu luyện 4 pha; chia "Phàm Nhân Hậu kỳ / Viên mãn" tạo ảo giác tích điểm ở vạch xuất phát. |
+| **Luyện Thể** | **KHÔNG TỐI ƯU với 4 kỳ bằng nhau — tốt hơn ở 3 pha chức năng** | **3 Pha Chức năng phi tuyến:** *(1) Khởi Nhịp* (`>= 2 tuần` `[Tham số tạm]`) → *(2) Ổn Định Nền* (`>= 4 tuần` + hồi nhịp sau trượt `[Tham số tạm]`) → *(3) Tự Lập Nền & Chuẩn bị Đột phá* (rút nhắc ngắn `5–7 ngày` + khóa bất biến `T0` + rèn mũi nhọn bước qua Bộ 4 Cổng Luyện Khí). | Theo Singh et al. (2024), đường cong tự động hóa thói quen là đường cong **tiệm cận phi tuyến** (tăng nhanh đầu kỳ rồi tiệm cận dần ở 2–5 tháng), không có 4 cú nhảy chất rời rạc. |
+| **Luyện Khí & Trúc Cơ** | **CHẤP NHẬN ĐƯỢC dưới dạng `[Đề xuất thiết kế phi tuyến]`** *(KHÔNG phải ánh xạ thực chứng 1–1; tuyệt đối KHÔNG phải 25/50/75/100%!)* | **4 Pha Chuyển chất thiết kế:**<br>• **Sơ kỳ** = Vừa vượt ngưỡng đại cảnh giới (năng lực mới còn mỏng, tốn sức ý thức)<br>• **Trung kỳ** = Ổn định hóa & chuẩn hóa biến thể (nguy cơ tự động hóa sớm *Arrested Development*)<br>• **Hậu kỳ** = Bước ra khỏi vùng quen tay, tái cấu trúc phương pháp vượt trần cũ (có thể đi qua pha tụt *Dip*)<br>• **Viên mãn** = Làm chủ chín muồi trong phạm vi cảnh giới, sẵn sàng đổi hệ quy chiếu sang đại cảnh giới kế tiếp | **Lưu ý phản biện trung thực:** Fitts & Posner (1967) chỉ có **3 pha** (*Cognitive → Associative → Autonomous*), còn Gray & Lindstedt (2017 — gốc trên Tetris) mô tả chu trình *Plateau → Dip → Leap* **lặp lại nhiều lần**, không chỉ xảy ra đúng 1 lần ở Hậu kỳ. Do đó 4 kỳ ở Luyện Khí và Trúc Cơ là **khung kiến trúc sư phạm tổng hợp (`[Đề xuất thiết kế]`)** giúp người chơi nhận diện đúng trạng thái hiện tại, KHÔNG tuyên bố là "quy luật sinh học đúng 4 bậc". |
+| **Kim Đan · Nguyên Anh · Hóa Thần** | **KHÔNG PHÙ HỢP / CHƯA ĐỦ CĂN CỨ** | **KHÔNG chia 4 kỳ cứng.** Giữ nguyên ở mức tầm nhìn phát triển dài hạn (và đóng băng ngoài phạm vi tính năng ứng dụng). | Chưa có bất kỳ mô hình thực nghiệm nào cho phép chia các tầng lãnh đạo hệ thống đa năm hay đột phá lịch sử (*Big-C*) thành 4 nấc `Sơ · Trung · Hậu · Viên mãn` mà không rơi vào gượng ép ngôn từ. |
+
+---
+
+## 2. Bản Đồ Nội Tại 4 Tiểu Cảnh Giới (Phân tích sâu cho Luyện Khí & Trúc Cơ · Đủ 8 Câu hỏi)
+
+> **Quy tắc phi tuyến cốt lõi:** Khoảng công sức và chiều sâu chuyển hóa từ *Hậu kỳ → Viên mãn* thường **khó và dài hơn nhiều** so với từ *Sơ kỳ → Trung kỳ*, vì nó đòi hỏi **vượt qua vùng quen tay để tái cấu trúc mô hình tư duy/phương pháp**.
+
+| Câu hỏi phân tích | **SƠ KỲ** *(Mới nhập môn cảnh giới — Khung còn mỏng)* | **TRUNG KỲ** *(Ổn định & Chuẩn hóa — Nguy cơ tự động hóa sớm)* | **HẬU KỲ** *(Phá lối mòn & Tái cấu trúc phương pháp)* | **VIÊN MÃN** *(Chín muồi & Sẵn sàng Chuyển tầng)* |
+|---|---|---|---|---|
+| **1. Làm được gì?** | Lần đầu đạt đầu ra ở chuẩn cảnh giới sau khi vượt Bộ Cổng đột phá (VD Luyện Khí Sơ kỳ: đã hoàn tất `T1` ngoại sinh, chuyển giao đầu tiên & Kỳ Tĩnh Mạch `14 ngày`). | Tái lập thành công năng lực đó **ổn định trên nhiều biến thể bối cảnh khác nhau** (không lặp lại y hệt 1 bài cũ) với ít sai sót và ít căng thẳng hơn. | Xử lý được các ca khó/ngoại lệ ngoài vùng quen tay; nhìn rõ **điểm nghẽn cấu trúc** của phương pháp hiện tại và chủ động tái cấu trúc cách làm. | Thực hiện mượt mà, nhất quán dưới áp lực và biến động; tự chẩn đoán lỗi & truyền đạt lại nguyên lý lõi mạch lạc. |
+| **2. Chưa làm được gì?** | Chưa ổn định dưới áp lực mạnh; dễ rơi lại thói quen cũ khi mệt hoặc đổi bối cảnh bất ngờ; kỹ năng mới dễ gỉ sét nếu nghỉ sớm. | Chưa xử lý tốt bài toán biên/đột biến phức tạp; hiệu suất bắt đầu chững lại dù tiếp tục bỏ sức theo cách cũ. | Khi đổi sang phương pháp bậc cao hơn, hiệu suất đôi khi **tụt tạm thời** (*Dip*) trước khi bật lên; chưa tích hợp mượt toàn hệ thống. | Vẫn bị giới hạn bởi **khung bài toán của đại cảnh giới hiện tại** (VD Luyện Khí Viên mãn giỏi 1 mũi nhọn nhưng chưa vận hành hệ thống đa biến như Trúc Cơ). |
+| **3. Mạnh hơn giai đoạn trước ở đâu?** | Vượt hẳn đại cảnh giới cũ về chất lượng đầu ra chịu kiểm định ngoại sinh và tính độc lập. | Giảm mạnh sai sót ngẫu nhiên, giảm tải nhận thức cho cùng kết quả (*proceduralization*) trên đa biến thể. | Phá vỡ được giới hạn trần của công thức cũ; biết tự chẩn đoán nguyên nhân gốc thay vì chỉ cày thêm sức. | Độ ổn định, tốc độ phán đoán và khả năng giữ chất lượng dưới áp lực đạt mức chín muồi trong phạm vi cảnh giới. |
+| **4. Khả năng nào đã ổn định?** | Nền của đại cảnh giới trước (Luyện Thể ở Luyện Khí Sơ kỳ). | Chu trình thực thi lõi của mũi nhọn trong điều kiện bình thường đến vừa. | Tự phát hiện lỗi & thử nghiệm phương pháp mới kèm **chỉ số dẫn dắt ngoại biên** và ngưỡng dừng lỗ rõ ràng. | Toàn bộ năng lực lõi của đại cảnh giới hiện tại (bước vào vùng bền vững hơn trước gián đoạn ngắn). |
+| **5. Điểm yếu cần khắc phục?** | Dễ chủ quan sau cú đột phá đầu tiên ("ảo giác đã xong") hoặc bỏ luyện quá sớm khiến kỹ năng non tụt nhanh (Tatel & Ackerman, 2025). | **Nguy hiểm nhất:** Rơi vào *Arrested Development* (Ericsson, 2008) — làm rất quen tay, thấy thoải mái và **dừng tiến bộ nhiều năm** (do đó không cho qua Trung kỳ chỉ nhờ lặp 3 lần y hệt!). | Hai thái cực: (a) **Sợ Tụt (*Dip Avoidance*)** vội quay về cách cũ; hoặc (b) **Nhảy phương pháp liên tục (*Method-Hopping*)** & ngụy trang trì hoãn dưới mác "đang Dip". | Thỏa mãn làm "đỉnh cao ao làng" trong vùng bài toán cũ, ngại chuyển sang cấu trúc bài toán đa biến của đại cảnh giới sau. |
+| **6. Phương pháp tu luyện phù hợp nhất** | **Củng cố & Truy hồi giãn cách** (Cepeda 2006) + lặp lại có phản hồi trên nhiều biến thể sát thực. | **Biến thiên bối cảnh có chủ đích** (*Interleaving*, tăng độ khó biên) + tìm phản hồi khắt khe từ chuẩn ngoài. | **Cô lập điểm nghẽn yếu nhất + Tái cấu trúc phương pháp có dẫn dắt:** theo dõi chỉ số dẫn dắt ngoại biên + chốt mốc kiểm định dừng lỗ (`LT-21` §3). | **Thử thách tổng hợp ngưỡng đại cảnh giới sau** (ghép kỹ năng bổ trợ thứ hai *skill stacking*, xây quy trình tái sử dụng chuẩn bị Bộ 4 Cổng Trúc Cơ). |
+| **7. Dấu hiệu đạt Viên mãn** | — | — | — | (1) Tái lập ổn định trên nhiều bài toán khó khác nhau; (2) Đã vượt ít nhất 1 bình cảnh phương pháp; (3) Nhận thấy tối ưu thêm cách làm đơn lẻ chỉ tăng biên nhỏ — bước tiếp theo buộc phải **đổi tầng hệ thống**. |
+| **8. Vì sao có thể dừng chân rất lâu?** | Ngừng thực hành sớm khiến kỹ năng non bị suy giảm nhanh. | **Bình cảnh Tự động hóa (Tầng 1):** cách cũ đủ tốt để sống ổn, không có phản hồi sắc bén buộc cải tiến. | **Bình cảnh Sợ Tụt / Đổi hướng vô kỷ luật (Tầng 2):** rút về lối mòn cũ hoặc đổi phương pháp quá sớm trước khi chín. | **Bình cảnh Đổi Hệ Quy Chiếu (Tầng 3):** lên đại cảnh giới sau đòi hỏi năng lực loại khác (từ giỏi nghề sang thiết kế hệ thống/đòn bẩy). |
+
+---
+
+## 3. Giải Phẫu Khoa Học Hiện Tượng BÌNH CẢNH (*Plateau — Dip — Leap*)
+
+Nghiên cứu của **Ericsson (2008, *Academic Emergency Medicine*, PMID `18778378`)** và **Gray & Lindstedt (2017, *Cognitive Science*, *"Plateaus, Dips, and Leaps"*)** làm rõ 3 dạng bình cảnh chính (và giới hạn áp dụng của chúng):
+1. **Bình cảnh Tự động hóa (*Arrested Development* — Ericsson, 2008):** Khi kỹ năng đạt mức "đủ dùng và trôi chảy", não bộ chuyển sang chế độ tự động tiết kiệm năng lượng → bỏ thêm nhiều năm lặp lại y hệt **không tạo thêm tiến bộ**, thậm chí có thể giảm nhẹ hiệu suất khi thiếu phản hồi chuẩn.
+2. **Bình cảnh Trần Phương Pháp & Hiện tượng Pha Tụt (*Method Asymptote & Dip* — Gray & Lindstedt, 2017):** Một phương pháp có trần thấp nhưng đã tự động hóa vẫn chạy rất mượt. Khi đổi sang phương pháp có trần cao hơn, tốc độ có thể **tụt tạm thời (*Dip*)** trong thời gian chưa tự động hóa cách mới.
+   - **Cảnh báo phạm vi & chống lạm dụng (từ phản biện Vòng 3):** Nghiên cứu gốc của Gray & Lindstedt tập trung vào trò chơi *Tetris* — **KHÔNG phải mọi nâng cấp phương pháp đều bắt buộc có pha *Dip*** (nhiều cải tiến như dùng bảng kiểm chuẩn, sửa lỗi kỹ thuật rõ, đổi công cụ tốt hơn giúp hiệu suất tăng ngay). Do đó Thiên Mệnh **không bắt buộc người chơi phải "có Dip" mới được lên Hậu kỳ**, và khi có tụt điểm chỉ coi là *Dip lành mạnh* nếu **chỉ số dẫn dắt ngoại biên đang tăng trong khung thời gian có mốc dừng lỗ cứng** (`LT-21` §3).
+3. **Bình cảnh Đứt gãy Hệ quy chiếu (*Paradigm Ceiling*):** Đã tối ưu gần chạm trần ở cấp tác vụ cá nhân; muốn vượt tiếp phải thay đổi hoàn toàn cấu trúc bài toán (xây quy trình, công cụ đòn bẩy, liên ngành hoặc phối hợp hệ thống).
+
+---
+
+## 4. Điều Kiện Bác Bỏ (*Falsification Criteria*)
+Cấu trúc tiểu cảnh giới `LT-18` sẽ bị bác bỏ hoặc đơn giản hóa lại nếu thử nghiệm thực địa (Tầng 5) cho thấy:
+1. Việc chia 4 kỳ ở Luyện Khí tạo thêm gánh nặng phân loại/thủ tục mà **không** giúp người chơi nhận diện đúng bình cảnh hay tăng tỷ lệ vượt bình cảnh tốt hơn mô hình đơn giản 2 bậc (*Nhập môn → Thuần thục*).
+2. Tỷ lệ người dùng gắn nhãn nhầm "pha *Dip*" để hợp lý hóa việc tụt phong độ/chọn sai phương pháp vượt quá lợi ích giữ người không bỏ cuộc sớm khi đổi phương pháp đúng.
