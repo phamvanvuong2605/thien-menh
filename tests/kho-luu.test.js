@@ -157,6 +157,19 @@ test('Khôi phục khi máy hết chỗ: dừng nguyên vẹn, có tệp rồi t
   await kho.write(luu=>restore(luu,other,{exported:mine}));
   assert.equal(main(idb),J(decode(other)));
 });
+test('G-06 khi máy đã đầy sẵn: bật tắt âm thanh về đúng từng chữ bản vừa khôi phục, rồi nhập tệp khác không làm mất việc thật',async()=>{
+  const old=J(born('Mây','a','b')),other=J(born('Bình','một')),many=Array.from({length:15},(_,i)=>'việc '+i),{idb,kho}=await setup([[SAVE_KEY,J(born('An',...many))]]);
+  await kho.write(luu=>restore(luu,old));
+  await kho.write(plan('việc thật'));
+  const work=main(idb),toggle=()=>kho.write(luu=>{const from=read(luu);write(luu,apply(from,{type:'sound'},clock(),id).state,{from});});
+  idb.limit=[...idb.data].reduce((n,[k,v])=>n+k.length+v.length,0)+3;
+  await toggle();assert.notEqual(main(idb),work);await toggle();assert.equal(main(idb),work);
+  const kept=()=>[main(idb),...copies(kho).map(c=>c.raw)];
+  assert.ok(kept().some(raw=>titles(raw).includes('Việc 14')),'bản trước lần khôi phục còn đó');
+  await kho.write(luu=>restore(luu,other)).catch(error=>{assert.ok(error.needsExport||error.name==='QuotaExceededError',error.message);assert.equal(main(idb),work);});
+  assert.ok(kept().some(raw=>titles(raw).includes('Việc thật')),'việc thật còn trong một bản');
+  assert.ok(kept().some(raw=>titles(raw).includes('Việc 14')),'bản trước lần khôi phục vẫn còn');
+});
 test('Bản nháp trong khuôn cỡ hiện có: không phình thêm, ghi chú hết chỗ thì được',()=>{
   const s=draft([['a','12345']],2);
   assert.throws(()=>s.setItem('b','x'),e=>e.name==='QuotaExceededError');assert.throws(()=>s.setItem('a','123456'));

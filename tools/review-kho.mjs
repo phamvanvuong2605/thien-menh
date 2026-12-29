@@ -64,6 +64,13 @@ try{
     await Promise.all([p,q].map(x=>x.waitForSelector('#quick-title')));
     const names=await Promise.all([p,q].map(x=>x.locator('.hud-profile').innerText())),real=(await savedState(p)).profile.name;
     ok('hai cửa sổ cùng tạo nhân vật: một người được giữ, cả hai cửa sổ thấy đúng người ấy',names.every(t=>t.includes(real)),{names,real});
+    // Đang gõ dở ở cửa sổ này thì cửa sổ kia ghi: con trỏ và chữ phải đứng yên, gõ tiếp và Enter vẫn vào đúng ô.
+    await q.fill('#quick-title','Mua sa');await q.press('#quick-title','ArrowLeft');
+    await p.fill('#quick-title','Tưới cây');await p.press('#quick-title','Enter');
+    await until(()=>q.locator('.hud-tracker').innerText(),t=>t.includes('Tưới cây'));
+    await q.keyboard.type('ữ');await q.keyboard.press('Enter');
+    const typed=await until(async()=>(await savedState(q)).tasks.map(t=>t.title).sort().join(),t=>t.includes('Mua'));
+    ok('đang gõ dở thì cửa sổ kia ghi: con trỏ đứng yên, gõ tiếp và Enter vẫn gửi được',typed==='Mua sữa,Tưới cây'||typed==='Mua sữa,Tưới cây'.normalize('NFD'),typed);
     for(const [x,title] of [[p,'Ghi chép'],[q,'Nộp bài']]){await heard(x);await x.fill('#quick-title',title);}
     await Promise.all([p,q].map(x=>x.press('#quick-title','Enter')));
     const says=[];for(const [x,title] of [[p,'Ghi chép'],[q,'Nộp bài']])says.push((await until(()=>x.evaluate(()=>window.said),v=>v.some(t=>t.includes(title)))).join(' / '));
@@ -71,15 +78,15 @@ try{
     ok('cửa sổ này thấy việc vừa ghi ở cửa sổ kia',both.every(t=>t.includes('Ghi chép')&&t.includes('Nộp bài')));
     await p.close();await q.close();
     const titles=(await savedState(await page())).tasks.map(t=>t.title).sort().join();
-    ok('hai cửa sổ cùng thêm việc: cả hai báo đã ghi, mở lại còn đủ',says[0].includes('Đã ghi Ghi chép')&&says[1].includes('Đã ghi Nộp bài')&&titles==='Ghi chép,Nộp bài',titles+' « '+says.join(' » « '));
+    ok('hai cửa sổ cùng thêm việc: cả hai báo đã ghi, mở lại còn đủ',says[0].includes('Đã ghi Ghi chép')&&says[1].includes('Đã ghi Nộp bài')&&titles==='Ghi chép,Mua sữa,Nộp bài,Tưới cây',titles+' « '+says.join(' » « '));
     // Giao dịch bị hủy ngay dưới giao diện: báo thật, giữ chữ, bấm lại thì vào đúng một lần.
     const r=await page();await r.waitForSelector('#quick-title');
     await r.evaluate(()=>{const put=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(...a){const x=put.apply(this,a);if(window.huy)this.transaction.abort();return x;};window.huy=true;});
     await r.fill('#quick-title','Gọi mẹ');await r.press('#quick-title','Enter');
     const said=await until(()=>r.locator('#toast').innerText(),t=>/Chưa có gì được ghi/.test(t));
-    ok('lần ghi bị hủy: nói rõ, chữ còn trong ô, kho không có việc ấy',/Chưa có gì được ghi/.test(said)&&await r.inputValue('#quick-title')==='Gọi mẹ'&&(await savedState(r)).tasks.length===2,said);
+    ok('lần ghi bị hủy: nói rõ, chữ còn trong ô, kho không có việc ấy',/Chưa có gì được ghi/.test(said)&&await r.inputValue('#quick-title')==='Gọi mẹ'&&(await savedState(r)).tasks.length===4,said);
     await r.evaluate(()=>{window.huy=false;});await r.press('#quick-title','Enter');
-    await until(async()=>(await savedState(r)).tasks.length,n=>n===3);
+    await until(async()=>(await savedState(r)).tasks.length,n=>n===5);
     ok('gửi lại thì vào đúng một lần',(await savedState(r)).tasks.filter(t=>t.title==='Gọi mẹ').length===1);
     await c.close();
   }

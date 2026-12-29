@@ -103,6 +103,18 @@ function notify(message) {
   toastTimeout=setTimeout(()=>{toast.textContent='';},4400);
 }
 const canStayInGrove=()=>pathTrial||grovePractice(state)||!!activeWeapon(state);
+// Cửa sổ khác vừa ghi thì màn này vẽ lại. Người chơi đang gõ dở phải còn nguyên con trỏ, nếu không phím kế tiếp rơi ra ngoài ô.
+function heldField(){
+  const from=document.activeElement;
+  if(!from?.id||!main.contains(from)||!['INPUT','TEXTAREA'].includes(from.tagName))return null;
+  const {id,selectionStart,selectionEnd}=from;
+  return ()=>{
+    const to=document.getElementById(id);
+    if(!to||to===from||!main.contains(to))return;
+    to.focus({preventScroll:true});
+    if(Number.isInteger(selectionStart))try{to.setSelectionRange(selectionStart,selectionEnd);}catch{}
+  };
+}
 function render() {
   showBackupAlert();
   if(walk&&screen==='explore'&&!failed&&state.profile&&!state.battle){
@@ -146,6 +158,7 @@ function render() {
   document.body.classList.toggle('at-grove',(view==='grove'||view==='explore')&&!failed);
   main.removeAttribute('data-enter');
   const transitioning=animationScreen!==view;
+  const typing=transitioning?null:heldField();
   animationScreen=view;
   const backupKeys={
     'legacy-backup':LEGACY_BACKUP,'grove-backup':PRE_GROVE_BACKUP,'plans-backup':PRE_PLANS_BACKUP,
@@ -177,6 +190,7 @@ function render() {
   if (worldDialog.open && openPanel && state.profile) drawWorldPanel();
   else if(worldDialog.open)worldDialog.close();
   if (transitioning) requestAnimationFrame(()=>main.setAttribute('data-enter',''));
+  typing?.();
   updateClock();
 }
 function sync(event) {
