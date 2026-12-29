@@ -19,6 +19,10 @@ test('hạc làm tổ: thiếu trúc hay thiếu rào đều không có, và kh�
   assert.ok(co >= 36, String(co));
   assert.ok(!/tổ|ở lại quanh năm/.test(readFileSync(new URL('../engine/loi-nguoi.js', import.meta.url), 'utf8').match(/const YEN = .*/)[0]));
 });
+test('không ai nói trái cảnh trước mắt: đã có trúc, có rào, rãnh đã lấp thì thôi than; hạc vừa vắng thì không khoe', () => {
+  const than = { truc: /rễ|trống hoác|dải vải|níu|cốt|Rời rạc|gió/i, rao: /móng|hươu|cả bầy/, khep: /rãnh|Còn con/ };
+  for (const l in LOI) for (let m = 1; m <= 30; m++) di(m, 5, () => {}, (o) => { const s = o.g.loi.map((x) => x.loi).filter((x) => !/nhổ lên xem rễ/.test(x)).join(' '); for (const k in than) if (o.w.q[k]) assert.doesNotMatch(s, than[k], `${l} ${m} ${k}`); const cuoi = o.dau.findLast((d) => ['hac', 've', 'luon'].includes(d.ten)); if (/Có hạc rồi/.test(s)) assert.notEqual(cuoi.ten, 'luon'); return LOI[l](o); });
+});
 test('ba người mở đầu bằng ba lẽ khác nhau ở cả hai câu hỏi', () => {
   for (let m = 1; m < 200; m++) for (const h of ['dam', 'hac']) assert.equal(new Set(AI.map((a) => tinNhat(thungMoi(m).tin[a][h]))).size, 3);
 });

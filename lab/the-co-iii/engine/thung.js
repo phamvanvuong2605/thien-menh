@@ -9,7 +9,7 @@ import { thonChi } from './chi.js';
 
 export function thungMoi(mam) {
   const g = (h, k) => { const x = Object.keys(NGO[h].giai); return x[Math.floor(so(mam, 3, k) * 3)]; };
-  return { mam, L: { dam: g('dam', 1), hac: g('hac', 2) }, t: 0, lan: 0, s: dauNam(mam), q: CHOI, tin: tinDau(mam, so), tinDauNam: tinDau(mam, so), nen: [], viec: [], daHac: false };
+  return { mam, L: { dam: g('dam', 1), hac: g('hac', 2) }, t: 0, lan: 0, s: dauNam(mam), q: CHOI, tin: tinDau(mam, so), tinDauNam: tinDau(mam, so), nen: [], viec: [], daHac: false, vuaCo: false };
 }
 export const lamDuoc = (w) => Object.keys(GIUP).filter((v) => GIUP[v].duoc(w.q, w.t));
 /** Tuần này bạn có ghé không? Trả về null, hoặc lời ba người và những việc làm được. Hạc đã làm tổ thì không còn gì phải lo nữa. */
@@ -22,6 +22,7 @@ export function motTuan(w, viec = null) {
   if (w.t % NAM === 0) w.tinDauNam = structuredClone(w.tin);
   w.q = buocQuanh(w.q, w.t, viec ? [viec] : [], w.s, z.r, w.L, dau); w.nen.push({ t: w.t, s: w.s, r: z.r });
   for (const d of dau) { if (d.ten === 'hac') w.daHac = true; for (const a of AI) { const cu = w.tin[a]; w.tin[a] = ngam(cu, d); for (const h of ['dam', 'hac']) { const x = tinNhat(cu[h]), y = tinNhat(w.tin[a][h]); if (x !== y) doi.push({ ai: a, h, tu: x, sang: y }); } } }
+  if (w.t % NAM === NAM - 1) w.vuaCo = !!w.q.hac;
   w.s = z.sau; w.t++;
   return { t: w.t - 1, r: z.r, dau, doi, het: w.q.to ? [] : ['rao', 'khep'].filter((k) => q0[k] && !w.q[k]), hetNam: w.t % NAM === 0 };
 }

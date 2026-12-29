@@ -39,3 +39,17 @@ Chơi 6 thung lũng trên trình duyệt và hơn 10.000 năm bằng mã, với 
 | Rào mục, rãnh mở lại mà không ai báo | Báo ngay lúc xảy ra |
 | Hạc về rồi thì Thôn Chí lặp nguyên văn mỗi năm | Chuyện đã kể thì không kể lại |
 
+### Soát lại lần hai
+
+Phiên ba chạy lại 16.800 năm với 14 lối chơi trên bản đã sửa. Các lỗi cũ không còn. Nó tìm thêm:
+
+| Phát hiện | Đã làm gì |
+|---|---|
+| **Chặn:** năm có tổ, Thôn Chí nói thiếu rào thì *mất hạc*, trong khi thứ mất là *cái tổ* (440/720 năm) | Nhánh so sánh nay vẫn được lo mùa Đông như năm trước, chỉ thiếu đúng việc đang xét. Có bài kiểm riêng |
+| Nói "vẫn dựa trên cái rào" khi rào đã mục | Đổi thành "cũng là nhờ … dạo trước" |
+| Người thôn than hươu trong lúc rào đang đứng; khoe hạc khi mùa Đông vừa rồi hạc bỏ đi | Sửa, có bài kiểm |
+| "Mưa lớn" khi trời không mưa lớn; nhãn dài; một hai câu gượng | Sửa |
+
+**Phán xét của phiên ba:** giờ người chơi có tự kiến cơ. Chỉ nghe theo lẽ của An: 0/150 thung lũng có tổ. Loại dần rồi dừng khi hạc về: 1/150. Để ý đôi hạc và dựng lại rào vào mùa Thu: 150/150.
+
+**Điểm yếu còn lại, chưa sửa:** bấm bừa vẫn hay ra, vì sau khi hạc về chỉ còn vài việc để bấm (128/150 trong tám năm, chậm hơn khoảng hai năm). Câu "hươu xuống uống, đôi hạc giật mình" cũng gần như chỉ thẳng cái rào. Muốn chỉnh hai điều này cho đúng thì cần xem người thật chơi. Bản sau lần sửa cuối chỉ được kiểm bằng mã và trình duyệt, chưa có phiên độc lập nào soát thêm.

@@ -377,13 +377,16 @@ const LE = {
   lam: { re: ['Đất cũng như cây, phải có rễ mới đứng được.', 'Bốc nắm đất lên là biết. Rời rạc cả.'], rut: ['Nước chưa kịp tới đã bị rãnh trên uống hết.', 'Rau cạnh rãnh thì tốt, dưới này thì khô. Bạn nhìn mà xem.'], giam: ['Hươu xuống uống, bờ mềm mấy cũng nát.', 'Sớm nay tôi gặp cả bầy ngay chỗ ấy.'],
     soi: ['Tôi gặp dấu sói ngay mép nước.', 'Hạc nhát lắm. Có mùi sói là không xuống.'], doi: ['Bãi sạch trơn thế kia, chim nào chịu đậu.', 'Chim sẻ còn phải sang bên kia đồi kiếm ăn.'], gio: ['Gió ấy tôi còn đứng không nổi, nữa là hạc.', 'Phía thượng nguồn khuất gió thì lại lắm chim.'] },
   dao: { re: ['Đắp đất không thì khác gì rèn sắt nguội. Phải có gì níu bên trong.', 'Tôi vẫn nói thế: đất phải có cốt.'], rut: ['Nồi thủng đáy thì đổ bao nhiêu cho vừa. Cái rãnh ấy đấy.', 'Còn con rãnh là còn cạn.'], giam: ['Tại lũ hươu cả thôi.', 'Người ta đắp một ngày, hươu giẫm một đêm.'],
-    soi: ['Có sói quanh đấy thì đừng mong hạc.', 'Sói sợ gì thì ai cũng biết rồi.'], doi: ['Đói thì ai chẳng bay đi chỗ khác.', 'Có thực mới ở được chứ.'], gio: ['Lạnh thấu xương thế kia, tôi cũng chẳng ở.', 'Lò mà hút gió thế là tắt lửa. Hạc cũng thế.'] },
+    soi: ['Có sói quanh đấy thì đừng mong hạc.', 'Đêm nào tôi cũng nghe nó tru, ngay sau lò rèn.'], doi: ['Đói thì ai chẳng bay đi chỗ khác.', 'Có thực mới ở được chứ.'], gio: ['Lạnh thấu xương thế kia, tôi cũng chẳng ở.', 'Lò mà hút gió thế là tắt lửa. Hạc cũng thế.'] },
 };
 const YEN = { an: ['Hạc Đông về, Xuân đi. Xưa nay vẫn thế.', 'Ông tôi cũng chỉ thấy hạc vào mùa Đông.'], lam: ['Có hạc rồi, tôi chẳng mong gì hơn.', 'Bọn trẻ đang tập bắt chước tiếng hạc.'], dao: ['Tôi khắc con hạc lên cán dao rồi. Cho nhớ.', 'Thế là được rồi. Bạn ngồi uống chén trà đã.'] };
-/** Mỗi người một câu. Lúc chưa có đầm thì mùa Xuân, mùa Thu bàn chuyện nước, còn lại bàn chuyện hạc; hạc từng về rồi thì ai cũng thấy đủ. */
+// Điều họ vẫn nói tới đã có người làm rồi: thôi nhắc lại, chờ xem.
+const DU = { an: ['Cái ấy có người lo rồi. Tôi ghi vào sổ, để xem.', 'Sổ còn để trống một dòng. Chờ xem ghi gì.'], lam: ['Chỗ ấy ổn rồi. Giờ chờ xem trời đất trả lời.', 'Cứ để đấy, đừng nhổ lên xem rễ.'], dao: ['Được đấy. Giờ để xem tôi nói có đúng không.', 'Việc xong rồi. Đúng hay sai, sắp biết thôi.'] };
+const CO = { re: (q) => q.truc, gio: (q) => q.truc, rut: (q) => q.khep, giam: (q) => q.rao, soi: (q) => q.canh, doi: (q) => q.thoc };
+/** Mỗi người một câu. Lúc chưa có đầm thì mùa Xuân, mùa Thu bàn chuyện nước, còn lại bàn chuyện hạc; mùa Đông vừa rồi có hạc thì ai cũng thấy đủ. */
 function loiNoi(w) {
   const lan = Math.floor(w.lan / 2) % 2;
-  return AI.map((ai) => ({ ai, loi: w.daHac ? YEN[ai][w.lan % 2] : (() => { const h = !w.q.dam && w.lan % 2 === 0 ? 'dam' : 'hac'; return LE[ai][tinNhat(w.tin[ai][h])][w.q.dam ? w.lan % 2 : lan]; })() }));
+  return AI.map((ai) => ({ ai, loi: w.vuaCo ? YEN[ai][w.lan % 2] : (() => { const h = !w.q.dam && w.lan % 2 === 0 ? 'dam' : 'hac'; const g = tinNhat(w.tin[ai][h]); return (CO[g](w.q) ? DU[ai] : LE[ai][g])[w.q.dam ? w.lan % 2 : lan]; })() }));
 }
 /** Đầu tiên mỗi người nghiêng về một lẽ khác nhau, nên chỉ một người có thể đúng ở mỗi câu hỏi. */
 function tinDau(mam, so) {
@@ -415,6 +418,8 @@ const TAI = { re: 'tại thiếu rễ níu đất', rut: 'tại con rãnh', giam
 const THIEU = { trống: 'khúc quanh đến giờ vẫn trống', đầm: 'năm nay có đầm mà không có hạc', hạc: 'hạc về rồi lại đi, chẳng con nào ở lại làm tổ' };
 const SO = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín', 'mười'];
 const chuSo = (n) => { const c = Math.floor(n / 10), d = n % 10, le = d === 5 ? 'lăm' : d === 1 && c > 1 ? 'mốt' : SO[d]; return n <= 10 ? SO[n] : `${c === 1 ? 'mười' : `${SO[c]} mươi`}${d ? ` ${le}` : ''}`; };
+const SO_NAM = ['nhất', 'hai', 'ba', 'tư', 'năm', 'sáu', 'bảy', 'tám', 'chín', 'mười'];
+const thu = (n) => SO_NAM[n - 1] || String(n);
 const khiNao = (t, nam) => { const n = nam - Math.floor(t / NAM); return luc(t) + (n === 0 ? '' : n === 1 ? ' năm ngoái' : ` ${chuSo(n)} năm trước`); };
 
 /** Những lời giải còn đứng được sau mọi dấu hiệu đã thấy. Bờ trôi lúc điều kiện X có đủ thì X không phải là lẽ; nước đọng lúc thiếu X cũng thế. */
@@ -423,18 +428,24 @@ function conDung(dau) {
   for (const d of dau) if (d.co) { const h = d.ten === 'vo' || d.ten === 'dam' ? 'dam' : 'hac', duoc = d.ten === 'dam' || d.ten === 'hac'; con[h] = con[h].filter((g) => d.co[g] === duoc); }
   return con;
 }
+/** Hạc làm tổ rồi thì bạn không phải lo mùa Đông nữa. Muốn so công bằng với nhánh không có tổ, nhánh ấy vẫn được lo cho hạc y như mùa Đông trước khi có tổ. */
+function kemDong(nen, viec, L, mam) {
+  const to = chayQuanh(nen, viec, L, { mam, q: CHOI }).nk.find((z) => z.dau.some((d) => d.ten === 'to')); if (!to) return [];
+  const dong = viec.filter((v) => ['dot_lua', 'rai_thoc'].includes(v.viec) && v.tuan < to.t && v.tuan >= to.t - NAM), het = nen.at(-1).t;
+  return dong.flatMap((v) => Array.from({ length: Math.max(0, Math.floor((het - v.tuan) / NAM)) }, (_, k) => ({ viec: v.viec, tuan: v.tuan + (k + 1) * NAM })));
+}
 const MOC = { dam: 'nước mới đọng', hac: 'hạc mới đậu lại', to: 'mới có đôi hạc vào làm tổ' }, BO = ['trống', 'đầm', 'hạc'];
 const baoLau = (n) => (n < NAM ? `phải ${chuSo(n)} tuần sau` : `phải hơn ${chuSo(Math.floor(n / NAM))} năm sau`);
 const HOI = { dam: 'nước không đọng là', hac: 'hạc không đậu là' };
 /** nen: chuyện của thung lũng từ năm đầu tới hết năm này [{t, s, r}]. viec: mọi việc bạn đã làm [{tuan, viec}]. L: lẽ thật. truoc, sau: điều mỗi người tin đầu năm và cuối năm. */
 function thonChi({ nen, viec, L, mam, truoc, sau }) {
-  const nam = Math.floor(nen.at(-1).t / NAM), dn = nam * NAM, chay = (n, ds, rung = 0) => chayQuanh(n, ds, L, { mam, rung, q: CHOI }), goc = chay(nen, viec), toi = (ds) => xepQuanh(chay(nen, ds).cuoi).quanh, bac = xepQuanh(goc.cuoi).quanh;
+  const nam = Math.floor(nen.at(-1).t / NAM), dn = nam * NAM, kem = kemDong(nen, viec, L, mam), chay = (n, ds, rung = 0) => chayQuanh(n, [...ds, ...kem], L, { mam, rung, q: CHOI }), goc = chay(nen, viec), toi = (ds) => xepQuanh(chay(nen, ds).cuoi).quanh, bac = xepQuanh(goc.cuoi).quanh;
   const dau = goc.nk.flatMap((z) => z.dau.map((d) => ({ t: z.t, ...d }))), nay = dau.filter((d) => d.t >= dn), co = (ten) => nay.find((d) => d.ten === ten), cau = [], nhanh = [], them = (loai, loi, i = []) => cau.push({ loai, loi, i });
   // Việc nào mà bỏ riêng nó đi thì kết cục khác bậc, kể cả khi mưa gió xê dịch chút ít.
   const canCua = (n, ds) => buocNgoat({ chay: (x, m, rung = 0) => chay(n, x, rung), xep: xepQuanh }, ds, mam, { vung: 20 }).co.map((x) => ({ i: x.i, ...x.viec, thieu: x.neuKhong.quanh })).sort((p, q) => p.tuan - q.tuan);
   const damT = dau.find((d) => d.ten === 'dam')?.t, vo = nay.filter((d) => d.ten === 'vo').at(-1), nan = co('nan'), lanDau = dau.filter((d) => d.ten === 'hac').length === 1;
 
-  them('bac', bac === 'tổ' ? (co('to') ? 'Đầu Xuân, một đôi hạc không theo đàn về bắc. Chúng làm tổ trong vạt trúc. Sang Đông, cả đàn bay thẳng về khúc quanh. Người già trong thôn bảo chưa từng thấy.' : 'Hạc lại về, như về nhà. Khúc quanh này giờ tự nó giữ được hạc.')
+  them('bac', bac === 'tổ' ? (co('to') ? 'Mùa Xuân, một đôi hạc không theo đàn về bắc. Chúng làm tổ trong vạt trúc. Sang Đông, cả đàn bay thẳng về khúc quanh. Người già trong thôn bảo chưa từng thấy.' : 'Hạc lại về, như về nhà. Khúc quanh này giờ tự nó giữ được hạc.')
     : bac === 'hạc' ? (lanDau ? 'Mùa Đông này hạc về đậu ở khúc quanh. Lần đầu kể từ ngày bạn ghé thung.' : 'Mùa Đông này hạc lại về.')
     : bac === 'đầm' ? (co('dam') ? `Khúc quanh đã giữ được nước từ ${luc(damT)}. Đầm có rồi, hạc thì chưa.` : 'Đầm vẫn còn đó. Hạc lượn một vòng rồi bay tiếp.')
     : vo ? `${hoa(luc(vo.t))} mưa xuống, bờ vừa đắp trôi mất. Khúc quanh lại trống.` : goc.cuoi.bo ? (goc.cuoi.day > 0 ? 'Bờ đã đắp, nước đang lấp xấp dâng, chưa thành đầm.' : 'Bờ đã đắp, nhưng từ đó chưa có trận mưa nào đủ lớn để biết bờ có giữ nổi không.') : 'Khúc quanh vẫn trống.');
@@ -448,13 +459,14 @@ function thonChi({ nen, viec, L, mam, truoc, sau }) {
     const ke = moi1.map((x, k) => `${hoa(khiNao(x.tuan, nam))}, bạn ${DA[x.viec]}.${k === 0 && im && cho >= 4 ? ` Lúc ấy chẳng có gì đổi khác; ${baoLau(cho)} ${MOC[goc.nk[re].dau.at(-1).ten]}.` : ''}`);
     const thieu = BO.map((b) => [b, moi1.filter((x) => x.thieu === b)]).filter(([, ds]) => ds.length).map(([b, ds]) => `Thiếu ${noi(ds.map(ten), 'hay')} thì ${THIEU[b]}.`);
     them('kienCo', [...ke, ...thieu].join(' '), moi1.map((x) => x.i));
-    if (cu1.length) them('nenCu', `Và cả chuyện này vẫn dựa trên ${noi(cu1.map(ten))}.`, cu1.map((x) => x.i));
+    if (cu1.length) them('nenCu', `Có được chuyện này cũng là nhờ ${noi(cu1.map(ten))} dạo trước.`, cu1.map((x) => x.i));
   } else if (cu1.length && nam - Math.floor(cu1.at(-1).tuan / NAM) === 1) {
     // Đồ đã mục, rãnh đã mở lại, mà điều nó làm nên vẫn còn: đáng kể một lần.
     const x = cu1.find((y) => y.thieu === 'trống' && ((y.viec === 'cam_rao' && !goc.cuoi.rao) || (y.viec === 'lap_ranh' && !goc.cuoi.khep)));
-    if (x) them('conDay', `${x.viec === 'cam_rao' ? 'Rào đã mục' : 'Con rãnh đã mở lại'}, nhưng nhờ có ${VAT[x.viec]} dạo ấy mà nay còn đầm.`, [x.i]);
+    if (x) them('conDay', x.viec === 'cam_rao' ? 'Rào đã mục, nhưng nhờ có nó dạo ấy mà nay còn đầm.' : 'Con rãnh đã mở lại, nhưng nhờ lấp nó dạo ấy mà nay còn đầm.', [x.i]);
   }
-  for (const x of can) nhanh.push({ nhan: `Thiếu ${ten(x)}`, bo: [x.i] });
+  const trung = (x, cung) => can.filter((y) => y.viec === x.viec && (!cung || Math.floor(y.tuan / NAM) === Math.floor(x.tuan / NAM))).length > 1;
+  for (const x of can) nhanh.push({ nhan: `Thiếu ${VAT[x.viec]}${trung(x, true) ? ` ${khiNao(x.tuan, nam)}` : trung(x) ? ` năm thứ ${thu(Math.floor(x.tuan / NAM) + 1)}` : ''}`, bo: [x.i] });
 
   // Điều vừa vỡ ra: xét từng dấu hiệu theo thứ tự nó tới, loại dần trong ba lẽ người thôn đang cãi.
   const cu = conDung(dau.filter((d) => d.t < dn)), con = conDung(dau);
@@ -467,13 +479,13 @@ function thonChi({ nen, viec, L, mam, truoc, sau }) {
     if (loi.length) them('loaiDan', loi.join(' ') + (song.length === 1 ? ` Trong ba lẽ người thôn vẫn cãi, chỉ còn một lẽ đứng được: ${TAI[song[0]]}.` : ''));
     else { const d = ds.at(-1); if (d && song.length > 1 && !song.some((g) => d.co[g])) them('chuaRo', `${h === 'dam' ? 'Lúc bờ trôi' : 'Lúc hạc lượn qua'}, ${noi(song.map((g) => VANG[g]))}. Nên chưa biết lẽ nào đúng.`); }
   }
-  if (nan) them('nan', 'Đầu Xuân có một đôi hạc nấn ná rồi mới đi. Trong thôn chưa ai để ý chuyện ấy.');
+  if (nan && dau.find((d) => d.ten === 'nan') === nan) them('nan', 'Mùa Xuân có một đôi hạc nấn ná rồi mới đi. Trong thôn chưa ai để ý chuyện ấy.');
   const doi = AI.flatMap((a) => ['dam', 'hac'].map((h) => ({ a, h, tu: tinNhat(truoc[a][h]), sang: tinNhat(sau[a][h]) }))).filter((x) => x.tu !== x.sang);
   for (const sang of new Set(doi.map((x) => x.sang))) { const ds = doi.filter((x) => x.sang === sang); them('doiY', `${noi(ds.map((x) => NGUOI[x.a].ten))} đổi ý, giờ cho rằng ${HOI[ds[0].h]} ${TAI[sang]}.`); }
-  return { bac, cau, nhanh, goc };
+  return { bac, cau, nhanh, goc, thieu: (bo) => chay(nen, viec.filter((_, i) => !bo.includes(i))) };
 }
 
-return { luc, hoa, noi, DA, VAT, LUC_AY, VANG, TAI, THIEU, chuSo, conDung, thonChi };
+return { luc, hoa, noi, DA, VAT, LUC_AY, VANG, TAI, THIEU, chuSo, thu, conDung, kemDong, thonChi };
 })();
 const thung_js = (() => {
 const { NAM, so, dauNam } = tay_linh_js;
@@ -494,7 +506,7 @@ const { thonChi } = chi_js;
 
 function thungMoi(mam) {
   const g = (h, k) => { const x = Object.keys(NGO[h].giai); return x[Math.floor(so(mam, 3, k) * 3)]; };
-  return { mam, L: { dam: g('dam', 1), hac: g('hac', 2) }, t: 0, lan: 0, s: dauNam(mam), q: CHOI, tin: tinDau(mam, so), tinDauNam: tinDau(mam, so), nen: [], viec: [], daHac: false };
+  return { mam, L: { dam: g('dam', 1), hac: g('hac', 2) }, t: 0, lan: 0, s: dauNam(mam), q: CHOI, tin: tinDau(mam, so), tinDauNam: tinDau(mam, so), nen: [], viec: [], daHac: false, vuaCo: false };
 }
 const lamDuoc = (w) => Object.keys(GIUP).filter((v) => GIUP[v].duoc(w.q, w.t));
 /** Tuần này bạn có ghé không? Trả về null, hoặc lời ba người và những việc làm được. Hạc đã làm tổ thì không còn gì phải lo nữa. */
@@ -507,6 +519,7 @@ function motTuan(w, viec = null) {
   if (w.t % NAM === 0) w.tinDauNam = structuredClone(w.tin);
   w.q = buocQuanh(w.q, w.t, viec ? [viec] : [], w.s, z.r, w.L, dau); w.nen.push({ t: w.t, s: w.s, r: z.r });
   for (const d of dau) { if (d.ten === 'hac') w.daHac = true; for (const a of AI) { const cu = w.tin[a]; w.tin[a] = ngam(cu, d); for (const h of ['dam', 'hac']) { const x = tinNhat(cu[h]), y = tinNhat(w.tin[a][h]); if (x !== y) doi.push({ ai: a, h, tu: x, sang: y }); } } }
+  if (w.t % NAM === NAM - 1) w.vuaCo = !!w.q.hac;
   w.s = z.sau; w.t++;
   return { t: w.t - 1, r: z.r, dau, doi, het: w.q.to ? [] : ['rao', 'khep'].filter((k) => q0[k] && !w.q[k]), hetNam: w.t % NAM === 0 };
 }
@@ -579,16 +592,15 @@ const trang_js = (() => {
 const { NAM } = tay_linh_js;
 
 const { NGUOI } = nguoi_js;
-const { CHOI, chayQuanh } = khuc_quanh_js;
 
 
-const { luc, noi, DA, TAI } = chi_js;
+
+const { luc, noi, DA, TAI, thu } = chi_js;
 const { thungMoi, ghe, motTuan, keNam } = thung_js;
 const { KT, ve } = canh_js;
 // Trang trải nghiệm. Luật và lời kể nằm trọn trong engine; ở đây chỉ có nhịp đi, chỗ dừng và nét vẽ.
 const $ = (i) => document.getElementById(i), TINH = matchMedia('(prefers-reduced-motion:reduce)').matches, NHIP = 430;
 const cv = $('canh').getContext('2d'); cv.setTransform($('canh').width / KT[0], 0, 0, $('canh').width / KT[0], 0, 0);
-const SO_NAM = ['nhất', 'hai', 'ba', 'tư', 'năm', 'sáu', 'bảy', 'tám', 'chín', 'mười'], thu = (n) => SO_NAM[n - 1] || n;
 let W, canh, toc = 1, cho = 0, dang = false, pha = 0;
 const the = (loai, chu, o = {}) => Object.assign(document.createElement(loai), { textContent: chu }, o), nut = (chu, lam, lop = '') => the('button', chu, { onclick: lam, className: lop, type: 'button' });
 const bay = (o = {}) => { canh = { s: W.s, q: W.q, t: W.t, ...o }; ve(cv, canh.s, canh.q, canh.t, canh.o || {}, W.mam, pha, TINH); };
@@ -596,7 +608,7 @@ const ghiLuc = (t) => { $('luc').textContent = `Năm thứ ${thu(Math.floor(t / 
 // Người thôn nói lẽ; còn đây là điều ai làm đồng cũng biết về từng việc.
 const CACH = { trong_truc: ['Trồng một hàng trúc', 'bảy tuần mới bén rễ, rồi còn mãi'], lap_ranh: ['Lấp con rãnh trên', 'chừng hai mươi tuần thì nước lại xói ra'], cam_rao: ['Cắm rào tre quanh bờ', 'chừng hai mươi tuần thì mục'], dap_bo: ['Đắp bờ', 'mưa lớn xuống mới biết bờ có đứng được không'], dot_lua: ['Đốt lửa canh đêm', 'cháy được qua mùa Đông này'], rai_thoc: ['Rải thóc lép xuống bãi', 'đủ ăn qua mùa Đông này'] };
 const SU = {
-  vo: () => 'Mưa lớn. Bờ vừa đắp trôi tuột theo dòng.', dam: () => 'Sáng ra, nước đã đứng lại ở khúc quanh. Có đầm rồi.',
+  vo: () => 'Mưa xuống. Bờ vừa đắp trôi tuột theo dòng.', dam: () => 'Sáng ra, nước đã đứng lại ở khúc quanh. Có đầm rồi.',
   hac: () => 'Tiếng kêu từ rất cao. Rồi từng con một, hạc đáp xuống đầm.', luon: () => 'Một đàn hạc hạ thấp, lượn một vòng quanh đầm, rồi bay tiếp.',
   nan: (d) => (d.kin ? 'Đàn hạc về bắc. Còn một đôi nấn ná, tha cỏ vào vạt trúc. Sáng ra hươu xuống uống, đôi hạc giật mình bay mất.' : d.yen ? 'Đàn hạc về bắc. Còn một đôi nấn ná, đi quanh bờ mãi như tìm chỗ khuất, rồi cũng bay.' : 'Đàn hạc về bắc. Còn một đôi nấn ná, đi quanh bờ như tìm chỗ khuất. Rồi hươu xuống uống, chúng giật mình bay mất.'),
   to: () => 'Đàn hạc về bắc, còn một đôi ở lại. Chúng tha cỏ vào vạt trúc, làm tổ.', ve: () => 'Hạc về. Lần này chúng không lượn vòng nào, bay thẳng một mạch xuống đầm.',
@@ -618,7 +630,7 @@ function motNhip() {
   if (x.hetNam) hetNam();
 }
 function dung(g) {
-  dang = false; bay({ o: { nho: true } }); ghiLuc(W.t); const o = $('nho'); $('su').textContent = W.daHac ? 'Bạn ghé lại. Mọi người đang nói chuyện hạc.' : 'Bạn ghé lại. Mỗi người một lẽ; bạn chỉ kịp làm một việc.';
+  dang = false; bay({ o: { nho: true } }); ghiLuc(W.t); const o = $('nho'); $('su').textContent = W.vuaCo ? 'Bạn ghé lại. Mọi người đang nói chuyện hạc.' : 'Bạn ghé lại. Mỗi người một lẽ; bạn chỉ kịp làm một việc.';
   const chon = (v) => { W.chon = v; W.daGhe = true; o.hidden = true; $('su').textContent = v ? `Bạn ${DA[v]}.` : 'Bạn đi tiếp.'; dang = true; cho = v ? -900 : 0; if (v) bay({ o: { ban: v } }); tro('su'); $('canh').scrollIntoView({ block: 'nearest', behavior: TINH ? 'auto' : 'smooth' }); };
   const hang = the('div', '', { className: 'viec' });
   hang.append(...g.viec.map((v) => { const b = nut(CACH[v][0], () => chon(v)); b.dataset.viec = v; b.append(the('small', CACH[v][1])); return b; }), nut('Để yên lần này', () => chon(null)));
@@ -626,7 +638,7 @@ function dung(g) {
 }
 function hetNam() {
   dang = false; const x = keNam(W); $('su').hidden = true; $('luc').textContent = `Thôn Chí, năm thứ ${thu(W.t / NAM)}`;
-  const xem = (bo) => { const { q, t } = (bo ? chayQuanh(W.nen, W.viec.filter((_, i) => !bo.includes(i)), W.L, { mam: W.mam, q: CHOI }) : x.goc).nk.at(-3); canh = { s: W.nen.at(-3).s, q, t, o: {} }; ve(cv, canh.s, q, t, {}, W.mam, pha, TINH); };
+  const xem = (bo) => { const { q, t } = (bo ? x.thieu(bo) : x.goc).nk.at(-3); canh = { s: W.nen.at(-3).s, q, t, o: {} }; ve(cv, canh.s, q, t, {}, W.mam, pha, TINH); };
   if (x.nhanh.length) { $('nhanh').hidden = false; $('nhanh').replaceChildren(...[{ nhan: 'Đã xảy ra', bo: null }, ...x.nhanh].map((n, i) => { const b = nut(n.nhan, () => { xem(n.bo); for (const y of $('nhanh').children) y.setAttribute('aria-pressed', y === b); }); b.setAttribute('aria-pressed', i === 0); return b; })); }
   xem(null); $('chi').hidden = false; $('chi').replaceChildren(...x.cau.map((k) => the('p', k.loi)));
   const o = W.q.to, tiep = nut('Ở lại thêm một năm', () => { $('su').textContent = o ? 'Xuân sang. Hạc non tập bay trên đầm.' : W.daHac && W.q.hac ? 'Xuân sang.' : W.q.dam ? 'Xuân sang. Đầm còn đó.' : W.q.truc ? 'Xuân sang. Hàng trúc còn đó, khúc quanh vẫn trống.' : 'Xuân sang. Khúc quanh vẫn trống.'; di(); bay(); tro('su'); }, o ? '' : 'chinh');

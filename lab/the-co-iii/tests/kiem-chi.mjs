@@ -25,8 +25,10 @@ export function di(mam, nam, moiNam, loi = LOI.bua) {
 }
 export const kiemChi = (phan, moi = 12, nam = 5) => test(`mọi câu Thôn Chí nói đều đúng với nhánh kia (phần ${phan + 1}, ${moi * nam * 5} năm)`, () => {
   const dem = {};
-  for (const l in LOI) for (let mam = phan * moi; mam < (phan + 1) * moi; mam++) di(mam, nam, (w, { bac, cau, nhanh }, het) => {
-    const chay = (ds) => chayQuanh(w.nen, ds, w.L, { mam, q: CHOI }), toi = (ds) => xepQuanh(chay(ds).cuoi).quanh, bo = (i) => toi(w.viec.filter((_, k) => !i.includes(k))), y = w.t / NAM - 1, cho = `${l} mầm ${mam} năm ${y + 1}: `, nay = het.filter((d) => d.t >= y * NAM), truoc = conDung(het.filter((d) => d.t < y * NAM)), sau = conDung(het);
+  for (const l in LOI) for (let mam = phan * moi; mam < (phan + 1) * moi; mam++) di(mam, nam, (w, { bac, cau, nhanh, thieu }, het) => {
+    // Có tổ rồi thì nhánh kia vẫn được đốt lửa, rải thóc như mùa Đông trước khi có tổ
+    const tTo = het.find((d) => d.ten === 'to')?.t, kem = tTo === undefined ? [] : w.viec.filter((v) => /lua|thoc/.test(v.viec) && v.tuan > tTo - NAM && v.tuan < tTo).flatMap((v) => [1, 2, 3, 4, 5, 6].map((k) => ({ ...v, tuan: v.tuan + k * NAM })));
+    const chay = (ds) => chayQuanh(w.nen, [...ds, ...kem], w.L, { mam, q: CHOI }), toi = (ds) => xepQuanh(chay(ds).cuoi).quanh, bo = (i) => toi(w.viec.filter((_, k) => !i.includes(k))), y = w.t / NAM - 1, cho = `${l} mầm ${mam} năm ${y + 1}: `, nay = het.filter((d) => d.t >= y * NAM), truoc = conDung(het.filter((d) => d.t < y * NAM)), sau = conDung(het);
     assert.equal(toi(w.viec), bac); assert.equal(xepQuanh(w.q).quanh, bac, 'đi từng tuần và chạy lại phải ra một chuyện');
     for (const c of cau) {
       const loi = cho + c.loi; dem[c.loai] = (dem[c.loai] || 0) + 1; assert.ok(c.loi.trim().length > 10 && !/undefined|NaN|null|\.\.| {2}/.test(c.loi), loi);
@@ -47,10 +49,12 @@ export const kiemChi = (phan, moi = 12, nam = 5) => test(`mọi câu Thôn Chí 
       if (c.loai === 'chuaRo') { const d = nay.filter((x) => x.ten === (c.loi.startsWith('Lúc bờ') ? 'vo' : 'luon')).at(-1); for (const g of Object.keys(VANG)) if (c.loi.includes(VANG[g])) assert.equal(d.co[g], false, loi); }
       if (/Lần đầu/.test(c.loi)) assert.equal(het.filter((d) => d.ten === 'hac').length, 1); if (/trôi mất/.test(c.loi)) assert.ok(nay.some((d) => d.ten === 'vo'));
     }
+    // Năm có tổ: phải nói đúng rằng thiếu trúc hay thiếu rào thì mất cái tổ, chứ không mất hạc
+    if (nay.some((d) => d.ten === 'to')) { const c = cau.filter((x) => x.loai === 'kienCo').map((x) => x.loi).join(' '); assert.match(c, /cái rào[^.]* thì hạc về rồi lại đi, chẳng con nào ở lại làm tổ/, cho + c); }
     // Không bỏ sót bài học nào, không sót ai đổi ý
     for (const h of ['dam', 'hac']) if (truoc[h].length !== sau[h].length) assert.ok(cau.some((c) => c.loai === 'loaiDan' && truoc[h].filter((g) => !sau[h].includes(g)).every((g) => c.loi.includes(`không phải ${TAI[g]}`))), cho + h);
     for (const a of AI) for (const h of ['dam', 'hac']) { const s = tinNhat(w.tin[a][h]); if (s !== tinNhat(w.tinDauNam[a][h])) assert.ok(cau.some((c) => c.loai === 'doiY' && c.loi.includes(NGUOI[a].ten) && c.loi.includes(TAI[s])), cho + a); assert.ok(sau[h].includes(s), 'không ai tin lẽ đã bị loại'); }
-    assert.equal(new Set(nhanh.map((n) => n.nhan)).size, nhanh.length, cho + nhanh.map((n) => n.nhan)); for (const n of nhanh) assert.notEqual(bo(n.bo), bac, cho + n.nhan);
+    assert.equal(new Set(nhanh.map((n) => n.nhan)).size, nhanh.length, cho + nhanh.map((n) => n.nhan)); for (const n of nhanh) { assert.notEqual(bo(n.bo), bac, cho + n.nhan); assert.equal(xepQuanh(thieu(n.bo).cuoi).quanh, bo(n.bo)); }
   }, LOI[l]);
   assert.ok(dem.kienCo > 0 && dem.loaiDan > 0 && dem.chuaRo > 0, JSON.stringify(dem));
 });

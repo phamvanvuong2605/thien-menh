@@ -8,13 +8,16 @@ const LE = {
   lam: { re: ['Đất cũng như cây, phải có rễ mới đứng được.', 'Bốc nắm đất lên là biết. Rời rạc cả.'], rut: ['Nước chưa kịp tới đã bị rãnh trên uống hết.', 'Rau cạnh rãnh thì tốt, dưới này thì khô. Bạn nhìn mà xem.'], giam: ['Hươu xuống uống, bờ mềm mấy cũng nát.', 'Sớm nay tôi gặp cả bầy ngay chỗ ấy.'],
     soi: ['Tôi gặp dấu sói ngay mép nước.', 'Hạc nhát lắm. Có mùi sói là không xuống.'], doi: ['Bãi sạch trơn thế kia, chim nào chịu đậu.', 'Chim sẻ còn phải sang bên kia đồi kiếm ăn.'], gio: ['Gió ấy tôi còn đứng không nổi, nữa là hạc.', 'Phía thượng nguồn khuất gió thì lại lắm chim.'] },
   dao: { re: ['Đắp đất không thì khác gì rèn sắt nguội. Phải có gì níu bên trong.', 'Tôi vẫn nói thế: đất phải có cốt.'], rut: ['Nồi thủng đáy thì đổ bao nhiêu cho vừa. Cái rãnh ấy đấy.', 'Còn con rãnh là còn cạn.'], giam: ['Tại lũ hươu cả thôi.', 'Người ta đắp một ngày, hươu giẫm một đêm.'],
-    soi: ['Có sói quanh đấy thì đừng mong hạc.', 'Sói sợ gì thì ai cũng biết rồi.'], doi: ['Đói thì ai chẳng bay đi chỗ khác.', 'Có thực mới ở được chứ.'], gio: ['Lạnh thấu xương thế kia, tôi cũng chẳng ở.', 'Lò mà hút gió thế là tắt lửa. Hạc cũng thế.'] },
+    soi: ['Có sói quanh đấy thì đừng mong hạc.', 'Đêm nào tôi cũng nghe nó tru, ngay sau lò rèn.'], doi: ['Đói thì ai chẳng bay đi chỗ khác.', 'Có thực mới ở được chứ.'], gio: ['Lạnh thấu xương thế kia, tôi cũng chẳng ở.', 'Lò mà hút gió thế là tắt lửa. Hạc cũng thế.'] },
 };
 const YEN = { an: ['Hạc Đông về, Xuân đi. Xưa nay vẫn thế.', 'Ông tôi cũng chỉ thấy hạc vào mùa Đông.'], lam: ['Có hạc rồi, tôi chẳng mong gì hơn.', 'Bọn trẻ đang tập bắt chước tiếng hạc.'], dao: ['Tôi khắc con hạc lên cán dao rồi. Cho nhớ.', 'Thế là được rồi. Bạn ngồi uống chén trà đã.'] };
-/** Mỗi người một câu. Lúc chưa có đầm thì mùa Xuân, mùa Thu bàn chuyện nước, còn lại bàn chuyện hạc; hạc từng về rồi thì ai cũng thấy đủ. */
+// Điều họ vẫn nói tới đã có người làm rồi: thôi nhắc lại, chờ xem.
+const DU = { an: ['Cái ấy có người lo rồi. Tôi ghi vào sổ, để xem.', 'Sổ còn để trống một dòng. Chờ xem ghi gì.'], lam: ['Chỗ ấy ổn rồi. Giờ chờ xem trời đất trả lời.', 'Cứ để đấy, đừng nhổ lên xem rễ.'], dao: ['Được đấy. Giờ để xem tôi nói có đúng không.', 'Việc xong rồi. Đúng hay sai, sắp biết thôi.'] };
+const CO = { re: (q) => q.truc, gio: (q) => q.truc, rut: (q) => q.khep, giam: (q) => q.rao, soi: (q) => q.canh, doi: (q) => q.thoc };
+/** Mỗi người một câu. Lúc chưa có đầm thì mùa Xuân, mùa Thu bàn chuyện nước, còn lại bàn chuyện hạc; mùa Đông vừa rồi có hạc thì ai cũng thấy đủ. */
 export function loiNoi(w) {
   const lan = Math.floor(w.lan / 2) % 2;
-  return AI.map((ai) => ({ ai, loi: w.daHac ? YEN[ai][w.lan % 2] : (() => { const h = !w.q.dam && w.lan % 2 === 0 ? 'dam' : 'hac'; return LE[ai][tinNhat(w.tin[ai][h])][w.q.dam ? w.lan % 2 : lan]; })() }));
+  return AI.map((ai) => ({ ai, loi: w.vuaCo ? YEN[ai][w.lan % 2] : (() => { const h = !w.q.dam && w.lan % 2 === 0 ? 'dam' : 'hac'; const g = tinNhat(w.tin[ai][h]); return (CO[g](w.q) ? DU[ai] : LE[ai][g])[w.q.dam ? w.lan % 2 : lan]; })() }));
 }
 /** Đầu tiên mỗi người nghiêng về một lẽ khác nhau, nên chỉ một người có thể đúng ở mỗi câu hỏi. */
 export function tinDau(mam, so) {
