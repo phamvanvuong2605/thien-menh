@@ -1,16 +1,18 @@
 // node --test lab/the-co-iii/tests/
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { buocNgoat, doNhau, donDuong, canLai, tinNhat } from '../engine/the.js';
-import { NAM } from '../engine/tay-linh.js';
-import { chayNam } from '../engine/nguoi.js';
-import { thonChi } from '../engine/chi.js';
-import { nam } from './nam-mau.mjs';
+import { AI } from '../engine/nguoi.js';
+import { thungMoi, coNho, motTuan, keNam } from '../engine/thung.js';
+import { di } from './kiem-chi.mjs';
 
-test('cùng mầm thì cùng một năm, và rẽ nhánh không đụng tới năm gốc', () => {
-  const n = nam(3), cu = structuredClone(n), a = chayNam(n); thonChi({ ...n, keThon: false }); assert.deepEqual(n, cu); assert.deepEqual(chayNam(n), a);
+test('cùng mầm, cùng lựa chọn thì cùng một chuyện; kể lại không đụng tới chuyện đã xảy ra', () => {
+  const a = di(3, 3, () => {}), b = di(3, 3, (w) => { const cu = structuredClone(w); keNam(w); assert.deepEqual(w, cu); }); assert.deepEqual(a, b);
 });
-test('đi từng tuần (như trang) và chạy cả năm (như Thôn Chí) ra đúng một chuyện, kể cả năm hai', () => {
-  for (const tu of [0, NAM]) { const n = { ...nam(5), tu, them: nam(5).them.map((v) => ({ ...v, tuan: v.tuan + tu })) }, ca = chayNam(n); let s = n.s, tin = n.tin; for (let t = tu; t < tu + NAM; t++) { const k = chayNam({ ...n, s, tin, tu: t, tuan: 1 }); s = k.cuoi; tin = k.tin; } assert.deepEqual(s, ca.cuoi); assert.deepEqual(tin, ca.tin); }
+test('nhân vật chỉ nghĩ bằng điều mình tin: đổi lẽ thật mà chưa có dấu hiệu gì thì lời nhờ không đổi', () => {
+  for (let m = 1; m < 30; m++) { const a = thungMoi(m), b = thungMoi(m); b.L = { dam: 'rut', hac: 'doi' }; while (a.t < 4) { motTuan(a); motTuan(b); } assert.deepEqual(coNho(a), coNho(b)); }
+});
+test('ba người mở đầu bằng ba lẽ khác nhau ở cả hai câu hỏi', () => {
+  for (let m = 1; m < 200; m++) for (const h of ['dam', 'hac']) assert.equal(new Set(AI.map((a) => tinNhat(thungMoi(m).tin[a][h]))).size, 3);
 });
 test('bước ngoặt: dự phòng thì không kể, cần hai thì kể cả hai, suýt soát thì để riêng', () => {
   const tg = (f) => ({ chay: (v, m, r = 0) => ({ cuoi: f(v, r) }), xep: (c) => ({ k: c }) });
