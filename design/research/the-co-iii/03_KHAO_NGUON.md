@@ -166,3 +166,18 @@ Khảo cứu độc lập, 29/12/2026.
 1. **Một chứng cứ quen thuộc cho "tự đặt hạn giúp chống trì hoãn" vừa bị rút.** Ariely & Wertenbroch 2002 bị nhà xuất bản rút tháng 9/2026, và bài lặp lại cùng năm không tái hiện được. Tính năng "đặt hạn" nào dựa vào bài này đều cần căn cứ khác.
 2. **Độ khó điều khiển tăng theo số kết cục, không theo số bộ phận.** Trong các mô hình sinh học đã xét, khoảng log₂(số kết cục) nút là đủ. Vì vậy câu hỏi đầu tiên nên là "có mấy kết cục thật sự khác nhau?", không phải "có bao nhiêu yếu tố?".
 3. **"Cứ mở thật nhiều đường" có lý thuyết đẹp hơn thực chứng.** Định lý ủng hộ nó, nhưng trên URLB nhóm học kỹ năng lại đứng cuối; ở người, động lực mở đường biến mất khi thế giới mất ngữ nghĩa. Hiểu biết về thế giới có vẻ phải đi trước việc đếm lựa chọn.
+
+---
+
+## Phụ lục: nguồn cổ, mức đối chiếu
+
+Các kho nguyên văn (ctext, Wikisource, sacred-texts) không mở được từ môi trường này, nên chưa đối chiếu được trọn chương nào. Vì vậy **không kết luận nào của vòng III dựa vào nguồn cổ**. Chúng chỉ gợi hướng hỏi.
+
+| Câu | Mức đối chiếu | Gợi hướng gì |
+|---|---|---|
+| Hệ từ hạ: 君子藏器於身，待時而動，何不利之有 | Thấy nguyên câu qua trích đoạn học liệu Đại học Quốc gia Đài Loan; chưa mở trọn chương | "Giữ sẵn khí cụ, đợi thời": chuẩn bị đi trước, thời quyết lúc dùng |
+| Tuân Tử, Thiên luận: 從天而頌之，孰與制天命而用之 | Thấy câu trong trích đoạn; đoạn "ứng thời nhi sử chi" chưa đối chiếu | Chủ động dùng quy luật thay vì ngóng đợi |
+| Mạnh Tử, Công Tôn Sửu thượng: chuyện kéo mạ | Xác nhận truyện và tên thiên; câu "thừa thế", "đãi thời" chưa đối chiếu | Làm sớm làm hỏng |
+| Tôn Tử: tiên vi bất khả thắng; Lão Tử 64 | Chưa đối chiếu | Giữ mình trước, đợi chỗ hở sau; làm khi còn nhỏ |
+
+Nghĩa ghi ở cột cuối là cách chúng tôi mượn, không phải chú giải học thuật. Ai muốn trích các câu này vào trò chơi phải đối chiếu nguyên văn trước.

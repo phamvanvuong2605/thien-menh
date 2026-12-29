@@ -193,3 +193,4 @@ Phải đọc con số này cho đúng. Người viết đề dùng cùng địn
 - **Dự phòng:** hai việc cùng đủ, bỏ một thì còn việc kia, nên cả hai bị coi là không quan trọng.
 - **Chen ngang:** việc tới trước mới thật sự gây ra, nhưng vì đã có việc dự bị nên cũng bị coi là không quan trọng.
 
+**Thăm dò, không khóa ngưỡng trước:** thêm phép bỏ theo cặp (`doNhau`). Nó thấy cặp đỡ nhau ở 10/10 đề dự phòng và chen ngang, không báo nhầm ở 30 đề còn lại. Đề 18 có bốn thứ cùng đỡ một kết cục nên bỏ hai vẫn chưa thấy. Con số này đẹp một phần vì tôi đã đọc nhận xét của người viết đề trước khi viết hàm.
