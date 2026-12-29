@@ -97,3 +97,5 @@ pre{white-space:pre-wrap;margin:0;font:.85rem/1.5 ui-monospace,monospace;max-hei
 .nhay{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;min-height:52px;padding:10px 16px;border-radius:12px;border:1px solid var(--vang);background:#1c241d;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 24px #0009}
 .nhay span{color:var(--vang)}.nhay b{font-weight:500}.nhay.an{display:none}
 @media(min-width:900px){.nhay{display:none}}
+.antoan{border-left:3px solid var(--son);padding:2px 0 2px 12px;font-size:.95rem}
+h2+.dau2{border-top:1px solid var(--vien);padding-top:10px}

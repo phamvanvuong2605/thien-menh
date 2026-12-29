@@ -5,7 +5,7 @@ import {cachNgay} from './ban.js';
 
 export const NGUONG=3;           // điều kiện chỉ sáng hẳn khi thực tại đã đáp lại
 export const TT={
-  vung:{ten:'Đã vững',y:'Thực tại đã xác nhận.'},
+  vung:{ten:'Đã vững',y:'Theo điều bạn ghi, thực tại đã đáp lại.'},
   dau:{ten:'Có dấu',y:'Đã có dấu tốt, chưa qua người khác hay tình huống thật.'},
   mo:{ten:'Còn trong sương',y:'Chưa biết mình đang có tới đâu.'},
   thieu:{ten:'Đang thiếu',y:'Biết là chưa có. Biết được điều này đã là một bước.'},
@@ -38,16 +38,20 @@ export function docDk(s,d){
   const cuoi=co.at(-1);
   // Bằng chứng ngược chỉ gỡ được bằng chứng thuận khi nó đến sau và không yếu hơn.
   const nguoc=Math.max(0,...co.slice(co.map(laCo).lastIndexOf(true)+1).filter(c=>c.huong===-1).map(c=>c.muc));
+  // Ý muốn và nhịp là chuyện của thời gian: một lần tốt chỉ là dấu, phải còn đúng ở một ngày khác.
+  const ngayTot=tot.map(c=>c.ngay).sort(),ben=!['muon','nhip'].includes(d.the)||(ngayTot.length>1&&cachNgay(ngayTot[0],ngayTot.at(-1))>=14);
+  // Điều chỉ tìm ra chứ không xây được (có người thật sự cần): đếm số lần đi tìm thật mà không thấy.
+  const timHong=d.tim?new Set(hong.filter(c=>c.muc>=2).map(c=>c.thu??c.ngay)).size:0;
   let tt;
   if(noKhong.length>=2&&!bacLai)tt='thua';
-  else if(caoTot>=NGUONG&&nguoc<caoTot)tt='vung';
-  else if(cachHong.length>=2&&!cachDuoc)tt='chan';
+  else if(caoTot>=NGUONG&&nguoc<caoTot&&ben)tt='vung';
+  else if(timHong>=2||(cachHong.length>=2&&!cachDuoc&&!d.tim))tt='chan';
   else if(caoTot>=1&&nguoc<caoTot)tt='dau';
   else if(hong.length||duoc.length||co.some(c=>c.huong===-1)||d.tuKhai==='thieu')tt='thieu';
   else if(d.tuKhai==='co')tt='dau';
   else tt='mo';
   const xay=cachDuoc?'duoc':cachHong.length>=2?'kho':cachHong.length?'nghi':'chua-biet';
-  return {id:d.id,tt,muc:caoTot,cachHong,cachDuoc,muonHong,tuHong,het:muonHong&&tuHong>=3,xay,nghiThua:noKhong.length===1&&!bacLai,canBiet:canCuoi?.huong===1&&canCuoi.muc>=2||bacLai||d.nguon==='nguoi',cuoi,
+  return {id:d.id,tt,muc:caoTot,cachHong,cachDuoc,muonHong,tuHong,timHong,het:muonHong&&tuHong>=3||timHong>=2,xay,nghiThua:noKhong.length===1&&!bacLai,canBiet:canCuoi?.huong===1&&canCuoi.muc>=2||bacLai||d.nguon==='nguoi',cuoi,
     gio:s.cong.filter(c=>c.dk===d.id).reduce((n,c)=>n+c.gio,0)};
 }
 
@@ -80,14 +84,15 @@ export function tinhGio(s,b,lo){
 export function thuoc(s,ngay,ngayQua=28){
   const trong=x=>cachNgay(x.ngay,ngay)<=ngayQua&&cachNgay(x.ngay,ngay)>=0;
   const gio=s.cong.filter(trong).reduce((n,c)=>n+c.gio,0);
-  const ch=s.chung.filter(c=>trong(c)&&c.muc>=2&&c.huong!==0);
+  const ch=s.chung.filter(c=>trong(c)&&c.muc>=2&&c.huong!==0&&c.loai!=='hoi');
   const camGiac=s.chung.filter(c=>trong(c)&&c.muc===0).length;
   const sang=new Set(ch.filter(c=>c.huong===1).map(c=>c.dk)).size,bac=new Set(ch.filter(c=>c.huong===-1).map(c=>c.dk)).size;
-  const ket=gio===0&&!ch.length?'yen':!ch.length&&gio>=6?'ban-khong-tien':!ch.length?'chua-ro':sang?'tien':'hieu-ra';
+  const lam=[...s.thu.values()].filter(t=>t.dong&&trong(t.dong)).length;
+  const ket=gio===0&&!ch.length&&!lam?'yen':!ch.length&&gio>=6?'ban-khong-tien':!ch.length?'chua-ro':sang?'tien':'hieu-ra';
   return {gio,sang,bac,camGiac,ket,loi:{
     yen:'Chưa có gì được ghi trong quãng này. Điều đó không nói gì về bạn.',
-    'ban-khong-tien':`Đã đổ ${gio} giờ mà chưa có bằng chứng nào từ mức "Cùng một đề" trở lên. Có thể vẫn đang tiến, nhưng chưa có thước nào cho thấy.`,
-    'chua-ro':'Mới bắt đầu, chưa đủ để nói tiến hay chưa.',
+    'ban-khong-tien':`Đã đổ ${gio} giờ mà chưa có lần nào so được với trước. Có thể vẫn đang tiến, nhưng chưa có gì cho thấy.`,
+    'chua-ro':`${lam?`Đã ghi ${lam} lần, kể cả lần chưa thành. `:''}Chưa đủ để nói tiến hay chưa.`,
     tien:`${sang} ngọn đèn có bằng chứng thật tiến lên${bac?`, ${bac} ngọn đèn lộ ra là chưa được`:''}.`,
     'hieu-ra':`Chưa ngọn đèn nào sáng thêm, nhưng ${bac} điều tưởng là được đã lộ ra. Biết sớm là một bước tiến.`}[ket]};
 }

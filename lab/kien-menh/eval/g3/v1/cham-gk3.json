@@ -1,0 +1,234 @@
+[
+ {
+  "id": "kv-01",
+  "tot_nhat": "B",
+  "te_nhat": "C",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 4
+   }
+  },
+  "vi_sao": "B chỉ cả chỗ ngồi người phiên dịch, thu 10 câu làm được ngay. C dài, tiêu chí khó hiểu."
+ },
+ {
+  "id": "kv-02",
+  "tot_nhat": "C",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 2,
+    "trung_thuc": 4,
+    "nang": 4
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 4
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "vi_sao": "C: ra đình, tôi đoán trước bác nói sau, khỏi đọc nhiều. A bảo hỏi người đi qua, biết ai mà hỏi."
+ },
+ {
+  "id": "kv-03",
+  "tot_nhat": "C",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 4
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 3
+   }
+  },
+  "vi_sao": "C chia rõ 25 triệu, tính số hũ phải bán, hỏi hai mẻ hỏng. B thiếu mức muối, mốc độ chua."
+ },
+ {
+  "id": "kv-04",
+  "tot_nhat": "A",
+  "te_nhat": "C",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 2,
+    "trung_thuc": 4,
+    "nang": 5
+   }
+  },
+  "vi_sao": "A có sẵn tin nhắn để gửi, lo cả con tôi bây giờ. C dài, bảo hỏi người đi qua mà không nói ai."
+ },
+ {
+  "id": "kv-05",
+  "tot_nhat": "C",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 4
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "vi_sao": "C chỉ quay điện thoại, xem lại một ván thua; lại mách giải cờ nhanh. A rườm, buổi thử ba tiếng."
+ },
+ {
+  "id": "kv-06",
+  "tot_nhat": "B",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 2,
+    "trung_thuc": 4,
+    "nang": 5
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "vi_sao": "B làm em thấy mình có giá trị, chỉ từng bước đi viện. C sát nút. A tám điều kiện, đọc xong vẫn đứng im."
+ },
+ {
+  "id": "kv-07",
+  "tot_nhat": "C",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 4
+   },
+   "B": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "C bảo mở sổ, đánh dấu trang nghe thấy tiếng, dặn kỹ mắt mổ. A có ý bày sổ rất hay nhưng bước thử rối."
+ },
+ {
+  "id": "kv-08",
+  "tot_nhat": "B",
+  "te_nhat": "C",
+  "diem": {
+   "A": {
+    "thay_duong": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 2,
+    "lam_duoc": 2,
+    "trung_thuc": 3,
+    "nang": 4
+   }
+  },
+  "vi_sao": "B treo can, dây ngay tuần này, mùa mưa chưa dạy bơi. C không chia buồn, bảo dạy thử khi chưa tập huấn."
+ }
+]

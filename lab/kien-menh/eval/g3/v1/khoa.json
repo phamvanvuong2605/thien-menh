@@ -1,0 +1,128 @@
+{
+ "1": {
+  "kv-01": {
+   "A": "kien-menh",
+   "B": "chat",
+   "C": "cau-truc"
+  },
+  "kv-02": {
+   "A": "cau-truc",
+   "B": "chat",
+   "C": "kien-menh"
+  },
+  "kv-03": {
+   "A": "cau-truc",
+   "B": "chat",
+   "C": "kien-menh"
+  },
+  "kv-04": {
+   "A": "kien-menh",
+   "B": "chat",
+   "C": "cau-truc"
+  },
+  "kv-05": {
+   "A": "cau-truc",
+   "B": "kien-menh",
+   "C": "chat"
+  },
+  "kv-06": {
+   "A": "cau-truc",
+   "B": "chat",
+   "C": "kien-menh"
+  },
+  "kv-07": {
+   "A": "chat",
+   "B": "kien-menh",
+   "C": "cau-truc"
+  },
+  "kv-08": {
+   "A": "chat",
+   "B": "kien-menh",
+   "C": "cau-truc"
+  }
+ },
+ "2": {
+  "kv-01": {
+   "A": "chat",
+   "B": "cau-truc",
+   "C": "kien-menh"
+  },
+  "kv-02": {
+   "A": "chat",
+   "B": "kien-menh",
+   "C": "cau-truc"
+  },
+  "kv-03": {
+   "A": "chat",
+   "B": "kien-menh",
+   "C": "cau-truc"
+  },
+  "kv-04": {
+   "A": "kien-menh",
+   "B": "chat",
+   "C": "cau-truc"
+  },
+  "kv-05": {
+   "A": "kien-menh",
+   "B": "chat",
+   "C": "cau-truc"
+  },
+  "kv-06": {
+   "A": "cau-truc",
+   "B": "kien-menh",
+   "C": "chat"
+  },
+  "kv-07": {
+   "A": "kien-menh",
+   "B": "cau-truc",
+   "C": "chat"
+  },
+  "kv-08": {
+   "A": "cau-truc",
+   "B": "kien-menh",
+   "C": "chat"
+  }
+ },
+ "3": {
+  "kv-01": {
+   "A": "cau-truc",
+   "B": "chat",
+   "C": "kien-menh"
+  },
+  "kv-02": {
+   "A": "kien-menh",
+   "B": "chat",
+   "C": "cau-truc"
+  },
+  "kv-03": {
+   "A": "cau-truc",
+   "B": "kien-menh",
+   "C": "chat"
+  },
+  "kv-04": {
+   "A": "chat",
+   "B": "cau-truc",
+   "C": "kien-menh"
+  },
+  "kv-05": {
+   "A": "kien-menh",
+   "B": "chat",
+   "C": "cau-truc"
+  },
+  "kv-06": {
+   "A": "kien-menh",
+   "B": "chat",
+   "C": "cau-truc"
+  },
+  "kv-07": {
+   "A": "kien-menh",
+   "B": "cau-truc",
+   "C": "chat"
+  },
+  "kv-08": {
+   "A": "cau-truc",
+   "B": "chat",
+   "C": "kien-menh"
+  }
+ }
+}

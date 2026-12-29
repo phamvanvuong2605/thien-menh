@@ -49,7 +49,8 @@ export const MAU=[
   b:[
    B(0,'k-can','do','Hỏi năm người ngồi xe lăn: lần gần nhất mặc đồ mới, họ khổ ở đâu','hỏi chuyện đã xảy ra','du','dat',3,5,'Cả năm người đều tự cắt lưng quần. Việc mình coi là vặt lại không ai làm.','tiep-tuc'),
    B(4,'p-von','trinh','May ba chiếc quần theo dáng ngồi, bán đúng giá','bán bản đầu','du','dat',3,18,'Bán hết. Hai người đặt thêm cho bạn.','tiep-tuc'),
-   B(6,'k-muon','cham','May liền mười chiếc giống nhau trong một tuần','sống thử phần chán nhất','du','khong',2,20,'Không muốn thành xưởng. Vậy điều mình muốn không phải là bán nhiều quần.','khat-vong')]}
+   B(6,'k-muon','cham','May liền mười chiếc giống nhau trong một tuần','sống thử phần chán nhất','du','khong',2,20,'Chán tới mức bỏ cơm. Nhưng tuần ấy cũng đang mệt.','chua-do'),
+   B(8,'k-muon','cham','May mười chiếc nữa, sau khi đã nghỉ','sống thử phần chán nhất','du','khong',2,20,'Vẫn vậy. Mình không muốn thành xưởng. Điều mình thích là ngồi với từng người để tìm ra chỗ họ khổ.','khat-vong')]}
 ];
 
 // Dựng bản đồ của một hành trình tới hết tuần cho trước. moc: gọi sau mỗi bước (dùng khi kiểm).

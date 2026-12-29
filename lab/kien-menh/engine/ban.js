@@ -13,7 +13,7 @@ export const themNgay=(a,n)=>new Date(Date.parse(a+'T00:00:00Z')+n*864e5).toISOS
 export const trong=()=>({v:PHIEN,su:[]});
 const loi=m=>{throw Object.assign(new Error(m),{ma:'kien-menh'});};
 
-const rong=()=>({chi:null,von:[],dk:new Map(),lo:new Map(),thu:new Map(),chung:[],cong:[],quyet:[],theo:null,xet:[],ngay:null,dau:null});
+const rong=()=>({chi:null,von:[],dk:new Map(),lo:new Map(),thu:new Map(),chung:[],cong:[],quyet:[],huy:[],anToan:'',theo:null,xet:[],ngay:null,dau:null});
 
 // Áp một sự kiện. Ném lỗi khi sự kiện trái luật, nhờ đó ghi() từ chối trước khi lưu.
 function ap(s,e){
@@ -25,7 +25,7 @@ function ap(s,e){
     case 'lap-chi':{
       const text=chu(e.text);if(!text)loi('Hãy viết điều muốn kiến tạo.');
       if(e.phan&&!Object.hasOwn(PHAN,e.phan))loi('Chưa có loại phán quyết này.');
-      s.chi={...(s.chi??{}),text,canh:chu(e.canh??s.chi?.canh??''),vi:chu(e.vi??s.chi?.vi??''),giu:chu(e.giu??s.chi?.giu??''),
+      s.chi={...(s.chi??{}),text,canh:chu(e.canh??s.chi?.canh??''),vi:chu(e.vi??s.chi?.vi??''),giu:chu(e.giu??s.chi?.giu??''),hoan:chu(e.hoan??s.chi?.hoan??'',1200),
         phan:e.phan??s.chi?.phan??null,gio:so(e.gio,0,100)??s.chi?.gio??null,ngay:s.chi?.ngay??e.ngay,sua:e.ngay};
       break;}
     case 'them-von':{
@@ -37,19 +37,24 @@ function ap(s,e){
       if(s.dk.has(e.id))loi('Điều kiện đã có.');
       if(!['nen','mui'].includes(e.vai??'nen'))loi('Vai điều kiện không hợp lệ.');
       const gio=Array.isArray(e.gio)&&e.gio.length===2?[so(e.gio[0],0,20000),so(e.gio[1],0,20000)]:null;
-      s.dk.set(e.id,{id:e.id,text,loai:e.loaiDk??'nang-luc',vai:e.vai??'nen',the:e.the??null,nguon:e.nguon??'nguoi',vi:chu(e.vi??''),
-        do:chu(e.do??''),gio:gio&&gio[0]!==null&&gio[1]>=gio[0]&&gio[1]>0?gio:null,tuKhai:e.tuKhai??null,bo:null,ngay:e.ngay});
+      s.dk.set(e.id,{id:e.id,text,loai:e.loaiDk??'nang-luc',vai:e.vai??'nen',the:e.the??null,tim:e.tim===true,nguon:e.nguon??'nguoi',vi:chu(e.vi??''),
+        do:chu(e.do??'',500),dat:chu(e.dat??''),bac:chu(e.bac??''),buoc:null,gio:gio&&gio[0]!==null&&gio[1]>=gio[0]&&gio[1]>0?gio:null,tuKhai:e.tuKhai??null,bo:null,ngay:e.ngay});
       break;}
     case 'sua-dk':{
       const d=can(s.dk,e.id,'điều kiện');
       if(e.text!==undefined&&chu(e.text))d.text=chu(e.text);
-      if(chu(e.do??''))d.do=chu(e.do);
+      if(e.buoc){const b=e.buoc;if(!chu(b.viec)||!chu(b.dat)||!chu(b.bac))loi('Bước đề nghị cần việc và hai dấu.');
+        d.buoc={viec:chu(b.viec,900),vi:chu(b.vi??''),dat:chu(b.dat),bac:chu(b.bac),gio:so(b.gio,0,200)};}
       if(e.vai)d.vai=e.vai==='mui'?'mui':'nen';
       if(e.tuKhai!==undefined)d.tuKhai=e.tuKhai;
       if(e.nguon==='nguoi')d.nguon='nguoi';
       if(e.lo){for(const id of e.lo){const l=can(s.lo,id,'con đường');if(!l.can.includes(d.id))l.can.push(d.id);}}
       break;}
-    case 'bo-dk':can(s.dk,e.id,'điều kiện').bo={ngay:e.ngay,vi:chu(e.vi??'')};break;
+    case 'bo-dk':{can(s.dk,e.id,'điều kiện').bo={ngay:e.ngay,vi:chu(e.vi??'')};
+      for(const t of [...s.thu.values()])if(t.dk===e.id&&!t.dong){s.thu.delete(t.id);s.huy.push({...t,huy:e.ngay});}
+      break;}
+    case 'lai-dk':can(s.dk,e.id,'điều kiện').bo=null;break;
+    case 'huy-thu':{const t=can(s.thu,e.id,'bước thử');if(t.dong)loi('Bước này đã có kết quả, không bỏ được.');s.thu.delete(e.id);s.huy.push({...t,huy:e.ngay});break;}
     case 'them-lo':{
       const ten=chu(e.ten);if(!ten||!e.id)loi('Con đường cần một tên.');
       if(s.lo.has(e.id))loi('Con đường đã có.');
@@ -62,7 +67,7 @@ function ap(s,e){
     case 'mo-thu':{
       const d=can(s.dk,e.dk,'điều kiện');
       if(d.bo)loi('Điều kiện này đã bỏ.');
-      const viec=chu(e.viec),dat=chu(e.dat),bac=chu(e.bac);
+      const viec=chu(e.viec,900),dat=chu(e.dat),bac=chu(e.bac);
       if(!viec||!e.id||s.thu.has(e.id))loi('Bước thử cần một việc rõ ràng.');
       // Ngưỡng phải có TRƯỚC khi làm. Đây là điểm khác cốt lõi với danh sách việc.
       if(!dat||!bac)loi('Hãy viết trước dấu hiệu "được" và dấu hiệu "chưa được", khi chưa biết kết quả.');
@@ -73,7 +78,9 @@ function ap(s,e){
       const t=can(s.thu,e.id,'bước thử');if(t.dong)loi('Bước thử này đã có kết quả.');
       if(!['du','mot-phan','chua'].includes(e.lam))loi('Hãy cho biết đã làm tới đâu.');
       if(e.lam!=='chua'&&!['dat','lung-chung','khong'].includes(e.kq))loi('Hãy chọn kết quả.');
-      const muc=so(e.muc,0,4)??0;
+      // Làm được một phần thì nhiều nhất là dấu tốt, chưa thể gọi là thực tại đã đáp lại.
+      const muc=Math.min(so(e.muc,0,4)??0,e.lam==='du'?4:2);
+      if(muc>=3&&e.kq==='dat'&&!chu(e.loi??''))loi('Mức này cần một câu: ai hay điều gì đã trả lời, và họ đã làm gì?');
       t.dong={ngay:e.ngay,lam:e.lam,kq:e.lam==='chua'?null:e.kq,muc,loi:chu(e.loi??'',400),gio:so(e.gio,0,2000)??0,canTro:e.canTro??null};
       if(t.dong.gio)s.cong.push({ngay:e.ngay,dk:t.dk,gio:t.dong.gio,thu:t.id});
       // Chưa làm đủ thì kết quả không được quyền kết tội phương pháp hay điều kiện.
@@ -93,7 +100,9 @@ function ap(s,e){
       if(e.dk)can(s.dk,e.dk,'điều kiện');
       s.cong.push({ngay:e.ngay,dk:e.dk??null,gio,thu:null,loi:chu(e.loi??'')});break;}
     case 'phan-dinh':s.quyet.push({ngay:e.ngay,dk:e.dk??null,tang:e.tang,chon:chu(e.chon??''),vi:chu(e.vi??'',400)});break;
-    case 'xet-chi':s.xet.push({ngay:e.ngay,kq:e.kq,loi:chu(e.loi??'',400)});break;
+    // Lời an toàn thuộc về cả bản đồ, đi cùng mọi bước, cho tới khi đổi hẳn điều muốn kiến tạo.
+    case 'an-toan':s.anToan=chu(e.text,500);break;
+    case 'xet-chi':s.xet.push({ngay:e.ngay,kq:e.kq,loi:chu(e.loi??'',400)});if(e.kq==='doi')s.anToan='';break;
     default:loi('Sự kiện không quen: '+e.loai);
   }
   return s;
@@ -114,16 +123,16 @@ export function doc(json){
 
 // Khai lộ ngoại tuyến: từ loại phán quyết sinh điều kiện, từ phép sinh con đường.
 // Sinh ra chỉ là giả thuyết của khung, nguon:'khung'.
-export function khaiLo(chi,ngay,chonPhep=null){
+export function khaiLo(chi,ngay,chonPhep=null,von=[],dau=''){
   const phan=PHAN[chi.phan];if(!phan)loi('Hãy chọn ai phán quyết thành tựu này.');
   const su=[],co=new Map();
-  const dk=(d,tien)=>{const id=tien+d.the;if(!co.has(id)){co.set(id,1);su.push({loai:'them-dk',ngay,id,text:d.text,loaiDk:d.loai,vai:d.vai,the:d.the,do:d.do,nguon:'khung'});}return id;};
+  const dk=(d,tien)=>{const id=dau+tien+d.the;if(!co.has(id)){co.set(id,1);su.push({loai:'them-dk',ngay,id,text:d.text,loaiDk:d.loai,vai:d.vai,the:d.the,tim:!!d.tim,do:d.do,nguon:'khung'});}return id;};
   const muon=dk(MUON,'k-');
   const goc=phan.dk.map(d=>({the:d.the,id:dk(d,'k-')}));
-  for(const p of chonPhep??xepPhep(chi)){
+  for(const p of chonPhep??xepPhep(chi,von)){
     const f=PHEP[p];
-    const can=[muon,...goc.filter(g=>!f.bo.includes(g.the)).map(g=>g.id),...f.them.map(d=>dk(d,'p-'))];
-    su.push({loai:'them-lo',ngay,id:'l-'+p,ten:f.ten,y:f.y,doi:f.doi,vo:f.vo,can,phep:p,nguon:'khung'});
+    const can=[muon,...goc.filter(g=>!f.bo.includes(g.the)||(g.the==='loi'&&phan.giuLoi&&p!=='doi-hinh')).map(g=>g.id),...f.them.map(d=>dk(d,'p-'))];
+    su.push({loai:'them-lo',ngay,id:dau+'l-'+p,ten:f.ten,y:f.y,doi:f.doi,vo:f.vo,can,phep:p,nguon:'khung'});
   }
   return su;
 }
@@ -138,3 +147,5 @@ export function xepPhep(chi,von=[],n=4){
   const uu=['ban-nho','than-hanh','nguoc-dong','nhap-mon','muon-luc','bac-cau','doi-hinh','dung-khi'];
   return uu.map((p,i)=>({p,d:(lyDoPhep(p,chi,von)?10:0)-i})).sort((a,b)=>b.d-a.d).slice(0,n).map(x=>x.p);
 }
+// Ý muốn là điều kiện của mọi đường; khát vọng đổi hẳn thì có một ngọn mới.
+export const idMuon=s=>[...s.dk.values()].filter(d=>d.the==='muon'&&!d.bo).at(-1)?.id??null;

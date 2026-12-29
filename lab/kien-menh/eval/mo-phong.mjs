@@ -84,7 +84,7 @@ function kienMenh(w,seed,muon=true){
       else{gio=c.gio*.5;uong+=gio;kq=false;cach='cách '+(cachDa[u.dk]??1);}}
     else if(u.kieu==='muon'){kq=muon&&c.muon;muc=3;cach='mượn '+n;if(kq)c.co=true;else uong+=gio;}
     g+=gio;
-    b=ghi(b,{loai:'mo-thu',ngay:N,id,dk:u.dk,kieu:u.kieu,viec:id,cach,dat:'a',bac:'b',han:themNgay(N,14)},{loai:'dong-thu',ngay:N,id,lam:'du',kq:kq?'dat':'khong',muc,gio:0});
+    b=ghi(b,{loai:'mo-thu',ngay:N,id,dk:u.dk,kieu:u.kieu,viec:id,cach,dat:'a',bac:'b',han:themNgay(N,14)},{loai:'dong-thu',ngay:N,id,lam:'du',kq:kq?'dat':'khong',muc,gio:0,loi:'x'});
     const s2=dung(b),d2=docBan(s2),p=phanDinh(s2,d2,u.dk);
     if(p?.tang==='con-duong'){
       const con=d2.mo.filter(l=>l.id!==d2.theo.id&&!l.can.includes(u.dk)).sort((x,y)=>y.vung-x.vung);

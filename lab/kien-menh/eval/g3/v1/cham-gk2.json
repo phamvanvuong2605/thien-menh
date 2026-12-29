@@ -1,0 +1,234 @@
+[
+ {
+  "id": "kv-01",
+  "tot_nhat": "A",
+  "te_nhat": "C",
+  "diem": {
+   "A": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 2,
+    "lam_duoc": 2,
+    "trung_thuc": 3,
+    "nang": 3
+   }
+  },
+  "vi_sao": "A học theo ca khám, đúng ngành tiếng, giữ an toàn liều thuốc. C bắt người nghe lõm bõm nghe hai phút liền."
+ },
+ {
+  "id": "kv-02",
+  "tot_nhat": "C",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 3,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 1,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "vi_sao": "C cho đoán bệnh tường trước, bác nói sau, hợp người ngại đọc. B bước đầu là câu hỏi trừu tượng."
+ },
+ {
+  "id": "kv-03",
+  "tot_nhat": "A",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 3,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 2,
+    "trung_thuc": 3,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   }
+  },
+  "vi_sao": "A có mức muối, pH, phép tính sống nổi, đếm người mua lại. B thiếu ngưỡng pH, chấm bằng cảm giác."
+ },
+ {
+  "id": "kv-04",
+  "tot_nhat": "B",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 2,
+    "lam_duoc": 1,
+    "trung_thuc": 3,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   }
+  },
+  "vi_sao": "B thu về một điểm thử, chia người hỏi, lo cả con chị. A nhầm quỹ giờ, bước đầu mơ hồ."
+ },
+ {
+  "id": "kv-05",
+  "tot_nhat": "C",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 3,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 3,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 4
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "vi_sao": "C chỉ cần quay ván, mổ một ván thua, chỉ ra giải mở cờ nhanh. A chấm bằng cảm giác."
+ },
+ {
+  "id": "kv-06",
+  "tot_nhat": "A",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 2,
+    "lam_duoc": 1,
+    "trung_thuc": 3,
+    "nang": 4
+   },
+   "C": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "A chỉ một câu hỏi ba người, không tốn tiền, trúng chỗ em không thấy. B bước đầu quá trừu tượng."
+ },
+ {
+  "id": "kv-07",
+  "tot_nhat": "C",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 3,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "C dùng ngay mười bốn quyển sổ, chỉ cách tranh có tiếng, lo kỹ mắt. A bước đầu rườm rà."
+ },
+ {
+  "id": "kv-08",
+  "tot_nhat": "C",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 2,
+    "lam_duoc": 2,
+    "trung_thuc": 3,
+    "nang": 4
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "C chặn nước trước, hoãn dạy bơi mùa mưa, dạy cứu đúng. B cho người chưa tập huấn dạy trẻ ngay."
+ }
+]

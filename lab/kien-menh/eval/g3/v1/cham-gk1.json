@@ -1,0 +1,234 @@
+[
+ {
+  "id": "kv-01",
+  "tot_nhat": "B",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 4
+   },
+   "B": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 2
+   }
+  },
+  "vi_sao": "B lo cả câu bà con đáp, đúng ngành Mông, chỗ ngồi phiên dịch, an toàn thuốc; A thử tốt nhưng câu chữ rối."
+ },
+ {
+  "id": "kv-02",
+  "tot_nhat": "B",
+  "te_nhat": "C",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 1,
+    "trung_thuc": 4,
+    "nang": 4
+   }
+  },
+  "vi_sao": "B có tường mẫu đổi từng thứ, giữ tiền, gấp học bác thợ cả; C bắt đi hỏi một câu trừu tượng, khó làm."
+ },
+ {
+  "id": "kv-03",
+  "tot_nhat": "B",
+  "te_nhat": "C",
+  "diem": {
+   "A": {
+    "thay_duong": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 3,
+    "nang": 5
+   }
+  },
+  "vi_sao": "B có mốc pH, tính lãi, thử người mua lần hai, chia vốn; C không cho con số độ chua an toàn, lại dài."
+ },
+ {
+  "id": "kv-04",
+  "tot_nhat": "B",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 1,
+    "trung_thuc": 4,
+    "nang": 5
+   }
+  },
+  "vi_sao": "B bảo vệ sức chị, có tin nhắn mẫu, lo cả con đang gửi; A nhầm còn hai giờ, bước đầu mơ hồ."
+ },
+ {
+  "id": "kv-05",
+  "tot_nhat": "A",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 4
+   },
+   "C": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "A dùng điện thoại quay ván quen, chỉ ra chọn đúng giải; C kỹ nhưng lịch dày; B đo bằng cảm giác muốn chơi tiếp."
+ },
+ {
+  "id": "kv-06",
+  "tot_nhat": "B",
+  "te_nhat": "C",
+  "diem": {
+   "A": {
+    "thay_duong": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 2,
+    "lam_duoc": 1,
+    "trung_thuc": 4,
+    "nang": 5
+   }
+  },
+  "vi_sao": "B gọi tên được điều em có, cho tám tuần luyện thật; C bắt hỏi người đi qua về điều em chưa biết."
+ },
+ {
+  "id": "kv-07",
+  "tot_nhat": "C",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 4
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 3,
+    "nang": 5
+   },
+   "C": {
+    "thay_duong": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   }
+  },
+  "vi_sao": "C cho vẽ và thử với người xem ngay tuần này, thêm cuộn tranh; B hay nhưng dài, tiêu chí được chưa lạc đề."
+ },
+ {
+  "id": "kv-08",
+  "tot_nhat": "A",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 2,
+    "lam_duoc": 2,
+    "trung_thuc": 4,
+    "nang": 5
+   },
+   "C": {
+    "thay_duong": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   }
+  },
+  "vi_sao": "A cụ thể, cứu được ngay: can, sào, hồi sức, chưa dạy bơi mùa mưa; B cho dạy trẻ khi chưa tập huấn."
+ }
+]

@@ -18,14 +18,22 @@ export const MUON={the:'muon',loai:'y-muon',vai:'nen',
 
 // Ai hay điều gì phán quyết thành tựu? Câu hỏi này quyết định bằng chứng nào là thật.
 export const PHAN={
-  'tinh-huong':{ten:'Tình huống thật',hoi:'Vào việc thật là biết làm được hay không',vd:'nói chuyện được, chạy hết quãng đường, đứng lớp được',
+  'tinh-huong':{ten:'Tình huống thật',hoi:'Vào việc thật là biết làm được hay không',vd:'nói chuyện được, đứng lớp được, nấu được cho đám đông',giuLoi:true,
     aoGiac:'Hiểu khi có người giảng, hoặc làm được khi đã chuẩn bị, dễ bị tưởng là làm được.',
     dk:[
-      {the:'loi',loai:'nang-luc',vai:'mui',text:'Làm được việc cốt lõi trong tình huống thật, không chuẩn bị trước',do:'Vào một tình huống thật cỡ nhỏ, không tra cứu, ghi hoặc nhờ người ghi lại kết quả'},
+      {the:'loi',loai:'nang-luc',vai:'mui',text:'Làm được việc chính trong tình huống thật, không cần ai nhắc',do:'Vào một tình huống thật cỡ nhỏ, nhờ một người đứng xem đếm mấy chỗ bạn phải dừng'},
       {the:'noi-dung',loai:'moi-truong',vai:'nen',text:'Có nơi để dùng thật mỗi tuần',do:'Đếm bốn tuần vừa rồi có bao nhiêu lần dùng thật, không tính lúc luyện một mình'},
       {the:'phan-hoi',loai:'con-nguoi',vai:'nen',text:'Có người hoặc cách nào đó chỉ ra đúng chỗ sai ngay khi sai',do:'Đưa một lần làm thật cho người giỏi hơn, xin đúng hai chỗ sai nặng nhất'},
       {the:'nen-tang',loai:'tri-thuc',vai:'nen',text:'Đủ vốn căn bản để không kẹt ngay bước đầu',do:'Tự làm một bài cơ bản không trợ giúp, đếm số chỗ bị kẹt'},
       {the:'nhip',loai:'nguon-luc',vai:'nen',text:'Giữ được nhịp luyện qua nhiều tháng',do:'Giữ một nhịp nhỏ trong hai tuần bận bình thường, đếm số buổi thật sự diễn ra'}]},
+  'than-the':{ten:'Thân thể mình',hoi:'Thân thể làm trọn được việc ấy',vd:'chạy hết đường dài, bơi qua sông, khỏe lại',giuLoi:true,
+    aoGiac:'Một ngày sung sức dễ bị tưởng là sức bền.',
+    dk:[
+      {the:'loi',loai:'nang-luc',vai:'mui',text:'Thân thể làm trọn việc ấy ở mức của ngày thật',do:'Làm thử ở cỡ nhỏ an toàn, chừng một phần ba, rồi ghi quãng, giờ và người thấy sao hôm sau'},
+      {the:'nen-tang',loai:'nang-luc',vai:'nen',text:'Không có bệnh hay chấn thương khiến việc tăng dần thành nguy hiểm',do:'Nếu có bệnh nền, đau kéo dài hoặc lâu không vận động, hỏi bác sĩ trước; nếu không, ghi lại một tuần những chỗ đau và lúc đau'},
+      {the:'nhip',loai:'nguon-luc',vai:'nen',text:'Tăng dần đều được qua nhiều tháng mà không bị thương',do:'Giữ một lịch nhẹ trong hai tuần, đếm buổi đã tập và buổi còn đau hôm sau'},
+      {the:'phan-hoi',loai:'con-nguoi',vai:'nen',text:'Có người chỉ ra động tác sai trước khi nó thành chấn thương',do:'Quay một đoạn mình tập, nhờ người biết nghề chỉ đúng hai chỗ sai'},
+      {the:'noi-dung',loai:'moi-truong',vai:'nen',text:'Có nơi và giờ tập an toàn quanh năm',do:'Đếm trong hai tuần tới có mấy buổi thật sự ra được nơi tập'}]},
   'dong-nghe':{ten:'Người trong nghề',hoi:'Người giỏi trong nghề công nhận',vd:'chuyên gia, thợ giỏi, nhà nghiên cứu',
     aoGiac:'Số năm trong nghề và số việc đã làm dễ bị tưởng là trình độ.',
     dk:[
@@ -37,17 +45,17 @@ export const PHAN={
   'nguoi-dung':{ten:'Người dùng, người mua',hoi:'Có người thật dùng và chịu trả giá',vd:'sản phẩm, cửa hàng, dịch vụ, nghề tự do',
     aoGiac:'Lời khen, lượt thích và câu "khi nào có thì báo nhé" dễ bị tưởng là nhu cầu.',
     dk:[
-      {the:'can',loai:'con-nguoi',vai:'mui',text:'Có một nhóm người thật sự khổ vì chuyện này và đang tự xoay xở',do:'Gặp năm người, hỏi lần gần nhất họ gặp chuyện này họ đã làm gì, không nhắc tới ý tưởng của mình'},
-      {the:'tra-gia',loai:'con-nguoi',vai:'nen',text:'Họ chịu trả tiền, thời gian hoặc đổi thói quen để có nó',do:'Mời ba người trả trước hoặc hẹn giờ dùng thật, dù thứ ấy còn thô'},
+      {the:'can',tim:true,loai:'con-nguoi',vai:'mui',text:'Có một nhóm người thật sự khổ vì chuyện này và đang tự xoay xở',do:'Gặp năm người, hỏi lần gần nhất họ gặp chuyện này họ đã làm gì, không nhắc tới ý tưởng của mình'},
+      {the:'tra-gia',tim:true,loai:'con-nguoi',vai:'nen',text:'Họ chịu trả tiền, thời gian hoặc đổi thói quen để có nó',do:'Mời ba người trả trước hoặc hẹn giờ dùng thật, dù thứ ấy còn thô'},
       {the:'loi',loai:'nang-luc',vai:'nen',text:'Làm ra được bản dùng được với sức hiện có',do:'Làm bản nhỏ nhất dùng được cho đúng một người trong một tuần'},
       {the:'duong-gap',loai:'moi-truong',vai:'nen',text:'Có đường đều đặn để gặp người cần nó',do:'Thử một đường tiếp cận, đếm số người lạ trả lời'},
       {the:'nhip',loai:'nguon-luc',vai:'nen',text:'Trụ được về tiền và sức cho tới khi nó tự nuôi mình',do:'Tính số tháng trụ được nếu chưa có đồng nào, với mức chi thật của ba tháng qua'}]},
-  'cua-tuyen':{ten:'Một cửa tuyển chọn',hoi:'Một kỳ thi hay hội đồng quyết định',vd:'thi tuyển, học bổng, tuyển dụng',
+  'cua-tuyen':{ten:'Một cửa tuyển chọn',hoi:'Một kỳ thi hay hội đồng quyết định',vd:'thi tuyển, học bổng, tuyển dụng',giuLoi:true,
     aoGiac:'Số giờ ôn và số trang đã đọc dễ bị tưởng là điểm số.',
     dk:[
       {the:'ro',loai:'tri-thuc',vai:'nen',text:'Biết chính xác cửa này chấm điều gì',do:'Tìm người đã qua cửa gần đây, hỏi điều gì thật sự quyết định'},
-      {the:'nen-tang',loai:'nang-luc',vai:'nen',text:'Đạt mức tối thiểu ở mọi phần bắt buộc',do:'Làm trọn một đề hay một bộ hồ sơ thật, chấm theo thang thật'},
-      {the:'loi',loai:'nang-luc',vai:'mui',text:'Có một điểm khiến mình nổi hẳn lên giữa những người cùng đạt',do:'Nhờ người từng chấm đọc và nói họ còn nhớ gì sau một ngày'},
+      {the:'nen-tang',loai:'nang-luc',vai:'nen',text:'Đạt mức tối thiểu ở mọi phần bắt buộc',do:'Làm trọn một đề cũ đúng giờ, hoặc một bộ hồ sơ hoàn chỉnh, rồi chấm theo thang thật'},
+      {the:'loi',loai:'nang-luc',vai:'mui',text:'Có một điểm khiến mình nổi hẳn lên giữa những người cùng đạt',do:'Nhờ một người đã qua cửa xem bài làm hoặc hồ sơ của bạn, hỏi: chỗ nào khiến anh chị nhớ tới tôi?'},
       {the:'noi-dung',loai:'nang-luc',vai:'nen',text:'Làm được trong đúng điều kiện ngày thật: giờ giấc, áp lực, đề lạ',do:'Thi thử một lần đúng giờ, đúng luật, với đề chưa từng thấy'},
       {the:'nhip',loai:'nguon-luc',vai:'nen',text:'Có đường lui nếu cửa này không mở',do:'Viết ra việc sẽ làm vào tuần sau nếu nhận tin trượt'}]},
   'tac-pham':{ten:'Tác phẩm đứng được',hoi:'Thứ làm ra tự nói lên',vd:'cuốn sách, bộ phim, công trình, phát minh',
@@ -61,7 +69,7 @@ export const PHAN={
   'cong-dong':{ten:'Một nhóm người thay đổi',hoi:'Cuộc sống của những người khác khác đi',vd:'lớp học, hợp tác xã, phong trào, gia đình',
     aoGiac:'Số người tới dự và số lời ủng hộ dễ bị tưởng là thay đổi.',
     dk:[
-      {the:'can',loai:'con-nguoi',vai:'nen',text:'Có vài người đầu tiên thật sự muốn thay đổi này',do:'Tìm ba người chịu tự làm một việc nhỏ, không chỉ nói ủng hộ'},
+      {the:'can',tim:true,loai:'con-nguoi',vai:'nen',text:'Có vài người đầu tiên thật sự muốn thay đổi này',do:'Tìm ba người chịu tự làm một việc nhỏ, không chỉ nói ủng hộ'},
       {the:'tin',loai:'tin-nhiem',vai:'nen',text:'Mình được họ tin',do:'Xem lại đã có ai từng làm theo lời mình ở việc nhỏ hơn chưa'},
       {the:'loi',loai:'nang-luc',vai:'mui',text:'Tìm ra một thay đổi đủ nhỏ để làm ngay, đủ rõ để ai cũng thấy khác',do:'Làm thử với đúng một nhóm nhỏ trong hai tuần, đếm người còn làm khi không ai nhắc'},
       {the:'ro',loai:'moi-truong',vai:'nen',text:'Người có quyền không chặn',do:'Gặp người có thể chặn, hỏi điều gì khiến họ không yên tâm'},
@@ -99,8 +107,8 @@ export const PHEP={
 export const MUC=[
   {ten:'Cảm thấy',y:'Tôi thấy mình khá lên, hoặc thấy có vẻ ổn. Chưa thắp được đèn nào.'},
   {ten:'Tự xem lại',y:'Tôi tự đếm, tự chấm việc mình đã làm.'},
-  {ten:'Cùng một đề',y:'Làm lại đúng đề cũ, không trợ giúp, so được với lần trước.'},
-  {ten:'Thực tại đáp lại',y:'Người khác hoặc tình huống thật đã trả lời: dùng, trả giá, chấm, từ chối.'},
+  {ten:'So với lần trước',y:'Làm lại đúng việc cũ, không ai giúp, đếm và so được với lần trước.'},
+  {ten:'Thực tại đáp lại',y:'Người khác hoặc việc thật đã trả lời bằng một hành động: dùng, trả tiền, chấm, từ chối.'},
   {ten:'Lặp lại nơi khác',y:'Làm được thêm lần nữa, ở hoàn cảnh khác, cách một thời gian.'}
 ];
 

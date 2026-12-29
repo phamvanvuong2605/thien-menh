@@ -15,7 +15,7 @@ const xem=b=>{const s=dung(b);return [s,docBan(s)];};
 let dem=0;
 const thu=(b,dk,o={})=>{const id='t'+(++dem),ngay=o.ngay??N;
   b=ghi(b,{loai:'mo-thu',ngay,id,dk,kieu:o.kieu??'thu',viec:o.viec??'làm thử',cach:o.cach??o.viec??'làm thử',dat:'được',bac:'chưa',gio:2,han:themNgay(ngay,14)});
-  return ghi(b,{loai:'dong-thu',ngay,id,lam:o.lam??'du',kq:o.kq??'dat',muc:o.muc??2,gio:o.gio??2,canTro:o.canTro});};
+  return ghi(b,{loai:'dong-thu',ngay,id,lam:o.lam??'du',kq:o.kq??'dat',muc:o.muc??2,gio:o.gio??2,canTro:o.canTro,loi:o.loi??'có người đã dùng thật'});};
 
 test('mọi loại phán quyết và mọi phép đều sinh ra đường có lý, không trùng nhau',()=>{
   for(const phan of Object.keys(PHAN)){
@@ -49,7 +49,7 @@ test('G1: cảm giác, lời AI và việc chưa làm đủ không bao giờ là
       const dk=ids[r(ids.length)],lam=['du','mot-phan','chua'][r(3)],kq=['dat','lung-chung','khong'][r(3)],muc=r(5);
       if(r(4)===0){assert.throws(()=>ghi(b,{loai:'ghi-chung',ngay:N,dk,muc:4,nguon:'ai'}));continue;}
       b=thu(b,dk,{lam,kq,muc,kieu:['do','thu','trinh'][r(3)],cach:'c'+r(4)});
-      if(kq==='dat'&&lam!=='chua')that.set(dk,Math.max(that.get(dk)??0,muc));
+      if(kq==='dat'&&lam==='du')that.set(dk,Math.max(that.get(dk)??0,muc));
     }
     for(const d of xem(b)[1].dk.values())if(d.tt==='vung')assert.ok((that.get(d.id)??0)>=3);
   }
@@ -59,10 +59,12 @@ test('chưa làm đủ thì phương pháp không bị kết tội, dù kết qu
   let [s,d]=xem(b);
   assert.equal(d.dk.get('k-loi').cachHong.length,0);
   assert.equal(phanDinh(s,d,'k-loi').tang,'thuc-hanh');
-  b=thu(b,'k-loi',{lam:'chua'});b=thu(b,'k-loi',{lam:'chua'});[s,d]=xem(b);
+  b=thu(b,'k-loi',{lam:'chua',canTro:'bien-co'});b=thu(b,'k-loi',{lam:'chua',canTro:'bien-co'});b=thu(b,'k-loi',{lam:'chua',canTro:'qua-lon'});[s,d]=xem(b);
+  let p=phanDinh(s,d,'k-loi');assert.equal(p.tang,'thuc-hanh');assert.equal(p.lien,2,'chuyện chen ngang không được tính');
+  b=thu(b,'k-loi',{lam:'chua'});[s,d]=xem(b);p=phanDinh(s,d,'k-loi');assert.equal(p.tang,'thuc-hanh','lỡ hẹn nhiều lần vẫn không nghi khát vọng');assert.ok(p.doi);
+  assert.ok(Object.values(p.daXet).every(x=>!x),'chưa làm gì thì chưa tầng nào được coi là đã xét');
+  b=thu(b,'k-loi',{lam:'chua',canTro:'khong-muon'});b=thu(b,'k-loi',{lam:'chua',canTro:'khong-muon'});[s,d]=xem(b);
   assert.equal(phanDinh(s,d,'k-loi').tang,'khat-vong');
-  b=thu(b,'k-loi',{lam:'chua',canTro:'bien-co'});[s,d]=xem(b);
-  assert.equal(phanDinh(s,d,'k-loi').tang,'thuc-hanh');
 });
 test('leo tầng đúng thứ tự: phương pháp → điều kiện → con đường',()=>{
   let b=moi();b=thu(b,'k-phan-hoi',{kq:'khong',cach:'nhóm trên mạng'});
@@ -99,8 +101,10 @@ test('lưng chừng không tính là được cũng không tính là hỏng',()=
   let b=moi();b=thu(b,'k-loi',{kq:'lung-chung'});const [s,d]=xem(b);
   assert.equal(phanDinh(s,d,'k-loi').tang,'chua-do');assert.equal(d.dk.get('k-loi').cachHong.length,0);
 });
-test('nếm rồi không muốn thì hỏi lại khát vọng; hỏi đường thấy thừa thì bỏ cột',()=>{
-  let b=moi();b=thu(b,'k-muon',{kieu:'cham',kq:'khong'});let [s,d]=xem(b);assert.equal(phanDinh(s,d,'k-muon').tang,'khat-vong');
+test('nếm hai buổi đều không muốn mới hỏi lại khát vọng; hỏi đường thấy thừa thì bỏ',()=>{
+  let b=moi();b=thu(b,'k-muon',{kieu:'cham',kq:'khong'});let [s,d]=xem(b);assert.equal(phanDinh(s,d,'k-muon').tang,'chua-do');
+  b=thu(b,'k-muon',{kieu:'cham',kq:'khong',muc:0});[s,d]=xem(b);assert.equal(phanDinh(s,d,'k-muon').tang,'chua-do','cảm giác không được tính là một buổi');
+  b=thu(b,'k-muon',{kieu:'cham',kq:'khong'});[s,d]=xem(b);assert.equal(phanDinh(s,d,'k-muon').tang,'khat-vong');
   b=thu(moi(),'k-nen-tang',{kieu:'hoi',kq:'khong'});[s,d]=xem(b);assert.notEqual(d.dk.get('k-nen-tang').tt,'thua','một lời chưa đủ');
   assert.equal(ungVien(s,d).find(u=>u.dk==='k-nen-tang').kieu,'hoi');
   b=thu(b,'k-nen-tang',{kieu:'hoi',kq:'khong'});[s,d]=xem(b);assert.equal(d.dk.get('k-nen-tang').tt,'thua');
@@ -134,6 +138,9 @@ test('thẩm định lời AI: loại lời hứa, đường trùng, điều kh�
   assert.throws(()=>thamDinhLo('{"lo":[]}',N),/không thay đổi/);assert.throws(()=>thamDinhLo('không phải',N));
   assert.throws(()=>thamDinhCach('{"cach":[{"ten":"a","viec":"b"}]}'));
 });
+test('lời AI dài thì dừng ở hết câu, không cắt giữa chừng',()=>{
+  const r=thamDinhLo(JSON.stringify({...AI,daCo:'Nhờ chị ấy kể một chuyện bằng tiếng mẹ đẻ. '.repeat(20)}),N);assert.ok(r.daCo.length<=500&&r.daCo.endsWith('đẻ.'));
+});
 test('điều người dùng thấy trước khi gửi đúng bằng điều nằm trong lời mời',()=>{
   const s=dung(moi('dong-nghe',{giu:'bữa tối với con',vi:'vì sao đó'}));const p=loiMoiKhaiLo(s);
   for(const [,v] of guiGi(s))assert.ok(p.includes(v));
@@ -153,8 +160,28 @@ test('mỗi kiểu bước có gợi ý dấu và lời nhắc điều còn chư
   for(const f of await readdir(u))assert.ok(!/\b(document|window|fetch|localStorage|diary|Date\.now|Math\.random)\b/.test(await readFile(new URL(f,u),'utf8')),f);
   assert.equal(xepPhep({phan:'tinh-huong',gio:3})[0],'ban-nho');
 });
-test('ghép lời mách: gác đường chung chưa ai đụng, giữ đường đang đi hoặc đã có chứng; câu nếm thử thành riêng',()=>{
-  let b=moi();b=ghi(b,{loai:'chon-lo',ngay:N,id:'l-ban-nho'});b=ghi(b,...ghepLo(dung(b),{...thamDinhLo(JSON.stringify({...AI,chamThu:'Trông lớp giúp chị hàng xóm trọn một buổi chiều'}),N,'z')},N));
+test('ghép lời mách: gác đường chung chưa ai đụng, giữ đường đang đi hoặc đã có chứng; bước đầu của AI đứng đầu',()=>{
+  let b=moi();b=ghi(b,{loai:'chon-lo',ngay:N,id:'l-ban-nho'});b=ghi(b,...ghepLo(dung(b),{...thamDinhLo(JSON.stringify({...AI,anToan:'Hỏi y tá trước',buocDau:{ma:'b',viec:'Trông lớp giúp chị hàng xóm trọn một buổi chiều',vi:'v',dat:'Sáu em ngồi hết',bac:'Dưới ba em',gio:3}}),N,'z')},N));
   const [s,d]=xem(b);assert.deepEqual(d.mo.filter(l=>l.nguon==='khung').map(l=>l.id),['l-ban-nho']);
-  assert.match(s.dk.get('k-muon').do,/chị hàng xóm/);assert.ok(d.lo.find(l=>l.nguon==='ai').can.includes('k-muon'));
+  const u=ungVien(s,{...d,theo:null})[0];assert.match(u.viec,/chị hàng xóm/);assert.equal(u.dat,'Sáu em ngồi hết');assert.match(u.anToan,/y tá/);assert.ok(ungVien(s,{...d,theo:null}).every(x=>/y tá/.test(x.anToan)),'lời an toàn đi cùng mọi bước');assert.ok(d.lo.find(l=>l.nguon==='ai').can.includes('k-muon'));
+});
+test('điều chỉ tìm ra được thì không bảo người ta xây; hai lần tìm không thấy thì đổi người hoặc đổi thứ làm',()=>{
+  let b=thu(moi('nguoi-dung'),'k-can',{kieu:'do',kq:'khong',muc:3});let [s,d]=xem(b);
+  assert.match(ungVien(s,d).find(u=>u.dk==='k-can').viec,/nhóm người khác/);
+  b=thu(b,'k-can',{kieu:'do',kq:'khong',muc:3});[s,d]=xem(b);const p=phanDinh(s,d,'k-can');assert.equal(p.tang,'con-duong');assert.match(p.vi,/Đổi nhóm người/);
+});
+test('làm một phần không thắp sáng; mức 3 phải kể ai đã trả lời; ý muốn và nhịp phải còn đúng sau hai tuần',()=>{
+  let b=thu(moi(),'k-loi',{kieu:'do',lam:'mot-phan',kq:'dat',muc:4});assert.equal(xem(b)[1].dk.get('k-loi').tt,'dau');
+  assert.throws(()=>thu(moi(),'k-loi',{muc:3,loi:' '}),/ai hay điều gì/);
+  b=thu(moi(),'k-muon',{kieu:'cham',muc:3});assert.equal(xem(b)[1].dk.get('k-muon').tt,'dau');
+  b=thu(b,'k-muon',{kieu:'cham',muc:3,ngay:themNgay(N,15)});assert.equal(xem(b)[1].dk.get('k-muon').tt,'vung');
+});
+test('vừa hẹn mà chưa làm thì không đưa lại y nguyên bước ấy; cảm giác không thành mốc',()=>{
+  let b=moi(),[s,d]=xem(b);const u=buocKe(s,d);b=thu(b,u.dk,{kieu:u.kieu,lam:'chua'});[s,d]=xem(b);assert.notEqual(buocKe(s,d).dk,u.dk);
+  b=thu(moi(),'k-loi',{kieu:'do',kq:'khong',muc:0});[s,d]=xem(b);assert.equal(phanDinh(s,d,'k-loi').tang,'chua-do');
+});
+test('bỏ một điều kiện đang có bước mở: bước được hủy có ghi, khôi phục được; vốn khai ra mở đúng đường',()=>{
+  let b=ghi(moi(),{loai:'mo-thu',ngay:N,id:'q',dk:'k-loi',viec:'x',dat:'a',bac:'b',han:N},{loai:'bo-dk',ngay:N,id:'k-loi'});
+  let [s,d]=xem(b);assert.equal(d.dang.length,0);assert.equal(s.huy.length,1);b=ghi(b,{loai:'lai-dk',ngay:N,id:'k-loi'});assert.ok(xem(b)[1].dk.has('k-loi'));
+  assert.ok(xepPhep({phan:'cong-dong',gio:8},[{text:'dạy bơi sáu năm'}]).includes('bac-cau'));
 });

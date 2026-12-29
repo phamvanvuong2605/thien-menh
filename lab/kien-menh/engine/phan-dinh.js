@@ -2,10 +2,11 @@
 //   thực hành → phương pháp → điều kiện → con đường → khát vọng
 // Luật gốc: không kết tội tầng trên khi tầng dưới chưa được minh oan. Người ta hay
 // bỏ khát vọng vì một phương pháp dở, và hay đổi phương pháp khi thật ra chưa làm.
+import {idMuon} from './ban.js';
 export const TANG={
   'thuc-hanh':{ten:'Thực hành',hanh:'Sửa cách làm cho làm được, chưa vội đổi phương pháp.'},
   'phuong-phap':{ten:'Phương pháp',hanh:'Giữ nguyên điều đang nhắm tới, đổi cách khác hẳn về bản chất.'},
-  'dieu-kien':{ten:'Điều kiện',hanh:'Thôi húc thẳng vào nó. Mượn, thay, hoặc đi vòng.'},
+  'dieu-kien':{ten:'Điều kiện',hanh:'Đừng cố tự gánh nữa. Mượn, thay, hoặc đi vòng.'},
   'con-duong':{ten:'Con đường',hanh:'Gác đường này, giữ khát vọng, chọn đường không cần điều kiện ấy.'},
   'khat-vong':{ten:'Khát vọng',hanh:'Dừng dồn sức. Hỏi lại điều mình thật sự tìm.'},
   'tiep-tuc':{ten:'Cứ đi tiếp',hanh:'Đang tiến, hoặc còn sớm. Đừng đổi gì, chỉ giữ thước đo.'},
@@ -59,23 +60,33 @@ export function phanDinh(s,b,dkId){
   const thu=[...s.thu.values()].filter(t=>t.dk===dkId&&t.dong);
   if(!thu.length)return null;
   const cuoi=thu.at(-1),kd=cuoi.dong;
-  const kq=(tang,vi,them={})=>({tang,vi,...TANG[tang],dk:dkId,thu:cuoi.id,...them});
+  const gac=[...s.lo.values()].filter(l=>l.gac&&l.can.includes(dkId)).length;
+  // Chỉ nói "đã xét" khi sổ có bằng chứng là đã xét. Còn lại nói thẳng là chưa.
+  const daXet={'thuc-hanh':thu.some(t=>t.dong.lam==='du')&&'đã có lần làm đủ','phuong-phap':(d.tuHong>=2?`đã hỏng ${d.tuHong} cách`:d.cachDuoc?'đã có cách chạy được':false),
+    'dieu-kien':d.muonHong&&'đã tìm chỗ mượn, chưa được','con-duong':gac>0&&`đã gác ${gac} đường`,'khat-vong':b.dk.get(idMuon(s))?.muc>0&&'đã nếm, vẫn muốn'};
+  const kq=(tang,vi,them={})=>({tang,vi,...TANG[tang],dk:dkId,thu:cuoi.id,daXet,...them});
   if(xet?.kq==='het'&&xet.ngay>=cuoi.mo)return kq('khat-vong','Bạn đã ghi rằng không còn muốn điều này sau khi chạm vào nó.');
-  if(d.the==='muon'&&kd.kq==='khong'&&kd.lam==='du')return kq('khat-vong','Bạn đã nếm phần nhọc nhằn của nó và không muốn thêm. Có khi thứ bạn tìm là điều cốt lõi phía sau, trong một hình khác.');
+  if(kd.muc===0&&kd.kq==='khong'&&kd.lam==='du')return kq('chua-do','Đây mới là cảm giác về hôm ấy, chưa phải một mốc. Lần tới đếm một thứ, dù thô, để có cái mà so.');
+  if(d.the==='muon'&&kd.kq==='khong'&&kd.lam==='du'&&thu.filter(t=>t.dong.lam==='du'&&t.dong.kq==='khong'&&t.dong.muc>0).length<2)return kq('chua-do','Một buổi không vui chưa nói được gì nhiều: có thể vì hôm ấy mệt, vì chưa quen. Nếm lại một buổi khác ngày, rồi hãy kết luận.');
+  if(d.the==='muon'&&kd.kq==='khong'&&kd.lam==='du')return kq('khat-vong','Hai buổi nếm thật, bạn đều không muốn thêm. Có khi thứ bạn tìm là điều cốt lõi phía sau, trong một hình khác.');
   if(d.tt==='thua')return kq('tiep-tuc','Điều kiện này hóa ra không cần. Bỏ nó khỏi đường đi, sức dồn cho điều kiện khác.');
   if(d.nghiThua&&cuoi.loai==='hoi')return kq('chua-do','Có người nói bỏ được điều kiện này. Một lời chưa đủ để bỏ, nhưng đủ để hỏi thêm một người trước khi đổ sức vào nó.');
   if(kd.lam!=='du'&&kd.kq!=='dat'){
     // Đếm các lần CHƯA LÀM ĐỦ liên tiếp gần nhất: đó là tín hiệu về chỗ đứng, không về phương pháp.
-    let lien=0;for(const t of [...thu].reverse()){if(t.dong.lam==='du'||t.dong.kq==='dat')break;lien++;}
+    let lien=0;for(const t of [...thu].reverse()){if(t.dong.canTro==='bien-co')continue;if(t.dong.lam==='du'||t.dong.kq==='dat')break;lien++;}
     const cat={'khong-co-cho':'Đời thật chưa có chỗ cho nó. Thu nhỏ còn một phần ba, hoặc gắn vào việc đang làm sẵn mỗi ngày.',
       'qua-lon':'Bước đang quá lớn. Cắt tới mức làm xong được trong một lần ngồi.','chua-biet-bat-dau':'Thiếu động tác đầu tiên. Viết đúng một động tác làm trong mười phút.',
       'khong-muon':'Có thể bước này không hợp, hoặc điều này không còn là của bạn. Thử một buổi chạm thật rồi hãy quyết.','bien-co':'Có chuyện chen ngang. Không tính lần này, hẹn lại nguyên như cũ.'}[kd.canTro];
     if(kd.canTro==='bien-co')return kq('thuc-hanh',cat,{lien:0});
-    if(lien>=3||(lien>=2&&kd.canTro==='khong-muon'))return kq('khat-vong',`Đã ${lien} lần hẹn mà không làm đủ. Điều đó chưa nói gì về năng lực. Nó hỏi rằng: việc này còn là của bạn không, hay chỉ còn là điều nên muốn?`,{lien,nhe:true});
-    return kq('thuc-hanh',cat??'Bước này chưa được làm đủ, nên phương pháp chưa bị kết tội.',{lien});
+    if(thu.filter(t=>t.dong.canTro==='khong-muon').length>=2)return kq('khat-vong','Hai lần tới lúc làm đều không muốn. Điều đó chưa nói gì về năng lực. Nó hỏi rằng: việc này còn là của bạn không, hay chỉ còn là điều nên muốn?',{lien,nhe:true});
+    if(lien>=3)return kq('thuc-hanh',`Đã ${lien} lần hẹn mà chưa làm đủ. Đừng hẹn lại nguyên như cũ lần nữa: đổi hẳn sang một bước khác nhỏ hơn, hợp với đời sống lúc này.`,{lien,doi:true});
+    return kq('thuc-hanh',cat??'Bước này chưa được làm đủ, nên chưa thể nói cách này dở.',{lien});
   }
-  if(kd.kq==='dat')return kq('tiep-tuc',kd.muc>=3?'Thực tại đã đáp lại. Ngọn đèn này sáng.':kd.muc===0?'Bạn thấy ổn, và điều đó đáng quý, nhưng cảm giác chưa thắp được đèn. Lần tới tìm một thước ngoài mình.':'Đúng hướng. Bước sau đưa nó ra trước người khác hoặc tình huống thật.');
+  if(kd.kq==='dat'&&cuoi.loai==='hoi')return kq('tiep-tuc','Người đi trước nói điều này là cần. Giờ đáng để bỏ công vào nó.');
+  if(kd.kq==='dat')return kq('tiep-tuc',d.tt==='vung'?'Thực tại đã đáp lại. Ngọn đèn này sáng.':kd.muc>=3?'Tốt. Điều này là chuyện của thời gian, nên đèn chỉ sáng hẳn khi hai tuần nữa nó vẫn đúng.':kd.muc===0?'Bạn thấy ổn, và điều đó đáng quý, nhưng cảm giác chưa thắp được đèn. Lần tới tìm một thước ngoài mình.':'Đúng hướng. Bước sau đưa nó ra trước người khác hoặc tình huống thật.');
   if(kd.kq==='lung-chung')return kq('chua-do','Kết quả lưng chừng không được tính là được, cũng không tính là hỏng. Cần một phép thử khác rõ hơn.');
+  if(d.tim)return d.timHong>=2?kq('con-duong',`Đã ${d.timHong} lần đi tìm thật mà không thấy. Điều này chỉ tìm ra chứ không xây được, nên đừng gắng thêm theo lối cũ. Đổi nhóm người, hoặc đổi chính thứ bạn định làm.`,{tim:true,khac:[]})
+    :kq('phuong-phap','Ở nơi bạn vừa tìm, điều này chưa có. Một lần chưa đủ để kết luận: tìm ở một nhóm người khác, hỏi về việc họ đã làm chứ không hỏi ý kiến.',{moc:true,tim:true});
   if(cuoi.loai==='do')return kq('phuong-phap',['con-nguoi','moi-truong','nguon-luc','tin-nhiem'].includes(d.loai)
     ?'Ở nơi bạn vừa tìm, điều này chưa có. Biết sớm là tin tốt. Giờ chọn một cách để có nó: tìm chỗ khác, người khác, hoặc gây dựng dần.'
     :'Mốc cho thấy điều này còn thiếu. Đây là tin tốt: từ nay có cái để so. Giờ chọn một cách xây và thử.',{moc:true});
