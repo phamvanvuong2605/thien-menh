@@ -1,5 +1,7 @@
 # Phép thử người thật
 
+**TẠM HOÃN theo lệnh của người sáng lập (Thế và Cơ II).** Không mời ai. Đề cương, phương pháp và ngưỡng giữ nguyên. Lượt tự thử của người sáng lập (không ghi nhận phát hiện mới hay thay đổi kế hoạch, thấy rườm rà như điền khảo sát) không thuộc mẫu nghiên cứu.
+
 **Trạng thái: chủ dự án đã duyệt bảng ngưỡng ngày 29/12/2026 (giờ UTC), khi chưa mời ai.** Từ đây không sửa ngưỡng. Phần còn lại của đề cương khóa khi phát mã đầu tiên; sau đó chỉ thêm vào mục "Sai khác".
 
 **Một câu.** 32 người, mỗi người kể một chuyện thật sắp ngã ngũ, để biết: có bao nhiêu người thật sự có một điều *chưa nghĩ tới*, đủ để họ làm khác đi?
