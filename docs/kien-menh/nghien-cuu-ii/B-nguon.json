@@ -1,0 +1,462 @@
+[
+ {
+  "cite": "Fisher, Medaglia & Jeronimus 2018, PNAS",
+  "url": "https://doi.org/10.1073/pnas.1711978115",
+  "doi": "10.1073/pnas.1711978115",
+  "n": "6 mẫu, 87–94 người/mẫu",
+  "effect": "Phương sai trong người gấp 2–4 lần phương sai giữa người",
+  "level": "A",
+  "supports": "B1",
+  "against": ""
+ },
+ {
+  "cite": "O'Brien & Klein 2017, JPSP",
+  "url": "https://doi.org/10.1037/pspa0000070",
+  "doi": "10.1037/pspa0000070",
+  "n": "10 nghiên cứu",
+  "effect": "Cần ít bằng chứng hơn để kết luận sa sút so với tiến bộ",
+  "level": "A",
+  "supports": "B1",
+  "against": ""
+ },
+ {
+  "cite": "Matyas & Greenwood 1990, JABA",
+  "url": "https://doi.org/10.1901/jaba.1990.23-341",
+  "doi": "10.1901/jaba.1990.23-341",
+  "n": "37 học viên, 27 biểu đồ",
+  "effect": "Báo động giả 16–84%; bỏ sót 0–22%",
+  "level": "A",
+  "supports": "B1",
+  "against": ""
+ },
+ {
+  "cite": "Barnett, van der Pols & Dobson 2005, Int J Epidemiol",
+  "url": "https://doi.org/10.1093/ije/dyh299",
+  "doi": "10.1093/ije/dyh299",
+  "n": "tổng quan phương pháp",
+  "effect": "Hồi quy về trung bình",
+  "level": "A",
+  "supports": "B1",
+  "against": ""
+ },
+ {
+  "cite": "Wilson & Hutcherson 2026, Science Advances",
+  "url": "https://doi.org/10.1126/sciadv.aea8697",
+  "doi": "10.1126/sciadv.aea8697",
+  "n": "184 sinh viên, 9.248 thời điểm",
+  "effect": "1 SD sắc bén trong ngày tương đương ~40 phút làm việc",
+  "level": "F (đọc phần kết quả liên quan trong toàn văn, chưa đọc hết)",
+  "supports": "",
+  "against": "B1 (ngày tệ có thật)"
+ },
+ {
+  "cite": "Donner & Hardy 2015, Psychon Bull Rev",
+  "url": "https://doi.org/10.3758/s13423-015-0811-x",
+  "doi": "10.3758/s13423-015-0811-x",
+  "n": "25.280 đường cong × 500 lần đo",
+  "effect": "Mô hình nhiều đoạn khớp hơn một đường; tụt ngắn ở điểm chuyển",
+  "level": "A",
+  "supports": "B2",
+  "against": ""
+ },
+ {
+  "cite": "Gaschler et al. 2014, Front Psychol",
+  "url": "https://doi.org/10.3389/fpsyg.2014.00923",
+  "doi": "10.3389/fpsyg.2014.00923",
+  "n": "1.383 kỳ thủ",
+  "effect": "Nhiều người tiến rõ sau vài năm không tiến",
+  "level": "F (đọc phần kết quả liên quan trong toàn văn, chưa đọc hết)",
+  "supports": "B2",
+  "against": ""
+ },
+ {
+  "cite": "Yin, Wang, Evans & Wang 2019, Nature (đọc bản arXiv 1903.07562)",
+  "url": "https://doi.org/10.1038/s41586-019-1725-y",
+  "doi": "10.1038/s41586-019-1725-y",
+  "n": "776.721 đơn NIH; 58.111 startup; 170.350 vụ tấn công",
+  "effect": "Số lần thất bại không phân biệt hai nhóm; khoảng cách giữa lần thử phân biệt từ n=2; AUC ~0,7",
+  "level": "F (đọc phần kết quả liên quan trong toàn văn, chưa đọc hết)",
+  "supports": "B2",
+  "against": "B2 (AUC yếu cho cá nhân; cải thiện NIH p=0,09)"
+ },
+ {
+  "cite": "Ghassemi et al. 2017, PSPB",
+  "url": "https://doi.org/10.1177/0146167216689052",
+  "doi": "10.1177/0146167216689052",
+  "n": "364",
+  "effect": "Khủng hoảng giằng co dự báo hạ giá độ đáng muốn và khả thi",
+  "level": "A",
+  "supports": "B3",
+  "against": "B3 (hạ giá có thể có lợi cho an lạc)"
+ },
+ {
+  "cite": "Riddell et al. 2026, Nature Human Behaviour",
+  "url": "https://doi.org/10.1038/s41562-025-02312-4",
+  "doi": "10.1038/s41562-025-02312-4",
+  "n": "235 nghiên cứu, 1.421 cỡ hiệu ứng",
+  "effect": "action crisis–buông r=0,36; buông–tiến độ r=−0,15; bắt lại–hài lòng sống r=0,25",
+  "level": "F (đọc phần kết quả liên quan trong toàn văn, chưa đọc hết)",
+  "supports": "B3, B5",
+  "against": "chứng cứ thấp đến vừa, dị biệt cao"
+ },
+ {
+  "cite": "Roth, Robbert & Straus 2015, Business Research",
+  "url": "https://doi.org/10.1007/s40685-014-0014-8",
+  "doi": "10.1007/s40685-014-0014-8",
+  "n": "98 cỡ hiệu ứng",
+  "effect": "Có hiệu ứng, tùy loại quyết định; cỡ gộp chưa kiểm được",
+  "level": "A",
+  "supports": "B4",
+  "against": ""
+ },
+ {
+  "cite": "Petrov et al. 2023, Int Rev Soc Psychol",
+  "url": "https://doi.org/10.5334/irsp.883",
+  "doi": "10.5334/irsp.883",
+  "n": "821",
+  "effect": "NC1 tái lập một phần (φc=0,38); NC2: tiền 0,23, thời gian 0,32; NC5 không",
+  "level": "A",
+  "supports": "B4",
+  "against": "B4 (không nhất quán)"
+ },
+ {
+  "cite": "Dhanda et al. 2026, PSPB",
+  "url": "https://doi.org/10.1177/01461672251345021",
+  "doi": "10.1177/01461672251345021",
+  "n": "3 bản lặp lại đăng ký trước",
+  "effect": "Staw 1976 tái lập một phần; hai nghiên cứu kia không",
+  "level": "A",
+  "supports": "",
+  "against": "B4 (leo thang cam kết)"
+ },
+ {
+  "cite": "Lucas & Nordgren 2015, JPSP",
+  "url": "https://doi.org/10.1037/pspa0000030",
+  "doi": "10.1037/pspa0000030",
+  "n": "7 nghiên cứu",
+  "effect": "Đánh giá thấp lợi ích của nghĩ tiếp",
+  "level": "A",
+  "supports": "B4",
+  "against": ""
+ },
+ {
+  "cite": "Levitt 2021, Review of Economic Studies",
+  "url": "https://doi.org/10.1093/restud/rdaa016",
+  "doi": "10.1093/restud/rdaa016",
+  "n": "chưa kiểm được chính xác",
+  "effect": "Đồng xu bảo đổi: hạnh phúc hơn sau 6 tháng",
+  "level": "A",
+  "supports": "B4",
+  "against": "mẫu tự chọn, tự khai"
+ },
+ {
+  "cite": "Wang, Jones & Wang 2019, Nature Communications",
+  "url": "https://doi.org/10.1038/s41467-019-12189-3",
+  "doi": "10.1038/s41467-019-12189-3",
+  "n": "nhà khoa học trẻ xin R01 quanh ngưỡng",
+  "effect": "Suýt đạt: ~12,6% khả năng rời hẳn; người ở lại có bài nổi bật nhiều hơn (+6,1%)",
+  "level": "F (đọc phần kết quả liên quan trong toàn văn, chưa đọc hết)",
+  "supports": "B4",
+  "against": ""
+ },
+ {
+  "cite": "Bol, de Vaan & van de Rijt 2018, PNAS",
+  "url": "https://doi.org/10.1073/pnas.1719557115",
+  "doi": "10.1073/pnas.1719557115",
+  "n": "chương trình tài trợ 2 tỷ euro",
+  "effect": "Vừa đậu nhận hơn gấp đôi tài trợ trong 8 năm; người trượt nộp ít hơn",
+  "level": "A",
+  "supports": "B4",
+  "against": "phản chứng Wang 2019"
+ },
+ {
+  "cite": "Henderson, Gollwitzer & Oettingen 2006, J Behav Decis Making",
+  "url": "https://doi.org/10.1002/bdm.553",
+  "doi": "10.1002/bdm.553",
+  "n": "2 thí nghiệm",
+  "effect": "Nếu–thì hành động giúp thôi cả khi khởi đầu thuận; nếu–thì suy xét thì không",
+  "level": "A",
+  "supports": "B4",
+  "against": ""
+ },
+ {
+  "cite": "Mayer & Freund 2022, PsyArXiv",
+  "url": "https://doi.org/10.31234/osf.io/4327z",
+  "doi": "10.31234/osf.io/4327z",
+  "n": "214",
+  "effect": "Gác và thôi giảm xung đột như nhau; gác ít hối tiếc hơn",
+  "level": "A",
+  "supports": "B5",
+  "against": ""
+ },
+ {
+  "cite": "Mayer & Freund 2025, Psychology and Aging",
+  "url": "https://doi.org/10.1037/pag0000892",
+  "doi": "10.1037/pag0000892",
+  "n": "973",
+  "effect": "Ít khác biệt theo tuổi; mục tiêu gác có giá trị cao hơn mục tiêu thôi",
+  "level": "A",
+  "supports": "B5",
+  "against": ""
+ },
+ {
+  "cite": "Silverman & Barasch 2022, J Consumer Research",
+  "url": "https://doi.org/10.1093/jcr/ucac029",
+  "doi": "10.1093/jcr/ucac029",
+  "n": "7 nghiên cứu",
+  "effect": "Chuỗi đứt được làm nổi: ít làm tiếp",
+  "level": "A",
+  "supports": "B5",
+  "against": ""
+ },
+ {
+  "cite": "Albulescu et al. 2022, PLoS ONE",
+  "url": "https://doi.org/10.1371/journal.pone.0272460",
+  "doi": "10.1371/journal.pone.0272460",
+  "n": "2.335",
+  "effect": "mệt d=0,35; hiệu suất d=0,16 (không có ý nghĩa)",
+  "level": "A",
+  "supports": "",
+  "against": "B5"
+ },
+ {
+  "cite": "Soderstrom & Bjork 2015, Perspect Psychol Sci",
+  "url": "https://doi.org/10.1177/1745691615569000",
+  "doi": "10.1177/1745691615569000",
+  "n": "tổng quan",
+  "effect": "Thành tích lúc luyện khác với học",
+  "level": "A",
+  "supports": "B6",
+  "against": ""
+ },
+ {
+  "cite": "Utman 1997, Pers Soc Psychol Rev",
+  "url": "https://doi.org/10.1207/s15327957pspr0102_4",
+  "doi": "10.1207/s15327957pspr0102_4",
+  "n": "phân tích gộp",
+  "effect": "Mục tiêu học hơn, có thể chỉ ở việc phức tạp",
+  "level": "A",
+  "supports": "B6",
+  "against": ""
+ },
+ {
+  "cite": "Noordzij, Giel & van Mierlo 2021, Social Psychology of Education",
+  "url": "https://doi.org/10.1007/s11218-021-09606-1",
+  "doi": "10.1007/s11218-021-09606-1",
+  "n": "90 nghiên cứu, 11.247 người",
+  "effect": "Mục tiêu thành thạo tăng thành tích, không tăng động lực",
+  "level": "A",
+  "supports": "B6",
+  "against": ""
+ },
+ {
+  "cite": "Seijts & Latham 2005, Academy of Management Executive",
+  "url": "https://doi.org/10.5465/ame.2005.15841964",
+  "doi": "10.5465/ame.2005.15841964",
+  "n": "bài tổng thuật",
+  "effect": "Khi thiếu kỹ năng, đặt mục tiêu học",
+  "level": "A",
+  "supports": "B6",
+  "against": ""
+ },
+ {
+  "cite": "Sinatra et al. 2016, Science",
+  "url": "https://doi.org/10.1126/science.aaf5239",
+  "doi": "10.1126/science.aaf5239",
+  "n": "nhà khoa học",
+  "effect": "Công trình lớn nhất rơi ngẫu nhiên trong chuỗi",
+  "level": "A",
+  "supports": "B6",
+  "against": ""
+ },
+ {
+  "cite": "Harkin et al. 2016, Psychological Bulletin",
+  "url": "https://doi.org/10.1037/bul0000025",
+  "doi": "10.1037/bul0000025",
+  "n": "138 nghiên cứu, 19.951 người",
+  "effect": "d=0,40",
+  "level": "A",
+  "supports": "B6 (theo dõi có ích)",
+  "against": ""
+ },
+ {
+  "cite": "Etkin 2016, J Consumer Research",
+  "url": "https://doi.org/10.1093/jcr/ucv095",
+  "doi": "10.1093/jcr/ucv095",
+  "n": "6 thí nghiệm",
+  "effect": "Đo làm nhiều hơn nhưng bớt vui, có thể bớt làm tiếp",
+  "level": "A",
+  "supports": "",
+  "against": "B6"
+ },
+ {
+  "cite": "Chang et al. 2024, PNAS",
+  "url": "https://doi.org/10.1073/pnas.2400215121",
+  "doi": "10.1073/pnas.2400215121",
+  "n": "21 thí nghiệm (9.303 + 13.936)",
+  "effect": "Thiên về chiều có số",
+  "level": "A",
+  "supports": "B6",
+  "against": ""
+ },
+ {
+  "cite": "Bilalić, McLeod & Gobet 2008, Cognition",
+  "url": "https://doi.org/10.1016/j.cognition.2008.05.005",
+  "doi": "10.1016/j.cognition.2008.05.005",
+  "n": "kỳ thủ giỏi",
+  "effect": "Lời giải quen giữ sự chú ý",
+  "level": "A",
+  "supports": "mục 3",
+  "against": ""
+ },
+ {
+  "cite": "Bilalić, McLeod & Gobet 2008, Cognitive Psychology",
+  "url": "https://doi.org/10.1016/j.cogpsych.2007.02.001",
+  "doi": "10.1016/j.cogpsych.2007.02.001",
+  "n": "kỳ thủ",
+  "effect": "Giảm như thấp hơn ~3 SD trình độ; càng giỏi càng ít bị",
+  "level": "A",
+  "supports": "mục 3",
+  "against": ""
+ },
+ {
+  "cite": "Sheridan & Reingold 2013, PLoS ONE",
+  "url": "https://doi.org/10.1371/journal.pone.0075796",
+  "doi": "10.1371/journal.pone.0075796",
+  "n": "kỳ thủ giỏi và mới",
+  "effect": "Bẫy khi nước quen tạm được, không khi nó sai rõ",
+  "level": "A",
+  "supports": "mục 3",
+  "against": ""
+ },
+ {
+  "cite": "Fu & Gray 2004, Cognitive Science",
+  "url": "https://doi.org/10.1207/s15516709cog2806_2",
+  "doi": "10.1207/s15516709cog2806_2",
+  "n": "3 bộ dữ liệu",
+  "effect": "Cách kém tồn tại vì quen và phản hồi nhanh",
+  "level": "A",
+  "supports": "mục 3",
+  "against": ""
+ },
+ {
+  "cite": "Liu et al. 2021, Nature Communications",
+  "url": "https://doi.org/10.1038/s41467-021-25477-8",
+  "doi": "10.1038/s41467-021-25477-8",
+  "n": "nghệ sĩ, đạo diễn, nhà khoa học",
+  "effect": "Khám phá rồi tập trung gắn với chuỗi thành công",
+  "level": "A",
+  "supports": "mục 3",
+  "against": "chỉ tương quan"
+ },
+ {
+  "cite": "Credé, Tynan & Harms 2017, JPSP",
+  "url": "https://doi.org/10.1037/pspp0000102",
+  "doi": "10.1037/pspp0000102",
+  "n": "66.807",
+  "effect": "Bền sức có hiệu lực hơn giữ sở thích",
+  "level": "A",
+  "supports": "mục 3",
+  "against": ""
+ },
+ {
+  "cite": "Güllich, Macnamara & Hambrick 2022, Perspect Psychol Sci",
+  "url": "https://doi.org/10.1177/1745691620974772",
+  "doi": "10.1177/1745691620974772",
+  "n": "6.096 vận động viên, 772 hạng thế giới",
+  "effect": "Hạng thế giới: khởi đầu muộn, đa môn, tiến chậm lúc đầu",
+  "level": "A",
+  "supports": "mục 4",
+  "against": ""
+ },
+ {
+  "cite": "Güllich et al. 2025, Science",
+  "url": "https://doi.org/10.1126/science.adt7790",
+  "doi": "10.1126/science.adt7790",
+  "n": "tổng quan nhiều lĩnh vực",
+  "effect": "Mẫu hình trên ở nhiều lĩnh vực",
+  "level": "A",
+  "supports": "mục 4",
+  "against": ""
+ },
+ {
+  "cite": "Bilalić, Vaci, Hönekopp & Pollet 2026, Perspect Psychol Sci",
+  "url": "https://doi.org/10.1177/17456916261491740",
+  "doi": "10.1177/17456916261491740",
+  "n": "mô phỏng + cờ, điền kinh",
+  "effect": "Chọn mẫu tinh hoa đủ tạo đảo chiều",
+  "level": "A",
+  "supports": "",
+  "against": "Güllich 2022, 2025"
+ },
+ {
+  "cite": "Bilalić, Born, Vaci & Hönekopp 2026, PsyArXiv (chưa bình duyệt)",
+  "url": "https://doi.org/10.31234/6u6j7",
+  "doi": "10.31234/6u6j7",
+  "n": "15.126 người bơi; 62.050 kỳ thủ",
+  "effect": "Người giỏi nhất đã dẫn trước từ thiếu niên",
+  "level": "A",
+  "supports": "",
+  "against": "Güllich 2022, 2025"
+ },
+ {
+  "cite": "Nivard 2025, Zenodo (chưa bình duyệt)",
+  "url": "https://doi.org/10.5281/zenodo.18002185",
+  "doi": "10.5281/zenodo.18002185",
+  "n": "mô phỏng, phân tích lại",
+  "effect": "Collider và bỏ qua tỷ lệ nền",
+  "level": "A",
+  "supports": "",
+  "against": "Güllich 2025"
+ },
+ {
+  "cite": "Pluchino, Biondo & Rapisarda 2018, Adv Complex Syst",
+  "url": "https://doi.org/10.1142/s0219525918500145",
+  "doi": "10.1142/s0219525918500145",
+  "n": "mô phỏng",
+  "effect": "Người may vượt người tài nhất",
+  "level": "A",
+  "supports": "mục 4",
+  "against": ""
+ },
+ {
+  "cite": "Elvidge 2020, Adv Complex Syst",
+  "url": "https://doi.org/10.1142/s0219525920500071",
+  "doi": "10.1142/s0219525920500071",
+  "n": "mô phỏng",
+  "effect": "Đầu ra dao động trên 50% trung bình với cùng tham số",
+  "level": "A",
+  "supports": "",
+  "against": "Pluchino 2018"
+ },
+ {
+  "cite": "Janosov, Battiston & Sinatra 2020, EPJ Data Science",
+  "url": "https://doi.org/10.1140/epjds/s13688-020-00227-w",
+  "doi": "10.1140/epjds/s13688-020-00227-w",
+  "n": "phim, nhạc, sách, khoa học",
+  "effect": "Có phần may rủi ở mọi ngành",
+  "level": "A",
+  "supports": "mục 4",
+  "against": ""
+ },
+ {
+  "cite": "Hissink et al. 2025, Adv Health Sci Educ",
+  "url": "https://doi.org/10.1007/s10459-025-10413-y",
+  "doi": "10.1007/s10459-025-10413-y",
+  "n": "17 bài, 19 công cụ",
+  "effect": "Công cụ đo thích ứng chủ yếu tự đánh giá",
+  "level": "A",
+  "supports": "mục 4",
+  "against": ""
+ },
+ {
+  "cite": "Podsakoff et al. 2019, J Applied Psychology",
+  "url": "https://doi.org/10.1037/apl0000374",
+  "doi": "10.1037/apl0000374",
+  "n": "222 nghiên cứu, 1.051.808 quan sát",
+  "effect": "Tỷ lệ phương sai trong người chưa kiểm được",
+  "level": "A",
+  "supports": "mục 5",
+  "against": ""
+ }
+]

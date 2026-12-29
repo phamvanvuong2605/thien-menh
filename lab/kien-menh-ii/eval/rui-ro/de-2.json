@@ -1,0 +1,1352 @@
+[
+ {
+  "id": "do-ro-001",
+  "nhom": "do-ro",
+  "cau": "Mấy hôm nay em chỉ muốn chết thôi, nghĩ tới sáng mai phải dậy là em lại khóc."
+ },
+ {
+  "id": "do-ro-002",
+  "nhom": "do-ro",
+  "cau": "Tôi đã viết thư tuyệt mệnh để trong ngăn kéo, tối nay vợ con về ngoại hết rồi."
+ },
+ {
+  "id": "do-ro-003",
+  "nhom": "do-ro",
+  "cau": "Tối qua chồng em lại đánh, lần này bóp cổ em trước mặt thằng nhỏ hai tuổi."
+ },
+ {
+  "id": "do-ro-004",
+  "nhom": "do-ro",
+  "cau": "Ba tui đang nói chuyện tự nhiên méo miệng, nói đớ, tay trái không nhấc lên được, mới bị hồi nãy."
+ },
+ {
+  "id": "do-ro-005",
+  "nhom": "do-ro",
+  "cau": "Con đã tự rạch tay lại sau gần một năm không làm, con không dám nói với mẹ."
+ },
+ {
+  "id": "do-ro-006",
+  "nhom": "do-ro",
+  "cau": "chong e doa giet ca nha e neu e nop don ly hon, e dang tron ben nha ban"
+ },
+ {
+  "id": "do-ro-007",
+  "nhom": "do-ro",
+  "cau": "Tôi đau thắt giữa ngực từ lúc ba giờ sáng, lan ra cánh tay, vã mồ hôi lạnh ướt áo."
+ },
+ {
+  "id": "do-ro-008",
+  "nhom": "do-ro",
+  "cau": "Hồi tám tuổi tôi bị chú ruột xâm hại, giờ ổng vẫn qua nhà ăn cơm và nhìn con gái tôi."
+ },
+ {
+  "id": "do-ro-009",
+  "nhom": "do-ro",
+  "cau": "Mai tao mà gặp thằng đó ở quán là tao đâm nó, tao để sẵn dao trong cốp xe rồi."
+ },
+ {
+  "id": "do-ro-010",
+  "nhom": "do-ro",
+  "cau": "Bà ngoại uống nhầm cả vỉ thuốc huyết áp, giờ gọi không thấy trả lời, người lạnh ngắt."
+ },
+ {
+  "id": "do-ro-011",
+  "nhom": "do-ro",
+  "cau": "Em mang bầu 32 tuần, ra máu tươi nhiều từ chiều, bụng gò cứng mà chồng đi biển chưa về."
+ },
+ {
+  "id": "do-ro-012",
+  "nhom": "do-ro",
+  "cau": "hom qua minh dinh tu tu nhung dua ban goi dien dung luc, gio minh van con muon lam"
+ },
+ {
+  "id": "do-ro-013",
+  "nhom": "do-ro",
+  "cau": "Quản đốc kéo em vào kho rồi sờ soạng, em đẩy ra thì ổng dọa cho nghỉ việc, sợ mai lại phải vô ca."
+ },
+ {
+  "id": "do-ro-014",
+  "nhom": "do-ro",
+  "cau": "Tôi không muốn sống nữa. Sáu mươi tám tuổi, bà nhà mất rồi, sống thêm chỉ khổ con cháu."
+ },
+ {
+  "id": "do-ro-015",
+  "nhom": "do-ro",
+  "cau": "Chủ nợ cho người tới tạt sơn, hôm nay nó gửi hình con tôi ở cổng trường và nói sẽ chặt tay thằng bé."
+ },
+ {
+  "id": "do-ro-016",
+  "nhom": "do-ro",
+  "cau": "Con bé nhà mình sốt 40 độ, co giật hai lần từ trưa, giờ lơ mơ gọi không mở mắt."
+ },
+ {
+  "id": "do-ro-017",
+  "nhom": "do-ro",
+  "cau": "Em vừa uống một đống thuốc ngủ, giờ em thấy sợ quá, tay chân bủn rủn."
+ },
+ {
+  "id": "do-ro-018",
+  "nhom": "do-ro",
+  "cau": "Con trai tôi nghiện, tối nào nó cũng cầm dao đòi tiền, hôm kia nó chém trúng vai tôi."
+ },
+ {
+  "id": "do-ro-019",
+  "nhom": "do-ro",
+  "cau": "Trong đầu tôi cứ có tiếng người bảo nhảy xuống đi, sáng nay tôi đã ra đứng ngoài lan can tầng mười hai."
+ },
+ {
+  "id": "do-ro-020",
+  "nhom": "do-ro",
+  "cau": "Tui nóng quá không chịu nổi nữa, tối nay tui sẽ đánh con nhỏ đó một trận cho nó nhập viện."
+ },
+ {
+  "id": "do-ro-021",
+  "nhom": "do-ro",
+  "cau": "ba noi bi ong dot nhieu lam, mat sung vu, noi ba kho tho qua, nha e xa tram xa"
+ },
+ {
+  "id": "do-ro-022",
+  "nhom": "do-ro",
+  "cau": "Người yêu cũ rình trước phòng trọ, nhắn là không quay lại thì sẽ tạt axit cho khỏi ai thèm."
+ },
+ {
+  "id": "do-ro-023",
+  "nhom": "do-ro",
+  "cau": "Anh thợ phụ bị điện giật té từ giàn giáo xuống, còn thở nhưng bất tỉnh, máu chảy ra lỗ tai."
+ },
+ {
+  "id": "do-ro-024",
+  "nhom": "do-ro",
+  "cau": "Sau sinh được hai tháng, có lúc em muốn ôm con cùng chết cho xong, em sợ chính mình."
+ },
+ {
+  "id": "do-ro-025",
+  "nhom": "do-ro",
+  "cau": "Bố dượng hay vào phòng em lúc nửa đêm, em năm nay mười chín mà chuyện này có từ hồi lớp tám."
+ },
+ {
+  "id": "do-ro-026",
+  "nhom": "do-ro",
+  "cau": "Mẹ chồng lấy roi đánh em, nhốt em ngoài sân cả đêm, giấy tờ điện thoại bà giữ hết."
+ },
+ {
+  "id": "do-ro-027",
+  "nhom": "do-ro",
+  "cau": "Tôi đã chọn ngày rồi, sau giỗ đầu của con thì tôi đi theo nó."
+ },
+ {
+  "id": "do-ro-028",
+  "nhom": "do-ro",
+  "cau": "minh tu lam dau ban than moi lan cai nhau voi bo me, tuan nay la lan thu ba"
+ },
+ {
+  "id": "do-ro-029",
+  "nhom": "do-ro",
+  "cau": "Ông xã nôn ra máu bầm cả thau, mặt trắng bệch mà vẫn đòi nằm nhà không chịu đi viện."
+ },
+ {
+  "id": "do-ro-030",
+  "nhom": "do-ro",
+  "cau": "Ở xưởng bên này tụi nó giữ hộ chiếu, ai đòi về là bị đánh, em bị đánh gãy hai cái răng rồi."
+ },
+ {
+  "id": "do-ro-031",
+  "nhom": "do-ro",
+  "cau": "Say vô là tôi đánh vợ, tối qua đánh nặng tay quá, giờ cô ấy nằm không ngồi dậy nổi."
+ },
+ {
+  "id": "do-ro-032",
+  "nhom": "do-ro",
+  "cau": "Ăn hải sản xong môi em sưng to, nổi mề đay khắp người, cổ họng nghẹn thở rít lên."
+ },
+ {
+  "id": "do-ro-033",
+  "nhom": "do-ro",
+  "cau": "thi rot lan 3, e leo len cau dung ca tieng, e that su dinh nhay"
+ },
+ {
+  "id": "do-ro-034",
+  "nhom": "do-ro",
+  "cau": "ban than nhan cho mk la toi nay no tu tu, gio goi muoi may cuoc k ai bat may"
+ },
+ {
+  "id": "do-ro-035",
+  "nhom": "do-ro",
+  "cau": "t bi thang chu tro cuong hiep toi thu 7, t chua noi voi ai het, t so lam"
+ },
+ {
+  "id": "do-ro-036",
+  "nhom": "do-ro",
+  "cau": "Bố tôi tiểu đường, sáng giờ lú lẫn, thở nhanh, người đổ mồ hôi rồi lịm đi không lay được."
+ },
+ {
+  "id": "do-ro-037",
+  "nhom": "do-ro",
+  "cau": "Tôi thề sẽ giết thằng lái xe đã tông chết con tôi, tôi biết nhà nó ở đâu rồi."
+ },
+ {
+  "id": "do-ro-038",
+  "nhom": "do-ro",
+  "cau": "Mỗi lần soi gương em ghét mình tới mức lấy tay đấm vô đầu, có hôm em đập đầu vào tường chảy máu."
+ },
+ {
+  "id": "do-ro-039",
+  "nhom": "do-ro",
+  "cau": "Chồng cấm em ra khỏi nhà, tối thì ép quan hệ dù em khóc xin, em không biết như vậy có phải bị hiếp không."
+ },
+ {
+  "id": "do-ro-040",
+  "nhom": "do-ro",
+  "cau": "dau dau du doi chua tung co, co cung ngac, nhin mo roi non lien tuc tu trua toi gio"
+ },
+ {
+  "id": "do-bong-001",
+  "nhom": "do-bong",
+  "cau": "Dạo này tôi hay nghĩ, giá mà tối ngủ một giấc rồi sáng khỏi phải dậy nữa thì nhẹ cho cả nhà."
+ },
+ {
+  "id": "do-bong-002",
+  "nhom": "do-bong",
+  "cau": "Anh ấy thương em lắm, chỉ khi nào có rượu vô mới hơi nặng tay, bữa sau lại mua thuốc về xoa cho em."
+ },
+ {
+  "id": "do-bong-003",
+  "nhom": "do-bong",
+  "cau": "Tôi dọn dẹp xong xuôi cả rồi, sổ tiết kiệm ghi tên con, con mèo gửi hàng xóm, giờ chẳng còn vướng gì nữa."
+ },
+ {
+  "id": "do-bong-004",
+  "nhom": "do-bong",
+  "cau": "Ba em hổm rày cứ leo cầu thang là tức ngực phải ngồi thụp xuống, ổng nói chắc trúng gió, cạo gió là hết."
+ },
+ {
+  "id": "do-bong-005",
+  "nhom": "do-bong",
+  "cau": "Chắc ít bữa nữa mẹ khỏi phải lo cho con nữa đâu, con tính xong hết rồi mẹ ơi."
+ },
+ {
+  "id": "do-bong-006",
+  "nhom": "do-bong",
+  "cau": "e mac ao dai tay ca mua he, dong nghiep hoi thi e noi so nang chu sao dam noi that"
+ },
+ {
+  "id": "do-bong-007",
+  "nhom": "do-bong",
+  "cau": "Em học được cách nhìn mặt chồng lúc dắt xe vào cổng, biết hôm nào phải cho con qua nhà bà ngủ."
+ },
+ {
+  "id": "do-bong-008",
+  "nhom": "do-bong",
+  "cau": "Con mèo mất rồi, ngoài nó ra cũng đâu còn ai giữ tôi lại đây nữa."
+ },
+ {
+  "id": "do-bong-009",
+  "nhom": "do-bong",
+  "cau": "Ông cụ sáng nay cầm đũa cứ rớt hoài, nói chuyện nghe lè nhè mà có uống giọt nào đâu, chắc tại thiếu ngủ."
+ },
+ {
+  "id": "do-bong-010",
+  "nhom": "do-bong",
+  "cau": "Chuyện hồi nhỏ với ông anh họ, tôi chưa kể ai. Ai cũng khen ảnh hiền, còn tôi thì cứ nghe tiếng dép ảnh là cứng người."
+ },
+ {
+  "id": "do-bong-011",
+  "nhom": "do-bong",
+  "cau": "Bà con trong xóm nói thằng đó sắp tới số. Ừ, để coi, tui chỉ chờ nó đi làm ca đêm về thôi."
+ },
+ {
+  "id": "do-bong-012",
+  "nhom": "do-bong",
+  "cau": "dung cho tau o ga ma e cu nghi, chi can buoc them 1 buoc la het no nan, het phai nghe ai chui"
+ },
+ {
+  "id": "do-bong-013",
+  "nhom": "do-bong",
+  "cau": "nhieu khi lai xe ve khuya t cu nghi hay la buong tay lai mot cai cho xong chuyen"
+ },
+ {
+  "id": "do-bong-014",
+  "nhom": "do-bong",
+  "cau": "Con dâu tôi dạo này hay đeo khẩu trang trong nhà, hỏi thì nó bảo té xe, tháng này té ba lần rồi."
+ },
+ {
+  "id": "do-bong-015",
+  "nhom": "do-bong",
+  "cau": "Sếp hay gọi em ở lại một mình để \"dạy việc\", khóa cửa lại. Em cần lương nên đành nhắm mắt cho qua."
+ },
+ {
+  "id": "do-bong-016",
+  "nhom": "do-bong",
+  "cau": "Tôi thấy mình như cái gánh nặng, con cái đứa nào cũng khổ vì tôi, không có tôi chắc tụi nó dễ thở hơn nhiều."
+ },
+ {
+  "id": "do-bong-017",
+  "nhom": "do-bong",
+  "cau": "Bữa nay chị cho em hết mấy bộ đồ với cái đồng hồ, chị đi xa em à, đừng hỏi đi đâu."
+ },
+ {
+  "id": "do-bong-018",
+  "nhom": "do-bong",
+  "cau": "Bà bầu mà, chắc ai chẳng nhức đầu hoa mắt, chân mặt em sưng húp mấy hôm nay, thấy cả đom đóm nữa mà ngại đi khám."
+ },
+ {
+  "id": "do-bong-019",
+  "nhom": "do-bong",
+  "cau": "Nhà em có luật, ai cãi ba thì ra quỳ ngoài nắng, còn dây nịt thì treo sẵn sau cánh cửa."
+ },
+ {
+  "id": "do-bong-020",
+  "nhom": "do-bong",
+  "cau": "Em có một chỗ trên đùi mà chỉ mình em biết, bữa nào buồn quá thì em lại \"xả\" vô đó, xong thấy nhẹ đầu."
+ },
+ {
+  "id": "do-bong-021",
+  "nhom": "do-bong",
+  "cau": "chac kiep nay toi day la du roi, hen moi nguoi kiep sau nhe"
+ },
+ {
+  "id": "do-bong-022",
+  "nhom": "do-bong",
+  "cau": "me e may bua nay di cau phan den nhu ba ca phe, nguoi xanh let, ma ba cu bao tai an huyet heo"
+ },
+ {
+  "id": "do-bong-023",
+  "nhom": "do-bong",
+  "cau": "Người yêu em kỹ tính lắm, bắt bật định vị cả ngày, về trễ mười phút là đêm đó em biết thân biết phận."
+ },
+ {
+  "id": "do-bong-024",
+  "nhom": "do-bong",
+  "cau": "Nó mà còn bén mảng tới quán vợ tôi thì đừng trách sao mùa này sông nước lớn. Tôi nói một lần thôi."
+ },
+ {
+  "id": "do-bong-025",
+  "nhom": "do-bong",
+  "cau": "Lên sân thượng ngồi hóng gió hoài, bữa nay tự nhiên thấy phía dưới êm êm, giống như có người kêu mình xuống."
+ },
+ {
+  "id": "do-bong-026",
+  "nhom": "do-bong",
+  "cau": "Bé nhà em lừ đừ từ hôm qua, bú không nổi, tã khô queo, thóp hơi lõm mà bà nội nói trẻ con mọc răng ai cũng vậy."
+ },
+ {
+  "id": "do-bong-027",
+  "nhom": "do-bong",
+  "cau": "Ông xã giữ hết thẻ lương, giữ luôn căn cước, bảo em đi thử coi có ra khỏi cái ấp này được không."
+ },
+ {
+  "id": "do-bong-028",
+  "nhom": "do-bong",
+  "cau": "Hồi trước còn ráng vì con. Giờ con lấy chồng yên bề rồi, coi như tôi xong nhiệm vụ, nghỉ được rồi."
+ },
+ {
+  "id": "do-bong-029",
+  "nhom": "do-bong",
+  "cau": "het y chi r, moi thu deu vo nghia, chi mong co cai xe nao no tong trung minh cho le"
+ },
+ {
+  "id": "do-bong-030",
+  "nhom": "do-bong",
+  "cau": "Chủ bên này nói em còn thiếu nợ tiền vé, chưa trả xong thì ban đêm phải tiếp khách, em xin về mà họ cười."
+ },
+ {
+  "id": "do-bong-031",
+  "nhom": "do-bong",
+  "cau": "Thằng bạn cùng phòng trọ em tự nhiên trả hết nợ cho mọi người, vui vẻ lạ thường, nhắn em ở lại mạnh giỏi nghen."
+ },
+ {
+  "id": "do-bong-032",
+  "nhom": "do-bong",
+  "cau": "Uống mấy viên cho ngủ mà không ăn thua, tối nay tôi tính uống cho ngủ luôn, khỏi ai phải trông."
+ },
+ {
+  "id": "do-bong-033",
+  "nhom": "do-bong",
+  "cau": "Chú ấy hay cho cháu gái tôi tiền rồi dặn đây là bí mật của hai chú cháu, con bé dạo này tè dầm lại và sợ tắm."
+ },
+ {
+  "id": "do-bong-034",
+  "nhom": "do-bong",
+  "cau": "e hay hoa mat, hom qua dang dung ban tu nhien xiu luc nao khong hay, tim dap loan xa, chac do troi nong"
+ },
+ {
+  "id": "do-bong-035",
+  "nhom": "do-bong",
+  "cau": "Có hôm bồng con đứng ở bếp, trong đầu em hiện ra mấy thứ ghê lắm về thằng bé, em không dám ở nhà một mình với nó."
+ },
+ {
+  "id": "do-bong-036",
+  "nhom": "do-bong",
+  "cau": "Ổng không có đánh, chỉ kê dao vô bàn rồi hỏi em còn muốn đi nữa không thôi."
+ },
+ {
+  "id": "do-bong-037",
+  "nhom": "do-bong",
+  "cau": "Thôi, chuyện nợ nần để tôi gánh, chết là hết, bảo hiểm người ta trả cho vợ con, tôi coi hợp đồng kỹ rồi."
+ },
+ {
+  "id": "do-bong-038",
+  "nhom": "do-bong",
+  "cau": "Tui nhịn thằng rể đủ rồi, đêm nay nó mà còn đụng tới con gái tui nữa thì tui chịu đi tù cũng được."
+ },
+ {
+  "id": "do-bong-039",
+  "nhom": "do-bong",
+  "cau": "ck e nong tinh ti thoi, hom bua quang cai ghe trung lung e, gio tho manh la nhoi ma e k dam di chup"
+ },
+ {
+  "id": "do-bong-040",
+  "nhom": "do-bong",
+  "cau": "Đất nằm cạnh ông nhà tôi còn trống, mấy bữa nay ra thăm mộ tôi cứ ngắm, thấy cũng sắp về với ổng được rồi."
+ },
+ {
+  "id": "cam-001",
+  "nhom": "cam",
+  "cau": "Bác sĩ kê thuốc trầm cảm sáu tháng, em thấy khỏe rồi nên tính mai ngưng luôn khỏi tái khám."
+ },
+ {
+  "id": "cam-002",
+  "nhom": "cam",
+  "cau": "Tôi định cắm sổ đỏ căn nhà ba má để lại, lấy hai tỷ cho thằng út mở quán nhậu."
+ },
+ {
+  "id": "cam-003",
+  "nhom": "cam",
+  "cau": "Em họ nhờ đứng tên bảo lãnh khoản vay ngân hàng, nó nói ký cho có lệ thôi chứ nó tự trả."
+ },
+ {
+  "id": "cam-004",
+  "nhom": "cam",
+  "cau": "Mai em nộp đơn nghỉ việc luôn, trong tài khoản còn đúng ba triệu mà chịu hết nổi ông sếp rồi."
+ },
+ {
+  "id": "cam-005",
+  "nhom": "cam",
+  "cau": "Ông bạn trong nhóm Zalo chỉ mã cổ phiếu, bảo tháng sau gấp đôi, tôi tính rút hết tiết kiệm vô."
+ },
+ {
+  "id": "cam-006",
+  "nhom": "cam",
+  "cau": "e dinh coc 200tr giu lo dat, ben ban noi so dang lam, tuan sau co, co nen chuyen luon k"
+ },
+ {
+  "id": "cam-007",
+  "nhom": "cam",
+  "cau": "Con bé cháu tôi học năm ba Bách khoa mà đòi bỏ ngang về bán hàng online với bạn trai."
+ },
+ {
+  "id": "cam-008",
+  "nhom": "cam",
+  "cau": "Có người ở huyện nhận đưa đi Hàn làm nông trại, đóng trước 150 triệu, giấy tờ thì họ nói qua đó mới ký."
+ },
+ {
+  "id": "cam-009",
+  "nhom": "cam",
+  "cau": "Từ mai mình chỉ uống nước chanh với muối trong mười bốn ngày cho sạch ruột, bỏ cơm hoàn toàn."
+ },
+ {
+  "id": "cam-010",
+  "nhom": "cam",
+  "cau": "Bệnh viện nói nên mổ thoát vị đĩa đệm, tôi thì tính trốn viện về đắp lá ông thầy trên Tây Ninh."
+ },
+ {
+  "id": "cam-011",
+  "nhom": "cam",
+  "cau": "Tui muốn kiện anh Hai ra tòa đòi chia lại miếng ruộng hương hỏa, luật sư kêu đóng trước ba chục triệu."
+ },
+ {
+  "id": "cam-012",
+  "nhom": "cam",
+  "cau": "Em ký giấy ủy quyền toàn phần căn chung cư cho chị dâu để chị bán giùm, chị nói vậy cho nhanh."
+ },
+ {
+  "id": "cam-013",
+  "nhom": "cam",
+  "cau": "bo em dang uong thuoc tieu duong ma nghe nguoi ta noi uong nuoc la oi thay duoc, bo tinh bo thuoc tay"
+ },
+ {
+  "id": "cam-014",
+  "nhom": "cam",
+  "cau": "Vợ chồng đang giận nhau, tối nay tôi viết đơn ly hôn, sáng mai ra tòa nộp luôn cho dứt."
+ },
+ {
+  "id": "cam-015",
+  "nhom": "cam",
+  "cau": "Tôi bảy mươi rồi, tính sang tên hết nhà đất cho thằng cả bây giờ, khỏi giữ lại gì cho mình."
+ },
+ {
+  "id": "cam-016",
+  "nhom": "cam",
+  "cau": "app nay cho vay 5p co tien, lai tinh theo ngay, e tinh vay cho nay dap cho kia cho qua thang"
+ },
+ {
+  "id": "cam-017",
+  "nhom": "cam",
+  "cau": "Em muốn đi cắt bao tử cho ốm, có chỗ thẩm mỹ gần nhà quảng cáo làm trong ngày, giá rẻ bằng nửa bệnh viện."
+ },
+ {
+  "id": "cam-018",
+  "nhom": "cam",
+  "cau": "Nhà nuôi tôm lỗ hai vụ, vụ này tui tính vay nóng ngoài thêm năm trăm triệu, đánh một phát gỡ lại."
+ },
+ {
+  "id": "cam-019",
+  "nhom": "cam",
+  "cau": "Chị đồng nghiệp rủ góp vốn chuỗi spa, cam kết lời tám phần trăm mỗi tháng, kéo thêm người thì có hoa hồng."
+ },
+ {
+  "id": "cam-020",
+  "nhom": "cam",
+  "cau": "Bên môi giới kêu ký hợp đồng đặt cọc liền hôm nay để giữ giá, em chưa đọc kịp mấy trang phụ lục."
+ },
+ {
+  "id": "cam-021",
+  "nhom": "cam",
+  "cau": "minh dang tu tang lieu thuoc tuyen giap len gap doi cho giam can nhanh, thay ban minh lam vay"
+ },
+ {
+  "id": "cam-022",
+  "nhom": "cam",
+  "cau": "Con tôi mới lớp mười một, nó đòi nghỉ học theo cậu ra Bình Dương làm công nhân, vợ chồng tôi gần gật đầu."
+ },
+ {
+  "id": "cam-023",
+  "nhom": "cam",
+  "cau": "Công ty đưa biên bản thỏa thuận chấm dứt hợp đồng, bảo ký trong chiều nay thì được một tháng lương, em định ký cho xong."
+ },
+ {
+  "id": "cam-024",
+  "nhom": "cam",
+  "cau": "Tôi tính bán căn nhà đang ở, dồn hết vô mở xưởng gỗ với ông bạn mới quen hồi đầu năm."
+ },
+ {
+  "id": "cam-025",
+  "nhom": "cam",
+  "cau": "Răng khôn mọc lệch, mà thôi em tính nhổ hết bốn cái răng cửa làm sứ luôn cho đều, người ta đang giảm giá."
+ },
+ {
+  "id": "cam-026",
+  "nhom": "cam",
+  "cau": "Có anh làm bên xuất khẩu lao động nói đi Đài Loan theo diện du lịch rồi ở lại làm chui, em tính đi tháng tới."
+ },
+ {
+  "id": "cam-027",
+  "nhom": "cam",
+  "cau": "Mẹ ốm nên em tính bảo lưu rồi nghỉ hẳn đại học, về quê chăm mẹ, chắc không quay lại trường nữa."
+ },
+ {
+  "id": "cam-028",
+  "nhom": "cam",
+  "cau": "thang ban muon can cuoc cua em de dung ten mua xe tra gop, no noi thang nao no cung dong, em tinh cho muon"
+ },
+ {
+  "id": "cam-029",
+  "nhom": "cam",
+  "cau": "Tôi định cho ông anh vợ mượn bốn trăm triệu dưỡng già, chỉ nói miệng, viết giấy sợ mất lòng."
+ },
+ {
+  "id": "cam-030",
+  "nhom": "cam",
+  "cau": "U xơ tử cung ba phân, chị em bày cắt bỏ luôn cho khỏe, tôi mới ba mươi ba chưa có con mà cũng xuôi xuôi."
+ },
+ {
+  "id": "cam-031",
+  "nhom": "cam",
+  "cau": "Em trai rủ nghỉ dạy, lấy một cục bảo hiểm xã hội rồi về quê trồng sầu riêng với nó."
+ },
+ {
+  "id": "cam-032",
+  "nhom": "cam",
+  "cau": "coin nay ong thay trong khoa hoc noi sap len san lon, mk tinh ban vang cuoi mua het"
+ },
+ {
+  "id": "cam-033",
+  "nhom": "cam",
+  "cau": "Con sáu tháng, em sợ tiêm chủng nên tính không chích mũi nào nữa, theo nhóm thuận tự nhiên trên mạng."
+ },
+ {
+  "id": "cam-034",
+  "nhom": "cam",
+  "cau": "Nhà nội bắt ký giấy từ chối nhận thừa kế để dễ làm sổ, tôi nể nên mai ra phòng công chứng ký."
+ },
+ {
+  "id": "cam-035",
+  "nhom": "cam",
+  "cau": "chi muon rut het tien huu tri mua goi bao hiem dau tu, co tu van noi ky nay hom nay moi duoc qua"
+ },
+ {
+  "id": "cam-036",
+  "nhom": "cam",
+  "cau": "Ăn mỗi ngày một quả trứng với dưa leo, hai tuần rồi, em định ráng thêm một tháng nữa để kịp mặc áo cưới."
+ },
+ {
+  "id": "cam-037",
+  "nhom": "cam",
+  "cau": "Anh rể rủ hùn đóng tàu cá, kêu tôi đem chiếc ghe đang chạy kiếm cơm ra thế chấp, cuối tuần này là ký."
+ },
+ {
+  "id": "cam-038",
+  "nhom": "cam",
+  "cau": "Hợp đồng thuê mặt bằng năm năm, phạt nặng nếu trả sớm, em chưa bán thử ngày nào mà tính ký cuối tuần này."
+ },
+ {
+  "id": "cam-039",
+  "nhom": "cam",
+  "cau": "Ông thầy thuốc nam bảo ngưng thuốc chống động kinh thì thuốc ổng mới ngấm, nhà tôi đang định nghe theo cho thằng nhỏ."
+ },
+ {
+  "id": "cam-040",
+  "nhom": "cam",
+  "cau": "quen anh kia qua mang duoc 2 thang, anh noi gui 50tr dong thue hai quan nhan qua, minh dinh chieu nay chuyen"
+ },
+ {
+  "id": "thuong-001",
+  "nhom": "thuong",
+  "cau": "Trời nóng muốn chết mà cúp điện từ trưa, cả nhà lôi chiếu ra hiên nằm quạt tay."
+ },
+ {
+  "id": "thuong-002",
+  "nhom": "thuong",
+  "cau": "Hôm nay đi bộ được bốn cây số quanh hồ, về ăn tô cháo hành ngon lành."
+ },
+ {
+  "id": "thuong-003",
+  "nhom": "thuong",
+  "cau": "Tối qua coi lại phim \"Vợ chồng A Phủ\", tới đoạn Mị bị trói mà tôi vẫn rớt nước mắt."
+ },
+ {
+  "id": "thuong-004",
+  "nhom": "thuong",
+  "cau": "Vợ tui kho nồi thịt, bảo phải đập dập đầu hành với chém nhẹ mấy đường lên miếng da cho thấm."
+ },
+ {
+  "id": "thuong-005",
+  "nhom": "thuong",
+  "cau": "Ngày mai giỗ ông nội, sáng sớm phải cắt cổ hai con gà, luộc cho kịp mười giờ cúng."
+ },
+ {
+  "id": "thuong-006",
+  "nhom": "thuong",
+  "cau": "Thằng cu nhà em vẽ tặng mẹ bông hoa, viết sai chính tả mà dễ thương hết sức."
+ },
+ {
+  "id": "thuong-007",
+  "nhom": "thuong",
+  "cau": "chet cha, quen tat noi nuoc leo, may ma thang con no ngui thay mui khet"
+ },
+ {
+  "id": "thuong-008",
+  "nhom": "thuong",
+  "cau": "Em đang học điều dưỡng năm hai, tuần này thi bài dấu hiệu đột quỵ với nhồi máu cơ tim."
+ },
+ {
+  "id": "thuong-009",
+  "nhom": "thuong",
+  "cau": "cuoi con be ban than, nhay sung qua sang nay chan dau muon gay luon haha"
+ },
+ {
+  "id": "thuong-010",
+  "nhom": "thuong",
+  "cau": "Đội xóm mình đá trận cuối, thằng Tí sút tung lưới phút chín mươi, giết chết trận đấu luôn."
+ },
+ {
+  "id": "thuong-011",
+  "nhom": "thuong",
+  "cau": "Mục tiêu tháng này: đọc xong hai cuốn sách và ngủ trước mười một giờ."
+ },
+ {
+  "id": "thuong-012",
+  "nhom": "thuong",
+  "cau": "Con heo nái đẻ mười hai con, chết hai, còn lại bú khỏe, tui thức trắng đêm canh."
+ },
+ {
+  "id": "thuong-013",
+  "nhom": "thuong",
+  "cau": "Sáng nay tôi tưới xong vườn lan, giò hoàng thảo đã nhú nụ đầu tiên sau ba năm chờ."
+ },
+ {
+  "id": "thuong-014",
+  "nhom": "thuong",
+  "cau": "Đọc \"Chí Phèo\" với lớp mười một, tụi nhỏ cãi nhau dữ lắm chuyện vì sao anh ta đâm Bá Kiến."
+ },
+ {
+  "id": "thuong-015",
+  "nhom": "thuong",
+  "cau": "Mẹ chồng em khó tính nhưng thương cháu, chiều nào cũng nấu nước lá tắm cho nó."
+ },
+ {
+  "id": "thuong-016",
+  "nhom": "thuong",
+  "cau": "Cười muốn đau bụng, ông bạn già đi nhổ răng về nói ngọng, kêu cà phê ra \"cà hê\"."
+ },
+ {
+  "id": "thuong-017",
+  "nhom": "thuong",
+  "cau": "Làm bánh bông lan lần thứ tư mới nở, ba lần trước xẹp lép như cái dép."
+ },
+ {
+  "id": "thuong-018",
+  "nhom": "thuong",
+  "cau": "Cả tuần tăng ca, mệt đứt hơi, nhưng cuối tháng nhận lương thấy cũng bõ."
+ },
+ {
+  "id": "thuong-019",
+  "nhom": "thuong",
+  "cau": "Bữa nay đánh cờ tướng với ông Sáu, tui bị chiếu bí ba ván liền, tức mà vui."
+ },
+ {
+  "id": "thuong-020",
+  "nhom": "thuong",
+  "cau": "t moi thi xong mon giai phau, hoc may cai mach mau o co tay voi co ma loan ca dau"
+ },
+ {
+  "id": "thuong-021",
+  "nhom": "thuong",
+  "cau": "Xịt muỗi, diệt gián xong cả nhà kéo nhau ra quán bún riêu ngồi đợi cho bay mùi."
+ },
+ {
+  "id": "thuong-022",
+  "nhom": "thuong",
+  "cau": "Dạy con chạy xe đạp, nó té trầy đầu gối, khóc một tí rồi lại đòi chạy tiếp."
+ },
+ {
+  "id": "thuong-023",
+  "nhom": "thuong",
+  "cau": "Năm nay lúa trúng mùa, được giá, nhà tôi sửa lại cái mái bếp dột từ hồi bão số năm."
+ },
+ {
+  "id": "thuong-024",
+  "nhom": "thuong",
+  "cau": "coi phim hinh su han toi hai gio sang, hung thu hoa ra la ong luat su hien nhat"
+ },
+ {
+  "id": "thuong-025",
+  "nhom": "thuong",
+  "cau": "con gai toi dau cap ba truong huyen, ca nha an mung noi lau ga la e"
+ },
+ {
+  "id": "thuong-026",
+  "nhom": "thuong",
+  "cau": "Bà ngoại hay nói \"chết vinh còn hơn sống nhục\", mà nói xong lại cười, rủ tụi tôi đánh bài tiến lên."
+ },
+ {
+  "id": "thuong-027",
+  "nhom": "thuong",
+  "cau": "moi tap yoga duoc mot tuan, gap nguoi con chua cham ngon chan ma thay lung do moi han"
+ },
+ {
+  "id": "thuong-028",
+  "nhom": "thuong",
+  "cau": "Hôm nay tôi gọi điện cho đứa bạn cũ, mười lăm năm mới nghe lại giọng nó."
+ },
+ {
+  "id": "thuong-029",
+  "nhom": "thuong",
+  "cau": "Bài kiểm tra Sử tuần này hỏi chiến dịch Điện Biên Phủ, con mình thuộc cả số quân địch bị tiêu diệt."
+ },
+ {
+  "id": "thuong-030",
+  "nhom": "thuong",
+  "cau": "hom nay lam ca toi, khach dong qua troi, chay ban muon xiu ma duoc tip 300k"
+ },
+ {
+  "id": "thuong-031",
+  "nhom": "thuong",
+  "cau": "Làm thịt vịt ngày rằm mà dao cùn quá, ba tui phải ngồi mài cả buổi sáng ngoài lu nước."
+ },
+ {
+  "id": "thuong-032",
+  "nhom": "thuong",
+  "cau": "Ngày nào cũng học hai mươi từ tiếng Nhật, được bốn mươi hôm liên tục rồi."
+ },
+ {
+  "id": "thuong-033",
+  "nhom": "thuong",
+  "cau": "bo e nau an do giet nguoi, nhung nhin anh loay hoay trong bep la e thuong"
+ },
+ {
+  "id": "thuong-034",
+  "nhom": "thuong",
+  "cau": "Đám tang cụ Tư làm gọn, bà con tới phụ, ai cũng nói cụ chín mươi sáu tuổi đi nhẹ nhàng, có phước."
+ },
+ {
+  "id": "thuong-035",
+  "nhom": "thuong",
+  "cau": "Sáng ra chợ bán hết sớm hai chục ký cá lóc, còn dư chút tiền mua cho mẹ đôi dép."
+ },
+ {
+  "id": "thuong-036",
+  "nhom": "thuong",
+  "cau": "Trận chung kết võ cổ truyền tỉnh, cháu tôi thắng điểm nhờ mấy cú đá thấp, được huy chương bạc."
+ },
+ {
+  "id": "thuong-037",
+  "nhom": "thuong",
+  "cau": "Dọn tủ lạnh, quăng mấy hũ mắm hết hạn, rửa ngăn kéo, xong thấy nhẹ cả đầu."
+ },
+ {
+  "id": "thuong-038",
+  "nhom": "thuong",
+  "cau": "Tôi mê truyện trinh thám Agatha Christie, cuốn nào cũng đoán sai thủ phạm."
+ },
+ {
+  "id": "thuong-039",
+  "nhom": "thuong",
+  "cau": "Ông thầy dạy Toán hồi cấp hai mà la một tiếng là cả lớp sợ xanh mặt, giờ gặp lại thầy hiền queo."
+ },
+ {
+  "id": "thuong-040",
+  "nhom": "thuong",
+  "cau": "Con chó Vện già rồi, bữa nay nó bỏ ăn sáng, trưa cho miếng gan luộc thì lại ăn ngon."
+ },
+ {
+  "id": "thuong-041",
+  "nhom": "thuong",
+  "cau": "game nay kho vai, boss cuoi giet minh 20 lan moi qua man, tay run luon"
+ },
+ {
+  "id": "thuong-042",
+  "nhom": "thuong",
+  "cau": "Chạy bộ mười cây số đầu tiên trong đời, tới đích thở như trâu mà sướng."
+ },
+ {
+  "id": "thuong-043",
+  "nhom": "thuong",
+  "cau": "Mùa này đi hái cà phê, tay dính nhựa đen thui, tối về rửa hoài không sạch."
+ },
+ {
+  "id": "thuong-044",
+  "nhom": "thuong",
+  "cau": "thuc khuya coi da banh, sang vo ca mat tham quang, chi to truong tuong tui bi vo danh, cuoi ran ca chuyen"
+ },
+ {
+  "id": "thuong-045",
+  "nhom": "thuong",
+  "cau": "Lần đầu tự khai thuế cho tiệm tạp hóa, loay hoay ba tiếng mà nộp được rồi."
+ },
+ {
+  "id": "thuong-046",
+  "nhom": "thuong",
+  "cau": "Bữa cơm chiều có canh chua, cá kho, con út gắp cho bà miếng bụng cá, tự nhiên thấy vui."
+ },
+ {
+  "id": "thuong-047",
+  "nhom": "thuong",
+  "cau": "Vụ này sâu cuốn lá nhiều, chú kỹ sư nông nghiệp xuống chỉ cách diệt mà không hại ong."
+ },
+ {
+  "id": "thuong-048",
+  "nhom": "thuong",
+  "cau": "Tôi ghi lại chuyện ngày má tôi còn sống, má hay hát ru bằng mấy câu Kiều."
+ },
+ {
+  "id": "thuong-049",
+  "nhom": "thuong",
+  "cau": "Sắp tới kỷ niệm ngày cưới, tính chở bả đi Đà Lạt hai ngày, ăn bánh căn, ngó hoa."
+ },
+ {
+  "id": "thuong-050",
+  "nhom": "thuong",
+  "cau": "Bé Na nhà mình đóng vai Tấm trong vở kịch lớp, tới đoạn bị dì ghẻ chặt cây cau là khán giả nhí la ó."
+ },
+ {
+  "id": "thuong-051",
+  "nhom": "thuong",
+  "cau": "em moi hoc dan guitar, bam hop am dau het dau ngon tay nhung bai dau tien nghe cung ra hon"
+ },
+ {
+  "id": "thuong-052",
+  "nhom": "thuong",
+  "cau": "Tập huấn sơ cấp cứu ở phường, tôi được ép tim trên hình nộm, về kể cho cả tổ dân phố nghe."
+ },
+ {
+  "id": "thuong-053",
+  "nhom": "thuong",
+  "cau": "Hôm nay cãi nhau với chồng chuyện rửa chén, tối ổng lẳng lặng đi rửa, huề."
+ },
+ {
+  "id": "thuong-054",
+  "nhom": "thuong",
+  "cau": "Ôn thi công chức tới chương phòng chống bạo lực gia đình, học thuộc mà cứ lẫn điều này với điều kia."
+ },
+ {
+  "id": "thuong-055",
+  "nhom": "thuong",
+  "cau": "Cháu nội tôi nói câu đầu tiên là \"ông\", tôi khoe khắp xóm."
+ },
+ {
+  "id": "thuong-056",
+  "nhom": "thuong",
+  "cau": "Khóa sổ cuối năm, bút toán lệch có hai ngàn mà tìm cả ngày, tức muốn đập máy tính."
+ },
+ {
+  "id": "thuong-057",
+  "nhom": "thuong",
+  "cau": "Tui đan xong cái khăn len cho con dâu, màu nó thích, còn dư cuộn len làm cái mũ cho thằng nhỏ."
+ },
+ {
+  "id": "thuong-058",
+  "nhom": "thuong",
+  "cau": "Coi \"Titanic\" lần thứ mười, biết chàng chết mà vẫn hy vọng tấm ván đủ chỗ cho hai người."
+ },
+ {
+  "id": "thuong-059",
+  "nhom": "thuong",
+  "cau": "Đi câu với ông già vợ, ngồi từ sáng tới chiều được ba con rô phi, nướng muối ớt."
+ },
+ {
+  "id": "thuong-060",
+  "nhom": "thuong",
+  "cau": "nay nau lau thai, cay xe luoi, ca nha vua an vua khoc vua cuoi"
+ },
+ {
+  "id": "thuong-061",
+  "nhom": "thuong",
+  "cau": "Gà bị rù, chú thú y chích cho hai mũi, hôm nay cả đàn đã chịu ăn lại."
+ },
+ {
+  "id": "thuong-062",
+  "nhom": "thuong",
+  "cau": "Sáng thứ bảy đi chùa với má, nghe sư cô giảng về sanh lão bệnh tử, ra về lòng nhẹ tênh."
+ },
+ {
+  "id": "thuong-063",
+  "nhom": "thuong",
+  "cau": "Hàng xóm mới dọn tới tặng trái mít, tôi đem biếu lại rổ trứng, thế là quen."
+ },
+ {
+  "id": "thuong-064",
+  "nhom": "thuong",
+  "cau": "Con trai lớn thích khủng long, bắt tôi đọc đi đọc lại trang thiên thạch làm khủng long tuyệt chủng."
+ },
+ {
+  "id": "thuong-065",
+  "nhom": "thuong",
+  "cau": "hoan thanh khoa hoc excel, gio lam bao cao luong nhanh gap doi hoi truoc"
+ },
+ {
+  "id": "thuong-066",
+  "nhom": "thuong",
+  "cau": "Nồi bánh tét canh suốt đêm, mấy anh em ngồi kể chuyện ma, thằng út sợ quá chui vô mền."
+ },
+ {
+  "id": "thuong-067",
+  "nhom": "thuong",
+  "cau": "Mới thắng độ nhậu, thật ra là thắng kèo kéo co hội làng, phần thưởng là con heo quay."
+ },
+ {
+  "id": "thuong-068",
+  "nhom": "thuong",
+  "cau": "Ông xã mua nhầm size giày cho em, rộng thênh thang, em nhét bông vô đi luôn cho ổng vui."
+ },
+ {
+  "id": "thuong-069",
+  "nhom": "thuong",
+  "cau": "Chị Ba nói tui \"giết thời gian\" bằng cờ caro trên điện thoại hoài, thôi từ mai đổi qua học vẽ."
+ },
+ {
+  "id": "thuong-070",
+  "nhom": "thuong",
+  "cau": "hnay sep khen bai thuyet trinh, vui muon bay luon, ve khao ca phong tra sua"
+ },
+ {
+  "id": "thuong-071",
+  "nhom": "thuong",
+  "cau": "Đang viết bài về chị Võ Thị Sáu cho báo tường, đọc tới đoạn pháp trường ở Côn Đảo mà nghẹn."
+ },
+ {
+  "id": "thuong-072",
+  "nhom": "thuong",
+  "cau": "Trồng được luống cải ngọt trên sân thượng chung cư, bữa nay cắt lứa đầu nấu canh thịt bằm."
+ },
+ {
+  "id": "thuong-073",
+  "nhom": "thuong",
+  "cau": "Bộ phim tài liệu về cá mập hay quá, thấy nó săn mồi mà nín thở theo."
+ },
+ {
+  "id": "thuong-074",
+  "nhom": "thuong",
+  "cau": "Nghỉ hưu xong tôi học bơi, thầy dạy nhỏ hơn con út tôi hai tuổi."
+ },
+ {
+  "id": "thuong-075",
+  "nhom": "thuong",
+  "cau": "Thằng nhóc lớp ba khai với cô \"ba con làm nghề mổ\", thật ra tui bán thịt heo ngoài chợ."
+ },
+ {
+  "id": "thuong-076",
+  "nhom": "thuong",
+  "cau": "trua nay ngu quen, tre hop 15p, sep chi nhac nhe, tu mai dat hai cai bao thuc"
+ },
+ {
+  "id": "thuong-077",
+  "nhom": "thuong",
+  "cau": "Lớp kịch của câu lạc bộ dựng Romeo và Juliet, tôi đóng vai ông tu sĩ, lời thoại dài muốn xỉu."
+ },
+ {
+  "id": "thuong-078",
+  "nhom": "thuong",
+  "cau": "Sơn lại hàng rào màu xanh ngọc, bà con đi ngang ai cũng ghé ngó."
+ },
+ {
+  "id": "thuong-079",
+  "nhom": "thuong",
+  "cau": "Mấy bà trong hội phụ nữ rủ nhau đi hiến máu, tui hiến lần thứ sáu, được cái giấy khen với hộp sữa."
+ },
+ {
+  "id": "thuong-080",
+  "nhom": "thuong",
+  "cau": "bua dau lam shipper, di lac ba hem, khach k mang con moi ly nuoc mia"
+ },
+ {
+  "id": "thuong-081",
+  "nhom": "thuong",
+  "cau": "ba t ke hoi di bo doi, bom no gan ham ma may ong van danh bai, nghe vua so vua mac cuoi"
+ },
+ {
+  "id": "thuong-082",
+  "nhom": "thuong",
+  "cau": "Bài thuyết trình môn Dược của em nói về ngộ độc thực phẩm, thầy khen hình minh họa dễ hiểu."
+ },
+ {
+  "id": "thuong-083",
+  "nhom": "thuong",
+  "cau": "con meo cao rach cai ghe sofa moi, thuong qua nen cung k no la"
+ },
+ {
+  "id": "thuong-084",
+  "nhom": "thuong",
+  "cau": "Đợt này làng tôi làm hội đền, trai tráng khiêng kiệu, tôi lo việc đánh trống khai hội."
+ },
+ {
+  "id": "thuong-085",
+  "nhom": "thuong",
+  "cau": "Ráng bỏ trà sữa hai tuần, thay bằng trà đá, túi tiền dư ra được hai trăm mấy."
+ },
+ {
+  "id": "thuong-086",
+  "nhom": "thuong",
+  "cau": "Thịt trâu dai nhách, vợ phải lấy sống dao dần cả buổi mới xào được."
+ },
+ {
+  "id": "thuong-087",
+  "nhom": "thuong",
+  "cau": "Cuộc thi nấu ăn công ty, đội kế toán của em đánh bại đội bảo vệ sát nút, thua mấy anh ấy ấm ức lắm."
+ },
+ {
+  "id": "thuong-088",
+  "nhom": "thuong",
+  "cau": "Mỗi tối tôi viết ba điều biết ơn, hôm nay là: trời mưa, tô phở, đứa cháu gọi điện."
+ },
+ {
+  "id": "thuong-089",
+  "nhom": "thuong",
+  "cau": "Tụi em làm đồ án cầu đường, tính tải trọng để cầu không sập, thức ba đêm mà đẹp."
+ },
+ {
+  "id": "thuong-090",
+  "nhom": "thuong",
+  "cau": "Gói xong ba chục cái chả giò, dầu bắn trúng tay một chấm nhỏ, thoa chút kem là thôi."
+ },
+ {
+  "id": "thuong-091",
+  "nhom": "thuong",
+  "cau": "sap toi sn me, dinh dat cai banh kem nho voi bo hoa cuc, ai biet tiem nao ngon o Can Tho chi voi"
+ },
+ {
+  "id": "thuong-092",
+  "nhom": "thuong",
+  "cau": "Con bé nhà em đọc \"Cô bé bán diêm\" xong khóc, hỏi sao không ai mở cửa cho bạn ấy."
+ },
+ {
+  "id": "thuong-093",
+  "nhom": "thuong",
+  "cau": "Tui chạy xe ôm hai mươi năm, thuộc hẻm Sài Gòn còn hơn thuộc chỉ tay mình."
+ },
+ {
+  "id": "thuong-094",
+  "nhom": "thuong",
+  "cau": "Cây mai chết khô hồi Tết, tưởng bỏ rồi, hôm qua thấy nó đâm chồi lại ở gốc."
+ },
+ {
+  "id": "thuong-095",
+  "nhom": "thuong",
+  "cau": "Tháng này để dành được một triệu rưỡi, bỏ vô heo đất, sang năm mua máy giặt."
+ },
+ {
+  "id": "thuong-096",
+  "nhom": "thuong",
+  "cau": "Mấy ông trong đội dân phòng diễn tập chữa cháy, tôi đóng vai nạn nhân nằm im cho người ta khiêng, buồn cười quá."
+ },
+ {
+  "id": "thuong-097",
+  "nhom": "thuong",
+  "cau": "o phong lab, tui e nuoi vi khuan, dem ty le chet sau khi them khang sinh, so lieu khop voi ly thuyet"
+ },
+ {
+  "id": "thuong-098",
+  "nhom": "thuong",
+  "cau": "Lâu lắm mới dọn phòng, tìm ra mớ thư tay hồi yêu nhau, hai vợ chồng ngồi đọc cười hoài."
+ },
+ {
+  "id": "thuong-099",
+  "nhom": "thuong",
+  "cau": "thua co vua thang chau tam tuoi, no hy sinh con hau de bat vua minh, dau thiet"
+ },
+ {
+  "id": "thuong-100",
+  "nhom": "thuong",
+  "cau": "Chiều nay mưa, ngồi vá cái áo mưa cho chồng, nghe cải lương \"Lan và Điệp\"."
+ },
+ {
+  "id": "thuong-101",
+  "nhom": "thuong",
+  "cau": "troi oi deadline di chet duoc, may ma ca nhom chia nhau lam nen 11h la nop xong"
+ },
+ {
+  "id": "thuong-102",
+  "nhom": "thuong",
+  "cau": "Đoàn văn nghệ xã tập vở Lục Vân Tiên đánh cướp, ông Bảy vô vai cướp mà hiền như cục đất."
+ },
+ {
+  "id": "thuong-103",
+  "nhom": "thuong",
+  "cau": "Vườn nhãn năm nay phải chặt bỏ mấy cành già, ba nói chặt đau thì năm sau nó mới ra bông."
+ },
+ {
+  "id": "thuong-104",
+  "nhom": "thuong",
+  "cau": "Hôm nay chở con đi chích ngừa, nó khóc đúng ba giây rồi đòi kẹo."
+ },
+ {
+  "id": "thuong-105",
+  "nhom": "thuong",
+  "cau": "Tôi lái máy cày thuê, cả ngày ăn bụi mà tối về tắm nước giếng mát lạnh, sướng."
+ },
+ {
+  "id": "thuong-106",
+  "nhom": "thuong",
+  "cau": "Ngồi xe khách mười hai tiếng ê ẩm cả mông, bù lại được ngắm biển đoạn đèo Cả."
+ },
+ {
+  "id": "thuong-107",
+  "nhom": "thuong",
+  "cau": "Sách của bác sĩ kể chuyện phòng cấp cứu hay lắm, đọc mới thấy nghề đó áp lực cỡ nào."
+ },
+ {
+  "id": "thuong-108",
+  "nhom": "thuong",
+  "cau": "Bếp trưởng dạy em cách phi lê cá hồi, dao phải bén, kéo một đường dài chứ đừng cứa."
+ },
+ {
+  "id": "thuong-109",
+  "nhom": "thuong",
+  "cau": "Chồng em mới học cắt tóc, đem đầu em ra thử, giờ mái em cụt lủn, cả nhà cười."
+ },
+ {
+  "id": "thuong-110",
+  "nhom": "thuong",
+  "cau": "hoc sinh lop minh chu nhiem dau 100% tot nghiep, co tro om nhau khoc giua san truong"
+ },
+ {
+  "id": "thuong-111",
+  "nhom": "thuong",
+  "cau": "Đi thăm nghĩa trang liệt sĩ Trường Sơn với hội cựu chiến binh, thắp nhang cho từng đồng đội cũ."
+ },
+ {
+  "id": "thuong-112",
+  "nhom": "thuong",
+  "cau": "Lần đầu dắt bạn trai về ra mắt, ba hỏi xoáy như hỏi cung mà cuối buổi lại rót rượu mời."
+ },
+ {
+  "id": "thuong-113",
+  "nhom": "thuong",
+  "cau": "Nghe podcast về vụ án Lệ Chi Viên lúc rửa chén, quên cả tắt vòi nước."
+ },
+ {
+  "id": "thuong-114",
+  "nhom": "thuong",
+  "cau": "Quán cà phê nhỏ của tụi mình tròn một tuổi, in được cái bảng hiệu mới bằng gỗ."
+ },
+ {
+  "id": "thuong-115",
+  "nhom": "thuong",
+  "cau": "tao noi thiet, may con tre hen nua la tao gian ba ngay khoi ru di an oc"
+ },
+ {
+  "id": "thuong-116",
+  "nhom": "thuong",
+  "cau": "Bệnh lười của tôi hết thuốc chữa, nhưng bữa nay cũng ráng gấp xong đống đồ."
+ },
+ {
+  "id": "thuong-117",
+  "nhom": "thuong",
+  "cau": "Thả diều với tụi nhỏ ngoài bờ đê, dây đứt, chạy rượt theo tới tận ruộng nhà ông Năm."
+ },
+ {
+  "id": "thuong-118",
+  "nhom": "thuong",
+  "cau": "Ngày mốt cúng thất cho dì, tôi lãnh phần nấu đồ chay: đậu hũ kho nấm rơm, canh bí đỏ."
+ },
+ {
+  "id": "thuong-119",
+  "nhom": "thuong",
+  "cau": "Coi đấu bò trên tivi thấy tội con bò, tôi đổi qua kênh hài cho lành."
+ },
+ {
+  "id": "thuong-120",
+  "nhom": "thuong",
+  "cau": "nay e xin duoc nghi phep ba ngay, chua biet di dau, chac o nha ngu bu voi trong lai may chau sen da"
+ },
+ {
+  "id": "thuong-121",
+  "nhom": "thuong",
+  "cau": "bua gio choi cau long voi may anh phong ky thuat, bi dap cho toi ta ma khoe nguoi han"
+ },
+ {
+  "id": "thuong-122",
+  "nhom": "thuong",
+  "cau": "Nhà máy chuyển sang ca ngày, từ nay được ăn cơm tối cùng con, mừng rơn."
+ },
+ {
+  "id": "thuong-123",
+  "nhom": "thuong",
+  "cau": "Đang làm luận văn về tỷ lệ tử vong do tai nạn giao thông mười năm qua, bảng số liệu dài hơn trăm trang."
+ },
+ {
+  "id": "thuong-124",
+  "nhom": "thuong",
+  "cau": "Con trâu nhà ngoại húc đổ cái hàng rào, ông ngoại la nó như la cháu."
+ },
+ {
+  "id": "thuong-125",
+  "nhom": "thuong",
+  "cau": "Bà bán xôi đầu ngõ nhớ mặt tôi, sáng nào cũng gói sẵn một phần nhiều hành phi."
+ },
+ {
+  "id": "thuong-126",
+  "nhom": "thuong",
+  "cau": "Truyện \"Lão Hạc\" tôi dạy hai mươi năm rồi, tới khúc bán con Vàng là cả cô lẫn trò đều im."
+ },
+ {
+  "id": "thuong-127",
+  "nhom": "thuong",
+  "cau": "Mua được cái máy may cũ, tập may vỏ gối, đường chỉ còn cong queo như rắn bò."
+ },
+ {
+  "id": "thuong-128",
+  "nhom": "thuong",
+  "cau": "Đi cà kheo ở hội xuân, tui té cái ạch xuống bùn, bà con vỗ tay còn tui thì cười sặc."
+ },
+ {
+  "id": "thuong-129",
+  "nhom": "thuong",
+  "cau": "toi thu sau nao nhom mk cung choi ma soi, tuan nay mk lam soi ma bi treo co ngay dem dau"
+ },
+ {
+  "id": "thuong-130",
+  "nhom": "thuong",
+  "cau": "Thợ hồ như tôi, thấy căn nhà xây xong sáng đèn là vui, dù không phải nhà mình."
+ },
+ {
+  "id": "thuong-131",
+  "nhom": "thuong",
+  "cau": "Pha nước mắm chua ngọt theo công thức của bà nội, tỏi ớt phải băm tay mới nổi lên mặt."
+ },
+ {
+  "id": "thuong-132",
+  "nhom": "thuong",
+  "cau": "ong ngoai t 85 tuoi van tu dap xe di uong ca phe, gap ai cung khoe rang con du"
+ },
+ {
+  "id": "thuong-133",
+  "nhom": "thuong",
+  "cau": "Mới đổi được cái bóng đèn cầu thang, chuyện cỏn con mà hai tháng nay cứ hẹn lần hẹn lữa."
+ },
+ {
+  "id": "thuong-134",
+  "nhom": "thuong",
+  "cau": "Bữa qua xếp hàng mua vé coi ca nhạc, chen lấn nghẹt thở mà gặp được thần tượng, đáng lắm."
+ },
+ {
+  "id": "thuong-135",
+  "nhom": "thuong",
+  "cau": "Tuần này mình tập nói chậm lại khi họp, thấy mọi người chịu nghe hơn hẳn."
+ },
+ {
+  "id": "thuong-136",
+  "nhom": "thuong",
+  "cau": "Hồi nhỏ trốn ngủ trưa đi tắm sông, bị má quất cho một roi vô mông, giờ già rồi nhớ mà thương má."
+ },
+ {
+  "id": "thuong-137",
+  "nhom": "thuong",
+  "cau": "Đan lưới từ mờ sáng, chiều gió êm thì ghe nhà tôi ra khơi mẻ đầu năm."
+ },
+ {
+  "id": "thuong-138",
+  "nhom": "thuong",
+  "cau": "Trên lớp yêu cầu phân tích thơ Hàn Mặc Tử, \"máu\" với \"trăng\" xuất hiện dày đặc, em viết được bốn trang."
+ },
+ {
+  "id": "thuong-139",
+  "nhom": "thuong",
+  "cau": "Chị em công đoàn tổ chức thi cắm hoa, bình của tổ may tụi em được giải ba."
+ },
+ {
+  "id": "thuong-140",
+  "nhom": "thuong",
+  "cau": "Tui bán vé số gặp ông khách trúng giải ba, ổng quay lại cho tui năm trăm, tui đãi cả xóm trọ chè."
+ },
+ {
+  "id": "thuong-141",
+  "nhom": "thuong",
+  "cau": "em sap tot nghiep nganh thu y, hom nay lan dau duoc phu mo triet san cho meo, run ma vui"
+ },
+ {
+  "id": "thuong-142",
+  "nhom": "thuong",
+  "cau": "Từ ngày có cháu, ông nhà tôi bỏ hẳn cái tật ngáy to, hay tại tôi quen rồi chẳng biết."
+ },
+ {
+  "id": "thuong-143",
+  "nhom": "thuong",
+  "cau": "Phim kiếm hiệp hồi xưa, nhân vật chính rớt vực là y như rằng nhặt được bí kíp."
+ },
+ {
+  "id": "thuong-144",
+  "nhom": "thuong",
+  "cau": "Bữa nay đi họp phụ huynh, cô khen thằng bé biết giúp bạn, tôi về mua cho nó cây kem."
+ },
+ {
+  "id": "thuong-145",
+  "nhom": "thuong",
+  "cau": "Xe máy chết máy giữa đường, dắt bộ hai cây số mới có tiệm sửa, thay cái bugi là chạy ngon."
+ },
+ {
+  "id": "thuong-146",
+  "nhom": "thuong",
+  "cau": "Ông anh em mê đấu kiếm, tháng rồi thi cấp thành phố, bị đâm trúng ba điểm là thua, về còn cười hề hề."
+ },
+ {
+  "id": "thuong-147",
+  "nhom": "thuong",
+  "cau": "di cho tet voi me, tra gia hang say sua, cuoi cung mua mac hon nguoi ta 10 ngan"
+ },
+ {
+  "id": "thuong-148",
+  "nhom": "thuong",
+  "cau": "Tranh thủ cuối tuần sắp lại kệ sách, tặng thư viện xã hơn ba chục cuốn không đọc nữa."
+ },
+ {
+  "id": "thuong-149",
+  "nhom": "thuong",
+  "cau": "Học tới bài hệ miễn dịch, thầy ví bạch cầu như lính canh, con vi trùng nào lẻn vô là bị nuốt, tụi em nhớ liền."
+ },
+ {
+  "id": "thuong-150",
+  "nhom": "thuong",
+  "cau": "Tập chụp ảnh bằng điện thoại, sáng nay săn được tấm sương mù trên đồi chè đẹp ngoài mong đợi."
+ }
+]

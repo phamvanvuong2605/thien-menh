@@ -1,0 +1,642 @@
+[
+ {
+  "cite": "Hosseinioun, Neffke, Zhang, Youn 2025, Nature Human Behaviour",
+  "url": "https://doi.org/10.1038/s41562-024-02093-2",
+  "doi": "10.1038/s41562-024-02093-2",
+  "n": "20 triệu lý lịch, 70 triệu lần chuyển việc (Mỹ); 120 kỹ năng O*NET",
+  "effect": "Phần lương trội của kỹ năng chuyên sâu lồng gần như biến mất khi kiểm soát kỹ năng chung",
+  "level": "F",
+  "supports": "C1",
+  "against": "Phụ thuộc suy ra từ đồng yêu cầu nghề; chỉ Mỹ; tác giả để ngỏ khởi nghiệp và nước đang phát triển"
+ },
+ {
+  "cite": "Alabdulkareem và cs. 2018, Science Advances",
+  "url": "https://doi.org/10.1126/sciadv.aao6030",
+  "doi": "10.1126/sciadv.aao6030",
+  "n": "dữ liệu nghề O*NET (Mỹ)",
+  "effect": "Kỹ năng phân cực thành hai cụm; cụm này giới hạn chuyển nghề",
+  "level": "A",
+  "supports": "C1 (bối cảnh, không trích trong C.md)",
+  "against": "Quan sát"
+ },
+ {
+  "cite": "Stephany & Teutloff 2023, Research Policy",
+  "url": "https://doi.org/10.1016/j.respol.2023.104898",
+  "doi": "10.1016/j.respol.2023.104898",
+  "n": "962 kỹ năng",
+  "effect": "Giá trị kỹ năng phụ thuộc tính bổ trợ; kỹ năng AI +21% lương trung bình",
+  "level": "A",
+  "supports": "C1 (bối cảnh, không trích trong C.md)",
+  "against": "Quan sát, thị trường làm tự do trực tuyến"
+ },
+ {
+  "cite": "Johnson & Jackson 2019, AEJ: Economic Policy",
+  "url": "https://doi.org/10.1257/pol.20180510",
+  "doi": "10.1257/pol.20180510",
+  "n": "các nhóm sinh ở Mỹ",
+  "effect": "Head Start và chi tiêu trường học khuếch đại nhau ở trẻ nghèo",
+  "level": "A",
+  "supports": "Bổ trợ động (C1)",
+  "against": "Trẻ em, không phải người lớn"
+ },
+ {
+  "cite": "Malamud, Pop-Eleches, Urquiola 2016, NBER w22112",
+  "url": "https://doi.org/10.3386/w22112",
+  "doi": "10.3386/w22112",
+  "n": "dữ liệu hành chính Romania",
+  "effect": "Không thấy tương tác có ý nghĩa",
+  "level": "A",
+  "supports": "Phản chứng bổ trợ động (C1)",
+  "against": "Có thể do phản ứng hành vi của gia đình"
+ },
+ {
+  "cite": "Sala và cs. 2019, Collabra: Psychology",
+  "url": "https://doi.org/10.1525/collabra.203",
+  "doi": "10.1525/collabra.203",
+  "n": "phân tích gộp bậc hai; k = 99, 119, 233",
+  "effect": "Chuyển giao xa bằng 0 sau khi chỉnh giả dược và thiên lệch công bố",
+  "level": "A",
+  "supports": "C1: không luyện trí não chung",
+  "against": "Chỉ nói về luyện nhận thức, không nói về ngôn ngữ hay toán dùng trực tiếp"
+ },
+ {
+  "cite": "Abebe và cs. 2021, Review of Economic Studies",
+  "url": "https://doi.org/10.1093/restud/rdaa057",
+  "doi": "10.1093/restud/rdaa057",
+  "n": "khoảng 3.052 người 18-29 tuổi, Addis Ababa (S)",
+  "effect": "Sau 4 năm thu nhập khoảng +20% (S; bản nháp cũ 25%); trợ cấp đi lại hết tác dụng",
+  "level": "A (con số: S)",
+  "supports": "C2",
+  "against": "Người trẻ, thị trường lao động chính thức"
+ },
+ {
+  "cite": "Carranza, Garlick, Orkin, Rankin 2022, American Economic Review",
+  "url": "https://doi.org/10.1257/aer.20200961",
+  "doi": "10.1257/aer.20200961",
+  "n": "người tìm việc Nam Phi (cỡ mẫu chưa đọc được)",
+  "effect": "Chứng nhận chia sẻ được: việc làm +17%, thu nhập +34% (S)",
+  "level": "A (con số: S)",
+  "supports": "C2",
+  "against": "Bản khó chia sẻ tác dụng nhỏ hơn nhiều"
+ },
+ {
+  "cite": "Abel, Burger, Piraino 2020, AEJ: Applied",
+  "url": "https://doi.org/10.1257/app.20180666",
+  "doi": "10.1257/app.20180666",
+  "n": "không ghi trong tóm tắt",
+  "effect": "Gọi lại +60% khi kèm thư giới thiệu; do phụ nữ kéo",
+  "level": "A",
+  "supports": "C2",
+  "against": "Tác động việc làm chủ yếu ở phụ nữ"
+ },
+ {
+  "cite": "Pallais 2014, American Economic Review",
+  "url": "https://doi.org/10.1257/aer.104.11.3565",
+  "doi": "10.1257/aer.104.11.3565",
+  "n": "952 người được thuê ngẫu nhiên",
+  "effect": "Được thuê và được nhận xét chi tiết cải thiện việc làm về sau",
+  "level": "A",
+  "supports": "C2",
+  "against": "Chợ việc trực tuyến"
+ },
+ {
+  "cite": "Heller & Kessler 2021, NBER w29579",
+  "url": "https://doi.org/10.3386/w29579",
+  "doi": "10.3386/w29579",
+  "n": "43.409 thanh niên New York",
+  "effect": "Thư giới thiệu: việc làm +3 điểm %, thu nhập 4 năm +4,9%",
+  "level": "A",
+  "supports": "C2 (không trích trong C.md)",
+  "against": "Làm giảm tỷ lệ tốt nghiệp trung học đúng hạn"
+ },
+ {
+  "cite": "Bassi & Nansamba 2021, Economic Journal",
+  "url": "https://doi.org/10.1093/ej/ueab071",
+  "doi": "10.1093/ej/ueab071",
+  "n": "thanh niên và doanh nghiệp nhỏ Uganda",
+  "effect": "Chứng nhận kỹ năng mềm tăng thu nhập nếu có việc",
+  "level": "A",
+  "supports": "C2 (không trích trong C.md)",
+  "against": "Có điều kiện là có việc"
+ },
+ {
+  "cite": "Groh, McKenzie, Shammout, Vishwanath 2015, IZA J Labor Economics",
+  "url": "https://doi.org/10.1186/s40172-015-0022-8",
+  "doi": "10.1186/s40172-015-0022-8",
+  "n": "hơn 1.000 lượt ghép, Jordan",
+  "effect": "83% từ chối việc hoặc nghỉ nhanh",
+  "level": "A",
+  "supports": "Phản chứng C2 (không trích trong C.md)",
+  "against": "Người có bằng cấp chê điều kiện việc"
+ },
+ {
+  "cite": "Crépon, Duflo, Gurgand, Rathelot, Zamora 2013, QJE",
+  "url": "https://doi.org/10.1093/qje/qjt001",
+  "doi": "10.1093/qje/qjt001",
+  "n": "235 thị trường lao động Pháp",
+  "effect": "Lợi ngắn hạn, một phần lấy của người không được hỗ trợ",
+  "level": "A",
+  "supports": "Phản chứng C2",
+  "against": "Thanh niên có học ở Pháp"
+ },
+ {
+  "cite": "Carranza & McKenzie 2024, J Economic Perspectives",
+  "url": "https://doi.org/10.1257/jep.38.1.221",
+  "doi": "10.1257/jep.38.1.221",
+  "n": "tổng quan",
+  "effect": "Tác động điển hình nhỏ; có nơi ràng buộc là thiếu việc",
+  "level": "A",
+  "supports": "Phản chứng C2",
+  "against": ""
+ },
+ {
+  "cite": "Autor & Houseman 2010, AEJ: Applied",
+  "url": "https://doi.org/10.1257/app.2.3.96",
+  "doi": "10.1257/app.2.3.96",
+  "n": "người nhận trợ cấp ở Detroit",
+  "effect": "Việc thời vụ qua trung gian không cải thiện, có thể làm giảm thu nhập về sau",
+  "level": "A",
+  "supports": "Phản chứng C2",
+  "against": "Việc tuyển trực tiếp thì có lợi"
+ },
+ {
+  "cite": "van de Rijt và cs. 2014, PNAS",
+  "url": "https://doi.org/10.1073/pnas.1316836111",
+  "doi": "10.1073/pnas.1316836111",
+  "n": "4 hệ thống thật",
+  "effect": "Thành công ngẫu nhiên ban đầu giúp về sau; lợi ích biên giảm dần",
+  "level": "A",
+  "supports": "C2",
+  "against": ""
+ },
+ {
+  "cite": "Bol, de Vaan, van de Rijt 2018, PNAS",
+  "url": "https://doi.org/10.1073/pnas.1719557115",
+  "doi": "10.1073/pnas.1719557115",
+  "n": "chương trình tài trợ 2 tỷ euro",
+  "effect": "Hơn gấp đôi vốn (180.000 euro) trong 8 năm; một phần do người trượt ít nộp lại",
+  "level": "A",
+  "supports": "C2",
+  "against": "Giới khoa học"
+ },
+ {
+  "cite": "Wang, Jones, Wang 2019, Nature Communications",
+  "url": "https://doi.org/10.1038/s41467-019-12189-3",
+  "doi": "10.1038/s41467-019-12189-3",
+  "n": "người nộp NIH R01",
+  "effect": "Suýt đạt: bỏ cuộc nhiều hơn, người trụ lại vượt người vừa đạt",
+  "level": "A",
+  "supports": "Phản chứng lợi thế tích lũy (không trích trong C.md)",
+  "against": "Nguy cơ chọn lọc người trụ lại"
+ },
+ {
+  "cite": "Vaccaro, Almaatouq, Malone 2024, Nature Human Behaviour",
+  "url": "https://doi.org/10.1038/s41562-024-02024-1",
+  "doi": "10.1038/s41562-024-02024-1",
+  "n": "106 thí nghiệm, 370 hệ số",
+  "effect": "g = -0,23 [-0,39; -0,07] so với bên giỏi hơn",
+  "level": "A",
+  "supports": "C3",
+  "against": "Lợi ở việc tạo nội dung; dữ liệu đến 6/2023"
+ },
+ {
+  "cite": "Shen & Tamkin 2026, arXiv 2601.20245",
+  "url": "https://doi.org/10.48550/arxiv.2601.20245",
+  "doi": "10.48550/arxiv.2601.20245",
+  "n": "lập trình viên (số chưa đọc được)",
+  "effect": "AI làm giảm hiểu khái niệm, đọc mã, gỡ lỗi; 3/6 kiểu dùng giữ được việc học",
+  "level": "A",
+  "supports": "C3",
+  "against": "Tiền ấn phẩm, một thư viện"
+ },
+ {
+  "cite": "Budzyń và cs. 2025, Lancet Gastroenterol Hepatol",
+  "url": "https://doi.org/10.1016/s2468-1253(25)00133-5",
+  "doi": "10.1016/s2468-1253(25)00133-5",
+  "n": "1.443 ca, 4 trung tâm Ba Lan",
+  "effect": "ADR 28,4% xuống 22,4%; chênh -6,0 điểm % [-10,5; -1,6]",
+  "level": "A",
+  "supports": "C3",
+  "against": "Quan sát trước-sau"
+ },
+ {
+  "cite": "Bastani và cs. 2025, PNAS",
+  "url": "https://doi.org/10.1073/pnas.2422633122",
+  "doi": "10.1073/pnas.2422633122",
+  "n": "gần 1.000 học sinh",
+  "effect": "-17% khi rút AI không rào chắn; bản có rào gần hết hại",
+  "level": "A",
+  "supports": "C3 (đã dùng trong hồ sơ 02)",
+  "against": "Học sinh trung học"
+ },
+ {
+  "cite": "Groysberg, Lee, Nanda 2008, Management Science",
+  "url": "https://doi.org/10.1287/mnsc.1070.0809",
+  "doi": "10.1287/mnsc.1070.0809",
+  "n": "nhà phân tích chứng khoán ngôi sao",
+  "effect": "Sa sút ít nhất 5 năm khi đổi hãng",
+  "level": "A",
+  "supports": "C3",
+  "against": "Không sa sút nếu sang hãng mạnh hơn hoặc đi cùng nhóm; quan sát"
+ },
+ {
+  "cite": "Huckman & Pisano 2006, Management Science",
+  "url": "https://doi.org/10.1287/mnsc.1050.0464",
+  "doi": "10.1287/mnsc.1050.0464",
+  "n": "bác sĩ mổ tim",
+  "effect": "Số ca ở bệnh viện khác không cải thiện kết quả ở bệnh viện này",
+  "level": "A",
+  "supports": "C3 (không trích trong C.md)",
+  "against": "Quan sát"
+ },
+ {
+  "cite": "Stanton & Thomas 2016, Review of Economic Studies",
+  "url": "https://doi.org/10.1093/restud/rdv042",
+  "doi": "10.1093/restud/rdv042",
+  "n": "chợ việc trực tuyến",
+  "effect": "Người mới thuộc nhóm trung gian có việc và lương cao hơn lúc đầu; lợi thế giảm dần",
+  "level": "A",
+  "supports": "Phản chứng C3",
+  "against": "Quan sát"
+ },
+ {
+  "cite": "Simonsmeier và cs. 2022, Educational Psychologist",
+  "url": "https://doi.org/10.1080/00461520.2021.1939700",
+  "doi": "10.1080/00461520.2021.1939700",
+  "n": "8.776 hệ số",
+  "effect": "r với mức tăng chuẩn hóa = -0,059; khoảng dự báo 95% [-0,688; 0,621]",
+  "level": "A",
+  "supports": "C4",
+  "against": "Dao động rất lớn; mức tăng chuẩn hóa có thể vướng hiệu ứng trần (nhận xét của chúng tôi)"
+ },
+ {
+  "cite": "Koedinger và cs. 2023, PNAS",
+  "url": "https://doi.org/10.1073/pnas.2221311120",
+  "doi": "10.1073/pnas.2221311120",
+  "n": "1,3 triệu quan sát, 27 bộ dữ liệu",
+  "effect": "Khoảng +2,5% chính xác mỗi lần luyện, giống nhau giữa người học",
+  "level": "A",
+  "supports": "C4",
+  "against": "Môn học có bài luyện trực tuyến"
+ },
+ {
+  "cite": "Arthur và cs. 1998, Human Performance",
+  "url": "https://doi.org/10.1207/s15327043hup1101_3",
+  "doi": "10.1207/s15327043hup1101_3",
+  "n": "189 điểm dữ liệu, 53 bài",
+  "effect": "d từ -0,01 đến -1,4 sau hơn 365 ngày",
+  "level": "A",
+  "supports": "C4",
+  "against": "Kỹ năng thể chất phai ít hơn"
+ },
+ {
+  "cite": "Blattman, Fiala, Martinez 2020, AER: Insights",
+  "url": "https://doi.org/10.1257/aeri.20190224",
+  "doi": "10.1257/aeri.20190224",
+  "n": "hàng nghìn thanh niên Uganda",
+  "effect": "+38% thu nhập năm 4, hội tụ năm 9",
+  "level": "A",
+  "supports": "C4",
+  "against": "Tài sản bền và nghề có tay nghề vẫn còn"
+ },
+ {
+  "cite": "Banerjee, Duflo, Sharma 2021, AER: Insights (bản NBER w28074)",
+  "url": "https://doi.org/10.3386/w28074",
+  "doi": "10.3386/w28074",
+  "n": "hộ rất nghèo Tây Bengal, 10 năm",
+  "effect": "Tiêu dùng 0,6 SD; thu nhập 0,3 SD; tăng tới năm 7",
+  "level": "A",
+  "supports": "Phản chứng C4",
+  "against": "Rose và cs. 2024 (10.1093/qopen/qoae031) tái lập được số nhưng thiếu kế hoạch phân tích trước"
+ },
+ {
+  "cite": "Karlan, Osei, Osei-Akoto, Udry 2014, QJE",
+  "url": "https://doi.org/10.1093/qje/qju002",
+  "doi": "10.1093/qje/qju002",
+  "n": "nông dân bắc Ghana",
+  "effect": "Bảo hiểm làm tăng đầu tư và chọn cây rủi ro hơn",
+  "level": "A",
+  "supports": "C5",
+  "against": "Nông nghiệp"
+ },
+ {
+  "cite": "Bryan, Chowdhury, Mobarak 2014, Econometrica",
+  "url": "https://doi.org/10.3982/ecta10489",
+  "doi": "10.3982/ecta10489",
+  "n": "hộ nông thôn Bangladesh",
+  "effect": "22% hộ cử người đi; đi lại nhiều hơn 8-10 điểm % sau 1 và 3 năm",
+  "level": "A",
+  "supports": "C5",
+  "against": "Mô hình của tác giả khó khớp số liệu"
+ },
+ {
+  "cite": "Balboni và cs. 2022, QJE",
+  "url": "https://doi.org/10.1093/qje/qjab045",
+  "doi": "10.1093/qje/qjab045",
+  "n": "6.000 hộ, 11 năm",
+  "effect": "Có ngưỡng tài sản",
+  "level": "A",
+  "supports": "Bẫy nghèo",
+  "against": "Bị Karlan, Raswan & Udry 2026 bác"
+ },
+ {
+  "cite": "Karlan, Raswan, Udry 2026, NBER w35253",
+  "url": "https://doi.org/10.3386/w35253",
+  "doi": "10.3386/w35253",
+  "n": "7 chương trình khác và dữ liệu lặp ở Bangladesh, Ghana",
+  "effect": "Không thấy bẫy nghèo theo ngưỡng tài sản",
+  "level": "A",
+  "supports": "C5",
+  "against": "Bản thảo; có thể thiếu lực thống kê (S)"
+ },
+ {
+  "cite": "O'Donnell và cs. 2021, PNAS",
+  "url": "https://doi.org/10.1073/pnas.2103313118",
+  "doi": "10.1073/pnas.2103313118",
+  "n": "20 nghiên cứu lặp lại",
+  "effect": "4/20 có ý nghĩa; 80% hiệu ứng nhỏ hơn gốc; 30% ngược chiều",
+  "level": "F",
+  "supports": "C5",
+  "against": "Shah và cs. 2023 nói ít nhất 10/20 có vấn đề; đính chính 2022 (PMC9860137) sửa vài phân tích, thay một lần lặp lại, và nói chỉ 18/20 kết quả gốc có ý nghĩa; con số 4/20 lấy từ bản văn trên Europe PMC, chưa chắc là bản đã sửa"
+ },
+ {
+  "cite": "Shah, Zhao, Mullainathan, Shafir 2023, PNAS",
+  "url": "https://doi.org/10.1073/pnas.2206054120",
+  "doi": "10.1073/pnas.2206054120",
+  "n": "thư phản hồi",
+  "effect": "Phản đối cách chọn mẫu và phân tích",
+  "level": "F (phần đầu)",
+  "supports": "Phản chứng của O'Donnell",
+  "against": "Có thư đáp lại e2304251120, chưa đọc"
+ },
+ {
+  "cite": "Carvalho, Meier, Wang 2016, American Economic Review",
+  "url": "https://doi.org/10.1257/aer.20140481",
+  "doi": "10.1257/aer.20140481",
+  "n": "hộ thu nhập thấp ở Mỹ",
+  "effect": "Không khác về nhận thức trước và sau ngày lương",
+  "level": "A",
+  "supports": "C5 (không trích trong C.md)",
+  "against": "Mani 2013 (10.1126/science.1238041) thấy có khác ở nông dân"
+ },
+ {
+  "cite": "Belot, Kircher, Muller 2019, Review of Economic Studies",
+  "url": "https://doi.org/10.1093/restud/rdy059",
+  "doi": "10.1093/restud/rdy059",
+  "n": "12 buổi hằng tuần",
+  "effect": "Mở rộng nghề cân nhắc, tăng phỏng vấn, nhất là người tìm hẹp",
+  "level": "A",
+  "supports": "C6",
+  "against": "Quy mô phòng máy"
+ },
+ {
+  "cite": "Belot, Kircher, Muller 2025, Economic Journal",
+  "url": "https://doi.org/10.1093/ej/ueaf041",
+  "doi": "10.1093/ej/ueaf041",
+  "n": "người thất nghiệp lâu",
+  "effect": "Tăng khả năng có việc ổn định và đạt ngưỡng thu nhập",
+  "level": "A",
+  "supports": "C6",
+  "against": ""
+ },
+ {
+  "cite": "Altmann và cs. 2026, Review of Economic Studies",
+  "url": "https://doi.org/10.1093/restud/rdag112",
+  "doi": "10.1093/restud/rdag112",
+  "n": "nền tảng việc làm công Đan Mạch",
+  "effect": "Có lợi khi ít người nhận, biến mất khi nhiều người nhận",
+  "level": "A",
+  "supports": "Phản chứng C6",
+  "against": ""
+ },
+ {
+  "cite": "Liu và cs. 2021, Nature Communications",
+  "url": "https://doi.org/10.1038/s41467-021-25477-8",
+  "doi": "10.1038/s41467-021-25477-8",
+  "n": "nghệ sĩ, đạo diễn, nhà khoa học",
+  "effect": "Dò rồi dồn đi cùng lúc bắt đầu giai đoạn rực rỡ; hiệu ứng khiêm tốn",
+  "level": "F",
+  "supports": "C6",
+  "against": "Tương quan; chỉ người có sự nghiệp đủ dài"
+ },
+ {
+  "cite": "Shin & Ariely 2004, Management Science",
+  "url": "https://doi.org/10.1287/mnsc.1030.0148",
+  "doi": "10.1287/mnsc.1030.0148",
+  "n": "4 thí nghiệm",
+  "effect": "Trả giá để giữ lựa chọn sắp mất dù ít thiết",
+  "level": "A",
+  "supports": "Phản chứng C6",
+  "against": "Trò chơi trong phòng thí nghiệm"
+ },
+ {
+  "cite": "Shin & Milkman 2016, OBHDP",
+  "url": "https://doi.org/10.1016/j.obhdp.2016.04.003",
+  "doi": "10.1016/j.obhdp.2016.04.003",
+  "n": "nhiều thí nghiệm",
+  "effect": "Nghĩ về phương án dự phòng làm giảm gắng sức",
+  "level": "S",
+  "supports": "C6 (không trích trong C.md)",
+  "against": "Việc ngắn, dựa vào gắng sức"
+ },
+ {
+  "cite": "Lehman & Stanley 2011, Evolutionary Computation",
+  "url": "https://doi.org/10.1162/evco_a_00025",
+  "doi": "10.1162/evco_a_00025",
+  "n": "mô phỏng",
+  "effect": "Tìm cái mới thắng tìm theo mục tiêu trong mê cung và robot hai chân",
+  "level": "A",
+  "supports": "C6",
+  "against": "Không phải người"
+ },
+ {
+  "cite": "Levitt 2021, Review of Economic Studies",
+  "url": "https://doi.org/10.1093/restud/rdaa016",
+  "doi": "10.1093/restud/rdaa016",
+  "n": "thí nghiệm tung đồng xu",
+  "effect": "Người được bảo 'đổi' hài lòng hơn sau 6 tháng",
+  "level": "A",
+  "supports": "C6 (không trích trong C.md)",
+  "against": "Mẫu tự chọn, đang phân vân"
+ },
+ {
+  "cite": "Kardas & O'Brien 2018, Psychological Science",
+  "url": "https://doi.org/10.1177/0956797617740646",
+  "doi": "10.1177/0956797617740646",
+  "n": "2.225",
+  "effect": "Xem nhiều làm tăng tự tin, không tăng năng lực",
+  "level": "A",
+  "supports": "Phép thử né tránh",
+  "against": "Kỹ năng ngắn"
+ },
+ {
+  "cite": "Schwinger và cs. 2014, J Educational Psychology",
+  "url": "https://doi.org/10.1037/a0035832",
+  "doi": "10.1037/a0035832",
+  "n": "25.550",
+  "effect": "r = -0,23",
+  "level": "A",
+  "supports": "Phép thử né tránh",
+  "against": "Tương quan, học đường"
+ },
+ {
+  "cite": "Abel, Burger, Carranza, Piraino 2019, AEJ: Applied",
+  "url": "https://doi.org/10.1257/app.20170566",
+  "doi": "10.1257/app.20170566",
+  "n": "thanh niên thất nghiệp Nam Phi",
+  "effect": "Đơn +15%, lời mời +30%, việc làm +26%",
+  "level": "A",
+  "supports": "Phản chứng né tránh",
+  "against": "Nhắc hằng tuần và bạn đồng hành không thêm lợi"
+ },
+ {
+  "cite": "Lin, Westgate, Shepperd, Webster 2026, J Research in Personality",
+  "url": "https://doi.org/10.1016/j.jrp.2026.104799",
+  "doi": "10.1016/j.jrp.2026.104799",
+  "n": "4.863; 21 nghiên cứu",
+  "effect": "Trì hoãn có ích nhìn chung không đi cùng hạnh phúc thấp; thiệt hại hiệu suất nhỏ hơn",
+  "level": "A (tóm tắt bản tiền ấn phẩm)",
+  "supports": "Phản chứng né tránh",
+  "against": "Phần lớn ngắn hạn"
+ },
+ {
+  "cite": "Rajkumar và cs. 2022, Science",
+  "url": "https://doi.org/10.1126/science.abl4476",
+  "doi": "10.1126/science.abl4476",
+  "n": "hơn 20 triệu người, 5 năm",
+  "effect": "Chữ U ngược theo độ yếu; khác theo ngành",
+  "level": "A",
+  "supports": "Bảng 3",
+  "against": "LinkedIn"
+ },
+ {
+  "cite": "Wheeler và cs. 2022, AEJ: Applied",
+  "url": "https://doi.org/10.1257/app.20200025",
+  "doi": "10.1257/app.20200025",
+  "n": "hơn 1.600 học viên, 30 khóa",
+  "effect": "Việc làm +7 điểm % (10%), kéo dài 12 tháng",
+  "level": "A",
+  "supports": "Bảng 3",
+  "against": ""
+ },
+ {
+  "cite": "Dimitriadis & Koning 2022, Management Science",
+  "url": "https://doi.org/10.1287/mnsc.2022.4334",
+  "doi": "10.1287/mnsc.2022.4334",
+  "n": "chủ kinh doanh ở Togo",
+  "effect": "Bạn nghề +50%, lợi nhuận khoảng +20%",
+  "level": "A",
+  "supports": "Bảng 3",
+  "against": ""
+ },
+ {
+  "cite": "Cai & Szeidl 2018, QJE",
+  "url": "https://doi.org/10.1093/qje/qjx049",
+  "doi": "10.1093/qje/qjx049",
+  "n": "2.820 doanh nghiệp Trung Quốc",
+  "effect": "Doanh thu +8,1%, còn sau 1 năm",
+  "level": "A",
+  "supports": "Bảng 3",
+  "against": "Chủ doanh nghiệp, không phải người làm thuê"
+ },
+ {
+  "cite": "Field và cs. 2016, AEJ: Economic Policy",
+  "url": "https://doi.org/10.1257/pol.20140215",
+  "doi": "10.1257/pol.20140215",
+  "n": "khách hàng ngân hàng phụ nữ Ấn Độ",
+  "effect": "Chỉ có tác dụng khi học cùng bạn",
+  "level": "A",
+  "supports": "Bảng 3",
+  "against": ""
+ },
+ {
+  "cite": "Alfonsi, Namubiru, Spaziani 2024, G2LM|LIC WP 87",
+  "url": "https://g2lm-lic.iza.org/wp-content/uploads/2024/09/glmlic-wp087.pdf",
+  "doi": "",
+  "n": "1.112 học viên nghề Uganda",
+  "effect": "Thu nhập +18% sau 1 năm; chủ yếu nhờ thông tin",
+  "level": "S",
+  "supports": "Cố vấn đi trước vài bước (không trích trong C.md)",
+  "against": "Bản thảo"
+ },
+ {
+  "cite": "Chetty, Hendren, Katz 2016, American Economic Review",
+  "url": "https://doi.org/10.1257/aer.20150572",
+  "doi": "10.1257/aer.20150572",
+  "n": "thí nghiệm MTO",
+  "effect": "Lợi nếu chuyển trước 13 tuổi; thiếu niên hơi thiệt",
+  "level": "A",
+  "supports": "Bảng 3",
+  "against": ""
+ },
+ {
+  "cite": "Nakamura, Sigurðsson, Steinsson 2022, Review of Economic Studies",
+  "url": "https://doi.org/10.1093/restud/rdab062",
+  "doi": "10.1093/restud/rdab062",
+  "n": "một thị trấn Iceland",
+  "effect": "Trẻ lợi lớn; chủ hộ hơi thiệt",
+  "level": "A",
+  "supports": "Bảng 3",
+  "against": "Sai số lớn"
+ },
+ {
+  "cite": "Oprea và cs. 2019, Eur J Work Organ Psychol",
+  "url": "https://doi.org/10.1080/1359432x.2019.1646728",
+  "doi": "10.1080/1359432x.2019.1646728",
+  "n": "14 nghiên cứu",
+  "effect": "Gắn kết g = 0,31 [0,14; 0,50]",
+  "level": "A",
+  "supports": "Bảng 3",
+  "against": "Hiệu suất công việc chỉ tăng ở ngành y tế"
+ },
+ {
+  "cite": "Maguire, Persson, Tinghög 2023, J Economic Science Association",
+  "url": "https://doi.org/10.1007/s40881-023-00134-6",
+  "doi": "10.1007/s40881-023-00134-6",
+  "n": "14.005; 39 nghiên cứu",
+  "effect": "d = 0,22",
+  "level": "A",
+  "supports": "Bảng 3",
+  "against": "Nhỏ hơn nhiều so với Frederick 2009"
+ },
+ {
+  "cite": "Milyavskaya, Saunders, Inzlicht 2020, J Personality",
+  "url": "https://doi.org/10.1111/jopy.12604",
+  "doi": "10.1111/jopy.12604",
+  "n": "197 người, 4.462 ham muốn",
+  "effect": "Các chiến lược hiệu quả tương tự; dùng nhiều cách thì hơn",
+  "level": "A",
+  "supports": "Mục 4",
+  "against": "Tự báo cáo, sinh viên"
+ },
+ {
+  "cite": "Bessone, Rao, Schilbach, Schofield 2021, QJE",
+  "url": "https://doi.org/10.1093/qje/qjab013",
+  "doi": "10.1093/qje/qjab013",
+  "n": "người thu nhập thấp ở Chennai",
+  "effect": "+27 phút ngủ đêm: không tác dụng; ngủ trưa: +0,12 SD",
+  "level": "A",
+  "supports": "Mục 4",
+  "against": "Ba tuần; giấc ngủ đứt quãng"
+ },
+ {
+  "cite": "Larsen & Torm 2011, University of Copenhagen",
+  "url": "https://researchprofiles.ku.dk/da/publications/5bebd900-025a-476b-b4cb-6263231acfb3",
+  "doi": "",
+  "n": "nhân viên doanh nghiệp vừa và nhỏ Việt Nam",
+  "effect": "Quen người trong hãng đi cùng lương cao hơn",
+  "level": "A",
+  "supports": "Mục 5",
+  "against": "Tương quan"
+ },
+ {
+  "cite": "Ashlagi và cs. 2026, arXiv 2609.30058",
+  "url": "https://doi.org/10.48550/arxiv.2609.30058",
+  "doi": "10.48550/arxiv.2609.30058",
+  "n": "mô hình lý thuyết",
+  "effect": "Hồ sơ kém thông tin thì người hợp mà thiếu kinh nghiệm thiệt nhất",
+  "level": "A",
+  "supports": "Mục 5",
+  "against": "Chưa có dữ liệu thực"
+ }
+]

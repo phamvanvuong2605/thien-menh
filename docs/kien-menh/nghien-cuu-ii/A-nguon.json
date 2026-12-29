@@ -1,0 +1,522 @@
+[
+ {
+  "cite": "Belot, Kircher & Müller 2019, Review of Economic Studies 86(4)",
+  "url": "https://doi.org/10.1093/restud/rdy059",
+  "doi": "10.1093/restud/rdy059",
+  "n": "không nêu trong tóm tắt",
+  "effect": "RCT 12 tuần: xét nghề rộng hơn, thêm phỏng vấn, rõ ở người tìm hẹp",
+  "level": "A",
+  "supports": "1.1",
+  "against": "Không đo mở rộng khát vọng ngoài việc làm"
+ },
+ {
+  "cite": "Belot, Kircher & Müller 2025, Economic Journal",
+  "url": "https://doi.org/10.1093/ej/ueaf041",
+  "doi": "10.1093/ej/ueaf041",
+  "n": "không nêu trong tóm tắt",
+  "effect": "RCT, thất nghiệp dài hạn: tác động dương, lớn lên ngưỡng thu nhập và việc ổn định",
+  "level": "A",
+  "supports": "1.1",
+  "against": ""
+ },
+ {
+  "cite": "Belot, de Koning, Fouarge, Kircher et al. 2025, NBER WP 33819",
+  "url": "https://doi.org/10.3386/w33819",
+  "doi": "10.3386/w33819",
+  "n": "30.129 (S, bản sơ bộ 2023)",
+  "effect": "RCT: việc làm, giờ, thu nhập +5–6% sau 18 tháng ở thị trường yếu; video động viên hiếm người xem",
+  "level": "A",
+  "supports": "1.1",
+  "against": "Chưa qua bình duyệt; hiệu ứng ở nhóm thị trường yếu"
+ },
+ {
+  "cite": "Altmann, Glenny, Mahlstedt & Sebald 2026, Review of Economic Studies",
+  "url": "https://doi.org/10.1093/restud/rdag112",
+  "doi": "10.1093/restud/rdag112",
+  "n": "~92.000 (S)",
+  "effect": "Lợi khi ít người nhận; giảm rồi mất khi mật độ cao, do chen chúc",
+  "level": "A",
+  "supports": "1.1 (lợi trực tiếp)",
+  "against": "1.1: gợi ý đại trà cùng hướng tự triệt tiêu"
+ },
+ {
+  "cite": "Narciso, Newman & Tarp 2026, J. Economic Behavior & Organization",
+  "url": "https://doi.org/10.1016/j.jebo.2026.107665",
+  "doi": "10.1016/j.jebo.2026.107665",
+  "n": "803 hộ, 88 xã (S)",
+  "effect": "RCT Việt Nam: locus of control tăng tạm thời; thu nhập không đổi",
+  "level": "A",
+  "supports": "1.1",
+  "against": ""
+ },
+ {
+  "cite": "Bernard, Dercon, Orkin, Schinaia (& Taffesse) 2026, Quarterly Journal of Economics",
+  "url": "https://doi.org/10.1093/qje/qjag002",
+  "doi": "10.1093/qje/qjag002",
+  "n": "không nêu trong tóm tắt",
+  "effect": "RCT Ethiopia: sau 5 năm tăng đầu tư nông nghiệp, giáo dục con, tài sản",
+  "level": "A",
+  "supports": "Gương liên hệ được có thể tác động lâu",
+  "against": "1.1 (phản chứng)"
+ },
+ {
+  "cite": "Wise, Seidenberger & Maiti 2026, Proc. AAAI/ACM AIES 9(4)",
+  "url": "https://doi.org/10.1609/aies.v9i4.43346",
+  "doi": "10.1609/aies.v9i4.43346",
+  "n": "165.000 phản hồi, 11 mô hình",
+  "effect": "Trades & Labor ~40% chỗ tuyển dự kiến nhưng 6% hiển thị; lệch bằng cấp 44,8% so với 20,6%",
+  "level": "A",
+  "supports": "1.1: không để LLM tự sinh danh sách lựa chọn",
+  "against": "Dữ liệu nghề Mỹ; kiểm đầu ra, không đo người dùng"
+ },
+ {
+  "cite": "Born, Curhan & Bowles 2026, arXiv:2610.14036",
+  "url": "https://arxiv.org/abs/2610.14036",
+  "doi": null,
+  "n": "4 mô hình, 2 thí nghiệm kiểm toán",
+  "effect": "LLM khuyên lương mục tiêu thấp hơn và ưu tiên chăm sóc/linh hoạt cho hồ sơ nữ",
+  "level": "A",
+  "supports": "1.1",
+  "against": "Bản thảo; bối cảnh thương lượng việc làm"
+ },
+ {
+  "cite": "Orkin, Garlick, Mahmud, Sedlmayr, Haushofer & Dercon 2026, Review of Economic Studies",
+  "url": "https://doi.org/10.1093/restud/rdag100",
+  "doi": "10.1093/restud/rdag100",
+  "n": "8.300 người, 415 làng",
+  "effect": "RCT Kenya, buổi 80 phút, 17 tháng: lao động, đầu tư, doanh thu, mức sống tăng (S: +5%, +22%, +11% với ba mục đầu)",
+  "level": "A",
+  "supports": "1.2",
+  "against": "Workshop + tiền mặt ≈ tiền mặt đơn thuần (bản NBER w31735)"
+ },
+ {
+  "cite": "McKenzie, Mohpal & Yang 2022, J. Development Economics (NBER WP 28607)",
+  "url": "https://doi.org/10.3386/w28607",
+  "doi": "10.3386/w28607",
+  "n": "2.593 khách vay, 190 nhóm (S)",
+  "effect": "RCT: mục tiêu cao hơn; sau 2 năm không tiết kiệm hơn, vay và đầu tư giảm, niềm tin kiểm soát giảm; đạt trung bình ~5% mục tiêu (S)",
+  "level": "A",
+  "supports": "1.2",
+  "against": "Một bối cảnh; cơ chế 'nản' là diễn giải. DOI bản tạp chí: 10.1016/j.jdeveco.2022.102846"
+ },
+ {
+  "cite": "Goux, Gurgand & Maurin 2016, Economic Journal",
+  "url": "https://doi.org/10.1111/ecoj.12317",
+  "doi": "10.1111/ecoj.12317",
+  "n": "không nêu trong tóm tắt",
+  "effect": "RCT: lưu ban và bỏ học giảm 25–40%",
+  "level": "A",
+  "supports": "1.2",
+  "against": "Học sinh lớp cuối cấp hai, không phải người lớn"
+ },
+ {
+  "cite": "Galiani, Gertler & Undurraga 2018, NBER WP 24264",
+  "url": "https://doi.org/10.3386/w24264",
+  "doi": "10.3386/w24264",
+  "n": "không nêu trong tóm tắt",
+  "effect": "Khát vọng nhà ở tan 38%/tháng; không đổi đầu tư",
+  "level": "A",
+  "supports": "1.2",
+  "against": "Ước lượng từ mô hình cấu trúc"
+ },
+ {
+  "cite": "Janzen, Magnan, Sharma & Thompson (bản WP 2015; JEBO 2017)",
+  "url": "https://doi.org/10.22004/ag.econ.205757",
+  "doi": "10.22004/ag.econ.205757",
+  "n": "không nêu trong tóm tắt",
+  "effect": "Khoảng cách khát vọng (không phải mức) liên hệ với hành vi hướng tương lai",
+  "level": "A",
+  "supports": "1.2",
+  "against": "Tương quan, nông thôn Nepal"
+ },
+ {
+  "cite": "Lockwood & Kunda 1997, JPSP",
+  "url": "https://doi.org/10.1037/0022-3514.73.1.91",
+  "doi": "10.1037/0022-3514.73.1.91",
+  "n": "không nêu trong tóm tắt",
+  "effect": "Ngôi sao nâng khi thấy với tới, hạ khi thấy không với tới",
+  "level": "A",
+  "supports": "1.2, bảng",
+  "against": "Thí nghiệm cũ; chưa tìm bản lặp lại"
+ },
+ {
+  "cite": "Gladstone & Cimpian 2021, Int. J. STEM Education",
+  "url": "https://doi.org/10.1186/s40594-021-00315-x",
+  "doi": "10.1186/s40594-021-00315-x",
+  "n": "55 bài",
+  "effect": "Tổng quan: gương cần giống mình và thành công trông với tới được",
+  "level": "F (phần kết quả, khuyến nghị, giới hạn)",
+  "supports": "1.1, 1.2",
+  "against": "Tác giả nói kết luận còn dè dặt, có thể thiên lệch công bố; học sinh"
+ },
+ {
+  "cite": "Alfonsi, Namubiru & Spaziani, Meet Your Future (G²LM|LIC WP 87, 2024)",
+  "url": "https://g2lm-lic.iza.org/publications/wp/meet-your-future-experimental-evidence-on-the-labor-market-effects-of-mentors/",
+  "doi": null,
+  "n": "1.112",
+  "effect": "RCT Uganda: trò chuyện với người đang làm; cơ chế chính là thông tin về việc khởi điểm và khích lệ, không phải giới thiệu việc",
+  "level": "S",
+  "supports": "1.1 (hỏi người đang làm)",
+  "against": "Bản thảo, chỉ thấy đoạn trích; không dùng trong A.md"
+ },
+ {
+  "cite": "Patzl, Oberleiter & Pietschnig 2024, Journal of Intelligence",
+  "url": "https://doi.org/10.3390/jintelligence12090081",
+  "doi": "10.3390/jintelligence12090081",
+  "n": "36.833",
+  "effect": "r = 0,30 [0,27; 0,33]",
+  "level": "A",
+  "supports": "1.3",
+  "against": "Năng lực số tự đánh giá đúng hơn"
+ },
+ {
+  "cite": "Barth, Güllich, Macnamara & Hambrick 2024, Sports Medicine",
+  "url": "https://doi.org/10.1007/s40279-023-01906-0",
+  "doi": "10.1007/s40279-023-01906-0",
+  "n": "13.392",
+  "effect": "r = 0,148 (2,2% phương sai)",
+  "level": "F (tóm tắt, phương pháp chọn lọc, giới hạn)",
+  "supports": "1.3",
+  "against": "Người bỏ thi đấu có thể vắng mặt; hẹp dải; chỉ thể thao"
+ },
+ {
+  "cite": "Kiss, Garlick, Orkin & Hensel 2023, Upjohn WP 23-388",
+  "url": "https://doi.org/10.17848/wp23-388",
+  "doi": "10.17848/wp23-388",
+  "n": "thí nghiệm 2: 4.389 (S)",
+  "effect": "Kết quả đo làm đổi niềm tin và hướng tìm việc; thu nhập và chất lượng việc tăng; tổng nỗ lực không đổi",
+  "level": "A",
+  "supports": "1.3",
+  "against": "Bản thảo; chứng cứ về tỷ lệ có việc yếu (S)"
+ },
+ {
+  "cite": "Carranza, Garlick, Orkin & Rankin 2022, American Economic Review",
+  "url": "https://doi.org/10.1257/aer.20200961",
+  "doi": "10.1257/aer.20200961",
+  "n": "không nêu trong tóm tắt",
+  "effect": "Kết quả đo chia sẻ được làm tăng việc làm và thu nhập; không chia sẻ được thì ít hơn",
+  "level": "A",
+  "supports": "1.3",
+  "against": ""
+ },
+ {
+  "cite": "Vazire 2010, JPSP",
+  "url": "https://doi.org/10.1037/a0017908",
+  "doi": "10.1037/a0017908",
+  "n": "165",
+  "effect": "Bạn bè đánh giá đặc điểm liên quan trí lực tốt nhất; bản thân đánh giá đặc điểm lo âu tốt nhất",
+  "level": "A",
+  "supports": "1.3",
+  "against": "Một mẫu nhỏ"
+ },
+ {
+  "cite": "Connelly & Ones 2010, Psychological Bulletin",
+  "url": "https://doi.org/10.1037/a0021212",
+  "doi": "10.1037/a0021212",
+  "n": "44.178",
+  "effect": "Độ thân thiết cần cho tăng đáng kể độ chính xác",
+  "level": "A",
+  "supports": "1.3",
+  "against": "Về tính cách, không phải năng khiếu"
+ },
+ {
+  "cite": "Smither, London & Reilly 2005, Personnel Psychology",
+  "url": "https://doi.org/10.1111/j.1744-6570.2005.514_1.x",
+  "doi": "10.1111/j.1744-6570.2005.514_1.x",
+  "n": "24 nghiên cứu",
+  "effect": "Cải thiện sau phản hồi nhiều nguồn: nhìn chung nhỏ",
+  "level": "A",
+  "supports": "",
+  "against": "1.3: hỏi nhiều người không tự làm người ta giỏi lên"
+ },
+ {
+  "cite": "Kluger & DeNisi 1996, Psychological Bulletin",
+  "url": "https://doi.org/10.1037/0033-2909.119.2.254",
+  "doi": "10.1037/0033-2909.119.2.254",
+  "n": "23.663 quan sát, 607 hiệu ứng",
+  "effect": "d = 0,41; hơn 1/3 can thiệp làm giảm hiệu suất",
+  "level": "A",
+  "supports": "1.3: phản hồi về việc, không về người",
+  "against": ""
+ },
+ {
+  "cite": "Papageorgiou 2014, Review of Economic Studies",
+  "url": "https://doi.org/10.1093/restud/rdt048",
+  "doi": "10.1093/restud/rdt048",
+  "n": "mô hình hiệu chỉnh",
+  "effect": "Lợi thế so sánh học được qua làm việc",
+  "level": "A",
+  "supports": "1.3",
+  "against": "Mô hình, không phải thí nghiệm; không dùng trong A.md"
+ },
+ {
+  "cite": "Malamud 2011, ILR Review",
+  "url": "https://doi.org/10.1177/001979391106400209",
+  "doi": "10.1177/001979391106400209",
+  "n": "khảo sát và hồ sơ cử nhân Anh, Scotland",
+  "effect": "Chuyên sâu sớm thì đổi sang nghề khác ngành nhiều hơn",
+  "level": "A",
+  "supports": "1.3: nếm thử trước khi chọn có giá trị thông tin",
+  "against": "So sánh hai hệ thống; không dùng trong A.md"
+ },
+ {
+  "cite": "Conner & Norman 2022, Frontiers in Psychology",
+  "url": "https://doi.org/10.3389/fpsyg.2022.923464",
+  "doi": "10.3389/fpsyg.2022.923464",
+  "n": "tổng quan; số r từ 7 nghiên cứu",
+  "effect": "Ý định → vận động: 0,60 (ổn định) so với 0,27 (dao động)",
+  "level": "F (các đoạn về độ bền)",
+  "supports": "1.4",
+  "against": "Hành vi sức khỏe, không phải khát vọng đời; số gốc từ Conner & Godin 2007"
+ },
+ {
+  "cite": "Sezer, Riddell, Gucciardi, Sheldon & Sedikides 2025, Motivation Science 11(3)",
+  "url": "https://doi.org/10.1037/mot0000366",
+  "doi": "10.1037/mot0000366",
+  "n": "77 nghiên cứu, 978 hiệu ứng; N = 10.289 và 39.470",
+  "effect": "r > 0,40 giữa các cấu phần",
+  "level": "A",
+  "supports": "1.4",
+  "against": "Tương quan"
+ },
+ {
+  "cite": "Koestner, Otis, Powers, Pelletier & Gagnon 2008, Journal of Personality",
+  "url": "https://doi.org/10.1111/j.1467-6494.2008.00519.x",
+  "doi": "10.1111/j.1467-6494.2008.00519.x",
+  "n": "3 nghiên cứu + phân tích gộp",
+  "effect": "Động cơ tự chủ liên hệ với tiến bộ; động cơ bị kiểm soát thì không",
+  "level": "A",
+  "supports": "1.4",
+  "against": "Tương quan"
+ },
+ {
+  "cite": "Gilbert, Killingsworth, Eyre & Wilson 2009, Science",
+  "url": "https://doi.org/10.1126/science.1166632",
+  "doi": "10.1126/science.1166632",
+  "n": "25 và 88",
+  "effect": "Biết phản ứng của người khác giúp dự đoán cảm xúc đúng hơn",
+  "level": "A",
+  "supports": "1.4",
+  "against": "Mẫu nhỏ, sinh viên, sự kiện ngắn; người ta không tin điều này"
+ },
+ {
+  "cite": "Moeck et al. 2026, Affective Science",
+  "url": "https://doi.org/10.1007/s42761-026-00364-x",
+  "doi": "10.1007/s42761-026-00364-x",
+  "n": "209 và 69",
+  "effect": "Đoán đúng hơn/kém thường ngày; sai số tuyệt đối nhỏ",
+  "level": "F (phần kết quả)",
+  "supports": "Thử ngắn rồi dự đoán là hợp lý",
+  "against": "1.4: con người không mù về cảm xúc tương lai gần; không dùng trong A.md"
+ },
+ {
+  "cite": "Strohminger, Knobe & Newman 2017, Perspectives on Psychological Science",
+  "url": "https://doi.org/10.1177/1745691616689495",
+  "doi": "10.1177/1745691616689495",
+  "n": "tổng quan",
+  "effect": "'Con người thật' được nhìn là tích cực, đạo đức, bền qua văn hóa",
+  "level": "A",
+  "supports": "1.4 (không hỏi ra 'thật')",
+  "against": ""
+ },
+ {
+  "cite": "Thomas, Premand, Bossuroy, Sambo, Markus & Walton 2025, PNAS",
+  "url": "https://doi.org/10.1073/pnas.2505694122",
+  "doi": "10.1073/pnas.2505694122",
+  "n": "2.628 (NC3)",
+  "effect": "Bản quan hệ d = 0,12 (p = 0,013); bản cá nhân d = 0,07 (p = 0,169); so với đối chứng",
+  "level": "F (Nghiên cứu 1–3, giới hạn)",
+  "supports": "1.4",
+  "against": "Không đủ lực để so hai bản với nhau; một bối cảnh; cộng thêm trên chương trình lớn"
+ },
+ {
+  "cite": "Levitt 2020, Review of Economic Studies",
+  "url": "https://doi.org/10.1093/restud/rdaa016",
+  "doi": "10.1093/restud/rdaa016",
+  "n": "hơn 20.000 lượt tung (S)",
+  "effect": "Người được bảo đổi: hay đổi hơn, hạnh phúc hơn sau 6 tháng",
+  "level": "A",
+  "supports": "bảng",
+  "against": "Mẫu tự chọn, tự báo cáo"
+ },
+ {
+  "cite": "Davidai & Gilovich 2018, Emotion",
+  "url": "https://doi.org/10.1037/emo0000326",
+  "doi": "10.1037/emo0000326",
+  "n": "6 nghiên cứu",
+  "effect": "Tiếc nuối bền thường là khoảng cách với cái tôi lý tưởng",
+  "level": "A",
+  "supports": "Câu mở chuyện",
+  "against": "Hồi tưởng; không dùng trong A.md"
+ },
+ {
+  "cite": "Sitzmann & Yeo 2013, Personnel Psychology",
+  "url": "https://doi.org/10.1111/peps.12035",
+  "doi": "10.1111/peps.12035",
+  "n": "không nêu trong tóm tắt",
+  "effect": "Trong từng người, trừ xu hướng: kết quả→tự tin ρ = 0,30; tự tin→kết quả ρ = 0,06 (không ý nghĩa)",
+  "level": "A",
+  "supports": "1.5",
+  "against": ""
+ },
+ {
+  "cite": "Vancouver, Thompson, Tischner & Putka 2002, J. Applied Psychology",
+  "url": "https://doi.org/10.1037/0021-9010.87.3.506",
+  "doi": "10.1037/0021-9010.87.3.506",
+  "n": "87 và 104",
+  "effect": "Nâng tự tin → lần sau kém hơn",
+  "level": "A",
+  "supports": "1.5",
+  "against": "Trò chơi phòng thí nghiệm"
+ },
+ {
+  "cite": "Vancouver, More & Yoder 2008, J. Applied Psychology",
+  "url": "https://doi.org/10.1037/0021-9010.93.1.35",
+  "doi": "10.1037/0021-9010.93.1.35",
+  "n": "không nêu trong tóm tắt",
+  "effect": "Tự tin làm dễ nhận mục tiêu, nhưng bỏ ít nguồn lực hơn khi đã nhận",
+  "level": "A",
+  "supports": "1.5",
+  "against": "Không dùng trong A.md"
+ },
+ {
+  "cite": "Campos, Frese, Goldstein, Iacovone et al. 2017, Science",
+  "url": "https://doi.org/10.1126/science.aan5329",
+  "doi": "10.1126/science.aan5329",
+  "n": "1.500",
+  "effect": "Lợi nhuận +30% so với +11% (không ý nghĩa) của lớp truyền thống",
+  "level": "A",
+  "supports": "1.5",
+  "against": ""
+ },
+ {
+  "cite": "Long-Term and Lasting Impacts of Personal Initiative Training 2025, AER: Insights",
+  "url": "https://doi.org/10.1257/aeri.20240581",
+  "doi": "10.1257/aeri.20240581",
+  "n": "nhóm Togo ban đầu",
+  "effect": "Sau 7 năm: +91 USD/tháng trung bình; nam tăng, nữ đi ngang hoặc giảm",
+  "level": "A",
+  "supports": "1.5",
+  "against": "1.5: không bền với nữ"
+ },
+ {
+  "cite": "Alibhai, Buehren, Frese, Goldstein et al. 2019, World Bank WPS 8892",
+  "url": "https://doi.org/10.1596/1813-9450-8892",
+  "doi": "10.1596/1813-9450-8892",
+  "n": "2 RCT",
+  "effect": "Kết quả lẫn lộn, tùy chất lượng giảng dạy",
+  "level": "A",
+  "supports": "",
+  "against": "1.5"
+ },
+ {
+  "cite": "Perras, Strachan, Fortier & Dufault 2016, Eur. Rev. Aging Phys. Act.",
+  "url": "https://doi.org/10.1186/s11556-016-0167-x",
+  "doi": "10.1186/s11556-016-0167-x",
+  "n": "294",
+  "effect": "Không khác: hành vi p = 0,34; bản sắc p = 0,97",
+  "level": "F (tóm tắt, giới hạn)",
+  "supports": "1.5",
+  "against": "Người tham gia vốn đã khá năng động: trần hiệu ứng"
+ },
+ {
+  "cite": "van Vliet et al. 2026, Systematic Reviews",
+  "url": "https://doi.org/10.1186/s13643-026-03103-2",
+  "doi": "10.1186/s13643-026-03103-2",
+  "n": "20 nghiên cứu",
+  "effect": "Can thiệp bản sắc: gần nửa có tác động dương, còn lại không",
+  "level": "A",
+  "supports": "1.5 phần nào",
+  "against": "1.5 phần nào; không dùng trong A.md"
+ },
+ {
+  "cite": "Sheeran, Maki, Montanaro et al. 2016, Health Psychology",
+  "url": "https://doi.org/10.1037/hea0000387",
+  "doi": "10.1037/hea0000387",
+  "n": "204 thử nghiệm",
+  "effect": "Nâng tự tin → hành vi d = 0,47",
+  "level": "A",
+  "supports": "",
+  "against": "1.5 (phản chứng mạnh nhất)"
+ },
+ {
+  "cite": "Ashford, Edmunds & French 2010, British J. Health Psychology",
+  "url": "https://doi.org/10.1348/135910709x461752",
+  "doi": "10.1348/135910709x461752",
+  "n": "5.501; 27 nghiên cứu",
+  "effect": "d = 0,16; phản hồi kết quả tốt nhất; tăng dần độ khó, thuyết phục đi với mức thấp hơn",
+  "level": "A",
+  "supports": "1.5: phản hồi về việc đã làm",
+  "against": "1.5: 'làm từng nấc' không tự động nâng tự tin"
+ },
+ {
+  "cite": "Lundahl et al. 2010, Research on Social Work Practice",
+  "url": "https://doi.org/10.1177/1049731509347850",
+  "doi": "10.1177/1049731509347850",
+  "n": "119 nghiên cứu",
+  "effect": "g = 0,28 (đối chứng yếu); 0,09 không ý nghĩa (so với trị liệu khác)",
+  "level": "A",
+  "supports": "bảng",
+  "against": ""
+ },
+ {
+  "cite": "Frost et al. 2018, PLoS ONE",
+  "url": "https://doi.org/10.1371/journal.pone.0204890",
+  "doi": "10.1371/journal.pone.0204890",
+  "n": "104 tổng quan",
+  "effect": "128/155 so sánh chứng cứ thấp/rất thấp; lợi nhỏ, ngắn hạn",
+  "level": "A",
+  "supports": "bảng",
+  "against": "Chỉ hành vi sức khỏe"
+ },
+ {
+  "cite": "Magill et al. 2014, J. Consulting and Clinical Psychology",
+  "url": "https://doi.org/10.1037/a0036833",
+  "doi": "10.1037/a0036833",
+  "n": "12 nghiên cứu gốc",
+  "effect": "Lời muốn đổi r = 0,06 (không ý nghĩa); lời chống đổi r = −0,24",
+  "level": "A",
+  "supports": "bảng",
+  "against": "Chủ yếu nghiện chất"
+ },
+ {
+  "cite": "Ntoumanis et al. 2020, Health Psychology Review",
+  "url": "https://doi.org/10.1080/17437199.2020.1718529",
+  "doi": "10.1080/17437199.2020.1718529",
+  "n": "73 nghiên cứu",
+  "effect": "Tác động nhỏ–vừa, không đều",
+  "level": "A",
+  "supports": "Hỗ trợ tự chủ",
+  "against": "Không dùng trong A.md"
+ },
+ {
+  "cite": "Liu et al. 2021, Nature Communications",
+  "url": "https://doi.org/10.1038/s41467-021-25477-8",
+  "doi": "10.1038/s41467-021-25477-8",
+  "n": "hồ sơ nghệ sĩ, đạo diễn, nhà khoa học",
+  "effect": "Chuỗi khám phá rồi khai thác đi trước giai đoạn đỉnh",
+  "level": "A",
+  "supports": "bảng",
+  "against": "Quan sát; người đã thành danh"
+ },
+ {
+  "cite": "Güllich, Barth, Hambrick & Macnamara 2025, Science",
+  "url": "https://doi.org/10.1126/science.adt7790",
+  "doi": "10.1126/science.adt7790",
+  "n": "tổng quan",
+  "effect": "Người trẻ xuất sắc và người lớn đỉnh cao phần lớn là hai nhóm khác nhau",
+  "level": "A",
+  "supports": "1.3",
+  "against": "Quan sát; bị phê về tỷ lệ nền (Xiao 2025, SSRN 5980735, chỉ thấy tiêu đề)"
+ },
+ {
+  "cite": "Oettingen & Mayer 2002, JPSP",
+  "url": "https://doi.org/10.1037/0022-3514.83.5.1198",
+  "doi": "10.1037/0022-3514.83.5.1198",
+  "n": "4 nghiên cứu",
+  "effect": "Kỳ vọng dự báo tốt; mộng tưởng tích cực dự báo xấu",
+  "level": "A",
+  "supports": "mục 3",
+  "against": "Tương quan theo thời gian"
+ }
+]
