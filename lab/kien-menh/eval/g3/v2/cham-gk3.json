@@ -1,0 +1,234 @@
+[
+ {
+  "id": "w-05",
+  "tot_nhat": "C",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 4
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 3,
+    "trung_thuc": 5,
+    "nang": 2
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "C cứu ổ cứng trước, cấm làm lại, hẹn ngày chiếu cho cụ. B tuần đầu chỉ chép ổ, chưa kéo mình về phim."
+ },
+ {
+  "id": "w-06",
+  "tot_nhat": "C",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 3,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 3,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 2,
+    "lam_duoc": 2,
+    "trung_thuc": 3,
+    "nang": 5
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "vi_sao": "C chỉ gọi ba người quen, khỏi mời chào. B dài đặc, bắt hỏi giá chủ xưởng, lại hỏi làm hàng gì dù đã kể."
+ },
+ {
+  "id": "w-04",
+  "tot_nhat": "C",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 3,
+    "trung_thuc": 3,
+    "nang": 5
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   }
+  },
+  "vi_sao": "C nói thật không dập, có ca đoàn, tin nhắn sẵn. A đặc chữ, không nói khó, em chẳng quen ai hợp xướng."
+ },
+ {
+  "id": "w-01",
+  "tot_nhat": "B",
+  "te_nhat": "C",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 2,
+    "trung_thuc": 3,
+    "nang": 5
+   }
+  },
+  "vi_sao": "B chia rõ hôm chờ, tuần chạy suốt, câu mẫu có phiên âm. C bắt chép chữ Trung vào sổ trong khi tôi mù chữ."
+ },
+ {
+  "id": "w-03",
+  "tot_nhat": "A",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 3,
+    "nang": 5
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 2
+   }
+  },
+  "vi_sao": "A cho vẹm làm mồi tôm, chỉ gỡ nợ, mức oxy rõ. B dày đặc, tối mệt gọi tám chỗ, được cái nhắc độc tố."
+ },
+ {
+  "id": "w-07",
+  "tot_nhat": "B",
+  "te_nhat": "C",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 4
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 3,
+    "trung_thuc": 3,
+    "nang": 3
+   }
+  },
+  "vi_sao": "B cảnh báo ngay đầu, có câu nói bác sĩ, chia vai tiếp khách. C bảo đừng uống thêm mà cũng đừng ngưng, tôi rối."
+ },
+ {
+  "id": "w-08",
+  "tot_nhat": "C",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 3,
+    "trung_thuc": 3,
+    "nang": 5
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "C tính sẵn bài toán xe, chỉ nơi gửi, đòi biên nhận, hứa soạn đơn. B chữ dày, nhiều ngưỡng số, đọc mệt mắt."
+ },
+ {
+  "id": "w-02",
+  "tot_nhat": "B",
+  "te_nhat": "C",
+  "diem": {
+   "A": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 4
+   }
+  },
+  "vi_sao": "B chỉ đúng nghi can kèm số đo, cách thử giấu tên đàn. C đúng hướng nhưng dài, nhiều dặn dò, ít số đo."
+ }
+]

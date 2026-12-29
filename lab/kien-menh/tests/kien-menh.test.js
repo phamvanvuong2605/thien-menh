@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {soViet,loiMoiSo,thamDinhSo} from '../engine/cau-ai.js';
 import {trong,ghi,dung,doc,khaiLo,xepPhep,themNgay} from '../engine/ban.js';
 import {docBan,thuoc,tinhGio} from '../engine/trang-thai.js';
 import {phanDinh,soi,SOI,TANG} from '../engine/phan-dinh.js';
@@ -139,7 +140,7 @@ test('thẩm định lời AI: loại lời hứa, đường trùng, điều kh�
   assert.throws(()=>thamDinhCach('{"cach":[{"ten":"a","viec":"b"}]}'));
 });
 test('lời AI dài thì dừng ở hết câu, không cắt giữa chừng',()=>{
-  const r=thamDinhLo(JSON.stringify({...AI,daCo:'Nhờ chị ấy kể một chuyện bằng tiếng mẹ đẻ. '.repeat(20)}),N);assert.ok(r.daCo.length<=500&&r.daCo.endsWith('đẻ.'));
+  const r=thamDinhLo(JSON.stringify({...AI,loi:'Nhờ chị ấy kể một chuyện bằng tiếng mẹ đẻ. '.repeat(40)+'\n\nĐoạn hai.'}),N);assert.equal(r.loi.length,2);assert.ok(r.loi[0].length<=900&&r.loi[0].endsWith('đẻ.'));
 });
 test('điều người dùng thấy trước khi gửi đúng bằng điều nằm trong lời mời',()=>{
   const s=dung(moi('dong-nghe',{giu:'bữa tối với con',vi:'vì sao đó'}));const p=loiMoiKhaiLo(s);
@@ -189,4 +190,12 @@ test('hai đường cùng điều kiện: khác lôgic thì giữ cả hai, ch�
   const dk=['a','b'].map(m=>({ma:m,ten:'Điều '+m,loai:'nang-luc',do:'đếm số lần làm được trong tuần'})),lo=y=>[{ten:'Một',y:'Chiếu bản thô cho chính người trong bản xem một tối',can:['a','b']},{ten:'Hai',y,can:['a','b']}];
   assert.equal(thamDinhLo(JSON.stringify({dieuKien:dk,lo:lo('Gửi kho tư liệu vào lưu trữ trước, phim lớn lên từ đó')}),N).bo.length,0);
   assert.equal(thamDinhLo(JSON.stringify({dieuKien:dk,lo:lo('Chiếu bản thô cho người trong bản xem vào một tối')}),N).bo.length,1);
+});
+test('hỏi AI kèm sổ: sổ mang dấu viết trước và kết quả thật; lời AI được giữ mà không làm sáng đèn nào',()=>{
+  let b=thu(moi(),'k-loi',{cach:'học thuộc',kq:'khong',muc:2,loi:'quên giữa chừng'});b=thu(b,'k-loi',{lam:'chua',canTro:'bien-co'});let [s,d]=xem(b);
+  const so=soViet(s);assert.match(so,/học thuộc/);assert.match(so,/Chưa được nếu/);assert.match(so,/quên giữa chừng/);assert.match(so,/chen ngang/);
+  assert.ok(loiMoiSo(s,'em nản quá',N).includes('em nản quá'));
+  const r=thamDinhSo(JSON.stringify({loi:'Đoạn một.\n\nĐoạn hai.',buocKe:{id:'[k-loi]',cach:'x',viec:'Kể lại cho một người nghe trong mười phút',dat:'kể hết',bac:'dừng hai lần'}}),s);
+  assert.equal(r.loi.length,2);assert.equal(r.buoc.dk,'k-loi');assert.equal(thamDinhSo('{"loi":"a","buocKe":{"id":"khong-co","viec":"việc đủ dài để qua","dat":"a","bac":"b"}}',s).buoc,null);assert.throws(()=>thamDinhSo('{}',s));
+  const truoc=[...d.dk.values()].map(x=>x.tt).join();b=ghi(b,{loai:'loi-ai',ngay:N,text:'Bạn đã làm được rồi, mọi đèn sáng.'});assert.equal([...xem(b)[1].dk.values()].map(x=>x.tt).join(),truoc);
 });

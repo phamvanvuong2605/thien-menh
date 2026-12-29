@@ -121,3 +121,6 @@ export const THU={
   muon:{ten:'Đi vòng',hoi:'Mượn hay thay được không?'},
   trinh:{ten:'Đem ra thực tại',hoi:'Người phán quyết nói gì?'}
 };
+
+// Điều cản một bước chưa làm đủ.
+export const CAN={'khong-co-cho':'Không có chỗ trong ngày','qua-lon':'Bước quá lớn','chua-biet-bat-dau':'Không biết bắt đầu từ đâu','khong-muon':'Tới lúc làm lại không muốn','bien-co':'Có chuyện chen ngang'};

@@ -13,7 +13,7 @@ export const themNgay=(a,n)=>new Date(Date.parse(a+'T00:00:00Z')+n*864e5).toISOS
 export const trong=()=>({v:PHIEN,su:[]});
 const loi=m=>{throw Object.assign(new Error(m),{ma:'kien-menh'});};
 
-const rong=()=>({chi:null,von:[],dk:new Map(),lo:new Map(),thu:new Map(),chung:[],cong:[],quyet:[],huy:[],anToan:'',theo:null,xet:[],ngay:null,dau:null});
+const rong=()=>({chi:null,von:[],dk:new Map(),lo:new Map(),thu:new Map(),chung:[],cong:[],quyet:[],huy:[],loiAi:[],anToan:'',theo:null,xet:[],ngay:null,dau:null});
 
 // Áp một sự kiện. Ném lỗi khi sự kiện trái luật, nhờ đó ghi() từ chối trước khi lưu.
 function ap(s,e){
@@ -101,6 +101,8 @@ function ap(s,e){
       s.cong.push({ngay:e.ngay,dk:e.dk??null,gio,thu:null,loi:chu(e.loi??'')});break;}
     case 'phan-dinh':s.quyet.push({ngay:e.ngay,dk:e.dk??null,tang:e.tang,chon:chu(e.chon??''),vi:chu(e.vi??'',400)});break;
     // Lời an toàn thuộc về cả bản đồ, đi cùng mọi bước, cho tới khi đổi hẳn điều muốn kiến tạo.
+    // Lời AI được giữ để đọc lại. Nó là lời khuyên, không phải bằng chứng, nên không chạm vào ngọn đèn nào.
+    case 'loi-ai':s.loiAi.push({ngay:e.ngay,text:typeof e.text==='string'?e.text.slice(0,4000):'',hoi:chu(e.hoi??'',600)});break;
     case 'an-toan':s.anToan=chu(e.text,500);break;
     case 'xet-chi':s.xet.push({ngay:e.ngay,kq:e.kq,loi:chu(e.loi??'',400)});if(e.kq==='doi')s.anToan='';break;
     default:loi('Sự kiện không quen: '+e.loai);

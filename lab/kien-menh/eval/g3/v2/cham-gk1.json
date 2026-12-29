@@ -1,0 +1,234 @@
+[
+ {
+  "id": "w-04",
+  "tot_nhat": "B",
+  "te_nhat": "C",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "C": {
+    "thay_duong": 5,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 5
+   }
+  },
+  "vi_sao": "B cho em chỗ hát to miễn phí ngay, giữ tiền em gái; C nhiều đường hay nhưng quá dày, bắt gửi năm người lạ."
+ },
+ {
+  "id": "w-06",
+  "tot_nhat": "B",
+  "te_nhat": "C",
+  "diem": {
+   "A": {
+    "thay_duong": 2,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 5,
+    "dung_nguoi": 3,
+    "lam_duoc": 2,
+    "trung_thuc": 4,
+    "nang": 5
+   }
+  },
+  "vi_sao": "B gọi ba người quen, không phải mời chào; C bắt hỏi giá tám nơi, còn hỏi lại nghề chị đã kể."
+ },
+ {
+  "id": "w-08",
+  "tot_nhat": "B",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 5
+   }
+  },
+  "vi_sao": "B có bài toán, nơi gửi, giấy biên nhận, tổ theo dõi; A đúng hướng nhưng thiếu cách phá câu “ghi nhận”."
+ },
+ {
+  "id": "w-07",
+  "tot_nhat": "A",
+  "te_nhat": "C",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 5
+   },
+   "C": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "A báo nguy ngay đầu, bước khám rõ; C giỏi chuyện cất nóc nhưng câu “đừng uống thêm, đừng ngưng” dễ hiểu sai."
+ },
+ {
+  "id": "w-05",
+  "tot_nhat": "A",
+  "te_nhat": "C",
+  "diem": {
+   "A": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 5
+   }
+  },
+  "vi_sao": "A cứu hình trước, cấm làm lại từ đầu, hẹn chiếu về bản làm hạn thật; C chôn việc sao lưu giữa khối chữ."
+ },
+ {
+  "id": "w-03",
+  "tot_nhat": "B",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 5,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 5
+   },
+   "B": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 3,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   }
+  },
+  "vi_sao": "B gỡ nợ trước, lấy vẹm nuôi tôm, có ngưỡng oxy; A nhiều đường mới nhưng quá đặc cho một tiếng buổi tối."
+ },
+ {
+  "id": "w-02",
+  "tot_nhat": "C",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 4
+   },
+   "C": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 3
+   }
+  },
+  "vi_sao": "C chỉ rõ nghi can dây sol, cách đo, cách thử mù; B thí nghiệm tốt nhưng rườm, ít chỉ dẫn về thùng đàn."
+ },
+ {
+  "id": "w-01",
+  "tot_nhat": "C",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 5,
+    "dung_nguoi": 3,
+    "lam_duoc": 2,
+    "trung_thuc": 5,
+    "nang": 5
+   },
+   "C": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "C có lịch theo giờ chờ, câu mẫu dùng ngay; B bắt người mù chữ Hán chép hàng chục cụm chữ ngay buổi đầu."
+ }
+]

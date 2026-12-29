@@ -33,4 +33,19 @@ Hệ quả kiểm được: khi một bước thất bại, hệ thống phải 
 
 ## Nhật ký thay đổi
 
-(trống)
+Mọi ngày dưới đây là 29/12/2026, theo thứ tự xảy ra. Bảng cổng ở trên giữ nguyên.
+
+1. **Luận đề được sửa theo nghiên cứu.** Con đường là một mô hình nhân quả có thể sai, không chỉ là danh sách điều kiện. Mỗi điều kiện có ba câu hỏi: cần không, có chưa, xây được không.
+2. **G3 thêm nhánh thứ ba**: cùng AI, nhận một lời nhắc có cấu trúc do người thạo viết. Khó hơn cổng gốc. Thêm trước khi có bài nào.
+3. **G4 thêm đối chứng "chia nhỏ, kẹt thì mượn"** và nhánh Kiến Mệnh bị cấm mượn, để không thắng nhờ đối thủ bị trói tay.
+4. **Luật engine sửa sau khi xem mô phỏng** (bốn lỗi). Kết quả báo cáo chạy lại trên hạt giống mới 555001.
+5. **G2 vòng 2 thêm** vì vòng 1 thua đối chứng: đề giữ kín của tác giả khác, người dùng gõ tin ngắn và thiên lệch.
+6. **G3 vòng 1: TRƯỢT.** 0/24 lượt được chọn, 24/24 lượt bị chấm tệ nhất. Trước vòng này tôi có đọc đề và sửa một lần cách ghép lời AI.
+7. **G3 vòng 2 (đề mới, giám khảo mới): TRƯỢT.** 0/24 được chọn, 18/24 tệ nhất. Mở đường tốt nhất trong ba nhánh (4,54/5) nhưng nặng gánh nhất (4,67/5).
+8. **Đổi vai sau hai lần trượt.** Ở lần gặp đầu, AI trả lời tự do, bản đồ gọn đi kèm. Giá trị riêng được đặt vào lần quay lại: AI đọc cuốn sổ.
+
+### Khóa trước khi chạy vòng 3
+
+- **G3 vòng 3.** Đề mới, giám khảo mới, vẫn ba nhánh. Ngưỡng gốc giữ nguyên (được chọn ≥ 60%). Ghi thêm một mức thấp hơn, *không thua kém*: đặt cạnh riêng trò chuyện thường, Kiến Mệnh được xếp trên ít nhất một nửa số lượt. Đạt mức thấp hơn không được gọi là đạt G3.
+- **G7, lần quay lại (cổng mới).** Tám người quay lại sau 6 đến 12 tuần, nhắn một câu ngắn và thiên lệch. Nhánh A: trò chuyện thường, còn nguyên lời đầu và câu trả lời đầu, được phép hỏi lại. Nhánh B: AI nhận cùng câu nhắn kèm cuốn sổ Kiến Mệnh. Giám khảo mù thấy đủ sự thật. Đạt khi nhánh B được chọn ≥ 60% lượt **và** nhận đúng điều cần đổi ≥ 80% lượt. Sổ do một tác nhân đóng vai người dùng ghi, chỉ gồm những gì biểu mẫu cho ghi.
+- Sau vòng này không chấm thêm vòng nào trong phiên. Kết quả ra sao ghi vậy.

@@ -100,3 +100,5 @@ pre{white-space:pre-wrap;margin:0;font:.85rem/1.5 ui-monospace,monospace;max-hei
 .antoan{border-left:3px solid var(--son);padding:2px 0 2px 12px;font-size:.95rem}
 h2+.dau2{border-top:1px solid var(--vien);padding-top:10px}
 .buoc h2.dai{font-family:inherit;font-size:1.05rem;font-weight:500;line-height:1.6}
+.loi-ai p{margin:0 0 .9em;line-height:1.65}.gui pre{white-space:pre-wrap;margin:0;font:inherit;font-size:.9rem}
+.viec-ai{border-top:1px solid var(--vien);border-bottom:1px solid var(--vien);padding:14px 0}.viec-ai h2.dai{font-family:inherit;font-size:1.05rem;font-weight:500;line-height:1.6}
