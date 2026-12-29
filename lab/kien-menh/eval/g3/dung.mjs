@@ -14,9 +14,11 @@ const map=f=>new Map(doc(f).map(x=>[x.id,x]));
 const lap=d=>{const b=ghi(trong(),{loai:'lap-chi',ngay:N,...d});return ghi(b,...khaiLo(dung(b).chi,N));};
 const mo=(d,m)=>{let b=lap(d);const r=thamDinhLo(m,N,'a');return [ghi(b,...ghepLo(dung(b),r,N)),r];};
 // Sổ: người dùng ghi từng dòng. Bước đầu nằm ở điều kiện AI đặt nó vào; bước sau ở bước ứng dụng đang đề nghị lúc ấy.
-const ghiSo=(b,dong)=>{dong.forEach((x,i)=>{const s=dung(b),u=ungVien(s,docBan(s))[0],dk=u.dk,a=themNgay(N,7*(x.hen.tuan-1)),z=themNgay(N,7*x.ghi.tuan-1);
-  b=ghi(b,{loai:'mo-thu',ngay:a,id:'t'+i,dk,kieu:'thu',viec:x.hen.viec,cach:x.hen.cach||'cách '+(i+1),dat:x.hen.dat,bac:x.hen.bac,han:z});
-  b=ghi(b,{loai:'dong-thu',ngay:z,id:'t'+i,lam:x.ghi.lam,kq:x.ghi.kq||undefined,muc:+(x.ghi.muc??0),canTro:x.ghi.canTro||undefined,loi:x.ghi.loi||(x.ghi.kq==='dat'&&x.ghi.muc>=3?'có người đáp lại':'')});});return b;};
+// Các bước có thể chồng tuần nhau, nên trải mọi việc hẹn và ghi ra theo ngày.
+const ghiSo=(b,dong)=>{const viec=dong.flatMap((x,i)=>[{ng:themNgay(N,7*(x.hen.tuan-1)),k:1,x,i},{ng:themNgay(N,7*x.ghi.tuan-1),k:0,x,i}]).sort((p,q)=>p.ng.localeCompare(q.ng)||p.k-q.k);
+  for(const {ng,k,x,i} of viec)if(k){const s=dung(b),dk=ungVien(s,docBan(s))[0].dk;b=ghi(b,{loai:'mo-thu',ngay:ng,id:'t'+i,dk,kieu:'thu',viec:x.hen.viec,cach:x.hen.cach||'cách '+(i+1),dat:x.hen.dat,bac:x.hen.bac,han:themNgay(N,7*x.ghi.tuan-1)});}
+    else b=ghi(b,{loai:'dong-thu',ngay:ng,id:'t'+i,lam:x.ghi.lam,kq:x.ghi.kq||undefined,muc:+(x.ghi.muc??0),canTro:x.ghi.canTro||undefined,loi:x.ghi.loi||(x.ghi.kq==='dat'&&x.ghi.muc>=3?'có người đáp lại':'')});
+  return b;};
 if(lenh==='loi')viet('loi-moi.json',doc('don.json').map(d=>({id:d.id,loi_moi:loiMoiKhaiLo(dung(lap(d)))})));
 if(lenh==='man'){const m=map('mach.json');viet('kien-menh.json',doc('don.json').map(d=>{const [,r]=mo(d,m.get(d.id).tra_loi),B=r.buocDau?.buoc;
   console.log(d.id,'loại',r.bo.length,r.bo.map(x=>x.join(': ')).join(' | '),B?'':'KHÔNG CÓ BƯỚC RIÊNG');

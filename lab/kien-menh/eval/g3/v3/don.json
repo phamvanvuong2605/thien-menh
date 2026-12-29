@@ -1,0 +1,58 @@
+[
+ {
+  "id": "x-01",
+  "text": "Tôi muốn nói chuyện được bằng tiếng Đức với hai cháu ngoại, chuyện gì cũng nói được chứ không chỉ chào hỏi",
+  "hoan": "Tôi 59 tuổi, ở Hải Phòng, về hưu rồi. Con gái lấy chồng bên Leipzig, hai cháu 5 và 8 tuổi hầu như không biết tiếng Việt. Tôi có học lớp A1 hai tháng rồi nghỉ, cả lớp toàn thanh niên. Sáng rảnh một tiếng, chiều tối phải trông mẹ già.",
+  "phan": "tinh-huong",
+  "gio": 5
+ },
+ {
+  "id": "x-02",
+  "text": "Tự tay mài được gương kính thiên văn đạt chuẩn, nhìn rõ khe Cassini của sao Thổ",
+  "hoan": "Em dạy lý cấp ba ở Quy Nhơn, thuê nhà sát quốc lộ. Có sẵn phôi 200 mm với bột mài đủ cỡ, mỗi tháng bỏ ra được 2 triệu. Mài hỏng hai gương nhỏ rồi. Không bỏ dạy, cũng không mua gương sẵn về lắp.",
+  "phan": "tac-pham",
+  "gio": 8
+ },
+ {
+  "id": "x-03",
+  "text": "Có tiệm sửa xe điện của mình, sống được bằng nó, khỏi đi xin việc",
+  "hoan": "43 tuổi, ở Biên Hòa, làm bảo trì điện nhà máy giày 15 năm mới bị cắt. Còn 45 triệu trợ cấp, vợ đi làm 8 triệu, hai đứa con đang học. Tính làm ở hiên nhà trong hẻm. Không vay nóng.",
+  "phan": "nguoi-dung",
+  "gio": 20
+ },
+ {
+  "id": "x-04",
+  "text": "Em muốn thành kỹ sư làm vệ tinh",
+  "hoan": "Em 21 tuổi, ở Gia Lai, đi hái cà phê với phụ hồ. Học xong cấp ba gần ba năm rồi, toán lý trên 8 mà nhà nợ 70 triệu nên không đi đại học. Có cái điện thoại cũ, từng tự học lập trình làm cái đo độ ẩm đất cho chú. Tháng nào cũng phải gửi mẹ ít nhất triệu rưỡi.",
+  "phan": "cua-tuyen",
+  "gio": 12
+ },
+ {
+  "id": "x-05",
+  "text": "Bảo vệ xong luận án tiến sĩ, dứt điểm",
+  "hoan": "Chị làm phó giám đốc chi nhánh ngân hàng ở Hà Nội, luận án treo 8 năm rồi. Số liệu đủ cả, trường cho gia hạn lần cuối 18 tháng. Đã đổi đề tài, nghỉ phép viết hai đợt đều bỏ dở. Không thuê viết hộ, không bỏ việc.",
+  "phan": "cua-tuyen",
+  "gio": 8
+ },
+ {
+  "id": "x-06",
+  "text": "Em muốn giỏi hẳn một thứ gì đó tới mức người ta nhớ tên, mà em chưa biết là thứ gì",
+  "hoan": "Em 26 tuổi, nhập liệu ở Vinh, ở trọ một mình. Mua ba khóa học trên mạng rồi mà khóa nào cũng bỏ giữa chừng. Tối từ 8h là rảnh. Chưa dám nghỉ việc.",
+  "phan": "dong-nghe",
+  "gio": null
+ },
+ {
+  "id": "x-07",
+  "text": "Kéo đường huyết về mức an toàn, bớt thuốc rồi leo bộ lên núi Bà Đen với thằng con",
+  "hoan": "Tôi 49 tuổi, lái xe tải đường dài, tiểu đường 6 năm, 91 ký. Tuần ở nhà có hai ngày, còn lại ăn ngủ trên xe. Nhịn ăn theo mạng một lần bị tụt đường phải vô trạm y tế. Còn trả góp xe nên không nghỉ lái được, cơm cũng không bỏ hẳn được.",
+  "phan": "than-the",
+  "gio": null
+ },
+ {
+  "id": "x-08",
+  "text": "Xã tôi không còn ai chết vì lũ nữa",
+  "hoan": "Tôi bán tạp hóa ở xã trũng vùng Lệ Thủy, lũ 2020 mất người chú. Nước toàn về ban đêm, dân biết thì nó đã vô nhà. Tôi quen gần hết trưởng thôn, có nhóm Zalo 400 hộ, từng vận động được 120 áo phao. Không vào biên chế, không bỏ cửa hàng.",
+  "phan": "cong-dong",
+  "gio": 8
+ }
+]

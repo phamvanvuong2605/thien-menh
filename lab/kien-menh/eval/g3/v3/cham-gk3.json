@@ -1,0 +1,234 @@
+[
+ {
+  "id": "x-02",
+  "tot_nhat": "C",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 4
+   },
+   "B": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "C đoán trúng chỗ hỏng, có thông số, tính cả tiền mạ, đường nhận đơn. A ghi nhầm tám giờ mỗi tuần."
+ },
+ {
+  "id": "x-07",
+  "tot_nhat": "A",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 4
+   },
+   "B": {
+    "thay_duong": 3,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   }
+  },
+  "vi_sao": "A chỉ rõ ăn quán, đo lúc nào, khám mắt thận, tập leo từng tháng, hơi dài. B quên hẳn mắt với thận."
+ },
+ {
+  "id": "x-05",
+  "tot_nhat": "A",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "A nói trúng chỗ kẹt, có cách nói ra rồi chép và người giữ nhịp. C có sẵn thư gửi thầy; B chung hơn."
+ },
+ {
+  "id": "x-06",
+  "tot_nhat": "C",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 3,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   }
+  },
+  "vi_sao": "C chọn giúp luôn, tối nay làm được trong 20 phút. A bắt đi hỏi người khác, xong vẫn chưa biết chọn đường nào."
+ },
+ {
+  "id": "x-08",
+  "tot_nhat": "B",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 3,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 4
+   }
+  },
+  "vi_sao": "B có từng khâu, lịch tới mùa lũ, chia tiền, tin nhắn sẵn. A gọi tôi là bác, quên mười triệu và áo phao."
+ },
+ {
+  "id": "x-04",
+  "tot_nhat": "A",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   }
+  },
+  "vi_sao": "A gỡ đúng nút tiền, dặn đề thi đã đổi, có lịch ôn. B quên dặn đề đổi, đường quân đội có thể quá tuổi."
+ },
+ {
+  "id": "x-03",
+  "tot_nhat": "B",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "B chia tiền rõ, có mốc 90 ngày, câu nhắn sẵn. A để hạn nộp trợ cấp lẫn ở giữa, dễ bỏ sót."
+ },
+ {
+  "id": "x-01",
+  "tot_nhat": "B",
+  "te_nhat": "C",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 3,
+    "nang": 4
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 3,
+    "trung_thuc": 5,
+    "nang": 3
+   }
+  },
+  "vi_sao": "B chỉ cần một video 20 giây, cháu im cũng biết làm gì. C bắt nghe trẻ nói tự nhiên ngay, dễ nản."
+ }
+]

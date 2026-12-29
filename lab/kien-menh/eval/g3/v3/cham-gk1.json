@@ -1,0 +1,234 @@
+[
+ {
+  "id": "x-08",
+  "tot_nhat": "C",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "C cho cả dây chuyền báo thức, lịch tới mùa lũ, cách chia 10 triệu. B gọi chị là bác, không đụng tới tiền."
+ },
+ {
+  "id": "x-06",
+  "tot_nhat": "B",
+  "te_nhat": "C",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 2,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 4
+   }
+  },
+  "vi_sao": "B chọn giúp một thứ, sáu tuần có người dùng thật. C bắt người hay đứng hình chọn giữa bốn đường."
+ },
+ {
+  "id": "x-05",
+  "tot_nhat": "C",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 2,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 4
+   },
+   "C": {
+    "thay_duong": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "C chạm đúng chỗ kẹt, có người giữ nhịp, cách nói ra luận án. B dày đặc, không nói bài báo dễ trễ hạn."
+ },
+ {
+  "id": "x-04",
+  "tot_nhat": "A",
+  "te_nhat": "C",
+  "diem": {
+   "A": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   }
+  },
+  "vi_sao": "A gỡ đúng nút tiền, vay cụ thể, báo đề thi đã đổi. C thật lòng nhưng đường quân đội dễ vướng tuổi."
+ },
+ {
+  "id": "x-07",
+  "tot_nhat": "A",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 4
+   },
+   "B": {
+    "thay_duong": 3,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 4
+   }
+  },
+  "vi_sao": "A làm được ngay trên xe, đủ mắt, thận, tim, tụt đường. B an toàn khi lái nhưng quên hẳn khám mắt và thận."
+ },
+ {
+  "id": "x-01",
+  "tot_nhat": "C",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 3,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "C có câu nói sẵn, bài học miễn phí, giờ gọi hợp lý. A bắt nghe trẻ bản xứ nói tự nhiên ngay, dễ nản."
+ },
+ {
+  "id": "x-03",
+  "tot_nhat": "C",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "C có trợ cấp gấp, chia tiền, mốc 90 ngày. B thử khách hay, hạn trợ cấp để cuối. A tuần đầu chỉ giấy tờ."
+ },
+ {
+  "id": "x-02",
+  "tot_nhat": "A",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 4
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "A có số đo, cửa kiểm từng khâu, đường tới người đặt gương. B tính nhầm 8 giờ, bỏ quên chuyện người đặt gương."
+ }
+]

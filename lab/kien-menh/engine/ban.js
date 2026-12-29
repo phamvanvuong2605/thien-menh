@@ -25,7 +25,7 @@ function ap(s,e){
     case 'lap-chi':{
       const text=chu(e.text);if(!text)loi('Hãy viết điều muốn kiến tạo.');
       if(e.phan&&!Object.hasOwn(PHAN,e.phan))loi('Chưa có loại phán quyết này.');
-      s.chi={...(s.chi??{}),text,canh:chu(e.canh??s.chi?.canh??''),vi:chu(e.vi??s.chi?.vi??''),giu:chu(e.giu??s.chi?.giu??''),hoan:chu(e.hoan??s.chi?.hoan??'',1200),
+      s.chi={...(s.chi??{}),text,canh:chu(e.canh??s.chi?.canh??''),vi:chu(e.vi??s.chi?.vi??''),giu:chu(e.giu??s.chi?.giu??''),hoan:chu(e.hoan??s.chi?.hoan??'',3000),
         phan:e.phan??s.chi?.phan??null,gio:so(e.gio,0,100)??s.chi?.gio??null,ngay:s.chi?.ngay??e.ngay,sua:e.ngay};
       break;}
     case 'them-von':{

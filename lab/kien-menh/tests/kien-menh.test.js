@@ -5,7 +5,7 @@ import {trong,ghi,dung,doc,khaiLo,xepPhep,themNgay} from '../engine/ban.js';
 import {docBan,thuoc,tinhGio} from '../engine/trang-thai.js';
 import {phanDinh,soi,SOI,TANG} from '../engine/phan-dinh.js';
 import {ungVien,buocKe,goiDau,conChuaBiet} from '../engine/buoc.js';
-import {thamDinhLo,thamDinhCach,ghepLo,loiMoiKhaiLo,guiGi} from '../engine/cau-ai.js';
+import {thamDinhLo,ghepLo,loiMoiKhaiLo,guiGi} from '../engine/cau-ai.js';
 import {thanhViec,choLuyenTam} from '../engine/cau-noi.js';
 import {PHAN,PHEP,THU} from '../engine/khung.js';
 import {taskInput} from '../../../game/tasks.js';
@@ -137,7 +137,6 @@ test('thẩm định lời AI: loại lời hứa, đường trùng, điều kh�
   assert.ok([...d.dk.values()].every(x=>x.nguon==='ai'&&x.tt==='mo'));
   assert.deepEqual(tinhGio(s,d,d.lo[0]).tuan,[24,72]);
   assert.throws(()=>thamDinhLo('{"lo":[]}',N),/không thay đổi/);assert.throws(()=>thamDinhLo('không phải',N));
-  assert.throws(()=>thamDinhCach('{"cach":[{"ten":"a","viec":"b"}]}'));
 });
 test('lời AI dài thì dừng ở hết câu, không cắt giữa chừng',()=>{
   const r=thamDinhLo(JSON.stringify({...AI,loi:'Nhờ chị ấy kể một chuyện bằng tiếng mẹ đẻ. '.repeat(40)+'\n\nĐoạn hai.'}),N);assert.equal(r.loi.length,2);assert.ok(r.loi[0].length<=900&&r.loi[0].endsWith('đẻ.'));

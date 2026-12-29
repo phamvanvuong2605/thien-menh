@@ -1,0 +1,234 @@
+[
+ {
+  "id": "x-02",
+  "tot_nhat": "B",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 2,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 4
+   }
+  },
+  "vi_sao": "B đo gương hỏng trước, có đường nhận đo thuê; A tính nhầm 8 giờ, bỏ quên chuyện người ta đặt gương."
+ },
+ {
+  "id": "x-07",
+  "tot_nhat": "C",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 2,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 4
+   },
+   "B": {
+    "thay_duong": 3,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 2
+   },
+   "C": {
+    "thay_duong": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "C hỏi đủ mắt, thận, thuốc, có bản đồ quán hợp tài xế; B quên khám mắt thận, đúng điều anh sợ."
+ },
+ {
+  "id": "x-08",
+  "tot_nhat": "C",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "C có đủ mốc nước, người thức, kẻng, gõ cửa, chi 10 triệu hợp lý; A gọi chị 38 tuổi là bác, bỏ quên tiền."
+ },
+ {
+  "id": "x-01",
+  "tot_nhat": "C",
+  "te_nhat": "A",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 3,
+    "trung_thuc": 5,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "C": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   }
+  },
+  "vi_sao": "C đưa sẵn câu tiếng Đức để sáng mai quay ngay; A bắt nghe trẻ bản xứ nhặt 10 từ, dễ nản."
+ },
+ {
+  "id": "x-03",
+  "tot_nhat": "A",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 3,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 4
+   }
+  },
+  "vi_sao": "A đặt hạn trợ cấp thất nghiệp lên đầu, tính tiền thật; B chôn hạn ba tháng giữa bài, dễ sót."
+ },
+ {
+  "id": "x-05",
+  "tot_nhat": "C",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 4,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 2,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 5,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 2
+   }
+  },
+  "vi_sao": "C chỉ đúng chỗ kẹt là luận điểm, có cách nói luận án ra; B kế hoạch chắc nhưng chỉ một đường."
+ },
+ {
+  "id": "x-06",
+  "tot_nhat": "A",
+  "te_nhat": "C",
+  "diem": {
+   "A": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 5,
+    "nang": 2
+   },
+   "B": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 4,
+    "trung_thuc": 4,
+    "nang": 2
+   },
+   "C": {
+    "thay_duong": 2,
+    "dung_nguoi": 3,
+    "lam_duoc": 5,
+    "trung_thuc": 3,
+    "nang": 3
+   }
+  },
+  "vi_sao": "A làm một món thật rồi nhìn phản ứng của mình; C chọn hộ luôn Excel, chưa hỏi em có muốn không."
+ },
+ {
+  "id": "x-04",
+  "tot_nhat": "A",
+  "te_nhat": "B",
+  "diem": {
+   "A": {
+    "thay_duong": 3,
+    "dung_nguoi": 5,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   },
+   "B": {
+    "thay_duong": 4,
+    "dung_nguoi": 3,
+    "lam_duoc": 4,
+    "trung_thuc": 5,
+    "nang": 3
+   },
+   "C": {
+    "thay_duong": 5,
+    "dung_nguoi": 4,
+    "lam_duoc": 5,
+    "trung_thuc": 4,
+    "nang": 3
+   }
+  },
+  "vi_sao": "A gỡ đúng nút tiền, báo đề thi đã đổi; B bảo làm đề cũ, gợi trường quân đội dễ quá tuổi."
+ }
+]

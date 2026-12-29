@@ -1,0 +1,620 @@
+[
+ {
+  "id": "x-01",
+  "so": [
+   {
+    "hen": {
+     "tuan": 1,
+     "viec": "Gọi video, cháu hỏi mười câu ngắn, tôi nghe rồi trả lời",
+     "cach": "cháu hỏi",
+     "dat": "hiểu được vài câu, đáp được một câu",
+     "bac": "vẫn phải để mẹ nó dịch"
+    },
+    "ghi": {
+     "tuan": 1,
+     "lam": "du",
+     "kq": "khong",
+     "muc": 3,
+     "canTro": "",
+     "loi": "hiểu một câu, không đáp được câu nào"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 1,
+     "viec": "Sáng nào cũng lật thẻ từ và chép mỗi từ năm lần",
+     "cach": "thẻ từ, chép vở",
+     "dat": "nhìn chữ là nhớ nghĩa",
+     "bac": "lật lên vẫn quên"
+    },
+    "ghi": {
+     "tuan": 5,
+     "lam": "du",
+     "kq": "dat",
+     "muc": 1,
+     "canTro": "",
+     "loi": ""
+    }
+   },
+   {
+    "hen": {
+     "tuan": 6,
+     "viec": "Học tiếp thẻ từ, chép mỗi từ năm lần",
+     "cach": "thẻ từ, chép vở",
+     "dat": "làm bài kiểm tra đúng trên 80%",
+     "bac": "đúng dưới một nửa"
+    },
+    "ghi": {
+     "tuan": 10,
+     "lam": "du",
+     "kq": "dat",
+     "muc": 2,
+     "canTro": "",
+     "loi": "1.150 từ, đúng 88%. Nghỉ mất 4 buổi"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 10,
+     "viec": "Con gái thử lại mười câu hôm đầu với cháu",
+     "cach": "cháu hỏi",
+     "dat": "hiểu nhiều hơn hôm tuần 1",
+     "bac": "vẫn như cũ"
+    },
+    "ghi": {
+     "tuan": 10,
+     "lam": "du",
+     "kq": "khong",
+     "muc": 3,
+     "canTro": "",
+     "loi": "vẫn một câu. Toàn từ tôi thuộc rồi mà nghe không ra, tủi quá"
+    }
+   }
+  ]
+ },
+ {
+  "id": "x-02",
+  "so": [
+   {
+    "hen": {
+     "tuan": 1,
+     "viec": "Mài thô, mài tinh rồi đánh bóng gương 200 mm",
+     "cach": "mài tay",
+     "dat": "xong đủ các bước, mặt gương bóng đều",
+     "bac": "mặt còn xước, còn rỗ"
+    },
+    "ghi": {
+     "tuan": 7,
+     "lam": "du",
+     "kq": "dat",
+     "muc": 1,
+     "canTro": "",
+     "loi": ""
+    }
+   },
+   {
+    "hen": {
+     "tuan": 7,
+     "viec": "Đóng bộ đo rồi đo mặt cong để chỉnh",
+     "cach": "tự đóng bộ đo",
+     "dat": "đo mấy lần ra số gần nhau",
+     "bac": "mỗi lần đo ra một số"
+    },
+    "ghi": {
+     "tuan": 8,
+     "lam": "du",
+     "kq": "khong",
+     "muc": 2,
+     "canTro": "",
+     "loi": "xe tải chạy qua là ảnh rung"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 8,
+     "viec": "Kê cát, treo lò xo, bọc xốp cho bộ đo",
+     "cach": "chống rung",
+     "dat": "số đo bớt lệch",
+     "bac": "lệch y như cũ"
+    },
+    "ghi": {
+     "tuan": 10,
+     "lam": "du",
+     "kq": "khong",
+     "muc": 2,
+     "canTro": "",
+     "loi": "đo 10 lần cùng một mặt gương, lệch gấp 6 lần mức cho phép"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 9,
+     "viec": "Chỉnh mặt cong theo số đo",
+     "cach": "chỉnh gương",
+     "dat": "đo lại thấy gần chuẩn hơn",
+     "bac": "đo lại thấy xa chuẩn hơn"
+    },
+    "ghi": {
+     "tuan": 12,
+     "lam": "du",
+     "kq": "lung-chung",
+     "muc": 1,
+     "canTro": "",
+     "loi": "chỉnh 5 lần, không biết tốt lên hay xấu đi. Bực"
+    }
+   }
+  ]
+ },
+ {
+  "id": "x-03",
+  "so": [
+   {
+    "hen": {
+     "tuan": 1,
+     "viec": "Mở tiệm ở hiên nhà, làm 6 ngày một tuần",
+     "cach": "mở tiệm",
+     "dat": "tháng đầu lời 2 triệu",
+     "bac": "lời dưới 2 triệu"
+    },
+    "ghi": {
+     "tuan": 4,
+     "lam": "du",
+     "kq": "dat",
+     "muc": 3,
+     "canTro": "",
+     "loi": "lời 2,1tr. có 4 xe phải sửa lại"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 2,
+     "viec": "Treo bảng đầu hẻm",
+     "cach": "treo bảng",
+     "dat": "có khách lạ ghé",
+     "bac": "không ai ghé"
+    },
+    "ghi": {
+     "tuan": 5,
+     "lam": "du",
+     "kq": "lung-chung",
+     "muc": 3,
+     "canTro": "",
+     "loi": ""
+    }
+   },
+   {
+    "hen": {
+     "tuan": 5,
+     "viec": "Nhận sửa tận nhà khách",
+     "cach": "sửa tận nhà",
+     "dat": "khách nhiều hơn hồi treo bảng",
+     "bac": "khách không hơn"
+    },
+    "ghi": {
+     "tuan": 8,
+     "lam": "du",
+     "kq": "dat",
+     "muc": 3,
+     "canTro": "",
+     "loi": "đông hơn treo bảng, giữ cách này. tháng 2 lời 3,8tr"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 9,
+     "viec": "Chạy tiệm tháng thứ ba",
+     "cach": "mở tiệm",
+     "dat": "lời 5 triệu",
+     "bac": "thua tháng hai"
+    },
+    "ghi": {
+     "tuan": 11,
+     "lam": "du",
+     "kq": "lung-chung",
+     "muc": 3,
+     "canTro": "",
+     "loi": "3 tuần nay 4,6tr, tuần 17 xe. thằng bạn vô nhà máy lương 11tr"
+    }
+   }
+  ]
+ },
+ {
+  "id": "x-04",
+  "so": [
+   {
+    "hen": {
+     "tuan": 1,
+     "viec": "Học tiếng Anh mỗi tối để thi học bổng",
+     "cach": "tự học kiểu cũ",
+     "dat": "thi thử hơn 4,0",
+     "bac": "vẫn 4,0"
+    },
+    "ghi": {
+     "tuan": 3,
+     "lam": "du",
+     "kq": "lung-chung",
+     "muc": 2,
+     "canTro": "",
+     "loi": ""
+    }
+   },
+   {
+    "hen": {
+     "tuan": 1,
+     "viec": "Làm bài toán lý mẫu của quỹ",
+     "cach": "giải đề mẫu",
+     "dat": "được 70 trở lên",
+     "bac": "dưới 70"
+    },
+    "ghi": {
+     "tuan": 7,
+     "lam": "du",
+     "kq": "dat",
+     "muc": 2,
+     "canTro": "",
+     "loi": "61 lên 78"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 4,
+     "viec": "Đổi cách học tiếng Anh",
+     "cach": "cách học mới",
+     "dat": "điểm thi thử lên",
+     "bac": "điểm đứng yên"
+    },
+    "ghi": {
+     "tuan": 8,
+     "lam": "du",
+     "kq": "dat",
+     "muc": 2,
+     "canTro": "",
+     "loi": "lên 5,0 rồi"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 8,
+     "viec": "Nộp hồ sơ học bổng hàng không vũ trụ",
+     "cach": "nộp quỹ",
+     "dat": "quỹ nhận hồ sơ",
+     "bac": "quỹ trả về"
+    },
+    "ghi": {
+     "tuan": 8,
+     "lam": "du",
+     "kq": "khong",
+     "muc": 3,
+     "canTro": "",
+     "loi": "họ chỉ nhận người tốt nghiệp cấp 3 không quá 2 năm, em quá rồi"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 9,
+     "viec": "Viết thư hỏi lại quỹ xem có ngoại lệ không",
+     "cach": "hỏi lại",
+     "dat": "quỹ cho nộp",
+     "bac": "vẫn nói không"
+    },
+    "ghi": {
+     "tuan": 9,
+     "lam": "du",
+     "kq": "khong",
+     "muc": 3,
+     "canTro": "",
+     "loi": "vẫn vậy, năm sau cũng vậy. mấy bữa nay mất ngủ"
+    }
+   }
+  ]
+ },
+ {
+  "id": "x-05",
+  "so": [
+   {
+    "hen": {
+     "tuan": 1,
+     "viec": "Viết một chương theo khung, 8 tiếng một tuần",
+     "cach": "viết theo khung",
+     "dat": "thầy duyệt chương",
+     "bac": "thầy trả lại"
+    },
+    "ghi": {
+     "tuan": 5,
+     "lam": "du",
+     "kq": "dat",
+     "muc": 3,
+     "canTro": "",
+     "loi": ""
+    }
+   },
+   {
+    "hen": {
+     "tuan": 6,
+     "viec": "Viết chương hai, vẫn theo khung",
+     "cach": "viết theo khung",
+     "dat": "thầy duyệt chương hai",
+     "bac": "chưa nộp được cho thầy"
+    },
+    "ghi": {
+     "tuan": 11,
+     "lam": "du",
+     "kq": "dat",
+     "muc": 3,
+     "canTro": "",
+     "loi": "Thầy duyệt rồi. Không thấy vui, chỉ thấy nặng"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 8,
+     "viec": "Tối thứ bảy dạy các chị tiểu thương ở chợ quản lý tiền",
+     "cach": "dạy ở chợ",
+     "dat": "dạy đủ buổi",
+     "bac": "bỏ buổi"
+    },
+    "ghi": {
+     "tuan": 8,
+     "lam": "du",
+     "kq": "dat",
+     "muc": 0,
+     "canTro": "",
+     "loi": "20 người. Đây mới là việc chị muốn làm mười năm tới"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 12,
+     "viec": "Trả lời lại câu: không ai biết mình có bằng thì có làm tiếp không",
+     "cach": "tự hỏi",
+     "dat": "trả lời là có",
+     "bac": "trả lời là không"
+    },
+    "ghi": {
+     "tuan": 12,
+     "lam": "du",
+     "kq": "khong",
+     "muc": 1,
+     "canTro": "",
+     "loi": "Vẫn là không, giống tuần 4 với tuần 8"
+    }
+   }
+  ]
+ },
+ {
+  "id": "x-06",
+  "so": [
+   {
+    "hen": {
+     "tuan": 1,
+     "viec": "Lập bảng tính cho chị bán hàng, sáu buổi mỗi buổi một tiếng",
+     "cach": "bảng tính",
+     "dat": "thấy thích, chị ấy dùng được",
+     "bac": "thấy chán"
+    },
+    "ghi": {
+     "tuan": 1,
+     "lam": "mot-phan",
+     "kq": "lung-chung",
+     "muc": 3,
+     "canTro": "khong-muon",
+     "loi": "được 1 buổi 35 phút, khá vui, chị khen dễ hiểu"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 3,
+     "viec": "Dẫn nhóm thiếu nhi ở nhà văn hóa",
+     "cach": "dẫn nhóm",
+     "dat": "dẫn xong buổi đầu",
+     "bac": "không dám dẫn"
+    },
+    "ghi": {
+     "tuan": 4,
+     "lam": "chua",
+     "kq": "",
+     "muc": 0,
+     "canTro": "chua-biet-bat-dau",
+     "loi": "họ giữ chỗ rồi mà em cứ hẹn mai"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 5,
+     "viec": "Đi làm gốm buổi đầu",
+     "cach": "làm gốm",
+     "dat": "muốn đi buổi nữa",
+     "bac": "không muốn quay lại"
+    },
+    "ghi": {
+     "tuan": 6,
+     "lam": "chua",
+     "kq": "",
+     "muc": 0,
+     "canTro": "khong-muon",
+     "loi": ""
+    }
+   },
+   {
+    "hen": {
+     "tuan": 7,
+     "viec": "Sửa bản tin cho công ty",
+     "cach": "sửa bản tin",
+     "dat": "xong một bản",
+     "bac": "không xong bản nào"
+    },
+    "ghi": {
+     "tuan": 8,
+     "lam": "chua",
+     "kq": "",
+     "muc": 0,
+     "canTro": "chua-biet-bat-dau",
+     "loi": "lại để mai, tối xem video hết giờ"
+    }
+   }
+  ]
+ },
+ {
+  "id": "x-07",
+  "so": [
+   {
+    "hen": {
+     "tuan": 1,
+     "viec": "Ăn một chén cơm mỗi bữa, thêm rau cá, uống thuốc đúng giờ",
+     "cach": "ăn theo bác sĩ",
+     "dat": "đường đo sáng xuống",
+     "bac": "đường đứng hoặc lên"
+    },
+    "ghi": {
+     "tuan": 12,
+     "lam": "du",
+     "kq": "dat",
+     "muc": 2,
+     "canTro": "",
+     "loi": "71/84 ngày làm đủ. sáng 11,2 xuống 8,3"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 1,
+     "viec": "Ăn xong đi bộ quanh bãi đỗ",
+     "cach": "đi bộ",
+     "dat": "đi một mạch xa hơn 600 mét",
+     "bac": "vẫn chừng đó"
+    },
+    "ghi": {
+     "tuan": 10,
+     "lam": "du",
+     "kq": "dat",
+     "muc": 2,
+     "canTro": "",
+     "loi": ""
+    }
+   },
+   {
+    "hen": {
+     "tuan": 8,
+     "viec": "Giữ y vậy coi cân có xuống nữa không",
+     "cach": "ăn theo bác sĩ",
+     "dat": "cân xuống thêm",
+     "bac": "cân đứng"
+    },
+    "ghi": {
+     "tuan": 12,
+     "lam": "du",
+     "kq": "khong",
+     "muc": 2,
+     "canTro": "",
+     "loi": "89,5 hoài, 4 tuần không nhúc nhích. thằng bạn nhịn ăn xuống 7 ký"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 12,
+     "viec": "Đi khám lại, thử HbA1c",
+     "cach": "tái khám",
+     "dat": "8,2 trở xuống",
+     "bac": "trên 8,2"
+    },
+    "ghi": {
+     "tuan": 12,
+     "lam": "du",
+     "kq": "dat",
+     "muc": 3,
+     "canTro": "",
+     "loi": "8,1. bác sĩ giữ nguyên thuốc, hẹn 3 tháng"
+    }
+   }
+  ]
+ },
+ {
+  "id": "x-08",
+  "so": [
+   {
+    "hen": {
+     "tuan": 1,
+     "viec": "Lập đội báo lũ sáu thôn rồi diễn tập ban đêm",
+     "cach": "đội báo lũ",
+     "dat": "báo đủ 400 hộ",
+     "bac": "còn hộ không nhận được tin"
+    },
+    "ghi": {
+     "tuan": 3,
+     "lam": "du",
+     "kq": "lung-chung",
+     "muc": 3,
+     "canTro": "",
+     "loi": "24 người. 95 phút mới báo hết"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 4,
+     "viec": "Diễn tập đêm thêm hai lần nữa",
+     "cach": "đội báo lũ",
+     "dat": "nhanh hơn 95 phút",
+     "bac": "vẫn chậm như lần đầu"
+    },
+    "ghi": {
+     "tuan": 8,
+     "lam": "du",
+     "kq": "dat",
+     "muc": 2,
+     "canTro": "",
+     "loi": "còn 22 phút"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 5,
+     "viec": "Cắm cọc sơn vạch ở bờ sông trong xã",
+     "cach": "cọc vạch",
+     "dat": "báo trước ba tiếng cho kịp dời người già",
+     "bac": "nước tới nhà mới biết"
+    },
+    "ghi": {
+     "tuan": 9,
+     "lam": "du",
+     "kq": "khong",
+     "muc": 3,
+     "canTro": "",
+     "loi": "lũ nhỏ, cọc báo thì nước còn cách nhà dân 20 phút"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 6,
+     "viec": "Nhờ người quen trên thượng nguồn gọi khi nước lên",
+     "cach": "gọi điện",
+     "dat": "có cuộc gọi trước khi nước về",
+     "bac": "không gọi được"
+    },
+    "ghi": {
+     "tuan": 9,
+     "lam": "du",
+     "kq": "khong",
+     "muc": 3,
+     "canTro": "",
+     "loi": "mất sóng"
+    }
+   },
+   {
+    "hen": {
+     "tuan": 9,
+     "viec": "Xem dự báo trên tivi",
+     "cach": "dự báo",
+     "dat": "biết nước về xã mình lúc nào",
+     "bac": "không biết giờ nào"
+    },
+    "ghi": {
+     "tuan": 9,
+     "lam": "du",
+     "kq": "khong",
+     "muc": 3,
+     "canTro": "",
+     "loi": ""
+    }
+   }
+  ]
+ }
+]
