@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { giai, danhGia, khongLam, taoMoHinh } from '../engine/giai.js';
-import { docTinhThe } from '../engine/doc.js';
+import { docTinhThe, cua } from '../engine/doc.js';
 import { chonDungVung } from '../engine/dam-may.js';
 import { LOI_NGHI, theoLoi } from '../engine/doi-chung.js';
 import { LOAI, sinh, hat, lech } from '../eval/sinh.js';
@@ -66,11 +66,28 @@ test('hai tình thế cùng dấu vết, khác cấu trúc thì nước đi trá
   const x = docTinhThe(lam([0, 0, 0], [3, 4, 5])), y = docTinhThe(lam([3, 4, 5], [0, 0, 0]));
   assert.equal(x.ngay[0], 'vb'); assert.equal(y.ngay[0], 'va');
 });
-test('lời kể thiếu: biết là thiếu, hỏi chỗ đợi và cửa khép trước, và vẫn đi được', () => {
+test('lời kể thiếu: biết là thiếu, hỏi cửa khép và chỗ đợi trước, và vẫn đi được', () => {
   const tt = { T: 12, dk: [{ id: 'a', p: null }, { id: 'b', p: 0 }], viec: [{ id: 'va', dk: 'a', cong: 1, tre: null, q: 0.8, lan: null, khep: null }, { id: 'vb', dk: 'b', cong: 2, tre: [0, 0, 0], q: null, lan: 1 }], nga: [['a', 'b']] };
-  const r = docTinhThe(tt); assert.deepEqual(r.hoi.map((x) => x.ve), ['doi', 'cua', 'san', 'lan', 'chac']);
-  assert.ok(r.V > r.W && r.ngay.length > 0);
+  const r = docTinhThe(tt); assert.deepEqual(r.hoi.map((x) => x.ve), ['cua', 'doi', 'san', 'lan', 'chac']);
+  assert.ok(r.V > r.W && r.dauTien && (r.ngay.length > 0) === (r.choDuoc === 0));
   for (let d = 1; d <= r.T; d++) assert.ok(r.troi[d] <= r.troi[d - 1] + 1e-12);
+});
+test('"chờ được" phải đúng cả khi để mọi việc sau lại cùng lúc', () => {
+  // Hai việc, mỗi việc 4 bước tay, còn 12 bước. Riêng từng việc chờ được 7-8 bước, cả hai thì chỉ 4.
+  const tt = { T: 12, dk: ['a', 'b'].map((id) => ({ id, p: 0 })), viec: ['a', 'b'].map((d) => ({ id: 'v' + d, dk: d, cong: 4, tre: [0, 0, 0], q: 0.95, lan: 1 })), nga: [['a', 'b']] };
+  const c = cua(tt, { ngay: [] });
+  for (const o of c) { assert.equal(o.khepMem, 4); assert.equal(o.khepRieng, 8); }
+});
+test('không đổi được gì khác với để yên cũng tới', () => {
+  const r = docTinhThe({ T: 6, dk: ['a', 'b', 'c'].map((id) => ({ id, p: 0.6 })), viec: ['a', 'b', 'c'].map((d) => ({ id: 'v' + d, dk: d, tre: [20, 20, 20], q: 0.9 })), nga: [['a', 'b', 'c']] });
+  assert.equal(r.the, 'hetCach'); assert.deepEqual(r.ngay, []);
+});
+test('chờ mà không mất gì thì không khuyên làm ngay, và lời khuyên khớp với cửa', () => {
+  const nhe = docTinhThe({ T: 12, dk: [{ id: 'a', p: 0 }], viec: [{ id: 'v', dk: 'a', cong: 1, tre: [0, 0, 0], q: 0.9, lan: 1 }], nga: [['a']] });
+  assert.deepEqual(nhe.ngay, []); assert.ok(nhe.choDuoc >= 9); assert.equal(nhe.dauTien, 'v');
+  for (const loai of LOAI.slice(0, 4)) for (let seed = 31; seed < 35; seed++) { const r = docTinhThe(sinh(loai, seed));
+    if (r.the === 'conDoi') assert.equal(r.ngay.length > 0, r.choDuoc === 0, `${loai} ${seed}`);
+    if (!r.gop) for (const id of r.ngay) assert.ok(r.viec.find((v) => v.id === id).khepMem <= 0, `${loai} ${seed} ${id}`); }
 });
 test('đọc tình thế là hàm thuần và ổn định', () => {
   const tt = sinh('Chưa rõ', 5), goc = JSON.stringify(tt), a = docTinhThe(tt), b = docTinhThe(tt);

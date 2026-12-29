@@ -214,6 +214,8 @@ export function taoMoHinh(tt) {
 /**
  * Giải tối ưu. Trả về giá trị và hàm chọn việc cho mọi trạng thái.
  * `capMo` (tùy chọn) ghi đè bước sớm nhất của từng việc, dùng để đo giá của chờ.
+ * Khi `tt.nhe` bật, việc không tốn tay được khởi ngay lúc khởi được mà không xét tới việc để dành:
+ * làm sớm không thiệt gì ngoài GIA_VIEC, nên sai lệch tối đa chừng ấy cho mỗi lần khởi.
  */
 export function giai(tt, { capMo = null, gioiHan = 3e6 } = {}) {
   const goc = capMo
@@ -230,6 +232,7 @@ export function giai(tt, { capMo = null, gioiHan = 3e6 } = {}) {
     const cu = nho.get(k);
     if (cu !== undefined) return cu;
     if (nho.size > gioiHan) throw new Error('Tình thế quá lớn để giải chính xác');
+    if (tt.nhe && !s[0]) for (let j = 0; j < h.m.viec.length; j++) if (h.m.viec[j].cong === 0 && h.coTheKhoi(t, s, j)) { const q = Qkhoi(t, s, j); nho.set(k, q); return q; }
     let best = cho(t, s);
     if (!s[0]) {
       for (let j = 0; j < h.m.viec.length; j++) {

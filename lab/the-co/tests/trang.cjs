@@ -21,6 +21,8 @@ const { chromium } = require('playwright'); const path = require('path'), assert
     await p.fill('#ten', '<b>Thi</b> "lái" & xe'); await p.fill('#dk0ten', '<i>Bằng</i>'); await p.fill('#dk0v', 'Nộp đơn'); await p.click('label:has(#dk0do-1)'); await cho(); await p.fill('#dk0dos', '9'); await cho();
     assert.match(await chu('#loi'), /Nộp đơn/); assert.equal(await p.locator('#loi i, #cua i i, #viec i').count(), 0);
     await p.click('#them'); await cho(); assert.equal(await p.locator('fieldset').count(), 2); await p.click('[data-bo="1"]'); await cho(); assert.equal(await p.locator('fieldset').count(), 1);
+    // chỉ một việc nhẹ, còn dài ngày: không được giục
+    await p.click('label:has(#dk0do-0)'); await cho(); assert.match(await chu('#loi'), /Chưa có gì gấp/); await p.click('label:has(#dk0do-1)'); await cho();
     // không còn kịp thì nói đã khép; đã chắc hết thì nói đã chắc
     await p.fill('#dk0dos', '300'); await cho(); assert.match(await chu('#loi'), /đã khép/); await p.click('label:has(#dk0tt-2)'); await cho(); assert.match(await chu('#loi'), /đều đã chắc/);
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'tràn ngang');

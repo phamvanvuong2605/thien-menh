@@ -40,6 +40,8 @@ export function cacThe(tt, { K = 24, ngo = 0.3, hatGiong = 1 } = {}) {
       y.q = v.loai === 'do' ? 1 : v.q == null ? rut['chac' + v.id] : LOGIT(v.q, g() * 2 * ngo);
       y.lan = v.loai === 'do' ? 1 : v.lan ?? rut['lan' + v.id];
       if (v.khep === null) { const c = rut['cua' + v.id]; if (c == null) delete y.khep; else y.khep = Math.round(c * T); }
+      // Tình thế lớn: mỗi cách hiểu chỉ mang một độ trễ, còn sự bất định nằm ở chỗ các cách hiểu khác nhau.
+      if (tt.nhe) { const u = r(), x = y.tre[u < 0.25 ? 0 : u < 0.75 ? 1 : 2]; y.tre = [x, x, x]; }
       return y;
     });
     return { tt: { ...tt, dk, viec }, rut };

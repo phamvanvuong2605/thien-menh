@@ -444,5 +444,5 @@ Phạm vi tiếp theo gồm bản đồ nhiều vùng, cảnh giới, cây kỹ 
 # Lab Thế Cơ (nghiên cứu độc lập, không đổi phiên bản game)
 
 - Hồ sơ ở `design/research/the-co/`, mã và phòng thử ở `lab/the-co/`. Không đổi `game/`, `ui/`, bản lưu hay nhật ký.
-- Phạm vi đã kiểm: `npm test` 224 bài đạt và `check:build` đạt trên nhánh này; 8 bài riêng của lab, gồm một mô phỏng viết độc lập để đối chiếu bộ giải; thao tác thật bằng Chromium ở cỡ 1200 và 390 điểm ảnh (kéo thời gian, trả lời tại chỗ, tải lại, kể chuyện mới, ký tự lạ, tình thế đã khép).
+- Phạm vi đã kiểm: `npm test` 227 bài đạt (gồm 11 bài của lab) và `check:build` đạt trên nhánh này; bài của lab gồm một mô phỏng viết độc lập để đối chiếu bộ giải; thao tác thật bằng Chromium ở cỡ 1200 và 390 điểm ảnh (kéo thời gian, trả lời tại chỗ, tải lại, kể chuyện mới, ký tự lạ, tình thế đã khép, việc chưa gấp). Một phiên phản biện độc lập đã soát số liệu, lời và mã; điều bị rút ghi ở `04_PHUONG_PHAP_VA_PHEP_THU.md`.
 - Chưa kiểm: người thật, Safari, trình đọc màn hình, máy yếu.

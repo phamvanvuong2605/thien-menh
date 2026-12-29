@@ -1,0 +1,56 @@
+{
+ "cau": {
+  "tự do": {
+   "cua": 114,
+   "lan": 24,
+   "chac": 13,
+   "san": 8,
+   "doi": 1
+  },
+  "danh mục": {
+   "doi": 85,
+   "cua": 51,
+   "lan": 12,
+   "san": 8,
+   "chac": 4
+  },
+  "ép cửa": {
+   "cua": 132,
+   "doi": 24,
+   "chac": 1,
+   "lan": 3
+  }
+ },
+ "trợ lý lập kế hoạch": {
+  "danh mục − tự do": {
+   "tb": 2.65,
+   "tu": 1.18,
+   "den": 4.33
+  },
+  "ép cửa − tự do": {
+   "tb": 1.98,
+   "tu": 0.89,
+   "den": 3.23
+  }
+ },
+ "máy lập kế hoạch từ cùng câu hỏi": {
+  "danh mục − tự do": {
+   "tb": 0.36,
+   "tu": -0.34,
+   "den": 1.11
+  },
+  "ép cửa − tự do": {
+   "tb": -0.06,
+   "tu": -1.46,
+   "den": 1.04
+  }
+ },
+ "theo loại (danh mục − tự do, trợ lý)": {
+  "Chờ người khác": 0.2,
+  "Nhiều ngả": 4.3,
+  "Chưa rõ": 6.2,
+  "Cửa sổ": 1.7,
+  "Thử nhiều lần": 0.9
+ },
+ "namCaLonNhat": 0.68
+}

@@ -1,10 +1,12 @@
 # Thế và Cơ: kết luận
 
-**Một câu.** Cơ ít khi mất vì người ta chọn sai. Nó mất vì có một dữ kiện không ai nói ra, thường nhất là *xong phần mình rồi còn phải đợi*.
+**Một câu.** Khi chuyện đã kể đủ, chọn việc nào không khó. Chỗ khó là biết lời kể đang thiếu gì.
 
-**Thứ mang đi được.** Năm câu hỏi ngắn. Đưa cho một trợ lý AI đang nghe chuyện kể thiếu, chúng nâng khả năng tới đích từ 60,9 lên 63,5, khi mức cao nhất có thể là 64,6 (40 chuyện dựng, thử mù, ngưỡng khóa trước). Chưa thử trên người thật.
+**Thứ mang đi được.** Một lời báo rằng người kể có thể bỏ sót, kèm năm chỗ nên hỏi lại. Trợ lý AI có gói này lập kế hoạch tốt hơn trợ lý tự nghĩ câu hỏi: 63,5 so với 60,9 điểm, mức cao nhất là 64,6. Điểm là khả năng tới đích tính trong mô phỏng, trên 40 chuyện dựng, thử mù. Câu hỏi này được đặt ra sau khi phép thử chính (G7) trượt; ngưỡng thì khóa trước khi chạy.
 
-**Thứ không nên xây.** Một bộ máy tính nước đi. Khi chuyện đã kể đủ, trợ lý thường đã đạt 99% mức tối ưu.
+**Điều chưa biết.** Vì sao nó giúp. Lợi ích không tới từ chính các câu được hỏi, nên đừng nói "nhờ hỏi về chỗ phải đợi". Cũng chưa có người thật nào thử.
+
+**Thứ không nên xây.** Một bộ máy tính nước đi. Khi chuyện đã kể đủ, trợ lý thường đã đạt trung bình 99% mức tối ưu (thấp nhất là loại *Chưa rõ*, khoảng 97%).
 
 Đọc tiếp: [phép thử và ca thất bại](04_PHUONG_PHAP_VA_PHEP_THU.md) · [dữ liệu người thật](02_KET_QUA_NGUOI_THAT.md) · [khảo nguồn](03_KHAO_NGUON.md) · [bàn giao](05_BAN_GIAO.md) · phòng trải nghiệm `lab/the-co/cua-con-mo.html`
 
@@ -14,9 +16,9 @@
 
 **Cơ là gì?** Là một việc cụ thể, trong một khoảng thời gian cụ thể, mà để qua đi thì mất đáng kể. Không gọi tên được việc, hoặc không nói được chờ thì mất gì, thì chưa phải Cơ. Người xưa có hai chữ: 幾 là điềm nhỏ báo tới, 機 là cái lẫy để bật. Cơ dùng được khi điềm tới trước lúc lẫy khép, đủ thời gian chuẩn bị.
 
-**Thế và Cơ quan hệ ra sao?** Thế quyết có Cơ hay không và Cơ nằm ở đâu. Dùng một Cơ là đổi Thế, và Thế mới mở hay khép các Cơ khác. Thế rộng rãi thì không có Cơ nào, và đó là tin lành. Trong mô phỏng, chừng 1 trên 9 thời điểm là Cơ.
+**Thế và Cơ quan hệ ra sao?** Thế quyết có Cơ hay không và Cơ nằm ở đâu. Dùng một Cơ là đổi Thế, và Thế mới mở hay khép các Cơ khác. Thế rộng rãi thì không có Cơ nào, và đó là tin lành. Trong mô phỏng, chừng 1 trên 4 lúc còn rảnh tay và chuyện còn ngỏ là Cơ.
 
-**Nhận ra bước ngoặt trước khi nó tới được không?** Nhìn dáng của một đường tự ghi thì gần như không: 60 lần đo có sai số chỉ bắt đúng nhiều nhất 27%. Biết luật của kết cục thì được, nhưng chỉ khi luật đã bắt đầu ràng buộc. Trên người học thật, lợi ích chỉ hiện từ giữa khóa.
+**Nhận ra bước ngoặt trước khi nó tới được không?** Nhìn dáng của một đường số đo thì tùy. Trong mô phỏng 60 lần đo, hệ êm và đo khá đúng thì nhận ra 75–80%; hệ xóc hơn còn 30–48%; đo sai nhiều hơn chính dao động của hệ thì còn 20–27%. Chưa biết số liệu người ta tự ghi về mình rơi vào ô nào, nên chưa có căn cứ để dựng tính năng ấy. Biết luật của kết cục thì được, nhưng chỉ khi luật đã bắt đầu ràng buộc. Trên người học thật, lợi ích chỉ hiện từ giữa khóa.
 
 **Phân biệt cơ hội thật với điều tưởng tượng?** Hỏi bốn điều. Việc nào, gọi tên được không? Hạn khép kiểm được bằng cách nào? Bỏ nó đi thì mất gì? Nếu hiểu sai chừng một phần ba, lời ấy có còn đúng không? Trượt một điều thì coi là khả năng, chưa phải cơ hội.
 
@@ -32,13 +34,13 @@
 
 1. *Dự đoán đúng chưa chắc có giá trị.* **Giữ.**
 2. *Điều kiện của tương lai đã có trong hiện tại.* **Giữ một nửa.** Cấu trúc thì có, nhưng thường chưa ai nói ra; kết cục thì chưa.
-3. *Có điểm nhỏ nhất tạo khác biệt.* **Sửa.** Đôi khi có, thường không: gần 9 trên 10 thời điểm, chờ thêm gần như không mất gì.
+3. *Có điểm nhỏ nhất tạo khác biệt.* **Sửa.** Đôi khi có, thường không: khi còn quyền chọn, chừng 3 trên 4 lúc chờ thêm một bước gần như không mất gì.
 4. *Có lúc còn, có lúc không còn tác động được.* **Giữ, và chia đôi:** cửa của luật, cửa của người.
 5. *Trải nghiệm cũ chứa quy luật.* **Hạ xuống.** Hai cuốn nhật ký giống hệt có thể cần hai việc trái nhau. Trải nghiệm cũ giúp ước thời gian đợi và khả năng thành. Nó không cho biết việc nào phải làm hôm nay.
 
 ## Câu hỏi sâu hơn công trình tìm ra
 
-**"Trong chuyện này, điều gì chưa ai nói?"** Câu này đứng trước mọi câu về Thế và Cơ. Người trong cuộc không thấy nó vì với họ nó hiển nhiên; người nghe không hỏi vì không biết là thiếu.
+**"Trong chuyện này, điều gì chưa ai nói?"** Câu này đứng trước mọi câu về Thế và Cơ. Phỏng đoán của chúng tôi: người trong cuộc không nói vì với họ nó hiển nhiên, người nghe không hỏi vì không biết là thiếu. Trong phép thử, chỗ thiếu là do chúng tôi xóa đi, nên phần về người kể chưa hề được kiểm.
 
 ## Với Chiêm Cốt, Quan Mệnh, Ngã Rẽ, Thế Cơ cũ
 

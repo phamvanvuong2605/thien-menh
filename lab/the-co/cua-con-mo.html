@@ -67,12 +67,12 @@ details{border-top:2px solid var(--den)}summary{cursor:pointer;padding:13px 0;mi
   <form id="form" onsubmit="return false"></form>
   <p class="nho">Mọi thứ nằm trong trình duyệt này, không gửi đi đâu. <button type="button" class="bo" id="xoa">Xóa hết điều đã kể</button></p>
 </section>
-<section class="band son"><div class="cot"><div><h3>Năm câu hay bị quên hỏi</h3>
+<section class="band son"><div class="cot"><div><h3>Năm câu nên hỏi lại</h3>
 <ul id="nam"><li>Làm xong phần mình rồi, còn phải đợi ai không, bao lâu?</li><li>Có lúc nào không còn bắt đầu được nữa không?</li><li>Điều này có thể đã ổn sẵn chưa, kiểm bằng cách nào?</li><li>Hỏng thì làm lại được mấy lần?</li><li>Khả năng làm được tới đâu?</li></ul>
 <button type="button" class="nut" id="chep">Chép năm câu</button></div>
 <div><h3>Phòng này biết gì, không biết gì</h3>
 <p>Mọi con số suy ra từ điều bạn kể. Kể khác thì lời đọc khác. Đây không phải lời báo trước.</p>
-<p>Khi một người đã kể đủ, trợ lý AI thường chọn bước đi giỏi ngang phòng này. Trong một phép thử mù trên 40 chuyện dựng, kể thiếu chừng một nửa, đưa trợ lý năm câu bên cạnh giúp nó chọn tốt hơn khi để nó tự nghĩ câu hỏi: từ 60,9 lên 63,5 trên mức cao nhất 64,6.</p>
+<p>Khi một người đã kể đủ, trợ lý AI thường chọn bước đi giỏi ngang phòng này. Trong một phép thử mù trên 40 chuyện dựng, kể thiếu chừng một nửa, trợ lý được báo trước là lời kể có thể thiếu, kèm năm câu bên cạnh, chọn tốt hơn trợ lý tự nghĩ câu hỏi: 63,5 so với 60,9, mức cao nhất là 64,6. Vì sao thì chưa rõ.</p>
 <p>Chưa thử với người thật. Phòng cũng không biết điều gì đáng muốn: thấy cửa còn mở không có nghĩa là phải bước vào.</p></div></div></section>
 </main>
 <script id="dongco" type="text/plain">// Bộ giải tình thế. Hàm thuần, không DOM, không mạng, không ngẫu nhiên.
@@ -291,6 +291,8 @@ function taoMoHinh(tt) {
 /**
  * Giải tối ưu. Trả về giá trị và hàm chọn việc cho mọi trạng thái.
  * `capMo` (tùy chọn) ghi đè bước sớm nhất của từng việc, dùng để đo giá của chờ.
+ * Khi `tt.nhe` bật, việc không tốn tay được khởi ngay lúc khởi được mà không xét tới việc để dành:
+ * làm sớm không thiệt gì ngoài GIA_VIEC, nên sai lệch tối đa chừng ấy cho mỗi lần khởi.
  */
 function giai(tt, { capMo = null, gioiHan = 3e6 } = {}) {
   const goc = capMo
@@ -307,6 +309,7 @@ function giai(tt, { capMo = null, gioiHan = 3e6 } = {}) {
     const cu = nho.get(k);
     if (cu !== undefined) return cu;
     if (nho.size > gioiHan) throw new Error('Tình thế quá lớn để giải chính xác');
+    if (tt.nhe && !s[0]) for (let j = 0; j < h.m.viec.length; j++) if (h.m.viec[j].cong === 0 && h.coTheKhoi(t, s, j)) { const q = Qkhoi(t, s, j); nho.set(k, q); return q; }
     let best = cho(t, s);
     if (!s[0]) {
       for (let j = 0; j < h.m.viec.length; j++) {
@@ -475,6 +478,8 @@ function cacThe(tt, { K = 24, ngo = 0.3, hatGiong = 1 } = {}) {
       y.q = v.loai === 'do' ? 1 : v.q == null ? rut['chac' + v.id] : LOGIT(v.q, g() * 2 * ngo);
       y.lan = v.loai === 'do' ? 1 : v.lan ?? rut['lan' + v.id];
       if (v.khep === null) { const c = rut['cua' + v.id]; if (c == null) delete y.khep; else y.khep = Math.round(c * T); }
+      // Tình thế lớn: mỗi cách hiểu chỉ mang một độ trễ, còn sự bất định nằm ở chỗ các cách hiểu khác nhau.
+      if (tt.nhe) { const u = r(), x = y.tre[u < 0.25 ? 0 : u < 0.75 ? 1 : 2]; y.tre = [x, x, x]; }
       return y;
     });
     return { tt: { ...tt, dk, viec }, rut };
@@ -563,7 +568,7 @@ function kienCo(tt, goc = giai(tt).giaTri) {
 // Ô nào người kể chưa biết thì để null (khep: null, tre: null, p: null, q: null, lan: null).
 // Mọi con số là trung bình qua một nhóm tình thế có thể đứng sau lời kể, kèm khoảng.
 //
-// Chia làm ba chặng để giao diện hiện dần: nhin() rồi cua() rồi sau().
+// Chia làm ba chặng để giao diện hiện dần: nhin() rồi cua() rồi sau(). Trước đó gọi vuaSuc() để ca lớn không treo máy.
 
 
 
@@ -579,19 +584,28 @@ function nhin(tt, { K = 8, ngo = 0.3 } = {}) {
   const V = tb(Vs), W = tb(Ws), T = G[0].m.T;
   const ngay = []; let s = G[0].dau();
   for (let k = 0; k < tt.viec.length && !s[0]; k++) { const j = chon(0, s); if (j < 0) break; ngay.push(tt.viec[j].id); s = G[0].khoi(0, s, j)[0][1]; }
-  // Việc bỏ hẳn đi cũng không mất gì đáng kể thì không được đứng làm lời khuyên.
-  const V0 = tb(G.map((g) => g.giaTri)), coIch = ngay.filter((id) => V0 - tb(the.map((x) => giai(x, { capMo: { [id]: T + 1 } }).giaTri)) >= NGUONG.nho);
   // Nếu để trôi tới bước d rồi mới bắt tay, phần còn đổi được là bao nhiêu?
-  const troi = Array.from({ length: T + 1 }, (_, d) => (d === 0 ? V : Math.min(V, tb(the.map((x) => giai(x, { capMo: capHet(tt, d) }).giaTri)))));
-  for (let d = 1; d <= T; d++) troi[d] = Math.min(troi[d], troi[d - 1]);
-  return { T, V, W, duDia: V - W, khoangV: [phanViMau(Vs, 0.1), phanViMau(Vs, 0.9)], ngay: coIch, troi,
-    the: V < 0.05 ? 'khep' : V - W < 0.03 ? 'tuTroi' : 'conDoi', trong: oTrong(tt) };
+  const V0 = tb(G.map((g) => g.giaTri)), neu = (capMo) => tb(the.map((x) => giai(x, { capMo }).giaTri));
+  const troi = [V]; for (let d = 1; d <= T; d++) troi.push(Math.min(troi[d - 1], troi[d - 1] <= W + 1e-9 ? troi[d - 1] : neu(capHet(tt, d))));
+  // Lời khuyên "làm lúc này" chỉ dành cho việc mà chờ thêm thì mất. Bỏ hẳn hay hoãn cũng không mất gì thì không khuyên.
+  const coIch = ngay.filter((id) => V0 - neu({ [id]: T + 1 }) >= NGUONG.nho), gap = V0 - neu(capHet(tt, 1)) >= NGUONG.nho;
+  const rieng = coIch.filter((id) => V0 - neu({ [id]: 1 }) >= NGUONG.nho);
+  // Khi nước đầu chỉ là một phép dò gần như không đổi gì, nêu việc nặng ký nhất trong số khởi được lúc này.
+  if (!coIch.length && V - W >= 0.03) { const s0 = G[0].dau(), m = tt.viec.map((v, j) => [G.some((g) => g.coTheKhoi(0, s0, j)) ? V0 - neu({ [v.id]: T + 1 }) : 0, v.id]).sort((a, b) => b[0] - a[0])[0]; if (m && m[0] >= NGUONG.nho) coIch.push(m[1]); }
+  let cho = 0; while (cho < T && V0 - neu(capHet(tt, cho + 1)) < NGUONG.nho) cho++;
+  return { T, V, W, duDia: V - W, khoangV: [phanViMau(Vs, 0.1), phanViMau(Vs, 0.9)], troi, trong: oTrong(tt),
+    ngay: !gap ? [] : rieng.length ? rieng : coIch.slice(0, 1), gop: gap && !rieng.length, choDuoc: cho, dauTien: coIch[0] ?? null,
+    the: V < 0.05 ? 'khep' : V - W >= 0.03 ? 'conDoi' : W >= 0.8 ? 'tuTroi' : 'hetCach' };
 }
 
-/** Cửa của từng việc: khởi muộn tới đâu thì bắt đầu mất, tới đâu thì mất quá nửa phần việc ấy mang lại. */
-function cua(tt, { K = 8, ngo = 0.3 } = {}) {
+/**
+ * Cửa của từng việc: khởi muộn tới đâu thì bắt đầu mất, tới đâu thì mất quá nửa phần việc ấy mang lại.
+ * `ngay` là các việc làm lúc này. Những việc còn lại chờ CÙNG NHAU: "chờ được" phải đúng cả khi người ta
+ * để tất cả lại, nếu không thì từng câu đúng mà gộp lại thành sai. `khepRieng` là cửa khi xét một mình.
+ */
+function cua(tt, { K = 8, ngo = 0.3, ngay = [] } = {}) {
   const the = cacThe(tt, { K, ngo }).map((x) => x.tt), V = tb(the.map((x) => giai(x).giaTri)), T = Math.round(tt.T);
-  return tt.viec.map((v) => {
+  const ds = tt.viec.map((v) => {
     const nho = new Map(), mat = (d) => { if (!nho.has(d)) nho.set(d, V - tb(the.map((x) => giai(x, { capMo: { [v.id]: d } }).giaTri))); return nho.get(d); };
     const muon = (m) => { let a = 0, b = T + 1; while (b - a > 1) { const c = (a + b) >> 1; if (mat(c) <= m) a = c; else b = c; } return a; };
     const quan = mat(T + 1), o = { id: v.id, dk: v.dk, loai: v.loai ?? 'lam', quan, giaCho: mat(1) };
@@ -599,18 +613,39 @@ function cua(tt, { K = 8, ngo = 0.3 } = {}) {
     else { o.khepMem = muon(NGUONG.nho); o.khepNua = muon(Math.max(NGUONG.nho, quan / 2)); o.loi = o.giaCho >= NGUONG.dangKe ? 'ngay' : 'conThoiGian'; }
     return o;
   });
+  const sauDo = ds.filter((o) => o.loi === 'conThoiGian' && !ngay.includes(o.id));
+  if (sauDo.length > 1) {
+    const matChung = (d) => V - tb(the.map((x) => giai(x, { capMo: Object.fromEntries(sauDo.map((o) => [o.id, d])) }).giaTri));
+    let a = 0, b = Math.max(...sauDo.map((o) => o.khepMem)) + 1; while (b - a > 1) { const c = (a + b) >> 1; if (matChung(c) <= NGUONG.nho) a = c; else b = c; }
+    for (const o of sauDo) { o.khepRieng = o.khepMem; o.khepMem = Math.min(o.khepMem, a); }
+  }
+  return ds;
+}
+
+/** Đổi thang thời gian của một tình thế sang T2 bước. Thô hơn nhưng nhẹ hơn nhiều. */
+function doiThang(tt, T2) {
+  if (T2 >= tt.T) return tt; const k = T2 / tt.T, b = (x) => (x > 0 ? Math.max(1, Math.round(x * k)) : x);
+  return { ...tt, T: T2, dk: tt.dk.map((d) => (d.biet == null ? d : { ...d, biet: b(d.biet) })), viec: tt.viec.map((v) => ({ ...v, cong: b(v.cong ?? 0), ...(Array.isArray(v.tre) ? { tre: v.tre.map(b) } : {}), ...(v.mo ? { mo: Math.floor(v.mo * k) } : {}), ...(v.khep != null ? { khep: Math.floor(v.khep * k) } : {}) })) };
+}
+/** Chọn độ mịn vừa sức máy: đếm số trạng thái, quá nặng thì bớt cách hiểu, rồi gộp độ trễ, sau cùng mới hạ thang thời gian. Tất định, không theo đồng hồ. */
+function vuaSuc(tt, { suc = 4e6 } = {}) {
+  for (const [T2, K, nhe] of [[12, 8], [12, 5], [12, 8, true], [12, 5, true], [9, 5, true], [8, 4, true], [6, 4, true]]) {
+    const x = { ...doiThang(tt, T2), ...(nhe ? { nhe } : {}) }, lan = K * (x.T + 6 * x.viec.length); let n = 0;
+    try { const the = cacThe(x, { K }); for (const k of the) { n += giai(k.tt, { gioiHan: suc / lan }).soTrangThai(); } if ((n / K) * lan <= suc) return { tt: x, K }; } catch { /* quá lớn, hạ tiếp */ }
+  }
+  return null;
 }
 
 const giuaP = (x, tu) => (x == null ? tu : x);
 /** Bản điền giữa của một lời kể còn thiếu, dùng cho những phép so nhanh. */
 function dienGiua(tt) {
-  return { ...tt, dk: tt.dk.map((d) => ({ ...d, p: giuaP(d.p, 0.3) })), viec: tt.viec.map((v) => { const y = { ...v, tre: v.tre ?? [0, Math.round(tt.T / 6), Math.round(tt.T / 3)], q: giuaP(v.q, 0.75), lan: giuaP(v.lan, 1) }; if (v.khep === null) delete y.khep; return y; }) };
+  return { ...tt, dk: tt.dk.map((d) => ({ ...d, p: giuaP(d.p, 0.3) })), viec: tt.viec.map((v) => { const y = { ...v, tre: v.tre ?? [0, Math.round(tt.T / 6), Math.round(tt.T / 3)], q: giuaP(v.q, 0.75), lan: giuaP(v.lan, 1) }; if (v.khep === null) delete y.khep; if (tt.nhe) y.tre = [y.tre[1], y.tre[1], y.tre[1]]; return y; }) };
 }
 /** Chỗ im lặng nên hỏi trước, điều đã kể mà nếu sai thì đổi nước đi, và chỗ đáng mở lối. */
 function sau(tt, nuocDau) {
   const day = dienGiua(tt), quan = Object.fromEntries(cuaNhanh(day).map((x) => [x.id, x.quan]));
-  // Chỗ đợi và cửa khép hỏi trước: chúng quyết hạn thật. Chỗ đợi đứng đầu vì cả người kể lẫn người nghe đều hay quên nó (G10).
-  const uu = { doi: 0, cua: 1, san: 2, lan: 3, chac: 4 }, nang = (c) => (c.ve === 'san' ? Math.max(0, ...tt.viec.filter((v) => v.dk === c.ma).map((v) => quan[v.id] ?? 0)) : quan[c.ma] ?? 0);
+  // Cửa trước, rồi chỗ đợi: thứ tự tốt nhất khi máy là bên lập kế hoạch (G9 phần mô phỏng, 120 tình thế).
+  const uu = { cua: 0, doi: 1, san: 2, lan: 3, chac: 4 }, nang = (c) => (c.ve === 'san' ? Math.max(0, ...tt.viec.filter((v) => v.dk === c.ma).map((v) => quan[v.id] ?? 0)) : quan[c.ma] ?? 0);
   const hoi = oTrong(tt).map((c) => ({ ...c, nang: nang(c) })).filter((c) => c.nang >= NGUONG.nho).sort((a, b) => uu[a.ve] - uu[b.ve] || b.nang - a.nang);
   const sai = [], j0 = nuocDau ? tt.viec.findIndex((v) => v.id === nuocDau) : -1;
   const thu = (ve, ma, nhan, x) => {
@@ -628,7 +663,7 @@ function sau(tt, nuocDau) {
 }
 const cuaNhanh = (tt) => { const V = giai(tt).giaTri; return tt.viec.map((v) => ({ id: v.id, quan: V - giai(tt, { capMo: { [v.id]: tt.T + 1 } }).giaTri })); };
 
-function docTinhThe(tt, o = {}) { const a = nhin(tt, o); return { ...a, viec: cua(tt, o), ...sau(tt, a.ngay[0]) }; }
+function docTinhThe(tt0, o0 = {}) { const m = vuaSuc(tt0); if (!m) throw new Error('Tình thế quá lớn'); const tt = m.tt, o = { K: m.K, ...o0 }; const a = nhin(tt, o); return { ...a, viec: cua(tt, { ...o, ngay: a.ngay }), ...sau(tt, a.ngay[0] ?? a.dauTien) }; }
 </script>
 <script>{
 const $ = (i) => document.getElementById(i), h = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -652,7 +687,7 @@ const MAU = [
   { nhan: 'Hoằng Thủy, 638 TCN', ten: 'Quân Sở đang qua sông', so: 8, dv: 'khắc', dk: [
     { ten: 'Quân Tống đã bày trận', tt: 'co' },
     { ten: 'Đánh lúc quân Sở còn rối', tt: 'chua', viec: V('Nổi trống cho đánh', 1, 0, 3, 'cao') }],
-    ghi: 'Tống Tương Công được khuyên đánh đúng lúc này. Ông từ chối, vì không muốn đánh khi địch chưa bày trận, rồi thua. Thấy cơ và chịu dùng cơ là hai chuyện khác nhau.' }];
+    ghi: 'Tống Tương Công được khuyên đánh trước khi cửa này khép. Ông từ chối, vì không muốn đánh khi địch chưa bày trận, rồi thua. Thấy cơ và chịu dùng cơ là hai chuyện khác nhau.' }];
 const TRONG = () => ({ ten: '', so: 14, dv: 'ngày', dk: [{ ten: '', tt: 'chua', viec: V('', 1, null, null, null, null) }] });
 let S = structuredClone(MAU[0]), chonMau = 0, KQ = null, luot = 0;
 
@@ -681,9 +716,9 @@ const phan = (v) => (v < 0.05 ? 'gần như không' : v > 0.95 ? 'gần như ch�
 const ma = $('dongco').textContent; let tho = null;
 function chay(tt, cb) {
   const l = ++luot; tho?.terminate(); tho = null;
-  const taiCho = () => { const E = new Function(ma + ';return{nhin,cua,sau}')(); setTimeout(() => { if (l !== luot) return; const a = E.nhin(tt); cb('nhin', a); setTimeout(() => { if (l !== luot) return; cb('cua', E.cua(tt)); cb('sau', E.sau(tt, a.ngay[0])); }, 20); }, 20); };
+  const taiCho = () => { const E = new Function(ma + ';return{vuaSuc,nhin,cua,sau}')(); setTimeout(() => { if (l !== luot) return; const m = E.vuaSuc(tt); if (!m) { cb('loi'); return; } const a = E.nhin(m.tt, { K: m.K }); cb('nhin', a); setTimeout(() => { if (l !== luot) return; cb('cua', E.cua(m.tt, { K: m.K, ngay: a.ngay })); cb('sau', E.sau(m.tt, a.ngay[0])); }, 20); }, 20); };
   try {
-    tho = new Worker(URL.createObjectURL(new Blob([ma + ';onmessage=(e)=>{try{const tt=e.data,a=nhin(tt);postMessage(["nhin",a]);postMessage(["cua",cua(tt)]);postMessage(["sau",sau(tt,a.ngay[0])])}catch(x){postMessage(["loi",String(x.message)])}}'], { type: 'text/javascript' })));
+    tho = new Worker(URL.createObjectURL(new Blob([ma + ';onmessage=(e)=>{try{const m=vuaSuc(e.data);if(!m){postMessage(["loi"]);return}const a=nhin(m.tt,{K:m.K});postMessage(["nhin",a]);postMessage(["cua",cua(m.tt,{K:m.K,ngay:a.ngay})]);postMessage(["sau",sau(m.tt,a.ngay[0])])}catch(x){postMessage(["loi",String(x.message)])}}'], { type: 'text/javascript' })));
     tho.onmessage = (e) => { if (l === luot) cb(...e.data); }; tho.onerror = () => { if (l === luot) taiCho(); }; tho.postMessage(tt);
   } catch { taiCho(); }
 }
@@ -691,8 +726,8 @@ function doc() {
   const m = sangTinhThe(S); KQ = { k: m.k, T: m.T, tt: m.tt }; $('hinh').classList.add('cho'); document.body.dataset.xong = '';
   if (!m.tt.dk.length || (!m.tt.viec.length && m.tt.dk.every((d) => d.p < 0.1))) { veTrong(m.tt.dk.length === 0); return; }
   chay(m.tt, (loai, d) => {
-    if (loai === 'loi') { $('loi').textContent = 'Tình thế này nhiều nhánh quá để tính. Bớt một điều kiện rồi thử lại.'; return; }
-    KQ[loai] = d; if (loai === 'nhin') { $('hinh').classList.remove('cho'); $('keo').max = KQ.T; $('keo').value = 0; veDau(); } if (loai === 'cua') veDau(); if (loai === 'sau') { veSau(); document.body.dataset.xong = '1'; }
+    if (loai === 'loi') { document.body.dataset.xong = '1'; $('loi').textContent = 'Tình thế này nhiều nhánh quá để tính. Bớt một điều kiện rồi thử lại.'; return; }
+    KQ[loai] = d; if (loai === 'nhin') { KQ.T = d.T; KQ.k = d.T / S.so; $('hinh').classList.remove('cho'); $('keo').max = KQ.T; $('keo').value = 0; veDau(); } if (loai === 'cua') veDau(); if (loai === 'sau') { veSau(); document.body.dataset.xong = '1'; }
   });
 }
 function veTrong(co) {
@@ -706,14 +741,16 @@ function lyDo(id) {
   if (typeof v.khep === 'number' && (!c || c.khepMem == null || c.khepMem >= v.khep * KQ.k - 1.01)) return `Cửa này chỉ mở tới ${v.khep} ${S.dv} nữa.`;
   if (v.doi > 0) return `Tay bạn chỉ bận ${v.tay ? v.tay + ' ' + S.dv : 'vài phút'}, nhưng xong rồi còn phải đợi chừng ${v.doi} ${S.dv}. Vì thế hạn thật tới sớm hơn hạn nhìn thấy.`;
   if (v.doi == null) return 'Chưa rõ làm xong có phải đợi ai không, nên bắt đầu sớm thì an toàn hơn.';
+  if (KQ.tt.viec.length === 1) return `Việc này cần ${v.tay || 'ít'} ${S.dv} bận tay, gần hết quãng còn lại.`;
   return `Việc này cần ${v.tay} ${S.dv} bận tay, mà còn việc khác cũng chờ đôi tay ấy.`;
 }
 function veDau() {
   const a = KQ.nhin, C = KQ.cua, x = +$('keo').value, T = KQ.T;
   if (a.the === 'khep') { $('loi').textContent = 'Cửa này có vẻ đã khép.'; $('vi').textContent = 'Theo điều bạn kể, không việc nào trong danh sách còn tới kịp. Còn hai hướng: một lối chưa có trong danh sách, hoặc buông.'; }
   else if (a.the === 'tuTroi') { $('loi').textContent = 'Để yên cũng gần như tới nơi.'; $('vi').textContent = 'Làm thêm lúc này hầu như không đổi được kết quả.'; }
-  else if (a.ngay.length) { $('loi').textContent = a.ngay.length > 1 && a.ngay[0][0] === 'd' ? `${ten(a.ngay[0])}, rồi ${ha(ten(a.ngay[1]))}` : ten(a.ngay[0]); $('vi').textContent = lyDo(a.ngay[0]); }
-  else { $('loi').textContent = 'Lúc này chưa cần làm gì.'; $('vi').textContent = 'Chờ thêm chưa làm mất gì đáng kể. Các cửa ở dưới cho biết chờ được tới đâu.'; }
+  else if (a.the === 'hetCach') { $('loi').textContent = 'Danh sách này không còn đổi được kết quả.'; $('vi').textContent = `Khả năng tới nơi vẫn chừng ${phan(a.W)}, dù bạn làm hay không. Muốn đổi thì cần một lối chưa có trong danh sách.`; }
+  else if (a.ngay.length) { $('loi').textContent = a.ngay.length > 1 && a.ngay[0][0] === 'd' ? `${ten(a.ngay[0])}, rồi ${ha(ten(a.ngay[1]))}` : ten(a.ngay[0]); $('vi').textContent = a.gop ? 'Không việc nào gấp một mình, nhưng cộng lại thì vừa khít quãng còn lại. Bắt đầu từ việc này.' : lyDo(a.ngay[0]); }
+  else { $('loi').textContent = 'Chưa có gì gấp.'; $('vi').textContent = `Để ${quang(a.choDuoc)} nữa mới bắt đầu vẫn chưa mất gì đáng kể.${a.dauTien ? ` Khi làm thì nên bắt đầu từ: ${ha(ten(a.dauTien))}.` : ''}`; }
   if (S.ghi) $('vi').textContent += ' ' + S.ghi;
   const ds = C ?? KQ.tt.viec.map((v) => ({ id: v.id }));
   const thu = [...ds].sort((p, q) => (p.khepMem ?? 99) - (q.khepMem ?? 99));
@@ -728,14 +765,14 @@ function veDau() {
   const v = a.troi[x];
   $('kq').innerHTML = `<div>${x ? 'Khả năng tới nơi khi ấy' : 'Đi khéo từ bây giờ'}<strong>${phan(v)}</strong>${x ? '' : `dao động từ ${phan(a.khoangV[0])} tới ${phan(a.khoangV[1])}`}</div><div>Nếu không làm gì<strong>${phan(a.W)}</strong></div>`;
   $('viec').innerHTML = !C ? '' : thu.map((c) => { const n = a.ngay.includes(c.id);
-    const l = c.loi === 'daKhep' ? 'Không còn kịp. Bỏ được khỏi đầu.' : c.loi === 'khongDoi' ? 'Làm hay không cũng gần như nhau. Chưa cần nghĩ tới.' : n ? 'Lúc này.' : c.khepMem <= 0 ? 'Ngay sau việc đầu tiên. Để lâu là bắt đầu mất.' : `Chưa vội. Để ${quang(c.khepMem)} nữa vẫn chưa mất gì đáng kể.`;
-    return `<li><b>${h(ten(c.id))}</b>${l}</li>`; }).join('');
+    const l = c.loi === 'daKhep' ? 'Không còn kịp. Bỏ được khỏi đầu.' : c.loi === 'khongDoi' ? 'Làm hay không cũng gần như nhau. Chưa cần nghĩ tới.' : n ? 'Lúc này.' : a.the === 'hetCach' ? 'Đổi được rất ít.' : c.khepMem <= 0 ? 'Ngay sau việc đầu tiên. Để lâu là bắt đầu mất.' : `Chưa vội. Để ${quang(c.khepMem)} nữa vẫn chưa mất gì đáng kể.`;
+    return `<li><b>${h(ten(c.id))}</b>${l}</li>`; }).join('') + (thu.some((c) => c.khepRieng > c.khepMem) ? '<li class="nho">Thời gian chờ được đã tính cả trường hợp bạn để các việc sau lại cùng lúc, vì chỉ có một đôi tay.</li>' : '');
 }
 function veSau() {
   const s = KQ.sau, chinh = s.hoi.filter((c) => ['cua', 'doi'].includes(c.ve)), hoi = [...new Set([chinh.find((c) => c.ve === 'doi'), chinh.find((c) => c.ve === 'cua'), ...chinh])].filter(Boolean).slice(0, 2);
   $('im').innerHTML = hoi.length ? hoi.map((c, i) => { const n = h(ha(ten(c.ma)));
-    return `<div class="hoi"><p>${c.ve === 'cua' ? `Có lúc nào không còn bắt đầu “${n}” được nữa không?` : `“${n.charAt(0).toUpperCase() + n.slice(1)}” xong rồi còn phải đợi ai không?`}</p><div class="tra"><button type="button" data-tra="${c.ve}" data-ma="${c.ma}" data-gia="khong">Không</button><label for="tl${i}">${c.ve === 'cua' ? 'Có, sau' : 'Có, chừng'}</label><input type="number" id="tl${i}" min="1" max="${S.so}" inputmode="numeric"><span>${S.dv}</span><button type="button" data-tra="${c.ve}" data-ma="${c.ma}" data-tu="tl${i}">Ghi</button></div></div>`; }).join('') + '<p class="nho">Người ta hay kể việc mà quên kể hạn khép và chỗ phải đợi. Chưa biết thì đó là điều nên hỏi trước tiên.</p>'
-    : '<p>Hai điều hay bị bỏ quên nhất, cửa khép và chỗ phải đợi, bạn đã kể đủ cho những việc có ảnh hưởng.</p>';
+    return `<div class="hoi"><p>${c.ve === 'cua' ? `Có lúc nào không còn bắt đầu “${n}” được nữa không?` : `“${n.charAt(0).toUpperCase() + n.slice(1)}” xong rồi còn phải đợi ai không?`}</p><div class="tra"><button type="button" data-tra="${c.ve}" data-ma="${c.ma}" data-gia="khong">Không</button><label for="tl${i}">${c.ve === 'cua' ? 'Có, sau' : 'Có, chừng'}</label><input type="number" id="tl${i}" min="1" max="${S.so}" inputmode="numeric"><span>${S.dv}</span><button type="button" data-tra="${c.ve}" data-ma="${c.ma}" data-tu="tl${i}">Ghi</button></div></div>`; }).join('') + '<p class="nho">Bạn để trống những chỗ này. Biết thêm thì lời đọc ở trên có thể đổi.</p>'
+    : '<p>Bạn đã kể đủ hạn khép và chỗ phải đợi cho những việc có ảnh hưởng.</p>';
   const T10 = (x) => (x >= 0.15 ? 'Nếu có thì đổi được nhiều.' : x >= 0.06 ? 'Nếu có thì đổi được vừa phải.' : 'Nếu có thì đổi được chút ít.'), da = new Set();
   $('mo').innerHTML = s.mo.filter((m) => { const k = m.kieu; if (da.has(k) || da.size > 2) return false; da.add(k); return true; }).map((m) => { const n = h(ha(ten(m.viec ?? m.dk)));
     return `<li><b>${{ duPhong: `Còn ai, còn cách nào khác cho “${n}” không?`, doSom: `Có cách nào biết sớm “${n}” đã ổn chưa?`, rutNgan: `Có cách nào để “${n}” đợi ngắn đi một nửa không?`, thuLai: `“${n}” hỏng thì xin làm lại được không?`, noiCua: `Xin nới hạn cho “${n}” được không?`, tangChac: `Điều gì làm “${n}” chắc hơn?` }[m.kieu]}</b>${T10(m.them)}</li>`; }).join('') || '<li>Mở thêm lối lúc này không thêm được bao nhiêu.</li>';
