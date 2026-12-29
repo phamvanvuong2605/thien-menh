@@ -3,7 +3,7 @@
 // Không có phần trăm: dữ liệu của một đời người quá mỏng để nói 73%.
 import {cachNgay} from './ban.js';
 
-export const NGUONG=3;           // cột chỉ sáng hẳn khi thực tại đã đáp lại
+export const NGUONG=3;           // điều kiện chỉ sáng hẳn khi thực tại đã đáp lại
 export const TT={
   vung:{ten:'Đã vững',y:'Thực tại đã xác nhận.'},
   dau:{ten:'Có dấu',y:'Đã có dấu tốt, chưa qua người khác hay tình huống thật.'},
@@ -88,6 +88,6 @@ export function thuoc(s,ngay,ngayQua=28){
     yen:'Chưa có gì được ghi trong quãng này. Điều đó không nói gì về bạn.',
     'ban-khong-tien':`Đã đổ ${gio} giờ mà chưa có bằng chứng nào từ mức "Cùng một đề" trở lên. Có thể vẫn đang tiến, nhưng chưa có thước nào cho thấy.`,
     'chua-ro':'Mới bắt đầu, chưa đủ để nói tiến hay chưa.',
-    tien:`${sang} cột có bằng chứng thật tiến lên${bac?`, ${bac} cột lộ ra là chưa được`:''}.`,
-    'hieu-ra':`Chưa cột nào sáng thêm, nhưng ${bac} điều tưởng là được đã lộ ra. Biết sớm là một bước tiến.`}[ket]};
+    tien:`${sang} ngọn đèn có bằng chứng thật tiến lên${bac?`, ${bac} ngọn đèn lộ ra là chưa được`:''}.`,
+    'hieu-ra':`Chưa ngọn đèn nào sáng thêm, nhưng ${bac} điều tưởng là được đã lộ ra. Biết sớm là một bước tiến.`}[ket]};
 }

@@ -1,0 +1,437 @@
+[
+ {
+  "id": "v-01",
+  "hoi_dap": [
+   [
+    "Đơn tháng này so với tháng trước và so với cùng kỳ năm ngoái tụt khoảng bao nhiêu?",
+    "Tháng trước 14 triệu, tháng này 12,5 triệu. Năm ngoái mình chưa mở nên không so được."
+   ],
+   [
+    "Phần tụt là do khách quen đặt ít đi hay do khách mới ít tới?",
+    "Khách quen vẫn mua lại, còn tăng từ 34 lên 38 phần trăm. Chắc là khách mới ít hơn."
+   ],
+   [
+    "Khoảng một hai tháng nay có gì thay đổi không, như giá, phí ship, người làm, nguyên liệu, giờ bán, cách đăng bài hay quán mới gần đó?",
+    "Mình không đổi gì. Tháng này là tháng bảy âm, lại có một tuần bão không giao được."
+   ],
+   [
+    "Khách thường biết tới và đặt bánh của bạn qua kênh nào?",
+    "Qua mạng hết, mình đăng bài đều rồi khách nhắn đặt."
+   ],
+   [
+    "Có khách nào nói thẳng với bạn là ngán hay chê bánh chưa, họ nói sao?",
+    "Chưa ai nói vậy cả, đánh giá vẫn gần năm sao. Mình tự đoán thôi."
+   ],
+   [
+    "Món nào đang bán chạy nhất và món nào gần như không ai đặt?",
+    "Cái này mình chưa ngồi thống kê từng món nên không dám nói chắc."
+   ]
+  ]
+ },
+ {
+  "id": "v-02",
+  "hoi_dap": [
+   [
+    "Bác có bị sốt, gối nóng đỏ, vết mổ chảy dịch, bắp chân sưng đau hay khó thở không?",
+    "Không thấy mấy cái đó. Gối chỉ hơi sưng về chiều, sáng ra lại xẹp."
+   ],
+   [
+    "Bác mổ gối vì bệnh gì, làm phương pháp nào và mổ cách đây bao lâu?",
+    "Tôi thay khớp gối, được bảy tuần rồi."
+   ],
+   [
+    "Mấy ngày trước khi gối sưng, bác có làm gì khác thường không, như tập nặng hơn, đi lại nhiều hay bị ngã?",
+    "Không ngã gì cả, vẫn tập như bệnh viện giao, dạo này gối gập được sâu hơn."
+   ],
+   [
+    "Mỗi ngày bác tập những bài gì, bao nhiêu lần?",
+    "Bài bệnh viện giao, ngày hai lần, mỗi lần 25 phút. Tôi tập gần đủ, bỏ có ba buổi."
+   ],
+   [
+    "Bác đã báo bác sĩ hay kỹ thuật viên về chỗ sưng và mức đau này chưa, họ nói sao?",
+    "Hôm kia tái khám rồi. Bác sĩ chụp phim, bảo khớp tốt, sưng nhẹ là thường, cứ giữ nguyên bài."
+   ],
+   [
+    "Lúc tập ở nhà có ai xem bác làm đúng động tác không?",
+    "Tôi tự tập theo bài họ giao thôi, không nhớ có ai đứng xem."
+   ]
+  ]
+ },
+ {
+  "id": "v-03",
+  "hoi_dap": [
+   [
+    "Bạn kể thử buổi nghỉ gần nhất: từ lúc tan làm tới giờ vào lớp đã diễn ra những gì?",
+    "Tan làm về thì không có ai giữ con bé bốn tuổi, lớp mẫu giáo đóng cửa rồi, nên mình ở nhà luôn."
+   ],
+   [
+    "Bạn làm việc gì, thường tan ca mấy giờ và lớp bắt đầu mấy giờ?",
+    "Mình may ở xưởng. Lớp học buổi tối, tuần ba tối. Trường mẫu giáo của bé thì năm giờ đóng cửa."
+   ],
+   [
+    "Bạn còn được nghỉ mấy buổi nữa trước khi bị cấm thi?",
+    "Mình không rõ còn mấy buổi, chỉ biết 40 buổi mà nghỉ 24 rồi."
+   ],
+   [
+    "Lúc mới nhập học bạn có đi đều không, và từ khi nào bắt đầu nghỉ nhiều?",
+    "Tối nào chị cùng phòng trông bé giúp thì mình đi. Giờ chị chuyển ca đêm nên kẹt hẳn."
+   ],
+   [
+    "Khi vào lớp bạn có theo kịp bài không?",
+    "Theo kịp, bài kiểm tra mình được 8 điểm."
+   ],
+   [
+    "Vì sao bạn đăng ký học trung cấp này, và bây giờ bạn còn muốn điều đó không?",
+    "Mình muốn có nghề ngồi văn phòng để tối ở nhà với con. Giờ vẫn rất muốn."
+   ]
+  ]
+ },
+ {
+  "id": "v-04",
+  "hoi_dap": [
+   [
+    "Em học tiếng Hàn để làm gì, thi kỳ nào và cần bao nhiêu điểm?",
+    "Em thi để đi lao động bên Hàn, kỳ tới còn bảy tháng, cần khoảng 140 trên 200."
+   ],
+   [
+    "Điểm mấy lần gần đây từng phần nghe, đọc, từ vựng ra sao?",
+    "Em chỉ nhớ tổng: 96, 99, 95, 97. Từ rời thì nhớ, nghe nguyên câu thì không kịp hiểu."
+   ],
+   [
+    "Một ngày em chạy xe từ mấy giờ tới mấy giờ, và học vào lúc nào?",
+    "Giờ chạy thì tùy bữa, còn học thì ngày 90 phút, gần như bữa nào cũng có."
+   ],
+   [
+    "Một buổi học của em cụ thể là làm những gì?",
+    "Em chép từ mới với nghĩa tiếng Việt vô vở rồi đọc lại, buổi nào cũng vậy."
+   ],
+   [
+    "Em tự học hay có lớp, có ai sửa bài cho em không?",
+    "Em tự học ở nhà, không có ai sửa bài."
+   ],
+   [
+    "Mỗi đêm em ngủ được mấy tiếng?",
+    "Em không để ý đếm, chắc cũng bình thường, sức khỏe em vẫn ổn."
+   ]
+  ]
+ },
+ {
+  "id": "v-05",
+  "hoi_dap": [
+   [
+    "Bạn đã nói thẳng với sếp là muốn lên giám đốc khối chưa, và họ trả lời thế nào?",
+    "Thật ra sếp đã mời tôi hai lần rồi, cả hai lần tôi xin lùi, nói là vì gia đình."
+   ],
+   [
+    "Hiện ghế giám đốc khối có đang trống hoặc sắp trống không?",
+    "Đã có hai lần sếp mời tôi ngồi ghế đó. Hiện giờ có trống không thì tôi không chắc."
+   ],
+   [
+    "Ai là người quyết định việc bổ nhiệm, và họ biết gì về việc bạn làm?",
+    "Cấp trên của tôi. Họ biết rõ, chỉ tiêu tôi đạt 110 phần trăm."
+   ],
+   [
+    "Người được lên vị trí đó gần đây nhất có gì mà bạn chưa có?",
+    "Tôi không nghĩ mình thiếu gì so với họ, vì tôi cũng được mời rồi."
+   ],
+   [
+    "Điều gì khiến bạn muốn vị trí này, và công việc hằng ngày của nó có phải thứ bạn thích làm không?",
+    "Tôi hứa với ba từ hồi hai mươi tuổi. Còn nghĩ tới việc ngồi ghế đó thì tôi thấy nặng ngực."
+   ],
+   [
+    "Nếu bạn rời vị trí hiện tại ngay tháng sau thì có ai thay được không?",
+    "Tôi chưa nghĩ tới chuyện đó. Tôi có kèm mấy bạn mới, nhưng chưa chắc ai thay được."
+   ]
+  ]
+ },
+ {
+  "id": "v-06",
+  "hoi_dap": [
+   [
+    "Bác năm nay bao nhiêu tuổi, cao và nặng bao nhiêu?",
+    "Tôi 60 tuổi. Cao nặng thì tôi không nhớ chính xác, chỉ biết cân vẫn y nguyên."
+   ],
+   [
+    "Bác muốn giảm cân vì lý do gì, có phải bác sĩ dặn không?",
+    "Mỡ máu tôi hơi cao, bác sĩ khuyên đi bộ, ba tháng sau xét nghiệm lại."
+   ],
+   [
+    "Bác có bệnh gì và đang uống thuốc gì không?",
+    "Chỉ mỡ máu hơi cao thôi, bác sĩ bảo chưa cần thuốc. Tim với gối bình thường."
+   ],
+   [
+    "Mỗi lần bác đi bộ bao lâu, đi có thấy thở nhanh hơn không?",
+    "Phần lớn chừng 15 phút rồi tôi rẽ vào nhà bà bạn uống nước. Có hai buổi đủ 40 phút."
+   ],
+   [
+    "Từ hồi đi bộ, bác ăn uống có gì khác trước không, như ăn thêm sau khi đi về?",
+    "Ăn uống tôi vẫn như cũ, không đổi gì."
+   ],
+   [
+    "Hai tháng nay bác có thấy thay đổi gì khác không, như ngủ ngon hơn, quần rộng ra, leo cầu thang đỡ mệt?",
+    "Hai hôm đi đủ 40 phút thì người khoan khoái, ngủ ngon. Còn lại chẳng thấy gì."
+   ]
+  ]
+ },
+ {
+  "id": "v-07",
+  "hoi_dap": [
+   [
+    "Em trượt ở vòng nào: hồ sơ, khám sức khỏe, thể lực, hay phỏng vấn?",
+    "Hai lần gần đây hồ sơ bị trả ngay từ vòng xét ạ."
+   ],
+   [
+    "Có ai báo cho em lý do trượt cụ thể không, họ nói thế nào?",
+    "Có. Cán bộ nói diện của em chỉ nhận đến hết 25 tuổi, không ngoại lệ, sang năm cũng vậy."
+   ],
+   [
+    "Em đã thi mấy lần rồi, các lần trước rớt ở cùng một chỗ hay khác chỗ?",
+    "Năm lần rồi ạ. Ba lần đầu trượt vì đông người, hai lần sau bị trả hồ sơ."
+   ],
+   [
+    "Kết quả từng môn thể lực của em so với mức yêu cầu là bao nhiêu?",
+    "Em đo đều vượt mức, chạy ba cây số dưới 12 phút."
+   ],
+   [
+    "Em bao nhiêu tuổi và đợt tuyển sau là khi nào?",
+    "Em 28 rồi. Sang năm có đợt nữa nhưng họ bảo em vẫn không được nhận."
+   ],
+   [
+    "Hiện mỗi tuần em tập những gì, nghỉ mấy ngày?",
+    "Em chạy với hít đất, tuần sáu buổi, nghỉ một ngày."
+   ]
+  ]
+ },
+ {
+  "id": "v-08",
+  "hoi_dap": [
+   [
+    "Em tập giáo án này được bao lâu rồi?",
+    "Tôi mới xong tuần thứ ba, giáo án mười sáu tuần."
+   ],
+   [
+    "Trong giáo án có những bài nào cho lưng và tay kéo, mỗi tuần mấy buổi?",
+    "Tuần ba buổi, có treo người với hạ người chậm. Tôi tập đủ chín trên chín buổi."
+   ],
+   [
+    "Em cao, nặng bao nhiêu, và cân nặng có thay đổi từ khi bắt đầu tập không?",
+    "Tôi không nhớ số chính xác, cân nặng cũng không để ý thấy đổi."
+   ],
+   [
+    "Mỗi ngày em ngủ mấy tiếng và ăn uống ra sao?",
+    "Tôi ngủ và ăn theo đúng hướng dẫn của huấn luyện viên."
+   ],
+   [
+    "Lúc thử hít xà, em kẹt ở đoạn nào: không nhấc nổi khỏi vị trí treo hay lên được nửa chừng?",
+    "Tôi không lên được cái nào, hôm qua sốt ruột thử sớm thôi."
+   ],
+   [
+    "Em đã nói với người giao giáo án là chưa lên được cái nào chưa, họ trả lời sao?",
+    "Chuyện hôm qua thì tôi chưa nói. Trước đó anh ấy xem video, bảo động tác đúng."
+   ]
+  ]
+ },
+ {
+  "id": "v-09",
+  "hoi_dap": [
+   [
+    "Lá vàng bắt đầu từ khi nào, và trước đó trong vườn có thay đổi gì không?",
+    "Mười bốn tháng nay rồi. Trước đó có làm đường, rãnh thoát nước bị lấp."
+   ],
+   [
+    "Vàng ở lá non hay lá già, cả vườn hay chỉ từng cụm cây?",
+    "Không phải cả vườn, tôi đếm được 47 cây vàng. Lá non hay già thì tôi không để ý kỹ."
+   ],
+   [
+    "Bác bón những loại phân thuốc gì, liều bao nhiêu và bao lâu một lần?",
+    "Phân bón lá, phun mười ngày một lần, đủ liều trên nhãn, đổi ba nhãn rồi."
+   ],
+   [
+    "Bác đã bới gốc xem rễ chưa, rễ trắng hay nâu đen, có mùi hôi không?",
+    "Tháng trước đào lên thấy rễ tơ thối đen."
+   ],
+   [
+    "Sau mưa hoặc tưới, nước có đọng quanh gốc không?",
+    "Rãnh thoát nước bị lấp từ hồi làm đường nên chắc nước khó thoát."
+   ],
+   [
+    "Đã có ai đo độ chua, phân tích đất hay cán bộ kỹ thuật tới xem vườn chưa?",
+    "Tháng trước tôi mang đất đi đo, độ pH 4,1."
+   ]
+  ]
+ },
+ {
+  "id": "v-10",
+  "hoi_dap": [
+   [
+    "Khi từ chối, cửa hàng nói với bạn nguyên văn thế nào?",
+    "Họ nhắn mật đạt, giá được, nhưng bên bán phải có tư cách pháp nhân, hóa đơn, hồ sơ kiểm nghiệm định kỳ."
+   ],
+   [
+    "Mật của bạn đã có giấy an toàn thực phẩm, phiếu kiểm nghiệm và đăng ký kinh doanh chưa?",
+    "Chưa có. Tôi hỏi rồi, tự làm tốn cỡ 70 triệu một năm, mà cả vụ tôi lãi 50 triệu."
+   ],
+   [
+    "Chai mật bạn gửi họ xem có nhãn mác, ngày thu và hạn dùng không?",
+    "Có nhãn, tôi làm lại chai và nhãn hai lượt rồi."
+   ],
+   [
+    "Bạn đã chào mấy cửa hàng và chào bằng cách nào, gọi điện, nhắn tin hay mang tới tận nơi?",
+    "Bốn chuỗi, tôi gửi mẫu cho cả bốn, đi gặp tận nơi ba lần."
+   ],
+   [
+    "Bạn chào giá sỉ bao nhiêu, và mỗi vụ có được bao nhiêu lít?",
+    "Giá thì họ bảo được. Tôi nuôi 60 đàn, số lít mỗi vụ tôi không nhớ chính xác."
+   ],
+   [
+    "Những người khen mật ngon là ai, họ có mua lại không?",
+    "Người mua quanh đây khen, mấy chuỗi cũng bảo mật đạt. Ai mua lại thì tôi không ghi sổ."
+   ]
+  ]
+ },
+ {
+  "id": "v-11",
+  "hoi_dap": [
+   [
+    "Em học ngành gì, ra trường bao lâu rồi?",
+    "Em học marketing, ra trường đi tìm việc được bốn tháng nay."
+   ],
+   [
+    "Hơn trăm CV đó em nộp vào những loại vị trí nào?",
+    "Em nộp vị trí làm nội dung ở các công ty."
+   ],
+   [
+    "Em dùng một CV gửi mọi nơi hay sửa theo từng chỗ?",
+    "Em dùng một CV mẫu với một lá thư giống nhau gửi hết ạ."
+   ],
+   [
+    "Trên CV, phần kinh nghiệm em đang ghi những gì?",
+    "Em ghi theo mẫu có sẵn thôi, chưa kèm sản phẩm nào."
+   ],
+   [
+    "Em nộp qua kênh nào, và có nhắn hỏi lại sau khi nộp không?",
+    "Em nộp qua một trang tuyển dụng. Nộp xong em chờ thôi, không nhắn hỏi lại."
+   ],
+   [
+    "Đã có ai trong nghề đọc CV của em và góp ý chưa?",
+    "Dạ chưa có ai trong nghề xem giúp em cả."
+   ]
+  ]
+ },
+ {
+  "id": "v-12",
+  "hoi_dap": [
+   [
+    "Tới giờ em đã viết được bao nhiêu chữ của truyện, không tính dàn ý?",
+    "Khoảng sáu nghìn chữ, bảy buổi mỗi buổi chừng 900 chữ."
+   ],
+   [
+    "Lần gần nhất ngồi viết, em dừng lại ở đâu và vì sao?",
+    "Truyện không tắc chỗ nào. Mấy sáng sau mình cầm điện thoại xem video dạy viết rồi hết giờ."
+   ],
+   [
+    "Cuốn này kể chuyện gì, và vì sao em muốn kể chuyện đó?",
+    "Kể về bà ngoại mình. Nghĩ tới là mình háo hức, rất muốn kể."
+   ],
+   [
+    "Mỗi tuần em thực sự viết được mấy buổi, mỗi buổi bao lâu?",
+    "Ba tháng được có bảy buổi thôi, mỗi buổi một tiếng. Định năm buổi một tuần cơ."
+   ],
+   [
+    "Đã có ai đọc phần em viết chưa, họ nói gì?",
+    "Nhóm bạn mình đọc thử rồi, họ khen."
+   ],
+   [
+    "Em đã học bao nhiêu khóa rồi, và sau mỗi khóa bản thảo có dài thêm không?",
+    "Mình chủ yếu xem video với đọc sách dàn ý, không đếm. Bản thảo thì không dài thêm."
+   ]
+  ]
+ },
+ {
+  "id": "v-13",
+  "hoi_dap": [
+   [
+    "Mỗi lần xin chuyển, sếp trả lời em nguyên văn thế nào?",
+    "Trước thì cứ hẹn. Tháng trước nhân sự báo phòng thiết kế giải thể, từ nay thuê ngoài hết."
+   ],
+   [
+    "Em đang làm vị trí gì, và nếu em đi thì có ai thay không?",
+    "Em làm kinh doanh vật liệu, doanh số luôn đạt. Có ai thay không thì em không rõ."
+   ],
+   [
+    "Em học ngành gì, có bằng cấp hay chứng chỉ phòng thiết kế yêu cầu không?",
+    "Em có bằng kiến trúc ạ."
+   ],
+   [
+    "Em đã có bản vẽ nào của riêng mình, và sếp hay trưởng phòng thiết kế đã xem chưa?",
+    "Có ạ, bốn lần nộp đơn đều kèm bản vẽ mới. Em cũng vẽ ba căn nhà ở quê, đã xây rồi."
+   ],
+   [
+    "Em đã nói chuyện trực tiếp với trưởng phòng thiết kế bao giờ chưa?",
+    "Em chỉ nộp đơn kèm bản vẽ thôi, chưa ngồi nói chuyện riêng."
+   ],
+   [
+    "Em có sẵn sàng vẽ nhà ở một công ty khác không, hay có lý do phải ở lại đây?",
+    "Sẵn sàng ạ, em không tha thiết gì công ty này. Có hai văn phòng ở Việt Trì muốn gặp em."
+   ]
+  ]
+ },
+ {
+  "id": "v-14",
+  "hoi_dap": [
+   [
+    "Em thi môn gì, và còn bao lâu nữa tới kỳ thi?",
+    "Em thi học sinh giỏi quốc gia môn Vật lý, còn sáu tháng nữa."
+   ],
+   [
+    "Từ trước tới giờ em được tự tay làm thí nghiệm khoảng bao nhiêu buổi?",
+    "Máy thật thì em mới đụng đúng hai lần, đều trong phòng thi. Ở nhà em tự ráp mạch bằng đồ cũ."
+   ],
+   [
+    "Trong bài thực hành gần nhất em mất điểm ở phần nào: thao tác, số liệu, tính toán hay thiếu giờ?",
+    "Em không biết chỉnh máy thật nên hỏng từ đầu. Phần xử lý số liệu thì em khá hơn rồi."
+   ],
+   [
+    "Phòng thí nghiệm trường em có những dụng cụ gì, em có được vào luyện ngoài giờ không?",
+    "Trường em không có dao động ký, nguồn chuẩn hay bộ quang học, nên không có gì để vào luyện."
+   ],
+   [
+    "Lúc làm thí nghiệm trong phòng thi em thấy thế nào, có run hay cuống không?",
+    "Em lúng túng vì không biết chỉnh máy, có mấy khi được thấy đâu."
+   ],
+   [
+    "Có thầy cô nào đứng xem em làm và sửa thao tác cho em chưa?",
+    "Chưa ạ, em toàn học quy trình qua video với phần mềm mô phỏng."
+   ]
+  ]
+ },
+ {
+  "id": "v-15",
+  "hoi_dap": [
+   [
+    "Cháu mấy tuổi, và \"hư\" cụ thể là cháu đã làm những chuyện gì?",
+    "Cháu 15. Thật ra chưa làm gì bậy, học vẫn khá, chỉ là tôi nói thì nó dạ rồi vô phòng."
+   ],
+   [
+    "Cháu bắt đầu lầm lì từ khi nào, khoảng đó ở nhà hay ở trường có chuyện gì xảy ra không?",
+    "Mấy tháng nay thôi, hồi đầu nó còn trả lời vài câu. Tôi không thấy có chuyện gì xảy ra."
+   ],
+   [
+    "Buổi dạy bảo tối thường kéo dài bao lâu, và trong đó cháu nói được mấy câu?",
+    "Nửa tiếng sau bữa cơm. Giờ nó chỉ dạ thôi, còn lại là tôi nói."
+   ],
+   [
+    "Lần gần nhất cháu tự kể chuyện của mình cho anh chị là khi nào, và anh chị đã đáp lại thế nào?",
+    "Có bữa rửa xe chung, nó kể gần tiếng chuyện muốn học sửa máy. Bữa đó tôi mệt nên im nghe."
+   ],
+   [
+    "Dạo này cháu ăn, ngủ ra sao, có bỏ những thứ trước đây thích hay nói điều gì khiến anh chị lo không?",
+    "Không thấy gì lạ. Nó học khá, thầy cô vẫn khen ngoan."
+   ],
+   [
+    "Ngoài giờ dạy bảo, hai bố mẹ và cháu còn làm gì chung với nhau?",
+    "Ít lắm, tôi lái xe tải. Có một bữa rửa xe chung rồi thôi, chưa làm lại."
+   ]
+  ]
+ }
+]

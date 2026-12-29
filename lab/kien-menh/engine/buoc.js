@@ -22,7 +22,8 @@ export function ungVien(s,b){
     const phu=chung?' Đi đường nào bạn cũng cần nó.':'';
     const ty=(k)=>GIA[k]/hong(d)/(1+.25*(soLo-1));
     if(d.the==='muon'){
-      if(!choMuon&&d.tt!=='dau')them(d,'cham',d.do,'Trước khi dồn nhiều tháng, hãy nếm phần khó chịu nhất của nó. Đây là điều rẻ nhất để biết và đắt nhất nếu biết muộn.','hieu',ty('cham'));
+      // Hỏng ở đây thì mọi đường đều mất nghĩa, nên hỏi trước dù không rẻ nhất.
+      if(!choMuon&&d.tt!=='dau')them(d,'cham',d.do,'Trước khi dồn nhiều tháng, hãy nếm phần khó chịu nhất của nó. Đây là điều rẻ nhất để biết và đắt nhất nếu biết muộn.','hieu',ty('cham')*.7);
       continue;
     }
     if(d.nghiThua){

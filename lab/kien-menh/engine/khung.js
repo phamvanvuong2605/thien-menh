@@ -97,7 +97,7 @@ export const PHEP={
 };
 
 export const MUC=[
-  {ten:'Cảm thấy',y:'Tôi thấy mình khá lên, hoặc thấy có vẻ ổn. Chưa làm sáng cột nào.'},
+  {ten:'Cảm thấy',y:'Tôi thấy mình khá lên, hoặc thấy có vẻ ổn. Chưa thắp được đèn nào.'},
   {ten:'Tự xem lại',y:'Tôi tự đếm, tự chấm việc mình đã làm.'},
   {ten:'Cùng một đề',y:'Làm lại đúng đề cũ, không trợ giúp, so được với lần trước.'},
   {ten:'Thực tại đáp lại',y:'Người khác hoặc tình huống thật đã trả lời: dùng, trả giá, chấm, từ chối.'},
