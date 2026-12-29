@@ -3,7 +3,7 @@
 import {D,moSach} from '../tests/dung-cu.js';
 const {quan}=await import('../engine/quan.js');
 const {ghiNoi}=await import('../engine/so-rieng.js');
-const {daysBetween,shiftDay}=await import('../nen/game/tasks.js');
+const {daysBetween,shiftDay}=await import('../../nen/game/tasks.js');
 const VAT=['thiệp cưới','áo dài','tủ bếp','băng rôn','kệ sách','rèm cửa','bảng hiệu','đồng phục','khung tranh','cửa kính'],THUONG=['Rửa xe','Mua sữa','Gọi cho mẹ','Dọn bàn','Đọc tài liệu','Giặt rèm'];
 function chay(hat,viet,cs,totSan=false,ngay=42){
   let g=hat*7919+13;const R=()=>(g=(g*48271)%2147483647)/2147483647;

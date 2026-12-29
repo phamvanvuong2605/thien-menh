@@ -7,7 +7,7 @@ export const viet=c=>c.ma+' · Bây giờ là '+c.gio+' '+THU[new Date(c.ngay+'T
   (c.mucTieu??[]).map(m=>'\n  Mục tiêu: '+m.ten+' '+m.dich+' '+m.donVi+(m.han?', hạn '+n(m.han):'')+'; đã ghi: '+(m.ghi??[]).map(g=>n(g[0])+' '+g[1]).join(', ')).join('');
 export function chup(){
   const ra=[];
-  for(const f of 'GH')for(const [i,p] of JSON.parse(readFileSync(new URL('so-'+f+'.json',import.meta.url))).entries())for(const ngay of ['2027-01-08','2027-01-15','2027-01-22']){
+  for(const f of 'GH')for(const [i,p] of JSON.parse(readFileSync(new URL('../../eval/so-'+f+'.json',import.meta.url))).entries())for(const ngay of ['2027-01-08','2027-01-15','2027-01-22']){
     const so=p.so.filter(x=>x.ghi<ngay).map(x=>({dong:x.dong,ghi:x.ghi,lam:(x.lam??[]).filter(l=>l[0]<ngay).at(-1)?.[1]??null,xong:x.xong&&x.xong<ngay?x.xong:null})).filter(x=>!x.xong||x.xong>=ngay.slice(0,8)+'01');
     ra.push({ma:f+(i+1)+'-'+ngay.slice(8),ngay,gio:'07:30',so,mucTieu:(p.mucTieu??[]).map(m=>({...m,ghi:(m.ghi??[]).filter(g=>g[0]<ngay)}))});
   }

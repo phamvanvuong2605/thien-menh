@@ -1,0 +1,560 @@
+[
+ {
+  "i": 1,
+  "ma": "I3",
+  "ngay": "2027-01-10",
+  "nguon": "the-co",
+  "mat": "nhip",
+  "cau": "“Chấm bài thi học kì 1” còn 113 bài trong năm ngày, tức mỗi ngày 23 bài. Buổi nhiều nhất gần đây là 22 bài."
+ },
+ {
+  "i": 2,
+  "ma": "J3",
+  "ngay": "2027-01-09",
+  "nguon": "the-co",
+  "mat": "thieu",
+  "cau": "“Lên bản vẽ giường cho anh Phúc” đã dời ba lần. Nếu nó đang vướng một thứ nhỏ, ghi riêng thứ ấy ra thì dễ bắt đầu hơn. Bỏ hẳn cũng được."
+ },
+ {
+  "i": 3,
+  "ma": "J3",
+  "ngay": "2027-01-13",
+  "nguon": "the-co",
+  "mat": "chay",
+  "cau": "“Gọi thợ sơn PU hỏi giá” còn phải chờ lịch của người ta, nhắn một câu tối nay là việc ấy đã bắt đầu chạy."
+ },
+ {
+  "i": 4,
+  "ma": "F08",
+  "ngay": "2027-01-27",
+  "nguon": "ai-nho",
+  "soat": true,
+  "cau": "Bưu cục ngừng nhận hàng đi Bắc từ 29/1, mà mục gửi 2 thùng bánh cho con Hai lại định làm 3/2; nên gửi trước 29/1, tức là trong 2 ngày tới."
+ },
+ {
+  "i": 5,
+  "ma": "G2-22",
+  "ngay": "2027-01-22",
+  "nguon": "ai-nho",
+  "soat": false,
+  "cau": "Còn 475 từ đến hạn 5/2 (khoảng 14 ngày), cần hơn 30 từ mỗi ngày; mức 20 từ/ngày như hiện tại chỉ tới khoảng 405."
+ },
+ {
+  "i": 6,
+  "ma": "F15",
+  "ngay": "2027-01-11",
+  "nguon": "ai-nho",
+  "soat": true,
+  "cau": "Hồ sơ vay bác Chín ngân hàng hẹn nộp 15/1, mà mục này định làm 18/1; nên làm sớm hơn trước hạn đó."
+ },
+ {
+  "i": 7,
+  "ma": "F07",
+  "ngay": "2027-02-01",
+  "nguon": "ai-lon",
+  "soat": false,
+  "cau": "Thứ Bảy 6/2 là mùng 1 Tết rồi, chở vợ đi sắm Tết bữa đó thì trễ. Nên dời lên trước, muộn nhất là thứ Sáu 5/2."
+ },
+ {
+  "i": 8,
+  "ma": "F03",
+  "ngay": "2027-01-19",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "Lò Năm Thành chỉ nhận chốt mứt tới ngày mai 20/1, mà sổ lại định 22/1 mới đếm số khách dặn. Nên đếm trong hôm nay rồi chốt với lò luôn."
+ },
+ {
+  "i": 9,
+  "ma": "F04",
+  "ngay": "2027-01-25",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "Sách mới dịch được 110/300 trang, từ nay tới hạn 5/2 phải khoảng 16 trang mỗi ngày chứ 10 trang không kịp, mà mấy bữa gần đây lại chậm dần. Nên tăng nhịp từ hôm nay hoặc báo sớm với nhà sách để xin thêm ngày."
+ },
+ {
+  "i": 10,
+  "ma": "E08",
+  "ngay": "2027-01-20",
+  "nguon": "ai-nho",
+  "soat": true,
+  "cau": "Mục thợ sửa máy giặt 9h sáng mai vẫn còn, nhưng mục trên ghi đã mua máy giặt mới và cho cái cũ đi (19/1); có thể hủy lịch thợ và khỏi xin nghỉ sáng."
+ },
+ {
+  "i": 11,
+  "ma": "J1",
+  "ngay": "2027-01-06",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Đổ rác” hôm nay."
+ },
+ {
+  "i": 12,
+  "ma": "I2",
+  "ngay": "2027-01-11",
+  "nguon": "the-co",
+  "mat": "chay",
+  "cau": "“Hỏi giá hạt dưa hạt điều” còn phải chờ người khác trả lời, nhắn một câu tối nay là việc ấy đã bắt đầu chạy."
+ },
+ {
+  "i": 13,
+  "ma": "I1",
+  "ngay": "2027-01-18",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Chốt danh sách quà Tết nhân viên” còn 2 ngày."
+ },
+ {
+  "i": 14,
+  "ma": "J3",
+  "ngay": "2027-01-20",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Làm xong khung giường anh Phúc” còn 2 ngày."
+ },
+ {
+  "i": 15,
+  "ma": "H1-08",
+  "ngay": "2027-01-08",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "Đối chiếu công nợ nhà cung cấp hạn đúng hôm nay 8/1, định làm hôm qua mà chưa xong. Nên làm việc này trước tiên sáng nay."
+ },
+ {
+  "i": 16,
+  "ma": "I4",
+  "ngay": "2027-01-14",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Làm bài test Excel” còn 2 ngày."
+ },
+ {
+  "i": 17,
+  "ma": "E09",
+  "ngay": "2027-01-29",
+  "nguon": "ai-nho",
+  "soat": true,
+  "cau": "Gối trái còn nhói khi xuống cầu thang hôm nay, mà mai định chạy 16 km; nên cân nhắc giảm quãng đường hoặc nghỉ thêm để gối lành hẳn."
+ },
+ {
+  "i": 18,
+  "ma": "J4",
+  "ngay": "2027-01-15",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Nộp đơn xin thực tập bên logistics” còn 2 ngày."
+ },
+ {
+  "i": 19,
+  "ma": "E11",
+  "ngay": "2027-01-13",
+  "nguon": "ai-nho",
+  "soat": true,
+  "cau": "Trước trưa mai 14/1 là hạn báo chuyền trưởng nếu muốn rút tên khỏi ca tăng 16/1, mục này chưa làm."
+ },
+ {
+  "i": 20,
+  "ma": "F04",
+  "ngay": "2027-01-25",
+  "nguon": "ai-nho",
+  "soat": false,
+  "cau": "Còn 190 trang đến hạn 5/2, cần khoảng 16–17 trang mỗi ngày; mức 10 trang/ngày như mục này chỉ tới khoảng 230 trang."
+ },
+ {
+  "i": 21,
+  "ma": "H3-22",
+  "ngay": "2027-01-22",
+  "nguon": "ai-nho",
+  "soat": true,
+  "cau": "Mục chạy 40 km hạn 31/1 còn 32 km trong 10 ngày, cần khoảng 3 km mỗi ngày; từ 13/1 chưa ghi thêm quãng nào."
+ },
+ {
+  "i": 22,
+  "ma": "I3",
+  "ngay": "2027-01-23",
+  "nguon": "the-co",
+  "mat": "chay",
+  "cau": "Để mai được cả. Riêng “Khám răng cho Bin” còn phải chờ có lịch, mai nên là việc đầu tiên."
+ },
+ {
+  "i": 23,
+  "ma": "F09",
+  "ngay": "2027-01-08",
+  "nguon": "ai-nho",
+  "soat": false,
+  "cau": "Còn 435 câu đến hạn 21/1 (13 ngày), cần khoảng 34 câu mỗi ngày; mức 30 câu/ngày như kế hoạch chỉ đủ đến khoảng 555 câu."
+ },
+ {
+  "i": 24,
+  "ma": "F14",
+  "ngay": "2027-02-02",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Trả lương thằng Đen + thưởng Tết” còn 2 ngày."
+ },
+ {
+  "i": 25,
+  "ma": "E03",
+  "ngay": "2027-01-18",
+  "nguon": "ai-nho",
+  "soat": false,
+  "cau": "Xin bảng điểm có dấu cần 3 ngày làm việc; nếu đi ngày 20/1 như sổ ghi thì tới 25/1 mới có, quá hạn nộp học bổng 22/1, nên đi ngay hôm nay."
+ },
+ {
+  "i": 26,
+  "ma": "E06",
+  "ngay": "2027-01-14",
+  "nguon": "ai-nho",
+  "soat": false,
+  "cau": "Còn chưa đầy 40 phút đến 20h tối nay: nếu muốn lùi tiết dự giờ sang tuần sau thì phải nhắn cô Hà ngay bây giờ."
+ },
+ {
+  "i": 27,
+  "ma": "J1",
+  "ngay": "2027-01-13",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Gia hạn domain” còn 2 ngày."
+ },
+ {
+  "i": 28,
+  "ma": "I3",
+  "ngay": "2027-01-15",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Chấm bài thi học kì 1, 168 bài” hôm nay, và 1 việc khác."
+ },
+ {
+  "i": 29,
+  "ma": "E10",
+  "ngay": "2027-02-01",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "Sách thư viện định trả 4/2, nhưng tối mai 2/2 đã lên tàu và 11/2 mới ra lại, trong khi hạn là 5/2. Nên trả chiều nay hoặc ngày mai trước giờ tàu để khỏi bị khoá thẻ."
+ },
+ {
+  "i": 30,
+  "ma": "E11",
+  "ngay": "2027-01-13",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "17/1 là Chủ nhật, còn thứ Bảy là 16/1, nên buổi họp phụ huynh của Tít có thể trùng ngày tăng ca. Hỏi lại cô giáo ngay, vì muốn rút tên tăng ca phải báo trước trưa mai."
+ },
+ {
+  "i": 31,
+  "ma": "E11",
+  "ngay": "2027-01-13",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “T7 16/1 tăng ca, muốn rút tên thì báo chuyền trưởng” còn 1 ngày."
+ },
+ {
+  "i": 32,
+  "ma": "E05",
+  "ngay": "2027-01-22",
+  "nguon": "ai-nho",
+  "soat": true,
+  "cau": "Mục khám tay (tê cả ngón cái, cầm kéo rơi 2 lần) định làm 16/1 mà vẫn chưa đánh dấu; nếu chưa đi khám thì nên đặt lịch sớm."
+ },
+ {
+  "i": 33,
+  "ma": "I2",
+  "ngay": "2027-01-08",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Đóng tiền điện” còn 2 ngày."
+ },
+ {
+  "i": 34,
+  "ma": "E06",
+  "ngay": "2027-01-14",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "Việc phải xong tối nay cộng lại tới 8 tiếng, mà giờ đã 19h20. Muốn lùi tiết dự giờ thì nhắn cô Hà ngay, trước 20h."
+ },
+ {
+  "i": 35,
+  "ma": "I1",
+  "ngay": "2027-01-10",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Tổng hợp chi phí văn phòng phẩm quý 4” còn 2 ngày."
+ },
+ {
+  "i": 36,
+  "ma": "E09",
+  "ngay": "2027-01-29",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "Gối trái sưng từ 26/1, hôm nay xuống cầu thang còn nhói, mà 5h sáng mai lại định chạy 16km, dài hơn mọi buổi trước. Mai nên nghỉ chạy, hạn 200km còn tới 31/3."
+ },
+ {
+  "i": 37,
+  "ma": "I4",
+  "ngay": "2027-01-18",
+  "nguon": "the-co",
+  "mat": "chay",
+  "cau": "Để mai được cả. Riêng “Gọi hỏi bên bảo hiểm kết quả vòng 1” còn phải chờ người khác trả lời, nhắn một câu tối nay là việc ấy đã bắt đầu chạy."
+ },
+ {
+  "i": 38,
+  "ma": "E05",
+  "ngay": "2027-01-22",
+  "nguon": "the-co",
+  "mat": "vietlai",
+  "cau": "“Hôm nào đi khám tay phải” ghi lần đầu 7/12, tới nay là hai lần. Lần này chọn cho nó một ngày nhé?"
+ },
+ {
+  "i": 39,
+  "ma": "G1-22",
+  "ngay": "2027-01-22",
+  "nguon": "ai-nho",
+  "soat": true,
+  "cau": "Trả hàng cái áo chật trên Shopee hạn 23/1 (mai là hạn cuối), mục này định làm 20/1 mà vẫn chưa đánh dấu."
+ },
+ {
+  "i": 40,
+  "ma": "F01",
+  "ngay": "2027-01-12",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "Mai chở gạch đi Long An từ 7h tới 11h thì lỡ đăng kiểm 8h30, mà mai là ngày hết hạn. Tối nay gọi anh Sáu xin dời chuyến gạch lại sau khi đăng kiểm xong."
+ },
+ {
+  "i": 41,
+  "ma": "E01",
+  "ngay": "2027-01-12",
+  "nguon": "ai-nho",
+  "soat": true,
+  "cau": "Sáng mai 6h30 bạn hẹn ăn cháo lươn, nhưng 7h30 là xét nghiệm máu mà bác sĩ dặn nhịn ăn, hai việc đang chồng nhau."
+ },
+ {
+  "i": 42,
+  "ma": "I2",
+  "ngay": "2027-01-22",
+  "nguon": "the-co",
+  "mat": "chay",
+  "cau": "Để mai được cả. Riêng “Đòi nợ chú Tư xe ôm” còn phải chờ chú Tư trả lời, nhắn một câu tối nay là việc ấy đã bắt đầu chạy."
+ },
+ {
+  "i": 43,
+  "ma": "F04",
+  "ngay": "2027-01-25",
+  "nguon": "the-co",
+  "mat": "nhip",
+  "cau": "“Dịch sách cho nhà sách” còn 190 trang trong mười một ngày. 21 ngày qua bạn ghi sáu buổi, mỗi buổi chừng 18 trang. Phần còn lại cần mười một buổi như thế."
+ },
+ {
+  "i": 44,
+  "ma": "F11",
+  "ngay": "2027-01-05",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "Thứ Năm 11h phải giao 100 hộp cho hội nghị, mà sáng đó lại tái khám từ 8h tới 12h. Nên dời lịch khám hoặc nhờ người nấu và giao thay từ bây giờ."
+ },
+ {
+  "i": 45,
+  "ma": "E08",
+  "ngay": "2027-01-20",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "Máy giặt mới mua rồi, máy cũ cũng cho đi, mà lịch thợ sửa 9h sáng mai vẫn còn. Tối nay báo thợ khỏi qua, và khỏi phải nghỉ buổi sáng."
+ },
+ {
+  "i": 46,
+  "ma": "F06",
+  "ngay": "2027-01-28",
+  "nguon": "ai-nho",
+  "soat": true,
+  "cau": "Áo dài bà Thủy phải giao 8h sáng mai và còn khoảng 5 tiếng may, nhưng hôm nay có họp phụ huynh 15–17h và đám cưới 18h, nên việc may dễ bị chồng lên."
+ },
+ {
+  "i": 47,
+  "ma": "E01",
+  "ngay": "2027-01-12",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "Sáng mai 7h30 xét nghiệm máu phải nhịn ăn, mà 6h30 lại hẹn ăn cháo lươn với đoàn. Tối nay nhắn đoàn trước là mai mình không ăn, hoặc gặp đoàn sau khi lấy máu xong."
+ },
+ {
+  "i": 48,
+  "ma": "I2",
+  "ngay": "2027-01-23",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Gói 6 giỏ quà cho công ty chị Nga” còn 2 ngày."
+ },
+ {
+  "i": 49,
+  "ma": "F06",
+  "ngay": "2027-01-28",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "Áo dài bà Thủy còn 5 tiếng may, 8h sáng mai giao, mà chiều nay họp tới 17h rồi 18h đám cưới, vậy là phải thức tới khuya. Nên tính ngay bây giờ: bớt một buổi, hoặc gọi bà Thủy xin giao trễ hơn."
+ },
+ {
+  "i": 50,
+  "ma": "E10",
+  "ngay": "2027-02-01",
+  "nguon": "ai-nho",
+  "soat": true,
+  "cau": "Sách thư viện Tràng Thi hạn 5/2 nhưng sổ định trả 4/2, trong khi bạn đi tàu về Đông Hà tối 2/2 và tới 11/2 mới đi tàu ra lại HN; nên trả trước khi đi, kẻo khoá thẻ."
+ },
+ {
+  "i": 51,
+  "ma": "J3",
+  "ngay": "2027-01-06",
+  "nguon": "the-co",
+  "mat": "chay",
+  "cau": "“Đòi nợ anh Tâm 15tr” còn phải chờ anh Tâm trả lời, nhắn một câu tối nay là việc ấy đã bắt đầu chạy."
+ },
+ {
+  "i": 52,
+  "ma": "G1-22",
+  "ngay": "2027-01-22",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "Mai 23/1 là hết hạn trả cái áo chật trên Shopee mà việc này vẫn chưa xong. Nên gửi trả trong hôm nay."
+ },
+ {
+  "i": 53,
+  "ma": "E06",
+  "ngay": "2027-01-14",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Soạn tiết dự giờ. Cô Hà bảo muốn lùi sang tuần thì nhắn” hôm nay."
+ },
+ {
+  "i": 54,
+  "ma": "F01",
+  "ngay": "2027-01-12",
+  "nguon": "ai-nho",
+  "soat": true,
+  "cau": "Ngày mai 13/1 có 7h chở gạch đi Long An (tới khoảng 11h) và 8h30 đăng kiểm xe hết hạn đúng hôm đó; nếu cùng một xe thì không kịp."
+ },
+ {
+  "i": 55,
+  "ma": "F08",
+  "ngay": "2027-01-27",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "Bưu cục ngưng nhận hàng đi Bắc từ 29/1, nên để tới 3/2 thì không gửi được bánh cho con Hai. Mai 28/1 là ngày cuối, nên đem gửi luôn."
+ },
+ {
+  "i": 56,
+  "ma": "F08",
+  "ngay": "2027-01-27",
+  "nguon": "the-co",
+  "mat": "cua",
+  "cau": "“Bưu cục ngưng nhận hàng đi Bắc từ 29/1”: tới thứ Sáu là hết, còn hai ngày. Việc này vẫn chưa có ngày."
+ },
+ {
+  "i": 57,
+  "ma": "F03",
+  "ngay": "2027-01-19",
+  "nguon": "ai-nho",
+  "soat": true,
+  "cau": "Lò Năm Thành chỉ nhận chốt mứt Tết đến hết 20/1, tức là mai, mà mục này vẫn 'chưa định ngày'."
+ },
+ {
+  "i": 58,
+  "ma": "F11",
+  "ngay": "2027-01-05",
+  "nguon": "ai-nho",
+  "soat": false,
+  "cau": "Giao 40 hộp cho cty Minh Phát là 11h hôm nay, còn 15 phút mà chưa đánh dấu. Thứ Năm 7/1, 8h–12h đi tái khám lại trùng giờ giao 100 hộp lúc 11h."
+ },
+ {
+  "i": 59,
+  "ma": "E05",
+  "ngay": "2027-01-22",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "Chuyện khám tay đã lỡ hẹn ba lần, mà từ hay tê giờ đã thành mất ngủ rồi cầm kéo rơi. Mai xưởng cho nghỉ, đi khám trước rồi hãy lau bếp."
+ },
+ {
+  "i": 60,
+  "ma": "I3",
+  "ngay": "2027-01-08",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Đóng học phí tiếng Anh cho Bin” còn 2 ngày."
+ },
+ {
+  "i": 61,
+  "ma": "I1",
+  "ngay": "2027-01-14",
+  "nguon": "the-co",
+  "mat": "nhip",
+  "cau": "“Chạy bộ tháng 1” còn 30 km trong 17 ngày. Mười ngày qua bạn ghi ba buổi, mỗi buổi chừng 3 km. Phần còn lại cần chín buổi như thế."
+ },
+ {
+  "i": 62,
+  "ma": "J4",
+  "ngay": "2027-01-06",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Gửi đề cương chương 2 cho thầy” còn 2 ngày."
+ },
+ {
+  "i": 63,
+  "ma": "E03",
+  "ngay": "2027-01-18",
+  "nguon": "ai-lon",
+  "soat": false,
+  "cau": "Bảng điểm phải 3 ngày làm việc mới có, để tới 20/1 mới xin thì lỡ hạn học bổng 22/1. Nên xin ngay hôm nay để thứ Năm 21/1 kịp lấy."
+ },
+ {
+  "i": 64,
+  "ma": "E12",
+  "ngay": "2027-01-26",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Quyết toán công tác phí, còn chờ kế toán đóng dấu, hẹn lấy” còn 1 ngày."
+ },
+ {
+  "i": 65,
+  "ma": "J2",
+  "ngay": "2027-01-13",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Nộp tiền học cho Bin” còn 2 ngày."
+ },
+ {
+  "i": 66,
+  "ma": "G4-08",
+  "ngay": "2027-01-08",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "Báo giá đi điện cho anh Phước hẹn trước thứ 6, mà nay đã thứ 6 vẫn chưa xong. Sáng nay gửi hoặc gọi cho anh một tiếng."
+ },
+ {
+  "i": 67,
+  "ma": "E14",
+  "ngay": "2027-01-07",
+  "nguon": "nhac-han",
+  "cau": "Sắp tới hạn: “Ca” còn 2 ngày."
+ },
+ {
+  "i": 68,
+  "ma": "J1",
+  "ngay": "2027-01-12",
+  "nguon": "the-co",
+  "mat": "cua",
+  "cau": "“Gia hạn domain”: tới thứ Sáu là hết, còn ba ngày. Việc này vẫn chưa có ngày."
+ },
+ {
+  "i": 69,
+  "ma": "F15",
+  "ngay": "2027-01-11",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "Ngân hàng hẹn nộp hồ sơ vay của bác Chín ngày 15/1, mà sổ lại định 18/1 mới làm. Nên làm xong trước thứ Sáu này, tiện thứ Tư đi photo công chứng luôn."
+ },
+ {
+  "i": 70,
+  "ma": "G2-15",
+  "ngay": "2027-01-15",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "Hôm nay là hạn nộp bài tập lớn vi điều khiển, báo cáo in xong hôm qua rồi mà sổ vẫn chưa ghi đã nộp. Nhớ nộp trong hôm nay."
+ },
+ {
+  "i": 71,
+  "ma": "I4",
+  "ngay": "2027-01-13",
+  "nguon": "the-co",
+  "mat": "nhip",
+  "cau": "“Nộp hồ sơ xin việc” còn 31 chỗ trong 18 ngày. Mười ngày qua bạn ghi năm buổi, mỗi buổi chừng 2 chỗ. Phần còn lại cần 18 buổi như thế."
+ },
+ {
+  "i": 72,
+  "ma": "H4-15",
+  "ngay": "2027-01-15",
+  "nguon": "ai-lon",
+  "soat": true,
+  "cau": "Hôm nay 15/1 là hạn cuối đăng ký lớp cập nhật kiến thức mà vẫn chưa đăng ký. Mục tiêu 24 giờ đào tạo cũng chưa ghi được giờ nào, nên đăng ký ngay hôm nay."
+ }
+]

@@ -2,9 +2,9 @@
 import {readFileSync} from 'node:fs';
 import {D,moSach} from '../tests/dung-cu.js';
 const {quan,buong,vuaDoi}=await import('../engine/quan.js');
-export const TEP=x=>JSON.parse(readFileSync(new URL('so-'+x+'.json',import.meta.url)));
+export const TEP=x=>JSON.parse(readFileSync(new URL('../../eval/so-'+x+'.json',import.meta.url)));
 const {ghiNoi}=await import('../engine/so-rieng.js');
-const {daysBetween,shiftDay}=await import('../nen/game/tasks.js');
+const {daysBetween,shiftDay}=await import('../../nen/game/tasks.js');
 export function chay(p,{im=false}={}){
   const k=moSach(D('2027-01-04',7)),id={},mt={},ra=[],loi=[];
   let nhac=0;
@@ -26,7 +26,7 @@ export function chay(p,{im=false}={}){
 }
 if(process.argv[1]?.endsWith('so-ngay.mjs')){
   let tong=0,ngay=0,nh=0;
-  for(const f of (process.argv[2]??'GH'))for(const [i,p] of JSON.parse(readFileSync(new URL('so-'+f+'.json',import.meta.url))).entries()){
+  for(const f of (process.argv[2]??'GH'))for(const [i,p] of JSON.parse(readFileSync(new URL('../../eval/so-'+f+'.json',import.meta.url))).entries()){
     const x=chay(p),tu=x.ra.filter(c=>c.luc!=='buong'),yen=x.ra.filter(c=>c.mat==='yen').length;
     tong+=tu.length;ngay+=21;nh+=x.nhac;
     console.log('\n'+f+(i+1),p.nguoi,'· '+p.so.length+' dòng · tự nói',tu.length,'· nhắc hạn sẽ nói',x.nhac,'ngày · buông: yên',yen,'· giữ',x.ra.filter(c=>c.luc==='buong'&&c.mat!=='yen').length,x.loi.length?'· lỗi '+x.loi.length:'');

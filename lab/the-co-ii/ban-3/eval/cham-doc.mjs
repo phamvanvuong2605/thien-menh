@@ -1,9 +1,9 @@
 // K1. Đọc tên việc: máy trong nhà so với đáp án của người viết đề.
 import {readFileSync} from 'node:fs';
-import {layNen} from '../lay-nen.mjs';layNen();
-const {parseLine}=await import('../nen/game/doc-viec.js');
-const {docLoi}=await import('../engine/doc-loi.js');
-const doc=f=>JSON.parse(readFileSync(new URL(f,import.meta.url)));
+import {layNen} from '../../lay-nen.mjs';layNen();
+const {parseLine}=await import('../../nen/game/doc-viec.js');
+const {docLoi}=await import('../../ban-1/engine/doc-loi.js');
+const doc=f=>JSON.parse(readFileSync(new URL('../../eval/'+f,import.meta.url)));
 const tat=[];
 for(const bo of 'ABCD')for(const x of doc('ten-viec-'+bo+'.json')){
   let t=x.dong;try{t=parseLine(x.dong,new Date(2026,11,29,8)).title||t;}catch{}

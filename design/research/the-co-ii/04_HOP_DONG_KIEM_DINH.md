@@ -43,3 +43,31 @@ Luận đề sai nếu các ngưỡng dưới đây trượt.
 - K1 không còn áp dụng cho bản 2 vì nó không phân loại "đợi người". Kết quả K1 vẫn là *trượt*.
 - K4 vẫn chạy, kể cả khi thiết kế mới có thể không đạt.
 - Thêm phép đo mới: sổ thường ngày do người viết không biết mục đích, chạy từng ngày, để đo số lần lên tiếng ngoài đời hơn là trong đề.
+
+**S3 · Bản 2 và bản 3 trượt (29/12/2026).** Bản 3 khóa ở `9530020`. Hai giám khảo mù chấm 72 câu trộn kín nguồn (`eval/khoa-cham.json`, `gk1.json`, `gk2.json`; đồng ý nhau 92%, kappa 0,83).
+
+| Nguồn | Số câu | Giám khảo 1 cho đáng nói | Giám khảo 2 |
+|---|---|---|---|
+| Luật bản 3 | 14 | 4 (29%) | 4 (29%) |
+| Nhắc hạn | 18 | 0 | 1 |
+| AI nhỏ đọc sổ | 19 | 17 (89%) | 18 (95%) |
+| AI lớn đọc sổ | 21 | 21 (100%) | 21 (100%) |
+
+- K2: hơn nhắc hạn trên 20 điểm nhưng không tới 70%. **Trượt.**
+- K7: 13/14 câu bị coi là máy móc, rỗng hoặc lên lớp. **Trượt nặng.**
+- K3 trên cảnh E–F: 0/15 lần lỡ lời. Đạt, nhưng chỉ vì gần như không nói: 3/15 cảnh nên nói.
+- K4: ở tỉ lệ dòng có ghi khoảng chờ gần với sổ thật (0 đến 10%), số việc hỏng giảm 0 đến 4%. **Trượt.**
+- **Luật cắt:** *Chảy* 0/6, *Cửa* 0/2, *Thiếu* 0/1, *Viết lại* 0–1/1 đều bỏ. *Khoảng, Sau, Bỏ, Hẹn, Gặp, Đè, Dồn, Sát* không lên tiếng lần nào trên bộ mới nên không có bằng chứng; bỏ luôn, vì cùng họ với *Cửa*, con mắt đúng trên bộ học mà sai 2/2 trên bộ mới. *Nhịp* được 4/4 và 3/4: giữ.
+- Ba bản liền cùng hỏng một chỗ: muốn nối hai dòng thì phải hiểu nghĩa, mà luật chỉ nhìn được mặt chữ. Dừng hướng này, không làm bản luật thứ tư.
+
+**Bản 4, khóa trước khi viết bộ đề K–L.**
+- Phần đứng một mình chỉ còn hai con mắt không cần hiểu nghĩa: *Đà* (kế thừa Nhịp, nay nói kết cục nếu cứ thế này) và *Lỡ* (sát hạn mà ngày tự định đã trôi qua). *Lỡ* rút ra từ năm câu AI nói trên sổ đời thường, nên G–J là bộ học của nó.
+- Phần nối các dòng chỉ thuộc tầng AI, qua bộ soát. Bộ soát được sửa vì đã bỏ oan F07 (mùng 1 Tết) và E03 (ngày suy ra được, kèm đúng thứ).
+- Đối chứng mới, quan trọng nhất: **cùng một mô hình, có và không có cách nhìn Thế Cơ trong lời mời.**
+
+| Mã | Đạt khi, trên K (cảnh) và L (sổ đời thường), hai giám khảo mù |
+|---|---|
+| M1 | Phần đứng một mình: ≥ 70% câu đáng nói theo từng giám khảo, hơn nhắc hạn ≥ 20 điểm |
+| M2 | AI có Thế Cơ, sau bộ soát: ≥ 70% câu đáng nói; lỡ lời ≤ 15% cảnh nên im; trúng ≥ 60% cảnh nên nói |
+| M3 | Cách nhìn Thế Cơ có ích thật: số câu đáng trừ số câu thừa hoặc sai cao hơn cùng mô hình với lời mời thường. Không cao hơn thì ghi là không có ích, dùng lời mời thường |
+| M4 | Giọng: ≤ 2/12 câu bị cả hai giám khảo coi là máy móc, rỗng hoặc lên lớp, tính riêng phần đứng một mình và phần AI |

@@ -2,9 +2,9 @@
 import {readFileSync} from 'node:fs';
 import {D,moSach} from '../tests/dung-cu.js';
 const {quan,buong}=await import('../engine/quan.js');
-const {planDay}=await import('../nen/game/dong-ngay.js');
-const {daysBetween,shiftDay}=await import('../nen/game/tasks.js');
-export const docCanh=bo=>[...bo].flatMap(b=>JSON.parse(readFileSync(new URL('canh-'+b+'.json',import.meta.url))).map((c,i)=>({...c,ma:b+String(i+1).padStart(2,'0')})));
+const {planDay}=await import('../../nen/game/dong-ngay.js');
+const {daysBetween,shiftDay}=await import('../../nen/game/tasks.js');
+export const docCanh=bo=>[...bo].flatMap(b=>JSON.parse(readFileSync(new URL('../../eval/canh-'+b+'.json',import.meta.url))).map((c,i)=>({...c,ma:b+String(i+1).padStart(2,'0')})));
 export function dungSo(c){
   const viec=[],loi=[],k=moSach(D(c.ngay));
   (c.so??[]).forEach((x,i)=>{viec.push([x.ghi,0,i]);if(x.xong)viec.push([x.xong,2,i]);});
