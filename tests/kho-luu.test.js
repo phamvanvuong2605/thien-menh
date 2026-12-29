@@ -194,6 +194,22 @@ test('Máy hết chỗ đúng lúc cất phần của bản cũ: kho vẫn mở 
   const again=saveVault({idb,source});assert.equal(await again.ready(),true);
   assert.equal(again.notice,'crowded');assert.equal(again.trouble,'');assert.ok(titles(again.getItem(SAVE_KEY)).includes('Ghi ở kho'));
 });
+test('Luật ghi đổi thì cửa sổ chạy luật cũ bị đóng kho và không ghi được nữa; dữ liệu nâng lên còn nguyên',async()=>{
+  const A=J(born('An','một')),{idb,kho}=await setup([[SAVE_KEY,A]]);
+  await kho.write(plan('hai'));const now=main(idb);
+  // Bản tương lai mở kho với số lớn hơn.
+  await new Promise(done=>{const r=idb.open('thien-menh.kho',9);r.onsuccess=done;r.onupgradeneeded=()=>{};});
+  const rows=[...idb.data].sort();
+  await assert.rejects(kho.write(plan('muộn')),/đã được cập nhật/);assert.deepEqual([...idb.data].sort(),rows);
+  assert.equal(kho.trouble,'newer');assert.equal(kho.getItem(SAVE_KEY),now);
+  // Bản lưu của gói thử trước (giao thức 1, chưa có mã đời) nâng lên được, và cửa sổ cũ không chen vào nữa.
+  const old=sharedIdb(setImmediate),link=await new Promise(done=>{const r=old.open('thien-menh.kho',1);r.onupgradeneeded=()=>{r.result.createObjectStore('o');r.result.createObjectStore('phien');};r.onsuccess=()=>done(r.result);});
+  link.onversionchange=()=>link.close();
+  await new Promise(done=>{const tx=link.transaction(['o','phien'],'readwrite');tx.objectStore('o').put(A,SAVE_KEY);tx.objectStore('phien').put({id:'cũ',rev:3,imported:1,origin:'x'},'nay');tx.oncomplete=done;});
+  const next=saveVault({idb:old,source:localBox()});assert.equal(await next.ready(),true);assert.equal(next.getItem(SAVE_KEY),A);
+  assert.throws(()=>link.transaction(['o'],'readwrite'));
+  await next.write(luu=>restore(luu,J(born('Bình','B'))),{era:next.era});assert.ok(next.era);
+});
 test('Máy hết chỗ: bản lưu vẫn ghi được, bản đầu ngày nhường và được báo; không đủ nữa thì từ chối sạch',async()=>{
   const start=born('An',...Array.from({length:15},(_,i)=>'việc '+i)),{idb,kho}=await setup([[SAVE_KEY,J(start)]]);
   const size=()=>[...idb.data].reduce((n,[k,v])=>n+k.length+v.length,0);

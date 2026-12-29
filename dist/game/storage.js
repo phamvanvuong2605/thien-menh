@@ -438,7 +438,8 @@ function rollback(storage,before){
   return !differ().length;
 }
 // Khôi phục là một giao dịch: hoặc xong và mọi bản đọc được vẫn còn, hoặc không có gì thay đổi.
-// "exported" là đúng chuỗi bản chính mà người chơi đã tải ra tệp; chỉ khi ấy mới được bỏ qua việc cất nó lại.
+// "exported" là đúng chuỗi bản chính đã được đọc lại từ tệp của người chơi; chỉ khi ấy mới được bỏ qua việc cất nó lại.
+// Bấm tải không chứng minh là có tệp: trình duyệt có thể chặn, hủy hoặc hết chỗ mà trang không biết.
 export function restore(storage,raw,{exported=null}={}) {
   const state=decode(raw);
   if(!state.profile)throw Error('Tệp này chưa có nhân vật nào nên không có gì để khôi phục. Tiến trình hiện tại chưa thay đổi.');
@@ -457,7 +458,7 @@ export function restore(storage,raw,{exported=null}={}) {
       else if(keep&&main!==null&&!current&&damaged(storage)!==main){
         // Ô này chỉ có một và không ai đoán được phần hỏng nào cứu được: phần cũ đứng yên, phần mới phải ra tệp trước.
         if(damaged(storage)===null)put(storage,DAMAGED,today()+main);
-        else if(exported!==main)throw Object.assign(Error('Trình duyệt đang giữ một phần dữ liệu hỏng từ trước. Chưa có gì thay đổi. Hãy tải dữ liệu hiện tại ra tệp, rồi xác nhận lại.'),{needsExport:true});
+        else if(exported!==main)throw Object.assign(Error('Trình duyệt đang giữ một phần dữ liệu hỏng từ trước. Chưa có gì thay đổi. Hãy tải dữ liệu hiện tại ra tệp, rồi chọn lại tệp ấy để đối chiếu.'),{needsExport:true});
       }
       write(storage,state,{trial:true});
       // Nhãn không đáng để bất cứ bản nào nhường chỗ. Không ghi được thì thôi: không nhãn nghĩa là được bảo vệ.
@@ -472,7 +473,7 @@ export function restore(storage,raw,{exported=null}={}) {
   try{run(true);}
   catch(error){
     if(!isFull(error))throw error;
-    if(main===null||exported!==main)throw Object.assign(Error('Trình duyệt không đủ chỗ để giữ lại dữ liệu hiện tại. Chưa có gì thay đổi. Hãy tải dữ liệu hiện tại ra tệp, rồi xác nhận lại.'),{needsExport:main!==null});
+    if(main===null||exported!==main)throw Object.assign(Error('Trình duyệt không đủ chỗ để giữ lại dữ liệu hiện tại. Chưa có gì thay đổi. Hãy tải dữ liệu hiện tại ra tệp, rồi chọn lại tệp ấy để đối chiếu.'),{needsExport:main!==null});
     run(false);
   }
   // Từ đây bản chính là một tiến trình khác: kho cần biết để chặn thao tác còn đang chờ của tiến trình trước.

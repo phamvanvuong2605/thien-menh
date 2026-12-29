@@ -31,14 +31,15 @@ const vaultNews={
   closed:()=>['Trình duyệt chưa mở được kho lưu.','Bạn xem và xuất được tiến trình, nhưng chưa ghi thêm được gì. Hãy đóng bớt cửa sổ Thiên Mệnh rồi thử lại.'],
   full:()=>['Máy đã hết chỗ nên chưa chuyển được bản lưu sang kho mới.','Tiến trình cũ còn nguyên, xem và xuất được, nhưng chưa ghi thêm được gì. Hãy dọn bớt ổ đĩa rồi thử lại.'],
   old:since=>['Trình duyệt chưa mở được kho lưu.','Đang hiện bản cũ'+(since?' ngày '+dayText(since):'')+'. Tiến trình mới hơn vẫn nằm trong kho và chưa ghi thêm được gì. Hãy đóng bớt cửa sổ Thiên Mệnh rồi thử lại.'],
+  newer:()=>['Kho lưu đã được một bản trò chơi mới hơn sử dụng.','Trang này còn chạy bản cũ nên chỉ xem được, và tiến trình ở đây có thể không phải mới nhất. Hãy tải lại trang. Nếu vẫn thấy dòng này, hãy mở bản trò chơi mới hơn.'],
   lost:since=>['Kho lưu của trình duyệt đã bị xóa.','Đang dùng phần còn lại từ lúc chuyển kho'+(since?' ngày '+dayText(since):'')+'. Nếu bạn có tệp xuất mới hơn, hãy nhập tệp ấy.'],
   aside:()=>['Một cửa sổ chạy bản trò chơi cũ vừa ghi tiến trình riêng.','Phần ấy đã được cất trong Cài đặt. Hãy đóng cửa sổ cũ để không tách thành hai tiến trình.'],
   followed:()=>['Đã lấy tiến trình vừa ghi ở cửa sổ chạy bản trò chơi cũ.','Phần đang có ở đây trước đó được giữ trong Cài đặt. Hãy đóng cửa sổ cũ rồi chơi tiếp ở đây.'],
   crowded:()=>['Một cửa sổ chạy bản trò chơi cũ vừa ghi tiến trình riêng.','Các chỗ cất bản cũ đều đã đầy nên phần ấy chưa được đưa vào đây. Hãy xuất nó ra tệp từ cửa sổ cũ, rồi đóng cửa sổ ấy.']};
 export function vaultAlert(kind,since,playing){
   if(!kind)return '';
-  const [title,text]=vaultNews[kind](since),shut=['closed','full','old'].includes(kind);
-  return '<p><strong>'+title+'</strong> '+text+'</p><div class="row-actions">'+(shut?button('Thử lại','vault-retry','class="primary"'):kind==='lost'?button('Nhập bản sao từ tệp','import','class="primary"'):'')+
+  const [title,text]=vaultNews[kind](since),shut=['closed','full','old','newer'].includes(kind);
+  return '<p><strong>'+title+'</strong> '+text+'</p><div class="row-actions">'+(shut?button(kind==='newer'?'Tải lại trang':'Thử lại','vault-retry','class="primary"'):kind==='lost'?button('Nhập bản sao từ tệp','import','class="primary"'):'')+
     (shut&&playing?button('Xuất bản sao','export'):'')+(shut?'':button('Đã rõ','vault-seen'))+'</div>';
 }
 function backupState(safety){

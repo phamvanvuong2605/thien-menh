@@ -82,8 +82,9 @@ function askRestore(raw,from){
   if(!next.name)throw Error('Tệp này chưa có nhân vật nào nên không có gì để khôi phục. Tiến trình hiện tại chưa thay đổi.');
   const now=!failed&&state.profile?describe(JSON.stringify(state)):null;
   picker.pendingBackup=raw;
-  modal('<h2>Khôi phục tiến trình</h2><p>'+from+': '+describeCopy(next)+'.</p>'+(now?'<p>Bản đang dùng: '+describeCopy(now)+'. '+(untouched(kho)?'Bản này vừa được nhập và chưa có thay đổi.':'Bản này được giữ lại trong Cài đặt.')+'</p>':'')+
-    '<form data-form="restore"><div class="row-actions"><button class="primary">Xác nhận khôi phục</button><button type="button" data-action="raw" data-needs-export hidden>Tải dữ liệu hiện tại</button><button type="button" data-action="close">Hủy</button></div></form>');
+  exported=null;
+  modal('<h2>Khôi phục tiến trình</h2><p>'+from+': '+describeCopy(next)+'.</p>'+(now?'<p>Bản đang dùng: '+describeCopy(now)+'. <span data-kept>'+(untouched(kho)?'Bản này vừa được nhập và chưa có thay đổi.':'Bản này được giữ lại trong Cài đặt.')+'</span></p>':'')+
+    '<form data-form="restore"><div class="row-actions"><button class="primary">Xác nhận khôi phục</button><button type="button" data-action="raw" data-needs-export hidden>Tải dữ liệu hiện tại</button><button type="button" data-action="raw-check" data-needs-export hidden>Chọn lại tệp vừa tải</button><button type="button" data-action="close">Hủy</button></div></form>');
 }
 // Bản dự phòng không giữ được thì báo ở mọi màn và đứng yên tới khi người chơi đã thấy; không chỉ là một dòng thoáng qua.
 let alertShown='';
@@ -753,6 +754,24 @@ function finishTour(){
 window.addEventListener('keydown',event=>{
   if(ngamDen&&event.key==='Escape'){event.preventDefault();village?.endTour();}
 });
+// Chỉ tin là đã có tệp khi đọc lại được chính tệp ấy và nó giữ đủ từng chữ của bản đang dùng.
+function checkExport(){
+  const input=document.createElement('input');
+  input.type='file';input.accept='.json,application/json';
+  input.addEventListener('change',async()=>{
+    const file=input.files[0],say=text=>{const box=dialog.querySelector('[data-error]');if(box)box.textContent=text;};
+    if(!file)return;
+    const main=kho.getItem(SAVE_KEY),wanted=new Blob([main??'']);
+    exported=null;
+    try{
+      if(main===null||file.size!==wanted.size||await file.text()!==await wanted.text())
+        return say('Tệp “'+file.name+'” không khớp với tiến trình hiện tại nên chưa thể thay. Chưa có gì thay đổi. Hãy tải lại rồi chọn đúng tệp vừa tải.');
+    }catch{return say('Không đọc được tệp vừa chọn. Chưa có gì thay đổi. Hãy tải lại rồi chọn đúng tệp vừa tải.');}
+    exported=main;
+    say('Đã đối chiếu: tệp “'+file.name+'” giữ đủ tiến trình hiện tại. Hãy cất kỹ tệp này, rồi bấm Xác nhận khôi phục.');
+  });
+  input.click();
+}
 function download(raw,name) {
   if (raw===null) return notify('Chưa có bản sao này.');
   const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
@@ -1152,8 +1171,8 @@ document.addEventListener('click',async event=>{
       return render();
     }
     case 'raw':
-      exported=kho.getItem(SAVE_KEY);
-      return download(exported,'thien-menh-du-lieu.json');
+      return download(kho.getItem(SAVE_KEY),'thien-menh-du-lieu.json');
+    case 'raw-check': return checkExport();
     case 'recover':
     case 'copy-save': {
       const copy=localCopies().find(c=>c.id===id);
@@ -1305,16 +1324,20 @@ document.addEventListener('submit',async event=>{
         state=await kho.write(luu=>restore(luu,picker.pendingBackup,{exported}));
         // Chính người chơi vừa đổi tiến trình ở cửa sổ này: không có gì để hỏi lại, trừ chữ còn gõ dở cho tiến trình trước.
         followEra();
+        // Bản trước đó không còn chỗ trong trình duyệt thì phải nói đúng là nó chỉ còn trong tệp.
+        const gone=exported!==null&&!copies(kho).some(c=>c.raw===exported);
         exported=null;
         picker.pendingBackup=null;
         failed=false;
         dialog.close();
         navigate('home');
         sound();
-        notify('Đã khôi phục tiến trình.'+(localCopies().length?' Các bản cũ còn trong Cài đặt.':''));
+        notify('Đã khôi phục tiến trình.'+(gone?' Bản trước đó chỉ còn trong tệp bạn vừa đối chiếu, hãy giữ tệp ấy.':localCopies().length?' Các bản cũ còn trong Cài đặt.':''));
       } catch (error) {
         dialog.querySelector('[data-error]').textContent=errorMessage(error);
-        if(error.needsExport)dialog.querySelector('[data-needs-export]').hidden=false;
+        const kept=error.needsExport&&dialog.querySelector('[data-kept]');
+        if(kept)kept.textContent='Trình duyệt không còn chỗ giữ bản này. Nếu khôi phục, nó chỉ còn trong tệp bạn tải ra.';
+        if(error.needsExport)for(const step of dialog.querySelectorAll('[data-needs-export]'))step.hidden=false;
       }
       return;
     }

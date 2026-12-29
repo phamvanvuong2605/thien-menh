@@ -36,6 +36,13 @@ async function seed(page,entries){
   await page.reload();
   await page.waitForSelector('main > *');
 }
+// Chọn lại tệp vừa tải trong hộp thoại khôi phục, rồi chờ câu trả lời.
+async function prove(page,buffer){
+  const error=page.locator('#dialog [data-error]');
+  const [chooser]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#dialog [data-action=raw-check]').click()]);
+  await chooser.setFiles({name:'thien-menh-du-lieu.json',mimeType:'application/json',buffer});
+  await until(()=>error.innerText(),t=>/Đã đối chiếu|không khớp/.test(t));
+}
 const get=cell;
 const count=raw=>{try{return decode(raw).tasks.length;}catch{return null;}};
 const saved=(page,n)=>until(async()=>count(await get(page,MAIN)),value=>value===n);
@@ -171,6 +178,7 @@ const cases={
     ok('chưa tải ra tệp thì không ô nhớ nào thay đổi',await all(p)===before);
     const [file]=await Promise.all([p.waitForEvent('download'),raw.click()]);
     ok('tải được phần vừa hỏng',await readFile(await file.path(),'utf8')==='{mới hỏng');
+    await prove(p,await readFile(await file.path()));
     await p.locator('[data-form=restore] button.primary').click();
     ok('tải rồi thì khôi phục được, phần hỏng cũ còn nguyên',await saved(p,2)===2&&await get(p,DAMAGED)==='2026-01-01{cũ hơn');
     await p.context().close();
@@ -192,17 +200,40 @@ const cases={
     await pick(p,other);
     await confirm(p);
     const dialog=p.locator('#dialog');
-    await until(()=>dialog.locator('[data-needs-export]').isVisible());
+    await until(()=>dialog.locator('[data-needs-export]').first().isVisible());
     ok('hết chỗ: dừng lại, nói rõ, không đổi gì',await all(p)===before&&/không đủ chỗ/.test(await dialog.innerText()),{pad,text:await dialog.innerText()});
     await shot(p,'het-cho');
-    const [file]=await Promise.all([p.waitForEvent('download'),dialog.locator('[data-needs-export]').click()]);
+    const [file]=await Promise.all([p.waitForEvent('download'),dialog.locator('[data-action=raw]').click()]);
     ok('tệp tải ra đúng bằng bản đang dùng',await readFile(await file.path(),'utf8')===big);
+    // Bấm tải không chứng minh là có tệp (Codex K-01 vòng 4).
+    await confirm(p);
+    await until(()=>dialog.locator('[data-error]').innerText(),t=>/chọn lại tệp/.test(t));
+    ok('chỉ mới bấm tải thì vẫn chưa được thay',await all(p)===before);
+    await prove(p,Buffer.from(other));
+    ok('chọn nhầm tệp thì bị từ chối',/không khớp/.test(await dialog.locator('[data-error]').innerText()));
+    await confirm(p);await until(()=>dialog.locator('[data-error]').innerText(),t=>/không đủ chỗ/.test(t));
+    ok('chọn nhầm tệp rồi xác nhận: không đổi gì',await all(p)===before);
+    await prove(p,await readFile(await file.path()));
+    await shot(p,'da-doi-chieu');
     ok('hộp thoại còn mở sau khi tải tệp',await p.locator('[data-form=restore]').isVisible());
     await confirm(p);
     ok('sau khi đã có tệp thì nhập được',await saved(p,2)===2);
     await p.reload();
     await p.waitForSelector('main > *');
     ok('tải lại vẫn là bản vừa nhập',count(await get(p,MAIN))===2);
+    await p.context().close();
+  },
+  async 'Codex vòng 4: mọi ô đã đầy, trình duyệt chặn tải tệp'(){
+    const make=(name,n)=>JSON.stringify(apply(apply(fresh(),{type:'create',name,avatar:'Thanh Vân'},new Date('2026-12-26T09:00:00+07:00')).state,{type:'dayAdd',text:'Việc riêng '+n},new Date('2026-12-26T09:0'+n+':00+07:00')).state);
+    const last=make('Cuối',5),full={[MAIN]:last,[DAY]:new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'})+make('Đầu ngày',6)};['','.2','.3','.4'].forEach((n,i)=>{full['thien-menh.save.previous'+n]=make('Bản '+i,i+1);});
+    const p=await open(full),dialog=p.locator('#dialog'),error=dialog.locator('[data-error]');
+    const cdp=await p.context().newCDPSession(p);await cdp.send('Browser.setDownloadBehavior',{behavior:'deny',browserContextId:(await cdp.send('Target.getTargetInfo')).targetInfo.browserContextId});
+    await pick(p,other);await confirm(p);await until(()=>dialog.locator('[data-action=raw]').isVisible());
+    const before=await all(p);
+    await dialog.locator('[data-action=raw]').click();await confirm(p);await p.waitForTimeout(400);
+    ok('tải bị chặn: bản cuối không bị thay',await all(p)===before&&await get(p,MAIN)===last&&/chọn lại tệp/.test(await error.innerText())&&/chỉ còn trong tệp/.test(await dialog.innerText())&&!/được giữ lại trong Cài đặt/.test(await dialog.innerText()),await error.innerText());
+    await prove(p,Buffer.from(last));await confirm(p);
+    ok('có đúng tệp thì thay được, và nói bản cũ chỉ còn trong tệp',await saved(p,2)===2&&/chỉ còn trong tệp/.test(await until(()=>p.locator('#toast').innerText())));
     await p.context().close();
   },
   async 'G-06: quay về bản cũ, đổi một thiết lập qua lại khi bộ nhớ đầy, rồi nhập tệp khác'(){
@@ -233,7 +264,7 @@ const cases={
     await quota(p,1);
     await pick(p,other);
     await confirm(p);
-    await until(async()=>count(await get(p,MAIN))===2||await p.locator('[data-needs-export]').isVisible());
+    await until(async()=>count(await get(p,MAIN))===2||await p.locator('[data-needs-export]').first().isVisible());
     const held=JSON.parse(await all(p)).filter(([key,value])=>key.startsWith('thien-menh.')&&value.includes('"name":"Mây"')).map(([key])=>key);
     ok('tiến trình Mây vẫn còn trong trình duyệt',held.length>0,JSON.parse(await all(p)).map(([key,value])=>key+':'+value.length));
     await p.context().close();

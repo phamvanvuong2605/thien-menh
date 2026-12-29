@@ -4,10 +4,14 @@
 // Các ô localStorage của bản trò chơi cũ chỉ được đọc, không bao giờ bị sửa hay xóa ở đây.
 import {SAVE_KEY,carry,isFull,isSaveKey,keepAside,mark,sideCopies,usable} from './storage.js';
 import {today} from './tasks.js';
+// Số giao thức ghi. Tăng khi luật ghi đổi: trình duyệt sẽ đóng kho ở cửa sổ chạy luật cũ và không cho nó mở lại.
+// 1: chưa có mã đời. 2: mọi lần thay tiến trình đều đổi mã đời.
+const PROTOCOL=2;
 const NAME='thien-menh.kho',DATA='o',META='phien',NOTE='thien-menh.du-phong';
 // Mốc nhỏ trong localStorage: đã chuyển sang kho nào, ngày nào. Để nhận ra lúc kho bị trình duyệt xóa mất.
 export const MOVED='thien-menh.da-chuyen';
 const stop=(message,cause)=>Object.assign(Error(message,{cause}),{vault:true});
+const NEWER='Thiên Mệnh đã được cập nhật ở một cửa sổ khác. Chưa có gì được ghi. Hãy tải lại trang này.';
 const CLOSED='Trình duyệt chưa mở được kho lưu. Chưa có gì được ghi. Hãy đóng bớt cửa sổ Thiên Mệnh rồi tải lại trang.';
 
 // Bản nháp có đúng ba hàm mà game/storage.js cần. "tight" dùng khi máy đã hết chỗ: 1 là chỉ bản chính được dài thêm,
@@ -51,9 +55,13 @@ export function saveVault({idb,source,channel=null,waiting=8000,changed=()=>{}})
     if(!idb)return fail(stop(CLOSED));
     let over=false;
     const late=setTimeout(()=>{over=true;fail(stop(CLOSED));},waiting);
-    const ask=idb.open(NAME,1);
-    ask.onupgradeneeded=()=>{ask.result.createObjectStore(DATA);ask.result.createObjectStore(META);};
-    ask.onerror=()=>{clearTimeout(late);fail(stop(CLOSED,ask.error));};
+    const ask=idb.open(NAME,PROTOCOL);
+    ask.onupgradeneeded=event=>{if(event.oldVersion<1){ask.result.createObjectStore(DATA);ask.result.createObjectStore(META);}};
+    ask.onerror=()=>{
+      clearTimeout(late);
+      const newer=ask.error?.name==='VersionError';
+      fail(Object.assign(stop(newer?NEWER:CLOSED,ask.error),{newer}));
+    };
     ask.onsuccess=()=>{
       clearTimeout(late);
       const base=ask.result;
@@ -149,6 +157,7 @@ export function saveVault({idb,source,channel=null,waiting=8000,changed=()=>{}})
     catch(error){
       base?.close();
       if(!meta){map=collect(source);const flag=source.getItem(MOVED);kho.trouble=flag?'old':isFull(error)?'full':'closed';kho.since=flag?.split('|')[1]??'';}
+      if(error.newer&&kho.trouble!=='newer'){kho.trouble='newer';if(meta)changed();}
       throw error;
     }
   })().finally(()=>{joining=null;});

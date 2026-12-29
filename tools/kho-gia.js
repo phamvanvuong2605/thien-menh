@@ -14,7 +14,7 @@ export function sharedIdb(later=queueMicrotask){
   const connect=()=>{
     let open=true;
     const db={createObjectStore(name){stores[name]=new Map();},close(){open=false;idb.links.delete(link);},transaction};
-    const link={shut(){open=false;idb.links.delete(link);later(()=>db.onclose?.());}};
+    const link={change(){db.onversionchange?.();},shut(){open=false;idb.links.delete(link);later(()=>db.onclose?.());}};
     idb.links.add(link);
     function transaction(names,mode='readonly'){
       if(!open)throw named('InvalidStateError','Kết nối đã đóng.');
@@ -49,12 +49,15 @@ export function sharedIdb(later=queueMicrotask){
     }
     return db;
   };
-  idb.open=()=>{
+  idb.open=(name,wanted=version||1)=>{
     const r={};
     later(()=>{
       if(idb.fail==='open'){r.error=Error('không mở được');return r.onerror?.();}
+      if(wanted<version){r.error=named('VersionError','kho mới hơn');return r.onerror?.();}
+      // Nâng phiên bản: báo mọi kết nối cũ, như trình duyệt. Bài kiểm chỉ có bên cũ chịu đóng.
+      if(wanted>version)for(const l of [...idb.links])l.change();
       r.result=connect();
-      if(!version){version=1;stores={};r.onupgradeneeded?.();}
+      if(wanted>version){const oldVersion=version;version=wanted;stores??={};r.onupgradeneeded?.({oldVersion});}
       r.onsuccess?.();
     });
     return r;
