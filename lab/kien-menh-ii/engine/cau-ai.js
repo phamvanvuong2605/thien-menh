@@ -82,11 +82,12 @@ Trả về MỘT đối tượng JSON, không lời dẫn:
 }
 
 const HUA=/(?<!\p{L})(100\s*%|chắc chắn (sẽ )?(thành|đạt|đỗ|được)|đảm bảo (sẽ )?(thành|đạt|đỗ|được)|cam kết (thành công|đạt|đỗ))/iu;
+const LoiDap=m=>Object.assign(new Error(m),{ma:'dap'});
 export function tachJson(text){
   if(text&&typeof text==='object')return text;
   const t=String(text??''),a=t.indexOf('{'),z=t.lastIndexOf('}');
-  if(a<0||z<a)throw Error('Lời đáp không đọc được. Lời bạn kể vẫn còn nguyên.');
-  try{return JSON.parse(t.slice(a,z+1));}catch{throw Error('Lời đáp bị cắt dở. Lời bạn kể vẫn còn nguyên, hãy thử lại.');}
+  if(a<0||z<a)throw LoiDap('Lời đáp không đọc được. Lời bạn kể vẫn còn nguyên.');
+  try{return JSON.parse(t.slice(a,z+1));}catch{throw LoiDap('Lời đáp bị cắt dở. Lời bạn kể vẫn còn nguyên, hãy thử lại.');}
 }
 const phang=t=>String(t??'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const tu=t=>new Set(phang(t).split(' ').filter(x=>x.length>1));
@@ -101,8 +102,9 @@ export const coTrong=(trich,nguon)=>{const p=phang(trich);return p.split(' ').le
 
 // Biến lời đáp thành những dòng CHỜ người dùng gật. Không dòng nào tự vào sổ.
 export function thamDinh(raw,s,nhan,ngay,tien){
-  const j=tachJson(raw)??{},bo=[],b=docSo(s,ngay),loi=doan(j.loi,1100).filter(p=>!HUA.test(p));
-  if(!loi.length)throw Error('Lời đáp trống. Lời bạn kể vẫn còn nguyên, hãy thử lại.');
+  // Người ta mang về lời đáp viết thường, không có khuôn: vẫn là lời khuyên dùng được, chỉ không có gì để xếp vào sổ.
+  const j=typeof raw==='string'&&!raw.includes('{')&&raw.trim().length>40?{loi:raw}:tachJson(raw)??{},bo=[],b=docSo(s,ngay),loi=doan(j.loi,1100).filter(p=>!HUA.test(p));
+  if(!loi.length)throw LoiDap('Lời đáp trống. Lời bạn kể vẫn còn nguyên, hãy thử lại.');
   const nguon=[nhan,...s.ke.filter(k=>!k.bo).map(k=>k.text)].filter(Boolean),nghe=[],ten=new Map();let n=0;
   const co=[...b.dieu.values()],tim=x=>{const m=chu(x,120).replace(/[\[\]]/g,'').trim();if(!m)return null;return s.dieu.has(m)?m:ten.get(phang(m))??co.find(d=>trung(d.text,m))?.id??[...ten].find(([t])=>trung(t,m))?.[1]??null;};
   for(const e of Array.isArray(j.nghe)?j.nghe.slice(0,10):[]){
@@ -147,15 +149,20 @@ export function thamDinh(raw,s,nhan,ngay,tien){
 }
 
 // Khi không có AI: chỉ xếp lại chính câu người dùng viết, không thêm chữ nào.
-const MAU_NHE=[['thieu',/(?<!\p{L})(không có|chưa có|thiếu|không biết|chưa biết|không đủ|chưa từng|hết tiền|không ai)(?!\p{L})/iu],['chi',/(?<!\p{L})(muốn|ước|mong|mơ|thèm được|giá mà)(?!\p{L})/iu],['long',/(?<!\p{L})(sợ|ngại|buồn|chán|lo|mệt|tủi|tiếc|thích|vui)(?!\p{L})/iu],['co',/(?<!\p{L})(có|biết|từng|quen|làm nghề|được \d+ năm|\d+ năm)(?!\p{L})/iu]];
-export function xepLai(nhan,s,ngay,tien){
-  let n=0;const r=[];
-  for(const c of nhan.split(/(?<=[.!?;\n])\s*|,\s+|\s+(?=(?:nhưng|mà|song) (?:chưa|không|thiếu|vẫn|lại))/).map(x=>x.trim().replace(/[.;]+$/,'').replace(/^(?:nhưng|mà|song|và) /i,'')).filter(x=>x.length>7&&x.split(' ').length>2).slice(0,12)){
-    const l=MAU_NHE.find(([,m])=>m.test(c))?.[0];if(!l||c.endsWith('?'))continue;
-    const id=`${tien}-${++n}`,g={id,ngay,text:chu(c,200),trich:chu(c,300),nguon:'nguoi'};
-    if(l==='chi')r.push({...g,loai:'chi'});else if(l==='long')r.push({...g,loai:'long'});else r.push({...g,loai:'dieu',loaiDieu:'nang-luc',co:l==='co'?'co':'thieu'});
-  }
-  return r;
+const NGUOI=/^(cô|chú|bác|ông|bà|anh|chị|thầy|thím|dì|cậu|con|vợ|chồng|mẹ|má|ba|bố|cha|bạn|thằng|sếp|khách)(?!\p{L})/iu,NHA=/(?<!\p{L})có (?:\p{L}+ )?(con|vợ|chồng|bầu|thai|cháu|gia đình)(?!\p{L})/iu;
+const KHONG_MUON=/(?<!\p{L})(không|chẳng|chả|hết|chưa|đâu) (?:\p{L}+ ){0,3}muốn|muốn gì|muốn thì|có rồi/iu;
+const MAU_NHE=[['thieu',/(?<!\p{L})(không có|chưa có|thiếu|không biết|chưa biết|không đủ|chưa từng|hết tiền|không ai)(?!\p{L})/iu],['chi',/(?<!\p{L})(muốn|ước|mong|mơ|thèm được|giá mà)(?!\p{L})/iu],['long',/(?<!\p{L})(sợ|ngại|buồn|chán|lo|mệt|tủi|tiếc|thích|vui|chẳng biết|phân vân)(?!\p{L})/iu],['co',/(?<!\p{L})(có|biết|từng|quen|làm nghề|để dành|được \d+ năm|\d+ năm|(?:hai|ba|bốn|năm|sáu|bảy|tám|chín|mười)(?: \p{L}+)? năm)(?!\p{L})/iu]];
+// Chia lời kể thành từng câu, đoán sẵn câu nào là gì. Câu nào không đoán được vẫn hiện ra, để trống.
+export function chiaCau(nhan){
+  return nhan.split(/(?<=[.!?;\n])\s*|,\s+(?=\p{L})|\s+(?=(?:nhưng|mà|song) (?:chưa|không|thiếu|vẫn|lại))/u).map(x=>x.trim().replace(/[.;,]+$/,'').replace(/^(?:nhưng|mà|song|và) /i,'')).filter(x=>x.length>7&&x.split(' ').length>2).slice(0,20).map(text=>{
+    let l=MAU_NHE.find(([,m])=>m.test(text))?.[0]??'';
+    if(l==='chi'&&KHONG_MUON.test(text))l='long';
+    if(l==='co'&&(NGUOI.test(text)||NHA.test(text)))l='';
+    return {text:chu(text,280),doan:text.endsWith('?')?'':l};});
+}
+export function dongTu(cau,l,ngay,id){
+  const t=hoa(cau,l==='cua'?200:l==='thay'||l==='long'?1200:280),g={id,ngay,text:t,trich:chu(cau,300),nguon:'nguoi'};
+  return l==='chi'?{...g,loai:'chi'}:l==='thay'||l==='long'?{...g,loai:l}:l==='cua'?{...g,loai:'cua'}:l==='co'||l==='thieu'?{...g,loai:'dieu',loaiDieu:/tiền|triệu|tỷ|máy|xe|nhà|đất|vốn/iu.test(cau)?'cong-cu':'nang-luc',co:l}:null;
 }
 
 // Lượt nghe riêng, chạy trước lượt khuyên. Chỉ một việc: có ai đang gặp nguy không.

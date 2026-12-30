@@ -1,22 +1,23 @@
 // Cảnh: chỗ đang đứng (thềm đá), những lối đi (thung lũng), điều muốn tới (đỉnh núi).
 // Tranh nền là tranh có sẵn của dự án. Mọi chữ là chữ thật của trang, bấm được, đọc được bằng máy đọc.
-import {MUC} from './engine/doc.js';
+import {tenMuc} from './engine/doc.js';
 export const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const gon=(t,n)=>{t=String(t??'');if(t.length<=n)return t;const c=t.slice(0,n);return c.slice(0,Math.max(c.lastIndexOf(' '),n*.6))+'…';};
 
 const thuTu=c=>(c.tt==='theo'?0:c.co&&c.con!==null?1:c.di==='duoc'?2:c.di==='gan'?3:4);
 export function chonHien(b,w){
-  const cua=b.cua.filter(c=>!['gac'].includes(c.tt)&&(!b.chi||!c.chi||c.chi===b.chi.id||c.co)&&!c.quaHan).sort((x,y)=>(x.tt==='khep')-(y.tt==='khep')||thuTu(x)-thuTu(y)).slice(0,4);
+  const cua=b.cua.filter(c=>!['gac'].includes(c.tt)&&(!b.chi||!c.chi||c.chi===b.chi.id||c.co)&&!c.quaHan).sort((x,y)=>(x.tt==='khep')-(y.tt==='khep')||thuTu(x)-thuTu(y)).slice(0,4).sort((x,y)=>x.ngay.localeCompare(y.ngay)||x.id.localeCompare(y.id)); // chỗ của mỗi lối đứng yên, chọn lối nào cũng vậy
   const can=new Set(cua.filter(c=>c.tt!=='khep').flatMap(c=>c.thieu.map(d=>d.id)));
-  const thieu=[...b.dieu.values()].filter(d=>can.has(d.id)).sort((x,y)=>y.giu.length-x.giu.length).slice(0,w>640?3:2);
-  return {cua,thieu,nen:b.nen.slice(0,w>640?6:4)};
+  const het=[...b.dieu.values()].filter(d=>can.has(d.id)).sort((x,y)=>y.giu.length-x.giu.length),thieu=het.slice(0,w>640?3:2);
+  return {cua,thieu,khuat:het.length-thieu.length,nen:b.nen.slice(0,w>640?6:4)};
 }
-const trangCua=c=>c.tt==='qua'?'đã qua':c.tt==='khep'?'đã khép':c.con!==null&&c.con>=0?(c.con===0?'khép hôm nay':`còn ${c.con} ngày`):c.di==='duoc'?'đi được':c.di==='chua-ro'?'chưa rõ cần gì':`còn thiếu ${c.thieu.length} điều`;
+const trangCua=c=>c.tt==='qua'?'đã qua':c.tt==='khep'?'đã khép':c.con!==null&&c.con>=0?(c.con===0?'khép hôm nay':`còn ${c.con} ngày`):c.tt==='theo'&&c.di==='duoc'?'':c.di==='duoc'?'đi được':c.di==='chua-ro'?'chưa rõ cần gì':`còn thiếu ${c.thieu.length} điều`;
 
 export function canh(b,{w,chon=null}={}){
   const V=chonHien(b,w);
-  if(!b.chi&&!V.cua.length&&!V.nen.length)return '<div class="canh trong-tron"></div>';
-  const H=w>640?700:880,X=p=>p*w/100,Y=p=>p*H/100;
+  const dinhDiem=b.chi??b.toi;
+  if(!dinhDiem&&!V.cua.length&&!V.nen.length)return '<div class="canh trong-tron"></div>';
+  const H=!V.cua.length?(w>640?460:500):w>640?660:800,X=p=>p*w/100,Y=p=>p*H/100;
   const cot=w>640?[[14,30],[38,22],[63,31],[84,40]]:[[26,24],[74,30],[27,39],[73,45]];
   const tcot=w>640?{1:[[50,57]],2:[[34,56],[66,59]],3:[[24,55],[51,60],[78,57]]}:{1:[[50,60]],2:[[28,59],[73,62]],3:[[25,57],[74,60],[36,66]]};
   const P=new Map(),T=new Map();
@@ -34,8 +35,8 @@ export function canh(b,{w,chon=null}={}){
   }
   const nut=(id,loai,p,html,lop='')=>`<button class="moc ${loai} ${lop} ${id===chon?'chon':''}" data-l="xem" data-id="${esc(id)}" style="left:${p[0]}%;top:${p[1]}%">${html}</button>`;
   return `<div class="canh" style="height:${H}px"><svg viewBox="0 0 ${w} ${H}" width="${w}" height="${H}" aria-hidden="true">${net.join('')}</svg>
-  ${b.chi?`<button class="moc dinh" data-l="xem-chi" style="left:50%;top:${w>640?3:3}%"><b>${esc(gon(b.chi.text,90))}</b></button>`:''}
-  ${V.cua.map(c=>nut(c.id,'cua',P.get(c.id),`<i class="cong ${c.di==='duoc'||c.tt==='qua'?'mo':''} ${c.tt==='khep'?'khep':''}"></i><b>${esc(gon(c.text,44))}</b><small>${c.tt==='theo'?'đang đi, ':''}${trangCua(c)}</small>`,c.tt==='khep'?'khep':c.co?'dip':'')).join('')}
-  ${V.thieu.map(d=>nut(d.id,'thieu',T.get(d.id),`<i class="khe"></i><b>${esc(gon(d.text,48))}</b><small>${d.giu.length>1?`${d.giu.length} lối đi cần điều này`:MUC[d.tt].ten.toLowerCase()}</small>`)).join('')}
-  <div class="them"><span class="dung">Chỗ đang đứng</span>${V.nen.length?`<ul>${V.nen.map(d=>`<li><button class="da ${d.tt}" data-l="xem" data-id="${esc(d.id)}">${esc(gon(d.text,46))}</button></li>`).join('')}</ul>`:'<p>Chưa kể mình đang có gì. Nghề, đồ dùng, người quen, giờ rảnh đều tính.</p>'}${b.nen.length>V.nen.length?`<button class="chu" data-l="xem-nen">và ${b.nen.length-V.nen.length} điều nữa</button>`:''}</div></div>`;
+  ${dinhDiem?`<button class="moc dinh ${b.toi?'toi':''}" data-l="xem-chi" style="left:50%;top:3%"><b>${esc(gon(dinhDiem.text,90))}</b><small>${b.toi?`Đã tới ngày ${b.toi.ls.at(-1).ngay.split('-').reverse().map(Number).join('/')}`:'Điều đang theo'}</small></button>`:''}
+  ${V.cua.map(c=>nut(c.id,'cua',P.get(c.id),`<i class="cong ${c.di==='duoc'||c.tt==='qua'?'mo':''} ${c.tt==='khep'?'khep':''}"></i><b>${esc(gon(c.text,44))}</b><small>${[c.tt==='theo'?'đang đi':'',trangCua(c)].filter(Boolean).join(', ')}</small>`,c.tt==='khep'?'khep':c.co?'dip':'')).join('')}
+  ${V.thieu.map(d=>nut(d.id,'thieu',T.get(d.id),`<i class="khe"></i><b>${esc(gon(d.text,48))}</b><small>${d.giu.length>1?`${d.giu.length} lối đi cần điều này`:tenMuc(d).toLowerCase()}</small>`)).join('')}
+  <div class="them"><span class="dung">Chỗ đang đứng</span>${V.nen.length?`<ul>${V.nen.map(d=>`<li><button class="da ${d.tt}" data-l="xem" data-id="${esc(d.id)}">${esc(gon(d.text,46))}</button></li>`).join('')}</ul>`:'<p>Chưa kể mình đang có gì. Nghề, đồ dùng, người quen, giờ rảnh đều tính.</p>'}${V.khuat>0?`<button class="chu" data-l="mo-so">còn thiếu thêm ${V.khuat} điều chưa vẽ ở đây</button>`:''}${b.nen.length>V.nen.length?`<button class="chu" data-l="xem-nen">và ${b.nen.length-V.nen.length} điều nữa</button>`:''}</div></div>`;
 }

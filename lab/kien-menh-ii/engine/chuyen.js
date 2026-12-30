@@ -46,7 +46,7 @@ export function chuyen(cu){
     const k=kieu(t),ch=['luyen','that'].includes(k);
     ghiSau.push({loai:'buoc',ngay:t.mo,id:t.id,viec:t.viec,kieu:k,nham:giuDk.has(t.dk)?t.dk:chiLuc(t.mo),cach:t.cach===t.viec?'':t.cach.slice(0,160),muon:t.loai==='muon',han:t.han,gio:t.gio,...(ch?{duoc:t.dat,chua:t.bac}:{xong:`Theo bản trước: được nếu ${t.dat}; chưa được nếu ${t.bac}`.slice(0,280)}),nguon:t.nguon});
     if(t.dong){const c=t.dong;
-      ghiSau.push({loai:'ket',ngay:c.ngay,id:t.id,lam:c.lam,thay:c.loi,dat:ch&&c.lam!=='chua'?KQ[c.kq]:null,dap:c.muc>=3?c.loi:'',can:c.canTro,gio:c.gio,...(c.kq==='dat'&&(!c.muc||t.loai==='thu'&&c.muc<3)?{nhe:true}:{}),...(muon.includes(t.dk)&&c.kq?{muon:c.kq==='dat'?'con':c.kq==='khong'?'bot':null}:{})});
+      ghiSau.push({loai:'ket',ngay:c.ngay,id:t.id,lam:c.lam,thay:c.muc>=3?'':c.loi,dat:ch&&c.lam!=='chua'?KQ[c.kq]:null,dap:c.muc>=3?c.loi:'',can:c.canTro,gio:c.gio,...(c.kq==='dat'&&(!c.muc||t.loai==='thu'&&c.muc<3)?{nhe:true}:{}),...(muon.includes(t.dk)&&c.kq?{muon:c.kq==='dat'?'con':c.kq==='khong'?'bot':null}:{})});
       // Ở loại việc chỉ ghi nhận, kết luận cũ được giữ thành chữ, không đem ra chấm nữa.
       if(!ch&&c.kq)ghiSau.push({loai:'nhan',ngay:c.ngay,ve:t.id,text:`Bản trước ghi kết quả là "${{dat:'được','lung-chung':'lưng chừng',khong:'chưa được'}[c.kq]}".`});}
     else if(t.huy)ghiSau.push({loai:'buoc-bo',ngay:t.huy,id:t.id});

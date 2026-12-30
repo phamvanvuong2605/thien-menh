@@ -11,7 +11,7 @@ export const cachNgay=(a,b)=>Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a
 export const themNgay=(a,n)=>new Date(Date.parse(a+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
 const loi=m=>{throw Object.assign(new Error(m),{ma:'so'});};
 
-// Bảy loại việc. Loại nào thì có cách xem xong riêng, nên không lấy việc này chấm việc kia.
+// Các loại việc. Loại nào thì có cách xem xong riêng, nên không lấy việc này chấm việc kia.
 // cham: việc này có thể "được" hay "chưa được". Đo, hỏi, quyết và nghỉ thì chỉ có xong hay chưa xong.
 export const KIEU={
   do:{ten:'Ghi nhận',cham:false,xong:'Có đủ số liệu để nhìn, dù con số đẹp hay xấu'},
@@ -20,13 +20,18 @@ export const KIEU={
   that:{ten:'Làm thật',cham:true},
   'lam-ra':{ten:'Làm ra',cham:true},
   quyet:{ten:'Quyết',cham:false,xong:'Đã chọn, và nói được vì sao'},
-  nghi:{ten:'Nghỉ',cham:false,xong:'Đã thật sự nghỉ'}
+  nghi:{ten:'Nghỉ',cham:false,xong:'Đã thật sự nghỉ'},
+  lam:{ten:'Làm',cham:false,xong:'Làm xong'}
 };
 // Những gì một người có thể đứng lên trên. Thứ này còn lại khi mục tiêu đã đổi.
 export const LOAI={'nang-luc':'Năng lực','hieu-biet':'Hiểu biết',nguoi:'Người','tieng':'Uy tín','cong-cu':'Công cụ và tiền','gio-suc':'Thời gian và sức','noi-chon':'Nơi chốn'};
 export const CHI_TT={theo:'Đang theo',gac:'Tạm gác',thoi:'Thôi không theo',toi:'Đã tới'};
 export const CUA_TT={mo:'Còn để ngỏ',theo:'Đang đi',gac:'Để đó',khep:'Đã khép',qua:'Đã qua'};
 export const CAN={'khong-co-cho':'Không có chỗ trong ngày','qua-lon':'Việc lớn quá','chua-biet-bat-dau':'Không biết bắt đầu từ đâu','khong-muon':'Tới lúc làm lại không muốn','bien-co':'Có chuyện chen ngang','doi-nguoi':'Còn đợi người khác'};
+
+// Đoán loại từ chính chữ người ta viết, để không bắt ai chọn trong một danh sách.
+const DOAN=[['nghi',/^(nghỉ|ngủ|đi chơi|không làm gì)(?!\p{L})/iu],['do',/^(đo|đếm|ghi|chép|theo dõi|xem lại|tính|bấm giờ)(?!\p{L})/iu],['quyet',/^(chọn|quyết|chốt|nghĩ xem)(?!\p{L})/iu],['hoi',/^(hỏi|gọi|nhắn|gặp|đi xem|tìm|nhờ|đi khám|khám|tới xem|qua xem|đọc)(?!\p{L})/iu]];
+export const doanKieu=(viec,duoc='',chua='')=>duoc&&chua?'that':DOAN.find(([,m])=>m.test(String(viec).trim()))?.[0]??'lam';
 
 export const trong=()=>({v:PHIEN,su:[]});
 const rong=()=>({ke:[],chi:new Map(),dieu:new Map(),cua:new Map(),buoc:new Map(),thay:[],long:[],nghi:[],sua:[],loiAi:[],nhan:[],canh:[],theo:null,dau:null,ngay:null,n:0});
@@ -67,7 +72,8 @@ function ap(s,e){
       s.chi.set(e.id,{id:e.id,text,vi:chu(e.vi??''),tt:'theo',ngay:e.ngay,nguon,nhac:[],ls:[{ngay:e.ngay,tt:'theo',loi:''}]});s.theo??=e.id;break;}
     case 'chi-tt':{const c=lay(s.chi,e.id,'điều theo đuổi');if(!Object.hasOwn(CHI_TT,e.tt))loi('Trạng thái không quen.');
       c.tt=e.tt;c.ls.push({ngay:e.ngay,tt:e.tt,loi:chu(e.loi??'')});
-      if(e.tt==='theo')s.theo=e.id;else if(s.theo===e.id)s.theo=[...s.chi.values()].filter(x=>x.tt==='theo'&&!x.bo).at(-1)?.id??null;break;}
+      // Thôi, gác hay tới nơi thì chỗ ấy để trống. Không tự kéo điều đã bỏ lên thay.
+      if(e.tt==='theo')s.theo=e.id;else if(s.theo===e.id)s.theo=null;break;}
     // Hỏi lại điều muốn sau một quãng, không cho xem câu cũ. Để đặt cạnh nhau, không để chấm thật giả.
     case 'nhac':{const c=lay(s.chi,e.id,'điều theo đuổi'),text=chu(e.text,280);if(!text)loi('Chưa có lời nào.');c.nhac.push({ngay:e.ngay,text});break;}
     case 'dieu':{moi(s.dieu,'Điều này');const text=chu(e.text,280);if(!text)loi('Hãy viết điều ấy là gì.');
@@ -94,7 +100,7 @@ function ap(s,e){
     case 'buoc-bo':{const b=lay(s.buoc,e.id,'việc này');if(b.ket)loi('Việc này đã có kết quả, nên giữ lại trong sổ.');b.bo={ngay:e.ngay,vi:chu(e.vi??'')};break;}
     case 'ket':{const b=lay(s.buoc,e.id,'việc này');if(b.ket)loi('Việc này đã ghi kết quả rồi. Nếu ghi nhầm thì sửa dòng cũ.');if(b.bo)loi('Việc này đã bỏ.');ketHopLe(b,e);b.ket={...ketMoi(e),luc:s.n};break;}
     case 'thay':{const text=chu(e.text,1200);if(!text)loi('Hãy viết điều đã thấy.');if(!laMa(e.id)||s.thay.some(x=>x.id===e.id))loi('Dòng này thiếu mã.');
-      s.thay.push({id:e.id,luc:s.n,ngay:e.ngay,text,ve:s.dieu.has(e.ve)||s.cua.has(e.ve)||s.chi.has(e.ve)?e.ve:null,dap:chu(e.dap??'',300),huong:[1,-1].includes(e.huong)?e.huong:0,trich:chu(e.trich??'',300),bo:null});break;}
+      s.thay.push({id:e.id,luc:s.n,ngay:e.ngay,text,ve:s.dieu.has(e.ve)||s.cua.has(e.ve)||s.chi.has(e.ve)||s.buoc.has(e.ve)?e.ve:null,dap:chu(e.dap??'',300),huong:[1,-1].includes(e.huong)?e.huong:0,trich:chu(e.trich??'',300),bo:null});break;}
     case 'long':{const text=chu(e.text,1200);if(!text||!laMa(e.id)||s.long.some(x=>x.id===e.id))loi('Chưa có lời nào.');s.long.push({id:e.id,ngay:e.ngay,text,muon:['con','bot'].includes(e.muon)?e.muon:null,bo:null});break;}
     case 'nghi':{if(!laNgay(e.den)||e.den<e.ngay)loi('Chọn ngày quay lại.');s.nghi.push({ngay:e.ngay,den:e.den,loi:chu(e.loi??'')});break;}
     case 'nhan':s.nhan.push({ngay:e.ngay,ve:e.ve??null,text:chu(e.text,300)});break;

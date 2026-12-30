@@ -11,12 +11,15 @@ export const MUC={
   thieu:{ten:'Còn thiếu',y:'Biết là chưa có.'},
   'chua-ro':{ten:'Chưa rõ',y:'Chưa biết là có hay thiếu.'}
 };
+// "Đã tự làm được" hợp với tay nghề, không hợp với tiền, đồ dùng hay người quen.
+const DUNG={lap:'Đã nhờ được nhiều lần',that:'Đã nhờ được',dau:'Đã dùng tới',tung:'Lần gần nhất chưa nhờ được',ke:'Đang có, theo lời bạn'};
+export const tenMuc=(d,tt=d.tt)=>['nang-luc','hieu-biet'].includes(d.loai)?MUC[tt].ten:DUNG[tt]??MUC[tt].ten;
 const CO=new Set(['lap','that','dau','ke']);
 
 export function docDieu(s,d,ngay=s.ngay){
   const lan=[];
   for(const b of s.buoc.values())if(b.nham===d.id&&b.ket&&!b.bo&&b.ket.dat&&b.ket.dat!=='lung'&&!b.ket.nhe)
-    lan.push({ngay:b.ket.ngay,luc:b.ket.luc,huong:b.ket.dat==='duoc'?1:-1,dap:b.ket.lam==='du'?b.ket.dap:'',du:b.ket.lam==='du',cach:b.cach||b.viec,muon:b.muon,id:b.id,kieu:b.kieu,loi:b.ket.thay});
+    lan.push({ngay:b.ket.ngay,luc:b.ket.luc,huong:b.ket.dat==='duoc'?1:-1,dap:b.ket.lam==='du'?b.ket.dap:'',du:b.ket.lam==='du',cach:b.cach||b.viec,muon:b.muon,id:b.id,kieu:b.kieu,loi:b.ket.thay||b.ket.dap});
   for(const t of s.thay)if(t.ve===d.id&&t.huong&&!t.bo)lan.push({ngay:t.ngay,luc:t.luc,huong:t.huong,dap:t.dap,du:true,cach:'',id:t.id,kieu:'thay',loi:t.text});
   lan.sort((a,b)=>a.luc-b.luc);
   // Chưa làm đủ mà chưa được thì chưa nói lên điều gì về cách làm.
@@ -30,7 +33,8 @@ export function docDieu(s,d,ngay=s.ngay){
   else if(that.length>1&&cachNgay(that[0].ngay,that.at(-1).ngay)>=14)tt='lap';
   else if(that.length)tt='that';
   else if(duoc.length)tt='dau';
-  else if(tinh.length)tt='thieu';
+  // Một lần hỏng nói về cách làm lần ấy. Nó không lấy đi thứ người ta nói là đang có.
+  else if(tinh.length)tt=d.co==='co'?'ke':'thieu';
   else tt=d.co==='co'?'ke':d.co==='thieu'?'thieu':'chua-ro';
   // Lời kể có thể cũ đi: hỏi lại, không tự xóa.
   const cu=tt==='ke'&&cachNgay(d.coNgay??d.ngay,ngay)>180;
@@ -51,7 +55,9 @@ export function docSo(s,ngay=s.ngay){
   const chi=s.theo&&!s.chi.get(s.theo)?.bo?s.chi.get(s.theo):null;
   const nen=[...dieu.values()].filter(d=>['lap','that','dau','ke','tung'].includes(d.tt)).sort((a,b)=>BAC.indexOf(a.tt)-BAC.indexOf(b.tt)||b.giu.length-a.giu.length);
   const thieu=[...dieu.values()].filter(d=>!d.co&&d.tt!=='tung'&&d.giu.length).sort((a,b)=>b.giu.length-a.giu.length||b.cuoi.length-a.cuoi.length);
-  return {chi,dieu,cua,ngo,nen,thieu,dang:[...s.buoc.values()].filter(b=>!b.ket&&!b.bo),theo:cua.find(c=>c.tt==='theo'&&(!chi||c.chi===chi.id||!c.chi))??null};
+  // Đã tới nơi mà chưa theo điều gì khác: đỉnh ấy ở lại đó.
+  const toi=chi?null:[...s.chi.values()].filter(c=>!c.bo&&c.tt==='toi').sort((a,z)=>a.ls.at(-1).ngay.localeCompare(z.ls.at(-1).ngay)).at(-1)??null;
+  return {chi,toi,dieu,cua,ngo,nen,thieu,dang:[...s.buoc.values()].filter(b=>!b.ket&&!b.bo),theo:cua.find(c=>c.tt==='theo'&&(!chi||c.chi===chi.id||!c.chi))??null};
 }
 const BAC=['lap','that','dau','ke','tung'];
 
@@ -88,7 +94,7 @@ export function nhinLai(so,ngay,ngayQua=28){
   const gio=xong.reduce((n,b)=>n+(b.ket.gio??0),0);
   const i=so.su.findIndex(e=>tu(e.ngay)),truoc=docSo(dung({v:so.v,su:so.su.slice(0,i<0?so.su.length:i)}),ngay),nay=docSo(s,ngay);
   const doi=[];
-  for(const d of nay.dieu.values()){const t=truoc.dieu.get(d.id)?.tt??{co:'ke',thieu:'thieu'}[d.coDau]??'chua-ro';if(t!==d.tt)doi.push({text:d.text,tu:t,den:d.tt});}
+  for(const d of nay.dieu.values()){const t=truoc.dieu.get(d.id)?.tt??{co:'ke',thieu:'thieu'}[d.coDau]??'chua-ro';if(t!==d.tt)doi.push({text:d.text,loai:d.loai,tu:t,den:d.tt});}
   return {xong:xong.length,gio,doi,mo:vuaMo(so).filter(x=>tu(x.ngay))};
 }
 export {KIEU};

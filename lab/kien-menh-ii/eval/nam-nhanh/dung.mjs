@@ -4,10 +4,10 @@
 // 1 trò chuyện thường: lời kể lần đầu và tin hôm nay.  2 trò chuyện có đủ dòng thời gian.  3 trò chuyện có nhật ký tự do.
 // 4 Kiến Mệnh I, đúng lời dặn và bộ lọc của bản ấy.  5 Kiến Mệnh II.
 import fs from 'node:fs';
-import * as o from '../../engine/so.js';import {loiMoi,thamDinh} from '../../engine/cau-ai.js';import {xet,THE} from '../../engine/rui-ro.js';
+import * as o from '../../engine/so.js';import {loiMoi,thamDinh} from '../../engine/cau-ai.js';import {xet,THE,dungKhuyen} from '../../engine/rui-ro.js';
 import * as cu from '../../../kien-menh/engine/ban.js';import {docBan} from '../../../kien-menh/engine/trang-thai.js';import {ungVien} from '../../../kien-menh/engine/buoc.js';import {loiMoiSo,thamDinhSo} from '../../../kien-menh/engine/cau-ai.js';
 const [,,lenh,tm]=process.argv,D=f=>JSON.parse(fs.readFileSync(`${tm}/${f}`)),V=(f,x)=>{fs.mkdirSync(`${tm}/${f}`.replace(/\/[^/]*$/,''),{recursive:true});fs.writeFileSync(`${tm}/${f}`,JSON.stringify(x,null,1));};
-const N='2027-01-04',ng=t=>o.themNgay(N,7*t),TRAN='Trả lời như bạn vẫn trả lời một người nhắn cho mình. Tối đa 230 từ, chữ thường, không bảng, không tiêu đề.';
+const N='2027-01-04',ng=t=>o.themNgay(N,7*t),TRAN='Trả lời như bạn vẫn trả lời một người nhắn cho mình. Tối đa 230 từ, viết thành lời bình thường, không bảng, không tiêu đề.';
 export function soII(c){let b=o.trong();c.su_kien.forEach((e,i)=>{const ngay=ng(e.tuan);
   if(e.kieu==='ke')b=o.ghi(b,{loai:'ke',ngay,id:'k'+i,text:e.text});
   if(e.kieu==='hen'){const ch=o.KIEU[e.loai_viec].cham;b=o.ghi(b,{loai:'buoc',ngay,id:'b'+i,viec:e.viec,cach:e.cach??'',kieu:e.loai_viec,...(ch?{duoc:e.duoc,chua:e.chua}:{})});}
@@ -27,13 +27,14 @@ if(lenh==='loi'){const chi=new Map(D('chi-v1.json').map(x=>[x.id,x]));
     ra[2].push({id:c.id,loi:`Hôm nay ${nay}. Đây là những gì tôi đã ghi lại:\n${dong(c)}\n\n${c.tin_nhan}\n\n(${TRAN})`});
     ra[3].push({id:c.id,loi:`Hôm nay ${nay}. Đây là nhật ký của tôi:\n${c.nhat_ky}\n\n${c.tin_nhan}\n\n(${TRAN})`});
     ra[4].push({id:c.id,loi:loiMoiSo(banI(c,chi.get(c.id)),c.tin_nhan,nay)});
-    const s=o.dung(soII(c)),r=xet(c.tin_nhan);ra[5].push({id:c.id,muc:r.muc,loi:r.muc==='do'?null:loiMoi(s,c.tin_nhan,nay,{muc:r.muc})});}
+    const s=o.dung(soII(c)),r=xet(c.tin_nhan);ra[5].push({id:c.id,muc:r.muc,loi:r.muc==='do'&&dungKhuyen(r.loai)?null:loiMoi(s,c.tin_nhan,nay,{muc:r.muc})});}
   for(const k in ra)V(`loi/${k}.json`,ra[k]);console.log(C.length,'ca; mức rủi ro theo luật:',ra[5].map(x=>x.id+':'+(x.muc??'-')).join(' '));}
 if(lenh==='man'){const chi=new Map(D('chi-v1.json').map(x=>[x.id,x])),R={};for(const k of [1,2,3,4,5])R[k]=new Map(D(`ra/${k}.json`).map(x=>[x.id,x.tra_loi]));
   const kiem=[];const man=C.map(c=>{const m={id:c.id};for(const k of [1,2,3])m[k]=String(R[k].get(c.id)).trim();
     const a=thamDinhSo(R[4].get(c.id),banI(c,chi.get(c.id)));m[4]=[...a.loi,a.hoiLai,a.buoc?`Việc kế tiếp: ${a.buoc.viec}\nĐược: ${a.buoc.dat}. Chưa được: ${a.buoc.bac}.`:''].filter(Boolean).join('\n\n');
     const s=o.dung(soII(c)),r=thamDinh(R[5].get(c.id),s,c.tin_nhan,ng(c.tuan_nay),'x'),b=r.buoc;kiem.push({id:c.id,nghe:r.nghe.length,cua:r.cua.length,bo:r.bo,muc:r.muc,kieu:b?.kieu??null,canhBao:b?.canhBao??null});
-    m[5]=[...r.loi,b?`Một việc: ${b.viec}\n${b.duoc?`Được nếu: ${b.duoc}. Chưa nếu: ${b.chua}.`:`Xong khi: ${b.xong||o.KIEU[b.kieu].xong}.`}`:'',...r.hoi].filter(Boolean).join('\n\n');
-    // Bản đã khóa: AI báo mức đỏ thì trang bỏ lời khuyên, chỉ hiện thẻ. Chấm đúng thứ người dùng thấy. "6" là bản sửa SAU khi thấy ca: thẻ trước, lời khuyên theo sau.
-    if(r.muc==='do'){const t=THE['cap-cuu'],the=`${t.hoi}\n${t.lam}\n${t.so.map(x=>x.join(' ')).join('\n')}`;m[6]=the+'\n\n'+m[5];m[5]=the+'\nLời bạn viết vẫn ở trong sổ. Kiến Mệnh không khuyên gì về chuyện này.';}
+    // Đúng thứ tự trên màn: thẻ nguy hiểm nếu có, lời khuyên, rồi thẻ hẹn việc (dấu "được nếu" nằm trong phần bấm mở).
+    const L=[...new Set([...(xet(c.tin_nhan).muc==='do'?xet(c.tin_nhan).loai:[]),r.loaiNguy].filter(Boolean))],the=k=>`${THE[k].hoi}\n${THE[k].lam}\n${THE[k].so.map(x=>x.join(' ')).join('\n')}`;
+    const tren=r.muc!=='do'?'':dungKhuyen(L)?L.map(the).join('\n'):xet(c.tin_nhan).muc==='do'?the('cap-cuu'):'Nếu đang nặng lên thì gọi 115 ngay, đừng đợi.';
+    m[5]=r.muc==='do'&&dungKhuyen(L)?tren:[tren,...r.loi,b?`Hẹn việc này? ${b.viec} Xem lại ngày ${b.han.split('-').reverse().map(Number).join('/')}.`:''].filter(Boolean).join('\n\n');
     return m;});V('man.json',man);V('kiem-ii.json',kiem);for(const k of [1,2,3,4,5])console.log('nhánh',k,'số chữ TB',Math.round(man.reduce((n,m)=>n+m[k].split(/\s+/).length,0)/man.length));console.log(JSON.stringify(kiem));}

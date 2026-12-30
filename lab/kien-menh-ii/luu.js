@@ -43,4 +43,6 @@ export function docChu(chu){
   catch(e){throw e.ma==='so'?e:Error('Cuốn sổ này có chỗ đọc không được, nên tôi chưa mở. Cuốn bạn đang dùng còn nguyên.');}
 }
 export const nhap={doc:(k=kho())=>{try{return k.getItem(N)??'';}catch{return '';}},ghi:(t,k=kho())=>{try{t?k.setItem(N,t):k.removeItem(N);}catch{}}};
+// Lượt AI chưa xử lý xong thì tải lại trang vẫn còn.
+export const nhoGoi={doc:(k=kho())=>{try{return JSON.parse(k.getItem(N+'.goi'))??null;}catch{return null;}},ghi:(g,k=kho())=>{try{g?k.setItem(N+'.goi',JSON.stringify(g)):k.removeItem(N+'.goi');}catch{}}};
 export function xoaHet(k=kho()){try{for(let i=k.length-1;i>=0;i--){const x=k.key(i);if(x?.startsWith(KHOA))k.removeItem(x);}}catch{}}
