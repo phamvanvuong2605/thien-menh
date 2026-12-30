@@ -68,3 +68,4 @@ Trượt cổng nào ghi trượt cổng đó. AI đóng vai và AI chấm chỉ
 ## 6. Nhật ký thay đổi cổng
 
 - 29/12/2026: khóa lần đầu, trước khi viết lời dặn AI và trước mọi lần thử của Giai đoạn II.
+- 30/12/2026: cổng không đổi. Vòng 1 (T1–T10) trượt K1 và K3. Viết lại lời dặn, khóa ở `777b9c7`, rồi mới mở mười ca mới T11–T20 do người khác viết. Kết quả vòng 1 giữ nguyên; vòng 2 báo riêng, không gộp để kéo điểm vòng 1 lên.

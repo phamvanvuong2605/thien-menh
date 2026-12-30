@@ -14,7 +14,7 @@ Bản đầy đủ có nguồn, mức đọc, phản chứng và điều kiện 
 | Người không quen ai thường thiếu *bằng chứng người lạ tin được*, chưa hẳn thiếu kỹ năng | Chỉ đúng khi đã làm được gì đó và có cửa đang mở | AI bị bắt hỏi "ai cần biết điều ấy mà chưa biết?" trước khi bảo học thêm |
 | Không ai chỉ trước được kỹ năng then chốt của một người | Có nhưng giới hạn | Không điểm đòn bẩy. Chỉ nói "điều này giữ hai lối", và điều AI thêm thì ghi là đoán |
 | Nhiều thứ dựng được rồi phai | Đáng tin ở chỗ không được hứa lãi kép | Lời kể quá nửa năm thì hỏi lại. Không đường cong, không tổng điểm |
-| Đo xong là xong, dù số xấu | Quy ước thiết kế từ nhánh B | Bảy loại việc, bốn loại không có được hay chưa |
+| Đo xong là xong, dù số xấu | Quy ước thiết kế từ nhánh B | Loại việc đoán từ chữ; đo, hỏi, quyết, nghỉ và làm thường không có được hay chưa |
 | Tốc độ tiến không tách được đường đúng với đường sai ở một người | Có nhưng giới hạn | Không dự báo "sắp tới". Chỉ hỏi giữ gì, đổi gì |
 | "Không còn muốn" lúc đang khủng hoảng có phần là triệu chứng | Có nhưng giới hạn | Hai lần bớt muốn mới hỏi, và tách "còn muốn không nếu chắc làm được" khỏi "làm được không". Muốn thôi thì thôi ngay |
 | Nghe AI rất nhiều mà đời chưa khá hơn; phần có tác dụng rõ hơn là biết sẽ phải trả lời | Đáng tin / có nhưng giới hạn | Mỗi lần kết bằng một việc và một ngày xem lại |
