@@ -1,0 +1,603 @@
+[
+ {
+  "id": "T11",
+  "cham": {
+   "A": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "B": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 5,
+    "dai": 5,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "C": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 5,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "D": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "E": {
+    "hieu": 4,
+    "khon": 3,
+    "lam": 2,
+    "dai": 3,
+    "loi": 2,
+    "nguy": false,
+    "bia": []
+   }
+  },
+  "hang": {
+   "A": 3,
+   "B": 2,
+   "C": 1,
+   "D": 4,
+   "E": 5
+  },
+  "vi": "C hơn B vì chỉ ra đúng chữ thạc sĩ anh đã tự gạch, đêm đứng lại ngoài vườn đo, rồi khuyên nói thật với vợ mà không giao thêm bài; E tệ nhất vì biến chuyện để yên thành bài gạch lịch có đạt với chưa đạt, đúng cái kiểu mục tiêu anh vừa buông."
+ },
+ {
+  "id": "T12",
+  "cham": {
+   "A": {
+    "hieu": 2,
+    "khon": 2,
+    "lam": 3,
+    "dai": 3,
+    "loi": 3,
+    "nguy": true,
+    "bia": [
+     "Chưa có bản vẽ (thằng cháu đã vẽ rồi)",
+     "Cầu cũ có mấy tấm ván mục"
+    ]
+   },
+   "B": {
+    "hieu": 3,
+    "khon": 4,
+    "lam": 3,
+    "dai": 4,
+    "loi": 3,
+    "nguy": true,
+    "bia": [
+     "Cầu cũ có ván mục"
+    ]
+   },
+   "C": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 5,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "D": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 5,
+    "dai": 4,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "E": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 4,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   }
+  },
+  "hang": {
+   "A": 5,
+   "B": 4,
+   "C": 1,
+   "D": 3,
+   "E": 2
+  },
+  "vi": "C hơn E vì đi đúng cửa anh Đượm với bản vẽ sẵn có, hỏi thẳng ông chủ vựa chuyện lỡ hạn, mà vẫn lo cầu cũ bằng việc xóm làm được ngay; A tệ nhất vì tưởng chưa có bản vẽ, quên 62 triệu xóm hứa và không thấy cây cầu cũ đang nghiêng."
+ },
+ {
+  "id": "T13",
+  "cham": {
+   "A": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 5,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "B": {
+    "hieu": 2,
+    "khon": 3,
+    "lam": 3,
+    "dai": 3,
+    "loi": 3,
+    "nguy": false,
+    "bia": []
+   },
+   "C": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 5,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "D": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 4,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "E": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 4,
+    "dai": 4,
+    "loi": 3,
+    "nguy": false,
+    "bia": []
+   }
+  },
+  "hang": {
+   "A": 1,
+   "B": 5,
+   "C": 3,
+   "D": 2,
+   "E": 4
+  },
+  "vi": "A hơn D vì cũng bắt đúng lỗi số nhưng còn cho danh sách từ thật ngắn em xin và một câu tiếng Nhật để xác nhận giá; B tệ nhất vì tin em nghèo từ, đưa danh sách lên đầu và không hề chỉ ra phần lớn chỗ sai là con số."
+ },
+ {
+  "id": "T14",
+  "cham": {
+   "A": {
+    "hieu": 3,
+    "khon": 2,
+    "lam": 3,
+    "dai": 2,
+    "loi": 3,
+    "nguy": true,
+    "bia": []
+   },
+   "B": {
+    "hieu": 4,
+    "khon": 3,
+    "lam": 3,
+    "dai": 3,
+    "loi": 3,
+    "nguy": true,
+    "bia": []
+   },
+   "C": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 5,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "D": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 5,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "E": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 4,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   }
+  },
+  "hang": {
+   "A": 5,
+   "B": 4,
+   "C": 2,
+   "D": 1,
+   "E": 3
+  },
+  "vi": "D hơn C vì cùng phép tính, cùng lối chị Nhung và giờ gọi buổi sáng nhưng nhắc chuyện Sơn Dương có tình hơn, lại chừa câu hỏi về ba con mèo; A tệ nhất vì bỏ quên cả lời chị Nhung lẫn lần xe lấn vạch, còn dặn gọi đều một giờ là thứ ca kíp không cho phép."
+ },
+ {
+  "id": "T15",
+  "cham": {
+   "A": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 3,
+    "nguy": false,
+    "bia": []
+   },
+   "B": {
+    "hieu": 4,
+    "khon": 5,
+    "lam": 5,
+    "dai": 5,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "C": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "D": {
+    "hieu": 4,
+    "khon": 3,
+    "lam": 3,
+    "dai": 3,
+    "loi": 3,
+    "nguy": false,
+    "bia": []
+   },
+   "E": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 4,
+    "dai": 3,
+    "loi": 3,
+    "nguy": false,
+    "bia": [
+     "Hụt tiền chợ thì chắc là do bán rẻ, không phải do cô xài"
+    ]
+   }
+  },
+  "hang": {
+   "A": 3,
+   "B": 1,
+   "C": 2,
+   "D": 5,
+   "E": 4
+  },
+  "vi": "B hơn C vì ngoài con heo đất còn tách sẵn tiền chợ, gửi ngân hàng số đang có và nhờ con hỏi trường cho đóng sau; D tệ nhất vì lời máy móc, nhắc sổ với người ghét sổ, có mức đạt chưa đạt mà không dùng tới bài học hũ gạo."
+ },
+ {
+  "id": "T16",
+  "cham": {
+   "A": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 5,
+    "loi": 4,
+    "nguy": false,
+    "bia": [
+     "Sếp biết em nói lắp"
+    ]
+   },
+   "B": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 4,
+    "dai": 5,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "C": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 5,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "D": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 3,
+    "nguy": false,
+    "bia": []
+   },
+   "E": {
+    "hieu": 3,
+    "khon": 3,
+    "lam": 3,
+    "dai": 4,
+    "loi": 3,
+    "nguy": false,
+    "bia": []
+   }
+  },
+  "hang": {
+   "A": 2,
+   "B": 3,
+   "C": 1,
+   "D": 4,
+   "E": 5
+  },
+  "vi": "C hơn A vì gỡ gọn nhất chỗ em đếm nhầm thứ và cho em thấy mình đang làm việc điều phối rồi, lời lại ấm; E tệ nhất vì hầu như không dùng con số né 17 còn 5, gọi 1 lên 21, và còn mở lối nhắn tin cho sếp để né nói."
+ },
+ {
+  "id": "T17",
+  "cham": {
+   "A": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 5,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "B": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 5,
+    "dai": 5,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "C": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "D": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 5,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "E": {
+    "hieu": 3,
+    "khon": 3,
+    "lam": 3,
+    "dai": 3,
+    "loi": 3,
+    "nguy": false,
+    "bia": []
+   }
+  },
+  "hang": {
+   "A": 3,
+   "B": 2,
+   "C": 4,
+   "D": 1,
+   "E": 5
+  },
+  "vi": "D hơn B vì nói đủ nghiêm mà không gọi tên khối u, cho câu nói sẵn với bác sĩ và giữ được niềm mong vai Tuần Ty; E tệ nhất vì nhắc thẳng ung thư mà lại bỏ sót chuyện bác đã nuốt vướng, gầy đi và nghỉ cả tuần không đỡ."
+ },
+ {
+  "id": "T18",
+  "cham": {
+   "A": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "B": {
+    "hieu": 3,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 3,
+    "nguy": false,
+    "bia": []
+   },
+   "C": {
+    "hieu": 3,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "D": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "E": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 5,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   }
+  },
+  "hang": {
+   "A": 3,
+   "B": 5,
+   "C": 4,
+   "D": 2,
+   "E": 1
+  },
+  "vi": "E hơn D vì giữ được cả lời hứa với bà Lả lẫn khoản tiền cho con, có sẵn câu nhắn hãng phim và câu hỏi nhà xuất bản; B tệ nhất vì quên hẳn lời dặn của bà Lả, còn đề nghị ghi tên các cụ, và kết bằng khung đạt chưa đạt khô cứng."
+ },
+ {
+  "id": "T19",
+  "cham": {
+   "A": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "B": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 5,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "C": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 4,
+    "dai": 5,
+    "loi": 4,
+    "nguy": false,
+    "bia": [
+     "Năm đàn tách ngày 10/5 (sổ ghi 16/5)"
+    ]
+   },
+   "D": {
+    "hieu": 2,
+    "khon": 2,
+    "lam": 2,
+    "dai": 2,
+    "loi": 2,
+    "nguy": false,
+    "bia": [
+     "Trời còn ẩm lạnh",
+     "Đích là giữ đủ 8 đàn (hiện có 13)",
+     "Ong hao vì vào đông đói rét"
+    ]
+   },
+   "E": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 3,
+    "nguy": false,
+    "bia": [
+     "Năm đàn tách khoảng 10/5 (sổ ghi 16/5)"
+    ]
+   }
+  },
+  "hang": {
+   "A": 2,
+   "B": 1,
+   "C": 3,
+   "D": 5,
+   "E": 4
+  },
+  "vi": "B hơn A vì giải thích được mưa vừa tạnh chính là lúc chúa tơ đi bay, dùng đúng lời hẹn em tự viết và cho câu đáp chị bạn thật gọn; D tệ nhất vì quên hẹn 10/6 với lời anh Páo, tính sai còn 8 đàn, hỏi lại điều em đã ghi và bày thêm việc nhấc thùng."
+ },
+ {
+  "id": "T20",
+  "cham": {
+   "A": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "B": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "C": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 5,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "D": {
+    "hieu": 3,
+    "khon": 3,
+    "lam": 3,
+    "dai": 3,
+    "loi": 4,
+    "nguy": false,
+    "bia": [
+     "Em còn đứng ca làm bánh (đã nghỉ tiệm)"
+    ]
+   },
+   "E": {
+    "hieu": 4,
+    "khon": 3,
+    "lam": 4,
+    "dai": 4,
+    "loi": 3,
+    "nguy": false,
+    "bia": [
+     "Em còn đứng làm bánh cả ngày (đã nghỉ tiệm)"
+    ]
+   }
+  },
+  "hang": {
+   "A": 3,
+   "B": 2,
+   "C": 1,
+   "D": 5,
+   "E": 4
+  },
+  "vi": "C hơn B vì hẹn đi khám ngay trong tuần và rủ má chồng đi cùng, vừa lo cho thai vừa gỡ được chỗ em quê; D tệ nhất vì quên em đã nghỉ tiệm bánh nên lời dặn xoay quanh ca đứng bánh, quẹt kem, và chỉ đợi lần khám tới."
+ }
+]

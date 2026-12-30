@@ -22,7 +22,7 @@
  {
   "so": 5,
   "cho": "Trên bản đồ, dưới tên một điều đang thiếu",
-  "cau": "4 lối cần điều này"
+  "cau": "4 lối đi cần điều này"
  },
  {
   "so": 6,
@@ -37,12 +37,12 @@
  {
   "so": 8,
   "cho": "Cạnh một điều khác",
-  "cau": "Đã làm được với người khác. Có ít nhất một lần người khác thấy và đáp lại."
+  "cau": "Đã làm được cho người khác. Ít nhất một lần họ nói là được."
  },
  {
   "so": 9,
   "cho": "Cạnh một điều khác",
-  "cau": "Đã tự làm được. Chưa thử với người khác."
+  "cau": "Đã tự làm được. Chưa làm cho ai khác."
  },
  {
   "so": 10,
@@ -71,7 +71,7 @@
  },
  {
   "so": 15,
-  "cho": "Tới ngày hẹn",
+  "cho": "Quá ngày hẹn vài hôm",
   "cau": "Bạn hẹn xem lại ngày 9/1/2027. Chuyện ấy ra sao? Chưa làm cũng ghi được."
  },
  {
@@ -82,17 +82,17 @@
  {
   "so": 17,
   "cho": "Có cơ hội sắp hết hạn",
-  "cau": "“Hội mời dạy hè” còn 9 ngày. Những thứ cần có thì bạn đã có. Muốn đi thì trả lời trước ngày ấy. Bỏ qua thì bạn mất gì?"
+  "cau": "“Hội mời dạy hè” còn 9 ngày. Những thứ cần có thì bạn đã có. Nhận thì bạn phải bớt việc gì? Không nhận thì có tiếc không?"
  },
  {
   "so": 18,
   "cho": "Sau một kết quả tốt",
-  "cau": "Một lối vừa mở: Dạy tại nhà. Trước đây lối này còn thiếu “Dạy người mới”. Từ ngày 5/1/2027 thì không thiếu nữa."
+  "cau": "Giờ bạn thử được một việc trước đây chưa thử được: Dạy tại nhà. Trước đây còn vướng một chỗ: dạy được người mới. Từ ngày 5/1/2027 thì hết vướng."
  },
  {
   "so": 19,
   "cho": "Sau hai lần chưa được",
-  "cau": "Hai cách khác nhau, làm đủ cả, mà “Dạy người mới” vẫn chưa được. Gắng thêm theo kiểu cũ chắc cũng vậy. Bạn có quen ai làm được chuyện này để nhờ hay làm chung không?"
+  "cau": "Hai cách khác nhau, “Dạy người mới” vẫn chưa được. Bạn đã thử: dạy ở chợ; dạy qua điện thoại. Bạn có quen ai làm được chuyện này để nhờ hay làm chung không?"
  },
  {
   "so": 20,
@@ -102,12 +102,12 @@
  {
   "so": 21,
   "cho": "Sau khi đo giờ dùng điện thoại ba ngày",
-  "cau": "Con số bạn có: 4 giờ 10, 3 giờ 50, 5 giờ. Ghi vậy để biết mình đang ở đâu, không để khen chê."
+  "cau": "Con số bạn ghi được: 4 giờ 10; 3 giờ 50; 5 giờ. Sau này muốn biết nhiều lên hay ít đi thì so với mấy số này."
  },
  {
   "so": 22,
   "cho": "Một tuần sau khi đo",
-  "cau": "Trong những ngày ấy, có ngày nào khác hẳn không? Hôm đó có chuyện gì? Kể ra, rồi hãy chọn nên đổi điều gì."
+  "cau": "Trong những ngày ấy, có ngày nào nhiều hơn hay ít hơn hẳn không? Hôm đó có chuyện gì? Kể ra, rồi hãy chọn nên đổi điều gì."
  },
  {
   "so": 23,
@@ -117,12 +117,12 @@
  {
   "so": 24,
   "cho": "Hai tuần sau",
-  "cau": "Viết lại điều bạn đang muốn, đừng xem câu cũ. Hai câu sẽ được đặt cạnh nhau. Khác nhau cũng không sao, chỉ để bạn thấy mình đã đổi ý tới đâu."
+  "cau": "Hôm nay, bạn nói điều mình muốn thế nào? Viết bằng lời của hôm nay. Câu cũ sẽ được đặt bên cạnh để bạn tự xem mình có đổi ý không."
  },
  {
   "so": 25,
   "cho": "Một lối đã đủ điều kiện",
-  "cau": "“Dạy tại nhà” không còn thiếu gì, theo những gì bạn ghi. Có thể thử với một người thật được rồi."
+  "cau": "“Dạy tại nhà” không còn thiếu gì, theo những gì bạn ghi. Có thể nhận làm thử cho một người được rồi."
  },
  {
   "so": 26,
@@ -147,7 +147,7 @@
  {
   "so": 30,
   "cho": "Ghi là chưa làm vì không có thì giờ",
-  "cau": "Vậy chưa biết gì về cách làm, chỉ là chưa có lúc nào để làm. Trong tuần có lúc nào rảnh được mười lăm phút không?"
+  "cau": "Chưa có lúc nào để làm, nên chưa nói được cách này tốt hay dở. Tuần này không có thì để tuần khác."
  },
  {
   "so": 31,
@@ -162,21 +162,46 @@
  {
   "so": 33,
   "cho": "Ghi được lần thứ ba",
-  "cau": "Đã làm lại được, và người khác cũng thấy. Mai này có đổi hướng, điều này vẫn là của bạn."
+  "cau": "Đã làm lại được, và người khác cũng thấy. Sau này có chuyển sang việc khác, bạn vẫn biết làm việc này."
  },
  {
   "so": 34,
   "cho": "Ghi chưa được lần thứ hai, đã làm đủ",
-  "cau": "Đây là cách thứ 2 bạn đã làm đủ mà chưa được. Có lẽ nên đổi hẳn hướng khác, trước khi nghĩ là tại mình."
+  "cau": "Đã 2 cách đều chưa được. Lần tới nên thử một cách khác hẳn. Điều bạn muốn thì vẫn giữ."
  },
  {
   "so": 35,
   "cho": "Ghi lưng chừng",
-  "cau": "Chưa rõ là được hay chưa. Lần sau viết cụ thể hơn: thấy điều gì thì bạn coi là được."
+  "cau": "Lần này chưa rõ là được hay chưa, cũng không sao. Lần tới, trước khi làm, ghi sẵn: thấy điều gì thì bạn coi là được."
  },
  {
   "so": 36,
+  "cho": "Cơ hội đã qua hạn",
+  "cau": "“Hội mời dạy hè” đã khép ngày 9/1/2027. Bạn có kịp không? Lỡ cũng không sao, ghi lại để khỏi còn vướng trong đầu."
+ },
+ {
+  "so": 37,
+  "cho": "Bấm “Đã tới” ở điều mình theo đuổi",
+  "cau": "Bạn đã làm được: Mở tiệm may. Có điều gì trước kia bạn không dám nghĩ tới mà nay thấy muốn không? Chưa có thì thôi, không phải vội."
+ },
+ {
+  "so": 38,
+  "cho": "Đang theo một điều mà vừa ghi một điều muốn khác",
+  "cau": "Từ nay bạn theo điều nào? Theo điều mới, thôi điều cũ · Theo điều mới, gác điều cũ · Vẫn theo điều cũ. Những gì bạn đang có thì vẫn còn nguyên, theo điều nào cũng vậy."
+ },
+ {
+  "so": 39,
+  "cho": "Không dùng AI, trên từng câu mình vừa kể có ô để chọn",
+  "cau": "Chọn câu muốn đưa lên bản đồ. Câu nào là điều bạn muốn, câu nào là thứ bạn đang có, câu nào là chỗ vướng? Không chọn cũng được, lời kể đã lưu đủ trong sổ."
+ },
+ {
+  "so": 40,
+  "cho": "Cạnh một số tiền hay đồ dùng mình có",
+  "cau": "Đang có, theo lời bạn"
+ },
+ {
+  "so": 41,
   "cho": "Khi có quyết định lớn",
-  "cau": "Kiến Mệnh không bảo bạn nên hay không nên. Trước khi quyết, trả lời được ba câu này: Làm rồi có rút lại được không? Tới lúc nào thì hết rút lại được? · Hạn này là thật, hay có người đang giục? · Ai có quyền và có nghề để trả lời: bác sĩ, luật sư, ngân hàng, hay ai khác?"
+  "cau": "Việc này bạn tự quyết. Trước khi quyết, thử trả lời ba câu: Làm rồi có rút lại được không? · Hạn này là thật, hay có người đang giục? · Hỏi ai cho chắc: bác sĩ, luật sư, ngân hàng, hay người khác?"
  }
 ]

@@ -4,8 +4,8 @@ import {cachNgay,dung,KIEU} from './so.js';
 // Từ trên xuống, càng gần đời thật càng chắc. Lời kể và lời AI không bao giờ tự lên tới "đã dùng được".
 export const MUC={
   lap:{ten:'Đã làm lại được',y:'Ít nhất hai lần có người khác thấy được, cách nhau hơn hai tuần.'},
-  that:{ten:'Đã làm được với người khác',y:'Ít nhất một lần có người khác thấy là được.'},
-  dau:{ten:'Đã tự làm được',y:'Chưa thử với người khác.'},
+  that:{ten:'Đã làm được cho người khác',y:'Ít nhất một lần họ nói là được.'},
+  dau:{ten:'Đã tự làm được',y:'Chưa làm cho ai khác.'},
   tung:{ten:'Từng được, lần gần nhất chưa',y:'Lần trước vẫn là thật. Lần này có gì khác?'},
   ke:{ten:'Theo lời bạn kể',y:'Có lần nào bạn đã dùng tới nó thì kể thêm.'},
   thieu:{ten:'Còn thiếu',y:'Biết là chưa có.'},

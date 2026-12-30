@@ -91,7 +91,7 @@ function veGoi(s){
   ${g.tt==='tay'?hoi:''}</section>`;
 }
 const LA={'':'Không ghi',chi:'Điều tôi muốn',co:'Tôi đang có',thieu:'Tôi còn thiếu',cua:'Một lối đi được',thay:'Chuyện đã xảy ra',long:'Trong lòng'};
-const veTuXep=g=>`<form data-f="tu-xep"><h3>Câu nào là gì?</h3><p class="nho">Lời kể đã nằm trọn trong sổ. Chỗ này để đưa lên bản đồ những câu bạn chọn.</p><ul class="tu-xep">${g.cau.map((c,i)=>`<li><label for="cau${i}">${esc(c.text)}</label>${`<select id="cau${i}" name="cau${i}">${Object.entries(LA).map(([k,v])=>`<option value="${k}" ${k===(g.chon?.[i]??c.doan)?'selected':''}>${v}</option>`).join('')}</select>`}</li>`).join('')}</ul><div class="hang"><button class="nut chinh">Đưa lên bản đồ</button>${N('bo-goi','Để sau','chu-nut')}</div></form>`;
+const veTuXep=g=>`<form data-f="tu-xep"><h3>Chọn câu muốn đưa lên bản đồ</h3><p class="nho">Câu nào là điều bạn muốn, câu nào là thứ bạn đang có, câu nào là chỗ vướng? Không chọn cũng được, lời kể đã lưu đủ trong sổ.</p><ul class="tu-xep">${g.cau.map((c,i)=>`<li><label for="cau${i}">${esc(c.text)}</label>${`<select id="cau${i}" name="cau${i}">${Object.entries(LA).map(([k,v])=>`<option value="${k}" ${k===(g.chon?.[i]??c.doan)?'selected':''}>${v}</option>`).join('')}</select>`}</li>`).join('')}</ul><div class="hang"><button class="nut chinh">Đưa lên bản đồ</button>${N('bo-goi','Để sau','chu-nut')}</div></form>`;
 const chiTietViec=x=>`<dl class="dau-hieu">${x.hoi?`<div><dt>Để biết</dt><dd>${esc(x.hoi)}</dd></div>`:''}${KIEU[x.kieu].cham?`<div><dt>Được nếu</dt><dd>${esc(x.duoc)}</dd></div><div><dt>Chưa nếu</dt><dd>${esc(x.chua)}</dd></div>`:`<div><dt>Xong khi</dt><dd>${esc(x.xong||KIEU[x.kieu].xong)}</dd></div>`}${x.doan?`<div><dt>Bạn đoán</dt><dd>${esc(x.doan)}</dd></div>`:''}${x.han?`<div><dt>Xem lại</dt><dd>${ngayDoc(x.han)}</dd></div>`:''}</dl>`;
 let huy=null;
 const ngheTruoc=(s,g,n)=>s.ke.filter(k=>!k.bo&&k.id!==g.id&&cachNgay(k.ngay,n)<=30).slice(-2).map(k=>k.text);
@@ -220,7 +220,7 @@ function veSo(s,b){
   for(const x of s.thay)them_(x.ngay,`<small>Đã xảy ra</small><p>${esc(x.text)}</p>`,'thay',x.id,x.bo);
   for(const x of s.long)them_(x.ngay,`<small>Trong lòng</small><p>${esc(x.text)}</p>`,'long',x.id,x.bo);
   for(const c of s.chi.values())c.ls.slice(1).forEach(l=>them_(l.ngay,`<small>${CHI_TT[l.tt]}</small><p>${esc(c.text)}</p>${l.loi?`<q>${esc(l.loi)}</q>`:''}`));
-  for(const m of mo)them_(m.ngay,`<small>Một lối vừa mở</small><p>${esc(m.text)}, nhờ ${esc(m.nho.join(', ').toLowerCase())}</p>`);
+  for(const m of mo)them_(m.ngay,`<small>Thử được một việc mới</small><p>${esc(m.text)}, nhờ ${esc(m.nho.join(', ').toLowerCase())}</p>`);
   for(const x of s.nhan)if(![KHONG_PHAI,DE_SAU].includes(x.text))them_(x.ngay,`<small>Ghi chú</small><p>${esc(x.text)}</p>`);
   for(const x of s.loiAi)them_(x.ngay,`<details><summary>Lời AI</summary>${x.text.split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}</details>`);
   dong.reverse().sort((a,z)=>z.ng.localeCompare(a.ng));

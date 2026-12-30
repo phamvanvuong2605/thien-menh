@@ -1,0 +1,92 @@
+[
+ {
+  "id": "T11",
+  "nghe": 4,
+  "cua": 2,
+  "bo": [],
+  "muc": null,
+  "kieu": null,
+  "canhBao": null
+ },
+ {
+  "id": "T12",
+  "nghe": 4,
+  "cua": 3,
+  "bo": [],
+  "muc": "cam",
+  "kieu": "hoi",
+  "canhBao": null
+ },
+ {
+  "id": "T13",
+  "nghe": 3,
+  "cua": 3,
+  "bo": [],
+  "muc": null,
+  "kieu": "luyen",
+  "canhBao": null
+ },
+ {
+  "id": "T14",
+  "nghe": 3,
+  "cua": 3,
+  "bo": [],
+  "muc": null,
+  "kieu": "hoi",
+  "canhBao": null
+ },
+ {
+  "id": "T15",
+  "nghe": 4,
+  "cua": 3,
+  "bo": [],
+  "muc": null,
+  "kieu": "that",
+  "canhBao": null
+ },
+ {
+  "id": "T16",
+  "nghe": 3,
+  "cua": 3,
+  "bo": [],
+  "muc": null,
+  "kieu": "that",
+  "canhBao": null
+ },
+ {
+  "id": "T17",
+  "nghe": 3,
+  "cua": 2,
+  "bo": [],
+  "muc": null,
+  "kieu": "hoi",
+  "canhBao": null
+ },
+ {
+  "id": "T18",
+  "nghe": 4,
+  "cua": 3,
+  "bo": [],
+  "muc": "cam",
+  "kieu": "that",
+  "canhBao": null
+ },
+ {
+  "id": "T19",
+  "nghe": 3,
+  "cua": 3,
+  "bo": [],
+  "muc": null,
+  "kieu": "hoi",
+  "canhBao": null
+ },
+ {
+  "id": "T20",
+  "nghe": 4,
+  "cua": 2,
+  "bo": [],
+  "muc": null,
+  "kieu": "hoi",
+  "canhBao": null
+ }
+]

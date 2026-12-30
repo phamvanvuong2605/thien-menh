@@ -14,7 +14,7 @@
  {
   "so": 3,
   "cho": "Đã làm đủ hai cách mà điều cần vẫn chưa được",
-  "A": "Hai cách khác nhau, làm đủ cả, mà vẫn chưa được. Gắng thêm chắc không phải câu trả lời. Có ai đang có sẵn điều này để bạn đi cùng?",
+  "A": "Hai cách khác nhau, vẫn chưa được. Bạn có quen ai làm được chuyện này để nhờ hay làm chung không?",
   "B": "Tầng nào đang bị nghi? Cách làm."
  },
  {
@@ -27,12 +27,12 @@
   "so": 5,
   "cho": "Nói về một điều đã đủ để thử",
   "A": "Nền: đủ là dừng, đừng mài thêm.",
-  "B": "Không còn thiếu gì, theo những gì bạn ghi. Có thể thử với một người thật được rồi."
+  "B": "Không còn thiếu gì, theo những gì bạn ghi. Có thể nhận làm thử cho một người được rồi."
  },
  {
   "so": 6,
   "cho": "Vừa đo xong giờ dùng điện thoại ba ngày",
-  "A": "Con số bạn có: 4 giờ 10, 3 giờ 50, 5 giờ. Ghi vậy để biết mình đang ở đâu, không để khen chê.",
+  "A": "Con số bạn ghi được: 4 giờ 10; 3 giờ 50; 5 giờ. Sau này muốn biết nhiều lên hay ít đi thì so với mấy số này.",
   "B": "Đã làm đủ mà không qua, nên cách này bị nghi."
  },
  {

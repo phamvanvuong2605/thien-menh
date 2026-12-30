@@ -1,0 +1,1059 @@
+{
+ "man": [
+  {
+   "so": 1,
+   "a": {
+    "hieu": "Hỏi hôm nay mình muốn cái gì mà chưa có. Chắc hỏi chuyện trong ngày nay",
+    "ngay": false,
+    "dung": false,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Hỏi mình đang mong cái gì mà giờ chưa được",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Hỏi mình muốn gì mà hiện giờ chưa đạt được",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": "\"với tới\" hơi văn vẻ, nhưng chịu được"
+   }
+  },
+  {
+   "so": 2,
+   "a": {
+    "hieu": "Cứ kể chuyện mình ra, có gì, kẹt chỗ nào. Không biết muốn gì thì kể việc làm thấy vui",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Kể như nói với người quen, chưa biết muốn gì thì kể việc mình thích làm",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Kể tình hình, đang có gì, kẹt gì; chưa có mục tiêu thì kể một việc làm thấy vui",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 3,
+   "a": {
+    "hieu": "Đồ mình ghi nằm trong máy này. Bấm hỏi AI thì nó mới gửi đi",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Mình ghi gì chỉ có ở máy mình, bấm hỏi AI mới gửi ra ngoài",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Dữ liệu lưu ở máy, chỉ gửi đi khi bấm hỏi AI",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 4,
+   "a": {
+    "hieu": "Còn thiếu 3 cái gì đó, chắc 3 thứ phải có mới đi được",
+    "ngay": false,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Muốn làm đường này thì còn thiếu 3 thứ",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Hướng này còn thiếu 3 điều kiện",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 5,
+   "a": {
+    "hieu": "Có 4 con đường phải đi qua chỗ này",
+    "ngay": false,
+    "dung": false,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Có 4 cách làm đều cần tới thứ này",
+    "ngay": false,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "4 hướng cùng cần cái này, nên có nó thì lợi",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 6,
+   "a": {
+    "hieu": "Chỗ mình đang đứng, giống bản đồ chỉ đường trên điện thoại",
+    "ngay": false,
+    "dung": false,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Chỗ này là mình của bây giờ, chắc là những gì mình đang có",
+    "ngay": false,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Vị trí hiện tại của mình, tính theo những gì đang có",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 7,
+   "a": {
+    "hieu": "Cái này do mình kể. Có lần nào xài tới thì kể thêm",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Mình bảo mình có thì nó ghi thế, đã dùng lần nào thì kể thêm",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Mới là lời mình nói, có lần dùng thật thì kể thêm",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": "hơi giống bị đòi bằng chứng, nhẹ thôi"
+   }
+  },
+  {
+   "so": 8,
+   "a": {
+    "hieu": "Đã làm chung với người khác được rồi. Chỉ cần có người ngó thấy một lần là được",
+    "ngay": false,
+    "dung": false,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Phải có ít nhất một người nhìn thấy mình làm thì mới được tính",
+    "ngay": false,
+    "dung": false,
+    "kho_chiu": "như bị bắt phải có người làm chứng"
+   },
+   "c": {
+    "hieu": "Đã làm cho người khác, ít nhất một lần họ công nhận là ổn. Phải đọc hai lần vì \"thấy là được\" nghe như \"chỉ cần thấy là đủ\"",
+    "ngay": false,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 9,
+   "a": {
+    "hieu": "Tự làm một mình được rồi, chưa làm chung với ai",
+    "ngay": false,
+    "dung": false,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Mình tự làm được, chưa làm cho người khác lần nào",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Tự làm được, chưa thử làm cho hay làm với người khác",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 10,
+   "a": {
+    "hieu": "Máy nghe mình kể rồi ghi lại, cái nào sai thì bấm bỏ. Dấu tích là cái dấu gì thì phải dòm mới biết",
+    "ngay": false,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Xem nó ghi đúng chưa, sai thì bỏ tích, còn lại lưu vào sổ, sau sửa được",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Bỏ tích chỗ sai, còn lại được lưu, sửa sau cũng được",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 11,
+   "a": {
+    "hieu": "Lời này của máy, nó chỉ biết cái mình kể, có khi sai",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "AI nói, có thể sai vì chỉ biết những gì mình kể",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "AI trả lời dựa trên lời mình kể, có thể sai",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 12,
+   "a": {
+    "hieu": "Đường này máy bày, phải hỏi người trong nghề rồi hãy tin",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Cách này AI gợi ý, đi hỏi người làm nghề đã",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "AI gợi ý, kiểm lại với người trong nghề",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 13,
+   "a": {
+    "hieu": "Đang nghỉ, tới mùng 2 tháng 3 quay lại, từ giờ tới đó khỏi lo",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Nghỉ tới 2/3, trước hôm ấy không phải nhớ gì",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Đang tạm nghỉ, trước 2/3 không phải làm gì",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 14,
+   "a": {
+    "hieu": "Lâu quá 2 tháng không ghi, thôi khỏi ghi bù. Giờ chuyện tới đâu rồi",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "2 tháng rồi chưa ghi, không phải ghi lại chỗ bỏ trống, kể giờ có gì khác",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Lần ghi cuối cách đây 2 tháng, không cần bù, kể tình hình bây giờ",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 15,
+   "a": {
+    "hieu": "Hẹn ngày 9 tháng 1 coi lại, giờ hỏi chuyện đó sao rồi. Chưa làm cũng ghi",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Đến hẹn rồi, việc ấy thế nào, chưa làm cũng ghi vào được",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Quá hẹn xem lại, kết quả sao, chưa làm vẫn ghi",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 16,
+   "a": {
+    "hieu": "Hai lần mình nói hết ham rồi. Hỏi còn muốn mở tiệm nữa không, còn thì tính cách khác, hết thì thôi",
+    "ngay": false,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Hỏi mình nản vì mệt hay vì hết muốn mở tiệm thật. Đoạn \"nếu biết chắc sẽ làm được\" phải đọc lại",
+    "ngay": false,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Giả sử chắc chắn làm được thì còn muốn không; còn thì đổi cách, không thì dừng",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 17,
+   "a": {
+    "hieu": "Người ta mời dạy hè, còn 9 ngày. Mình đủ đồ rồi, nhận thì phải bớt việc nào, không nhận có tiếc không",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Lời mời còn hạn 9 ngày, mình đủ điều kiện, nghĩ xem nhận thì bỏ bớt việc gì",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Còn 9 ngày để nhận lời, cân cái phải bớt với cái tiếc",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 18,
+   "a": {
+    "hieu": "Mới có chỗ mở lớp dạy tại nhà. Hồi trước thiếu người mới để dạy, từ mùng 5 thì đủ",
+    "ngay": false,
+    "dung": false,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Giờ có thể dạy ở nhà được rồi, vì từ 5/1 mình đã biết dạy người mới",
+    "ngay": false,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Hướng dạy tại nhà đủ điều kiện từ 5/1 vì mình đã dạy được người mới",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": "câu cuối dài dòng, giống máy báo"
+   }
+  },
+  {
+   "so": 19,
+   "a": {
+    "hieu": "Dạy ở chợ với dạy qua điện thoại đều chưa được, có quen ai làm được thì nhờ",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Thử hai cách chưa xong, hỏi có ai quen để nhờ hay làm cùng",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Hai cách đều hỏng, hỏi có ai để nhờ hoặc làm chung không",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 20,
+   "a": {
+    "hieu": "Lần trước mắc chuyện nhà nên không tính. Chuyện đó yên chưa, chưa thì việc này từ từ",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Lần trước nhà có việc, không tính lần ấy, chưa yên thì cứ gác lại",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Lần đó bị chuyện khác cắt ngang nên bỏ qua, chưa xong thì cứ để đó",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 21,
+   "a": {
+    "hieu": "Mấy con số giờ đó là của mình. Để so, mà so với ai thì không rõ, chắc so với người ta",
+    "ngay": false,
+    "dung": false,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Ba ngày mình xem điện thoại từng ấy giờ. Để so, chắc so với người khác hay với mức nên dùng",
+    "ngay": false,
+    "dung": false,
+    "kho_chiu": "nhìn 5 giờ đã thấy ngượng, lại bảo đem so"
+   },
+   "c": {
+    "hieu": "Số giờ ba ngày của mình, làm mốc để sau này so lại",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 22,
+   "a": {
+    "hieu": "Mấy ngày đó có bữa nào xài nhiều hay ít hẳn không, bữa đó có chuyện gì",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Hỏi ngày nào dùng khác hẳn, vì sao, kể xong mới tính đổi cái gì",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Tìm ngày khác thường và lý do rồi mới chọn chỗ đổi",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": "coi như chắc chắn mình phải đổi, hơi áp đặt"
+   }
+  },
+  {
+   "so": 23,
+   "a": {
+    "hieu": "Không cần biết muốn gì. Có việc gì mình làm hoài không ai biểu, hay người ta hay nhờ, kể lần gần đây",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Kể việc mình tự thích làm lâu nay hoặc việc người ta hay nhờ mình",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Kể một việc tự làm lâu hoặc hay được nhờ, lần gần nhất",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 24,
+   "a": {
+    "hieu": "Bữa nay nói lại điều mình muốn. Câu cũ để kế bên coi có đổi ý không",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Viết lại điều mình muốn, rồi so với câu lần trước",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Viết lại mong muốn theo ý bây giờ để so với câu cũ",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": "\"lời của hôm nay\" hơi điệu"
+   }
+  },
+  {
+   "so": 25,
+   "a": {
+    "hieu": "Dạy tại nhà đủ hết rồi. Thử với người thật, chắc là người thật thà, đừng gặp người gạt",
+    "ngay": false,
+    "dung": false,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Đủ rồi, thử nhận dạy một người xem sao. \"Người thật\" nghe lạ, chẳng lẽ trước là người giả",
+    "ngay": false,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Theo những gì mình ghi thì đủ điều kiện, có thể dạy thử một người",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 26,
+   "a": {
+    "hieu": "Có chỗ dạy thì 3 đường kia dễ đi. Mình có chỗ nào chưa, có ai cho mượn không",
+    "ngay": false,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Có chỗ dạy thì 3 cách đều dễ hơn, đã có chưa, hỏi mượn được ai",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Chỗ dạy giúp được 3 hướng; đã có phần nào chưa, mượn ai được",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 27,
+   "a": {
+    "hieu": "Chưa thấy đường nào hết. Có biết ai làm được chuyện mình muốn thì kể tên",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Chưa có cách nào, có quen ai làm được rồi thì ghi tên vào",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Chưa có hướng nào, kể tên một người đã làm được điều mình muốn",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 28,
+   "a": {
+    "hieu": "Giờ khỏi làm gì thêm, có chuyện thì kể, không thì thôi",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Không có gì phải làm, có chuyện mới thì vào ghi",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Hiện không cần làm gì, không có chuyện thì khỏi mở",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 29,
+   "a": {
+    "hieu": "Việc lớn quá làm một lần không hết, lần tới làm khúc đầu thôi",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Việc to quá, lần sau chỉ hẹn làm một phần đầu",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Việc quá lớn, lần tới chỉ hẹn phần đầu",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 30,
+   "a": {
+    "hieu": "Chưa có giờ làm nên chưa biết cách này tốt hay dở. Tuần này bận thì tuần khác",
+    "ngay": false,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Bận chưa làm nên chưa biết hay hay dở, để tuần khác cũng được. \"hay hay dở\" đọc vấp",
+    "ngay": false,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Chưa làm nên chưa đánh giá được cách này, không kịp thì tuần sau",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 31,
+   "a": {
+    "hieu": "Mình làm được rồi, khi nào rảnh làm cho người khác coi hay xài thử",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Được rồi, lúc nào tiện thì cho người khác xem hoặc dùng thử",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Làm được rồi, tiện thì cho người khác xem hay dùng thử",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 32,
+   "a": {
+    "hieu": "Lần này người ta cũng khen được. Làm lại được nữa thì chắc ăn",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Người khác cũng thấy ổn, làm lại được lần nữa thì yên tâm hơn",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Có người công nhận, lặp lại được thì chắc hơn",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 33,
+   "a": {
+    "hieu": "Làm lại được, người ta cũng thấy. Sau này đổi hướng gì đó thì cái này vẫn của mình, chắc nói món đồ mình làm ra",
+    "ngay": false,
+    "dung": false,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Mình làm được chắc rồi, sau có làm việc khác thì cái nghề này vẫn là của mình",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Kỹ năng này đã vững, đổi hướng cũng không mất",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": "câu cuối hơi giống câu động viên in trên lịch"
+   }
+  },
+  {
+   "so": 34,
+   "a": {
+    "hieu": "Hai cách chưa được, lần tới thử cách khác hẳn, còn điều mình muốn thì giữ",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Hai cách không xong, đổi cách khác, không cần bỏ điều mình muốn",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Hai cách hỏng, đổi hẳn cách làm chứ không đổi mục tiêu",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 35,
+   "a": {
+    "hieu": "Chưa biết được hay chưa. Lần tới ghi trước một điều dễ thấy, mà điều gì thì không biết",
+    "ngay": false,
+    "dung": false,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Chưa rõ kết quả. Lần sau ghi trước một thứ để so, so với cái gì thì mình chịu",
+    "ngay": false,
+    "dung": false,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Kết quả chưa rõ; lần sau ghi trước dấu hiệu nào thì coi là được để đối chiếu",
+    "ngay": false,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 36,
+   "a": {
+    "hieu": "Lời mời dạy hè hết hạn rồi. Có kịp không, lỡ thì ghi lại cho nhẹ đầu",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Hết hạn từ 9/1, kịp hay lỡ thì ghi vào cho xong",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Đã hết hạn, kịp hay lỡ cũng ghi lại cho xong",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 37,
+   "a": {
+    "hieu": "Mình mở được tiệm rồi. Đứng ngoài tiệm ngó ra coi có thấy gì không, không thấy thì ở lại tiệm",
+    "ngay": false,
+    "dung": false,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Mở được tiệm rồi, giờ có dám mong gì lớn hơn không. Đoạn \"ở lại đây\" không rõ là ở đâu",
+    "ngay": false,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Đạt được rồi, hỏi giờ có muốn gì mà trước không dám nghĩ; chưa có thì thôi",
+    "ngay": false,
+    "dung": true,
+    "kho_chiu": "sáo, giọng diễn giả; vừa xong một việc đã hỏi việc tiếp"
+   }
+  },
+  {
+   "so": 38,
+   "a": {
+    "hieu": "Hỏi giờ theo cái mới hay cái cũ, có ba đường để chọn. Thôi với gác thì gần giống nhau",
+    "ngay": false,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Chọn theo điều mới (bỏ hẳn hoặc để dành điều cũ) hay giữ điều cũ, những gì đang có không mất",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Chọn một trong ba: bỏ cũ, tạm gác cũ, hoặc giữ cũ; những gì đang có không mất",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 39,
+   "a": {
+    "hieu": "Hỏi câu nào là câu gì, không hiểu hỏi chi. Chắc biểu chọn câu nào đúng",
+    "ngay": false,
+    "dung": false,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Hỏi từng câu mình kể nghĩa là gì. Lời kể đã lưu, chọn câu nào thì câu ấy hiện lên bản đồ",
+    "ngay": false,
+    "dung": false,
+    "kho_chiu": "như bài tập tiếng Việt, sợ chọn sai"
+   },
+   "c": {
+    "hieu": "Xếp loại từng câu để đưa lên bản đồ. Nhìn mấy ô chọn mới đoán ra, chứ tiêu đề thì tối nghĩa",
+    "ngay": false,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 40,
+   "a": {
+    "hieu": "Cái này mình đang có, do mình nói",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Mình đang có, theo như mình kể",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Đang có, theo lời mình khai",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": "\"theo lời bạn\" nghe hơi như không tin lắm"
+   }
+  },
+  {
+   "so": 41,
+   "a": {
+    "hieu": "Việc này mình tự tính. Coi làm rồi rút lại được không, có ai hối mình không, hỏi ai cho chắc",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Mình tự quyết, nhưng xem có rút lại được không, có bị giục không, nên hỏi ai",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Tự quyết, kiểm ba điều: rút lại được không, hạn thật hay bị ép, hỏi ai",
+    "ngay": true,
+    "dung": true,
+    "kho_chiu": ""
+   }
+  }
+ ],
+ "cap": [
+  {
+   "so": 1,
+   "a": [
+    "B",
+    "có chữ bạn, biết là theo ý mình"
+   ],
+   "b": [
+    "A",
+    "là câu hỏi, ngắn, biết ngay phải trả lời"
+   ],
+   "c": [
+    "A",
+    "B thiếu dấu hỏi, đọc như câu bỏ dở"
+   ]
+  },
+  {
+   "so": 2,
+   "a": [
+    "B",
+    "nhớ ra là cái mình viết hồi trước"
+   ],
+   "b": [
+    "B",
+    "hai dấu ấy là dấu nào, chịu"
+   ],
+   "c": [
+    "B",
+    "A bắt mình nhớ chữ riêng của trang"
+   ]
+  },
+  {
+   "so": 3,
+   "a": [
+    "A",
+    "đúng là nên nhờ người ta chỉ"
+   ],
+   "b": [
+    "A",
+    "B đọc không hiểu tầng nào"
+   ],
+   "c": [
+    "A",
+    "A cho việc để làm, B như biên bản"
+   ]
+  },
+  {
+   "so": 4,
+   "a": [
+    "A",
+    "nói thẳng, dễ hiểu"
+   ],
+   "b": [
+    "A",
+    "sương gì ở đây, A rõ hơn"
+   ],
+   "c": [
+    "A",
+    "B làm thơ không đúng chỗ"
+   ]
+  },
+  {
+   "so": 5,
+   "a": [
+    "B",
+    "biết là đủ rồi, làm thử được"
+   ],
+   "b": [
+    "B",
+    "A cụt lủn, không biết mài cái gì"
+   ],
+   "c": [
+    "B",
+    "A ra lệnh, giọng dạy đời; B nói rõ dựa vào đâu"
+   ]
+  },
+  {
+   "so": 6,
+   "a": [
+    "A",
+    "có số đàng hoàng"
+   ],
+   "b": [
+    "A",
+    "B như bảo mình làm hỏng"
+   ],
+   "c": [
+    "A",
+    "đo thì có gì mà qua với không qua, B sai chuyện"
+   ]
+  },
+  {
+   "so": 7,
+   "a": [
+    "B",
+    "biểu đi hỏi người trong nghề, hiểu được"
+   ],
+   "b": [
+    "B",
+    "A toàn chữ khó"
+   ],
+   "c": [
+    "B",
+    "nhận thẳng là đoán và chỉ cách kiểm"
+   ]
+  },
+  {
+   "so": 8,
+   "a": [
+    "B",
+    "hỏi mượn ai thì mình trả lời được"
+   ],
+   "b": [
+    "B",
+    "A tưởng hỏi xây nhà"
+   ],
+   "c": [
+    "B",
+    "A hỏi rồi tự trả lời; B mở ra được việc để làm"
+   ]
+  },
+  {
+   "so": 9,
+   "a": [
+    "B",
+    "dễ hiểu hơn, khỏi nghĩ là hỏi chuyện bữa nay"
+   ],
+   "b": [
+    "B",
+    "nói như người ta vẫn nói"
+   ],
+   "c": [
+    "A",
+    "B nghe như nhắc mình kém, lại chỉ hợp với việc phải làm; A rộng hơn"
+   ]
+  },
+  {
+   "so": 10,
+   "a": [
+    "A",
+    "biết phải kể cái gì"
+   ],
+   "b": [
+    "A",
+    "nghề với người quen cũng tính, thấy mình có vốn"
+   ],
+   "c": [
+    "A",
+    "0/6 như điểm không, B trông như trò chơi"
+   ]
+  }
+ ],
+ "cau_te_nhat": [
+  {
+   "so": 8,
+   "vi": "\"thấy là được\" đọc thành \"chỉ cần có người nhìn thấy là đủ\"; \"làm được với người khác\" đọc thành làm chung. Hai trong ba người hiểu sai.",
+   "nen_viet": "Đã làm cho người khác, và ít nhất một lần họ nói là được."
+  },
+  {
+   "so": 39,
+   "vi": "\"Câu nào là gì?\" không ai hiểu ngay đang hỏi gì; hai người hiểu sai, một người sợ như làm bài tập.",
+   "nen_viet": "Trong những câu bạn vừa kể, câu nào là điều bạn muốn, câu nào là thứ bạn đang có, câu nào là chỗ đang vướng? Chọn câu nào thì câu ấy lên bản đồ. Không chọn cũng được, lời kể đã lưu đủ trong sổ."
+  },
+  {
+   "so": 35,
+   "vi": "\"một điều dễ thấy để so\" không nói so cái gì với cái gì; hai người hiểu sai.",
+   "nen_viet": "Lần này chưa rõ là được hay chưa, cũng không sao. Lần tới, trước khi làm, ghi sẵn: thấy điều gì thì bạn coi là được. Ví dụ: người học tự làm lại được một mình."
+  },
+  {
+   "so": 37,
+   "vi": "Bác Sáu hiểu thành đứng ở tiệm ngó ra ngoài; em Phúc thấy sáo; \"ở lại đây\" không rõ là ở đâu.",
+   "nen_viet": "Bạn đã làm được: Mở tiệm may. Giờ có điều gì trước kia bạn không dám nghĩ tới mà nay thấy muốn không? Chưa có thì thôi, không phải vội."
+  },
+  {
+   "so": 21,
+   "vi": "\"Có cái để so\" không nói so với ai; hai người tưởng so với người khác, một người thấy ngượng.",
+   "nen_viet": "Ba ngày qua bạn dùng điện thoại: 4 giờ 10; 3 giờ 50; 5 giờ. Sau này muốn biết mình dùng nhiều lên hay ít đi thì so với mấy số này."
+  },
+  {
+   "so": 18,
+   "vi": "\"Một lối vừa mở\" đọc thành có lớp mới mở, \"thiếu Dạy người mới\" đọc thành thiếu học trò; câu cuối vòng vèo.",
+   "nen_viet": "Giờ bạn có thể thử dạy tại nhà. Trước đây còn thiếu một điều là biết dạy người mới, và ngày 5/1/2027 bạn đã làm được."
+  },
+  {
+   "so": 25,
+   "vi": "\"Một người thật\" lạ tai: bác Sáu hiểu là người thật thà, chị Thơm hỏi sao lại có người giả.",
+   "nen_viet": "Theo những gì bạn ghi thì “Dạy tại nhà” không còn thiếu gì. Có thể nhận dạy thử một người được rồi."
+  },
+  {
+   "so": 33,
+   "vi": "\"Điều này vẫn là của bạn\" không rõ là điều gì, bác Sáu tưởng món đồ; em Phúc thấy giống câu động viên.",
+   "nen_viet": "Bạn đã làm lại được, và người khác cũng thấy là được. Sau này có chuyển sang việc khác, bạn vẫn biết làm việc này."
+  }
+ ]
+}

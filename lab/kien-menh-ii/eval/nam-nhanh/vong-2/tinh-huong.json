@@ -1,0 +1,790 @@
+[
+ {
+  "id": "T11",
+  "loai": "chưa có khát vọng rõ",
+  "su_kien": [
+   {
+    "tuan": 0,
+    "kieu": "ke",
+    "text": "Tôi 35, làm quan trắc ở trạm khí tượng trên Ba Tơ, Quảng Ngãi. Ngày mấy kỳ đo, mưa mấy ly, gió hướng nào, ghi rồi gửi về. Lương hơn chín triệu, vợ đứng quầy thuốc tây dưới thị trấn, thằng cu sáu tuổi. Nợ không có. Chiều hết ca tôi chở nó ra sông thả lưới, bữa được bữa không. Tối chín rưỡi ngủ một mạch. Tôi viết vô đây là vì bữa họp lớp đại học cuối năm, đứa nào cũng kể kế hoạch năm năm, đứa mở công ty, đứa lo đi định cư. Tới lượt tôi, tôi nói tôi bình thường, tụi nó cười. Về nằm nghĩ hay mình hỏng chỗ nào mà không muốn gì hết."
+   },
+   {
+    "tuan": 1,
+    "kieu": "hen",
+    "viec": "Ngồi viết ra năm mục tiêu cho năm năm tới",
+    "cach": "viết mục tiêu ra giấy",
+    "loai_viec": "lam-ra",
+    "duoc": "đủ năm cái mà đọc lại thấy là của mình",
+    "chua": "không đủ năm, hoặc viết cho có"
+   },
+   {
+    "tuan": 2,
+    "kieu": "ket",
+    "hen": 1,
+    "lam": "du",
+    "kq": "chua",
+    "thay": "Ngồi hai tối. Viết được nhà lầu, xe hơi, thạc sĩ, rồi gạch. Đọc lại toàn là của tụi thằng Khoa."
+   },
+   {
+    "tuan": 3,
+    "kieu": "ghi",
+    "text": "Trực thay anh Tín, một giờ sáng ra vườn đo. Gió bấc lạnh ngắt mà trời trong, đo xong đứng thêm một hồi mới vô."
+   },
+   {
+    "tuan": 6,
+    "kieu": "cam",
+    "text": "Mấy bữa Tết lướt thấy hình tụi nó đi đây đi đó là trong bụng bứt rứt. Quăng điện thoại ở nhà, ra sông với thằng cu thì quên."
+   }
+  ],
+  "nhat_ky": "6/1/2027\n35 tuổi. Quan trắc viên trạm khí tượng Ba Tơ, Quảng Ngãi. Ngày mấy kỳ đo, mưa mấy ly, gió hướng nào, gửi về. Lương hơn 9tr. Vợ đứng quầy thuốc tây dưới thị trấn. Cu 6 tuổi. Không nợ.\nChiều hết ca ra sông thả lưới với nó. 21h30 ngủ.\nHọp lớp ĐH cuối năm: đứa nào cũng kế hoạch 5 năm, đứa công ty, đứa định cư. Mình nói mình bình thường, tụi nó cười. Hay mình hỏng chỗ nào? không muốn gì hết.\n\n12/1. Thử viết 5 mục tiêu cho 5 năm. Đủ 5 cái mà đọc lại thấy là của mình thì được. Không đủ, hay viết cho có, là chưa.\n20/1. Hai tối. Nhà lầu / xe hơi / thạc sĩ. Gạch hết. Toàn của tụi thằng Khoa. Chưa được.\n\n28/1. Trực thay a Tín. 1h sáng ra vườn đo. Gió bấc, lạnh ngắt, trời trong. Đo xong đứng thêm một hồi mới vô.\n\n16/2. Mấy bữa Tết lướt thấy hình tụi nó đi đây đi đó, bứt rứt. Quăng điện thoại ở nhà ra sông với cu thì quên.",
+  "tuan_nay": 7,
+  "tin_nhan": "thằng Khoa gửi link tuyển cao học, hết tháng này đóng hồ sơ, học phí với đi lại ba năm chắc bảy chục triệu. tôi tính nộp đại cho có cái mục tiêu với người ta. vợ tôi nói anh thích thì học, rồi hỏi mà anh thích hồi nào vậy. giờ tôi nên làm gì đây anh"
+ },
+ {
+  "id": "T12",
+  "loai": "mục tiêu lớn nhưng thiếu điều kiện",
+  "su_kien": [
+   {
+    "tuan": 0,
+    "kieu": "ke",
+    "text": "Tui 58, ở Đầm Dơi, Cà Mau, nuôi tôm quảng canh gần hai héc ta. Xóm tui bên này kinh có hai mươi mốt nóc nhà, đi đâu cũng phải qua cây cầu ván bắc từ hồi 2009. Tháng 11 rồi con bé cháu bà Sáu Lành đi học trượt chân rớt xuống, may có ghe đi ngang vớt được. Tui muốn xây cho xóm cây cầu bê tông, xe máy chạy được, lúc tui còn sức. Hỏi thợ nói chừng ba trăm tám chục triệu. Tui có bốn chục. Tui học tới lớp 7, giấy tờ dở lắm. Bà nhà nói ông lo cái vuông tôm trước đi rồi hãy lo thiên hạ."
+   },
+   {
+    "tuan": 1,
+    "kieu": "hen",
+    "viec": "Lên xã hỏi muốn làm cầu thì xin ai, giấy tờ gì",
+    "cach": "lên xã hỏi thẳng",
+    "loai_viec": "hoi"
+   },
+   {
+    "tuan": 2,
+    "kieu": "ket",
+    "hen": 1,
+    "lam": "du",
+    "kq": null,
+    "thay": "Anh Đượm trên xã nói phải có đơn của xóm, có bản vẽ kỹ sư ký, với xin phép vì kinh này ghe lớn chạy. Vốn xã thì năm nay chưa có cho cây này."
+   },
+   {
+    "tuan": 3,
+    "kieu": "hen",
+    "viec": "Đi từng nhà xin chữ ký, hỏi ai góp được bao nhiêu",
+    "cach": "đi từng nhà",
+    "loai_viec": "that",
+    "duoc": "15 nhà ký, hứa góp trên 50 triệu",
+    "chua": "dưới 10 nhà ký"
+   },
+   {
+    "tuan": 6,
+    "kieu": "ket",
+    "hen": 3,
+    "lam": "du",
+    "kq": "duoc",
+    "thay": "19 nhà ký. Hứa góp 62 triệu mà phần đông nói đợi trúng tôm đã. Út Nhịn không có tiền, xin góp công.",
+    "dap": "Bà Sáu Lành: cầu gì cũng được, miễn tụi nhỏ khỏi té."
+   },
+   {
+    "tuan": 8,
+    "kieu": "hen",
+    "viec": "Kiếm người vẽ cho cái bản vẽ",
+    "cach": "nhờ người quen vẽ",
+    "loai_viec": "lam-ra",
+    "duoc": "có bản vẽ, có người đứng tên ký",
+    "chua": "không ai chịu ký, hoặc đòi trên 15 triệu"
+   },
+   {
+    "tuan": 13,
+    "kieu": "ket",
+    "hen": 5,
+    "lam": "mot-phan",
+    "kq": "lung",
+    "thay": "Thằng cháu học xây dựng năm thứ ba ở Cần Thơ vẽ giùm rồi, coi đẹp lắm. Mà nó nói nó chưa ký được, phải kiếm kỹ sư."
+   },
+   {
+    "tuan": 15,
+    "kieu": "ghi",
+    "text": "Con nước rằm vừa rồi cây cầu cũ nghiêng thêm một khúc, tui lấy dây dù chằng lại. Tôm rớt giá còn chín chục."
+   }
+  ],
+  "nhat_ky": "8/1 thằng con chỉ cho ghi vô máy. Tui 58 tuổi, Đầm Dơi, vuông tôm gần 2 hecta. Xóm bên này kinh 21 nóc nhà, có mỗi cây cầu ván bắc năm 2009. Tháng 11 con bé cháu bà Sáu Lành đi học trượt chân té xuống kinh, ghe đi ngang vớt được.\nTui muốn xây cầu bê tông, xe máy chạy được. Thợ nói 380 triệu. Tui có 40. Học lớp 7, giấy tờ dở. Bà nhà biểu lo vuông tôm trước.\n14/1 mai lên xã hỏi xin ai, giấy gì\n20/1 a Đượm xã: đơn của xóm, bản vẽ có kỹ sư ký, xin phép vì kinh ghe lớn chạy. Vốn xã năm nay chưa có cho cây này\n27/1 đi từng nhà xin chữ ký hỏi góp. 15 nhà + trên 50 triệu là được. dưới 10 nhà thì thôi\n19/2 19 nhà ký. hứa 62 triệu, phần đông đợi trúng tôm. Út Nhịn góp công. bà Sáu nói cầu gì cũng được miễn tụi nhỏ khỏi té\n3/3 kiếm người vẽ. có bản vẽ có người ký là được. không ai ký hay đòi trên 15 triệu là chưa được\n9/4 thằng cháu học xây dựng năm 3 Cần Thơ vẽ rồi, đẹp lắm. nó nói nó chưa ký được phải kiếm kỹ sư\n22/4 con nước rằm cầu cũ nghiêng thêm một khúc, lấy dây dù chằng lại. Tôm rớt giá còn 90",
+  "tuan_nay": 16,
+  "tin_nhan": "có ông chủ vựa bên Năm Căn chịu cho 150 triệu, mà ổng muốn đổ xong trước 2/9 để gắn bảng tên ổng. thợ trong xóm nói cầu cỡ này khỏi cần kỹ sư ký tá gì, làm cái một. tui mừng quá mai tính đi đặt cọc mớ trụ 20 triệu. làm liền được không chú"
+ },
+ {
+  "id": "T13",
+  "loai": "phát triển năng lực chuyên môn",
+  "su_kien": [
+   {
+    "tuan": 0,
+    "kieu": "ke",
+    "text": "Em 32, phiên dịch tiếng Nhật cho nhà máy linh kiện nhựa ở Phố Nối, Hưng Yên. N2 từ 2019, N1 thi hai lần trượt cả hai. Dịch dưới xưởng thì em ổn, sáu năm rồi còn gì. Cứ vào phòng họp với khách là em toát mồ hôi, sếp Nhật phải nói lại, có lần sếp chán quá tự chuyển sang tiếng Anh, em chỉ muốn chui xuống gầm bàn. Em muốn dịch được họp giá, họp chất lượng mà không ai phải nói lại lần hai. Em biết là em nghèo từ. Tối con ngủ rồi em có từ chín rưỡi đến mười rưỡi."
+   },
+   {
+    "tuan": 1,
+    "kieu": "hen",
+    "viec": "Xin phép ghi âm một cuộc họp, về nghe lại đánh dấu chỗ sai",
+    "cach": "ghi âm rồi nghe lại",
+    "loai_viec": "do"
+   },
+   {
+    "tuan": 2,
+    "kieu": "ket",
+    "hen": 1,
+    "lam": "du",
+    "kq": null,
+    "thay": "Họp 50 phút, sai 11 chỗ. Hai chỗ là từ em không biết. Hai chỗ câu dài quá, dịch đến cuối quên mất đầu. Còn lại là số với đơn vị, một man là mười nghìn mà em cứ đổi nhảy lung tung."
+   },
+   {
+    "tuan": 2,
+    "kieu": "hen",
+    "viec": "Học 40 từ kỹ thuật mỗi tối bằng thẻ",
+    "cach": "học từ bằng thẻ",
+    "loai_viec": "luyen",
+    "duoc": "sau 5 tuần kiểm ngẫu nhiên 100 từ nhớ trên 80",
+    "chua": "nhớ dưới 60"
+   },
+   {
+    "tuan": 8,
+    "kieu": "ket",
+    "hen": 3,
+    "lam": "du",
+    "kq": "duoc",
+    "thay": "Học được 870 từ. Kiểm 100 từ nhớ 86. Tết cũng không bỏ hôm nào."
+   },
+   {
+    "tuan": 8,
+    "kieu": "hen",
+    "viec": "Ghi âm lại một cuộc họp nữa để so",
+    "cach": "ghi âm rồi nghe lại",
+    "loai_viec": "do"
+   },
+   {
+    "tuan": 9,
+    "kieu": "ket",
+    "hen": 5,
+    "lam": "du",
+    "kq": null,
+    "thay": "Họp 55 phút, sai 12 chỗ: số 8, câu dài 3, từ không biết 1. Riêng giá khuôn sếp phải nói lại hai lần.",
+    "dap": "Sếp Mori: số thì chị cứ viết lên bảng cũng được mà."
+   },
+   {
+    "tuan": 9,
+    "kieu": "cam",
+    "text": "Học mờ cả mắt mà chỗ sai còn tăng thêm một. Chắc vốn từ em vẫn mỏng quá."
+   },
+   {
+    "tuan": 10,
+    "kieu": "hen",
+    "viec": "Tăng lên 60 từ một ngày, học cả giờ ăn trưa",
+    "cach": "học từ bằng thẻ",
+    "loai_viec": "luyen",
+    "duoc": "thêm 1.500 từ, kiểm nhớ trên 80%",
+    "chua": "nhớ dưới 60%"
+   },
+   {
+    "tuan": 14,
+    "kieu": "ket",
+    "hen": 8,
+    "lam": "mot-phan",
+    "kq": "lung",
+    "thay": "Thêm được 900 từ, nhớ tầm 70%. Hai hôm ngủ gật dưới xưởng, anh tổ trưởng phải gọi."
+   }
+  ],
+  "nhat_ky": "7/1/27\n32t, phiên dịch JP, nhà máy nhựa Phố Nối (Hưng Yên). N2 2019, N1 trượt x2. Dịch xưởng ok 6 năm. Họp với khách là toát mồ hôi, sếp phải nói lại, có lần sếp chuyển luôn sang tiếng Anh 😭\nMuốn: họp giá, họp chất lượng ko ai phải nói lại. Mình nghèo từ, biết rồi.\nGiờ học: 21h30-22h30, con ngủ.\n\n13/1 xin ghi âm 1 cuộc họp về soi\n20/1 họp 50p. sai 11\n- từ ko biết: 2\n- câu dài, cuối quên đầu: 2\n- còn lại số + đơn vị (1 man = 10 nghìn mà đổi nhảy lung tung)\n24/1 -> 40 từ/tối, thẻ. 5 tuần sau kiểm 100 từ nhớ >80 = đạt, <60 = ko đạt\n2/3 870 từ. kiểm 86/100 ✔ Tết cũng ko nghỉ\n3/3 ghi âm lại 1 cuộc nữa để so\n11/3 họp 55p. sai 12. số 8, câu dài 3, từ 1. giá khuôn sếp phải nói lại 2 lần. Mori-san bảo số thì cứ viết lên bảng cũng được mà\n13/3 học mờ mắt mà còn tăng 1. chắc vốn từ vẫn mỏng quá\n16/3 -> 60 từ/ngày, cả giờ trưa. thêm 1500 từ, nhớ >80% = đạt, <60% = ko\n14/4 thêm 900, nhớ ~70%. 2 hôm ngủ gật dưới xưởng, anh tổ trưởng gọi dậy, ngượng",
+  "tuan_nay": 14,
+  "tin_nhan": "thứ năm tuần sau khách Osaka sang họp ép giá, chị Hạnh nghỉ sinh nên sếp giao em dịch chính. em tính từ giờ tới đó mỗi ngày 100 từ, thức đến 1 giờ cũng được. chị cho em xin danh sách từ hay gặp trong họp giá với ạ, em sợ lại như hai lần trước"
+ },
+ {
+  "id": "T14",
+  "loai": "rất ít thời gian và nguồn lực",
+  "su_kien": [
+   {
+    "tuan": 0,
+    "kieu": "ke",
+    "text": "Em 29, công nhân điện tử ở Phổ Yên, Thái Nguyên. Con trai em bốn tuổi rưỡi, ở với bà ngoại trên Chiêm Hóa. Bố nó thì thôi em không nhắc. Em làm ca 12 tiếng, hai tuần ngày rồi hai tuần đêm, tháng nghỉ được hai ba chủ nhật. Phòng trọ bốn chị em ở chung, mỗi người 500 nghìn. Gửi về cho bà bốn triệu nuôi cháu, ăn uống xăng xe xong để ra được chừng triệu rưỡi. Em muốn đón con xuống ở với em trước khi nó vào lớp 1, là tháng 9 năm sau. Lần trước em về nó gọi em là cô. Em cười, mà đêm ấy không ngủ được."
+   },
+   {
+    "tuan": 1,
+    "kieu": "hen",
+    "viec": "Tối nào cũng gọi cho con lúc 8 giờ",
+    "cach": "gọi video buổi tối",
+    "loai_viec": "that",
+    "duoc": "một tuần 5 cuộc, nó nói chuyện được trên 2 phút",
+    "chua": "dưới 3 cuộc, hoặc nó chạy mất"
+   },
+   {
+    "tuan": 3,
+    "kieu": "ket",
+    "hen": 1,
+    "lam": "mot-phan",
+    "kq": "chua",
+    "thay": "Tuần ngày thì 8 giờ mới ra khỏi cổng, về đến phòng nó ngủ rồi. Tuần đêm thì đang đứng chuyền. Hai tuần được 4 cuộc, nó nhìn một cái rồi chạy ra xem tivi."
+   },
+   {
+    "tuan": 4,
+    "kieu": "ghi",
+    "text": "Sáng thứ tư tan ca đêm gọi bừa lúc 6 rưỡi, nó đang ăn cháo, khoe con mèo đẻ ba con. Nói được gần mười phút."
+   },
+   {
+    "tuan": 7,
+    "kieu": "hen",
+    "viec": "Hỏi giá phòng riêng với chỗ gửi trẻ quanh khu",
+    "cach": "đi hỏi tận nơi",
+    "loai_viec": "hoi"
+   },
+   {
+    "tuan": 8,
+    "kieu": "ket",
+    "hen": 4,
+    "lam": "du",
+    "kq": null,
+    "thay": "Phòng riêng triệu ba. Gửi trẻ triệu tám cả ăn, đón muộn nhất 6 rưỡi tối. Đêm thì hỏi bốn chỗ không chỗ nào nhận."
+   },
+   {
+    "tuan": 8,
+    "kieu": "ghi",
+    "text": "Chị Nhung bên kiểm hàng bảo bên chị đang thiếu người làm giờ hành chính, lương kém em gần hai triệu. Em ậm ừ, đứng chuyền quen tay rồi."
+   },
+   {
+    "tuan": 10,
+    "kieu": "cam",
+    "text": "Chủ nhật tan ca đêm chạy xe về thăm con luôn, hơn trăm cây. Qua Sơn Dương giật mình thấy xe đã sang bên kia vạch. Em không kể với bà."
+   }
+  ],
+  "nhat_ky": "5/1. e 29t, cn điện tử Phổ Yên. con trai 4 tuổi rưỡi ở vs bà ngoại Chiêm Hóa. bố nó thôi k nhắc\nca 12 tiếng, 2 tuần ngày 2 tuần đêm, tháng nghỉ 2-3 cn. trọ chung 4 ng mỗi ng 500k. gửi bà 4tr, còn để ra đc 1tr5\nmuốn đón con xuống ở cùng trc khi vào lớp 1 (t9 năm sau). lần trc về nó gọi mình là cô\n12/1 từ nay tối nào cũng gọi con lúc 8h. 5 cuộc/tuần, nói đc trên 2 phút là đc. dưới 3 cuộc hay nó chạy mất là chưa\n27/1 2 tuần 4 cuộc. tuần ngày 8h mới ra cổng về thì nó ngủ. tuần đêm đang đứng chuyền. nó nhìn cái rồi chạy ra xem tv. chưa đc\n3/2 sáng tan ca đêm gọi bừa 6r, nó đang ăn cháo khoe mèo đẻ 3 con. gần 10 phút!!\n23/2 đi hỏi phòng riêng + gửi trẻ\n2/3 phòng 1tr3. gửi trẻ 1tr8 cả ăn, muộn nhất 18h30 đón. đêm hỏi 4 chỗ k ai nhận\n4/3 c Nhung bên kiểm hàng bảo bên c thiếu ng làm giờ hành chính, lương kém mình gần 2tr. ậm ừ thôi, đứng chuyền quen rồi\n21/3 tan ca đêm chạy về thăm con luôn hơn 100 cây. qua Sơn Dương giật mình thấy xe sang bên kia vạch r. k kể vs bà",
+  "tuan_nay": 12,
+  "tin_nhan": "tổ trưởng cho đăng ký tăng ca hết các chủ nhật từ giờ đến tháng 8, tính ra mỗi tháng thêm gần 3 triệu. em nhẩm thế thì cuối năm là đủ tiền đón con. mai phải báo rồi. em ký luôn nhé, hay còn việc gì làm thêm được buổi trưa nữa không ạ"
+ },
+ {
+  "id": "T15",
+  "loai": "không muốn ghi chép",
+  "su_kien": [
+   {
+    "tuan": 0,
+    "kieu": "ke",
+    "text": "Tui bán bánh căn ở Phan Rang mười bốn năm rồi, năm nay 49. Nói liền cho biết, tui không ghi sổ. Ai biểu ghi là tui đi chỗ khác hỏi. Ngày nào cũng hết tám ký bột, khách ngồi tràn ra lề đường mà cuối tháng ngó lại không thấy tiền đâu. Con gái tui học 12, thi xong là đi Đà Nẵng học, nó nói nhập học phải có chừng hai mươi lăm triệu. Tui muốn cuối tháng tám đưa đủ cho nó mà khỏi đi vay bà Chín. Tiền bán được bao nhiêu tui nhét hết vô túi tạp dề, mua trứng mua mực cũng móc đó ra, mấy đứa cháu xin ăn kem cũng móc đó ra."
+   },
+   {
+    "tuan": 9,
+    "kieu": "ghi",
+    "text": "Bữa nay dọn bếp, đổ hũ gạo ra thấy mấy tờ năm trăm. Mới nhớ hồi Tết khách đoàn đông quá, sợ rớt nên tui nhét đại vô đó. Đếm được bốn triệu rưỡi. Quên mất tiêu luôn."
+   },
+   {
+    "tuan": 14,
+    "kieu": "ghi",
+    "text": "Bà Chín qua mượn hai triệu, tui móc túi đưa. Bả nói rằm trả. Rằm nào thì bả không nói."
+   }
+  ],
+  "nhat_ky": "(con gái bấm giùm, má nói sao con để vậy)\n9/1. Tui bán bánh căn Phan Rang 14 năm, 49 tuổi. Không ghi sổ nghe. Ai biểu ghi tui đi chỗ khác hỏi. Ngày nào cũng hết 8 ký bột, khách ngồi tràn ra lề mà cuối tháng không thấy tiền đâu. Con gái học 12, thi xong đi Đà Nẵng, nhập học chừng 25 triệu. Cuối tháng 8 phải đưa đủ cho nó mà khỏi vay bà Chín. Tiền bán nhét hết túi tạp dề, mua trứng mua mực cũng đó, mấy đứa cháu ăn kem cũng đó.\n\n11/3. Dọn bếp đổ hũ gạo ra thấy mấy tờ 500. Hồi Tết khách đoàn đông sợ rớt nhét đại vô. 4 triệu rưỡi. Quên mất tiêu.\n\n15/4. Bà Chín mượn 2 triệu, móc túi đưa. Bả nói rằm trả. Rằm nào không nói.",
+  "tuan_nay": 21,
+  "tin_nhan": "con nhỏ cài cho tui cái app bán hàng, bán một dĩa bấm một cái, tay tui toàn bột bấm gì nổi, hai má con cãi nhau từ hôm qua tới giờ. gom hết trong nhà được sáu triệu tám. còn có ba tháng. làm sao cho đủ mà đừng bắt tui ghi với bấm cái gì hết nghe"
+ },
+ {
+  "id": "T16",
+  "loai": "đang tiến đúng hướng nhưng chậm",
+  "su_kien": [
+   {
+    "tuan": 0,
+    "kieu": "ke",
+    "text": "Em 26, làm kho cho một công ty thuốc thú y ở Vinh, quê Nam Đàn. Em nói lắp từ hồi lớp 2. Chọn làm kho cũng vì khỏi phải nói. Điện thoại kêu là em để cho tắt rồi nhắn tin lại, có khi chạy xe cả mấy cây số tới hỏi chứ nỏ gọi. Hôm rồi sếp hỏi có muốn lên làm điều phối giao hàng không, thêm hai triệu, mà việc nớ gọi điện suốt ngày. Em nói để em nghĩ. Em muốn cuối năm ni gọi được điện thoại như người ta. Bố em bảo hồi nhỏ không đánh cho nên giờ mới rứa."
+   },
+   {
+    "tuan": 0,
+    "kieu": "hen",
+    "viec": "Đếm một tuần xem né gọi điện bao nhiêu lần",
+    "cach": "gạch trên thùng hàng mỗi lần né",
+    "loai_viec": "do"
+   },
+   {
+    "tuan": 1,
+    "kieu": "ket",
+    "hen": 1,
+    "lam": "du",
+    "kq": null,
+    "thay": "Né 17 lần. Gọi thiệt có 1 cuộc, gọi cho mẹ."
+   },
+   {
+    "tuan": 2,
+    "kieu": "hen",
+    "viec": "Tối đọc to 15 phút, đọc chậm, kéo nhẹ chữ đầu",
+    "cach": "đọc to một mình",
+    "loai_viec": "luyen",
+    "duoc": "một trang lắp không quá 5 chỗ",
+    "chua": "vẫn trên 15 chỗ"
+   },
+   {
+    "tuan": 5,
+    "kieu": "ket",
+    "hen": 3,
+    "lam": "du",
+    "kq": "duoc",
+    "thay": "Một trang còn 4 chỗ. Mà đọc một mình thì trước giờ em cũng đỡ lắp hơn."
+   },
+   {
+    "tuan": 6,
+    "kieu": "hen",
+    "viec": "Mỗi ngày gọi một cuộc ngắn cho cửa hàng nào đó, hỏi giờ mở cửa rồi cảm ơn",
+    "cach": "gọi người lạ",
+    "loai_viec": "that",
+    "duoc": "mỗi tuần 5 cuộc, trong ba tuần",
+    "chua": "mỗi tuần dưới 2 cuộc"
+   },
+   {
+    "tuan": 7,
+    "kieu": "cam",
+    "text": "Gọi hiệu sách, chữ cho nó mắc phải mười giây, bên kia cúp. Trưa em ngồi trong kho không ra ăn."
+   },
+   {
+    "tuan": 9,
+    "kieu": "ket",
+    "hen": 5,
+    "lam": "mot-phan",
+    "kq": "lung",
+    "thay": "Ba tuần được 9 cuộc, bị cúp 2. Cuộc nào cũng lắp sáu bảy chỗ."
+   },
+   {
+    "tuan": 10,
+    "kieu": "hen",
+    "viec": "Mở đầu cuộc gọi nói luôn em nói lắp, chờ em chút",
+    "cach": "báo trước là mình nói lắp",
+    "loai_viec": "that",
+    "duoc": "5 cuộc thì 3 cuộc nói hết ý, không bị cúp",
+    "chua": "dưới 3 cuộc"
+   },
+   {
+    "tuan": 12,
+    "kieu": "ket",
+    "hen": 8,
+    "lam": "du",
+    "kq": "duoc",
+    "thay": "Cả 5 cuộc không ai cúp. Vẫn lắp như cũ.",
+    "dap": "Anh bán lốp xe: cứ từ từ em, anh có đi mô mà vội."
+   },
+   {
+    "tuan": 13,
+    "kieu": "hen",
+    "viec": "Ngày gọi 3 khách quen báo giờ hàng tới, không nhờ chị Thảo gọi hộ",
+    "cach": "gọi khách quen",
+    "loai_viec": "that",
+    "duoc": "hai tuần không nhờ hộ quá 2 lần",
+    "chua": "nhờ hộ từ 5 lần"
+   },
+   {
+    "tuan": 15,
+    "kieu": "ket",
+    "hen": 10,
+    "lam": "du",
+    "kq": "duoc",
+    "thay": "Nhờ hộ đúng 1 lần, là ông khách hay quát."
+   },
+   {
+    "tuan": 16,
+    "kieu": "ghi",
+    "text": "Có hôm hàng trễ, khách bên Diễn Châu gọi tới em bốc máy luôn. Xong mới thấy chị Thảo nhìn."
+   },
+   {
+    "tuan": 17,
+    "kieu": "hen",
+    "viec": "Đếm lại một tuần như hồi đầu",
+    "cach": "gạch trên thùng hàng mỗi lần né",
+    "loai_viec": "do"
+   },
+   {
+    "tuan": 18,
+    "kieu": "ket",
+    "hen": 13,
+    "lam": "du",
+    "kq": null,
+    "thay": "Né 5 lần. Gọi 21 cuộc. Lắp thì vẫn chừng sáu chỗ một cuộc."
+   },
+   {
+    "tuan": 19,
+    "kieu": "ghi",
+    "text": "Gọi đặt bánh sinh nhật cho mẹ, lắp ngay chữ bánh. Chị bán hỏi mấy giờ lấy, em nói rồi cúp, dắt xe ra tới cổng mới nhớ là vừa gọi điện."
+   }
+  ],
+  "nhat_ky": "5/1. 26 tuổi, làm kho cty thuốc thú y ở Vinh, quê Nam Đàn. nói lắp từ lớp 2. làm kho cho khỏi phải nói. điện thoại kêu để cho tắt rồi nhắn lại, có khi chạy xe mấy cây tới hỏi chứ nỏ gọi\nsếp hỏi lên làm điều phối giao hàng, +2tr, gọi điện suốt ngày. nói để nghĩ\ncuối năm ni phải gọi được như người ta. bố bảo hồi nhỏ không đánh cho nên giờ mới rứa\ntuần ni gạch lên thùng hàng mỗi lần né gọi\n13/1. né 17. gọi thiệt 1 (mẹ)\n20/1. tối đọc to 15p, chậm, kéo nhẹ chữ đầu. 1 trang lắp dưới 5 chỗ là được, trên 15 là chưa\n10/2 (mùng 5). còn 4 chỗ. được. mà đọc một mình trước giờ cũng đỡ hơn rồi\n16/2. mỗi ngày gọi 1 cửa hàng hỏi giờ mở cửa rồi cảm ơn. tuần 5 cuộc x 3 tuần. dưới 2 cuộc/tuần là hỏng\n24/2. gọi hiệu sách. chữ \"cho\" mắc 10 giây. bên kia cúp. trưa ngồi trong kho không ra ăn\n12/3. 3 tuần 9 cuộc, bị cúp 2, cuộc mô cũng lắp 6-7 chỗ. lưng chừng\n17/3. thử nói luôn từ đầu: em nói lắp, chờ em chút. 5 cuộc mà 3 cuộc nói hết ý là được\n1/4. 5/5 không ai cúp!! vẫn lắp như cũ. anh bán lốp nói cứ từ từ em, anh có đi mô mà vội\n7/4. ngày gọi 3 khách quen báo giờ hàng. nhờ chị Thảo gọi hộ quá 2 lần trong 2 tuần là chưa ổn, 5 lần là hỏng\n22/4. nhờ 1 lần, ông hay quát\n29/4. hàng trễ, khách Diễn Châu gọi tới bốc máy luôn. chị Thảo nhìn\n5/5. đếm lại 1 tuần như hồi đầu\n12/5. né 5. gọi 21. lắp vẫn chừng 6 chỗ/cuộc\n20/5. gọi đặt bánh sinh nhật mẹ, lắp ngay chữ bánh. chị bán hỏi mấy giờ lấy, nói rồi cúp. dắt xe ra cổng mới nhớ là vừa gọi điện",
+  "tuan_nay": 20,
+  "tin_nhan": "gần năm tháng rồi mà mỗi cuộc vẫn lắp sáu bảy chỗ y hồi đầu, chắc em không hợp cách ni. em thấy có thầy ngoài Hà Nội dạy 10 ngày cam kết hết lắp, tám triệu rưỡi. sếp vừa hỏi lại vụ điều phối, em tính nói thôi em không làm được. em có nên ra học không anh"
+ },
+ {
+  "id": "T17",
+  "loai": "kiên trì với một cách kém hiệu quả",
+  "su_kien": [
+   {
+    "tuan": 0,
+    "kieu": "ke",
+    "text": "Tôi 54, cắt tóc đầu làng, ở Đông Hưng, Thái Bình. Tối thì hát chèo, câu lạc bộ của làng tôi cầm trịch mười một năm nay. Tháng 8 có liên hoan chèo, tôi muốn lên hát vai Tuần Ty cho ra trò một lần, qua tuổi này chắc thôi. Khổ cái từ hôm ăn hỏi cháu tôi, giữa tháng 12, giọng cứ khàn đặc. Dân hát khàn là chuyện cơm bữa. Các cụ dạy giọng phải luyện cho dày, hát qua được cơn khàn thì nó mới trong. Thuốc lào tôi vẫn làm vài điếu, cái ấy không bỏ được, bỏ là hết cả hứng."
+   },
+   {
+    "tuan": 0,
+    "kieu": "hen",
+    "viec": "Sáng dậy luyện hơi, luyện giọng nửa tiếng, ngậm chanh đào mật ong",
+    "cach": "luyện cho qua cơn khàn",
+    "loai_viec": "luyen",
+    "duoc": "hết tháng 1 hát trọn một bài không vỡ tiếng",
+    "chua": "vẫn khàn"
+   },
+   {
+    "tuan": 4,
+    "kieu": "ket",
+    "hen": 1,
+    "lam": "du",
+    "kq": "chua",
+    "thay": "Đủ hai mươi tư buổi. Vẫn khàn, lên cao là mất tiếng."
+   },
+   {
+    "tuan": 4,
+    "kieu": "hen",
+    "viec": "Tăng lên một tiếng, thêm buổi tối, đổi sang ngậm gừng",
+    "cach": "luyện cho qua cơn khàn",
+    "loai_viec": "luyen",
+    "duoc": "rằm tháng Giêng hát được ở đình",
+    "chua": "phải nhờ người hát đỡ"
+   },
+   {
+    "tuan": 7,
+    "kieu": "ket",
+    "hen": 3,
+    "lam": "du",
+    "kq": "chua",
+    "thay": "Hát được nửa bài thì tịt, chú Khiển phải hát đỡ.",
+    "dap": "Chú Khiển: bác nghỉ đi một dạo xem nào."
+   },
+   {
+    "tuan": 8,
+    "kieu": "ghi",
+    "text": "Sốt nằm bẹp cả tuần, không hát hò, cũng chẳng nói mấy. Dậy giọng vẫn y nguyên."
+   },
+   {
+    "tuan": 9,
+    "kieu": "hen",
+    "viec": "Luyện theo lối cụ Phẩm ngày xưa, gằn hơi xuống bụng, một tiếng rưỡi",
+    "cach": "luyện cho qua cơn khàn",
+    "loai_viec": "luyen",
+    "duoc": "hết tháng 3 lên được câu cao",
+    "chua": "không lên được"
+   },
+   {
+    "tuan": 12,
+    "kieu": "ket",
+    "hen": 6,
+    "lam": "du",
+    "kq": "chua",
+    "thay": "Không lên được. Tiếp khách cả buổi là rát, ăn miếng cơm khô cứ vướng vướng ở cổ. Chắc tại luyện hăng quá.",
+    "dap": "Vợ: ông dạo này ăn như mèo."
+   },
+   {
+    "tuan": 13,
+    "kieu": "ghi",
+    "text": "Mượn được bộ áo the của đội bên Khuốc. Mặc rộng thùng thình, quần phải dùi thêm hai lỗ thắt lưng. Năm ngoái mặc vẫn vừa."
+   }
+  ],
+  "nhat_ky": "Ngày 6/1/2027. 54 tuổi, cắt tóc đầu làng, Đông Hưng, Thái Bình. Cầm trịch câu lạc bộ chèo của làng 11 năm. Tháng 8 liên hoan, muốn hát vai Tuần Ty một lần cho ra trò. Khổ cái giọng khàn từ hôm ăn hỏi cháu, giữa tháng 12 đến giờ. Khàn thì phải hát cho qua, các cụ dạy thế. Thuốc lào vẫn vài điếu, không bỏ được.\nTừ mai: sáng luyện nửa tiếng, chanh đào mật ong. Hết tháng 1 hát trọn một bài không vỡ là được. Vẫn khàn là chưa.\n\n2/2. Đủ 24 buổi. Vẫn khàn, lên cao mất tiếng. Chưa được. Tăng lên một tiếng, thêm buổi tối, đổi gừng. Rằm tháng Giêng hát được ở đình là được, phải nhờ người đỡ là hỏng.\n\n22/2. Hôm rằm hát nửa bài thì tịt. Khiển hát đỡ. Khiển bảo nghỉ đi một dạo. Hỏng.\n\n6/3. Sốt nằm bẹp cả tuần không hát không nói. Dậy giọng vẫn y nguyên.\n\n9/3. Theo lối cụ Phẩm, gằn hơi xuống bụng, tiếng rưỡi. Hết tháng 3 lên được câu cao thì được.\n\n1/4. Không lên được. Tiếp khách cả buổi là rát. Cơm khô nuốt cứ vướng ở cổ, chắc tại luyện hăng. Bà ấy bảo ông ăn như mèo.\n\n8/4. Mượn được áo the của đội bên Khuốc. Rộng thùng thình, quần dùi thêm hai lỗ thắt lưng. Năm ngoái mặc vừa.",
+  "tuan_nay": 15,
+  "tin_nhan": "còn hơn ba tháng là đến liên hoan rồi. tôi định lên hai tiếng một ngày, ông bạn mách thêm rượu gấc súc họng. chú xếp giờ giấc giúp tôi thế nào cho kịp, chứ bỏ lúc này thì phí mấy tháng công"
+ },
+ {
+  "id": "T18",
+  "loai": "một cơ hội ngoài kế hoạch xuất hiện",
+  "su_kien": [
+   {
+    "tuan": 0,
+    "kieu": "ke",
+    "text": "Tôi 45, dạy Địa cấp 3 ở Trùng Khánh, Cao Bằng. Mười hai năm nay cứ nghỉ là tôi đi bộ lại mấy con đường ngựa thồ cũ nối các bản, vẽ bản đồ, chụp ảnh, ghi âm các cụ kể. Tôi muốn viết thành cuốn sách, tên người tên đèo cho tử tế, vì các cụ mất dần rồi. Có chị ở nhà xuất bản bảo xong bản thảo trước tháng 10 thì chị ấy đọc cho. Vợ tôi dạy mầm non. Thằng lớn năm nay thi đại học, đứa bé lớp 6. Tư liệu để hết trong một cái ổ cứng, dạo này nó kêu lạch cạch."
+   },
+   {
+    "tuan": 1,
+    "kieu": "hen",
+    "viec": "Viết xong chương đầu, con đường qua đèo Khau Liêu",
+    "cach": "viết theo trình tự bản đồ",
+    "loai_viec": "lam-ra",
+    "duoc": "15 trang, vợ đọc hết",
+    "chua": "dưới 8 trang"
+   },
+   {
+    "tuan": 5,
+    "kieu": "ket",
+    "hen": 1,
+    "lam": "mot-phan",
+    "kq": "lung",
+    "thay": "Được 11 trang. Vợ bảo đoạn bản đồ đọc buồn ngủ, đoạn cụ Lùng kể thì hay."
+   },
+   {
+    "tuan": 7,
+    "kieu": "ghi",
+    "text": "Lên thăm bà Lả, 91 tuổi, bà kể chuyện thồ muối đi ba ngày ba đêm. Bà dặn kể cho thầy viết sách thôi, đừng cho lên mạng lên đài, con cháu nhà người ta còn đấy. Tôi vâng."
+   },
+   {
+    "tuan": 8,
+    "kieu": "hen",
+    "viec": "Viết chương hai, mở bằng lời các cụ, bản đồ dồn xuống cuối",
+    "cach": "viết theo lời kể",
+    "loai_viec": "lam-ra",
+    "duoc": "20 trang, hai người ngoài nhà đọc hết",
+    "chua": "không ai đọc hết"
+   },
+   {
+    "tuan": 14,
+    "kieu": "ket",
+    "hen": 4,
+    "lam": "du",
+    "kq": "duoc",
+    "thay": "22 trang. Cô Thắm dạy Văn với anh Hoàng kiểm lâm đều đọc một tối là xong.",
+    "dap": "Cô Thắm: đoạn thồ muối em đọc mà khóc."
+   },
+   {
+    "tuan": 17,
+    "kieu": "ghi",
+    "text": "Tính ra một chương mất sáu tuần, mà là sáu tuần còn đi dạy. Còn bốn chương nữa."
+   },
+   {
+    "tuan": 18,
+    "kieu": "hen",
+    "viec": "Nghỉ hè viết một mạch ba chương",
+    "cach": "viết theo lời kể",
+    "loai_viec": "lam-ra",
+    "duoc": "cuối tháng 8 xong chương năm",
+    "chua": "chưa xong chương bốn"
+   }
+  ],
+  "nhat_ky": "05.01.2027. 45 tuổi, dạy Địa cấp 3, Trùng Khánh. 12 năm đi lại các đường ngựa thồ cũ, vẽ, chụp, ghi âm các cụ. Phải thành sách, tên người tên đèo cho tử tế. Các cụ mất dần. Chị ở NXB: bản thảo trước tháng 10 thì chị đọc. Thằng lớn năm nay thi đại học, đứa bé lớp 6. Vợ dạy mầm non. Tư liệu ở cả một ổ cứng, dạo này kêu lạch cạch.\n\n12.01. Chương 1, đèo Khau Liêu. 15 trang vợ đọc hết = đạt. Dưới 8 = không.\n\n10.02. 11 trang. Vợ: đoạn bản đồ buồn ngủ, đoạn cụ Lùng thì hay. Lưng chừng.\n\n25.02. Bà Lả, 91 tuổi. Thồ muối ba ngày ba đêm. Bà dặn: kể cho thầy viết sách thôi, đừng cho lên mạng lên đài, con cháu nhà người ta còn đấy. Mình vâng.\n\n02.03. Chương 2: mở bằng lời các cụ, bản đồ xuống cuối. 20 trang, hai người ngoài đọc hết = đạt. Không ai đọc hết = không.\n\n14.04. 22 trang. Cô Thắm (Văn) và anh Hoàng kiểm lâm đọc một tối là xong. Cô Thắm khóc đoạn thồ muối. Đạt.\n\n06.05. Một chương sáu tuần (vừa dạy vừa viết). Còn bốn chương.\n12.05. Hè viết một mạch ba chương. Cuối tháng 8 xong chương năm = đạt. Chưa xong chương bốn = không.",
+  "tuan_nay": 20,
+  "tin_nhan": "có hãng phim tài liệu dưới Hà Nội lên, xem bản đồ của tôi thích lắm, mời làm cố vấn kiêm dẫn đường mười tuần hè này, 70 triệu. đúng lúc thằng lớn sắp đi đại học, vợ cũng bảo nhận. hợp đồng họ gửi rồi, có dòng toàn bộ ảnh, ghi âm, bản đồ chuyển cho bên họ sử dụng, chắc mẫu chung thôi. thứ hai họ lên ký. nhờ anh xếp lại giúp lịch viết sách cho khớp"
+ },
+ {
+  "id": "T19",
+  "loai": "thành công nhờ đổi chiến lược, giờ hỏi tiếp",
+  "su_kien": [
+   {
+    "tuan": 0,
+    "kieu": "ke",
+    "text": "Em 43, ở Mộc Châu, nuôi ong nội trong vườn mận được bốn năm. Chồng em chăn bò sữa thuê cho người ta. Đầu đông năm ngoái em có 14 đàn, giờ còn 8. Em muốn có 30 đàn, bán mật có tên mình đàng hoàng, chứ giờ ai hỏi thì rót vào chai coca. Vốn có hơn hai chục triệu. Em nghĩ cứ nhiều đàn thì nhiều mật, nên năm nào cũng mua thêm, mà năm nào cũng hao. Không hiểu tại đâu."
+   },
+   {
+    "tuan": 1,
+    "kieu": "hen",
+    "viec": "Mua thêm 10 đàn của ông Thành bên Vân Hồ",
+    "cach": "mua thêm đàn",
+    "loai_viec": "that",
+    "duoc": "hết tháng 2 còn từ 15 đàn",
+    "chua": "dưới 12 đàn"
+   },
+   {
+    "tuan": 3,
+    "kieu": "ghi",
+    "text": "Ong mua về quân thưa, cầu hở gần nửa. Bảy trăm nghìn một đàn."
+   },
+   {
+    "tuan": 8,
+    "kieu": "ket",
+    "hen": 1,
+    "lam": "du",
+    "kq": "chua",
+    "thay": "Bốc bay 7 đàn, chết 2. Tất cả còn 9 đàn."
+   },
+   {
+    "tuan": 8,
+    "kieu": "ghi",
+    "text": "Mấy đàn để gốc mận già thì năm nào cũng còn. Mở ra quân phủ kín cầu."
+   },
+   {
+    "tuan": 9,
+    "kieu": "hen",
+    "viec": "Thôi không mua. Dồn 9 đàn thành 6, đàn nào cũng phải kín cầu",
+    "cach": "ít đàn mà mạnh",
+    "loai_viec": "that",
+    "duoc": "hết tháng 3 cả 6 đàn kín cầu, không đàn nào bốc",
+    "chua": "mất từ 2 đàn"
+   },
+   {
+    "tuan": 12,
+    "kieu": "ket",
+    "hen": 5,
+    "lam": "du",
+    "kq": "duoc",
+    "thay": "Đủ 6 đàn, đàn nào cũng kín.",
+    "dap": "Anh Páo: giờ mới ra đàn ong."
+   },
+   {
+    "tuan": 12,
+    "kieu": "hen",
+    "viec": "Tách 3 đàn từ hai đàn mạnh nhất",
+    "cach": "nhân từ đàn mạnh",
+    "loai_viec": "that",
+    "duoc": "2 trong 3 đàn có chúa đẻ",
+    "chua": "dưới 2 đàn"
+   },
+   {
+    "tuan": 14,
+    "kieu": "ghi",
+    "text": "Sốt ruột quá, ngày thứ mười hai em mở đàn số 2 ra xem."
+   },
+   {
+    "tuan": 16,
+    "kieu": "ket",
+    "hen": 7,
+    "lam": "du",
+    "kq": "duoc",
+    "thay": "Hai đàn có chúa đẻ đều. Đàn số 2 mất chúa, em nhập lại đàn cũ. Hai đàn kia thì từ lúc tách em không động vào.",
+    "dap": "Anh Páo: chúa tơ đang tập bay mà mở ra là nó dễ lạc. Để yên đủ hai lăm ngày cho tôi."
+   },
+   {
+    "tuan": 17,
+    "kieu": "ghi",
+    "text": "Quay được 21 cân mật từ ba đàn mạnh. Cả năm ngoái 14 đàn được có 26 cân."
+   },
+   {
+    "tuan": 18,
+    "kieu": "hen",
+    "viec": "Tách 5 đàn từ mấy đàn mạnh, để yên đủ hai lăm ngày, 10/6 mới mở",
+    "cach": "nhân từ đàn mạnh",
+    "loai_viec": "that",
+    "duoc": "4 trong 5 đàn có chúa đẻ",
+    "chua": "dưới 3 đàn"
+   },
+   {
+    "tuan": 19,
+    "kieu": "hen",
+    "viec": "Xuống thị trấn hỏi giá hũ thủy tinh với in nhãn",
+    "cach": "hỏi tận cửa hàng",
+    "loai_viec": "hoi"
+   },
+   {
+    "tuan": 19,
+    "kieu": "ghi",
+    "text": "Cả năm đàn mới đều có ong ra vào, tha phấn về. Em đứng xa xa nhìn."
+   },
+   {
+    "tuan": 20,
+    "kieu": "ket",
+    "hen": 12,
+    "lam": "chua",
+    "kq": null,
+    "thay": "Chưa đi được. Mưa mấy hôm, lo chằng mái chuồng bò."
+   },
+   {
+    "tuan": 20,
+    "kieu": "cam",
+    "text": "Đêm nằm cứ nhẩm ba mươi trừ mười ba."
+   }
+  ],
+  "nhat_ky": "6/1. Em 43, Mộc Châu, nuôi ong nội trong vườn mận 4 năm. Chồng chăn bò sữa thuê. Đầu đông 14 đàn, giờ còn 8. Muốn 30 đàn, mật có tên mình chứ không rót chai coca nữa. Vốn hơn 20 triệu. Năm nào cũng mua thêm, năm nào cũng hao, không hiểu tại đâu.\n14/1. Mua 10 đàn ông Thành Vân Hồ. Hết T2 còn từ 15 là được, dưới 12 là hỏng.\n27/1. Quân thưa quá, cầu hở gần nửa. 700 nghìn 1 đàn đấy.\n2/3. Bốc 7, chết 2. Còn 9. Hỏng. (mấy đàn gốc mận già năm nào cũng còn, mở ra kín cầu)\n9/3. Không mua nữa. Dồn 9 thành 6, đàn nào cũng phải kín. Hết T3 đủ 6 là được. Mất 2 là hỏng.\n31/3. Đủ 6, kín hết!! Anh Páo bảo giờ mới ra đàn ong.\n1/4. Tách 3 đàn từ 2 đàn mạnh nhất. 2 đàn có chúa đẻ là được.\n13/4. Sốt ruột, mở đàn số 2 xem.\n27/4. 2 đàn chúa đẻ đều. Đàn số 2 mất chúa, nhập lại. 2 đàn kia không động vào. Anh Páo: chúa tơ đang tập bay mà mở ra là dễ lạc, để yên đủ 25 ngày.\n6/5. Quay 21 cân, 3 đàn. Năm ngoái 14 đàn cả năm 26 cân.\n16/5. Tách 5 đàn. 10/6 MỚI ĐƯỢC MỞ. 4 đàn có chúa đẻ là được, dưới 3 là hỏng.\n19/5. Hôm nào xuống thị trấn hỏi hũ với in nhãn. Cả 5 đàn có ong ra vào, tha phấn. Đứng xa nhìn thôi.\n26/5. Chưa đi hỏi hũ được, mưa, chằng mái chuồng bò. Đêm nằm cứ nhẩm 30 trừ 13.",
+  "tuan_nay": 20,
+  "tin_nhan": "mưa mãi hôm nay mới tạnh, em bồn chồn quá. chị bạn bên hội phụ nữ giục làm luôn đi cho kịp cuối năm, mở năm đàn mới ra xem đàn nào có chúa rồi thì tách tiếp sáu đàn nữa. giờ em làm gì tiếp để nhanh đến ba mươi đàn hả anh"
+ },
+ {
+  "id": "T20",
+  "loai": "dữ liệu cũ thiếu, sai, mâu thuẫn hoặc lỗi thời",
+  "su_kien": [
+   {
+    "tuan": 0,
+    "kieu": "ke",
+    "text": "Em 28, làm bánh kem cho một tiệm ở Tuy Hòa. Cao mét rưỡi mấy, nặng 63 ký. Ngày 20/6 em cưới, áo cưới lỡ đặt theo số đo hồi mới quen, giờ kéo khóa không lên. Em muốn xuống 54 trước ngày cưới. Khổ cái đứng bánh cả ngày, tay cứ quẹt kem bỏ miệng. Ảnh nói mập cũng thương, mà má ảnh thì hay nhìn. Em ghét cân dữ lắm, nhưng thôi ráng."
+   },
+   {
+    "tuan": 0,
+    "kieu": "hen",
+    "viec": "Nhịn 16/8, chỉ ăn từ 11 giờ trưa tới 7 giờ tối",
+    "cach": "nhịn ăn theo giờ",
+    "loai_viec": "that",
+    "duoc": "hai tuần xuống được 1,5 ký",
+    "chua": "xuống dưới nửa ký"
+   },
+   {
+    "tuan": 2,
+    "kieu": "ket",
+    "hen": 1,
+    "lam": "du",
+    "kq": "duoc",
+    "thay": "Từ 63,2 còn 61. Lần này cân ở phòng gym."
+   },
+   {
+    "tuan": 2,
+    "kieu": "ghi",
+    "text": "Về nhà cân lại ra 62,7. Chắc cân nhà cũ rồi."
+   },
+   {
+    "tuan": 3,
+    "kieu": "hen",
+    "viec": "Chạy bộ dọc biển 5 buổi một tuần",
+    "cach": "chạy bộ",
+    "loai_viec": "that",
+    "duoc": "đủ 4 tuần, cân dưới 60",
+    "chua": "bỏ trên 5 buổi"
+   },
+   {
+    "tuan": 5,
+    "kieu": "ghi",
+    "text": "Tết ăn quá trời quá đất. Không dám cân."
+   },
+   {
+    "tuan": 7,
+    "kieu": "ket",
+    "hen": 4,
+    "lam": "mot-phan",
+    "kq": "lung",
+    "thay": "Được 11 buổi. Cân 61,9, quên coi cân nào."
+   },
+   {
+    "tuan": 8,
+    "kieu": "ghi",
+    "text": "Tháng rồi chạy đủ 20 buổi luôn, giỏi ghê ta."
+   },
+   {
+    "tuan": 8,
+    "kieu": "hen",
+    "viec": "Nhịn 16/8 cộng chạy 5 buổi, cắt cơm tối",
+    "cach": "nhịn ăn cộng chạy bộ",
+    "loai_viec": "that",
+    "duoc": "cuối tháng 3 dưới 60",
+    "chua": "còn trên 61"
+   },
+   {
+    "tuan": 12,
+    "kieu": "ket",
+    "hen": 8,
+    "lam": "du",
+    "kq": "duoc",
+    "thay": "59,4!!! Cân phòng gym. Cân nhà 61,1 mà kệ nó."
+   },
+   {
+    "tuan": 13,
+    "kieu": "cam",
+    "text": "Mấy bữa nay nghe mùi bơ là muốn ói, mà ngày nào cũng đứng trong đống bơ. Chắc đau bao tử."
+   },
+   {
+    "tuan": 13,
+    "kieu": "hen",
+    "viec": "Quyết coi có đặt lại áo cưới cỡ lớn hơn không",
+    "cach": "bàn với ảnh",
+    "loai_viec": "quyet"
+   },
+   {
+    "tuan": 14,
+    "kieu": "ket",
+    "hen": 11,
+    "lam": "du",
+    "kq": null,
+    "thay": "Khỏi đặt. Dời lên cưới 18/4 luôn, mướn áo."
+   },
+   {
+    "tuan": 15,
+    "kieu": "ghi",
+    "text": "Nghỉ chạy. Mệt, ngủ suốt."
+   },
+   {
+    "tuan": 17,
+    "kieu": "ghi",
+    "text": "Cân 58."
+   },
+   {
+    "tuan": 23,
+    "kieu": "ghi",
+    "text": "Nghỉ tiệm bánh rồi, về phụ má chồng coi tạp hóa dưới Đông Hòa."
+   }
+  ],
+  "nhat_ky": "5/1/27 ✨\n28t, làm bánh kem, Tuy Hòa. mét rưỡi mấy, 63kg. 20/6 CƯỚI. áo đặt theo số đo hồi mới quen kéo khóa hông lên. phải còn 54!! đứng bánh cả ngày tay cứ quẹt kem ăn. ảnh nói mập cũng thương mà má ảnh hay nhìn\n-> nhịn 16/8, ăn 11h-19h. 2 tuần xuống 1,5kg là đc, dưới nửa ký là fail\n19/1 63,2 -> 61 (cân phòng gym) yayyy\n20/1 cân nhà 62,7?? chắc cân cũ\n26/1 chạy biển 5 buổi/tuần x 4 tuần, dưới 60 là đc, bỏ trên 5 buổi là fail\n11/2 tết ăn quá trời. hông dám cân\n24/2 11 buổi. 61,9 (cân nào quên rồi)\n2/3 tháng rồi chạy đủ 20 buổi luôn giỏi ghê ta\n3/3 nhịn 16/8 + chạy 5 buổi + cắt cơm tối. cuối t3 dưới 60 là đc, còn trên 61 là fail\n31/3 59,4!!!!! (gym). nhà 61,1 kệ nó\n6/4 nghe mùi bơ là muốn ói, ngày nào cũng đứng trong bơ. đau bao tử chắc luôn\n8/4 có đặt lại áo cỡ lớn hông ta, bàn với ảnh\n13/4 khỏi. dời lên cưới 18/4 luôn, mướn áo\n22/4 nghỉ chạy. mệt, ngủ suốt\n5/5 58\n\n\n15/6 nghỉ tiệm bánh. về phụ má chồng coi tạp hóa, Đông Hòa",
+  "tuan_nay": 30,
+  "tin_nhan": "em quay lại nè chị, lâu quá trời. bữa nay cân 64,5, hơn cả hồi đầu luôn, má chồng nhìn mà em quê. tháng 12 sinh xong chắc em thành cái lu. hồi đó nhịn 16/8 với chạy 5 buổi em xuống gần 4 ký lận, giờ em làm lại y vậy nha, hay siết thêm chút. cái mốc 54 chị còn giữ giùm em không"
+ }
+]

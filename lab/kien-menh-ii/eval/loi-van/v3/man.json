@@ -1,0 +1,207 @@
+[
+ {
+  "so": 1,
+  "cho": "Màn đầu, tiêu đề",
+  "cau": "Điều gì bạn muốn mà hôm nay chưa với tới?"
+ },
+ {
+  "so": 2,
+  "cho": "Màn đầu, dưới tiêu đề",
+  "cau": "Kể như kể với người quen: chuyện đang thế nào, bạn đang có gì, vướng ở đâu. Chưa biết mình muốn gì cũng được, cứ kể một việc bạn làm mà thấy vui."
+ },
+ {
+  "so": 3,
+  "cho": "Dưới nút Kể",
+  "cau": "Sổ nằm trên máy này. Chỉ khi bạn bấm hỏi AI thì lời kể mới rời máy."
+ },
+ {
+  "so": 4,
+  "cho": "Trên bản đồ, dưới tên một lối đi",
+  "cau": "còn thiếu 3 điều"
+ },
+ {
+  "so": 5,
+  "cho": "Trên bản đồ, dưới tên một điều đang thiếu",
+  "cau": "4 lối đi cần điều này"
+ },
+ {
+  "so": 6,
+  "cho": "Trên bản đồ, chân tranh",
+  "cau": "Chỗ đang đứng"
+ },
+ {
+  "so": 7,
+  "cho": "Cạnh điều người dùng nói là mình có",
+  "cau": "Theo lời bạn kể. Có lần nào bạn đã dùng tới nó thì kể thêm."
+ },
+ {
+  "so": 8,
+  "cho": "Cạnh một điều khác",
+  "cau": "Đã làm được với người khác. Ít nhất một lần có người khác thấy là được."
+ },
+ {
+  "so": 9,
+  "cho": "Cạnh một điều khác",
+  "cau": "Đã tự làm được. Chưa thử với người khác."
+ },
+ {
+  "so": 10,
+  "cho": "Sau khi AI đọc lời kể, trên danh sách những điều nó nghe được",
+  "cau": "Tôi nghe được thế này. Điều nào không đúng với bạn? Chỗ nào sai thì bấm để tắt dấu tích. Phần còn lại vào sổ, sau này vẫn sửa được."
+ },
+ {
+  "so": 11,
+  "cho": "Dưới lời của AI",
+  "cau": "Lời của AI. Nó chỉ biết những gì bạn kể, và có thể sai."
+ },
+ {
+  "so": 12,
+  "cho": "Trong hộp một lối đi",
+  "cau": "Lối này do AI gợi. Hỏi một người trong nghề trước khi tin."
+ },
+ {
+  "so": 13,
+  "cho": "Khi đang nghỉ",
+  "cau": "Đang nghỉ. Hẹn gặp lại ngày 2/3/2027. Trước ngày ấy không có việc gì phải nhớ."
+ },
+ {
+  "so": 14,
+  "cho": "Mở lại sau hai tháng",
+  "cau": "Dòng cuối trong sổ là 2 tháng trước. Không cần chép bù. Giờ chuyện ra sao rồi, có gì đã khác?"
+ },
+ {
+  "so": 15,
+  "cho": "Quá ngày hẹn vài hôm",
+  "cau": "Bạn hẹn xem lại ngày 9/1/2027. Chuyện ấy ra sao? Chưa làm cũng ghi được."
+ },
+ {
+  "so": 16,
+  "cho": "Sau hai lần ghi \"bớt muốn rồi\"",
+  "cau": "Hai lần gần đây bạn đều ghi là bớt muốn rồi. Nếu biết chắc sẽ làm được, bạn có còn muốn “Mở tiệm may” không? Còn thì mình tìm cách khác đỡ mệt hơn. Không còn thì dừng cũng được."
+ },
+ {
+  "so": 17,
+  "cho": "Có cơ hội sắp hết hạn",
+  "cau": "“Hội mời dạy hè” còn 9 ngày. Những thứ cần có thì bạn đã có. Nhận thì bạn phải bớt việc gì? Không nhận thì có tiếc không?"
+ },
+ {
+  "so": 18,
+  "cho": "Sau một kết quả tốt",
+  "cau": "Một lối vừa mở: Dạy tại nhà. Trước đây lối này còn thiếu “Dạy người mới”. Từ ngày 5/1/2027 thì không thiếu nữa."
+ },
+ {
+  "so": 19,
+  "cho": "Sau hai lần chưa được",
+  "cau": "Hai cách khác nhau, “Dạy người mới” vẫn chưa được. Bạn đã thử: dạy ở chợ; dạy qua điện thoại. Bạn có quen ai làm được chuyện này để nhờ hay làm chung không?"
+ },
+ {
+  "so": 20,
+  "cho": "Lần trước ghi là có chuyện nhà",
+  "cau": "Lần trước có chuyện chen ngang. Lần ấy không tính. Chuyện kia đã yên chưa? Chưa thì việc này cứ để đó."
+ },
+ {
+  "so": 21,
+  "cho": "Sau khi đo giờ dùng điện thoại ba ngày",
+  "cau": "Con số bạn có: 4 giờ 10; 3 giờ 50; 5 giờ. Từ nay có cái để so."
+ },
+ {
+  "so": 22,
+  "cho": "Một tuần sau khi đo",
+  "cau": "Trong những ngày ấy, có ngày nào nhiều hơn hay ít hơn hẳn không? Hôm đó có chuyện gì? Kể ra, rồi hãy chọn nên đổi điều gì."
+ },
+ {
+  "so": 23,
+  "cho": "Chưa ghi điều muốn",
+  "cau": "Chưa cần biết mình muốn gì. Có việc nào bạn từng làm lâu mà không ai bảo? Hay có việc gì người ta cứ tìm tới bạn để nhờ? Kể một lần gần nhất."
+ },
+ {
+  "so": 24,
+  "cho": "Hai tuần sau",
+  "cau": "Hôm nay, bạn nói điều mình muốn thế nào? Viết bằng lời của hôm nay. Câu cũ sẽ được đặt bên cạnh để bạn tự xem mình có đổi ý không."
+ },
+ {
+  "so": 25,
+  "cho": "Một lối đã đủ điều kiện",
+  "cau": "“Dạy tại nhà” không còn thiếu gì, theo những gì bạn ghi. Có thể thử với một người thật được rồi."
+ },
+ {
+  "so": 26,
+  "cho": "Điều nhiều lối cùng cần",
+  "cau": "Có “Chỗ dạy” thì 3 lối cùng dễ đi hơn. Điều này bạn đã có được chút nào chưa? Có ai có sẵn để bạn hỏi hay mượn không?"
+ },
+ {
+  "so": 27,
+  "cho": "Chưa có lối",
+  "cau": "Chưa thấy lối nào. Bạn có biết ai đang làm được điều bạn muốn không? Kể ra đây, dù mới chỉ là một cái tên."
+ },
+ {
+  "so": 28,
+  "cho": "Khi mọi chuyện yên",
+  "cau": "Lúc này chưa cần làm gì thêm. Có chuyện mới thì kể. Không có thì sổ cứ đóng."
+ },
+ {
+  "so": 29,
+  "cho": "Ghi là chưa làm vì việc quá lớn",
+  "cau": "Việc ấy lớn quá, một lần không làm hết. Lần tới chỉ hẹn phần đầu thôi."
+ },
+ {
+  "so": 30,
+  "cho": "Ghi là chưa làm vì không có thì giờ",
+  "cau": "Chưa có lúc nào để làm, nên chưa nói được cách này hay hay dở. Tuần này không có thì để tuần khác."
+ },
+ {
+  "so": 31,
+  "cho": "Ghi được, không ai ngoài mình thấy",
+  "cau": "Bạn làm được rồi. Khi nào tiện thì làm cho một người khác xem hay dùng thử."
+ },
+ {
+  "so": 32,
+  "cho": "Ghi được, có người khen",
+  "cau": "Lần này người khác cũng thấy là được. Làm lại lần nữa vẫn được thì chắc hơn."
+ },
+ {
+  "so": 33,
+  "cho": "Ghi được lần thứ ba",
+  "cau": "Đã làm lại được, và người khác cũng thấy. Mai này có đổi hướng, điều này vẫn là của bạn."
+ },
+ {
+  "so": 34,
+  "cho": "Ghi chưa được lần thứ hai, đã làm đủ",
+  "cau": "Đã 2 cách đều chưa được. Lần tới nên thử một cách khác hẳn. Điều bạn muốn thì vẫn giữ."
+ },
+ {
+  "so": 35,
+  "cho": "Ghi lưng chừng",
+  "cau": "Lần này chưa rõ là được hay chưa, cũng không sao. Lần tới, trước khi làm, ghi sẵn một điều dễ thấy để so."
+ },
+ {
+  "so": 36,
+  "cho": "Cơ hội đã qua hạn",
+  "cau": "“Hội mời dạy hè” đã khép ngày 9/1/2027. Bạn có kịp không? Lỡ cũng không sao, ghi lại để khỏi còn vướng trong đầu."
+ },
+ {
+  "so": 37,
+  "cho": "Bấm “Đã tới” ở điều mình theo đuổi",
+  "cau": "Bạn đã tới: Mở tiệm may. Đứng ở đây nhìn ra, có điều gì trước kia bạn không dám nghĩ tới? Chưa thấy gì thì cứ ở lại đây đã."
+ },
+ {
+  "so": 38,
+  "cho": "Đang theo một điều mà vừa ghi một điều muốn khác",
+  "cau": "Từ nay bạn theo điều nào? Theo điều mới, thôi điều cũ · Theo điều mới, gác điều cũ · Vẫn theo điều cũ. Những gì bạn đang có thì vẫn còn nguyên, theo điều nào cũng vậy."
+ },
+ {
+  "so": 39,
+  "cho": "Không dùng AI, trên từng câu mình vừa kể có ô để chọn",
+  "cau": "Câu nào là gì? Lời kể đã nằm trọn trong sổ. Chỗ này để đưa lên bản đồ những câu bạn chọn."
+ },
+ {
+  "so": 40,
+  "cho": "Cạnh một số tiền hay đồ dùng mình có",
+  "cau": "Đang có, theo lời bạn"
+ },
+ {
+  "so": 41,
+  "cho": "Khi có quyết định lớn",
+  "cau": "Việc này bạn tự quyết. Trước khi quyết, thử trả lời ba câu: Làm rồi có rút lại được không? · Hạn này là thật, hay có người đang giục? · Hỏi ai cho chắc: bác sĩ, luật sư, ngân hàng, hay người khác?"
+ }
+]
