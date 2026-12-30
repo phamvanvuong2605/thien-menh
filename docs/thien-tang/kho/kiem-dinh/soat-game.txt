@@ -1,0 +1,7 @@
+Đã quét 453 chuỗi tiếng Việt. Đánh dấu 5 lần.
+  R1 nói tương lai về người chơi: 5
+- [R1 nói tương lai về người chơi] cong-phap-content.js:44 :: Với một mục tiêu, viết bốn dòng ngắn: điều ta mong; khi nó thành, ta thấy gì; thứ trong chính ta dễ cản đường nhất; nếu thứ đó đến, ta sẽ làm gì. Ngày nào đọc l
+- [R1 nói tương lai về người chơi] cong-phap-content.js:45 :: Đối · nếu nó đến, ta sẽ
+- [R1 nói tương lai về người chơi] cong-phap-content.js:127 :: Nestojko và cộng sự (2014) cho thấy người học với ý định sẽ giảng lại cho người khác ghi nhớ và sắp xếp kiến thức tốt hơn người chỉ học để làm bài kiểm tra.
+- [R1 nói tương lai về người chơi] destiny-content.js:110 :: “Ba nét này là dấu của ta hồi còn học việc. Tay non, chỉ được cái sống kiếm chắc. Nếu ngươi muốn giữ nó, ta sẽ mài lại phần lưỡi.”
+- [R1 nói tương lai về người chơi] encounter-data.js:76 :: “Ta nợ ngươi một chỗ trên bản đồ. Nếu vào thôn trước, cứ để mắt tới khoảng đất cạnh Linh Thụ. Ta sẽ tìm đến đó.”
