@@ -17,23 +17,23 @@ export function dan(so,ngay){
   if(den)return D('cho-ket',`“${g(den.viec)}”`,den.han===ngay?'Hôm nay là ngày bạn hẹn xem lại. Chuyện ấy ra sao?':`Bạn hẹn xem lại ngày ${ngayDoc(den.han)}. Chuyện ấy ra sao? Chưa làm cũng ghi được.`,['ket:'+den.id]);
   // Hai lần gần nhất đều nói bớt muốn: hỏi về điều muốn trước khi bàn cách làm.
   const mu=ketXong.filter(x=>x.ket.muon).slice(-2);
-  if(b.chi&&mu.length===2&&mu.every(x=>x.ket.muon==='bot'))return D('bot-muon','Hai lần gần đây bạn đều ghi là bớt muốn rồi.',`Nếu biết chắc sẽ làm được, bạn có còn muốn “${g(b.chi.text,70)}” không? Còn thì cách làm đang bào mòn bạn. Không còn thì được phép thôi.`,['xet-chi']);
+  if(b.chi&&mu.length===2&&mu.every(x=>x.ket.muon==='bot'))return D('bot-muon','Hai lần gần đây bạn đều ghi là bớt muốn rồi.',`Nếu biết chắc sẽ làm được, bạn có còn muốn “${g(b.chi.text,70)}” không? Còn thì mình tìm cách khác đỡ mệt hơn. Không còn thì dừng cũng được.`,['xet-chi']);
   const co=b.ngo.filter(c=>c.con!==null&&c.con<=14&&c.con>=0).sort((x,y)=>x.con-y.con)[0];
-  if(co)return D('co',co.con===0?`“${g(co.text,70)}” khép hôm nay.`:`“${g(co.text,70)}” còn ${co.con} ngày.`,co.thieu.length?`Lối này còn thiếu: ${co.thieu.map(d=>d.text.toLowerCase()).join(', ')}. Bỏ qua thì mất gì? Nếu không kể ra được thì cứ để nó qua.`:'Bạn đang có đủ thứ nó đòi. Hạn này có thật không, và bỏ qua thì mất gì?',['xem:'+co.id]);
-  const mo=vuaMo(so).filter(x=>s.cua.get(x.cua)?.tt!=='qua').at(-1);
-  if(mo&&cachNgay(mo.ngay,ngay)<=10)return D('vua-mo',`Một lối vừa đi được: ${g(mo.text,70)}.`,`Trước ngày ${ngayDoc(mo.ngay)}, nó còn vướng ở “${g(mo.nho.join(', '),80)}”. Nay thì không.`,['xem:'+mo.cua]);
+  if(co)return D('co',co.con===0?`“${g(co.text,70)}” khép hôm nay.`:`“${g(co.text,70)}” còn ${co.con} ngày.`,co.thieu.length?`Lối này còn thiếu: ${co.thieu.map(d=>d.text.toLowerCase()).join(', ')}. Bỏ qua thì bạn mất gì? Nếu không nghĩ ra thì cứ để nó qua.`:'Những thứ cần có thì bạn đã có. Nhận thì bạn phải bớt việc gì? Không nhận thì có tiếc không?',['xem:'+co.id]);
+  const mo=vuaMo(so).filter(x=>x.con).at(-1);
+  if(mo&&cachNgay(mo.ngay,ngay)<=10)return D('vua-mo',`Một lối vừa mở: ${g(mo.text,70)}.`,`Trước đây lối này còn thiếu “${g(mo.nho.join(', '),80)}”. Từ ngày ${ngayDoc(mo.ngay)} thì không thiếu nữa.`,['xem:'+mo.cua]);
   const nhieu=[...b.dieu.values()].find(d=>d.hong.filter(h=>h.du).length>=2&&!d.co);
-  if(nhieu&&!b.dang.length){const h=nhieu.hong.filter(x=>x.du);return D('doi-cach',`${h.length===2?'Hai':h.length} cách khác nhau, làm đủ cả, mà “${g(nhieu.text,60)}” vẫn chưa được.`,`Đã thử: ${h.map(x=>g(x.cach,50).toLowerCase()).join('; ')}. Gắng thêm chắc không phải câu trả lời. Có ai đang có sẵn điều này để bạn đi cùng, hay có lối nào không cần tới nó?`,['ke','moi-ai']);}
+  if(nhieu&&!b.dang.length){const h=nhieu.hong.filter(x=>x.du);return D('doi-cach',`${h.length===2?'Hai':h.length} cách khác nhau, làm đủ cả, mà “${g(nhieu.text,60)}” vẫn chưa được.`,`Đã thử: ${h.map(x=>g(x.cach,50).toLowerCase()).join('; ')}. Gắng thêm theo kiểu cũ chắc cũng vậy. Bạn có quen ai làm được chuyện này để nhờ hay làm chung không?`,['ke','moi-ai']);}
   if(b.dang.length){const x=b.dang[0];return D('dang-lam',`“${g(x.viec,120)}”`,x.han?`Xem lại ngày ${ngayDoc(x.han)}. Tới lúc ấy không cần tính thêm gì.`:'Làm xong lúc nào thì ghi lúc ấy.',['ket:'+x.id]);}
-  if(cuoi&&['bien-co'].includes(cuoi.ket.can))return D('bien-co','Lần trước có chuyện chen ngang.','Lần ấy không nói gì về cách làm của bạn. Chuyện kia đã yên chưa? Chưa thì để đó.',['ke','nghi']);
-  if(cuoi?.kieu==='do'&&cuoi.ket.so&&cachNgay(cuoi.ket.ngay,ngay)<=14)return D('sau-do',`Bạn đã có con số: ${g(cuoi.ket.so,60)}.`,'Trong mấy lần ghi ấy, có lần nào khác hẳn những lần kia không? Hôm đó đã có chuyện gì? Kể ra, rồi hãy chọn nên đổi điều gì.',['ke']);
+  if(cuoi&&['bien-co'].includes(cuoi.ket.can))return D('bien-co','Lần trước có chuyện chen ngang.','Lần ấy không tính. Chuyện kia đã yên chưa? Chưa thì việc này cứ để đó.',['ke','nghi']);
+  if(cuoi?.kieu==='do'&&cuoi.ket.so&&cachNgay(cuoi.ket.ngay,ngay)<=14)return D('sau-do',`Bạn đã có con số: ${g(cuoi.ket.so,60)}.`,'Trong những ngày ấy, có ngày nào nhiều hơn hay ít hơn hẳn không? Hôm đó có chuyện gì? Kể ra, rồi hãy chọn nên đổi điều gì.',['ke']);
   if(!b.chi)return D('chua-chi','Chưa cần biết mình muốn gì.','Có việc nào bạn từng làm lâu mà không ai bảo? Hay có việc gì người ta cứ tìm tới bạn để nhờ? Kể một lần gần nhất.',['ke']);
   const c=b.chi,t=cachNgay(c.ngay,ngay),lan=c.nhac.length;
-  if((lan===0&&t>=14)||(lan===1&&t>=42&&cachNgay(c.nhac[0].ngay,ngay)>=21))return D('nhac','Viết lại điều bạn đang muốn, đừng xem câu cũ.','Hai câu sẽ được đặt cạnh nhau. Khác nhau cũng không sao, chỉ để bạn thấy nó đang đi về đâu.',['nhac']);
+  if((lan===0&&t>=14)||(lan===1&&t>=42&&cachNgay(c.nhac[0].ngay,ngay)>=21))return D('nhac','Viết lại điều bạn đang muốn, đừng xem câu cũ.','Hai câu sẽ được đặt cạnh nhau. Khác nhau cũng không sao, chỉ để bạn thấy mình đã đổi ý tới đâu.',['nhac']);
   const theo=b.theo,di=b.ngo.filter(x=>x.di==='duoc'&&(!x.chi||x.chi===c.id));
-  if(theo?.di==='duoc'||di.length){const x=theo?.di==='duoc'?theo:di[0];return D('go',`“${g(x.text,70)}” không còn thiếu gì, theo những gì bạn ghi.`,`${x.ai?`Người mở lối này: ${x.ai}. `:''}Chuẩn bị thêm sẽ không cho biết điều mà một lần gõ cửa cho biết.`,['hen:'+x.id,'xem:'+x.id]);}
-  if(b.thieu.length){const d=b.thieu[0];return D('dung',d.giu.length>1?`“${g(d.text,70)}” đang giữ ${d.giu.length} lối cùng lúc.`:`Lối gần nhất đang đợi một điều: ${g(d.text,70)}.`,d.nguon==='ai'?'Đây là điều AI đoán. Hỏi một người trong nghề xem có đúng là cần tới nó không, trước khi bỏ công.':'Bạn đang có tới đâu, và ai có sẵn điều này để hỏi hay mượn?',['hen:'+d.id,'xem:'+d.id]);}
-  if(!b.ngo.length)return D('chua-loi','Chưa thấy lối nào.','Ai đang ở gần chỗ bạn muốn tới? Bạn đã làm được gì mà người ấy chưa biết? Kể ra đây, dù mới chỉ là một cái tên.',['ke','moi-ai']);
+  if(theo?.di==='duoc'||di.length){const x=theo?.di==='duoc'?theo:di[0];return D('go',`“${g(x.text,70)}” không còn thiếu gì, theo những gì bạn ghi.`,`${x.ai?`Người mở lối này: ${x.ai}. `:''}Có thể thử với một người thật được rồi.`,['hen:'+x.id,'xem:'+x.id]);}
+  if(b.thieu.length){const d=b.thieu[0];return D('dung',d.giu.length>1?`Có “${g(d.text,70)}” thì ${d.giu.length} lối cùng dễ đi hơn.`:`Lối gần nhất còn thiếu một điều: ${g(d.text,70)}.`,d.nguon==='ai'?'Đây là điều AI đoán. Hỏi một người trong nghề xem có đúng là cần tới nó không, trước khi bỏ công.':'Điều này bạn đã có được chút nào chưa? Có ai có sẵn để bạn hỏi hay mượn không?',['hen:'+d.id,'xem:'+d.id]);}
+  if(!b.ngo.length)return D('chua-loi','Chưa thấy lối nào.','Bạn có biết ai đang làm được điều bạn muốn không? Kể ra đây, dù mới chỉ là một cái tên.',['ke','moi-ai']);
   return D('yen','Lúc này chưa cần làm gì thêm.','Có chuyện mới thì kể. Không có thì sổ cứ đóng.',['ke']);
 }
 
@@ -41,14 +41,14 @@ export function dan(so,ngay){
 export function dapKet(so,id){
   const s=dung(so),x=s.buoc.get(id),k=x.ket,d=docSo(s).dieu.get(x.nham),r=[];
   if(k.lam==='chua'){
-    return [{'khong-co-cho':'Vậy điều phải tìm trước là một chỗ trong ngày, chưa phải là cách làm.','qua-lon':'Việc ấy đã lớn hơn một lần làm. Lần tới chỉ hẹn phần đầu của nó.','chua-biet-bat-dau':'Việc ấy còn thiếu một câu: làm gì trong mười phút đầu tiên.','khong-muon':'Ghi lại điều ấy là đã biết thêm một điều thật. Chưa cần giải thích.','bien-co':'Lần này không tính. Lo xong chuyện kia đã.','doi-nguoi':'Đợi người khác thì việc của bạn là hẹn một ngày sẽ hỏi lại.'}[k.can]??'Đã ghi. Việc này chưa cho biết gì về cách làm, vì chưa làm.'];
+    return [{'khong-co-cho':'Chưa có lúc nào để làm, nên chưa nói được cách này hay hay dở. Tuần này không có thì để tuần khác.','qua-lon':'Việc ấy lớn quá, một lần không làm hết. Lần tới chỉ hẹn phần đầu thôi.','chua-biet-bat-dau':'Việc ấy còn thiếu một câu: làm gì trong mười phút đầu tiên.','khong-muon':'Ghi lại điều ấy là đã biết thêm một điều thật. Chưa cần giải thích.','bien-co':'Lần này không tính. Lo xong chuyện kia đã.','doi-nguoi':'Đợi người khác thì việc của bạn là hẹn một ngày sẽ hỏi lại.'}[k.can]??'Đã ghi. Việc này chưa cho biết gì về cách làm, vì chưa làm.'];
   }
-  if(k.so)r.push(`Con số bạn có: ${k.so}. Trước hôm nay bạn chưa có con số nào.`.replace('Trước hôm nay bạn chưa có con số nào.',[...s.buoc.values()].some(y=>y.id!==id&&y.nham===x.nham&&y.ket?.so)?'Lần ghi trước vẫn nằm trong sổ, đặt cạnh nhau mà xem.':'Đây là chỗ bắt đầu, chưa phải tốt hay xấu.'));
+  if(k.so)r.push(`Con số bạn có: ${k.so}. Trước hôm nay bạn chưa có con số nào.`.replace('Trước hôm nay bạn chưa có con số nào.',[...s.buoc.values()].some(y=>y.id!==id&&y.nham===x.nham&&y.ket?.so)?'Lần ghi trước vẫn nằm trong sổ, đặt cạnh nhau mà xem.':'Ghi vậy để biết mình đang ở đâu, không để khen chê.'));
   if(x.doan)r.push(`Trước khi làm, bạn đoán: “${x.doan}”.`);
   if(k.lam==='mot-phan'&&k.dat==='chua')r.push('Mới làm một phần, nên chưa biết cách này có được hay không.');
-  else if(k.dat==='chua'){const h=d?.hong.filter(y=>y.du).length??0;r.push(h>=2?`Đây là cách thứ ${h} đã làm đủ mà chưa được. Nên ngờ con đường hơn là ngờ sức mình.`:'Làm đủ rồi mà chưa được. Giữ lại điều gì của cách này, đổi điều gì?');}
-  else if(k.dat==='duoc')r.push(k.dap?(d?.tt==='lap'?'Đời thật đã đáp lại hơn một lần. Điều này bây giờ là của bạn, dù mai này bạn đổi hướng.':'Có người ngoài đáp lại. Một lần thì mới là một lần.'):'Được, ở chỗ chỉ có bạn thấy. Khi nào tiện, cho một người thật dùng thử.');
-  else if(k.dat==='lung')r.push('Chưa ngã ngũ. Lần sau, viết dấu “được” hẹp hơn một chút.');
+  else if(k.dat==='chua'){const h=d?.hong.filter(y=>y.du).length??0;r.push(h>=2?`Bạn đã làm đủ cả ${h} cách mà vẫn chưa được. Lần tới nên thử một cách khác hẳn. Điều bạn muốn thì vẫn giữ.`:'Làm đủ rồi mà chưa được. Giữ lại điều gì của cách này, đổi điều gì?');}
+  else if(k.dat==='duoc')r.push(k.dap?(d?.tt==='lap'?'Đã làm lại được, và người khác cũng thấy. Mai này có đổi hướng, điều này vẫn là của bạn.':'Lần này người khác cũng thấy là được. Làm lại lần nữa vẫn được thì chắc hơn.'):'Bạn làm được rồi. Khi nào tiện thì làm cho một người khác xem hay dùng thử.');
+  else if(k.dat==='lung')r.push('Lần này chưa rõ là được hay chưa, cũng không sao. Lần tới, trước khi làm, ghi sẵn một điều dễ thấy để so.');
   if(k.muon==='bot')r.push('Bạn cũng ghi là bớt muốn rồi. Mai còn vậy thì hãy tin nó.');
   if(!r.length)r.push(k.thay?'Đã ghi. Điều bạn vừa thấy đổi được gì ở việc sắp tới không?':'Đã ghi.');
   return r;

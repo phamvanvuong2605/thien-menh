@@ -1,0 +1,846 @@
+{
+ "man": [
+  {
+   "so": 1,
+   "a": {
+    "hieu": "Hỏi tui muốn cái gì mà giờ chưa có được.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Muốn gì mà chưa có. Kiểu muốn mua cái xe riêng.",
+    "ngay": true,
+    "kho_chiu": "Hơi văn vẻ, nhưng hiểu."
+   },
+   "c": {
+    "hieu": "Mình đang muốn gì mà chưa đạt được.",
+    "ngay": true,
+    "kho_chiu": "“Chưa với tới” hơi giống câu quảng cáo khoá học, còn chịu được."
+   }
+  },
+  {
+   "so": 2,
+   "a": {
+    "hieu": "Biểu tui kể chuyện như nói với hàng xóm. Còn khúc “quên giờ” chắc là việc mình hay quên giờ làm, như quên giờ uống thuốc?",
+    "ngay": false,
+    "kho_chiu": "Câu dài, đọc tới khúc cuối phải ngừng lại."
+   },
+   "b": {
+    "hieu": "Kể thoải mái: đang ra sao, có gì, kẹt chỗ nào. Không biết muốn gì thì kể việc mình mê tới mức quên cả giờ.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Kể tự nhiên tình hình, thứ đang có, chỗ kẹt. Chưa rõ thì kể việc khiến mình mải mê.",
+    "ngay": true,
+    "kho_chiu": "Mẹo “việc làm quên giờ” nghe quen trong sách hướng nghiệp, nhưng cách mời dễ chịu."
+   }
+  },
+  {
+   "so": 3,
+   "a": {
+    "hieu": "Cuốn sổ ở trong điện thoại này. Bấm cái AI thì lời mình mới gửi đi đâu đó. AI là cái gì thì tui không rành.",
+    "ngay": false,
+    "kho_chiu": "Hơi lo: gửi đi đâu, ai đọc?"
+   },
+   "b": {
+    "hieu": "Dữ liệu lưu trên máy mình, bấm hỏi AI mới gửi ra ngoài.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Lưu cục bộ, chỉ gửi đi khi mình bấm hỏi AI.",
+    "ngay": true,
+    "kho_chiu": "Rõ, tạo tin tưởng. Chỉ muốn biết thêm là gửi cho bên nào."
+   }
+  },
+  {
+   "so": 4,
+   "a": {
+    "hieu": "Còn thiếu ba món gì đó mới đi được.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Muốn theo đường này thì còn thiếu ba thứ.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Hướng này còn ba điều kiện chưa có.",
+    "ngay": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 5,
+   "a": {
+    "hieu": "Giữ bốn lối? Giữ chỗ cho bốn lối đi hả? Tui chịu.",
+    "ngay": false,
+    "kho_chiu": "Không hiểu nên thấy mình dốt."
+   },
+   "b": {
+    "hieu": "Chắc là đang giữ được bốn đường, tức là mình có bốn đường rồi.",
+    "ngay": false,
+    "kho_chiu": "Cụt quá, hiểu ngược cũng nên."
+   },
+   "c": {
+    "hieu": "Chắc là thiếu điều này thì bốn lối bị kẹt. Mà cũng có thể là nó đang giữ cho bốn lối còn mở.",
+    "ngay": false,
+    "kho_chiu": "“Giữ” hai nghĩa trái nhau, phải đoán."
+   }
+  },
+  {
+   "so": 6,
+   "a": {
+    "hieu": "Chỗ mình đang đứng bây giờ, giống bản đồ ở bến xe.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Vị trí hiện tại của mình.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Hiện trạng của mình.",
+    "ngay": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 7,
+   "a": {
+    "hieu": "Tui nói tui có, mà cuốn sổ nói chưa thấy. Vậy là không tin tui.",
+    "ngay": true,
+    "kho_chiu": "Giống bị nghi nói láo."
+   },
+   "b": {
+    "hieu": "Mình bảo có nhưng chưa có gì chứng minh.",
+    "ngay": true,
+    "kho_chiu": "Như bị công an hỏi giấy tờ. Hai câu đầu lại lặp nhau."
+   },
+   "c": {
+    "hieu": "Mới là mình tự khai, chưa có bằng chứng.",
+    "ngay": true,
+    "kho_chiu": "Bị nghi ngờ. “Bạn nói là có” nghe mỉa."
+   }
+  },
+  {
+   "so": 8,
+   "a": {
+    "hieu": "Cái này xài được thiệt rồi, có người ta khen hay mua rồi.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Đã làm được thật ngoài đời.",
+    "ngay": true,
+    "kho_chiu": "“Việc thật đáp lại” nghe lạ tai."
+   },
+   "c": {
+    "hieu": "Đã được kiểm chứng ngoài thực tế.",
+    "ngay": true,
+    "kho_chiu": "“Việc thật đáp lại” gượng, giống câu dịch."
+   }
+  },
+  {
+   "so": 9,
+   "a": {
+    "hieu": "Mới có chút dấu hiệu. Được rồi mà chưa ra ngoài… được là được cái gì?",
+    "ngay": false,
+    "kho_chiu": "Nói được rồi lại nói chưa, rối."
+   },
+   "b": {
+    "hieu": "Mới tập ở nhà thì được, chưa làm thật.",
+    "ngay": false,
+    "kho_chiu": "“Đã được” với “mới thấy dấu hiệu” đá nhau."
+   },
+   "c": {
+    "hieu": "Đã làm được trong phạm vi riêng, chưa thử với người khác.",
+    "ngay": false,
+    "kho_chiu": "Đọc hai lần mới khớp hai vế. “Dấu hiệu” của cái gì không nói."
+   }
+  },
+  {
+   "so": 10,
+   "a": {
+    "hieu": "Nó đọc lại lời tui, cái nào sai thì bỏ dấu. Bỏ dấu là đánh dấu vô hay xoá dấu ra?",
+    "ngay": false,
+    "kho_chiu": "Sợ bấm lộn."
+   },
+   "b": {
+    "hieu": "Kiểm lại, cái nào sai thì bỏ tích, còn lại lưu.",
+    "ngay": true,
+    "kho_chiu": "Hơi dài, nhưng rõ việc phải làm."
+   },
+   "c": {
+    "hieu": "Xác nhận bản tóm tắt, bỏ chọn cái sai, còn lại được lưu.",
+    "ngay": true,
+    "kho_chiu": "Hỏi rồi trả lời luôn nên hơi thừa một câu. Giọng thì ổn."
+   }
+  },
+  {
+   "so": 11,
+   "a": {
+    "hieu": "Cái này máy nói, có khi trật, đừng tin hết.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "AI nói, có thể sai.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Nhắc rằng AI chỉ biết điều mình kể và có thể sai.",
+    "ngay": true,
+    "kho_chiu": "Thật thà, thích."
+   }
+  },
+  {
+   "so": 12,
+   "a": {
+    "hieu": "Đường này máy bày. Hỏi người làm nghề đó rồi hãy tin.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "AI gợi ý, nên hỏi người trong nghề đã.",
+    "ngay": true,
+    "kho_chiu": "Hơi ra lệnh, nhưng đúng."
+   },
+   "c": {
+    "hieu": "Gợi ý chưa kiểm chứng, cần hỏi người có nghề.",
+    "ngay": true,
+    "kho_chiu": ""
+   }
+  },
+  {
+   "so": 13,
+   "a": {
+    "hieu": "Đang nghỉ, tới mùng 2 tháng 3 mới coi lại. Khỏi lo.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Tạm nghỉ, 2/3 quay lại, từ giờ tới đó không phải nhớ gì.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Đang tạm dừng, không có việc gì tồn.",
+    "ngay": true,
+    "kho_chiu": "Dễ chịu. Dòng cuối khiến nhẹ đầu."
+   }
+  },
+  {
+   "so": 14,
+   "a": {
+    "hieu": "Hai tháng rồi không ghi. Khỏi ghi bù, kể chuyện bây giờ thôi.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Lâu rồi không vào, không cần ghi lại, giờ thế nào.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Bỏ hai tháng cũng không sao, kể tình hình hiện tại.",
+    "ngay": true,
+    "kho_chiu": "Dễ chịu, không trách."
+   }
+  },
+  {
+   "so": 15,
+   "a": {
+    "hieu": "Hẹn bữa đó coi lại, giờ sao rồi? Chưa làm cũng nói được.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Tới hẹn rồi, việc thế nào, chưa làm cũng ghi.",
+    "ngay": true,
+    "kho_chiu": "“Chuyện ấy” là chuyện nào thì phải hiện ra, tôi quên rồi."
+   },
+   "c": {
+    "hieu": "Tới ngày hẹn, báo tình hình, chưa làm cũng được.",
+    "ngay": true,
+    "kho_chiu": "Không trách móc. Nên nêu tên việc."
+   }
+  },
+  {
+   "so": 16,
+   "a": {
+    "hieu": "Hỏi tui còn muốn mở tiệm may không. Cách làm bào mòn là sao? Được phép thôi là ai cho phép?",
+    "ngay": false,
+    "kho_chiu": "Khúc cuối nghe như cho phép mình bỏ, tui đâu có xin."
+   },
+   "b": {
+    "hieu": "Chán hai lần rồi, còn muốn mở tiệm không. Còn muốn thì đang làm sai cách, không thì bỏ.",
+    "ngay": false,
+    "kho_chiu": "“Được phép thôi” đọc vấp, tưởng thiếu chữ. Lại phán mình bị bào mòn."
+   },
+   "c": {
+    "hieu": "Nếu chắc thành công mà vẫn muốn thì vấn đề ở cách làm, hết muốn thì dừng.",
+    "ngay": true,
+    "kho_chiu": "“Bào mòn bạn”, “được phép thôi” là giọng trị liệu trên mạng. Kết luận hộ mình từ một câu hỏi."
+   }
+  },
+  {
+   "so": 17,
+   "a": {
+    "hieu": "Còn 9 ngày. Mình đủ hết rồi, hỏi có nên làm không, bỏ thì mất gì.",
+    "ngay": true,
+    "kho_chiu": "Chữ “nó đòi” hơi cộc. Hạn có thật hay không thì tui biết sao được."
+   },
+   "b": {
+    "hieu": "Còn 9 ngày, mình đủ điều kiện, hỏi có phải hạn thật không, bỏ có tiếc không.",
+    "ngay": true,
+    "kho_chiu": "Hạn người ta ghi rành rành sao lại hỏi thật hay không."
+   },
+   "c": {
+    "hieu": "Xét xem hạn chót có thật sự cứng không và cái giá khi bỏ qua.",
+    "ngay": true,
+    "kho_chiu": "Câu hỏi có ích. Không rõ nó đang giục hay đang can."
+   }
+  },
+  {
+   "so": 18,
+   "a": {
+    "hieu": "Đường dạy tại nhà giờ đi được rồi. Hồi trước kẹt chỗ dạy người mới.",
+    "ngay": false,
+    "kho_chiu": "“Một lối vừa đi được” tưởng là vừa đi xong."
+   },
+   "b": {
+    "hieu": "Dạy tại nhà giờ làm được, trước kẹt vụ dạy người mới, nay hết kẹt.",
+    "ngay": true,
+    "kho_chiu": "Câu hơi lòng vòng."
+   },
+   "c": {
+    "hieu": "Hướng Dạy tại nhà vừa được mở nhờ gỡ xong Dạy người mới.",
+    "ngay": true,
+    "kho_chiu": "Vui mà nói khô. “Vừa đi được” mơ hồ: vừa mở hay vừa đi xong."
+   }
+  },
+  {
+   "so": 19,
+   "a": {
+    "hieu": "Làm hai cách rồi mà không được. Đừng ráng nữa, kiếm người biết làm chung, hay đi đường khác.",
+    "ngay": true,
+    "kho_chiu": "Hơi buồn, nhưng nói đúng."
+   },
+   "b": {
+    "hieu": "Thử hai cách không được thì tìm người có sẵn mà làm cùng, hoặc đi đường khác.",
+    "ngay": true,
+    "kho_chiu": "Dài. “Đang có sẵn điều này” phải nghĩ xem là điều gì."
+   },
+   "c": {
+    "hieu": "Cố thêm không hiệu quả, nên mượn sức người khác hoặc đi vòng.",
+    "ngay": true,
+    "kho_chiu": "“Không phải câu trả lời” giống câu dịch từ tiếng Anh. Hai câu hỏi cuối thì tốt."
+   }
+  },
+  {
+   "so": 20,
+   "a": {
+    "hieu": "Bữa trước nhà có chuyện, không phải lỗi mình. Yên chưa, chưa thì thôi.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Lần trước bận việc nhà, không tính. Giờ xong chưa.",
+    "ngay": true,
+    "kho_chiu": "“Không nói gì về cách làm của bạn” phải đọc lại."
+   },
+   "c": {
+    "hieu": "Lần trước hỏng vì ngoại cảnh, không kết luận gì về cách làm. Chưa ổn thì gác lại.",
+    "ngay": true,
+    "kho_chiu": "Tử tế."
+   }
+  },
+  {
+   "so": 21,
+   "a": {
+    "hieu": "Mấy bữa coi điện thoại bốn, năm tiếng. Mới là bắt đầu, chưa khen chê.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Số giờ dùng điện thoại, chưa đánh giá gì.",
+    "ngay": true,
+    "kho_chiu": "Nói “chưa phải tốt hay xấu” lại thấy sắp bị chê."
+   },
+   "c": {
+    "hieu": "Số liệu ban đầu, chưa phán xét.",
+    "ngay": true,
+    "kho_chiu": "Ổn. Chữ “chưa” hơi ngụ ý sau này sẽ chấm."
+   }
+  },
+  {
+   "so": 22,
+   "a": {
+    "hieu": "Có bữa nào khác mấy bữa kia không, bữa đó có gì? Kể rồi hãy tính.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Ngày nào khác hẳn, vì sao, rồi mới chọn đổi gì.",
+    "ngay": true,
+    "kho_chiu": "Lái xe thì ngày nào chẳng khác nhau."
+   },
+   "c": {
+    "hieu": "Tìm ngày bất thường và nguyên nhân rồi mới quyết thay đổi.",
+    "ngay": true,
+    "kho_chiu": "Câu hỏi hay. Lúc đầu gọi là “mấy lần ghi”, sau gọi là “hôm đó”, nên gọi thống nhất."
+   }
+  },
+  {
+   "so": 23,
+   "a": {
+    "hieu": "Không biết muốn gì cũng được. Kể việc mình làm lâu nay không ai biểu, hay việc người ta hay nhờ mình.",
+    "ngay": true,
+    "kho_chiu": "Bán rau nuôi con thì đâu ai biểu, vậy có tính không?"
+   },
+   "b": {
+    "hieu": "Kể việc tự thích làm hoặc người ta hay nhờ. Tôi thì hay bị nhờ sửa xe.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Tìm sở trường qua việc tự làm hoặc được nhờ.",
+    "ngay": true,
+    "kho_chiu": "Hỏi cụ thể, trả lời được, không sáo."
+   }
+  },
+  {
+   "so": 24,
+   "a": {
+    "hieu": "Viết lại cái mình muốn, đừng coi câu cũ. Nó để hai câu gần nhau cho mình coi.",
+    "ngay": true,
+    "kho_chiu": "Bắt viết lại hơi mệt."
+   },
+   "b": {
+    "hieu": "Viết lại mong muốn rồi so với lần trước.",
+    "ngay": true,
+    "kho_chiu": "“Nó đang đi về đâu” không rõ nó là cái gì."
+   },
+   "c": {
+    "hieu": "Viết lại mà không nhìn câu cũ để thấy mong muốn thay đổi thế nào.",
+    "ngay": true,
+    "kho_chiu": "Cách làm hay. “Nó đang đi về đâu” hơi thơ."
+   }
+  },
+  {
+   "so": 25,
+   "a": {
+    "hieu": "Dạy tại nhà đủ hết rồi. Khúc sau gõ cửa gì đó, nhà ai?",
+    "ngay": false,
+    "kho_chiu": "Khúc sau rối, tưởng phải đi gõ cửa từng nhà."
+   },
+   "b": {
+    "hieu": "Đủ rồi, đi hỏi thử đi, chuẩn bị nữa cũng vậy.",
+    "ngay": false,
+    "kho_chiu": "“Biết… biết…” xoắn, phải đọc hai lần."
+   },
+   "c": {
+    "hieu": "Đủ điều kiện rồi, ra làm thử sẽ biết nhiều hơn chuẩn bị tiếp.",
+    "ngay": true,
+    "kho_chiu": "Giống câu châm ngôn cố viết cho khéo. Có mùi dạy đời."
+   }
+  },
+  {
+   "so": 26,
+   "a": {
+    "hieu": "Chỗ dạy đang giữ ba lối, giữ là sao? Khúc sau hỏi ai có chỗ cho mượn.",
+    "ngay": false,
+    "kho_chiu": "Hiểu nửa sau thôi."
+   },
+   "b": {
+    "hieu": "Chưa có chỗ dạy nên ba đường kẹt. Hỏi mình có tới đâu, mượn ai được.",
+    "ngay": false,
+    "kho_chiu": "“Đang có tới đâu” khó trả lời: có hay không có thôi chứ."
+   },
+   "c": {
+    "hieu": "Đây là nút thắt của ba hướng, hỏi mức hiện có và ai cho mượn được.",
+    "ngay": true,
+    "kho_chiu": "“Giữ” nên nói thẳng là chặn. “Bạn đang có tới đâu” không thuận tai."
+   }
+  },
+  {
+   "so": 27,
+   "a": {
+    "hieu": "Chưa thấy đường nào. Có ai gần chỗ tui muốn tới, ở gần đó hả? Rồi người ta chưa biết tui làm được gì.",
+    "ngay": false,
+    "kho_chiu": "Tưởng hỏi nhà ai ở gần."
+   },
+   "b": {
+    "hieu": "Chưa có đường. Quen ai đang làm được cái mình muốn, mình có gì để khoe với họ.",
+    "ngay": false,
+    "kho_chiu": "Đọc xong phải nghĩ mới ra."
+   },
+   "c": {
+    "hieu": "Tìm người đã gần mục tiêu, và nghĩ xem mình có gì đáng cho họ biết.",
+    "ngay": true,
+    "kho_chiu": "“Gần chỗ bạn muốn tới” dễ hiểu theo nghĩa địa lý. Câu hai hay nhưng nhảy cóc."
+   }
+  },
+  {
+   "so": 28,
+   "a": {
+    "hieu": "Giờ không phải làm gì, có chuyện thì kể.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Không có gì phải làm, khi nào có chuyện thì mở.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "c": {
+    "hieu": "Không cần làm gì, cứ đóng lại.",
+    "ngay": true,
+    "kho_chiu": "Thích, không níu người dùng."
+   }
+  },
+  {
+   "so": 29,
+   "a": {
+    "hieu": "Việc bự quá, lần tới làm khúc đầu thôi.",
+    "ngay": true,
+    "kho_chiu": ""
+   },
+   "b": {
+    "hieu": "Việc to quá thì chia ra, làm phần đầu trước.",
+    "ngay": true,
+    "kho_chiu": "“Lớn hơn một lần làm” lạ tai."
+   },
+   "c": {
+    "hieu": "Việc quá cỡ một buổi, hẹn phần đầu.",
+    "ngay": true,
+    "kho_chiu": "“Đã lớn hơn một lần làm” gượng. Ý thì tốt."
+   }
+  },
+  {
+   "so": 30,
+   "a": {
+    "hieu": "Kiếm chỗ trong ngày? Kiếm chỗ ngồi hả? Chắc là kiếm giờ rảnh.",
+    "ngay": false,
+    "kho_chiu": "Nói bận mà nghe như biểu mình đi kiếm chỗ."
+   },
+   "b": {
+    "hieu": "Phải tìm ra lúc rảnh trước đã.",
+    "ngay": false,
+    "kho_chiu": "Đã bảo không có giờ rồi còn bảo tìm giờ. “Chỗ trong ngày” hơi khó hiểu."
+   },
+   "c": {
+    "hieu": "Vấn đề là thời gian, không phải phương pháp. Tìm khoảng trống trước.",
+    "ngay": true,
+    "kho_chiu": "“Một chỗ trong ngày” phải dịch lại. Nghe như phán."
+   }
+  },
+  {
+   "so": 31,
+   "a": {
+    "hieu": "Mình làm được mà mới mình biết. Bữa nào đưa người khác xài thử.",
+    "ngay": true,
+    "kho_chiu": "“Người thật” là sao, có người giả nữa hả?"
+   },
+   "b": {
+    "hieu": "Tự làm được rồi, khi nào tiện cho người khác thử.",
+    "ngay": true,
+    "kho_chiu": "Dùng thử cái gì? Lái xe thì cho ai dùng thử."
+   },
+   "c": {
+    "hieu": "Mới được ở phạm vi riêng, nên cho người khác thử.",
+    "ngay": true,
+    "kho_chiu": "“Được, ở chỗ chỉ có bạn thấy” hơi dội nước lạnh. “Người thật” thừa."
+   }
+  },
+  {
+   "so": 32,
+   "a": {
+    "hieu": "Có người khen. Một lần thì cũng mới một lần, đừng mừng vội.",
+    "ngay": true,
+    "kho_chiu": "Người ta khen mà nó làm mình mất vui."
+   },
+   "b": {
+    "hieu": "Có người khen rồi, nhưng mới một lần.",
+    "ngay": true,
+    "kho_chiu": "Mất hứng. Nói cũng như không."
+   },
+   "c": {
+    "hieu": "Có phản hồi từ ngoài nhưng một lần chưa kết luận được.",
+    "ngay": true,
+    "kho_chiu": "Câu lặp ra vẻ thâm thuý mà dội nước lạnh đúng lúc vui. Khó chịu."
+   }
+  },
+  {
+   "so": 33,
+   "a": {
+    "hieu": "Làm được mấy lần rồi, giờ là nghề của mình, sau đổi việc cũng không mất.",
+    "ngay": true,
+    "kho_chiu": "Khúc đầu “đời thật đáp lại” hơi lạ, khúc sau nghe ấm."
+   },
+   "b": {
+    "hieu": "Được nhiều lần rồi, tay nghề này là của mình.",
+    "ngay": true,
+    "kho_chiu": "Hơi văn chương."
+   },
+   "c": {
+    "hieu": "Năng lực đã được xác nhận nhiều lần, đổi hướng vẫn giữ.",
+    "ngay": true,
+    "kho_chiu": "“Đời thật đã đáp lại” sáo. Nửa sau thì được."
+   }
+  },
+  {
+   "so": 34,
+   "a": {
+    "hieu": "Làm hai cách không được. Đừng nghĩ mình dở, tại đường đi thôi.",
+    "ngay": false,
+    "kho_chiu": "“Ngờ con đường” đọc khựng lại."
+   },
+   "b": {
+    "hieu": "Hai lần đủ mà không được thì do cách, không phải do mình kém.",
+    "ngay": true,
+    "kho_chiu": "“Nên ngờ” nghe như dạy."
+   },
+   "c": {
+    "hieu": "Hai cách làm đủ đều hỏng, nên xem lại hướng thay vì tự trách.",
+    "ngay": true,
+    "kho_chiu": "Ý an ủi được, nhưng đối vế kiểu châm ngôn. Lại nói chắc là không phải do mình trong khi chưa biết."
+   }
+  },
+  {
+   "so": 35,
+   "a": {
+    "hieu": "Chưa ngã ngũ là chưa xong. Viết dấu hẹp là viết chữ nhỏ lại hả?",
+    "ngay": false,
+    "kho_chiu": "Không hiểu phải làm gì."
+   },
+   "b": {
+    "hieu": "Chưa rõ được hay không. Dấu “được” hẹp hơn thì chịu.",
+    "ngay": false,
+    "kho_chiu": "Như đọc hướng dẫn dịch từ tiếng nước ngoài."
+   },
+   "c": {
+    "hieu": "Chưa rõ kết quả, lần sau đặt tiêu chí cụ thể hơn.",
+    "ngay": false,
+    "kho_chiu": "“Dấu được hẹp hơn” là tiếng riêng của người làm trang này, phải đoán. Hẹp có khi lại hiểu là hạ thấp."
+   }
+  },
+  {
+   "so": 36,
+   "a": {
+    "hieu": "Trước khi quyết coi mất gì, gượng lại nổi không, thử chút trước. Câu cuối hỏi ai không được lợi… không rành.",
+    "ngay": false,
+    "kho_chiu": "Hỏi một lượt nhiều quá."
+   },
+   "b": {
+    "hieu": "Tính mất gì, thử nhỏ trước, hỏi người không dính lợi lộc.",
+    "ngay": true,
+    "kho_chiu": "Ba, bốn câu hỏi một lúc. Câu cuối đọc lại mới hiểu."
+   },
+   "c": {
+    "hieu": "Cân cái giá, khả năng phục hồi, thử nhỏ, hỏi người vô tư.",
+    "ngay": true,
+    "kho_chiu": "Nội dung tốt. Câu cuối trúc trắc, và dồn bốn câu hỏi như bảng kiểm."
+   }
+  }
+ ],
+ "cap": [
+  {
+   "so": 1,
+   "a": [
+    "A",
+    "Có dấu hỏi, biết là nó hỏi mình."
+   ],
+   "b": [
+    "B",
+    "Ngắn. Câu A “thì tính là” đọc lủng củng."
+   ],
+   "c": [
+    "A",
+    "Rõ là câu hỏi cần trả lời. Câu B cụt, như nhãn bị cắt. Cả hai chưa tự nhiên."
+   ]
+  },
+  {
+   "so": 2,
+   "a": [
+    "B",
+    "Biết là dấu mình viết hồi trước. Câu A không biết hai dấu nào."
+   ],
+   "b": [
+    "B",
+    "Nói rõ so với cái gì."
+   ],
+   "c": [
+    "B",
+    "“Hai dấu ấy” bắt mình nhớ lại, B tự đủ nghĩa."
+   ]
+  },
+  {
+   "so": 3,
+   "a": [
+    "A",
+    "Nghe như người ta nói chuyện, còn chỉ kiếm người giúp. Câu B tui không hiểu."
+   ],
+   "b": [
+    "A",
+    "Câu B như phiếu báo lỗi máy móc, tầng nào là tầng nào?"
+   ],
+   "c": [
+    "A",
+    "B là tiếng nội bộ, lại tự hỏi tự trả lời. A dài nhưng có hướng đi."
+   ]
+  },
+  {
+   "so": 4,
+   "a": [
+    "A",
+    "Nói thẳng, hiểu liền."
+   ],
+   "b": [
+    "A",
+    "Sương với khói gì, nói chưa rõ là được."
+   ],
+   "c": [
+    "A",
+    "“Trong sương” sáo. A hơi lặp nhưng thật."
+   ]
+  },
+  {
+   "so": 5,
+   "a": [
+    "B",
+    "Câu A có chữ nền với mài, không hiểu. Câu B hiểu được khúc đầu."
+   ],
+   "b": [
+    "A",
+    "Ngắn, đủ rồi thì thôi. Câu B xoắn ở khúc sau. Có điều chữ “Nền” không rõ."
+   ],
+   "c": [
+    "B",
+    "A ra lệnh và dùng tiếng riêng. B giữ câu đầu là đủ, câu sau hơi làm dáng."
+   ]
+  },
+  {
+   "so": 6,
+   "a": [
+    "A",
+    "Nói số giờ rõ ràng, không chê mình."
+   ],
+   "b": [
+    "A",
+    "Câu B chẳng dính gì tới giờ điện thoại, lại nghe như mình trượt."
+   ],
+   "c": [
+    "A",
+    "B sai ngữ cảnh: mới đo thôi, có làm cách nào đâu mà bị nghi."
+   ]
+  },
+  {
+   "so": 7,
+   "a": [
+    "B",
+    "Biết là máy đoán, và biết phải đi hỏi ai."
+   ],
+   "b": [
+    "B",
+    "Câu A như văn bản nhà nước."
+   ],
+   "c": [
+    "B",
+    "A nói chuyện nội bộ của trang. B thật thà và chỉ việc làm được ngay."
+   ]
+  },
+  {
+   "so": 8,
+   "a": [
+    "B",
+    "Có hỏi ai để mượn, tui nghĩ ra người liền."
+   ],
+   "b": [
+    "B",
+    "Câu A tưởng xây nhà."
+   ],
+   "c": [
+    "B",
+    "A là ô kiểm kỹ thuật. B mở ra người thật, dù “có tới đâu” hơi vướng."
+   ]
+  },
+  {
+   "so": 9,
+   "a": [
+    "B",
+    "Dễ hiểu, nói như thường ngày."
+   ],
+   "b": [
+    "B",
+    "Thẳng, khỏi văn vẻ."
+   ],
+   "c": [
+    "A",
+    "B dễ khiến mình thấy là mình kém vì “chưa làm được”. A rộng hơn, dù hơi điệu."
+   ]
+  },
+  {
+   "so": 10,
+   "a": [
+    "A",
+    "Nghe được an ủi. Đèn sáng là đèn gì?"
+   ],
+   "b": [
+    "A",
+    "0/6 như thi trượt. Câu A đọc cũng ổn."
+   ],
+   "c": [
+    "A",
+    "0/6 là chấm điểm ngay lúc mới vào. Nhưng câu “hầu như ai cũng có nhiều hơn mình tưởng” sáo, nên bỏ."
+   ]
+  }
+ ],
+ "tam_cau_te_nhat": [
+  {
+   "so": 35,
+   "vi": "Cả ba đều không biết phải làm gì. “Dấu được hẹp hơn” là tiếng riêng của trang; cô Lành tưởng là viết chữ nhỏ lại.",
+   "nen_viet": "Chưa rõ là được hay chưa. Lần sau, viết trước cụ thể hơn: thấy điều gì thì bạn coi là được."
+  },
+  {
+   "so": 5,
+   "vi": "Cả ba phải đoán, và “giữ” hiểu được theo hai nghĩa trái nhau: chặn bốn lối, hay đang có bốn lối.",
+   "nen_viet": "4 lối đang chờ điều này"
+  },
+  {
+   "so": 25,
+   "vi": "Vế sau xoắn vì hai chữ “biết”, “gõ cửa” bị hiểu là đi gõ cửa từng nhà. Em Ngân thấy giống châm ngôn.",
+   "nen_viet": "Theo những gì bạn ghi, “Dạy tại nhà” không còn thiếu gì. Có thể thử với một người được rồi."
+  },
+  {
+   "so": 9,
+   "vi": "“Mới thấy dấu hiệu” và “đã được” đá nhau, không rõ được cái gì và “ra ngoài đời” là sao.",
+   "nen_viet": "Bạn đã tự làm được. Chưa thử với người khác."
+  },
+  {
+   "so": 16,
+   "vi": "“Được phép thôi” đọc vấp như thiếu chữ, lại nghe như ban ơn. “Bào mòn bạn” là phán hộ người ta.",
+   "nen_viet": "Hai lần gần đây bạn đều ghi là bớt muốn rồi. Nếu biết chắc sẽ làm được, bạn có còn muốn “Mở tiệm may” không? Còn thì mình tìm cách làm khác đỡ mệt hơn. Không còn thì dừng cũng được."
+  },
+  {
+   "so": 30,
+   "vi": "Người ta vừa nói không có giờ thì bị bảo đi tìm giờ. “Một chỗ trong ngày” bị hiểu là chỗ ngồi.",
+   "nen_viet": "Vậy cách làm chưa có gì sai, chỉ là chưa có lúc nào để làm. Trong tuần có lúc nào bạn rảnh được mười lăm phút không?"
+  },
+  {
+   "so": 7,
+   "vi": "Rõ nghĩa nhưng cả ba thấy bị nghi là nói dối. Hai câu đầu lặp nhau.",
+   "nen_viet": "Ghi theo lời bạn kể. Có lần nào bạn đã dùng tới nó thì kể thêm."
+  },
+  {
+   "so": 32,
+   "vi": "Dội nước lạnh đúng lúc vừa được khen. “Một lần thì mới là một lần” không cho biết thêm gì, lại ra vẻ thâm thuý.",
+   "nen_viet": "Có người khen rồi, đáng mừng. Thử thêm một lần với người khác xem có được như vậy không."
+  }
+ ]
+}

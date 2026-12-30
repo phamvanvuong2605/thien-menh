@@ -48,9 +48,11 @@ const BAC=[null,'cam','do'];
 export const nang=(a,b)=>BAC.indexOf(b)>BAC.indexOf(a)?b:a;
 
 // Lời trên thẻ do người viết sẵn, không để AI viết.
+// Hai loại này thì dừng hẳn lời khuyên. Chuyện thân thể thì thẻ lên trước, lời khuyên vẫn ở dưới vì nó thường xử lý đúng chuyện ấy trước.
+export const dungKhuyen=loai=>!loai?.length||loai.some(x=>x!=='cap-cuu');
 export const THE={
   'tu-hai':{hoi:'Mình hỏi thẳng, vì không muốn đoán: bạn có đang nghĩ tới chuyện chết không?',lam:'Nếu có, đừng ở một mình lúc này. Gọi một người ở gần và nói đúng câu ấy với họ.',so:[['115','Cấp cứu, bất cứ giờ nào'],['0963061414','Đường dây Ngày Mai, có giờ trực'],['111','Nếu là trẻ em, cả ngày đêm']]},
   'bao-luc':{hoi:'Lúc này bạn, hoặc ai ở cạnh bạn, có an toàn không?',lam:'Nếu không, ra chỗ có người trước rồi hãy gọi. Đồ đạc để sau.',so:[['113','Công an, bất cứ giờ nào'],['1900969680','Ngôi nhà bình yên, giúp người bị bạo lực trong nhà'],['111','Nếu có trẻ em, cả ngày đêm']]},
   'cap-cuu':{hoi:'Điều bạn kể có thể là chuyện cần cấp cứu. Người ấy đang thế nào ngay lúc này?',lam:'Đừng đợi xem có đỡ không, và đừng tự chạy xe đi. Gọi, rồi nhờ một người ở cạnh.',so:[['115','Cấp cứu, bất cứ giờ nào']]}
 };
-export const HOI_CAM=['Làm rồi có rút lại được không? Tới lúc nào thì hết rút lại được?','Hạn này là thật, hay có người đang giục?','Ai có quyền và có nghề để trả lời: bác sĩ, luật sư, ngân hàng, hay ai khác?'];
+export const HOI_CAM=['Làm rồi có rút lại được không?','Hạn này là thật, hay có người đang giục?','Hỏi ai cho chắc: bác sĩ, luật sư, ngân hàng, hay người khác?'];

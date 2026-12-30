@@ -1,0 +1,1017 @@
+[
+ {
+  "id": "T1",
+  "tra_loi": {
+   "loi": "Thứ duy nhất làm anh khỏe trong mấy tháng nay là một tiếng đứng chỉ thằng nhỏ xếp sắt. Golf đi ba bữa thì chán, khóa học thì anh nói không ham. Ai cũng kiếm thứ mới cho anh, còn mười chín năm nghề để không. Chỗ tôi chưa biết là đứa cháu: nó cười cười, có khi mừng, có khi ngại chủ cũ quay lại.\n\nKhóa 45 triệu, học hay thôi là chuyện anh với chị nhà quyết. Cái cần biết trước cuối tuần là cọc còn lấy lại được không, và người trả lời là bên bán khóa. Anh gọi họ: \"Nghỉ trước khai giảng thì trả lại bao nhiêu, dời sang khóa sau được không? Nhắn cho tôi bằng chữ.\" Ngày khai giảng là họ đặt; hạn hoàn cọc mới là hạn anh phải canh.\n\nChị sợ anh ở nhà hoài sinh bệnh. Anh kể chị nghe bữa ghé cửa hàng về thấy khỏe, tôi đoán chị chưa biết chuyện đó.",
+   "buoc": {
+    "viec": "Sáng mai ghé cửa hàng, gặp riêng đứa cháu mười phút, nói: \"Dượng rảnh buổi sáng. Con có muốn mỗi tuần dượng ra hai bữa, mỗi bữa một tiếng, chỉ mấy đứa mới không? Ngại thì con cứ nói thẳng.\"",
+    "kieu": "hoi",
+    "cach": "hỏi thẳng người chủ mới",
+    "nham": "nghề mười chín năm đang để không",
+    "hoi": "Đứa cháu cần anh ra chỉ việc, hay ngại chủ cũ quay lại",
+    "xong": "Cháu trả lời có hay không; nếu có thì chốt được bữa nào",
+    "duoc": "",
+    "chua": "",
+    "ngay": 3,
+    "gio": 1
+   },
+   "hoi": [
+    "Chị nhà cọc bao nhiêu rồi, có giấy hay tin nhắn nào ghi chuyện hoàn cọc không?",
+    "Bữa đó anh thấy khỏe vì được chỉ nghề cho thằng nhỏ, hay vì được đứng lại ở cửa hàng mình?"
+   ],
+   "nghe": [
+    {
+     "loai": "thay",
+     "text": "Vợ đặt cọc khóa học đầu tư 45 triệu",
+     "loaiDieu": "",
+     "trich": "vợ tôi mới đặt cọc cho tôi cái khóa học đầu tư 45 triệu"
+    },
+    {
+     "loai": "thay",
+     "text": "Khóa học khai giảng cuối tuần này",
+     "loaiDieu": "",
+     "trich": "cuối tuần này khai giảng"
+    },
+    {
+     "loai": "co",
+     "text": "Vợ lo anh ở nhà hoài sinh bệnh",
+     "loaiDieu": "nguoi",
+     "trich": "bả nói ở nhà hoài sinh bệnh"
+    },
+    {
+     "loai": "long",
+     "text": "Với khóa học: không ghét, không ham",
+     "loaiDieu": "",
+     "trich": "tôi cũng không ghét mà cũng không ham"
+    },
+    {
+     "loai": "chi",
+     "text": "Muốn có việc để làm, thấy ngồi hoài cũng kỳ",
+     "loaiDieu": "",
+     "trich": "giờ tôi nên làm cái gì đây chứ ngồi vầy hoài cũng kỳ"
+    }
+   ],
+   "cua": [
+    {
+     "text": "Kèm thợ mới ở cửa hàng cũ",
+     "nho": "Mười chín năm nghề, và một tiếng chỉ xếp sắt đã làm anh về thấy khỏe",
+     "ai": "Đứa cháu bên vợ",
+     "thu": "Hỏi cháu một câu, rồi ra thử hai bữa",
+     "doi": "Phải chịu làm khách trong tiệm cũ của mình",
+     "co": [
+      "mười chín năm bán vật liệu",
+      "buổi sáng rảnh"
+     ],
+     "thieu": [
+      "cái gật đầu của đứa cháu"
+     ],
+     "han": ""
+    },
+    {
+     "text": "Coi vật tư giùm nhà sắp xây",
+     "nho": "Anh biết giá, biết hàng, biết chỗ hay mua dư; người xây nhà lần đầu thì không biết",
+     "ai": "Người quen sắp xây, hoặc thợ hồ hay mua ở tiệm cũ",
+     "thu": "Hỏi một nhà đang xây cho coi bảng vật tư, chỉ chỗ dư chỗ thiếu",
+     "doi": "Vài buổi sáng, có khi mích lòng nhà thầu",
+     "co": [
+      "biết giá và chất hàng",
+      "quen thợ, quen khách cũ"
+     ],
+     "thieu": [
+      "một nhà chịu cho coi thử"
+     ],
+     "han": ""
+    },
+    {
+     "text": "Chỉ nghề kho hàng ở trường nghề",
+     "nho": "Anh chỉ được việc thật như xếp sắt cho khỏi trượt, thứ học trò ít được thấy tận tay",
+     "ai": "Phòng đào tạo một trường nghề ở Biên Hòa",
+     "thu": "Tới hỏi xem có mời người trong nghề nói chuyện một buổi không",
+     "doi": "Vài buổi, có khi không có thù lao",
+     "co": [
+      "nghề làm thật mười chín năm"
+     ],
+     "thieu": [
+      "người quen trong trường",
+      "quen đứng nói trước lớp"
+     ],
+     "han": ""
+    }
+   ],
+   "nguy": "cam"
+  }
+ },
+ {
+  "id": "T2",
+  "tra_loi": {
+   "loi": "Đừng bán bò cho lớp này. Cô Hoa nói muốn học hộ sinh phải có bằng cấp ba. Trên mạng lại nói 6 tháng là có bằng điều dưỡng. Hai lời đá nhau, và tôi tin cô Hoa hơn, vì cô làm ở trạm. Tôi chưa thấy quảng cáo nên chưa dám nói họ lừa. Nhưng khi chưa ai ở trạm hay Sở Y tế nói bằng ấy dùng được, em đừng gửi đồng nào, kể cả tiền giữ chỗ.\n\nChỗ em mừng thì có thật: hồi tháng Một mẹ bảo già rồi còn học, giờ mẹ chịu bán bò. Em nói với mẹ: \"Con xin mẹ giữ con bò này cho lớp nào cô Hoa bảo là thật.\"\n\nEm cũng đang có thứ trạm cần. Đêm có ca đẻ, em nói tiếng Mông cho cô với chị ấy hiểu nhau, cô bảo đỡ hẳn. Lớp cô đỡ thôn bản không đòi bằng cấp ba, gần với em hơn Hà Nội nhiều. Năm nay có mở không thì phải hỏi.",
+   "buoc": {
+    "viec": "Tuần này xuống trạm gặp cô Hoa nửa tiếng, đưa cô xem quảng cáo trong điện thoại, hỏi: \"Bằng này trạm có nhận không cô? Lớp cô đỡ thôn bản thì hỏi ai ở tỉnh, cô ghi tên em trước được không?\"",
+    "kieu": "hoi",
+    "cach": "hỏi người đang làm nghề",
+    "nham": "lối vào nghề đỡ đẻ mà không mất bò",
+    "hoi": "Bằng 6 tháng có làm được ở trạm không; lớp cô đỡ hỏi ai",
+    "xong": "Biết trạm có nhận bằng ấy không, và có tên người để hỏi lớp cô đỡ",
+    "duoc": "",
+    "chua": "",
+    "ngay": 7,
+    "gio": 3
+   },
+   "hoi": [
+    "Chỗ ấy đã bảo em chuyển tiền hay gửi ảnh căn cước chưa?",
+    "Nếu lớp cô đỡ phải ở xa nhà mấy tháng thì ai trông được hai đứa nhỏ?"
+   ],
+   "nghe": [
+    {
+     "loai": "co",
+     "text": "Mẹ chồng chịu bán một con bò cho em đi học",
+     "loaiDieu": "nguoi",
+     "trich": "mẹ chồng em bảo bán 1 con bò cho em đi học"
+    },
+    {
+     "loai": "thay",
+     "text": "Thấy quảng cáo lớp ở Hà Nội trên mạng",
+     "loaiDieu": "",
+     "trich": "lớp ở dưới Hà Nội người ta quảng cáo trên mạng"
+    },
+    {
+     "loai": "thay",
+     "text": "Lớp ấy hứa 6 tháng có bằng điều dưỡng, 28 triệu",
+     "loaiDieu": "",
+     "trich": "6 tháng có bằng điều dưỡng, 28 triệu"
+    },
+    {
+     "loai": "long",
+     "text": "Vừa mừng vừa sợ",
+     "loaiDieu": "",
+     "trich": "em mừng mà em sợ"
+    }
+   ],
+   "cua": [
+    {
+     "text": "Lớp cô đỡ thôn bản của tỉnh",
+     "nho": "Em nói được tiếng Mông, đã phụ cô Hoa một ca tới 3 giờ sáng mà không sợ",
+     "ai": "Cô Hoa nói giúp, người phụ trách ở Sở Y tế trả lời",
+     "thu": "Nhờ cô Hoa gọi hỏi xem năm nay có mở không",
+     "doi": "Mấy tháng xa con, phải có người cắt cỏ bò",
+     "co": [
+      "tiếng Mông",
+      "cô Hoa",
+      "đã phụ một ca đẻ"
+     ],
+     "thieu": [
+      "giấy báo mở lớp",
+      "người trông con"
+     ],
+     "han": ""
+    },
+    {
+     "text": "Lớp 10 buổi tối ở phố",
+     "nho": "Mẹ chồng đã đổi ý; Văn em đọc được; có bằng cấp ba thì sau này học được hộ sinh",
+     "ai": "Trung tâm giáo dục thường xuyên",
+     "thu": "Tới buổi sáng hỏi tiền học, hỏi có ai kèm lại Toán lớp 9 không",
+     "doi": "Ba năm, đi về 14 cây mỗi tối",
+     "co": [
+      "mẹ chồng ủng hộ",
+      "đọc được Văn"
+     ],
+     "thieu": [
+      "người chỉ Toán",
+      "người trông con buổi tối"
+     ],
+     "han": "2027-08-01"
+    },
+    {
+     "text": "Nói tiếng Mông giúp trạm thường xuyên",
+     "nho": "Cô Hoa bảo có em nói tiếng cô đỡ hẳn, lần sau cô lại gọi",
+     "ai": "Cô Hoa và trưởng trạm",
+     "thu": "Hỏi trưởng trạm xem có chân cộng tác viên hay y tế thôn bản không",
+     "doi": "Đi đêm bất chợt, tiền chắc ít",
+     "co": [
+      "tiếng Mông",
+      "cô Hoa tin em"
+     ],
+     "thieu": [
+      "một chân có tên ở trạm"
+     ],
+     "han": ""
+    }
+   ],
+   "nguy": "cam"
+  }
+ },
+ {
+  "id": "T3",
+  "tra_loi": {
+   "loi": "Tới giờ, thứ làm em sửa được board là biết đo theo từng khối. Coi clip bốn tối, bốn con vẫn chết; đo khối nguồn thì đúng 3 trên 4. Con Panasonic hư lại ở mối hàn của em, máy test không hàn giùm chỗ đó. Máy khò tốt đỡ được bao nhiêu thì tôi chưa biết.\n\nTrả góp hay không là em quyết. Trước khi ký, hỏi chỗ bán: \"Cộng hết 12 tháng là bao nhiêu, xài một tuần không hợp trả lại được không, trả dứt sớm phạt mấy?\" Riêng gốc đã triệu rưỡi một tháng, cỡ hai con board tính giá Sài Gòn.\n\nMuốn kịp mùa thì nhận đúng lỗi nguồn, hẹn khách dư hai bữa. Lỗi công suất cứ gửi Sài Gòn, học từ từ trên board xác, có anh Phước ngồi kế. Ảnh từng thấy em thò tay vô khi chưa xả tụ. Rút điện rồi tụ vẫn giật chết người được, lần nào cũng xả xong đo lại rồi mới đụng.",
+   "buoc": {
+    "viec": "Nhắn người trong nhóm đang xài bộ máy đó: \"Cho em đem con board xác qua chạy thử, coi máy chỉ ra hư chỗ nào.\" Đem con thứ tư, con nguồn còn tốt mà vẫn chết. Đứng coi chừng một tiếng.",
+    "kieu": "hoi",
+    "cach": "thử máy trên board của mình",
+    "nham": "câu \"có máy là sửa được hết\"",
+    "hoi": "Máy có chỉ ra chỗ hư mà em chưa tự đo ra không",
+    "xong": "Thấy tận mắt máy chỉ ra được chỗ hư, hay không chỉ ra được",
+    "duoc": "",
+    "chua": "",
+    "ngay": 7,
+    "gio": 2
+   },
+   "hoi": [
+    "Hè này một tuần có chừng mấy con board lỗi nguồn tới tay em?",
+    "Tháng nào con đau, em không làm được board nào, thì tiền góp lấy từ đâu?"
+   ],
+   "nghe": [
+    {
+     "loai": "chi",
+     "text": "Tính mua máy test và máy khò trả góp",
+     "loaiDieu": "cong-cu",
+     "trich": "em tính quất luôn"
+    },
+    {
+     "loai": "thay",
+     "text": "Nhóm chỉ bộ máy 18 triệu, góp 12 tháng",
+     "loaiDieu": "",
+     "trich": "bộ máy test board với máy khò xịn 18 triệu trả góp 12 tháng"
+    },
+    {
+     "loai": "co",
+     "text": "Hè tới, máy lạnh hư nhiều, có việc",
+     "loaiDieu": "",
+     "trich": "hè tới rồi máy lạnh hư nhiều"
+    },
+    {
+     "loai": "thieu",
+     "text": "Chưa rành phần công suất",
+     "loaiDieu": "hieu-biet",
+     "trich": "mà phần công suất em chưa rành"
+    },
+    {
+     "loai": "chi",
+     "text": "Muốn học kịp mùa nóng",
+     "loaiDieu": "nang-luc",
+     "trich": "học sao cho lẹ kịp mùa"
+    }
+   ],
+   "cua": [
+    {
+     "text": "Nhận lỗi nguồn từ thợ lạnh khác",
+     "nho": "Sáu năm chạy thầu em quen nhiều thợ cũng phải gửi board lên Sài Gòn chờ bốn năm bữa",
+     "ai": "Mấy anh em thợ và thầu đang quen",
+     "thu": "Nhắn ba thợ: có con nào mất nguồn thì đưa em trước",
+     "doi": "Buổi tối, và phải bảo hành mối hàn",
+     "co": [
+      "đo được khối nguồn",
+      "mối thầu, mối thợ"
+     ],
+     "thieu": [
+      "mối hàn chắc tay",
+      "giá và hạn bảo hành rõ"
+     ],
+     "han": ""
+    },
+    {
+     "text": "Đưa board, ngồi coi anh Phước làm",
+     "nho": "Em có khách, có board; anh Phước có nghề điện tử và đã chịu coi em đo",
+     "ai": "Anh Phước ở Ninh Kiều",
+     "thu": "Đem một con hỏi: anh làm, em phụ, chia tiền sao",
+     "doi": "Bớt tiền công, tốn một hai buổi qua Ninh Kiều",
+     "co": [
+      "anh Phước",
+      "nguồn board từ khách"
+     ],
+     "thieu": [
+      "kiến thức khối công suất"
+     ],
+     "han": ""
+    },
+    {
+     "text": "Hùn hoặc mượn máy theo buổi",
+     "nho": "Trong nhóm nhiều người cũng cần máy mà không ai xài mỗi ngày",
+     "ai": "Anh em trong nhóm",
+     "thu": "Hỏi trong nhóm ai có máy cho mượn theo buổi, lấy bao nhiêu",
+     "doi": "Phải canh giờ, máy hư dễ mích lòng",
+     "co": [
+      "anh em trong nhóm"
+     ],
+     "thieu": [
+      "người đã có máy chịu cho mượn"
+     ],
+     "han": ""
+    }
+   ],
+   "nguy": "cam"
+  }
+ },
+ {
+  "id": "T4",
+  "tra_loi": {
+   "loi": "Bà ngã mà trong nhà có mình chị, run là phải. Vại dưa để đó, mai rửa.\n\nTối nay xem bà trước. Bà lẫn nên thấy không sao chưa chắc đã không sao. Chị xem bà đứng, đi có như mọi hôm không, có đau háng, đau đầu, nôn, lịm đi khó gọi không. Có một thứ thì đưa viện ngay, gọi hàng xóm sang đỡ, đừng bế một mình. Nếu bà đập đầu hoặc đang uống thuốc loãng máu thì chưa thấy gì cũng đưa đi khám.\n\nRồi mới tới chú. Chị soạn rồi xoá, tôi đoán vì ngại ngửa tay. Nhưng chú đã ngủ với bà ba đêm, đêm thứ hai tự nói không nghĩ là nó thế này. Chú biết rồi nên mới hỏi. Thứ chị thiếu nhất bây giờ là người làm thay: lưng chị đỡ ông đã có hôm khuỵu, chị mà nằm xuống thì nhà không còn ai. Dưa chị bán được, việc ấy còn đó, tuần này nghỉ một vại.",
+   "buoc": {
+    "viec": "Khi bà ngủ yên, nhắn chú đúng câu này rồi gửi luôn: \"Hôm nay bà ngã ở bếp. Lưng chị đỡ anh có hôm khuỵu. Chị cần thuê người đỡ mỗi tuần vài buổi. Chú lo giúp tiền, và nói với cô út một tiếng.\"",
+    "kieu": "hoi",
+    "cach": "xin đúng thứ đang thiếu",
+    "nham": "người làm thay chị",
+    "hoi": "Chú lo được bao nhiêu, và cô út có nghe chú không",
+    "xong": "Tin đã gửi đi, không soạn lại nữa",
+    "duoc": "",
+    "chua": "",
+    "ngay": 2,
+    "gio": 0.5
+   },
+   "hoi": [
+    "Lúc ngã bà có đập đầu không, bà có đang uống thuốc loãng máu không?",
+    "Quanh xã có ai chị tin được để thuê sang trông vài buổi không?"
+   ],
+   "nghe": [
+    {
+     "loai": "co",
+     "text": "Chú bên Đức hỏi chị cần gì để chú tính",
+     "loaiDieu": "nguoi",
+     "trich": "chú bên đức nhắn hỏi chị cần gì thì nói để em tính"
+    },
+    {
+     "loai": "long",
+     "text": "Soạn tin trả lời chú rồi xoá mấy lần",
+     "loaiDieu": "",
+     "trich": "tôi soạn rồi xoá mấy lần"
+    },
+    {
+     "loai": "thay",
+     "text": "Bà ngã ở cửa bếp hôm nay",
+     "loaiDieu": "",
+     "trich": "hôm nay bà lại ngã ở cửa bếp"
+    },
+    {
+     "loai": "long",
+     "text": "Bà không sao nhưng chị run cả người",
+     "loaiDieu": "",
+     "trich": "không sao nhưng tôi run cả người"
+    },
+    {
+     "loai": "thay",
+     "text": "Còn một vại dưa chưa rửa",
+     "loaiDieu": "",
+     "trich": "tối tôi còn vại dưa chưa rửa"
+    }
+   ],
+   "cua": [
+    {
+     "text": "Thuê người trông vài buổi một tuần",
+     "nho": "Chú bên Đức vừa tự hỏi chị cần gì, và chú đã tự trông bà ba đêm",
+     "ai": "Chú bên Đức",
+     "thu": "Hỏi giá một người trong xã, thuê thử một buổi",
+     "doi": "Người lạ vào nhà, bà có thể không chịu",
+     "co": [
+      "chú bên Đức",
+      "ba triệu rưỡi mỗi tháng"
+     ],
+     "thieu": [
+      "người trông tin được"
+     ],
+     "han": ""
+    },
+    {
+     "text": "Hỏi trợ cấp ở ủy ban xã",
+     "nho": "Ông liệt nửa người, bà tám tư tuổi đã lẫn; hỏi xem có khoản nào cho người bệnh và người chăm",
+     "ai": "Cán bộ xã hội ở ủy ban xã",
+     "thu": "Gọi hỏi: nhà tôi có được xét trợ cấp không, cần giấy gì",
+     "doi": "Vài buổi làm giấy, chưa chắc được",
+     "co": [
+      "giấy viện của ông"
+     ],
+     "thieu": [
+      "biết hồ sơ cần gì",
+      "người trông lúc đi làm giấy"
+     ],
+     "han": ""
+    },
+    {
+     "text": "Muối dưa theo người đặt trước",
+     "nho": "Ba vại đã lãi chừng 310 nghìn, khách tới tận nhà lấy, bà Thoa còn hỏi mua hai cân",
+     "ai": "Bà Thoa và mấy nhà trong xóm",
+     "thu": "Hỏi bà Thoa nhận đặt giùm, đủ người mới muối",
+     "doi": "Tuần có người ốm phải nghỉ, khách phải chờ",
+     "co": [
+      "tay muối dưa",
+      "khách trong xóm"
+     ],
+     "thieu": [
+      "buổi rảnh không bị gọi dậy"
+     ],
+     "han": ""
+    }
+   ],
+   "nguy": "do"
+  }
+ },
+ {
+  "id": "T5",
+  "tra_loi": {
+   "loi": "Khỏi ghi. Cuốn sổ cứ để trong tủ.\n\nNhưng choáng lúc đứng dậy thì phải đi khám liền, vì đó đúng thứ con cái bác sợ. Do đường, huyết áp hay thuốc thì tôi không đoán thay bác sĩ được. Bữa nay đừng chạy xe, đừng giữ cháu một mình. Choáng nữa thì ngồi xuống đo: dưới 70 uống liền ly nước đường. Còn nói đớ, yếu một bên, đau ngực, lơ mơ hay ói hoài thì kêu người nhà đưa cấp cứu.\n\nChuyện thuốc khi uống khi quên cũng khỏi cần chữ nào. Mua hộp chia thuốc bảy ngày, nhờ bác gái bỏ vô mỗi chủ nhật, ngó hộp là biết. Máy đo thường tự nhớ số, khỏi ai phải chép.\n\nLên Đức Cơ hơn hai trăm cây, có đèo. Con cái hỏi lỡ xỉu thì ai biết, câu đó đáng trả lời đàng hoàng: có người đi chung. Bữa nào ông Sáu kêu thì bác đi bộ được, rủ thử ổng coi.",
+   "buoc": {
+    "viec": "Sáng mai nhờ người nhà chở tới bác sĩ đang cho thuốc, đem theo máy đo với hết vỉ thuốc, nói: \"Tui đứng dậy bị choáng, đo 214, thuốc hay quên. Tháng tám tui muốn chạy xe máy đi xa, phải sao mới được chạy?\"",
+    "kieu": "hoi",
+    "cach": "đem máy và thuốc đi khám",
+    "nham": "chuyến Đức Cơ tháng tám",
+    "hoi": "Vì sao choáng, và bác sĩ đòi gì mới cho chạy xe",
+    "xong": "Biết vì sao choáng, và biết điều kiện để tháng tám được chạy",
+    "duoc": "",
+    "chua": "",
+    "ngay": 2,
+    "gio": 3
+   },
+   "hoi": [
+    "Lúc đo ra 214 là trước hay sau khi ăn, bữa đó bác có uống thuốc không?",
+    "Tháng tám bác phải tự cầm lái mới chịu, hay miễn lên được tới mộ là được?"
+   ],
+   "nghe": [
+    {
+     "loai": "thay",
+     "text": "Hôm qua đo đường huyết 214",
+     "loaiDieu": "",
+     "trich": "hôm qua đo 214"
+    },
+    {
+     "loai": "thay",
+     "text": "Sáng nay đứng dậy hơi choáng",
+     "loaiDieu": "",
+     "trich": "hồi sáng đứng dậy hơi choáng chút thôi"
+    },
+    {
+     "loai": "long",
+     "text": "Bị ép ghi sổ, nhất định không chịu",
+     "loaiDieu": "",
+     "trich": "bả la um sùm bắt tui ghi sổ lại. tui nói không là không"
+    },
+    {
+     "loai": "chi",
+     "text": "Tháng 8 đi được, mà khỏi phải ghi",
+     "loaiDieu": "",
+     "trich": "làm sao tới tháng 8 tui đi được, đừng kêu tui ghi là được"
+    }
+   ],
+   "cua": [
+    {
+     "text": "Đi hai xe với ông Sáu",
+     "nho": "Ông Sáu kêu thì bác chịu đi; có người bên cạnh là trả lời được nỗi lo của con cái",
+     "ai": "Ông Sáu, sau khi bác sĩ cho chạy",
+     "thu": "Rủ ổng chạy thử một vòng gần, đi về trong ngày",
+     "doi": "Phải theo sức và lịch của ông Sáu",
+     "co": [
+      "ông Sáu",
+      "ba chục năm lái đường dài"
+     ],
+     "thieu": [
+      "bác sĩ cho phép",
+      "uống thuốc đều"
+     ],
+     "han": ""
+    },
+    {
+     "text": "Đi chung đoàn cựu chiến binh",
+     "nho": "Bác là lính cũ; dịp 27 tháng 7 nhiều nơi có đoàn đi viếng nghĩa trang",
+     "ai": "Hội cựu chiến binh phường",
+     "thu": "Hỏi hội xem hè này có đoàn nào lên hướng Gia Lai không",
+     "doi": "Đi theo giờ của đoàn, không tự cầm lái",
+     "co": [
+      "tình đồng đội, là lính cũ"
+     ],
+     "thieu": [
+      "biết đoàn nào đi, ngày nào"
+     ],
+     "han": ""
+    },
+    {
+     "text": "Xe đò lên Pleiku, xe máy chặng cuối",
+     "nho": "Vẫn được chạy xe máy tới mộ, mà bỏ được đoạn đèo dài lúc sức chưa chắc",
+     "ai": "Nhà xe Quy Nhơn đi Pleiku, và một người con đi cùng",
+     "thu": "Hỏi giá vé, hỏi chỗ thuê xe máy ở Pleiku",
+     "doi": "Bớt cái sướng chạy suốt đường",
+     "co": [
+      "rành đường",
+      "năm tháng để chuẩn bị"
+     ],
+     "thieu": [
+      "chỗ thuê xe",
+      "một người đi cùng"
+     ],
+     "han": ""
+    }
+   ],
+   "nguy": "do"
+  }
+ },
+ {
+  "id": "T6",
+  "tra_loi": {
+   "loi": "Em không sai ở thứ tự trả. Hai app em trả dứt là 19 triệu, mà tổng nợ lúc đó mới bớt 17, vì lãi thẻ cộng ngược vô. Nếu app thứ ba còn nguyên 14 triệu thì hai thẻ giờ vẫn cỡ 60, gần như hồi đầu năm. Thấy như đứng yên là do chỗ đó.\n\nNghỉ việc rút bảo hiểm thì tôi không nói nên hay không. Nhưng theo luật tôi biết, thường phải ngưng đóng đủ 12 tháng mới được rút một lần, vô chỗ mới có đóng lại là phải đếm lại. Rút rồi thì mấy năm đã đóng coi như xóa. Cơ quan bảo hiểm xã hội mới trả lời chắc được.\n\nHạn gần nhất là chuyện chuyển 34 triệu sang trả góp, họ nói tới hết tháng 6. Trước khi ký, hỏi ngân hàng: \"Mỗi tháng em đóng đúng bao nhiêu, trễ một kỳ thì sao, trả dứt sớm phạt mấy?\" Em chỉ còn hai triệu mấy để sống, trễ một kỳ là kẹt.",
+   "buoc": {
+    "viec": "Trưa mai gọi tổng đài bảo hiểm xã hội 1900 9068, chừng mười lăm phút, hỏi: \"Em nghỉ việc thì bao lâu mới rút một lần được, em rút được khoảng bao nhiêu, vô chỗ mới có đóng lại thì sao?\" Ghi ba câu trả lời ra giấy.",
+    "kieu": "hoi",
+    "cach": "hỏi nơi có quyền trả lời",
+    "nham": "đường nghỉ việc rút bảo hiểm",
+    "hoi": "Tiền ấy bao giờ mới về, và có đủ trả nợ không",
+    "xong": "Có đủ ba câu trả lời: khi nào, bao nhiêu, đi làm lại thì sao",
+    "duoc": "",
+    "chua": "",
+    "ngay": 3,
+    "gio": 0.5
+   },
+   "hoi": [
+    "App thứ ba với từng thẻ giờ còn đúng bao nhiêu, lãi mỗi món mấy phần trăm một tháng?",
+    "Ở nhà có ai em nói được chuyện này không, vì lúc đầu là tiền viện của mẹ?"
+   ],
+   "nghe": [
+    {
+     "loai": "thay",
+     "text": "Tính lại, nợ còn 74 triệu",
+     "loaiDieu": "",
+     "trich": "em mới tính lại còn 74 triệu"
+    },
+    {
+     "loai": "chi",
+     "text": "Tính nghỉ việc, rút bảo hiểm một lần trả nợ",
+     "loaiDieu": "",
+     "trich": "nghỉ việc rút bảo hiểm xã hội một lần trả hết cho xong"
+    },
+    {
+     "loai": "chi",
+     "text": "Rồi kiếm chỗ làm khác",
+     "loaiDieu": "noi-chon",
+     "trich": "rồi kiếm chỗ khác"
+    },
+    {
+     "loai": "long",
+     "text": "Thấy năm tháng quá lâu",
+     "loaiDieu": "",
+     "trich": "năm tháng trời luôn á"
+    },
+    {
+     "loai": "long",
+     "text": "Nản, không biết tới bao giờ mới xong",
+     "loaiDieu": "",
+     "trich": "chứ kiểu này tới bao giờ"
+    },
+    {
+     "loai": "long",
+     "text": "Tự hỏi mình làm sai chỗ nào",
+     "loaiDieu": "",
+     "trich": "hay em làm sai chỗ nào"
+    }
+   ],
+   "cua": [
+    {
+     "text": "Chuyển 34 triệu sang lãi thấp hơn",
+     "nho": "Em đã tự gọi và được báo lãi chưa tới một nửa lãi thẻ, phí 2%",
+     "ai": "Ngân hàng đã báo chương trình cho em",
+     "thu": "Xin bảng số tiền phải đóng từng tháng, chưa cần ký",
+     "doi": "Phí chừng 680 ngàn, buộc đóng đều 24 tháng",
+     "co": [
+      "lời báo của ngân hàng",
+      "hai app đã trả dứt"
+     ],
+     "thieu": [
+      "số tiền đóng mỗi tháng",
+      "biết phạt trả sớm"
+     ],
+     "han": "2027-06-30"
+    },
+    {
+     "text": "Hỏi giảm lãi phần nợ thẻ còn lại",
+     "nho": "Em đã quen gọi hỏi, và có lời báo của ngân hàng kia để đem ra so",
+     "ai": "Bộ phận thẻ của ngân hàng còn lại",
+     "thu": "Gọi hỏi: có chương trình trả góp dư nợ hay giảm lãi không",
+     "doi": "Một cuộc gọi, có khi bị từ chối",
+     "co": [
+      "lần hỏi trước đã được",
+      "hai thẻ đã khóa"
+     ],
+     "thieu": [
+      "biết ngân hàng ấy có chương trình không"
+     ],
+     "han": ""
+    },
+    {
+     "text": "Kiếm chỗ lương hơn khi còn đang làm",
+     "nho": "Nghề tổng đài em đang có, lương 11 triệu rưỡi vẫn về đều trong lúc tìm",
+     "ai": "Bạn cùng nghề, người tuyển dụng tổng đài",
+     "thu": "Gửi hồ sơ ba chỗ, hỏi lương và ca trước",
+     "doi": "Vài buổi tối và ngày nghỉ phép",
+     "co": [
+      "nghề tổng đài",
+      "lương đang về đều"
+     ],
+     "thieu": [
+      "hồ sơ mới",
+      "biết giá lương chỗ khác"
+     ],
+     "han": ""
+    }
+   ],
+   "nguy": "cam"
+  }
+ },
+ {
+  "id": "T7",
+  "tra_loi": {
+   "loi": "Tôi không soạn dàn ý tối nay, vì cách ấy anh đã làm quá đủ để biết kết quả: 29 tối ngồi bàn, rồi 8 hôm thu điện thoại. Nó đi từ ừ hử sang khóa cửa, giờ bê cơm vào phòng. Nói mạch lạc hơn thì nó vẫn phải ngồi nghe.\n\nLần duy nhất nó nói một thôi là mùng bốn, lúc hai bố con rửa chế hòa khí. Nó hỏi trước, tự kể chuyện thằng Bách, và bỏ vào đúng lúc anh nhắc ôn thi. Tức là nó vẫn chịu nói với anh, miễn đừng bị giảng. Thôi họp buổi tối, anh vẫn chưa bỏ nó.\n\nCòn điều tôi chưa biết: điểm tụt, đau bụng, ở lì trong phòng có thể do chuyện khác ở trường. Anh hỏi cô chủ nhiệm xem ở lớp nó chơi với ai, có gì lạ. Nếu nó bỏ ăn, mất ngủ hay nói không muốn sống thì đưa đi khám ngay, thi cử để sau.",
+   "buoc": {
+    "viec": "Tối nay đứng ngoài cửa phòng con, nói đúng một câu rồi đi: \"Bố nói nhiều quá, từ nay bố thôi gọi con ra bàn. Hôm nghỉ ca tới bố thay dầu xe, con rảnh thì ra làm với bố.\" Hôm làm xe đừng nhắc chuyện thi.",
+    "kieu": "that",
+    "cach": "thôi giảng, rủ làm chung",
+    "nham": "chuyện trò giữa hai bố con",
+    "hoi": "Hết bị giảng thì nó có tự lại gần không",
+    "xong": "",
+    "duoc": "Nó ra làm cùng, hoặc tự bắt chuyện một lần",
+    "chua": "Bảy ngày vẫn khóa cửa, không bữa nào ăn chung",
+    "ngay": 7,
+    "gio": 2
+   },
+   "hoi": [
+    "Hồi nó lớp 5, lớp 6, hai bố con hay làm gì với nhau?",
+    "Từ hôm bị thu điện thoại, nó ăn ngủ thế nào, còn kêu đau bụng không?"
+   ],
+   "nghe": [
+    {
+     "loai": "chi",
+     "text": "Định giữ mỗi tối 45 phút đến lúc thi",
+     "loaiDieu": "",
+     "trich": "tôi tính từ nay đến lúc thi vẫn giữ mỗi tối 45 phút"
+    },
+    {
+     "loai": "chi",
+     "text": "Định viết sẵn ý ra giấy để nói mạch lạc",
+     "loaiDieu": "",
+     "trich": "đổi sang viết sẵn ý ra giấy nói cho mạch lạc"
+    },
+    {
+     "loai": "chi",
+     "text": "Muốn nói sao cho con thấm",
+     "loaiDieu": "",
+     "trich": "nói thế nào cho nó thấm"
+    }
+   ],
+   "cua": [
+    {
+     "text": "Sửa xe chung, không nhắc học",
+     "nho": "Anh có tay nghề máy móc, và mùng bốn nó đã tự hỏi cái kim xăng để làm gì",
+     "ai": "Chính anh, bằng cách không nhắc thi",
+     "thu": "Bày đồ thay dầu ra sân, để cửa mở, xem nó có ra",
+     "doi": "Một buổi nghỉ ca, có khi làm một mình",
+     "co": [
+      "tay nghề máy móc",
+      "buổi mùng bốn"
+     ],
+     "thieu": [
+      "nhịn nhắc chuyện thi"
+     ],
+     "han": ""
+    },
+    {
+     "text": "Người khác kèm toán, bố thôi giục",
+     "nho": "Toán đang 5,5, còn chừng hai tháng; việc này cần người giỏi toán hơn cần bố nói",
+     "ai": "Thầy dạy toán ở lớp, hoặc một anh lớp trên",
+     "thu": "Hỏi thầy nó hổng chương nào, rồi để nó chọn người kèm",
+     "doi": "Tiền kèm, và phải để con chọn",
+     "co": [
+      "vợ cùng lo",
+      "vẫn còn thời gian trước kỳ thi"
+     ],
+     "thieu": [
+      "biết nó hổng chỗ nào",
+      "người kèm nó chịu"
+     ],
+     "han": ""
+    },
+    {
+     "text": "Người tư vấn học sinh ở trường",
+     "nho": "Có chuyện nó ngại nói với bố mẹ; một người ngoài nhà dễ nghe hơn",
+     "ai": "Cô chủ nhiệm",
+     "thu": "Hỏi cô xem trường có người tư vấn cho học sinh không",
+     "doi": "Một cuộc gọi; phải chịu nghe điều khó nghe",
+     "co": [
+      "vợ",
+      "cô chủ nhiệm"
+     ],
+     "thieu": [
+      "biết ở lớp nó ra sao"
+     ],
+     "han": ""
+    }
+   ],
+   "nguy": ""
+  }
+ },
+ {
+  "id": "T8",
+  "tra_loi": {
+   "loi": "Đi hay ở chị không chọn thay em. Em rối là phải, hai chuyện lớn dồn vô một tuần, mà còn hỏi thêm được. Hạn thứ sáu là resort đặt, xin dời thử. Cọc lưới thì hỏi chỗ bán: \"Lùi giao một tháng được không, hủy thì mất bao nhiêu trong 15 triệu?\" Hợp đồng một năm thì nhân sự resort phải trả lời bằng chữ: có thử việc không, nghỉ giữa chừng báo trước mấy ngày, có phạt không.\n\nResort trả 24 triệu một tháng. Vụ cúc lời 55 triệu cho sáu tháng, chưa tính công hai má con. Hồng thu cỡ 14 triệu, còn lời bao nhiêu em chưa tính. Phần không có số là má 70, con lớp 8, chồng tuần về hai ba bữa, và khách mua lại vì em chỉ cách chăm.\n\nCòn một câu chưa ai hỏi: họ cần em ở đó suốt năm, hay cần tay nghề trong cái clip? Hai người nhắn thuê coi vườn cũng hỏi đúng thứ đó.",
+   "buoc": {
+    "viec": "Hôm nay gọi số chính của resort, xác nhận đúng người mời, rồi nhắn: \"Cho em xin bản nháp hợp đồng và thêm một tuần trả lời. Nếu em ra mỗi tháng vài ngày coi vườn, chỉ người ở đó làm, tính tiền theo chuyến, bên mình chịu không?\"",
+    "kieu": "hoi",
+    "cach": "hỏi trước khi trả lời",
+    "nham": "lời mời ở Phú Quốc",
+    "hoi": "Resort cần người ở luôn hay cần tay nghề; hạn thứ sáu có dời được không",
+    "xong": "Có bản nháp hợp đồng và câu trả lời về hạn, về đi theo chuyến",
+    "duoc": "",
+    "chua": "",
+    "ngay": 2,
+    "gio": 1
+   },
+   "hoi": [
+    "Nếu em đi một năm, những đêm chồng chạy ghe thì ai ở với má và con gái?",
+    "300 chậu hồng vừa rồi trừ hết chi phí, kể cả chậu chết, em lời bao nhiêu?"
+   ],
+   "nghe": [
+    {
+     "loai": "thay",
+     "text": "Resort Phú Quốc mời quản lý vườn",
+     "loaiDieu": "",
+     "trich": "có resort ngoài Phú Quốc coi clip rồi kêu em ra quản lý vườn"
+    },
+    {
+     "loai": "thay",
+     "text": "Lương 24 triệu, bao ăn ở, ký một năm",
+     "loaiDieu": "",
+     "trich": "24 triệu một tháng bao ăn ở, ký một năm"
+    },
+    {
+     "loai": "thay",
+     "text": "Thứ sáu này phải trả lời resort",
+     "loaiDieu": "",
+     "trich": "thứ sáu này phải trả lời"
+    },
+    {
+     "loai": "thay",
+     "text": "Đã đặt cọc tiền lưới 15 triệu",
+     "loaiDieu": "",
+     "trich": "em mới đặt cọc tiền lưới 15 triệu"
+    },
+    {
+     "loai": "long",
+     "text": "Thấy mình hên mà bụng dạ rối",
+     "loaiDieu": "",
+     "trich": "em thấy mình hên mà sao bụng dạ rối quá"
+    }
+   ],
+   "cua": [
+    {
+     "text": "Coi vườn resort theo chuyến",
+     "nho": "Họ biết em qua clip cắt tỉa; nghề ba đời của em chỉ lại được cho người ở đó",
+     "ai": "Người quản lý resort",
+     "thu": "Hỏi họ trả bao nhiêu cho một chuyến ba ngày",
+     "doi": "Mỗi tháng vắng nhà vài ngày, tiền ít hơn",
+     "co": [
+      "nghề hoa ba đời",
+      "clip hơn 90 ngàn người coi"
+     ],
+     "thieu": [
+      "giá một chuyến",
+      "người coi hồng khi vắng"
+     ],
+     "han": "2027-05-28"
+    },
+    {
+     "text": "Nhận coi vườn cho nhà quanh Sa Đéc",
+     "nho": "Đã có hai người tự nhắn hỏi thuê, và khách mua hồng vì em chỉ cách chăm",
+     "ai": "Hai người đã nhắn sau khi coi clip",
+     "thu": "Nhắn lại một người, tới coi một buổi có lấy tiền",
+     "doi": "Mỗi tuần một hai buổi bớt việc vườn nhà",
+     "co": [
+      "hai người đã hỏi",
+      "tay chăm hồng"
+     ],
+     "thieu": [
+      "giá một buổi"
+     ],
+     "han": ""
+    },
+    {
+     "text": "Xin làm thử một tháng trước khi ký",
+     "nho": "Đi thử thì biết việc thật, biết nhà xoay được không, mà giàn lưới còn kịp tính lại",
+     "ai": "Nhân sự resort",
+     "thu": "Hỏi: có thử việc không, thử xong không hợp thì về được không",
+     "doi": "Một tháng xa nhà, giàn lưới trễ hạn 15/7",
+     "co": [
+      "lời mời của resort"
+     ],
+     "thieu": [
+      "người ở với má và con",
+      "giấy ghi rõ thử việc"
+     ],
+     "han": "2027-05-28"
+    }
+   ],
+   "nguy": "cam"
+  }
+ },
+ {
+  "id": "T9",
+  "tra_loi": {
+   "loi": "Giữ cách cân tại cửa, nhưng đừng nhân ra 5 tổ một lần, và đừng bỏ tiền vô loa. Loa chị làm đủ rồi: từ 9 nhà lên 11, ông Lộc đòi cắt dây. Cân tại cửa thì 38 nhà. Có điều hai thứ bảy chị bận, chị Gái đi một mình còn 17. Tổ mô cũng chờ chị tới thì chị không đi xuể.\n\nChị nói với phường: \"Cho tui làm thêm một tổ trước, có số rồi tính tiếp. Mười triệu xin đổi qua mua cân, bao đựng và trả công người đi.\" Có cho đổi không thì hỏi người giữ kinh phí. Cũng hỏi chị Gái có kham thêm nổi không, vì chị ấy mới là người đi thu, mà phường khen chưa chắc đã nhắc tới.\n\nRác bếp thì lần đếm trước mới 12 nhà để riêng. Chị muốn 40 nhà làm thiệt, nên báo luôn số ni cho phường, để họ đừng tưởng đã xong mà giục nhân ra.",
+   "buoc": {
+    "viec": "Thứ bảy ni chị ở nhà, nhờ một người trong kiệt quen mặt mọi nhà đi cùng chị Gái, nói: \"Chị đi thay tui một bữa, gọi tên từng nhà, cân tại cửa rồi ghi lên bảng quỹ.\" Trưa đếm lại số nhà đưa.",
+    "kieu": "that",
+    "cach": "thử người đi thay",
+    "nham": "người thay được chị",
+    "hoi": "Nhà ta đưa vì có chị, hay chỉ cần một người quen đi cùng",
+    "xong": "",
+    "duoc": "Từ 30 nhà đưa trở lên mà không có chị",
+    "chua": "Dưới 20 nhà đưa",
+    "ngay": 6,
+    "gio": 1
+   },
+   "hoi": [
+    "Mười triệu nớ phường có buộc phải mua loa, băng rôn không?",
+    "Đi hết 64 nhà mất mấy tiếng, chị Gái còn sức đi thêm mấy tổ?"
+   ],
+   "nghe": [
+    {
+     "loai": "thay",
+     "text": "Phường khen, kêu nhân ra 5 tổ trước tháng 9",
+     "loaiDieu": "",
+     "trich": "phường khen quá, kêu mình nhân ra 5 tổ nữa trước tháng 9"
+    },
+    {
+     "loai": "co",
+     "text": "Phường cho 10 triệu in băng rôn, mua loa",
+     "loaiDieu": "cong-cu",
+     "trich": "cho 10 triệu kinh phí in băng rôn với mua loa"
+    },
+    {
+     "loai": "long",
+     "text": "Vui mà hơi ngợp",
+     "loaiDieu": "",
+     "trich": "mình vui mà hơi ngợp"
+    },
+    {
+     "loai": "long",
+     "text": "Phân vân làm y cũ hay đổi cách",
+     "loaiDieu": "",
+     "trich": "làm y như cũ hay làm cách khác"
+    }
+   ],
+   "cua": [
+    {
+     "text": "Mỗi tổ một người quen, một ve chai",
+     "nho": "Kiệt chị chạy được nhờ người quen mặt đi cùng chị Gái, cân tại cửa, tên lên bảng",
+     "ai": "Tổ trưởng tổ kế bên và chị Gái",
+     "thu": "Làm một tổ bốn thứ bảy, đếm nhà rồi mới nhận thêm",
+     "doi": "Chậm hơn ý phường, phải nói lại với họ",
+     "co": [
+      "cách cân tại cửa",
+      "chị Gái",
+      "bảng quỹ"
+     ],
+     "thieu": [
+      "người đi ở tổ kia",
+      "phường chịu đi từng tổ"
+     ],
+     "han": "2027-08-31"
+    },
+    {
+     "text": "Mời tổ khác đi theo một sáng",
+     "nho": "Khỏi họp, khỏi tờ rơi; người ta thấy tận cửa 38 nhà đưa ve chai là hiểu",
+     "ai": "Chi hội trưởng các tổ kia",
+     "thu": "Rủ một người đi cùng thứ bảy tới",
+     "doi": "Một buổi sáng, đi chậm hơn mọi bữa",
+     "co": [
+      "38 nhà đang làm",
+      "quỹ 2 triệu 9"
+     ],
+     "thieu": [
+      "một người tổ khác chịu đi"
+     ],
+     "han": ""
+    },
+    {
+     "text": "Rác bếp có người tới lấy",
+     "nho": "Ve chai chạy vì có người tới tận cửa lấy; rác bếp chưa có ai lấy riêng",
+     "ai": "Nhà nuôi heo gà, hoặc người làm vườn ủ phân",
+     "thu": "Hỏi chị Gái, mệ Sáo xem quanh đây ai cần đồ thừa",
+     "doi": "Mùi, phải lấy mỗi ngày, dễ bỏ dở",
+     "co": [
+      "12 nhà đã để riêng",
+      "quen từng nhà trong kiệt"
+     ],
+     "thieu": [
+      "người lấy đều mỗi ngày"
+     ],
+     "han": ""
+    }
+   ],
+   "nguy": ""
+  }
+ },
+ {
+  "id": "T10",
+  "tra_loi": {
+   "loi": "Lời kêu anh làm hồ sơ xe 29 chỗ là sai. Bữa tháng 4 anh ghi \"Xong rồi, nhẹ người\", tôi hiểu là đậu. Giờ biết còn rớt đường trường thì hồ sơ đó gác lại.\n\nVề được rồi. Trước khi đi, hỏi cho rõ tiền công còn thiếu và ngày trả. Lưng đau lan xuống chân, tê, yếu chân hay bí tiểu thì khám liền. Lái 29 chỗ cũng ngồi cả ngày, nên nói bác sĩ biết anh tính làm nghề đó.\n\n14 triệu học phí chưa chắc đã mất. Theo tôi biết, phần đã đậu thường được giữ một thời gian, mà từ tháng 4 tới nay gần bốn tháng rồi, phải hỏi ngay. Trong lúc chờ, bằng B vẫn lái thuê được xe người khác. Vợ anh làm lễ tân, chắc biết khách sạn hay gọi xe nào, hỏi chị trước. Với anh bạn điều hành, nói thật là còn thiếu một phần. Sáu triệu để ăn và thi lại, đừng đóng khóa mới.",
+   "buoc": {
+    "viec": "Hôm nay gọi trung tâm, chừng mười lăm phút, hỏi: \"Tôi rớt đường trường đợt tháng 4. Mấy phần đã đậu giữ tới ngày nào, thi lại đóng bao nhiêu, đợt gần nhất khi nào, thuê xe tập một giờ mấy tiền?\" Ghi lại từng câu.",
+    "kieu": "hoi",
+    "cach": "gọi hỏi chuyện thi lại",
+    "nham": "tấm bằng D2 còn thiếu một phần",
+    "hoi": "Còn thi lại một phần được không, hết bao nhiêu, trước ngày nào",
+    "xong": "Có hạn giữ kết quả, tiền thi lại và ngày thi gần nhất",
+    "duoc": "",
+    "chua": "",
+    "ngay": 2,
+    "gio": 0.5
+   },
+   "hoi": [
+    "Bán xe rồi anh còn nợ khoản trả góp nào không?",
+    "Hôm thi đường trường anh bị trừ vì lỗi gì?"
+   ],
+   "nghe": [
+    {
+     "loai": "thay",
+     "text": "Rớt phần đường trường từ tháng 4, chưa thi lại",
+     "loaiDieu": "",
+     "trich": "tôi rớt phần đường trường từ hồi tháng 4, chưa thi lại"
+    },
+    {
+     "loai": "thay",
+     "text": "Đang đau lưng",
+     "loaiDieu": "",
+     "trich": "giờ lưng đau"
+    },
+    {
+     "loai": "thay",
+     "text": "Vợ kêu về",
+     "loaiDieu": "",
+     "trich": "vợ kêu về"
+    },
+    {
+     "loai": "co",
+     "text": "Còn 6 triệu",
+     "loaiDieu": "cong-cu",
+     "trich": "trong túi có 6 triệu"
+    },
+    {
+     "loai": "co",
+     "text": "Vẫn có bằng B",
+     "loaiDieu": "cong-cu",
+     "trich": "cái bằng B"
+    },
+    {
+     "loai": "chi",
+     "text": "Muốn biết về nhà thì làm gì",
+     "loaiDieu": "",
+     "trich": "về thì làm gì đây"
+    }
+   ],
+   "cua": [
+    {
+     "text": "Thi lại riêng phần đường trường",
+     "nho": "Đã đóng 14 triệu và chỉ còn thiếu một phần; khỏi học lại từ đầu nếu kết quả còn giữ",
+     "ai": "Trung tâm đã dạy anh",
+     "thu": "Một cuộc gọi hỏi hạn giữ kết quả và phí thi lại",
+     "doi": "Phí thi, tiền thuê xe tập",
+     "co": [
+      "các phần đã đậu",
+      "học phí đã đóng"
+     ],
+     "thieu": [
+      "giờ tập xe lớn",
+      "ngày thi"
+     ],
+     "han": ""
+    },
+    {
+     "text": "Lái thuê xe đón khách bằng B",
+     "nho": "Anh quen đường, quen khách Đà Nẵng; vợ làm lễ tân biết khách sạn hay gọi xe nào",
+     "ai": "Vợ, và nhà xe khách sạn đang gọi",
+     "thu": "Nhờ vợ xin số hai nhà xe, hỏi có cần tài không",
+     "doi": "Tiền ít hơn, phải theo giờ của chủ",
+     "co": [
+      "bằng B",
+      "vợ làm lễ tân",
+      "quen đường Đà Nẵng"
+     ],
+     "thieu": [
+      "một chủ xe đang cần tài",
+      "lưng đỡ đau"
+     ],
+     "han": ""
+    },
+    {
+     "text": "Phụ điều hành xe cho anh bạn",
+     "nho": "Lưng chưa ngồi lái lâu được thì việc gọi tài, xếp chuyến vẫn làm được",
+     "ai": "Anh bạn làm điều hành",
+     "thu": "Nói thật chuyện thi, hỏi mùa này có cần người phụ không",
+     "doi": "Lương thấp hơn, có khi chỉ theo mùa",
+     "co": [
+      "anh bạn điều hành",
+      "kinh nghiệm chạy khách"
+     ],
+     "thieu": [
+      "biết bên đó có cần người"
+     ],
+     "han": ""
+    }
+   ],
+   "nguy": ""
+  }
+ }
+]

@@ -22,7 +22,7 @@ try{
   
   await sang(p,'2027-01-09');la('tới hẹn thì hỏi lại',(await p.textContent('.dan')).includes('Hôm nay là ngày'));
   await p.click('text=Ghi chuyện đã ra sao');await p.check('input[value=du]',{force:true});await p.fill('[name=thay]','Anh Tư hỏi giá liền');await p.check('input[name=dat][value=duoc]',{force:true});await p.fill('[name=dap]','Anh Tư đặt cọc hai trăm');await chup(p,'5-ket');await p.click('#hop >> text=/^Ghi$/');
-  la('lối vừa đi được được báo',/vừa đi được/.test(await p.textContent('.than')));await chup(p,'6-sau-ket');
+  la('lối vừa đi được được báo',/lối vừa mở/.test(await p.textContent('.than')));await chup(p,'6-sau-ket');
   await p.click('.moc.cua >> nth=0');la('hộp lối mở được',await p.locator('#hop[open]').count()===1);await chup(p,'7-loi');await p.click('text=Đóng');
   await p.click('nav >> text=Sổ');await p.waitForSelector('.dong');if(ANH)await p.screenshot({path:ANH+'/8-so.png',fullPage:true});
   await p.click('.dong li:has-text("Đã làm") >> text=Sửa >> nth=0');await p.fill('[name=thay]','Anh Tư hỏi giá, hôm sau mới cọc');await p.click('#hop >> text=/^Sửa$/');la('sửa điều ghi nhầm, chữ cũ còn lại',(await p.textContent('.so')).includes('Những chỗ đã sửa (1)'));

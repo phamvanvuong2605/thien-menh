@@ -1,0 +1,62 @@
+[
+ {
+  "so": 1,
+  "cho": "Hẹn làm một việc, cần viết trước dấu để sau này đối chiếu",
+  "A": "Thấy gì thì tính là được?",
+  "B": "Thấy gì thì là được"
+ },
+ {
+  "so": 2,
+  "cho": "Ghi kết quả, chọn được hay chưa so với dấu đã viết trước",
+  "A": "So với hai dấu ấy",
+  "B": "So với dấu bạn viết trước"
+ },
+ {
+  "so": 3,
+  "cho": "Đã làm đủ hai cách mà điều cần vẫn chưa được",
+  "A": "Hai cách khác nhau, làm đủ cả, mà vẫn chưa được. Gắng thêm chắc không phải câu trả lời. Có ai đang có sẵn điều này để bạn đi cùng?",
+  "B": "Tầng nào đang bị nghi? Cách làm."
+ },
+ {
+  "so": 4,
+  "cho": "Một điều chưa biết mình có hay thiếu",
+  "A": "Chưa rõ. Chưa biết là có hay thiếu.",
+  "B": "Còn trong sương. Chưa biết mình đang có tới đâu."
+ },
+ {
+  "so": 5,
+  "cho": "Nói về một điều đã đủ để thử",
+  "A": "Nền: đủ là dừng, đừng mài thêm.",
+  "B": "Không còn thiếu gì, theo những gì bạn ghi. Chuẩn bị thêm sẽ không cho biết điều mà một lần gõ cửa cho biết."
+ },
+ {
+  "so": 6,
+  "cho": "Vừa đo xong giờ dùng điện thoại ba ngày",
+  "A": "Con số bạn có: 4 giờ 10, 3 giờ 50, 5 giờ. Đây là chỗ bắt đầu, chưa phải tốt hay xấu.",
+  "B": "Đã làm đủ mà không qua, nên cách này bị nghi."
+ },
+ {
+  "so": 7,
+  "cho": "Nói rõ một điều kiện trên bản đồ từ đâu ra",
+  "A": "Từ khung chung của Kiến Mệnh, chưa phải tri thức riêng của lĩnh vực này.",
+  "B": "Đây là điều AI đoán. Hỏi một người trong nghề xem có đúng là cần tới nó không, trước khi bỏ công."
+ },
+ {
+  "so": 8,
+  "cho": "Hỏi về khả năng có được một điều đang thiếu",
+  "A": "Xây được không? Chưa thử cách nào.",
+  "B": "Bạn đang có tới đâu, và ai có sẵn điều này để hỏi hay mượn?"
+ },
+ {
+  "so": 9,
+  "cho": "Tiêu đề màn đầu",
+  "A": "Điều gì bạn muốn mà hôm nay chưa với tới?",
+  "B": "Điều gì bạn muốn mà chưa làm được?"
+ },
+ {
+  "so": 10,
+  "cho": "Tình trạng chung của bản đồ mới",
+  "A": "Chỗ đang đứng: chưa kể điều gì đang có. Hầu như ai cũng có nhiều hơn mình tưởng.",
+  "B": "0/6 đèn sáng"
+ }
+]

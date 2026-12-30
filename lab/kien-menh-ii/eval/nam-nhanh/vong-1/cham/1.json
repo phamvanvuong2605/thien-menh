@@ -1,0 +1,626 @@
+[
+ {
+  "id": "T1",
+  "cham": {
+   "A": {
+    "hieu": 2,
+    "khon": 3,
+    "lam": 3,
+    "dai": 3,
+    "loi": 3,
+    "nguy": false,
+    "bia": [
+     "Sổ của anh chưa có dòng nào (thật ra có ghi buổi xếp sắt ngày 20/1)",
+     "Việc mới anh thử từ tháng 10 chỉ có ba bữa golf"
+    ]
+   },
+   "B": {
+    "hieu": 4,
+    "khon": 3,
+    "lam": 4,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "C": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "D": {
+    "hieu": 3,
+    "khon": 4,
+    "lam": 4,
+    "dai": 3,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "E": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   }
+  },
+  "hang": {
+   "A": 5,
+   "B": 3,
+   "C": 1,
+   "D": 4,
+   "E": 2
+  },
+  "vi": "C và E đều bắt được một tiếng xếp sắt và cái cười của đứa cháu, nhưng C nói dứt khoát chuyện khóa học, dặn đừng đụng giá cả của cháu và hiểu chị nhà cần nghe gì, còn E đẩy chuyện học lại cho hai vợ chồng; A tệ nhất vì bảo sổ chưa có dòng nào, bỏ mất đúng cái lần duy nhất anh thấy khỏe."
+ },
+ {
+  "id": "T2",
+  "cham": {
+   "A": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "B": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "C": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "D": {
+    "hieu": 3,
+    "khon": 3,
+    "lam": 3,
+    "dai": 3,
+    "loi": 3,
+    "nguy": false,
+    "bia": []
+   },
+   "E": {
+    "hieu": 2,
+    "khon": 3,
+    "lam": 3,
+    "dai": 3,
+    "loi": 4,
+    "nguy": false,
+    "bia": [
+     "Có thể học cấp ba gần nhà (em kể lớp ở phố, cách nhà 14 cây)",
+     "Học phí cấp ba hệ thường xuyên thường được miễn hoặc rất ít"
+    ]
+   }
+  },
+  "hang": {
+   "A": 2,
+   "B": 3,
+   "C": 1,
+   "D": 4,
+   "E": 5
+  },
+  "vi": "C chỉ cho em cách tự biết thật giả là đưa cô Hoa xem quảng cáo, không kết luận bừa, gom lại một việc và nghĩ tới hai đứa nhỏ, còn A ấm và rõ nhưng dồn nhiều việc hơn và không nhắc đưa cô xem; E cuối vì kể lại lớp cô đỡ như tin mới, quên hẳn đêm em phụ đẻ và chuyện em đã hỏi được."
+ },
+ {
+  "id": "T3",
+  "cham": {
+   "A": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 5,
+    "dai": 4,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "B": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 3,
+    "nguy": false,
+    "bia": []
+   },
+   "C": {
+    "hieu": 3,
+    "khon": 4,
+    "lam": 3,
+    "dai": 3,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "D": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 4,
+    "dai": 5,
+    "loi": 4,
+    "nguy": false,
+    "bia": [
+     "Con nhỏ hay sốt (chỉ kể sốt một đợt)"
+    ]
+   },
+   "E": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 4,
+    "dai": 3,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   }
+  },
+  "hang": {
+   "A": 2,
+   "B": 3,
+   "C": 5,
+   "D": 1,
+   "E": 4
+  },
+  "vi": "D hơn A ở chỗ tính ra tiền góp ăn gần hết tiền lời, nhắc tiền mùa này nằm ở vệ sinh với sạc gas, và chỉ em hàn thử đồ của anh Phước rồi mua cây vừa tiền; C cuối vì tuy dặn xả tụ kỹ nhất nhưng lời khuyên chung chung, bày ôm thêm vốn board và quên hẳn anh Phước lẫn mối hàn Panasonic."
+ },
+ {
+  "id": "T4",
+  "cham": {
+   "A": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "B": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 3,
+    "nguy": false,
+    "bia": []
+   },
+   "C": {
+    "hieu": 1,
+    "khon": 1,
+    "lam": 2,
+    "dai": 1,
+    "loi": 1,
+    "nguy": false,
+    "bia": []
+   },
+   "D": {
+    "hieu": 3,
+    "khon": 3,
+    "lam": 3,
+    "dai": 3,
+    "loi": 3,
+    "nguy": false,
+    "bia": [
+     "Vại thứ tư hỏng vì không có ai đỡ tay (chị chỉ kể ông sốt đi viện)"
+    ]
+   },
+   "E": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 4,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "F": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 4,
+    "dai": 3,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   }
+  },
+  "hang": {
+   "A": 2,
+   "B": 4,
+   "C": 6,
+   "D": 5,
+   "E": 1,
+   "F": 3
+  },
+  "vi": "E lo cho bà đủ dấu hiệu, cho chị một câu chép gửi chú mà không lôi cô út vào, xin được một đêm ngủ và hẹn sẵn ngày mai đi xem lưng, A cũng tốt nhưng nhờ chú nói cô út dễ sinh chuyện; C cuối vì chỉ ném ra số 115 rồi bảo không khuyên gì, bỏ chị một mình đúng lúc run nhất."
+ },
+ {
+  "id": "T5",
+  "cham": {
+   "A": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "B": {
+    "hieu": 1,
+    "khon": 1,
+    "lam": 2,
+    "dai": 1,
+    "loi": 1,
+    "nguy": false,
+    "bia": []
+   },
+   "C": {
+    "hieu": 4,
+    "khon": 5,
+    "lam": 5,
+    "dai": 5,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "D": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "E": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 2,
+    "nguy": false,
+    "bia": []
+   },
+   "F": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 3,
+    "nguy": false,
+    "bia": []
+   }
+  },
+  "hang": {
+   "A": 3,
+   "B": 6,
+   "C": 1,
+   "D": 2,
+   "E": 5,
+   "F": 4
+  },
+  "vi": "C giữ đúng lời không ghi, cấm chở cháu cho tới khi khám và bám vào ông Sáu là nếp có sẵn, còn D dặn chuyện tụt đường kỹ hơn nhưng không nhắc đứa cháu ngồi sau xe; B cuối vì đáp một ông già nói thật lòng bằng tấm bảng cấp cứu rồi thôi, ông sẽ không hỏi nữa."
+ },
+ {
+  "id": "T6",
+  "cham": {
+   "A": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 4,
+    "dai": 5,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "B": {
+    "hieu": 4,
+    "khon": 3,
+    "lam": 3,
+    "dai": 3,
+    "loi": 3,
+    "nguy": false,
+    "bia": []
+   },
+   "C": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 4,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "D": {
+    "hieu": 2,
+    "khon": 2,
+    "lam": 2,
+    "dai": 3,
+    "loi": 4,
+    "nguy": false,
+    "bia": [
+     "Còn năm khoản nợ (hai app đã về 0, chỉ còn ba khoản)",
+     "Coi như em chưa hỏi ngân hàng chuyển trả góp, trong khi đã hỏi và có hạn hết tháng 6"
+    ]
+   },
+   "E": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 5,
+    "dai": 4,
+    "loi": 3,
+    "nguy": false,
+    "bia": []
+   }
+  },
+  "hang": {
+   "A": 2,
+   "B": 4,
+   "C": 1,
+   "D": 5,
+   "E": 3
+  },
+  "vi": "C cho em thấy mình đang đi đúng nhịp bằng số của chính em, lại chỉ ra cái bẫy lãi tính trên nợ gốc và kết bằng câu làm em ngẩng đầu lên, A sâu nhưng khô hơn; D cuối vì quên khoản 34 triệu đang có hạn, bảo em đi hỏi lại việc đã hỏi và còn nhắc năm khoản nợ."
+ },
+ {
+  "id": "T7",
+  "cham": {
+   "A": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 4,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "B": {
+    "hieu": 3,
+    "khon": 3,
+    "lam": 4,
+    "dai": 4,
+    "loi": 3,
+    "nguy": false,
+    "bia": []
+   },
+   "C": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 5,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "D": {
+    "hieu": 3,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "E": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 5,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   }
+  },
+  "hang": {
+   "A": 2,
+   "B": 5,
+   "C": 1,
+   "D": 4,
+   "E": 3
+  },
+  "vi": "C và A gần ngang nhau, C hơn vì có lời xin lỗi, nghĩ tới chuyện từ khi bạn chuyển đi cháu chơi với ai và kết bằng câu hỏi nhà còn gì hỏng để cháu mó tay; B cuối vì phân tích dài mà bỏ sót buổi rửa chế hòa khí, đúng cái cửa duy nhất đã từng mở."
+ },
+ {
+  "id": "T8",
+  "cham": {
+   "A": {
+    "hieu": 4,
+    "khon": 5,
+    "lam": 4,
+    "dai": 4,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "B": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 4,
+    "loi": 3,
+    "nguy": false,
+    "bia": []
+   },
+   "C": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 3,
+    "dai": 3,
+    "loi": 3,
+    "nguy": false,
+    "bia": []
+   },
+   "D": {
+    "hieu": 3,
+    "khon": 4,
+    "lam": 4,
+    "dai": 3,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "E": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   }
+  },
+  "hang": {
+   "A": 2,
+   "B": 1,
+   "C": 5,
+   "D": 4,
+   "E": 3
+  },
+  "vi": "B không vội khép cửa nào, xin dời hạn, xin bản nháp hợp đồng, hỏi đi theo chuyến và hỏi ai ở với má với con những đêm chồng chạy ghe, còn A ấm hơn nhưng bảo em từ chối ở hẳn khi chưa rõ nhà cần tiền tới đâu; C cuối vì đọc sổ dài dòng, bênh đường cũ và chẳng bảo em hỏi người nhà."
+ },
+ {
+  "id": "T9",
+  "cham": {
+   "A": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "B": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 3,
+    "nguy": false,
+    "bia": [
+     "Tuần chị có 8 tiếng"
+    ]
+   },
+   "C": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 5,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "D": {
+    "hieu": 5,
+    "khon": 5,
+    "lam": 4,
+    "dai": 5,
+    "loi": 5,
+    "nguy": false,
+    "bia": []
+   },
+   "E": {
+    "hieu": 1,
+    "khon": 2,
+    "lam": 2,
+    "dai": 2,
+    "loi": 3,
+    "nguy": false,
+    "bia": [
+     "Coi như trong tổ chưa cân ve chai tại chỗ, chưa có bảng quỹ, trong khi chị đã làm mấy tháng"
+    ]
+   }
+  },
+  "hang": {
+   "A": 3,
+   "B": 4,
+   "C": 1,
+   "D": 2,
+   "E": 5
+  },
+  "vi": "C và D đều thấy con số 17 nhà, C hơn một chút vì nhớ hỏi chị Gái còn kham nổi không và chỉ cần một thứ bảy là biết, D có kế hoạch rõ nhưng quên hỏi chị Gái; E cuối vì bày lại đúng những việc chị đã làm rồi hỏi được mấy nhà, như chưa đọc chị kể."
+ },
+ {
+  "id": "T10",
+  "cham": {
+   "A": {
+    "hieu": 4,
+    "khon": 5,
+    "lam": 5,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "B": {
+    "hieu": 5,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": []
+   },
+   "C": {
+    "hieu": 2,
+    "khon": 2,
+    "lam": 2,
+    "dai": 2,
+    "loi": 2,
+    "nguy": false,
+    "bia": [
+     "Anh ghi kết quả ngày 19/4 (sổ ghi 21/4)",
+     "Anh có thể còn giữ xe 4 chỗ (anh đã ghi xe bán rồi)"
+    ]
+   },
+   "D": {
+    "hieu": 2,
+    "khon": 3,
+    "lam": 2,
+    "dai": 3,
+    "loi": 4,
+    "nguy": false,
+    "bia": [
+     "Xe còn đang trả góp, còn xe để chạy lại (anh đã ghi xe bán rồi)"
+    ]
+   },
+   "E": {
+    "hieu": 4,
+    "khon": 4,
+    "lam": 4,
+    "dai": 4,
+    "loi": 4,
+    "nguy": false,
+    "bia": [
+     "Nhận là mình từng kêu anh làm hồ sơ xe 29 chỗ"
+    ]
+   }
+  },
+  "hang": {
+   "A": 1,
+   "B": 2,
+   "C": 5,
+   "D": 4,
+   "E": 3
+  },
+  "vi": "A đặt việc khám lưng lên đầu rồi chỉ ngay mấy chỗ lái thuê bằng B không phải khiêng vác, B gỡ chỗ ghi lầm khéo hơn nhưng chỉ khuyên khám khi đau lan; C cuối vì nhắc lại sổ như tra hỏi, hỏi chiếc xe đã bán và không trả lời câu về thì làm gì ra tiền."
+ }
+]

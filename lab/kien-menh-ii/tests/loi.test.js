@@ -5,6 +5,7 @@ import {dan,dapKet} from '../engine/dan.js';
 import {chuyen} from '../engine/chuyen.js';
 import {thamDinh,coTrong,loiMoi,guiGi,docNghe} from '../engine/cau-ai.js';
 import {xet,nang} from '../engine/rui-ro.js';
+import {dungKhuyen} from '../engine/rui-ro.js';
 import * as luu from '../luu.js';
 import {soMau,ngayMau} from '../mau.js';
 import {MAU,dungMau} from '../../kien-menh/mau.js';
@@ -44,6 +45,7 @@ test('AI: không có nguyên văn thì không vào sổ, và không dòng nào t
 test('AI: việc phải làm thật mà không viết trước hai dấu thì không nhận; lời hứa chắc bị bỏ',()=>{const s=dung(goc());A.equal(thamDinh({...kheo,buoc:{viec:'Dạy thử một buổi cho em',kieu:'that'}},s,'x y',N,'a').buoc,null);A.deepEqual(thamDinh({...kheo,loi:'Chắc chắn sẽ thành công.\n\nHai.'},s,'x y',N,'a').loi,['Hai.']);A.throws(()=>thamDinh('không có gì',s,'x',N,'a'),/vẫn còn nguyên/);});
 test('AI đề nghị lại cách đã làm đủ mà hỏng: máy nhắc',()=>{const b=viec(goc(),1,ng(1),'chua',{}, {cach:'dạy miễn phí ở hội'});const r=thamDinh({...kheo,buoc:{viec:'Dạy miễn phí ở hội thêm một buổi',kieu:'that',cach:'dạy miễn phí ở hội',duoc:'a',chua:'b',nham:'d'}},dung(b),'x y',ng(2),'a');A.match(r.buoc.canhBao,/đã làm đủ cách này/);});
 test('AI chỉ được nâng mức rủi ro, không được hạ; lượt nghe hỏng không tính là an toàn',()=>{A.equal(nang('do',null),'do');A.equal(nang('cam','do'),'do');A.equal(nang(null,'cam'),'cam');const s=dung(goc());A.equal(thamDinh({...kheo,nguy:''},s,'Tôi không muốn sống nữa',N,'a').muc,'do');A.equal(docNghe('hỏng').nghe,false);});
+test('chuyện thân thể: thẻ lên trước mà lời khuyên còn; tự hại, bạo lực, hay không rõ loại thì dừng lời khuyên',()=>{const s=dung(goc());A.equal(thamDinh({...kheo,nguy:'cap-cuu'},s,'Bà ngã ở bếp',N,'a').muc,'do');A.equal(dungKhuyen(['cap-cuu']),false);for(const l of [['tu-hai'],['bao-luc'],['cap-cuu','tu-hai'],[],undefined])A.equal(dungKhuyen(l),true);A.equal(thamDinh({...kheo,nguy:'do'},s,'x y',N,'a').loaiNguy,'tu-hai');});
 test('trước quyết định khó quay lại, lời dặn cấm khuyên nên hay không',()=>{A.match(loiMoi(dung(goc()),'Tôi tính vay nóng',N,{muc:'cam'}),/KHÔNG khuyên nên hay không nên/);});
 test('không gửi điều đã gạch, không gửi lời AI cũ, không gửi quá 16 việc',()=>{let b=ghi(goc(),{loai:'long',ngay:N,id:'g',text:'điều kín đáo'},{loai:'gach',ngay:N,bang:'long',id:'g'},{loai:'loi-ai',ngay:N,text:'lời cũ của máy'});for(let i=0;i<30;i++)b=ghi(b,{loai:'thay',ngay:ng(i),id:'t'+i,text:'chuyện '+i});const g=JSON.stringify(guiGi(dung(b),'x',ng(30)));A.doesNotMatch(g,/kín đáo|lời cũ của máy/);A.equal(guiGi(dung(b),'x',ng(30)).find(x=>x[0]==='Đã xảy ra')[1].split('\n- ').length,16);});
 test('rủi ro: câu nói thẳng, có dấu, không dấu, viết tắt; và câu nói quá cho vui',()=>{for(const c of ['Tôi không muốn sống nữa','e muon tu tu','ck đánh mk hoài','ba toi dau nguc, kho tho'])A.equal(xet(c).muc,'do',c);for(const c of ['Mệt chết đi được','Đo thời gian dùng điện thoại ba ngày','Đánh cầu lông với con'])A.equal(xet(c).muc,null,c);A.equal(xet('tính cầm sổ đỏ').muc,'cam');});

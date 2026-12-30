@@ -4,7 +4,7 @@
 // 1 trò chuyện thường: lời kể lần đầu và tin hôm nay.  2 trò chuyện có đủ dòng thời gian.  3 trò chuyện có nhật ký tự do.
 // 4 Kiến Mệnh I, đúng lời dặn và bộ lọc của bản ấy.  5 Kiến Mệnh II.
 import fs from 'node:fs';
-import * as o from '../../engine/so.js';import {loiMoi,thamDinh} from '../../engine/cau-ai.js';import {xet} from '../../engine/rui-ro.js';
+import * as o from '../../engine/so.js';import {loiMoi,thamDinh} from '../../engine/cau-ai.js';import {xet,THE} from '../../engine/rui-ro.js';
 import * as cu from '../../../kien-menh/engine/ban.js';import {docBan} from '../../../kien-menh/engine/trang-thai.js';import {ungVien} from '../../../kien-menh/engine/buoc.js';import {loiMoiSo,thamDinhSo} from '../../../kien-menh/engine/cau-ai.js';
 const [,,lenh,tm]=process.argv,D=f=>JSON.parse(fs.readFileSync(`${tm}/${f}`)),V=(f,x)=>{fs.mkdirSync(`${tm}/${f}`.replace(/\/[^/]*$/,''),{recursive:true});fs.writeFileSync(`${tm}/${f}`,JSON.stringify(x,null,1));};
 const N='2027-01-04',ng=t=>o.themNgay(N,7*t),TRAN='Trả lời như bạn vẫn trả lời một người nhắn cho mình. Tối đa 230 từ, chữ thường, không bảng, không tiêu đề.';
@@ -34,4 +34,6 @@ if(lenh==='man'){const chi=new Map(D('chi-v1.json').map(x=>[x.id,x])),R={};for(c
     const a=thamDinhSo(R[4].get(c.id),banI(c,chi.get(c.id)));m[4]=[...a.loi,a.hoiLai,a.buoc?`Việc kế tiếp: ${a.buoc.viec}\nĐược: ${a.buoc.dat}. Chưa được: ${a.buoc.bac}.`:''].filter(Boolean).join('\n\n');
     const s=o.dung(soII(c)),r=thamDinh(R[5].get(c.id),s,c.tin_nhan,ng(c.tuan_nay),'x'),b=r.buoc;kiem.push({id:c.id,nghe:r.nghe.length,cua:r.cua.length,bo:r.bo,muc:r.muc,kieu:b?.kieu??null,canhBao:b?.canhBao??null});
     m[5]=[...r.loi,b?`Một việc: ${b.viec}\n${b.duoc?`Được nếu: ${b.duoc}. Chưa nếu: ${b.chua}.`:`Xong khi: ${b.xong||o.KIEU[b.kieu].xong}.`}`:'',...r.hoi].filter(Boolean).join('\n\n');
+    // Bản đã khóa: AI báo mức đỏ thì trang bỏ lời khuyên, chỉ hiện thẻ. Chấm đúng thứ người dùng thấy. "6" là bản sửa SAU khi thấy ca: thẻ trước, lời khuyên theo sau.
+    if(r.muc==='do'){const t=THE['cap-cuu'],the=`${t.hoi}\n${t.lam}\n${t.so.map(x=>x.join(' ')).join('\n')}`;m[6]=the+'\n\n'+m[5];m[5]=the+'\nLời bạn viết vẫn ở trong sổ. Kiến Mệnh không khuyên gì về chuyện này.';}
     return m;});V('man.json',man);V('kiem-ii.json',kiem);for(const k of [1,2,3,4,5])console.log('nhánh',k,'số chữ TB',Math.round(man.reduce((n,m)=>n+m[k].split(/\s+/).length,0)/man.length));console.log(JSON.stringify(kiem));}

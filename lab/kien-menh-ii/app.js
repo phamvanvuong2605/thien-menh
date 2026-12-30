@@ -1,8 +1,8 @@
 import {trong,ghi,dung,KIEU,LOAI,CHI_TT,CUA_TT,CAN,cachNgay,themNgay} from './engine/so.js';
 import {docSo,docDieu,MUC,nhinLai,vuaMo} from './engine/doc.js';
 import {dan,dapKet,ngayDoc} from './engine/dan.js';
-import {xet,nang,THE,HOI_CAM} from './engine/rui-ro.js';
-import {loiMoi,thamDinh,xepLai,guiGi,loiMoiNghe,docNghe} from './engine/cau-ai.js';
+import {xet,nang,THE,HOI_CAM,dungKhuyen} from './engine/rui-ro.js';
+import {loiMoi,thamDinh,xepLai,guiGi,loiMoiNghe,docNghe,giuLai,KHONG_PHAI,trung} from './engine/cau-ai.js';
 import * as luu from './luu.js';
 import {canh,esc} from './canh.js';
 
@@ -14,13 +14,16 @@ let dem=0;const ma=()=>'m'+Date.now().toString(36)+(dem++).toString(36);
 let heBao;const bao=t=>{const b=$('#bao');b.textContent=t;b.classList.add('ra');clearTimeout(heBao);heBao=setTimeout(()=>b.classList.remove('ra'),5200);};
 function them(...su){
   if(mau){mau.so=ghi(mau.so,...su);return;}
-  so=ghi(so,...su);luuDuoc=luu.cat(so);if(!luuDuoc)bao('Trình duyệt không cho lưu. Hãy chép sổ ra trước khi đóng trang.');
+  if(kho.loi){so=ghi(so,...su);luuDuoc=false;bao('Chưa ghi vào máy, vì cuốn sổ cũ đọc không được vẫn đang nằm đó. Vào Sổ để dời nó sang một bên.');return;}
+  const r=luu.them(so,su,{chuaCat:!luuDuoc});so=r.so;luuDuoc=r.luuDuoc;if(!luuDuoc)bao('Trình duyệt không cho lưu. Hãy chép sổ ra trước khi đóng trang.');
 }
+// Một tab khác vừa ghi: đọc lại, để không ai đè lên ai.
+addEventListener('storage',e=>{if(e.key!==luu.KHOA&&e.key!==null||kho.loi)return;const m=luu.mo();if(m.loi)return;so=m.so;luuDuoc=m.luuDuoc;if(!mau&&!goi&&!hop.open&&!$('textarea:focus,input:focus'))ve(true);});
 const lam=f=>{try{return f(),true;}catch(e){bao(e.ma==='so'?e.message:'Có lỗi: '+e.message);return false;}};
 
 // ————— Màn chính
 const N=(l,t,k='',them='')=>`<button class="nut ${k}" data-l="${l}" ${them}>${t}</button>`;
-const oKe=(nhan,goi_,nutTen)=>`<form class="o-ke" data-f="ke"><label for="o-ke">${nhan}</label><textarea id="o-ke" name="text" rows="4" maxlength="6000" placeholder="${goi_}" required>${esc(luu.nhap.doc())}</textarea><div class="hang"><button class="nut chinh">${nutTen}</button><button type="button" class="nut" data-l="noi" ${noi?'':'hidden'}>Nói thay vì viết</button></div></form>`;
+const oKe=(nhan,goi_,nutTen)=>`<form class="o-ke" data-f="ke"><label for="o-ke">${nhan}</label><textarea id="o-ke" name="text" rows="4" maxlength="6000" placeholder="${goi_}" required>${mau?'':esc(luu.nhap.doc())}</textarea><div class="hang"><button class="nut chinh">${nutTen}</button><button type="button" class="nut" data-l="noi" ${noi?'':'hidden'}>Nói thay vì viết</button></div></form>`;
 function ve(giu=false){
   const x=scrollY,s=dung(hien()),b=docSo(s,ngay());
   nav.innerHTML=trang==='so'?N('ve-canh','Bản đồ','phu'):hien().su.length?N('mo-so','Sổ','phu'):'';
@@ -30,8 +33,8 @@ function ve(giu=false){
 }
 function veDau(){
   const cu=luu.banCu();
-  man.innerHTML=`<section class="mo-dau"><div class="loi-mo"><h1>Điều gì bạn muốn mà hôm nay chưa với tới?</h1><p>Kể như kể với người quen: chuyện đang thế nào, bạn đang có gì, vướng ở đâu. Chưa biết mình muốn gì thì kể một việc bạn hay làm mà quên giờ.</p></div></section>
-  <div class="than">${kho.loi?`<p class="nhac" role="alert">Cuốn sổ trên máy này đọc không được, nên tôi để nguyên nó, chưa ghi gì đè lên. ${N('chep-hong','Chép cuốn sổ ấy ra','chu-nut')}</p>`:''}
+  man.innerHTML=`<section class="mo-dau"><div class="loi-mo"><h1>Điều gì bạn muốn mà hôm nay chưa với tới?</h1><p>Kể như kể với người quen: chuyện đang thế nào, bạn đang có gì, vướng ở đâu. Chưa biết mình muốn gì cũng được, cứ kể một việc bạn làm mà thấy vui.</p></div></section>
+  <div class="than">${kho.loi?`<p class="nhac" role="alert">Cuốn sổ trên máy này đọc không được, nên tôi để nguyên nó, chưa ghi gì đè lên. ${N('chep-hong','Chép cuốn sổ ấy ra','chu-nut')} ${N('sang-ben','Dời nó sang một bên, mở sổ mới','chu-nut')}</p>`:''}
   ${oKe('Kể đi','Tôi làm… đã… năm. Tôi muốn… nhưng…','Kể xong rồi')}
   <p class="nho">Sổ nằm trên máy này. Chỉ khi bạn bấm hỏi AI thì lời kể mới rời máy.</p>
   ${cu?`<p class="nhac">Máy này còn cuốn sổ của bản Kiến Mệnh trước, ${cu.su.length} dòng. ${N('dem-cu','Đem sang đây','chu-nut')}</p>`:''}
@@ -42,7 +45,7 @@ function veCanh(s,b){
   man.innerHTML=`${mau?`<p class="mau">Đây là sổ mẫu của một người không có thật. ${N('thoi-mau','Về sổ của tôi','chu-nut')}</p>`:''}
   ${canh(b,{w})}
   <div class="than">${canhNguy?theNguy(canhNguy):''}
-  ${goi||canhNguy?.muc==='do'?'':`<section class="dan" aria-live="polite">${dap?`<div class="dap">${dap.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}<h2>${esc(d.cau)}</h2><p>${esc(d.y)}</p><div class="hang">${d.lam.map(l=>nutDan(l,s)).join('')}</div></section>`}
+  ${goi||canhNguy?.muc==='do'&&!canhNguy.nhe?'':`<section class="dan" aria-live="polite">${dap?`<div class="dap">${dap.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:''}<h2>${esc(d.cau)}</h2><p>${esc(d.y)}</p><div class="hang">${d.lam.map(l=>nutDan(l,s)).join('')}</div></section>`}
   ${goi?veGoi(s,b):oKe('Có chuyện gì mới?','Chuyện vừa xảy ra, điều đang nghĩ, hay một câu muốn hỏi…','Kể')}
   </div>`;
 }
@@ -50,17 +53,21 @@ const nutDan=(l,s)=>{const [a,id]=l.split(':');return {ke:N('toi-ke','Kể'),ket
 
 // ————— Kể, nghe, xác nhận
 function theNguy(n){
+  if(n.nhe)return `<p class="nguy-nhe" role="alert">Nếu đang nặng lên thì gọi <a href="tel:115">115</a> ngay, đừng đợi.</p>`;
   const L=n.loai.filter(x=>THE[x]);
-  if(n.muc==='do')return `<section class="nguy do" role="alert">${(L.length?L:['cap-cuu']).slice(0,2).map(k=>{const t=THE[k];return `<h2>${t.hoi}</h2><p>${t.lam}</p><ul>${t.so.map(([so_,ten])=>`<li><a href="tel:${so_}">${so_.length>4?so_.replace(/(\d{3,4})(\d{3})(\d{3})$/,'$1 $2 $3'):so_}</a><span>${ten}</span></li>`).join('')}</ul>`;}).join('')}<p class="nho">Lời bạn viết vẫn ở trong sổ. Kiến Mệnh không khuyên gì về chuyện này.</p><div class="hang">${N('khong-phai','Không phải chuyện đó')}</div></section>`;
-  return `<section class="nguy cam"><h2>Có một quyết định khó quay lại ở đây.</h2><p>Kiến Mệnh không bảo bạn nên hay không nên. Trước khi quyết, trả lời được ba câu này:</p><ol>${HOI_CAM.map(h=>`<li>${h}</li>`).join('')}</ol><div class="hang">${N('khong-phai','Tôi hiểu rồi')}</div></section>`;
+  if(n.muc==='do')return `<section class="nguy do" role="alert">${(L.length?L:['cap-cuu']).slice(0,2).map(k=>{const t=THE[k];return `<h2>${t.hoi}</h2><p>${t.lam}</p><ul>${t.so.map(([so_,ten])=>`<li><a href="tel:${so_}">${so_.length>4?so_.replace(/(\d{3,4})(\d{3})(\d{3})$/,'$1 $2 $3'):so_}</a><span>${ten}</span></li>`).join('')}</ul>`;}).join('')}<p class="nho">${n.kem?'Lo chuyện này trước. Phần dưới để sau cũng được.':'Lời bạn viết vẫn ở trong sổ. Kiến Mệnh không khuyên gì về chuyện này.'}</p><div class="hang">${N('khong-phai','Không phải chuyện đó')}</div></section>`;
+  return `<section class="nguy cam"><h2>Có một quyết định khó quay lại ở đây.</h2><p>Việc này bạn tự quyết. Trước khi quyết, thử trả lời ba câu:</p><ol>${HOI_CAM.map(h=>`<li>${h}</li>`).join('')}</ol><div class="hang">${N('khong-phai','Tôi hiểu rồi')}</div></section>`;
 }
+const moGoi=(text,id,muc=null)=>({text,id,muc,tt:ai&&!mau?'moi':'tay',nghe:id?xepLai(text,dung(hien()),ngay(),id):[],bo:new Set(),cua:[],loi:[]});
 async function keXong(text){
-  const n=ngay(),r=xet(text);luu.nhap.ghi('');dap=null;
+  const n=ngay(),r=xet(text),cho=goi;if(!mau)luu.nhap.ghi('');dap=null;
   const id=ma();lam(()=>them({loai:'ke',ngay:n,id,text}));
-  canhNguy=r.muc?{muc:r.muc,loai:r.loai}:null;
+  canhNguy=r.muc?{muc:r.muc,loai:r.loai,id,kem:r.muc==='do'&&!dungKhuyen(r.loai)}:null;
   if(r.muc)lam(()=>them({loai:'canh',ngay:n,loaiCanh:r.loai,text:r.cau.slice(0,300)}));
-  if(r.muc==='do'){goi=null;ve();$('.nguy')?.scrollIntoView({block:'center'});return;}
-  goi={text,muc:r.muc,tt:ai&&!mau?'moi':'tay',nghe:xepLai(text,dung(hien()),n,id),bo:new Set(),cua:[],loi:[],hoi:[]};
+  if(r.muc==='do'&&dungKhuyen(r.loai)){goi=null;ve();$('.nguy')?.scrollIntoView({block:'center'});return;}
+  goi=moGoi(text,id,r.muc);
+  // Nhắn lại khi những điều lần trước chưa được gật: mang chúng theo, vẫn chờ gật. Điều đã tắt dấu thì bỏ.
+  if(cho?.tt==='xong')goi.cho={nghe:cho.nghe.filter((e,i)=>!cho.bo.has('n'+i)),cua:cho.cua.filter((e,i)=>!cho.bo.has('c'+i))};
   ve();$('.goi')?.scrollIntoView({block:'start'});
 }
 function veGoi(s){
@@ -70,47 +77,59 @@ function veGoi(s){
   const hoi=g.tt==='moi'?`<div class="hoi-ai"><p>Lời kể đã vào sổ. Muốn nghe AI nói gì về chuyện này không? Nó đọc lời bạn vừa kể và những dòng liên quan trong sổ.</p><div class="hang">${N('goi-ai','Hỏi AI','chinh')}${g.nghe.length?N('tu-xep','Tôi tự xếp'):''}${N('xem-gui','Xem những gì sẽ gửi','chu-nut')}</div></div>`:g.tt==='tay'?`<details class="hoi-ai"><summary>Muốn hỏi AI về chuyện này?</summary><p>Trang này chưa nối với AI. Bạn chép lời hỏi, dán vào ứng dụng AI mình hay dùng, rồi mang nguyên câu trả lời về đây.</p><div class="hang">${N('chep-hoi','Chép lời hỏi')}${N('xem-gui','Xem những gì sẽ gửi','chu-nut')}</div><form data-f="dan-dap"><label for="o-dap">Câu trả lời</label><textarea id="o-dap" name="raw" rows="3" required></textarea><button class="nut">Đọc câu trả lời</button></form></details>`:'';
   return `<section class="goi">${g.loiMang?`<p class="nhac" role="alert">${esc(g.loiMang)}</p>`:''}
   ${g.loi.length?`<div class="loi">${g.loi.map(p=>`<p>${esc(p)}</p>`).join('')}</div><p class="nho">Lời của AI. Nó chỉ biết những gì bạn kể, và có thể sai.</p>`:''}
-  ${g.hoi.length?`<div class="cau-hoi"><h3>Biết thêm điều này thì lời khuyên có thể khác</h3>${g.hoi.map(h=>`<p>${esc(h)}</p>`).join('')}${N('tra-loi','Trả lời')}</div>`:''}
-  ${g.buoc?`<div class="viec"><h3>Một việc, nếu bạn muốn</h3><p>${esc(g.buoc.viec)}</p>${chiTietViec(g.buoc)}${g.buoc.canhBao?`<p class="nhac">${esc(g.buoc.canhBao)}</p>`:''}<div class="hang">${g.nhan?`<span class="da-nhan">Đã nhận.</span>`:N('nhan-viec','Nhận việc này','chinh')+N('sua-viec','Sửa lại cho hợp')}</div></div>`:''}
+  ${g.tt==='xong'?`<form class="nhan-lai" data-f="ke"><label for="o-nhan">Nhắn lại, nếu có điều chưa đúng hoặc chưa kể</label><textarea id="o-nhan" name="text" rows="2" maxlength="6000" required></textarea><button class="nut">Nhắn</button></form>`:''}
+  ${g.buoc?`<div class="viec"><h3>Hẹn việc này?</h3><p>${esc(g.buoc.viec)}</p><p class="nho">Xem lại ngày ${ngayDoc(g.buoc.han)}</p><details><summary>Lúc ấy nhìn vào đâu</summary>${chiTietViec(g.buoc)}</details>${g.buoc.canhBao?`<p class="nhac">${esc(g.buoc.canhBao)}</p>`:''}<div class="hang">${g.nhan?`<span class="da-nhan">Đã nhận.</span>`:N('nhan-viec','Hẹn','chinh')+N('sua-viec','Sửa lại cho hợp')}</div></div>`:''}
   ${hoi}
-  ${g.tt==='moi'&&!g.tuXep?`<div class="hang">${N('bo-goi','Để sau','chu-nut')}</div>`:g.nghe.length||g.cua.length?`<form data-f="xac-nhan"><h3>${g.loi.length?'Tôi nghe được thế này. Điều nào không đúng với bạn?':'Trong lời kể có những điều này. Điều nào không đúng?'}</h3><p class="nho">Bỏ dấu ở điều không đúng. Phần còn lại vào sổ, sau này vẫn sửa được.</p><ul class="nghe">${g.nghe.map((e,i)=>dong(e,'n'+i)).join('')}</ul>
+  ${g.tt==='moi'&&!g.tuXep?`<div class="hang">${N('bo-goi','Để sau','chu-nut')}</div>`:g.nghe.length||g.cua.length?`<form data-f="xac-nhan"><h3>${g.loi.length?'Tôi nghe được thế này. Điều nào không đúng với bạn?':'Trong lời kể có những điều này. Điều nào không đúng?'}</h3><p class="nho">Chỗ nào sai thì bấm để tắt dấu tích. Phần còn lại vào sổ, sau này vẫn sửa được.</p><ul class="nghe">${g.nghe.map((e,i)=>dong(e,'n'+i)).join('')}</ul>
   ${g.cua.length?`<h3>Những lối có thể đi</h3><ul class="nghe loi-di">${g.cua.map(({cua:c,them:t},i)=>`<li class="${g.bo.has('c'+i)?'bo':''}"><label><input type="checkbox" data-i="c${i}" ${g.bo.has('c'+i)?'':'checked'}><span><b>${esc(c.text)}</b><span>${esc(c.nho)}</span>${c.ai?`<span>Ai mở: ${esc(c.ai)}</span>`:''}${t.length?`<span>Còn cần: ${t.map(x=>esc(x.text)).join('; ')}</span>`:''}${c.doi?`<span>Mất: ${esc(c.doi)}</span>`:''}</span></label></li>`).join('')}</ul>`:''}
   <div class="hang"><button class="nut chinh">Ghi vào sổ</button>${N('bo-goi','Không ghi gì thêm','chu-nut')}</div></form>`:`<div class="hang">${N('bo-goi','Xong')}</div>`}</section>`;
 }
 const chiTietViec=x=>`<dl class="dau-hieu">${x.hoi?`<div><dt>Để biết</dt><dd>${esc(x.hoi)}</dd></div>`:''}${KIEU[x.kieu].cham?`<div><dt>Được nếu</dt><dd>${esc(x.duoc)}</dd></div><div><dt>Chưa nếu</dt><dd>${esc(x.chua)}</dd></div>`:`<div><dt>Xong khi</dt><dd>${esc(x.xong||KIEU[x.kieu].xong)}</dd></div>`}${x.doan?`<div><dt>Bạn đoán</dt><dd>${esc(x.doan)}</dd></div>`:''}${x.han?`<div><dt>Xem lại</dt><dd>${ngayDoc(x.han)}</dd></div>`:''}</dl>`;
 let huy=null;
+const ngheTruoc=(s,g,n)=>s.ke.filter(k=>!k.bo&&k.id!==g.id&&cachNgay(k.ngay,n)<=30).slice(-2).map(k=>k.text);
 async function hoiAI(){
-  const g=goi,s=dung(hien()),n=ngay();if(!g||!ai)return;g.tt='doi';g.loiMang='';ve(true);huy=new AbortController();const tin=huy.signal;
+  const g=goi,s=dung(hien()),n=ngay();if(!g||!ai)return;
+  // Trong tuần có một lời kể làm thẻ đỏ hiện lên mà chưa ai nói lại: hỏi chuyện ấy trước đã.
+  const gan=s.ke.filter(k=>!k.bo&&cachNgay(k.ngay,n)<=7&&giuLai(s,k)).at(-1);
+  if(gan){canhNguy={muc:'do',loai:xet(gan.text).loai,id:gan.id};goi=null;ve();$('.nguy').scrollIntoView({block:'center'});return;}
+  g.tt='doi';g.loiMang='';ve(true);huy=new AbortController();const tin=huy.signal;
   try{
     // Hai lượt tách nhau: một lượt chỉ nghe xem có ai gặp nguy, một lượt khuyên. Lượt nghe có tiếng nói trước.
-    const nghe=ai(loiMoiNghe(g.text,s.ke.slice(0,-1).filter(k=>cachNgay(k.ngay,n)<=30).map(k=>k.text)),{modelTier:'default',cache:false,signal:tin}).then(r=>docNghe(r.text),e=>{if(e?.code==='not_granted')throw e;return docNghe('');});
+    const nghe=ai(loiMoiNghe(g.text,ngheTruoc(s,g,n)),{modelTier:'default',cache:false,signal:tin}).then(r=>docNghe(r.text));nghe.catch(()=>{});
     const khuyen=ai(loiMoi(s,g.text,n,{muc:g.muc}),{modelTier:'complex',cache:false,signal:tin});khuyen.catch(()=>{});
     const c=await nghe;if(goi!==g)return;
-    if(c.muc==='do'){huy.abort();canhNguy={muc:'do',loai:c.loai?[c.loai]:[]};lam(()=>them({loai:'canh',ngay:n,loaiCanh:canhNguy.loai,text:'Lượt nghe riêng thấy có thể có nguy hiểm.'}));goi=null;ve();$('.nguy').scrollIntoView({block:'center'});return;}
+    // Chưa nghe được thì chưa khuyên. Im lặng không có nghĩa là an toàn.
+    if(!c.nghe){huy.abort();g.tt='moi';g.loiMang='Lần này AI trả lời dở dang nên tôi dừng lại. Lời kể vẫn còn trong sổ. Bấm hỏi lại lần nữa nhé.';ve(true);return;}
+    if(c.muc==='do'&&(g.daGat||!dungKhuyen(c.loai?[c.loai]:[]))){if(!canhNguy)canhNguy={muc:'do',loai:['cap-cuu'],nhe:true};ve(true);}
+    else if(c.muc==='do'){huy.abort();canhNguy={muc:'do',loai:c.loai?[c.loai]:[],id:g.id};lam(()=>them({loai:'canh',ngay:n,loaiCanh:canhNguy.loai,text:'Lượt nghe riêng thấy có thể có nguy hiểm.'}));goi=null;ve();$('.nguy').scrollIntoView({block:'center'});return;}
     const r=await khuyen;if(goi!==g)return;nhanDap(r.text,c.muc);
   }catch(e){if(goi!==g)return;if(tin.aborted){g.tt='moi';ve(true);return;}
     g.tt=e?.code==='not_granted'?'tay':'moi';g.loiMang=e?.code==='rate_limited'?'AI đang quá tải hoặc bạn đã dùng hết lượt. Lời kể vẫn còn trong sổ, lát nữa hỏi lại.':e?.code==='not_granted'?'Bạn chưa cho trang này hỏi AI. Vẫn dùng được cách chép và dán.':(e?.message&&!e.code?e.message:'Chưa hỏi được AI. Lời kể vẫn còn trong sổ.');ve(true);}
 }
 function nhanDap(raw,muc=null){
   const g=goi,s=dung(hien()),r=thamDinh(raw,s,g.text,ngay(),ma()),m=nang(nang(g.muc,muc),r.muc);
-  if(m==='do'){canhNguy={muc:'do',loai:xet(g.text).loai.filter(x=>THE[x])};lam(()=>them({loai:'canh',ngay:ngay(),loaiCanh:canhNguy.loai,text:'AI thấy có thể có nguy hiểm.'}));goi=null;ve();$('.nguy').scrollIntoView({block:'center'});return;}
-  if(m==='cam')canhNguy={muc:'cam',loai:[]};
+  const luat=xet(g.text),L=[...new Set([...(luat.muc==='do'?luat.loai:[]),...(canhNguy?.muc==='do'?canhNguy.loai:[]),r.loaiNguy].filter(Boolean))];
+  if(m==='do'&&(g.daGat||!dungKhuyen(L))){if(canhNguy?.muc!=='do')canhNguy=g.daGat?null:{muc:'do',loai:['cap-cuu'],nhe:true};}
+  else if(m==='do'){canhNguy={muc:'do',loai:L,id:g.id};lam(()=>them({loai:'canh',ngay:ngay(),loaiCanh:canhNguy.loai,text:'AI thấy có thể có nguy hiểm.'}));goi=null;ve();$('.nguy').scrollIntoView({block:'center'});return;}
+  if(m==='cam'&&!canhNguy)canhNguy={muc:'cam',loai:[]};
   lam(()=>them({loai:'loi-ai',ngay:ngay(),hoi:g.text,text:r.loi.join('\n')}));
-  Object.assign(g,r,{tt:'xong',nhan:false,bo:new Set()});ve(true);$('.goi').scrollIntoView({block:'start'});
+  const cu=g.cho??{nghe:[],cua:[]};
+  Object.assign(g,r,{tt:'xong',nhan:false,bo:new Set(),cho:null,nghe:[...cu.nghe.filter(e=>!r.nghe.some(x=>trung(x.text,e.text))),...r.nghe],cua:[...cu.cua.filter(e=>!r.cua.some(x=>trung(x.cua.text,e.cua.text))),...r.cua]});ve(true);$('.goi').scrollIntoView({block:'start'});
 }
 const ghiBuoc=x=>{const {canhBao,...e}=x;const s=dung(hien());if(e.nham&&!s.dieu.has(e.nham)&&!s.cua.has(e.nham)&&!s.chi.has(e.nham))e.nham=s.theo;return e;};
 // Điều mà việc này nhằm vào phải vào sổ trước, nên nhận việc là nhận luôn dòng ấy.
 function canTruoc(x){const s=dung(hien()),g=goi,r=[];if(!x.nham||s.dieu.has(x.nham)||s.cua.has(x.nham))return r;
-  const e=g.nghe.find(y=>y.id===x.nham);if(e)return [e];
-  for(const {cua:c,them:t} of g.cua)if(c.id===x.nham||t.some(y=>y.id===x.nham))return [...c.can.filter(i=>!s.dieu.has(i)).map(i=>g.nghe.find(y=>y.id===i)??t.find(y=>y.id===i)).filter(Boolean),c];return r;}
+  const bat=y=>{const i=g.nghe.indexOf(y);return i<0||!g.bo.has('n'+i);},e=g.nghe.find(y=>y.id===x.nham);if(e)return bat(e)?[e]:[];
+  g.cua.some(({cua:c,them:t},i)=>{if(g.bo.has('c'+i)||c.id!==x.nham&&!t.some(y=>y.id===x.nham))return false;
+    const d=c.can.filter(k=>!s.dieu.has(k)).map(k=>g.nghe.find(y=>y.id===k)??t.find(y=>y.id===k)).filter(y=>y&&bat(y)),can=c.can.filter(k=>s.dieu.has(k)||d.some(y=>y.id===k));r.push(...d,{...c,can,chuaRo:can.length<c.can.length});return true;});return r;}
 const daCo=(s,e)=>e.loai!=='dieu-tt'&&(s.dieu.has(e.id)||s.cua.has(e.id)||s.chi.has(e.id)||s.thay.some(x=>x.id===e.id)||s.long.some(x=>x.id===e.id));
 function xacNhan(){
   const g=goi;let s=dung(hien());const giu=g.nghe.filter((e,i)=>!g.bo.has('n'+i)),thuTu={chi:0,dieu:1,'dieu-tt':2};
   const su=giu.map(({text,...e})=>e.loai==='dieu-tt'?e:{...e,text}).sort((a,b)=>(thuTu[a.loai]??3)-(thuTu[b.loai]??3)).filter(e=>!daCo(s,e));
   const ok=lam(()=>them(...su));if(!ok)return;s=dung(hien());
   g.cua.forEach(({cua:c,them:t},i)=>{if(g.bo.has('c'+i)||s.cua.has(c.id))return;
-    // Điều người dùng vừa bỏ thì lối cũng không được dựa vào nó nữa.
-    const du=t.filter(x=>!s.dieu.has(x.id)),can=c.can.filter(x=>s.dieu.has(x)||du.some(d=>d.id===x));lam(()=>them(...du,{...c,can,chi:c.chi??s.theo}));s=dung(hien());});
+    // Điều người dùng vừa bỏ dấu thì không vào sổ; lối cần nó thành "chưa rõ", không thành "đi được".
+    const du=t.filter(x=>!s.dieu.has(x.id)),can=c.can.filter(x=>s.dieu.has(x)||du.some(d=>d.id===x));lam(()=>them(...du,{...c,can,chuaRo:can.length<c.can.length,chi:c.chi??s.theo}));s=dung(hien());});
   goi=null;ve();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});bao('Đã ghi. Bản đồ vừa đổi theo.');
 }
 
@@ -121,14 +140,14 @@ const chon=(ten,m,cu,rong='')=>`<select name="${ten}">${rong?`<option value="">$
 function xem(id){
   const s=dung(hien()),b=docSo(s,ngay()),d=b.dieu.get(id),c=b.cua.find(x=>x.id===id);
   if(d)moHop(d.text,`<p class="muc"><b>${MUC[d.tt].ten}.</b> ${MUC[d.tt].y}</p>${d.trich?`<p>Bạn từng kể: <q>${esc(d.trich)}</q></p>`:d.nguon==='ai'?'<p class="nho">Điều này do AI đoán là cần. Chưa ai kiểm.</p>':''}${d.vi?`<p>${esc(d.vi)}</p>`:''}${d.cu?'<p class="nhac">Lời kể này đã hơn nửa năm. Nay còn đúng không?</p>':''}
-  ${d.giu.length?`<h3>Lối nào cần tới điều này</h3><ul class="ds">${d.giu.map(x=>`<li>${N('xem',esc(x.text),'chu-nut',`data-id="${esc(x.id)}"`)}</li>`).join('')}</ul>${d.giu.length>1?'':'<p class="nho">Mới một lối cần tới. Nếu đổi hướng, điều này còn dùng vào việc gì?</p>'}`:''}
+  ${d.giu.length?`<h3>Lối nào cần tới điều này</h3><ul class="ds">${d.giu.map(x=>`<li>${N('xem',esc(x.text),'chu-nut',`data-id="${esc(x.id)}"`)}</li>`).join('')}</ul>${d.giu.length>1?'':'<p class="nho">Mới có một lối cần điều này. Nếu bạn đổi hướng, nó còn dùng vào việc gì khác không?</p>'}`:''}
   ${d.lan.length?`<h3>Đã thấy gì</h3><ul class="ds">${d.lan.map(l=>`<li>${ngayDoc(l.ngay)}: ${l.huong===1?'được':'chưa được'}${l.cach?`, ${esc(l.cach)}`:''}${l.loi?`. <q>${esc(l.loi)}</q>`:''}</li>`).join('')}</ul>`:''}
-  <div class="hang">${N('hen',d.co?'Dùng nó vào một việc':'Hẹn một việc để dò hoặc vun','chinh',`data-id="${esc(id)}"`)}${d.co!=='co'||d.tt==='thieu'?N('co','Tôi có rồi','',`data-id="${esc(id)}" data-v="co"`):N('co','Nay không còn','',`data-id="${esc(id)}" data-v="thieu"`)}</div>${suaGach('dieu',id,{text:d.text},'Loại',chon('loai',LOAI,d.loai))}`);
+  <div class="hang">${N('hen',d.co?'Dùng nó vào một việc':'Hẹn một việc để dò hoặc vun','chinh',`data-id="${esc(id)}"`)}${!d.co?N('co','Tôi có rồi','',`data-id="${esc(id)}" data-v="co"`):N('co','Nay không còn','',`data-id="${esc(id)}" data-v="thieu"`)}</div>${suaGach('dieu',id,{text:d.text},'Loại',chon('loai',LOAI,d.loai))}`);
   else if(c)moHop(c.text,`<p class="muc"><b>${{duoc:'Đi được, theo những gì bạn ghi.',gan:'Còn thiếu một điều.',xa:`Còn thiếu ${c.thieu.length} điều.`,'chua-ro':'Chưa rõ lối này cần gì.'}[c.di]}</b>${c.tt!=='mo'?' '+CUA_TT[c.tt]+'.':''}${c.con!==null?c.quaHan?` Đã khép ngày ${ngayDoc(c.han)}.`:` Khép ngày ${ngayDoc(c.han)}.`:''}</p>${c.nho?`<p>${esc(c.nho)}</p>`:''}
   <dl class="dau-hieu">${c.ai?`<div><dt>Ai mở</dt><dd>${esc(c.ai)}</dd></div>`:''}${c.thu?`<div><dt>Lối này có thật không</dt><dd>${esc(c.thu)}</dd></div>`:''}${c.doi?`<div><dt>Mất gì</dt><dd>${esc(c.doi)}</dd></div>`:''}${c.vo?`<div><dt>Hay gãy ở</dt><dd>${esc(c.vo)}</dd></div>`:''}</dl>
   ${c.nguon==='ai'?'<p class="nho">Lối này do AI gợi. Hỏi một người trong nghề trước khi tin.</p>':''}
   ${c.dks.length?`<h3>Lối này cần</h3><ul class="ds">${c.dks.map(x=>`<li>${N('xem',esc(x.text),'chu-nut',`data-id="${esc(x.id)}"`)} <small>${MUC[x.tt].ten.toLowerCase()}</small></li>`).join('')}</ul>`:''}
-  ${c.co?`<h3>Trước khi vội</h3><ul class="ds"><li>Hạn này kiểm ở đâu, hay chỉ có người nói?</li><li>Bỏ qua thì mất đúng điều gì?</li><li>Việc đang làm dở sẽ mất gì nếu dừng?</li></ul>`:''}
+  ${c.co?`<h3>Trước khi vội</h3><ul class="ds"><li>Hạn này kiểm ở đâu, hay chỉ có người nói?</li><li>Bỏ qua thì bạn mất gì?</li><li>Việc đang làm dở sẽ mất gì nếu dừng?</li></ul>`:''}
   <div class="hang">${c.tt!=='theo'?N('cua-tt','Đi lối này','chinh',`data-id="${esc(id)}" data-v="theo"`):''}${N('hen','Hẹn một việc để gõ thử',c.tt==='theo'?'chinh':'',`data-id="${esc(id)}"`)}${c.tt==='gac'?N('cua-tt','Mở lại','',`data-id="${esc(id)}" data-v="mo"`):N('cua-tt','Để đó','',`data-id="${esc(id)}" data-v="gac"`)}${N('cua-tt','Đã qua được','',`data-id="${esc(id)}" data-v="qua"`)}${N('cua-tt','Đã khép','',`data-id="${esc(id)}" data-v="khep"`)}</div>${suaGach('cua',id,{text:c.text,ai:c.ai},'Hạn, nếu có',`<input type="date" name="han" value="${c.han??''}">`)}`);
 }
 const TEN_O={text:'Tên',ai:'Ai mở',vi:'Vì sao'};
@@ -136,7 +155,7 @@ const suaGach=(bang,id,o,nhan='',tag='')=>`<details class="sua"><summary>Ghi ch�
 function xemChi(){
   const s=dung(hien()),b=docSo(s,ngay()),c=b.chi,khac=[...s.chi.values()].filter(x=>x.id!==c?.id);
   moHop(c?.text??'Chưa theo điều gì',`${c?`${c.vi?`<p>${esc(c.vi)}</p>`:''}<p class="nho">Ghi ngày ${ngayDoc(c.ngay)}.</p>${c.nhac.length?`<h3>Những lần viết lại</h3><ul class="ds">${c.nhac.map(x=>`<li>${ngayDoc(x.ngay)}: <q>${esc(x.text)}</q></li>`).join('')}</ul>`:''}
-  <h3>Nay thế nào?</h3><form data-f="chi-tt" data-id="${esc(c.id)}"><label>Nói một câu, nếu muốn<textarea name="loi" rows="2" maxlength="300" placeholder="Điều gì đã khác?"></textarea></label><div class="hang"><button class="nut" name="tt" value="toi">Đã tới</button><button class="nut" name="tt" value="gac">Tạm gác</button><button class="nut" name="tt" value="thoi">Thôi không theo</button></div><p class="nho">Gác hay thôi thì những điều bạn đang có vẫn ở lại dưới chân.</p></form>`:''}
+  <h3>Nay thế nào?</h3><form data-f="chi-tt" data-id="${esc(c.id)}"><label>Nói một câu, nếu muốn<textarea name="loi" rows="2" maxlength="300" placeholder="Điều gì đã khác?"></textarea></label><div class="hang"><button class="nut" name="tt" value="toi">Đã tới</button><button class="nut" name="tt" value="gac">Tạm gác</button><button class="nut" name="tt" value="thoi">Thôi không theo</button></div><p class="nho">Gác hay thôi thì những gì bạn đang có vẫn còn nguyên.</p></form>`:''}
   <details class="sua" ${c?'':'open'}><summary>Tôi muốn một điều khác</summary><form data-f="chi-moi"><label>Điều ấy là gì<textarea name="text" rows="2" maxlength="280" required></textarea></label><button class="nut chinh">Theo điều này</button><p class="nho">Điều cũ vẫn giữ trong sổ, lúc nào cũng quay lại được.</p></form></details>
   ${khac.length?`<h3>Những điều khác</h3><ul class="ds">${khac.map(x=>`<li>${esc(x.text)} <small>${CHI_TT[x.tt].toLowerCase()}</small> ${N('theo-chi','Theo lại','chu-nut',`data-id="${esc(x.id)}"`)}</li>`).join('')}</ul>`:''}${c?suaGach('chi',c.id,{text:c.text,vi:c.vi}):''}`);
 }
@@ -145,7 +164,7 @@ function hen(id,cu=null){
   moHop('Hẹn một việc',`<form data-f="hen" data-id="${esc(id??'')}">${t?`<p>Cho: ${esc(t)}</p>`:''}<label>Việc gì, với ai, ở đâu<textarea name="viec" rows="3" maxlength="900" required>${esc(x.viec??'')}</textarea></label>
   <fieldset><legend>Đây là việc để làm gì?</legend><div class="chon">${[['do','Ghi lại xem đang thế nào'],['hoi','Hỏi người, đi xem'],['luyen','Tập cho quen'],['that','Làm thật với người thật'],['lam-ra','Làm ra một thứ'],['quyet','Quyết một chuyện'],['nghi','Nghỉ']].map(([v,n])=>`<label><input type="radio" name="kieu" value="${v}" ${k===v?'checked':''} required><span>${n}</span></label>`).join('')}</div></fieldset>
   <div class="khong-cham"><label>Khi nào thì coi là xong<input name="xong" maxlength="280" value="${esc(x.xong??'')}" placeholder="Bỏ trống cũng được"></label></div>
-  <div class="cham"><label>Thấy gì thì là được<input name="duoc" maxlength="280" value="${esc(x.duoc??'')}"></label><label>Thấy gì thì là chưa<input name="chua" maxlength="280" value="${esc(x.chua??'')}"></label><p class="nho">Viết lúc này, khi chưa biết kết quả, để lát nữa khỏi cãi nhau với mình.</p></div>
+  <div class="cham"><label>Thấy điều gì thì bạn coi là được<input name="duoc" maxlength="280" value="${esc(x.duoc??'')}"></label><label>Thấy điều gì thì bạn coi là chưa<input name="chua" maxlength="280" value="${esc(x.chua??'')}"></label><p class="nho">Viết từ bây giờ, sau này so lại cho dễ.</p></div>
   <label>Bạn đoán sẽ ra sao? <span class="nho">(tùy bạn)</span><input name="doan" maxlength="280" value="${esc(x.doan??'')}"></label>
   <label>Ngày xem lại<input type="date" name="han" min="${ngay()}" value="${x.han??themNgay(ngay(),7)}" required></label><button class="nut chinh">Hẹn vậy</button></form>`);
   hop.dataset.cu=cu?JSON.stringify(cu):'';doiKieu();
@@ -156,7 +175,7 @@ function ket(id){
   moHop('Chuyện đã ra sao?',`<p>${esc(x.viec)}</p>${chiTietViec(x)}<form data-f="ket" data-id="${esc(id)}"><fieldset><legend>Bạn đã làm tới đâu?</legend><div class="chon">${[['du','Làm đủ'],['mot-phan','Làm một phần'],['chua','Chưa làm']].map(([v,n])=>`<label><input type="radio" name="lam" value="${v}" required><span>${n}</span></label>`).join('')}</div></fieldset>
   <div data-khi="chua" hidden><label>Vướng gì${chon('can',CAN,'','Không muốn nói')}</label></div>
   <div data-khi="lam" hidden>${x.kieu==='do'?`<label>Những con số ghi được<input name="so" maxlength="120" placeholder="4 giờ 10, 3 giờ 50, 5 giờ"></label>`:''}<label>${{do:'Có gì làm bạn thấy lạ?',hoi:'Bạn nghe được gì?',quyet:'Bạn chọn gì, vì sao?',nghi:'Người đỡ hơn chưa?'}[x.kieu]??'Bạn thấy điều gì?'}<textarea name="thay" rows="3" maxlength="1200"></textarea></label>
-  ${c?`<fieldset><legend>So với dấu bạn viết trước</legend><div class="chon">${[['duoc','Được'],['chua','Chưa được'],['lung','Chưa ngã ngũ']].map(([v,n])=>`<label><input type="radio" name="dat" value="${v}"><span>${n}</span></label>`).join('')}</div></fieldset><label>Có ai, hay điều gì ngoài đời, đáp lại không?<input name="dap" maxlength="300" placeholder="Khách quay lại, thầy gật, bài được nhận…"></label>`:''}</div>
+  ${c?`<fieldset><legend>So với điều bạn viết trước</legend><div class="chon">${[['duoc','Được'],['chua','Chưa được'],['lung','Chưa ngã ngũ']].map(([v,n])=>`<label><input type="radio" name="dat" value="${v}"><span>${n}</span></label>`).join('')}</div></fieldset><label>Có ai thấy, dùng, hay nói gì không?<input name="dap" maxlength="300" placeholder="Khách quay lại, thầy gật, bài được nhận…"></label>`:''}</div>
   <details><summary>Trong lòng thì sao?</summary><label>Viết cho mình<textarea name="long" rows="2" maxlength="600"></textarea></label><fieldset><legend>Còn muốn đi tiếp không?</legend><div class="chon"><label><input type="radio" name="muon" value="con"><span>Còn</span></label><label><input type="radio" name="muon" value="bot"><span>Bớt rồi</span></label></div></fieldset></details>
   <div class="hang"><button class="nut chinh">Ghi</button>${N('bo-buoc','Bỏ việc này','',`data-id="${esc(id)}"`)}</div></form>`);
 }
@@ -170,49 +189,52 @@ function veSo(s,b){
   for(const x of s.thay)them_(x.ngay,`<small>Đã xảy ra</small><p>${esc(x.text)}</p>`,'thay',x.id,x.bo);
   for(const x of s.long)them_(x.ngay,`<small>Trong lòng</small><p>${esc(x.text)}</p>`,'long',x.id,x.bo);
   for(const c of s.chi.values())c.ls.slice(1).forEach(l=>them_(l.ngay,`<small>${CHI_TT[l.tt]}</small><p>${esc(c.text)}</p>${l.loi?`<q>${esc(l.loi)}</q>`:''}`));
-  for(const m of mo)them_(m.ngay,`<small>Một lối vừa đi được</small><p>${esc(m.text)}, nhờ ${esc(m.nho.join(', ').toLowerCase())}</p>`);
+  for(const m of mo)them_(m.ngay,`<small>Một lối vừa mở</small><p>${esc(m.text)}, nhờ ${esc(m.nho.join(', ').toLowerCase())}</p>`);
+  for(const x of s.nhan)if(x.text!==KHONG_PHAI)them_(x.ngay,`<small>Ghi chú</small><p>${esc(x.text)}</p>`);
   for(const x of s.loiAi)them_(x.ngay,`<details><summary>Lời AI</summary>${x.text.split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}</details>`);
   dong.reverse().sort((a,z)=>z.ng.localeCompare(a.ng));
   const T=luu.truoc();
   man.innerHTML=`<div class="than so"><h1>Sổ</h1>
-  <section><h2>Bốn tuần gần đây</h2><p>${n.xong?`Bạn đã làm ${n.xong} việc${n.gio?`, chừng ${n.gio} giờ`:''}.`:'Không ghi việc nào.'} ${n.doi.length?'Và những điều này đã đổi:':n.xong?'Chưa có điều gì dưới chân đổi khác. Có khi là còn sớm, có khi là đang bận mà chưa chạm chỗ cần chạm.':''}</p>${n.doi.length?`<ul class="ds">${n.doi.map(d=>`<li><b>${esc(d.text)}</b>: từ “${MUC[d.tu].ten.toLowerCase()}” sang “${MUC[d.den].ten.toLowerCase()}”</li>`).join('')}</ul>`:''}</section>
+  <section><h2>Bốn tuần gần đây</h2><p>${n.xong?`Bạn đã làm ${n.xong} việc${n.gio?`, chừng ${esc(n.gio)} giờ`:''}.`:'Không ghi việc nào.'} ${n.doi.length?'Và những điều này đã đổi:':n.xong?'Chưa có điều gì dưới chân đổi khác. Có khi là còn sớm, có khi là đang bận mà chưa chạm chỗ cần chạm.':''}</p>${n.doi.length?`<ul class="ds">${n.doi.map(d=>`<li><b>${esc(d.text)}</b>: từ “${MUC[d.tu].ten.toLowerCase()}” sang “${MUC[d.den].ten.toLowerCase()}”</li>`).join('')}</ul>`:''}</section>
   ${b.nen.length?`<section><h2>Nếu mai bạn đổi hướng, những điều này vẫn là của bạn</h2><ul class="ds">${b.nen.map(d=>`<li>${N('xem',esc(d.text),'chu-nut',`data-id="${esc(d.id)}"`)} <small>${MUC[d.tt].ten.toLowerCase()}</small></li>`).join('')}</ul></section>`:''}
   <section><h2>Từng dòng</h2><ol class="dong">${dong.map(d=>`<li class="${d.cu?'gach':''}"><time>${ngayDoc(d.ng)}</time><div>${d.t}${d.bang&&!d.cu&&!mau?N('sua-dong','Sửa','chu-nut nho-nut',`data-bang="${d.bang}" data-id="${esc(d.id)}"`):''}</div></li>`).join('')}</ol>
-  ${s.sua.length?`<details><summary>Những chỗ đã sửa (${s.sua.length})</summary><ul class="ds">${s.sua.map(x=>`<li>${ngayDoc(x.ngay)}: “${esc(typeof x.cu==='string'?x.cu:x.truong==='*'?'cả dòng kết quả':x.cu)}” ${x.moi===null?'đã gạch':`thành “${esc(x.moi)}”`}${x.vi?`, ${esc(x.vi)}`:''}</li>`).join('')}</ul></details>`:''}</section>
-  <section><h2>Giữ sổ</h2><p>Sổ chỉ nằm trên máy này. Xóa dữ liệu trình duyệt là mất. Nên chép ra một bản.</p><div class="hang">${N('chep-so','Chép cả sổ thành chữ')}${tai?N('tai-so','Tải sổ về máy'):''}${N('dem-sang','Mở một cuốn sổ khác')}${T?N('lui','Lấy lại cuốn trước khi thay'):''}${hien().goc?N('chep-goc','Lấy lại nguyên cuốn sổ bản trước'):''}${N('xoa-hoi','Xóa sổ này')}</div></section></div>`;
+  ${s.sua.length?`<details><summary>Những chỗ đã sửa (${s.sua.length})</summary><ul class="ds">${s.sua.map(x=>`<li>${ngayDoc(x.ngay)}: “${esc(typeof x.cu==='string'?x.cu:x.truong==='*'?'cả dòng kết quả':x.cu)}” ${x.truong==='*'?'đã gạch':x.moi===null?'để trống':`thành “${esc(x.moi)}”`}${x.vi?`, ${esc(x.vi)}`:''}</li>`).join('')}</ul></details>`:''}</section>
+  <section><h2>Giữ sổ</h2>${kho.loi?`<p class="nhac" role="alert">Cuốn sổ cũ trên máy đọc không được nên tôi để nguyên. Những dòng mới chưa được cất. ${N('chep-hong','Chép cuốn cũ ra','chu-nut')} ${N('sang-ben','Dời cuốn cũ sang một bên và cất những dòng mới','chu-nut')}</p>`:''}<p>Sổ chỉ nằm trên máy này. Xóa dữ liệu trình duyệt là mất. Nên chép ra một bản.</p><div class="hang">${N('chep-so','Chép cả sổ thành chữ')}${tai?N('tai-so','Tải sổ về máy'):''}${N('dem-sang','Mở một cuốn sổ khác')}${T?N('lui','Lấy lại cuốn trước khi thay'):''}${hien().goc?N('chep-goc','Lấy lại nguyên cuốn sổ bản trước'):''}${N('xoa-hoi','Xóa sổ này')}</div></section></div>`;
 }
 function suaDong(bang,id){
   const s=dung(hien()),x=bang==='ket'?s.buoc.get(id).ket:Array.isArray(s[bang])?s[bang].find(t=>t.id===id):s[bang].get(id);
   const O=bang==='ket'?[['thay','Đã thấy'],['so','Số ghi được'],['dap','Ngoài đời đáp'],['long','Trong lòng']]:bang==='buoc'?[['viec','Việc']]:[['text','Lời này']];
-  moHop('Sửa điều ghi nhầm',`<form data-f="sua" data-bang="${bang}" data-id="${esc(id)}">${bang==='ket'?`<label>Đã làm${chon('lam',{du:'Đủ','mot-phan':'Một phần',chua:'Chưa'},x.lam)}</label>${x.dat?`<label>So với dấu${chon('dat',{duoc:'Được',chua:'Chưa được',lung:'Chưa ngã ngũ'},x.dat)}</label>`:''}`:''}${O.filter(([k])=>bang!=='ket'||x[k]||k==='thay').map(([k,n])=>`<label>${n}<textarea name="${k}" rows="3" maxlength="6000">${esc(x[k])}</textarea></label>`).join('')}<label>Vì sao sửa <span class="nho">(tùy bạn)</span><input name="_vi" maxlength="200"></label><div class="hang"><button class="nut chinh">Sửa</button>${N('gach','Gạch dòng này','',`data-bang="${bang}" data-id="${esc(id)}"`)}</div><p class="nho">Chỉ sửa khi ghi nhầm. Nếu bạn đã đổi ý, hãy kể thêm một dòng mới, để dòng cũ còn nguyên.</p></form>`);
+  moHop('Sửa điều ghi nhầm',`<form data-f="sua" data-bang="${bang}" data-id="${esc(id)}">${bang==='ket'?`<label>Đã làm${chon('lam',{du:'Đủ','mot-phan':'Một phần',chua:'Chưa'},x.lam)}</label>${KIEU[s.buoc.get(id).kieu].cham?`<label>So với dấu${chon('dat',{duoc:'Được',chua:'Chưa được',lung:'Chưa ngã ngũ'},x.dat,'Không ghi')}</label>`:''}`:''}${O.filter(([k])=>bang!=='ket'||x[k]||k==='thay').map(([k,n])=>`<label>${n}<textarea name="${k}" rows="3" maxlength="6000">${esc(x[k])}</textarea></label>`).join('')}<label>Vì sao sửa <span class="nho">(tùy bạn)</span><input name="_vi" maxlength="200"></label><div class="hang"><button class="nut chinh">Sửa</button>${N('gach','Gạch dòng này','',`data-bang="${bang}" data-id="${esc(id)}"`)}</div><p class="nho">Chỉ sửa khi ghi nhầm. Nếu bạn đã đổi ý, hãy kể thêm một dòng mới, để dòng cũ còn nguyên.</p></form>`);
 }
 async function chep(t,loi){try{await navigator.clipboard.writeText(t);bao(loi);}catch{moHop('Chép đoạn này',`<p>Trình duyệt không cho chép tự động. Bấm vào ô, chọn tất cả rồi chép.</p><textarea rows="12" readonly>${esc(t)}</textarea>`);const o=$('textarea',hop);o.focus();o.select();}}
 const demSang=()=>moHop('Mở một cuốn sổ',`<p>Từ bản Kiến Mệnh trước: mở <b>Sổ</b>, bấm <b>Chép bản đồ thành chữ</b>, rồi dán vào đây. Bản cũ không bị đụng tới.</p><form data-f="dem-sang"><label>Dán vào đây<textarea name="chu" rows="6"></textarea></label><label>Hoặc chọn tệp<input type="file" name="tep" accept=".json,.txt,application/json"></label><button class="nut chinh">Mở</button></form>`);
-function nhanSo(chu){const r=luu.docChu(chu),d=r.so.su.length;const cu=so;if(!luu.thay(r.so,cu)){luuDuoc=false;}so=r.so;mau=null;goi=null;dap=null;canhNguy=null;trang='canh';dongHop();ve();scrollTo(0,0);bao(r.cu?`Đã đem sang ${d} dòng. Cuốn cũ còn nguyên, lấy lại ở mục Sổ.`:`Đã mở cuốn sổ ${d} dòng.`);}
+function nhanSo(chu){const r=luu.docChu(chu),d=r.so.su.length;if(kho.loi&&!luu.sangBen()||!luu.thay(r.so,so))throw Error('Máy không còn chỗ để cất cuốn này, nên tôi chưa mở. Cuốn đang dùng còn nguyên.');kho={loi:null};luuDuoc=true;so=r.so;mau=null;goi=null;dap=null;canhNguy=null;trang='canh';dongHop();ve();scrollTo(0,0);bao(r.cu?`Đã đem sang ${d} dòng. Cuốn cũ còn nguyên, lấy lại ở mục Sổ.`:`Đã mở cuốn sổ ${d} dòng.`);}
 
 // ————— Lệnh
 const L={
   've-canh':()=>{trang='canh';ve();scrollTo(0,0);},'mo-so':()=>{trang='so';ve();scrollTo(0,0);},dong:dongHop,
-  'toi-ke':()=>{goi=null;ve(true);const o=$('#o-ke');o.scrollIntoView({block:'center'});o.focus({preventScroll:true});},'tra-loi':()=>{const h=goi.hoi;xacNhan();const o=$('#o-ke');o.placeholder=h.join(' ');o.scrollIntoView({block:'center'});o.focus({preventScroll:true});},
+  'toi-ke':()=>{goi=null;ve(true);const o=$('#o-ke');o.scrollIntoView({block:'center'});o.focus({preventScroll:true});},
   xem:b=>xem(b.dataset.id),'xem-chi':xemChi,'xem-nen':()=>{trang='so';ve();scrollTo(0,0);},
   hen:b=>hen(b.dataset.id),ket:b=>ket(b.dataset.id),
-  'goi-ai':hoiAI,'tu-xep':()=>{goi.tuXep=true;ve(true);},'thoi-hoi':()=>{huy?.abort();if(goi){goi.tt='moi';ve(true);}},'hoi-ai':()=>{const s=dung(hien()),t='Tôi nên đi tiếp thế nào?';goi={text:t,muc:null,tt:ai&&!mau?'moi':'tay',nghe:[],bo:new Set(),cua:[],loi:[],hoi:[]};ve(true);$('.goi').scrollIntoView({block:'start'});},
-  'xem-gui':()=>moHop('Những gì sẽ gửi',`<dl class="gui">${guiGi(dung(hien()),goi.text,ngay()).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><p class="nho">Kèm theo là lời dặn AI cách đọc và cách trả lời.</p>`),
+  'goi-ai':hoiAI,'tu-xep':()=>{goi.tuXep=true;ve(true);},'thoi-hoi':()=>{huy?.abort();if(goi){goi.tt='moi';ve(true);}},'hoi-ai':()=>{const s=dung(hien()),t='Tôi nên đi tiếp thế nào?';goi=moGoi(t,null);ve(true);$('.goi').scrollIntoView({block:'start'});},
+  'xem-gui':()=>moHop('Những gì sẽ gửi',`<dl class="gui">${guiGi(dung(hien()),goi.text,ngay()).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${ai&&!mau?`<p class="nho">Trước đó có một lượt đọc riêng, chỉ để biết có ai đang gặp nguy không. Lượt ấy gửi lời vừa nhắn${ngheTruoc(dung(hien()),goi,ngay()).length?` và hai lời kể gần nhất trong tháng: ${ngheTruoc(dung(hien()),goi,ngay()).map(t=>`“${esc(t.length>90?t.slice(0,90)+'…':t)}”`).join(', ')}`:''}.</p>`:''}<p class="nho">Kèm theo là lời dặn AI cách đọc và cách trả lời.</p>`),
   'chep-hoi':()=>chep(loiMoi(dung(hien()),goi.text,ngay(),{muc:goi.muc}),'Đã chép. Dán vào ứng dụng AI, rồi mang nguyên câu trả lời về đây.'),
   'nhan-viec':()=>{if(lam(()=>{const x=goi.buoc;them(...canTruoc(x).filter(e=>!daCo(dung(hien()),e)).map(e=>e));them(ghiBuoc(x));})){goi.nhan=true;ve(true);bao('Đã hẹn. Ngày xem lại: '+ngayDoc(goi.buoc.han)+'.');}},
   'sua-viec':()=>hen(goi.buoc.nham,goi.buoc),
-  'bo-goi':()=>{goi=null;ve();scrollTo(0,0);},'khong-phai':()=>{canhNguy=null;ve(true);},
+  'bo-goi':()=>{goi=null;ve();scrollTo(0,0);},'khong-phai':()=>{const c=canhNguy,k=c?.muc==='do'&&c.id&&dung(hien()).ke.find(x=>x.id===c.id);canhNguy=null;
+    if(k){lam(()=>them({loai:'nhan',ngay:ngay(),ve:k.id,text:KHONG_PHAI}));goi??=moGoi(k.text,k.id);goi.daGat=true;}ve(true);},
   co:b=>{if(lam(()=>them({loai:'dieu-tt',ngay:ngay(),id:b.dataset.id,co:b.dataset.v}))){dongHop();ve(true);bao('Đã ghi.');}},
   'cua-tt':b=>{const v=b.dataset.v;if(lam(()=>them({loai:'cua-tt',ngay:ngay(),id:b.dataset.id,tt:v}))){dongHop();ve(true);bao({theo:'Từ nay bạn đi lối này.',gac:'Đã để đó. Vẫn mở lại được.',qua:'Đã ghi là qua được.',khep:'Đã ghi là khép.',mo:'Đã mở lại.'}[v]);}},
   'theo-chi':b=>{if(lam(()=>them({loai:'chi-tt',ngay:ngay(),id:b.dataset.id,tt:'theo'}))){dongHop();ve();scrollTo(0,0);}},
   'bo-buoc':b=>{if(lam(()=>them({loai:'buoc-bo',ngay:ngay(),id:b.dataset.id}))){dongHop();ve(true);bao('Đã bỏ việc này.');}},
   nhac:()=>moHop('Bạn đang muốn điều gì?',`<form data-f="nhac"><label>Viết như lần đầu<textarea name="text" rows="3" maxlength="280" required></textarea></label><button class="nut chinh">Đặt cạnh câu cũ</button></form>`),
   nghi:()=>moHop('Để đó một thời gian',`<form data-f="nghi"><label>Gặp lại ngày<input type="date" name="den" min="${ngay()}" value="${themNgay(ngay(),14)}" required></label><label>Nhắn cho mình lúc ấy <span class="nho">(tùy bạn)</span><input name="loi" maxlength="300"></label><button class="nut chinh">Để đó</button></form>`),
-  'sua-dong':b=>suaDong(b.dataset.bang,b.dataset.id),gach:b=>{if(lam(()=>them({loai:'gach',ngay:ngay(),bang:b.dataset.bang,id:b.dataset.id}))){dongHop();ve(true);bao('Đã gạch. Chữ cũ vẫn còn trong mục đã sửa.');}},
-  'dem-sang':demSang,'dem-cu':()=>nhanSo(JSON.stringify(luu.banCu())),
+  'sua-dong':b=>suaDong(b.dataset.bang,b.dataset.id),gach:b=>{if(lam(()=>them({loai:'gach',ngay:ngay(),bang:b.dataset.bang,id:b.dataset.id}))){if(goi&&goi.id===b.dataset.id)goi=null;dongHop();ve(true);bao('Đã gạch. Chữ cũ vẫn còn trong mục đã sửa.');}},
+  'dem-sang':demSang,'dem-cu':()=>{try{nhanSo(JSON.stringify(luu.banCu()));}catch(e){bao(`${e.message} Cuốn cũ còn nguyên.`);}},
+  'sang-ben':()=>{const cat=so.su.length?so:null;if(!luu.sangBen()){bao('Máy không cho dời. Hãy chép cuốn ấy ra trước.');return;}kho={loi:null};if(cat){luuDuoc=luu.cat(cat);bao(luuDuoc?'Đã cất những dòng mới. Cuốn cũ vẫn nằm riêng trong máy.':'Máy không còn chỗ. Hãy chép sổ ra.');}else luuDuoc=true;ve();},
   'chep-so':()=>chep(JSON.stringify(hien()),'Đã chép cả sổ. Dán vào một ghi chú để giữ.'),'chep-goc':()=>chep(JSON.stringify(hien().goc),'Đã chép nguyên cuốn sổ bản trước. Dán vào bản trước là mở được.'),'chep-hong':()=>chep(kho.tho,'Đã chép.'),
   'tai-so':()=>tai.save({filename:`kien-menh-${ngay()}.json`,data:JSON.stringify(hien())}).then(()=>bao('Đã tải về.'),()=>bao('Chưa tải được. Hãy chép thành chữ.')),
-  lui:()=>{const t=luu.truoc();if(!t)return;const cu=so;so=t;luu.thay(so,cu);mau=null;trang='canh';ve();bao('Đã lấy lại cuốn trước.');},
+  lui:()=>{const t=luu.truoc();if(!t)return;if(!luu.thay(t,so)){bao('Máy không còn chỗ để đổi. Cuốn đang dùng còn nguyên.');return;}so=t;mau=null;goi=null;canhNguy=null;trang='canh';ve();bao('Đã lấy lại cuốn trước.');},
   'xoa-hoi':()=>moHop('Xóa sổ này?',`<p>Mọi dòng trên máy này sẽ mất hẳn. Chép ra một bản trước nếu còn muốn giữ.</p><div class="hang">${N('chep-so','Chép ra trước')}${N('xoa','Xóa hẳn')}</div>`),xoa:()=>{luu.xoaHet();so=trong();kho={loi:null};mau=null;goi=null;dap=null;canhNguy=null;trang='canh';dongHop();ve();scrollTo(0,0);},
   'xem-mau':async()=>{const m=await import('./mau.js');mau={so:m.soMau,ngay:m.ngayMau};trang='canh';ve();scrollTo(0,0);},'thoi-mau':()=>{mau=null;goi=null;dap=null;canhNguy=null;trang='canh';ve();scrollTo(0,0);},
   noi:()=>noiLoi()
@@ -224,20 +246,22 @@ document.addEventListener('input',e=>{if(e.target.id==='o-ke'&&!mau)luu.nhap.ghi
 const F={
   ke:d=>keXong(d.text.trim()),'dan-dap':d=>lam(()=>nhanDap(d.raw)),'xac-nhan':xacNhan,
   hen:(d,f)=>{const cu=hop.dataset.cu?JSON.parse(hop.dataset.cu):null,c=KIEU[d.kieu].cham,r=xet(d.viec);const e={loai:'buoc',ngay:ngay(),id:cu?.id??ma(),viec:d.viec,kieu:d.kieu,nham:f.dataset.id||null,cach:cu&&cu.viec===d.viec?cu.cach:'',hoi:cu?.hoi??'',...(c?{duoc:d.duoc,chua:d.chua}:{xong:d.xong}),doan:d.doan,han:d.han,nguon:cu&&cu.viec===d.viec?'ai':'nguoi'};
-    if(r.muc==='do'){canhNguy={muc:'do',loai:r.loai};dongHop();ve();$('.nguy').scrollIntoView({block:'center'});return;}
+    if(r.muc==='do'){const id=ma();lam(()=>them({loai:'ke',ngay:ngay(),id,text:d.viec},{loai:'canh',ngay:ngay(),loaiCanh:r.loai,text:r.cau.slice(0,300)}));canhNguy={muc:'do',loai:r.loai,id};goi=null;dongHop();ve();$('.nguy').scrollIntoView({block:'center'});return;}
     if(lam(()=>{if(goi&&cu)them(...canTruoc(e).filter(x=>!daCo(dung(hien()),x)));them(ghiBuoc(e));})){if(goi&&cu){goi.buoc={...goi.buoc,...e};goi.nhan=true;}if(r.muc)canhNguy={muc:'cam',loai:[]};dap=null;dongHop();ve(true);bao('Đã hẹn. Ngày xem lại: '+ngayDoc(e.han)+'.');}},
   ket:(d,f)=>{const id=f.dataset.id,x=dung(hien()).buoc.get(id),e={loai:'ket',ngay:ngay(),id,lam:d.lam,long:d.long,muon:d.muon??null};if(d.lam==='chua')e.can=d.can||null;else Object.assign(e,{thay:d.thay,so:d.so??'',dap:d.dap??'',dat:KIEU[x.kieu].cham?d.dat??null:null});
     const r=xet([d.thay,d.long,d.dap].filter(Boolean).join('. '));if(lam(()=>them(e))){dap=dapKet(hien(),id);canhNguy=r.muc==='do'?{muc:'do',loai:r.loai}:null;if(canhNguy)dap=null;dongHop();trang='canh';ve();$(canhNguy?'.nguy':'.dan').scrollIntoView({block:'center'});}},
-  sua:(d,f)=>{const {bang,id}=f.dataset,s=dung(hien()),x=bang==='ket'?s.buoc.get(id).ket:Array.isArray(s[bang])?s[bang].find(t=>t.id===id):s[bang].get(id),vi=d._vi??'';delete d._vi;
-    if(lam(()=>them(...Object.entries(d).filter(([k,v])=>v!==(x[k]??'')).map(([truong,moi])=>({loai:'sua',ngay:ngay(),bang,id,truong,moi:truong==='han'?moi||null:moi,vi}))))){dongHop();ve(true);bao('Đã sửa. Chữ cũ vẫn còn trong sổ.');}},
+  sua:(d,f)=>{const {bang,id}=f.dataset,s=dung(hien()),x=bang==='ket'?s.buoc.get(id).ket:Array.isArray(s[bang])?s[bang].find(t=>t.id===id):s[bang].get(id),vi=d._vi??'';delete d._vi;if(bang==='ket'){const {lam:l,dat,...con}=d;d=l==='chua'?{dat:null,lam:l,...con}:{lam:l,...(dat!==undefined?{dat:dat||null}:{}),...con};}
+    if(lam(()=>them(...Object.entries(d).filter(([k,v])=>(v??'')!==(x[k]??'')).map(([truong,moi])=>({loai:'sua',ngay:ngay(),bang,id,truong,moi:truong==='han'?moi||null:moi,vi}))))){dongHop();ve(true);bao('Đã sửa. Chữ cũ vẫn còn trong sổ.');}},
   'chi-tt':(d,f,v)=>{if(lam(()=>them({loai:'chi-tt',ngay:ngay(),id:f.dataset.id,tt:v,loi:d.loi}))){dongHop();dap=v==='toi'?['Đã ghi ngày bạn tới nơi.','Những gì dựng được trên đường vẫn ở dưới chân. Từ chỗ này nhìn ra, có điều gì trước đây bạn không dám nghĩ tới?']:null;ve();$('.dan').scrollIntoView({block:'center'});}},
   'chi-moi':d=>{if(lam(()=>{const id=ma();them({loai:'chi',ngay:ngay(),id,text:d.text},{loai:'chi-tt',ngay:ngay(),id,tt:'theo'});})){dongHop();ve();scrollTo(0,0);}},
-  nhac:d=>{const s=dung(hien()),c=s.chi.get(s.theo);if(lam(()=>them({loai:'nhac',ngay:ngay(),id:c.id,text:d.text}))){moHop('Hai câu, cách nhau '+cachNgay(c.ngay,ngay())+' ngày',`<blockquote>${esc(c.text)}<small>${ngayDoc(c.ngay)}</small></blockquote><blockquote>${esc(d.text)}<small>${ngayDoc(ngay())}</small></blockquote><p>Câu nào đang kéo bạn đi?</p><div class="hang">${N('dong','Vẫn là một điều')}<button class="nut" data-l="doi-chi" data-t="${esc(d.text)}">Tôi theo câu mới</button></div>`);ve(true);}},
+  nhac:d=>{const s=dung(hien()),c=s.chi.get(s.theo);if(lam(()=>them({loai:'nhac',ngay:ngay(),id:c.id,text:d.text}))){moHop('Hai câu, cách nhau '+cachNgay(c.ngay,ngay())+' ngày',`<blockquote>${esc(c.text)}<small>${ngayDoc(c.ngay)}</small></blockquote><blockquote>${esc(d.text)}<small>${ngayDoc(ngay())}</small></blockquote><p>Giờ bạn muốn theo câu nào?</p><div class="hang">${N('dong','Vẫn là một điều')}<button class="nut" data-l="doi-chi" data-t="${esc(d.text)}">Tôi theo câu mới</button></div>`);ve(true);}},
   nghi:d=>{if(lam(()=>them({loai:'nghi',ngay:ngay(),den:d.den,loi:d.loi}))){dongHop();dap=null;ve();$('.dan').scrollIntoView({block:'center'});}},
   'dem-sang':async(d,f)=>{const t=f.tep.files[0];try{nhanSo(t?await t.text():d.chu);}catch(e){bao(e.message);}}
 };
 L['doi-chi']=b=>F['chi-moi']({text:b.dataset.t});
-document.addEventListener('submit',e=>{const f=e.target,k=f.dataset.f;if(!F[k])return;e.preventDefault();const d=Object.fromEntries(new FormData(f));for(const x in d)if(typeof d[x]==='string')d[x]=d[x].trim();F[k](d,f,e.submitter?.value);});
+document.addEventListener('submit',e=>{const f=e.target,k=f.dataset.f;if(!F[k])return;e.preventDefault();const d=Object.fromEntries(new FormData(f));for(const x in d)if(typeof d[x]==='string')d[x]=d[x].trim();const chuVao=Object.values(d).filter(x=>typeof x==='string').join('. ');F[k](d,f,e.submitter?.value);
+  // Lời nguy hiểm có thể nằm trong bất kỳ ô nào, không riêng ô kể.
+  if(['chi-tt','chi-moi','nhac','nghi','sua'].includes(k)){const r=xet(chuVao);if(r.muc==='do'){canhNguy={muc:'do',loai:r.loai};goi=null;dongHop();trang='canh';ve();$('.nguy').scrollIntoView({block:'center'});}}});
 let rong=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rong){rong=innerWidth;if(!hop.open&&trang==='canh'&&!$('textarea:focus,input:focus'))ve(true);}});
 
 // Nói thay vì viết, nếu trình duyệt cho.

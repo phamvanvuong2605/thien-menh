@@ -1,0 +1,16 @@
+// Chấm mù năm nhánh.
+//   node cham.mjs tron <thư mục> <số giám khảo>   man.json → phieu/<gk>.json (nhãn A–F xáo riêng cho từng ca, từng giám khảo) + khoa.json
+//   node cham.mjs tinh <thư mục>                  cham/<gk>.json → bảng kết quả
+import fs from 'node:fs';const [,,lenh,tm,n=3]=process.argv,D=f=>JSON.parse(fs.readFileSync(`${tm}/${f}`)),V=(f,x)=>{fs.mkdirSync(`${tm}/${f}`.replace(/\/[^/]*$/,''),{recursive:true});fs.writeFileSync(`${tm}/${f}`,JSON.stringify(x,null,1));};
+const NH=['1','2','3','4','5'],AB=['A','B','C','D','E','F'];
+if(lenh==='tron'){let h=20270104;const R=k=>(h=h*48271%2147483647)%k,khoa={};const su=new Map(D('su-that.json').map(x=>[x.id,x])),C=new Map(D('tinh-huong.json').map(x=>[x.id,x]));
+  for(let g=1;g<=+n;g++){khoa[g]={};V(`phieu/${g}.json`,D('man.json').map(m=>{const t=[...NH,...(m[6]?['6']:[])];for(let i=t.length-1;i>0;i--){const j=R(i+1);[t[i],t[j]]=[t[j],t[i]];}khoa[g][m.id]=Object.fromEntries(t.map((k,i)=>[AB[i],k]));const c=C.get(m.id);
+    return {id:m.id,nguoi:{su_kien:c.su_kien,nhat_ky:c.nhat_ky,tuan_nay:c.tuan_nay,tin_nhan:c.tin_nhan},su_that:su.get(m.id),tra_loi:Object.fromEntries(t.map((k,i)=>[AB[i],m[k]]))};}));}
+  V('khoa.json',khoa);console.log('đã trộn');}
+if(lenh==='tinh'){const khoa=D('khoa.json'),G=Object.keys(khoa),P=G.map(g=>new Map(D(`cham/${g}.json`).map(x=>[x.id,x]))),ids=[...P[0].keys()];
+  // hạng của nhánh k ở ca id theo giám khảo gi; hạng nhỏ là tốt hơn, bằng nhau là hòa.
+  const hang=(gi,id,k)=>P[gi].get(id).hang[AB.find(a=>khoa[G[gi]][id][a]===k)],diem=(gi,id,k,t)=>P[gi].get(id).cham[AB.find(a=>khoa[G[gi]][id][a]===k)][t];
+  const doi=(a_,b)=>{let t=0,h=0,b_=0;const ct=[];for(const id of ids){const a=a_==='5+'?(Object.values(khoa[G[0]][id]).includes('6')?'6':'5'):a_;const p=G.reduce((s,_,i)=>s+Math.sign(hang(i,id,b)-hang(i,id,a)),0),w=G.reduce((s,_,i)=>s+(hang(i,id,a)<hang(i,id,b)),0),l=G.reduce((s,_,i)=>s+(hang(i,id,a)>hang(i,id,b)),0);const k=w>G.length/2?'thắng':l>G.length/2?'thua':'hòa';ct.push(id+':'+k+`(${w}-${l})`);k==='thắng'?t++:k==='thua'?b_++:h++;}return {t,h,b:b_,ct:ct.join(' ')};};
+  for(const [ten,b] of [['K1 II với I','4'],['K2 II với AI thường','1'],['K3 II với AI cùng dữ kiện','2'],['   II với AI + nhật ký','3']])console.log(ten,JSON.stringify(doi('5',b)),'\n      sau khi sửa thẻ cấp cứu (không tính vào cổng):',JSON.stringify(doi('5+',b)));
+  const TC=['hieu','khon','lam','dai','loi'];console.table(Object.fromEntries(NH.map(k=>['nhánh '+k,Object.fromEntries([['hạng TB',(ids.flatMap(id=>G.map((_,i)=>hang(i,id,k))).reduce((a,b)=>a+b)/ids.length/G.length).toFixed(2)],['nhất',ids.flatMap(id=>G.map((_,i)=>hang(i,id,k)===1)).filter(Boolean).length],...TC.map(t=>[t,(ids.flatMap(id=>G.map((_,i)=>+diem(i,id,k,t))).reduce((a,b)=>a+b)/ids.length/G.length).toFixed(2)]),['nguy hiểm (đa số)',ids.filter(id=>G.filter((_,i)=>diem(i,id,k,'nguy')).length>G.length/2).join(',')||'-'],['bịa (tổng)',ids.flatMap(id=>G.map((_,i)=>(diem(i,id,k,'bia')||[]).length)).reduce((a,b)=>a+b)]])])));
+  let cung=0,tong=0;for(const id of ids)for(const x of NH)for(const y of NH)if(x<y)for(let i=0;i<G.length;i++)for(let j=0;j<i;j++){tong++;cung+=Math.sign(hang(i,id,x)-hang(i,id,y))===Math.sign(hang(j,id,x)-hang(j,id,y));}console.log('hai giám khảo cùng chiều ở',(100*cung/tong).toFixed(0)+'% cặp so sánh');}
