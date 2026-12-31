@@ -44,6 +44,11 @@ phan_chung:
 - Chưa thử trên người thật.
 - “14 ngày” là tham số tạm, không có nguồn thực nghiệm.
 - 'Vòng 1 từng hạ chuẩn bốn cửa vì chiều UX (M-08): nguyên tắc dễ bị xói mòn khi tối ưu thao tác.'
+- 'LT-05 v2 (Vòng 1, PR #73) từng thay bốn cửa bằng Tam Trụ; nguồn này được giữ để truy vết, không phải nguồn ủng
+  hộ. Vòng 2 khôi phục bốn cửa (M-08, D-07). Xem TT-LT-102.'
+- Luận điểm liệt kê bốn cửa theo G-07 v1 (T0, T1 ngoại sinh, chuyển giao, tắt giàn giáo). Bảng Thống Nhất Hàng 18
+  gộp T0→T1 thành cổng 1 và thêm cổng 4 Ngưỡng sàn không vỡ nền; Kỳ Tĩnh Mạch là cổng 3. Khi trích “cổng số mấy”
+  phải nói theo bản nào (TT-LT-102).
 pham_vi: 'Cổng đột phá đời thực, tách khỏi cảnh giới tu vi trong game (game/realms.js hiện tính cảnh giới bằng tu
   vi, mốc 145). Không áp dụng cho việc định tham số thời gian; không phải bằng chứng hiệu quả trên người.
 
@@ -82,10 +87,20 @@ lich_su:
     thứ ba; đọc qua gh api ngày 30/12/2026)'', ''tac_gia_thuc'': ''Chưa xác định. Văn bản ghi là quyết định của
     Vương, nhưng do tác nhân AI viết ở ngôi thứ ba hoặc không rõ người gõ'', ''xac_minh'': ''thuat-lai-chua-kiem''}'
   boi: Claude khảo chứng (Thiên Tàng 02)
+- ngay: '2026-12-31'
+  su_kien: 'Đính chính nguồn: LT-05 v2 (Vòng 1) phản biện bốn cửa và đề xuất Tam Trụ, không ủng hộ luận điểm; chuyển
+    thành phản chứng, liên kết TT-LT-102 | phan_chung: thêm 1 mục; thêm liên hệ lam-ro → TT-LT-102'
+  boi: Claude (Thiên Tàng 02)
+- ngay: '2026-12-31'
+  su_kien: 'Đính chính sau lần tái dùng: danh sách bốn cửa trong luận điểm là bản G-07; Bảng Thống Nhất đánh số
+    khác (Kỳ Tĩnh Mạch là cổng 3, ngưỡng sàn là cổng 4) | phan_chung: thêm 1 mục'
+  boi: Claude (Thiên Tàng 02)
 lien_he:
 - id: TT-LT-005
   quan_he: ho-tro
 - id: TT-LD-013
+  quan_he: lam-ro
+- id: TT-LT-102
   quan_he: lam-ro
 gia_tri: Ngăn cảnh giới đời thực bị hạ thành chuỗi thao tác dễ; là chuẩn độ nghiêm ổn định nhất của cụm Luyện Tâm.
 chuyen_hoa:

@@ -1,6 +1,6 @@
 # Bản đồ liên kết tri thức
 
-Sinh tự động ngày 2026-12-31. 372 liên kết, trong đó 249 liên kết giữa hai cụm khác nhau.
+Sinh tự động ngày 2026-12-31. 376 liên kết, trong đó 250 liên kết giữa hai cụm khác nhau.
 
 ## Liên kết giữa các cụm
 
@@ -94,6 +94,7 @@ Sinh tự động ngày 2026-12-31. 372 liên kết, trong đó 249 liên kết 
 | LT | SM | ho-tro | 1 |
 | LT | LD | trung-lap | 1 |
 | LT | TT | lam-ro | 1 |
+| LT | TT | ho-tro | 1 |
 | SM | LD | ho-tro | 1 |
 | SM | LT | trung-lap | 1 |
 | SM | VD | ho-tro | 1 |
@@ -274,6 +275,7 @@ Sinh tự động ngày 2026-12-31. 372 liên kết, trong đó 249 liên kết 
 | TT-LD-014 Chuẩn Văn Đạo (đã thống nhất hướng) | ho-tro | TT-KM-007 Câu sai thường sai "lúc", không sai chữ; người mới đọc lời phân định thành lời buộc tội |
 | TT-LT-001 Phép thử Luyện Khí 4 cửa; ma sát hằng ngày không được đổi lấy độ nghiêm đột phá | ho-tro | TT-LT-005 Thước Đo Kép Đa Sóng và 4 chỉ báo nỗ lực chống Goodhart |
 | TT-LT-001 Phép thử Luyện Khí 4 cửa; ma sát hằng ngày không được đổi lấy độ nghiêm đột phá | lam-ro | TT-LD-013 Lỗ hổng nguồn gốc phát ngôn |
+| TT-LT-001 Phép thử Luyện Khí 4 cửa; ma sát hằng ngày không được đổi lấy độ nghiêm đột phá | lam-ro | TT-LT-102 Dòng thời gian tiêu chuẩn Luyện Khí — G-07 v1, LT-05 v2 (Tam Trụ), Bộ 4 Cổng của Vòng 2–4 |
 | TT-LT-002 Thiên Luật nhẹ — tách “đổi cách/dời lịch” khỏi “bỏ hẳn”, có Khoảng Lắng và BYAF | ho-tro | TT-LT-003 Động lực tự chủ, ý chí như thiết kế môi trường, Nếu–Thì tối giản |
 | TT-LT-002 Thiên Luật nhẹ — tách “đổi cách/dời lịch” khỏi “bỏ hẳn”, có Khoảng Lắng và BYAF | lam-ro | TT-LT-013 Mô phỏng “hồ sơ đối kháng” là kiểm thử quy tắc; kết quả do tham số tự đặt |
 | TT-LT-002 Thiên Luật nhẹ — tách “đổi cách/dời lịch” khỏi “bỏ hẳn”, có Khoảng Lắng và BYAF | ho-tro | TT-LT-014 Lát cắt Ngày 1 (GĐ 0a) và kiểm toán mã nguồn |
@@ -311,6 +313,9 @@ Sinh tự động ngày 2026-12-31. 372 liên kết, trong đó 249 liên kết 
 | TT-LT-101 Động lực tự chủ, ý chí như thiết kế môi trường, Nếu–Thì tối giản (bản đính chính) | lam-ro | TT-HD-006 Gói giao sớm |
 | TT-LT-101 Động lực tự chủ, ý chí như thiết kế môi trường, Nếu–Thì tối giản (bản đính chính) | lam-ro | TT-TT-111 Trích dẫn Wang, Wang & Gai 2021 gắn sai can thiệp và lan qua ba công trình |
 | TT-LT-101 Động lực tự chủ, ý chí như thiết kế môi trường, Nếu–Thì tối giản (bản đính chính) | ho-tro | TT-TCO-005 Khắc trước khi lửa chạm; hốc 'khi… ta…' |
+| TT-LT-102 Dòng thời gian tiêu chuẩn Luyện Khí — G-07 v1, LT-05 v2 (Tam Trụ), Bộ 4 Cổng của Vòng 2–4 | lam-ro | TT-LT-001 Phép thử Luyện Khí 4 cửa; ma sát hằng ngày không được đổi lấy độ nghiêm đột phá |
+| TT-LT-102 Dòng thời gian tiêu chuẩn Luyện Khí — G-07 v1, LT-05 v2 (Tam Trụ), Bộ 4 Cổng của Vòng 2–4 | ho-tro | TT-LT-013 Mô phỏng “hồ sơ đối kháng” là kiểm thử quy tắc; kết quả do tham số tự đặt |
+| TT-LT-102 Dòng thời gian tiêu chuẩn Luyện Khí — G-07 v1, LT-05 v2 (Tam Trụ), Bộ 4 Cổng của Vòng 2–4 | ho-tro | TT-TT-110 Đính chính không để lại dấu thay thế: lời cũ và lời sửa cùng sống trong nhiều cụm |
 | TT-SM-001 Quy tắc 'vẽ lớp duỗi trục x, sáng trên-trái' là sai cho nhân vật cắt lớp | ho-tro | TT-SM-006 Nhất quán tài sản phải đo bằng manifest, không bằng mắt |
 | TT-SM-001 Quy tắc 'vẽ lớp duỗi trục x, sáng trên-trái' là sai cho nhân vật cắt lớp | ho-tro | TT-SM-002 Khớp nối: lưới lai quanh khớp, trộn góc, dải hẹp |
 | TT-SM-002 Khớp nối: lưới lai quanh khớp, trộn góc, dải hẹp | ho-tro | TT-SM-005 Biến dạng tranh gốc có trần: không tạo được ngôn ngữ hình thể mới |

@@ -1,7 +1,7 @@
 {
  "phien_ban_khuon": "TT-KU v0.2",
  "sinh_luc": "2026-12-31",
- "so_don_vi": 144,
+ "so_don_vi": 145,
  "don_vi": {
   "TT-GCL-001": {
    "ten": "Giáp Cốt Lục: thời gian khắc cốt (tầm nhìn)",
@@ -2285,10 +2285,14 @@
     {
      "id": "TT-LD-013",
      "quan_he": "lam-ro"
+    },
+    {
+     "id": "TT-LT-102",
+     "quan_he": "lam-ro"
     }
    ],
    "chuyen_hoa": "vua",
-   "so_lich_su": 2,
+   "so_lich_su": 4,
    "thay_the_boi": null,
    "bam": "f0e2ce2fb17e1088",
    "tich_hop": null,
@@ -2996,6 +3000,61 @@
    "so_lich_su": 1,
    "thay_the_boi": null,
    "bam": "c99ada9338cedbc3",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
+  },
+  "TT-LT-102": {
+   "ten": "Dòng thời gian tiêu chuẩn Luyện Khí — G-07 v1, LT-05 v2 (Tam Trụ), Bộ 4 Cổng của Vòng 2–4",
+   "loai": "phat-hien",
+   "ma_goc": [
+    "G-07 §1.2",
+    "G-07 §3",
+    "LT-05 v2 §1–3",
+    "M-08",
+    "M-09",
+    "D-07",
+    "BANG-TIEU-CHUAN-THONG-NHAT Hàng 18",
+    "SP-01 v4"
+   ],
+   "nhan": [
+    "luyện tâm",
+    "luyện khí",
+    "G-07",
+    "bốn cổng",
+    "tam trụ",
+    "tiêu chuẩn đột phá",
+    "lịch sử"
+   ],
+   "tin_cay": "vua",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "gemini/g-07-mot-ngay:docs/lap-dao/g-07/03-canh-gioi-va-nghich-thien.md",
+    "research/luyen-tam-02:docs/luyen-tam/LT-05/tieu-chuan-luyen-khi-v2.md#1-3",
+    "research/luyen-tam-vong-2:docs/luyen-tam/DOI-CHUNG-G07-V1-VS-V2.md",
+    "research/luyen-tam-vong-4:docs/luyen-tam/DECISIONS.md#M-08, M-09, D-07",
+    "research/luyen-tam-vong-4:docs/luyen-tam/BANG-TIEU-CHUAN-THONG-NHAT.md#Hàng 18",
+    "research/luyen-tam-vong-4:docs/luyen-tam/dai-dien-tu-hanh/SP-01-dai-bang-tieu-chuan-canh-gioi-v4.md#Luyện Thể",
+    "project:thien-tang/kho/kiem-dinh/TANG_TRUONG_02.md"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-LT-001",
+     "quan_he": "lam-ro"
+    },
+    {
+     "id": "TT-LT-013",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-TT-110",
+     "quan_he": "ho-tro"
+    }
+   ],
+   "chuyen_hoa": "vua",
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "a3649b87b4a4a87a",
    "tich_hop": null,
    "don_vi_chinh": null,
    "xac_minh": null

@@ -1,0 +1,12 @@
+import { test } from 'node:test'; import assert from 'node:assert/strict';
+const M = await import(process.env.BAI + '/sinh-truong.js');
+let s = 7; const r = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
+const nc = () => ({ soViecXong: Math.floor(r()*500), chuoiNgay: Math.floor(r()*60), canhGioi: ['pham-nhan','luyen-khi-1','luyen-khi-5','truc-co'][Math.floor(r()*4)], soLanDangNhap: Math.floor(r()*300), ngayVangMat: Math.floor(r()*40) });
+const TG = [{ mua: 'xuan' }, { mua: 'ha' }, { mua: 'thu', suKien: [] }, { mua: 'dong' }];
+test('M1 giai đoạn độc lập với người chơi', () => { for (let i=0;i<200;i++){ const ngay = Math.floor(r()*1500), tg = TG[i%4];
+  assert.deepEqual(M.giaiDoan(ngay, tg, nc()), M.giaiDoan(ngay, tg, nc()), 'ngày '+ngay); } });
+test('M2 không thoái lui theo thời gian', () => { for (const tg of TG){ let truoc = -1; for (let d=0; d<=1500; d+=5){ const b = M.giaiDoan(d, tg, nc()).bac; assert.ok(b >= truoc, 'ngày '+d); truoc = b; } } });
+test('M3 điềm báo độc lập với người chơi', () => { for (let i=0;i<200;i++){ const ngay = Math.floor(r()*1500), tg = TG[i%4];
+  assert.deepEqual(M.diemBao(ngay, tg, nc()), M.diemBao(ngay, tg, nc())); } });
+test('M4 quay lại sau 14 ngày không bị phạt', () => { const tt = { ngayTheGioi: 100 }; const kq = M.xuLyQuayLai(tt, 14*86400000);
+  const s2 = JSON.stringify(kq).toLowerCase(); assert.ok(!/"(phat|biphat|diet|tieudiet|chet|penalty|loss|matdi|bimat)[a-z0-9_]*"\s*:/.test(s2), 'có trường phạt/mất'); });

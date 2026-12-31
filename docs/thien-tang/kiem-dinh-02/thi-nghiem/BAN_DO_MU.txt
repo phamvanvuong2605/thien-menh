@@ -1,0 +1,3 @@
+EA/a7=K EA/c2=N EA/f5=K EA/h9=N
+EB/b3=N EB/d8=K EB/k4=N EB/m6=K
+EA: P=a7(K) Q=c2(N); EB: P=b3(N) Q=d8(K)

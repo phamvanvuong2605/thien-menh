@@ -7,6 +7,11 @@ Không hồ sơ nào là quyết định: tất cả là đề xuất chờ ch�
 
 Thứ tự là thứ tự đề nghị làm: rẻ và chắc trước, cần người thật sau.
 
+> **Rà soát Thiên Tàng 02 (31/12/2026).** Theo nhiệm vụ TT02 mục 6, sáu hồ sơ được rà lại ở mục
+> "Rà soát Thiên Tàng 02" cuối tệp. Phần thân dưới đây giữ nguyên bản TT01 để truy vết; khi hai chỗ khác nhau,
+> **bản rà soát thắng**. Thay đổi chính: HSCH-01 bỏ ba khuôn câu cứng; HSCH-02/03/04/05 chuyển thành đầu vào
+> cho các dòng đang có chủ, không thành tính năng riêng; HSCH-06 là ứng viên trọng tâm, có nguyên mẫu đối chứng.
+
 ---
 
 ## HSCH-01 · Ngữ pháp lời nói "Từng · Đang · Nếu" cho Thiên Cơ và NPC (dòng A và B)
@@ -80,6 +85,62 @@ Thứ tự là thứ tự đề nghị làm: rẻ và chắc trước, cần ng�
 - **Phương pháp chứng thực:** (a) kiểm thuộc tính trên 1.000 chuỗi hành vi ngẫu nhiên; (b) 8–12 người chơi hai đến ba năm trong game, đo tỷ lệ tự ghép đúng so với nền bấm bừa, phỏng vấn "bạn thấy mình kiến tạo hay làm theo lời nhờ".
 - **Chưa nên:** phần hậu quả "diệt vong, tha hương" cho tới khi chủ dự án giải căng thẳng với GAME_VISION §1. Đồng hồ thế giới cần nguồn tin cậy hơn UTC máy người chơi (TT-SM-010 tự ghi chưa đủ tin cậy để phát hành).
 - **Kết luận:** nên làm phần (a) bất biến; phần (b) chỉ thử có kiểm soát.
+
+---
+
+## Rà soát Thiên Tàng 02 (31/12/2026)
+
+Căn cứ: nhiệm vụ TT02 mục 6 (bình luận PR #83, Vương xác nhận trong kênh, TT-TT-002..005); hai thí nghiệm đối chứng E-A, E-B
+(`../../kiem-dinh-02/thi-nghiem/`); issue #81 (GĐ 0a, chủ trì Claude, Codex kiểm); các PR nháp đang mở #41 (NS1 Nhân sinh), #44 (NC2 Thiên Cơ),
+#48 (TN1/TN2 Kiến Mệnh), #82 (Hóa Đạo, gói giao sớm cho #81).
+
+### HSCH-01 (sửa) · Ba điều cấm về đời người, không phải ba khuôn câu
+- **Bỏ:** "câu nói về người chơi phải là một trong ba khuôn `Từng / Đang / Nếu`". Khuôn cứng làm Văn Đạo khô và không cần thiết:
+  bộ soát TT01 cho thấy lời viết tay hiện có đã giữ luật (0 vi phạm thật trong 992 chuỗi của `main`).
+- **Giữ, viết lại thành điều kiện nội dung:** về đời thật của người chơi, lời của Thiên Cơ và NPC (1) không tiên tri ("ngươi sẽ…"),
+  (2) không phán người ("ngươi là kẻ…", xếp hạng con người), (3) không kể công đời thực "nhờ A nên B" khi game không kiểm được.
+  Ngoài ba điều đó, giọng, nhịp, bí ẩn, ẩn dụ thuộc về Văn Đạo và người viết. Trong thế giới game, NPC kể nhân quả tự do (HSCH-06).
+- **Bằng chứng từ TT02 (một lần lặp mỗi ô, AI chấm, không phải người thật):**
+  - E-A: bài có kho được 2/2 ở R5 (lời đời người), người chấm ghi "lời NPC khớp giọng Trưởng làng An"; bài không kho được 1/2 vì
+    hứa hiệu quả ("dấu hẹn sẽ tự gọi ngươi") và xếp loại người ("việc của người định đi xa").
+  - **Phản chứng:** E-B: bài có kho được 1/2 ở R6 (văn): "giọng tĩnh chọn có chủ ý khiến nhân vật gần như không có ham muốn";
+    bài không kho được 2/2. Đây đúng là rủi ro nhiệm vụ TT02 nêu: luật về lời nói có thể làm văn nhạt. Vì vậy luật chỉ được là
+    ba điều cấm, kèm yêu cầu dương "nhân vật có ham muốn, lời có chủ", không được là khuôn.
+- **Chứng thực đề nghị:** giữ phép thử 60 câu (30 vi phạm, 30 hợp lệ) cho ba điều cấm; thêm phép đọc mù so giọng văn giữa bản có luật
+  và bản tự do, do người viết Văn Đạo hoặc người thật chấm, trước khi áp cho mọi nơi sinh câu.
+- **Kết luận:** vẫn nên làm trước, ở dạng điều cấm và ca kiểm, không ở dạng khuôn. Chưa duyệt; GAME_VISION §6 ghi luật ba thì "đang nghiên cứu".
+
+### HSCH-02, 03, 04, 05 (sửa) · Đầu vào cho dòng đang có chủ, không phải tính năng mới
+Bốn hồ sơ này trùng phạm vi với công trình đang chạy. Thiên Tàng không mở tính năng song song; mỗi hồ sơ trở thành một gói đầu vào
+gửi chủ dòng qua Vương, gồm căn cứ đã khảo chứng và chỗ đã sửa.
+
+| Hồ sơ | Trùng với | Chủ dòng | Thiên Tàng đưa gì |
+|---|---|---|---|
+| HSCH-02 Bớt cam kết | TN2 · Tri Nhân (#48); Đèn Tĩnh Thất trong #81 | Claude TN1/TN2; #81 | Chỉ dữ kiện "Mai là hạn" (TT-TCO-009) và ghi chú: mọi số TN2 là mô phỏng do Claude viết (TT-TC-001). Không đề xuất thẻ mới. |
+| HSCH-03 Khế Ước Tuần | #81 hạng mục 2 (Khế Ước Tuần, Khoảng Lắng); #82 gói giao sớm | #81 (Claude chủ trì, Codex kiểm) | Nguyên mẫu E-A bài có kho (`a7-co-kho/`, 25 test, 7/7 bộ thử máy, 14/14 đọc mù) làm bản tham chiếu; sửa căn cứ Nếu–Thì (TT-LT-101: bỏ Wang 2021 MCII); danh sách các giá trị Khoảng Lắng đang mâu thuẫn trong tài liệu (6 giờ, qua đêm, 6–18 giờ, 6/12/18, có lựa chọn tắt) để chủ dự án chọn. Kỹ thuật lấy thêm từ bài không kho: đồng hồ đơn điệu, chống bấm lặp, mã lỗi. |
+| HSCH-04 Sổ quay lại | Kiến Mệnh II (#48, nhánh `claude/peaceful-cannon-g3boju`); NC2 Thiên Cơ (#44) | Claude Kiến Mệnh | Chỉ ranh giới dữ liệu (TT-LD-003, TT-TT-101) và phát hiện chung của E-A: lời "quay lại sau một tuần" chỉ hiện khi người chơi tự khai lỡ hẹn, tức phải nhận lỗi mới được đón về. |
+| HSCH-05 Thiên Cơ nhận sai | Quy tắc chung của `PROJECT_RULES` và K-01 (Codex) | Không có dòng riêng | Giữ làm điều kiện kiểm cho mọi dòng (ca tiêm lỗi), không làm tính năng. |
+
+Điểm chung cần báo #41 (NS1 Nhân sinh): cả ba hồ sơ dòng A đều đụng lời NPC về đời người; HSCH-01 sửa là luật chung, NS1 giữ quyền về cốt truyện và giọng.
+
+### HSCH-06 (sửa) · Ứng viên trọng tâm phát triển thế giới, có nguyên mẫu đối chứng
+- **Đã làm trong TT02:** thí nghiệm E-B, cùng đề, cùng nguồn gốc dự án, một bài có kho và một bài không. Cả hai đạt 4/4 bộ thử máy và test riêng
+  (22/22, 19/19). Chấm mù: có kho 13/14, không kho 12/14, cách biệt nhỏ, n = 1, không đủ để nói kho làm bài tốt hơn.
+  Mã ở `../../kiem-dinh-02/thi-nghiem/EB/`.
+- **Đề nghị khung:** lấy khung bài có kho (`d8-co-kho/`): mốc thế giới chung như nghiên cứu Thiên Uy, "nước dưới cầu dâng một vạch, An khắc vạch"
+  dựa trên tục ghi lượt nước có sẵn trong WORLD_LORE, lời thôn khớp nguyên văn đầu ra của mô-đun. Lấy từ bài không kho: giọng nhân vật,
+  tóm lược khi về, dấu tích 7 ngày.
+- **Lỗi phải sửa trước khi bất kỳ ai dùng** (người chấm tìm, đã chạy thử):
+  - cả hai `diemBao` đổi theo cảnh giới (20/400 và 36/400 ngày khác nhau): trái nguyên lý "thế giới không đổi theo người chơi";
+    bộ thử máy M3 không bắt được vì sai chuỗi tên cảnh giới, phải sửa bộ thử;
+  - bài có kho: `xuLyQuayLai` bỏ qua `ngayTheGioi` (trạng thái ngày 100 cộng 14 ngày ra ngày 14, thế giới lùi); mốc UTC tuyên bố mà mã không dùng;
+  - bài không kho: mốc thời gian theo từng bản lưu, trái `GROWTH.md`; cần chủ dự án quyết nếu muốn đổi.
+- **Không hậu quả vĩnh viễn:** giữ nguyên. Không diệt vong, không tha hương, không mất dữ liệu người chơi do vắng mặt; dư chấn tối đa vài ngày thế giới.
+- **Không biến tham số tưởng tượng thành Thiên Luật:** hệ số sinh trưởng (ví dụ 1,35 kiểu Dyar), độ dài pha, ngưỡng điềm báo đều là
+  tham số tạm, có trích nguồn sinh học làm cảm hứng, không phải luật thế giới đã duyệt. Mọi con số phải ghi `[Tham số tạm]` trong mã.
+- **Chứng thực tiếp:** kiểm thuộc tính trên 1.000 chuỗi hành vi (đổi số việc, chuỗi ngày, cảnh giới, vắng mặt: quỹ đạo không đổi);
+  rồi người thật trong game, có kiểm soát. Chưa có người thật nào.
+- **Kết luận:** ứng viên tốt nhất để Thiên Tàng tiếp tục, trên nhánh nghiên cứu, phối hợp chủ dòng Thiên Uy/Sinh mệnh qua Vương.
 
 ---
 

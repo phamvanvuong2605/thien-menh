@@ -1,6 +1,6 @@
 # Chỉ mục kho Thiên Tàng
 
-Sinh tự động ngày 2026-12-31 từ `don-vi/`. 144 đơn vị. Đừng sửa tay.
+Sinh tự động ngày 2026-12-31 từ `don-vi/`. 145 đơn vị. Đừng sửa tay.
 
 | id | Tên | Loại | Tin cậy | Phê duyệt | Chuyển hóa |
 | --- | --- | --- | --- | --- | --- |
@@ -69,6 +69,7 @@ Sinh tự động ngày 2026-12-31 từ `don-vi/`. 144 đơn vị. Đừng sửa
 | [TT-LT-013](don-vi/TT-LT-013.md) | Mô phỏng “hồ sơ đối kháng” là kiểm thử quy tắc; kết quả do tham số tự đặt | phat-hien | cao | de-xuat | vua |
 | [TT-LT-014](don-vi/TT-LT-014.md) | Lát cắt Ngày 1 (GĐ 0a) và kiểm toán mã nguồn | quyet-dinh-thiet-ke | cao | dinh-huong | cao |
 | [TT-LT-101](don-vi/TT-LT-101.md) | Động lực tự chủ, ý chí như thiết kế môi trường, Nếu–Thì tối giản (bản đính chính) | khoa-hoc | cao | de-xuat | cao |
+| [TT-LT-102](don-vi/TT-LT-102.md) | Dòng thời gian tiêu chuẩn Luyện Khí — G-07 v1, LT-05 v2 (Tam Trụ), Bộ 4 Cổng của Vòng 2–4 | phat-hien | vua | de-xuat | vua |
 | [TT-SM-001](don-vi/TT-SM-001.md) | Quy tắc 'vẽ lớp duỗi trục x, sáng trên-trái' là sai cho nhân vật cắt lớp | phat-hien | vua | de-xuat | cao |
 | [TT-SM-002](don-vi/TT-SM-002.md) | Khớp nối: lưới lai quanh khớp, trộn góc, dải hẹp | phat-hien | vua | de-xuat | vua |
 | [TT-SM-003](don-vi/TT-SM-003.md) | Thứ tự giá trị của chuyển động thứ cấp và ngưỡng phân biệt 'sống' với 'rung' | phat-hien | vua | de-xuat | vua |

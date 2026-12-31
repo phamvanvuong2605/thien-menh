@@ -63,6 +63,17 @@ Kế thừa Phép thử Câm của Hóa Đạo, vá lỗ hổng vòng tròn mà 
 
 Chạy lại phép thử tìm lại sau mỗi lần kho thêm 20 đơn vị, với câu hỏi mới do một tác nhân khác viết.
 
+**Đo lại ở Thiên Tàng 02 (31/12/2026).** Bảng trên giữ nguyên để truy vết.
+
+| Chỉ số | Mức 31/12/2026 |
+| --- | --- |
+| Tìm lại được | **15/20** với đề và đáp án do tác nhân không đọc kho viết (`../../kiem-dinh-02/truy-xuat/`). Mức 15/15 của TT01 dùng câu hỏi do chính người dựng kho viết, nên đã đánh giá quá cao |
+| Kế thừa | 2/2 nhánh có kho trong thí nghiệm TT02 dẫn đơn vị kho (7 và 9 đơn vị); PR nghiên cứu ngoài Thiên Tàng: chưa đo |
+| Trùng lặp | 5 cặp được đánh dấu `don_vi_chinh` khi hợp nhất Hóa Đạo |
+| Đính chính | 2 đơn vị `loi-thoi` có `thay_the_boi` (TT-LT-003, TT-TD-002) / 3 lỗi trích dẫn đã biết; thêm 3 nhận định sai của TT01 và 2 lần sửa TT-LT-001, đều có lịch sử |
+| Chống ghi đè | 11/11 cách phá luật bị chặn (`cong-cu/thu_tan_cong.py`) |
+| Gánh nặng | chưa đo |
+
 ## 7. Để kho sống khi không còn tín dụng Duet
 
 - Định dạng là Markdown và YAML thuần; công cụ là hai tệp Python chỉ cần `pyyaml`. Mọi AI, mọi trình soạn thảo đều đọc được.
