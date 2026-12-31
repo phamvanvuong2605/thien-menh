@@ -1,0 +1,45 @@
+// Run with Node 18+ in this directory. No user data is read or changed.
+const html = require('node:fs').readFileSync(__dirname+'/ThienKhu.html','utf8')
+const script = html.split('<script>')[1].split('\nboot()\n')[0]
+function test(script){
+
+// Offline V8 logic tests. No native browser, disk, or network.
+const mem={}, nodes={}, loc={hash:''}, fake={querySelector:k=>nodes[k]??={value:'',style:{},showModal(){},close(){},querySelector(){return {}}}}
+const historyStub={replaceState(){},pushState(a,b,url){loc.hash=url}}
+let serial=0
+const mockStorage={getItem:k=>mem[k],setItem:(k,v)=>mem[k]=v}
+let input, alerts=[]
+function formData(){return Object.entries(input)}
+const run=Function('window','document','location','history','scrollY','scrollTo','localStorage','crypto','FormData','alert',script+
+";return (async()=>{"+String.raw`
+function ok(v,t){if(!v)throw Error(t)}
+await boot()
+ok(page.innerHTML.includes('Đọc kết luận'),'home')
+for(let k of Object.keys(nav)){go(k);ok(page.innerHTML.length>0,k)}
+for(let x of rows)ok(detail(x).length>100,x.id)
+go('find','the co')
+ok(page.innerHTML.includes('Thế &amp; Cơ'),'search')
+ok(get('kho/README.md').r.includes('Thiên Tàng'),'readme')
+ok(filters()['Chưa duyệt tại đây'].length===156,'unreviewed')
+ok(filters()['Chưa tích hợp'][0].id==='PR83','branch')
+compare(kind('Nguyên mẫu')[0].id);compare(kind('Nguyên mẫu')[1].id);go('compare')
+ok(page.innerHTML.match(/<iframe/g).length===2,'compare')
+go('map','TT-TT-001');ok($('#scene').style.transform&&$('#map').innerHTML.includes('TT-LD-013'),'links')
+await add({k:'Quyết định',t:'Test',state:'Duyệt',author:'Đề xuất AI',target:'HSCH-01'})
+ok(!state(get('HSCH-01')),'AI')
+await add({k:'Quyết định',t:'Test',state:'Duyệt',author:'Vương',target:'HSCH-01'})
+await boot();ok(state(get('HSCH-01'))==='Duyệt','reload')
+let old=validate(JSON.parse(JSON.stringify(book)));await add({k:'Ghi chú',t:'test2'});await save(old)
+ok(book.events.length===2,'restore')
+task('HSCH-01')
+await form.onsubmit({preventDefault(){}})
+ok(kind('Nhiệm vụ')[0].s.includes('HSCH-01')&&kind('Nhiệm vụ')[0].s.includes('Vương · Duyệt'),'prompt')
+await add({k:'Tài sản',t:'mất tệp',p:'gone.png'})
+ok(filters()['Cần nối lại tệp'].length===1,'missing')
+return [kind('Tri thức').length,kind('Chuyển hóa').length,kind('Nguyên mẫu').length,base.length]
+})()`)
+input={target:'HSCH-01',t:'thử',agent:'Codex',context:'',scope:'đọc',out:'thử'}
+return run({},fake,loc,historyStub,0,()=>{},mockStorage,{randomUUID:()=>String(++serial).padStart(36,'0')},formData,s=>alerts.push(s))
+
+}
+test(script).then(summary=>console.log('OK',summary)).catch(e=>{console.error(e);process.exitCode=1})
