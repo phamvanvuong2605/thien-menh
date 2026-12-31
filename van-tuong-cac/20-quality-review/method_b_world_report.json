@@ -1,0 +1,205 @@
+{
+  "version": "2.0.0 (World-Space Projected per Codex Audit)",
+  "projection": {
+    "SX": 43.0,
+    "SY": 23.0,
+    "grid_size": 22
+  },
+  "camera": {
+    "cam_wx": 12.8,
+    "cam_wy": 11.6,
+    "zoom": 1.3,
+    "viewport": [
+      1366,
+      768
+    ]
+  },
+  "terrain_mode": "Nền chiếu isometric chuẩn ui/world/layout.js (chờ Slot 03 Địa hình gameplay)",
+  "shadow_direction": "Top-Left light -> Bottom-Right shadow (+6*len, +3*len) — consistent across all entities",
+  "entities_sorted_by_depth": [
+    {
+      "id": "home",
+      "label": "Legacy: Nhà dân (repo cũ)",
+      "tier": "LEGACY_GAP",
+      "world_xy": [
+        12.2,
+        8.4
+      ],
+      "tile": "ground",
+      "canvas_wh": [
+        248,
+        167.2
+      ],
+      "screen_wh": [
+        322,
+        217
+      ],
+      "occludes_hero": false
+    },
+    {
+      "id": "an",
+      "label": "VTC An Người dân C",
+      "tier": "V2_NEW",
+      "world_xy": [
+        11.8,
+        10.6
+      ],
+      "tile": "ground",
+      "canvas_wh": [
+        41.4,
+        90
+      ],
+      "screen_wh": [
+        54,
+        117
+      ],
+      "occludes_hero": false
+    },
+    {
+      "id": "bach-ho",
+      "label": "V2 Gốc: Bạch Hổ (tách tạm)",
+      "tier": "V2_PDF_CLIP",
+      "world_xy": [
+        9.8,
+        13.2
+      ],
+      "tile": "ground",
+      "canvas_wh": [
+        109.1,
+        108
+      ],
+      "screen_wh": [
+        142,
+        140
+      ],
+      "occludes_hero": false
+    },
+    {
+      "id": "kiem-tu",
+      "label": "VTC Kiếm Tu A",
+      "tier": "V2_NEW",
+      "world_xy": [
+        13.6,
+        11.7
+      ],
+      "tile": "ground",
+      "canvas_wh": [
+        63.8,
+        96
+      ],
+      "screen_wh": [
+        83,
+        125
+      ],
+      "occludes_hero": false
+    },
+    {
+      "id": "spirit-tree",
+      "label": "Legacy: Linh Thụ (repo cũ)",
+      "tier": "LEGACY_GAP",
+      "world_xy": [
+        13.8,
+        13.1
+      ],
+      "tile": "ground",
+      "canvas_wh": [
+        270,
+        180.4
+      ],
+      "screen_wh": [
+        351,
+        234
+      ],
+      "occludes_hero": true
+    },
+    {
+      "id": "forge",
+      "label": "Legacy: Lò rèn (repo cũ)",
+      "tier": "LEGACY_GAP",
+      "world_xy": [
+        16.4,
+        11.4
+      ],
+      "tile": "ground",
+      "canvas_wh": [
+        252,
+        205.5
+      ],
+      "screen_wh": [
+        328,
+        267
+      ],
+      "occludes_hero": false
+    },
+    {
+      "id": "smith",
+      "label": "Legacy: Thợ rèn Đào (repo cũ)",
+      "tier": "LEGACY_GAP",
+      "world_xy": [
+        15.6,
+        12.4
+      ],
+      "tile": "ground",
+      "canvas_wh": [
+        42.0,
+        92
+      ],
+      "screen_wh": [
+        55,
+        120
+      ],
+      "occludes_hero": false
+    }
+  ],
+  "occlusion_checks": [
+    {
+      "object": "home",
+      "dz_canvas": -108.1,
+      "dx_canvas": 81.7,
+      "threshold_x": 104.2,
+      "occludes_hero": false
+    },
+    {
+      "object": "spirit-tree",
+      "dz_canvas": 36.8,
+      "dx_canvas": 51.6,
+      "threshold_x": 94.5,
+      "occludes_hero": true
+    },
+    {
+      "object": "forge",
+      "dz_canvas": 57.5,
+      "dx_canvas": 133.3,
+      "threshold_x": 105.8,
+      "occludes_hero": false
+    }
+  ],
+  "doorway_scale_checks": [
+    {
+      "building": "home",
+      "building_canvas_wh": [
+        248,
+        167.2
+      ],
+      "estimated_door_canvas_h": 70.2,
+      "hero_canvas_h": 96,
+      "hero_to_door_ratio": 1.37,
+      "status": "OK"
+    },
+    {
+      "building": "forge",
+      "building_canvas_wh": [
+        252,
+        205.5
+      ],
+      "estimated_door_canvas_h": 90.4,
+      "hero_canvas_h": 96,
+      "hero_to_door_ratio": 1.06,
+      "status": "OK"
+    }
+  ],
+  "outputs": [
+    "/home/antigravity/phamvanvuong2605/thien-menh/van-tuong-cac/20-quality-review/method_b_world_projected.png",
+    "/home/antigravity/phamvanvuong2605/thien-menh/van-tuong-cac/20-quality-review/method_b_world_debug_overlay.png"
+  ]
+}

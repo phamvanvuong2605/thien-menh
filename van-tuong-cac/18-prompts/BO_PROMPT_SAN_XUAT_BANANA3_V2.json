@@ -1,150 +1,167 @@
 {
-  "pack_name": "Kế hoạch 12 Slot Ưu tiên Sóng 1B — gemini-nano-banana-3 (Chiến lược 3 Ảnh Tham Chiếu)",
-  "version": "2.1.0",
+  "pack_name": "Kế hoạch 12 Slot Sóng 1B — Điều chỉnh theo Phản hồi Kiểm định Độc lập của Codex",
+  "version": "2.2.0",
   "verified_model": "gemini-nano-banana-3",
-  "execution_rule": "KHÔNG chạy máy móc toàn bộ 12 ảnh cùng lúc. Sinh từng nhóm nhỏ 2–3 ảnh, kiểm tra trực tiếp bằng mắt thật + tách alpha + chạy lại scene_compositor.py (Phương pháp B) sau mỗi mốc quan trọng. Dừng ngay nếu phát hiện lệch phong cách lớn.",
+  "temporary_benchmark_asset": {
+    "asset_id": "VTC-CHR-KT-001A",
+    "status": "CANDIDATE (chưa APPROVED)",
+    "path": "van-tuong-cac/02-characters/kiem-tu/processed/v2_03_kiem_tu_a_alpha.png",
+    "measured_invariants": {
+      "outline_ink_hex": "#1E201F",
+      "outline_width_at_1000px": "2.5–3.5 px (~0.32% body height)",
+      "ivory_robe_hex": "#E7EAE4",
+      "celadon_jade_hex": "#84A39B",
+      "antique_gold_hex": "#B89D71",
+      "skin_tone_hex": "#D9BC97",
+      "proportion": "~6.5 đầu · 2-step clean cel-shading + soft gradient"
+    }
+  },
+  "preserved_sync_npc": {
+    "asset_id": "VTC-NPC-AN-001C",
+    "status": "CANDIDATE (bảo lưu dùng cho mọi phép thử đồng bộ)"
+  },
   "reference_paths": {
+    "kt_a_alpha": "van-tuong-cac/02-characters/kiem-tu/processed/v2_03_kiem_tu_a_alpha.png",
     "kt_v2_idle": "van-tuong-cac/01-reference/v2-official-pack/cropped-refs/ref_kiem_tu_v2_idle.png",
     "kt_v2_sheet": "van-tuong-cac/01-reference/v2-official-pack/cropped-refs/ref_kiem_tu_v2_sheet.png",
-    "kt_a_alpha": "van-tuong-cac/02-characters/kiem-tu/processed/v2_03_kiem_tu_a_alpha.png",
     "an_c_alpha": "van-tuong-cac/05-npc/processed/v2_01_nguoi_dan_c_alpha.png",
     "bach_ho_v2": "van-tuong-cac/01-reference/v2-official-pack/cropped-refs/ref_bach_ho_v2.png",
     "world_map_v2": "van-tuong-cac/01-reference/v2-official-pack/cropped-refs/ref_world_map_v2.png",
     "village_zone_v2": "van-tuong-cac/01-reference/v2-official-pack/cropped-refs/ref_world_village_zone_v2.png",
-    "gameplay_proto": "van-tuong-cac/20-quality-review/method_b_gameplay_prototype.png"
+    "method_b_world": "van-tuong-cac/20-quality-review/method_b_world_projected.png"
   },
-  "wave_1b_priority_12_slots": [
+  "wave_1b_codex_12_slots": [
     {
       "slot": "01",
-      "id": "v2_03_kiem_tu_b",
-      "name": "Kiếm Tu B (Kế thừa V2 + Nâng độ tinh tế)",
+      "id": "v2_01_kiem_tu_b",
+      "name": "Kiếm Tu B — Tinh luyện giải phẫu, khuôn mặt, chất liệu, vũ khí & độ tự nhiên",
       "status": "PENDING_QUOTA",
       "aspect_ratio": "3:4",
       "image_paths": ["kt_a_alpha", "kt_v2_idle", "kt_v2_sheet"],
-      "three_ref_roles": ["Nhận dạng HD đã kiểm chứng", "Chuẩn gốc V2 chống trôi", "Tư thế & vạt áo V2"],
+      "codex_focus": "KHÔNG đổi trang trí vụn; nâng cấp rõ rệt giải phẫu tay/vai/trọng tâm, độ tự nhiên tư thế, độ sắc nét gương mặt, chất liệu vải/đồng và độ tinh xảo lưỡi kiếm.",
       "post_process": "process_sprite.py --tol 26 --feather 14 --remove-holes",
-      "prompt": "LEVEL B (V2 Inherited + Refined Craftsmanship): Full-body 2D xianxia game character sprite of the exact same Sword Cultivator from references 1 and 2. Strictly preserve his 2D stylized ink-line language, 6.5-head proportion, exact face, jade hairpin, ivory-white robes with celadon-jade trim, bronze belt, dark bracers and boots, and jade-blade straight jian sword. Refine tapered ink line weight, smoother silk shading folds, crisp bronze guard engraving, natural relaxed hand anatomy, neutral even daylight lighting (no baked sunset tint). Centered full body on flat uniform pale warm-grey background (#E8ECE8), NO neon aura, NO scenery, NO text."
+      "prompt": "LEVEL B (Anatomical & Craftsmanship Refinement of Benchmark Reference 1): Full-body 2D xianxia game character sprite of the EXACT same Sword Cultivator from references 1 and 2, strictly preserving his exact costume design, color palette (#E7EAE4 ivory robe, #84A39B celadon-jade trim, #B89D71 bronze accents), #1E201F crisp dark ink outline weight, and 6.5-head stylized 2D language (NO extra ornaments, NO glowing aura). Focus purely on elevating craftsmanship over reference 1: more natural anatomical shoulder relaxation and contrapposto weight distribution, cleaner refined East Asian stylized facial bone structure and focused gaze, natural relaxed finger anatomy gripping the bronze jian hilt, believable gravity-driven silk cloth folds and flowing hem, sharper forged geometry on the straight jade-steel blade. Neutral soft even daylight, centered on completely flat uniform #E8ECE8 background, NO scenery, NO text."
     },
     {
       "slot": "02",
-      "id": "v2_03_kiem_tu_c",
-      "name": "Kiếm Tu C (Kế thừa V2 + Bản sắc Thiên Mệnh)",
+      "id": "v2_02_kiem_tu_c",
+      "name": "Kiếm Tu C — Thần thái, khí chất, tĩnh tại, nội lực & bản sắc Thiên Mệnh",
       "status": "PENDING_QUOTA",
       "aspect_ratio": "3:4",
       "image_paths": ["kt_a_alpha", "kt_v2_idle", "an_c_alpha"],
-      "three_ref_roles": ["Nhận dạng HD", "Chuẩn gốc V2", "Thần thái tĩnh tại Thiên Mệnh"],
+      "codex_focus": "Cùng danh tính & ngôn ngữ 2D với A; biểu đạt sự tĩnh tại, nội lực, khả năng làm chủ qua ánh mắt, trọng tâm, tư thế buông lỏng và cách giữ kiếm — TUYỆT ĐỐI không tăng hào quang hay thêm trang sức.",
       "post_process": "process_sprite.py --tol 26 --feather 14 --remove-holes",
-      "prompt": "LEVEL C (V2 Inherited + Thien Menh Identity): Full-body 2D xianxia game character sprite of the exact same Sword Cultivator from references 1 and 2, matching the calm lived-in ink-line craftsmanship of reference 3. Keep his exact face, 6.5-head proportion, jade hairpin, ivory-and-celadon robes, and straight jian sword, but develop contemplative stillness: relaxed grounded shoulders, quiet focused gaze, sword held calmly lowered in a dark wooden-and-bronze scabbard at his side, small travel notebook pouch with jade knot at waist, subtle mountain-cloud hem trim. Neutral soft daylight, zero glow, centered on flat uniform #E8ECE8 background, NO text."
+      "prompt": "LEVEL C (Inner Stillness, Presence & Thien Menh Identity): Full-body 2D xianxia game character sprite of the EXACT same Sword Cultivator from references 1 and 2, strictly locked to the same 2D stylized ink-line (#1E201F) and clean cel-shading system as references 1 and 3. Keep the exact same identity, face, jade topknot crown, ivory-and-celadon robes, and sword WITHOUT adding any glowing aura, magic effects, or extra jewelry. Express profound quiet self-mastery and inner depth purely through body language: deeply settled low center of gravity, effortless upright spine, unhurried relaxed shoulders, calm clear contemplative eyes gazing slightly past the viewer, right hand resting naturally and lightly on the hilt of his sheathed dark-wood-and-bronze jian sword angled quietly down at his side, left hand relaxed naturally at his sleeve. Neutral soft daylight, centered on flat uniform #E8ECE8 background, NO scenery, NO text."
     },
     {
       "slot": "03",
-      "id": "v2_01_nguoi_dan_a",
-      "name": "Người dân A (Kế thừa sát phong cách V2)",
+      "id": "v2_03_dia_hinh_gameplay",
+      "name": "Địa hình gameplay Thôn Khởi Nguyên (Trống công trình, chuẩn chiếu SX=43, SY=23)",
       "status": "PENDING_QUOTA",
-      "aspect_ratio": "3:4",
-      "image_paths": ["an_c_alpha", "kt_a_alpha", "village_zone_v2"],
-      "three_ref_roles": ["Nhận dạng An", "Chuẩn phong cách V2 HD", "Bảng màu làng V2"],
-      "post_process": "process_sprite.py --tol 26 --feather 14 --remove-holes",
-      "prompt": "LEVEL A (Faithful V2 Style Match): Full-body 2D xianxia game NPC sprite of the same Origin Village water-keeper villager from reference 1, simplified to match the crisp clean cel-shading and bold dark ink outlines of reference 2 with the warm earthy palette of reference 3. Same 6.5-head stylized 2D game proportion, clean shapes readable at 115px gameplay scale, indigo-brown hemp tunic, bamboo hat on back, holding notched bamboo water staff and wooden bucket. Neutral daylight, flat uniform #E8ECE8 background, NO glow, NO scenery, NO text."
+      "aspect_ratio": "16:9",
+      "image_paths": ["village_zone_v2", "kt_a_alpha", "method_b_world"],
+      "codex_focus": "Tài sản trọng yếu nhất Sóng 1B: đúng góc camera 2.5D (~28°, SX:SY=43:23), chừa trống mặt bằng đặt Nhà dân (trái-trên), Lò rèn (phải), Cây cổ thụ (giữa-dưới), lối lát đá rộng, dòng suối Tây Lĩnh & cầu đá. TUYỆT ĐỐI KHÔNG vẽ sẵn nhà/lò rèn/cây lớn vào nền cố định!",
+      "post_process": "keep_full_scene",
+      "prompt": "EMPTY 2.5D isometric gameplay terrain baseplate for Origin Village (16:9 camera at 28-degree isometric angle, matching the exact 2D ink-line #1E201F clean cel-shaded art style of references 1 and 2, and the exact road/stream/clearing layout of reference 3). MUST BE COMPLETELY EMPTY OF BUILDINGS AND LARGE CENTRAL TREES so independent buildings, trees, and characters can be placed dynamically on top: open mossy green grass terraces with subtle flat cleared earth pads on upper-left (for a house), mid-right (for a forge), and center-low (for a plaza tree); a wide curved weathered flagstone stone road connecting them; a clear jade-turquoise mountain stream with low stone bridge and notched water-sharing stones along the far left-bottom edge; low grass tufts and small pebbles only. Bright soft top-left daylight matching reference 2, NO houses, NO forge, NO large trees, NO characters, NO UI, NO text."
     },
     {
       "slot": "04",
-      "id": "v2_02_tho_ren",
-      "name": "Thợ rèn Đào (Tinh luyện đồng bộ hệ V2)",
+      "id": "v2_04_nha_dan",
+      "name": "Nhà dân Thôn Khởi Nguyên (Đồng bộ nét mực Kiếm Tu A & tỷ lệ cửa nhà)",
       "status": "PENDING_QUOTA",
-      "aspect_ratio": "3:4",
-      "image_paths": ["an_c_alpha", "kt_a_alpha", "village_zone_v2"],
-      "three_ref_roles": ["Chuẩn cư dân đời thường", "Chuẩn nét mực & tỷ lệ V2", "Bảng màu thôn V2"],
+      "aspect_ratio": "4:3",
+      "image_paths": ["kt_a_alpha", "village_zone_v2", "method_b_world"],
+      "codex_focus": "Khắc phục phân mảnh bán tả thực của repo cũ: nét mực 2D sạch #1E201F + 2 bậc cel-shading khớp 100% Kiếm Tu A; chiều cao cửa ra vào bằng ~42% tổng chiều cao nhà để nhân vật 96u đứng trước cửa tự nhiên.",
       "post_process": "process_sprite.py --tol 26 --feather 14 --remove-holes",
-      "prompt": "Full-body 2D xianxia game NPC sprite of Blacksmith Dao (Thợ rèn Đào) of Origin Village, drawn in the EXACT same 2D stylized ink-line and clean cel-shading art system as references 1 and 2 so all three clearly belong to the same game. Broad sturdy build within the same 6.5-head 2D game proportion, calm seasoned East Asian stylized face with short beard and tied-back hair (NOT photorealistic). Sleeveless soot-worn hemp vest, heavy weathered dark-leather smith apron with antique bronze rivets, cloth wrist wraps, forging tongs at waist, resting a heavy iron smithing hammer casually over his shoulder. Neutral soft daylight (no baked orange forge glow on skin), centered on flat uniform #E8ECE8 background, NO text."
+      "prompt": "Standalone 2.5D isometric 2D xianxia game building sprite of a modest Origin Village timber folk house, strictly drawn in the EXACT same 2D stylized dark ink-line (#1E201F) and clean 2-step cel-shading art style as the Sword Cultivator in reference 1 (NOT photorealistic, NOT dark painterly), matching the village color palette of reference 2 and the 28-degree isometric front-right angle of reference 3. Curved mossy slate-green tiled roof, warm wooden beams, cream plaster walls, clearly readable wooden doorway (~42% of total building height to fit character scale), low worn stone steps, lattice paper windows, dried mountain herbs under eaves, clay water jar, unlit paper lantern. Neutral soft top-left daylight, isolated cleanly with zero ground tile on flat uniform #E8ECE8 background, NO characters, NO text."
     },
     {
       "slot": "05",
-      "id": "v2_05_bach_ho_hd",
-      "name": "Bạch Hổ độ phân giải cao (Tái tạo từ V2, sạch nền)",
+      "id": "v2_05_cay_co_thu",
+      "name": "Cây cổ thụ / Linh Thụ Bạch Hoa (Đồng bộ 2D cel-shaded Kiếm Tu A)",
       "status": "PENDING_QUOTA",
       "aspect_ratio": "4:3",
-      "image_paths": ["bach_ho_v2", "kt_a_alpha", "village_zone_v2"],
-      "three_ref_roles": ["Nhận dạng Bạch Hổ V2", "Chuẩn nét mực & cel-shading tổng thể", "Ánh sáng ban ngày thế giới V2"],
+      "image_paths": ["kt_a_alpha", "village_zone_v2", "method_b_world"],
+      "codex_focus": "Thay thế Linh Thụ repo cũ thiếu viền mực: dùng khối tán lá cách điệu sạch có viền mực #1E201F, rễ ôm đá rêu phẳng, dải lụa đỏ mộc không phát sáng, dễ nhìn xuyên khi kích hoạt occludes.",
       "post_process": "process_sprite.py --tol 26 --feather 14 --remove-holes",
-      "prompt": "High-resolution standalone 2D xianxia game creature sprite of the exact White Tiger divine beast from reference 1, upgraded to match the crisp clean dark ink-line work and refined cel-shading of reference 2 under the clean soft daylight of reference 3. Authentic muscular Siberian tiger anatomy (deep chest, prominent shoulder hump, thick steady paws, poised dynamic three-quarter stance facing slightly left-front), crisp ivory-white fur with sharp ink-black stripes, piercing bright ice-blue eyes, ornate antique bronze-and-celadon-jade wind-motif shoulder and foreleg guards faithfully preserved from reference 1. NO black background, NO baked smoke swirl clutter around paws, centered with full tail and paws on completely flat uniform pale warm-grey background (#E8ECE8), NO text."
+      "prompt": "Standalone 2.5D isometric 2D xianxia game sprite of the ancient White-Blossom Spirit Tree (Linh Thụ Bạch Hoa), strictly drawn in the EXACT same 2D stylized crisp dark ink-line (#1E201F) and clean 2-step cel-shading language as reference 1, matching the luminous jade-ivory palette of reference 2 and the isometric grounding of reference 3. Gnarled mossy brown trunk and strong roots gripping a flat natural stone seat, sculpted clean cloud-like canopy clusters of ivory-white blossoms with pale celadon shadow planes, a few weathered crimson cloth ribbons tied gently to lower branches. Quiet spiritual dignity with zero neon glow, isolated cleanly on flat uniform #E8ECE8 background, NO ground patch, NO text."
     },
     {
       "slot": "06",
-      "id": "v2_04_nha_dan",
-      "name": "Nhà dân Thôn Khởi Nguyên (2.5D Isometric tách lớp)",
+      "id": "v2_06_lo_ren",
+      "name": "Lò rèn Thợ rèn Đào (Đồng bộ 2D cel-shaded Kiếm Tu A)",
       "status": "PENDING_QUOTA",
       "aspect_ratio": "4:3",
-      "image_paths": ["village_zone_v2", "world_map_v2", "gameplay_proto"],
-      "three_ref_roles": ["Kiến trúc làng V2", "Bảng màu & độ sáng V2", "Phối cảnh 2.5D gameplay (SX:SY=43:23)"],
+      "image_paths": ["kt_a_alpha", "village_zone_v2", "method_b_world"],
+      "codex_focus": "Thay thế lò rèn repo cũ tối và bán tả thực: cấu trúc hiên gỗ mở có viền mực #1E201F sạch sẽ, máng tre dẫn nước suối tôi thép, than ấm dịu không làm cháy sáng.",
       "post_process": "process_sprite.py --tol 26 --feather 14 --remove-holes",
-      "prompt": "Standalone 2.5D isometric 2D xianxia game building sprite of a modest lived-in Origin Village timber house, matching the exact 2D ink-line stylized architecture and luminous cel-shaded palette of references 1 and 2, and the exact 28-degree 2.5D isometric angle of reference 3. Curved mossy slate-green tiled roof, warm wooden beams, cream plaster walls, lattice windows, worn stone entry steps, dried mountain herbs hanging under porch, small clay water jar and unlit paper lantern under eaves. Crisp dark ink outlines, neutral soft top-left daylight, isolated cleanly with zero ground box on flat uniform #E8ECE8 background, NO characters, NO text."
+      "prompt": "Standalone 2.5D isometric 2D xianxia game building sprite of Blacksmith Dao's village forge, strictly drawn in the EXACT same 2D stylized dark ink-line (#1E201F) and clean 2-step cel-shading style as reference 1, matching the warm wood-and-slate palette of reference 2 and the 28-degree isometric angle of reference 3. Open-sided heavy timber roofed pavilion with curved mossy slate roof and stone chimney, stone hearth with warm controlled embers, iron anvil on tree stump, narrow bamboo water trough feeding clear mountain spring water into a stone quenching basin, rack with sickles and plain iron sword blanks. Neutral soft top-left daylight, isolated cleanly with zero ground box on flat uniform #E8ECE8 background, NO characters, NO text."
     },
     {
       "slot": "07",
-      "id": "v2_05_lo_ren",
-      "name": "Lò rèn Thợ rèn Đào (2.5D Isometric tách lớp)",
+      "id": "v2_07_tho_ren",
+      "name": "Thợ rèn Đào (Đồng bộ 100% nét mực & tỷ lệ với Kiếm Tu A và An C)",
       "status": "PENDING_QUOTA",
-      "aspect_ratio": "4:3",
-      "image_paths": ["village_zone_v2", "world_map_v2", "gameplay_proto"],
-      "three_ref_roles": ["Kiến trúc làng V2", "Bảng màu V2", "Phối cảnh 2.5D gameplay"],
+      "aspect_ratio": "3:4",
+      "image_paths": ["kt_a_alpha", "an_c_alpha", "village_zone_v2"],
+      "codex_focus": "Thay thế smith.webp repo cũ: giữ đúng 6.5 đầu, đường viền #1E201F, cel-shading sạch của Kiếm Tu A và độ mộc đời thường của An C.",
       "post_process": "process_sprite.py --tol 26 --feather 14 --remove-holes",
-      "prompt": "Standalone 2.5D isometric 2D xianxia game building sprite of Blacksmith Dao's village forge in Origin Village, matching the exact 2D ink-line art style of references 1 and 2 and the 2.5D isometric camera angle of reference 3. Open-sided timber pavilion with curved dark slate-green roof and stone chimney, stone hearth with warm natural embers, heavy iron anvil on a tree stump, narrow bamboo trough feeding clear spring water into a stone quenching basin, rack holding farm tools and plain sword blanks. Crisp dark ink outlines, soft top-left daylight, isolated cleanly with zero ground tile on flat uniform #E8ECE8 background, NO characters, NO text."
+      "prompt": "Full-body 2D xianxia game NPC sprite of Blacksmith Dao (Thợ rèn Đào) of Origin Village, strictly drawn in the EXACT same 2D stylized dark ink-line (#1E201F) and clean 2-step cel-shading art system as reference 1 (Sword Cultivator) and reference 2 (An the villager), using the warm earthy palette of reference 3. Broad sturdy muscular craftsman build within the same 6.5-head 2D game proportion, calm seasoned stylized East Asian face with short neat beard and tied-back hair (NOT photorealistic). Worn sleeveless soot-ochre hemp vest, heavy dark-leather smith apron with antique bronze rivets, cloth wrist wraps, forging tongs at belt, resting a heavy iron forging hammer calmly over his shoulder. Neutral even daylight (no orange fire glow baked on skin), centered on flat uniform #E8ECE8 background, NO scenery, NO text."
     },
     {
       "slot": "08",
-      "id": "v2_06_cay_co_thu",
-      "name": "Cây cổ thụ / Linh Thụ Bạch Hoa (2.5D tách lớp)",
+      "id": "v2_08_bach_ho",
+      "name": "Bạch Hổ độ phân giải cao (Tái tạo từ V2, đồng bộ nét mực Kiếm Tu A, sạch nền)",
       "status": "PENDING_QUOTA",
       "aspect_ratio": "4:3",
-      "image_paths": ["village_zone_v2", "world_map_v2", "gameplay_proto"],
-      "three_ref_roles": ["Cây cối làng V2", "Độ trong sáng V2", "Tỷ lệ & góc chiếu gameplay"],
+      "image_paths": ["bach_ho_v2", "kt_a_alpha", "village_zone_v2"],
+      "codex_focus": "Xóa sạch lỗi dính cánh đỏ Chu Tước & halo nền đen của sheet-007: giải phẫu hổ Siberia thật, mắt xanh băng, giáp vai ngọc-đồng vân gió chuẩn V2, nét mực #1E201F đồng bộ Kiếm Tu A.",
       "post_process": "process_sprite.py --tol 26 --feather 14 --remove-holes",
-      "prompt": "Standalone 2.5D isometric 2D xianxia game sprite of the ancient White-Blossom Spirit Tree (Linh Thụ Bạch Hoa), drawn in the exact 2D ink-line stylized foliage language of references 1 and 2 and matching the isometric scale of reference 3. Gnarled mossy dark trunk and spreading roots embracing a smooth meditation stone, sculpted cloud-like canopy of ivory-white blossoms with pale celadon-jade inner leaves, a few weathered crimson cloth wish ribbons tied naturally to lower branches. Quiet spiritual dignity without neon glow, crisp dark ink outlines, isolated cleanly on flat uniform #E8ECE8 background, NO text."
+      "prompt": "High-resolution standalone 2D xianxia game creature sprite of the exact White Tiger divine beast from reference 1, re-crafted in the exact crisp dark ink-line (#1E201F) and clean 2-step cel-shading art system of reference 2 under the neutral soft daylight of reference 3. Authentic muscular tiger anatomy (prominent shoulder hump, deep chest, heavy paws, alert grounded three-quarter front-left stance), bright ivory-white fur with sharp ink-black stripes, piercing bright ice-blue eyes, faithful antique bronze-and-celadon-jade wind-motif shoulder and foreleg guards from reference 1. ZERO black background, ZERO baked smoke swirl clutter around paws, full tail unclipped, centered on completely flat uniform #E8ECE8 background, NO text."
     },
     {
       "slot": "09",
-      "id": "v2_09_dia_hinh_duong_suoi",
-      "name": "Địa hình, đường đá lát cong & dòng suối ngọc (Nền Phương pháp B)",
+      "id": "v2_09_goc_thon_khoi_nguyen",
+      "name": "Một góc Thôn Khởi Nguyên (Trung cảnh chuẩn mỹ thuật V2 đồng bộ)",
       "status": "PENDING_QUOTA",
       "aspect_ratio": "16:9",
-      "image_paths": ["village_zone_v2", "world_map_v2", "gameplay_proto"],
-      "three_ref_roles": ["Địa hình ruộng-suối V2", "Bảng màu nước ngọc & cỏ V2", "Mặt bằng lối đi gameplay 1366x768"],
+      "image_paths": ["kt_a_alpha", "village_zone_v2", "world_map_v2"],
+      "codex_focus": "Trung cảnh Thôn Khởi Nguyên có nhịp sống bình dị trong thế giới tu tiên, đồng bộ hoàn toàn với Kiếm Tu A và không dùng hào quang/pha lê.",
       "post_process": "keep_full_scene",
-      "prompt": "Empty 2.5D isometric 2D xianxia RPG village terrain baseplate (16:9 gameplay camera at 28-degree isometric angle) drawn in the EXACT 2D ink-line and clean cel-shaded palette of references 1 and 2, matching the spatial layout of reference 3 so standalone buildings and characters can be composited cleanly on top. Includes: soft mossy green grass terraces, a curved weathered flagstone stone road across the center-left, a crystal-clear jade-turquoise mountain stream with mossy river stones and low stone bridge flowing diagonally on the right, notched water-sharing stones by the bank, and soft distant misty hills at the top edge. IMPORTANT: leave open flat clearings on the left, center, and right for placing buildings and characters later — NO buildings, NO big central trees, NO characters, NO UI, NO text."
+      "prompt": "2.5D isometric 2D xianxia RPG village environment illustration of a peaceful corner of Origin Village in Thien Menh, strictly matching the crisp dark ink-line (#1E201F) and clean luminous cel-shading of reference 1 and the world palette of references 2 and 3. Curved flagstone lane connecting a modest timber folk house, Blacksmith Dao's open forge with bamboo spring-water trough, an ancient White-Blossom Spirit Tree sheltering a stone seat, an arched stone bridge over a clear jade mountain stream with notched water-sharing stones, slender bamboo groves, and stylized cream clouds framing distant misty peaks. Subtle cultivation world ecology with zero neon glow, NO characters, NO UI, NO text."
     },
     {
       "slot": "10",
-      "id": "v2_07_goc_thon_khoi_nguyen",
-      "name": "Một góc Thôn Khởi Nguyên (Trung cảnh chuẩn V2)",
+      "id": "v2_10_canh_hop_nhat_method_a",
+      "name": "Cảnh Hợp Nhất — PHƯƠNG PHÁP A (Concept lý tưởng để đối chiếu 1:1 với Phương pháp B)",
       "status": "PENDING_QUOTA",
       "aspect_ratio": "16:9",
-      "image_paths": ["village_zone_v2", "world_map_v2", "kt_a_alpha"],
-      "three_ref_roles": ["Vùng làng V2", "Bản đồ đại lục V2", "Chuẩn nét mực & độ sáng nhân vật"],
+      "image_paths": ["kt_a_alpha", "an_c_alpha", "method_b_world"],
+      "codex_focus": "Giữ CÙNG góc nhìn 2.5D, tỷ lệ và bố cục tương đương Phương pháp B (nhà dân trái-trên, lò rèn phải, cây cổ thụ giữa, Kiếm Tu, An, Thợ rèn, Bạch Hổ, đường đá, suối) để đối chiếu chính xác khoảng cách concept vs gameplay!",
       "post_process": "keep_full_scene",
-      "prompt": "2.5D isometric 2D xianxia RPG environment art of a peaceful lived-in corner of Origin Village in Thien Menh, drawn in the exact 2D ink-line stylized art system and luminous jade-moss-ivory palette of references 1, 2, and 3. Curved flagstone lane linking a modest timber-and-slate folk house, Blacksmith Dao's open forge with bamboo water trough, an ancient White-Blossom Spirit Tree by the plaza, an arched stone bridge over a clear jade stream with water-tally stones, tall slender mountain bamboo, terraced green fields, and stylized cream clouds over distant misty peaks. Subtle cultivation ecology built into daily life without neon crystals or magic circles. NO characters, NO UI, NO text."
+      "prompt": "METHOD A (Ideal Artistic Target for 1:1 Comparison with Method B): 2.5D isometric 2D xianxia RPG scene of Origin Village strictly following the exact camera angle (28-degree isometric), layout, and scale of reference 3, painted in the cohesive crisp dark ink-line (#1E201F) and clean cel-shading art system of references 1 and 2. Same spatial arrangement: modest timber folk house on upper-left with An the water-keeper (ref 2) standing on the curved flagstone road in front; the Sword Cultivator (ref 1) standing calmly in the center plaza near an ancient White-Blossom Spirit Tree; Blacksmith Dao's open wooden forge on the right with Dao holding his hammer nearby; and on a mossy bank beside the clear jade stream on the lower-left rests the White Tiger divine beast (white fur, black stripes, ice-blue eyes, bronze-jade shoulder guard) watching quietly. Cohesive soft top-left daylight, shared cast shadows pointing bottom-right, zero neon aura, NO UI, NO text."
     },
     {
       "slot": "11",
-      "id": "v2_11_canh_hop_nhat_method_a",
-      "name": "Cảnh Hợp Nhất — PHƯƠNG PHÁP A (Mục tiêu mỹ thuật lý tưởng)",
-      "status": "PENDING_QUOTA",
-      "aspect_ratio": "16:9",
-      "image_paths": ["kt_a_alpha", "an_c_alpha", "bach_ho_v2"],
-      "three_ref_roles": ["Kiếm Tu HD", "An Người dân HD", "Bạch Hổ V2 (đổi sang v2_05_bach_ho_hd sau khi xong Slot 05!)"],
-      "post_process": "keep_full_scene",
-      "prompt": "METHOD A (Ideal Artistic Target Unity Scene): Cohesive 2.5D isometric 2D xianxia RPG gameplay scene of Origin Village uniting ALL core elements in ONE harmonious frame, strictly matching the exact 2D stylized ink-line art style, crisp dark outlines, clean cel-shading, and luminous jade-ivory-ochre V2 palette of references 1, 2, and 3: on the curved flagstone lane stands the exact Sword Cultivator (ref 1) in calm stance; nearby stands An the villager water-keeper (ref 2) checking water notches by a modest timber house; near an open-sided wooden blacksmith forge stands sturdy Blacksmith Dao holding his hammer; across the clear jade mountain stream beside an ancient White-Blossom Spirit Tree and mossy boulders rests the exact White Tiger divine beast (ref 3, white fur, ink stripes, ice-blue eyes, antique jade-bronze shoulder guard) watching quietly. Soft morning top-left daylight, shared natural ground shadows, zero neon aura, NO UI overlay, NO text."
+      "id": "v2_11_reserve_fix_1",
+      "name": "Dự phòng sửa chữa #1 (Thu hẹp khoảng cách A vs B hoặc sửa tài sản yếu nhất)",
+      "status": "RESERVED_FOR_QA_FIX",
+      "aspect_ratio": "TBD",
+      "image_paths": ["TBD sau khi chạy scene_compositor.py ghép Phương pháp B hoàn chỉnh"],
+      "codex_focus": "Phân tích trực tiếp khoảng cách giữa ảnh Slot 10 (Phương pháp A) và ảnh ghép từ Slot 03–08 (Phương pháp B) rồi sửa đích danh mắt xích yếu nhất.",
+      "post_process": "TBD",
+      "prompt": "(Dành cho vòng sửa chữa sau khi đối chiếu thực tế Phương pháp A vs Phương pháp B.)"
     },
     {
       "slot": "12",
-      "id": "v2_12_reserve_fix",
-      "name": "Dự phòng sửa tài sản yếu nhất / sai lệch nhất sau kiểm định",
+      "id": "v2_12_reserve_fix_2",
+      "name": "Dự phòng sửa chữa #2 (Tinh chỉnh đồng bộ cuối cùng trước khi trình duyệt Sóng 1B)",
       "status": "RESERVED_FOR_QA_FIX",
       "aspect_ratio": "TBD",
-      "image_paths": ["TBD based on weakest asset from slots 01-11"],
-      "three_ref_roles": ["Chỉ kích hoạt sau khi kiểm định trực quan 11 ảnh trên và chạy đối chiếu Phương pháp A vs Phương pháp B"],
+      "image_paths": ["TBD sau vòng sửa #1"],
+      "codex_focus": "Chỉ sử dụng nếu còn sai lệch rõ về màu sắc, tỷ lệ cửa nhà, nét mực hoặc độ hòa nhập ánh sáng.",
       "post_process": "TBD",
-      "prompt": "(Dành riêng để sửa lỗi tài sản yếu nhất sau khi ghép Phương pháp B hoàn chỉnh bằng scene_compositor.py và đối chiếu trực tiếp với Phương pháp A.)"
+      "prompt": "(Dự phòng cuối cùng — không dùng máy móc nếu 11 ảnh trước đã đạt đồng bộ.)"
     }
   ]
 }

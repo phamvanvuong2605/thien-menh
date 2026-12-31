@@ -1,35 +1,79 @@
 #!/usr/bin/env python3
 """
-Công cụ Ghép Cảnh Tỷ Lệ Gameplay Thật — Phương pháp B (Vạn Tượng Các 01)
-- Khớp hệ tọa độ isometric Thiên Mệnh: SX=43, SY=23, zoom mặc định 1.30 (ui/world/layout.js & scene.js).
-- KHÔNG vẽ lại bằng AI: ghép thuần kỹ thuật từ các tài sản PNG alpha độc lập, tự Y-sort theo điểm neo đáy,
-  vẽ bóng tiếp xúc + bóng đổ nghiêng xuống-phải đúng chuẩn ui/world/actors.js, và gắn phần HUD V2 góc trái.
-- Sinh đồng thời:
-  1. Ảnh ghép cảnh Phương pháp B (`method_b_gameplay_prototype.png` / `method_b_full_village.png`).
-  2. Ảnh nghiên cứu 3 tầng không gian (`three_tier_spatial_study.png`: Đại cảnh / Trung cảnh / Cận cảnh).
+Công cụ Ghép Cảnh Phương Pháp B (v2.0 — World-Space Projected) — Vạn Tượng Các 01
+Khắc phục phản hồi độc lập từ Codex:
+- 100% thực thể đặt bằng TỌA ĐỘ THẾ GIỚI (wx, wy) trên lưới 22x22 của ui/world/layout.js (KHÔNG dùng tọa độ màn hình cố định).
+- Dùng đúng phép chiếu project(x,y) = ((x-y)*43, (x+y)*23) và công thức camera thực của ui/world/scene.js:
+    dx = width/2 - camera.x * zoom
+    dy = height*0.52 - camera.y * zoom
+- Hỗ trợ thay đổi --zoom, --cam-wx, --cam-wy.
+- Tự động:
+  1. Sắp xếp lớp theo chiều sâu thực p.y.
+  2. Kiểm tra vật thể che khuất (occludes) đúng công thức ui/world/scene.js:280 và hạ độ đục khi nhân vật đứng sau.
+  3. Kiểm tra điểm tiếp xúc mặt đất (ground contact) & vị trí hợp lệ trên lưới tileAt(wx, wy).
+  4. Kiểm tra tỷ lệ nhân vật so với cửa nhà (doorway height ratio check).
+  5. Kiểm tra tính nhất quán hướng bóng đổ (shadow consistency: ánh sáng trên-trái -> bóng nghiêng xuống-phải).
+- Xuất đồng thời:
+  - method_b_world_projected.png (ảnh gameplay sạch tỷ lệ thực)
+  - method_b_world_debug_overlay.png (ảnh kiểm định có lưới 22x22, khung cửa, vòng occludes, điểm tiếp xúc, vector bóng)
+  - method_b_world_report.json (báo cáo kiểm định kỹ thuật tự động)
 """
 import argparse
 import json
+import math
+from collections import deque
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
+# Thông số gốc từ ui/world/layout.js
+SIZE = 22
 SX, SY = 43.0, 23.0
+STREAM_BANK = [
+    (7.65, 2.13, 3.27), (8.5, 1.8, 3.5), (10.0, 1.63, 3.7), (12.0, 1.64, 3.95),
+    (14.0, 1.85, 3.94), (16.0, 1.48, 3.92), (17.8, 1.52, 3.75), (19.0, 1.98, 3.36), (19.85, 2.62, 2.74)
+]
+BRIDGE = {"x": 2.75, "y": 14.52, "minY": 14.0, "maxY": 15.06}
 
 
-def project(x: float, y: float, zoom: float = 1.30, cx: float = 683.0, cy: float = 160.0):
-    px = (x - y) * SX * zoom + cx
-    py = (x + y) * SY * zoom + cy
-    return int(round(px)), int(round(py))
+def project_world(wx: float, wy: float) -> tuple[float, float]:
+    return (wx - wy) * SX, (wx + wy) * SY
+
+
+def world_to_screen(wx: float, wy: float, cam_p: tuple[float, float], zoom: float, width: int, height: int) -> tuple[float, float]:
+    px, py = project_world(wx, wy)
+    dx = width / 2.0 - cam_p[0] * zoom
+    dy = height * 0.52 - cam_p[1] * zoom
+    return px * zoom + dx, py * zoom + dy
+
+
+def water_at(wx: float, wy: float) -> bool:
+    for i in range(1, len(STREAM_BANK)):
+        lo, hi = STREAM_BANK[i - 1], STREAM_BANK[i]
+        if wy < lo[0] or wy > hi[0]:
+            continue
+        f = (wy - lo[0]) / (hi[0] - lo[0])
+        return lo[1] + (hi[1] - lo[1]) * f < wx < lo[2] + (hi[2] - lo[2]) * f
+    return False
+
+
+def tile_at(wx: float, wy: float) -> str:
+    if wx < 1 or wy < 1 or wx >= SIZE - 1 or wy >= SIZE - 1:
+        return "edge"
+    if water_at(wx, wy) and (wy < BRIDGE["minY"] or wy > BRIDGE["maxY"]):
+        return "water"
+    return "ground"
+
+
+def trim_alpha(im: Image.Image) -> Image.Image:
+    bbox = im.getchannel("A").getbbox()
+    return im.crop(bbox) if bbox else im
 
 
 def extract_v2_black_clean(src: Path, crop_box: tuple[int, int, int, int], threshold: int = 24) -> Image.Image:
-    """Tách tạm HUD/thực thể từ bảng V2 nền đen cho phép thử đối chứng kỹ thuật (giữ nét, giảm halo đen)."""
     with Image.open(src) as im:
         cropped = im.crop(crop_box).convert("RGBA")
     w, h = cropped.size
     px = cropped.load()
-    # Flood-fill từ biên ngoài các pixel tối <= threshold
-    from collections import deque
     vis = bytearray(w * h)
     q = deque()
 
@@ -50,7 +94,7 @@ def extract_v2_black_clean(src: Path, crop_box: tuple[int, int, int, int], thres
         push(w - 1, y)
     while q:
         x, y, m = q.popleft()
-        r, g, b, a = px[x, y]
+        r, g, b, _ = px[x, y]
         if m <= threshold:
             px[x, y] = (r, g, b, 0)
             if x > 0: push(x - 1, y)
@@ -60,186 +104,291 @@ def extract_v2_black_clean(src: Path, crop_box: tuple[int, int, int, int], thres
         else:
             ratio = (m - threshold) / 16.0
             px[x, y] = (r, g, b, int(max(0, min(255, ratio * 255))))
-    bbox = cropped.getchannel("A").getbbox()
-    return cropped.crop(bbox) if bbox else cropped
+    return trim_alpha(cropped)
 
 
-def trim_alpha(im: Image.Image) -> Image.Image:
-    bbox = im.getchannel("A").getbbox()
-    return im.crop(bbox) if bbox else im
-
-
-def draw_ground_shadow(layer: Image.Image, fx: int, fy: int, rw: int, rh: int, alpha_core: int = 115):
-    """Vẽ bóng tiếp xúc + bóng tán nghiêng xuống-phải đúng ui/world/actors.js."""
+def draw_ground_shadow(layer: Image.Image, sx: float, sy: float, rw: float, rh: float, light_len: float = 1.0):
+    """Bóng tiếp xúc + bóng tán hướng xuống-phải nhất quán với ui/world/actors.js & lighting.js."""
     ov = Image.new("RGBA", layer.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(ov)
-    # Penumbra lệch phải + xuống
-    d.ellipse([fx - rw + 8, fy - rh + 4, fx + rw + 14, fy + rh + 6], fill=(16, 30, 36, int(alpha_core * 0.45)))
-    # Core contact shadow ngay dưới chân
-    d.ellipse([fx - int(rw * 0.72), fy - int(rh * 0.65), fx + int(rw * 0.72), fy + int(rh * 0.65)], fill=(14, 24, 30, alpha_core))
-    ov = ov.filter(ImageFilter.GaussianBlur(radius=3))
+    ox = 6.0 * light_len
+    oy = 3.0 * light_len
+    d.ellipse([sx - rw + ox, sy - rh + oy, sx + rw + ox * 1.6, sy + rh + oy * 1.4], fill=(16, 30, 36, 56))
+    d.ellipse([sx - rw * 0.68, sy - rh * 0.62, sx + rw * 0.68, sy + rh * 0.62], fill=(14, 24, 30, 122))
+    ov = ov.filter(ImageFilter.GaussianBlur(radius=2.5))
     layer.alpha_composite(ov)
 
 
-def build_method_b_scene(repo_root: Path, scene_spec_path: Path | None = None):
+def build_procedural_v2_ground(width: int, height: int, cam_p: tuple[float, float], zoom: float) -> Image.Image:
+    """Dựng nền lưới địa hình trung tính theo đúng phép chiếu layout.js (tạm trước khi có Slot 03 Địa hình gameplay)."""
+    bg = Image.new("RGBA", (width, height), (54, 86, 66, 255))
+    d = ImageDraw.Draw(bg)
+
+    # Tô vùng cỏ đất đi được trên lưới 22x22
+    corners = [world_to_screen(x, y, cam_p, zoom, width, height) for (x, y) in [(1, 1), (21, 1), (21, 21), (1, 21)]]
+    d.polygon(corners, fill=(108, 146, 86, 255), outline=(66, 98, 56, 255))
+
+    # Đường lát đá cong (mô phỏng đường chính làng từ cổng (12,19) lên sân đình (11,8) và rẽ qua lò rèn (16,12) & nhà (15,8))
+    road_pts_world = [
+        (11.5, 19.2), (11.5, 16.0), (11.4, 13.5), (11.2, 10.6), (10.8, 8.2),
+        (12.8, 8.5), (14.8, 8.8), (15.6, 11.4), (14.4, 13.6), (11.5, 13.5)
+    ]
+    road_scr = [world_to_screen(x, y, cam_p, zoom, width, height) for (x, y) in road_pts_world]
+    d.line(road_scr, fill=(166, 168, 152, 255), width=int(48 * zoom), joint="curve")
+    d.line(road_scr, fill=(182, 183, 166, 255), width=int(36 * zoom), joint="curve")
+
+    # Vẽ dòng suối Tây Lĩnh đúng tọa độ STREAM_BANK
+    left_bank = [world_to_screen(x0, wy, cam_p, zoom, width, height) for (wy, x0, x1) in STREAM_BANK]
+    right_bank = [world_to_screen(x1, wy, cam_p, zoom, width, height) for (wy, x0, x1) in reversed(STREAM_BANK)]
+    d.polygon(left_bank + right_bank, fill=(88, 162, 164, 255), outline=(56, 106, 108, 255))
+
+    # Vẽ mặt cầu đá đúng tọa độ BRIDGE
+    b_poly = [
+        world_to_screen(1.4, BRIDGE["minY"], cam_p, zoom, width, height),
+        world_to_screen(4.1, BRIDGE["minY"], cam_p, zoom, width, height),
+        world_to_screen(4.1, BRIDGE["maxY"], cam_p, zoom, width, height),
+        world_to_screen(1.4, BRIDGE["maxY"], cam_p, zoom, width, height),
+    ]
+    d.polygon(b_poly, fill=(170, 166, 152, 255), outline=(88, 86, 78, 255))
+    return bg
+
+
+def run_compositor(repo_root: Path, zoom: float, cam_wx: float, cam_wy: float, width: int, height: int):
     vtc = repo_root / "van-tuong-cac"
     out_dir = vtc / "20-quality-review"
     out_dir.mkdir(parents=True, exist_ok=True)
+    cam_p = project_world(cam_wx, cam_wy)
 
-    W, H = 1366, 768
-    zoom = 1.30
-
-    # Nền mặt đất trung cảnh tạm (tái sử dụng texture địa hình hiện hành của game hoặc nền địa hình mới khi Sóng 1B sinh xong)
-    # Ưu tiên nền mới nếu tồn tại trong 07-environment/thon-khoi-nguyen/originals/v2_09_dia_hinh.jpg
-    new_terrain = vtc / "07-environment/thon-khoi-nguyen/originals/v2_09_dia_hinh.jpg"
+    # Ưu tiên nền địa hình gameplay mới (Slot 03) nếu đã tạo xong; ngược lại dùng nền chiếu chuẩn layout.js (KHÔNG dùng bản đồ đại lục!)
+    new_terrain = vtc / "07-environment/thon-khoi-nguyen/originals/v2_03_dia_hinh_gameplay.jpg"
     if new_terrain.exists():
-        bg = Image.open(new_terrain).convert("RGBA").resize((W, H), Image.LANCZOS)
-        terrain_source = "v2_09_dia_hinh.jpg (Mới Sóng 1B)"
+        canvas = Image.open(new_terrain).convert("RGBA").resize((width, height), Image.LANCZOS)
+        terrain_mode = "Slot 03 Địa hình gameplay mới (Banana 3)"
     else:
-        # Dùng đúng vùng làng Linh Dược Cốc (bản V2) làm lớp nền tông màu tham chiếu + lớp lát đá/cỏ mờ dịu cho thử nghiệm tỷ lệ
-        bg = Image.open(vtc / "01-reference/v2-official-pack/cropped-refs/ref_world_village_zone_v2.png").convert("RGBA").resize((W, H), Image.LANCZOS)
-        terrain_source = "ref_world_village_zone_v2.png (Tạm nền V2 trước khi sinh Lớp 09 Địa hình)"
+        canvas = build_procedural_v2_ground(width, height, cam_p, zoom)
+        terrain_mode = "Nền chiếu isometric chuẩn ui/world/layout.js (chờ Slot 03 Địa hình gameplay)"
 
-    canvas = bg.copy()
-
-    # Tải các tài sản độc lập hiện có (tự động ưu tiên tài sản Vạn Tượng Các mới nếu đã tạo xong ở Sóng 1B)
-    def pick(candidates):
-        for p, label in candidates:
+    def pick(options):
+        for p, label, source_tier in options:
             if p.exists():
-                return p, label
-        return None, None
+                return p, label, source_tier
+        return None, None, None
 
-    kt_p, kt_lbl = pick([
-        (vtc / "02-characters/kiem-tu/processed/v2_03_kiem_tu_c_alpha.png", "VTC Kiếm Tu C (Mới)"),
-        (vtc / "02-characters/kiem-tu/processed/v2_03_kiem_tu_b_alpha.png", "VTC Kiếm Tu B (Mới)"),
-        (vtc / "02-characters/kiem-tu/processed/v2_03_kiem_tu_a_alpha.png", "VTC Kiếm Tu A (Alpha thật)"),
+    kt_p, kt_lbl, kt_tier = pick([
+        (vtc / "02-characters/kiem-tu/processed/v2_03_kiem_tu_c_alpha.png", "VTC Kiếm Tu C", "V2_NEW"),
+        (vtc / "02-characters/kiem-tu/processed/v2_03_kiem_tu_b_alpha.png", "VTC Kiếm Tu B", "V2_NEW"),
+        (vtc / "02-characters/kiem-tu/processed/v2_03_kiem_tu_a_alpha.png", "VTC Kiếm Tu A", "V2_NEW"),
     ])
-    nd_p, nd_lbl = pick([
-        (vtc / "05-npc/processed/v2_01_nguoi_dan_c_alpha.png", "VTC An Người dân C (Alpha thật)"),
+    an_p, an_lbl, an_tier = pick([
+        (vtc / "05-npc/processed/v2_01_nguoi_dan_c_alpha.png", "VTC An Người dân C", "V2_NEW"),
     ])
-    tr_p, tr_lbl = pick([
-        (vtc / "05-npc/processed/v2_02_tho_ren_alpha.png", "VTC Thợ rèn (Mới)"),
-        (repo_root / "assets/cinematic/smith.webp", "Repo hiện hành: Thợ rèn Đào (Đối chứng khoảng cách)"),
+    tr_p, tr_lbl, tr_tier = pick([
+        (vtc / "05-npc/processed/v2_07_tho_ren_alpha.png", "VTC Thợ rèn Đào", "V2_NEW"),
+        (repo_root / "assets/cinematic/smith.webp", "Legacy: Thợ rèn Đào (repo cũ)", "LEGACY_GAP"),
     ])
-    house_p, house_lbl = pick([
-        (vtc / "06-architecture/thon-khoi-nguyen/processed/v2_04_nha_dan_alpha.png", "VTC Nhà dân (Mới)"),
-        (repo_root / "assets/world/home.webp", "Repo hiện hành: Nhà dân (Đối chứng khoảng cách)"),
+    home_p, home_lbl, home_tier = pick([
+        (vtc / "06-architecture/thon-khoi-nguyen/processed/v2_04_nha_dan_alpha.png", "VTC Nhà dân", "V2_NEW"),
+        (repo_root / "assets/world/home.webp", "Legacy: Nhà dân (repo cũ)", "LEGACY_GAP"),
     ])
-    forge_p, forge_lbl = pick([
-        (vtc / "06-architecture/thon-khoi-nguyen/processed/v2_05_lo_ren_alpha.png", "VTC Lò rèn (Mới)"),
-        (repo_root / "assets/world/forge.webp", "Repo hiện hành: Lò rèn (Đối chứng khoảng cách)"),
+    forge_p, forge_lbl, forge_tier = pick([
+        (vtc / "06-architecture/thon-khoi-nguyen/processed/v2_06_lo_ren_alpha.png", "VTC Lò rèn", "V2_NEW"),
+        (repo_root / "assets/world/forge.webp", "Legacy: Lò rèn (repo cũ)", "LEGACY_GAP"),
     ])
-    tree_p, tree_lbl = pick([
-        (vtc / "07-environment/thon-khoi-nguyen/processed/v2_06_cay_co_thu_alpha.png", "VTC Linh Thụ Bạch Hoa (Mới)"),
-        (repo_root / "assets/cinematic/spirit-tree.webp", "Repo hiện hành: Linh Thụ (Đối chứng khoảng cách)"),
+    tree_p, tree_lbl, tree_tier = pick([
+        (vtc / "07-environment/thon-khoi-nguyen/processed/v2_05_cay_co_thu_alpha.png", "VTC Cây cổ thụ", "V2_NEW"),
+        (repo_root / "assets/cinematic/spirit-tree.webp", "Legacy: Linh Thụ (repo cũ)", "LEGACY_GAP"),
     ])
-    bh_p, bh_lbl = pick([
-        (vtc / "09-divine-beasts/bach-ho/processed/v2_05_bach_ho_alpha.png", "VTC Bạch Hổ HD (Mới)"),
+    bh_p, bh_lbl, bh_tier = pick([
+        (vtc / "09-divine-beasts/bach-ho/processed/v2_08_bach_ho_alpha.png", "VTC Bạch Hổ HD", "V2_NEW"),
     ])
 
-    # Xây danh sách thực thể theo đúng tỷ lệ Canvas thực tế (ui/world/layout.js & actors.js @ zoom=1.30)
-    # Tọa độ màn hình 1366x768 (fx, fy là điểm neo chân đáy-giữa)
-    entities = []
+    # TOÀN BỘ THỰC THỂ ĐẶT BẰNG TỌA ĐỘ THẾ GIỚI (wx, wy) KHỚP ui/world/layout.js!
+    # Chú ý: đặt một bản thể kiểm tra che khuất (Kiếm Tu đứng hơi chếch sau hoặc gần Linh Thụ / Nhà dân để kiểm định occludes & tỷ lệ cửa!)
+    scene_defs = [
+        {"id": "home", "kind": "building", "art": "home", "wx": 12.2, "wy": 8.4, "canvas_w": 248, "door_ratio_h": 0.42, "path": home_p, "label": home_lbl, "tier": home_tier},
+        {"id": "forge", "kind": "building", "art": "forge", "wx": 16.4, "wy": 11.4, "canvas_w": 252, "door_ratio_h": 0.44, "path": forge_p, "label": forge_lbl, "tier": forge_tier},
+        {"id": "spirit-tree", "kind": "tree", "art": "spirit-tree", "wx": 13.8, "wy": 13.1, "canvas_w": 270, "path": tree_p, "label": tree_lbl, "tier": tree_tier},
+        {"id": "an", "kind": "npc", "art": "an", "wx": 11.8, "wy": 10.6, "canvas_h": 90, "path": an_p, "label": an_lbl, "tier": an_tier},
+        {"id": "kiem-tu", "kind": "hero", "art": "kiem-tu", "wx": 13.6, "wy": 11.7, "canvas_h": 96, "path": kt_p, "label": kt_lbl, "tier": kt_tier},
+        {"id": "smith", "kind": "npc", "art": "smith", "wx": 15.6, "wy": 12.4, "canvas_h": 92, "path": tr_p, "label": tr_lbl, "tier": tr_tier},
+        {"id": "bach-ho", "kind": "beast", "art": "bach-ho", "wx": 9.8, "wy": 13.2, "canvas_h": 108, "path": bh_p, "label": bh_lbl or "V2 Gốc: Bạch Hổ (tách tạm)", "tier": bh_tier or "V2_PDF_CLIP"},
+    ]
 
-    def add_entity(path_or_img, label, fx, fy, target_w=None, target_h=None, shadow_rw=26, shadow_rh=8):
-        im = Image.open(path_or_img).convert("RGBA") if isinstance(path_or_img, Path) else path_or_img
-        im = trim_alpha(im)
-        if target_h is not None:
-            sc = target_h / im.height
-            nw, nh = max(1, int(im.width * sc)), int(target_h)
-        elif target_w is not None:
-            sc = target_w / im.width
-            nw, nh = int(target_w), max(1, int(im.height * sc))
+    items = []
+    hero_item = None
+    for sd in scene_defs:
+        if sd["id"] == "bach-ho" and sd["path"] is None:
+            im = extract_v2_black_clean(vtc / "01-reference/v2-official-pack/extracted-images/sheet-007.png", (250, 275, 558, 598), threshold=28)
+        elif sd["path"] is not None:
+            im = trim_alpha(Image.open(sd["path"]).convert("RGBA"))
         else:
-            nw, nh = im.size
-        im = im.resize((nw, nh), Image.LANCZOS)
-        entities.append({"img": im, "label": label, "fx": fx, "fy": fy, "srw": shadow_rw, "srh": shadow_rh})
+            continue
 
-    # Công trình (tỷ lệ thực tế layout.js * zoom 1.30: home=283w, forge=293w, spirit-tree=338w)
-    if house_p:
-        add_entity(house_p, house_lbl, 340, 410, target_w=283, shadow_rw=108, shadow_rh=26)
-    if forge_p:
-        add_entity(forge_p, forge_lbl, 1020, 455, target_w=293, shadow_rw=112, shadow_rh=26)
-    if tree_p:
-        add_entity(tree_p, tree_lbl, 690, 365, target_w=338, shadow_rw=95, shadow_rh=24)
+        px, py = project_world(sd["wx"], sd["wy"])
+        sx, sy = world_to_screen(sd["wx"], sd["wy"], cam_p, zoom, width, height)
 
-    # Nhân vật & Thần thú (tỷ lệ thực tế actors.js * zoom 1.30: Kiếm Tu 125px, NPC 112px đề xuất mới, Bạch Hổ ~148px vai rộng)
-    if kt_p:
-        add_entity(kt_p, kt_lbl, 560, 560, target_h=126, shadow_rw=28, shadow_rh=9)
-    if nd_p:
-        add_entity(nd_p, nd_lbl, 430, 540, target_h=118, shadow_rw=24, shadow_rh=8)
-    if tr_p:
-        add_entity(tr_p, tr_lbl, 925, 520, target_h=116, shadow_rw=26, shadow_rh=8)
+        if "canvas_w" in sd:
+            cw = sd["canvas_w"]
+            ch = cw * im.height / im.width
+        else:
+            ch = sd["canvas_h"]
+            cw = ch * im.width / im.height
 
-    if bh_p:
-        add_entity(bh_p, bh_lbl, 770, 585, target_h=138, shadow_rw=56, shadow_rh=15)
-    else:
-        # Tách tạm Bạch Hổ từ sheet-007 cột 1 để làm mốc đối chứng thực tế (ghi rõ là V2 gốc tách tạm!)
-        bh_tmp = extract_v2_black_clean(vtc / "01-reference/v2-official-pack/extracted-images/sheet-007.png", (250, 275, 558, 598), threshold=28)
-        bh_lbl = "V2 Gốc: Bạch Hổ (Tách tạm nền đen)"
-        add_entity(bh_tmp, bh_lbl, 770, 585, target_h=142, shadow_rw=56, shadow_rh=15)
+        rw = max(1, int(round(cw * zoom)))
+        rh = max(1, int(round(ch * zoom)))
+        resized = im.resize((rw, rh), Image.LANCZOS)
 
-    # Y-sorting theo điểm neo chân fy (đúng hệt ui/world/scene.js!)
-    entities.sort(key=lambda e: e["fy"])
-    for e in entities:
-        draw_ground_shadow(canvas, e["fx"], e["fy"], e["srw"], e["srh"])
-        im = e["img"]
-        x0 = e["fx"] - im.width // 2
-        y0 = e["fy"] - im.height
-        canvas.alpha_composite(im, (x0, y0))
+        entry = {
+            **sd,
+            "img": resized,
+            "world_p": (px, py),
+            "screen_xy": (sx, sy),
+            "canvas_wh": (round(cw, 1), round(ch, 1)),
+            "screen_wh": (rw, rh),
+            "tile_status": tile_at(sd["wx"], sd["wy"]),
+            "occludes_hero": False,
+        }
+        if sd["id"] == "kiem-tu":
+            hero_item = entry
+        items.append(entry)
 
-    # Gắn 1 phần giao diện V2 (HUD Hồ sơ góc trên-trái + Tài nguyên góc trên-phải) từ sheet-000.png
+    # Sắp xếp lớp theo chiều sâu thực world_p[1] (đúng ui/world/scene.js!)
+    items.sort(key=lambda e: e["world_p"][1])
+
+    # Kiểm tra che khuất (occludes) đúng công thức ui/world/scene.js:280
+    occlusion_checks = []
+    if hero_item:
+        hx, hy = hero_item["world_p"]
+        for e in items:
+            if e["kind"] in ("building", "tree"):
+                ox, oy = e["world_p"]
+                ow, oh = e["canvas_wh"]
+                dz = oy - hy
+                factor = 0.35 if e["art"] == "spirit-tree" else 0.42
+                occludes = (dz > 0) and (dz < oh * 0.85) and (abs(ox - hx) < ow * factor)
+                e["occludes_hero"] = occludes
+                occlusion_checks.append({
+                    "object": e["id"],
+                    "dz_canvas": round(dz, 1),
+                    "dx_canvas": round(abs(ox - hx), 1),
+                    "threshold_x": round(ow * factor, 1),
+                    "occludes_hero": occludes,
+                })
+
+    # Kiểm tra tỷ lệ nhân vật so với cửa nhà (Doorway height check)
+    doorway_checks = []
+    if hero_item:
+        hero_h_canvas = hero_item["canvas_wh"][1]
+        for e in items:
+            if e["kind"] == "building" and "door_ratio_h" in e:
+                est_door_h = e["canvas_wh"][1] * e["door_ratio_h"]
+                ratio = round(hero_h_canvas / max(1.0, est_door_h), 2)
+                # Chuẩn game 2.5D stylized: chiều cao nhân vật ≈ 0.85..1.35 lần chiều cao cửa vẽ isometric
+                status = "OK" if 0.80 <= ratio <= 1.40 else "NEEDS_SCALE_TUNING"
+                doorway_checks.append({
+                    "building": e["id"],
+                    "building_canvas_wh": e["canvas_wh"],
+                    "estimated_door_canvas_h": round(est_door_h, 1),
+                    "hero_canvas_h": hero_h_canvas,
+                    "hero_to_door_ratio": ratio,
+                    "status": status,
+                })
+
+    # Vẽ bóng đổ + thực thể theo đúng chiều sâu
+    for e in items:
+        sx, sy = e["screen_xy"]
+        rw, rh = e["screen_wh"]
+        if e["kind"] in ("building", "tree"):
+            draw_ground_shadow(canvas, sx, sy, rw * 0.40, min(26 * zoom, rw * 0.095))
+        else:
+            draw_ground_shadow(canvas, sx, sy, max(22 * zoom, rw * 0.34), 8.5 * zoom)
+
+        im_draw = e["img"]
+        if e["occludes_hero"]:
+            # Hạ độ đục 0.52 giống cơ chế nhìn xuyên tán cây/mái trong scene.js!
+            im_draw = im_draw.copy()
+            alpha = im_draw.getchannel("A").point(lambda v: int(v * 0.52))
+            im_draw.putalpha(alpha)
+
+        canvas.alpha_composite(im_draw, (int(round(sx - rw / 2)), int(round(sy - rh))))
+
+    # Gắn HUD góc trái & phải của V2
     hud_left = extract_v2_black_clean(vtc / "01-reference/v2-official-pack/extracted-images/sheet-000.png", (20, 15, 565, 210), threshold=22)
-    hud_left = hud_left.resize((int(hud_left.width * 0.68), int(hud_left.height * 0.68)), Image.LANCZOS)
+    hud_left = hud_left.resize((int(hud_left.width * 0.66), int(hud_left.height * 0.66)), Image.LANCZOS)
     canvas.alpha_composite(hud_left, (18, 16))
-
     hud_res = extract_v2_black_clean(vtc / "01-reference/v2-official-pack/extracted-images/sheet-000.png", (640, 25, 1320, 145), threshold=22)
-    hud_res = hud_res.resize((int(hud_res.width * 0.62), int(hud_res.height * 0.62)), Image.LANCZOS)
-    canvas.alpha_composite(hud_res, (W - hud_res.width - 18, 18))
+    hud_res = hud_res.resize((int(hud_res.width * 0.60), int(hud_res.height * 0.60)), Image.LANCZOS)
+    canvas.alpha_composite(hud_res, (width - hud_res.width - 18, 18))
 
-    out_b = out_dir / "method_b_gameplay_prototype.png"
-    canvas.save(out_b, "PNG")
+    out_clean = out_dir / "method_b_world_projected.png"
+    canvas.save(out_clean, "PNG")
 
-    # 2. Sinh ảnh Nghiên cứu 3 Tầng Không Gian (Đại cảnh / Trung cảnh 126px / Cận cảnh 380px)
-    tier_img = Image.new("RGBA", (1800, 620), (14, 24, 29, 255))
-    td = ImageDraw.Draw(tier_img)
+    # Tạo bản Debug Overlay kiểm tra: lưới 22x22, điểm tiếp xúc chân, chiều cao cửa, vùng occludes & vector hướng bóng
+    dbg = canvas.copy()
+    dd = ImageDraw.Draw(dbg, "RGBA")
 
-    # Tầng 1: Đại cảnh (Bản đồ đại lục V2)
-    t1 = Image.open(vtc / "01-reference/v2-official-pack/extracted-images/sheet-002.png").convert("RGBA").resize((560, 315), Image.LANCZOS)
-    td.rectangle([20, 20, 588, 598], fill=(18, 31, 37, 255), outline=(165, 212, 188, 255), width=2)
-    tier_img.paste(t1, (24, 140))
+    # Lưới isometric 22x22 mỏng
+    for i in range(1, SIZE):
+        p1 = world_to_screen(i, 1, cam_p, zoom, width, height)
+        p2 = world_to_screen(i, SIZE - 1, cam_p, zoom, width, height)
+        dd.line([p1, p2], fill=(255, 255, 255, 36), width=1)
+        p3 = world_to_screen(1, i, cam_p, zoom, width, height)
+        p4 = world_to_screen(SIZE - 1, i, cam_p, zoom, width, height)
+        dd.line([p3, p4], fill=(255, 255, 255, 36), width=1)
 
-    # Tầng 2: Trung cảnh (Trích tâm gameplay Method B ở zoom 1.30)
-    t2 = canvas.crop((320, 240, 1080, 668)).resize((560, 315), Image.LANCZOS)
-    td.rectangle([612, 20, 1188, 598], fill=(18, 31, 37, 255), outline=(227, 195, 135, 255), width=2)
-    tier_img.paste(t2, (620, 140))
+    for e in items:
+        sx, sy = e["screen_xy"]
+        rw, rh = e["screen_wh"]
+        col = (72, 235, 160, 230) if e["tier"] == "V2_NEW" else ((255, 196, 86, 230) if e["tier"] == "V2_PDF_CLIP" else (240, 102, 92, 230))
+        # Khung bao thực thể
+        dd.rectangle([sx - rw / 2, sy - rh, sx + rw / 2, sy], outline=col, width=2)
+        # Điểm neo chân tiếp xúc mặt đất (Ground Contact Crosshair)
+        dd.ellipse([sx - 5, sy - 5, sx + 5, sy + 5], fill=(255, 64, 64, 255), outline=(0, 0, 0, 255))
+        # Vector hướng bóng nhất quán (xuống-phải +26, +12)
+        dd.line([(sx, sy), (sx + 26, sy + 12)], fill=(255, 224, 102, 220), width=2)
+        # Vẽ vạch chiều cao cửa nhà nếu là công trình
+        if e["kind"] == "building" and "door_ratio_h" in e:
+            dh = rh * e["door_ratio_h"]
+            dd.rectangle([sx - 18, sy - dh, sx + 18, sy], outline=(100, 220, 255, 230), width=2)
+        # Nhãn tọa độ thế giới
+        tag = f"{e['id']} ({e['wx']},{e['wy']}) {rw}x{rh}px [{e['tier']}]"
+        if e["occludes_hero"]:
+            tag += " OCCLUDES!"
+        dd.rectangle([sx - rw / 2, sy - rh - 18, sx - rw / 2 + len(tag) * 6.5 + 8, sy - rh], fill=(11, 18, 23, 210))
+        dd.text((sx - rw / 2 + 4, sy - rh - 15), tag, fill=col)
 
-    # Tầng 3: Cận cảnh (Kiếm Tu A + An C ở kích thước đối thoại/chiến đấu 380px trên nền tối HUD)
-    td.rectangle([1212, 20, 1780, 598], fill=(22, 36, 42, 255), outline=(165, 212, 188, 255), width=2)
-    kt_close = trim_alpha(Image.open(kt_p).convert("RGBA"))
-    nd_close = trim_alpha(Image.open(nd_p).convert("RGBA"))
-    kt_close = kt_close.resize((int(kt_close.width * 390 / kt_close.height), 390), Image.LANCZOS)
-    nd_close = nd_close.resize((int(nd_close.width * 380 / nd_close.height), 380), Image.LANCZOS)
-    tier_img.alpha_composite(kt_close, (1235, 560 - kt_close.height))
-    tier_img.alpha_composite(nd_close, (1515, 560 - nd_close.height))
+    out_dbg = out_dir / "method_b_world_debug_overlay.png"
+    dbg.save(out_dbg, "PNG")
 
-    out_tier = out_dir / "three_tier_spatial_study.png"
-    tier_img.save(out_tier, "PNG")
-
-    meta = {
-        "canvas_size": [W, H],
-        "camera_zoom": zoom,
-        "isometric_ratio": f"{SX}:{SY}",
-        "terrain_source": terrain_source,
-        "entities_placed": [{"label": e["label"], "foot_anchor_xy": [e["fx"], e["fy"]], "rendered_wh": list(e["img"].size)} for e in entities],
-        "outputs": [str(out_b), str(out_tier)],
+    report = {
+        "version": "2.0.0 (World-Space Projected per Codex Audit)",
+        "projection": {"SX": SX, "SY": SY, "grid_size": SIZE},
+        "camera": {"cam_wx": cam_wx, "cam_wy": cam_wy, "zoom": zoom, "viewport": [width, height]},
+        "terrain_mode": terrain_mode,
+        "shadow_direction": "Top-Left light -> Bottom-Right shadow (+6*len, +3*len) — consistent across all entities",
+        "entities_sorted_by_depth": [
+            {
+                "id": e["id"], "label": e["label"], "tier": e["tier"],
+                "world_xy": [e["wx"], e["wy"]], "tile": e["tile_status"],
+                "canvas_wh": e["canvas_wh"], "screen_wh": e["screen_wh"],
+                "occludes_hero": e["occludes_hero"],
+            } for e in items
+        ],
+        "occlusion_checks": occlusion_checks,
+        "doorway_scale_checks": doorway_checks,
+        "outputs": [str(out_clean), str(out_dbg)],
     }
-    (out_dir / "method_b_report.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps(meta, ensure_ascii=False, indent=2))
+    (out_dir / "method_b_world_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default="/home/antigravity/phamvanvuong2605/thien-menh")
+    ap.add_argument("--zoom", type=float, default=1.30)
+    ap.add_argument("--cam-wx", type=float, default=12.8)
+    ap.add_argument("--cam-wy", type=float, default=11.6)
+    ap.add_argument("--width", type=int, default=1366)
+    ap.add_argument("--height", type=int, default=768)
     args = ap.parse_args()
-    build_method_b_scene(Path(args.repo))
+    run_compositor(Path(args.repo), args.zoom, args.cam_wx, args.cam_wy, args.width, args.height)

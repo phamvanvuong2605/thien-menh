@@ -1,0 +1,20 @@
+{
+  "benchmark_asset_id": "VTC-CHR-KT-001A",
+  "status": "CANDIDATE (Mẫu chuẩn tạm thời Sóng 1B — chưa APPROVED)",
+  "resolution": "864x1152",
+  "useful_body_box": [
+    667,
+    1003
+  ],
+  "estimated_head_ratio": "~6.5 đầu (chiều cao đầu ~154px trên thân 1003px)",
+  "outline_ink_avg_hex": "#1E201F",
+  "outline_area_pct": 17.18,
+  "dominant_palettes": {
+    "ivory_robe_avg": "#E7EAE4",
+    "celadon_jade_avg": "#84A39B",
+    "antique_gold_avg": "#B89D71",
+    "skin_tone_avg": "#D9BC97"
+  },
+  "recommended_outline_width_at_1000px_body": "2.5–3.5 px (tương đương ~0.32% chiều cao nhân vật; còn ~0.4–0.5px rõ nét khi thu về 126px gameplay)",
+  "shading_model": "2-step clean cel-shading + soft gradient transition, zero photorealistic pore/noise texture"
+}

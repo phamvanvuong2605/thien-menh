@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vạn Tượng Các 01 · Bãi Thử Thôn Khởi Nguyên (Renderer & Chiếu Thực)</title>
+<style>
+  :root {
+    --bg: #0b1217; --panel: rgba(16, 28, 34, 0.92); --border: rgba(165, 212, 188, 0.28);
+    --jade: #a5d4bc; --gold: #e3c387; --text: #f5f1e6; --muted: #bfcac7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; }
+  canvas { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
+  .hud-top {
+    position: fixed; top: 12px; left: 12px; right: 12px; display: flex; flex-wrap: wrap;
+    gap: 10px; justify-content: space-between; align-items: flex-start; pointer-events: none;
+  }
+  .card {
+    pointer-events: auto; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 14px; backdrop-filter: blur(6px); font-size: 12.5px;
+  }
+  .card h1 { margin: 0 0 4px; font-size: 14px; color: var(--gold); font-family: Georgia, serif; }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+  button, select, input[type="range"] {
+    background: #14242c; color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 4px 8px; font-size: 12px; cursor: pointer;
+  }
+  button.active { border-color: var(--gold); color: var(--gold); background: rgba(227, 195, 135, 0.16); }
+  .readout {
+    position: fixed; bottom: 12px; left: 12px; pointer-events: auto;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--jade);
+  }
+  .legend {
+    position: fixed; bottom: 12px; right: 12px; pointer-events: auto;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 11.5px; color: var(--muted); max-width: 340px;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<div class="hud-top">
+  <div class="card">
+    <h1>Vạn Tượng Các 01 · Bãi Thử Phương Pháp B (Chạy trực tiếp module Thiên Mệnh)</h1>
+    <div style="color:var(--muted);">Import trực tiếp: <code>ui/world/layout.js</code> · <code>movement.js</code> · <code>lighting.js</code> · <code>climate.js</code> (không sửa mã nguồn chính)</div>
+    <div class="controls">
+      <label>Zoom: <input id="zoomRange" type="range" min="0.80" max="1.80" step="0.05" value="1.30" /> <span id="zoomVal">1.30x</span></label>
+      <select id="phaseSel">
+        <option value="day">Ban ngày</option>
+        <option value="dawn">Bình minh</option>
+        <option value="dusk">Hoàng hôn</option>
+        <option value="night">Ban đêm</option>
+      </select>
+      <button id="btnDebug" class="active">Lưới & Kiểm định</button>
+      <button id="btnOcclude" class="active">Kiểm tra Occludes</button>
+      <button id="btnDoor" class="active">Đo cửa nhà</button>
+      <button id="btnReset">Về vị trí mẫu</button>
+    </div>
+  </div>
+</div>
+
+<div class="readout" id="readout">Đang tải module thực tế...</div>
+<div class="legend">
+  <strong style="color:var(--gold);">Điều khiển:</strong> WASD / Mũi tên đi tự do · Click mặt đất để tìm đường (<code>route()</code> thật) · Cuộn chuột đổi zoom.<br />
+  <span style="color:#48eba0;">■ Xanh ngọc:</span> Tài sản V2 mới (CANDIDATE) ·
+  <span style="color:#f0665c;">■ Đỏ cam:</span> Tài sản repo cũ (khoảng cách chờ Sóng 1B) ·
+  <span style="color:#64dcff;">□ Xanh lam:</span> Khung đo chiều cao cửa nhà.
+</div>
+
+<script type="module">
+import { SIZE, SX, SY, SPAWN, project, unproject, tileAt, streamBank, bridge } from '../../ui/world/layout.js';
+import { move, route, walkable, distance } from '../../ui/world/movement.js';
+import { pool, shadow } from '../../ui/world/lighting.js';
+import { phases } from '../../ui/world/climate.js';
+
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+const readout = document.getElementById('readout');
+const params = new URLSearchParams(location.search);
+
+let zoom = Number(params.get('zoom')) || 1.30;
+let phase = params.get('phase') || 'day';
+let showDebug = params.get('debug') !== '0';
+let showOcclude = true;
+let showDoor = true;
+
+document.getElementById('zoomRange').value = zoom;
+document.getElementById('zoomVal').textContent = zoom.toFixed(2) + 'x';
+document.getElementById('phaseSel').value = phase;
+document.getElementById('btnDebug').classList.toggle('active', showDebug);
+
+// Tải ảnh tài sản (ưu tiên bản mới Vạn Tượng Các nếu có, fallback đối chứng repo cũ)
+function loadImg(url) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => resolve({ img, ok: true, url });
+    img.onerror = () => resolve({ img: null, ok: false, url });
+    img.src = url;
+  });
+}
+
+async function pickImg(urls) {
+  for (const [url, tier, label] of urls) {
+    const res = await loadImg(url);
+    if (res.ok) return { ...res, tier, label };
+  }
+  return { img: null, ok: false, tier: 'MISSING', label: 'Thiếu' };
+}
+
+const sprites = {
+  hero: await pickImg([
+    ['../02-characters/kiem-tu/processed/v2_03_kiem_tu_c_alpha.png', 'V2_NEW', 'Kiếm Tu C'],
+    ['../02-characters/kiem-tu/processed/v2_03_kiem_tu_b_alpha.png', 'V2_NEW', 'Kiếm Tu B'],
+    ['../02-characters/kiem-tu/processed/v2_03_kiem_tu_a_alpha.png', 'V2_NEW', 'Kiếm Tu A (CANDIDATE)'],
+  ]),
+  an: await pickImg([
+    ['../05-npc/processed/v2_01_nguoi_dan_c_alpha.png', 'V2_NEW', 'An Người dân C (CANDIDATE)'],
+  ]),
+  smith: await pickImg([
+    ['../05-npc/processed/v2_07_tho_ren_alpha.png', 'V2_NEW', 'Thợ rèn Đào (V2 mới)'],
+    ['../../assets/cinematic/smith.webp', 'LEGACY_GAP', 'Thợ rèn Đào (repo cũ)'],
+  ]),
+  home: await pickImg([
+    ['../06-architecture/thon-khoi-nguyen/processed/v2_04_nha_dan_alpha.png', 'V2_NEW', 'Nhà dân (V2 mới)'],
+    ['../../assets/world/home.webp', 'LEGACY_GAP', 'Nhà dân (repo cũ)'],
+  ]),
+  forge: await pickImg([
+    ['../06-architecture/thon-khoi-nguyen/processed/v2_06_lo_ren_alpha.png', 'V2_NEW', 'Lò rèn (V2 mới)'],
+    ['../../assets/world/forge.webp', 'LEGACY_GAP', 'Lò rèn (repo cũ)'],
+  ]),
+  tree: await pickImg([
+    ['../07-environment/thon-khoi-nguyen/processed/v2_05_cay_co_thu_alpha.png', 'V2_NEW', 'Cây cổ thụ (V2 mới)'],
+    ['../../assets/cinematic/spirit-tree.webp', 'LEGACY_GAP', 'Linh Thụ (repo cũ)'],
+  ]),
+  terrain: await pickImg([
+    ['../07-environment/thon-khoi-nguyen/originals/v2_03_dia_hinh_gameplay.jpg', 'V2_NEW', 'Địa hình gameplay mới'],
+  ]),
+};
+
+// Trạng thái nhân vật dùng tọa độ thế giới thật
+const hero = { pos: { x: 13.6, y: 11.7 }, facing: 1, path: [] };
+const staticEntities = [
+  { id: 'home', kind: 'building', wx: 12.2, wy: 8.4, canvasW: 248, doorRatio: 0.42, sprite: sprites.home },
+  { id: 'forge', kind: 'building', wx: 16.4, wy: 11.4, canvasW: 252, doorRatio: 0.44, sprite: sprites.forge },
+  { id: 'spirit-tree', kind: 'tree', wx: 13.8, wy: 13.1, canvasW: 270, sprite: sprites.tree },
+  { id: 'an', kind: 'npc', wx: 11.8, wy: 10.6, canvasH: 90, sprite: sprites.an },
+  { id: 'smith', kind: 'npc', wx: 15.6, wy: 12.4, canvasH: 92, sprite: sprites.smith },
+];
+
+const keys = new Set();
+window.addEventListener('keydown', e => keys.add(e.key.toLowerCase()));
+window.addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+
+function cameraTransform() {
+  const cam = project(hero.pos.x, hero.pos.y);
+  const dx = canvas.width / 2 - cam.x * zoom;
+  const dy = canvas.height * 0.52 - cam.y * zoom;
+  return { cam, dx, dy };
+}
+
+canvas.addEventListener('click', e => {
+  const rect = canvas.getBoundingClientRect();
+  const { dx, dy } = cameraTransform();
+  const wx = (e.clientX - rect.left - dx) / zoom;
+  const wy = (e.clientY - rect.top - dy) / zoom;
+  const world = unproject(wx, wy);
+  if (walkable(world)) hero.path = route(hero.pos, world);
+});
+
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  zoom = Math.max(0.80, Math.min(1.80, zoom - Math.sign(e.deltaY) * 0.05));
+  document.getElementById('zoomRange').value = zoom;
+  document.getElementById('zoomVal').textContent = zoom.toFixed(2) + 'x';
+}, { passive: false });
+
+document.getElementById('zoomRange').oninput = e => {
+  zoom = Number(e.target.value);
+  document.getElementById('zoomVal').textContent = zoom.toFixed(2) + 'x';
+};
+document.getElementById('phaseSel').onchange = e => { phase = e.target.value; };
+document.getElementById('btnDebug').onclick = e => { showDebug = !showDebug; e.target.classList.toggle('active', showDebug); };
+document.getElementById('btnOcclude').onclick = e => { showOcclude = !showOcclude; e.target.classList.toggle('active', showOcclude); };
+document.getElementById('btnDoor').onclick = e => { showDoor = !showDoor; e.target.classList.toggle('active', showDoor); };
+document.getElementById('btnReset').onclick = () => { hero.pos = { x: 13.6, y: 11.7 }; hero.path = []; zoom = 1.30; document.getElementById('zoomRange').value = 1.30; document.getElementById('zoomVal').textContent = '1.30x'; };
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+function drawGround(dx, dy) {
+  const light = phases[phase] || phases.day;
+  ctx.fillStyle = phase === 'night' ? '#16252c' : '#365642';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.save();
+  ctx.translate(dx, dy);
+  ctx.scale(zoom, zoom);
+
+  // Vùng đất 22x22 theo project() thật của layout.js
+  const c1 = project(1, 1), c2 = project(21, 1), c3 = project(21, 21), c4 = project(1, 21);
+  ctx.beginPath();
+  ctx.moveTo(c1.x, c1.y); ctx.lineTo(c2.x, c2.y); ctx.lineTo(c3.x, c3.y); ctx.lineTo(c4.x, c4.y);
+  ctx.closePath();
+  ctx.fillStyle = phase === 'night' ? '#2c4636' : (phase === 'dusk' ? '#7a945c' : '#6c9256');
+  ctx.fill();
+
+  // Đường đá cong làng
+  const roadPts = [[11.5,19.2],[11.5,16],[11.4,13.5],[11.2,10.6],[10.8,8.2],[12.8,8.5],[14.8,8.8],[15.6,11.4],[14.4,13.6],[11.5,13.5]];
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  roadPts.forEach(([x, y], i) => { const p = project(x, y); i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); });
+  ctx.strokeStyle = phase === 'night' ? '#586464' : '#a9ab9a';
+  ctx.lineWidth = 44; ctx.stroke();
+  ctx.strokeStyle = phase === 'night' ? '#6b7777' : '#babba8';
+  ctx.lineWidth = 32; ctx.stroke();
+
+  // Dòng suối từ streamBank thật của layout.js
+  ctx.beginPath();
+  streamBank.forEach(([wy, x0], i) => { const p = project(x0, wy); i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); });
+  [...streamBank].reverse().forEach(([wy, , x1]) => { const p = project(x1, wy); ctx.lineTo(p.x, p.y); });
+  ctx.closePath();
+  ctx.fillStyle = phase === 'night' ? '#2a5a64' : '#58a2a4';
+  ctx.fill();
+
+  // Cầu đá từ bridge thật của layout.js
+  const bp = [project(1.4, bridge.minY), project(4.1, bridge.minY), project(4.1, bridge.maxY), project(1.4, bridge.maxY)];
+  ctx.beginPath();
+  bp.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+  ctx.closePath();
+  ctx.fillStyle = '#aaa698'; ctx.fill();
+
+  if (showDebug) {
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    ctx.lineWidth = 1 / zoom;
+    for (let i = 1; i < SIZE; i++) {
+      const a = project(i, 1), b = project(i, SIZE - 1);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      const c = project(1, i), d = project(SIZE - 1, i);
+      ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+let last = performance.now();
+function tick(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+
+  // Di chuyển WASD / mũi tên theo trục màn hình bằng move() thật của movement.js
+  let sx = 0, sy = 0;
+  if (keys.has('a') || keys.has('arrowleft')) sx -= 1;
+  if (keys.has('d') || keys.has('arrowright')) sx += 1;
+  if (keys.has('w') || keys.has('arrowup')) sy -= 1;
+  if (keys.has('s') || keys.has('arrowdown')) sy += 1;
+  if (sx || sy) {
+    hero.path = [];
+    const vec = unproject(sx, sy);
+    const len = Math.hypot(vec.x, vec.y) || 1;
+    hero.pos = move(hero.pos, (vec.x / len) * 2.8 * dt, (vec.y / len) * 2.8 * dt);
+    if (sx) hero.facing = Math.sign(sx);
+  } else if (hero.path.length) {
+    const dest = hero.path[0];
+    const d = distance(hero.pos, dest);
+    if (d < 0.08) hero.path.shift();
+    else {
+      const step = Math.min(2.8 * dt, d) / d;
+      const next = move(hero.pos, (dest.x - hero.pos.x) * step, (dest.y - hero.pos.y) * step);
+      const face = project(next.x - hero.pos.x, next.y - hero.pos.y);
+      if (Math.abs(face.x) > 0.01) hero.facing = Math.sign(face.x);
+      hero.pos = next;
+    }
+  }
+
+  const { dx, dy } = cameraTransform();
+  drawGround(dx, dy);
+
+  const feet = project(hero.pos.x, hero.pos.y);
+  const light = phases[phase] || phases.day;
+  const renderList = [
+    ...staticEntities.map(e => ({ ...e, p: project(e.wx, e.wy) })),
+    { id: 'kiem-tu', kind: 'hero', wx: hero.pos.x, wy: hero.pos.y, canvasH: 96, sprite: sprites.hero, p: feet, facing: hero.facing },
+  ].sort((a, b) => a.p.y - b.p.y);
+
+  let occludedNames = [];
+
+  ctx.save();
+  ctx.translate(dx, dy);
+  ctx.scale(zoom, zoom);
+
+  for (const e of renderList) {
+    const sp = e.sprite;
+    if (!sp?.img) continue;
+    const w = e.canvasW ?? (e.canvasH * sp.img.naturalWidth / sp.img.naturalHeight);
+    const h = e.canvasH ?? (e.canvasW * sp.img.naturalHeight / sp.img.naturalWidth);
+
+    let occludes = false;
+    if (showOcclude && (e.kind === 'building' || e.kind === 'tree')) {
+      const dz = e.p.y - feet.y;
+      const factor = e.id === 'spirit-tree' ? 0.35 : 0.42;
+      occludes = dz > 0 && dz < h * 0.85 && Math.abs(e.p.x - feet.x) < w * factor;
+      if (occludes) occludedNames.push(e.id);
+    }
+
+    ctx.save();
+    ctx.translate(e.p.x, e.p.y);
+    // Bóng đổ thật từ ui/world/lighting.js!
+    if (e.kind === 'building' || e.kind === 'tree') {
+      pool(ctx, 6 * light.length, 3, w * 0.38, Math.min(22, w * 0.095), '#14222b', light.shadow);
+      shadow(ctx, w * 0.42, Math.min(20, w * 0.095), 0.50);
+    } else {
+      pool(ctx, 6 * light.length, 3, 28, 9, '#14222b', light.shadow);
+      shadow(ctx, 20, 6, 0.56);
+    }
+
+    if (occludes) ctx.globalAlpha = 0.52;
+    ctx.save();
+    if (e.facing < 0) ctx.scale(-1, 1);
+    ctx.drawImage(sp.img, -w / 2, -h, w, h);
+    ctx.restore();
+    ctx.globalAlpha = 1;
+
+    if (showDebug) {
+      const col = sp.tier === 'V2_NEW' ? '#48eba0' : '#f0665c';
+      ctx.strokeStyle = col; ctx.lineWidth = 1.6 / zoom;
+      ctx.strokeRect(-w / 2, -h, w, h);
+      // Điểm tiếp xúc chân
+      ctx.fillStyle = '#ff4d4f';
+      ctx.beginPath(); ctx.arc(0, 0, 4 / zoom, 0, Math.PI * 2); ctx.fill();
+      // Khung đo cửa nhà
+      if (showDoor && e.doorRatio) {
+        const dh = h * e.doorRatio;
+        ctx.strokeStyle = '#64dcff';
+        ctx.strokeRect(-16, -dh, 32, dh);
+      }
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+
+  readout.textContent =
+    `World (${hero.pos.x.toFixed(2)}, ${hero.pos.y.toFixed(2)}) | Tile: ${tileAt(hero.pos.x, hero.pos.y)} | ` +
+    `Zoom: ${zoom.toFixed(2)}x | Hero Screen H: ${Math.round(96 * zoom)}px | ` +
+    `Occludes: ${occludedNames.length ? occludedNames.join(', ') : 'Không'} | Phase: ${phase}`;
+
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

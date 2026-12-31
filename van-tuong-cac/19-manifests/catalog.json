@@ -1,11 +1,11 @@
 {
   "project": "Vạn Tượng Các 01 · Thiên Mệnh",
   "schema_version": "1.0.0",
-  "total_assets": 29,
-  "total_bytes": 30442967,
+  "total_assets": 32,
+  "total_bytes": 32117589,
   "status_counts": {
     "APPROVED": 0,
-    "CANDIDATE": 5,
+    "CANDIDATE": 8,
     "EXPERIMENTAL": 12,
     "INTEGRATED": 0,
     "REFERENCE": 12,
@@ -200,6 +200,175 @@
           ],
           "bytes": 2018673,
           "sha256_16": "51abc6a203a067c0"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-QA-SANDBOX-LIVE",
+      "name_vi": "Bãi Thử Tương Tác village-sandbox.html (Import trực tiếp ui/world/)",
+      "group": "20-quality-review",
+      "version": "1.0.0",
+      "purpose": "Ảnh chụp thực tế từ Chrome headless của trang thử nghiệm độc lập chạy trực tiếp ui/world/layout.js, movement.js, lighting.js, climate.js (không sửa mã nguồn chính).",
+      "reference_images": [
+        "VTC-CHR-KT-001A",
+        "VTC-NPC-AN-001C"
+      ],
+      "actual_model": "Google Chrome Headless + Thiên Mệnh ui/world/ ES Modules",
+      "production_prompt": "(Ảnh chụp runtime thực tế)",
+      "dimensions": "1366x768",
+      "camera_angle": "Live Canvas 2D Renderer (zoom 1.30)",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1366,
+        768
+      ],
+      "scale_spec": "Live interactive 1366x768",
+      "layers": [
+        "live canvas renderer"
+      ],
+      "status": "CANDIDATE",
+      "relations": [
+        "VTC-QA-METHOD-B-V2"
+      ],
+      "qa_result": "Chạy thành công không lỗi JS với module thật của Thiên Mệnh.",
+      "integration_readiness": "Sẵn sàng cho Codex & chủ dự án đi thử bằng WASD/chuột",
+      "original_path": "20-quality-review/village_sandbox_live_screenshot.png",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1366,
+          "height": 768,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 542086,
+          "sha256_16": "02eaa1765aac30d0"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-QA-METHOD-B-DBG",
+      "name_vi": "Phương pháp B v2.0 — Lớp Kiểm Định (Lưới 22×22, Cửa nhà, Occludes, Bóng)",
+      "group": "20-quality-review",
+      "version": "2.0.0",
+      "purpose": "Lớp kiểm định kỹ thuật trực quan hiển thị lưới 22x22, điểm tiếp xúc mặt đất (đỏ), vector hướng bóng (vàng), khung đo cửa nhà (lam) và trạng thái OCCLUDES.",
+      "reference_images": [
+        "VTC-QA-METHOD-B-V2"
+      ],
+      "actual_model": "scene_compositor.py v2.0 (Debug Overlay)",
+      "production_prompt": "(Lớp kiểm định kỹ thuật không AI)",
+      "dimensions": "1366x768",
+      "camera_angle": "2.5D Isometric Debug",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1366,
+        768
+      ],
+      "scale_spec": "1366x768 @ zoom 1.30",
+      "layers": [
+        "debug grid",
+        "contact points",
+        "doorway boxes",
+        "shadow vectors"
+      ],
+      "status": "CANDIDATE",
+      "relations": [
+        "VTC-QA-METHOD-B-V2"
+      ],
+      "qa_result": "Đã xác minh trực quan toàn bộ 5 tiêu chí kiểm tra của Codex.",
+      "integration_readiness": "Tài liệu nghiệm thu kỹ thuật",
+      "original_path": "20-quality-review/method_b_world_debug_overlay.png",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1366,
+          "height": 768,
+          "mode": "RGBA",
+          "has_alpha": true,
+          "has_real_alpha": false,
+          "useful_bbox": [
+            0,
+            0,
+            1366,
+            768
+          ],
+          "bytes": 577109,
+          "sha256_16": "08a1a6f71a8fd965"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-QA-METHOD-B-V2",
+      "name_vi": "Phương pháp B v2.0 — Chiếu 100% từ tọa độ thế giới layout.js (zoom 1.30)",
+      "group": "20-quality-review",
+      "version": "2.0.0",
+      "purpose": "Khắc phục kiểm định Codex: chiếu 100% thực thể từ tọa độ thế giới (wx,wy) qua SX=43, SY=23, camera thực scene.js, Y-sort, tự động hạ opacity khi occludes và nhất quán bóng đổ.",
+      "reference_images": [
+        "VTC-CHR-KT-001A",
+        "VTC-NPC-AN-001C",
+        "VTC-REF-V2-S01"
+      ],
+      "actual_model": "scene_compositor.py v2.0 (World-Space Projected)",
+      "production_prompt": "(Ghép thuần kỹ thuật chiếu từ hệ tọa độ thế giới ui/world/layout.js)",
+      "dimensions": "1366x768",
+      "camera_angle": "2.5D Isometric (SX=43, SY=23, zoom=1.30)",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1366,
+        768
+      ],
+      "scale_spec": "Hero 96u (125px), NPC 90u (117px), Buildings 248-270u",
+      "layers": [
+        "projected ground",
+        "cast shadows",
+        "y-sorted entities",
+        "occludes fade",
+        "V2 HUD"
+      ],
+      "status": "CANDIDATE",
+      "relations": [
+        "VTC-CHR-KT-001A",
+        "VTC-NPC-AN-001C",
+        "VTC-QA-METHOD-B-DBG"
+      ],
+      "qa_result": "Đạt kiểm định world-space projection, occludes hoạt động thực trên spirit-tree, cửa nhà legacy tỷ lệ 1.37 cần mở thoáng hơn ở Slot 04.",
+      "integration_readiness": "Chuẩn đối chiếu Phương pháp A vs B cho Codex",
+      "original_path": "20-quality-review/method_b_world_projected.png",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1366,
+          "height": 768,
+          "mode": "RGBA",
+          "has_alpha": true,
+          "has_real_alpha": false,
+          "useful_bbox": [
+            0,
+            0,
+            1366,
+            768
+          ],
+          "bytes": 555427,
+          "sha256_16": "c9299f97424251a9"
         },
         "processed": null
       }
