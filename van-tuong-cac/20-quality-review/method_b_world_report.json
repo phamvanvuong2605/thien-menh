@@ -76,7 +76,7 @@
     },
     {
       "id": "kiem-tu",
-      "label": "VTC Kiếm Tu A",
+      "label": "VTC Kiếm Tu C",
       "tier": "V2_NEW",
       "world_xy": [
         13.6,
@@ -84,11 +84,11 @@
       ],
       "tile": "ground",
       "canvas_wh": [
-        63.8,
+        50.8,
         96
       ],
       "screen_wh": [
-        83,
+        66,
         125
       ],
       "occludes_hero": false

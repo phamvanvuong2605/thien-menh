@@ -1,11 +1,11 @@
 window.VTC_CATALOG = {
   "project": "Vạn Tượng Các 01 · Thiên Mệnh",
   "schema_version": "1.0.0",
-  "total_assets": 32,
-  "total_bytes": 32118047,
+  "total_assets": 35,
+  "total_bytes": 37132980,
   "status_counts": {
     "APPROVED": 0,
-    "CANDIDATE": 8,
+    "CANDIDATE": 11,
     "EXPERIMENTAL": 12,
     "INTEGRATED": 0,
     "REFERENCE": 12,
@@ -76,6 +76,198 @@ window.VTC_CATALOG = {
           ],
           "bytes": 1086272,
           "sha256_16": "2a6f9eadcfb48cac"
+        }
+      }
+    },
+    {
+      "asset_id": "VTC-QA-KT-ABC",
+      "name_vi": "Bảng Đối Chiếu Kiếm Tu A / B / C + An Người Dân C (Nền Tối & Sáng + 125px)",
+      "group": "20-quality-review",
+      "version": "1.1.0",
+      "purpose": "Bàn giao trực quan số 1 (Mục V): đặt Kiếm Tu A, Kiếm Tu B, Kiếm Tu C và An C cạnh nhau trên cả nền tối HUD, nền sáng trung tính và kích thước gameplay 125px.",
+      "reference_images": [
+        "VTC-CHR-KT-001A",
+        "VTC-CHR-KT-001B",
+        "VTC-CHR-KT-001C",
+        "VTC-NPC-AN-001C"
+      ],
+      "actual_model": "Python PIL Verification Plate",
+      "production_prompt": "(Bảng đối chiếu trực quan không qua tái tạo AI)",
+      "dimensions": "1800x1180",
+      "camera_angle": "Đối chiếu song song",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1800,
+        1180
+      ],
+      "scale_spec": "520px / 420px / 125px",
+      "layers": [
+        "composite comparison"
+      ],
+      "status": "CANDIDATE",
+      "relations": [
+        "VTC-CHR-KT-001A",
+        "VTC-CHR-KT-001B",
+        "VTC-CHR-KT-001C"
+      ],
+      "qa_result": "Đạt kiểm định sạch alpha trên cả 4 nhân vật sau khi sửa bóng chân B và bỏ --remove-holes trên áo trắng.",
+      "integration_readiness": "Tài liệu nghiệm thu trực tiếp cho chủ dự án",
+      "original_path": "20-quality-review/kiem_tu_abc_comparison_plate.png",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1800,
+          "height": 1180,
+          "mode": "RGBA",
+          "has_alpha": true,
+          "has_real_alpha": false,
+          "useful_bbox": [
+            0,
+            0,
+            1800,
+            1180
+          ],
+          "bytes": 1521928,
+          "sha256_16": "4479a08afbef0ad7"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-CHR-KT-001C",
+      "name_vi": "Kiếm Tu C — Khí chất tĩnh tại & bản sắc Thiên Mệnh (Sóng 1B Slot 02)",
+      "group": "02-characters",
+      "version": "1.0.0",
+      "purpose": "Slot 02 Sóng 1B: giữ 100% danh tính và bộ đồ V2 nhưng thay đổi hoàn toàn ngôn ngữ hình thể — đứng thả lỏng tự chủ, kiếm tra vỏ gỗ-đồng cổ, không hào quang, đồng bộ tuyệt đối với An C.",
+      "reference_images": [
+        "VTC-CHR-KT-001A",
+        "VTC-NPC-AN-001C"
+      ],
+      "actual_model": "gemini-nano-banana-3",
+      "production_prompt": "Wave 1B Slot 02 — Kiếm Tu C (BO_PROMPT_SAN_XUAT_BANANA3_V2.json)",
+      "dimensions": "864x1152",
+      "camera_angle": "3/4 chính diện 2.5D",
+      "anchor": [
+        0.5266,
+        0.9653
+      ],
+      "useful_bbox": [
+        175,
+        54,
+        735,
+        1112
+      ],
+      "scale_spec": "6.5 đầu · 96u Canvas (~125px @ zoom 1.30)",
+      "layers": [
+        "body+robe+sheathed-sword (alpha PNG)"
+      ],
+      "status": "CANDIDATE",
+      "relations": [
+        "VTC-CHR-KT-001A",
+        "VTC-NPC-AN-001C",
+        "VTC-QA-KT-ABC"
+      ],
+      "qa_result": "Xuất sắc — bước tiến rõ rệt về thần thái tĩnh tại & chiều sâu Thiên Mệnh; sạch alpha 100% trên cả nền tối và sáng.",
+      "integration_readiness": "Ứng viên hàng đầu cho trạng thái đứng làng (chờ chủ dự án duyệt APPROVED)",
+      "original_path": "02-characters/kiem-tu/originals/v2_02_kiem_tu_c_orig.jpg",
+      "processed_path": "02-characters/kiem-tu/processed/v2_02_kiem_tu_c_alpha.png",
+      "file_meta": {
+        "original": {
+          "width": 864,
+          "height": 1152,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 552111,
+          "sha256_16": "d789f380afd6f823"
+        },
+        "processed": {
+          "width": 864,
+          "height": 1152,
+          "mode": "RGBA",
+          "has_alpha": true,
+          "has_real_alpha": true,
+          "useful_bbox": [
+            175,
+            54,
+            735,
+            1112
+          ],
+          "bytes": 1153242,
+          "sha256_16": "4975238c138c9393"
+        }
+      }
+    },
+    {
+      "asset_id": "VTC-CHR-KT-001B",
+      "name_vi": "Kiếm Tu B — Tinh luyện nét, hoa văn lụa & kiếm (Sóng 1B Slot 01)",
+      "group": "02-characters",
+      "version": "1.0.0",
+      "purpose": "Slot 01 Sóng 1B: nâng độ tinh xảo hoa văn mây chìm trên áo lụa, vân khắc lưỡi kiếm, loại bỏ bloom quanh lưỡi kiếm.",
+      "reference_images": [
+        "VTC-CHR-KT-001A",
+        "ref_kiem_tu_v2_idle.png",
+        "ref_kiem_tu_v2_sheet.png"
+      ],
+      "actual_model": "gemini-nano-banana-3",
+      "production_prompt": "Wave 1B Slot 01 — Kiếm Tu B (BO_PROMPT_SAN_XUAT_BANANA3_V2.json)",
+      "dimensions": "864x1152",
+      "camera_angle": "3/4 chính diện 2.5D",
+      "anchor": [
+        0.5035,
+        0.9583
+      ],
+      "useful_bbox": [
+        102,
+        98,
+        768,
+        1104
+      ],
+      "scale_spec": "6.5 đầu · 96u Canvas (~125px @ zoom 1.30)",
+      "layers": [
+        "body+robe+sword (alpha PNG)"
+      ],
+      "status": "CANDIDATE",
+      "relations": [
+        "VTC-CHR-KT-001A",
+        "VTC-CHR-KT-001C",
+        "VTC-QA-KT-ABC"
+      ],
+      "qa_result": "Đạt độ tinh xảo chất liệu & không bloom; ghi chú phản biện: dáng đứng còn gần A do dùng 3 ảnh cùng thế đứng. Đã sửa sạch bóng chân & lỗ áo trắng.",
+      "integration_readiness": "Chờ chủ dự án duyệt APPROVED",
+      "original_path": "02-characters/kiem-tu/originals/v2_01_kiem_tu_b_orig.jpg",
+      "processed_path": "02-characters/kiem-tu/processed/v2_01_kiem_tu_b_alpha.png",
+      "file_meta": {
+        "original": {
+          "width": 864,
+          "height": 1152,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 579239,
+          "sha256_16": "d6256508358a0fe6"
+        },
+        "processed": {
+          "width": 864,
+          "height": 1152,
+          "mode": "RGBA",
+          "has_alpha": true,
+          "has_real_alpha": true,
+          "useful_bbox": [
+            102,
+            98,
+            768,
+            1104
+          ],
+          "bytes": 1209926,
+          "sha256_16": "1d43adf9bb42e4ac"
         }
       }
     },
@@ -248,8 +440,8 @@ window.VTC_CATALOG = {
           "has_alpha": false,
           "has_real_alpha": false,
           "useful_bbox": null,
-          "bytes": 542086,
-          "sha256_16": "02eaa1765aac30d0"
+          "bytes": 542359,
+          "sha256_16": "31829830a5de32da"
         },
         "processed": null
       }
@@ -305,8 +497,8 @@ window.VTC_CATALOG = {
             1366,
             768
           ],
-          "bytes": 577567,
-          "sha256_16": "0709f6b600f52646"
+          "bytes": 576733,
+          "sha256_16": "34211b83eac9e287"
         },
         "processed": null
       }
@@ -367,8 +559,8 @@ window.VTC_CATALOG = {
             1366,
             768
           ],
-          "bytes": 555427,
-          "sha256_16": "c9299f97424251a9"
+          "bytes": 554475,
+          "sha256_16": "f14607ae09356aaf"
         },
         "processed": null
       }

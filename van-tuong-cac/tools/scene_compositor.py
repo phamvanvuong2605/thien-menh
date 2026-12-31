@@ -175,8 +175,8 @@ def run_compositor(repo_root: Path, zoom: float, cam_wx: float, cam_wy: float, w
         return None, None, None
 
     kt_p, kt_lbl, kt_tier = pick([
-        (vtc / "02-characters/kiem-tu/processed/v2_03_kiem_tu_c_alpha.png", "VTC Kiếm Tu C", "V2_NEW"),
-        (vtc / "02-characters/kiem-tu/processed/v2_03_kiem_tu_b_alpha.png", "VTC Kiếm Tu B", "V2_NEW"),
+        (vtc / "02-characters/kiem-tu/processed/v2_02_kiem_tu_c_alpha.png", "VTC Kiếm Tu C", "V2_NEW"),
+        (vtc / "02-characters/kiem-tu/processed/v2_01_kiem_tu_b_alpha.png", "VTC Kiếm Tu B", "V2_NEW"),
         (vtc / "02-characters/kiem-tu/processed/v2_03_kiem_tu_a_alpha.png", "VTC Kiếm Tu A", "V2_NEW"),
     ])
     an_p, an_lbl, an_tier = pick([
