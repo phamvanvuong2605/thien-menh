@@ -1,0 +1,6 @@
+{
+  "name": "sinh-truong-thanh-truc-lam",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

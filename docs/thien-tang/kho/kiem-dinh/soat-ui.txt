@@ -1,0 +1,4 @@
+Đã quét 539 chuỗi tiếng Việt. Đánh dấu 2 lần.
+  R1 nói tương lai về người chơi: 2
+- [R1 nói tương lai về người chơi] realms.js:37 :: >'+(p.eligible?'Căn cơ đã đủ.':'Người giữ đèn sẽ hướng dẫn khi đủ căn cơ.')+'</p>'+     (actions?button('Gặp Người giữ đèn','realm-visit','class=
+- [R1 nói tương lai về người chơi] views.js:62 :: ')+'<p><strong>Người giữ đèn</strong>“Mỗi việc ngươi hoàn thành ngoài đời sẽ thắp thêm ánh sáng cho thôn.”</p></div><form data-form=

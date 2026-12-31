@@ -1,0 +1,22 @@
+/tmp/sl/km/lab:
+kien-menh
+kien-menh-ii
+
+/tmp/sl/tc3/lab:
+the-co
+the-co-ii
+the-co-iii
+Đã quét 1322 chuỗi tiếng Việt. Đánh dấu 9 lần.
+  R1 nói tương lai về người chơi: 6
+  R2 kể công nhân quả: 3
+- [R1 nói tương lai về người chơi] kien-menh-ii/engine/dan.js:53 :: Đợi người khác thì việc của bạn là hẹn một ngày sẽ hỏi lại.
+- [R1 nói tương lai về người chơi] kien-menh/app.js:44 :: }     ${soiKq?`<p class="mo">Lần soi vừa rồi chỉ vào tầng <b style="color:var(--vang)">${h(TANG[soiKq].ten.toLowerCase())}</b>. Các con đường dưới đây sẽ được m
+- [R1 nói tương lai về người chơi] kien-menh/app.js:51 :: }><summary>Nói thêm, nếu muốn</summary><div class="doc">       <label class="o">Ngày ấy tới, người ngoài nhìn vào sẽ thấy gì?<input type="text" name="canh" maxl
+- [R2 kể công nhân quả] kien-menh/app.js:51 :: }><summary>Nói thêm, nếu muốn</summary><div class="doc">       <label class="o">Ngày ấy tới, người ngoài nhìn vào sẽ thấy gì?<input type="text" name="canh" maxl
+- [R1 nói tương lai về người chơi] kien-menh/app.js:92 :: >Mọi ngọn đèn trên đường này đã sáng</p><h2>Vậy bạn đã tới chưa?</h2><p>${s.chi.canh?`Bạn từng viết, ngày ấy người ngoài sẽ thấy: 
+- [R2 kể công nhân quả] kien-menh/engine/cau-ai.js:32 :: )}","vai":"nen nếu đủ là được, mui nếu càng vượt trội càng hơn","vi":"thiếu nó thì sao","do":"cách rẻ nhất, dưới một tuần, để biết đang có tới đâu","dat":"dấu h
+- [R1 nói tương lai về người chơi] kien-menh/engine/khung.js:43 :: Gửi một việc vừa làm cho người giỏi hơn, hỏi họ sẽ làm khác ở đâu
+- [R2 kể công nhân quả] kien-menh/engine/khung.js:58 :: Nhờ một người đã qua cửa xem bài làm hoặc hồ sơ của bạn, hỏi: chỗ nào khiến anh chị nhớ tới tôi?
+- [R1 nói tương lai về người chơi] kien-menh/engine/khung.js:96 :: Gặp người sẽ nói "được" hay "chưa" trước khi luyện, rồi đi ngược về việc hôm nay.
+
+[killed]
