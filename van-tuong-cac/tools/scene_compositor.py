@@ -203,10 +203,22 @@ def run_compositor(repo_root: Path, zoom: float, cam_wx: float, cam_wy: float, w
     ])
 
     # TOÀN BỘ THỰC THỂ ĐẶT BẰNG TỌA ĐỘ THẾ GIỚI (wx, wy) KHỚP ui/world/layout.js!
-    # Chú ý: đặt một bản thể kiểm tra che khuất (Kiếm Tu đứng hơi chếch sau hoặc gần Linh Thụ / Nhà dân để kiểm định occludes & tỷ lệ cửa!)
+    # door_clear_bbox_px: tọa độ [x0, y0, x1, y1] đo trực tiếp bằng thước pixel trên ảnh gốc đã trim (thông thủy thực tế).
     scene_defs = [
-        {"id": "home", "kind": "building", "art": "home", "wx": 12.2, "wy": 8.4, "canvas_w": 248, "door_ratio_h": 0.42, "path": home_p, "label": home_lbl, "tier": home_tier},
-        {"id": "forge", "kind": "building", "art": "forge", "wx": 16.4, "wy": 11.4, "canvas_w": 252, "door_ratio_h": 0.44, "path": forge_p, "label": forge_lbl, "tier": forge_tier},
+        {
+            "id": "home", "kind": "building", "art": "home", "wx": 12.2, "wy": 8.4, "canvas_w": 248,
+            "door_clear_bbox_px": [160, 132, 198, 212] if home_tier == "LEGACY_GAP" else None,
+            "door_type": "enterable_doorway",
+            "stylized_exception_note": None,
+            "path": home_p, "label": home_lbl, "tier": home_tier,
+        },
+        {
+            "id": "forge", "kind": "building", "art": "forge", "wx": 16.4, "wy": 11.4, "canvas_w": 252,
+            "door_clear_bbox_px": [80, 142, 224, 266] if forge_tier == "LEGACY_GAP" else None,
+            "door_type": "open_pavilion_clearance",
+            "stylized_exception_note": None,
+            "path": forge_p, "label": forge_lbl, "tier": forge_tier,
+        },
         {"id": "spirit-tree", "kind": "tree", "art": "spirit-tree", "wx": 13.8, "wy": 13.1, "canvas_w": 270, "path": tree_p, "label": tree_lbl, "tier": tree_tier},
         {"id": "an", "kind": "npc", "art": "an", "wx": 11.8, "wy": 10.6, "canvas_h": 90, "path": an_p, "label": an_lbl, "tier": an_tier},
         {"id": "kiem-tu", "kind": "hero", "art": "kiem-tu", "wx": 13.6, "wy": 11.7, "canvas_h": 96, "path": kt_p, "label": kt_lbl, "tier": kt_tier},
@@ -224,6 +236,7 @@ def run_compositor(repo_root: Path, zoom: float, cam_wx: float, cam_wy: float, w
         else:
             continue
 
+        orig_trimmed_wh = im.size
         px, py = project_world(sd["wx"], sd["wy"])
         sx, sy = world_to_screen(sd["wx"], sd["wy"], cam_p, zoom, width, height)
 
@@ -241,6 +254,7 @@ def run_compositor(repo_root: Path, zoom: float, cam_wx: float, cam_wy: float, w
         entry = {
             **sd,
             "img": resized,
+            "orig_trimmed_wh": orig_trimmed_wh,
             "world_p": (px, py),
             "screen_xy": (sx, sy),
             "canvas_wh": (round(cw, 1), round(ch, 1)),
@@ -275,24 +289,40 @@ def run_compositor(repo_root: Path, zoom: float, cam_wx: float, cam_wy: float, w
                     "occludes_hero": occludes,
                 })
 
-    # Kiểm tra tỷ lệ nhân vật so với cửa nhà (Doorway height check)
+    # Kiểm tra chiều cao thông thủy thực tế của cửa trên ảnh so với chiều cao nhân vật (Chuẩn Codex: door / hero = 1.10..1.30)
     doorway_checks = []
     if hero_item:
         hero_h_canvas = hero_item["canvas_wh"][1]
         for e in items:
-            if e["kind"] == "building" and "door_ratio_h" in e:
-                est_door_h = e["canvas_wh"][1] * e["door_ratio_h"]
-                ratio = round(hero_h_canvas / max(1.0, est_door_h), 2)
-                # Chuẩn game 2.5D stylized: chiều cao nhân vật ≈ 0.85..1.35 lần chiều cao cửa vẽ isometric
-                status = "OK" if 0.80 <= ratio <= 1.40 else "NEEDS_SCALE_TUNING"
-                doorway_checks.append({
+            if e["kind"] == "building" and e.get("door_clear_bbox_px"):
+                x0, y0, x1, y1 = e["door_clear_bbox_px"]
+                tw, th = e["orig_trimmed_wh"]
+                door_px_h = y1 - y0
+                actual_door_canvas_h = e["canvas_wh"][1] * (door_px_h / th)
+                door_to_hero = round(actual_door_canvas_h / max(1.0, hero_h_canvas), 2)
+                if 1.10 <= door_to_hero <= 1.30:
+                    status = "PASS"
+                elif e.get("stylized_exception_note"):
+                    status = "STYLIZED_EXCEPTION"
+                elif door_to_hero < 1.10:
+                    status = "FAIL_DOOR_TOO_LOW"
+                else:
+                    status = "WARN_DOOR_OVERSIZED"
+                e["door_check"] = {
                     "building": e["id"],
-                    "building_canvas_wh": e["canvas_wh"],
-                    "estimated_door_canvas_h": round(est_door_h, 1),
+                    "door_type": e.get("door_type"),
+                    "measured_door_bbox_px": e["door_clear_bbox_px"],
+                    "orig_trimmed_wh": list(e["orig_trimmed_wh"]),
+                    "building_canvas_wh": list(e["canvas_wh"]),
+                    "actual_door_clear_canvas_h": round(actual_door_canvas_h, 1),
                     "hero_canvas_h": hero_h_canvas,
-                    "hero_to_door_ratio": ratio,
+                    "door_to_hero_ratio": door_to_hero,
+                    "target_range": "1.10–1.30 (cửa cao hơn nhân vật 10%–30%)",
+                    "recommended_min_building_canvas_w_for_1_15x": round(e["canvas_wh"][0] * (1.15 / max(0.01, door_to_hero)), 1),
+                    "stylized_exception_note": e.get("stylized_exception_note"),
                     "status": status,
-                })
+                }
+                doorway_checks.append(e["door_check"])
 
     # Vẽ bóng đổ + thực thể theo đúng chiều sâu
     for e in items:
@@ -323,7 +353,7 @@ def run_compositor(repo_root: Path, zoom: float, cam_wx: float, cam_wy: float, w
     out_clean = out_dir / "method_b_world_projected.png"
     canvas.save(out_clean, "PNG")
 
-    # Tạo bản Debug Overlay kiểm tra: lưới 22x22, điểm tiếp xúc chân, chiều cao cửa, vùng occludes & vector hướng bóng
+    # Tạo bản Debug Overlay kiểm tra: lưới 22x22, điểm tiếp xúc chân, thông thủy cửa thực tế, vùng occludes & vector hướng bóng
     dbg = canvas.copy()
     dd = ImageDraw.Draw(dbg, "RGBA")
 
@@ -340,17 +370,20 @@ def run_compositor(repo_root: Path, zoom: float, cam_wx: float, cam_wy: float, w
         sx, sy = e["screen_xy"]
         rw, rh = e["screen_wh"]
         col = (72, 235, 160, 230) if e["tier"] == "V2_NEW" else ((255, 196, 86, 230) if e["tier"] == "V2_PDF_CLIP" else (240, 102, 92, 230))
-        # Khung bao thực thể
         dd.rectangle([sx - rw / 2, sy - rh, sx + rw / 2, sy], outline=col, width=2)
-        # Điểm neo chân tiếp xúc mặt đất (Ground Contact Crosshair)
         dd.ellipse([sx - 5, sy - 5, sx + 5, sy + 5], fill=(255, 64, 64, 255), outline=(0, 0, 0, 255))
-        # Vector hướng bóng nhất quán (xuống-phải +26, +12)
         dd.line([(sx, sy), (sx + 26, sy + 12)], fill=(255, 224, 102, 220), width=2)
-        # Vẽ vạch chiều cao cửa nhà nếu là công trình
-        if e["kind"] == "building" and "door_ratio_h" in e:
-            dh = rh * e["door_ratio_h"]
-            dd.rectangle([sx - 18, sy - dh, sx + 18, sy], outline=(100, 220, 255, 230), width=2)
-        # Nhãn tọa độ thế giới
+        # Vẽ chính xác khung thông thủy thực tế đo trên ảnh
+        if e.get("door_clear_bbox_px"):
+            x0, y0, x1, y1 = e["door_clear_bbox_px"]
+            tw, th = e["orig_trimmed_wh"]
+            left_e, top_e = sx - rw / 2, sy - rh
+            dx0, dy0 = left_e + x0 * rw / tw, top_e + y0 * rh / th
+            dx1, dy1 = left_e + x1 * rw / tw, top_e + y1 * rh / th
+            dc = e.get("door_check", {})
+            dcol = (72, 235, 160, 240) if dc.get("status") == "PASS" else (255, 90, 90, 240)
+            dd.rectangle([dx0, dy0, dx1, dy1], outline=dcol, width=2)
+            dd.text((dx0 + 2, dy0 - 13), f"door/hero={dc.get('door_to_hero_ratio')}x {dc.get('status')}", fill=dcol)
         tag = f"{e['id']} ({e['wx']},{e['wy']}) {rw}x{rh}px [{e['tier']}]"
         if e["occludes_hero"]:
             tag += " OCCLUDES!"

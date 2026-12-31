@@ -2,7 +2,7 @@
   "project": "Vạn Tượng Các 01 · Thiên Mệnh",
   "schema_version": "1.0.0",
   "total_assets": 32,
-  "total_bytes": 32117589,
+  "total_bytes": 32118047,
   "status_counts": {
     "APPROVED": 0,
     "CANDIDATE": 8,
@@ -305,8 +305,8 @@
             1366,
             768
           ],
-          "bytes": 577109,
-          "sha256_16": "08a1a6f71a8fd965"
+          "bytes": 577567,
+          "sha256_16": "0709f6b600f52646"
         },
         "processed": null
       }
