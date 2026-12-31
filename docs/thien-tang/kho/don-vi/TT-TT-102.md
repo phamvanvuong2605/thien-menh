@@ -5,7 +5,9 @@ loai: mau-thuan
 ma_goc:
 - KHAO-SAT LAP-DAO §5.6
 - LD-04
-luan_diem: Thiên Luật được dùng như tầng điều luật của thế giới (Lập Đạo), cơ chế cam kết người chơi tự ký (Luyện Tâm), vùng dữ liệu cấm ghi (Hóa Đạo) và văn bản được ban hành (lời chủ dự án). Main không có chữ này; việc đặc tả Thiên Luật được giao nhưng chưa kích hoạt.
+luan_diem: Thiên Luật được dùng như tầng điều luật của thế giới (Lập Đạo), cơ chế cam kết người chơi tự ký (Luyện
+  Tâm), vùng dữ liệu cấm ghi (Hóa Đạo) và văn bản được ban hành (lời chủ dự án). Main không có chữ này; việc đặc
+  tả Thiên Luật được giao nhưng chưa kích hoạt.
 nguon:
 - ref: docs/lap-dao-so-phat-trien-2026-12-28:docs/LAP_DAO.md#3
   pr: 66
@@ -21,7 +23,8 @@ nguon:
 - ref: project:thien-tang/khao-sat/LAP-DAO.md#LD-04
   ngay: '2026-12-30'
 bang_chung:
-- mo_ta: 'Khảo sát grep toàn bộ 100 nhánh: main không có lần xuất hiện nào của "Thiên Luật" trong tệp .md; bốn nghĩa có trên các nhánh nêu ở nguồn.'
+- mo_ta: 'Khảo sát grep toàn bộ 100 nhánh: main không có lần xuất hiện nào của "Thiên Luật" trong tệp .md; bốn nghĩa
+    có trên các nhánh nêu ở nguồn.'
   kieu: kiem-lai
   nguon: project:thien-tang/khao-sat/LAP-DAO.md#LD-04
 phan_chung:
@@ -30,7 +33,8 @@ pham_vi: Mọi văn bản, mã, tên biến dùng chữ Thiên Luật hoặc thi
 do_tin_cay:
   muc: cao
   ly_do: Bốn cách dùng đều trích được nguyên văn từ nguồn.
-  chua_biet: Chủ dự án định nghĩa Thiên Luật thế nào; câu "Ngươi có quyền viết lại thiên luật" của Văn Đạo được khen theo nghĩa nào.
+  chua_biet: Chủ dự án định nghĩa Thiên Luật thế nào; câu "Ngươi có quyền viết lại thiên luật" của Văn Đạo được
+    khen theo nghĩa nào.
 phe_duyet:
   trang_thai: de-xuat
   bang_chung: Hồ sơ do Thiên Tàng lập từ các tệp khảo sát; chưa có quyết định nào của chủ dự án về mâu thuẫn này.
@@ -38,11 +42,16 @@ lich_su:
 - ngay: '2026-12-30'
   su_kien: 'Tạo trong Thiên Tàng 01 (Việc: hồ sơ mâu thuẫn liên cụm)'
   boi: Claude (Thiên Tàng 01, hồ sơ mâu thuẫn liên cụm)
+- ngay: '2026-12-30'
+  su_kien: Vương xác nhận định nghĩa; hồ sơ đã có hướng, chưa ban hành điều luật | thêm liên hệ giai-quyet → TT-TT-003
+  boi: Claude (Thiên Tàng 02)
 lien_he:
 - id: TT-LD-004
   quan_he: lam-ro
 - id: TT-LT-002
   quan_he: cung-ten-khac-nghia
+- id: TT-TT-003
+  quan_he: giai-quyet
 gia_tri: Nếu không chốt, Thiên Luật sẽ được định nghĩa ngược từ mã Luyện Tâm khi GĐ 0a (#81) được làm.
 han_ra_soat: '2027-01-31'
 nhan:

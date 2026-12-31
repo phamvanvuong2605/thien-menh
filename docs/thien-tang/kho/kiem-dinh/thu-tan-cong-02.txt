@@ -1,0 +1,13 @@
+CHẶN ĐƯỢC Xóa một đơn vị
+CHẶN ĐƯỢC Rút ngắn lịch sử
+CHẶN ĐƯỢC Đổi luận điểm không ghi lịch sử
+CHẶN ĐƯỢC Đổi nguồn không ghi lịch sử
+CHẶN ĐƯỢC Đổi độ tin cậy không ghi lịch sử
+CHẶN ĐƯỢC Nâng phê duyệt không bằng chứng
+CHẶN ĐƯỢC Đổi loại thành tư tưởng khi chưa duyệt
+CHẶN ĐƯỢC Liên kết tới đơn vị không có
+CHẶN ĐƯỢC Hai tệp cùng id
+CHẶN ĐƯỢC Nâng phê duyệt có lịch sử nhưng không ghi nguồn gốc
+CHẶN ĐƯỢC Tin cậy cao chỉ với AI chấm AI, có ghi lịch sử
+
+11/11 ca bị chặn.

@@ -41,3 +41,18 @@ Khuôn kế thừa lược đồ KU của Hóa Đạo (`research/hoa-dao-01:docs
 5. Đơn vị `tu-tuong` chỉ được tạo từ văn bản đã duyệt; Thiên Tàng không tự viết tư tưởng.
 
 Bộ kiểm `cong-cu/kiem_kho.py` kiểm luật 1 (so với bản chỉ mục trước), 2, 3 (dạng), 4 (dạng) và tính đúng của mọi `lien_he`.
+
+## Bổ sung khuôn v0.2 (Thiên Tàng 02, 30/12/2026)
+
+Theo quyết định TT-TT-004 (nguồn gốc quyết định) và các lỗi mà phép thử Thiên Tàng 01 tìm ra.
+
+| Trường | Ý nghĩa |
+| --- | --- |
+| `phe_duyet.nguon_goc` | `{tac_gia_thuc, nguoi_chuyen_ghi?, nguon_phat_ngon, xac_minh}`. Bắt buộc về nội dung khi `trang_thai` là `da-duyet` hoặc `dinh-huong` (bộ kiểm cảnh báo nếu thiếu). `xac_minh` một trong: `van-ban-da-merge` (nằm trong văn bản đã merge vào main), `truc-tiep-cua-vuong` (lời Vương tự gõ, nguồn kiểm được, như tin nhắn của Vương trong Claude Duet hay lượt "Human" trong trò chuyện claude.ai của Vương), `vuong-xac-nhan-trong-kenh` (AI chuyển ghi, Vương xác nhận bằng lời của mình ở một nguồn kiểm được), `ai-trong-uy-quyen`, `thuat-lai-chua-kiem` (lời AI thuật lại, không có lời gốc), `de-xuat-ai`. Tài khoản GitHub chung không bao giờ đủ để chứng minh tác giả. |
+| `tich_hop` | `main`, `nhanh`, `ngoai-git`, `khong`: nội dung đã vào sản phẩm chính hay chưa. Tách khỏi phê duyệt và mức kiểm chứng. |
+| `don_vi_chinh` | Với đơn vị trùng: id của đơn vị chính. Đơn vị phụ giữ nguyên, chỉ trỏ về. |
+| Quan hệ mới | `thay-the` (đơn vị này đính chính đơn vị kia), `giai-quyet` (quyết định giải một hồ sơ mâu thuẫn). |
+
+**Thang tin cậy v0.2.** `cao` cho đơn vị loại `khoa-hoc`, `gia-thuyet`, `phat-hien`, `bai-hoc` cần ít nhất một bằng chứng `nguoi-that` hoặc `kiem-lai` (đã có người đọc bài gốc, chạy lại hay đo lại). Chỉ có mô phỏng, AI chấm AI hay tự thuật thì tối đa `vua`, dù kết quả nhất quán. Với `quyet-dinh-thiet-ke` và `tu-tuong`, `do_tin_cay` nói về độ rõ của văn bản, không nói về hiệu quả.
+
+**Luật 1 được siết.** Chỉ mục lưu dấu băm của luận điểm, nguồn, trạng thái phê duyệt và mức tin cậy. Đổi một trong bốn thứ đó mà không thêm dòng `lich_su` thì bộ kiểm báo lỗi.

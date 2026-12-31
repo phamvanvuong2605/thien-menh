@@ -6,7 +6,8 @@ ma_goc:
 - KHAO-SAT LAP-DAO LD-13
 - KHAO-SAT LUYEN-TAM §3
 - KHAO-SAT SINH-MENH §5.6
-luan_diem: Mọi PR, issue và bình luận, kể cả lời các tác nhân AI, đều đăng từ tài khoản chủ dự án. Vì vậy nhiều câu 'Vương đã duyệt' chỉ là lời tác nhân thuật lại, không có lời gốc kèm, và không thể kiểm bằng siêu dữ liệu.
+luan_diem: Mọi PR, issue và bình luận, kể cả lời các tác nhân AI, đều đăng từ tài khoản chủ dự án. Vì vậy nhiều
+  câu 'Vương đã duyệt' chỉ là lời tác nhân thuật lại, không có lời gốc kèm, và không thể kiểm bằng siêu dữ liệu.
 nguon:
 - ref: 'issue #60'
 - ref: 'PR #61'
@@ -18,14 +19,17 @@ nguon:
 - ref: project:thien-tang/khao-sat/LAP-DAO.md#LD-13
   ngay: '2026-12-30'
 bang_chung:
-- mo_ta: 'Khảo sát kiểm qua API: #60, #61–#65, #81 đều đăng bởi cùng một tài khoản (trừ một bình luận bot Codex ở #60).'
+- mo_ta: 'Khảo sát kiểm qua API: #60, #61–#65, #81 đều đăng bởi cùng một tài khoản (trừ một bình luận bot Codex
+    ở #60).'
   kieu: kiem-lai
   nguon: project:thien-tang/khao-sat/LAP-DAO.md#LD-13
-- mo_ta: 'Hồ sơ 26/12 tự cảnh báo: ''Không đánh dấu người dùng đã duyệt dựa trên bình luận cùng tài khoản mà không xác định được nguồn phát biểu''.'
+- mo_ta: 'Hồ sơ 26/12 tự cảnh báo: ''Không đánh dấu người dùng đã duyệt dựa trên bình luận cùng tài khoản mà không
+    xác định được nguồn phát biểu''.'
   kieu: tu-thuat
   nguon: project:thien-tang/khao-sat/LAP-DAO.md#LD-13
 phan_chung:
-- Các bình luận tự xưng 'Quyết định của Vương' có cấu trúc riêng và thường tự ghi phạm vi; khảo sát chấp nhận chúng ở mức 'tự nêu là quyết định'.
+- Các bình luận tự xưng 'Quyết định của Vương' có cấu trúc riêng và thường tự ghi phạm vi; khảo sát chấp nhận chúng
+  ở mức 'tự nêu là quyết định'.
 pham_vi: Mọi trường phe_duyet của kho; mọi câu 'đã duyệt', 'nghiệm thu' trong tài liệu.
 do_tin_cay:
   muc: cao
@@ -38,6 +42,9 @@ lich_su:
 - ngay: '2026-12-30'
   su_kien: 'Tạo trong Thiên Tàng 01 (Việc: hồ sơ mâu thuẫn liên cụm)'
   boi: Claude (Thiên Tàng 01, hồ sơ mâu thuẫn liên cụm)
+- ngay: '2026-12-30'
+  su_kien: Vương xác nhận chuẩn nguồn gốc; khuôn v0.2 thêm phe_duyet.nguon_goc | thêm liên hệ giai-quyet → TT-TT-004
+  boi: Claude (Thiên Tàng 02)
 lien_he:
 - id: TT-LD-013
   quan_he: lam-ro
@@ -49,7 +56,10 @@ lien_he:
   quan_he: lam-ro
 - id: TT-TT-001
   quan_he: lam-ro
-gia_tri: Nếu kho nhận lời thuật lại như phê duyệt thì luật 3 của kho vô hiệu; đây là điểm yếu nền của mọi trạng thái phê duyệt.
+- id: TT-TT-004
+  quan_he: giai-quyet
+gia_tri: Nếu kho nhận lời thuật lại như phê duyệt thì luật 3 của kho vô hiệu; đây là điểm yếu nền của mọi trạng
+  thái phê duyệt.
 han_ra_soat: '2027-01-31'
 nhan:
 - nguồn gốc phát ngôn

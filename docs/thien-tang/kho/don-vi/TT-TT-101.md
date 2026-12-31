@@ -6,7 +6,9 @@ ma_goc:
 - KHAO-SAT KIEN-MENH §5.6
 - TC-04
 - GAME_VISION §7
-luan_diem: Văn bản đã nghiệm thu cấm game đọc, đánh giá hoặc suy diễn nội dung nhật ký. Một bản §7 mới trên nhánh cho Thiên Cơ hình thành nhận định về khát vọng, còn Kiến Mệnh II quét mọi ô chữ và gửi lời kể cho AI. Không văn bản đã merge nào hòa giải ba cách hiểu này.
+luan_diem: Văn bản đã nghiệm thu cấm game đọc, đánh giá hoặc suy diễn nội dung nhật ký. Một bản §7 mới trên nhánh
+  cho Thiên Cơ hình thành nhận định về khát vọng, còn Kiến Mệnh II quét mọi ô chữ và gửi lời kể cho AI. Không văn
+  bản đã merge nào hòa giải ba cách hiểu này.
 nguon:
 - ref: main:GAME_VISION.md#7
   commit: 8b89d65
@@ -20,15 +22,18 @@ nguon:
 - ref: project:thien-tang/khao-sat/KIEN-MENH.md#5
   ngay: '2026-12-30'
 bang_chung:
-- mo_ta: Khảo sát kiểm thấy TN1/TN2 giữ đúng chữ của main (adapter không chép diary, có kiểm thử); Kiến Mệnh II không đọc state.diary nhưng sổ của nó là nhật ký chức năng và lớp rủi ro đánh giá nội dung sổ.
+- mo_ta: Khảo sát kiểm thấy TN1/TN2 giữ đúng chữ của main (adapter không chép diary, có kiểm thử); Kiến Mệnh II
+    không đọc state.diary nhưng sổ của nó là nhật ký chức năng và lớp rủi ro đánh giá nội dung sổ.
   kieu: kiem-lai
   nguon: project:thien-tang/khao-sat/KIEN-MENH.md#TC-04
 - mo_ta: Câu "chủ dự án duyệt" của §7 mới chỉ nằm trên nhánh chưa merge, do tác nhân viết.
   kieu: kiem-lai
   nguon: project:thien-tang/khao-sat/KIEN-MENH.md#3
 phan_chung:
-- Có thể hòa giải nếu tách bốn loại dữ liệu chữ (nhật ký trò chơi, chữ viết cho Thiên Cơ, quét an toàn trên máy, gửi AI ngoài); chưa ai đề xuất câu chữ thay §7 được duyệt.
-pham_vi: Mọi tính năng Thiên Cơ, Kiến Mệnh, Hồi Âm, Văn Đạo có xử lý chữ người chơi viết. Không áp dụng cho dữ liệu cơ học (giờ, số việc) — phần đó có ranh giới riêng ở LAP_DAO §1.
+- Có thể hòa giải nếu tách bốn loại dữ liệu chữ (nhật ký trò chơi, chữ viết cho Thiên Cơ, quét an toàn trên máy,
+  gửi AI ngoài); chưa ai đề xuất câu chữ thay §7 được duyệt.
+pham_vi: Mọi tính năng Thiên Cơ, Kiến Mệnh, Hồi Âm, Văn Đạo có xử lý chữ người chơi viết. Không áp dụng cho dữ liệu
+  cơ học (giờ, số việc) — phần đó có ranh giới riêng ở LAP_DAO §1.
 do_tin_cay:
   muc: cao
   ly_do: Ba câu chữ mâu thuẫn đều có trong văn bản, khảo sát đã đọc trực tiếp.
@@ -40,6 +45,9 @@ lich_su:
 - ngay: '2026-12-30'
   su_kien: 'Tạo trong Thiên Tàng 01 (Việc: hồ sơ mâu thuẫn liên cụm)'
   boi: Claude (Thiên Tàng 01, hồ sơ mâu thuẫn liên cụm)
+- ngay: '2026-12-30'
+  su_kien: Vương xác nhận hướng giải; hồ sơ đã có hướng, chưa thực thi | thêm liên hệ giai-quyet → TT-TT-002
+  boi: Claude (Thiên Tàng 02)
 lien_he:
 - id: TT-LD-003
   quan_he: mau-thuan
@@ -53,7 +61,10 @@ lien_he:
   quan_he: mau-thuan
 - id: TT-TT-001
   quan_he: lam-ro
-gia_tri: 'Kết quả dương duy nhất của cụm Thiên Cơ (KM-01: giá trị nằm ở cuốn sổ) phụ thuộc trực tiếp vào cách giải ranh giới này.'
+- id: TT-TT-002
+  quan_he: giai-quyet
+gia_tri: 'Kết quả dương duy nhất của cụm Thiên Cơ (KM-01: giá trị nằm ở cuốn sổ) phụ thuộc trực tiếp vào cách giải
+  ranh giới này.'
 han_ra_soat: '2027-01-31'
 nhan:
 - nhật ký

@@ -1,7 +1,7 @@
 {
- "phien_ban_khuon": "TT-KU v0.1",
- "sinh_luc": "2026-12-30",
- "so_don_vi": 122,
+ "phien_ban_khuon": "TT-KU v0.2",
+ "sinh_luc": "2026-12-31",
+ "so_don_vi": 144,
  "don_vi": {
   "TT-GCL-001": {
    "ten": "Giáp Cốt Lục: thời gian khắc cốt (tầm nhìn)",
@@ -38,7 +38,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "00fe74e75e8ae46b",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-GCL-002": {
    "ten": "Bốn phần Giáp Cốt chuyển hóa: Tiền từ, Mệnh từ, Chiêm từ, Nghiệm từ",
@@ -74,7 +78,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "8ba207b1b66e5851",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-GCL-003": {
    "ten": "Giáp Cốt Lục bản PC: dấu vết lựa chọn (cùng tên, khác chất)",
@@ -109,7 +117,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "b47d2b4aa0a68842",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-GCL-004": {
    "ten": "Ranh giới: sự tự hiểu nằm ngoài cơ chế",
@@ -142,8 +154,12 @@
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 3,
+   "thay_the_boi": null,
+   "bam": "42c1ada5f67b47c8",
+   "tich_hop": null,
+   "don_vi_chinh": "TT-LD-003",
+   "xac_minh": "van-ban-da-merge"
   },
   "TT-HD-001": {
    "ten": "Khung 5 cấp hấp thụ tri thức; Cấp 5 chỉ được sinh phiếu ứng viên",
@@ -192,7 +208,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "c477349ab81c37e7",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-HD-002": {
    "ten": "Lược đồ KU có contradicts[] và luật phân xử mâu thuẫn",
@@ -243,7 +263,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "f5634c7909a06f15",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-HD-003": {
    "ten": "Phép thử Câm (Silence Test) — tri thức đã hấp thụ phải hiện trong hành vi khi tắt lời",
@@ -283,7 +307,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "ba1f2df45fc5c2d8",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-HD-004": {
    "ten": "Vòng đời 4 trạng thái của tri thức, hạn rà soát và hoàn tác",
@@ -319,7 +347,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "6fadbd2a42433980",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-HD-005": {
    "ten": "Ba lát cắt “tri thức thành hành vi” (Tạ Vân, thợ rèn Đào, làng An–Lâm–Đào)",
@@ -366,7 +398,11 @@
    ],
    "chuyen_hoa": "thap",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "4aa603f37d73a83c",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-HD-006": {
    "ten": "Gói giao sớm",
@@ -407,11 +443,19 @@
     {
      "id": "TT-LT-002",
      "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-LT-101",
+     "quan_he": "ke-thua"
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "c13ccfed129f50d2",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-HD-007": {
    "ten": "Hai rủi ro hệ thống — thế giới hấp dẫn thành nơi trốn việc; nhiều kho tri thức song song",
@@ -451,7 +495,859 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "ba934dbb04eeff5e",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
+  },
+  "TT-HD-101": {
+   "ten": "Ý định Thực thi Nếu–Thì (Implementation Intentions)",
+   "loai": "khoa-hoc",
+   "ma_goc": [
+    "KU-01",
+    "v1.1.0",
+    "KB_VERSION 1.1.0",
+    "CONFLICT-02"
+   ],
+   "nhan": [
+    "hóa đạo",
+    "ku",
+    "nhân học",
+    "nếu–thì",
+    "ý định thực thi",
+    "issue #81"
+   ],
+   "tin_cay": "thap",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KU-01",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#2",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#3",
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KNOWN_CONFLICT_RESOLUTIONS",
+    "project:thien-tang/khao-sat/TRUYEN-HOA.md#7.2"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-HD-102",
+     "quan_he": "mau-thuan"
+    },
+    {
+     "id": "TT-LT-003",
+     "quan_he": "ke-thua"
+    },
+    {
+     "id": "TT-TT-111",
+     "quan_he": "mau-thuan"
+    },
+    {
+     "id": "TT-HD-006",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-TCO-005",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-002",
+     "quan_he": "lam-ro"
+    }
+   ],
+   "chuyen_hoa": "vua",
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "22bc9573c1780280",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "de-xuat-ai"
+  },
+  "TT-HD-102": {
+   "ten": "Ngưỡng Hồi phục Sinh học & Tự chủ Quan hệ",
+   "loai": "khoa-hoc",
+   "ma_goc": [
+    "KU-02",
+    "v1.1.0",
+    "KB_VERSION 1.1.0",
+    "CONFLICT-02"
+   ],
+   "nhan": [
+    "hóa đạo",
+    "ku",
+    "nhân học",
+    "hồi phục",
+    "giấc ngủ",
+    "0A",
+    "tự chủ",
+    "issue #81"
+   ],
+   "tin_cay": "vua",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KU-02",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#2",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#3",
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KNOWN_CONFLICT_RESOLUTIONS",
+    "project:thien-tang/khao-sat/TRUYEN-HOA.md#7.2"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-HD-101",
+     "quan_he": "mau-thuan"
+    },
+    {
+     "id": "TT-LT-005",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-LT-003",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-LT-002",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-TD-006",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-006",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-005",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-002",
+     "quan_he": "lam-ro"
+    }
+   ],
+   "chuyen_hoa": "cao",
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "42ad5a8e9a0eb81b",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "de-xuat-ai"
+  },
+  "TT-HD-103": {
+   "ten": "Đảo ngược Hiệu ứng Chuyên gia & Giàn giáo Mờ dần",
+   "loai": "khoa-hoc",
+   "ma_goc": [
+    "KU-03",
+    "v1.1.0",
+    "KB_VERSION 1.1.0",
+    "CONFLICT-01"
+   ],
+   "nhan": [
+    "hóa đạo",
+    "ku",
+    "truyền thụ",
+    "ví dụ mẫu",
+    "giàn giáo",
+    "đảo ngược chuyên môn",
+    "P0"
+   ],
+   "tin_cay": "vua",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KU-03",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#2",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#3",
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KNOWN_CONFLICT_RESOLUTIONS",
+    "project:thien-tang/khao-sat/TRUYEN-HOA.md#7.2"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-HD-116",
+     "quan_he": "mau-thuan"
+    },
+    {
+     "id": "TT-TD-001",
+     "quan_he": "trung-lap"
+    },
+    {
+     "id": "TT-TD-006",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-005",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-002",
+     "quan_he": "lam-ro"
+    }
+   ],
+   "chuyen_hoa": "cao",
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "7973cf1f6dba2243",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "de-xuat-ai"
+  },
+  "TT-HD-104": {
+   "ten": "Truy hồi Chủ động Trễ & Phản hồi Trúng Nguyên nhân Lỗi",
+   "loai": "khoa-hoc",
+   "ma_goc": [
+    "KU-04",
+    "v1.1.0",
+    "KB_VERSION 1.1.0"
+   ],
+   "nhan": [
+    "hóa đạo",
+    "ku",
+    "truyền thụ",
+    "truy hồi",
+    "phản hồi",
+    "loại lỗi",
+    "tu-van"
+   ],
+   "tin_cay": "vua",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KU-04",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#2",
+    "project:thien-tang/khao-sat/TRUYEN-HOA.md#7.2"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-LT-005",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-KM-007",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-005",
+     "quan_he": "ho-tro"
+    }
+   ],
+   "chuyen_hoa": "vua",
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "3b1ebc3b1b04ee20",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "de-xuat-ai"
+  },
+  "TT-HD-105": {
+   "ten": "Luyện tập Có chủ đích Cấp Tiểu kỹ năng",
+   "loai": "khoa-hoc",
+   "ma_goc": [
+    "KU-05",
+    "v1.1.0",
+    "KB_VERSION 1.1.0",
+    "CONFLICT-03"
+   ],
+   "nhan": [
+    "hóa đạo",
+    "ku",
+    "phát triển",
+    "luyện có chủ đích",
+    "tiểu kỹ năng",
+    "kind"
+   ],
+   "tin_cay": "vua",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KU-05",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#2",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#3",
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KNOWN_CONFLICT_RESOLUTIONS",
+    "project:thien-tang/khao-sat/TRUYEN-HOA.md#7.2"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-HD-109",
+     "quan_he": "mau-thuan"
+    },
+    {
+     "id": "TT-TD-002",
+     "quan_he": "trung-lap"
+    },
+    {
+     "id": "TT-LT-005",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-005",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-002",
+     "quan_he": "lam-ro"
+    }
+   ],
+   "chuyen_hoa": "vua",
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "9635270696444592",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "de-xuat-ai"
+  },
+  "TT-HD-106": {
+   "ten": "Nhận diện Bình cảnh & Tái cấu trúc Chiến lược",
+   "loai": "khoa-hoc",
+   "ma_goc": [
+    "KU-06",
+    "v1.1.0",
+    "KB_VERSION 1.1.0"
+   ],
+   "nhan": [
+    "hóa đạo",
+    "ku",
+    "phát triển",
+    "bình cảnh",
+    "đổi chiến lược",
+    "adaptive expertise"
+   ],
+   "tin_cay": "thap",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KU-06",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#2",
+    "project:thien-tang/khao-sat/TRUYEN-HOA.md#7.2"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-LT-002",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-TD-002",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-005",
+     "quan_he": "ho-tro"
+    }
+   ],
+   "chuyen_hoa": "vua",
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "9c46895090bc90ac",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "de-xuat-ai"
+  },
+  "TT-HD-107": {
+   "ten": "Cặp Tương phản & Thí nghiệm Cô lập Một Biến (CVS)",
+   "loai": "khoa-hoc",
+   "ma_goc": [
+    "KU-07",
+    "v1.1.0",
+    "KB_VERSION 1.1.0"
+   ],
+   "nhan": [
+    "hóa đạo",
+    "ku",
+    "trí tuệ",
+    "cặp tương phản",
+    "cô lập biến",
+    "CVS"
+   ],
+   "tin_cay": "vua",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KU-07",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#2",
+    "project:thien-tang/khao-sat/TRUYEN-HOA.md#7.2"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-TD-001",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-TCO-009",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-KM-009",
+     "quan_he": "lam-ro"
+    },
+    {
+     "id": "TT-HD-005",
+     "quan_he": "ho-tro"
+    }
+   ],
+   "chuyen_hoa": "cao",
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "299353dac0d06dae",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "de-xuat-ai"
+  },
+  "TT-HD-108": {
+   "ten": "Tiền Kiểm Thất Bại (Pre-mortem) & Phản chứng Giả thuyết",
+   "loai": "khoa-hoc",
+   "ma_goc": [
+    "KU-08",
+    "v1.1.0",
+    "KB_VERSION 1.1.0"
+   ],
+   "nhan": [
+    "hóa đạo",
+    "ku",
+    "trí tuệ",
+    "pre-mortem",
+    "tiền kiểm",
+    "rủi ro"
+   ],
+   "tin_cay": "thap",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KU-08",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#2",
+    "project:thien-tang/khao-sat/TRUYEN-HOA.md#7.2"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-TD-002",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-TCO-005",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-005",
+     "quan_he": "ho-tro"
+    }
+   ],
+   "chuyen_hoa": "vua",
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "b621dfa374d4fc5d",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "de-xuat-ai"
+  },
+  "TT-HD-109": {
+   "ten": "Phân biệt Môi trường Thuận (Kind) vs Nghịch (Wicked)",
+   "loai": "khoa-hoc",
+   "ma_goc": [
+    "KU-09",
+    "v1.1.0",
+    "KB_VERSION 1.1.0",
+    "CONFLICT-03"
+   ],
+   "nhan": [
+    "hóa đạo",
+    "ku",
+    "thế và cơ",
+    "kind",
+    "wicked",
+    "trực giác",
+    "quỹ dự phòng"
+   ],
+   "tin_cay": "vua",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KU-09",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#2",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#3",
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KNOWN_CONFLICT_RESOLUTIONS",
+    "project:thien-tang/khao-sat/TRUYEN-HOA.md#7.2"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-HD-105",
+     "quan_he": "mau-thuan"
+    },
+    {
+     "id": "TT-TD-002",
+     "quan_he": "trung-lap"
+    },
+    {
+     "id": "TT-LT-010",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-TCO-010",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-005",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-002",
+     "quan_he": "lam-ro"
+    }
+   ],
+   "chuyen_hoa": "vua",
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "7c08a20ce1974ed8",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "de-xuat-ai"
+  },
+  "TT-HD-110": {
+   "ten": "Điểm Nghẽn Hệ Thống & Đòn Bẩy Nguồn Lực (Theory of Constraints)",
+   "loai": "khoa-hoc",
+   "ma_goc": [
+    "KU-10",
+    "v1.1.0",
+    "KB_VERSION 1.1.0"
+   ],
+   "nhan": [
+    "hóa đạo",
+    "ku",
+    "thế và cơ",
+    "nút cổ chai",
+    "theory of constraints",
+    "đòn bẩy"
+   ],
+   "tin_cay": "thap",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KU-10",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#2",
+    "project:thien-tang/khao-sat/TRUYEN-HOA.md#7.2"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-TC-001",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-005",
+     "quan_he": "ho-tro"
+    }
+   ],
+   "chuyen_hoa": "vua",
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "20bd7cea350e33bc",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "de-xuat-ai"
+  },
+  "TT-HD-111": {
+   "ten": "Quản trị Tài nguyên Chung Đa Tầng (Ostrom Commons Governance)",
+   "loai": "khoa-hoc",
+   "ma_goc": [
+    "KU-11",
+    "v1.1.0",
+    "KB_VERSION 1.1.0"
+   ],
+   "nhan": [
+    "hóa đạo",
+    "ku",
+    "xã hội",
+    "ostrom",
+    "tài nguyên chung",
+    "NPC",
+    "làng"
+   ],
+   "tin_cay": "vua",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KU-11",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#2",
+    "project:thien-tang/khao-sat/TRUYEN-HOA.md#7.2"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-SM-010",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-005",
+     "quan_he": "ho-tro"
+    }
+   ],
+   "chuyen_hoa": "vua",
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "bb2f5f8396179dcb",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "de-xuat-ai"
+  },
+  "TT-HD-112": {
+   "ten": "Hỗ trợ Tự chủ Có Hiệu chuẩn & Chuyển giao Tác nhân",
+   "loai": "khoa-hoc",
+   "ma_goc": [
+    "KU-12",
+    "v1.1.0",
+    "KB_VERSION 1.1.0"
+   ],
+   "nhan": [
+    "hóa đạo",
+    "ku",
+    "xã hội",
+    "giàn giáo",
+    "thể diện",
+    "tự chủ",
+    "chống làm hộ"
+   ],
+   "tin_cay": "vua",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KU-12",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#2",
+    "project:thien-tang/khao-sat/TRUYEN-HOA.md#7.2"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-TD-006",
+     "quan_he": "ke-thua"
+    },
+    {
+     "id": "TT-LT-003",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-KM-007",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-TT-108",
+     "quan_he": "lam-ro"
+    },
+    {
+     "id": "TT-HD-005",
+     "quan_he": "ho-tro"
+    }
+   ],
+   "chuyen_hoa": "vua",
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "f542d9270b8876e3",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "de-xuat-ai"
+  },
+  "TT-HD-113": {
+   "ten": "Ghi chép Quy trình Thực nghiệm & Vòng Lặp Cải tiến (PDCA)",
+   "loai": "khoa-hoc",
+   "ma_goc": [
+    "KU-13",
+    "v1.1.0",
+    "KB_VERSION 1.1.0"
+   ],
+   "nhan": [
+    "hóa đạo",
+    "ku",
+    "kiến tạo",
+    "sổ quy trình",
+    "PDCA",
+    "sổ lò"
+   ],
+   "tin_cay": "thap",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KU-13",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#2",
+    "project:thien-tang/khao-sat/TRUYEN-HOA.md#7.2"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-SM-015",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-KM-001",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-KM-009",
+     "quan_he": "lam-ro"
+    },
+    {
+     "id": "TT-HD-005",
+     "quan_he": "ho-tro"
+    }
+   ],
+   "chuyen_hoa": "vua",
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "93562dd7e6a5f8be",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "de-xuat-ai"
+  },
+  "TT-HD-114": {
+   "ten": "Nghịch lý Tự động hóa & Giữ Sàn Năng lực Con người",
+   "loai": "khoa-hoc",
+   "ma_goc": [
+    "KU-14",
+    "v1.1.0",
+    "KB_VERSION 1.1.0"
+   ],
+   "nhan": [
+    "hóa đạo",
+    "ku",
+    "kiến tạo",
+    "tự động hóa",
+    "AI",
+    "sàn năng lực",
+    "rút công cụ"
+   ],
+   "tin_cay": "vua",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KU-14",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#2",
+    "project:thien-tang/khao-sat/TRUYEN-HOA.md#7.2"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-TD-003",
+     "quan_he": "trung-lap"
+    },
+    {
+     "id": "TT-LT-001",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-TT-112",
+     "quan_he": "lam-ro"
+    },
+    {
+     "id": "TT-HD-005",
+     "quan_he": "ho-tro"
+    }
+   ],
+   "chuyen_hoa": "vua",
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "7b8a3c372cd3d559",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "de-xuat-ai"
+  },
+  "TT-HD-115": {
+   "ten": "Tiết độ & Nhịp Bền (Dục tốc bất đạt ↔ Quy luật Sinh học)",
+   "loai": "gia-thuyet",
+   "ma_goc": [
+    "KU-15",
+    "v1.1.0",
+    "KB_VERSION 1.1.0"
+   ],
+   "nhan": [
+    "hóa đạo",
+    "ku",
+    "văn hóa",
+    "tiết độ",
+    "văn hóa",
+    "văn đạo",
+    "issue #81"
+   ],
+   "tin_cay": "thap",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KU-15",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#2",
+    "project:thien-tang/khao-sat/TRUYEN-HOA.md#7.2"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-HD-102",
+     "quan_he": "ke-thua"
+    },
+    {
+     "id": "TT-LD-014",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-TT-107",
+     "quan_he": "lam-ro"
+    },
+    {
+     "id": "TT-LT-005",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-006",
+     "quan_he": "ho-tro"
+    }
+   ],
+   "chuyen_hoa": "vua",
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "d275ec982e67ef51",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "de-xuat-ai"
+  },
+  "TT-HD-116": {
+   "ten": "Thẩm mỹ Văn Đạo & Biên giới của Im lặng Sư phạm",
+   "loai": "quyet-dinh-thiet-ke",
+   "ma_goc": [
+    "KU-16",
+    "v1.1.0",
+    "KB_VERSION 1.1.0",
+    "CONFLICT-01"
+   ],
+   "nhan": [
+    "hóa đạo",
+    "ku",
+    "văn hóa",
+    "im lặng sư phạm",
+    "văn đạo",
+    "P0",
+    "P1"
+   ],
+   "tin_cay": "vua",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KU-16",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#2",
+    "research/hoa-dao-01:docs/hoa-dao/HD-02-kho-tri-thuc-thuc-su.md#3",
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KNOWN_CONFLICT_RESOLUTIONS",
+    "project:thien-tang/khao-sat/TRUYEN-HOA.md#7.2"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-HD-103",
+     "quan_he": "mau-thuan"
+    },
+    {
+     "id": "TT-LD-014",
+     "quan_he": "ke-thua"
+    },
+    {
+     "id": "TT-TD-001",
+     "quan_he": "trung-lap"
+    },
+    {
+     "id": "TT-TT-108",
+     "quan_he": "lam-ro"
+    },
+    {
+     "id": "TT-TT-107",
+     "quan_he": "lam-ro"
+    },
+    {
+     "id": "TT-TCO-006",
+     "quan_he": "cung-ten-khac-nghia"
+    },
+    {
+     "id": "TT-HD-005",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-002",
+     "quan_he": "lam-ro"
+    }
+   ],
+   "chuyen_hoa": "vua",
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "9a50b5e2ac65635c",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "de-xuat-ai"
   },
   "TT-KM-001": {
    "ten": "Giá trị nằm ở cuốn sổ khi người dùng quay lại, không ở lần gặp đầu",
@@ -492,7 +1388,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "646b85919f467ba8",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-KM-002": {
    "ten": "Cách nghĩ của Kiến Mệnh không thắng AI có cùng dữ kiện",
@@ -535,7 +1435,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "0636644cb2e3b753",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-KM-003": {
    "ten": "Lời AI và cảm giác không bao giờ tự thành bằng chứng",
@@ -576,7 +1480,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "ff5740c004a79d2b",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-KM-004": {
    "ten": "Mỗi loại việc có một kiểu \"xong\"; đo, hỏi, quyết, nghỉ không bị chấm được hay chưa",
@@ -604,7 +1512,11 @@
    "lien_he": [],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "668aeee05f068777",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-KM-005": {
    "ten": "Dựng \"chỗ đứng\" thay vì dựng mục tiêu",
@@ -631,7 +1543,11 @@
    "lien_he": [],
    "chuyen_hoa": "thap",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "6fd017ee51d1164f",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-KM-006": {
    "ten": "An toàn không thể nằm trong lời dặn AI; luật máy một mình cũng không đủ",
@@ -667,7 +1583,11 @@
    ],
    "chuyen_hoa": "chua-nen",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "030d4b56d3574e28",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-KM-007": {
    "ten": "Câu sai thường sai \"lúc\", không sai chữ; người mới đọc lời phân định thành lời buộc tội",
@@ -703,7 +1623,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "e6d5637eab113893",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-KM-008": {
    "ten": "Quy trình kiểm định khóa trước, đối chứng mạnh, ghi trượt là trượt",
@@ -736,7 +1660,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "8659f90607023cd4",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-KM-009": {
    "ten": "Sổ ngắn dò nhiều dấu thì dễ thấy quy luật giả",
@@ -773,7 +1701,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "25ddcf138f585667",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-LD-001": {
    "ten": "Sáng tác AI là đề xuất; chỉ chủ dự án chuyển sang \"Đã thống nhất\"",
@@ -806,8 +1738,12 @@
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "95336958e25dbc1f",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": "van-ban-da-merge"
   },
   "TT-LD-002": {
    "ten": "Hai bài kiểm tra ngang nhau và la bàn ba giá trị",
@@ -836,8 +1772,12 @@
     }
    ],
    "chuyen_hoa": "thap",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "c4d3faf3ead69616",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": "van-ban-da-merge"
   },
   "TT-LD-003": {
    "ten": "Ranh giới tu luyện tâm và cá nhân hóa",
@@ -877,8 +1817,12 @@
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "33123458c4a5f14e",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": "van-ban-da-merge"
   },
   "TT-LD-004": {
    "ten": "Thiên Đạo — Thiên Luật — Thiên Cơ: phân tầng đề xuất, chưa có định nghĩa thống nhất",
@@ -910,7 +1854,11 @@
    ],
    "chuyen_hoa": "chua-nen",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "93d612abb11bfb57",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-LD-005": {
    "ten": "Bảy quyền can thiệp và giao thức khi Thiên Cơ sai",
@@ -953,7 +1901,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "93f1d03e1eba56f6",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-LD-006": {
    "ten": "Kiếp Thú sinh trưởng độc lập với hành vi đăng nhập",
@@ -990,7 +1942,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "b74c5ba8d3e9dae8",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-LD-007": {
    "ten": "Sáu trạng thái S1–S6: \"merge, có file, test pass\" không phải nghiệm thu",
@@ -1025,7 +1981,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "46e3c89574ae4987",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-LD-008": {
    "ten": "Danh mục 127 mục với mã cố định: cơ chế đúng, đã dừng ở 27/12",
@@ -1060,7 +2020,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "332f5b69b82c8fea",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-LD-009": {
    "ten": "Bài học toàn dự án: khối lượng không phải giá trị",
@@ -1086,8 +2050,12 @@
    ],
    "lien_he": [],
    "chuyen_hoa": "vua",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "d321f153e843677b",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": "thuat-lai-chua-kiem"
   },
   "TT-LD-010": {
    "ten": "Nguyên tắc 29/12: Thiên Mệnh tự hấp thụ tri thức theo hai dòng",
@@ -1120,8 +2088,12 @@
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 3,
+   "thay_the_boi": null,
+   "bam": "743a461bee3ab4e0",
+   "tich_hop": null,
+   "don_vi_chinh": "TT-TT-001",
+   "xac_minh": "thuat-lai-chua-kiem"
   },
   "TT-LD-011": {
    "ten": "Quan Mệnh: chưa có công trình định danh, trạng thái mâu thuẫn, có mã chưa được kế thừa",
@@ -1157,7 +2129,11 @@
    ],
    "chuyen_hoa": "thap",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "89b5e2de5f859f54",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-LD-012": {
    "ten": "Cổng kiểm độc lập hẹp có tác dụng thật: chuỗi C-01 / K-01",
@@ -1175,7 +2151,7 @@
     "P0",
     "quy trình"
    ],
-   "tin_cay": "cao",
+   "tin_cay": "vua",
    "phe_duyet": "de-xuat",
    "nguon": [
     "issue #65",
@@ -1186,8 +2162,12 @@
    ],
    "lien_he": [],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "fcfd2d13eb370d0a",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-LD-013": {
    "ten": "Lỗ hổng nguồn gốc phát ngôn",
@@ -1223,7 +2203,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "2a7ad13fa11f8c4f",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-LD-014": {
    "ten": "Chuẩn Văn Đạo (đã thống nhất hướng)",
@@ -1257,8 +2241,12 @@
     }
    ],
    "chuyen_hoa": "vua",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "5a30404abf8dcec8",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": "thuat-lai-chua-kiem"
   },
   "TT-LT-001": {
    "ten": "Phép thử Luyện Khí 4 cửa; ma sát hằng ngày không được đổi lấy độ nghiêm đột phá",
@@ -1300,8 +2288,12 @@
     }
    ],
    "chuyen_hoa": "vua",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "f0e2ce2fb17e1088",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": "thuat-lai-chua-kiem"
   },
   "TT-LT-002": {
    "ten": "Thiên Luật nhẹ — tách “đổi cách/dời lịch” khỏi “bỏ hẳn”, có Khoảng Lắng và BYAF",
@@ -1359,8 +2351,12 @@
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "0796e666230b0e06",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": "thuat-lai-chua-kiem"
   },
   "TT-LT-003": {
    "ten": "Động lực tự chủ, ý chí như thiết kế môi trường, Nếu–Thì tối giản",
@@ -1386,7 +2382,7 @@
     "thói quen"
    ],
    "tin_cay": "cao",
-   "phe_duyet": "de-xuat",
+   "phe_duyet": "loi-thoi",
    "nguon": [
     "research/luyen-tam-vong-4:docs/luyen-tam/LT-01/dong-luc-va-y-chi.md",
     "research/luyen-tam-vong-4:docs/luyen-tam/EVIDENCE.md#E-01..E-06",
@@ -1402,11 +2398,19 @@
     {
      "id": "TT-HD-006",
      "quan_he": "lam-ro"
+    },
+    {
+     "id": "TT-LT-101",
+     "quan_he": "thay-the"
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": "TT-LT-101",
+   "bam": "bbb5e3d18eda5454",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-LT-004": {
    "ten": "Giả thuyết hệ số ×2 / ×10 / ×50 — phải phân rã đại lượng, cấm ngụy biện ergodic",
@@ -1452,8 +2456,12 @@
     }
    ],
    "chuyen_hoa": "chua-nen",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "c5ac8dda28f42997",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": "thuat-lai-chua-kiem"
   },
   "TT-LT-005": {
    "ten": "Thước Đo Kép Đa Sóng và 4 chỉ báo nỗ lực chống Goodhart",
@@ -1493,8 +2501,12 @@
     }
    ],
    "chuyen_hoa": "vua",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "f1777512e461bbeb",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": "thuat-lai-chua-kiem"
   },
   "TT-LT-006": {
    "ten": "Kiến trúc hai lớp cảnh giới, đồng hồ suy giảm đa tốc độ",
@@ -1541,8 +2553,12 @@
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "2e562bb1c25b3b1b",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": "thuat-lai-chua-kiem"
   },
   "TT-LT-007": {
    "ten": "Cảnh giới cao (Kim Đan → Hóa Thần) — đa nhánh bình đẳng, không cấp tự động",
@@ -1585,8 +2601,12 @@
     }
    ],
    "chuyen_hoa": "chua-nen",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "4710288a59184f72",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": "thuat-lai-chua-kiem"
   },
   "TT-LT-008": {
    "ten": "Đạo chung × Đạo riêng và ma trận 5 tầng chứng thực A · B1 · B2 · C · D",
@@ -1634,8 +2654,12 @@
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "74b1fa6c74a1d2d9",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": "thuat-lai-chua-kiem"
   },
   "TT-LT-009": {
    "ten": "Khí chất, khí thế, khí tràng, thần vận — ba lớp hiện tượng, diễn giải, cơ chế",
@@ -1666,8 +2690,12 @@
    ],
    "lien_he": [],
    "chuyen_hoa": "vua",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "c86d235decbca843",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-LT-010": {
    "ten": "Thế và Cơ — Thành · Chuẩn · Dụng, điều kiện của trực giác, chống “resulting”",
@@ -1715,7 +2743,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "dc1bc2ee802438ed",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-LT-011": {
    "ten": "Kiếp nạn và Thiên Uy — kính sợ đe dọa sinh bất lực; khó khăn chỉ tôi luyện khi có nguồn lực",
@@ -1756,7 +2788,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "f57c9bdff7f0d525",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-LT-012": {
    "ten": "Thang nghiệm thu Tầng 0–6, công suất thống kê, điều kiện bác bỏ “HOẶC”, an toàn lâm sàng",
@@ -1799,8 +2835,12 @@
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "389c4ac73dce34f4",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": "thuat-lai-chua-kiem"
   },
   "TT-LT-013": {
    "ten": "Mô phỏng “hồ sơ đối kháng” là kiểm thử quy tắc; kết quả do tham số tự đặt",
@@ -1844,7 +2884,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "b581df8676545ddb",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-LT-014": {
    "ten": "Lát cắt Ngày 1 (GĐ 0a) và kiểm toán mã nguồn",
@@ -1887,8 +2931,74 @@
     }
    ],
    "chuyen_hoa": "cao",
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "bfa983e78803c790",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": "thuat-lai-chua-kiem"
+  },
+  "TT-LT-101": {
+   "ten": "Động lực tự chủ, ý chí như thiết kế môi trường, Nếu–Thì tối giản (bản đính chính)",
+   "loai": "khoa-hoc",
+   "ma_goc": [
+    "LT-K-03",
+    "LT-01",
+    "E-01",
+    "E-02",
+    "E-03",
+    "E-04",
+    "E-05",
+    "E-06",
+    "LT-24"
+   ],
+   "nhan": [
+    "luyện tâm",
+    "động lực",
+    "nếu–thì",
+    "MCII",
+    "WOOP",
+    "đính chính",
+    "thói quen"
+   ],
+   "tin_cay": "cao",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "research/luyen-tam-vong-4:docs/luyen-tam/LT-01/dong-luc-va-y-chi.md",
+    "research/luyen-tam-vong-4:docs/luyen-tam/EVIDENCE.md#E-01..E-06",
+    "main:game/cong-phap-content.js",
+    "project:thien-tang/khao-sat/LUYEN-TAM.md#LT-K-03",
+    "project:thien-tang/kho/kiem-dinh/KHAO_CHUNG_02.md#Việc 1"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-LT-003",
+     "quan_he": "thay-the"
+    },
+    {
+     "id": "TT-LT-002",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-006",
+     "quan_he": "lam-ro"
+    },
+    {
+     "id": "TT-TT-111",
+     "quan_he": "lam-ro"
+    },
+    {
+     "id": "TT-TCO-005",
+     "quan_he": "ho-tro"
+    }
+   ],
+   "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "c99ada9338cedbc3",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-SM-001": {
    "ten": "Quy tắc 'vẽ lớp duỗi trục x, sáng trên-trái' là sai cho nhân vật cắt lớp",
@@ -1904,7 +3014,7 @@
     "đặt tranh",
     "gp01"
    ],
-   "tin_cay": "cao",
+   "tin_cay": "vua",
    "phe_duyet": "de-xuat",
    "nguon": [
     "research/gp01-sinh-menh:design/research/gp01-sinh-menh/C-ket-xuat-anh-sang-hieu-nang/README.md#§1",
@@ -1923,8 +3033,12 @@
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "1bb34a00bfddcfa8",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-SM-002": {
    "ten": "Khớp nối: lưới lai quanh khớp, trộn góc, dải hẹp",
@@ -1957,7 +3071,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "654d077fa9fdca3e",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-SM-003": {
    "ten": "Thứ tự giá trị của chuyển động thứ cấp và ngưỡng phân biệt 'sống' với 'rung'",
@@ -1980,7 +3098,11 @@
    "lien_he": [],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "91364525c53d609f",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-SM-004": {
    "ten": "Nguyên lý trọng lượng và phản hồi điều khiển",
@@ -2012,7 +3134,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "9ba8de55d931a169",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-SM-005": {
    "ten": "Biến dạng tranh gốc có trần: không tạo được ngôn ngữ hình thể mới",
@@ -2027,7 +3153,7 @@
     "tư thế",
     "bài học lặp lại"
    ],
-   "tin_cay": "cao",
+   "tin_cay": "vua",
    "phe_duyet": "de-xuat",
    "nguon": [
     "PR #6",
@@ -2048,8 +3174,12 @@
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "84ec58139451b537",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-SM-006": {
    "ten": "Nhất quán tài sản phải đo bằng manifest, không bằng mắt",
@@ -2065,7 +3195,7 @@
     "nhất quán",
     "gr3e"
    ],
-   "tin_cay": "cao",
+   "tin_cay": "vua",
    "phe_duyet": "de-xuat",
    "nguon": [
     "PR #9",
@@ -2083,8 +3213,12 @@
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "2e4a4d4ef154e38c",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-SM-007": {
    "ten": "Kiểm tra tự động ảnh do AI sinh và giới hạn của model sheet",
@@ -2113,7 +3247,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "9ca0c5bf7baf3e70",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-SM-008": {
    "ten": "Nút thắt hiệu năng thường là cảnh nền, không phải nhân vật",
@@ -2147,7 +3285,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "63b64b34f03add68",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-SM-009": {
    "ten": "Bộ chuẩn chất lượng đo được trước khi nhờ người xem",
@@ -2176,7 +3318,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "5292a21643826ec6",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-SM-010": {
    "ten": "Sinh linh và thế giới vận hành độc lập với người chơi",
@@ -2211,7 +3357,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "09e3270b2f9b3f11",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-SM-011": {
    "ten": "Uy áp phải đổi được điều người chơi làm được, chứ không chỉ đổi đường đi",
@@ -2250,7 +3400,11 @@
    ],
    "chuyen_hoa": "chua-nen",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "b57ddb1f1413862f",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-SM-012": {
    "ten": "Kính sợ do đe dọa có thể sinh bất lực, nên phải giữ quyền tự chủ",
@@ -2288,8 +3442,12 @@
     }
    ],
    "chuyen_hoa": "vua",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "138dc43dd7305776",
+   "tich_hop": null,
+   "don_vi_chinh": "TT-LT-011",
+   "xac_minh": null
   },
   "TT-SM-013": {
    "ten": "Mạnh lên nghĩa là có động từ mới hoặc thấy được thứ vốn ở đó, không phải số to hơn",
@@ -2324,7 +3482,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "aabf62541e417757",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-SM-014": {
    "ten": "Người máy và cắt bỏ thành phần để tìm khai thác, và giới hạn của dò ngẫu nhiên",
@@ -2339,7 +3501,7 @@
     "người máy",
     "phương pháp"
    ],
-   "tin_cay": "cao",
+   "tin_cay": "vua",
    "phe_duyet": "de-xuat",
    "nguon": [
     "research/gp02-thien-dia-kha-ngo:design/research/gp02-thien-dia-kha-ngo/BAO_CAO_KIEM_THU.md#§3",
@@ -2357,8 +3519,12 @@
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "2c53badce09e2868",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-SM-015": {
    "ten": "Sổ 'đã loại' và kỷ luật bằng chứng của cụm",
@@ -2387,7 +3553,11 @@
    "lien_he": [],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "24193244b8e17cce",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TC-001": {
    "ten": "Ngày quá tải vỡ vì cố làm quá sức; đòn bẩy chính là bớt cam kết có đồng ý",
@@ -2422,7 +3592,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "2845f5049445779a",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TC-002": {
    "ten": "Tri Nhân Lục: mỗi nhận định là một giả thuyết có thể bác, có tự tri về độ đúng",
@@ -2468,7 +3642,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "8eb32b080ee41c53",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TC-003": {
    "ten": "Tinh Bàn NC2: phản chiếu ipsative không phán xét; cái duy nhất vào main là trường hour",
@@ -2503,7 +3681,11 @@
    ],
    "chuyen_hoa": "thap",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "e5b17a2a53bbac1c",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TC-004": {
    "ten": "Ranh giới \"không đọc nhật ký\" đang được hiểu ba cách",
@@ -2541,7 +3723,11 @@
    ],
    "chuyen_hoa": "chua-nen",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "7f0a3b232e8af118",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TC-005": {
    "ten": "\"Hiểu con người\": căn cứ khoa học yếu nhất của cụm, và cụm tự biết điều đó",
@@ -2578,7 +3764,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "5d11ffd24d84247b",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TCO-001": {
    "ten": "Thế và Cơ: tương lai đã có mặt trong cách bày hiện tại",
@@ -2601,7 +3791,11 @@
    "lien_he": [],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "d3ed53bce8820e68",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TCO-002": {
    "ten": "Thành – Chuẩn – Dụng: không thưởng theo độ khớp dự đoán",
@@ -2637,8 +3831,12 @@
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "92c8c72ada8be4d3",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TCO-003": {
    "ten": "Chiêm Thế có điều kiện và luật Giô-na: game không nhận công trong đời người",
@@ -2676,7 +3874,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "4eabcca799c3e22a",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TCO-004": {
    "ten": "Luật ba thì của Quy Lão, luật không Barnum, luật Croesus",
@@ -2716,7 +3918,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "2254e547794027dc",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TCO-005": {
    "ten": "Khắc trước khi lửa chạm; hốc 'khi… ta…'",
@@ -2730,7 +3936,7 @@
     "thiên lệch nhìn lại",
     "chiêm cốt"
    ],
-   "tin_cay": "cao",
+   "tin_cay": "vua",
    "phe_duyet": "bao-luu",
    "nguon": [
     "docs/md3-chiem-cot-research:design/research/md3-chiem-cot/LUAN_DE_THE_CO.md#§2, §3.4",
@@ -2755,8 +3961,12 @@
     }
    ],
    "chuyen_hoa": "vua",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "7346e167beadbdd5",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TCO-006": {
    "ten": "Cơ hiếm; im lặng là một năng lực",
@@ -2791,7 +4001,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "8a1c4f0006178075",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TCO-007": {
    "ten": "Hai cửa khép: cửa của luật và cửa của người",
@@ -2823,7 +4037,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "68bde2e3b07fd0b6",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TCO-008": {
    "ten": "'Người kể có thể bỏ sót' và năm câu hỏi lại: thắng trên AI, thua trên người",
@@ -2855,7 +4073,11 @@
    ],
    "chuyen_hoa": "thap",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "2bf6540ee99d8ee5",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TCO-009": {
    "ten": "Cơ của một ngày là hai dòng đã ghi mà chưa ai đặt cạnh nhau",
@@ -2894,7 +4116,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "39cdfaabe5f01b07",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TCO-010": {
    "ten": "Kiến Cơ chỉ chơi được ở nơi game hiểu trọn luật: thế giới của chính nó",
@@ -2924,7 +4150,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "69dea1e82ce9c51b",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TCO-011": {
    "ten": "Bốn cửa hẹp từ Niệm đến Thành",
@@ -2938,7 +4168,7 @@
     "lần trở lại",
     "chuỗi ngày"
    ],
-   "tin_cay": "cao",
+   "tin_cay": "vua",
    "phe_duyet": "de-xuat",
    "nguon": [
     "docs/md3-nhat-niem-thanh-tuu:design/research/md3-nhat-niem/NHAT_NIEM_THANH_TUU.md#§0–§1"
@@ -2958,8 +4188,12 @@
     }
    ],
    "chuyen_hoa": "vua",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "980b65307a31f6d4",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TD-001": {
    "ten": "Cổng pha — tường minh ở P0, gợi mở từ P1 trở đi",
@@ -2999,7 +4233,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "6e3e4ea4fe24f4c3",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TD-002": {
    "ten": "Kind/Wicked ở cấp tiểu kỹ năng; Chùy Luyện chỉ cho tiểu kỹ năng “kind”",
@@ -3025,7 +4263,7 @@
     "Macnamara"
    ],
    "tin_cay": "vua",
-   "phe_duyet": "de-xuat",
+   "phe_duyet": "loi-thoi",
    "nguon": [
     "research/truyen-dao-03:docs/truyen-dao/dot-3/B-TONG-LUAN-HINH-THANH-NANG-LUC.md",
     "research/truyen-dao-03:docs/truyen-dao/dot-3/01-DOI-CHUNG-LIEN-NGANH-6-BOI-CANH.md",
@@ -3046,11 +4284,19 @@
     {
      "id": "TT-LT-010",
      "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-TD-101",
+     "quan_he": "thay-the"
     }
    ],
    "chuyen_hoa": "vua",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": "TT-TD-101",
+   "bam": "5d9f42c15dfcc3ab",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TD-003": {
    "ten": "AI hai chiều và chứng thực phân tầng không kỳ thị AI",
@@ -3081,8 +4327,12 @@
    ],
    "lien_he": [],
    "chuyen_hoa": "vua",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "3b89a547137a9542",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TD-004": {
    "ten": "Tách trạng thái kết quả và hợp đồng T0 bất biến có phiên bản",
@@ -3125,7 +4375,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "9e8c6118e1b853a0",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TD-005": {
    "ten": "Mô hình người học 5 lớp nhận thức luận",
@@ -3160,7 +4414,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "74631a617895c9de",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TD-006": {
    "ten": "Rút giàn giáo hai trục và hai nhánh tốt nghiệp",
@@ -3193,7 +4451,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "399a2b19693790a7",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TD-007": {
    "ten": "Lược đồ nút tri thức thực dùng 6 chiều và hàm truy xuất (Tàng Kinh Các v1)",
@@ -3231,7 +4493,74 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "90d54152174f945b",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
+  },
+  "TT-TD-101": {
+   "ten": "Kind/Wicked ở cấp tiểu kỹ năng; Chùy Luyện chỉ cho tiểu kỹ năng “kind” (bản đính chính số Macnamara)",
+   "loai": "khoa-hoc",
+   "ma_goc": [
+    "TD-K-02",
+    "dot-3/B",
+    "01-DOI-CHUNG",
+    "I#E14",
+    "I#E18",
+    "TDE-12",
+    "H2",
+    "KU-05",
+    "KU-09",
+    "CONFLICT-03"
+   ],
+   "nhan": [
+    "truyền đạo",
+    "luyện có chủ đích",
+    "kind",
+    "wicked",
+    "tiểu kỹ năng",
+    "Macnamara",
+    "đính chính"
+   ],
+   "tin_cay": "vua",
+   "phe_duyet": "de-xuat",
+   "nguon": [
+    "research/truyen-dao-03:docs/truyen-dao/dot-3/B-TONG-LUAN-HINH-THANH-NANG-LUC.md#71",
+    "research/truyen-dao-03:docs/truyen-dao/dot-3/I-SO-CHUNG-CU-VA-VAN-DE-MO.md#E14, E18",
+    "research/truyen-dao-03:docs/truyen-dao/EVIDENCE.md#TDE-12",
+    "research/hoa-dao-01:lab/hoa-dao/engine/knowledge-base.js#KU-05, KU-09, CONFLICT-03",
+    "project:thien-tang/kho/kiem-dinh/KHAO_CHUNG_02.md#Việc 1"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-TD-002",
+     "quan_he": "thay-the"
+    },
+    {
+     "id": "TT-HD-005",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-HD-002",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-LT-010",
+     "quan_he": "ho-tro"
+    },
+    {
+     "id": "TT-TT-110",
+     "quan_he": "lam-ro"
+    }
+   ],
+   "chuyen_hoa": "vua",
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "77a62574e3d65265",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TG-001": {
    "ten": "Hai bài kiểm tra bắt buộc, không bài nào đứng trên bài nào",
@@ -3261,8 +4590,12 @@
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 3,
+   "thay_the_boi": null,
+   "bam": "45a307c0af53cff0",
+   "tich_hop": null,
+   "don_vi_chinh": "TT-LD-002",
+   "xac_minh": "van-ban-da-merge"
   },
   "TT-TG-002": {
    "ten": "Tu luyện tâm nằm ngoài cơ chế; game không bao giờ phán 'ngươi đã hiểu ra'",
@@ -3293,8 +4626,12 @@
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 3,
+   "thay_the_boi": null,
+   "bam": "0a46dd7203ca429f",
+   "tich_hop": null,
+   "don_vi_chinh": "TT-LD-003",
+   "xac_minh": "van-ban-da-merge"
   },
   "TT-TG-003": {
    "ten": "Phần thưởng là thứ sở hữu; ký ức là thứ đã trải qua và thế giới cùng nhớ",
@@ -3323,8 +4660,12 @@
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "358e1d01bc2d99b7",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": "van-ban-da-merge"
   },
   "TT-TG-004": {
    "ten": "Đời thực là chất liệu, không phải tiền tệ",
@@ -3357,7 +4698,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "ebfa82340a88faa4",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TG-005": {
    "ten": "Thế giới cần ít nhất một người ngang hàng",
@@ -3386,7 +4731,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "89d2ec6964252484",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TG-006": {
    "ten": "Bài kiểm tra 1 đang trượt vì chiến đấu bị khóa sau mục tiêu đầu tiên",
@@ -3416,8 +4765,12 @@
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "e87c1b04be68fdf0",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TG-007": {
    "ten": "Cổng chất lượng Q0–Q6 và một kết quả có thể bác bỏ",
@@ -3448,7 +4801,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "7030277cbae4e33a",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TG-008": {
    "ten": "Hắc Vụ là 'Trầm Khí': một luật địa lý-thủy lợi nối hai mạch truyện đang tách",
@@ -3472,7 +4829,11 @@
    "lien_he": [],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "196d0b3aee58c698",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-001": {
    "ten": "Thiên Mệnh phải tự hấp thụ tri thức theo hai dòng chuyển hóa",
@@ -3501,8 +4862,120 @@
     }
    ],
    "chuyen_hoa": "cao",
-   "so_lich_su": 2,
-   "thay_the_boi": null
+   "so_lich_su": 4,
+   "thay_the_boi": null,
+   "bam": "37517221ae5fa626",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": "vuong-xac-nhan-trong-kenh"
+  },
+  "TT-TT-002": {
+   "ten": "Ranh giới dữ liệu ba lớp: nhật ký riêng, dữ liệu chức năng, nội dung chủ động chia sẻ cho Thiên Cơ",
+   "loai": "quyet-dinh-thiet-ke",
+   "ma_goc": [
+    "PR #83 issuecomment-8207562951"
+   ],
+   "nhan": null,
+   "tin_cay": "cao",
+   "phe_duyet": "dinh-huong",
+   "nguon": [
+    "PR #83 issuecomment-8207562951",
+    "claude-duet:cmsg_016DA4sXcrU5KGFrvnmQsYj58P6ttZPZPE7GTYXpxYRoFN"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-TT-101",
+     "quan_he": "giai-quyet"
+    }
+   ],
+   "chuyen_hoa": null,
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "605c1a7e44c8c9d0",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "vuong-xac-nhan-trong-kenh"
+  },
+  "TT-TT-003": {
+   "ten": "Định nghĩa Thiên Đạo, Thiên Luật, Thiên Cơ, Thiên Tàng; Khế Ước không phải Thiên Luật",
+   "loai": "quyet-dinh-thiet-ke",
+   "ma_goc": [
+    "PR #83 issuecomment-8207562951"
+   ],
+   "nhan": null,
+   "tin_cay": "cao",
+   "phe_duyet": "dinh-huong",
+   "nguon": [
+    "PR #83 issuecomment-8207562951",
+    "claude-duet:cmsg_016DA4sXcrU5KGFrvnmQsYj58P6ttZPZPE7GTYXpxYRoFN"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-TT-102",
+     "quan_he": "giai-quyet"
+    }
+   ],
+   "chuyen_hoa": null,
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "293b42635fe68428",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "vuong-xac-nhan-trong-kenh"
+  },
+  "TT-TT-004": {
+   "ten": "Chuẩn nguồn gốc quyết định: bốn loại phát ngôn và danh tính tác nhân",
+   "loai": "quyet-dinh-thiet-ke",
+   "ma_goc": [
+    "PR #83 issuecomment-8207562951"
+   ],
+   "nhan": null,
+   "tin_cay": "cao",
+   "phe_duyet": "dinh-huong",
+   "nguon": [
+    "PR #83 issuecomment-8207562951",
+    "claude-duet:cmsg_016DA4sXcrU5KGFrvnmQsYj58P6ttZPZPE7GTYXpxYRoFN"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-TT-113",
+     "quan_he": "giai-quyet"
+    }
+   ],
+   "chuyen_hoa": null,
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "8a7846f7e9387644",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "vuong-xac-nhan-trong-kenh"
+  },
+  "TT-TT-005": {
+   "ten": "Thiên Tàng 01 nghiệm thu ở cấp nguyên mẫu nghiên cứu; khởi động Thiên Tàng 02",
+   "loai": "quyet-dinh-thiet-ke",
+   "ma_goc": [
+    "PR #83 issuecomment-8207562951"
+   ],
+   "nhan": null,
+   "tin_cay": "cao",
+   "phe_duyet": "dinh-huong",
+   "nguon": [
+    "PR #83 issuecomment-8207562951",
+    "claude-duet:cmsg_016DA4sXcrU5KGFrvnmQsYj58P6ttZPZPE7GTYXpxYRoFN"
+   ],
+   "lien_he": [
+    {
+     "id": "TT-TT-001",
+     "quan_he": "ke-thua"
+    }
+   ],
+   "chuyen_hoa": null,
+   "so_lich_su": 1,
+   "thay_the_boi": null,
+   "bam": "2ae2e63fda81ec4b",
+   "tich_hop": "nhanh",
+   "don_vi_chinh": null,
+   "xac_minh": "vuong-xac-nhan-trong-kenh"
   },
   "TT-TT-101": {
    "ten": "Ranh giới \"không đọc nhật ký\" đang được hiểu theo ba cách",
@@ -3553,11 +5026,19 @@
     {
      "id": "TT-TT-001",
      "quan_he": "lam-ro"
+    },
+    {
+     "id": "TT-TT-002",
+     "quan_he": "giai-quyet"
     }
    ],
    "chuyen_hoa": null,
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "76bc4763a75bca3a",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-102": {
    "ten": "\"Thiên Luật\" mang ít nhất bốn nghĩa trên các nhánh",
@@ -3593,11 +5074,19 @@
     {
      "id": "TT-LT-002",
      "quan_he": "cung-ten-khac-nghia"
+    },
+    {
+     "id": "TT-TT-003",
+     "quan_he": "giai-quyet"
     }
    ],
    "chuyen_hoa": null,
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "fc6ae8689e60242d",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-103": {
    "ten": "Thiên Cơ có năm định nghĩa vai trò, và kết quả âm của Kiến Mệnh chưa đi vào định nghĩa nào",
@@ -3652,7 +5141,11 @@
    ],
    "chuyen_hoa": null,
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "0dcffa4dc3eeed65",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-104": {
    "ten": "Trùng tên \"Kiến Mệnh\" và \"TN1\"; hai thuật toán cho cùng bài toán mục tiêu đình trệ",
@@ -3687,7 +5180,11 @@
    ],
    "chuyen_hoa": null,
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "95fe3eb592979870",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-105": {
    "ten": "GR01 và Văn Đạo va nhau về \"người giữ\" và về chất lượng văn Thiên Mệnh truyện",
@@ -3735,7 +5232,11 @@
    ],
    "chuyen_hoa": null,
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "a77b51810bffc80a",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-106": {
    "ten": "Mã đã merge (\"mỗi ngày có đèn mở một chương\") đi trước tầm nhìn \"đời thực là chất liệu\"",
@@ -3784,7 +5285,11 @@
    ],
    "chuyen_hoa": null,
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "c006fb4733bbfc2a",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-107": {
    "ten": "\"Văn Đạo\" mang ba nghĩa dưới một tên, dễ lẫn với \"Vấn Đạo\"",
@@ -3825,7 +5330,11 @@
    ],
    "chuyen_hoa": null,
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "b6a6108c7385dbe9",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-108": {
    "ten": "Giọng của Thiên Cơ và NPC: Trực Ngôn, nghiêm khắc, tĩnh lặng hay im lặng",
@@ -3877,7 +5386,11 @@
    ],
    "chuyen_hoa": null,
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "e649d60325d538c3",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-109": {
    "ten": "LT-09 diễn giải lệch Chiêm Cốt, và Chân Thời thưởng theo Chuẩn",
@@ -3919,7 +5432,11 @@
    ],
    "chuyen_hoa": null,
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "60e2d849abcee8c7",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-110": {
    "ten": "Đính chính không để lại dấu thay thế: lời cũ và lời sửa cùng sống trong nhiều cụm",
@@ -3981,7 +5498,11 @@
    ],
    "chuyen_hoa": null,
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "8201c5d7fcfe75f4",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-111": {
    "ten": "Trích dẫn Wang, Wang & Gai 2021 gắn sai can thiệp và lan qua ba công trình",
@@ -4022,11 +5543,19 @@
     {
      "id": "TT-TD-003",
      "quan_he": "lam-ro"
+    },
+    {
+     "id": "TT-LT-101",
+     "quan_he": "lam-ro"
     }
    ],
    "chuyen_hoa": null,
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "82959b47af4733d3",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-112": {
    "ten": "Ba kho tri thức song song và nhiều sổ chứng cứ có hệ mã va nhau",
@@ -4076,7 +5605,11 @@
    ],
    "chuyen_hoa": null,
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "b4a5426185d7576e",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-113": {
    "ten": "Mọi tác nhân đăng qua cùng tài khoản chủ dự án: không tách được lời Vương khỏi lời thuật lại",
@@ -4123,11 +5656,19 @@
     {
      "id": "TT-TT-001",
      "quan_he": "lam-ro"
+    },
+    {
+     "id": "TT-TT-004",
+     "quan_he": "giai-quyet"
     }
    ],
    "chuyen_hoa": null,
-   "so_lich_su": 1,
-   "thay_the_boi": null
+   "so_lich_su": 2,
+   "thay_the_boi": null,
+   "bam": "db44a97b61ca070e",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-114": {
    "ten": "Quy tắc \"sáng trên-trái\" đã bị đo là sai nhưng đơn đặt tranh vẫn dùng",
@@ -4166,7 +5707,11 @@
    ],
    "chuyen_hoa": null,
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "1fb207811df04d2e",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-115": {
    "ten": "Nhiều thang trạng thái và nghiệm thu song song, không bảng quy đổi",
@@ -4217,7 +5762,11 @@
    ],
    "chuyen_hoa": null,
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "180a9f020b0fce9d",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-116": {
    "ten": "\"Hai bài kiểm tra ngang nhau\" và la bàn ba giá trị so với \"Hữu ích là nền móng\" và la bàn bốn phẩm chất",
@@ -4254,7 +5803,11 @@
    ],
    "chuyen_hoa": null,
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "2312d7eb55a57f5d",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-117": {
    "ten": "Kiếp Thú và Thiên Uy: áp lực thế giới đụng \"không trừng phạt vắng mặt\", căn cứ kính sợ có phản chứng",
@@ -4304,7 +5857,11 @@
    ],
    "chuyen_hoa": null,
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "4378111d816be5ad",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-118": {
    "ten": "\"Cảnh giới\" đang mang ba trục chưa tách, và Tâm cảnh vẫn góp tu vi",
@@ -4363,7 +5920,11 @@
    ],
    "chuyen_hoa": null,
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "ee87bac0b1e12952",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-119": {
    "ten": "\"Giáp Cốt Lục\" là ba vật cùng tên; \"không xóa\" va quyền xóa của người chơi",
@@ -4410,7 +5971,11 @@
    ],
    "chuyen_hoa": null,
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "e3adc2b8ffd1d3e6",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-TT-120": {
    "ten": "Di sản nằm ngoài git hoặc trên commit treo, có nguy cơ mất hẳn",
@@ -4451,7 +6016,11 @@
    ],
    "chuyen_hoa": null,
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "004d080aa2b75be9",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-VD-001": {
    "ten": "Khuôn 'người giữ' là dấu vân tay của văn máy",
@@ -4484,7 +6053,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "313fd445727c538e",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-VD-002": {
    "ten": "Bí ẩn phải có chủ: 'không ai trong truyện muốn cái gì'",
@@ -4513,7 +6086,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "b66124fbf84b16e4",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-VD-003": {
    "ten": "Phép thử 'bỏ phép đi': tiên hiệp phải gánh truyện",
@@ -4542,7 +6119,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "07bdb6c9bc319cc7",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-VD-004": {
    "ten": "Danh sách cấm chỉ chống được khuôn cũ; khuôn mới cần người đọc lạnh đọc liền",
@@ -4576,7 +6157,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "44e37e47b940ae2c",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-VD-005": {
    "ten": "Tương tác chỉ đáng có khi người chơi có lỗi hoặc có công thật; không gắn thưởng",
@@ -4611,7 +6196,11 @@
    ],
    "chuyen_hoa": "vua",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "a87795ff5e04fae0",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-VD-006": {
    "ten": "Lúc đột phá: tả thân thể trước, con số sau; thế giới phải làm người ta thèm bay",
@@ -4644,7 +6233,11 @@
    ],
    "chuyen_hoa": "cao",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "31f045fd09673816",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   },
   "TT-VD-007": {
    "ten": "Lề sách: người đọc là người viết lề thứ năm",
@@ -4678,7 +6271,11 @@
    ],
    "chuyen_hoa": "chua-nen",
    "so_lich_su": 1,
-   "thay_the_boi": null
+   "thay_the_boi": null,
+   "bam": "e2a38d8c90a2f845",
+   "tich_hop": null,
+   "don_vi_chinh": null,
+   "xac_minh": null
   }
  }
 }

@@ -8,7 +8,10 @@ ma_goc:
 - E-05
 - LT-24
 - KU-01
-luan_diem: Luyện Tâm E-05 dẫn một phân tích tổng hợp như về kế hoạch Nếu–Thì, với mã PMC không khớp; Vòng 4 chép lại thành 'Nếu–Thì g=0.336 thực địa'; Hóa Đạo chép tiếp và đổi thành '21 RCT'. Bài thật là về MCII (đối chiếu tinh thần kết hợp ý định thực thi), không phải mọi nghiên cứu là RCT, và có thiên lệch công bố. Gói GĐ 0a dựa trên KU-01 của Hóa Đạo.
+luan_diem: Luyện Tâm E-05 dẫn một phân tích tổng hợp như về kế hoạch Nếu–Thì, với mã PMC không khớp; Vòng 4 chép
+  lại thành 'Nếu–Thì g=0.336 thực địa'; Hóa Đạo chép tiếp và đổi thành '21 RCT'. Bài thật là về MCII (đối chiếu
+  tinh thần kết hợp ý định thực thi), không phải mọi nghiên cứu là RCT, và có thiên lệch công bố. Gói GĐ 0a dựa
+  trên KU-01 của Hóa Đạo.
 nguon:
 - ref: research/luyen-tam-vong-4:docs/luyen-tam/EVIDENCE.md#E-05
   pr: 79
@@ -21,15 +24,28 @@ nguon:
 - ref: project:thien-tang/khao-sat/LUYEN-TAM.md#LT-K-03
   ngay: '2026-12-30'
 bang_chung:
-- mo_ta: 'Khảo sát kiểm: PMC8671722 (mã trong E-05) là bài về miR-145-5p trong ung thư tuyến tiền liệt; bài Wang, Wang & Gai 2021 thật là PMC8149892 (Frontiers in Psychology 12:565202), meta-analysis về MCII; 21 bài, 24 cỡ hiệu ứng, N = 15.907, g = 0,336, trim-and-fill g = 0,242; tác giả nói không phải tất cả là RCT.'
-  kieu: kiem-lai
+- kieu: kiem-lai
+  mo_ta: 'Khảo sát kiểm: PMC8671722 (mã trong E-05) là bài về miR-145-5p trong ung thư tuyến tiền liệt; bài Wang,
+    Wang & Gai 2021 thật là PMC8149892 (Frontiers in Psychology 12:565202), meta-analysis về MCII; 21 bài, 24 cỡ
+    hiệu ứng, N = 15.907, g = 0,336, trim-and-fill g = 0,242; tác giả nói không phải tất cả là RCT.'
   nguon: project:thien-tang/khao-sat/TRUYEN-HOA.md#5
-- mo_ta: 'Cùng mẫu lỗi mã tham chiếu chéo: Hóa Đạo dẫn Budzyń là ''E33 PR #80'', trong khi ở I của #80 Budzyń là E21 và E33 là về xu nịnh LLM.'
-  kieu: kiem-lai
+- kieu: kiem-lai
+  mo_ta: 'Cùng mẫu lỗi mã tham chiếu chéo: Hóa Đạo dẫn Budzyń là ''E33 PR #80'', trong khi ở I của #80 Budzyń là
+    E21 và E33 là về xu nịnh LLM.'
   nguon: project:thien-tang/khao-sat/TRUYEN-HOA.md#5
+- kieu: kiem-lai
+  mo_ta: 'Mở PMC8149892 và bản Frontiers ngày 30/12/2026: số liệu và chủ đề MCII khớp với bằng chứng thứ nhất; nhưng
+    bài không nói gì về RCT. Mở Gollwitzer & Sheeran 2006 (94 phép thử, d = 0,65) và Sheeran, Listrom & Gollwitzer
+    2025 (642 phép thử, 0,27 ≤ d ≤ 0,66) làm nguồn đúng cho Nếu–Thì. Đơn vị đính chính: TT-LT-101 (thay TT-LT-003).'
+  nguon: https://pmc.ncbi.nlm.nih.gov/articles/PMC8149892/; https://kops.uni-konstanz.de/entities/publication/2e749bfb-8533-437c-8203-7e788c910c5f;
+    https://kops.uni-konstanz.de/handle/123456789/69905
 phan_chung:
 - Số liệu (g = 0,336) là đúng; lỗi nằm ở can thiệp được gắn và chữ 'RCT'.
-pham_vi: 'Mọi chỗ dùng hiệu ứng Nếu–Thì hoặc WOOP/MCII: công pháp nhuoc-tuc, kinh-mong, if-then trên main; checkIfThenCue; Khế Ước Tuần.'
+- '[ĐÍNH CHÍNH 30/12] ‘tác giả nói không phải tất cả là RCT’ trong bằng chứng thứ nhất không có trong bài; đúng
+  hơn: bài không mô tả thiết kế, nên ‘21 RCT’ không có căn cứ. Lỗi cũng có mặt đúng: Wang 2021 chỉ nhận nghiên cứu
+  thực địa, nên chữ ‘thực địa’ ở LT-24 đúng, chỉ can thiệp bị gắn sai. Nguồn: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.565202/full'
+pham_vi: 'Mọi chỗ dùng hiệu ứng Nếu–Thì hoặc WOOP/MCII: công pháp nhuoc-tuc, kinh-mong, if-then trên main; checkIfThenCue;
+  Khế Ước Tuần.'
 do_tin_cay:
   muc: cao
   ly_do: Khảo sát mở bài gốc và đối chiếu mã PMC.
@@ -41,6 +57,31 @@ lich_su:
 - ngay: '2026-12-30'
   su_kien: 'Tạo trong Thiên Tàng 01 (Việc: hồ sơ mâu thuẫn liên cụm)'
   boi: Claude (Thiên Tàng 01, hồ sơ mâu thuẫn liên cụm)
+- ngay: '2026-12-30'
+  su_kien: 'Khảo chứng Thiên Tàng 02, Việc 1: kiểm lại Wang 2021 và nguồn đúng cho Nếu–Thì ở bài gốc; đính chính
+    câu về RCT; nối đơn vị đính chính TT-LT-101 | bang_chung: [{''mo_ta'': ''Khảo sát kiểm: PMC8671722 (mã trong
+    E-05) là bài về miR-145-5p trong ung thư tuyến tiền liệt; bài Wang, Wang & Gai 2021 thật là PMC8149892 (Frontiers
+    in Psychology 12:565202), meta-analysis về MCII; 21 bài, 24 cỡ hiệu ứng, N = 15.907, g = 0,336, trim-and-fill
+    g = 0,242; tác giả nói không phải tất cả là RCT.'', ''kieu'': ''kiem-lai'', ''nguon'': ''project:thien-tang/khao-sat/TRUYEN-HOA.md#5''},
+    {''mo_ta'': "Cùng mẫu lỗi mã tham chiếu chéo: Hóa Đạo dẫn Budzyń là ''E33 PR #80'', trong khi ở I của #80 Budzyń
+    là E21 và E33 là về xu nịnh LLM.", ''kieu'': ''kiem-lai'', ''nguon'': ''project:thien-tang/khao-sat/TRUYEN-HOA.md#5''}]
+    → [{''kieu'': ''kiem-lai'', ''mo_ta'': ''Khảo sát kiểm: PMC8671722 (mã trong E-05) là bài về miR-145-5p trong
+    ung thư tuyến tiền liệt; bài Wang, Wang & Gai 2021 thật là PMC8149892 (Frontiers in Psychology 12:565202), meta-analysis
+    về MCII; 21 bài, 24 cỡ hiệu ứng, N = 15.907, g = 0,336, trim-and-fill g = 0,242; tác giả nói không phải tất
+    cả là RCT.'', ''nguon'': ''project:thien-tang/khao-sat/TRUYEN-HOA.md#5''}, {''kieu'': ''kiem-lai'', ''mo_ta'':
+    "Cùng mẫu lỗi mã tham chiếu chéo: Hóa Đạo dẫn Budzyń là ''E33 PR #80'', trong khi ở I của #80 Budzyń là E21
+    và E33 là về xu nịnh LLM.", ''nguon'': ''project:thien-tang/khao-sat/TRUYEN-HOA.md#5''}, {''kieu'': ''kiem-lai'',
+    ''mo_ta'': ''Mở PMC8149892 và bản Frontiers ngày 30/12/2026: số liệu và chủ đề MCII khớp với bằng chứng thứ
+    nhất; nhưng bài không nói gì về RCT. Mở Gollwitzer & Sheeran 2006 (94 phép thử, d = 0,65) và Sheeran, Listrom
+    & Gollwitzer 2025 (642 phép thử, 0,27 ≤ d ≤ 0,66) làm nguồn đúng cho Nếu–Thì. Đơn vị đính chính: TT-LT-101 (thay
+    TT-LT-003).'', ''nguon'': ''https://pmc.ncbi.nlm.nih.gov/articles/PMC8149892/; https://kops.uni-konstanz.de/entities/publication/2e749bfb-8533-437c-8203-7e788c910c5f;
+    https://kops.uni-konstanz.de/handle/123456789/69905''}]; phan_chung: ["Số liệu (g = 0,336) là đúng; lỗi nằm
+    ở can thiệp được gắn và chữ ''RCT''."] → ["Số liệu (g = 0,336) là đúng; lỗi nằm ở can thiệp được gắn và chữ
+    ''RCT''.", ''[ĐÍNH CHÍNH 30/12] ‘tác giả nói không phải tất cả là RCT’ trong bằng chứng thứ nhất không có trong
+    bài; đúng hơn: bài không mô tả thiết kế, nên ‘21 RCT’ không có căn cứ. Lỗi cũng có mặt đúng: Wang 2021 chỉ nhận
+    nghiên cứu thực địa, nên chữ ‘thực địa’ ở LT-24 đúng, chỉ can thiệp bị gắn sai. Nguồn: https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.565202/full''];
+    thêm liên hệ lam-ro → TT-LT-101'
+  boi: Claude khảo chứng (Thiên Tàng 02)
 lien_he:
 - id: TT-LT-003
   quan_he: mau-thuan
@@ -48,7 +89,10 @@ lien_he:
   quan_he: mau-thuan
 - id: TT-TD-003
   quan_he: lam-ro
-gia_tri: Là ví dụ rõ nhất về lỗi khoa học nhân bản qua kế thừa không kiểm; con số hợp với công pháp kinh-mong (WOOP đã có trên main) hơn là nhuoc-tuc.
+- id: TT-LT-101
+  quan_he: lam-ro
+gia_tri: Là ví dụ rõ nhất về lỗi khoa học nhân bản qua kế thừa không kiểm; con số hợp với công pháp kinh-mong (WOOP
+  đã có trên main) hơn là nhuoc-tuc.
 han_ra_soat: '2027-01-31'
 nhan:
 - trích dẫn
