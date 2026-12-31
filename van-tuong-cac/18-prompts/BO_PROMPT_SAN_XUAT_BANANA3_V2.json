@@ -11,7 +11,9 @@
     "bach_ho_v2": "van-tuong-cac/01-reference/v2-official-pack/cropped-refs/ref_bach_ho_v2.png",
     "world_map_v2": "van-tuong-cac/01-reference/v2-official-pack/cropped-refs/ref_world_map_v2.png",
     "village_zone_v2": "van-tuong-cac/01-reference/v2-official-pack/cropped-refs/ref_world_village_zone_v2.png",
-    "method_b_world": "van-tuong-cac/20-quality-review/method_b_world_projected.png"
+    "method_b_world": "van-tuong-cac/20-quality-review/method_b_world_projected.png",
+    "kt_c_alpha": "van-tuong-cac/02-characters/kiem-tu/processed/v2_02_kiem_tu_c_alpha.png",
+    "kt_b_alpha": "van-tuong-cac/02-characters/kiem-tu/processed/v2_01_kiem_tu_b_alpha.png"
   },
   "wave_1b_codex_12_slots": [
     {
@@ -50,7 +52,7 @@
       "aspect_ratio": "16:9",
       "image_paths": [
         "village_zone_v2",
-        "kt_a_alpha",
+        "kt_c_alpha",
         "method_b_world"
       ],
       "post_process": "keep_full_scene",
@@ -63,7 +65,7 @@
       "status": "PENDING_QUOTA",
       "aspect_ratio": "4:3",
       "image_paths": [
-        "kt_a_alpha",
+        "kt_c_alpha",
         "village_zone_v2",
         "world_map_v2"
       ],
@@ -77,7 +79,7 @@
       "status": "PENDING_QUOTA",
       "aspect_ratio": "4:3",
       "image_paths": [
-        "kt_a_alpha",
+        "kt_c_alpha",
         "village_zone_v2",
         "world_map_v2"
       ],
@@ -91,7 +93,7 @@
       "status": "PENDING_QUOTA",
       "aspect_ratio": "4:3",
       "image_paths": [
-        "kt_a_alpha",
+        "kt_c_alpha",
         "village_zone_v2",
         "world_map_v2"
       ],
@@ -105,7 +107,7 @@
       "status": "PENDING_QUOTA",
       "aspect_ratio": "3:4",
       "image_paths": [
-        "kt_a_alpha",
+        "kt_c_alpha",
         "an_c_alpha",
         "village_zone_v2"
       ],
@@ -120,7 +122,7 @@
       "aspect_ratio": "4:3",
       "image_paths": [
         "bach_ho_v2",
-        "kt_a_alpha",
+        "kt_c_alpha",
         "village_zone_v2"
       ],
       "post_process": "process_sprite.py --tol 26 --feather 14 --remove-holes",
@@ -133,7 +135,7 @@
       "status": "PENDING_QUOTA",
       "aspect_ratio": "16:9",
       "image_paths": [
-        "kt_a_alpha",
+        "kt_c_alpha",
         "village_zone_v2",
         "world_map_v2"
       ],
@@ -147,7 +149,7 @@
       "status": "PENDING_QUOTA",
       "aspect_ratio": "16:9",
       "image_paths": [
-        "kt_a_alpha",
+        "kt_c_alpha",
         "an_c_alpha",
         "bach_ho_v2"
       ],
@@ -178,5 +180,11 @@
       "post_process": "TBD",
       "prompt": "(Chỉ dùng khi cần sửa thêm mắt xích lệch phong cách hoặc tỷ lệ.)"
     }
-  ]
+  ],
+  "kiem_tu_role_lock": {
+    "Kiếm Tu A": "Nguồn nhận dạng gốc (CANDIDATE)",
+    "Kiếm Tu B": "Nguồn tham chiếu trang phục, chất liệu & trạng thái chiến đấu (CANDIDATE)",
+    "Kiếm Tu C": "Nguồn tham chiếu chính cho tư thế sinh hoạt, trạng thái bình thường và toàn bộ Slot 03–10 (CANDIDATE)"
+  },
+  "doorway_measurement_rule": "BẮT BUỘC đo và cập nhật doorClearBboxPx trên từng ảnh Nhà dân (Slot 04) và Lò rèn (Slot 06) mới trong cả scene_compositor.py và village-sandbox.html — không bao giờ bỏ qua phép kiểm tra cửa khi hết LEGACY_GAP."
 }
