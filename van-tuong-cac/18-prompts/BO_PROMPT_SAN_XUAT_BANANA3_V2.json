@@ -13,7 +13,8 @@
     "village_zone_v2": "van-tuong-cac/01-reference/v2-official-pack/cropped-refs/ref_world_village_zone_v2.png",
     "method_b_world": "van-tuong-cac/20-quality-review/method_b_world_projected.png",
     "kt_c_alpha": "van-tuong-cac/02-characters/kiem-tu/processed/v2_02_kiem_tu_c_alpha.png",
-    "kt_b_alpha": "van-tuong-cac/02-characters/kiem-tu/processed/v2_01_kiem_tu_b_alpha.png"
+    "kt_b_alpha": "van-tuong-cac/02-characters/kiem-tu/processed/v2_01_kiem_tu_b_alpha.png",
+    "terrain_slot03": "van-tuong-cac/07-environment/thon-khoi-nguyen/originals/v2_03_dia_hinh_gameplay_orig.jpg"
   },
   "wave_1b_codex_12_slots": [
     {
@@ -48,12 +49,12 @@
       "slot": "03",
       "id": "v2_03_dia_hinh_gameplay",
       "name": "Địa hình gameplay Thôn Khởi Nguyên (Trống công trình, có linh khí tự nhiên & khoảng thở)",
-      "status": "PENDING_QUOTA",
+      "status": "DONE_CANDIDATE (07-environment/thon-khoi-nguyen/originals/v2_03_dia_hinh_gameplay_orig.jpg)",
       "aspect_ratio": "16:9",
       "image_paths": [
-        "village_zone_v2",
         "kt_c_alpha",
-        "method_b_world"
+        "village_zone_v2",
+        "world_map_v2"
       ],
       "post_process": "keep_full_scene",
       "prompt": "Flagship 2.5D isometric 2D xianxia RPG village terrain baseplate matching the crisp ink-line cel-shaded harmony of references 1 and 2 and the open navigable spatial layout of reference 3. A living mountain valley floor full of natural spiritual vitality yet COMPLETELY EMPTY of buildings and large central trees so independent houses, forge, trees, and characters can be placed freely: generous breathable sunlit moss-green meadows, gentle flat beaten-earth yards waiting for a house on upper-left and a forge on mid-right, a wide curved weathered flagstone village lane with fallen petals and grass tufts, a crystal-clear turquoise-jade mountain stream meandering along the upper-left edge crossed by a mossy stone bridge with notched water-sharing stones by the bank. Soft top-left morning daylight, zero buildings, zero large trees, zero characters, NO UI, NO text."
@@ -65,9 +66,9 @@
       "status": "PENDING_QUOTA",
       "aspect_ratio": "4:3",
       "image_paths": [
+        "terrain_slot03",
         "kt_c_alpha",
-        "village_zone_v2",
-        "world_map_v2"
+        "village_zone_v2"
       ],
       "post_process": "process_sprite.py --tol 26 --feather 14 --remove-holes",
       "prompt": "Flagship standalone 2.5D isometric 2D xianxia game building illustration of a warm lived-in Origin Village folk house, crafted in the exact crisp ink-line and luminous clean cel-shading world of reference 1 and the enchanting Eastern mountain architecture of references 2 and 3. Graceful lightly upturned mossy slate-jade tiled eaves, warm timber pillars, cream lime-plaster walls, generously proportioned open wooden front doorway tall enough for a character to walk through naturally (~40% of total sprite height), worn stone veranda steps, lattice paper windows, bundles of drying spirit-herbs under the porch, clay water jar, and a woven bamboo wind chime. Inviting human home inside an extraordinary cultivation world without neon crystals, soft top-left daylight, isolated cleanly with zero ground box on flat uniform #E8ECE8 background, NO characters, NO text."
@@ -79,9 +80,9 @@
       "status": "PENDING_QUOTA",
       "aspect_ratio": "4:3",
       "image_paths": [
+        "terrain_slot03",
         "kt_c_alpha",
-        "village_zone_v2",
-        "world_map_v2"
+        "village_zone_v2"
       ],
       "post_process": "process_sprite.py --tol 26 --feather 14 --remove-holes",
       "prompt": "Flagship standalone 2.5D isometric 2D xianxia game sprite of the ancient White-Blossom Spirit Tree (Linh Thụ Bạch Hoa), illustrated in the exact crisp ink-line and luminous stylized aesthetic of references 1, 2, and 3. A century-old living landmark full of quiet spiritual breath: sculptural gnarled dark-bark trunk and mossy roots clasping a smooth flat meditation stone, expansive cloud-like tiers of ivory-white blossoms shaded with pale celadon jade, delicate petals drifting near lower boughs, and a few weathered crimson silk wish ribbons tied by villagers. Radiant with natural life rather than artificial neon glow, isolated cleanly on flat uniform #E8ECE8 background, NO ground patch, NO text."
@@ -93,9 +94,9 @@
       "status": "PENDING_QUOTA",
       "aspect_ratio": "4:3",
       "image_paths": [
-        "kt_c_alpha",
-        "village_zone_v2",
-        "world_map_v2"
+        "<house_slot04_when_ready>",
+        "terrain_slot03",
+        "village_zone_v2"
       ],
       "post_process": "process_sprite.py --tol 26 --feather 14 --remove-holes",
       "prompt": "Flagship standalone 2.5D isometric 2D xianxia game building sprite of Blacksmith Dao's village forge, crafted in the exact crisp ink-line and luminous clean cel-shading art system of references 1, 2, and 3. High airy open-sided timber pavilion (tall clear eaves clearance so the blacksmith stands comfortably beneath) with graceful curved mossy slate roof and stone chimney, warm stone hearth glowing naturally with live embers, heavy iron anvil on an old oak stump, a clever mountain-village bamboo aqueduct channeling clear jade spring water into the stone quenching trough, and a rack holding both ordinary farm sickles and refined cold-iron sword blanks. Soft top-left daylight, isolated cleanly with zero ground box on flat uniform #E8ECE8 background, NO characters, NO text."
@@ -109,7 +110,7 @@
       "image_paths": [
         "kt_c_alpha",
         "an_c_alpha",
-        "village_zone_v2"
+        "<forge_slot06_when_ready>"
       ],
       "post_process": "process_sprite.py --tol 26 --feather 14 --remove-holes",
       "prompt": "Flagship full-body 2D stylized xianxia game NPC illustration of Blacksmith Dao (Thợ rèn Đào) of Origin Village, sharing the exact crisp ink-line aesthetic, clean cel-shading, and 6.5-head stylized game proportions of references 1 and 2 so all three unmistakably live in the same game world. Broad grounded body-cultivation craftsman build, calm weathered East Asian stylized face with quiet pride and steady eyes, short neat beard and tied-back dark hair. Soot-dusted hemp vest, thick worn dark-leather apron with antique bronze rivets, cloth wrist wraps, forging tongs at belt, resting a well-used heavy iron smithing hammer casually across his shoulder. Neutral balanced daylight, centered on flat uniform #E8ECE8 background, NO scenery, NO text."
@@ -123,7 +124,7 @@
       "image_paths": [
         "bach_ho_v2",
         "kt_c_alpha",
-        "village_zone_v2"
+        "terrain_slot03"
       ],
       "post_process": "process_sprite.py --tol 26 --feather 14 --remove-holes",
       "prompt": "Flagship high-resolution standalone 2D stylized xianxia game sprite of the White Tiger divine beast faithfully evolving reference 1 into the crisp clean ink-line and luminous cel-shading mastery of references 2 and 3. Awe-inspiring feline anatomy and quiet mountain sovereign gravity: powerful muscular Siberian tiger shoulders, deep ribcage, heavy poised paws in a prowling three-quarter front-left stance, sculpted frost-ivory fur with bold calligraphic ink-black stripes, piercing bright ice-blue eyes, and refined antique bronze-and-celadon-jade wind-motif guards on shoulder and foreleg. ZERO black background, ZERO baked smoke swirl clutter, full tail unclipped, centered cleanly on flat uniform #E8ECE8 background, NO text."
@@ -135,9 +136,9 @@
       "status": "PENDING_QUOTA",
       "aspect_ratio": "16:9",
       "image_paths": [
-        "kt_c_alpha",
-        "village_zone_v2",
-        "world_map_v2"
+        "terrain_slot03",
+        "<house_slot04_when_ready>",
+        "<forge_slot06_when_ready>"
       ],
       "post_process": "keep_full_scene",
       "prompt": "Breathtaking 2.5D isometric 2D xianxia RPG illustration of Origin Village where ordinary people truly live inside an extraordinary cultivation world, unified in the crisp ink-line and luminous cel-shaded visual language of references 1, 2, and 3. Generous breathable layout with inviting sunlit courtyards, curved flagstone lanes, dappled shade beneath an ancient White-Blossom Spirit Tree with a stone tea seat, warm timber folk houses with herbs drying under eaves, Blacksmith Dao's open forge fed by a bamboo spring-water trough, an arched stone bridge over a crystalline jade stream with notched water-sharing stones, slender bamboo groves, vegetable plots, and poetic cream clouds embracing distant misty peaks. Peaceful, lived-in, timeless, NO characters, NO UI, NO text."
@@ -149,9 +150,9 @@
       "status": "PENDING_QUOTA",
       "aspect_ratio": "16:9",
       "image_paths": [
+        "<village_slot09_when_ready>",
         "kt_c_alpha",
-        "an_c_alpha",
-        "bach_ho_v2"
+        "<bach_ho_slot08_when_ready>"
       ],
       "post_process": "keep_full_scene",
       "prompt": "METHOD A (Flagship Ideal Village Unity Scene for 1:1 Comparison with Method B): Stunning 2.5D isometric 2D xianxia RPG gameplay vista of Origin Village combining everyday warmth and subtle mythic grandeur in one unified crisp ink-line cel-shaded world matching references 1, 2, and 3. Breathable lived-in layout: warm timber folk house with sunlit yard on upper-left where An the water-keeper (ref 2) walks along the curved flagstone lane; the Sword Cultivator (ref 1) standing with serene composure in the open stone plaza near an ancient White-Blossom Spirit Tree casting soft dappled shade; Blacksmith Dao's open wooden forge on the right with Dao resting his hammer by the anvil; and across the clear jade mountain stream on a mossy rock overlook on the left-foreground rests the White Tiger divine beast (ref 3, white fur, bold ink stripes, ice-blue eyes, bronze-jade shoulder guard) watching silently. Cohesive soft top-left daylight, shared cast shadows, zero neon clutter, NO UI, NO text."
@@ -186,5 +187,6 @@
     "Kiếm Tu B": "Nguồn tham chiếu trang phục, chất liệu & trạng thái chiến đấu (CANDIDATE)",
     "Kiếm Tu C": "Nguồn tham chiếu chính cho tư thế sinh hoạt, trạng thái bình thường và toàn bộ Slot 03–10 (CANDIDATE)"
   },
-  "doorway_measurement_rule": "BẮT BUỘC đo và cập nhật doorClearBboxPx trên từng ảnh Nhà dân (Slot 04) và Lò rèn (Slot 06) mới trong cả scene_compositor.py và village-sandbox.html — không bao giờ bỏ qua phép kiểm tra cửa khi hết LEGACY_GAP."
+  "doorway_measurement_rule": "BẮT BUỘC đo và cập nhật doorClearBboxPx trên từng ảnh Nhà dân (Slot 04) và Lò rèn (Slot 06) mới trong cả scene_compositor.py và village-sandbox.html — không bao giờ bỏ qua phép kiểm tra cửa khi hết LEGACY_GAP.",
+  "dynamic_chaining_rule": "Sử dụng tài sản mới đạt chuẩn làm ImagePaths cho tài sản tiếp theo kết hợp neo V2 gốc chống sai lệch tích lũy: Slot 04/05 -> terrain_slot03 + kt_c + V2; Slot 06 -> house_slot04 + terrain_slot03 + V2; Slot 07 -> kt_c + an_c + forge_slot06; Slot 08 -> bach_ho_v2 + kt_c + terrain_slot03; Slot 09 -> terrain_slot03 + house_slot04 + forge_slot06; Slot 10 -> village_slot09 + kt_c + bach_ho_slot08."
 }

@@ -1,11 +1,11 @@
 window.VTC_CATALOG = {
   "project": "Vạn Tượng Các 01 · Thiên Mệnh",
   "schema_version": "1.0.0",
-  "total_assets": 35,
-  "total_bytes": 37132980,
+  "total_assets": 37,
+  "total_bytes": 40243064,
   "status_counts": {
     "APPROVED": 0,
-    "CANDIDATE": 11,
+    "CANDIDATE": 13,
     "EXPERIMENTAL": 12,
     "INTEGRATED": 0,
     "REFERENCE": 12,
@@ -13,6 +13,119 @@ window.VTC_CATALOG = {
   },
   "warnings": [],
   "assets": [
+    {
+      "asset_id": "VTC-QA-TER03-PREVIEW",
+      "name_vi": "Trải Nghiệm Thuần: Kiếm Tu C & An C Trên Địa Hình Gameplay Mới (Slot 03)",
+      "group": "20-quality-review",
+      "version": "1.0.0",
+      "purpose": "Kiểm chứng trực tiếp độ hòa quyện của Kiếm Tu C (152px) & An C (144px) trên nền địa hình Slot 03 mới không có lưới/UI kiểm định.",
+      "reference_images": [
+        "VTC-ENV-TER-003",
+        "VTC-CHR-KT-001C",
+        "VTC-NPC-AN-001C"
+      ],
+      "actual_model": "Python PIL Clean Experience Composite",
+      "production_prompt": "(Ghép thuần kỹ thuật không qua AI)",
+      "dimensions": "1344x756",
+      "camera_angle": "2.5D Isometric Experience View",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1344,
+        756
+      ],
+      "scale_spec": "1376x768 clean experience",
+      "layers": [
+        "slot03 terrain",
+        "cast shadows",
+        "Kiếm Tu C",
+        "An C"
+      ],
+      "status": "CANDIDATE",
+      "relations": [
+        "VTC-ENV-TER-003",
+        "VTC-CHR-KT-001C",
+        "VTC-NPC-AN-001C"
+      ],
+      "qa_result": "Hòa quyện xuất sắc — chứng minh hướng đồng bộ mỹ thuật đã khớp hoàn toàn giữa nhân vật và thế giới.",
+      "integration_readiness": "Tài liệu nghiệm thu trực quan cho chủ dự án",
+      "original_path": "20-quality-review/slot03_terrain_with_kiem_tu_c_an_c.png",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1344,
+          "height": 756,
+          "mode": "RGBA",
+          "has_alpha": true,
+          "has_real_alpha": false,
+          "useful_bbox": [
+            0,
+            0,
+            1344,
+            756
+          ],
+          "bytes": 2142660,
+          "sha256_16": "ba32b986bfc78d2e"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-ENV-TER-003",
+      "name_vi": "Địa Hình Gameplay Thôn Khởi Nguyên (Sóng 1B Slot 03 — Trống công trình)",
+      "group": "07-environment",
+      "version": "1.0.0",
+      "purpose": "Slot 03 Sóng 1B: nền địa hình 2.5D sống động, trống hoàn toàn nhà/cây lớn, có 3 sân đất bậc thang (trái-trên, phải, quảng trường đá tròn giữa), cầu đá & suối thác ngọc Tây Lĩnh.",
+      "reference_images": [
+        "VTC-CHR-KT-001C",
+        "ref_world_village_zone_v2.png",
+        "ref_world_map_v2.png"
+      ],
+      "actual_model": "gemini-nano-banana-3",
+      "production_prompt": "Wave 1B Slot 03 — Rich organic empty 2.5D gameplay terrain anchored to Kiếm Tu C & V2 originals.",
+      "dimensions": "1344x756",
+      "camera_angle": "2.5D Isometric (~28°)",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1376,
+        768
+      ],
+      "scale_spec": "16:9 Gameplay Baseplate (0 công trình cố định)",
+      "layers": [
+        "terrain_baseplate"
+      ],
+      "status": "CANDIDATE",
+      "relations": [
+        "VTC-CHR-KT-001C",
+        "VTC-QA-TER03-PREVIEW"
+      ],
+      "qa_result": "Xuất sắc — không gian thoáng rộng, chiều sâu bậc thang tự nhiên, không dính nhà/cây cố định, đồng bộ 100% với Kiếm Tu C & An C.",
+      "integration_readiness": "Làm ảnh tham chiếu động cho Slot 04–09 và nền Phương pháp B",
+      "original_path": "07-environment/thon-khoi-nguyen/originals/v2_03_dia_hinh_gameplay_orig.jpg",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1344,
+          "height": 756,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 967424,
+          "sha256_16": "a7f5da85444a1540"
+        },
+        "processed": null
+      }
+    },
     {
       "asset_id": "VTC-CHR-KT-001A",
       "name_vi": "Kiếm Tu Chuẩn — Mức A (Kế thừa sát V2)",
