@@ -14,7 +14,8 @@
     "method_b_world": "van-tuong-cac/20-quality-review/method_b_world_projected.png",
     "kt_c_alpha": "van-tuong-cac/02-characters/kiem-tu/processed/v2_02_kiem_tu_c_alpha.png",
     "kt_b_alpha": "van-tuong-cac/02-characters/kiem-tu/processed/v2_01_kiem_tu_b_alpha.png",
-    "terrain_slot03": "van-tuong-cac/07-environment/thon-khoi-nguyen/originals/v2_03_dia_hinh_gameplay_orig.jpg"
+    "terrain_slot03": "van-tuong-cac/07-environment/thon-khoi-nguyen/originals/v2_03_dia_hinh_gameplay_orig.jpg",
+    "tree_slot05_alpha": "van-tuong-cac/07-environment/thon-khoi-nguyen/processed/v2_05_cay_co_thu_alpha.png"
   },
   "wave_1b_codex_12_slots": [
     {
@@ -77,7 +78,7 @@
       "slot": "05",
       "id": "v2_05_cay_co_thu",
       "name": "Cây cổ thụ / Linh Thụ Bạch Hoa (Sinh khí & linh khí tự nhiên)",
-      "status": "PENDING_QUOTA",
+      "status": "DONE_CANDIDATE (07-environment/thon-khoi-nguyen/processed/v2_05_cay_co_thu_alpha.png)",
       "aspect_ratio": "4:3",
       "image_paths": [
         "terrain_slot03",

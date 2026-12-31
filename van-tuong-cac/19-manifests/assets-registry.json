@@ -1,6 +1,88 @@
 {
   "assets": [
     {
+      "asset_id": "VTC-QA-TER03-05",
+      "name_vi": "Thôn Khởi Nguyên (Tiến độ Sóng 1B): Địa hình 03 + Linh Thụ 05 + Kiếm Tu C + An C",
+      "group": "20-quality-review",
+      "version": "1.0.0",
+      "purpose": "Phiên bản trải nghiệm thuần ghép 4 tài sản độc lập hoàn toàn mới (Địa hình 03, Linh Thụ 05, Kiếm Tu C, An C) — kiểm chứng bố cục, bóng mát, lối đi mở rộng và tiếp xúc chân vững chãi của An trên thềm cầu.",
+      "reference_images": [
+        "VTC-ENV-TER-003",
+        "VTC-ENV-TREE-005",
+        "VTC-CHR-KT-001C",
+        "VTC-NPC-AN-001C"
+      ],
+      "actual_model": "Python PIL Clean Experience Composite",
+      "production_prompt": "(Ghép thuần kỹ thuật từ 4 tài sản độc lập)",
+      "dimensions": "1344x756",
+      "camera_angle": "2.5D Isometric Experience View",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1344,
+        756
+      ],
+      "scale_spec": "1344x756 clean experience",
+      "layers": [
+        "slot03 terrain",
+        "slot05 tree",
+        "Kiếm Tu C",
+        "An C"
+      ],
+      "status": "CANDIDATE",
+      "relations": [
+        "VTC-ENV-TER-003",
+        "VTC-ENV-TREE-005"
+      ],
+      "qa_result": "Hòa quyện xuất sắc — chứng minh sức mạnh thực tế của Phương pháp B bằng tài sản độc lập.",
+      "integration_readiness": "Tài liệu nghiệm thu trực quan cho chủ dự án",
+      "original_path": "20-quality-review/slot03_05_village_progress_preview.png",
+      "processed_path": null
+    },
+    {
+      "asset_id": "VTC-ENV-TREE-005",
+      "name_vi": "Linh Thụ Bạch Hoa (Sóng 1B Slot 05 — Cổ thụ ghế đá & lụa đỏ)",
+      "group": "07-environment",
+      "version": "1.0.0",
+      "purpose": "Slot 05 Sóng 1B: cây cổ thụ Linh Thụ Bạch Hoa đứng độc lập có ghế đá tự nhiên giữa rễ, thẻ gỗ & dải lụa đỏ mộc, đồng bộ 100% nét mực & bảng màu Slot 03 và Kiếm Tu C.",
+      "reference_images": [
+        "VTC-ENV-TER-003",
+        "VTC-CHR-KT-001C",
+        "ref_world_village_zone_v2.png"
+      ],
+      "actual_model": "gemini-nano-banana-3",
+      "production_prompt": "Wave 1B Slot 05 — White-Blossom Spirit Tree anchored to Slot 03 terrain & Kiếm Tu C.",
+      "dimensions": "1152x864",
+      "camera_angle": "2.5D Isometric (~28°)",
+      "anchor": [
+        0.4974,
+        0.9375
+      ],
+      "useful_bbox": [
+        101,
+        61,
+        1045,
+        810
+      ],
+      "scale_spec": "Cổ thụ trung tâm tạo bóng mát, không che khu vực tương tác",
+      "layers": [
+        "tree+bench+ribbons (alpha PNG)"
+      ],
+      "status": "CANDIDATE",
+      "relations": [
+        "VTC-ENV-TER-003",
+        "VTC-QA-TER03-05"
+      ],
+      "qa_result": "Xuất sắc — sạch alpha kẽ cành/rễ, giữ nguyên 100% hoa trắng không đục thủng, hòa quyện hoàn toàn vào Slot 03.",
+      "integration_readiness": "Sẵn sàng cho Phương pháp B & Sandbox (chờ chủ dự án duyệt APPROVED)",
+      "original_path": "07-environment/thon-khoi-nguyen/originals/v2_05_cay_co_thu_orig.jpg",
+      "processed_path": "07-environment/thon-khoi-nguyen/processed/v2_05_cay_co_thu_alpha.png"
+    },
+    {
       "asset_id": "VTC-QA-TER03-PREVIEW",
       "name_vi": "Trải Nghiệm Thuần: Kiếm Tu C & An C Trên Địa Hình Gameplay Mới (Slot 03)",
       "group": "20-quality-review",
@@ -70,7 +152,12 @@
       ],
       "scale_spec": "16:9 Gameplay Baseplate (0 công trình cố định)",
       "layers": [
-        "terrain_baseplate"
+        "terrain_baseplate (giữ nguyên gốc)",
+        "future_split: mặt nước suối & gợn sóng",
+        "future_split: thác nước động",
+        "future_split: lan can cầu đá (Y-sort khi nhân vật qua cầu)",
+        "future_split: cụm trúc tiền cảnh trái/phải",
+        "future_split: dãy núi sương hậu cảnh parallax"
       ],
       "status": "CANDIDATE",
       "relations": [
