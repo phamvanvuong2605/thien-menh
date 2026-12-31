@@ -1,0 +1,67 @@
+{
+  "coordinate_system": "HTML5 Canvas 2D (Top-Left Origin, bottom-center draw offset -w/2, -h)",
+  "village_default_zoom": 1.3,
+  "status": "CANDIDATE_PACKAGING_TEST (Not yet APPROVED for main)",
+  "sprites": [
+    {
+      "width": 864,
+      "height": 1152,
+      "png_bytes": 1086272,
+      "useful_bbox": [
+        102,
+        97,
+        769,
+        1100
+      ],
+      "useful_size": [
+        667,
+        1003
+      ],
+      "anchor_canvas_2d": [
+        0.5041,
+        0.9549
+      ],
+      "border_clipping_px": 0,
+      "semi_alpha_px": 1272,
+      "bright_halo_ratio_pct": 53.77,
+      "alpha_mask_path": "/home/antigravity/phamvanvuong2605/thien-menh/van-tuong-cac/20-quality-review/alpha-masks/kiem-tu-a_mask.png",
+      "asset_id": "VTC-CHR-KT-001A",
+      "slug": "kiem-tu-a",
+      "recommended_canvas_height_units": 96,
+      "screen_height_at_zoom_1_30_px": 125,
+      "hd_webp_bytes": 121744,
+      "runtime_364h_webp_bytes": 35138,
+      "runtime_size_reduction_pct": 96.77
+    },
+    {
+      "width": 864,
+      "height": 1152,
+      "png_bytes": 1061245,
+      "useful_bbox": [
+        181,
+        87,
+        653,
+        1114
+      ],
+      "useful_size": [
+        472,
+        1027
+      ],
+      "anchor_canvas_2d": [
+        0.4826,
+        0.967
+      ],
+      "border_clipping_px": 0,
+      "semi_alpha_px": 1250,
+      "bright_halo_ratio_pct": 57.44,
+      "alpha_mask_path": "/home/antigravity/phamvanvuong2605/thien-menh/van-tuong-cac/20-quality-review/alpha-masks/nguoi-dan-an-c_mask.png",
+      "asset_id": "VTC-NPC-AN-001C",
+      "slug": "nguoi-dan-an-c",
+      "recommended_canvas_height_units": 88,
+      "screen_height_at_zoom_1_30_px": 114,
+      "hd_webp_bytes": 100136,
+      "runtime_364h_webp_bytes": 27438,
+      "runtime_size_reduction_pct": 97.41
+    }
+  ]
+}

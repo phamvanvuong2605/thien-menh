@@ -173,20 +173,32 @@
   <div class="modal">
     <div class="stage-col">
       <div class="stage-bar">
-        <button id="btnViewProc" class="active">Bản đã xử lý (Alpha)</button>
-        <button id="btnViewOrig">Bản gốc (Original)</button>
-        <span style="margin-left:8px;color:var(--muted);">Zoom:</span>
+        <button id="btnViewProc" class="active">Alpha PNG</button>
+        <button id="btnViewOrig">Bản gốc</button>
+        <span style="margin-left:6px;color:var(--muted);">Zoom:</span>
         <button onclick="setZoom(0.6)">60%</button>
         <button onclick="setZoom(1)">100%</button>
-        <button onclick="setZoom(1.6)">160%</button>
-        <button onclick="setZoom(2.4)">240%</button>
-        <span style="margin-left:8px;color:var(--muted);">Nền:</span>
+        <button onclick="setZoom(1.8)">180%</button>
+        <span style="margin-left:6px;color:var(--gold);">Cỡ game:</span>
+        <button onclick="setGameHeight(96)">96px</button>
+        <button onclick="setGameHeight(126)">126px</button>
+        <button onclick="setGameHeight(220)">220px</button>
+        <button id="btnAnchor" onclick="toggleAnchor()">Điểm neo +</button>
+        <span style="margin-left:6px;color:var(--muted);">Nền:</span>
         <button onclick="setStageBg('bg-checker')">Caro</button>
         <button onclick="setStageBg('bg-dark')">Tối</button>
         <button onclick="setStageBg('bg-light')">Sáng</button>
         <button onclick="setStageBg('bg-grass')">Cỏ V2</button>
       </div>
-      <div class="stage bg-checker" id="modalStage"><img id="modalImg" src="" alt="" /></div>
+      <div class="stage bg-checker" id="modalStage">
+        <div id="imgWrapper" style="position:relative;display:inline-block;line-height:0;">
+          <img id="modalImg" src="" alt="" />
+          <div id="anchorDot" style="display:none;position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #ff4d4f;border-radius:50%;box-shadow:0 0 0 1px #000;pointer-events:none;">
+            <div style="position:absolute;left:50%;top:-6px;bottom:-6px;width:1px;background:#ff4d4f;"></div>
+            <div style="position:absolute;top:50%;left:-6px;right:-6px;height:1px;background:#ff4d4f;"></div>
+          </div>
+        </div>
+      </div>
     </div>
     <div class="info-col">
       <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;">
@@ -342,10 +354,35 @@ function updateModalView() {
   document.getElementById('mKv').innerHTML = fields.map(([k, v]) => `<div class="k">${k}</div><div class="v">${v}</div>`).join('');
 }
 
+let showAnchor = false;
+function updateAnchorMarker() {
+  const dot = document.getElementById('anchorDot');
+  if (!showAnchor || !currentAsset || !Array.isArray(currentAsset.anchor)) {
+    dot.style.display = 'none';
+    return;
+  }
+  dot.style.display = 'block';
+  dot.style.left = (currentAsset.anchor[0] * 100) + '%';
+  dot.style.top = (currentAsset.anchor[1] * 100) + '%';
+}
+function toggleAnchor() {
+  showAnchor = !showAnchor;
+  document.getElementById('btnAnchor').classList.toggle('active', showAnchor);
+  updateAnchorMarker();
+}
+function setGameHeight(px) {
+  const img = document.getElementById('modalImg');
+  if (!img.naturalHeight) return;
+  img.style.height = px + 'px';
+  img.style.width = 'auto';
+  updateAnchorMarker();
+}
 function setZoom(z) {
   currentZoom = z;
   const img = document.getElementById('modalImg');
+  img.style.height = 'auto';
   if (img.naturalWidth) img.style.width = Math.round(img.naturalWidth * currentZoom * 0.55) + 'px';
+  updateAnchorMarker();
 }
 function setStageBg(cls) {
   const st = document.getElementById('modalStage');

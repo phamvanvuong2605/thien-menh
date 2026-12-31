@@ -120,6 +120,88 @@
       "processed_path": null
     },
     {
+      "asset_id": "VTC-QA-3TIER-001",
+      "name_vi": "Nghiên cứu 3 Tầng Không Gian (Đại cảnh · Trung cảnh 126px · Cận cảnh 380px)",
+      "group": "20-quality-review",
+      "version": "1.0.0",
+      "purpose": "Kiểm chứng sự thống nhất thị giác xuyên suốt 3 tầng: Đại cảnh (Bản đồ đại lục V2), Trung cảnh (Gameplay zoom 1.30) và Cận cảnh (Đối thoại/Hồ sơ 380px).",
+      "reference_images": [
+        "VTC-REF-V2-S03",
+        "VTC-QA-METHOD-B-001",
+        "VTC-CHR-KT-001A",
+        "VTC-NPC-AN-001C"
+      ],
+      "actual_model": "scene_compositor.py (Python PIL)",
+      "production_prompt": "(Bảng đối chiếu 3 tầng không gian)",
+      "dimensions": "1800x620",
+      "camera_angle": "3 tầng: 40° / 28° / 3/4 cận",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1800,
+        620
+      ],
+      "scale_spec": "16:9 World / 126px Mid / 380px Close",
+      "layers": [
+        "composite 3-tier study"
+      ],
+      "status": "CANDIDATE",
+      "relations": [
+        "VTC-QA-METHOD-B-001"
+      ],
+      "qa_result": "Đạt kiểm định độ đọc rõ trên cả 3 tầng cho Kiếm Tu A & An C.",
+      "integration_readiness": "Tài liệu kiểm định Mục V",
+      "original_path": "20-quality-review/three_tier_spatial_study.png",
+      "processed_path": null
+    },
+    {
+      "asset_id": "VTC-QA-METHOD-B-001",
+      "name_vi": "Phương pháp B (Sơ bộ) — Ghép tỷ lệ gameplay 1366×768 + HUD V2",
+      "group": "20-quality-review",
+      "version": "1.0.0",
+      "purpose": "Ghép thuần kỹ thuật bằng scene_compositor.py (SX=43, SY=23, zoom=1.30): Kiếm Tu A (126px) + An C (118px) + HUD V2 + công trình repo cũ & Bạch Hổ V2 tách tạm để đo khoảng cách thực tế trước khi chạy Sóng 1B.",
+      "reference_images": [
+        "VTC-CHR-KT-001A",
+        "VTC-NPC-AN-001C",
+        "VTC-REF-V2-S01",
+        "VTC-REF-V2-S09"
+      ],
+      "actual_model": "scene_compositor.py (Python PIL — không vẽ lại AI)",
+      "production_prompt": "(Ghép thuần kỹ thuật trên hệ tọa độ ui/world/layout.js)",
+      "dimensions": "1366x768",
+      "camera_angle": "2.5D Isometric Gameplay (zoom 1.30)",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1366,
+        768
+      ],
+      "scale_spec": "Hero 126px, NPC 118px, Home 283w, Forge 293w, Tree 338w",
+      "layers": [
+        "bg",
+        "shadows",
+        "y-sorted entities",
+        "V2 HUD"
+      ],
+      "status": "CANDIDATE",
+      "relations": [
+        "VTC-CHR-KT-001A",
+        "VTC-NPC-AN-001C"
+      ],
+      "qa_result": "Phát hiện trực quan rõ 3 khoảng cách cần giải quyết ở Sóng 1B: công trình repo cũ lệch style, đuôi Bạch Hổ V2 dính mẩu cánh Chu Tước do chồng lưới 667px, cần nền địa hình trống Slot 09.",
+      "integration_readiness": "Tài liệu đối chiếu Phương pháp A vs B",
+      "original_path": "20-quality-review/method_b_gameplay_prototype.png",
+      "processed_path": null
+    },
+    {
       "asset_id": "VTC-REF-V2-S01",
       "name_vi": "Bảng 01 V2 · Giao Diện UI/HUD & Nút Bấm",
       "group": "01-reference",

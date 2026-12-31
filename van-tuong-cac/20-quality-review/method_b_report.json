@@ -1,0 +1,92 @@
+{
+  "canvas_size": [
+    1366,
+    768
+  ],
+  "camera_zoom": 1.3,
+  "isometric_ratio": "43.0:23.0",
+  "terrain_source": "ref_world_village_zone_v2.png (Tạm nền V2 trước khi sinh Lớp 09 Địa hình)",
+  "entities_placed": [
+    {
+      "label": "Repo hiện hành: Linh Thụ (Đối chứng khoảng cách)",
+      "foot_anchor_xy": [
+        690,
+        365
+      ],
+      "rendered_wh": [
+        338,
+        225
+      ]
+    },
+    {
+      "label": "Repo hiện hành: Nhà dân (Đối chứng khoảng cách)",
+      "foot_anchor_xy": [
+        340,
+        410
+      ],
+      "rendered_wh": [
+        283,
+        190
+      ]
+    },
+    {
+      "label": "Repo hiện hành: Lò rèn (Đối chứng khoảng cách)",
+      "foot_anchor_xy": [
+        1020,
+        455
+      ],
+      "rendered_wh": [
+        293,
+        238
+      ]
+    },
+    {
+      "label": "Repo hiện hành: Thợ rèn Đào (Đối chứng khoảng cách)",
+      "foot_anchor_xy": [
+        925,
+        520
+      ],
+      "rendered_wh": [
+        52,
+        116
+      ]
+    },
+    {
+      "label": "VTC An Người dân C (Alpha thật)",
+      "foot_anchor_xy": [
+        430,
+        540
+      ],
+      "rendered_wh": [
+        54,
+        118
+      ]
+    },
+    {
+      "label": "VTC Kiếm Tu A (Alpha thật)",
+      "foot_anchor_xy": [
+        560,
+        560
+      ],
+      "rendered_wh": [
+        83,
+        126
+      ]
+    },
+    {
+      "label": "V2 Gốc: Bạch Hổ (Tách tạm nền đen)",
+      "foot_anchor_xy": [
+        770,
+        585
+      ],
+      "rendered_wh": [
+        143,
+        142
+      ]
+    }
+  ],
+  "outputs": [
+    "/home/antigravity/phamvanvuong2605/thien-menh/van-tuong-cac/20-quality-review/method_b_gameplay_prototype.png",
+    "/home/antigravity/phamvanvuong2605/thien-menh/van-tuong-cac/20-quality-review/three_tier_spatial_study.png"
+  ]
+}
