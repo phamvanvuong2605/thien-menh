@@ -1,0 +1,1276 @@
+{
+  "project": "Vạn Tượng Các 01 · Thiên Mệnh",
+  "schema_version": "1.0.0",
+  "total_assets": 27,
+  "total_bytes": 27428557,
+  "status_counts": {
+    "APPROVED": 0,
+    "CANDIDATE": 3,
+    "EXPERIMENTAL": 12,
+    "INTEGRATED": 0,
+    "REFERENCE": 12,
+    "REJECTED": 0
+  },
+  "warnings": [],
+  "assets": [
+    {
+      "asset_id": "VTC-CHR-KT-001A",
+      "name_vi": "Kiếm Tu Chuẩn — Mức A (Kế thừa sát V2)",
+      "group": "02-characters",
+      "version": "1.0.0",
+      "purpose": "Mẫu đối chứng Mức A kế thừa trực tiếp Kiếm Tu gốc V2 độ phân giải cao, nền sáng tách PNG alpha thật.",
+      "reference_images": [
+        "01-reference/v2-official-pack/cropped-refs/ref_kiem_tu_v2_idle.png",
+        "01-reference/v2-official-pack/cropped-refs/ref_kiem_tu_v2_sheet.png"
+      ],
+      "actual_model": "gemini-nano-banana-3",
+      "production_prompt": "LEVEL A (Faithful V2 Inheritance): Full-body 2D xianxia game character sprite of the exact same Sword Cultivator from attached V2 references on flat uniform #E8ECE8 background.",
+      "dimensions": "864x1152",
+      "camera_angle": "3/4 chính diện 2.5D",
+      "anchor": [
+        0.5041,
+        0.9549
+      ],
+      "useful_bbox": [
+        102,
+        97,
+        769,
+        1100
+      ],
+      "scale_spec": "6.5 đầu · chuẩn gameplay 96-98 đơn vị Canvas",
+      "layers": [
+        "body+robe+sword (alpha PNG)",
+        "VFX tách riêng"
+      ],
+      "status": "CANDIDATE",
+      "relations": [
+        "VTC-REF-V2-S13",
+        "VTC-QA-COMP-001"
+      ],
+      "qa_result": "Đạt vòng 1-3 (9.3/10): khớp 100% DNA V2, sạch nền alpha không halo đen, không cắt tóc/kiếm.",
+      "integration_readiness": "Sẵn sàng đóng gói WebP sau khi chủ dự án duyệt APPROVED",
+      "original_path": "02-characters/kiem-tu/originals/v2_03_kiem_tu_a_orig.jpg",
+      "processed_path": "02-characters/kiem-tu/processed/v2_03_kiem_tu_a_alpha.png",
+      "file_meta": {
+        "original": {
+          "width": 864,
+          "height": 1152,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 527397,
+          "sha256_16": "61a6f9f72f3adb52"
+        },
+        "processed": {
+          "width": 864,
+          "height": 1152,
+          "mode": "RGBA",
+          "has_alpha": true,
+          "has_real_alpha": true,
+          "useful_bbox": [
+            102,
+            97,
+            769,
+            1100
+          ],
+          "bytes": 1086272,
+          "sha256_16": "2a6f9eadcfb48cac"
+        }
+      }
+    },
+    {
+      "asset_id": "VTC-NPC-AN-001C",
+      "name_vi": "An (Người dân giữ nước Thôn Khởi Nguyên) — Mức C",
+      "group": "05-npc",
+      "version": "1.1.0",
+      "purpose": "Mẫu đối chứng Mức C (Kế thừa V2 + Bản sắc Thiên Mệnh): cư dân đời thường giữ sổ chia nước, đồng bộ 100% phong cách 2D ink-line với Kiếm Tu V2.",
+      "reference_images": [
+        "01-reference/v2-official-pack/cropped-refs/ref_kiem_tu_v2_idle.png",
+        "01-reference/v2-official-pack/cropped-refs/ref_world_village_zone_v2.png"
+      ],
+      "actual_model": "gemini-nano-banana-3",
+      "production_prompt": "LEVEL C (V2 Inherited + Thien Menh Identity): Full-body 2D xianxia game NPC illustration of An, water-gate keeper of Origin Village, matching Sword Cultivator 2D ink-line stylized system on flat #E8ECE8 background.",
+      "dimensions": "864x1152",
+      "camera_angle": "3/4 chính diện 2.5D",
+      "anchor": [
+        0.4826,
+        0.967
+      ],
+      "useful_bbox": [
+        181,
+        87,
+        653,
+        1114
+      ],
+      "scale_spec": "6.5 đầu · chuẩn NPC 74-90 đơn vị Canvas",
+      "layers": [
+        "body+tools (alpha PNG)"
+      ],
+      "status": "CANDIDATE",
+      "relations": [
+        "VTC-CHR-KT-001A",
+        "VTC-REF-V2-S03",
+        "VTC-QA-COMP-001"
+      ],
+      "qa_result": "Đạt sau sửa lỗi vòng 2 (9.2/10): đã làm sạch lỗ nền kín bên trong quai xô gỗ bằng --remove-holes.",
+      "integration_readiness": "Sẵn sàng đóng gói WebP sau khi chủ dự án duyệt APPROVED",
+      "original_path": "05-npc/originals/v2_01_nguoi_dan_c_orig.jpg",
+      "processed_path": "05-npc/processed/v2_01_nguoi_dan_c_alpha.png",
+      "file_meta": {
+        "original": {
+          "width": 864,
+          "height": 1152,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 495738,
+          "sha256_16": "2ae4643b0574553d"
+        },
+        "processed": {
+          "width": 864,
+          "height": 1152,
+          "mode": "RGBA",
+          "has_alpha": true,
+          "has_real_alpha": true,
+          "useful_bbox": [
+            181,
+            87,
+            653,
+            1114
+          ],
+          "bytes": 1061245,
+          "sha256_16": "8f12eebf5c634368"
+        }
+      }
+    },
+    {
+      "asset_id": "VTC-QA-COMP-001",
+      "name_vi": "Bảng Ghép Kiểm Định Đồng Bộ V2 (Kiếm Tu V2 + Kiếm Tu A + An C trên nền Làng V2)",
+      "group": "20-quality-review",
+      "version": "1.1.0",
+      "purpose": "Bằng chứng kiểm nghiệm thực tế Mục VII: đặt Kiếm Tu gốc V2, Kiếm Tu mới Mức A (alpha) và An Người dân Mức C (alpha) cạnh nhau và ghép trực tiếp lên vùng làng Bản Đồ V2 ở cả cỡ lớn lẫn cỡ nhỏ 115px.",
+      "reference_images": [
+        "VTC-REF-V2-S13",
+        "VTC-REF-V2-S03",
+        "VTC-CHR-KT-001A",
+        "VTC-NPC-AN-001C"
+      ],
+      "actual_model": "Python PIL Composite Verification",
+      "production_prompt": "(Ảnh ghép kiểm định kỹ thuật không qua tái tạo AI)",
+      "dimensions": "1800x900",
+      "camera_angle": "Đối chiếu song song + Cảnh 2.5D",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1800,
+        900
+      ],
+      "scale_spec": "520px đối chiếu / 340px cận / 115px gameplay",
+      "layers": [
+        "composite QA plate"
+      ],
+      "status": "CANDIDATE",
+      "relations": [
+        "VTC-CHR-KT-001A",
+        "VTC-NPC-AN-001C",
+        "VTC-REF-V2-S03"
+      ],
+      "qa_result": "Đạt kiểm định đồng bộ mỹ thuật và sạch alpha quai xô.",
+      "integration_readiness": "Tài liệu nghiệm thu cho chủ dự án",
+      "original_path": "20-quality-review/v2_compatibility_verification_plate.png",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1800,
+          "height": 900,
+          "mode": "RGBA",
+          "has_alpha": true,
+          "has_real_alpha": false,
+          "useful_bbox": [
+            0,
+            0,
+            1800,
+            900
+          ],
+          "bytes": 2018673,
+          "sha256_16": "51abc6a203a067c0"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-REF-V2-S01",
+      "name_vi": "Bảng 01 V2 · Giao Diện UI/HUD & Nút Bấm",
+      "group": "01-reference",
+      "version": "2.0.0",
+      "purpose": "Tài sản gốc trích từ Tu_Tien_Thien_Menh_Full_Asset_Pack_v2.pdf làm chuẩn tham chiếu chính thức.",
+      "reference_images": [],
+      "actual_model": "Gemini (bộ V2 chủ dự án cung cấp)",
+      "production_prompt": "(Nguồn gốc từ bộ V2 PDF — không tạo lại)",
+      "dimensions": "1344x756",
+      "camera_angle": "2D / 2.5D V2",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1344,
+        756
+      ],
+      "scale_spec": "Nguồn PDF nén JPEG 1344x756",
+      "layers": [
+        "flattened RGB on #000000 (trừ Bảng 03)"
+      ],
+      "status": "REFERENCE",
+      "relations": [
+        "Tu_Tien_Thien_Menh_Config_v2.json"
+      ],
+      "qa_result": "B — Cần tách alpha từ PNG gốc",
+      "integration_readiness": "Tham chiếu gốc (không tích hợp trực tiếp khi chưa xử lý alpha/cắt ô)",
+      "original_path": "01-reference/v2-official-pack/extracted-images/sheet-000.png",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1344,
+          "height": 756,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 796375,
+          "sha256_16": "e307189425a95f27"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-REF-V2-S02",
+      "name_vi": "Bảng 02 V2 · 24 Vật Phẩm, Đan Dược, Pháp Bảo & Bí Kíp",
+      "group": "01-reference",
+      "version": "2.0.0",
+      "purpose": "Tài sản gốc trích từ Tu_Tien_Thien_Menh_Full_Asset_Pack_v2.pdf làm chuẩn tham chiếu chính thức.",
+      "reference_images": [],
+      "actual_model": "Gemini (bộ V2 chủ dự án cung cấp)",
+      "production_prompt": "(Nguồn gốc từ bộ V2 PDF — không tạo lại)",
+      "dimensions": "1344x756",
+      "camera_angle": "2D / 2.5D V2",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1344,
+        756
+      ],
+      "scale_spec": "Nguồn PDF nén JPEG 1344x756",
+      "layers": [
+        "flattened RGB on #000000 (trừ Bảng 03)"
+      ],
+      "status": "REFERENCE",
+      "relations": [
+        "Tu_Tien_Thien_Menh_Config_v2.json"
+      ],
+      "qa_result": "B — Tách lớp VFX khỏi nền đen",
+      "integration_readiness": "Tham chiếu gốc (không tích hợp trực tiếp khi chưa xử lý alpha/cắt ô)",
+      "original_path": "01-reference/v2-official-pack/extracted-images/sheet-001.png",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1344,
+          "height": 756,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 915160,
+          "sha256_16": "6005a0768c918c00"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-REF-V2-S03",
+      "name_vi": "Bảng 03 V2 · Bản Đồ Thế Giới Đại Lục Tu Tiên (Chuẩn màu & thế giới)",
+      "group": "01-reference",
+      "version": "2.0.0",
+      "purpose": "Tài sản gốc trích từ Tu_Tien_Thien_Menh_Full_Asset_Pack_v2.pdf làm chuẩn tham chiếu chính thức.",
+      "reference_images": [],
+      "actual_model": "Gemini (bộ V2 chủ dự án cung cấp)",
+      "production_prompt": "(Nguồn gốc từ bộ V2 PDF — không tạo lại)",
+      "dimensions": "1344x756",
+      "camera_angle": "2D / 2.5D V2",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1344,
+        756
+      ],
+      "scale_spec": "Nguồn PDF nén JPEG 1344x756",
+      "layers": [
+        "flattened RGB on #000000 (trừ Bảng 03)"
+      ],
+      "status": "REFERENCE",
+      "relations": [
+        "Tu_Tien_Thien_Menh_Config_v2.json"
+      ],
+      "qa_result": "A/D — Chuẩn tham chiếu thế giới",
+      "integration_readiness": "Tham chiếu gốc (không tích hợp trực tiếp khi chưa xử lý alpha/cắt ô)",
+      "original_path": "01-reference/v2-official-pack/extracted-images/sheet-002.png",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1344,
+          "height": 756,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 1790853,
+          "sha256_16": "b0a7f7eff297373c"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-REF-V2-S05",
+      "name_vi": "Bảng 05 V2 · Boss Ma Tướng / Thiên Ma Vực Ngoại (439px chồng ranh)",
+      "group": "01-reference",
+      "version": "2.0.0",
+      "purpose": "Tài sản gốc trích từ Tu_Tien_Thien_Menh_Full_Asset_Pack_v2.pdf làm chuẩn tham chiếu chính thức.",
+      "reference_images": [],
+      "actual_model": "Gemini (bộ V2 chủ dự án cung cấp)",
+      "production_prompt": "(Nguồn gốc từ bộ V2 PDF — không tạo lại)",
+      "dimensions": "1344x756",
+      "camera_angle": "2D / 2.5D V2",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1344,
+        756
+      ],
+      "scale_spec": "Nguồn PDF nén JPEG 1344x756",
+      "layers": [
+        "flattened RGB on #000000 (trừ Bảng 03)"
+      ],
+      "status": "REFERENCE",
+      "relations": [
+        "Tu_Tien_Thien_Menh_Config_v2.json"
+      ],
+      "qa_result": "C/D — Chồng biên & nền đen",
+      "integration_readiness": "Tham chiếu gốc (không tích hợp trực tiếp khi chưa xử lý alpha/cắt ô)",
+      "original_path": "01-reference/v2-official-pack/extracted-images/sheet-003.png",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1344,
+          "height": 756,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 914508,
+          "sha256_16": "a36ae646621bb955"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-REF-V2-S06",
+      "name_vi": "Bảng 06 V2 · Tiên Đế & Thần Tướng Thiên Giới (410px chồng ranh)",
+      "group": "01-reference",
+      "version": "2.0.0",
+      "purpose": "Tài sản gốc trích từ Tu_Tien_Thien_Menh_Full_Asset_Pack_v2.pdf làm chuẩn tham chiếu chính thức.",
+      "reference_images": [],
+      "actual_model": "Gemini (bộ V2 chủ dự án cung cấp)",
+      "production_prompt": "(Nguồn gốc từ bộ V2 PDF — không tạo lại)",
+      "dimensions": "1344x756",
+      "camera_angle": "2D / 2.5D V2",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1344,
+        756
+      ],
+      "scale_spec": "Nguồn PDF nén JPEG 1344x756",
+      "layers": [
+        "flattened RGB on #000000 (trừ Bảng 03)"
+      ],
+      "status": "REFERENCE",
+      "relations": [
+        "Tu_Tien_Thien_Menh_Config_v2.json"
+      ],
+      "qa_result": "D — Tham chiếu tạo hình",
+      "integration_readiness": "Tham chiếu gốc (không tích hợp trực tiếp khi chưa xử lý alpha/cắt ô)",
+      "original_path": "01-reference/v2-official-pack/extracted-images/sheet-004.png",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1344,
+          "height": 756,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 996831,
+          "sha256_16": "072652a8c745175e"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-REF-V2-S07",
+      "name_vi": "Bảng 07 V2 · Thánh Nhân & Cổ Thần Thượng Cổ (225px chồng ranh)",
+      "group": "01-reference",
+      "version": "2.0.0",
+      "purpose": "Tài sản gốc trích từ Tu_Tien_Thien_Menh_Full_Asset_Pack_v2.pdf làm chuẩn tham chiếu chính thức.",
+      "reference_images": [],
+      "actual_model": "Gemini (bộ V2 chủ dự án cung cấp)",
+      "production_prompt": "(Nguồn gốc từ bộ V2 PDF — không tạo lại)",
+      "dimensions": "1344x756",
+      "camera_angle": "2D / 2.5D V2",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1344,
+        756
+      ],
+      "scale_spec": "Nguồn PDF nén JPEG 1344x756",
+      "layers": [
+        "flattened RGB on #000000 (trừ Bảng 03)"
+      ],
+      "status": "REFERENCE",
+      "relations": [
+        "Tu_Tien_Thien_Menh_Config_v2.json"
+      ],
+      "qa_result": "D — Tham chiếu tạo hình",
+      "integration_readiness": "Tham chiếu gốc (không tích hợp trực tiếp khi chưa xử lý alpha/cắt ô)",
+      "original_path": "01-reference/v2-official-pack/extracted-images/sheet-005.png",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1344,
+          "height": 756,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 902458,
+          "sha256_16": "8fc0f298885bc30e"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-REF-V2-S08",
+      "name_vi": "Bảng 08 V2 · Ma Thần Thượng Cổ / Tổ Vu (315px chồng ranh)",
+      "group": "01-reference",
+      "version": "2.0.0",
+      "purpose": "Tài sản gốc trích từ Tu_Tien_Thien_Menh_Full_Asset_Pack_v2.pdf làm chuẩn tham chiếu chính thức.",
+      "reference_images": [],
+      "actual_model": "Gemini (bộ V2 chủ dự án cung cấp)",
+      "production_prompt": "(Nguồn gốc từ bộ V2 PDF — không tạo lại)",
+      "dimensions": "1344x756",
+      "camera_angle": "2D / 2.5D V2",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1344,
+        756
+      ],
+      "scale_spec": "Nguồn PDF nén JPEG 1344x756",
+      "layers": [
+        "flattened RGB on #000000 (trừ Bảng 03)"
+      ],
+      "status": "REFERENCE",
+      "relations": [
+        "Tu_Tien_Thien_Menh_Config_v2.json"
+      ],
+      "qa_result": "D — Tham chiếu tạo hình",
+      "integration_readiness": "Tham chiếu gốc (không tích hợp trực tiếp khi chưa xử lý alpha/cắt ô)",
+      "original_path": "01-reference/v2-official-pack/extracted-images/sheet-006.png",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1344,
+          "height": 756,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 943218,
+          "sha256_16": "2dca3bbbcb9ec0fa"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-REF-V2-S09",
+      "name_vi": "Bảng 09 V2 · Thần Thú Tứ Tượng & Kỳ Lân (Chuẩn Bạch Hổ · 667px chồng ranh)",
+      "group": "01-reference",
+      "version": "2.0.0",
+      "purpose": "Tài sản gốc trích từ Tu_Tien_Thien_Menh_Full_Asset_Pack_v2.pdf làm chuẩn tham chiếu chính thức.",
+      "reference_images": [],
+      "actual_model": "Gemini (bộ V2 chủ dự án cung cấp)",
+      "production_prompt": "(Nguồn gốc từ bộ V2 PDF — không tạo lại)",
+      "dimensions": "1344x756",
+      "camera_angle": "2D / 2.5D V2",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1344,
+        756
+      ],
+      "scale_spec": "Nguồn PDF nén JPEG 1344x756",
+      "layers": [
+        "flattened RGB on #000000 (trừ Bảng 03)"
+      ],
+      "status": "REFERENCE",
+      "relations": [
+        "Tu_Tien_Thien_Menh_Config_v2.json"
+      ],
+      "qa_result": "D — Chuẩn nhận dạng Bạch Hổ",
+      "integration_readiness": "Tham chiếu gốc (không tích hợp trực tiếp khi chưa xử lý alpha/cắt ô)",
+      "original_path": "01-reference/v2-official-pack/extracted-images/sheet-007.png",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1344,
+          "height": 756,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 871710,
+          "sha256_16": "e53d519abb42a36b"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-REF-V2-S10",
+      "name_vi": "Bảng 10 V2 · Thần Thú Biến Dị / Ác Thú Hồng Hoang (525px chồng ranh)",
+      "group": "01-reference",
+      "version": "2.0.0",
+      "purpose": "Tài sản gốc trích từ Tu_Tien_Thien_Menh_Full_Asset_Pack_v2.pdf làm chuẩn tham chiếu chính thức.",
+      "reference_images": [],
+      "actual_model": "Gemini (bộ V2 chủ dự án cung cấp)",
+      "production_prompt": "(Nguồn gốc từ bộ V2 PDF — không tạo lại)",
+      "dimensions": "1344x756",
+      "camera_angle": "2D / 2.5D V2",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1344,
+        756
+      ],
+      "scale_spec": "Nguồn PDF nén JPEG 1344x756",
+      "layers": [
+        "flattened RGB on #000000 (trừ Bảng 03)"
+      ],
+      "status": "REFERENCE",
+      "relations": [
+        "Tu_Tien_Thien_Menh_Config_v2.json"
+      ],
+      "qa_result": "D — Tham chiếu tạo hình",
+      "integration_readiness": "Tham chiếu gốc (không tích hợp trực tiếp khi chưa xử lý alpha/cắt ô)",
+      "original_path": "01-reference/v2-official-pack/extracted-images/sheet-008.png",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1344,
+          "height": 756,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 874946,
+          "sha256_16": "04d179ddcb5e59d2"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-REF-V2-S11",
+      "name_vi": "Bảng 11 V2 · Animation Kiếm Tu Chạy & Ngự Kiếm (144px chồng ranh)",
+      "group": "01-reference",
+      "version": "2.0.0",
+      "purpose": "Tài sản gốc trích từ Tu_Tien_Thien_Menh_Full_Asset_Pack_v2.pdf làm chuẩn tham chiếu chính thức.",
+      "reference_images": [],
+      "actual_model": "Gemini (bộ V2 chủ dự án cung cấp)",
+      "production_prompt": "(Nguồn gốc từ bộ V2 PDF — không tạo lại)",
+      "dimensions": "1344x756",
+      "camera_angle": "2D / 2.5D V2",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1344,
+        756
+      ],
+      "scale_spec": "Nguồn PDF nén JPEG 1344x756",
+      "layers": [
+        "flattened RGB on #000000 (trừ Bảng 03)"
+      ],
+      "status": "REFERENCE",
+      "relations": [
+        "Tu_Tien_Thien_Menh_Config_v2.json"
+      ],
+      "qa_result": "C — Lỗi 2 kiếm khi ngự kiếm & 224x378/ô",
+      "integration_readiness": "Tham chiếu gốc (không tích hợp trực tiếp khi chưa xử lý alpha/cắt ô)",
+      "original_path": "01-reference/v2-official-pack/extracted-images/sheet-009.png",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1344,
+          "height": 756,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 847824,
+          "sha256_16": "f98b3ae367adbdaf"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-REF-V2-S12",
+      "name_vi": "Bảng 12 V2 · Animation Kiếm Tu Xuất Chiêu & Triệu Hồi (179px chồng ranh)",
+      "group": "01-reference",
+      "version": "2.0.0",
+      "purpose": "Tài sản gốc trích từ Tu_Tien_Thien_Menh_Full_Asset_Pack_v2.pdf làm chuẩn tham chiếu chính thức.",
+      "reference_images": [],
+      "actual_model": "Gemini (bộ V2 chủ dự án cung cấp)",
+      "production_prompt": "(Nguồn gốc từ bộ V2 PDF — không tạo lại)",
+      "dimensions": "1344x756",
+      "camera_angle": "2D / 2.5D V2",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1344,
+        756
+      ],
+      "scale_spec": "Nguồn PDF nén JPEG 1344x756",
+      "layers": [
+        "flattened RGB on #000000 (trừ Bảng 03)"
+      ],
+      "status": "REFERENCE",
+      "relations": [
+        "Tu_Tien_Thien_Menh_Config_v2.json"
+      ],
+      "qa_result": "C — Trôi màu đai áo & dính VFX",
+      "integration_readiness": "Tham chiếu gốc (không tích hợp trực tiếp khi chưa xử lý alpha/cắt ô)",
+      "original_path": "01-reference/v2-official-pack/extracted-images/sheet-010.png",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1344,
+          "height": 756,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 1023896,
+          "sha256_16": "0b2468882a910dc1"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-REF-V2-S13",
+      "name_vi": "Bảng 13 V2 · Animation Kiếm Tu Đứng Chờ & Trúng Đòn (Chuẩn Kiếm Tu gốc)",
+      "group": "01-reference",
+      "version": "2.0.0",
+      "purpose": "Tài sản gốc trích từ Tu_Tien_Thien_Menh_Full_Asset_Pack_v2.pdf làm chuẩn tham chiếu chính thức.",
+      "reference_images": [],
+      "actual_model": "Gemini (bộ V2 chủ dự án cung cấp)",
+      "production_prompt": "(Nguồn gốc từ bộ V2 PDF — không tạo lại)",
+      "dimensions": "1344x756",
+      "camera_angle": "2D / 2.5D V2",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "useful_bbox": [
+        0,
+        0,
+        1344,
+        756
+      ],
+      "scale_spec": "Nguồn PDF nén JPEG 1344x756",
+      "layers": [
+        "flattened RGB on #000000 (trừ Bảng 03)"
+      ],
+      "status": "REFERENCE",
+      "relations": [
+        "Tu_Tien_Thien_Menh_Config_v2.json"
+      ],
+      "qa_result": "C/D — Khung 0 chuẩn gốc; khung 3 đổi màu kiếm",
+      "integration_readiness": "Tham chiếu gốc (không tích hợp trực tiếp khi chưa xử lý alpha/cắt ô)",
+      "original_path": "01-reference/v2-official-pack/extracted-images/sheet-011.png",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1344,
+          "height": 756,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 883410,
+          "sha256_16": "9523b777810d805d"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-EXP-PRE-01",
+      "name_vi": "Tiền-V2 · Phương án A (Bán tả thực) · Bạch Hổ",
+      "group": "00-art-direction",
+      "version": "0.1.0",
+      "purpose": "Phương án thử nghiệm trước khi nhận bộ V2 — lưu bảo tồn làm tư liệu đối chứng (đã tạm dừng nhân rộng theo chỉ đạo).",
+      "reference_images": [],
+      "actual_model": "gemini-nano-banana-3",
+      "production_prompt": "Pre-V2 comparative study: dir_a_bach_ho",
+      "dimensions": "1152x864",
+      "camera_angle": "3/4 hoặc 2.5D",
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "useful_bbox": null,
+      "scale_spec": "Concept đối chứng",
+      "layers": [
+        "full scene"
+      ],
+      "status": "EXPERIMENTAL",
+      "relations": [
+        "00-art-direction/ART_BIBLE_THIEN_MENH_V2_INHERITED.md"
+      ],
+      "qa_result": "Bảo tồn đối chứng — không nhân rộng vì lệch hệ 2D ink-line V2.",
+      "integration_readiness": "Không tích hợp (tư liệu nghiên cứu)",
+      "original_path": "00-art-direction/pre-v2-comparative-archive/dir_a_bach_ho_1798696445670.jpg",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1152,
+          "height": 864,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 820908,
+          "sha256_16": "a298d6f71a3ca32a"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-EXP-PRE-02",
+      "name_vi": "Tiền-V2 · Phương án A (Bán tả thực) · Kiếm Tu",
+      "group": "00-art-direction",
+      "version": "0.1.0",
+      "purpose": "Phương án thử nghiệm trước khi nhận bộ V2 — lưu bảo tồn làm tư liệu đối chứng (đã tạm dừng nhân rộng theo chỉ đạo).",
+      "reference_images": [],
+      "actual_model": "gemini-nano-banana-3",
+      "production_prompt": "Pre-V2 comparative study: dir_a_kiem_tu",
+      "dimensions": "864x1152",
+      "camera_angle": "3/4 hoặc 2.5D",
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "useful_bbox": null,
+      "scale_spec": "Concept đối chứng",
+      "layers": [
+        "full scene"
+      ],
+      "status": "EXPERIMENTAL",
+      "relations": [
+        "00-art-direction/ART_BIBLE_THIEN_MENH_V2_INHERITED.md"
+      ],
+      "qa_result": "Bảo tồn đối chứng — không nhân rộng vì lệch hệ 2D ink-line V2.",
+      "integration_readiness": "Không tích hợp (tư liệu nghiên cứu)",
+      "original_path": "00-art-direction/pre-v2-comparative-archive/dir_a_kiem_tu_1798696386153.jpg",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 864,
+          "height": 1152,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 760002,
+          "sha256_16": "8d4ba74d8b64a5db"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-EXP-PRE-03",
+      "name_vi": "Tiền-V2 · Phương án A (Bán tả thực) · Người dân",
+      "group": "00-art-direction",
+      "version": "0.1.0",
+      "purpose": "Phương án thử nghiệm trước khi nhận bộ V2 — lưu bảo tồn làm tư liệu đối chứng (đã tạm dừng nhân rộng theo chỉ đạo).",
+      "reference_images": [],
+      "actual_model": "gemini-nano-banana-3",
+      "production_prompt": "Pre-V2 comparative study: dir_a_nguoi_dan",
+      "dimensions": "864x1152",
+      "camera_angle": "3/4 hoặc 2.5D",
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "useful_bbox": null,
+      "scale_spec": "Concept đối chứng",
+      "layers": [
+        "full scene"
+      ],
+      "status": "EXPERIMENTAL",
+      "relations": [
+        "00-art-direction/ART_BIBLE_THIEN_MENH_V2_INHERITED.md"
+      ],
+      "qa_result": "Bảo tồn đối chứng — không nhân rộng vì lệch hệ 2D ink-line V2.",
+      "integration_readiness": "Không tích hợp (tư liệu nghiên cứu)",
+      "original_path": "00-art-direction/pre-v2-comparative-archive/dir_a_nguoi_dan_1798696442334.jpg",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 864,
+          "height": 1152,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 840912,
+          "sha256_16": "74e0e4c47adbddda"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-EXP-PRE-04",
+      "name_vi": "Tiền-V2 · Phương án A (Bán tả thực) · Thôn Khởi Nguyên",
+      "group": "00-art-direction",
+      "version": "0.1.0",
+      "purpose": "Phương án thử nghiệm trước khi nhận bộ V2 — lưu bảo tồn làm tư liệu đối chứng (đã tạm dừng nhân rộng theo chỉ đạo).",
+      "reference_images": [],
+      "actual_model": "gemini-nano-banana-3",
+      "production_prompt": "Pre-V2 comparative study: dir_a_thon_khoi_nguyen",
+      "dimensions": "1344x756",
+      "camera_angle": "3/4 hoặc 2.5D",
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "useful_bbox": null,
+      "scale_spec": "Concept đối chứng",
+      "layers": [
+        "full scene"
+      ],
+      "status": "EXPERIMENTAL",
+      "relations": [
+        "00-art-direction/ART_BIBLE_THIEN_MENH_V2_INHERITED.md"
+      ],
+      "qa_result": "Bảo tồn đối chứng — không nhân rộng vì lệch hệ 2D ink-line V2.",
+      "integration_readiness": "Không tích hợp (tư liệu nghiên cứu)",
+      "original_path": "00-art-direction/pre-v2-comparative-archive/dir_a_thon_khoi_nguyen_1798696388644.jpg",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1344,
+          "height": 756,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 1039487,
+          "sha256_16": "90307c42287fb827"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-EXP-PRE-05",
+      "name_vi": "Tiền-V2 · Phương án B (Thủy mặc khoáng vật) · Bạch Hổ",
+      "group": "00-art-direction",
+      "version": "0.1.0",
+      "purpose": "Phương án thử nghiệm trước khi nhận bộ V2 — lưu bảo tồn làm tư liệu đối chứng (đã tạm dừng nhân rộng theo chỉ đạo).",
+      "reference_images": [],
+      "actual_model": "gemini-nano-banana-3",
+      "production_prompt": "Pre-V2 comparative study: dir_b_bach_ho",
+      "dimensions": "1152x864",
+      "camera_angle": "3/4 hoặc 2.5D",
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "useful_bbox": null,
+      "scale_spec": "Concept đối chứng",
+      "layers": [
+        "full scene"
+      ],
+      "status": "EXPERIMENTAL",
+      "relations": [
+        "00-art-direction/ART_BIBLE_THIEN_MENH_V2_INHERITED.md"
+      ],
+      "qa_result": "Bảo tồn đối chứng — không nhân rộng vì lệch hệ 2D ink-line V2.",
+      "integration_readiness": "Không tích hợp (tư liệu nghiên cứu)",
+      "original_path": "00-art-direction/pre-v2-comparative-archive/dir_b_bach_ho_1798696447765.jpg",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1152,
+          "height": 864,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 926087,
+          "sha256_16": "9694702096e8d708"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-EXP-PRE-06",
+      "name_vi": "Tiền-V2 · Phương án B (Thủy mặc khoáng vật) · Kiếm Tu",
+      "group": "00-art-direction",
+      "version": "0.1.0",
+      "purpose": "Phương án thử nghiệm trước khi nhận bộ V2 — lưu bảo tồn làm tư liệu đối chứng (đã tạm dừng nhân rộng theo chỉ đạo).",
+      "reference_images": [],
+      "actual_model": "gemini-nano-banana-3",
+      "production_prompt": "Pre-V2 comparative study: dir_b_kiem_tu",
+      "dimensions": "864x1152",
+      "camera_angle": "3/4 hoặc 2.5D",
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "useful_bbox": null,
+      "scale_spec": "Concept đối chứng",
+      "layers": [
+        "full scene"
+      ],
+      "status": "EXPERIMENTAL",
+      "relations": [
+        "00-art-direction/ART_BIBLE_THIEN_MENH_V2_INHERITED.md"
+      ],
+      "qa_result": "Bảo tồn đối chứng — không nhân rộng vì lệch hệ 2D ink-line V2.",
+      "integration_readiness": "Không tích hợp (tư liệu nghiên cứu)",
+      "original_path": "00-art-direction/pre-v2-comparative-archive/dir_b_kiem_tu_1798696394904.jpg",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 864,
+          "height": 1152,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 844903,
+          "sha256_16": "644d197b6f770d87"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-EXP-PRE-07",
+      "name_vi": "Tiền-V2 · Phương án B (Thủy mặc khoáng vật) · Người dân",
+      "group": "00-art-direction",
+      "version": "0.1.0",
+      "purpose": "Phương án thử nghiệm trước khi nhận bộ V2 — lưu bảo tồn làm tư liệu đối chứng (đã tạm dừng nhân rộng theo chỉ đạo).",
+      "reference_images": [],
+      "actual_model": "gemini-nano-banana-3",
+      "production_prompt": "Pre-V2 comparative study: dir_b_nguoi_dan",
+      "dimensions": "864x1152",
+      "camera_angle": "3/4 hoặc 2.5D",
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "useful_bbox": null,
+      "scale_spec": "Concept đối chứng",
+      "layers": [
+        "full scene"
+      ],
+      "status": "EXPERIMENTAL",
+      "relations": [
+        "00-art-direction/ART_BIBLE_THIEN_MENH_V2_INHERITED.md"
+      ],
+      "qa_result": "Bảo tồn đối chứng — không nhân rộng vì lệch hệ 2D ink-line V2.",
+      "integration_readiness": "Không tích hợp (tư liệu nghiên cứu)",
+      "original_path": "00-art-direction/pre-v2-comparative-archive/dir_b_nguoi_dan_1798696445473.jpg",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 864,
+          "height": 1152,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 907558,
+          "sha256_16": "6fc8439ce8cfa3ff"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-EXP-PRE-08",
+      "name_vi": "Tiền-V2 · Phương án B (Thủy mặc khoáng vật) · Thôn Khởi Nguyên",
+      "group": "00-art-direction",
+      "version": "0.1.0",
+      "purpose": "Phương án thử nghiệm trước khi nhận bộ V2 — lưu bảo tồn làm tư liệu đối chứng (đã tạm dừng nhân rộng theo chỉ đạo).",
+      "reference_images": [],
+      "actual_model": "gemini-nano-banana-3",
+      "production_prompt": "Pre-V2 comparative study: dir_b_thon_khoi_nguyen",
+      "dimensions": "1344x756",
+      "camera_angle": "3/4 hoặc 2.5D",
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "useful_bbox": null,
+      "scale_spec": "Concept đối chứng",
+      "layers": [
+        "full scene"
+      ],
+      "status": "EXPERIMENTAL",
+      "relations": [
+        "00-art-direction/ART_BIBLE_THIEN_MENH_V2_INHERITED.md"
+      ],
+      "qa_result": "Bảo tồn đối chứng — không nhân rộng vì lệch hệ 2D ink-line V2.",
+      "integration_readiness": "Không tích hợp (tư liệu nghiên cứu)",
+      "original_path": "00-art-direction/pre-v2-comparative-archive/dir_b_thon_khoi_nguyen_1798696387897.jpg",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1344,
+          "height": 756,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 1022380,
+          "sha256_16": "560c8741ccaf72ce"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-EXP-PRE-09",
+      "name_vi": "Tiền-V2 · Phương án C (Kỳ ảo chiều sâu) · Bạch Hổ",
+      "group": "00-art-direction",
+      "version": "0.1.0",
+      "purpose": "Phương án thử nghiệm trước khi nhận bộ V2 — lưu bảo tồn làm tư liệu đối chứng (đã tạm dừng nhân rộng theo chỉ đạo).",
+      "reference_images": [],
+      "actual_model": "gemini-nano-banana-3",
+      "production_prompt": "Pre-V2 comparative study: dir_c_bach_ho",
+      "dimensions": "1152x864",
+      "camera_angle": "3/4 hoặc 2.5D",
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "useful_bbox": null,
+      "scale_spec": "Concept đối chứng",
+      "layers": [
+        "full scene"
+      ],
+      "status": "EXPERIMENTAL",
+      "relations": [
+        "00-art-direction/ART_BIBLE_THIEN_MENH_V2_INHERITED.md"
+      ],
+      "qa_result": "Bảo tồn đối chứng — không nhân rộng vì lệch hệ 2D ink-line V2.",
+      "integration_readiness": "Không tích hợp (tư liệu nghiên cứu)",
+      "original_path": "00-art-direction/pre-v2-comparative-archive/dir_c_bach_ho_1798696460397.jpg",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1152,
+          "height": 864,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 736274,
+          "sha256_16": "94f1292b71c7d9ed"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-EXP-PRE-10",
+      "name_vi": "Tiền-V2 · Phương án C (Kỳ ảo chiều sâu) · Kiếm Tu",
+      "group": "00-art-direction",
+      "version": "0.1.0",
+      "purpose": "Phương án thử nghiệm trước khi nhận bộ V2 — lưu bảo tồn làm tư liệu đối chứng (đã tạm dừng nhân rộng theo chỉ đạo).",
+      "reference_images": [],
+      "actual_model": "gemini-nano-banana-3",
+      "production_prompt": "Pre-V2 comparative study: dir_c_kiem_tu",
+      "dimensions": "864x1152",
+      "camera_angle": "3/4 hoặc 2.5D",
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "useful_bbox": null,
+      "scale_spec": "Concept đối chứng",
+      "layers": [
+        "full scene"
+      ],
+      "status": "EXPERIMENTAL",
+      "relations": [
+        "00-art-direction/ART_BIBLE_THIEN_MENH_V2_INHERITED.md"
+      ],
+      "qa_result": "Bảo tồn đối chứng — không nhân rộng vì lệch hệ 2D ink-line V2.",
+      "integration_readiness": "Không tích hợp (tư liệu nghiên cứu)",
+      "original_path": "00-art-direction/pre-v2-comparative-archive/dir_c_kiem_tu_1798696384548.jpg",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 864,
+          "height": 1152,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 733406,
+          "sha256_16": "489525e8518ba717"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-EXP-PRE-11",
+      "name_vi": "Tiền-V2 · Phương án C (Kỳ ảo chiều sâu) · Người dân",
+      "group": "00-art-direction",
+      "version": "0.1.0",
+      "purpose": "Phương án thử nghiệm trước khi nhận bộ V2 — lưu bảo tồn làm tư liệu đối chứng (đã tạm dừng nhân rộng theo chỉ đạo).",
+      "reference_images": [],
+      "actual_model": "gemini-nano-banana-3",
+      "production_prompt": "Pre-V2 comparative study: dir_c_nguoi_dan",
+      "dimensions": "864x1152",
+      "camera_angle": "3/4 hoặc 2.5D",
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "useful_bbox": null,
+      "scale_spec": "Concept đối chứng",
+      "layers": [
+        "full scene"
+      ],
+      "status": "EXPERIMENTAL",
+      "relations": [
+        "00-art-direction/ART_BIBLE_THIEN_MENH_V2_INHERITED.md"
+      ],
+      "qa_result": "Bảo tồn đối chứng — không nhân rộng vì lệch hệ 2D ink-line V2.",
+      "integration_readiness": "Không tích hợp (tư liệu nghiên cứu)",
+      "original_path": "00-art-direction/pre-v2-comparative-archive/dir_c_nguoi_dan_1798696454028.jpg",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 864,
+          "height": 1152,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 857828,
+          "sha256_16": "882fea2b9fe00ee4"
+        },
+        "processed": null
+      }
+    },
+    {
+      "asset_id": "VTC-EXP-PRE-12",
+      "name_vi": "Tiền-V2 · Phương án C (Kỳ ảo chiều sâu) · Thôn Khởi Nguyên",
+      "group": "00-art-direction",
+      "version": "0.1.0",
+      "purpose": "Phương án thử nghiệm trước khi nhận bộ V2 — lưu bảo tồn làm tư liệu đối chứng (đã tạm dừng nhân rộng theo chỉ đạo).",
+      "reference_images": [],
+      "actual_model": "gemini-nano-banana-3",
+      "production_prompt": "Pre-V2 comparative study: dir_c_thon_khoi_nguyen",
+      "dimensions": "1344x756",
+      "camera_angle": "3/4 hoặc 2.5D",
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "useful_bbox": null,
+      "scale_spec": "Concept đối chứng",
+      "layers": [
+        "full scene"
+      ],
+      "status": "EXPERIMENTAL",
+      "relations": [
+        "00-art-direction/ART_BIBLE_THIEN_MENH_V2_INHERITED.md"
+      ],
+      "qa_result": "Bảo tồn đối chứng — không nhân rộng vì lệch hệ 2D ink-line V2.",
+      "integration_readiness": "Không tích hợp (tư liệu nghiên cứu)",
+      "original_path": "00-art-direction/pre-v2-comparative-archive/dir_c_thon_khoi_nguyen_1798696388906.jpg",
+      "processed_path": null,
+      "file_meta": {
+        "original": {
+          "width": 1344,
+          "height": 756,
+          "mode": "RGB",
+          "has_alpha": false,
+          "has_real_alpha": false,
+          "useful_bbox": null,
+          "bytes": 988298,
+          "sha256_16": "f05dc7259d531829"
+        },
+        "processed": null
+      }
+    }
+  ]
+}

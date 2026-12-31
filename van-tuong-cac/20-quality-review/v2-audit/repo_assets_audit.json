@@ -1,0 +1,5498 @@
+{
+  "audit_target": "Thiên Mệnh repo current assets (main baseline)",
+  "v2_pack_status": {
+    "pdf_found": false,
+    "config_v2_json_found": false,
+    "v2_13_png_sheets_found": false,
+    "note": "Tu_Tien_Thien_Menh_Full_Asset_Pack_v2.pdf, Tu_Tien_Thien_Menh_Config_v2.json và 13 bảng PNG gốc V2 không có trong workspace/repo. Chạy script với --v2-config và --v2-dir ngay khi tệp được cung cấp."
+  },
+  "total_files": 211,
+  "grade_summary": {
+    "A": 143,
+    "B": 61,
+    "C": 6,
+    "D": 1,
+    "E": 0
+  },
+  "records": [
+    {
+      "path": "assets/armor.svg",
+      "group": "assets",
+      "ext": ".svg",
+      "bytes": 380,
+      "sha256_16": "71efd82c8df777e9",
+      "grade": "A",
+      "notes": [
+        "Tệp vector/font không thuộc nhóm ảnh raster"
+      ]
+    },
+    {
+      "path": "assets/blade.svg",
+      "group": "assets",
+      "ext": ".svg",
+      "bytes": 364,
+      "sha256_16": "1596618bb972499d",
+      "grade": "A",
+      "notes": [
+        "Tệp vector/font không thuộc nhóm ảnh raster"
+      ]
+    },
+    {
+      "path": "assets/boss.svg",
+      "group": "assets",
+      "ext": ".svg",
+      "bytes": 700,
+      "sha256_16": "b135c707529cd3a7",
+      "grade": "A",
+      "notes": [
+        "Tệp vector/font không thuộc nhóm ảnh raster"
+      ]
+    },
+    {
+      "path": "assets/charm.svg",
+      "group": "assets",
+      "ext": ".svg",
+      "bytes": 346,
+      "sha256_16": "1d5b96a07ee3f35e",
+      "grade": "A",
+      "notes": [
+        "Tệp vector/font không thuộc nhóm ảnh raster"
+      ]
+    },
+    {
+      "path": "assets/crest.svg",
+      "group": "assets",
+      "ext": ".svg",
+      "bytes": 352,
+      "sha256_16": "9158c9b237ec3487",
+      "grade": "A",
+      "notes": [
+        "Tệp vector/font không thuộc nhóm ảnh raster"
+      ]
+    },
+    {
+      "path": "assets/crow.svg",
+      "group": "assets",
+      "ext": ".svg",
+      "bytes": 684,
+      "sha256_16": "78b6e39213e622e6",
+      "grade": "A",
+      "notes": [
+        "Tệp vector/font không thuộc nhóm ảnh raster"
+      ]
+    },
+    {
+      "path": "assets/fox.svg",
+      "group": "assets",
+      "ext": ".svg",
+      "bytes": 703,
+      "sha256_16": "91b4a7223c294726",
+      "grade": "A",
+      "notes": [
+        "Tệp vector/font không thuộc nhóm ảnh raster"
+      ]
+    },
+    {
+      "path": "assets/glyphs.svg",
+      "group": "assets",
+      "ext": ".svg",
+      "bytes": 17478,
+      "sha256_16": "66e631b511319fed",
+      "grade": "A",
+      "notes": [
+        "Tệp vector/font không thuộc nhóm ảnh raster"
+      ]
+    },
+    {
+      "path": "assets/guard.svg",
+      "group": "assets",
+      "ext": ".svg",
+      "bytes": 708,
+      "sha256_16": "deb67bd747d3c2dd",
+      "grade": "A",
+      "notes": [
+        "Tệp vector/font không thuộc nhóm ảnh raster"
+      ]
+    },
+    {
+      "path": "assets/portrait-kim-diep.webp",
+      "group": "assets",
+      "ext": ".webp",
+      "bytes": 24816,
+      "sha256_16": "ac6744c823ac4382",
+      "width": 440,
+      "height": 440,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        440,
+        440
+      ],
+      "grade": "B",
+      "notes": [
+        "Thiếu kênh alpha thật / nền đặc"
+      ]
+    },
+    {
+      "path": "assets/portrait-mac-vu.webp",
+      "group": "assets",
+      "ext": ".webp",
+      "bytes": 17842,
+      "sha256_16": "aeb8cdd7e2685bc9",
+      "width": 440,
+      "height": 440,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        440,
+        440
+      ],
+      "grade": "B",
+      "notes": [
+        "Thiếu kênh alpha thật / nền đặc"
+      ]
+    },
+    {
+      "path": "assets/portrait.webp",
+      "group": "assets",
+      "ext": ".webp",
+      "bytes": 37628,
+      "sha256_16": "869100c562df0f6e",
+      "width": 440,
+      "height": 440,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        440,
+        440
+      ],
+      "grade": "B",
+      "notes": [
+        "Thiếu kênh alpha thật / nền đặc"
+      ]
+    },
+    {
+      "path": "assets/qi.svg",
+      "group": "assets",
+      "ext": ".svg",
+      "bytes": 626,
+      "sha256_16": "b65d311e9926e9fd",
+      "grade": "A",
+      "notes": [
+        "Tệp vector/font không thuộc nhóm ảnh raster"
+      ]
+    },
+    {
+      "path": "assets/sword.svg",
+      "group": "assets",
+      "ext": ".svg",
+      "bytes": 346,
+      "sha256_16": "b007828f3ae964df",
+      "grade": "A",
+      "notes": [
+        "Tệp vector/font không thuộc nhóm ảnh raster"
+      ]
+    },
+    {
+      "path": "assets/valley.webp",
+      "group": "assets",
+      "ext": ".webp",
+      "bytes": 367780,
+      "sha256_16": "5287ce7a3542e604",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        1600,
+        900
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/fonts/OFL-NotoSerif.txt",
+      "group": "fonts",
+      "ext": ".txt",
+      "bytes": 4395,
+      "sha256_16": "e2e177a32561584d",
+      "grade": "A",
+      "notes": [
+        "Tệp vector/font không thuộc nhóm ảnh raster"
+      ]
+    },
+    {
+      "path": "assets/fonts/noto-serif-latin.woff2",
+      "group": "fonts",
+      "ext": ".woff2",
+      "bytes": 36756,
+      "sha256_16": "46281456234014ce",
+      "grade": "A",
+      "notes": [
+        "Tệp vector/font không thuộc nhóm ảnh raster"
+      ]
+    },
+    {
+      "path": "assets/fonts/noto-serif-vietnamese.woff2",
+      "group": "fonts",
+      "ext": ".woff2",
+      "bytes": 14704,
+      "sha256_16": "fb6a5ed734c2fbe3",
+      "grade": "A",
+      "notes": [
+        "Tệp vector/font không thuộc nhóm ảnh raster"
+      ]
+    },
+    {
+      "path": "assets/cultivator/amber-back.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 38080,
+      "sha256_16": "a365ab25040c0c98",
+      "width": 164,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 34.18,
+      "semi_alpha_pct": 4.61,
+      "border_opaque_pct": 2.56,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        164,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cultivator/amber-greet.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 42518,
+      "sha256_16": "ab3185e0a29b6ae3",
+      "width": 280,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 72.56,
+      "semi_alpha_pct": 2.19,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        70,
+        8,
+        209,
+        726
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cultivator/amber-idle.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 37638,
+      "sha256_16": "f4d5575613a98c91",
+      "width": 166,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 35.66,
+      "semi_alpha_pct": 4.69,
+      "border_opaque_pct": 2.72,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        166,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cultivator/amber-meditate.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 47748,
+      "sha256_16": "ef33a9427956a69e",
+      "width": 330,
+      "height": 405,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 43.54,
+      "semi_alpha_pct": 3.03,
+      "border_opaque_pct": 2.38,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        330,
+        405
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cultivator/amber-portrait.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 13952,
+      "sha256_16": "8f99fe5d86ee9d34",
+      "width": 140,
+      "height": 197,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 48.72,
+      "semi_alpha_pct": 5.73,
+      "border_opaque_pct": 16.77,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        6,
+        30,
+        140,
+        197
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cultivator/amber-run.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 524458,
+      "sha256_16": "7d6228f36f89d8f1",
+      "width": 2240,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 68.91,
+      "semi_alpha_pct": 4.6,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        6,
+        33,
+        2240,
+        728
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/cultivator/amber-walk-a.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 46410,
+      "sha256_16": "cf6f15a558517408",
+      "width": 266,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 51.86,
+      "semi_alpha_pct": 4.1,
+      "border_opaque_pct": 2.89,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        266,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cultivator/amber-walk-b.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 46694,
+      "sha256_16": "02c8bc0c0cea7876",
+      "width": 283,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 54.01,
+      "semi_alpha_pct": 3.94,
+      "border_opaque_pct": 2.22,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        283,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cultivator/amber-walk.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 546862,
+      "sha256_16": "e9804895caf64785",
+      "width": 2240,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 64.63,
+      "semi_alpha_pct": 4.5,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        6,
+        7,
+        2240,
+        726
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/cultivator/ink-back.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 34382,
+      "sha256_16": "f758dcea01c76bb7",
+      "width": 171,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 35.44,
+      "semi_alpha_pct": 3.3,
+      "border_opaque_pct": 2.46,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        171,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cultivator/ink-greet.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 39776,
+      "sha256_16": "efd51a65bd51be7d",
+      "width": 280,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 71.53,
+      "semi_alpha_pct": 2.25,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        72,
+        8,
+        208,
+        726
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cultivator/ink-idle.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 34606,
+      "sha256_16": "9a81cc170648545c",
+      "width": 161,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 33.09,
+      "semi_alpha_pct": 4.27,
+      "border_opaque_pct": 3.14,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        161,
+        460
+      ],
+      "grade": "B",
+      "notes": [
+        "Chạm mép khung (3.14%) — nguy cơ bị cắt tóc/vũ khí/vạt áo"
+      ]
+    },
+    {
+      "path": "assets/cultivator/ink-meditate.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 49216,
+      "sha256_16": "c045f2c3542428c0",
+      "width": 330,
+      "height": 402,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 46.65,
+      "semi_alpha_pct": 3.2,
+      "border_opaque_pct": 3.14,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        330,
+        402
+      ],
+      "grade": "B",
+      "notes": [
+        "Chạm mép khung (3.14%) — nguy cơ bị cắt tóc/vũ khí/vạt áo"
+      ]
+    },
+    {
+      "path": "assets/cultivator/ink-portrait.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 11428,
+      "sha256_16": "1c65711e6048a527",
+      "width": 135,
+      "height": 197,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 53.84,
+      "semi_alpha_pct": 4.67,
+      "border_opaque_pct": 15.81,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        15,
+        31,
+        131,
+        197
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cultivator/ink-run.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 431546,
+      "sha256_16": "08c66559c56d8fc7",
+      "width": 2240,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 61.84,
+      "semi_alpha_pct": 12.84,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        6,
+        17,
+        2217,
+        727
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/cultivator/ink-walk-a.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 42972,
+      "sha256_16": "32c32f9d861edc4f",
+      "width": 268,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 53.14,
+      "semi_alpha_pct": 3.22,
+      "border_opaque_pct": 1.79,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        268,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cultivator/ink-walk-b.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 43250,
+      "sha256_16": "1a5185e731dc87d7",
+      "width": 276,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 54.21,
+      "semi_alpha_pct": 3.2,
+      "border_opaque_pct": 1.83,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        276,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cultivator/ink-walk.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 506540,
+      "sha256_16": "9e7edb965edb2d4b",
+      "width": 2240,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 67.32,
+      "semi_alpha_pct": 3.71,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        21,
+        7,
+        2240,
+        727
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/cultivator/teal-back.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 39562,
+      "sha256_16": "4409d9bf279a3dfa",
+      "width": 175,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 33.88,
+      "semi_alpha_pct": 3.31,
+      "border_opaque_pct": 3.23,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        175,
+        460
+      ],
+      "grade": "B",
+      "notes": [
+        "Chạm mép khung (3.23%) — nguy cơ bị cắt tóc/vũ khí/vạt áo"
+      ]
+    },
+    {
+      "path": "assets/cultivator/teal-greet.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 42230,
+      "sha256_16": "de07873b7f749bdb",
+      "width": 280,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 70.95,
+      "semi_alpha_pct": 1.84,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        73,
+        8,
+        206,
+        726
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cultivator/teal-idle.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 39928,
+      "sha256_16": "2bbed3e9e6c6cb1f",
+      "width": 170,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 31.07,
+      "semi_alpha_pct": 3.69,
+      "border_opaque_pct": 3.57,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        170,
+        460
+      ],
+      "grade": "B",
+      "notes": [
+        "Chạm mép khung (3.57%) — nguy cơ bị cắt tóc/vũ khí/vạt áo"
+      ]
+    },
+    {
+      "path": "assets/cultivator/teal-meditate.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 49882,
+      "sha256_16": "2b92cd148fd83373",
+      "width": 330,
+      "height": 405,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 45.4,
+      "semi_alpha_pct": 2.99,
+      "border_opaque_pct": 2.24,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        330,
+        405
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cultivator/teal-portrait.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 12438,
+      "sha256_16": "31a93c4caa82b92c",
+      "width": 142,
+      "height": 197,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 52.33,
+      "semi_alpha_pct": 4.22,
+      "border_opaque_pct": 16.81,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        16,
+        32,
+        139,
+        197
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cultivator/teal-run.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 586304,
+      "sha256_16": "b0dd62aa74272124",
+      "width": 2240,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 65.81,
+      "semi_alpha_pct": 5.96,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        6,
+        17,
+        2240,
+        726
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/cultivator/teal-walk-a.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 49954,
+      "sha256_16": "6b79a5da72d93973",
+      "width": 268,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 48.6,
+      "semi_alpha_pct": 3.36,
+      "border_opaque_pct": 2.13,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        268,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cultivator/teal-walk-b.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 49808,
+      "sha256_16": "3d3b71e5ded9116c",
+      "width": 275,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 49.1,
+      "semi_alpha_pct": 3.36,
+      "border_opaque_pct": 3.4,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        275,
+        460
+      ],
+      "grade": "B",
+      "notes": [
+        "Chạm mép khung (3.4%) — nguy cơ bị cắt tóc/vũ khí/vạt áo"
+      ]
+    },
+    {
+      "path": "assets/cultivator/teal-walk.webp",
+      "group": "cultivator",
+      "ext": ".webp",
+      "bytes": 503376,
+      "sha256_16": "85487d3c06cca6e4",
+      "width": 2240,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 63.4,
+      "semi_alpha_pct": 4.44,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        18,
+        8,
+        2240,
+        726
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/cinematic/amber-back.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 34978,
+      "sha256_16": "047cd685dbf60178",
+      "width": 164,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 34.18,
+      "semi_alpha_pct": 4.61,
+      "border_opaque_pct": 2.56,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        164,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/amber-idle.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 34566,
+      "sha256_16": "7070114c7cd8db94",
+      "width": 166,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 35.66,
+      "semi_alpha_pct": 4.69,
+      "border_opaque_pct": 2.72,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        166,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/amber-meditate.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 43904,
+      "sha256_16": "0ea2434b1528abda",
+      "width": 330,
+      "height": 405,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 43.54,
+      "semi_alpha_pct": 3.03,
+      "border_opaque_pct": 2.38,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        330,
+        405
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/amber-portrait.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 16590,
+      "sha256_16": "76b7c7a211cd9eaa",
+      "width": 140,
+      "height": 197,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 29.47,
+      "semi_alpha_pct": 7.06,
+      "border_opaque_pct": 31.45,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        140,
+        197
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/amber-walk-a.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 43032,
+      "sha256_16": "884510b13c23ff30",
+      "width": 266,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 51.86,
+      "semi_alpha_pct": 4.1,
+      "border_opaque_pct": 2.89,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        266,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/amber-walk-b.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 42934,
+      "sha256_16": "d2915d1e9af0e484",
+      "width": 283,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 54.01,
+      "semi_alpha_pct": 3.94,
+      "border_opaque_pct": 2.22,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        283,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/bridge.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 20414,
+      "sha256_16": "36b5bbea309ec091",
+      "width": 330,
+      "height": 196,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 58.31,
+      "semi_alpha_pct": 2.01,
+      "border_opaque_pct": 2.28,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        330,
+        196
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/character-hall.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 137994,
+      "sha256_16": "b999735247d207e9",
+      "width": 1440,
+      "height": 960,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 1,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        1440,
+        960
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/cliff.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 140192,
+      "sha256_16": "5d67df14c6296919",
+      "width": 607,
+      "height": 607,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        607,
+        607
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/elder-portrait.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 14836,
+      "sha256_16": "20c580b66652696d",
+      "width": 180,
+      "height": 197,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 40.9,
+      "semi_alpha_pct": 2.66,
+      "border_opaque_pct": 38.2,
+      "black_opaque_corners": 0,
+      "transparent_corners": 2,
+      "useful_bbox": [
+        0,
+        0,
+        180,
+        197
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/elder.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 38184,
+      "sha256_16": "0cc7f026bb152dc2",
+      "width": 214,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 38.18,
+      "semi_alpha_pct": 3.23,
+      "border_opaque_pct": 3.04,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        214,
+        460
+      ],
+      "grade": "B",
+      "notes": [
+        "Chạm mép khung (3.04%) — nguy cơ bị cắt tóc/vũ khí/vạt áo"
+      ]
+    },
+    {
+      "path": "assets/cinematic/garden.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 48940,
+      "sha256_16": "e0b300c6321465e9",
+      "width": 330,
+      "height": 221,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 38.41,
+      "semi_alpha_pct": 23.98,
+      "border_opaque_pct": 2.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        330,
+        221
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/hermit-bank.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 50590,
+      "sha256_16": "c6b0c63a020a89f6",
+      "width": 387,
+      "height": 430,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 43.5,
+      "semi_alpha_pct": 2.04,
+      "border_opaque_pct": 2.69,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        387,
+        430
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/hermit-portrait.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 18034,
+      "sha256_16": "2f887d70f558ad48",
+      "width": 200,
+      "height": 235,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 33.23,
+      "semi_alpha_pct": 4.96,
+      "border_opaque_pct": 32.3,
+      "black_opaque_corners": 0,
+      "transparent_corners": 2,
+      "useful_bbox": [
+        0,
+        0,
+        200,
+        235
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/hermit.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 51310,
+      "sha256_16": "dbfa81702ac5f9bf",
+      "width": 223,
+      "height": 665,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 33.49,
+      "semi_alpha_pct": 2.75,
+      "border_opaque_pct": 3.04,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        223,
+        665
+      ],
+      "grade": "B",
+      "notes": [
+        "Chạm mép khung (3.04%) — nguy cơ bị cắt tóc/vũ khí/vạt áo"
+      ]
+    },
+    {
+      "path": "assets/cinematic/ink-back.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 31960,
+      "sha256_16": "2942dd62d6689a00",
+      "width": 171,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 35.44,
+      "semi_alpha_pct": 3.3,
+      "border_opaque_pct": 2.46,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        171,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/ink-idle.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 32000,
+      "sha256_16": "f5f9f009a7950465",
+      "width": 161,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 33.09,
+      "semi_alpha_pct": 4.27,
+      "border_opaque_pct": 3.14,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        161,
+        460
+      ],
+      "grade": "B",
+      "notes": [
+        "Chạm mép khung (3.14%) — nguy cơ bị cắt tóc/vũ khí/vạt áo"
+      ]
+    },
+    {
+      "path": "assets/cinematic/ink-meditate.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 43616,
+      "sha256_16": "679ecadfa0e6a654",
+      "width": 330,
+      "height": 402,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 46.65,
+      "semi_alpha_pct": 3.2,
+      "border_opaque_pct": 3.14,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        330,
+        402
+      ],
+      "grade": "B",
+      "notes": [
+        "Chạm mép khung (3.14%) — nguy cơ bị cắt tóc/vũ khí/vạt áo"
+      ]
+    },
+    {
+      "path": "assets/cinematic/ink-portrait.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 14314,
+      "sha256_16": "ff6ae59cf9adfcae",
+      "width": 135,
+      "height": 197,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 35.16,
+      "semi_alpha_pct": 6.4,
+      "border_opaque_pct": 21.84,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        3,
+        0,
+        135,
+        197
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/ink-walk-a.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 39492,
+      "sha256_16": "ee413754bcd75cf0",
+      "width": 268,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 53.14,
+      "semi_alpha_pct": 3.22,
+      "border_opaque_pct": 1.79,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        268,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/ink-walk-b.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 40032,
+      "sha256_16": "8ba47b0d355d5feb",
+      "width": 276,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 54.21,
+      "semi_alpha_pct": 3.2,
+      "border_opaque_pct": 1.83,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        276,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/keeper-portrait.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 16840,
+      "sha256_16": "279e578a76bdf1ea",
+      "width": 177,
+      "height": 197,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 41.86,
+      "semi_alpha_pct": 4.06,
+      "border_opaque_pct": 23.26,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        177,
+        197
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/keeper.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 36276,
+      "sha256_16": "7a1fc253fdc9f999",
+      "width": 211,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 43.22,
+      "semi_alpha_pct": 3.46,
+      "border_opaque_pct": 2.09,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        211,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/merchant-portrait.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 13720,
+      "sha256_16": "881557c722f94748",
+      "width": 142,
+      "height": 197,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 30.55,
+      "semi_alpha_pct": 3.26,
+      "border_opaque_pct": 30.68,
+      "black_opaque_corners": 0,
+      "transparent_corners": 3,
+      "useful_bbox": [
+        0,
+        0,
+        142,
+        197
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/merchant.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 30148,
+      "sha256_16": "dfbe85224adc323c",
+      "width": 170,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 38.33,
+      "semi_alpha_pct": 3.44,
+      "border_opaque_pct": 2.78,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        170,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/mist-herbs.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 32182,
+      "sha256_16": "51f8b1c73e72b189",
+      "width": 272,
+      "height": 270,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 51.42,
+      "semi_alpha_pct": 5.08,
+      "border_opaque_pct": 4.06,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        272,
+        270
+      ],
+      "grade": "B",
+      "notes": [
+        "Chạm mép khung (4.06%) — nguy cơ bị cắt tóc/vũ khí/vạt áo"
+      ]
+    },
+    {
+      "path": "assets/cinematic/moss-quilt.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 99122,
+      "sha256_16": "6042d0338abb2a40",
+      "width": 670,
+      "height": 536,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        670,
+        536
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/moss.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 141750,
+      "sha256_16": "314dc340829248ed",
+      "width": 607,
+      "height": 607,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        607,
+        607
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/smith-portrait.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 15830,
+      "sha256_16": "faa7d72b488ce503",
+      "width": 176,
+      "height": 197,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 32.59,
+      "semi_alpha_pct": 3.31,
+      "border_opaque_pct": 32.31,
+      "black_opaque_corners": 0,
+      "transparent_corners": 2,
+      "useful_bbox": [
+        0,
+        0,
+        176,
+        197
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/smith.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 33714,
+      "sha256_16": "fc695a09e723784a",
+      "width": 210,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 42.59,
+      "semi_alpha_pct": 3.06,
+      "border_opaque_pct": 2.91,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        210,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/spirit-tree.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 178536,
+      "sha256_16": "b6397e104758ae15",
+      "width": 720,
+      "height": 481,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 54.7,
+      "semi_alpha_pct": 13.34,
+      "border_opaque_pct": 1.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        720,
+        481
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/stele.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 53928,
+      "sha256_16": "28f95d382af6aa0c",
+      "width": 352,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 41.77,
+      "semi_alpha_pct": 2.23,
+      "border_opaque_pct": 1.42,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        352,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/steps.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 22606,
+      "sha256_16": "5dcc7881991672df",
+      "width": 330,
+      "height": 187,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 44.28,
+      "semi_alpha_pct": 2.18,
+      "border_opaque_pct": 2.8,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        330,
+        187
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/stone-quilt.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 59772,
+      "sha256_16": "83b3ac61a161f761",
+      "width": 476,
+      "height": 420,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        476,
+        420
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/stone.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 139976,
+      "sha256_16": "26ef3622bd6a5596",
+      "width": 607,
+      "height": 607,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        607,
+        607
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/teal-back.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 35600,
+      "sha256_16": "1e7db8b35fc07070",
+      "width": 175,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 33.88,
+      "semi_alpha_pct": 3.31,
+      "border_opaque_pct": 3.23,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        175,
+        460
+      ],
+      "grade": "B",
+      "notes": [
+        "Chạm mép khung (3.23%) — nguy cơ bị cắt tóc/vũ khí/vạt áo"
+      ]
+    },
+    {
+      "path": "assets/cinematic/teal-idle.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 36086,
+      "sha256_16": "22e237cfc5247d0e",
+      "width": 170,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 31.07,
+      "semi_alpha_pct": 3.69,
+      "border_opaque_pct": 3.57,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        170,
+        460
+      ],
+      "grade": "B",
+      "notes": [
+        "Chạm mép khung (3.57%) — nguy cơ bị cắt tóc/vũ khí/vạt áo"
+      ]
+    },
+    {
+      "path": "assets/cinematic/teal-meditate.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 43768,
+      "sha256_16": "1b4783dcea49076e",
+      "width": 330,
+      "height": 405,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 45.4,
+      "semi_alpha_pct": 2.99,
+      "border_opaque_pct": 2.24,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        330,
+        405
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/teal-portrait.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 15620,
+      "sha256_16": "8d1e2f79d20b849d",
+      "width": 142,
+      "height": 197,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 32.82,
+      "semi_alpha_pct": 5.44,
+      "border_opaque_pct": 28.91,
+      "black_opaque_corners": 0,
+      "transparent_corners": 3,
+      "useful_bbox": [
+        3,
+        0,
+        142,
+        197
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/teal-walk-a.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 44738,
+      "sha256_16": "32a8aec50daf1f62",
+      "width": 268,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 48.6,
+      "semi_alpha_pct": 3.36,
+      "border_opaque_pct": 2.13,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        268,
+        460
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/teal-walk-b.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 44838,
+      "sha256_16": "be37351a698fc4bc",
+      "width": 275,
+      "height": 460,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 49.1,
+      "semi_alpha_pct": 3.36,
+      "border_opaque_pct": 3.4,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        275,
+        460
+      ],
+      "grade": "B",
+      "notes": [
+        "Chạm mép khung (3.4%) — nguy cơ bị cắt tóc/vũ khí/vạt áo"
+      ]
+    },
+    {
+      "path": "assets/cinematic/vista.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 299674,
+      "sha256_16": "1d5ef5629e302b86",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        1672,
+        941
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/water-quilt.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 29062,
+      "sha256_16": "1852aeeacdf48c82",
+      "width": 420,
+      "height": 336,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        420,
+        336
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/cinematic/water.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 86396,
+      "sha256_16": "8d37dd7e7dc1e10d",
+      "width": 607,
+      "height": 607,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        607,
+        607
+      ],
+      "grade": "C",
+      "notes": [
+        "Thiếu kênh alpha thật / nền đặc",
+        "Chạm mép khung (100.0%) — nguy cơ bị cắt tóc/vũ khí/vạt áo"
+      ]
+    },
+    {
+      "path": "assets/cinematic/waterfall.webp",
+      "group": "cinematic",
+      "ext": ".webp",
+      "bytes": 36144,
+      "sha256_16": "6e3bdf526418cdd5",
+      "width": 330,
+      "height": 234,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 35.93,
+      "semi_alpha_pct": 4.23,
+      "border_opaque_pct": 3.72,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        330,
+        234
+      ],
+      "grade": "B",
+      "notes": [
+        "Chạm mép khung (3.72%) — nguy cơ bị cắt tóc/vũ khí/vạt áo"
+      ]
+    },
+    {
+      "path": "assets/art/actor-0.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 70810,
+      "sha256_16": "9eeb62be8ede6533",
+      "width": 346,
+      "height": 620,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 46.82,
+      "semi_alpha_pct": 4.36,
+      "border_opaque_pct": 1.86,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        346,
+        620
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/actor-1.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 71528,
+      "sha256_16": "e07c6cc8a15db8fa",
+      "width": 364,
+      "height": 620,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 54.85,
+      "semi_alpha_pct": 5.77,
+      "border_opaque_pct": 1.68,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        364,
+        620
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/actor-2.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 72894,
+      "sha256_16": "cff8a1e6d026464e",
+      "width": 323,
+      "height": 620,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 38.47,
+      "semi_alpha_pct": 4.26,
+      "border_opaque_pct": 1.48,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        323,
+        620
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/armor.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 25042,
+      "sha256_16": "14f45ec7685667b4",
+      "width": 241,
+      "height": 245,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 30.17,
+      "semi_alpha_pct": 2.53,
+      "border_opaque_pct": 4.01,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        241,
+        245
+      ],
+      "grade": "C",
+      "notes": [
+        "Chạm mép khung (4.01%) — nguy cơ bị cắt tóc/vũ khí/vạt áo",
+        "Độ phân giải thấp (241x245)"
+      ]
+    },
+    {
+      "path": "assets/art/atlas.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 376026,
+      "sha256_16": "3a2ffa48fdea7faf",
+      "width": 1320,
+      "height": 880,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        1320,
+        880
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/bambooBoots.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 20456,
+      "sha256_16": "e1e02056a55d0a42",
+      "width": 320,
+      "height": 320,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 51.15,
+      "semi_alpha_pct": 1.75,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        18,
+        14,
+        296,
+        320
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/blade.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 14878,
+      "sha256_16": "046e4883ac99a567",
+      "width": 210,
+      "height": 245,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 78.62,
+      "semi_alpha_pct": 5.46,
+      "border_opaque_pct": 2.64,
+      "black_opaque_corners": 0,
+      "transparent_corners": 3,
+      "useful_bbox": [
+        0,
+        0,
+        210,
+        245
+      ],
+      "grade": "B",
+      "notes": [
+        "Độ phân giải thấp (210x245)"
+      ]
+    },
+    {
+      "path": "assets/art/boss.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 107132,
+      "sha256_16": "bd4fe347ed7ae3ed",
+      "width": 437,
+      "height": 510,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 52.2,
+      "semi_alpha_pct": 21.25,
+      "border_opaque_pct": 1.37,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        437,
+        510
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/calmJade.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 17980,
+      "sha256_16": "7ed59b680f74a847",
+      "width": 320,
+      "height": 320,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 80.18,
+      "semi_alpha_pct": 2.83,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        5,
+        0,
+        306,
+        320
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/charm.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 14608,
+      "sha256_16": "0418d07c959ed641",
+      "width": 140,
+      "height": 245,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 71.74,
+      "semi_alpha_pct": 9.86,
+      "border_opaque_pct": 5.45,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        140,
+        245
+      ],
+      "grade": "C",
+      "notes": [
+        "Chạm mép khung (5.45%) — nguy cơ bị cắt tóc/vũ khí/vạt áo",
+        "Độ phân giải thấp (140x245)"
+      ]
+    },
+    {
+      "path": "assets/art/chest-open.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 25110,
+      "sha256_16": "91aa16338d71e30d",
+      "width": 245,
+      "height": 229,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 12.2,
+      "semi_alpha_pct": 3.01,
+      "border_opaque_pct": 10.55,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        245,
+        229
+      ],
+      "grade": "C",
+      "notes": [
+        "Chạm mép khung (10.55%) — nguy cơ bị cắt tóc/vũ khí/vạt áo",
+        "Độ phân giải thấp (245x229)"
+      ]
+    },
+    {
+      "path": "assets/art/chest.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 22812,
+      "sha256_16": "458223c3f18e60de",
+      "width": 245,
+      "height": 169,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 11.49,
+      "semi_alpha_pct": 3.09,
+      "border_opaque_pct": 12.92,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        245,
+        169
+      ],
+      "grade": "C",
+      "notes": [
+        "Chạm mép khung (12.92%) — nguy cơ bị cắt tóc/vũ khí/vạt áo",
+        "Độ phân giải thấp (245x169)"
+      ]
+    },
+    {
+      "path": "assets/art/crow.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 76204,
+      "sha256_16": "cf56196bfdd60573",
+      "width": 560,
+      "height": 452,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 59.98,
+      "semi_alpha_pct": 9.36,
+      "border_opaque_pct": 0.84,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        560,
+        452
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/darkIron.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 12466,
+      "sha256_16": "972427300780a185",
+      "width": 320,
+      "height": 320,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 86.11,
+      "semi_alpha_pct": 1.55,
+      "border_opaque_pct": 0.16,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        24,
+        0,
+        319,
+        320
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/dewLeaf.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 15542,
+      "sha256_16": "90761d5d76909e17",
+      "width": 320,
+      "height": 320,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 76.98,
+      "semi_alpha_pct": 2.29,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        9,
+        41,
+        311,
+        278
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/fox.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 85944,
+      "sha256_16": "eebb8cc46bc93090",
+      "width": 560,
+      "height": 451,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 47.75,
+      "semi_alpha_pct": 9.69,
+      "border_opaque_pct": 1.58,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        560,
+        451
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/guard.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 96920,
+      "sha256_16": "61d1e5e922cd1ee7",
+      "width": 449,
+      "height": 510,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 38.3,
+      "semi_alpha_pct": 5.97,
+      "border_opaque_pct": 3.28,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        449,
+        510
+      ],
+      "grade": "B",
+      "notes": [
+        "Chạm mép khung (3.28%) — nguy cơ bị cắt tóc/vũ khí/vạt áo"
+      ]
+    },
+    {
+      "path": "assets/art/keeper.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 74006,
+      "sha256_16": "a38cd6e43fcdbd9d",
+      "width": 373,
+      "height": 620,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 44.68,
+      "semi_alpha_pct": 3.32,
+      "border_opaque_pct": 2.37,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        373,
+        620
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/khoi-nguyen-small.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 124092,
+      "sha256_16": "56a72c2eedb97a93",
+      "width": 840,
+      "height": 473,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        840,
+        473
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/khoi-nguyen.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 394080,
+      "sha256_16": "f1db8b8ac30d402d",
+      "width": 1600,
+      "height": 900,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        1600,
+        900
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/oldIron.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 8428,
+      "sha256_16": "36b75dc7c441ff7f",
+      "width": 320,
+      "height": 320,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 90.69,
+      "semi_alpha_pct": 1.11,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        38,
+        9,
+        282,
+        311
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/reedIron.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 8208,
+      "sha256_16": "fdf0c78edf9d239b",
+      "width": 320,
+      "height": 320,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 89.83,
+      "semi_alpha_pct": 1.21,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        36,
+        9,
+        284,
+        311
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/spirit.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 17138,
+      "sha256_16": "fdc95ad38dc73ba4",
+      "width": 162,
+      "height": 245,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 52.8,
+      "semi_alpha_pct": 15.81,
+      "border_opaque_pct": 2.95,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        162,
+        245
+      ],
+      "grade": "B",
+      "notes": [
+        "Độ phân giải thấp (162x245)"
+      ]
+    },
+    {
+      "path": "assets/art/stone.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 15770,
+      "sha256_16": "21cab3769ad532fe",
+      "width": 150,
+      "height": 245,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 36.59,
+      "semi_alpha_pct": 2.96,
+      "border_opaque_pct": 3.8,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        150,
+        245
+      ],
+      "grade": "B",
+      "notes": [
+        "Độ phân giải thấp (150x245)"
+      ]
+    },
+    {
+      "path": "assets/art/sword.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 14004,
+      "sha256_16": "1c42513b23f6dd73",
+      "width": 207,
+      "height": 245,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 78.76,
+      "semi_alpha_pct": 4.58,
+      "border_opaque_pct": 2.32,
+      "black_opaque_corners": 0,
+      "transparent_corners": 3,
+      "useful_bbox": [
+        0,
+        0,
+        207,
+        245
+      ],
+      "grade": "B",
+      "notes": [
+        "Độ phân giải thấp (207x245)"
+      ]
+    },
+    {
+      "path": "assets/art/tay-linh-small.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 83520,
+      "sha256_16": "e20d7b6e80088c9f",
+      "width": 864,
+      "height": 576,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 1,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        864,
+        576
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/tay-linh.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 245722,
+      "sha256_16": "957fabfb77b247e2",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 1,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/tornPage.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 21624,
+      "sha256_16": "fe1830bb2c3ac151",
+      "width": 320,
+      "height": 320,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 55.42,
+      "semi_alpha_pct": 2.09,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        9,
+        41,
+        311,
+        279
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/art/trailRobe.webp",
+      "group": "art",
+      "ext": ".webp",
+      "bytes": 23408,
+      "sha256_16": "3cff6cf7cf0a5e2b",
+      "width": 320,
+      "height": 320,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 36.99,
+      "semi_alpha_pct": 1.74,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        24,
+        0,
+        320,
+        313
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/sword/teal-back.webp",
+      "group": "sword",
+      "ext": ".webp",
+      "bytes": 27006,
+      "sha256_16": "f15f3a4da01dc474",
+      "width": 154,
+      "height": 382,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 43.47,
+      "semi_alpha_pct": 10.02,
+      "border_opaque_pct": 2.61,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        154,
+        382
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/sword/teal-combat.webp",
+      "group": "sword",
+      "ext": ".webp",
+      "bytes": 383680,
+      "sha256_16": "c1e316ec03bb7e63",
+      "width": 1744,
+      "height": 1092,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 77.65,
+      "semi_alpha_pct": 3.84,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        70,
+        43,
+        1723,
+        1088
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/sword/teal-flash.webp",
+      "group": "sword",
+      "ext": ".webp",
+      "bytes": 100214,
+      "sha256_16": "4b90099771f710c2",
+      "width": 1744,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 82.17,
+      "semi_alpha_pct": 1.84,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        137,
+        45,
+        1606,
+        360
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/sword/teal-idle.webp",
+      "group": "sword",
+      "ext": ".webp",
+      "bytes": 31644,
+      "sha256_16": "65c4d439dd4bb530",
+      "width": 184,
+      "height": 385,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 45.33,
+      "semi_alpha_pct": 11.22,
+      "border_opaque_pct": 2.37,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        184,
+        385
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/sword/teal-meditate.webp",
+      "group": "sword",
+      "ext": ".webp",
+      "bytes": 28576,
+      "sha256_16": "625699d318918d2d",
+      "width": 319,
+      "height": 272,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 53.91,
+      "semi_alpha_pct": 5.67,
+      "border_opaque_pct": 1.02,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        319,
+        272
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/sword/teal-motion.webp",
+      "group": "sword",
+      "ext": ".webp",
+      "bytes": 192206,
+      "sha256_16": "8426fce7bba6c0e6",
+      "width": 1308,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 78.76,
+      "semi_alpha_pct": 2.58,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        35,
+        37,
+        1237,
+        726
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/sword/teal-portrait.webp",
+      "group": "sword",
+      "ext": ".webp",
+      "bytes": 15882,
+      "sha256_16": "c585dab81541ce9d",
+      "width": 170,
+      "height": 227,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 46.89,
+      "semi_alpha_pct": 7.63,
+      "border_opaque_pct": 18.26,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        3,
+        12,
+        151,
+        227
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/sword/teal-world.webp",
+      "group": "sword",
+      "ext": ".webp",
+      "bytes": 242504,
+      "sha256_16": "b2cb89ee6c712d1a",
+      "width": 1308,
+      "height": 1092,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 83.42,
+      "semi_alpha_pct": 3.54,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        87,
+        40,
+        1215,
+        1087
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/amber-combo-cultivator.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 150672,
+      "sha256_16": "0b84c497d23e1b67",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 67.59,
+      "semi_alpha_pct": 4.19,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        18,
+        31,
+        1114,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/amber-combo.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 148178,
+      "sha256_16": "7c377411ade83fd1",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 67.59,
+      "semi_alpha_pct": 4.19,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        18,
+        31,
+        1114,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/amber-cultivator.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 144596,
+      "sha256_16": "9530ab00c274b0f6",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 62.16,
+      "semi_alpha_pct": 4.84,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        7,
+        9,
+        1100,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/amber-defense-cultivator.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 132040,
+      "sha256_16": "ba3f6675834ebda9",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 63.08,
+      "semi_alpha_pct": 4.37,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        7,
+        50,
+        1109,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/amber-defense.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 132712,
+      "sha256_16": "a0368af7e7942e03",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 63.08,
+      "semi_alpha_pct": 4.37,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        7,
+        50,
+        1109,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/amber-follow-cultivator.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 59862,
+      "sha256_16": "f33fa4b32d381c42",
+      "width": 840,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 78.02,
+      "semi_alpha_pct": 1.79,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        51,
+        118,
+        808,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/amber-follow.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 60150,
+      "sha256_16": "6418f43d4056d64f",
+      "width": 840,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 78.02,
+      "semi_alpha_pct": 1.79,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        51,
+        118,
+        808,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/amber-spells-cultivator.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 153128,
+      "sha256_16": "1ba93cc367a72ca7",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 68.66,
+      "semi_alpha_pct": 4.16,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        6,
+        69,
+        1114,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/amber-spells.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 151412,
+      "sha256_16": "2a47221ae88ebb34",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 68.66,
+      "semi_alpha_pct": 4.16,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        6,
+        69,
+        1114,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/amber.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 145078,
+      "sha256_16": "62a3fdfb050ab5ce",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 62.16,
+      "semi_alpha_pct": 4.84,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        7,
+        9,
+        1100,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/arena-benchmark.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 464946,
+      "sha256_16": "1fb1d6fb29c4b934",
+      "width": 1536,
+      "height": 989,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        1536,
+        989
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/arena-props.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 226850,
+      "sha256_16": "1f2d3f3e8687e233",
+      "width": 2304,
+      "height": 432,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 70.11,
+      "semi_alpha_pct": 8.48,
+      "border_opaque_pct": 3.67,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        2284,
+        348
+      ],
+      "grade": "C",
+      "notes": [
+        "Chạm mép khung (3.67%) — nguy cơ bị cắt tóc/vũ khí/vạt áo",
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/arena.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 444670,
+      "sha256_16": "b48f637fc3e6ed83",
+      "width": 1536,
+      "height": 989,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        1536,
+        989
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/elite-attacks.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 138100,
+      "sha256_16": "60881126f530f2b4",
+      "width": 2560,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 73.31,
+      "semi_alpha_pct": 1.79,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        32,
+        46,
+        2500,
+        297
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/elite-fall.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 36330,
+      "sha256_16": "171cbc749cef40f9",
+      "width": 640,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 71.46,
+      "semi_alpha_pct": 1.79,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        27,
+        110,
+        633,
+        297
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/elite-stride.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 77876,
+      "sha256_16": "298fb4a7de23a831",
+      "width": 960,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 69.36,
+      "semi_alpha_pct": 2.99,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        19,
+        67,
+        954,
+        297
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/elite.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 100984,
+      "sha256_16": "cd19db8a47cb99bb",
+      "width": 1280,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 74.86,
+      "semi_alpha_pct": 3.45,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        22,
+        28,
+        1273,
+        297
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/forest.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 409060,
+      "sha256_16": "527946d69aae29b9",
+      "width": 1536,
+      "height": 989,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        1536,
+        989
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/ink-combo-cultivator.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 148354,
+      "sha256_16": "c689a758236e0358",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 67.31,
+      "semi_alpha_pct": 4.15,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        19,
+        21,
+        1114,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/ink-combo.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 142698,
+      "sha256_16": "a6e3c12044c62a1c",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 67.31,
+      "semi_alpha_pct": 4.15,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        19,
+        21,
+        1114,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/ink-cultivator.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 135452,
+      "sha256_16": "21772be2e49fa026",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 62.27,
+      "semi_alpha_pct": 4.32,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        13,
+        9,
+        1098,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/ink-defense-cultivator.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 131574,
+      "sha256_16": "39b69345a264f34e",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 62.92,
+      "semi_alpha_pct": 4.34,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        7,
+        51,
+        1109,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/ink-defense.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 130590,
+      "sha256_16": "e64b57af87225d2e",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 62.92,
+      "semi_alpha_pct": 4.34,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        7,
+        51,
+        1109,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/ink-follow-cultivator.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 55822,
+      "sha256_16": "cc8dcfc504424c3a",
+      "width": 840,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 78.06,
+      "semi_alpha_pct": 2.06,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        47,
+        125,
+        806,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/ink-follow.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 54938,
+      "sha256_16": "5825fdd5f23acd84",
+      "width": 840,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 78.06,
+      "semi_alpha_pct": 2.06,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        47,
+        125,
+        806,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/ink-spells-cultivator.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 156216,
+      "sha256_16": "e1bd630a46c375e2",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 69.61,
+      "semi_alpha_pct": 4.04,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        6,
+        65,
+        1114,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/ink-spells.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 151742,
+      "sha256_16": "603f10e1a933b63a",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 69.61,
+      "semi_alpha_pct": 4.04,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        6,
+        65,
+        1114,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/ink.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 134876,
+      "sha256_16": "3dca89a323fdbbf5",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 62.27,
+      "semi_alpha_pct": 4.32,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        13,
+        9,
+        1098,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/king-attacks.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 317792,
+      "sha256_16": "3af57df8b02df65e",
+      "width": 5120,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 69.38,
+      "semi_alpha_pct": 2.06,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        46,
+        43,
+        5090,
+        297
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/king-fall.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 40306,
+      "sha256_16": "1fc7d6e8762a38fa",
+      "width": 640,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 69.91,
+      "semi_alpha_pct": 1.89,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        27,
+        120,
+        633,
+        297
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/king-stride.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 90348,
+      "sha256_16": "5986dc009a68eea0",
+      "width": 960,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 62.22,
+      "semi_alpha_pct": 3.4,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        18,
+        74,
+        954,
+        297
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/king.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 120316,
+      "sha256_16": "bbd3abbea3412506",
+      "width": 1280,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 64.22,
+      "semi_alpha_pct": 4.02,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        15,
+        30,
+        1273,
+        297
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/teal-benchmark.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 212690,
+      "sha256_16": "b6eaf04264e3abe6",
+      "width": 3200,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 70.91,
+      "semi_alpha_pct": 2.28,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        72,
+        28,
+        3123,
+        358
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/teal-combo-cultivator.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 152236,
+      "sha256_16": "40f7222f08fc0684",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 68.47,
+      "semi_alpha_pct": 4.09,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        17,
+        21,
+        1114,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/teal-combo.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 144890,
+      "sha256_16": "65c725260cfe9d33",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 68.47,
+      "semi_alpha_pct": 4.09,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        17,
+        21,
+        1114,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/teal-cultivator.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 142558,
+      "sha256_16": "f29d7963ed7fc384",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 62.89,
+      "semi_alpha_pct": 4.38,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        7,
+        9,
+        1102,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/teal-defense-cultivator.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 138028,
+      "sha256_16": "4b3e06d42539310f",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 63.18,
+      "semi_alpha_pct": 4.4,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        7,
+        51,
+        1109,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/teal-defense.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 136450,
+      "sha256_16": "d5b533f9734948d0",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 63.18,
+      "semi_alpha_pct": 4.4,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        7,
+        51,
+        1109,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/teal-flash.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 94696,
+      "sha256_16": "0f5f182d69c3767b",
+      "width": 1744,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 80.39,
+      "semi_alpha_pct": 1.29,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        155,
+        43,
+        1617,
+        359
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/teal-follow-cultivator.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 58774,
+      "sha256_16": "8b5e0e89744681f8",
+      "width": 840,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 79.46,
+      "semi_alpha_pct": 1.93,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        41,
+        139,
+        806,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/teal-follow.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 56994,
+      "sha256_16": "e32a341d948044f8",
+      "width": 840,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 79.46,
+      "semi_alpha_pct": 1.93,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        41,
+        139,
+        806,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/teal-polish.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 153832,
+      "sha256_16": "34d88b034a048214",
+      "width": 3200,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 79.07,
+      "semi_alpha_pct": 1.95,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        99,
+        70,
+        3190,
+        358
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/teal-rear-benchmark.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 235152,
+      "sha256_16": "e9bc508551a3fa53",
+      "width": 3520,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 70.82,
+      "semi_alpha_pct": 5.94,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        100,
+        18,
+        3459,
+        358
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/teal-spells-cultivator.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 158448,
+      "sha256_16": "e9799ea5f067cece",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 69.52,
+      "semi_alpha_pct": 4.22,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        6,
+        68,
+        1114,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/teal-spells.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 153376,
+      "sha256_16": "590d23b3a96ba906",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 69.52,
+      "semi_alpha_pct": 4.22,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        6,
+        68,
+        1114,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/teal.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 139662,
+      "sha256_16": "e6ff11c1f5ebb331",
+      "width": 1120,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 62.89,
+      "semi_alpha_pct": 4.38,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        7,
+        9,
+        1102,
+        358
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/trail.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 627618,
+      "sha256_16": "0aafb81e7142769a",
+      "width": 1536,
+      "height": 989,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        1536,
+        989
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/wolf-attacks.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 235086,
+      "sha256_16": "534c391939935978",
+      "width": 2560,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 69.17,
+      "semi_alpha_pct": 4.21,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        25,
+        52,
+        2542,
+        297
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/wolf-benchmark.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 164606,
+      "sha256_16": "03595fa52d110391",
+      "width": 2560,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 72.41,
+      "semi_alpha_pct": 3.32,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        16,
+        42,
+        2549,
+        297
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/wolf-life.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 153700,
+      "sha256_16": "fbb568dea00e02bb",
+      "width": 2560,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 68.02,
+      "semi_alpha_pct": 2.23,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        20,
+        52,
+        2553,
+        297
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/wolf-rear-attacks.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 152892,
+      "sha256_16": "7e9ce94e55c22eb3",
+      "width": 3200,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 77.51,
+      "semi_alpha_pct": 2.21,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        64,
+        76,
+        3156,
+        297
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/wolf-stride.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 81534,
+      "sha256_16": "f26c9adfe3b293cd",
+      "width": 960,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 66.97,
+      "semi_alpha_pct": 3.51,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        26,
+        70,
+        954,
+        297
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/wolf.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 97304,
+      "sha256_16": "7b635cda40657b29",
+      "width": 1280,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 65.54,
+      "semi_alpha_pct": 5.73,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        7,
+        9,
+        1273,
+        297
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/wraith-attacks.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 298238,
+      "sha256_16": "9aa8afa3ff07c7a5",
+      "width": 2560,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 69.45,
+      "semi_alpha_pct": 9.76,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        28,
+        19,
+        2509,
+        297
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/wraith-fall.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 40156,
+      "sha256_16": "cfdbbb988dc188f4",
+      "width": 640,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 78.38,
+      "semi_alpha_pct": 2.33,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        40,
+        96,
+        615,
+        297
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/wraith-life.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 339500,
+      "sha256_16": "762bc985e0a0681d",
+      "width": 2560,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 64.79,
+      "semi_alpha_pct": 12.15,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        38,
+        19,
+        2527,
+        297
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/wraith-polish-stride.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 193830,
+      "sha256_16": "d7b7b3e5b6677eb7",
+      "width": 3200,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 73.29,
+      "semi_alpha_pct": 3.23,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        83,
+        30,
+        3104,
+        297
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/wraith-rear-attacks.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 248728,
+      "sha256_16": "14386b17647cf7ef",
+      "width": 3200,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 74.0,
+      "semi_alpha_pct": 6.0,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        83,
+        18,
+        3111,
+        297
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/grove/wraith-stride.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 120362,
+      "sha256_16": "d909a189a0a015d5",
+      "width": 960,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 63.86,
+      "semi_alpha_pct": 7.73,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        46,
+        14,
+        931,
+        297
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/grove/wraith.webp",
+      "group": "grove",
+      "ext": ".webp",
+      "bytes": 152986,
+      "sha256_16": "f53c3576bb0f1501",
+      "width": 1280,
+      "height": 303,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 59.95,
+      "semi_alpha_pct": 9.12,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        34,
+        9,
+        1273,
+        297
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/world/bamboo.webp",
+      "group": "world",
+      "ext": ".webp",
+      "bytes": 73776,
+      "sha256_16": "05fb12f601568aa9",
+      "width": 359,
+      "height": 374,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 44.08,
+      "semi_alpha_pct": 19.37,
+      "border_opaque_pct": 2.93,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        359,
+        374
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/world/board.webp",
+      "group": "world",
+      "ext": ".webp",
+      "bytes": 42066,
+      "sha256_16": "7485b8874cffbf4b",
+      "width": 352,
+      "height": 374,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 42.45,
+      "semi_alpha_pct": 3.42,
+      "border_opaque_pct": 2.2,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        352,
+        374
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/world/forge.webp",
+      "group": "world",
+      "ext": ".webp",
+      "bytes": 53108,
+      "sha256_16": "ed46d3c587a23252",
+      "width": 390,
+      "height": 318,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 23.49,
+      "semi_alpha_pct": 3.26,
+      "border_opaque_pct": 2.19,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        390,
+        318
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/world/gate.webp",
+      "group": "world",
+      "ext": ".webp",
+      "bytes": 48556,
+      "sha256_16": "eb331a84d613d5fb",
+      "width": 390,
+      "height": 327,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 43.17,
+      "semi_alpha_pct": 4.1,
+      "border_opaque_pct": 2.58,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        390,
+        327
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/world/hall.webp",
+      "group": "world",
+      "ext": ".webp",
+      "bytes": 53840,
+      "sha256_16": "24882dc4ee470028",
+      "width": 390,
+      "height": 294,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 28.77,
+      "semi_alpha_pct": 4.39,
+      "border_opaque_pct": 1.61,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        390,
+        294
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/world/home.webp",
+      "group": "world",
+      "ext": ".webp",
+      "bytes": 45486,
+      "sha256_16": "7ac8f4666eb49548",
+      "width": 390,
+      "height": 263,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 29.98,
+      "semi_alpha_pct": 5.18,
+      "border_opaque_pct": 3.29,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        390,
+        263
+      ],
+      "grade": "B",
+      "notes": [
+        "Chạm mép khung (3.29%) — nguy cơ bị cắt tóc/vũ khí/vạt áo"
+      ]
+    },
+    {
+      "path": "assets/world/market.webp",
+      "group": "world",
+      "ext": ".webp",
+      "bytes": 60806,
+      "sha256_16": "722ffeeae2ff8984",
+      "width": 390,
+      "height": 322,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 27.34,
+      "semi_alpha_pct": 6.03,
+      "border_opaque_pct": 1.9,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        390,
+        322
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/world/pine.webp",
+      "group": "world",
+      "ext": ".webp",
+      "bytes": 59958,
+      "sha256_16": "0840d8c422b54509",
+      "width": 390,
+      "height": 353,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 50.49,
+      "semi_alpha_pct": 10.87,
+      "border_opaque_pct": 1.88,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        390,
+        353
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/world/rock.webp",
+      "group": "world",
+      "ext": ".webp",
+      "bytes": 46612,
+      "sha256_16": "3bcd13a302b24075",
+      "width": 390,
+      "height": 340,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 38.18,
+      "semi_alpha_pct": 3.79,
+      "border_opaque_pct": 2.6,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        390,
+        340
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/world/shrine.webp",
+      "group": "world",
+      "ext": ".webp",
+      "bytes": 54946,
+      "sha256_16": "e479bde11c1c6034",
+      "width": 350,
+      "height": 374,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 36.27,
+      "semi_alpha_pct": 7.6,
+      "border_opaque_pct": 2.56,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        0,
+        0,
+        350,
+        374
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/motion/amber-greet.webp",
+      "group": "motion",
+      "ext": ".webp",
+      "bytes": 45496,
+      "sha256_16": "643893d85810a508",
+      "width": 280,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 72.56,
+      "semi_alpha_pct": 2.19,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        70,
+        8,
+        209,
+        726
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/motion/amber-run.webp",
+      "group": "motion",
+      "ext": ".webp",
+      "bytes": 527386,
+      "sha256_16": "0148882fcfa2f0f8",
+      "width": 2240,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 68.91,
+      "semi_alpha_pct": 4.6,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        6,
+        33,
+        2240,
+        728
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/motion/amber-walk.webp",
+      "group": "motion",
+      "ext": ".webp",
+      "bytes": 555090,
+      "sha256_16": "df59ad70e1129da6",
+      "width": 2240,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 64.63,
+      "semi_alpha_pct": 4.5,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        6,
+        7,
+        2240,
+        726
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/motion/elder-routine.webp",
+      "group": "motion",
+      "ext": ".webp",
+      "bytes": 133416,
+      "sha256_16": "a29658e6b3507276",
+      "width": 1400,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 60.39,
+      "semi_alpha_pct": 3.11,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        31,
+        8,
+        1337,
+        363
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/motion/ink-greet.webp",
+      "group": "motion",
+      "ext": ".webp",
+      "bytes": 41646,
+      "sha256_16": "2ba1119e12a5f097",
+      "width": 280,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 71.53,
+      "semi_alpha_pct": 2.25,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        72,
+        8,
+        208,
+        726
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/motion/ink-run.webp",
+      "group": "motion",
+      "ext": ".webp",
+      "bytes": 423268,
+      "sha256_16": "5d26bdb5ca95191f",
+      "width": 2240,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 61.84,
+      "semi_alpha_pct": 12.84,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        6,
+        17,
+        2217,
+        727
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/motion/ink-walk.webp",
+      "group": "motion",
+      "ext": ".webp",
+      "bytes": 507654,
+      "sha256_16": "5d32d0ec0e6e45e9",
+      "width": 2240,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 67.32,
+      "semi_alpha_pct": 3.71,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        21,
+        7,
+        2240,
+        727
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/motion/keeper-routine.webp",
+      "group": "motion",
+      "ext": ".webp",
+      "bytes": 134338,
+      "sha256_16": "04debeb0cda808a0",
+      "width": 1400,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 62.84,
+      "semi_alpha_pct": 3.25,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        34,
+        8,
+        1395,
+        363
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/motion/merchant-routine.webp",
+      "group": "motion",
+      "ext": ".webp",
+      "bytes": 115724,
+      "sha256_16": "7e64decc2c3a4605",
+      "width": 1400,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 68.07,
+      "semi_alpha_pct": 2.6,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        57,
+        8,
+        1395,
+        362
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/motion/smith-routine.webp",
+      "group": "motion",
+      "ext": ".webp",
+      "bytes": 122358,
+      "sha256_16": "8f17ba8fffeca617",
+      "width": 1400,
+      "height": 364,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 64.37,
+      "semi_alpha_pct": 2.94,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        57,
+        8,
+        1334,
+        362
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/motion/teal-greet.webp",
+      "group": "motion",
+      "ext": ".webp",
+      "bytes": 43630,
+      "sha256_16": "bd44380ed625e7d1",
+      "width": 280,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 70.95,
+      "semi_alpha_pct": 1.84,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        73,
+        8,
+        206,
+        726
+      ],
+      "grade": "A",
+      "notes": [
+        "Đủ điều kiện sử dụng kỹ thuật hiện hành"
+      ]
+    },
+    {
+      "path": "assets/motion/teal-run.webp",
+      "group": "motion",
+      "ext": ".webp",
+      "bytes": 584082,
+      "sha256_16": "241c03235264265a",
+      "width": 2240,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 65.81,
+      "semi_alpha_pct": 5.96,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        6,
+        17,
+        2240,
+        726
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "assets/motion/teal-walk.webp",
+      "group": "motion",
+      "ext": ".webp",
+      "bytes": 497602,
+      "sha256_16": "9d1ff1fc91ae37df",
+      "width": 2240,
+      "height": 728,
+      "mode": "RGBA",
+      "has_alpha_channel": true,
+      "has_real_transparency": true,
+      "transparent_pct": 63.4,
+      "semi_alpha_pct": 4.44,
+      "border_opaque_pct": 0.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 4,
+      "useful_bbox": [
+        18,
+        8,
+        2240,
+        726
+      ],
+      "grade": "B",
+      "notes": [
+        "Atlas nhiều khung — cần kiểm định đồng nhất danh tính và rìa cắt từng ô"
+      ]
+    },
+    {
+      "path": "design/concepts/thon-khoi-nguyen.webp",
+      "group": "design",
+      "ext": ".webp",
+      "bytes": 407002,
+      "sha256_16": "edda5d7484dd8f16",
+      "width": 1360,
+      "height": 765,
+      "mode": "RGB",
+      "has_alpha_channel": false,
+      "has_real_transparency": false,
+      "transparent_pct": 0.0,
+      "semi_alpha_pct": 0.0,
+      "border_opaque_pct": 100.0,
+      "black_opaque_corners": 0,
+      "transparent_corners": 0,
+      "useful_bbox": [
+        0,
+        0,
+        1360,
+        765
+      ],
+      "grade": "D",
+      "notes": [
+        "Phù hợp làm ảnh tham chiếu mỹ thuật/bố cục hơn là lớp tách rời runtime"
+      ]
+    }
+  ]
+}
