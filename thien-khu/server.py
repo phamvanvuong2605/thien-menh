@@ -119,6 +119,43 @@ def local(location):
     return []
 
 
+def intake():
+    """Read ordinary text handovers from a dedicated folder next to the PC app."""
+    import hashlib
+    inbox = root / 'Ban-giao'
+    warnings = []
+    if inbox.is_symlink():
+        return ['Bỏ qua thư mục liên kết.']
+    if not inbox.exists():
+        return []
+    total = 0
+    for f in sorted(inbox.iterdir()):
+        if f.is_symlink() or not f.is_file() or f.suffix.lower() not in ('.md','.txt','.json'):
+            continue
+        try:
+            st = f.stat()
+            if st.st_size > 512000 or total + st.st_size > 4000000:
+                warnings.append('Vượt giới hạn · '+f.name)
+                continue
+            total += st.st_size
+            prev = db.execute('select data from cache where id=?',('in:'+f.name,)).fetchone()
+            stamp = str(st.st_mtime_ns)+'/'+str(st.st_size)
+            if prev and json.loads(prev[0]).get('stamp')==stamp:
+                continue
+            raw = f.read_text(encoding='utf-8-sig').strip()
+            if not raw:
+                continue
+            digest = hashlib.sha256(raw.encode()).hexdigest()
+            if prev and json.loads(prev[0])['v']==digest:
+                continue
+            title = raw.splitlines()[0].lstrip('# ')[:120] if f.suffix.lower()=='.md' else f.stem
+            put(dict(id='in:'+f.name,k='Bàn giao mới',t=title or f.stem,s='Thư mục Ban-giao · '+f.name,
+                r=raw,origin=f.name,d=datetime.datetime.now(datetime.timezone.utc).isoformat(),v=digest,stamp=stamp))
+        except (OSError,UnicodeError):
+            warnings.append('Không đọc được UTF-8 · '+f.name)
+    return warnings
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args):
         pass
@@ -142,7 +179,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.headers.get('Host') != host or self.headers.get('X-Token') != token or self.headers.get('Origin') != 'http://'+host:
             return self.send_error(403)
-        if self.path not in ('/load','/save','/git','/github'):
+        if self.path not in ('/load','/save','/git','/github','/inbox'):
             return self.send_error(404)
         try:
             n = int(self.headers['Content-Length'])
@@ -151,6 +188,11 @@ class Handler(BaseHTTPRequestHandler):
             args = json.loads(self.rfile.read(n))
             with db:
                 warnings = []
+                if self.path in ('/load','/inbox'):
+                    try:
+                        warnings = intake()
+                    except OSError:
+                        warnings = ['Không thể đọc thư mục Ban-giao.']
                 if self.path == '/save':
                     if args['rev'] != db.execute('select count(*) from book').fetchone()[0]:
                         raise ValueError('Sổ đã thay đổi. Tải lại trước khi ghi.')
