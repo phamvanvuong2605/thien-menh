@@ -55,7 +55,16 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     page.on('dialog',lambda d:d.accept())
     try:
         open_app()
-        screenshot('01-ToanCanh')
+        screenshot('01-BanLamViec')
+        page.locator('.sel4').wait_for()
+        page.locator('#widebtn').click()
+        assert page.locator('.reading').count()==1
+        page.keyboard.press('Escape')
+        page.locator('.pin4').click()
+        page.locator('.pin4').filter(has_text='Đã ghim').wait_for()
+        page.locator('#jot4').fill('Ghi thử PC')
+        page.locator('#jot4').press('Control+Enter')
+        page.locator('.previous4').filter(has_text='Ghi thử PC').wait_for()
         page.locator('#q').fill('the co')
         assert 'Thế & Cơ' in page.locator('section').inner_text()
         goto('knowledge')
@@ -83,13 +92,11 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         screenshot('05-QuanHe')
         goto('detail','HSCH-01')
         page.get_by_role('button',name='Quyết định',exact=True).click()
-        page.locator('[name=t]').fill('Kiểm thử tạm')
-        page.locator('[name=author]').select_option('Vương')
         page.locator('[name=state]').select_option('Bảo lưu')
         for field in ['reason','effect']:
             page.locator('[name='+field+']').fill('Chỉ trên sổ thử nghiệm')
         page.get_by_text('Lưu vào sổ').click()
-        page.locator('dialog').wait_for(state='hidden')
+        page.locator('dialog[open]').wait_for(state='hidden')
         stop()
         open_app()
         assert page.evaluate("state(get('HSCH-01'))")=='Bảo lưu'
