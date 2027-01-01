@@ -51,6 +51,18 @@ for(let keep of [true,false]){
  await boot();ok(evidence(get('CT16')).some(x=>x.id==='gh:PR:28')===keep,'link edit')
 }
 ok(validate(JSON.parse(JSON.stringify(book))).events.length>0,'export')
+go('atlas','CT5')
+ok(page.innerHTML.includes('Truyền Đạo')&&page.innerHTML.includes('81'),'shared sources')
+go('gap','CT3:2')
+ok(stages(get('CT3'))[2].length===2&&stages(get('CT7'))[2].length===2,'trial links')
+go('mirror','CT5~2026-12-01~2026-12-31')
+ok(page.innerHTML.includes('Diễn tiến'),'time range')
+duel(1)
+ok(page.innerHTML.includes('Chạy cả hai')&&page.innerHTML.match(/<iframe/g).length===2,'shared input')
+extra=[{k:'Bàn giao mới',t:'Luyện Tâm',v:'a',id:'in:demo.md',d:date()}];rebuild()
+ok(fresh().length===1&&pool(get('CT5')).some(x=>x.id==='in:demo.md'),'intake')
+await checked('in:demo.md');ok(!fresh().length,'seen')
+extra[0].v='b';rebuild();ok(fresh().length===1,'revision')
 return [kind('Tri thức').length,kind('Chuyển hóa').length,kind('Nguyên mẫu').length,base.length]
 })()`)
 input={target:'HSCH-01',t:'thử',agent:'Codex',context:'',scope:'đọc',out:'thử'}
