@@ -6,6 +6,12 @@
 
 Hai chế độ có sổ riêng. Chuyển giữa chúng bằng **Nguồn & sao lưu → Xuất JSON**, mở chế độ mới và **Khôi phục JSON**. Chỉ dùng bản sao tin cậy. Khôi phục thay toàn bộ sổ đang mở sau xác nhận và yêu cầu trình duyệt tải bản cũ. Kiểm tra đã có tệp trước khi thay đổi quan trọng. Không lưu nội dung tệp cá nhân vào JSON. Sổ SQLite tại `%USERPROFILE%\ThienKhu01\so.sqlite` gồm cả lịch sử và bộ nhớ đệm. Dừng máy chủ trước khi sao chép cả cơ sở dữ liệu. Không chia sẻ JSON hoặc SQLite công khai. Sổ HTML phụ thuộc bộ nhớ trình duyệt, có hạn mức và có thể mất khi xóa dữ liệu. Chỉ mở một cửa sổ ghi tại một thời điểm.
 
+## Hiệu chỉnh 02 · 01/01/2027
+
+Vào **Công Trình Các** → **Thế & Cơ** để tìm PR #28. Trong **Luyện Tâm** và **Truyền Đạo**, mở phiếu #81 để đối chiếu PR #79 và #80. Trong **Vạn Tượng Các**, chọn bản ghép Slot 03–05. Có thể gắn và bỏ liên kết nguồn trong hồ sơ. Lựa chọn được lưu tại máy, không sửa GitHub. Gợi ý ban đầu dựa trên chủ đề, chưa qua duyệt. Quyết định Bảo lưu, Duyệt, Bác hoặc Đã hiện thực do Vương ghi sẽ ẩn gợi ý tương ứng ở Toàn Cảnh.
+
+Bản lưu có 29 công trình tham chiếu, 145 đơn vị tri thức, 68 PR tính cả bàn giao #83, 15 phiếu và 23 nhánh chọn lọc. Phần lớn PR chỉ lưu trích đoạn. Có 5 PR gộp vào main, 2 vào nhánh khác, 35 đóng chưa gộp, 26 đang mở ở thời điểm lấy dữ liệu. Số PR không đo phần trăm hoàn thành. Lọc ở **Thiên Công** để kiểm tra từng nguồn. Trạng thái PR chưa gộp không loại trừ khả năng mã đã được chuyển bằng cách khác.
+
 ## Một vòng làm việc
 
 1. Từ **Toàn Cảnh**, chọn bàn giao hoặc số liệu. Mốc xem trước được ghi khi mở ứng dụng. Phần thay đổi dựa trên ngày nguồn và ngày ghi sổ, không đại diện cho mọi hoạt động ở kho.
@@ -37,9 +43,9 @@ Nguồn [PR #83](https://github.com/phamvanvuong2605/thien-menh/pull/83), [commi
 | 4. Lọc chưa duyệt | 156 mục khi chưa có quyết định tại máy |
 | 5. Chạy nguyên mẫu | Đã gọi trực tiếp 4 mô-đun gốc trên V8, chưa thử iframe thật |
 | 6. So hai tài sản | Kiểm mã hiển thị hai khung nguyên mẫu, chưa thử codec |
-| 7. Nhánh chưa tích hợp | Lọc ra PR #83 ở mốc nhập. Git cục bộ chưa chạy thử |
-| 8. Ghi quyết định, mở lại | Qua bộ nhớ mô phỏng, chưa khởi động lại máy |
-| 9–10. Đồng bộ giữ quyết định và không trùng | Có kịch bản tích hợp, chưa chạy |
+| 7. Nhánh chưa tích hợp | Lọc ra PR #83 ở mốc nhập. Đã thử kho Git tạm hai nhánh |
+| 8. Ghi quyết định, mở lại | Đã thử bộ nhớ mô phỏng và mở lại tiến trình SQLite với sổ tạm |
+| 9–10. Đồng bộ giữ quyết định và không trùng | Đã thử hai lần trên kho Git tạm và mô phỏng ngắt kết nối GitHub |
 | 11. Soạn prompt | Đã kiểm nội dung hồ sơ và quyết định được đưa vào |
 | 12. Quan hệ | Đã kiểm liên hệ TT-TT-001 và TT-LD-013 trên V8 |
 | 13. Ngoại tuyến | Bộ kiểm logic không gọi mạng. Chưa xác nhận trình duyệt thực |
@@ -49,6 +55,6 @@ Nguồn [PR #83](https://github.com/phamvanvuong2605/thien-menh/pull/83), [commi
 | 17. 1366×768 và 1920×1080 | Chưa có ảnh chụp do máy kiểm thử mất kết nối |
 | 18. Không dấu | Truy vấn the co trả đúng Thế & Cơ |
 
-Mã đọc từ GitHub sau khi ghi khớp bản HTML đã tạo. Đã chạy logic dựng 10 phân hệ và 251 hồ sơ bằng V8 với DOM và bộ nhớ mô phỏng. Có thể lặp lại bằng `node kiem-tra.cjs` với Node 18 trở lên. Kịch bản bổ sung `py -3 kiem-tra-pc.py` cần Python, Playwright, Git và Edge. Dùng sổ, kho Git tạm và ghi ảnh vào `%USERPROFILE%\ThienKhu01\kiem-thu`. Kịch bản PC chưa chạy. Không có ảnh giả thay kết quả thử thật.
+Mã đọc từ GitHub sau khi ghi khớp bản HTML đã tạo. Đã chạy logic dựng 10 phân hệ và 366 bản ghi bằng V8 với DOM và bộ nhớ mô phỏng. Có thể lặp lại bằng `node kiem-tra.cjs` với Node 18 trở lên. Kịch bản bổ sung `py -3 kiem-tra-pc.py` cần Python, Playwright, Git và Edge. Dùng sổ, kho Git tạm và ghi ảnh vào `%USERPROFILE%\ThienKhu01\kiem-thu`. Kịch bản PC chưa chạy. Không có ảnh giả thay kết quả thử thật.
 
-**Việc còn cần kiểm chứng** · Máy kiểm thử mất kết nối trước vòng chạy giao diện. Chưa nghiệm thu tương tác bàn phím, bố cục hai độ phân giải, độ tương phản và khả năng đọc của chữ Việt trên Windows. Chưa thử máy chủ Python phiên bản lưu trong nhánh, tốc độ đồng bộ hay API GitHub trên máy người dùng. Tìm kiếm lọc trong bộ nhớ, chưa dùng FTS. Bản đồ tập trung vào liên hệ trực tiếp giữa các đơn vị, chưa có lớp phụ thuộc thời gian, tài nguyên và theo dõi xung đột toàn dự án. Chưa có bộ chuyển nhiều dự án độc lập.
+**Việc còn cần kiểm chứng** · Máy kiểm thử mất kết nối trước vòng chạy giao diện. Chưa nghiệm thu tương tác bàn phím, bố cục hai độ phân giải, độ tương phản và khả năng đọc của chữ Việt trên Windows. Máy chủ Python đã thử cục bộ trên Linux. Chưa thử API GitHub trên máy người dùng. Tìm kiếm lọc trong bộ nhớ, chưa dùng FTS. Bản đồ tập trung vào liên hệ trực tiếp giữa các đơn vị, chưa có lớp phụ thuộc thời gian, tài nguyên và theo dõi xung đột toàn dự án. Chưa có bộ chuyển nhiều dự án độc lập.
