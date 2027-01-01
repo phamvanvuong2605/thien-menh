@@ -93,10 +93,17 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         page.locator('#folder').fill(str(repo))
         for _ in range(2):
             page.evaluate("syncRepo('git')")
-            assert page.evaluate("kind('Nhánh').length")==2
+            assert page.evaluate("kind('Nhánh').filter(x=>x.id.startsWith('git:')).length")==2
             assert page.evaluate("state(get('HSCH-01'))")=='Bảo lưu'
         goto('filter','Chưa tích hợp')
-        assert page.locator('.row').count()==2
+        assert page.locator('.row').count()==page.evaluate("filters()['Chưa tích hợp'].length")
+        assert page.evaluate("filters()['Chưa tích hợp'].filter(x=>x.id.startsWith('git:')).length")==1
+        page.set_viewport_size({'width':390,'height':844})
+        for section,ident in [('home',''),('projects',''),('detail','CT12')]:
+            goto(section,ident)
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            screenshot('mobile-'+section)
+        assert page.locator('section img').first.evaluate('async i=>{await i.decode();return i.naturalWidth>0}')
         page.set_viewport_size({'width':1920,'height':1080})
         goto('home')
         screenshot('06-ToanCanh-HD')
