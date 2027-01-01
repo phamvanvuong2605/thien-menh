@@ -69,12 +69,16 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
             goto('detail',ident)
             frame=page.frame_locator('iframe')
             frame.locator('#run').click()
-            assert frame.locator('#result').inner_text().startswith('{')
+            assert frame.locator('#result').text_content().startswith('{')
             screenshot('03-Mau'+str(i))
         page.evaluate('ids=>ids.forEach(compare)',ids[:2])
         goto('compare')
         assert len(page.frames)>=3
         screenshot('04-SoSanh')
+        for key in ['atlas','gap','mirror','lab','inbox']:
+            goto(key)
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            screenshot(key)
         goto('map')
         screenshot('05-QuanHe')
         goto('detail','HSCH-01')
