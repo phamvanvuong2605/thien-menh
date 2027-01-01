@@ -63,6 +63,19 @@ extra=[{k:'Bàn giao mới',t:'Luyện Tâm',v:'a',id:'in:demo.md',d:date()}];re
 ok(fresh().length===1&&pool(get('CT5')).some(x=>x.id==='in:demo.md'),'intake')
 await checked('in:demo.md');ok(!fresh().length,'seen')
 extra[0].v='b';rebuild();ok(fresh().length===1,'revision')
+go('home','focus')
+ok(deskID==='in:demo.md','newest intake first')
+await pin4('CT5');await boot();go('home','pins')
+ok(deskID==='CT5'&&pins().length===1,'pin and reload')
+await pin4('CT5');ok(!pins().length,'unpin')
+go('home','wait');let target=deskID
+quick(target);FormData.set({state:'Bảo lưu',reason:'Nội dung thử',effect:'Chờ'});await form.onsubmit({preventDefault(){}})
+ok(state(get(target))==='Bảo lưu'&&!filters()['Chờ quyết định'].some(x=>x.id===target),'decision removes queued record')
+go('home','work');let jobId=deskID
+ok(get(jobId).k==='Nhiệm vụ','work queue')
+result4(jobId);FormData.set({t:'Đã trả kết quả',origin:'Thử'});await form.onsubmit({preventDefault(){}})
+ok(!deskRows.length&&!state(get(jobId)),'result without approval')
+go('tasks','Có kết quả');ok(page.innerHTML.includes('Xem kết quả'),'closed task')
 return [kind('Tri thức').length,kind('Chuyển hóa').length,kind('Nguyên mẫu').length,base.length]
 })()`)
 input={target:'HSCH-01',t:'thử',agent:'Codex',context:'',scope:'đọc',out:'thử'}
