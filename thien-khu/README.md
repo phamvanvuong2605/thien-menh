@@ -1,10 +1,31 @@
-# Thiên Khu 01 · 天樞
+# Thiên Khu 03 · 天樞
 
 **Mở nhanh trên PC** · Trong thư mục này, tải tệp [ThienKhu.html](./ThienKhu.html) bằng nút tải tệp gốc của GitHub. Mở tệp đã tải bằng Edge hoặc Chrome. Kho đã nằm trong tệp, không cần cài đặt, tài khoản AI hay kết nối mạng khi dùng. Giữ nguyên đường dẫn và trình duyệt để đọc lại sổ. Tệp riêng tư cần được bảo quản như kho gốc.
 
-**Dùng SQLite và Git** · Đặt thêm [server.py](./server.py) và [Mo-Thien-Khu.cmd](./Mo-Thien-Khu.cmd) cạnh tệp HTML. Cài Python 3.10 trở lên và mở tệp CMD. Máy chủ chỉ lắng nghe trên 127.0.0.1, tự mở trình duyệt. Giữ cửa sổ lệnh khi dùng, nhấn Ctrl+C để dừng. Nếu không mở được CMD, chạy `py -3 server.py` từ thư mục này. Máy chủ dùng thư viện chuẩn. Chưa có bản EXE hoặc xác nhận chạy trên Windows.
+**Dùng SQLite và Git** · Đặt thêm [server.py](./server.py) và [Mo-Thien-Khu.cmd](./Mo-Thien-Khu.cmd) cạnh tệp HTML. Cài Python 3.10 trở lên và mở tệp CMD. Máy chủ chỉ lắng nghe trên 127.0.0.1, tự mở trình duyệt. Giữ cửa sổ lệnh khi dùng, nhấn Ctrl+C để dừng. Nếu không mở được CMD, chạy `py -3 server.py` từ thư mục này. Máy chủ dùng thư viện chuẩn. Trình mở EXE có trong gói PC. Chưa xác nhận chạy trên Windows.
 
 Hai chế độ có sổ riêng. Chuyển giữa chúng bằng **Nguồn & sao lưu → Xuất JSON**, mở chế độ mới và **Khôi phục JSON**. Chỉ dùng bản sao tin cậy. Khôi phục thay toàn bộ sổ đang mở sau xác nhận và yêu cầu trình duyệt tải bản cũ. Kiểm tra đã có tệp trước khi thay đổi quan trọng. Không lưu nội dung tệp cá nhân vào JSON. Sổ SQLite tại `%USERPROFILE%\ThienKhu01\so.sqlite` gồm cả lịch sử và bộ nhớ đệm. Dừng máy chủ trước khi sao chép cả cơ sở dữ liệu. Không chia sẻ JSON hoặc SQLite công khai. Sổ HTML phụ thuộc bộ nhớ trình duyệt, có hạn mức và có thể mất khi xóa dữ liệu. Chỉ mở một cửa sổ ghi tại một thời điểm.
+
+## Hướng dẫn bản 03
+
+Nếu đã dùng bản 01 hoặc 02, hãy xuất sổ JSON trong Nguồn & sao lưu trước khi đổi phiên bản. Giải nén nguyên thư mục, sau đó chọn một cách mở.
+
+XEM NHANH
+Mở ThienKhu.html bằng Edge hoặc Chrome. Trên Windows x64, ThienKhu.exe cũng mở chính tệp HTML bên cạnh bằng ứng dụng mặc định. Trình mở chưa ký số và chưa thử trên Windows. Nếu Windows chặn, dùng tệp HTML. Sổ ngoại tuyến phụ thuộc trình duyệt và đường dẫn tệp. Tránh cửa sổ riêng tư.
+
+NHẬN BÀN GIAO TỰ ĐỘNG
+Mở Mo-Thien-Khu.cmd khi đã cài Python 3.10 trở lên. Giữ cửa sổ lệnh trong lúc dùng. Dữ liệu SQLite tiếp tục ở thư mục người dùng ThienKhu01. Nếu máy thiếu Python và chọn mở HTML thì chỉ có chế độ nhập thủ công. Hai chế độ dùng hai sổ riêng. Muốn chuyển sổ, xuất JSON từ sổ cũ rồi khôi phục vào sổ đích. Khôi phục sẽ thay sổ đích. Sao lưu SQLite khi đã dừng máy chủ để giữ cả bộ nhớ đệm.
+
+Chỉ đặt báo cáo muốn nhập vào thư mục Ban-giao. Nhận tệp .md, .txt và .json mã hóa UTF-8, tối đa 512.000 byte mỗi tệp và 4.000.000 byte cho một lần quét. Không đọc thư mục con. Ứng dụng đọc lúc mở, lúc vào Nhận bàn giao và mỗi phút khi đang xem mục này. Đổi nội dung cùng tên sẽ cập nhật bản hiện hành. Báo cáo đã đọc được giữ trong SQLite khi dời tệp đi. Đổi tên có thể tạo một nguồn mới. JSON sao lưu sổ không chứa bộ nhớ đệm thư mục. Không đưa mật khẩu hay khóa truy cập vào báo cáo.
+
+THỬ TRONG NĂM PHÚT
+1. Chọn Thiên Đồ → Luyện Tâm → Truyền Đạo để thấy phiếu chung #81. Các nhóm và liên kết là gợi ý đối chiếu.
+2. Chọn Khoảng cách, bấm số ở cột Chạy thử của Thiên Cơ. Dấu gạch biểu thị chưa thấy bằng chứng ở đây.
+3. Vào Thí Luyện Trường → Sinh trưởng sinh linh → Đặt hai bản cạnh nhau → Chạy cả hai. Thử ngày 90 và đổi ngày. Kết quả thử không sửa trò chơi.
+4. Vào Hồi Kính, chọn công trình, khoảng ngày và Xem giai đoạn. Báo cáo dựa trên thời điểm cập nhật gần nhất của nguồn và lịch sử ghi tại máy. Không dùng để suy ra chi phí.
+5. Chọn Nhận bàn giao. Đưa vào một báo cáo có tên công trình ở tiêu đề, kiểm tra gợi ý và đánh dấu đã xem.
+
+Trong gói PC, xem thư mục Anh-PC để xem ảnh chụp giao diện thật trên WebKit Linux. Không cần chạy bộ kiểm thử để sử dụng.
 
 ## Hiệu chỉnh 02 · 01/01/2027
 
@@ -41,20 +62,26 @@ Nguồn [PR #83](https://github.com/phamvanvuong2605/thien-menh/pull/83), [commi
 | 2. Tìm Thế & Cơ | Tìm được hồ sơ theo tiêu đề |
 | 3. Đọc Thiên Tàng 01 | Có tài liệu tiếp quản và nguyên văn |
 | 4. Lọc chưa duyệt | 156 mục khi chưa có quyết định tại máy |
-| 5. Chạy nguyên mẫu | Đã gọi trực tiếp 4 mô-đun gốc trên V8, chưa thử iframe thật |
+| 5. Chạy nguyên mẫu | Đã gọi trực tiếp 4 mô-đun gốc trên V8, đã chạy cả hai cặp trong khung cô lập của WebKit |
 | 6. So hai tài sản | Kiểm mã hiển thị hai khung nguyên mẫu, chưa thử codec |
 | 7. Nhánh chưa tích hợp | Lọc ra PR #83 ở mốc nhập. Đã thử kho Git tạm hai nhánh |
 | 8. Ghi quyết định, mở lại | Đã thử bộ nhớ mô phỏng và mở lại tiến trình SQLite với sổ tạm |
 | 9–10. Đồng bộ giữ quyết định và không trùng | Đã thử hai lần trên kho Git tạm và mô phỏng ngắt kết nối GitHub |
 | 11. Soạn prompt | Đã kiểm nội dung hồ sơ và quyết định được đưa vào |
 | 12. Quan hệ | Đã kiểm liên hệ TT-TT-001 và TT-LD-013 trên V8 |
-| 13. Ngoại tuyến | Bộ kiểm logic không gọi mạng. Chưa xác nhận trình duyệt thực |
+| 13. Ngoại tuyến | Bộ kiểm logic không gọi mạng. Đã thử mở trực tiếp trên WebKit |
 | 14. Sao lưu và khôi phục | Đã thử vòng JSON trong bộ nhớ, chưa kiểm tải tệp |
 | 15. Mất nguồn | Đã kiểm chỉ báo cần nối lại tệp |
 | 16. Phân biệt AI và Vương | Đã kiểm đề xuất AI không thành duyệt của Vương |
-| 17. 1366×768 và 1920×1080 | Chưa có ảnh chụp do máy kiểm thử mất kết nối |
+| 17. 1366×768 và 1920×1080 | Đã chụp WebKit trên Linux. Chưa thử Windows |
 | 18. Không dấu | Truy vấn the co trả đúng Thế & Cơ |
 
-Mã đọc từ GitHub sau khi ghi khớp bản HTML đã tạo. Đã chạy logic dựng 10 phân hệ và 366 bản ghi bằng V8 với DOM và bộ nhớ mô phỏng. Có thể lặp lại bằng `node kiem-tra.cjs` với Node 18 trở lên. Kịch bản bổ sung `py -3 kiem-tra-pc.py` cần Python, Playwright, Git và Edge. Dùng sổ, kho Git tạm và ghi ảnh vào `%USERPROFILE%\ThienKhu01\kiem-thu`. Kịch bản PC chưa chạy. Không có ảnh giả thay kết quả thử thật.
+Mã đọc từ GitHub sau khi ghi khớp bản HTML đã tạo. Đã chạy logic dựng các phân hệ và 366 bản ghi bằng V8 với DOM và bộ nhớ mô phỏng. Có thể lặp lại bằng `node kiem-tra.cjs` với Node 18 trở lên. Kịch bản bổ sung `py -3 kiem-tra-pc.py` cần Python, Playwright, Git và Edge. Dùng sổ, kho Git tạm và ghi ảnh vào `%USERPROFILE%\ThienKhu01\kiem-thu`. Kịch bản PC chưa chạy. Không có ảnh giả thay kết quả thử thật.
 
-**Việc còn cần kiểm chứng** · Máy kiểm thử mất kết nối trước vòng chạy giao diện. Chưa nghiệm thu tương tác bàn phím, bố cục hai độ phân giải, độ tương phản và khả năng đọc của chữ Việt trên Windows. Máy chủ Python đã thử cục bộ trên Linux. Chưa thử API GitHub trên máy người dùng. Tìm kiếm lọc trong bộ nhớ, chưa dùng FTS. Bản đồ tập trung vào liên hệ trực tiếp giữa các đơn vị, chưa có lớp phụ thuộc thời gian, tài nguyên và theo dõi xung đột toàn dự án. Chưa có bộ chuyển nhiều dự án độc lập.
+## Phạm vi đã thử
+
+Đã chạy WebKitGTK trên Linux ở 1366×768 và 1920×1080, mở trực tiếp và qua máy chủ SQLite. Đã thử đổi tâm Thiên Đồ, kiểm tra nguồn trong bảng Khoảng cách, lọc Hồi Kính và chạy hai cặp nguyên mẫu. Đã kiểm tra một báo cáo tạm đi vào SQLite và giữ trạng thái đã xem sau khi tải lại. Kịch bản tự động Edge cho Windows chưa chạy. Không có dữ liệu mới từ người chơi trong đợt này.
+
+Trình mở Windows x64 chỉ mở HTML cùng thư mục. Đã kiểm định dạng PE, bảng import và thử logic đường dẫn tiếng Việt bằng hàm Windows mô phỏng. Mã nguồn trình mở trong launcher.c.
+
+Phạm vi bản 03 còn giới hạn ở dữ liệu đã nhập. Không tự gửi báo cáo cho AI, không phân tích ngữ nghĩa sâu và không đồng bộ điện thoại. Gợi ý nối nguồn dựa trên tên xuất hiện trong tên báo cáo hoặc 400 ký tự đầu. Đối chiếu từng liên kết trước khi quyết định. Các trường hợp chỉ trùng từ có thể dẫn đến liên kết sai.
