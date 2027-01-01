@@ -76,12 +76,14 @@ def github():
             commit = item.get('commit', {})
             status = item.get('conclusion') or item.get('status') or item.get('state','')
             if kind == 'PR':
-                status = ('Đã gộp' if item.get('merged_at') else 'Chưa gộp')+' · '+status+' · '+item['head']['ref']+' → '+item['base']['ref']
+                status = ('Đã gộp vào '+item['base']['ref'] if item.get('merged_at') else 'Đóng mà chưa gộp' if status=='closed' else 'Chưa gộp')+' · '+status+' · '+item['head']['ref']+' → '+item['base']['ref']
                 status += ' · '+{True:'Có thể gộp theo GitHub',False:'GitHub báo chưa thể gộp',None:'Xung đột chưa rõ'}[item.get('mergeable')]
+            if kind == 'Nhánh':
+                status = 'Đầu nhánh · '+commit.get('sha','')[:10]
             put(dict(id='gh:'+kind+':'+key, k=kind,
                 t=(('#'+key+' · '+item['title']) if kind in ('PR','Vấn đề') else item.get('title')) or item.get('name') or commit.get('message',key).split('\n')[0] or key,
                 d=item.get('updated_at') or item.get('created_at') or (commit.get('author') or {}).get('date') or '',
-                s=status, url=item.get('html_url',''), r=item.get('body') or commit.get('message',''),
+                s=status, url=item.get('html_url') or ('https://github.com/'+repo+'/commit/'+commit['sha'] if kind=='Nhánh' else ''), r=item.get('body') or commit.get('message',''),
                 v=item.get('head_sha') or item.get('sha') or item.get('head',{}).get('sha') or commit.get('sha','')))
         db.execute('insert or replace into cache values(?,?,?)', (endpoint,'',tag))
     return warnings
