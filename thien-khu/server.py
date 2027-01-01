@@ -60,6 +60,9 @@ def github():
             if e.code != 304:
                 warnings.append('GitHub '+kind+' · HTTP '+str(e.code))
             continue
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+            warnings.append('Không đọc được '+kind+' từ GitHub. Giữ dữ liệu đã lưu.')
+            break
         if kind == 'CI':
             records = records['workflow_runs']
         if isinstance(records, dict):
@@ -76,7 +79,7 @@ def github():
                 status = ('Đã gộp' if item.get('merged_at') else 'Chưa gộp')+' · '+status+' · '+item['head']['ref']+' → '+item['base']['ref']
                 status += ' · '+{True:'Có thể gộp theo GitHub',False:'GitHub báo chưa thể gộp',None:'Xung đột chưa rõ'}[item.get('mergeable')]
             put(dict(id='gh:'+kind+':'+key, k=kind,
-                t=item.get('title') or item.get('name') or commit.get('message',key).split('\n')[0] or key,
+                t=(('#'+key+' · '+item['title']) if kind in ('PR','Vấn đề') else item.get('title')) or item.get('name') or commit.get('message',key).split('\n')[0] or key,
                 d=item.get('updated_at') or item.get('created_at') or (commit.get('author') or {}).get('date') or '',
                 s=status, url=item.get('html_url',''), r=item.get('body') or commit.get('message',''),
                 v=item.get('head_sha') or item.get('sha') or item.get('head',{}).get('sha') or commit.get('sha','')))
@@ -132,11 +135,13 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != '/' or self.headers.get('Host') != host:
             return self.send_error(403)
         html = (root/'ThienKhu.html').read_bytes()
-        self.reply(html.replace(b'const source=',b'window.tkKey="'+token.encode()+b'";const source=',1),'text/html')
+        self.reply(html.replace(b'<script>',b'<script>window.tkKey="'+token.encode()+b'";',1),'text/html')
 
     def do_POST(self):
         if self.headers.get('Host') != host or self.headers.get('X-Token') != token or self.headers.get('Origin') != 'http://'+host:
             return self.send_error(403)
+        if self.path not in ('/load','/save','/git','/github'):
+            return self.send_error(404)
         try:
             n = int(self.headers['Content-Length'])
             if not 0 <= n <= 32000000:
