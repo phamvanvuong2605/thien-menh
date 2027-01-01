@@ -36,9 +36,25 @@ await form.onsubmit({preventDefault(){}})
 ok(kind('Nhiệm vụ')[0].s.includes('HSCH-01')&&kind('Nhiệm vụ')[0].s.includes('Vương · Duyệt'),'prompt')
 await add({k:'Tài sản',t:'mất tệp',p:'gone.png'})
 ok(filters()['Cần nối lại tệp'].length===1,'missing')
+ok(new Set(base.map(x=>x.id)).size===base.length,'unique sources')
+ok(kind('Công trình').length===29&&kind('PR').length===67&&kind('Nhánh').length===23,'coverage')
+ok(filters()['Đã gộp vào main'].length===5&&filters()['Gộp vào nhánh khác'].length===2,'merge target')
+ok(filters()['Đóng mà chưa gộp'].length===35,'closed')
+for(let id of ['CT5','CT6'])ok(evidence(get(id)).some(x=>x.id==='gh:Vấn đề:81'),'shared issue')
+ok(evidence(get('CT7')).some(x=>x.id==='gh:PR:28'),'chiem cot')
+go('detail','CT12');ok(page.innerHTML.includes('Linh Thụ'),'art')
+go('home');ok(page.innerHTML.includes('Đối chiếu Ngày 1'),'priority')
+await add({k:'Quyết định',author:'Vương',state:'Bảo lưu',target:'gh:Vấn đề:81',t:'test'})
+go('home');ok(!page.innerHTML.includes('Đối chiếu Ngày 1'),'respect decision')
+for(let keep of [true,false]){
+ tie('CT16',keep);FormData.set({ref:'gh:PR:28'});await form.onsubmit({preventDefault(){}})
+ await boot();ok(evidence(get('CT16')).some(x=>x.id==='gh:PR:28')===keep,'link edit')
+}
+ok(validate(JSON.parse(JSON.stringify(book))).events.length>0,'export')
 return [kind('Tri thức').length,kind('Chuyển hóa').length,kind('Nguyên mẫu').length,base.length]
 })()`)
 input={target:'HSCH-01',t:'thử',agent:'Codex',context:'',scope:'đọc',out:'thử'}
+formData.set=v=>{input=v}
 return run({},fake,loc,historyStub,0,()=>{},mockStorage,{randomUUID:()=>String(++serial).padStart(36,'0')},formData,s=>alerts.push(s))
 
 }
