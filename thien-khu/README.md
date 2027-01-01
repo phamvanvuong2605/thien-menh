@@ -1,4 +1,4 @@
-# Thiên Khu 03 · 天樞
+# Thiên Khu 04 · 天樞
 
 **Mở nhanh trên PC** · Trong thư mục này, tải tệp [ThienKhu.html](./ThienKhu.html) bằng nút tải tệp gốc của GitHub. Mở tệp đã tải bằng Edge hoặc Chrome. Kho đã nằm trong tệp, không cần cài đặt, tài khoản AI hay kết nối mạng khi dùng. Giữ nguyên đường dẫn và trình duyệt để đọc lại sổ. Tệp riêng tư cần được bảo quản như kho gốc.
 
@@ -6,9 +6,20 @@
 
 Hai chế độ có sổ riêng. Chuyển giữa chúng bằng **Nguồn & sao lưu → Xuất JSON**, mở chế độ mới và **Khôi phục JSON**. Chỉ dùng bản sao tin cậy. Khôi phục thay toàn bộ sổ đang mở sau xác nhận và yêu cầu trình duyệt tải bản cũ. Kiểm tra đã có tệp trước khi thay đổi quan trọng. Không lưu nội dung tệp cá nhân vào JSON. Sổ SQLite tại `%USERPROFILE%\ThienKhu01\so.sqlite` gồm cả lịch sử và bộ nhớ đệm. Dừng máy chủ trước khi sao chép cả cơ sở dữ liệu. Không chia sẻ JSON hoặc SQLite công khai. Sổ HTML phụ thuộc bộ nhớ trình duyệt, có hạn mức và có thể mất khi xóa dữ liệu. Chỉ mở một cửa sổ ghi tại một thời điểm.
 
-## Hướng dẫn bản 03
+## Bàn làm việc 04
 
-Nếu đã dùng bản 01 hoặc 02, hãy xuất sổ JSON trong Nguồn & sao lưu trước khi đổi phiên bản. Giải nén nguyên thư mục, sau đó chọn một cách mở.
+1. Trên Bàn làm việc, chọn một hồ sơ bên trái. Ghim để xem lại, chọn Đọc rộng hoặc nhấn vào tranh để mở lớn. Esc thu gọn hoặc đóng ảnh.
+2. Nhập một dòng ngay dưới bản đọc. Nhấn Ctrl + Enter để lưu. Bản nháp chỉ được giữ tạm trong thẻ trình duyệt.
+3. Chọn Quyết định, chọn trạng thái, ghi lý do và bước tiếp theo. Chỉ xác nhận khi chính bạn quyết định. Bảo lưu đưa mục ra khỏi danh sách chờ và giữ lịch sử.
+4. Giao việc tạo nội dung tại máy. Kiểm tra lời giao, sao chép và tự gửi. Nhiệm vụ hiển thị các yêu cầu chưa ghi kết quả. Vào Điều Binh Đài → Nhận kết quả để ghi bàn giao. Kết quả không tự trở thành quyết định duyệt.
+5. Ctrl + K để tra cứu không dấu. Lọc theo loại hồ sơ. Dùng mũi tên lên xuống khi đang chọn danh sách hoặc hai nút ‹ › bên trên bản đọc.
+
+Nguồn và phạm vi
+Dữ liệu nhúng kế thừa bản 03. Các trích đoạn trên bàn làm việc có thể rút gọn. Mở hồ sơ và kiểm tra nguồn trước khi quyết định. Giữ gói này riêng tư.
+
+## Chế độ lưu dữ liệu
+
+Nếu đã dùng bản 01, 02 hoặc 03, hãy xuất sổ JSON trong Nguồn & sao lưu trước khi đổi phiên bản. Giải nén nguyên thư mục, sau đó chọn một cách mở.
 
 XEM NHANH
 Mở ThienKhu.html bằng Edge hoặc Chrome. Trên Windows x64, ThienKhu.exe cũng mở chính tệp HTML bên cạnh bằng ứng dụng mặc định. Trình mở chưa ký số và chưa thử trên Windows. Nếu Windows chặn, dùng tệp HTML. Sổ ngoại tuyến phụ thuộc trình duyệt và đường dẫn tệp. Tránh cửa sổ riêng tư.
@@ -35,7 +46,7 @@ Bản lưu có 29 công trình tham chiếu, 145 đơn vị tri thức, 68 PR t�
 
 ## Một vòng làm việc
 
-1. Từ **Toàn Cảnh**, chọn bàn giao hoặc số liệu. Mốc xem trước được ghi khi mở ứng dụng. Phần thay đổi dựa trên ngày nguồn và ngày ghi sổ, không đại diện cho mọi hoạt động ở kho.
+1. Từ **Bàn làm việc**, chọn Gần đây. Mốc xem trước được ghi khi mở ứng dụng. Phần thay đổi dựa trên ngày nguồn và ngày ghi sổ, không đại diện cho mọi hoạt động ở kho.
 2. Nhấn **Ctrl K**, gõ `the co` hoặc `TT-TT-001`. Mở **Thiên Tàng** và chọn **Đọc Thiên Tàng 01**. Trong hồ sơ chuyển hóa, đọc bản rà soát 02 trước khi xem bản gốc. Trạng thái nguồn không tự trở thành quyết định của Vương.
 3. Từ một đơn vị, chọn **Xem trên Thiên Đồ**. Lăn chuột, kéo nền, lọc quan hệ, nhấn nút để đổi tâm, lưu góc nhìn. Chỉ mục cung cấp quan hệ trực tiếp. Liên kết do khớp từ khóa trong **Công Trình Các** là gợi ý.
 4. Trong **Công Trình Các**, sửa hồ sơ, chỉ định phụ trách, tạo công trình con hoặc gộp bằng liên kết. Tách tạo hồ sơ con, chưa tự chuyển nội dung. Gộp giữ hồ sơ cũ. Các chỉnh sửa được ghi thành phiên bản mới.
@@ -58,7 +69,7 @@ Nguồn [PR #83](https://github.com/phamvanvuong2605/thien-menh/pull/83), [commi
 
 | Tình huống | Kết quả thực tế |
 |---|---|
-| 1. Mở xem thay đổi | Đã chạy hàm tạo Toàn Cảnh trên V8 |
+| 1. Mở xem thay đổi | Đã chạy hàm tạo Bàn làm việc trên V8 |
 | 2. Tìm Thế & Cơ | Tìm được hồ sơ theo tiêu đề |
 | 3. Đọc Thiên Tàng 01 | Có tài liệu tiếp quản và nguyên văn |
 | 4. Lọc chưa duyệt | 156 mục khi chưa có quyết định tại máy |
@@ -84,4 +95,8 @@ Mã đọc từ GitHub sau khi ghi khớp bản HTML đã tạo. Đã chạy log
 
 Trình mở Windows x64 chỉ mở HTML cùng thư mục. Đã kiểm định dạng PE, bảng import và thử logic đường dẫn tiếng Việt bằng hàm Windows mô phỏng. Mã nguồn trình mở trong launcher.c.
 
-Phạm vi bản 03 còn giới hạn ở dữ liệu đã nhập. Không tự gửi báo cáo cho AI, không phân tích ngữ nghĩa sâu và không đồng bộ điện thoại. Gợi ý nối nguồn dựa trên tên xuất hiện trong tên báo cáo hoặc 400 ký tự đầu. Đối chiếu từng liên kết trước khi quyết định. Các trường hợp chỉ trùng từ có thể dẫn đến liên kết sai.
+Phạm vi bản 04 còn giới hạn ở dữ liệu đã nhập. Không tự gửi báo cáo cho AI, không phân tích ngữ nghĩa sâu và không đồng bộ điện thoại. Gợi ý nối nguồn dựa trên tên xuất hiện trong tên báo cáo hoặc 400 ký tự đầu. Đối chiếu từng liên kết trước khi quyết định. Các trường hợp chỉ trùng từ có thể dẫn đến liên kết sai.
+
+## Kiểm tra bản 04
+
+Đã thử trên WebKitGTK Linux ở 1366×768 và 1920×1080. Tìm kiếm theo loại, mở ảnh, đọc rộng, ghim, ghi chú, quyết định, tạo nhiệm vụ, nhập kết quả và tải lại sổ. Kiểm tra tương thích bằng sổ SQLite tạm theo cấu trúc bản 03, giữ lại ghi chú và bố cục. Bản 04 dùng nguyên máy chủ và trình mở của bản 03. Chưa chạy thử trên Windows. Dữ liệu nhúng giữ nguyên mốc bản 03.
